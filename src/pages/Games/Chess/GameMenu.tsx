@@ -57,9 +57,11 @@ export const GameMenu: FC = () => {
           <CarriedLink className={linkLook} to={chessPlaces.toNewGame(clock)}
             leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>
         </Entry>,
-        online: (): ReactNode => whenSignedIn(() => <Entry>
-          <PlayTheComputerAgain onClick={closesItsMenu}/>
-        </Entry>)
+        online: ({opponent, side, clock}): ReactNode => unions.someCaseOf(opponent, 'type', {
+          computer: ({level}): ReactNode => whenSignedIn(() => <Entry>
+            <PlayTheComputerAgain level={level} color={side} clock={clock} onClick={closesItsMenu}/>
+          </Entry>)
+        }).orElse('')
       })}
       <Entry>
         <CarriedLink className={linkLook} to={chessPlaces.dashboard}

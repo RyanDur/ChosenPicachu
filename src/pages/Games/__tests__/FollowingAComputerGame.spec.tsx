@@ -438,16 +438,6 @@ describe('the address of a game this browser does not keep', () => {
     expect(await signIn.says('That game is too fast to open here. You can open it on Lichess.')).toBeVisible();
   });
 
-  test('should say the game is against a person when neither seat is the computer’s', async () => {
-    const streams = lichessGame.streamsAt(lichess);
-    opensTheBoardIn(browserOf('Ryan_D'));
-
-    (await streams.live()).sends({...lichessGame.full(''), black: {id: 'sam', name: 'Sam'}});
-
-    expect(await signIn.says('That game is against a person. This page opens only games against the computer.'))
-      .toBeVisible();
-  });
-
   test('should say the page opens only standard chess when the game did not start from the usual position', async () => {
     const streams = lichessGame.streamsAt(lichess);
     opensTheBoardIn(browserOf('Ryan_D'));

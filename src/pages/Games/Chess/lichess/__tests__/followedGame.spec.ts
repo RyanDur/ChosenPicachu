@@ -12,7 +12,7 @@ const aSecond = 1000;
 
 const follows = (rest = minuteOfRest()) => {
   const news: GameNews[] = [];
-  const asked = {lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', rest};
+  const asked = {lichess, token: 'lio_madeUp', player: 'Ryan_D', id: 'Xe0KZgVJ', rest};
   const stops = followedGame.listen(asked, told => void news.push(told));
   onTestFinished(stops);
   return {news, stops};
@@ -281,6 +281,65 @@ describe('following a game on Lichess', () => {
     expect(asked).toHaveLength(1);
   });
 
+  test('should tell the name of the person across the board', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+
+    (await streams.opens(1)).sends(lichessGame.full('e2e4', {side: 'black', opponent: lichessGame.person}));
+
+    await vi.waitFor(() => expect(news).toEqual([
+      {type: 'position', side: 'black', opponent: {type: 'person', name: 'iris_mori'}, moves}
+    ]));
+  });
+
+  test('should tell no name for a person without an account', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+
+    (await streams.opens(1)).sends(lichessGame.full('e2e4', {opponent: lichessGame.someoneWithoutAnAccount}));
+
+    await vi.waitFor(() => expect(news).toEqual([
+      {type: 'position', side: 'white', opponent: {type: 'person'}, moves}
+    ]));
+  });
+
+  test('should tell the moves that are left when one is taken back', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+    stream.sends(lichessGame.full('e2e4 e7e5', {opponent: lichessGame.person}));
+
+    stream.sends(lichessGame.state('e2e4'));
+
+    await vi.waitFor(() => expect(newest(news)).toMatchObject({type: 'position', moves}));
+  });
+
+  test('should pass over the line that says the opponent has left', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+    stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
+    stream.sends({type: 'opponentGone', gone: true, claimWinInSeconds: 8});
+
+    stream.sends(lichessGame.state('e2e4'));
+
+    await vi.waitFor(() => expect(news).toMatchObject([
+      {type: 'position', moves: []}, {type: 'position', moves}
+    ]));
+  });
+
+  test('should tell the same position when the opponent offers a draw', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+    stream.sends(lichessGame.full('e2e4', {opponent: lichessGame.person}));
+
+    stream.sends({...lichessGame.state('e2e4'), bdraw: true});
+
+    const standing = {type: 'position', side: 'white', opponent: {type: 'person', name: 'iris_mori'}, moves};
+    await vi.waitFor(() => expect(news).toEqual([standing, standing]));
+  });
+
   test('should say the game is too fast, and ask no more, when Lichess does not send one so fast', async () => {
     const asked = lichessGame.answersWith(lichess, 400);
     const {news} = follows();
@@ -291,13 +350,15 @@ describe('following a game on Lichess', () => {
     expect(asked).toHaveLength(1);
   });
 
-  test('should say the game is against a person when neither seat is the computer’s', async () => {
+  test('should say the game could not be read when neither seat is the player’s', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const {news} = follows();
 
-    (await streams.opens(1)).sends({...lichessGame.full(''), black: {id: 'sam', name: 'Sam'}});
+    (await streams.opens(1)).sends({
+      ...lichessGame.full(''), white: {id: 'ann', name: 'Ann'}, black: {id: 'sam', name: 'Sam'}
+    });
 
-    await vi.waitFor(() => expect(news).toEqual([{type: 'againstAPerson'}]));
+    await vi.waitFor(() => expect(news).toEqual([{type: 'unreadable'}]));
   });
 
   test('should say the game is not standard when it did not start from the usual position', async () => {

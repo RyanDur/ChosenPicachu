@@ -33,7 +33,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const {clock} = useClockChosen();
   const [kind] = useState(() => openedGame.kindOf(gameOn(id)
     .map((kept): GameKind => kept)
-    .or(() => maybe(position).map(({opponent, side, clock}): GameKind => ({type: 'online', opponent, side, clock})))
+    .or(() => maybe(position).map(gameSetUp.online))
     .or(() => some<GameKind>({type: 'local', clock}))));
   const [store] = useState(() => openGame({
     opened: openedGame.from(kind, gameOn(id)

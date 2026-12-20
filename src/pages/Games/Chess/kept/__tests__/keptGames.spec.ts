@@ -71,6 +71,26 @@ describe('the games kept in a browser', () => {
       .toEqual({type: 'computer', level: 3, side: 'white', lastPlayed: 1, moves: []});
   });
 
+  test('should hold a game against a person, with their name and the side played', () => {
+    const page = freshBrowser().tab();
+    const againstAPerson: KeptGame = {
+      ...afterOneMove, type: 'online', opponent: {type: 'person', name: 'iris_mori'}, side: 'white'
+    };
+
+    keptGames.writeTo(page, againstAPerson);
+
+    expect(shelfIn(page).games).toEqual([againstAPerson]);
+  });
+
+  test('should hold a game against a person with no name', () => {
+    const page = freshBrowser().tab();
+    const againstSomeone: KeptGame = {...afterOneMove, type: 'online', opponent: {type: 'person'}, side: 'black'};
+
+    keptGames.writeTo(page, againstSomeone);
+
+    expect(shelfIn(page).games).toEqual([againstSomeone]);
+  });
+
   test('should name a game against the computer that has lost its level', () => {
     const page = freshBrowser().tab();
     page.localStorage.setItem(

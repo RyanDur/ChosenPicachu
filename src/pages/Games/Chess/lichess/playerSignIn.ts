@@ -95,7 +95,6 @@ const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
   followedBy: (): boolean => false,
   notFound: (): boolean => true,
   tooFast: (): boolean => true,
-  againstAPerson: (): boolean => true,
   notStandard: (): boolean => true,
   unreadable: (): boolean => true,
   signInEnded: (): boolean => true
@@ -174,7 +173,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       tell(news);
       if (isTheLast(news)) noMoreComes();
     };
-    const stops = followedGame.listen({...following, token: who.token, rest}, news => {
+    const stops = followedGame.listen({...following, token: who.token, player: who.name, rest}, news => {
       if (news.type !== 'signInEnded') return hears(news);
       tokenRefused(who.token);
       signedInAgain(who).either(again => followsAs(again, followed), () => hears(news));

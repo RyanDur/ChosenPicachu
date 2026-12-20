@@ -54,6 +54,11 @@ const goingAgainstTheComputer = schema.object({
   optional: {secondsLeft: schema.number}
 });
 
+const finishedSeat = schema.object({optional: {
+  aiLevel: schema.number,
+  user: schema.object({required: {id: schema.string, name: schema.string}})
+}}).andThen(({aiLevel, user}) => ({aiLevel, ...user}));
+
 const over = schema.object({
   required: {
     id: schema.string,
@@ -62,7 +67,7 @@ const over = schema.object({
     lastMoveAt: schema.number,
     lastFen: schema.string,
     moves: schema.string,
-    players: schema.object({required: opponents.seats})
+    players: schema.object({required: {white: finishedSeat, black: finishedSeat}})
   },
   optional: {winner: side, ...lichessClock.finished}
 });
@@ -82,7 +87,7 @@ const goingIn = (written: unknown): Maybe<GameGoing> =>
   maybe(goingAgainstTheComputer.decode(written))
     .mBind(({gameId: id, color, opponent: {ai: level}, fen: stands, speed, secondsLeft}) =>
       fen.readFrom(stands).map((position): GameGoing => ({
-        id, side: color, opponent: opponents.computerAt(level), position,
+        id, side: color, opponent: opponents.from({aiLevel: level}), position,
         playersTimeLeft: timeLeftAt(speed, secondsLeft)
       })));
 
@@ -96,13 +101,15 @@ const hiddenIn = (written: unknown): Maybe<string> => maybe(goingAgainstTheCompu
 const endedAt = (lastFen: string, moves: string): Maybe<Position> => fen.readFrom(lastFen)
   .map((position): Position => ({...position, movesPlayed: moves.split(' ').filter(move => has(move)).length}));
 
-const finishedIn = (line: string): Maybe<GameFinished> =>
+const finishedIn = (line: string, player: string): Maybe<GameFinished> =>
   keptJson.readBy(over)(line).mBind(({id, players, status, winner, lastMoveAt: lastPlayed, lastFen, moves, ...timed}) =>
-    opponents.sittingIn(players).and(endedAt(lastFen, moves)).mBind(([playing, position]) =>
-      maybe(reportedEnding.from({status, winner, toMove: position.turn}))
-        .map((ending): GameFinished => ({
-          id, ...playing, clock: lichessClock.ofAFinishedGame(timed).orElse(undefined), position, ending, lastPlayed
-        }))));
+    opponents.sittingIn(players, player)
+      .mBind(playing => maybe(playing.opponent.type === 'computer' ? playing : undefined))
+      .and(endedAt(lastFen, moves)).mBind(([playing, position]) =>
+        maybe(reportedEnding.from({status, winner, toMove: position.turn}))
+          .map((ending): GameFinished => ({
+            id, ...playing, clock: lichessClock.ofAFinishedGame(timed).orElse(undefined), position, ending, lastPlayed
+          }))));
 
 const stillGoing = ({lichessRequests, lichess, token, leaving}: Asked): Result.Async<StillGoing, HTTPError> =>
   lichessRequests.ask(() => http.get<unknown>(
@@ -131,7 +138,7 @@ const finished = (
   return lichessRequests.ask(() => http.lines(`${lichess}/api/games/user/${name}?${finishedOnes}`, lines.dispatch, {
     headers: {...headers, accept: 'application/x-ndjson'},
     signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)
-  })).map(() => readable(lines.state.map(finishedIn)));
+  })).map(() => readable(lines.state.map(line => finishedIn(line, name))));
 };
 
 // a game that ends between the two requests is in both answers

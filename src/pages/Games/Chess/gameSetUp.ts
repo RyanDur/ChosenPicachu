@@ -1,27 +1,43 @@
-import {not} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {GameKind} from './kept';
-import {Opponent} from './lichess';
+import {Opponent, Opponents} from './lichess';
 import {Ending, endings, pieces, Players, Reading, Side, Voice} from './model';
 import {turnedBoard} from './turnedBoard';
 
 type Seated = {readonly side: Side; readonly name: string; readonly color?: Side};
 
-type OpponentNames = {readonly label: string; readonly named: string; readonly namedWithin: string};
+type OpponentNames = {
+  readonly label: string;
+  readonly named: string;
+  readonly namedWithin: string;
+  readonly against: string;
+};
 
-type Seat = {readonly opponent: Opponent; readonly side: Side};
+type Seat = Pick<Opponents, 'opponent' | 'side'>;
 
 const namesOf = (opponent: Opponent): OpponentNames => unions.caseOf(opponent, 'type', {
-  computer: (): OpponentNames => ({label: 'Computer', named: 'The computer', namedWithin: 'the computer'})
+  computer: (): OpponentNames => ({
+    label: 'Computer', named: 'The computer', namedWithin: 'the computer', against: 'the computer'
+  }),
+  person: ({name}): OpponentNames => {
+    const named = maybe(name).orElse('Your opponent');
+    return {
+      label: named, named, namedWithin: maybe(name).orElse('your opponent'), against: maybe(name).orElse('another player')
+    };
+  }
 });
 
 const opponentTag = (opponent: Opponent): string => unions.caseOf(opponent, 'type', {
-  computer: ({level}): string => `computer, level ${level}`
+  computer: ({level}): string => `computer, level ${level}`,
+  person: (): string => 'online'
 });
+
+const online = ({opponent, side, clock}: Opponents): GameKind => ({type: 'online', opponent, side, clock});
 
 const title = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   local: (): string => 'White against Black',
-  online: ({opponent}): string => `You against ${namesOf(opponent).namedWithin}`
+  online: ({opponent}): string => `You against ${namesOf(opponent).against}`
 });
 
 const tagsBesideTheClock = (kind: GameKind): readonly string[] => unions.caseOf(kind, 'type', {
@@ -65,7 +81,7 @@ const mayMove = (kind: GameKind, reading: Reading, hasCaughtUp: boolean): boolea
 
 const gameNamed = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   local: (): string => 'A game of chess for two players at this screen',
-  online: ({opponent}): string => `A game of chess against ${namesOf(opponent).namedWithin}`
+  online: ({opponent}): string => `A game of chess against ${namesOf(opponent).against}`
 });
 
 const boardTurned = (kind: GameKind): string => unions.caseOf(kind, 'type', {
@@ -123,6 +139,6 @@ const heard = (kind: GameKind, reading: Reading): string => unions.someCaseOf(ki
 }).orElse(reading.heard());
 
 export const gameSetUp = {
-  title, tagsBesideTheClock, toMove, isOpponentsMove, clockNamed, removalAsked, isPlayedHere, mayMove, gameNamed,
-  boardTurned, namesAround, seats, said, endingSaid, heard
+  online, title, tagsBesideTheClock, toMove, isOpponentsMove, clockNamed, removalAsked, isPlayedHere, mayMove,
+  gameNamed, boardTurned, namesAround, seats, said, endingSaid, heard
 };
