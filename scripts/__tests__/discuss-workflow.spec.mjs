@@ -4,101 +4,127 @@ import {tmpdir} from 'node:os';
 import {delimiter, join} from 'node:path';
 import {parse} from 'yaml';
 
+/** @typedef {{databaseId: number, status: string, conclusion: string, startedAt: string}} Review */
+
 const {resolve, rerun} = parse(readFileSync('.github/workflows/discuss.yml', 'utf8')).jobs;
-const rerunning = rerun.steps.find(({run}) => run).run;
+const scriptOf = job => job.steps.find(({run}) => run).run;
 
 const resolvedAt = '2026-12-20T09:04:49Z';
 const before = '2026-12-20T09:04:20Z';
 const after = '2026-12-20T09:04:56Z';
 
-// gh answers from two files through the workflow's own jq queries, and a wait ends the run
 const standIns = {
   gh: `#!/usr/bin/env bash
-case "$1 $2" in
-  'run rerun') echo "$4" >> "$STAND_INS/rerun"; exit 0;;
-  'run list') from=runs.json;;
-  'run view') from=run.json;;
+case "$*" in
+  *resolveReviewThread*) echo "$*" >> "$STAND_INS/resolved"; exit 0;;
+  'api graphql'*) cat "$STAND_INS/threads.json"; exit 0;;
+  'run rerun'*) echo "$4" >> "$STAND_INS/rerun"; exit 0;;
+  'run list'*) from=runs.json;;
+  'run view'*) from=run.json;;
   *) from=pull.json;;
 esac
 while [ "$1" != -q ]; do shift; done
 jq -r "$2" "$STAND_INS/$from"
 `,
   sleep: `#!/usr/bin/env bash
-ended=$(jq '.status = "completed" | .jobs[0].status = "completed" | .jobs[0].conclusion = "failure"' "$STAND_INS/run.json")
-echo "$ended" > "$STAND_INS/run.json"
+echo "$1" >> "$STAND_INS/waited"
+cp "$STAND_INS/ended.json" "$STAND_INS/run.json"
 `
 };
 
 const folders = [];
 afterEach(() => folders.splice(0).forEach(folder => rmSync(folder, {recursive: true})));
 
-/** @param {{status: string, review: {status: string, conclusion?: string, startedAt: string}}} run */
-const rerunsWhen = ({status, review}) => {
+/**
+ * @param {object} job
+ * @param {Record<string, unknown>} answers
+ * @param {Record<string, string>} env
+ */
+const runs = (job, answers, env) => {
   const folder = mkdtempSync(join(tmpdir(), 'discuss-'));
   folders.push(folder);
   Object.entries(standIns).forEach(([name, script]) => {
     writeFileSync(join(folder, name), script);
     chmodSync(join(folder, name), 0o755);
   });
-  const files = {
-    'runs.json': [{databaseId: 1}],
-    'run.json': {status, jobs: [{name: 'review', databaseId: 7, ...review}]},
-    'pull.json': {state: 'open', head: {sha: 'abc'}}
-  };
-  Object.entries(files).forEach(([name, told]) => writeFileSync(join(folder, name), JSON.stringify(told)));
-  const summary = join(folder, 'summary');
-  const {status: exit, stderr} = spawnSync('bash', ['-e', '-c', rerunning], {
+  Object.entries(answers).forEach(([name, answer]) => writeFileSync(join(folder, name), JSON.stringify(answer)));
+  const {status, stderr} = spawnSync('bash', ['-eo', 'pipefail', '-c', scriptOf(job)], {
     encoding: 'utf8',
     env: {
       PATH: [folder, process.env.PATH].join(delimiter), STAND_INS: folder, RUNNER_TEMP: folder,
-      GITHUB_STEP_SUMMARY: summary, GITHUB_REPOSITORY: 'a/b', PULL: '3', RESOLVED_AT: resolvedAt
+      GITHUB_OUTPUT: join(folder, 'output'), GITHUB_STEP_SUMMARY: join(folder, 'summary'),
+      GITHUB_REPOSITORY: 'RyanDur/ChosenPicachu', PULL: '3', ...env
     }
   });
-  expect({exit, stderr}).toEqual({exit: 0, stderr: ''});
-  return {
-    asked: existsSync(join(folder, 'rerun')) ? readFileSync(join(folder, 'rerun'), 'utf8').trim().split('\n') : [],
-    summary: existsSync(summary) ? readFileSync(summary, 'utf8') : ''
-  };
+  expect({status, stderr}).toEqual({status: 0, stderr: ''});
+  return name => existsSync(join(folder, name)) ? readFileSync(join(folder, name), 'utf8').trim() : '';
 };
 
-describe('rerunning the review once a thread is resolved', () => {
-  test('should be told when the thread was resolved', () => {
-    const {id, run} = resolve.steps.find(step => step.run);
+/** @type {(startedAt: string) => Review} */
+const underWay = startedAt => ({databaseId: 7, status: 'in_progress', conclusion: '', startedAt});
+/** @type {(startedAt: string) => Review} */
+const failed = startedAt => ({databaseId: 7, status: 'completed', conclusion: 'failure', startedAt});
 
-    expect(rerun.env.RESOLVED_AT).toBe('${{ needs.resolve.outputs.at }}');
-    expect(resolve.outputs.at).toBe(`\${{ steps.${id}.outputs.at }}`);
-    expect(run.indexOf('resolveReviewThread')).toBeLessThan(run.indexOf('echo "at=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"'));
+/** @type {(review: Review) => object} */
+const runWith = review => ({status: review.status, jobs: [{name: 'review', ...review}]});
+
+/**
+ * @param {Review} review
+ * @param {Review} onceEnded
+ */
+const discussing = (review, onceEnded = failed(review.startedAt)) => {
+  const said = runs(rerun, {
+    'runs.json': [{databaseId: 1}],
+    'run.json': runWith(review),
+    'ended.json': runWith(onceEnded),
+    'pull.json': {state: 'open', head: {sha: 'abc'}}
+  }, {RESOLVED_AT: resolvedAt});
+  return {rerun: said('rerun'), waited: said('waited'), summary: said('summary')};
+};
+
+describe('resolving a thread the reviewer agrees on', () => {
+  test('should resolve the thread that starts with the comment, and say when', () => {
+    const threads = [{id: 'another', first: {nodes: [{databaseId: 11}]}}, {id: 'agreed', first: {nodes: [{databaseId: 12}]}}];
+
+    const said = runs(resolve, {
+      'threads.json': {data: {repository: {pullRequest: {reviewThreads: {nodes: threads}}}}}
+    }, {FIRST: '12'});
+
+    expect(said('resolved')).toContain('id=agreed');
+    expect(said('output')).toMatch(/^at=\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
   });
+});
 
+describe('rerunning the review once a thread is resolved', () => {
   test('should rerun a review that started before the thread was resolved, once the run ends', () => {
-    expect(rerunsWhen({status: 'in_progress', review: {status: 'in_progress', startedAt: before}}).asked)
-      .toEqual(['7']);
+    expect(discussing(underWay(before)).rerun).toBe('7');
   });
 
   test('should rerun a review that failed before the thread was resolved', () => {
-    expect(rerunsWhen({status: 'completed', review: {status: 'completed', conclusion: 'failure', startedAt: before}}).asked)
-      .toEqual(['7']);
+    expect(discussing(failed(before)).rerun).toBe('7');
   });
 
   test('should rerun a review that started in the second the thread was resolved', () => {
-    expect(rerunsWhen({status: 'in_progress', review: {status: 'in_progress', startedAt: resolvedAt}}).asked)
-      .toEqual(['7']);
+    expect(discussing(underWay(resolvedAt)).rerun).toBe('7');
   });
 
-  test('should leave a review under way that started after the thread was resolved', () => {
-    const {asked, summary} = rerunsWhen({status: 'in_progress', review: {status: 'in_progress', startedAt: after}});
+  test('should leave a review under way that started after the thread was resolved, without waiting for the run', () => {
+    const {rerun: asked, waited, summary} = discussing(underWay(after));
 
-    expect(asked).toEqual([]);
+    expect(asked).toBe('');
+    expect(waited).toBe('');
     expect(summary).toContain('started after the thread was resolved');
   });
 
   test('should leave a review that failed when it started after the thread was resolved', () => {
-    expect(rerunsWhen({status: 'completed', review: {status: 'completed', conclusion: 'failure', startedAt: after}}).asked)
-      .toEqual([]);
+    expect(discussing(failed(after)).rerun).toBe('');
+  });
+
+  test('should leave a review somebody reran while it waited for the run to end', () => {
+    expect(discussing(underWay(before), {...failed(after), databaseId: 8}).rerun).toBe('');
   });
 
   test('should leave a review that has passed', () => {
-    expect(rerunsWhen({status: 'completed', review: {status: 'completed', conclusion: 'success', startedAt: before}}).asked)
-      .toEqual([]);
+    expect(discussing({...failed(before), conclusion: 'success'}).rerun).toBe('');
   });
 });
