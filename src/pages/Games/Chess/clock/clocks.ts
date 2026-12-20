@@ -29,8 +29,8 @@ const secondsShort = (clock: WholeGame): number =>
 
 const saidOf = (clock: Clock): string => unions.caseOf(clock, 'type', {
   wholeGame: ({amount, unit, secondsAdded}): string =>
-    `${counted(amount, unit)} each${secondsAdded > 0 ? `, plus ${counted(secondsAdded, 'seconds')} a move` : ''}`,
-  eachMove: ({days}): string => `${counted(days, 'days')} a move`
+    `${counted.of(amount, unit)} each${secondsAdded > 0 ? `, plus ${counted.of(secondsAdded, 'seconds')} a move` : ''}`,
+  eachMove: ({days}): string => `${counted.of(days, 'days')} a move`
 });
 
 const said = (clock?: Clock): string => maybe(clock).map(saidOf).orElse('no clock');
@@ -39,7 +39,7 @@ const enoughOnline = (clock?: Clock): Maybe<string> => maybe(clock).mBind(chosen
   wholeGame: (whole): Maybe<string> => {
     if (secondsShort(whole) <= 0) return nothing();
     const secondsNeeded = Math.ceil((shortestOnlineInSeconds - startingSeconds(whole)) / movesCounted);
-    return some(`${counted(whole.amount, whole.unit)} with ${secondsNeeded} or more seconds added after each move`);
+    return some(`${counted.of(whole.amount, whole.unit)} with ${secondsNeeded} or more seconds added after each move`);
   },
   eachMove: (): Maybe<string> => nothing()
 }));

@@ -14,7 +14,7 @@ const ofTheGame = (milliseconds: number): string => {
   return [...(hours > 0 ? [hours] : []), minutes, twoFigures(seconds % 60)].join(':');
 };
 
-const forAMove = (days: number): string => counted(days, 'days');
+const forAMove = (days: number): string => counted.of(days, 'days');
 
 const onTheClock = (clock: Clock, side: Side, left?: TimeLeft): string => unions.caseOf(clock, 'type', {
   wholeGame: (whole): string => ofTheGame(maybe(left).orElse(timeLeft.atFirst(whole))[side]),
