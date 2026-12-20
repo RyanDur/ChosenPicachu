@@ -68,9 +68,16 @@ const isNotStandard = (line: string): boolean => keptJson.readBy(setUp)(line)
   .map(({variant}) => variant.key !== standardChess)
   .orElse(false);
 
-type Unopened = 'notStandard' | 'unreadable';
+const isBetweenOthers = (line: string, player: string): boolean => keptJson.readBy(full)(line)
+  .map(game => opponents.sittingIn(game, player).map(() => false).orElse(true))
+  .orElse(false);
 
-const whyNotOpened = (line: string): Unopened => isNotStandard(line) ? 'notStandard' : 'unreadable';
+type Unopened = 'notStandard' | 'notFound' | 'unreadable';
+
+const whyNotOpened = (line: string, player: string): Unopened => {
+  if (isNotStandard(line)) return 'notStandard';
+  return isBetweenOthers(line, player) ? 'notFound' : 'unreadable';
+};
 
 const nextIn = (line: string): Maybe<Standing> => keptJson.readBy(next)(line).mBind(standing);
 
