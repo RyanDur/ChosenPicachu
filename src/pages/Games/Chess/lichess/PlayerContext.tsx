@@ -72,6 +72,7 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
       sayWhenSignInEnded(news.type);
       tell(news);
     }),
+    readsChatWhileWaiting: (asked, tell) => signIn.readsChatWhileWaiting({...asked, lichess}, tell),
     challengesAFriend: (asked, tell) => signIn.challengesAFriend({...asked, lichess}, news => {
       if (news.type === 'notSent') sayWhenSignInEnded(news.why);
       tell(news);
