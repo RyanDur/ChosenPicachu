@@ -2,6 +2,7 @@ import {isInaccessible, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {is, maybe, not} from '@ryandur/sand';
 import {Paths} from '@navigation';
+import {siteLinks} from '@__test_support/siteLinks';
 
 const practice = (): HTMLElement => screen.getByRole('region', {name: 'how I organize it'});
 const tabs = (): HTMLElement => screen.getByRole('navigation', {name: 'practice'});
@@ -54,7 +55,7 @@ export const practicePage = {
   openingSources: (): string[] => openingParagraphs()
     .flatMap(paragraph => within(paragraph).queryAllByRole('link'))
     .map(link => link.getAttribute('href') ?? '')
-    .filter(source => new URL(source, window.location.href).origin !== window.location.origin),
+    .filter(siteLinks.leadsAway),
   heading: (): HTMLElement => within(practice()).getByRole('heading', {name: 'how I organize it', level: 2}),
   linksInDefinitionOf: (term: string): (string | null)[][] => {
     const definition = within(practice()).getAllByRole('term').find(found => found.textContent === term)?.nextElementSibling;
@@ -80,7 +81,7 @@ export const practicePage = {
     return within(practice()).getAllByRole('link')
       .filter(link => not(leadsToThisSitesCode(link)) && not(pointersToCode.includes(link)))
       .map(link => link.getAttribute('href') ?? '')
-      .filter(source => new URL(source, window.location.href).origin !== window.location.origin);
+      .filter(siteLinks.leadsAway);
   },
   figure: (name: string | RegExp): HTMLElement => within(practice()).getByRole('figure', {name}),
   sample: (name: string, showing: string): HTMLElement => {

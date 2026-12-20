@@ -3,6 +3,7 @@ import {isInaccessible, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {itemHeadedBy} from '@__test_support/headed-item';
 import {paragraphOpening} from '@__test_support/paragraph';
+import {siteLinks} from '@__test_support/siteLinks';
 
 const research = (): HTMLElement => screen.getByRole('region', {name: 'The research'});
 const concert = (): HTMLElement => screen.getByRole('region', {name: 'The concert'});
@@ -62,7 +63,7 @@ export const recordPage = {
     return within(screen.getByRole('article')).getAllByRole('link', {hidden: true})
       .filter(link => not(shelf.contains(link)))
       .map(link => maybe(link.getAttribute('href')).orElse(''))
-      .filter(source => new URL(source, window.location.href).origin !== window.location.origin);
+      .filter(siteLinks.leadsAway);
   },
   openFullerStory,
   momentLink: (title: string, name: string): HTMLElement => momentLinkUnder('the timeline', title, name),
