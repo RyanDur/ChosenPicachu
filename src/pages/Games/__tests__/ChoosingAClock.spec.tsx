@@ -105,6 +105,37 @@ describe('choosing a clock', () => {
     expect(clockMenu.says('Lichess adds up to 60 seconds a move, so this is set to 60.')).toBeInTheDocument();
   });
 
+  test('should still say why the time was set to the limit while the player types what is added', async () => {
+    signIn.gamesAt(Paths.games);
+    await clockMenu.ofKind('whole game');
+    await clockMenu.startingWith('500');
+
+    await clockMenu.adding('5');
+
+    expect(clockMenu.says('Lichess takes up to 180 minutes, so this is set to 180.')).toBeInTheDocument();
+  });
+
+  test('should still say why the added seconds were set to the limit while the player types the time', async () => {
+    signIn.gamesAt(Paths.games);
+    await clockMenu.ofKind('whole game');
+    await clockMenu.adding('75');
+
+    await clockMenu.startingWith('10');
+
+    expect(clockMenu.says('Lichess adds up to 60 seconds a move, so this is set to 60.')).toBeInTheDocument();
+  });
+
+  test('should say both when both are past their limits', async () => {
+    signIn.gamesAt(Paths.games);
+    await clockMenu.ofKind('whole game');
+
+    await clockMenu.adding('75');
+    await clockMenu.startingWith('500');
+
+    expect(clockMenu.says('Lichess takes up to 180 minutes, so this is set to 180. ' +
+      'Lichess adds up to 60 seconds a move, so this is set to 60.')).toBeInTheDocument();
+  });
+
   test('should stop saying so once the player looks at another kind of clock', async () => {
     signIn.gamesAt(Paths.games);
     await clockMenu.ofKind('whole game');

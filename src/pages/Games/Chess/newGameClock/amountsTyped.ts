@@ -1,60 +1,70 @@
+import {has} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {ClockChoices, clockLimits, ClockUnit} from '../clock';
 
-type LimitMet =
+type LimitOnTime =
   | {readonly type: 'none'}
-  | {readonly type: 'mostTime'; readonly unit: ClockUnit}
-  | {readonly type: 'leastTime'}
-  | {readonly type: 'mostAdded'};
+  | {readonly type: 'most'; readonly unit: ClockUnit}
+  | {readonly type: 'least'};
+
+type LimitOnAdded = 'none' | 'most';
+
+type LimitsMet = {readonly time: LimitOnTime; readonly added: LimitOnAdded};
 
 type AmountsTyped = {
   readonly visit: string;
   readonly unwritten?: Partial<Pick<ClockChoices, 'games-time' | 'games-added'>>;
-  readonly limitMet: LimitMet;
+  readonly limitsMet: LimitsMet;
 };
 
 type AmountsTypedChange =
   | {readonly type: 'timeTyped'; readonly unit: ClockUnit; readonly typed: number}
   | {readonly type: 'addedTyped'; readonly typed: number}
   | {readonly type: 'addressChanged'; readonly visit: string}
-  | {readonly type: 'limitCleared'};
+  | {readonly type: 'limitsCleared'};
 
-const noLimit: LimitMet = {type: 'none'};
+const noLimits: LimitsMet = {time: {type: 'none'}, added: 'none'};
 
-const initial = (visit: string): AmountsTyped => ({visit, limitMet: noLimit});
+const initial = (visit: string): AmountsTyped => ({visit, limitsMet: noLimits});
 
-const limitOnTime = (unit: ClockUnit, typed: number): LimitMet => {
-  if (typed > clockLimits.most[unit]) return {type: 'mostTime', unit};
-  return typed < 1 ? {type: 'leastTime'} : noLimit;
+const limitOnTime = (unit: ClockUnit, typed: number): LimitOnTime => {
+  if (typed > clockLimits.most[unit]) return {type: 'most', unit};
+  return typed < 1 ? {type: 'least'} : noLimits.time;
 };
 
 const reduce = (amounts: AmountsTyped, change: AmountsTypedChange): AmountsTyped => unions.caseOf(change, 'type', {
   timeTyped: ({unit, typed}): AmountsTyped => ({
     ...amounts,
     unwritten: {...amounts.unwritten, 'games-time': clockLimits.amountTaken(unit, typed)},
-    limitMet: limitOnTime(unit, typed)
+    limitsMet: {...amounts.limitsMet, time: limitOnTime(unit, typed)}
   }),
   addedTyped: ({typed}): AmountsTyped => ({
     ...amounts,
     unwritten: {...amounts.unwritten, 'games-added': clockLimits.secondsAddedTaken(typed)},
-    limitMet: typed > clockLimits.mostSecondsAdded ? {type: 'mostAdded'} : noLimit
+    limitsMet: {...amounts.limitsMet, added: typed > clockLimits.mostSecondsAdded ? 'most' : 'none'}
   }),
-  addressChanged: ({visit}): AmountsTyped => ({visit, limitMet: amounts.limitMet}),
-  limitCleared: (): AmountsTyped => ({...amounts, limitMet: noLimit})
+  addressChanged: ({visit}): AmountsTyped => ({visit, limitsMet: amounts.limitsMet}),
+  limitsCleared: (): AmountsTyped => ({...amounts, limitsMet: noLimits})
 });
 
 const timeTyped = (unit: ClockUnit, typed: number): AmountsTypedChange => ({type: 'timeTyped', unit, typed});
 const addedTyped = (typed: number): AmountsTypedChange => ({type: 'addedTyped', typed});
 const addressChanged = (visit: string): AmountsTypedChange => ({type: 'addressChanged', visit});
-const limitCleared = (): AmountsTypedChange => ({type: 'limitCleared'});
+const limitsCleared = (): AmountsTypedChange => ({type: 'limitsCleared'});
 
-const limitSaid = ({limitMet}: AmountsTyped): string => unions.caseOf(limitMet, 'type', {
+const timeSaid = (limit: LimitOnTime): string => unions.caseOf(limit, 'type', {
   none: (): string => '',
-  mostTime: ({unit}): string =>
+  most: ({unit}): string =>
     `Lichess takes up to ${clockLimits.most[unit]} ${unit}, so this is set to ${clockLimits.most[unit]}.`,
-  leastTime: (): string => 'The shortest is 1.',
-  mostAdded: (): string =>
-    `Lichess adds up to ${clockLimits.mostSecondsAdded} seconds a move, so this is set to ${clockLimits.mostSecondsAdded}.`
+  least: (): string => 'The shortest is 1.'
 });
 
-export const amountsTyped = {initial, reduce, timeTyped, addedTyped, addressChanged, limitCleared, limitSaid};
+const addedSaid: Readonly<Record<LimitOnAdded, string>> = {
+  none: '',
+  most: `Lichess adds up to ${clockLimits.mostSecondsAdded} seconds a move, so this is set to ${clockLimits.mostSecondsAdded}.`
+};
+
+const limitsSaid = ({limitsMet: {time, added}}: AmountsTyped): string =>
+  [timeSaid(time), addedSaid[added]].filter(said => has(said)).join(' ');
+
+export const amountsTyped = {initial, reduce, timeTyped, addedTyped, addressChanged, limitsCleared, limitsSaid};

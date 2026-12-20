@@ -33,9 +33,9 @@ export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
   const newGameClock: TheNewGameClock = {
     ...chosen,
     clock: clockInTheAddress.clockFrom(chosen).orElse(undefined),
-    limitSaid: amountsTyped.limitSaid(amounts),
+    limitsSaid: amountsTyped.limitsSaid(amounts),
     chooses: changed => {
-      dispatch(amountsTyped.limitCleared());
+      dispatch(amountsTyped.limitsCleared());
       chooses(changed);
     },
     typesTheTime: typed => dispatch(amountsTyped.timeTyped(chosen['games-unit'], typed)),
