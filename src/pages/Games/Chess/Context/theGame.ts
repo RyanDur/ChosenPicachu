@@ -7,7 +7,7 @@ type TheGame = {
   id: string;
   kind: GameKind;
   played: Game;
-  hasHeardFromLichess: boolean;
+  hasCaughtUp: boolean;
   movesWhenLastPlayedHere: number;
   reading: Reading;
   sheet: ScoreSheet;
@@ -22,7 +22,7 @@ type TheGame = {
 };
 
 export const TheGame = createContext<TheGame>({
-  id: '', kind: {type: 'local'}, played: game.start, hasHeardFromLichess: false, movesWhenLastPlayedHere: 0,
+  id: '', kind: {type: 'local'}, played: game.start, hasCaughtUp: false, movesWhenLastPlayedHere: 0,
   reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '', goTo: () => undefined, slideTo: () => undefined,
   playing: false, playOrStop: () => undefined, warned: '', dispatch: () => undefined
 });

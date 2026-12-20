@@ -3,11 +3,22 @@ import {oneTab} from '../oneTab';
 // jsdom has no locks, and Node's are the same Web Locks a browser has
 const {locks} = await vi.importActual<{locks: LockManager}>('node:worker_threads');
 
+// a browser gives a lock after the script that asked has run on, and Node gives it at once
+const givenLater = new Proxy(locks, {
+  get: (held, name) => async (...asked: unknown[]) => {
+    await Promise.resolve();
+    return Reflect.apply(Reflect.get(held, name), held, asked);
+  }
+});
+
 const aTab = (game: string, browser: {locks?: LockManager} = {locks}) => {
   const heard: string[] = [];
-  const leaves = oneTab.follows({locks: browser.locks, game}, () => {
-    heard.push('follows');
-    return () => void heard.push('stops');
+  const leaves = oneTab.follows({locks: browser.locks, game}, {
+    follow: () => {
+      heard.push('follows');
+      return () => void heard.push('stops');
+    },
+    waits: () => void heard.push('waits')
   });
   onTestFinished(leaves);
   return {heard, leaves};
@@ -34,32 +45,42 @@ describe('one tab following a game', () => {
     const second = aTab('shared');
     const other = aTab('another');
 
-    await vi.waitFor(() => expect([first.heard, other.heard]).toEqual([['follows'], ['follows']]));
-
-    expect(second.heard).toEqual([]);
+    await vi.waitFor(() =>
+      expect([first.heard, second.heard, other.heard]).toEqual([['follows'], ['waits'], ['follows']]));
   });
 
   test('should follow in the second tab once the first leaves', async () => {
     const first = aTab('handed on');
     const second = aTab('handed on');
-    await vi.waitFor(() => expect(first.heard).toEqual(['follows']));
+    await vi.waitFor(() => expect([first.heard, second.heard]).toEqual([['follows'], ['waits']]));
 
     first.leaves();
 
-    await vi.waitFor(() => expect(second.heard).toEqual(['follows']));
+    await vi.waitFor(() => expect(second.heard).toEqual(['waits', 'follows']));
   });
 
   test('should pass over a tab that left while it waited', async () => {
     const first = aTab('given up');
     const second = aTab('given up');
     const third = aTab('given up');
-    await vi.waitFor(() => expect(first.heard).toEqual(['follows']));
+    await vi.waitFor(() =>
+      expect([first.heard, second.heard, third.heard]).toEqual([['follows'], ['waits'], ['waits']]));
     second.leaves();
 
     first.leaves();
 
-    await vi.waitFor(() => expect(third.heard).toEqual(['follows']));
-    expect(second.heard).toEqual([]);
+    await vi.waitFor(() => expect(third.heard).toEqual(['waits', 'follows']));
+    expect(second.heard).toEqual(['waits']);
+  });
+
+  test('should not follow in a tab that left before the browser gave it the turn', async () => {
+    const {heard, leaves} = aTab('left at once', {locks: givenLater});
+    leaves();
+
+    const next = aTab('left at once', {locks: givenLater});
+
+    await vi.waitFor(() => expect(next.heard).toContain('follows'));
+    expect(heard).toEqual([]);
   });
 
   test('should follow in every tab of a browser without locks', () => {

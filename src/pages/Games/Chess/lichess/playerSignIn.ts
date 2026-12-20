@@ -189,10 +189,14 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     playsMove: made => asThePlayer<void, WhyNotPlayed>(({token}) =>
       computerGame.play({...made, lichessRequests, token})),
     followsComputerGame: (following, tell) => unions.someCaseOf(player.state.seat, 'type', {
-      signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, game: following.id}, () => {
-        const leaving = new AbortController();
-        followsAs(who, {following, tell, stopping: leaving.signal});
-        return () => leaving.abort();
+      signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, game: following.id}, {
+        follow: () => {
+          const leaving = new AbortController();
+          tell({type: 'followedBy', tab: 'this'});
+          followsAs(who, {following, tell, stopping: leaving.signal});
+          return () => leaving.abort();
+        },
+        waits: () => tell({type: 'followedBy', tab: 'another'})
       })
     }).orElse(() => undefined),
     signsOut: lichess => {

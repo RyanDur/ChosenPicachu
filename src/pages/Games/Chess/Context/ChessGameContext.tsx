@@ -23,7 +23,7 @@ const behindSaid: Readonly<Record<WhyBehind, string>> = {
 
 export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
   const {gameOn, isKept, keep, onPlayedElsewhere} = useKeptGames();
-  const {position, behind} = useFollowedGame();
+  const {position, behind, isFollowedInAnotherTab} = useFollowedGame();
   const {playsMove} = usePlayer();
   const keptSoFar = isKept(id);
   const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(chessPlaces.boardParam);
@@ -60,7 +60,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     id,
     kind,
     played,
-    hasHeardFromLichess: open.hasHeardFromLichess,
+    hasCaughtUp: open.hasHeardFromLichess || isFollowedInAnotherTab,
     movesWhenLastPlayedHere: open.movesWhenLastPlayedHere,
     reading,
     sheet,

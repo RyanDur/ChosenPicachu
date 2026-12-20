@@ -7,8 +7,9 @@ export type TheFollowedGame = {
   readonly position?: Extract<GameNews, {type: 'position'}>;
   readonly unanswered: Unanswered;
   readonly behind?: WhyBehind;
+  readonly isFollowedInAnotherTab: boolean;
 };
 
 export const TheFollowedGame = createContext<TheFollowedGame>({
-  isOnLichess: false, unanswered: 'asking'
+  isOnLichess: false, unanswered: 'asking', isFollowedInAnotherTab: false
 });
