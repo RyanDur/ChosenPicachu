@@ -28,6 +28,9 @@ const spacingNamedWarnings = async spacingFile => {
 const lineWarnings = (code, own = []) =>
   warningsFor(code, {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing.css'), own: {'src/a.css': own}}]});
 
+const nestedWarnings = code =>
+  warningsFor(code, {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing-nested.css')}]});
+
 describe('chosen/named-breakpoints', () => {
   it('should accept a query that breaks at a named breakpoint', async () => {
     expect(await lineWarnings('@media (width <= 600px) {}')).toEqual([]);
@@ -228,23 +231,48 @@ describe('chosen/named-breakpoints', () => {
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
-  it('should refuse a query that writes out a custom media defined through another one', async () => {
-    expect(await lineWarnings('@media (orientation: landscape) and (width > 1100px) {}'))
-      .toEqual([expect.stringContaining('write (--wide-and-sideways) in its place')]);
-  });
-
-  it('should refuse a query that writes out a custom media as it is defined, with the name it reads', async () => {
-    expect(await lineWarnings('@media (--sideways-window) and (width > 1100px) {}'))
-      .toEqual([expect.stringContaining('write (--wide-and-sideways) in its place')]);
-  });
-
-  it('should accept a query that reads a custom media defined through another one', async () => {
-    expect(await lineWarnings('@media (--wide-and-sideways) {}')).toEqual([]);
-  });
-
   it('should refuse an import whose media list writes out a custom media spacing.css defines', async () => {
     expect(await lineWarnings('@import url(x.css) (width <= 600px), (width <= 1100px) and (height <= 600px);'))
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
+  });
+
+  it('should refuse a query that writes out the name a custom media reads', async () => {
+    expect(await nestedWarnings('@media (width <= 1100px) and (height <= 600px) and (orientation: landscape) {}'))
+      .toEqual([expect.stringContaining('write (--low-sideways) in its place')]);
+  });
+
+  it('should refuse a query that writes out a custom media through another name', async () => {
+    expect(await nestedWarnings('@media (--low-window) and (--sideways-window) {}'))
+      .toEqual([expect.stringContaining('write (--low-sideways) in its place')]);
+  });
+
+  it('should refuse a list written out for a custom media that adds a condition to a list', async () => {
+    expect(await nestedWarnings('@media (width <= 600px) and (orientation: landscape), '
+      + '(width <= 1100px) and (height <= 600px) and (orientation: landscape) {}'))
+      .toEqual([expect.stringContaining('write (--phone-sideways) in its place')]);
+  });
+
+  it('should leave alone a list that adds the condition to its last query only', async () => {
+    expect(await nestedWarnings('@media (width <= 600px), (width <= 1100px) and (height <= 600px) and (pointer: coarse) {}'))
+      .toEqual([]);
+  });
+
+  it('should name only the whole list when a query writes out a list that holds another name', async () => {
+    expect(await nestedWarnings('@media (width <= 600px), (width <= 1100px) and (height <= 600px) {}'))
+      .toEqual([expect.stringContaining('write (--phone) in its place')]);
+  });
+
+  it('should refuse a list that writes out part of a custom media and names the rest', async () => {
+    expect(await nestedWarnings('@media (width <= 600px), (--low-window) {}'))
+      .toEqual([expect.stringContaining('write (--phone) in its place')]);
+  });
+
+  it('should accept a name whose list holds another name', async () => {
+    expect(await nestedWarnings('@media (--phone), (pointer: coarse) {}')).toEqual([]);
+  });
+
+  it('should accept a name that is defined through another name', async () => {
+    expect(await nestedWarnings('@media (--phone-sideways) {}')).toEqual([]);
   });
 
   it('should refuse a custom media defined outside spacing.css', async () => {
