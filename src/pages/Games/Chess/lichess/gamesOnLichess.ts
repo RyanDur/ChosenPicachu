@@ -20,9 +20,11 @@ export type GameGoing = GameOnLichess & {readonly playersTimeLeft?: PlayersTimeL
 export type GameFinished = GameOnLichess & {readonly ending: ToldEnding; readonly lastPlayed: number};
 
 export type GamesListed = {readonly going: readonly GameGoing[]} & (
-  | {readonly type: 'all'; readonly finished: readonly GameFinished[]}
+  | {readonly type: 'all'; readonly finished: readonly GameFinished[]; readonly hidden: readonly string[]}
   | {readonly type: 'onlyGoing'; readonly finished: readonly []; readonly why: WhyMissing}
 );
+
+type StillGoing = {readonly going: readonly GameGoing[]; readonly hidden: readonly string[]};
 
 type Asked = {
   readonly lichessRequests: Requests;
@@ -82,6 +84,12 @@ const goingIn = (written: unknown): Maybe<GameGoing> =>
       fen.readFrom(stands).map((position): GameGoing =>
         ({id, side: color, level, position, playersTimeLeft: timeLeftAt(speed, secondsLeft)})));
 
+// Lichess sends a blindfold player this empty board, with no side to move, in place of where the game stands
+const hiddenBoard = '8/8/8/8/8/8/8/8';
+
+const hiddenIn = (written: unknown): Maybe<string> => maybe(goingAgainstTheComputer.decode(written))
+  .mBind(({gameId, fen: stands}) => maybe(stands === hiddenBoard ? gameId : undefined));
+
 // Lichess numbers the move in every `lastFen` as the first, so the moves themselves are counted
 const endedAt = (lastFen: string, moves: string): Maybe<Position> => fen.readFrom(lastFen)
   .map((position): Position => ({...position, movesPlayed: moves.split(' ').filter(move => has(move)).length}));
@@ -94,13 +102,14 @@ const finishedIn = (line: string): Maybe<GameFinished> =>
           id, ...playing, clock: lichessClock.ofAFinishedGame(timed).orElse(undefined), position, ending, lastPlayed
         }))));
 
-const stillGoing = ({lichessRequests, lichess, token, leaving}: Asked): Result.Async<readonly GameGoing[], HTTPError> =>
+const stillGoing = ({lichessRequests, lichess, token, leaving}: Asked): Result.Async<StillGoing, HTTPError> =>
   lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/account/playing?nb=${newest}`,
     {...bearing(token), signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)}
   ))
     .mBind(decoded.by(playingNow))
-    .map(({nowPlaying}) => readable(nowPlaying.map(goingIn)));
+    .map(({nowPlaying}): StillGoing =>
+      ({going: readable(nowPlaying.map(goingIn)), hidden: readable(nowPlaying.map(hiddenIn))}));
 
 // Lichess never rates a game against its computer, so only casual games are asked for
 const finishedOnes = new URLSearchParams({
@@ -124,8 +133,10 @@ const finished = (
 };
 
 // a game that ends between the two requests is in both answers
-const notIn = (ended: readonly GameFinished[], going: readonly GameGoing[]): readonly GameGoing[] =>
-  going.filter(({id}) => ended.every(over => over.id !== id));
+const notIn = (ended: readonly GameFinished[], {going, hidden}: StillGoing): StillGoing => {
+  const isGoing = (id: string): boolean => ended.every(over => over.id !== id);
+  return {going: going.filter(({id}) => isGoing(id)), hidden: hidden.filter(isGoing)};
+};
 
 const whyNotListed = (error: HTTPError): WhyNotListed => maybe(reasons[error]).orElse('silent');
 
@@ -137,8 +148,8 @@ const onlyGoing = (going: readonly GameGoing[], reason: WhyNotListed): Result.As
 const list = (asked: Asked): Result.Async<GamesListed, WhyNotListed> =>
   stillGoing(asked)
     .or(error => asyncFailure(whyNotListed(error)))
-    .mBind(going => finished(asked)
-      .map((ended): GamesListed => ({type: 'all', going: notIn(ended, going), finished: ended}))
-      .or(error => onlyGoing(going, whyNotListed(error))));
+    .mBind(heard => finished(asked)
+      .map((ended): GamesListed => ({type: 'all', ...notIn(ended, heard), finished: ended}))
+      .or(error => onlyGoing(heard.going, whyNotListed(error))));
 
 export const gamesOnLichess = {list};

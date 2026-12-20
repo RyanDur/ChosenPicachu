@@ -32,6 +32,8 @@ const endedAfterTwoMoves = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQ
 
 const secondsInAnHour = 3600;
 
+const hiddenSaid = 'Lichess hides the board in blindfold mode, so some games in progress may be missing here.';
+
 const aBrowserHolding = (...games: readonly KeptGame[]): FreshBrowser => {
   const browser = signIn.siteBrowser();
   games.forEach(game => keptGames.writeTo(browser.tab(), game));
@@ -642,6 +644,38 @@ describe('what Your boards says', () => {
     expect(await chessDashboard.says('Lichess is busy, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move']);
+  });
+
+  test('should say some games may be missing when Lichess hides a board, and not that there are none', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: listedGames.hiddenBoard})]});
+
+    opensTheDashboard();
+
+    expect(await chessDashboard.says(hiddenSaid)).toBeVisible();
+    expect(chessDashboard.saysIfAny(/^None yet\. Start a game/)).toBeNull();
+  });
+
+  test('should not say a game is missing when this browser keeps the one Lichess hides', async () => {
+    listedGames.areAt(lichess, {
+      going: [listedGames.going({id: kept.id, fen: listedGames.hiddenBoard})], finished: [listedGames.finished()]
+    });
+
+    opensTheDashboard(aBrowserHolding(kept));
+
+    await chessDashboard.diagramSaid('The board after 1 move');
+    expect(await chessDashboard.diagrams('Your boards')).toHaveLength(2);
+    expect(chessDashboard.saysIfAny(hiddenSaid)).toBeNull();
+  });
+
+  test('should say only that Lichess is busy when it hides a board and refuses the finished games', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: listedGames.hiddenBoard})]});
+    listedGames.finishedAreRefusedAt(lichess, 429);
+
+    opensTheDashboard();
+
+    expect(await chessDashboard.says('Lichess is busy, so some of your games may be missing here. ' +
+      'Reload the page in a minute to ask again.')).toBeVisible();
+    expect(chessDashboard.saysIfAny(hiddenSaid)).toBeNull();
   });
 
   test('should leave Remove on a kept game that is not going when the finished ones are refused', async () => {
