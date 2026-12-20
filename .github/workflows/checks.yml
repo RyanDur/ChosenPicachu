@@ -140,7 +140,9 @@ jobs:
           only=()
           if [ "$DRAFT" = true ]; then
             started=$(git merge-base HEAD "$BASE")
-            only=(--changed "$started" --passWithNoTests)
+            if ! git diff --name-only "$started" HEAD | grep -qvE '^src/|^docs/|^[^/]*\.md$'; then
+              only=(--changed "$started" --passWithNoTests)
+            fi
           fi
           npx vitest run "${only[@]}" --shard=${{ matrix.shard }}/3
 
