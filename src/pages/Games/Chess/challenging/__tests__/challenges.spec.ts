@@ -141,6 +141,19 @@ describe('a challenge with no friend chosen', () => {
   });
 });
 
+describe('a challenge to the player’s own name', () => {
+  const ownName = challenges.reduce(waiting, challenges.ownNameChosen());
+
+  test('should say the player can’t challenge themselves', () => {
+    expect(challenges.said(ownName)).toBe('You can’t challenge yourself.');
+  });
+
+  test('should go once a friend is chosen', () => {
+    expect(challenges.said(challenges.reduce(ownName, challenges.asked('tom_vale'))))
+      .toBe('Asking Lichess to send your challenge.');
+  });
+});
+
 describe('a challenge whose player has left', () => {
   test('should say nothing to the next player', () => {
     expect(challenges.said(challenges.reduce(waiting, challenges.playerChanged('Grace')))).toBe('');

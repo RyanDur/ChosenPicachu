@@ -154,6 +154,17 @@ describe('challenging a friend from the New game card', () => {
     expect(await newGame.says('Choose a friend first.')).toBeVisible();
   });
 
+  test('should not send a challenge to the player’s own name', async () => {
+    const asked = lichessChallenge.refusedAt(lichess, 429);
+    await signedInOnline();
+    await newGame.forFriend('ryan_d');
+
+    await newGame.challenges();
+
+    expect(await newGame.says('You can’t challenge yourself.')).toBeVisible();
+    expect(asked).toEqual([]);
+  });
+
   test('should ask Lichess for the friend, color and clock chosen', async () => {
     const asked = lichessChallenge.refusedAt(lichess, 429);
     await signedInOnline();
