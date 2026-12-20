@@ -10,7 +10,7 @@
 
   &:has(> .game-chat) { grid-template-rows: var(--moves-share) var(--chat-share); }
 
-  @media (--phone-upright) { --chat-share: minmax(27svh, auto); }
+  @media (--phone-upright) { --chat-share: minmax(31svh, auto); }
 
   @media (--sideways-window) {
     --moves-share: minmax(min-content, 1fr);
@@ -26,7 +26,7 @@
   }
 
   @media (--short-landscape) {
-    --chat-share: minmax(59svh, auto);
+    --chat-share: minmax(66svh, auto);
 
     &:not(:has(> .game-chat)) { --moves-share: minmax(0, 1fr); }
 
