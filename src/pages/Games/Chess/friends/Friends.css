@@ -4,13 +4,18 @@
 
   .friends-card {
     --above-the-card: 28.1rem;
+    --shortest-card: 23rem;
 
     @media (--narrow-window) { --above-the-card: 32.9rem; }
 
     @media (--phone) { --above-the-card: 26rem; }
 
+    @media (--phone-sideways) {
+      &:has(.found-head) { --shortest-card: 26rem; }
+    }
+
     min-inline-size: 0;
-    max-block-size: max(23rem, 100dvh - var(--above-the-card));
+    max-block-size: max(var(--shortest-card), 100dvh - var(--above-the-card));
     padding: var(--base-x-1_75) var(--base-x-2);
     display: flex;
     flex-direction: column;
