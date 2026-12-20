@@ -11,7 +11,8 @@ export type Copying =
 export type CopyingChange =
   | {readonly type: 'copied'; readonly id: string}
   | {readonly type: 'refused'; readonly id: string}
-  | {readonly type: 'gone'};
+  | {readonly type: 'gone'}
+  | {readonly type: 'cleared'};
 
 const initial: Copying = {type: 'notCopied'};
 
@@ -25,12 +26,14 @@ const times = (copying: Copying): number => unions.caseOf(copying, 'type', {
 const reduce = (copying: Copying, change: CopyingChange): Copying => unions.caseOf(change, 'type', {
   copied: ({id}): Copying => ({type: 'copied', id, times: times(copying) + 1}),
   refused: ({id}): Copying => ({type: 'refused', id, times: times(copying) + 1}),
-  gone: (): Copying => ({type: 'gone', times: times(copying) + 1})
+  gone: (): Copying => ({type: 'gone', times: times(copying) + 1}),
+  cleared: (): Copying => initial
 });
 
 const copied = (id: string): CopyingChange => ({type: 'copied', id});
 const refused = (id: string): CopyingChange => ({type: 'refused', id});
 const gone = (): CopyingChange => ({type: 'gone'});
+const cleared = (): CopyingChange => ({type: 'cleared'});
 
 const wasRefused = (copying: Copying, id: string): boolean =>
   unions.someCaseOf(copying, 'type', {refused: (answered): boolean => answered.id === id}).orElse(false);
@@ -43,4 +46,4 @@ const saidOn = (copying: Copying, id: string): string => unions.someCaseOf(copyi
 const foundNoGame = (copying: Copying): boolean =>
   unions.someCaseOf(copying, 'type', {gone: (): boolean => true}).orElse(false);
 
-export const copyings = {initial, reduce, copied, refused, gone, times, wasRefused, saidOn, foundNoGame};
+export const copyings = {initial, reduce, copied, refused, gone, cleared, times, wasRefused, saidOn, foundNoGame};

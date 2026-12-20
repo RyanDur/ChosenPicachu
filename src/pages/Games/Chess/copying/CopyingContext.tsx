@@ -4,6 +4,6 @@ import {TheCopying} from './theCopying';
 
 export const CopyingContext: FC<PropsWithChildren> = ({children}) => {
   const [copying, dispatch] = useReducer(copyings.reduce, copyings.initial);
-  const value = useMemo(() => ({copying, dispatch}), [copying]);
-  return <TheCopying.Provider value={value}>{children}</TheCopying.Provider>;
+  const theCopying = useMemo(() => ({copying, dispatch}), [copying]);
+  return <TheCopying.Provider value={theCopying}>{children}</TheCopying.Provider>;
 };

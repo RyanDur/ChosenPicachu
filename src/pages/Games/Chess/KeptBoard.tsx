@@ -5,6 +5,7 @@ import {game, pieces} from './model';
 import {useChessGame} from './Context';
 import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
+import {copyings, useCopying} from './copying';
 import {CopyToYourBoards} from './CopyToYourBoards';
 import {removals, useRemoval} from './removal';
 import {RemovalQuestion} from './RemovalQuestion';
@@ -14,6 +15,11 @@ import {standingLook} from './standingLook';
 export const KeptBoard: FC = () => {
   const {id, played, reading} = useChessGame();
   const {removal, dispatch} = useRemoval();
+  const {dispatch: dispatchCopying} = useCopying();
+  const asksToRemove = (): void => {
+    dispatchCopying(copyings.cleared());
+    dispatch(removals.asked(id));
+  };
   const ended = reading.hasEnded();
   const standingId = useId();
   const movesPlayedId = useId();
@@ -34,7 +40,7 @@ export const KeptBoard: FC = () => {
       to={chessPlaces.toGame(id)} leaving={chessPlaces.moveNames}
       aria-describedby={gameInWords}>{ended ? 'Replay' : 'Continue'}</CarriedLink>
       <CopyToYourBoards aria-describedby={gameInWords}/>
-      <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={() => dispatch(removals.asked(id))}
+      <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={asksToRemove}
         aria-describedby={gameInWords}
         className="board-remover muted-ink underlined unfilled borderless rounded-corners paragraph attentive reachable">Remove</button>
     </section>}

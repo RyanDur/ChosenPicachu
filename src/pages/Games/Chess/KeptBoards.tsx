@@ -1,5 +1,5 @@
 import {FC, SubmitEvent} from 'react';
-import {has, Maybe, maybe, Result} from '@ryandur/sand';
+import {has, Maybe, maybe, not, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {copyings, useCopying} from './copying';
 import {useKeptGames} from './kept';
@@ -45,6 +45,7 @@ export const KeptBoards: FC = () => {
     }
   );
   const removesTheGame = (boards: HTMLElement): void => {
+    dispatchCopying(copyings.cleared());
     unions.someCaseOf(removal, 'type', {
       asking: ({id}): Result<void, StorageRefusal> => remove(id)
     }).map(result => result.either(
@@ -65,11 +66,12 @@ export const KeptBoards: FC = () => {
     if (unreadable.includes(asked)) return 'That game could not be read.';
     return isAnothers(asked) ? anothersSaid : notKeptSaid;
   };
+  const shownForTheAddress = has(asked) && whyNotOpened() === notKeptSaid;
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
     onSubmit={answers}>
     <h3 className="serif sub-title bold" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
     {has(asked) && <p className="paragraph bold">{whyNotOpened()}</p>}
-    <output className={foundNoGame ? 'paragraph bold' : 'off-screen'}>
+    <output className={foundNoGame && not(shownForTheAddress) ? 'paragraph bold' : 'off-screen'}>
       {foundNoGame && <span key={copyings.times(copying)}>{notKeptSaid}</span>}
     </output>
     {has(unreadable) && <p className="caption">{unreadableSaid(unreadable.length)}</p>}
