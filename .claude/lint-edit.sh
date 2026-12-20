@@ -4,9 +4,11 @@
 cd "$CLAUDE_PROJECT_DIR" || exit 0
 command -v jq >/dev/null || { echo 'The lint-on-edit hook needs jq; install it to lint each file as it is written.' >&2; exit 1; }
 input=$(cat)
-looked="${TMPDIR:-/tmp}/lint-edit-$(jq -r '.session_id // "none"' <<<"$input")"
+# a subagent runs beside its parent and starts with none of its rules, so each keeps its own mark and its own list of rules named
+looked="${TMPDIR:-/tmp}/lint-edit-$(jq -r '(.session_id // "none") + (.agent_id // "")' <<<"$input")"
+named="$looked.named"
 # a compacted session may have lost the rules it read, so each is named again
-[ "$(jq -r .hook_event_name <<<"$input")" = SessionStart ] && { rm -f "$looked".named*; exit 0; }
+[ "$(jq -r .hook_event_name <<<"$input")" = SessionStart ] && { rm -f "$named"; exit 0; }
 # a command doesn't say what it wrote, and Claude Code runs no PostToolUse after one that fails, so this reads every file written since the hook last looked
 changed=()
 if [ -f "$looked" ]; then
@@ -44,14 +46,13 @@ ours=$({
   git -c core.quotePath=false diff --name-only origin/main -- "${changed[@]}" || printf '%s\n' "${changed[@]}"
   git -c core.quotePath=false ls-files --others --exclude-standard -- "${changed[@]}"
 } 2>/dev/null | sort -u)
-# a subagent starts with none of the rules its parent read
-named="$looked.named$(jq -r '.agent_id // empty' <<<"$input")"
 touch "$named"
 unnamed= rules=
 if [ -n "$ours" ]; then
   files=()
   while IFS= read -r file; do files+=("$file"); done <<<"$ours"
-  covering=$(run node scripts/rulesByFile.mjs "${files[@]}" 2>&1) || covering="none, because scripts/rulesByFile.mjs failed: $covering"
+  covering=$(run node --input-type=module -e 'import {rulesByFile} from "./scripts/rulesByFile.mjs"; console.log(rulesByFile.covering(process.argv.slice(1)).join("\n"))' -- "${files[@]}" 2>&1) ||
+    covering="unknown, because scripts/rulesByFile.mjs failed: $covering$node_note"
   unnamed=$(grep -vxFf "$named" <<<"$covering")
   [ -n "$unnamed" ] && rules="These rules cover files changed in this checkout. Read each one that isn't in your context yet, and bring the change into line with it before moving on:"$'\n'"$unnamed"
 fi
