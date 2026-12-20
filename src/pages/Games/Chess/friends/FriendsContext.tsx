@@ -52,7 +52,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
     const hears = heardBefore(leaving);
     lastPlayedWith(next, leaving)
       .onSuccess(played => hears(friendsKnown.heard(next, played
-        .map((at): LastPlayed => ({type: 'played', at, heardAt: Date.now()})).orElse({type: 'never'}))))
+        .map((at): LastPlayed => ({type: 'played', at})).orElse({type: 'never'}))))
       .onFailure(why => whenNotKnown[why](next).map(hears));
   });
 

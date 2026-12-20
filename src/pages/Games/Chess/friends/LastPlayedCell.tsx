@@ -13,7 +13,7 @@ export const LastPlayedCell: FC<LastPlayedCellProps> = ({friend, isFirst}) => {
   const {whenHeard, stoppedAsking} = useFriends();
   return <td className={classes.of('friend-cell', not(isFirst) && 'club-ruled-above')}>
     {whenHeard(friend, heard => unions.caseOf(heard, 'type', {
-      played: ({at, heardAt}): ReactNode => lastPlayed.said(at, heardAt),
+      played: ({at}): ReactNode => lastPlayed.said(at, Date.now()),
       never: (): ReactNode => 'never with you',
       unreadable: (): ReactNode => notKnown
     }), () => stoppedAsking && notKnown)}

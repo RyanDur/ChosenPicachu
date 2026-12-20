@@ -23,7 +23,7 @@ describe('whom to ask Lichess about next', () => {
 
   test('should be nobody once every answer on show is in', () => {
     expect(next(after(
-      friendsKnown.heard('marco_egret', {type: 'never'}), friendsKnown.heard('iris_mori', {type: 'played', at: 1, heardAt: 2})
+      friendsKnown.heard('marco_egret', {type: 'never'}), friendsKnown.heard('iris_mori', {type: 'played', at: 1})
     ))).toBe('nobody');
   });
 
