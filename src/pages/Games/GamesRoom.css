@@ -2,7 +2,7 @@
   --beside-the-panel: 0fr;
   --beyond-the-board: 1fr;
 
-  container: chess-club / inline-size;
+  container: games-room / inline-size;
   display: grid;
   grid-template-columns:
     minmax(0, var(--beside-the-panel))

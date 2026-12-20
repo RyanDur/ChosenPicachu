@@ -26,7 +26,7 @@
 
   .new-board { inline-size: min(100%, 61.2rem); }
 
-  @container chess-club (width < 66rem) {
+  @container games-room (width < 66rem) {
     .board-card { inline-size: 100%; }
   }
 
