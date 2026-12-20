@@ -32,6 +32,22 @@ describe('the pages of the players someone follows', () => {
   });
 
   test('should need no second page for eight', () => {
-    expect(friendPages.opened(friends(8), 1).pages).toEqual([1]);
+    expect(friendPages.opened(friends(8), 1).numbers).toEqual([1]);
+  });
+
+  test('should number every page when there are fewer than three', () => {
+    expect(friendPages.opened(friends(16), 2).numbers).toEqual([1, 2]);
+  });
+
+  test('should number the first three from the first page', () => {
+    expect(friendPages.opened(friends(400), 1).numbers).toEqual([1, 2, 3]);
+  });
+
+  test('should number one either side of a page in the middle', () => {
+    expect(friendPages.opened(friends(400), 25).numbers).toEqual([24, 25, 26]);
+  });
+
+  test('should number the last three from the last page', () => {
+    expect(friendPages.opened(friends(400), 50).numbers).toEqual([48, 49, 50]);
   });
 });

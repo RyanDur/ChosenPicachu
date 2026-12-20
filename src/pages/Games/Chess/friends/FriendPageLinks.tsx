@@ -22,17 +22,17 @@ const PageStep: FC<PageStepProps> = ({to, isOff, children}) => {
 };
 
 export const FriendPageLinks: FC = () => {
-  const {opened: {page, pages}} = useFriends();
-  return pages.length > 1 && <nav className="friends-pages" aria-label="Pages of your list">
+  const {opened: {page, last, numbers}} = useFriends();
+  return last > 1 && <nav className="friends-pages" aria-label="Pages of your list">
     <PageStep to={page - 1} isOff={page === 1}>Previous</PageStep>
     <ol className="friends-page-numbers">
-      {pages.map(number => <li key={number}>
+      {numbers.map(number => <li key={number}>
         <CarriedLink className={number === page ? classes.of(look, 'club-ink-filled') : offered}
           to={chessPlaces.friends(number)} leaving={chessPlaces.tabNames} preventScrollReset
           aria-label={`Page ${number}`} aria-current={number === page ? 'page' : undefined}>
           {number}</CarriedLink>
       </li>)}
     </ol>
-    <PageStep to={page + 1} isOff={page === pages.length}>Next</PageStep>
+    <PageStep to={page + 1} isOff={page === last}>Next</PageStep>
   </nav>;
 };

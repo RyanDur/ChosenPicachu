@@ -162,6 +162,17 @@ describe('the pages of the players someone follows', () => {
     expect(await signIn.says('Showing 9 to 9 of 9.')).toBeVisible();
   });
 
+  test('should go on past the last number shown', async () => {
+    followedPlayers.areAt(manyOf(400));
+    opensAs(both, `${friendsTab.address}&games-friends-page=3`);
+    await friendsTab.list();
+
+    await friendsTab.turnsTo('Next');
+
+    await waitFor(() => expect(appAddress.shown()).toBe(`${friendsTab.address}&games-friends-page=4`));
+    expect(friendsTab.page('Page 5')).toBeVisible();
+  });
+
   test('should not be there when one page holds them all', async () => {
     followedPlayers.areAt(manyOf(8));
 
