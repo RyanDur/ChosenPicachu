@@ -4,9 +4,12 @@ import {tmpdir} from 'node:os';
 import {delimiter, join} from 'node:path';
 import {parse} from 'yaml';
 
-/** @typedef {{databaseId: number, status: string, conclusion: string, startedAt: string}} Review */
+/** @typedef {{name: string, conclusion: string}} Step */
+/** @typedef {{databaseId: number, status: string, conclusion: string, startedAt: string, steps: Step[]}} Review */
 
-const {resolve, rerun} = parse(readFileSync('.github/workflows/discuss.yml', 'utf8')).jobs;
+const jobsOf = workflow => parse(readFileSync(`.github/workflows/${workflow}`, 'utf8')).jobs;
+const {resolve, rerun} = jobsOf('discuss.yml');
+const givesTheVerdict = jobsOf('checks.yml').review.steps.find(({run}) => run?.includes('report.mjs')).name;
 const scriptOf = job => job.steps.find(({run}) => run).run;
 
 const resolvedAt = '2026-12-20T09:04:49Z';
@@ -61,9 +64,16 @@ const runs = (job, answers, env) => {
 };
 
 /** @type {(startedAt: string) => Review} */
-const underWay = startedAt => ({databaseId: 7, status: 'in_progress', conclusion: '', startedAt});
+const underWay = startedAt => ({databaseId: 7, status: 'in_progress', conclusion: '', startedAt, steps: []});
 /** @type {(startedAt: string) => Review} */
-const failed = startedAt => ({databaseId: 7, status: 'completed', conclusion: 'failure', startedAt});
+const failed = startedAt => ({
+  databaseId: 7, status: 'completed', conclusion: 'failure', startedAt,
+  steps: [{name: givesTheVerdict, conclusion: 'failure'}]
+});
+/** @type {(startedAt: string) => Review} */
+const broken = startedAt => ({
+  ...failed(startedAt), steps: [{name: 'Install', conclusion: 'failure'}, {name: givesTheVerdict, conclusion: 'skipped'}]
+});
 
 /** @type {(review: Review) => object} */
 const runWith = review => ({status: review.status, jobs: [{name: 'review', ...review}]});
@@ -118,6 +128,14 @@ describe('rerunning the review once a thread is resolved', () => {
 
   test('should leave a review that failed when it started after the thread was resolved', () => {
     expect(discussing(failed(after)).rerun).toBe('');
+  });
+
+  test('should rerun a review that broke before its verdict, whenever it started', () => {
+    expect(discussing(broken(after)).rerun).toBe('7');
+  });
+
+  test('should rerun a review that broke before its verdict while it waited for the run to end', () => {
+    expect(discussing(underWay(before), broken(after)).rerun).toBe('7');
   });
 
   test('should rerun a review that was cancelled, whenever it started', () => {
