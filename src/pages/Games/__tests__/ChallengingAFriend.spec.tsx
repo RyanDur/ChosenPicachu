@@ -52,6 +52,10 @@ const isWaitingFor = async (friend = 'iris_mori') => {
   return {answer, body, visit};
 };
 
+beforeEach(() => followedPlayers.areAt([
+  followedPlayers.someone('iris_mori', 1498), followedPlayers.someone('tom_vale', 1611)
+]));
+
 describe('choosing a game against a friend', () => {
   test('should be for one screen until the player chooses online', async () => {
     signIn.gamesAt(Paths.games);
@@ -275,6 +279,7 @@ describe('challenging a friend from the New game card', () => {
   });
 
   test('should say nobody has the name when Lichess has no such player', async () => {
+    followedPlayers.areRefused(500);
     lichessChallenge.refusedAt(lichess, 400);
     lichessChallenge.findsNoPlayerAt(lichess);
     await signedInOnline();
@@ -296,21 +301,48 @@ describe('challenging a friend from the New game card', () => {
     expect(await newGame.says('iris_mori is not accepting challenges.')).toBeVisible();
   });
 
-  test('should take a refusal as the friend’s when the player follows them under other capitals', async () => {
+  test('should send a friend the player follows under the capitals of their list', async () => {
     lichessChallenge.refusedAt(lichess, 400);
     lichessChallenge.findsNoPlayerAt(lichess);
     await signedInWhileFollowing('iris_mori');
-    await newGame.forFriend('Iris_Mori');
+    await newGame.forFriend('IRIS_Mori');
 
     await newGame.challenges();
 
-    expect(await newGame.says('Iris_Mori is not accepting challenges.')).toBeVisible();
+    expect(await newGame.says('iris_mori is not accepting challenges.')).toBeVisible();
   });
 
-  test('should look the name up when the player follows only others', async () => {
+  test('should turn away a name off the player’s list, and ask Lichess nothing', async () => {
+    const asked = lichessChallenge.refusedAt(lichess, 429);
+    await signedInWhileFollowing('tom_vale');
+    await newGame.forFriend('nobody_here');
+
+    await newGame.challenges();
+
+    expect(await newGame.says('nobody_here is not in your list. Follow them on the Friends tab first.'))
+      .toBeVisible();
+    expect(asked).toEqual([]);
+  });
+
+  test('should look up a name challenged while the player’s list is still coming', async () => {
+    const {next} = followedPlayers.areHeld();
     lichessChallenge.refusedAt(lichess, 400);
     lichessChallenge.findsNoPlayerAt(lichess);
-    await signedInWhileFollowing('tom_vale');
+    await signedInOnline();
+    await newGame.forFriend('nobody_here');
+    await newGame.challenges();
+
+    (await next()).lets(followedPlayers.linesOf([followedPlayers.someone('tom_vale', 1611)]));
+
+    expect(await newGame.says('Lichess has no player named nobody_here.')).toBeVisible();
+  });
+
+  test('should look a name up when Lichess stopped before the end of the player’s list', async () => {
+    followedPlayers.areCutShort([followedPlayers.someone('iris_mori', 1498)]);
+    lichessChallenge.refusedAt(lichess, 400);
+    lichessChallenge.findsNoPlayerAt(lichess);
+    await signedInOnline();
+    await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori']));
     await newGame.forFriend('nobody_here');
 
     await newGame.challenges();
@@ -337,6 +369,35 @@ describe('challenging a friend from the New game card', () => {
     await newGame.challenges();
 
     expect(await newGame.signInToPlay()).toHaveFocus();
+  });
+});
+
+describe('the names in the player’s list, on the New game card', () => {
+  test('should be suggested once the player chooses online', async () => {
+    await signedInOnline();
+
+    await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori', 'tom_vale']));
+  });
+
+  test('should not be asked for while the game is against the computer', async () => {
+    const {asked, next} = followedPlayers.areHeld();
+    await signIn.signsIn(true);
+
+    expect(asked()).toEqual([]);
+    await newGame.online();
+    await next();
+    expect(asked()).toHaveLength(1);
+  });
+
+  test('should not hold back a player who has not let the site read them', async () => {
+    const asked = lichessChallenge.refusedAt(lichess, 429);
+    const browser = signIn.siteBrowser();
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp', ['board:play']);
+    signIn.gamesAt(`${online}&games-friend=zed_zed`, signIn.asItIs, browser);
+
+    await newGame.challenges();
+
+    await waitFor(() => expect(asked).toHaveLength(1));
   });
 });
 
@@ -367,7 +428,8 @@ describe('a challenge that waits for a friend', () => {
   });
 
   test('should still wait after a look at the Friends tab', async () => {
-    followedPlayers.areAt([]);
+    followedPlayers.areAround({});
+    followedPlayers.playedAt({});
     const {body} = await isWaitingFor();
     await friendsTab.opens('Friends');
     await friendsTab.opens('Games');

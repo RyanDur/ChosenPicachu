@@ -1,4 +1,5 @@
 import {FC, useId} from 'react';
+import {maybe} from '@ryandur/sand';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
@@ -9,7 +10,7 @@ import {ClockChoice} from './ClockChoice';
 import {FriendField} from './FriendField';
 import {useListedFriends} from './friends';
 import {KeptWhere} from './KeptWhere';
-import {ColorAsked} from './lichess';
+import {ColorAsked, lichessIds} from './lichess';
 import {useNewGameClock} from './newGameClock';
 import {newGameGoLook} from './newGameGoLook';
 import {useNewGameFriend} from './newGameFriend';
@@ -43,13 +44,15 @@ export const NewGame: FC = () => {
   const {start} = useStart();
   const {challenge, sends, choosesAnotherGame, whenAccepted} = useChallenge();
   const {clock} = useNewGameClock();
-  const {isListed} = useListedFriends();
+  const {names, isListed} = useListedFriends();
   const {isTooFast} = useTooFastOnline();
   const friendForm = useId();
 
   const challengesThem = (): void => {
     if (isTooFast) return;
-    sends({friend, isListed: isListed(friend), color, clock});
+    const named = friend.trim();
+    const listedAs = maybe(names.find(name => lichessIds.of(name) === lichessIds.of(named))).orElse(named);
+    sends({friend: listedAs, isListed: isListed(named), color, clock});
   };
 
   const choosing = <Chosen,>(chooses: (chosen: Chosen) => void) => (chosen: Chosen): void => {
