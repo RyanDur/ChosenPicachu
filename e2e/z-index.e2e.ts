@@ -263,7 +263,7 @@ test('First raised while part one’s pile is spread covers no other card, so th
 
   await pile.raise('First');
 
-  await expect(page).toHaveURL(/\?demos-raised=first$/);
+  await expect(page).toHaveURL(/\?demos-pile-cards=expanded&demos-raised=first$/);
   await expect.poll(pile.cardsFromTheTopAtEachCard).toEqual([['First'], ['Second'], ['Third']]);
 });
 
