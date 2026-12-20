@@ -103,6 +103,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         origin,
         document: window.document,
         crypto: window.crypto,
+        navigator: {},
         location: {
           get search() {
             return new URL(address.state, origin).search;

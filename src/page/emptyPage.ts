@@ -15,5 +15,6 @@ export const emptyPage: Page = {
     removeItem: () => undefined
   },
   sessionStorage: {getItem: () => null, setItem: () => undefined, removeItem: () => undefined},
+  navigator: {},
   crypto: {getRandomValues: bytes => bytes}
 };
