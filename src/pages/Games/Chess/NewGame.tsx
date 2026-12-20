@@ -1,14 +1,13 @@
 import {FC} from 'react';
-import {classes} from '@components';
-import {ModalOpener} from '@components/Modal';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
-import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
-import {chessPlaces} from './chessPlaces';
 import {ClockChoice} from './ClockChoice';
 import {KeptWhere} from './KeptWhere';
-import {ColorAsked, signInDialogId, useHeldFocus, usePlayer} from './lichess';
+import {ColorAsked} from './lichess';
 import {useNewGameClock} from './newGameClock';
+import {SaidOfTheComputer} from './SaidOfTheComputer';
+import {StartHere} from './StartHere';
+import {StartTheComputer} from './StartTheComputer';
 import {starts, useComputerGame} from './starting';
 import {turnedBoard} from './turnedBoard';
 import {useNewGame} from './useNewGame';
@@ -25,12 +24,8 @@ const colors: readonly Choice<ColorAsked>[] = [
 
 const tooFastSaid = 'The clock is too fast for an online game. Open Clock to change it.';
 
-const goLook = 'new-game-go club-pressable smoked-while-disabled borderless rounded-corners paragraph bold reachable';
-
 export const NewGame: FC = () => {
   const {players, level, color, forPlayers, atLevel, playing} = useNewGame();
-  const {whenSignedIn, whenSigningIn, whenSignedOut} = usePlayer();
-  const {held, watched} = useHeldFocus();
   const {start, asksFor} = useComputerGame();
   const againstTheComputer = players === '1';
 
@@ -41,8 +36,6 @@ export const NewGame: FC = () => {
     if (isTooFast) return;
     asksFor({level: Number(level), color, clock});
   };
-
-  const signInFirst = <>Lichess’s computer needs you signed in.</>;
 
   return <section className="new-game card club-outlined club-choices rounded-corners" aria-label="New game">
     <BoardDiagram className={againstTheComputer
@@ -63,23 +56,12 @@ export const NewGame: FC = () => {
     <p className="new-game-said paragraph muted-ink">
       <output>
         {againstTheComputer
-          ? <>
-            {whenSignedIn(() => isTooFast ? tooFastSaid : starts.said(start))}
-            {whenSigningIn(() => signInFirst)}
-            {whenSignedOut(() => signInFirst)}
-          </>
+          ? <SaidOfTheComputer>{isTooFast ? tooFastSaid : starts.said(start)}</SaidOfTheComputer>
           : <KeptWhere/>}
       </output>
     </p>
     {againstTheComputer
-      ? <>
-        {whenSignedIn(() => <button type="button" className={classes.of(goLook, 'club-dimmable')}
-          aria-disabled={isTooFast || starts.isAsking(start)} onClick={asks} {...watched}>Start a game</button>)}
-        {whenSigningIn(() => <ModalOpener className={goLook} inert>Sign in to play</ModalOpener>)}
-        {whenSignedOut(() => <ModalOpener className={goLook} modal={signInDialogId} autoFocus={held} {...watched}>
-          Sign in to play</ModalOpener>)}
-      </>
-      : <CarriedLink className={goLook} to={chessPlaces.toGame(chessPlaces.newGame)}
-        leaving={chessPlaces.leftBeforeTheFirstMove}>Start a game</CarriedLink>}
+      ? <StartTheComputer isHeldBack={isTooFast || starts.isAsking(start)} onStart={asks}/>
+      : <StartHere/>}
   </section>;
 };
