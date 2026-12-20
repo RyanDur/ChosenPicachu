@@ -19,7 +19,7 @@ import './ChessClub.css';
 const ChessRoom: FC = () => {
   const {asked, id} = useBoardAsked();
   const {isKept, isYours} = useKeptGames();
-  const {isOnLichess, position, unanswered} = useFollowedGame();
+  const {isOnLichess, position, refused} = useFollowedGame();
   const {onSignedOut} = usePlayer();
   const navigate = useNavigate();
   const plainDashboard = useCarriedAddress().without(chessPlaces.gameNames).toward(Paths.games).address;
@@ -28,7 +28,7 @@ const ChessRoom: FC = () => {
     if (isYours(asked)) void navigate(plainDashboard, {replace: true});
   });
   useEffect(() => onSignedOut(() => leavesYourGame()), [onSignedOut]);
-  const isThere = not(isOnLichess && unanswered === 'notFound');
+  const isThere = not(isOnLichess && has(refused));
   const opens = asked === chessPlaces.newGame || has(position) || isKept(asked) && isThere;
   return <article className={classes.of('chess-club club-grounded', not(shown) && 'moves-card-away')}
     aria-labelledby="chess-club-name">

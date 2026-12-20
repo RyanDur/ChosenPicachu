@@ -32,6 +32,8 @@ const full = schema.object({
   required: {type: schema.literal('gameFull'), initialFen: schema.literal('startpos'), ...opponents.seats, state}
 });
 
+const seated = schema.object({required: opponents.seats});
+
 const next = schema.object({
   required: {type: schema.literal('gameState'), moves: schema.string, status: schema.string},
   optional: sometimesTold
@@ -55,6 +57,10 @@ const firstIn = (line: string): Maybe<Opponents & Standing> => keptJson.readBy(f
   .mBind(game => opponents.sittingIn(game).and(standing(game.state)))
   .map(([playing, stands]) => ({...playing, ...stands, clock: lichessClock.firstIn(line).orElse(undefined)}));
 
+const isAgainstAPerson = (line: string): boolean => keptJson.readBy(seated)(line)
+  .map(seats => opponents.sittingIn(seats).map(() => false).orElse(true))
+  .orElse(false);
+
 const nextIn = (line: string): Maybe<Standing> => keptJson.readBy(next)(line).mBind(standing);
 
-export const gameLines = {isFirst, firstIn, nextIn};
+export const gameLines = {isFirst, firstIn, isAgainstAPerson, nextIn};

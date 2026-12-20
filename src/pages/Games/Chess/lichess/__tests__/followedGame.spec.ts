@@ -286,13 +286,22 @@ describe('following a game on Lichess', () => {
     expect(asked).toHaveLength(1);
   });
 
-  test('should say the game is not there when it is not against the computer', async () => {
+  test('should say the game is against a person when neither seat is the computer’s', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const {news} = follows();
 
     (await streams.opens(1)).sends({...lichessGame.full(''), black: {id: 'sam', name: 'Sam'}});
 
-    await vi.waitFor(() => expect(news).toEqual([{type: 'notFound'}]));
+    await vi.waitFor(() => expect(news).toEqual([{type: 'againstAPerson'}]));
+  });
+
+  test('should say the game could not be read when it did not start from the usual position', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+
+    (await streams.opens(1)).sends({...lichessGame.full(''), initialFen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1'});
+
+    await vi.waitFor(() => expect(news).toEqual([{type: 'unreadable'}]));
   });
 
   test('should tell nothing more once nobody follows', async () => {

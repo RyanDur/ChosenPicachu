@@ -61,6 +61,8 @@ const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
   behind: (): boolean => false,
   followedBy: (): boolean => false,
   notFound: (): boolean => true,
+  againstAPerson: (): boolean => true,
+  unreadable: (): boolean => true,
   signInEnded: (): boolean => true
 });
 

@@ -7,12 +7,15 @@ type Position = Extract<GameNews, {type: 'position'}>;
 
 export type WhyBehind = Extract<GameNews, {type: 'behind'}>['why'];
 
-export type Unanswered = 'asking' | 'busy' | 'silent' | 'notFound';
+export type Unanswered = 'asking' | 'busy' | 'silent';
+
+export type Refused = 'notFound' | 'againstAPerson' | 'unreadable';
 
 type Following = {
   readonly asked: Asked;
   readonly position?: Position;
   readonly unanswered: Unanswered;
+  readonly refused?: Refused;
   readonly behind?: WhyBehind;
   readonly isFollowedInAnotherTab: boolean;
 };
@@ -22,6 +25,8 @@ type Told = {readonly type: 'told'; readonly asked: Asked; readonly news: GameNe
 const askingFor = (asked: Asked): Following => ({
   asked, unanswered: 'asking', isFollowedInAnotherTab: false
 });
+
+const refusedFor = (asked: Asked, why: Refused): Following => ({...askingFor(asked), refused: why});
 
 const heardAbout = (held: Following, asked: Asked): Following =>
   held.asked.id === asked.id && held.asked.player === asked.player ? held : askingFor(asked);
@@ -34,7 +39,9 @@ const reduce = (held: Following, {asked, news}: Told): Following => {
     position: (position): Following => ({...following, position, behind: undefined}),
     behind: ({why}): Following => ({...following, unanswered: why, behind: why}),
     followedBy: ({tab}): Following => ({...following, isFollowedInAnotherTab: tab === 'another'}),
-    notFound: (): Following => ({...askingFor(asked), unanswered: 'notFound'}),
+    notFound: (): Following => refusedFor(asked, 'notFound'),
+    againstAPerson: (): Following => refusedFor(asked, 'againstAPerson'),
+    unreadable: (): Following => refusedFor(asked, 'unreadable'),
     signInEnded: (): Following => askingFor(asked)
   });
 };

@@ -79,7 +79,7 @@ test('a game against the computer has no accessibility violations', async ({page
   await standInLichess.answersFor(context, 'Ryan_D');
   await standInGames.opensFor(context);
   await page.goto(standInGames.address);
-  await expect(page.getByText('This game is on Lichess. Sign in to open it.')).toBeVisible();
+  await expect(page.getByText('Sign in to open that game.')).toBeVisible();
 
   const signedOut = await new AxeBuilder({page}).withTags(standards).analyze();
 

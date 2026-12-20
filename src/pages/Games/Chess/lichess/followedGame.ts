@@ -11,7 +11,7 @@ import {Opponents} from './opponents';
 
 export type Position = {readonly type: 'position'} & Opponents & Standing;
 
-type GameGone = {readonly type: 'signInEnded'} | {readonly type: 'notFound'};
+type GameGone = {readonly type: 'signInEnded' | 'notFound' | 'againstAPerson' | 'unreadable'};
 
 type Behind = {readonly type: 'behind'; readonly why: 'busy' | 'silent'};
 
@@ -82,7 +82,7 @@ const listen = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => voi
           following.dispatch(followingChange.opened({side, level, clock}));
           stands({side, level, clock}, standing);
         },
-        () => gone({type: 'notFound'})
+        () => gone({type: gameLines.isAgainstAPerson(line) ? 'againstAPerson' : 'unreadable'})
       );
       return;
     }
