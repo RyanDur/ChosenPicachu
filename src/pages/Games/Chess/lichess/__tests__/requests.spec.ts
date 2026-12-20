@@ -17,14 +17,14 @@ describe('the requests made of Lichess', () => {
   });
 
   test('should wait for the one before to be answered', async () => {
-    const {ask} = requests(minuteOfRest());
+    const lichessRequests = requests(minuteOfRest());
     const sent: string[] = [];
     const answers: ((answer: string) => void)[] = [];
-    ask(() => {
+    lichessRequests.ask(() => {
       sent.push('first');
       return asyncResult<string, HTTPError>(new Promise(resolve => answers.push(resolve)));
     });
-    const second = ask(() => {
+    const second = lichessRequests.ask(() => {
       sent.push('second');
       return asyncSuccess<string, HTTPError>('answered');
     });
@@ -37,19 +37,19 @@ describe('the requests made of Lichess', () => {
   });
 
   test('should go on after one that failed', async () => {
-    const {ask} = requests(minuteOfRest());
-    ask(() => asyncFailure<HTTPError, string>(HTTPError.NETWORK_ERROR));
+    const lichessRequests = requests(minuteOfRest());
+    lichessRequests.ask(() => asyncFailure<HTTPError, string>(HTTPError.NETWORK_ERROR));
 
-    expect(await outcomeOf(ask(() => asyncSuccess('answered')))).toBe('answered');
+    expect(await outcomeOf(lichessRequests.ask(() => asyncSuccess('answered')))).toBe('answered');
   });
 
   test('should be answered at once, and not sent, for the minute after Lichess says there are too many', async () => {
     heldClock.hold();
-    const {ask} = requests(minuteOfRest());
+    const lichessRequests = requests(minuteOfRest());
     const sent: string[] = [];
-    await ask(refusedForBeingTooMany).value;
+    await lichessRequests.ask(refusedForBeingTooMany).value;
 
-    const answer = await outcomeOf(ask(() => {
+    const answer = await outcomeOf(lichessRequests.ask(() => {
       sent.push('sent');
       return asyncSuccess('answered');
     }));
@@ -60,11 +60,11 @@ describe('the requests made of Lichess', () => {
 
   test('should be sent again once that minute is over', async () => {
     heldClock.hold();
-    const {ask} = requests(minuteOfRest());
-    await ask(refusedForBeingTooMany).value;
+    const lichessRequests = requests(minuteOfRest());
+    await lichessRequests.ask(refusedForBeingTooMany).value;
 
     await heldClock.moves(aMinute);
 
-    expect(await outcomeOf(ask(() => asyncSuccess('answered')))).toBe('answered');
+    expect(await outcomeOf(lichessRequests.ask(() => asyncSuccess('answered')))).toBe('answered');
   });
 });

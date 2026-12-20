@@ -8,7 +8,8 @@ import {Requests} from './requests';
 
 export type ColorAsked = Side | 'either';
 
-type Asked = Requests & {
+type Asked = {
+  readonly lichessRequests: Requests;
   readonly lichess: string;
   readonly token: string;
   readonly level: number;
@@ -29,8 +30,8 @@ const reasons: Partial<Record<HTTPError, WhyNotStarted>> = {
   [HTTPError.NETWORK_ERROR]: 'silent'
 };
 
-const start = ({ask, lichess, token, level, color}: Asked): Result.Async<StartedGame, WhyNotStarted> =>
-  ask(() => http.postForm<unknown>(
+const start = ({lichessRequests, lichess, token, level, color}: Asked): Result.Async<StartedGame, WhyNotStarted> =>
+  lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/challenge/ai`,
     {level: String(level), color: colorsInLichess[color]},
     {...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)}
