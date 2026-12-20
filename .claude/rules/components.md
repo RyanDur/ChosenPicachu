@@ -11,7 +11,7 @@ How things respond is the Dynamic interaction concern, `src/pages/Practice/behav
 ## What a component is
 
 - A component holds behavior, state or data the platform's elements don't: a hook, a context, content worked out from data, or several elements that act together. Why: Ryan, 2026-11-29, "I do not like when an abstrction in react is a component that is just html and css. new elements are for behavior that doesn't exist".
-- An element with fixed attributes and a class list is not a component, and neither is a library control such as `Link` dressed that way. Write the plain element where it is used. A look two places share is one class-list constant, alone in its own `.ts` file, with a name ending in `Look` so the class gate reads it. A look shared in CSS is a need word in `src/styles`.
+- An element with fixed attributes and a class list is not a component, and neither is a library control such as `Link` dressed that way. Write the plain element where it is used. A look two places share is one class-list constant, alone in its own `.ts` file, with a name ending in `Look` so the class gate reads it. A look shared in CSS is a need word in `src/styles`; there are no CSS mixins.
 - A base element that evens out a browser difference is a component, such as a button that writes the tab stop Safari's plain Tab needs. It takes exactly the interface of the element it wraps, and its fixes are defaults written before the spread, so a caller can override each one. It is for demo controls only: the frame, nav and prose keep plain buttons and links.
 - A function that returns JSX is a component, a spec's helpers included. It is named in PascalCase, typed `FC` or `FC<Props>`, and rendered as `<TabHeader topic={topic}/>`, never called or handed to `.map` by name. ESLint's `components/rendered-as-jsx` refuses the call. Why: React sees a called function as part of its caller, so any hook in it runs as the caller's.
 - Children are typed with `PropsWithChildren<Props>`. ESLint refuses a `children` key in a type.
@@ -45,7 +45,7 @@ How things respond is the Dynamic interaction concern, `src/pages/Practice/behav
 ## What a view reads
 
 - A `Maybe` or a `Result` that a view reads is kept inside an object named for its context, whose methods delegate to it and read as a sentence: `useAddressedDemo().whenShown(demo => <Header …/>)` in `src/pages/Demos/route.tsx`. JSX never writes `.map(...).orNull()` or `either(..., () => null)`. Why: Ryan, 2026-12-04, "the maybe or the result is the abstraction and the domain is the wrapper we want".
-- An array's `.map` draws a list, and each item keeps its `key`. Never add a `key` to a `Maybe`'s `.map` to quiet `jsx-key`: it is the sign of a missing domain object.
+- An array's `.map` draws a list, and each item keeps its `key`. Never add a `key` to a `Maybe`'s `.map` to quiet `jsx-key`: it is the sign of a missing domain object. A key that keeps an element's identity among its siblings, as TabPager's do, stays on the element the domain object returns.
 
 ## Pages
 
