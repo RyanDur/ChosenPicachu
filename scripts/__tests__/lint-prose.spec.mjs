@@ -367,6 +367,12 @@ tester.run('within-the-limit', prose.rules['within-the-limit'], {
       errors: [{messageId: 'long'}]
     },
     {
+      name: 'should keep a no-break space that ends the long line, which the reader sees',
+      code: `const said = <p>\n  ${long} one two three 10\u00a0\n  km\n</p>;`,
+      output: `const said = <p>\n  ${long} one two three\n  10\u00a0 km\n</p>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
       name: 'should break a long line in a file written with CRLF',
       code: `const said = <p>\r\n  ${long} ${half}\r\n  four\r\n</p>;`,
       output: `const said = <p>\r\n  ${'words '.repeat(19).trim()}\r\n  ${'words '.repeat(8)}four\r\n</p>;`,
