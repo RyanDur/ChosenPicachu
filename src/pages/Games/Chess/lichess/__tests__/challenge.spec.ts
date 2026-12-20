@@ -186,6 +186,12 @@ describe('a challenge Lichess does not send', () => {
     expect(await challenges().told(1)).toEqual([{type: 'notSent', why: 'busy'}]);
   });
 
+  test('should be to nobody when Lichess has no player to challenge', async () => {
+    answeredWith(404);
+
+    expect(await challenges().told(1)).toEqual([{type: 'notSent', why: 'noSuchPlayer'}]);
+  });
+
   test('should not blame the friend when Lichess fails', async () => {
     answeredWith(500);
 

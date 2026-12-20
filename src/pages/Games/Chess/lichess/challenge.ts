@@ -49,13 +49,14 @@ const sent = schema.object({required: {id: schema.string}});
 
 const answered = schema.object({required: {done: schema.literalUnion('accepted', 'declined', 'canceled')}});
 
-const reasons: Partial<Record<HTTPError, WhyNotStarted>> = {
+const reasons: Partial<Record<HTTPError, WhyNotSent>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
   [HTTPError.NETWORK_ERROR]: 'silent',
   [HTTPError.SERVER_ERROR]: 'silent',
   [HTTPError.FORBIDDEN]: 'silent',
-  [HTTPError.UNKNOWN]: 'silent'
+  [HTTPError.UNKNOWN]: 'silent',
+  [HTTPError.NOT_FOUND]: 'noSuchPlayer'
 };
 
 const send = (
