@@ -498,6 +498,18 @@ describe('following a game on Lichess', () => {
     await vi.waitFor(() => expect(news).toEqual([{type: 'unreadable'}]));
   });
 
+  test('should open no stream again once nobody follows while it waits to reopen', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news, stops} = follows();
+    closesOnceOpen(await streams.opens(1));
+    await vi.waitFor(() => expect(newest(news)).toEqual({type: 'behind', why: 'silent'}));
+
+    stops();
+
+    await heldClock.moves(60 * aSecond);
+    expect(streams.timesOpened()).toBe(1);
+  });
+
   test('should tell nothing more once nobody follows', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const {news, stops} = follows();
