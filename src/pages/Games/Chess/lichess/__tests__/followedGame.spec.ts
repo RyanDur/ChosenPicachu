@@ -299,7 +299,11 @@ describe('following a game on Lichess', () => {
     const streams = lichessGame.streamsAt(lichess);
     const {news} = follows();
 
-    (await streams.opens(1)).sends({...lichessGame.full(''), initialFen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1'});
+    (await streams.opens(1)).sends({
+      ...lichessGame.full(''),
+      variant: {key: 'fromPosition', name: 'From Position'},
+      initialFen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1'
+    });
 
     await vi.waitFor(() => expect(news).toEqual([{type: 'notStandard'}]));
   });
