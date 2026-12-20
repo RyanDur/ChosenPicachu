@@ -88,7 +88,9 @@ export type PlayerSignIn = {
   readonly followsComputerGame: (
     asked: {readonly id: string; readonly lichess: string}, tell: (news: GameNews) => void
   ) => () => void;
-  readonly listsGames: (lichess: string) => Result.Async<GamesListed, WhyNotListed>;
+  readonly listsGames: (
+    asked: {readonly lichess: string; readonly leaving: AbortSignal}
+  ) => Result.Async<GamesListed, WhyNotListed>;
   readonly signsOut: (lichess: string) => void;
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
@@ -236,8 +238,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         waits: () => tell({type: 'followedBy', tab: 'another'})
       })
     }).orElse(() => undefined),
-    listsGames: lichess => readsAsThePlayer<GamesListed, WhyNotListed>(({token, name}) =>
-      gamesOnLichess.list({lichessRequests, lichess, token, name})),
+    listsGames: asked => readsAsThePlayer<GamesListed, WhyNotListed>(({token, name}) =>
+      gamesOnLichess.list({...asked, lichessRequests, token, name})),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());
     },

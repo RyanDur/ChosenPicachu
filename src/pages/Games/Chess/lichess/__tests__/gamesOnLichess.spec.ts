@@ -10,7 +10,8 @@ const lichess = 'https://lichess.test';
 const playing = `${lichess}/api/account/playing`;
 const finished = `${lichess}/api/games/user/:name`;
 
-const asked = () => ({lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', name: 'Ryan_D'});
+const asked = (leaving = new AbortController()) =>
+  ({lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', name: 'Ryan_D', leaving: leaving.signal});
 
 const listed = async (): Promise<GamesListed | null> => gamesOnLichess.list(asked()).orNull();
 
@@ -28,6 +29,29 @@ describe('the games a player has on Lichess', () => {
     expect((await listed())?.going).toMatchObject([
       {id: 'Qw8FX7qv', level: 6, side: 'black', position: {turn: 'black', movesPlayed: 1}}
     ]);
+  });
+
+  test('should not ask for the finished games of a player who has left', async () => {
+    const leaving = new AbortController();
+    const {sent} = listedGames.areHeldAt(lichess, {});
+    const list = gamesOnLichess.list(asked(leaving)).value;
+    await vi.waitFor(() => expect(sent).toHaveLength(1));
+
+    leaving.abort();
+    await list;
+
+    expect(sent.map(({path}) => path)).toEqual(['/api/account/playing']);
+  });
+
+  test('should ask for nothing when the player left before its turn came', async () => {
+    const leaving = new AbortController();
+    const sent = listedGames.areAt(lichess, {});
+    const list = gamesOnLichess.list(asked(leaving)).value;
+
+    leaving.abort();
+    await list;
+
+    expect(sent).toEqual([]);
   });
 
   test('should keep Lichess’s order for the games still going', async () => {

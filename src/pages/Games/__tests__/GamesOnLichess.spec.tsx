@@ -5,6 +5,7 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {heldClock} from '@__test_support/heldClock';
 import {FreshBrowser} from '@__test_support/freshBrowser';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/__test_support/newGame';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
@@ -195,6 +196,21 @@ describe('a player’s games on Lichess', () => {
     expect((await firstCard()).queryByRole('button', {name: 'Keep it'})).toBeNull();
   });
 
+  test('should not hold up a move in the game the player opens before Lichess has answered', async () => {
+    const {sent} = listedGames.areHeldAt(lichess, {});
+    const streams = lichessGame.streamsAt(lichess);
+    const sending = lichessGame.movesAt(lichess);
+    opensTheDashboard(aBrowserHolding(kept));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    await userEvent.click((await firstCard()).getByRole('link', {name: /^Continue/}));
+    (await streams.live()).sends(lichessGame.full(''));
+    await waitFor(async () => expect(await chessBoard.heard()).toBe('Your move.'));
+
+    await chessBoard.whitePlays();
+
+    expect(await sending.sentInAll(1)).toEqual(['e2e4']);
+  });
+
   test('should keep the focus on a link whose card Lichess’s answer moves down', async () => {
     const {sent, lets} = listedGames.areHeldAt(lichess, {going: [listedGames.going({id: kept.id})]});
     opensTheDashboard(aBrowserHolding({...local, lastPlayed: 9}, kept));
@@ -289,6 +305,20 @@ describe('a player’s games on Lichess', () => {
     await everyListHasBeenAnswered();
     expect(await chessDashboard.says('Lichess did not answer, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
+  });
+
+  test('should not call Lichess silent to a player who left while it was asked, and came back', async () => {
+    const browser = signIn.siteBrowser();
+    const {sent} = listedGames.areHeldAt(lichess, {});
+    opensTheDashboard(browser);
+    await waitFor(() => expect(sent).toHaveLength(1));
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+
+    await waitFor(() => expect(sent).toHaveLength(2));
+    expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
   });
 
   test('should be taken off the page when another player signs in', async () => {
