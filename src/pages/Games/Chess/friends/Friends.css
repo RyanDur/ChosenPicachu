@@ -67,8 +67,6 @@
     text-align: end;
 
     @media (--phone) {
-      position: sticky;
-      inset-inline-end: 0;
       block-size: 5.3rem;
       padding-inline: var(--base) 0;
     }

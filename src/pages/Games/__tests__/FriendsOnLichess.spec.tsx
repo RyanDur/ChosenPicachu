@@ -139,7 +139,7 @@ describe('the pages of the players someone follows', () => {
     await friendsTab.turnsTo('Page 2');
 
     expect(await signIn.says('Showing 9 to 16 of 23.')).toBeVisible();
-    expect(appAddress.shown()).toBe(`${friendsTab.address}&games-friends-page=2`);
+    expect(`${appAddress.shown()}${appAddress.fragment()}`).toBe(`${friendsTab.address}&games-friends-page=2`);
     expect(friendsTab.page('Page 2')).toHaveAttribute('aria-current', 'page');
   });
 
@@ -521,6 +521,18 @@ describe('the players someone follows, on a phone', () => {
     page.turnsInto('phone');
 
     await waitFor(() => expect(signIn.saysIfAny(missing)).toBeNull());
+  });
+
+  test('should put a player who turns the page at the top of the list', async () => {
+    followedPlayers.areAt(followedPlayers.manyOf(9));
+    followedPlayers.areAround({});
+    opensOnAPhone();
+    await friendsTab.list();
+
+    await friendsTab.turnsTo('Next');
+
+    expect(await signIn.says('Showing 9 to 9 of 9.')).toBeVisible();
+    await waitFor(async () => expect(await friendsTab.landing()).toHaveFocus());
   });
 
   test('should still say who is online may be missing', async () => {

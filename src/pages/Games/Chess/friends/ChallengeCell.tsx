@@ -7,7 +7,7 @@ type ChallengeCellProps = {readonly friend: string};
 
 export const ChallengeCell: FC<ChallengeCellProps> = ({friend}) => {
   const {whenOffered} = useFriendsChallenged();
-  return <td className="friend-cell friend-choice card">
+  return <td className="friend-cell friend-choice">
     {whenOffered(onChallenged => <CarriedLink to={chessPlaces.toChallenge(friend)}
       leaving={chessPlaces.leftToChallenge} onClick={onChallenged} aria-label={`Challenge ${friend}`}
       className="friend-go card hairline-outline ink rounded-corners paragraph attentive reachable">

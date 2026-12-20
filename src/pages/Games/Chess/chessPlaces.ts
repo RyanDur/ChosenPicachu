@@ -26,6 +26,8 @@ const friendsParams = {'games-tab': schema.literal('friends'), ...friendsPagePar
 
 const playHeading = 'chess-play';
 
+const friendsList = 'chess-friends-list';
+
 const gameRegion = 'chess-game';
 
 const newGame = 'new';
@@ -33,6 +35,11 @@ const newGame = 'new';
 const tabNames = Object.keys(friendsParams);
 
 const leftBeforeTheFirstMove = [...Object.keys({...moveParam, ...newGameParams}), ...tabNames];
+
+const friends = (page = 1, search = ''): string => `${Paths.games}${addressQuery.fromChoices({
+  'games-tab': 'friends', ...page > 1 && {'games-friends-page': page},
+  ...has(search) && {'games-friends-search': search}
+})}`;
 
 export const chessPlaces = {
   boardParam,
@@ -47,9 +54,9 @@ export const chessPlaces = {
   })}#${playHeading}`,
   friendsSearchNames: Object.keys(friendsSearchParam),
   friendsPageNames: Object.keys(friendsPageParam),
-  friends: (page = 1, search = ''): string => `${Paths.games}${addressQuery.fromChoices({
-    'games-tab': 'friends', ...page > 1 && {'games-friends-page': page}, ...has(search) && {'games-friends-search': search}
-  })}`,
+  friends,
+  friendsList,
+  toFriendsList: (page: number, search = ''): string => `${friends(page, search)}#${friendsList}`,
   moveNames: Object.keys(moveParam),
   leftAtTheBoard: [...leftBeforeTheFirstMove, ...clockInTheAddress.names],
   leftBeforeTheFirstMove,
