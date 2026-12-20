@@ -1,10 +1,10 @@
 import {maybe} from '@ryandur/sand';
 
-type Span = {readonly unit: Intl.RelativeTimeFormatUnit; readonly days: number};
+type Stretch = {readonly unit: Intl.RelativeTimeFormatUnit; readonly days: number};
 
-const day: Span = {unit: 'day', days: 1};
+const day: Stretch = {unit: 'day', days: 1};
 
-const longestFirst: readonly Span[] = [{unit: 'year', days: 365}, {unit: 'month', days: 30}, {unit: 'week', days: 7}, day];
+const longestFirst: readonly Stretch[] = [{unit: 'year', days: 365}, {unit: 'month', days: 30}, {unit: 'week', days: 7}, day];
 
 const millisecondsInADay = 86_400_000;
 
