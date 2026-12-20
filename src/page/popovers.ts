@@ -12,7 +12,6 @@ export const popovers = (page: Page) => {
       popover.hidePopover();
     });
   return {
-    closed,
     // CSS can't close a popover when its query stops matching,
     // so the phone's popovers are closed once the phone layout ends
     closedWhenThePhoneLayoutEnds: (): void => phoneLayout(page).ends(() => closed('.phone-popover:popover-open')),
