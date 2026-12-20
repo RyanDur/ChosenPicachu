@@ -189,7 +189,9 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceNote when="Runs when the page arrives, and again each time the state changes.">How React follows the
         store. <code className="monospaced">Trading</code> is a <Term word="provider">provider</Term>. It gets the store
         from <code className="monospaced">useExchange</code>, a <Term word="hook">hook</Term> that builds it once, with
-        the exchange as its middleware. <code className="monospaced">useSyncExternalStore</code> is React’s own hook for
+        the exchange as its middleware. The hook asks for the feed once React has taken over the page that was built
+        ahead of time. A trade that arrived any sooner would make React start that first draw again. <code
+        className="monospaced">useSyncExternalStore</code> is React’s own hook for
         reading a store kept outside React. It subscribes to the store, and draws <code
         className="monospaced">Trading</code> again each time the state changes. Its last argument is the state React
         draws from when the site is built into HTML, before any trade has arrived. The provider passes the state and
