@@ -9,7 +9,7 @@ const spacing = readFileSync(join(import.meta.dirname, '..', '..', 'src', 'style
   .replace(/\/\*[\s\S]*?\*\//g, '');
 const phone = maybe(/@custom-media --phone ([^;]+);/.exec(spacing)).map(([, query]) => query).orElse('');
 const [upright] = phone.split(', ');
-const navInARow = maybe(/--nav-in-a-row:\s*([^;]+);/.exec(spacing)).map(([, breakpoint]) => breakpoint).orElse('');
+const narrowWindow = maybe(/@custom-media --narrow-window ([^;]+);/.exec(spacing)).map(([, query]) => query).orElse('');
 
 describe('the phone query a script reads', () => {
   it('should be the --phone spacing.css defines', () => {
@@ -20,7 +20,7 @@ describe('the phone query a script reads', () => {
     expect(practiceDrawings.phoneHeldUpright).toEqual(upright);
   });
 
-  it('should hold the drawings’ rail above the header to --nav-in-a-row', () => {
-    expect(practiceDrawings.railAboveTheHeader).toEqual(`(width <= ${navInARow})`);
+  it('should hold the drawings’ rail above the header to --narrow-window', () => {
+    expect(practiceDrawings.railAboveTheHeader).toEqual(narrowWindow);
   });
 });

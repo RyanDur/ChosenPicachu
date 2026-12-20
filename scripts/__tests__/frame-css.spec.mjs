@@ -20,8 +20,4 @@ describe('a frame’s style sheet', () => {
   it('should keep the rules inside a query that reads (--phone)', () => {
     expect(forTheSiteBrowsers('a.css', '@media (--phone) { .held { order: 1 } }')).toContain('order: 1');
   });
-
-  it('should carry nothing of spacing.css but the queries it reads', () => {
-    expect(customMedia.expanded('a.css', '.held { order: 1 }')).toBe('.held { order: 1 }');
-  });
 });

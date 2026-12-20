@@ -416,7 +416,7 @@
   }
 }
 
-@media (--narrow-window) and (height <= 600px) {
+@media (--narrow-short-window) {
   #root {
     .app-header {
       grid-template-columns: auto 1fr;
