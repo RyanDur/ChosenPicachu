@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
+import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer, useState} from 'react';
 import {has, Maybe, not, nothing, some} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {asked} from '../asked';
@@ -43,19 +43,23 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const {
     signedInAs, friendsPermission, listsFriends, seesFriends, lastPlayedWith, findsPlayers, ratesPlayers, followsPlayer
   } = usePlayer();
-  const {isShown, page, search} = useFriendsAsked();
+  const {isShown, page: pageAsked, search: written} = useFriendsAsked();
   const {keep, without} = useDecodedSearchParams(chessPlaces.friendsParams);
   const player = signedInAs().orElse('');
   const [held, dispatch] = useReducer(friendsKnown.reduce, friendsKnown.atFirst(player));
   const known = friendsKnown.about(held, player);
   const listed = friendsKnown.listedIn(known);
   const mayAsk = isShown && friendsPermission('follow:read') === 'given';
-  const still = useOnceStill(search, typingPause);
-  const mayAskForThese = mayAsk && still === search;
+  const [field, setField] = useState({typed: written, wrote: written});
+  if (field.wrote !== written) setField({typed: written, wrote: written});
+  const search = field.typed.trim();
+  const page = search === written ? pageAsked : 1;
+  const still = useOnceStill(field.typed, typingPause);
+  const mayAskForThese = mayAsk && still === field.typed;
   const shown = mayAskForThese ? friendPages.opened(friendsKnown.matching(known, search), page).shown : [];
   const found = mayAskForThese ? friendsKnown.notFollowedYet(known, search) : [];
-  const mayFind = mayAskForThese && known.listing.type === 'listed' && playersOnLichess.canBeSearchedFor(search);
-  const term = mayFind ? search : '';
+  const mayFind = mayAskForThese && known.listing.type === 'listed' && playersOnLichess.canBeSearchedFor(written);
+  const term = mayFind ? written : '';
   const yetToSee = friendsKnown.yetToSee(known, [...shown, ...found]);
   const yetToRate = friendsKnown.yetToRate(known, found);
   const namesToRate = yetToRate.join();
@@ -121,14 +125,23 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
       .onFailure(why => tells(friendsKnown.following(afterARefusal[why](name))));
   };
 
-  const searchFor = (words: string): void => {
-    tells(friendsKnown.searchChanged());
+  const writes = (typed: string): void => {
+    const words = typed.trim();
+    if (words === field.wrote) return;
+    setField({typed, wrote: words});
     if (has(words)) return keep(
-      {'games-friends-search': words}, {without: chessPlaces.friendsPageNames, replace: true}
+      {'games-friends-search': typed}, {without: chessPlaces.friendsPageNames, replace: true, flushSync: false}
     );
-    without(searchNames, {replace: true});
+    without(searchNames, {replace: true, flushSync: false});
+  };
+  const writesOnceStill = useEffectEvent(writes);
+
+  const types = (typed: string): void => {
+    tells(friendsKnown.searchChanged());
+    setField({...field, typed});
   };
 
+  useEffect(() => writesOnceStill(still), [still]);
   useEffect(() => mayAsk ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAsk]);
   useEffect(() => mayAsk
     ? () => dispatch(friendsKnown.told(player, friendsKnown.tabLeft()))
@@ -141,5 +154,9 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
     if (known.timesFollowed > 0) clearsTheSearch();
   }, [known.timesFollowed]);
 
-  return <TheFriends.Provider value={{known, follow, searchFor}}>{children}</TheFriends.Provider>;
+  const leavesTheSearch = (): void => writes(field.typed);
+
+  return <TheFriends.Provider value={{known, typed: field.typed, search, page, follow, types, leavesTheSearch}}>
+    {children}
+  </TheFriends.Provider>;
 };
