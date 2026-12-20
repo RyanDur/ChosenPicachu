@@ -22,8 +22,8 @@ const offerLook: Readonly<Record<Offer, string>> = {
 export const ChessBoard: FC = () => {
   const {kind, played, reading, dispatch} = useChessGame();
   const {place} = played;
-  const ended = reading.hasEnded();
   const playedHere = gameSetUp.isPlayedHere(kind);
+  const mayMove = gameSetUp.mayMove(kind, reading);
   const turned = gameSetUp.sideAtTheBottom(kind).map(turnedBoard.withAtTheBottom).orElse('');
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
@@ -40,22 +40,23 @@ export const ChessBoard: FC = () => {
     aria-describedby="chess-board-keys">
     <legend className="off-screen">The board</legend>
     <p className="off-screen" id="chess-board-keys">
-      {ended || not(playedHere)
-        ? 'Arrow keys move between squares.'
-        : 'Arrow keys move between squares, Enter picks up a piece or puts it down, Escape lets go of it.'}
+      {mayMove
+        ? 'Arrow keys move between squares, Enter picks up a piece or puts it down, Escape lets go of it.'
+        : 'Arrow keys move between squares.'}
     </p>
     {squares.inOrder.map(square => {
       const onTheSquare = reading.on(square);
+      const asksWhatItBecomes = playedHere && onTheSquare.promotes();
       const slide = pieceSlide(onTheSquare.cameFrom(), square);
       return <button type="button" key={square}
         className={classes.of('chess-square borderless wood-focus-ringed', squareWood.on(square),
           square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
           onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}
-        tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={ended || not(playedHere)}
-        commandfor={onTheSquare.promotes() ? promotionId : undefined}
-        command={onTheSquare.promotes() ? 'show-modal' : undefined}
+        tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={not(mayMove)}
+        commandfor={asksWhatItBecomes ? promotionId : undefined}
+        command={asksWhatItBecomes ? 'show-modal' : undefined}
         onFocus={() => placeMoved(square)} onClick={event => {
-          dispatch(playedHere ? game.pressed(square) : game.placeMoved(square));
+          dispatch(playedHere || mayMove ? game.pressed(square) : game.placeMoved(square));
           event.currentTarget.focus();
         }}>
         {onTheSquare.whenOccupied(piece =>

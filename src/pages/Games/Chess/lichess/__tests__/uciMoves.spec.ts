@@ -1,6 +1,6 @@
 import {uciMoves} from '../uciMoves';
 
-describe('the moves Lichess sends', () => {
+describe('the moves Lichess sends and takes', () => {
   test('should be read in the order they were played', () => {
     expect(uciMoves.readFrom('e2e4 g8f6').orNull()).toEqual([{from: 'e2', to: 'e4'}, {from: 'g8', to: 'f6'}]);
   });
@@ -15,6 +15,14 @@ describe('the moves Lichess sends', () => {
 
   test('should say what a pawn becomes', () => {
     expect(uciMoves.readFrom('e7e8n').orNull()).toEqual([{from: 'e7', to: 'e8', becomes: 'knight'}]);
+  });
+
+  test('should be written as the two squares', () => {
+    expect(uciMoves.written({from: 'e2', to: 'e4'})).toBe('e2e4');
+  });
+
+  test('should be written with what a pawn becomes', () => {
+    expect(uciMoves.written({from: 'e7', to: 'e8', becomes: 'knight'})).toBe('e7e8n');
   });
 
   test('should not be read at all when one of them names no square', () => {

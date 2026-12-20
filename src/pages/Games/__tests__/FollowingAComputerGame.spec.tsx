@@ -151,7 +151,7 @@ describe('following a game against the computer', () => {
 
       (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
 
-      await waitFor(async () => expect(await chessBoard.heard()).toBe('Your move.'));
+      await waitFor(async () => expect(await chessBoard.heard()).toBe('The computer, pawn, e7 to e5. Your move.'));
       expect(signIn.saysIfAny(signInEnded)).toBeNull();
     });
 

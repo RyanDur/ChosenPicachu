@@ -68,6 +68,9 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
     startsComputerGame: asked => signIn.startsComputerGame({...asked, lichess}).onFailure(why => {
       if (why === 'signInEnded') sayWhySignedOut(why);
     }),
+    playsMove: made => signIn.playsMove({...made, lichess}).onFailure(why => {
+      if (why === 'signInEnded') sayWhySignedOut(why);
+    }),
     followsComputerGame: (id, tell) => signIn.followsComputerGame({id, lichess}, news => {
       if (news.type === 'signInEnded') sayWhySignedOut(news.type);
       tell(news);

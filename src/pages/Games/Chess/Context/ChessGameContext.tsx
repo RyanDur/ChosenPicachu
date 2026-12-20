@@ -3,6 +3,7 @@ import {maybe} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {game, scoreSheet} from '../model';
 import {GameKind, useKeptGames} from '../kept';
+import {usePlayer} from '../lichess';
 import {chessPlaces} from '../chessPlaces';
 import {gameSetUp} from '../gameSetUp';
 import {openedGame} from '../openedGame';
@@ -19,6 +20,7 @@ const behindSaid = 'Lichess stopped answering, so this board may be behind. Tryi
 export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
   const {gameOn, isKept, keep, onPlayedElsewhere} = useKeptGames();
   const {position, isBehind} = useFollowedGame();
+  const {playsMove} = usePlayer();
   const keptSoFar = isKept(id);
   const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(chessPlaces.boardParam);
   const [kind] = useState(() => openedGame.kindOf(gameOn(id)
@@ -27,7 +29,8 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const [store] = useState(() => openGame({
     opened: openedGame.from(gameOn(id)),
     isKept: keptSoFar,
-    keep: ({moves, ending}) => keep({...kind, id, lastPlayed: Date.now(), moves, ending})
+    keep: ({moves, ending}) => keep({...kind, id, lastPlayed: Date.now(), moves, ending}),
+    plays: gameSetUp.isPlayedHere(kind) ? undefined : move => playsMove({id, move})
   }));
   const open = useSyncExternalStore(store.subscribe, () => store.state, () => store.state);
   const nameTheGame = useEffectEvent(() => {

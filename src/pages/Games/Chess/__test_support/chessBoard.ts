@@ -108,6 +108,8 @@ const followFromTheMenu = async (choice: string): Promise<void> => {
 
 const resultSaid = async (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'p'});
 
+const saidIfAny = (words: string): HTMLElement | null => screen.queryByText(words, {selector: 'p'});
+
 const noMoreRoomSaidIfAny = (): HTMLElement | null => screen.queryByText(/This browser has no more room/, {selector: 'p'});
 
 const reasonIfAny = (): HTMLElement | null =>
@@ -190,7 +192,7 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf,
-  menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, noMoreRoomSaidIfAny, reasonIfAny,
+  menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
   bringThePositionUpThreeTimes, claimIfAny, saidUnderTheBoard, movesCard, playedMove, focusIsInTheMoves,
   tabIntoTheMoves, moveKey, pointAtMove, pointAwayFromMove, pressMove, wordsOfTheMove,

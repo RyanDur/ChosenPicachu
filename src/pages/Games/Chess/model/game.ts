@@ -1,7 +1,7 @@
 import {has, maybe, Maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from './squares';
-import {pieces, Promoted, Side} from './pieces';
+import {Piece, pieces, Promoted, Side} from './pieces';
 import {Castle} from './castles';
 import {Move} from './move';
 import {OnASquare, Placement, placement} from './placement';
@@ -16,6 +16,7 @@ type Happening =
   | {readonly type: 'letGo'; readonly square: Square}
   | {readonly type: 'moved'}
   | {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal}
+  | {readonly type: 'sentBack'; readonly because: string}
   | {readonly type: 'reasonCleared'}
   | {readonly type: 'ended'};
 
@@ -28,6 +29,12 @@ type OnTheBoard = OnASquare & {
   cameFrom: () => Maybe<Square>;
 };
 
+export type Voice = {
+  readonly mover: (piece: Piece) => string;
+  readonly castler: (side: Side) => string;
+  readonly standing: string;
+};
+
 export type Reading = {
   readonly hasEnded: () => boolean;
   readonly isToMove: (side: Side) => boolean;
@@ -36,6 +43,7 @@ export type Reading = {
   readonly isDrawn: () => boolean;
   readonly said: () => string;
   readonly heard: () => string;
+  readonly heardIn: (voice: Voice) => string;
   readonly canClaimADraw: () => boolean;
   readonly claimSaid: () => string;
   readonly on: (square: Square) => OnTheBoard;
@@ -65,8 +73,10 @@ type LetGo = {readonly type: 'letGo'};
 type TurnedAway = {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal};
 type Ended = {readonly type: 'ended'; readonly ending: SaidByThePlayers};
 type PlayedElsewhere = {readonly type: 'playedElsewhere'; readonly soFar: SoFar};
+type PlayedOn = {readonly type: 'playedOn'; readonly moves: readonly Move[]};
+type SentBack = {readonly type: 'sentBack'; readonly moves: readonly Move[]; readonly because: string};
 
-export type GameAction = PlaceMoved | Pressed | Became | LetGo | Ended | PlayedElsewhere;
+export type GameAction = PlaceMoved | Pressed | Became | LetGo | Ended | PlayedElsewhere | PlayedOn | SentBack;
 
 type Change = Exclude<GameAction, Pressed | Became> | Picked | Put | Promoting | TurnedAway;
 
@@ -81,6 +91,8 @@ const became = (kind: Promoted): Became => ({type: 'became', kind});
 const letGo = (): LetGo => ({type: 'letGo'});
 const turnedAway = (square: Square, refusal: Refusal): TurnedAway => ({type: 'turnedAway', square, refusal});
 const playedElsewhere = (soFar: SoFar): PlayedElsewhere => ({type: 'playedElsewhere', soFar});
+const playedOn = (moves: readonly Move[]): PlayedOn => ({type: 'playedOn', moves});
+const sentBack = (moves: readonly Move[], because: string): SentBack => ({type: 'sentBack', moves, because});
 
 const comeBackTo = ({moves, ending}: SoFar): Game => {
   const place = maybe(moves[moves.length - 1]).map(({to}) => to).orElse(start.place);
@@ -88,7 +100,8 @@ const comeBackTo = ({moves, ending}: SoFar): Game => {
 };
 
 const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappening, 'type', {
-  turnedAway: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}})
+  turnedAway: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}}),
+  sentBack: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}})
 }).orElse(played);
 
 const changed = (played: Game, change: Change): Game => unions.caseOf(change, 'type', {
@@ -108,7 +121,15 @@ const changed = (played: Game, change: Change): Game => unions.caseOf(change, 't
     ...comeBackTo(soFar),
     place: played.place,
     lastHappening: {type: has(soFar.ending) ? 'ended' : 'moved'}
-  })
+  }),
+  playedOn: ({moves}): Game => ({
+    ...comeBackTo({moves}),
+    place: played.place,
+    movedHere: moves.length > played.moves.length ? moves[moves.length - 1] : undefined,
+    lastHappening: {type: 'moved'}
+  }),
+  sentBack: ({moves, because}): Game =>
+    ({...comeBackTo({moves}), place: played.place, lastHappening: {type: 'sentBack', because}})
 });
 
 const placementAfter = (moves: readonly Move[]): Placement => moves.reduce(placement.moved, placement.starting);
@@ -178,7 +199,9 @@ const whatAnActionDoes = (played: Game, action: GameAction): Change => unions.ca
   became: ({kind}): Change => whatAChoiceDoes(played, kind),
   letGo: (escaped): Change => escaped,
   ended: (ended): Change => ended,
-  playedElsewhere: (elsewhere): Change => elsewhere
+  playedElsewhere: (elsewhere): Change => elsewhere,
+  playedOn: (further): Change => further,
+  sentBack: (back): Change => back
 });
 
 const reduce = (played: Game, action: GameAction): Game =>
@@ -210,35 +233,43 @@ const takingSaid = (before: Placement, move: Move): string =>
 
 const becomingSaid = ({becomes}: Move): string => maybe(becomes).map(kind => `, becoming a ${kind}`).orElse('');
 
-const castlingSaid = ({side, wing}: Castle): string => `${pieces.sideNamed(side)} castles on the ${wing}’s side`;
+const castlingSaid = ({side, wing}: Castle, {castler}: Voice): string => `${castler(side)} on the ${wing}’s side`;
 
-const moveSaid = (before: Placement, move: Move): Maybe<string> => placement.castleMadeBy(before, move)
-  .map(castlingSaid)
-  .or(() => placement.pieceOn(before, move.from).map(({side, kind}) => [
-    `${pieces.sideNamed(side)} ${kind}, ${move.from} to ${move.to}`, takingSaid(before, move), becomingSaid(move)
+const moveSaid = (before: Placement, move: Move, voice: Voice): Maybe<string> => placement.castleMadeBy(before, move)
+  .map(castle => castlingSaid(castle, voice))
+  .or(() => placement.pieceOn(before, move.from).map(piece => [
+    `${voice.mover(piece)}, ${move.from} to ${move.to}`, takingSaid(before, move), becomingSaid(move)
   ].join('')));
 
 const pieceSaid = (played: Game, square: Square): string => placement.pieceOn(placementOf(played), square)
   .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${square}`)
   .orElse(square);
 
-const moveHeard = (played: Game, said: string): string => lastMove(played)
-  .mBind(move => moveSaid(beforeTheLastMove(played), move))
-  .map(theMove => `${theMove}. ${said}`)
-  .orElse(said);
+const moveHeard = (played: Game, voice: Voice): string => lastMove(played)
+  .mBind(move => moveSaid(beforeTheLastMove(played), move, voice))
+  .map(theMove => `${theMove}. ${voice.standing}`)
+  .orElse(voice.standing);
 
-const heardOf = (played: Game, said: string): string => unions.caseOf(played.lastHappening, 'type', {
-  started: (): string => said,
+const bySide = (standing: string): Voice => ({
+  mover: ({side, kind}) => `${pieces.sideNamed(side)} ${kind}`,
+  castler: side => `${pieces.sideNamed(side)} castles`,
+  standing
+});
+
+const heardOf = (played: Game, voice: Voice): string => unions.caseOf(played.lastHappening, 'type', {
+  started: (): string => voice.standing,
   pickedUp: ({square}): string => `${pieceSaid(played, square)}, picked up`,
   letGo: ({square}): string => `${pieceSaid(played, square)}, let go`,
-  moved: (): string => moveHeard(played, said),
+  moved: (): string => moveHeard(played, voice),
   turnedAway: ({square, refusal}): string => `${pieceSaid(played, square)}. ${arbiter.reasonFor(refusal)}`,
+  sentBack: ({because}): string => because,
   reasonCleared: (): string => '',
-  ended: (): string => said
+  ended: (): string => voice.standing
 });
 
 const reason = ({lastHappening}: Game): string => unions.someCaseOf(lastHappening, 'type', {
-  turnedAway: ({refusal}): string => arbiter.reasonFor(refusal)
+  turnedAway: ({refusal}): string => arbiter.reasonFor(refusal),
+  sentBack: ({because}): string => because
 }).orElse('');
 
 const asItStood = (played: Game, {upTo, steppedForward}: GoneBack): Game => {
@@ -270,7 +301,8 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
     isWonBy: asked => winner.map(won => won === asked).orElse(false),
     isDrawn: () => over && winner.map(() => false).orElse(true),
     said: () => said,
-    heard: () => heardOf(shown, canClaimADraw ? `${said}. ${claimSaid}` : said),
+    heard: () => heardOf(shown, bySide(canClaimADraw ? `${said}. ${claimSaid}` : said)),
+    heardIn: voice => heardOf(shown, voice),
     canClaimADraw: () => canClaimADraw,
     claimSaid: () => claimSaid,
     on: square => {
@@ -298,6 +330,6 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
 
 export const game = {
   start, reduce, placement: placementOf, read, pressed, turn, reason,
-  placeMoved, became, letGo, resigned, drawAgreed, drawClaimed, playedElsewhere,
+  placeMoved, became, letGo, resigned, drawAgreed, drawClaimed, playedElsewhere, playedOn, sentBack,
   comeBackTo
 };

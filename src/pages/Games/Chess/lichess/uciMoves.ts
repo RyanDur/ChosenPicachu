@@ -1,11 +1,13 @@
 import {failure, has, maybe, Maybe, Result, success} from '@ryandur/sand';
-import {Move, Square, squares} from '../model';
+import {Move, Promoted, Square, squares} from '../model';
 
 type Unreadable = 'unreadable';
 
 const becoming: Readonly<Partial<Record<string, Move['becomes']>>> = {
   q: 'queen', r: 'rook', b: 'bishop', n: 'knight'
 };
+
+const letters: Readonly<Record<Promoted, string>> = {queen: 'q', rook: 'r', bishop: 'b', knight: 'n'};
 
 const squareNamed = (name: string): Maybe<Square> => maybe(squares.inOrder.find(square => square === name));
 
@@ -23,4 +25,7 @@ const readFrom = (written: string): Maybe<readonly Move[]> => Result.reduce.all(
   success([])
 ).toMaybe();
 
-export const uciMoves = {readFrom};
+const written = ({from, to, becomes}: Move): string =>
+  `${from}${to}${maybe(becomes).map(kind => letters[kind]).orElse('')}`;
+
+export const uciMoves = {readFrom, written};
