@@ -1,10 +1,10 @@
 import {FC, useId} from 'react';
-import {has} from '@ryandur/sand';
 import {classes} from '@components';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {clocks, useClockChosen} from './clock';
 import {EachMoveClock} from './EachMoveClock';
 import {limitsMet, useLimitMet} from './limitMet';
+import {useTooFastOnline} from './useTooFastOnline';
 import {WholeGameClock} from './WholeGameClock';
 import './ClockChoice.css';
 
@@ -12,19 +12,13 @@ const kinds: readonly Choice<'none' | 'whole' | 'move'>[] = [
   {words: 'no clock', value: 'none'}, {words: 'whole game', value: 'whole'}, {words: 'each move', value: 'move'}
 ];
 
-type ClockChoiceProps = {readonly isOnline: boolean};
-
-export const ClockChoice: FC<ClockChoiceProps> = ({isOnline}) => {
+export const ClockChoice: FC = () => {
   const {'games-clock': kind, clock, chooses} = useClockChosen();
+  const {isTooFast, tooFastSaid} = useTooFastOnline();
   const {dispatch} = useLimitMet();
   const menuId = useId();
   const titleId = useId();
   const inWords = clocks.said(clock);
-  const enoughSaid = isOnline
-    ? clocks.enoughOnline(clock).map(enough =>
-      `Too fast for an online game. Lichess takes 3 minutes each or more here, or ${enough}.`).orElse('')
-    : '';
-  const isTooFast = has(enoughSaid);
   const picksAKind = (chosen: 'none' | 'whole' | 'move'): void => {
     dispatch(limitsMet.cleared());
     chooses({'games-clock': chosen});
@@ -32,7 +26,7 @@ export const ClockChoice: FC<ClockChoiceProps> = ({isOnline}) => {
   return <fieldset className="clock-choice">
     <legend className="clock-caption caption">Clock</legend>
     <button type="button" popoverTarget={menuId}
-      aria-label={`The clock: ${inWords}. ${isTooFast ? 'Too fast for an online game. ' : ''}Change it.`}
+      aria-label={`The clock: ${inWords}. ${isTooFast ? `${tooFastSaid} ` : ''}Change it.`}
       className={classes.of('clock-opener card rounded-corners paragraph attentive reachable',
         isTooFast ? 'refusal-outlined refusal-ink' : 'club-outlined ringed-when-open')}>
       <span className="capitalized ellipsis">{inWords}</span>
@@ -47,7 +41,7 @@ export const ClockChoice: FC<ClockChoiceProps> = ({isOnline}) => {
       </LegendLook.Provider>
       <section className="clock-body">
         {kind === 'none' && <p className="clock-lone paragraph muted-ink">Nobody runs out of time.</p>}
-        {kind === 'whole' && <WholeGameClock enoughSaid={enoughSaid}/>}
+        {kind === 'whole' && <WholeGameClock/>}
         {kind === 'move' && <EachMoveClock/>}
       </section>
       <section className="clock-foot club-grounded club-ruled-above">
