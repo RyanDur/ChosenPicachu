@@ -12,8 +12,9 @@ tell() {
 }
 notice=
 if top=$(git rev-parse --show-toplevel 2>/dev/null) && cd "$top" && [ -f .githooks/pre-push ]; then
-  stale=$(git config --local --get core.hooksPath)
-  [ -n "$stale" ] && [ ! -d "${stale/#\~/$HOME}" ] && git config --local --unset core.hooksPath
+  case $(git config --local --get core.hooksPath) in
+    scripts/git-hooks|.githooks) git config --local --unset core.hooksPath ;;
+  esac
   own=$(git config --get core.hooksPath)
   hooks=$(git rev-parse --git-common-dir)/hooks
   if [ -n "$own" ] && grep -qs '\.githooks/pre-push\|up-to-date rule' "${own/#\~/$HOME}/pre-push"; then
