@@ -1,0 +1,155 @@
+import {waitFor} from '@testing-library/react';
+import {Paths} from '@navigation';
+import {environment} from '@transport';
+import {heldClock} from '@__test_support/heldClock';
+import {challengesWaiting} from '../Chess/__test_support/challengesWaiting';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {sentChallenges} from '../Chess/lichess/__test_support/sentChallenges';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
+
+const aSecond = 1000;
+
+const behind = 'Lichess did not answer, so challenges may be missing here. This page keeps asking.';
+
+const opens = async (at: string = Paths.games) => {
+  const streams = sentChallenges.streamsAt(environment.lichessDomain);
+  const browser = signIn.siteBrowser();
+  signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+  const visit = signIn.gamesAt(at, signIn.asItIs, browser);
+  return {streams, stream: await streams.live(), visit};
+};
+
+const openedAgain = async (
+  streams: ReturnType<typeof sentChallenges.streamsAt>, time: number, after: number
+) => {
+  await heldClock.moves(after);
+  await waitFor(() => expect(streams.timesOpened()).toBe(time), {timeout: after * 2});
+  return streams.live();
+};
+
+describe('a challenge waiting for the player', () => {
+  test('should say who sent it and the game they propose', async () => {
+    const {stream} = await opens();
+
+    stream.sends(sentChallenges.waiting());
+
+    expect(await challengesWaiting.tags('marco_egret'))
+      .toEqual(['online', 'you play black', '10 minutes each, plus 5 seconds a move']);
+    expect(await challengesWaiting.board()).toBe('A board set up for a new game, with your color at the bottom');
+  });
+
+  test('should be counted on the Games tab', async () => {
+    const {stream} = await opens(`${Paths.games}?games-tab=friends`);
+
+    stream.sends(sentChallenges.waiting());
+
+    expect(await challengesWaiting.gamesTab('Games, 1 challenge waiting')).toBeVisible();
+  });
+
+  test('should stand with the others in the order they came', async () => {
+    const {stream} = await opens();
+
+    stream.sends(sentChallenges.waiting());
+    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+
+    expect(await challengesWaiting.gamesTab('Games, 2 challenges waiting')).toBeVisible();
+    expect(await challengesWaiting.names()).toEqual(['marco_egret challenges you', 'iris_mori challenges you']);
+  });
+
+  test('should say a rated game is rated', async () => {
+    const {stream} = await opens();
+
+    stream.sends(sentChallenges.waiting({isRated: true}));
+
+    expect(await challengesWaiting.tags()).toContain('rated');
+  });
+
+  test('should not give away the color Lichess drew', async () => {
+    const {stream} = await opens();
+
+    stream.sends(sentChallenges.waiting({isDrawn: true}));
+
+    expect(await challengesWaiting.tags()).toContain('you play either');
+    expect(await challengesWaiting.board()).toBe('A board set up for a new game');
+  });
+
+  test('should be from another player when they have no account', async () => {
+    const {stream} = await opens();
+
+    stream.sends(sentChallenges.fromSomeoneWithoutAnAccount());
+
+    expect(await challengesWaiting.names()).toEqual(['Another player challenges you']);
+  });
+
+  test('should leave when the other player cancels it', async () => {
+    const {stream} = await opens();
+    stream.sends(sentChallenges.waiting());
+    await challengesWaiting.card();
+
+    stream.sends(sentChallenges.canceled());
+
+    await waitFor(() => expect(challengesWaiting.areNone()).toBe(true));
+    expect(await challengesWaiting.gamesTab('Games')).toBeVisible();
+  });
+
+  test('should leave when the player signs out', async () => {
+    const {stream} = await opens();
+    stream.sends(sentChallenges.waiting());
+    await challengesWaiting.card();
+    signIn.accessTaken();
+
+    await signIn.opensTheAccount();
+    await signIn.signsOut();
+
+    await waitFor(() => expect(challengesWaiting.areNone()).toBe(true));
+  });
+});
+
+describe('hearing that a challenge arrives', () => {
+  test('should be said when it arrives while the page is open', async () => {
+    const {stream} = await opens();
+
+    stream.sends(sentChallenges.arriving());
+
+    expect(await challengesWaiting.said('marco_egret challenges you.')).toBeInTheDocument();
+  });
+
+  test('should not be said of one that was waiting already', async () => {
+    const {stream} = await opens();
+
+    stream.sends(sentChallenges.waiting());
+
+    await challengesWaiting.card();
+    expect(challengesWaiting.saidIfAny('marco_egret challenges you.')).not.toBeInTheDocument();
+  });
+});
+
+describe('challenges when Lichess stops answering', () => {
+  const losesTheStreamTwice = async () => {
+    heldClock.hold();
+    onTestFinished(() => void vi.useRealTimers());
+    const opened = await opens();
+    opened.stream.sends(sentChallenges.waiting());
+    await challengesWaiting.card();
+    opened.stream.breaks();
+    const second = await openedAgain(opened.streams, 2, aSecond);
+    expect(chessDashboard.saysIfAny(behind)).not.toBeInTheDocument();
+    second.breaks();
+    await chessDashboard.says(behind);
+    return opened;
+  };
+
+  test('should stay, and the page say some may be missing, once a second try fails', async () => {
+    await losesTheStreamTwice();
+
+    expect(await challengesWaiting.card()).toBeVisible();
+  });
+
+  test('should no longer say so once Lichess answers', async () => {
+    const {streams} = await losesTheStreamTwice();
+
+    (await openedAgain(streams, 3, 2 * aSecond)).staysOpen();
+
+    await waitFor(() => expect(chessDashboard.saysIfAny(behind)).not.toBeInTheDocument());
+  });
+});

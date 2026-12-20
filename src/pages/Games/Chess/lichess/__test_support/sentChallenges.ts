@@ -10,6 +10,10 @@ type Sent = {
   readonly to?: string;
   readonly theirSide?: 'white' | 'black';
   readonly timeControl?: Line;
+  readonly speed?: string;
+  readonly variant?: string;
+  readonly isRated?: boolean;
+  readonly isDrawn?: boolean;
 };
 
 const tenAndFive = {type: 'clock', limit: 600, increment: 5, show: '10+5'};
@@ -17,15 +21,19 @@ const tenAndFive = {type: 'clock', limit: 600, increment: 5, show: '10+5'};
 const account = (name: string): Line => ({id: name.toLowerCase(), name, rating: 1500});
 
 // the fields lila's JsonView.scala writes for a challenge; `finalColor` is the challenger's
-const written = (
-  {id = 'Xe0KZgVJ', from = 'marco_egret', to = 'Ryan_D', theirSide = 'white', timeControl = tenAndFive}: Sent
-): Line => ({
-  id, status: 'created', challenger: account(from), destUser: account(to), rated: false, speed: 'rapid',
-  variant: {key: 'standard', name: 'Standard'}, timeControl, color: theirSide, finalColor: theirSide
+const written = ({
+  id = 'Xe0KZgVJ', from = 'marco_egret', to = 'Ryan_D', theirSide = 'white', timeControl = tenAndFive,
+  speed = 'rapid', variant = 'standard', isRated = false, isDrawn = false
+}: Sent): Line => ({
+  id, status: 'created', challenger: account(from), destUser: account(to), rated: isRated, speed,
+  variant: {key: variant, name: variant}, timeControl, color: isDrawn ? 'random' : theirSide, finalColor: theirSide
 });
 
 // lila's EventStream.scala adds `compat` to a challenge that comes now, and not to one that was waiting already
 const waiting = (sent: Sent = {}): Line => ({type: 'challenge', challenge: written(sent)});
+
+const fromSomeoneWithoutAnAccount = (): Line =>
+  ({type: 'challenge', challenge: {...written({}), challenger: null}});
 
 const arriving = (sent: Sent = {}): Line => ({...waiting(sent), compat: {bot: false, board: true}});
 
@@ -43,4 +51,6 @@ const refuses = (lichess: string, token: string): void =>
       ? HttpResponse.json({error: 'no such token'}, {status: 401})
       : undefined));
 
-export const sentChallenges = {waiting, arriving, canceled, declined, gameStarts, streamsAt, refuses};
+export const sentChallenges = {
+  waiting, fromSomeoneWithoutAnAccount, arriving, canceled, declined, gameStarts, streamsAt, refuses
+};

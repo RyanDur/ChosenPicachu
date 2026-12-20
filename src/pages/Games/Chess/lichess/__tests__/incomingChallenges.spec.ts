@@ -35,13 +35,13 @@ describe('hearing the challenges sent to the player', () => {
     vi.useRealTimers();
   });
 
-  test('should tell who challenges the player, the side left to the player, and the clock', async () => {
+  test('should tell who challenges the player, the color left to the player, and the clock', async () => {
     const {streams, told} = listens();
 
     (await streams.opens(1)).sends(sentChallenges.waiting());
 
     expect(await told(1)).toEqual({type: 'waiting', challenges: [{
-      id: 'Xe0KZgVJ', challenger: 'marco_egret', side: 'black',
+      id: 'Xe0KZgVJ', challenger: 'marco_egret', color: 'black', isRated: false,
       clock: {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 5}
     }]});
     expect(streams.tokens).toEqual(['Bearer lio_madeUp']);
@@ -60,6 +60,25 @@ describe('hearing the challenges sent to the player', () => {
 
   test('should tell no clock for a game without one', async () => {
     expect(await clockToldOf({type: 'unlimited'})).toBeUndefined();
+  });
+
+  const whyNotPlayedOf = async (sent: Parameters<typeof sentChallenges.waiting>[0]): Promise<unknown> => {
+    const {streams, told} = listens();
+    (await streams.opens(1)).sends(sentChallenges.waiting(sent));
+    const news = await told(1);
+    return news.type === 'waiting' && news.challenges[0].whyNotPlayed;
+  };
+
+  test('should tell that bullet is too fast for this site', async () => {
+    expect(await whyNotPlayedOf({speed: 'bullet'})).toBe('tooFast');
+  });
+
+  test('should tell that blitz is not', async () => {
+    expect(await whyNotPlayedOf({speed: 'blitz'})).toBeUndefined();
+  });
+
+  test('should tell a game that is not standard chess, however fast', async () => {
+    expect(await whyNotPlayedOf({variant: 'chess960', speed: 'bullet'})).toBe('notStandard');
   });
 
   test('should pass over a challenge the player sent', async () => {

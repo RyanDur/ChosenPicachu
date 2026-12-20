@@ -1,7 +1,26 @@
 import {FC} from 'react';
+import {empty, not} from '@ryandur/sand';
 import {useWaiting} from './useWaiting';
+import {WaitingChallenge} from './WaitingChallenge';
+import {waiting} from './waiting';
+import './WaitingForYou.css';
 
 const elsewhere = 'Challenges arrive in the other tab where this site is open.';
 
-export const WaitingForYou: FC = () =>
-  useWaiting().isHeardInAnotherTab && <p className="paragraph muted-ink">{elsewhere}</p>;
+const behind = 'Lichess did not answer, so challenges may be missing here. This page keeps asking.';
+
+const headingId = 'chess-waiting';
+
+export const WaitingForYou: FC = () => {
+  const held = useWaiting();
+  return <>
+    {held.isHeardInAnotherTab && <p className="paragraph muted-ink">{elsewhere}</p>}
+    {not(empty(held.challenges)) && <section className="dashboard-part" aria-labelledby={headingId}>
+      <h3 className="serif sub-title bold" id={headingId}>Waiting for you</h3>
+      <ul className="waiting-challenges">
+        {held.challenges.map(challenge => <WaitingChallenge key={challenge.id} challenge={challenge}/>)}
+      </ul>
+    </section>}
+    {waiting.isBehind(held) && <p className="paragraph muted-ink">{behind}</p>}
+  </>;
+};

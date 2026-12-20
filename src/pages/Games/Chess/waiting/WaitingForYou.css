@@ -1,0 +1,5 @@
+.waiting-challenges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 44rem), 1fr));
+  gap: var(--base-x-1_5);
+}
