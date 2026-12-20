@@ -9,8 +9,16 @@ const movesCard = (page: Page): Locator => page.getByRole('region', {name: 'Move
 
 const opensTheMenu = (page: Page): Promise<void> => page.getByRole('button', {name: 'Game', exact: true}).click();
 
+const region = (page: Page): Locator =>
+  page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+
 export const chessGame = {
-  region: (page: Page): Locator => page.getByRole('region', {name: 'A game of chess for two players at this screen'}),
+  region,
+  saysInTheGame: (page: Page, words: string): Locator => region(page).getByRole('paragraph').filter({hasText: words}),
+  announced: (page: Page): Locator => region(page).getByRole('status'),
+  sides: (page: Page): Locator => page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'),
+  showDetails: (page: Page): Locator => page.getByRole('button', {name: 'Show details'}),
+  piece: (page: Page, name: string): Locator => board(page).getByRole('button', {name, exact: true}),
   board,
   square: (page: Page, name: string): Locator => board(page).getByRole('button', {name: new RegExp(`^${name},`)}),
   stepsUnderTheBoard: (page: Page): Locator => page.getByRole('group', {name: 'Step through the game', exact: true}),
@@ -20,6 +28,14 @@ export const chessGame = {
   blackResigns: async (page: Page): Promise<void> => {
     await opensTheMenu(page);
     await page.getByRole('button', {name: 'Black resigns'}).click();
+  },
+  whiteResigns: async (page: Page): Promise<void> => {
+    await opensTheMenu(page);
+    await page.getByRole('button', {name: 'White resigns'}).click();
+  },
+  claimsADraw: async (page: Page): Promise<void> => {
+    await opensTheMenu(page);
+    await page.getByRole('button', {name: 'Claim a draw'}).click();
   },
   offersADraw: async (page: Page): Promise<void> => {
     await opensTheMenu(page);
