@@ -316,7 +316,8 @@ describe('the listing of the fetch and the join', () => {
       ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
       ['transport/http.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/http.ts'],
       ['transport/refusals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/refusals.ts'],
-      ['transport/decoded.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/decoded.ts']
+      ['transport/decoded.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/decoded.ts'],
+      ['Market/periods.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/periods.ts']
     ]);
   });
 });
@@ -345,10 +346,14 @@ describe('the join the past part', () => {
     expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
   });
 
-  test('shows the code that holds the periods', async () => {
+  test('says under each piece of the code that holds the periods what it means, and when it runs', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    expect(await joinThePast.periodsToldSamples()).not.toEqual([]);
+    expect(await joinThePast.periodsToldSteps()).toEqual([
+      ['Each period has a length of time and a bucket length for a candle', 'Runs once, when the page’s script starts.'],
+      ['The chart keeps the candles that opened within the period’s length of the newest one, so it holds at most the '
+        + 'length divided by the bucket', 'Runs each time a chart works out its candles.']
+    ]);
   });
 
   test('sends the reader to part 1, where a candle is defined', async () => {

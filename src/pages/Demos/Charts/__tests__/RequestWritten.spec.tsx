@@ -67,7 +67,8 @@ describe('the request, written', () => {
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbase-history.ts'],
       ['Market/historyWithTypeScriptAlone.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/historyWithTypeScriptAlone.ts'],
-      ['transport/refusals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/refusals.ts']
+      ['transport/refusals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/refusals.ts'],
+      ['Market/periods.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/periods.ts']
     ]);
   });
 
