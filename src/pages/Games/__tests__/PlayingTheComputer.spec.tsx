@@ -48,13 +48,26 @@ const shows = (name: string): Promise<void> =>
   waitFor(async () => expect(await chessBoard.nameOf(name.slice(0, 2))).toBe(name));
 
 describe('playing a move against the computer', () => {
-  test('should show the move at once, and send it to Lichess once', async () => {
+  test('should show the move at once, and send it to Lichess', async () => {
     const {sending} = await opensTheBoard();
 
     await chessBoard.whitePlays();
 
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
     await waitFor(() => expect(sending.sent).toEqual(['e2e4']));
+  });
+
+  test('should send a move to Lichess once, with the next move right behind it', async () => {
+    const {sending, stream} = await opensTheBoard();
+    await chessBoard.whitePlays();
+    await sending.takes();
+    stream.sends(lichessGame.state('e2e4 g8f6'));
+    await shows('f6, black knight');
+
+    await chessBoard.pressInTurn('d2', 'd4');
+
+    await waitFor(() => expect(sending.sent).toHaveLength(2));
+    expect(sending.sent).toEqual(['e2e4', 'd2d4']);
   });
 
   test('should show the computer’s answer', async () => {
