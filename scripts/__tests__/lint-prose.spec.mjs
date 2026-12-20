@@ -326,6 +326,24 @@ tester.run('within-the-limit', prose.rules['within-the-limit'], {
       errors: [{messageId: 'long'}]
     },
     {
+      name: 'should leave the line below alone when the long one ends in an element, where JSX shows no space',
+      code: `const said = <p>\n  ${seventeenWords} one <a className="signpost" href="/">two</a>\n  , and three\n</p>;`,
+      output: `const said = <p>\n  ${seventeenWords}\n  one <a className="signpost" href="/">two</a>\n  , and three\n</p>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
+      name: 'should leave the line below alone when the long one ends in an expression',
+      code: `const said = <p>\n  ${seventeenWords} one <b className="bold">two</b> {count}\n  s are\n</p>;`,
+      output: `const said = <p>\n  ${seventeenWords}\n  one <b className="bold">two</b> {count}\n  s are\n</p>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
+      name: 'should leave the line below alone when only a space follows the last element',
+      code: `const said = <p>\n  ${seventeenWords} one <a className="signpost" href="/">two</a> \n  three\n</p>;`,
+      output: `const said = <p>\n  ${seventeenWords}\n  one <a className="signpost" href="/">two</a> \n  three\n</p>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
       name: 'should break a long line in a file written with CRLF',
       code: `const said = <p>\r\n  ${seventeenWords} ${half}\r\n  four\r\n</p>;`,
       output: `const said = <p>\r\n  ${'words '.repeat(19).trim()}\r\n  ${'words '.repeat(8)}four\r\n</p>;`,
