@@ -1,5 +1,5 @@
 import {FC, KeyboardEvent} from 'react';
-import {nothing} from '@ryandur/sand';
+import {maybe, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
 import {game, Offer, pieces, Square, squares} from './model';
 import {useChessGame} from './Context';
@@ -9,6 +9,7 @@ import {pieceLook} from './pieceLook';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from './promotionId';
 import {squareWood} from './squareWood';
+import {turnedBoard} from './turnedBoard';
 import './ChessBoard.css';
 
 const offerLook: Readonly<Record<Offer, string>> = {
@@ -18,9 +19,10 @@ const offerLook: Readonly<Record<Offer, string>> = {
 };
 
 export const ChessBoard: FC = () => {
-  const {played, reading, dispatch} = useChessGame();
+  const {played, reading, sideAtTheBottom, dispatch} = useChessGame();
   const {place} = played;
   const ended = reading.hasEnded();
+  const turned = maybe(sideAtTheBottom).map(turnedBoard.withAtTheBottom).orElse('');
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
     if (event.key === 'Escape') dispatch(game.letGo());
@@ -31,7 +33,8 @@ export const ChessBoard: FC = () => {
       boardButtons.on(event.currentTarget, to).map(button => button.focus());
     });
   };
-  return <fieldset className="chess-board wood-framed rounded-corners borderless" onKeyDown={keyPressed}
+  return <fieldset className={classes.of('chess-board wood-framed rounded-corners borderless', turned)}
+    onKeyDown={keyPressed}
     aria-describedby="chess-board-keys">
     <legend className="off-screen">The board</legend>
     <p className="off-screen" id="chess-board-keys">

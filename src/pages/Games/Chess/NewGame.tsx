@@ -9,6 +9,7 @@ import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
 import {KeptWhere} from './KeptWhere';
 import {ColorAsked, signInDialogId, useHeldFocus, usePlayer, WhyNotStarted} from './lichess';
+import {turnedBoard} from './turnedBoard';
 import {useNewGame} from './useNewGame';
 import './NewGame.css';
 
@@ -36,10 +37,6 @@ const colors: readonly Choice<ColorAsked>[] = [
   {words: 'white', value: 'white'}, {words: 'either', value: 'either'}, {words: 'black', value: 'black'}
 ];
 
-const bottomOfTheBoard: Record<ColorAsked, string> = {
-  white: 'white-at-the-bottom', either: 'white-at-the-bottom', black: 'black-at-the-bottom'
-};
-
 const goLook = 'new-game-go club-pressable borderless rounded-corners paragraph bold reachable';
 
 export const NewGame: FC = () => {
@@ -62,7 +59,9 @@ export const NewGame: FC = () => {
   const signInFirst = <>Lichess’s computer needs you signed in.</>;
 
   return <section className="new-game card club-outlined club-choices rounded-corners" aria-label="New game">
-    <BoardDiagram className={againstTheComputer ? bottomOfTheBoard[color] : undefined}/>
+    <BoardDiagram className={againstTheComputer
+      ? turnedBoard.withAtTheBottom(color === 'black' ? 'black' : 'white')
+      : undefined}/>
     <LegendLook.Provider value="caption">
       <PillGlider className="new-game-choice new-game-players" label="Players" name="players"
         choices={playersOffered} chosen={players} onChosen={forPlayers}/>
