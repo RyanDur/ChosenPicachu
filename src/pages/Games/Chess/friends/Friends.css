@@ -21,7 +21,9 @@
   .friends-rows {
     align-self: stretch;
     min-block-size: 0;
-    overflow: auto;
+    /* names break anywhere, so nothing in the list is wider than it; WebKit rounds the table's fraction of a pixel
+       up and would scroll the list one pixel sideways */
+    overflow: hidden auto;
   }
 
   .friends-table {
