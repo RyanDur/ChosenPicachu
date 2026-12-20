@@ -64,11 +64,11 @@
     --note-room: calc(2 * var(--body-leading) * var(--text-body) + var(--above-each));
     --card-row: 1fr;
 
-    grid-template-rows: repeat(3, auto) minmax(var(--note-room), auto) minmax(0, var(--card-row));
+    grid-template-rows: repeat(4, auto) var(--note-room) minmax(0, var(--card-row));
     row-gap: 0;
     align-content: start;
 
-    .chess-note { grid-row: 4; }
+    .chess-note { grid-row: 4 / span 2; }
 
     .chess-board,
     .chess-note:not(:empty),
@@ -76,7 +76,7 @@
     .moves-card { margin-block-start: var(--above-each); }
 
     .moves-card {
-      grid-row: 5;
+      grid-row: 6;
       align-self: start;
     }
 
