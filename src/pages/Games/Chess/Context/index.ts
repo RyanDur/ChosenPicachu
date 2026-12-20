@@ -5,4 +5,5 @@ export type {Refused, Unanswered} from './following';
 export {StillGame} from './StillGame';
 export {useChessGame} from './useChessGame';
 export {useFollowedGame} from './useFollowedGame';
+export {useGameKind} from './useGameKind';
 export {useStillGame} from './useStillGame';
