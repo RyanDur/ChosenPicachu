@@ -350,7 +350,7 @@ describe('following a game on Lichess', () => {
     expect(asked).toHaveLength(1);
   });
 
-  test('should say the game could not be read when neither seat is the player’s', async () => {
+  test('should say the game is not one of the player’s when neither seat is theirs', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const {news} = follows();
 
@@ -358,7 +358,7 @@ describe('following a game on Lichess', () => {
       ...lichessGame.full(''), white: {id: 'ann', name: 'Ann'}, black: {id: 'sam', name: 'Sam'}
     });
 
-    await vi.waitFor(() => expect(news).toEqual([{type: 'unreadable'}]));
+    await vi.waitFor(() => expect(news).toEqual([{type: 'notFound'}]));
   });
 
   test('should say the game is not standard when it did not start from the usual position', async () => {

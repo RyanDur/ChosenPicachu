@@ -90,7 +90,7 @@ const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews
           following.dispatch(followingChange.opened({side, opponent, clock}));
           stands({side, opponent, clock}, standing);
         },
-        () => gone({type: gameLines.whyNotOpened(line)})
+        () => gone({type: gameLines.whyNotOpened(line, player)})
       );
       return;
     }
