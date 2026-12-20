@@ -4,7 +4,7 @@ import {chessGame, chessMoves, openAChessGame, pressTab, siteFrame} from './__te
 
 const promotion = (page: Page) => page.getByRole('dialog', {name: 'The pawn becomes a'});
 
-const kept = (page: Page) => page.getByRole('list', {name: 'Boards'}).getByRole('listitem')
+const kept = (page: Page) => page.getByRole('list', {name: 'Anonymous boards on this browser'}).getByRole('listitem')
   .filter({has: page.getByRole('heading')});
 
 const openTheDashboard = async (page: Page): Promise<void> => {
@@ -39,7 +39,7 @@ test('players who go Back before a move find no game kept', async ({page}) => {
 
   await page.goBack();
 
-  await expect(page.getByText('No games are kept in this browser yet.')).toBeVisible();
+  await expect(page.getByText('None yet.')).toBeVisible();
 });
 
 test('players who reload are in the same game as it stood', async ({page}) => {
@@ -242,7 +242,7 @@ test('a player who removes the last game lands on the Boards heading', async ({p
 
   await removesIt(page);
 
-  await expect(page.getByText('No games are kept in this browser yet.')).toBeVisible();
+  await expect(page.getByText('None yet.')).toBeVisible();
   await expect(page.getByRole('heading', {name: 'Boards', exact: true})).toBeFocused();
 });
 
@@ -256,5 +256,5 @@ test('a game removed in one tab leaves the other, and does not come back', async
 
   await expect(page.getByText('That game is not kept in this browser.')).toBeVisible();
   await page.reload();
-  await expect(page.getByText('No games are kept in this browser yet.')).toBeVisible();
+  await expect(page.getByText('None yet.')).toBeVisible();
 });

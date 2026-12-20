@@ -3,7 +3,11 @@ import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {has, is, not} from '@ryandur/sand';
 
-const boards = async (): Promise<HTMLElement> => screen.findByRole('list', {name: 'Boards'});
+type BoardsListed = 'Your boards' | 'Anonymous boards on this browser';
+
+const anonymous: BoardsListed = 'Anonymous boards on this browser';
+
+const boards = async (listed: BoardsListed): Promise<HTMLElement> => screen.findByRole('list', {name: listed});
 
 const part = (name: string): Promise<HTMLElement> => screen.findByRole('region', {name});
 
@@ -11,11 +15,11 @@ const says = (words: string): Promise<HTMLElement> => screen.findByText(words);
 
 const starts = async (): Promise<void> => userEvent.click(await screen.findByRole('link', {name: 'Start a game'}));
 
-const cards = async (): Promise<HTMLElement[]> =>
-  within(await boards()).getAllByRole('listitem').filter(item => is(within(item).queryAllByRole('heading').length));
+const cards = async (listed: BoardsListed = anonymous): Promise<HTMLElement[]> =>
+  within(await boards(listed)).getAllByRole('listitem').filter(item => is(within(item).queryAllByRole('heading').length));
 
-const diagrams = async (): Promise<string[]> =>
-  within(await boards()).getAllByRole('img').map(diagram => computeAccessibleName(diagram));
+const diagrams = async (listed: BoardsListed = anonymous): Promise<string[]> =>
+  within(await boards(listed)).getAllByRole('img').map(diagram => computeAccessibleName(diagram));
 
 const linkOfTheFirst = async (): Promise<HTMLElement> => within((await cards())[0]).getByRole('link');
 
@@ -34,7 +38,16 @@ const boardsHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {
 const heard = (): string[] => within(screen.getByRole('region', {name: 'Boards'})).getAllByRole('status')
   .map(({textContent}) => textContent).filter(has);
 
-const hasNoBoards = (): boolean => not(screen.queryAllByRole('list', {name: 'Boards'}).length);
+const eitherList = /^Your boards$|^Anonymous boards on this browser$/;
 
-export const chessDashboard = {part, says, starts, cards, diagrams, continuesTheFirst, replaysTheFirst, tagsOfTheFirst,
-  linkOfTheFirst, hasNoBoards, boardsHeading, heard};
+const hasNoBoards = (): boolean => not(screen.queryAllByRole('list', {name: eitherList}).length);
+
+const headings = async (): Promise<(string | null)[]> =>
+  within(await part('Boards')).getAllByRole('heading').map(({textContent}) => textContent);
+
+const saysIfAny = (words: string): HTMLElement | null => screen.queryByText(words);
+
+export const chessDashboard = {
+  part, says, saysIfAny, headings, starts, cards, diagrams, continuesTheFirst, replaysTheFirst, tagsOfTheFirst,
+  linkOfTheFirst, hasNoBoards, boardsHeading, heard
+};

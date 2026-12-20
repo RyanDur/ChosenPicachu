@@ -4,6 +4,7 @@ import {freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
 import {KeptGame, keptGames} from '../Chess/kept';
 
 const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
@@ -40,19 +41,23 @@ describe('the chess dashboard', () => {
   test('should say when no games are kept', async () => {
     open(aBrowserHolding());
 
-    expect(await chessDashboard.says(
-      'No games are kept in this browser yet. ' +
-      'A game you start is kept here from its first move, so you can leave it and come back.'
-    )).toBeVisible();
+    expect(await chessDashboard.says('None yet.')).toBeVisible();
     expect(chessDashboard.hasNoBoards()).toBe(true);
   });
 
-  test('should say who can see the games kept', async () => {
+  test('should say who can see the anonymous games', async () => {
     open(aBrowserHolding(afterOneMove));
 
-    expect(await chessDashboard.says(
-      'Games kept in this browser. Everyone who uses this browser can see them.'
-    )).toBeVisible();
+    expect(await chessDashboard.says('Games played at this screen while signed out. ' +
+      'Everyone who uses this browser can see them, play them back and remove them.')).toBeVisible();
+  });
+
+  test('should say, in place of any list, that a browser keeps no games when it lets nothing be kept', async () => {
+    openWithStorageBlocked(Paths.games);
+
+    expect(await chessDashboard.says('This browser does not let this site keep games. ' +
+      'You can still play, but a game is gone when you leave it.')).toBeVisible();
+    expect(await chessDashboard.headings()).toEqual(['Boards']);
   });
 
   test('should list a kept game with whose move it is and how many were played', async () => {
@@ -152,9 +157,8 @@ describe('the chess dashboard', () => {
   test('should not say that no games are kept when it cannot read the one there is', async () => {
     open(aBrowserWithUnreadable(['torn', '{"moves":']));
 
-    expect(await chessDashboard.says(
-      'Games kept in this browser. Everyone who uses this browser can see them.'
-    )).toBeVisible();
+    await chessDashboard.boardsHeading();
+    expect(chessDashboard.saysIfAny('None yet.')).toBeNull();
   });
 
   test('should count the kept games it cannot read', async () => {

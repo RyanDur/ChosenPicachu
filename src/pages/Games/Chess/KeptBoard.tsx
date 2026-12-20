@@ -19,7 +19,7 @@ export const KeptBoard: FC = () => {
   const gameInWords = `${standingId} ${movesPlayedId}`;
   return <li className={classes.of('board-card club-outlined rounded-corners', ended ? 'club-settled' : 'card')}>
     <BoardDiagram/>
-    <h4 className="paragraph bold">White against Black</h4>
+    <h5 className="paragraph bold">White against Black</h5>
     <ul className="board-tags" aria-label="How this game was set up">
       <li className="board-tag card club-outlined round-ended caption">local</li>
     </ul>
