@@ -1,7 +1,7 @@
-import {FC, PropsWithChildren, useEffect, useEffectEvent, useState} from 'react';
+import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {has, not} from '@ryandur/sand';
 import {usePlayer} from '../lichess';
-import {OnlineGames, onlineGames} from './onlineGames';
+import {onlineGames, OnlineGamesChange} from './onlineGames';
 import {TheOnlineGames} from './theOnlineGames';
 
 const askedUntilLeaving = (asks: (leaving: AbortSignal) => void): () => void => {
@@ -13,10 +13,10 @@ const askedUntilLeaving = (asks: (leaving: AbortSignal) => void): () => void => 
 export const OnlineGamesContext: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, listsGames} = usePlayer();
   const player = signedInAs().orElse('');
-  const [lastHeard, setLastHeard] = useState(() => onlineGames.asking(player));
+  const [online, dispatch] = useReducer(onlineGames.reduce, onlineGames.asking(player));
   const asks = useEffectEvent((leaving: AbortSignal): void => {
-    const hears = (heard: OnlineGames): void => {
-      if (not(leaving.aborted)) setLastHeard(heard);
+    const hears = (change: OnlineGamesChange): void => {
+      if (not(leaving.aborted)) dispatch(change);
     };
     listsGames(leaving)
       .onSuccess(games => hears(onlineGames.listed(player, games)))
@@ -25,7 +25,5 @@ export const OnlineGamesContext: FC<PropsWithChildren> = ({children}) => {
       });
   });
   useEffect(() => has(player) ? askedUntilLeaving(asks) : undefined, [player]);
-  return <TheOnlineGames.Provider value={lastHeard.player === player ? lastHeard : onlineGames.asking(player)}>
-    {children}
-  </TheOnlineGames.Provider>;
+  return <TheOnlineGames.Provider value={onlineGames.about(online, player)}>{children}</TheOnlineGames.Provider>;
 };
