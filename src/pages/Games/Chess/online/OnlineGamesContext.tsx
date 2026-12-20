@@ -1,8 +1,15 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
-import {has, not} from '@ryandur/sand';
-import {usePlayer} from '../lichess';
-import {onlineGames, OnlineGamesChange} from './onlineGames';
+import {has, Maybe, not, nothing, some} from '@ryandur/sand';
+import {usePlayer, WhyNotListed} from '../lichess';
+import {onlineGames, OnlineGamesChange, WhyMissing} from './onlineGames';
 import {TheOnlineGames} from './theOnlineGames';
+
+const gamesMissingFor: Record<WhyNotListed, Maybe<WhyMissing>> = {
+  signedOut: nothing(),
+  signInEnded: nothing(),
+  busy: some<WhyMissing>('busy'),
+  silent: some<WhyMissing>('silent')
+};
 
 const askedUntilLeaving = (asks: (leaving: AbortSignal) => void): () => void => {
   const leaving = new AbortController();
@@ -23,8 +30,8 @@ export const OnlineGamesContext: FC<PropsWithChildren> = ({children}) => {
     const askedAt = Date.now();
     listsGames(leaving)
       .onSuccess(games => hears(onlineGames.listed(player, games, askedAt)))
-      .onFailure(why => {
-        if (why !== 'signedOut' && why !== 'signInEnded') hears(onlineGames.notListed(player, why));
+      .onFailure(reason => {
+        gamesMissingFor[reason].map(why => hears(onlineGames.notListed(player, why)));
       });
   });
   useEffect(() => askedUntilLeaving(asks), [player]);
