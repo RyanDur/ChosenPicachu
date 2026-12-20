@@ -27,6 +27,8 @@
 
   .new-game-choice .pill { padding-inline: 0; }
 
+  .new-game-level .pill { min-inline-size: 0; }
+
   .new-game-players { grid-area: players; }
 
   .new-game-where { grid-area: where; }
@@ -90,7 +92,5 @@
     > .board-diagram { display: none; }
 
     .new-game-said { align-self: start; }
-
-    .new-game-level .pill { min-inline-size: 0; }
   }
 }
