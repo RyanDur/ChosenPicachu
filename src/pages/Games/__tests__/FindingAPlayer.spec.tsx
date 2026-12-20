@@ -175,6 +175,17 @@ describe('searching Lichess', () => {
     expect(friendsTab.offered()).toEqual(['Follow ryan_dahl']);
   });
 
+  test('should say so when the player is the only one found, whoever else their list has', async () => {
+    followedPlayers.areAt([followedPlayers.someone('not_ryan_d')]);
+    lichessSearch.finds({Ryan_D: 1400});
+    opensAs(all);
+
+    await friendsTab.searchesFor('ryan');
+
+    expect(await signIn.says('The only player found on Lichess is you.')).toBeVisible();
+    expect(await friendsTab.names()).toEqual(['not_ryan_d']);
+  });
+
   test('should still search the list when Lichess is busy', async () => {
     lichessSearch.isRefused(429);
     opensAs(all);
@@ -206,6 +217,20 @@ describe('searching Lichess', () => {
     expect(await friendsTab.followButton('iris_moreau')).toBeVisible();
     expect(await signIn.says('Lichess did not answer, so the ratings of the players found may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
+  });
+
+  test('should say nothing of missing ratings once nobody found is showing', async () => {
+    const missing = 'Lichess did not answer, so the ratings of the players found may be missing here. ' +
+      'Reload the page in a minute to ask again.';
+    lichessSearch.finds({iris_moreau: 1552});
+    lichessSearch.ratingsAreRefused(500);
+    opensAs(all);
+    await friendsTab.searchesFor('iris');
+    await signIn.says(missing);
+
+    await friendsTab.searchesFor('iri');
+
+    await waitFor(() => expect(signIn.saysIfAny(missing)).toBeNull());
   });
 });
 

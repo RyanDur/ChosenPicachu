@@ -36,9 +36,11 @@ const reasons: Record<WhyUnanswered, string> = {
 
 const inAList = new Intl.ListFormat('en-US', {type: 'conjunction'});
 
-const unansweredSaid = ({whyNotSeen, whyNotRated, whyStopped, latestWhy}: FriendsKnown): string => {
+const unansweredSaid = (
+  {whyNotSeen, whyNotRated, whyStopped, latestWhy}: FriendsKnown, found: readonly Friend[]
+): string => {
   const notSeen = whyNotSeen.map(why => reasons[why]).orElse('');
-  const notRated = whyNotRated.map(why => reasons[why]).orElse('');
+  const notRated = has(found) ? whyNotRated.map(why => reasons[why]).orElse('') : '';
   const stopped = whyStopped.map(why => reasons[why]).orElse('');
   const reasonsGiven = [notSeen, notRated, stopped].filter(has);
   const missing = inAList.format([
@@ -71,15 +73,16 @@ export const useFriends = (): Friends => {
     listed: ({listed}): string => listedSaid(listed),
     notListed: ({why}): string => missingSaid[why]
   });
+  const found = friendsKnown.notFollowedYet(known, search);
   const needsApproval: Record<FriendsPermission, boolean> = {given: wasRefused, notGiven: true, beingGiven: false};
   return {
     needsApproval: needsApproval[friendsPermission('follow:read')],
-    said: saidOfTheList || unansweredSaid(known),
+    said: saidOfTheList || unansweredSaid(known, found),
     isListed: listing.type === 'listed',
     opened: friendPages.opened(
       friendsKnown.matching(known, search), page, has(search) ? ' in your list that match' : ''
     ),
-    found: friendsKnown.notFollowedYet(known, search),
+    found,
     stoppedAsking: whyStopped.either(() => true, () => false),
     whenRated: ({rapid}, show, unrated) => maybe(rapid).map(show).orElse(unrated()),
     whenSeen: (name, show) => maybe(seen.get(name))
