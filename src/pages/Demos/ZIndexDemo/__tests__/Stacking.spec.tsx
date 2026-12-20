@@ -111,4 +111,35 @@ describe('the tab’s pile', () => {
     expect(stackingPile.markupIn(pile)).toHaveLength(1);
     expect(stackingPile.styleSheetIn(pile)).toHaveLength(1);
   });
+
+  test('should mark no line on Block', async () => {
+    render(<TestApp at={demosAt('z-index')}/>);
+
+    expect(stackingPile.markedIn(await demoPage.findExhibit('The pile'))).toEqual([]);
+  });
+
+  test('should mark no line on Inline', async () => {
+    render(<TestApp at={demosAt('z-index', '?demos-pile=inline')}/>);
+
+    expect(stackingPile.markedIn(await demoPage.findExhibit('The pile'))).toEqual([]);
+  });
+
+  test('should mark the line that makes the cards overlap on Overlap', async () => {
+    render(<TestApp at={demosAt('z-index', '?demos-pile=overlap')}/>);
+
+    expect(stackingPile.markedIn(await demoPage.findExhibit('The pile'))).toEqual(['position: absolute;']);
+  });
+
+  test('should mark no line on Z-index until a card is raised', async () => {
+    render(<TestApp at={demosAt('z-index', '?demos-pile=z-index')}/>);
+
+    expect(stackingPile.markedIn(await demoPage.findExhibit('The pile'))).toEqual([]);
+  });
+
+  test('should mark the raised card’s line and its z-index on Z-index', async () => {
+    render(<TestApp at={demosAt('z-index', '?demos-pile=z-index&demos-raised=second')}/>);
+
+    expect(stackingPile.markedIn(await demoPage.findExhibit('The pile')))
+      .toEqual(['<p class="card raised">Second</p>', 'z-index: 1;']);
+  });
 });

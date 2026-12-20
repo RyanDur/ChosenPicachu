@@ -9,5 +9,7 @@ export const stackingPile = {
   card,
   markupIn: exhibitSamples.html,
   styleSheetIn: exhibitSamples.css,
+  markedIn: (pile: HTMLElement): string[] =>
+    within(pile).queryAllByRole('mark').map(({textContent}) => textContent.trim()),
   raise: async (raised: HTMLElement, name: string): Promise<void> => userEvent.click(card(raised, name))
 };

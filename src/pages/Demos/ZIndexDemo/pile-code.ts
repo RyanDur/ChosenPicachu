@@ -23,7 +23,9 @@ export const pileCode: PileCode = {
   lineOf: (step, raised, card) => {
     if (step === 'block') return lines.plain(`<p>${names[card]}</p>`);
     if (step === 'inline') return lines.plain(`<span>${names[card]}</span>`);
-    return lines.plain(`<p class="${raised === card ? 'card raised' : 'card'}">${names[card]}</p>`);
+    return raised === card
+      ? {...lines.plain(`<p class="card raised">${names[card]}</p>`), marked: true}
+      : lines.plain(`<p class="card">${names[card]}</p>`);
   },
   linesAfterTheCards: step => moreOfThePage[step]
 };
