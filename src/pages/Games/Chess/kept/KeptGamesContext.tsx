@@ -15,6 +15,7 @@ export const KeptGamesContext: FC<PropsWithChildren> = ({children}) => {
   const theShelf = useMemo((): TheShelf => ({
     read: hydrated ? some(read) : nothing(),
     keep: shelf.keep,
+    copy: shelf.copy,
     remove: shelf.remove,
     onPlayedElsewhere: shelf.onPlayedElsewhere
   }), [hydrated, read, shelf]);
