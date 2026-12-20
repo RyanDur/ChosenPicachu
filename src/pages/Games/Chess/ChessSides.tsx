@@ -26,8 +26,7 @@ export const ChessSides: FC = () => {
       const beside = besideTheName(side);
       return <li key={side} className="chess-side bold"><span className="chess-side-said">{name}{
         has(color) && <> <span className="caption muted-ink">{color}</span></>}{
-        has(beside) && <> <span className={besideLook}>{beside}</span></>}</span>{
-        has(kind.clock) && <> <SideClock side={side} clock={kind.clock}/></>}</li>;
+        has(beside) && <> <span className={besideLook}>{beside}</span></>}</span> <SideClock side={side}/></li>;
     })}
   </ul>;
 };
