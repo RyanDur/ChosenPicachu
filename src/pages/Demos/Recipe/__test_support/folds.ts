@@ -18,8 +18,6 @@ export const recipeFolds = {
         throw new Error(`no step headed ${title}`);
       });
   },
-  stepTitled: (root: HTMLElement, title: string): HTMLElement => within(root).getByRole('heading', {name: title}),
-  queryStepTitled: (root: HTMLElement, title: string): HTMLElement | null => within(root).queryByRole('heading', {name: title}),
   tally: (fold: HTMLElement): HTMLElement => within(fold).getByText(/^\d+ steps?$/),
   queryTally: (fold: HTMLElement): HTMLElement | null => within(fold).queryByText(/^\d+ steps?$/),
   stepTitles: (fold: HTMLElement): string[] => within(within(fold).getByRole('list', {name: 'the steps'})).getAllByRole('listitem')
@@ -28,13 +26,5 @@ export const recipeFolds = {
     const fold = within(root).getByRole('group', {name: title});
     await userEvent.click(within(fold).getByRole('heading', {name: title}));
     return fold;
-  },
-  reveals: (root: HTMLElement): HTMLElement[] => within(root).getAllByRole('group', {name: 'how I built it'}),
-  revealed: async (step: HTMLElement): Promise<HTMLElement> => {
-    const reveal = within(step).getByRole('group', {name: 'how I built it'});
-    await userEvent.click(within(reveal).getByText('how I built it'));
-    return reveal;
-  },
-  sourceLink: (reveal: HTMLElement, name: string): HTMLElement => within(reveal).getByRole('link', {name}),
-  opened: (details: readonly HTMLElement[]): HTMLElement[] => details.filter(fold => fold.hasAttribute('open'))
+  }
 };
