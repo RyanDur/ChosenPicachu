@@ -181,7 +181,7 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.64.1-noble
       options: --user 1001
-    name: journeys (${{ matrix.browser }} ${{ matrix.shard }})
+    name: journeys (${{ matrix.browser }} ${{ matrix.shard }}${{ matrix.render == 'on' && ', rendered on the server' || '' }})
     strategy:
       fail-fast: false
       matrix:
@@ -195,6 +195,9 @@ jobs:
           - {browser: webkit, shard: 2/4}
           - {browser: webkit, shard: 3/4}
           - {browser: webkit, shard: 4/4}
+          # the stage builds the site its own way and renders each page when it is asked for, as npm run ssr does
+          - {browser: chromium, shard: 1/2, render: 'on'}
+          - {browser: chromium, shard: 2/2, render: 'on'}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -217,10 +220,11 @@ jobs:
       - name: Walk the journeys on the stub stage
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: journeys.json
+          STAGE_RENDER: ${{ matrix.render }}
         run: npx playwright test --project="${{ matrix.browser }}*" --shard=${{ matrix.shard }} --reporter=line,json
       - name: Read the journeys in the run
         if: always() && hashFiles('journeys.json') != ''
-        run: node scripts/playwright/summary.mjs "journeys, ${{ matrix.browser }} ${{ matrix.shard }}" journeys.json >> "$GITHUB_STEP_SUMMARY"
+        run: node scripts/playwright/summary.mjs "journeys, ${{ matrix.browser }} ${{ matrix.shard }}${{ matrix.render == 'on' && ', rendered on the server' || '' }}" journeys.json >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the traces of the journeys that failed
         if: failure()
         uses: actions/upload-artifact@v6

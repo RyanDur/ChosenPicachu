@@ -3,7 +3,9 @@ const {empty, has, maybe} = require('@ryandur/sand');
 
 const {assertionPatience} = require('./e2e/__test_support/patience.json');
 const devices = require('./e2e/__test_support/devices.json');
-const stage = `http://localhost:${maybe(process.env.STAGE_PORT).orElse(4517)}/ChosenPicachu/`;
+const stagePort = maybe(process.env.STAGE_PORT).orElse('4517');
+const stage = `http://localhost:${stagePort}/ChosenPicachu/`;
+const rendersOnTheServer = process.env.STAGE_RENDER === 'on';
 const smoke = '**/smoke.e2e.ts';
 const browserless = '**/names.e2e.ts';
 // WebKit stalls the next page load after a worker has run every a11y page
@@ -34,8 +36,10 @@ module.exports = defineConfig({
     trace: 'retain-on-failure'
   },
   webServer: {
-    command: 'node scripts/lighthouse/server.mjs',
+    command: rendersOnTheServer ? 'node scripts/ssr.mjs' : 'node scripts/lighthouse/server.mjs',
+    env: {STAGE_PORT: stagePort},
     url: stage,
+    timeout: 120_000,
     reuseExistingServer: empty(process.env.CI)
   },
   projects: [
