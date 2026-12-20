@@ -99,11 +99,11 @@
 .tab-path {
   font-size: var(--text-title);
 
-  @media (width <= 1100px) {
+  @media (--narrow-window) {
     font-size: var(--base-x-2);
   }
 
-  @media (width <= 1100px) and (height <= 600px) {
+  @media (--narrow-window) and (height <= 600px) {
     font-size: var(--text-title);
   }
 }
@@ -112,7 +112,7 @@
   font-size: var(--text-headline);
 }
 
-@media (width <= 1100px) {
+@media (--narrow-window) {
   .rail-path {
     font-size: var(--text-title);
   }
@@ -133,7 +133,7 @@
   }
 }
 
-@media (width <= 1100px) and (height <= 600px) {
+@media (--narrow-window) and (height <= 600px) {
   .rail-path,
   .rail-aside {
     font-size: var(--text-title);

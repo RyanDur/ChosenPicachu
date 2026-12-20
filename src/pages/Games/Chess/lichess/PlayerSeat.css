@@ -14,7 +14,7 @@
     min-inline-size: 0;
   }
 
-  @media (width <= 1100px) { margin-inline-end: 0; }
+  @media (--narrow-window) { margin-inline-end: 0; }
 }
 
 @media (width <= 1547px) {
