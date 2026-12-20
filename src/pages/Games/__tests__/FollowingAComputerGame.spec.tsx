@@ -4,6 +4,7 @@ import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/__test_support/newGame';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
@@ -236,6 +237,21 @@ describe('the address of a game this browser does not keep', () => {
     opensTheBoardIn(browser);
 
     expect(await signIn.says(signInFirst)).toBeVisible();
+  });
+
+  test('should leave the game for the plain dashboard when the player presses Sign out', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D', kept));
+    (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
+    await waitFor(async () => expect(await chessBoard.heard()).toBe('Your move.'));
+    signIn.accessTaken();
+    await signIn.opensTheAccount();
+
+    await signIn.signsOut();
+
+    await chessDashboard.boardsHeading();
+    expect(signIn.address()).toBe(Paths.games);
+    expect(chessDashboard.saysIfAny(signInFirst)).toBeNull();
   });
 
   test('should say the sign-in has ended, and ask for another, when Lichess refuses it', async () => {
