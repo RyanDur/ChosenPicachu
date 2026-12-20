@@ -1,13 +1,13 @@
 import {has, maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
-import {http, HTTPError} from '@transport';
+import {HTTPError} from '@transport';
 import {TimeLeft} from '../clock';
 import {pieces, Side} from '../model';
-import {bearing} from './bearing';
 import {FollowingChange, followingChange} from './followingChange';
 import {gameLines, Standing} from './gameLines';
 import {Rest} from './minuteOfRest';
+import {openStream, WhyBehind} from './openStream';
 import {Opponents} from './opponents';
 
 export type Position = {readonly type: 'position'} & Opponents & Standing;
@@ -16,7 +16,7 @@ type GameGone = {
   readonly type: 'signInEnded' | 'notFound' | 'tooFast' | 'notStandard' | 'unreadable';
 };
 
-type Behind = {readonly type: 'behind'; readonly why: 'busy' | 'silent'};
+type Behind = {readonly type: 'behind'; readonly why: WhyBehind};
 
 type FollowedBy = {readonly type: 'followedBy'; readonly tab: 'this' | 'another'};
 
@@ -30,32 +30,14 @@ type Asked = {
   readonly rest: Rest;
 };
 
-type Following = {
-  readonly linesHeard: number;
-  readonly isOpen: boolean;
-  readonly drops: number;
-  readonly opponents: Maybe<Opponents>;
-  readonly lastHeard: Maybe<Standing>;
-  readonly ended: boolean;
-};
+type Following = {readonly opponents: Maybe<Opponents>; readonly lastHeard: Maybe<Standing>};
+
+const initial: Following = {opponents: nothing(), lastHeard: nothing()};
 
 const reduce = (following: Following, change: FollowingChange): Following => unions.caseOf(change, 'type', {
-  lineHeard: (): Following => ({
-    ...following, linesHeard: following.linesHeard + 1, drops: following.isOpen ? 0 : following.drops
-  }),
-  opened: ({opponents}): Following => ({...following, isOpen: true, opponents: some(opponents)}),
-  stood: ({standing}): Following => ({...following, lastHeard: some(standing)}),
-  finished: (): Following => ({...following, ended: true}),
-  dropped: (): Following => ({...following, isOpen: false, drops: following.drops + 1}),
-  letGo: (): Following => ({...following, ended: true})
+  opened: ({opponents}): Following => ({...following, opponents: some(opponents)}),
+  stood: ({standing}): Following => ({...following, lastHeard: some(standing)})
 });
-
-// Lichess sends an empty line about every seven seconds, "to prevent the client and proxies from closing the stream"
-const silenceInMilliseconds = 20_000;
-
-const firstWaitInMilliseconds = 1000;
-
-const longestWaitInMilliseconds = 60_000;
 
 const goneFor: Partial<Record<HTTPError, GameGone>> = {
   [HTTPError.UNAUTHORIZED]: {type: 'signInEnded'},
@@ -64,26 +46,18 @@ const goneFor: Partial<Record<HTTPError, GameGone>> = {
   [HTTPError.BAD_REQUEST]: {type: 'tooFast'}
 };
 
-const millisecondsToWait = (drops: number): number =>
-  Math.min(longestWaitInMilliseconds, firstWaitInMilliseconds * 2 ** (drops - 1));
-
 const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews) => void): () => void => {
-  const initial: Following = {
-    linesHeard: 0, isOpen: false, drops: 0, opponents: nothing(), lastHeard: nothing(), ended: false
-  };
   const following = store<Following, FollowingChange>({slice: {initial, reduce}});
-  const lettingGo = new AbortController();
 
   const gone = (news: GameGone): void => {
-    following.dispatch(followingChange.letGo());
-    lettingGo.abort();
+    stream.letsGo();
     tell(news);
   };
 
   const stands = (opponents: Opponents, standing: Standing): void => {
     const {moves, ending, timeLeft, drawOfferedBy} = standing;
     following.dispatch(followingChange.stood(standing));
-    if (has(ending)) following.dispatch(followingChange.finished());
+    if (has(ending)) stream.finishes();
     // a game without a clock, or with days for a move, comes with times that say nothing
     const onTheClock = maybe(opponents.clock).and(maybe(timeLeft))
       .mBind(([clock, left]) => unions.someCaseOf(clock, 'type', {wholeGame: (): TimeLeft => left}));
@@ -100,6 +74,7 @@ const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews
     if (gameLines.isFirst(line)) {
       gameLines.firstIn(line, player).either(
         ({side, opponent, clock, ...standing}) => {
+          stream.settles();
           following.dispatch(followingChange.opened({side, opponent, clock}));
           stands({side, opponent, clock}, standing);
         },
@@ -111,49 +86,11 @@ const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews
     following.state.opponents.and(gameLines.whoDeclinedIn(line)).map(([opponents, by]) => declined(opponents, by));
   };
 
-  const rests = (): void => {
-    tell({type: 'behind', why: 'busy'});
-    rest.whenOver(opens);
-  };
-
-  const dropped = (error: HTTPError): void => {
-    if (following.state.ended) return;
-    rest.told(error);
-    maybe(goneFor[error]).either(gone, () => {
-      following.dispatch(followingChange.dropped());
-      if (rest.isOn()) return rests();
-      tell({type: 'behind', why: 'silent'});
-      setTimeout(opens, millisecondsToWait(following.state.drops));
-    });
-  };
-
-  const opens = (): void => {
-    if (following.state.ended) return;
-    if (rest.isOn()) return rests();
-    const connection = new AbortController();
-    const listens = (): void => {
-      const {linesHeard} = following.state;
-      setTimeout(() => {
-        if (following.state.linesHeard === linesHeard) connection.abort();
-      }, silenceInMilliseconds);
-    };
-    lettingGo.signal.addEventListener('abort', () => connection.abort(), {signal: connection.signal});
-    listens();
-    http.lines(`${lichess}/api/board/game/stream/${id}`, line => {
-      if (following.state.ended) return;
-      following.dispatch(followingChange.lineHeard());
-      listens();
-      hears(line);
-    }, {...bearing(token), signal: connection.signal})
-      .onSuccess(() => dropped(HTTPError.NETWORK_ERROR))
-      .onFailure(dropped);
-  };
-
-  opens();
-  return () => {
-    following.dispatch(followingChange.letGo());
-    lettingGo.abort();
-  };
+  const stream = openStream.listen<GameGone>(
+    {address: `${lichess}/api/board/game/stream/${id}`, token, rest, refusals: goneFor},
+    {hears, behind: why => tell({type: 'behind', why}), refused: tell}
+  );
+  return stream.letsGo;
 };
 
 export const followedGame = {listen};
