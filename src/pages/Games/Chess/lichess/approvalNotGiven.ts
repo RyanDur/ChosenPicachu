@@ -1,7 +1,7 @@
 import {WhyNotLeft} from './roundTrip';
 import {WhySignedOut} from './playerSignIn';
 
-export const approvalNotGiven: Record<Exclude<WhySignedOut, 'declined'> | WhyNotLeft, string> = {
+export const approvalNotGiven: Record<Exclude<WhySignedOut, 'declined' | 'signedOutHere'> | WhyNotLeft, string> = {
   silent: 'Lichess did not answer, so it has not approved this yet. Try again in a minute.',
   busy: 'Lichess is busy, so it has not approved this yet. Try again in a minute.',
   refused: 'Lichess could not approve this. Try again.',
