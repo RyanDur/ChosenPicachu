@@ -17,6 +17,7 @@ type Visit = {
   readonly page: Tab;
   readonly leftFor: () => readonly string[];
   readonly closes: () => void;
+  readonly goesToTheBackground: () => void;
   readonly visitsAgain: (at: string) => Visit;
   readonly visitsInANewTab: (at: string) => Visit;
 };
@@ -34,12 +35,16 @@ const siteBrowser = (): FreshBrowser => freshBrowser('https://site.test');
 
 const visits = (at: string, browser: FreshBrowser, page: Tab, cameFrom?: string): Visit => {
   const leftBefore = page.wentTo().length;
-  const {unmount} = render(createElement(TestApp, {at, page, cameFrom}));
+  const shown = document.createElement('div');
+  document.body.append(shown);
+  const {unmount} = render(createElement(TestApp, {at, page, cameFrom}), {container: shown});
   return {
     browser,
     page,
     leftFor: () => page.wentTo().slice(leftBefore),
     closes: unmount,
+    // each tab has a document of its own, and a spec has one for them all
+    goesToTheBackground: () => shown.remove(),
     visitsAgain: next => visits(next, browser, page),
     visitsInANewTab: next => visits(next, browser, browser.tab())
   };

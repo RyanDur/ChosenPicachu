@@ -8,7 +8,6 @@ import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/__test_support/newGame';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
-import {oneTab} from '../Chess/lichess/oneTab';
 import {KeptGame, keptGames} from '../Chess/kept';
 
 // jsdom has no locks, and Node's are the same Web Locks a browser has
@@ -201,29 +200,11 @@ describe('following a game against the computer', () => {
   });
 });
 
-describe('moving in one of two tabs on the same game', () => {
+describe('two tabs on the same game', () => {
   const playersMove: KeptGame = {...kept, moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]};
 
-  const anotherTabFollows = async (): Promise<() => void> => {
-    const heard: string[] = [];
-    const leaves = oneTab.follows({locks, game: playersMove.id}, {
-      follow: () => {
-        heard.push('follows');
-        return () => undefined;
-      },
-      waits: () => undefined
-    });
-    onTestFinished(leaves);
-    await vi.waitFor(() => expect(heard).toEqual(['follows']));
-    return leaves;
-  };
-
-  const opensATab = () => {
-    const streams = lichessGame.streamsAt(lichess);
-    const sending = lichessGame.movesAt(lichess);
-    signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browserOf('Ryan_D', playersMove));
-    return {streams, sending};
-  };
+  const opensATabIn = (browser: FreshBrowser) =>
+    signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
 
   const boardTakesMoves = () => waitFor(async () =>
     expect(await chessBoard.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
@@ -231,19 +212,33 @@ describe('moving in one of two tabs on the same game', () => {
   const boardWaits = () => waitFor(async () =>
     expect(await chessBoard.found()).toHaveAccessibleDescription('Arrow keys move between squares.'));
 
-  test('should move in a second tab while the first follows and does nothing', async () => {
-    await anotherTabFollows();
-    const {streams, sending} = opensATab();
+  const opensTwoTabs = async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const sending = lichessGame.movesAt(lichess);
+    const browser = browserOf('Ryan_D', playersMove);
+    const first = opensATabIn(browser);
+    const followed = await streams.live();
+    followed.sends(lichessGame.full('e2e4 e7e5'));
     await boardTakesMoves();
+    first.goesToTheBackground();
+    opensATabIn(browser);
+    await boardTakesMoves();
+    return {streams, sending, first, followed};
+  };
+
+  test('should move in the second while the first follows and does nothing', async () => {
+    const {streams, sending, followed} = await opensTwoTabs();
 
     await chessBoard.pressInTurn('d2', 'd4');
 
     await waitFor(() => expect(sending.sent).toEqual(['d2d4']));
-    expect(streams.timesOpened()).toBe(0);
+    expect(await streams.live()).toBe(followed);
   });
 
   test('should wait for Lichess in the only tab', async () => {
-    const {streams, sending} = opensATab();
+    const streams = lichessGame.streamsAt(lichess);
+    const sending = lichessGame.movesAt(lichess);
+    opensATabIn(browserOf('Ryan_D', playersMove));
     await streams.live();
     await boardWaits();
 
@@ -253,12 +248,9 @@ describe('moving in one of two tabs on the same game', () => {
     expect(sending.sent).toEqual([]);
   });
 
-  test('should wait for Lichess in a second tab that takes over', async () => {
-    const leaves = await anotherTabFollows();
-    const {streams, sending} = opensATab();
-    await boardTakesMoves();
-    leaves();
-    await streams.live();
+  test('should wait for Lichess in the second once it takes over', async () => {
+    const {sending, first} = await opensTwoTabs();
+    first.closes();
     await boardWaits();
 
     await chessBoard.pressInTurn('d2', 'd4');
