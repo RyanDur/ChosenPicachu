@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
 import {
-  chartsPage, chessDashboard, chessGame, documentScrollY, friendsTab, gameChat, openAChessGame, playerSeat,
+  chartsPage, chessDashboard, chessGame, documentScrollY, friendsTab, gameChat, playerSeat,
   recordPage, siteFrame, standInFriends, standInGames, standInLichess, violationsOf
 } from './__test_support';
 
@@ -63,10 +63,7 @@ test('signing in and out with Lichess has no accessibility violations', async ({
 
 test('a player’s own boards and the anonymous ones have no accessibility violations', async ({page, context}) => {
   await standInLichess.answersFor(context, 'Ryan_D');
-  await openAChessGame(page);
-  await chessGame.whiteOpens(page);
-  await chessGame.returnsToTheDashboard(page);
-  await playerSeat.signsIn(page);
+  await chessDashboard.signsInWithAnAnonymousBoard(page);
   await chessDashboard.copiesToTheirBoards(page);
   await expect(chessDashboard.boards(page, 'Your boards')).toHaveCount(1);
   // axe's target-size rule counts a control the press's scroll leaves part-way under the sticky tab bar as too small
