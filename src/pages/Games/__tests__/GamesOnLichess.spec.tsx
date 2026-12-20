@@ -50,6 +50,14 @@ const aGameAskedForAfterEveryListIsRefused = async (): Promise<void> => {
   await newGame.says('Lichess could not start the game. Try again in a minute.');
 };
 
+const signsOutAndBackInBeforeLichessAnswers = async (browser: FreshBrowser): Promise<void> => {
+  const {sent} = listedGames.areHeldAt(lichess, {});
+  signIn.signsOutInAnotherTab({browser});
+  await signIn.opener();
+  signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_another');
+  await waitFor(() => expect(sent).toHaveLength(1));
+};
+
 const firstCard = async () => within((await chessDashboard.cards('Your boards'))[0]);
 
 describe('a player’s games on Lichess', () => {
@@ -327,13 +335,9 @@ describe('a player’s games on Lichess', () => {
     listedGames.areAt(lichess, {});
     opensTheDashboard(browser);
     await (await firstCard()).findByRole('button', {name: 'Remove'});
-    const {sent} = listedGames.areHeldAt(lichess, {});
-    signIn.signsOutInAnotherTab({browser});
-    await signIn.opener();
 
-    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_another');
+    await signsOutAndBackInBeforeLichessAnswers(browser);
 
-    await waitFor(() => expect(sent).toHaveLength(1));
     expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
     expect((await firstCard()).queryByRole('button', {name: 'Remove'})).toBeNull();
   });
@@ -345,13 +349,9 @@ describe('a player’s games on Lichess', () => {
     listedGames.areRefusedAt(lichess, 500);
     opensTheDashboard(browser);
     await chessDashboard.says(notAnswered);
-    const {sent} = listedGames.areHeldAt(lichess, {});
-    signIn.signsOutInAnotherTab({browser});
-    await signIn.opener();
 
-    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_another');
+    await signsOutAndBackInBeforeLichessAnswers(browser);
 
-    await waitFor(() => expect(sent).toHaveLength(1));
     expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
     expect(chessDashboard.saysIfAny(notAnswered)).toBeNull();
   });
