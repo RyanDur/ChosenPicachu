@@ -4,6 +4,7 @@ import {repository} from '@navigation';
 import {presentation} from '@pages/Record/sources';
 import {ColumnHeaderClassList} from './ClassList';
 import {WhereARuleLives} from './WhereARuleLives';
+import {HowTheStyleSheetsGotHere} from './HowTheStyleSheetsGotHere';
 import {CarriedLink} from '@navigation/carried-link';
 
 const {
@@ -196,6 +197,7 @@ export const PresentationPractice: FC = () =>
       BEM’s one-class selector, and a nested rule depends on the class around it. A rule nests
       under its component’s class when it belongs to that component alone; a look any element can wear stays a single
       flat class in the vocabulary.</p>
+    <HowTheStyleSheetsGotHere/>
     <h3 className="paragraph bold">What a class is named for</h3>
     <p className="paragraph">The vocabulary’s words are the looks every component draws
       on: <code className="monospaced">lifted</code>, <code className="monospaced">padded</code>, <code className="monospaced">rounded-corners</code>, <code className="monospaced">muted-ink</code>, <code className="monospaced">attentive</code>. A word in the vocabulary is what Tailwind calls a utility. An
