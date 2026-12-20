@@ -5,7 +5,7 @@ import {GameKind, KeptGame} from './kept';
 
 const judgeOf = (kind: GameKind, soFar: SoFar): Game['judge'] => unions.caseOf(kind, 'type', {
   local: (): Game['judge'] => undefined,
-  computer: (): Game['judge'] => game.read(game.comeBackTo(soFar)).hasEnded() ? undefined : 'lichess'
+  computer: (): Game['judge'] => game.hasAMoveLeft(game.comeBackTo(soFar)) ? 'lichess' : undefined
 });
 
 const from = (kind: GameKind, found: Maybe<SoFar>): Game => {
