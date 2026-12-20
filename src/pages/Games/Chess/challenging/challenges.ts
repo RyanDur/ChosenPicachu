@@ -68,14 +68,10 @@ const idAccepted = (sent: Sent): Maybe<string> => unions.someCaseOf(sent, 'type'
 
 const gameAccepted = ({needsAFriend, sent}: Challenge): Maybe<string> => needsAFriend ? nothing() : idAccepted(sent);
 
-const stoppedSaid = (friend: string): string =>
-  `Lichess stopped answering, so this page can’t say whether ${friend} accepts. ` +
-  'If they do, the game is listed in Your boards.';
-
 const notSentSaid = (why: WhyNotSent, friend: string): string => {
   const sentences: Record<WhyNotSent, string> = {
     busy: 'Lichess is busy. Try again in a minute.',
-    silent: stoppedSaid(friend),
+    silent: `Lichess did not answer, so your challenge to ${friend} was not sent. Try again.`,
     refused: `${friend} is not accepting challenges.`,
     noSuchPlayer: `Lichess has no player named ${friend}.`,
     signInEnded: '',
@@ -91,7 +87,8 @@ const heardSaid = ({friend, news, isAskedAgain}: Heard): string => unions.caseOf
   accepted: (): string => `Sent to ${friend}. They accepted.`,
   declined: (): string => `Sent to ${friend}. They declined.`,
   canceled: (): string => `Sent to ${friend}. You canceled it on Lichess.`,
-  lost: (): string => stoppedSaid(friend),
+  lost: (): string =>
+    `The connection to Lichess dropped, and that ends a challenge. Challenge ${friend} again to send another.`,
   notSent: ({why}): string => notSentSaid(why, friend)
 });
 
