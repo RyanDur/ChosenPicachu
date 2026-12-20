@@ -7,6 +7,12 @@ import {FriendsKnown, friendsKnown, LastPlayed, Question, Seen, WhyMissing, WhyU
 import {TheFriends} from './theFriends';
 import {useFriendsAsked} from './useFriendsAsked';
 
+type RatingShown = {
+  readonly rated: (rating: number) => ReactNode;
+  readonly notKnown: () => ReactNode;
+  readonly unrated: () => ReactNode;
+};
+
 type Friends = {
   readonly stoppedAsking: boolean;
   readonly needsApproval: boolean;
@@ -14,9 +20,7 @@ type Friends = {
   readonly said: string;
   readonly opened: FriendPage<Friend>;
   readonly found: readonly Friend[];
-  readonly whenRated: (
-    friend: Friend, show: (rating: number | 'notKnown') => ReactNode, unrated: () => ReactNode
-  ) => ReactNode;
+  readonly whenRated: (friend: Friend, shown: RatingShown) => ReactNode;
   readonly whenSeen: (name: string, show: (seen: Seen) => ReactNode) => ReactNode;
   readonly whenHeard: (name: string, show: (heard: LastPlayed) => ReactNode, unheard: () => ReactNode) => ReactNode;
 };
@@ -85,7 +89,8 @@ export const useFriends = (): Friends => {
     ),
     found,
     stoppedAsking: whyStopped.either(() => true, () => false),
-    whenRated: ({rapid}, show, unrated) => maybe(rapid).map(show).orElse(unrated()),
+    whenRated: ({rapid}, {rated, notKnown, unrated}) => maybe(rapid)
+      .map(rating => rating === 'notKnown' ? notKnown() : rated(rating)).orElse(unrated()),
     whenSeen: (name, show) => maybe(seen.get(name))
       .or(() => whyNotSeen.map((): Seen => 'notKnown')).map(show).orElse(null),
     whenHeard: (name, show, unheard) => maybe(lastPlayed.get(name)).map(show).orElse(unheard())
