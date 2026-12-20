@@ -144,7 +144,8 @@ const specSyntax = sends => ({
 
 const aBarePromise = {
   selector: ':matches(AwaitExpression, NewExpression[callee.name="Promise"], CallExpression[callee.property.name="then"], ' +
-    ':function[async=true], :function[returnType.typeAnnotation.typeName.name="Promise"])',
+    ':function[async=true], :function > TSTypeAnnotation > TSTypeReference[typeName.name=/^Promise(Like)?$/], ' +
+    ':function > TSTypeAnnotation > TSUnionType > TSTypeReference[typeName.name=/^Promise(Like)?$/])',
   message: 'No bare promise in src: wrap what the platform hands over in asyncResult, or drop it with void.'
 };
 const promiseFree = {
@@ -263,7 +264,9 @@ const theRunners = [...theRunnersStorage, ...theRunnersAddress];
 const aBrowserForEachSpec = {
   'no-restricted-globals': ['error', ...theRunners],
   'no-restricted-properties': ['error', ...['window', 'globalThis', 'self'].flatMap(object =>
-    theRunners.map(({name, message}) => ({object, property: name, message})))]
+    theRunners.map(({name, message}) => ({object, property: name, message}))),
+  ...theRunnersAddress.filter(({name}) => name === 'location')
+    .map(({name, message}) => ({object: 'document', property: name, message}))]
 };
 
 const refsRestricted = {

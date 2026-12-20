@@ -23,7 +23,7 @@ How things show is the Presentation concern, `src/pages/Practice/presentation/Pr
 - A track takes what is left as `fr`, not as a sum. A length, a `min()` or a `minmax()` is for a limit the `fr` can't know, such as a board no taller than the window, or the least width a list can be read at.
 - A child with an `aspect-ratio` says `inline-size: 100%`, and where its rows are a subgrid's, the parent names its row as well. Why: WebKit gives it no height from a stretched width (the lead, 2026-12-19).
 - A thing as wide as its own words, such as a button, a date or a tag, is not stretched. `justify-self: start` or `end` may say which end of its space it stands at. To center it, the parent says `justify-items: center`.
-- These still size themselves: a dialog, a popover or a banner, since no parent's grid holds it; a thing drawn at a size, such as an icon, a portrait or the home drawing; and a panel that slides away, which keeps its open width so its words don't wrap again on the way (`Demos/PageWithParts.css`). An exhibit whose point is the placing, as in the z-index tab, is left as it is.
+- These still size themselves: a dialog, a popover or a banner, since no parent's grid holds it; a thing drawn at a size, such as an icon, a portrait, a diagram or the home drawing; and a panel that slides away, which keeps its open width so its words don't wrap again on the way (`Demos/PageWithParts.css`). An exhibit whose point is the placing, as in the z-index tab, is left as it is.
 
 ## Breakpoints
 
@@ -64,6 +64,6 @@ How things show is the Presentation concern, `src/pages/Practice/presentation/Pr
 
 ## Diagrams
 
-- A diagram grows to its desktop size and no further, sits centered in a wider column, and shrinks to a phone's column with its words held at caption size. Its lines stay hairlines through [vector-effect](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/vector-effect). Why: stretched to their column, a label read 27px on an upright iPad and 11px on a phone (#29).
+- A diagram grows to its desktop size and no further, sits in the middle of a wider column, which centers it, and shrinks to a phone's column with its words held at caption size. Its lines stay hairlines through [vector-effect](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/vector-effect). Why: stretched to their column, a label read 27px on an upright iPad and 11px on a phone (#29).
 - Lettering that is part of the picture, not words to read, shrinks with it: the source printed on the home drawing's slab, and the Record's small plates. Why: Ryan, 2026-11-19, of the slab, "it should look like html, just smaller".
 - The home drawing's two calls letter at 7px, well below caption size, and start where their event word starts, so they read as supporting words (Ryan, 2026-11-20 and 2026-11-21).

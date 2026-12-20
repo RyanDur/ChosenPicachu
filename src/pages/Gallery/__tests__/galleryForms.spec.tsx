@@ -8,9 +8,9 @@ import {searchPage} from '@pages/Gallery/Search/__test_support';
 import {pageControl} from '@pages/Gallery/PageControl/__test_support';
 import {galleryForms} from '../galleryForms';
 
-const {addEventListener, movesThroughHistory: historyMovesBackBeforeReactDrawsTheMove} = freshBrowser().tab();
+const tab = freshBrowser().tab();
 
-beforeAll(() => galleryForms({document, addEventListener}).putBackOnBackAndForward());
+beforeAll(() => galleryForms({...tab, document}).putBackOnBackAndForward());
 
 describe('moving back through history', () => {
   test('the gallery search drops words typed and shows the address\'s words', async () => {
@@ -19,7 +19,7 @@ describe('moving back through history', () => {
     await galleryWall.framesAppear();
     await searchPage.bar.type(' and lilies');
 
-    historyMovesBackBeforeReactDrawsTheMove();
+    tab.movesThroughHistory();
 
     await waitFor(() => expect(searchPage.bar.query()).toHaveValue('roses'));
   });
@@ -30,7 +30,7 @@ describe('moving back through history', () => {
     await galleryWall.framesAppear();
     await pageControl.typePage('5');
 
-    historyMovesBackBeforeReactDrawsTheMove();
+    tab.movesThroughHistory();
 
     await waitFor(() => expect(pageControl.pageField()).toHaveValue(2));
   });
