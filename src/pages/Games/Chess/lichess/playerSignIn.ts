@@ -7,6 +7,7 @@ import {account, NotSignedIn, SignedIn} from './account';
 import {ColorAsked, computerGame, StartedGame, WhyNotStarted} from './computerGame';
 import {followedGame, GameNews} from './followedGame';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
+import {minuteOfRest} from './minuteOfRest';
 import {oneTab} from './oneTab';
 import {requests} from './requests';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
@@ -77,7 +78,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       })})
     })
   }});
-  const {ask} = requests();
+  const rest = minuteOfRest();
+  const {ask} = requests(rest);
   const readAgain = (): void => player.dispatch(seatChange.reread(read()));
 
   const tokenRefused = (token: string): void => {
@@ -157,7 +159,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     }).orElse(asyncFailure<WhyNotStarted, PlayersGame>('signInEnded')),
     followsComputerGame: ({id, lichess}, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who: {token}}): () => void => oneTab.follows({locks: page.navigator.locks, game: id}, () =>
-        followedGame.follow({lichess, token, id}, news => {
+        followedGame.follow({lichess, token, id, rest}, news => {
           if (news.type === 'signInEnded') tokenRefused(token);
           tell(news);
         }))

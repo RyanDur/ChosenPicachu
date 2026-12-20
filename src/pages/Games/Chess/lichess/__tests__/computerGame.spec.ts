@@ -2,11 +2,12 @@ import {delay, http, HttpResponse} from 'msw';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {computerGame} from '../computerGame';
+import {minuteOfRest} from '../minuteOfRest';
 import {requests} from '../requests';
 
 const lichess = 'https://lichess.test';
 const start = `${lichess}/api/challenge/ai`;
-const asked = () => ({...requests(), lichess, token: 'lio_madeUp', level: 3, color: 'white'} as const);
+const asked = () => ({...requests(minuteOfRest()), lichess, token: 'lio_madeUp', level: 3, color: 'white'} as const);
 
 const whyNot = async (): Promise<string> =>
   (await computerGame.start(asked()).value).either(() => 'started', why => why);

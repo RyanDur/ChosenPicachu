@@ -1,18 +1,28 @@
+import {asyncFailure} from '@ryandur/sand';
+import {HTTPError} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {lichessGame} from '../__test_support/lichessGame';
 import {followedGame, GameNews} from '../followedGame';
+import {minuteOfRest} from '../minuteOfRest';
+import {requests} from '../requests';
 
 const lichess = 'https://lichess.test';
 const aSecond = 1000;
 
-const follows = () => {
+const follows = (rest = minuteOfRest()) => {
   const news: GameNews[] = [];
-  const stops = followedGame.follow({lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'}, told => void news.push(told));
+  const asked = {lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', rest};
+  const stops = followedGame.follow(asked, told => void news.push(told));
   onTestFinished(stops);
   return {news, stops};
 };
 
 const moves = [{from: 'e2', to: 'e4'}];
+
+const closesOnceOpen = (stream: Awaited<ReturnType<ReturnType<typeof lichessGame.streamsAt>['opens']>>): void => {
+  stream.sends(lichessGame.full(''));
+  stream.closes();
+};
 
 const newest = (news: readonly GameNews[]): GameNews => news[news.length - 1];
 
@@ -87,6 +97,37 @@ describe('following a game on Lichess', () => {
     await vi.waitFor(() => expect(asked).toHaveLength(3));
   });
 
+  test('should wait longer each time the stream closes as soon as it has opened', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    follows();
+    closesOnceOpen(await streams.opens(1));
+    await heldClock.moves(aSecond);
+    closesOnceOpen(await streams.opens(2));
+
+    await heldClock.moves(aSecond);
+
+    expect(streams.timesOpened()).toBe(2);
+    await heldClock.moves(aSecond);
+    await streams.opens(3);
+  });
+
+  test('should wait only a second again after a stream that lasted', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    follows();
+    closesOnceOpen(await streams.opens(1));
+    await heldClock.moves(aSecond);
+    closesOnceOpen(await streams.opens(2));
+    await heldClock.moves(2 * aSecond);
+    const lasting = await streams.opens(3);
+    lasting.sends(lichessGame.full(''));
+    lasting.staysOpen();
+    lasting.closes();
+
+    await heldClock.moves(aSecond);
+
+    await vi.waitFor(() => expect(streams.timesOpened()).toBe(4));
+  });
+
   test('should wait a minute when Lichess says there are too many requests', async () => {
     const asked = lichessGame.answersWith(lichess, 429);
     follows();
@@ -97,6 +138,20 @@ describe('following a game on Lichess', () => {
     expect(asked).toHaveLength(1);
     await heldClock.moves(10 * aSecond);
     await vi.waitFor(() => expect(asked).toHaveLength(2));
+  });
+
+  test('should not open in the minute after Lichess says another request was one too many', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const rest = minuteOfRest();
+    await requests(rest).ask(() => asyncFailure<HTTPError, string>(HTTPError.TOO_MANY_REQUESTS)).value;
+    const {news} = follows(rest);
+
+    await heldClock.moves(50 * aSecond);
+
+    expect(news).toEqual([{type: 'behind', why: 'busy'}]);
+    expect(streams.timesOpened()).toBe(0);
+    await heldClock.moves(10 * aSecond);
+    await streams.opens(1);
   });
 
   test('should take twenty seconds without a line for a dropped stream', async () => {
