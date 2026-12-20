@@ -271,6 +271,10 @@ describe('chosen/named-breakpoints', () => {
     expect(await nestedWarnings('@media (--phone), (pointer: coarse) {}')).toEqual([]);
   });
 
+  it('should accept a query on a name whose list only partly stands for another name', async () => {
+    expect(await nestedWarnings('@media (--sideways-either-way) and (height <= 600px) {}')).toEqual([]);
+  });
+
   it('should accept a name that is defined through another name', async () => {
     expect(await nestedWarnings('@media (--phone-sideways) {}')).toEqual([]);
   });
