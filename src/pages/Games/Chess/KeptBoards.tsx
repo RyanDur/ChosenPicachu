@@ -2,7 +2,7 @@ import {FC, SubmitEvent} from 'react';
 import {has, Maybe, maybe, not, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {copyings, useCopying} from './copying';
-import {useKeptGames} from './kept';
+import {NotKept, useKeptGames} from './kept';
 import {StorageRefusal} from './storageRefusal';
 import {removals, useRemoval} from './removal';
 import {AnonymousBoards} from './AnonymousBoards';
@@ -33,17 +33,18 @@ export const KeptBoards: FC = () => {
   const {blocked, copy, isAnothers, remove, unreadable, whenRead} = useKeptGames();
   const {removal, dispatch} = useRemoval();
   const {copying, dispatch: dispatchCopying} = useCopying();
-  const copiesTheGame = (boards: HTMLElement, id: string): void => copy(id).either(
-    () => dispatchCopying(copyings.copied(id)),
-    reason => {
-      if (reason === 'removed') {
+  const copiesTheGame = (boards: HTMLElement, id: string): void => {
+    const browserRefused = (): void => dispatchCopying(copyings.refused(id));
+    const answersNotKept: Record<NotKept, () => void> = {
+      blocked: browserRefused,
+      full: browserRefused,
+      removed: () => {
         movesToTheHeading(boards);
         dispatchCopying(copyings.gone());
-      } else {
-        dispatchCopying(copyings.refused(id));
       }
-    }
-  );
+    };
+    copy(id).either(() => dispatchCopying(copyings.copied(id)), reason => answersNotKept[reason]());
+  };
   const removesTheGame = (boards: HTMLElement): void => {
     dispatchCopying(copyings.cleared());
     unions.someCaseOf(removal, 'type', {
