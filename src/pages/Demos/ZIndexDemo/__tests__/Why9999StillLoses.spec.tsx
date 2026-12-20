@@ -1,4 +1,4 @@
-import {render, screen, waitFor, within} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
@@ -50,20 +50,20 @@ describe('why 9999 still loses, on its own page', () => {
   test('should say, on the exhibit’s first step, that card A forms no context yet', async () => {
     render(<TestApp at={demosAt(stillLoses)}/>);
 
-    expect(await screen.findByRole('status', {name: 'what the browser drew'})).toHaveTextContent(/^Card A forms no context yet\.$/);
+    expect(await contextInside.whatWasDrawn()).toHaveTextContent(/^Card A forms no context yet\.$/);
   });
 
   test('should say, on the exhibit’s second step, that card A is now a context inside the page', async () => {
     render(<TestApp at={demosAt(stillLoses, '?demos-nesting=a-context-inside')}/>);
 
-    expect(await screen.findByRole('status', {name: 'what the browser drew'})).toHaveTextContent(/^Card A is now a context inside the page\.$/);
+    expect(await contextInside.whatWasDrawn()).toHaveTextContent(/^Card A is now a context inside the page\.$/);
   });
 
   test('an exhibit saved with the old name for its step opens at that step, and reads with the new name', async () => {
     render(<TestApp at={demosAt(stillLoses, '?nesting=a-context-inside')}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-nesting=a-context-inside$/));
-    expect(await screen.findByRole('status', {name: 'what the browser drew'})).toHaveTextContent(/^Card A is now a context inside the page\.$/);
+    expect(await contextInside.whatWasDrawn()).toHaveTextContent(/^Card A is now a context inside the page\.$/);
   });
 
   test('should show no menu', async () => {
@@ -71,7 +71,7 @@ describe('why 9999 still loses, on its own page', () => {
 
     const part = await explanation.part(title);
 
-    expect(within(part).queryByRole('button', {name: /Sort by/})).not.toBeInTheDocument();
+    expect(explanation.buttonIfAny(part, /Sort by/)).not.toBeInTheDocument();
   });
 
   test('should lead back to part two’s page and on to part four’s page, by number and title, with the raised card carried', async () => {

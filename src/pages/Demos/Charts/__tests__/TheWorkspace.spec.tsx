@@ -1,4 +1,4 @@
-import {render, screen, waitFor} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 import {TestApp} from '@__test_support/TestApp';
@@ -229,7 +229,7 @@ describe('the workspace part', () => {
       render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie,bogus')}/>);
 
       await theWorkspacePart.lineLabeled('What the page left out:');
-      expect(screen.queryByRole('status', {name: 'What the page left out:'})).not.toBeInTheDocument();
+      expect(theWorkspacePart.announcedAs('What the page left out:')).not.toBeInTheDocument();
     });
 
     test('where the browser lists its history, should count only the desks Back reaches before another page', async () => {
@@ -482,7 +482,7 @@ describe('the live charts’ axes', () => {
   test('should name the price axes’ telling as a part of the page, by its heading', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    expect(await screen.findByRole('region', {name: 'Label the prices and the time'})).toBeInTheDocument();
+    expect(await demoPage.findExhibit('Label the prices and the time')).toBeInTheDocument();
   });
 
   test('should say under each piece of the axes’ script what it means, and when it runs', async () => {
@@ -508,7 +508,7 @@ describe('the live charts’ axes', () => {
   test('should name the candles’ telling as a part of the page, by its heading', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    expect(await screen.findByRole('region', {name: 'Use the same axes'})).toBeInTheDocument();
+    expect(await demoPage.findExhibit('Use the same axes')).toBeInTheDocument();
   });
 
   test('should link where it names the later-siblings combinator to the accordions part that teaches it', async () => {

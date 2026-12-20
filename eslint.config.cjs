@@ -11,6 +11,7 @@ const {modules} = require('./scripts/lint/modules.mjs');
 const {components} = require('./scripts/lint/components.mjs');
 const {prose} = require('./scripts/lint/prose.mjs');
 const {elements} = require('./scripts/lint/elements.mjs');
+const {owedPageObjects} = require('./scripts/lint/owedPageObjects.mjs');
 const {tests} = require('./scripts/lint/tests.mjs');
 const {unions} = require('./scripts/lint/unions.mjs');
 
@@ -123,7 +124,25 @@ const manualAct = {
   message: 'No act (scripts/review/tests.md): Testing Library\'s own calls wrap the updates they cause. Act through ' +
     'userEvent, and wait for what comes later with findBy or waitFor.'
 };
-const specImports = {'no-restricted-imports': ['error', {paths: [typeTests], patterns: [handMadeEvents, manualAct]}]};
+const pastThePageObject = {
+  regex: '^@testing-library/(react|dom)(/.*)?$',
+  importNames: ['screen', 'within'],
+  message: 'A spec asks through its owner\'s page object in __test_support (scripts/review/tests.md), and the page object ' +
+    'asks the screen.'
+};
+const handsOfItsOwn = {
+  name: '@testing-library/user-event',
+  message: 'A spec acts through its owner\'s page object in __test_support (scripts/review/tests.md), and the page object ' +
+    'has the hands.'
+};
+const supportImports = {
+  'no-restricted-imports': ['error', {paths: [typeTests], patterns: [handMadeEvents, manualAct]}]
+};
+const specImports = {
+  'no-restricted-imports': ['error', {
+    paths: [typeTests, handsOfItsOwn], patterns: [handMadeEvents, manualAct, pastThePageObject]
+  }]
+};
 const markup = {'no-restricted-syntax': ['error', comparedToUndefined, bareInlineCode, inlineAction, childrenInProps]};
 const modulesOnly = {
   presence: {'no-restricted-syntax': [...presence['no-restricted-syntax'], aClass]},
@@ -402,7 +421,12 @@ module.exports = [
   {
     files: ['src/**/__tests__/**/*.{ts,tsx}', 'src/**/__test_support/**/*.{ts,tsx}'],
     plugins: {'testing-library': testingLibrary},
-    rules: {...specs, ...specImports}
+    rules: {...specs, ...supportImports}
+  },
+  {
+    files: ['src/**/__tests__/**/*.{ts,tsx}'],
+    ignores: owedPageObjects.specs,
+    rules: specImports
   },
   {
     files: ['src/**/__tests__/**/*.ts', 'src/**/__test_support/**/*.ts'],
@@ -515,6 +539,12 @@ module.exports = [
     files: ['e2e/**/*.e2e.ts'],
     plugins: {tests},
     rules: {'tests/devices-are-projects': 'error', 'tests/tags-are-devices': 'error'}
+  },
+  {
+    files: ['e2e/**/*.e2e.ts'],
+    ignores: ['e2e/looks/**', 'e2e/media/**', ...owedPageObjects.journeys],
+    plugins: {tests},
+    rules: {'tests/through-page-objects': 'error'}
   },
   {
     files: ['src/**/*.tsx'],

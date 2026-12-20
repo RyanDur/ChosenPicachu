@@ -1,6 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {render, screen} from '@testing-library/react';
+import {render} from '@testing-library/react';
 import {Tabs} from '@navigation/Tabs';
 import {tabStrip} from '@navigation/Tabs/__test_support/tabStrip';
 import {expect} from 'vitest';
@@ -58,6 +58,6 @@ describe('Tabs', () => {
 
     await tabs.open(games.display);
 
-    expect(screen.getByLabelText('url search')).toHaveTextContent(/^\?games-details=hidden$/);
+    expect(appAddress.search()).toHaveTextContent(/^\?games-details=hidden$/);
   });
 });

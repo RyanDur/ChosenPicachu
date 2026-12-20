@@ -1,10 +1,10 @@
 import {onTestFinished} from 'vitest';
 import {FC, useEffect} from 'react';
-import {render, screen, waitFor, within} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {arrangements} from '@components/DragSortableTable/model';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
-import {feedIsSubscribed} from '@pages/Demos/__test_support';
+import {demoPage, feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, hangUp, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {Trading, useMarketDispatch} from '@pages/Demos/Market/Trading';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
@@ -29,7 +29,7 @@ describe('the live table', () => {
     tradeHistoryAnswers([]);
     await theLiveTableStreaming();
 
-    expect(within(screen.getByRole('region', {name: 'the live table'})).getByRole('table', {name: 'Totals by lookback'}))
+    expect(stillTable.inTheLiveRegion())
       .toBeInTheDocument();
   });
 
@@ -37,14 +37,14 @@ describe('the live table', () => {
     tradeHistoryKeepsQuiet();
     await theLiveTableStreaming();
 
-    expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'true');
+    expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'true');
     expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
   });
 
   test('its numbers change as trades arrive', async () => {
     tradeHistoryAnswers([]);
     const feed = await theLiveTableStreaming();
-    await waitFor(() => expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'false'));
+    await waitFor(() => expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false'));
 
     broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
 
@@ -66,7 +66,7 @@ describe('the live table', () => {
   test('after the market refuses the recent past, counts only the trades that stream in', async () => {
     tradeHistoryRefuses();
     const feed = await theLiveTableStreaming();
-    await waitFor(() => expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'false'));
+    await waitFor(() => expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false'));
 
     broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
 
@@ -81,7 +81,7 @@ describe('the live table', () => {
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
-    expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'false');
+    expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false');
   });
 
   test('keeps its lookbacks in their order when another table on the market moves a row', async () => {
@@ -92,7 +92,7 @@ describe('the live table', () => {
       return null;
     };
     render(<TestApp at="/"><Trading><MovesTheSession/><LiveTableInItsWorld/></Trading></TestApp>);
-    await waitFor(() => expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'false'));
+    await waitFor(() => expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false'));
 
     expect(stillTable.rowNames()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session']);
   });
@@ -103,17 +103,17 @@ describe('the live table', () => {
 
     hangUp(feed);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('the live feed hung up mid-stream');
-    expect(screen.queryByText('The feed stopped. Reload to try again.')).not.toBeInTheDocument();
+    expect(await demoPage.findAlert()).toHaveTextContent('the live feed hung up mid-stream');
+    expect(demoPage.saysIfAny('The feed stopped. Reload to try again.')).not.toBeInTheDocument();
   });
 
   test('as the Vanilla frame’s stand-in, keeps part 4’s dashes though the page’s store has the recent past', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     render(<TestApp at="/"><Trading><LiveTableInItsWorld/><LiveTable/></Trading></TestApp>);
-    const [fed, standIn] = screen.getAllByRole('table', {name: 'Totals by lookback'});
+    const [fed, standIn] = stillTable.everyOne();
     await waitFor(() => expect(fed).toHaveAttribute('aria-busy', 'false'));
 
-    expect(within(standIn).getAllByRole('cell').map(cell => cell.textContent)).toEqual(Array(30).fill('—'));
+    expect(stillTable.numbersIn(standIn)).toEqual(Array(30).fill('—'));
     expect(standIn).toHaveAttribute('aria-busy', 'true');
   });
 

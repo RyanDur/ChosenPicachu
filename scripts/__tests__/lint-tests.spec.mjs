@@ -82,3 +82,19 @@ tester.run('tags-are-devices', tests.rules['tags-are-devices'], {
     {name: 'should refuse a tag that a template title builds from a reader', code: 'test(`a @${reader}`, () => {});', errors: [{messageId: 'titled'}]}
   ]
 });
+
+tester.run('through-page-objects', tests.rules['through-page-objects'], {
+  valid: [
+    {name: 'should accept an act through a page object', code: 'chessGame.opensTheMenu(page);'},
+    {name: 'should accept an expect on what a page object found', code: "expect(gameChat.lines(page)).toHaveText(['hi']);"},
+    {name: 'should accept a narrowing of what a page object found', code: 'friendsTab.rows(page).first();'},
+    {name: 'should accept an address opened', code: "page.goto('games/');"}
+  ],
+  invalid: [
+    {name: 'should refuse a journey that finds by role', code: "page.getByRole('button', {name: 'Send'}).click();", errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that finds by text', code: "expect(page.getByText('Draw agreed.')).toBeVisible();", errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that looks inside what a page object found', code: "chessGame.movesCard(page).getByText('Draw agreed.');", errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that finds by selector', code: "page.locator('tbody tr');", errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that reaches into a frame', code: "page.frameLocator('iframe');", errors: [{messageId: 'past'}]}
+  ]
+});

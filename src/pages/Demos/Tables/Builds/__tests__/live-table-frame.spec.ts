@@ -1,4 +1,4 @@
-import {screen, waitFor, within} from '@testing-library/react';
+import {waitFor} from '@testing-library/react';
 import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
@@ -37,7 +37,7 @@ describe('the live frame', () => {
     tradeHistoryKeepsQuiet();
     await standStreaming();
 
-    expect(within(screen.getByRole('region', {name: 'the live table'})).getByRole('table', {name: 'Totals by lookback'}))
+    expect(stillTable.inTheLiveRegion())
       .toBeInTheDocument();
   });
 
@@ -84,7 +84,7 @@ describe('the live frame', () => {
     tradeHistoryRefuses();
     await standStreaming();
 
-    expect(await screen.findByRole('status')).toHaveTextContent(refusal);
+    expect(await stillTable.findLineUnder()).toHaveTextContent(refusal);
   });
 
   test('says the feed stopped when it hangs up', async () => {
@@ -93,7 +93,7 @@ describe('the live frame', () => {
 
     hangUp(feed);
 
-    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('The feed stopped. Reload to try again.'));
+    await waitFor(() => expect(stillTable.lineUnder()).toHaveTextContent('The feed stopped. Reload to try again.'));
   });
 
   test('after the market refuses the recent past, counts only the trades that stream in', async () => {
@@ -111,7 +111,7 @@ describe('the live frame', () => {
   test('says the market didn’t answer once, however many trades arrive after', async () => {
     tradeHistoryRefuses();
     const feed = await standStreaming();
-    const status = await screen.findByRole('status');
+    const status = await stillTable.findLineUnder();
     await waitFor(() => expect(status).toHaveTextContent(refusal));
     const said = status.firstChild;
 
@@ -128,7 +128,7 @@ describe('the live frame', () => {
     const table = await stillTable.found();
     await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
 
-    expect(screen.getByRole('status')).toHaveTextContent('');
+    expect(stillTable.lineUnder()).toHaveTextContent('');
   });
 
   test('with no recent past to ask, counts the trades that stream in without waiting, and says nothing', async () => {
@@ -139,7 +139,7 @@ describe('the live frame', () => {
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
-    expect(screen.getByRole('status')).toHaveTextContent('');
+    expect(stillTable.lineUnder()).toHaveTextContent('');
   });
 
   test('holds no grip, no menu and no handle', async () => {

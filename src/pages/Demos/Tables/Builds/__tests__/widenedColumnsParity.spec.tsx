@@ -1,15 +1,13 @@
-import {render, screen, waitFor} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {Trading} from '@pages/Demos/Market/Trading';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
-import {bothWorlds, tableShape, vanillaFrame} from '../../Frame/__test_support';
+import {bothWorlds, vanillaFrame} from '../../Frame/__test_support';
 import {WidenedColumnsTable} from '../WidenedColumnsTable';
 import widenedColumnsHtml from '../WidenedColumnsTable/Vanilla/widened-columns-table.html?raw';
 import {orderingBoot} from '../../Frame/Vanilla/ordering';
-
-const theRegion = (): HTMLElement => screen.getByRole('region', {name: 'live aggregations'});
 
 describe('the two worlds of part 9 deal the same table', () => {
   afterEach(() => {
@@ -31,7 +29,7 @@ describe('the two worlds of part 9 deal the same table', () => {
     await aggregations.afterItsFirstTrade(reactFeed, first);
     broadcast(reactFeed, [second]);
     await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toBe('2 up'));
-    const react = tableShape.read(theRegion());
+    const react = bothWorlds.shapeNow();
     unmount();
 
     const frameFeed = await listeningFeed();
@@ -42,6 +40,6 @@ describe('the two worlds of part 9 deal the same table', () => {
     broadcast(frameFeed, [second]);
     await waitFor(() => expect(vanillaFrame.markOn('this minute', 'vwap')).toBe('up'));
 
-    expect(tableShape.read(theRegion())).toEqual(react);
+    expect(bothWorlds.shapeNow()).toEqual(react);
   });
 });

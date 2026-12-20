@@ -189,11 +189,30 @@ const tagsAreDevices = {
   })
 };
 
+const finders = /^(getBy[A-Z]\w*|locator|frameLocator)$/;
+
+/** @type {import('eslint').Rule.RuleModule} */
+const throughPageObjects = {
+  meta: {
+    type: 'problem',
+    messages: {
+      past: 'a journey acts and asks through a page object in e2e/__test_support, in the words of the person it follows; ' +
+        'only the page object finds an element, and the expect stays in the journey (.claude/rules/journeys.md)'
+    }
+  },
+  create: context => ({
+    'CallExpression[callee.type="MemberExpression"]': node => {
+      if (finders.test(spelled(node.callee.property))) context.report({node: node.callee.property, messageId: 'past'});
+    }
+  })
+};
+
 export const tests = {
   rules: {
     'no-double-of-ours': noDoubleOfOurs,
     'parameterized-for-drift': parameterizedForDrift,
     'devices-are-projects': devicesAreProjects,
-    'tags-are-devices': tagsAreDevices
+    'tags-are-devices': tagsAreDevices,
+    'through-page-objects': throughPageObjects
   }
 };

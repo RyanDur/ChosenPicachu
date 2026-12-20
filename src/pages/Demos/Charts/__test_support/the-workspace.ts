@@ -78,6 +78,7 @@ export const theWorkspacePart = {
   opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^The trader reads several charts /),
   verdict: (): Promise<HTMLElement> => saying('paragraph', / on the desk: /),
   lineLabeled,
+  announcedAs: (name: string): HTMLElement | null => screen.queryByRole('status', {name}),
   tryLink,
   copyButton,
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePart()),

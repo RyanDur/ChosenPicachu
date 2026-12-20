@@ -17,7 +17,8 @@ paths:
 
 ## Reading the page
 
-- A journey reads the page only through locators and web-first assertions, never `page.evaluate` or `document`: a script inside the page checks the DOM or the browser's own events, not what the reader meets. ESLint refuses `evaluate`, `evaluateAll`, `evaluateHandle`, `waitForFunction`, `$eval` and `$$eval` in `e2e/` outside `e2e/looks/` and `e2e/media/`. What only the browser draws, such as a drag image, is the lead's hand check.
+- A journey finds nothing itself, not even inside what a page object returned: it asks a page object in `e2e/__test_support`, and the `expect` stays in the journey.
+- A journey and its page objects read the page only through locators and web-first assertions, never `page.evaluate` or `document`: a script inside the page checks the DOM or the browser's own events, not what the reader meets. ESLint refuses `evaluate`, `evaluateAll`, `evaluateHandle`, `waitForFunction`, `$eval` and `$$eval` in `e2e/` outside `e2e/looks/` and `e2e/media/`. What only the browser draws, such as a drag image, is the lead's hand check.
 - A script that only stages the scene, with nothing read back, stays: `addInitScript` sets the page up before it loads, and `exposeFunction` carries back only a stub's calls, such as a clipboard write, never the DOM or the browser's events.
 - Files that still read by script are listed in `eslint.config.cjs` as `owedReadsByScript`. The read-by-locators pass takes them off in pull requests of its own, and a commit that touches a listed file takes it off sooner.
 - These files keep a refused call for good, and only for the reason here. They are listed as `readsWithAReason`:

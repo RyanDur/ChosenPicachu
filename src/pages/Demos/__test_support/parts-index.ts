@@ -13,5 +13,10 @@ export const partsIndex = {
   follow: async (title: string): Promise<void> =>
     userEvent.click(within(await screen.findByRole('navigation', {name: 'Parts'})).getByRole('link', {name: title})),
   entryOf: (index: HTMLElement, title: string): HTMLElement =>
-    within(index).getAllByRole('listitem').filter(entry => is(within(entry).queryByRole('link', {name: title})))[0]
+    within(index).getAllByRole('listitem').filter(entry => is(within(entry).queryByRole('link', {name: title})))[0],
+  entrySaying: (index: HTMLElement, title: string, words: string): HTMLElement =>
+    within(partsIndex.entryOf(index, title)).getByText(words),
+  linkIn: (index: HTMLElement, title: string): HTMLElement => within(index).getByRole('link', {name: title}),
+  saying: (index: HTMLElement, words: string): HTMLElement => within(index).getByText(words),
+  sayingIfAny: (index: HTMLElement, words: string | RegExp): HTMLElement | null => within(index).queryByText(words)
 };
