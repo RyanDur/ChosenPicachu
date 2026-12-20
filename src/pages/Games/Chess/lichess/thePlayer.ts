@@ -1,6 +1,6 @@
 import {createContext, ReactNode} from 'react';
 import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
-import {WhyNotPlayed, WhyNotStarted} from './computerGame';
+import {WhyNotStarted, WhyNotTaken} from './computerGame';
 import {GameNews} from './followedGame';
 import {KeptSignIn} from './keptSignIn';
 import {GameAsked, MoveMade, PlayersGame} from './playerSignIn';
@@ -16,7 +16,8 @@ export type ThePlayer = {
   readonly whenSignedOut: (show: (signedOut: {readonly justNow: boolean}) => ReactNode) => ReactNode;
   readonly leavesForLichess: (keep: boolean) => Result.Async<void, WhyNotLeft>;
   readonly startsComputerGame: (asked: GameAsked) => Result.Async<PlayersGame, WhyNotStarted>;
-  readonly playsMove: (made: MoveMade) => Result.Async<void, WhyNotPlayed>;
+  readonly playsMove: (made: MoveMade) => Result.Async<void, WhyNotTaken>;
+  readonly resignsGame: (id: string) => Result.Async<void, WhyNotTaken>;
   readonly followsComputerGame: (id: string, tell: (news: GameNews) => void) => () => void;
   readonly signsOut: () => void;
   readonly signsOutOfBoth: () => void;
@@ -31,6 +32,7 @@ export const ThePlayer = createContext<ThePlayer>({
   leavesForLichess: () => asyncFailure('blocked'),
   startsComputerGame: () => asyncFailure('signedOut'),
   playsMove: () => asyncFailure('signedOut'),
+  resignsGame: () => asyncFailure('signedOut'),
   followsComputerGame: () => () => undefined,
   signsOut: () => undefined,
   signsOutOfBoth: () => undefined

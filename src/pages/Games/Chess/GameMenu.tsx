@@ -20,13 +20,14 @@ const closesItsMenu = ({currentTarget: chosen}: MouseEvent<HTMLButtonElement>): 
 };
 
 export const GameMenu: FC = () => {
-  const {kind, played, reading, dispatch} = useChessGame();
+  const {kind, played, reading, resigns, dispatch} = useChessGame();
   const {shown} = useMovesCard();
   const playedHere = gameSetUp.isPlayedHere(kind);
-  const plays = (action: GameAction) => (event: MouseEvent<HTMLButtonElement>): void => {
+  const chooses = (chosen: () => void) => (event: MouseEvent<HTMLButtonElement>): void => {
     closesItsMenu(event);
-    dispatch(action);
+    chosen();
   };
+  const plays = (action: GameAction) => chooses(() => dispatch(action));
   return <>
     <button type="button" className="chess-menu-opener card hairline-outline rounded-corners paragraph bold attentive reachable"
       popoverTarget={gameMenuId}>Game<span className="chess-menu-arrow" aria-hidden="true">▾</span></button>
@@ -44,6 +45,9 @@ export const GameMenu: FC = () => {
             onClick={plays(game.resigned(played))}>{pieces.sideNamed(game.turn(played))} resigns</Item>
         </Entry>
       </>}
+      {not(playedHere || reading.hasEnded()) && <Entry>
+        <Item className="sub-title" onClick={chooses(resigns)}>Resign</Item>
+      </Entry>}
       {playedHere && reading.hasEnded() && <Entry>
         <CarriedLink className={linkLook} to={chessPlaces.toGame(chessPlaces.newGame)}
           leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>

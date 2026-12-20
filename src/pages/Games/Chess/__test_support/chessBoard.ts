@@ -63,6 +63,11 @@ const nameWhenFirstShown = (name: string): Promise<string> => waitFor(() => comp
   within(screen.getByRole('group', {name: 'The board'})).getByRole('button', {name: new RegExp(`^${name},`)})
 ));
 
+const saidWhenFirstShown = (words: string): Promise<HTMLElement | null> => waitFor(() => {
+  screen.getByRole('group', {name: 'The board'});
+  return screen.queryByText(words, {selector: 'p'});
+});
+
 const enter = async (): Promise<void> => {
   await userEvent.keyboard('{Enter}');
 };
@@ -197,7 +202,7 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf,
-  nameWhenFirstShown,
+  nameWhenFirstShown, saidWhenFirstShown,
   menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
   bringThePositionUpThreeTimes, claimIfAny, saidUnderTheBoard, movesCard, playedMove, focusIsInTheMoves,

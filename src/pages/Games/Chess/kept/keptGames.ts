@@ -39,7 +39,13 @@ const side = schema.literalUnion('white', 'black');
 const ending = schema.oneOf(
   schema.object({required: {type: schema.literal('resigned'), side}}),
   schema.object({required: {type: schema.literal('drawn')}}),
-  schema.object({required: {type: schema.literal('drawClaimed')}})
+  schema.object({required: {type: schema.literal('drawClaimed')}}),
+  schema.object({required: {type: schema.literal('checkmated'), side}}),
+  schema.object({required: {type: schema.literal('stalemated')}}),
+  schema.object({required: {type: schema.literal('ranOutOfTime'), side, isDrawn: schema.boolean}}),
+  schema.object({required: {type: schema.literal('drawnWithNoReason')}}),
+  schema.object({required: {type: schema.literal('calledOff')}}),
+  schema.object({required: {type: schema.literal('over')}, optional: {winner: side}})
 );
 
 const played = {lastPlayed: schema.number, moves: schema.array(move)};

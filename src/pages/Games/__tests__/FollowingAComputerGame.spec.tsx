@@ -312,6 +312,15 @@ describe('the address of a game this browser does not keep', () => {
     expect(await chessBoard.nameWhenFirstShown('e4')).toBe('e4, white pawn');
   });
 
+  test('should show how an ended game ended from the first board on', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D'));
+
+    (await streams.live()).sends(lichessGame.full('e2e4', {status: 'resign', winner: 'black'}));
+
+    expect(await chessBoard.saidWhenFirstShown('You resigned. The computer wins.')).toBeVisible();
+  });
+
   test('should keep the game it opens, a new one included', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const browser = browserOf('Ryan_D');

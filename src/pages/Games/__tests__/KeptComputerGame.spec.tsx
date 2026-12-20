@@ -54,6 +54,12 @@ describe('a kept game against the computer', () => {
     expect(await chessDashboard.says('Computer to move')).toBeVisible();
   });
 
+  test('should say how it ended', async () => {
+    opensTheDashboardWith({...asWhite, ending: {type: 'resigned', side: 'white'}});
+
+    expect(await chessDashboard.says('You resigned. The computer wins.')).toBeVisible();
+  });
+
   test('should be removed from this browser only, and say so', async () => {
     opensTheDashboardWith(asWhite);
 
@@ -106,10 +112,10 @@ describe('the board of a game against the computer', () => {
     expect(await chessBoard.nameOf('b1')).toBe('b1, white knight');
   });
 
-  test('should offer only the way back to the dashboard from its menu', async () => {
+  test('should offer resigning and the way back to the dashboard from its menu', async () => {
     opensTheBoardWith(asWhite);
 
-    expect(await chessBoard.menuOffers()).toEqual(['Back to the dashboard']);
+    expect(await chessBoard.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
   });
 
   test('should offer no claim of a draw when a position comes up a third time', async () => {

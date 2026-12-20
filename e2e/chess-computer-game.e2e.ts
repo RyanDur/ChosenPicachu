@@ -141,6 +141,39 @@ test('a player whose pawn reaches the last row against the computer chooses what
   await expect(chessGame.square(page, 'a8')).toHaveAccessibleName('a8, white queen');
 });
 
+test('a player the computer mates is told who won, and no piece can be picked up', async ({page, context}) => {
+  const game = await standInGames.opensFor(context);
+  await game.answersAMoveWithMate('d8h4');
+  ['f2f3', 'e7e5'].forEach(game.plays);
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page);
+  await startsAGame(page);
+  await expect(chessGame.square(page, 'e5')).toHaveAccessibleName('e5, black pawn');
+
+  await chessGame.square(page, 'g2').click();
+  await chessGame.square(page, 'g4').click();
+
+  await expect(says(page, 'Checkmate. The computer wins.')).toBeVisible();
+  await expect(chessGame.square(page, 'b1')).toBeDisabled();
+});
+
+test('a player resigns, and still finds how the game ended among their boards', async ({page, context}) => {
+  const game = await standInGames.opensFor(context);
+  await game.takesAResignation();
+  ['e2e4', 'e7e5'].forEach(game.plays);
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page);
+  await startsAGame(page);
+  await expect(chessGame.square(page, 'e5')).toHaveAccessibleName('e5, black pawn');
+
+  await chessGame.opensTheMenu(page);
+  await page.getByRole('button', {name: 'Resign'}).click();
+  await expect(says(page, 'You resigned. The computer wins.')).toBeVisible();
+  await page.goBack();
+
+  await expect(page.getByRole('list', {name: 'Your boards'})).toContainText('You resigned. The computer wins.');
+});
+
 test('a move Lichess turns away goes back, and the page says so', async ({page, context}) => {
   const game = await standInGames.opensFor(context);
   await game.turnsMovesAway();

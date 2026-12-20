@@ -1,11 +1,11 @@
-import {asyncFailure, asyncSuccess, maybe, Maybe, Result} from '@ryandur/sand';
+import {asyncFailure, asyncSuccess, has, maybe, Maybe, Result} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import type {Page} from '@page';
 import {Move} from '../model';
 import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
-import {computerGame, StartedGame, WhyNotPlayed, WhyNotStarted} from './computerGame';
+import {computerGame, StartedGame, WhyNotStarted, WhyNotTaken} from './computerGame';
 import {followedGame, GameNews} from './followedGame';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {minuteOfRest} from './minuteOfRest';
@@ -55,7 +55,7 @@ type Followed = {
 };
 
 const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
-  position: ({over}): boolean => over,
+  position: ({ending}): boolean => has(ending),
   behind: (): boolean => false,
   followedBy: (): boolean => false,
   notFound: (): boolean => true,
@@ -75,7 +75,10 @@ export type PlayerSignIn = {
   readonly startsComputerGame: (
     asked: GameAsked & {readonly lichess: string}
   ) => Result.Async<PlayersGame, WhyNotStarted>;
-  readonly playsMove: (made: MoveMade & {readonly lichess: string}) => Result.Async<void, WhyNotPlayed>;
+  readonly playsMove: (made: MoveMade & {readonly lichess: string}) => Result.Async<void, WhyNotTaken>;
+  readonly resignsGame: (
+    asked: {readonly id: string; readonly lichess: string}
+  ) => Result.Async<void, WhyNotTaken>;
   readonly followsComputerGame: (
     asked: {readonly id: string; readonly lichess: string}, tell: (news: GameNews) => void
   ) => () => void;
@@ -200,8 +203,10 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     startsComputerGame: ({color, ...asked}) => asThePlayer<PlayersGame, WhyNotStarted>(({token, name}) =>
       computerGame.start({...asked, side: sideToPlay.from(color, page.crypto), lichessRequests, token})
         .map((started): PlayersGame => ({...started, player: name}))),
-    playsMove: made => asThePlayer<void, WhyNotPlayed>(({token}) =>
+    playsMove: made => asThePlayer<void, WhyNotTaken>(({token}) =>
       computerGame.play({...made, lichessRequests, token})),
+    resignsGame: asked => asThePlayer<void, WhyNotTaken>(({token}) =>
+      computerGame.resign({...asked, lichessRequests, token})),
     followsComputerGame: (following, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, game: following.id}, {
         follow: noMoreComes => {

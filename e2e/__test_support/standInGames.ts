@@ -16,7 +16,8 @@ const letsAnySiteIn = {'access-control-allow-origin': '*', 'access-control-allow
 const streamed = async () => {
   const played: string[] = [];
   const followers = new Set<ServerResponse>();
-  const state = () => ({type: 'gameState', moves: played.join(' '), status: 'started'});
+  const endings: {status: string; winner: Side}[] = [];
+  const state = () => ({type: 'gameState', moves: played.join(' '), status: 'started', ...endings.at(-1)});
   const sides: Side[] = [];
   const seats = () => sides.includes('black') ? {white: computer, black: player} : {white: player, black: computer};
   const lineFor = (line: object): string => `${JSON.stringify(line)}\n`;
@@ -38,6 +39,10 @@ const streamed = async () => {
     plays: (move: string): void => {
       played.push(move);
       followers.forEach(follower => follower.write(lineFor(state())));
+    },
+    ends: (status: string, winner: Side): void => {
+      endings.push({status, winner});
+      followers.forEach(follower => follower.end(lineFor(state())));
     },
     closes: (): void => {
       server.closeAllConnections();
@@ -63,6 +68,16 @@ export const standInGames = {
         await route.fulfill({json: {ok: true}});
         game.plays(route.request().url().split('/').pop() ?? '');
         game.plays(reply);
+      }),
+      answersAMoveWithMate: (mate: string) => context.route(playersMoves, async route => {
+        await route.fulfill({json: {ok: true}});
+        game.plays(route.request().url().split('/').pop() ?? '');
+        game.plays(mate);
+        game.ends('mate', side === 'white' ? 'black' : 'white');
+      }),
+      takesAResignation: () => context.route('**/lichess/api/board/game/*/resign', async route => {
+        await route.fulfill({json: {ok: true}});
+        game.ends('resign', side === 'white' ? 'black' : 'white');
       }),
       turnsMovesAway: () => context.route(playersMoves, route =>
         route.fulfill({status: 400, json: {error: 'Not your turn, or game already over'}}))
