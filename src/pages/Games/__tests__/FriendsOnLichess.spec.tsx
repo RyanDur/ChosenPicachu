@@ -696,6 +696,45 @@ describe('asking Lichess for leave to read who a player follows', () => {
     expect(await signIn.opener()).toBeVisible();
   });
 
+  const goesHomeAndBack = async (): Promise<void> => {
+    await signIn.goesTo('Home');
+    await signIn.goesTo('Games');
+    await signIn.opener();
+  };
+
+  test('should say nothing when Lichess is busy after the player signed out', async () => {
+    const {lets} = await waitsForTheAnswer();
+    await signIn.opensTheAccount();
+    await signIn.signsOut();
+
+    lets.beBusy();
+    await goesHomeAndBack();
+
+    expect(banners.panel()).toBeNull();
+  });
+
+  test('should say nothing when Lichess does not answer after the player signed out', async () => {
+    const {lets} = await waitsForTheAnswer();
+    await signIn.opensTheAccount();
+    await signIn.signsOut();
+
+    lets.beOutOfReach();
+    await goesHomeAndBack();
+
+    expect(banners.panel()).toBeNull();
+  });
+
+  test('should say nothing when Lichess refuses after another tab signed out', async () => {
+    const {lets, left} = await waitsForTheAnswer();
+    signIn.signsOutInAnotherTab(left);
+    await signIn.opener();
+
+    lets.refuse();
+    await goesHomeAndBack();
+
+    expect(banners.panel()).toBeNull();
+  });
+
   test('should say it is signing in when Lichess ends the old sign-in before it answers', async () => {
     const {lets} = await waitsForTheAnswer();
     listedGames.areRefusedAt(lichess, 401);
