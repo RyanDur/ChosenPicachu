@@ -7,6 +7,8 @@
     gap: var(--base-x-1_25);
   }
 
+  .dashboard-part { container: dashboard-part / inline-size; }
+
   .boards-listed {
     display: flex;
     flex-direction: column;
