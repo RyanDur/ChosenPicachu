@@ -56,6 +56,15 @@ describe('the games kept in a browser', () => {
     expect(shelfIn(page)).toEqual({games: [], unreadable: ['torn']});
   });
 
+  test('should hold the time each side has left', () => {
+    const page = freshBrowser().tab();
+    const onTheClock: KeptGame = {...afterOneMove, timeLeft: {white: 56_000, black: 60_000}};
+
+    keptGames.writeTo(page, onTheClock);
+
+    expect(shelfIn(page).games).toEqual([onTheClock]);
+  });
+
   test('should hold how the players ended a game', () => {
     const page = freshBrowser().tab();
     const resigned: KeptGame = {...afterOneMove, ending: {type: 'resigned', side: 'black'}};

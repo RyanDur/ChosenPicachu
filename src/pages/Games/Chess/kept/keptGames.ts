@@ -1,6 +1,6 @@
 import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import {Clock} from '../clock';
+import {Clock, TimeLeft} from '../clock';
 import {keptJson} from '../keptJson';
 import {Game, Side, squares} from '../model';
 import {StorageRefusal, storageRefusal} from '../storageRefusal';
@@ -15,6 +15,7 @@ export type GameKind = {readonly type: 'local'; readonly clock?: Clock} | {
 export type PlayedGame = GameKind & Pick<Game, 'moves' | 'ending'> & {
   readonly id: string;
   readonly lastPlayed: number;
+  readonly timeLeft?: TimeLeft;
 };
 
 export type KeptGame = PlayedGame & {readonly owner?: string};
@@ -62,7 +63,9 @@ const clock = schema.oneOf(
   schema.object({required: {type: schema.literal('eachMove'), days: schema.number}})
 );
 
-const leftOut = {ending, clock, owner: schema.string};
+const timeLeft = schema.object({required: {white: schema.number, black: schema.number}});
+
+const leftOut = {ending, clock, timeLeft, owner: schema.string};
 
 // games kept before there were kinds say none, and were all local
 const written = schema.oneOf(

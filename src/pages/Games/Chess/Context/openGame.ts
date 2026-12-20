@@ -124,6 +124,12 @@ const broughtUpTo = (open: OpenGame, soFar: SoFar): OpenGame => {
     : playedOn(settled, game.playedOn(soFar));
 };
 
+const playedInAnotherTab = (open: OpenGame, elsewhere: PlayedElsewhere): OpenGame => {
+  const {moves, ending} = elsewhere.soFar;
+  const onlyKept = areSameMoves(open.played.moves, moves) && has(ending) === has(open.played.ending);
+  return onlyKept ? open : playedOn(open, elsewhere);
+};
+
 const openedAt = (open: OpenGame, soFar: SoFar): OpenGame => {
   const {place, judge} = open.played;
   return {...open, played: {...game.comeBackTo({...soFar, judge}), place}};
@@ -172,7 +178,7 @@ const reducedWith = (
   });
 };
 
-const reducedHere = reducedWith(playedOnTheClock, playedOn);
+const reducedHere = reducedWith(playedOnTheClock, playedInAnotherTab);
 
 const reducedOnLichess = reducedWith(playedOnLichess, (open, {soFar}) => broughtUpTo(open, soFar));
 

@@ -149,6 +149,16 @@ describe('an open game on the clock', () => {
     expect(left()).toEqual({white: 57_000, black: oneMinute});
   });
 
+  test('should not say the last move again when another tab only keeps its time', () => {
+    const {open, bothMoveOnce} = opened();
+    bothMoveOnce();
+    const {lastHappening, moves} = open.state.played;
+
+    open.dispatch(game.playedElsewhere({moves: [...moves]}));
+
+    expect(open.state.played.lastHappening).toBe(lastHappening);
+  });
+
   test('should take the time another tab kept', () => {
     const {open, bothMoveOnce, left} = opened();
     bothMoveOnce();

@@ -1,6 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import {Clock} from '../clock';
+import {Clock, TimeLeft} from '../clock';
 import {keptJson} from '../keptJson';
 import {game, Move, Side, ToldEnding} from '../model';
 import {lichessClock} from './lichessClock';
@@ -9,13 +9,25 @@ import {uciMoves} from './uciMoves';
 
 export type Opponents = {readonly side: Side; readonly level: number; readonly clock?: Clock};
 
-export type Standing = {readonly moves: readonly Move[]; readonly ending?: ToldEnding};
+export type Standing = {
+  readonly moves: readonly Move[];
+  readonly ending?: ToldEnding;
+  readonly timeLeft?: TimeLeft;
+};
 
-type Told = {readonly moves: string; readonly status: string; readonly winner?: Side};
+type Told = {
+  readonly moves: string;
+  readonly status: string;
+  readonly winner?: Side;
+  readonly wtime?: number;
+  readonly btime?: number;
+};
 
 const winner = schema.literalUnion('white', 'black');
 
-const state = schema.object({required: {moves: schema.string, status: schema.string}, optional: {winner}});
+const sometimesTold = {winner, wtime: schema.number, btime: schema.number};
+
+const state = schema.object({required: {moves: schema.string, status: schema.string}, optional: sometimesTold});
 
 // Lichess's server leaves out the computer's id and name, though its documents say every player has both
 const seat = schema.object({optional: {aiLevel: schema.number}});
@@ -26,12 +38,19 @@ const full = schema.object({
 
 const next = schema.object({
   required: {type: schema.literal('gameState'), moves: schema.string, status: schema.string},
-  optional: {winner}
+  optional: sometimesTold
 });
+
+const timeLeftIn = ({wtime, btime}: Told): Maybe<TimeLeft> =>
+  maybe(wtime).and(maybe(btime)).map(([white, black]) => ({white, black}));
 
 const standing = ({moves, ...told}: Told): Maybe<Standing> => uciMoves.readFrom(moves).map((read): Standing => {
   const toMove = game.turn(game.comeBackTo({moves: read}));
-  return {moves: read, ending: reportedEnding.from({...told, toMove})};
+  return {
+    moves: read,
+    ending: reportedEnding.from({...told, toMove}),
+    timeLeft: timeLeftIn({moves, ...told}).orElse(undefined)
+  };
 });
 
 const opponents = ({white, black}: {white: {aiLevel?: number}; black: {aiLevel?: number}}): Maybe<Opponents> =>
