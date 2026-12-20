@@ -11,8 +11,6 @@ import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {listedGames} from '../Chess/lichess/__test_support/listedGames';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 
-const {someone, manyOf, linesOf} = followedPlayers;
-
 const lichess = environment.lichessDomain;
 
 const both = ['board:play', 'follow:read'];
@@ -32,7 +30,7 @@ describe('the players someone follows on Lichess', () => {
   });
 
   test('should be on the Friends tab, in Lichess’s order', async () => {
-    followedPlayers.areAt([someone('marco_egret', 1611), someone('Iris_Mori', 1498)]);
+    followedPlayers.areAt([followedPlayers.someone('marco_egret', 1611), followedPlayers.someone('Iris_Mori', 1498)]);
     opensAs(both, Paths.games);
 
     await friendsTab.opens('Friends');
@@ -43,7 +41,7 @@ describe('the players someone follows on Lichess', () => {
   });
 
   test('should say when one has no rapid games', async () => {
-    followedPlayers.areAt([someone('vera_petrov')]);
+    followedPlayers.areAt([followedPlayers.someone('vera_petrov')]);
 
     opensAs(both);
 
@@ -89,7 +87,7 @@ describe('the players someone follows on Lichess', () => {
   });
 
   test('should not be counted as a whole list when Lichess stops partway', async () => {
-    followedPlayers.areCutShort(manyOf(9));
+    followedPlayers.areCutShort(followedPlayers.manyOf(9));
 
     opensAs(both);
 
@@ -106,7 +104,7 @@ describe('the players someone follows on Lichess', () => {
   });
 
   test('should leave the plain address when the player goes back to their games', async () => {
-    followedPlayers.areAt(manyOf(9));
+    followedPlayers.areAt(followedPlayers.manyOf(9));
     opensAs(both, `${friendsTab.address}&games-friends-page=2`);
 
     await friendsTab.opens('Games');
@@ -122,7 +120,7 @@ describe('the pages of the players someone follows', () => {
   });
 
   test('should show eight at a time, and the page in the address', async () => {
-    followedPlayers.areAt(manyOf(23));
+    followedPlayers.areAt(followedPlayers.manyOf(23));
     opensAs(both);
     expect(await signIn.says('Showing 1 to 8 of 23.')).toBeVisible();
 
@@ -134,7 +132,7 @@ describe('the pages of the players someone follows', () => {
   });
 
   test('should leave the number out of the address on the first page', async () => {
-    followedPlayers.areAt(manyOf(9));
+    followedPlayers.areAt(followedPlayers.manyOf(9));
     opensAs(both, `${friendsTab.address}&games-friends-page=2`);
     await friendsTab.list();
 
@@ -144,7 +142,7 @@ describe('the pages of the players someone follows', () => {
   });
 
   test('should keep the keyboard on Next when there is no page after', async () => {
-    followedPlayers.areAt(manyOf(9));
+    followedPlayers.areAt(followedPlayers.manyOf(9));
     opensAs(both);
     await friendsTab.list();
 
@@ -155,7 +153,7 @@ describe('the pages of the players someone follows', () => {
   });
 
   test('should show the last page when the address asks for one past it', async () => {
-    followedPlayers.areAt(manyOf(9));
+    followedPlayers.areAt(followedPlayers.manyOf(9));
 
     opensAs(both, `${friendsTab.address}&games-friends-page=7`);
 
@@ -163,7 +161,7 @@ describe('the pages of the players someone follows', () => {
   });
 
   test('should go on past the last number shown', async () => {
-    followedPlayers.areAt(manyOf(400));
+    followedPlayers.areAt(followedPlayers.manyOf(400));
     opensAs(both, `${friendsTab.address}&games-friends-page=3`);
     await friendsTab.list();
 
@@ -174,7 +172,7 @@ describe('the pages of the players someone follows', () => {
   });
 
   test('should not be there when one page holds them all', async () => {
-    followedPlayers.areAt(manyOf(8));
+    followedPlayers.areAt(followedPlayers.manyOf(8));
 
     opensAs(both);
 
@@ -189,7 +187,7 @@ describe('when someone last played a player they follow', () => {
   });
 
   test('should be said once Lichess has answered', async () => {
-    followedPlayers.areAt([someone('marco_egret'), someone('iris_mori')]);
+    followedPlayers.areAt([followedPlayers.someone('marco_egret'), followedPlayers.someone('iris_mori')]);
     followedPlayers.playedAt({marco_egret: Date.now()});
 
     opensAs(both);
@@ -199,7 +197,7 @@ describe('when someone last played a player they follow', () => {
   });
 
   test('should be asked only about the players on show', async () => {
-    followedPlayers.areAt(manyOf(9));
+    followedPlayers.areAt(followedPlayers.manyOf(9));
     const asked = followedPlayers.playedAt({});
 
     opensAs(both);
@@ -209,7 +207,7 @@ describe('when someone last played a player they follow', () => {
   });
 
   test('should be kept while the player looks at their games', async () => {
-    followedPlayers.areAt([someone('marco_egret')]);
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     const asked = followedPlayers.playedAt({marco_egret: Date.now()});
     opensAs(both);
     await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
@@ -222,7 +220,7 @@ describe('when someone last played a player they follow', () => {
   });
 
   test('should not be asked about the next player when Lichess is busy', async () => {
-    followedPlayers.areAt([someone('marco_egret'), someone('iris_mori')]);
+    followedPlayers.areAt([followedPlayers.someone('marco_egret'), followedPlayers.someone('iris_mori')]);
     const asked = followedPlayers.gamesRefused(429);
 
     opensAs(both);
@@ -238,7 +236,7 @@ describe('leaving the players someone follows before Lichess has answered', () =
   });
 
   test('should drop the question about a player when the page turns', async () => {
-    followedPlayers.areAt(manyOf(9));
+    followedPlayers.areAt(followedPlayers.manyOf(9));
     const games = followedPlayers.gamesAreHeld();
     opensAs(both);
     const first = await games.next();
@@ -269,7 +267,7 @@ describe('leaving the players someone follows before Lichess has answered', () =
     await moves.takes();
     await appAddress.forward();
     await appAddress.forward();
-    (await held.next(2)).lets(linesOf([someone('marco_egret')]));
+    (await held.next(2)).lets(followedPlayers.linesOf([followedPlayers.someone('marco_egret')]));
     expect(await friendsTab.names()).toEqual(['marco_egret']);
   });
 });
@@ -302,7 +300,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   test('should come back to the list, still kept on this computer', async () => {
     signIn.answers();
     signIn.accessTaken();
-    followedPlayers.areAt([someone('marco_egret')]);
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
 
     const {closes, visitsInANewTab} = signIn.comesBack(await leavesToApprove(), {code: 'given'});
 
@@ -324,7 +322,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   test('should not ask again while Lichess is being told yes', async () => {
     const {lets} = signIn.holdsItsAnswer();
     signIn.accessTaken();
-    followedPlayers.areAt([someone('marco_egret')]);
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     signIn.comesBack(await leavesToApprove(), {code: 'given'});
 
     expect(await signIn.says('Asking Lichess who you follow.')).toBeVisible();
