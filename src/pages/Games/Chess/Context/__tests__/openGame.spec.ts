@@ -210,4 +210,27 @@ describe('a decline Lichess did not answer', () => {
 
     expect(saidOf(open)).toBe('');
   });
+
+  test('should not be said beside their next offer when a move is taken back', () => {
+    const open = declinedInSilence();
+    open.dispatch(openGameChange.askedAboutADraw('declining'));
+    open.dispatch(openGameChange.drawTaken('declining'));
+    open.dispatch(openGameChange.followed({moves: [kingsPawn, knight]}));
+    open.dispatch(openGameChange.followed({moves: [kingsPawn, knight]}, offered));
+
+    open.dispatch(openGameChange.followed({moves: [kingsPawn]}, offered));
+
+    expect(saidOf(open)).toBe('');
+    expect(draws.isOffered(open.state.draws, open.state.played.moves)).toBe(true);
+  });
+
+  test('should still be said when Lichess sends the offer once more after taking the decline', () => {
+    const open = declinedInSilence();
+    open.dispatch(openGameChange.askedAboutADraw('declining'));
+    open.dispatch(openGameChange.drawTaken('declining'));
+
+    open.dispatch(openGameChange.followed({moves: [kingsPawn]}, offered));
+
+    expect(saidOf(open)).toBe('You declined the draw.');
+  });
 });
