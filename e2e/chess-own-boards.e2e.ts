@@ -1,8 +1,21 @@
-import {expect} from '@playwright/test';
+import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chessDashboard, chessGame, openAChessGame, playerSeat, standInGames, standInLichess} from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
+
+const goesOnAgainstAPerson = async (page: Page, context: BrowserContext) => {
+  const game = await standInGames.opensFor(context, {opponent: 'person'});
+  game.plays('e2e4');
+  game.plays('e7e5');
+  await standInGames.listsOneGoing(context, 'person');
+  await chessDashboard.opens(page);
+  await playerSeat.signsIn(page);
+  await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You against iris_mori']);
+  await chessDashboard.boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click();
+  await expect(chessGame.movesCard(page).getByText('Your move. You play white.')).toBeVisible();
+  return game;
+};
 
 test('a signed-in player finds the game they finished under their own boards', async ({page}) => {
   await chessDashboard.playsAGameSignedIn(page);
@@ -28,22 +41,41 @@ test('a player finds a game they started in another browser, and goes on with it
 });
 
 test('a player goes on with their game against a person, and gets an answer', async ({page, context}) => {
-  const game = await standInGames.opensFor(context, {opponent: 'person'});
-  game.plays('e2e4');
-  game.plays('e7e5');
+  const game = await goesOnAgainstAPerson(page, context);
   await game.answersAMoveWith('b8c6');
-  await standInGames.listsOneGoing(context, 'person');
-  await chessDashboard.opens(page);
-  await playerSeat.signsIn(page);
-  await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You against iris_mori']);
 
-  await chessDashboard.boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click();
-  await expect(chessGame.movesCard(page).getByText('Your move. You play white.')).toBeVisible();
   await chessGame.square(page, 'g1').click();
   await chessGame.square(page, 'f3').click();
 
   await expect(chessGame.square(page, 'c6')).toHaveAccessibleName('c6, black knight');
   await expect(chessGame.square(page, 'f3')).toHaveAccessibleName('f3, white knight');
+});
+
+test('a player offers a draw, hears it was declined, and the game goes on', async ({page, context}) => {
+  const game = await goesOnAgainstAPerson(page, context);
+  await game.takesADrawOffer();
+
+  await chessGame.opensTheMenu(page);
+  await page.getByRole('button', {name: 'Offer a draw'}).click();
+  await expect(chessGame.movesCard(page).getByText('You offered a draw. Waiting for them.')).toBeVisible();
+  game.declinesTheDraw();
+
+  await expect(chessGame.movesCard(page).getByText('iris_mori declined the draw. Your move.')).toBeVisible();
+  await chessGame.square(page, 'g1').click();
+  await expect(chessGame.square(page, 'g1')).toHaveAccessibleName('g1, white knight, picked up');
+});
+
+test('a player accepts a draw they are offered, and no piece can be picked up', async ({page, context}) => {
+  const game = await goesOnAgainstAPerson(page, context);
+  await game.agreesTheDraw();
+  game.offersADraw();
+  await expect(chessGame.movesCard(page).getByRole('alert')).toHaveText('iris_mori offers a draw.');
+
+  await chessGame.movesCard(page).getByRole('button', {name: 'Accept'}).click();
+
+  await expect(chessGame.movesCard(page).getByText('Draw agreed.')).toBeVisible();
+  await chessGame.square(page, 'g1').press('Enter');
+  await expect(chessGame.square(page, 'g1')).toHaveAccessibleName('g1, white knight');
 });
 
 test('a player finds how a game they finished in another browser ended', async ({page, context}) => {

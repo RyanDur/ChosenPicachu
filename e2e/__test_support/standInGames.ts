@@ -32,8 +32,15 @@ const lineFor = (line: object): string => `${JSON.stringify(line)}\n`;
 const streamed = async (id: string, opponent: Opponent) => {
   const played: string[] = [];
   const followers = new Set<ServerResponse>();
-  const endings: {status: string; winner: Side}[] = [];
-  const state = () => ({type: 'gameState', moves: played.join(' '), status: 'started', ...endings.at(-1)});
+  const endings: {status: string; winner?: Side}[] = [];
+  const offers: (Side | undefined)[] = [];
+  // Lichess leaves a side's field out when it offers no draw
+  const offered = () => {
+    const by = offers.at(-1);
+    return {...by === 'white' && {wdraw: true}, ...by === 'black' && {bdraw: true}};
+  };
+  const state = () =>
+    ({type: 'gameState', moves: played.join(' '), status: 'started', ...offered(), ...endings.at(-1)});
   const sides: Side[] = [];
   const seats = () => sides.includes('black')
     ? {white: seatOf[opponent], black: player} : {white: player, black: seatOf[opponent]};
@@ -58,7 +65,18 @@ const streamed = async (id: string, opponent: Opponent) => {
       played.push(move);
       followers.forEach(follower => follower.write(lineFor(state())));
     },
-    ends: (status: string, winner: Side): void => {
+    offersADraw: (side: Side): void => {
+      offers.push(side);
+      followers.forEach(follower => follower.write(lineFor(state())));
+    },
+    // Lichess tells a declined draw only in the game's chat, in English
+    declinesTheDraw: (side: Side): void => {
+      offers.push(undefined);
+      const text = `${side === 'white' ? 'White' : 'Black'} declines draw`;
+      followers.forEach(follower =>
+        follower.write(lineFor({type: 'chatLine', room: 'player', username: 'lichess', text})));
+    },
+    ends: (status: string, winner?: Side): void => {
       endings.push({status, winner});
       followers.forEach(follower => follower.end(lineFor(state())));
     },
@@ -110,6 +128,7 @@ export const standInGames = {
     await context.route('**/lichess/api/challenge/ai', route =>
       route.fulfill({status: 201, json: {id, player: 'white'}}));
     await context.route(`**/lichess/api/board/game/stream/${id}`, route => route.continue({url: game.address}));
+    const theirs = side === 'white' ? 'black' : 'white';
     const playersMoves = `**/lichess/api/board/game/${id}/move/*`;
     return {
       plays: game.plays,
@@ -122,11 +141,21 @@ export const standInGames = {
         await route.fulfill({json: {ok: true}});
         game.plays(route.request().url().split('/').pop() ?? '');
         game.plays(mate);
-        game.ends('mate', side === 'white' ? 'black' : 'white');
+        game.ends('mate', theirs);
       }),
       takesAResignation: () => context.route(`**/lichess/api/board/game/${id}/resign`, async route => {
         await route.fulfill({json: {ok: true}});
-        game.ends('resign', side === 'white' ? 'black' : 'white');
+        game.ends('resign', theirs);
+      }),
+      offersADraw: () => game.offersADraw(theirs),
+      declinesTheDraw: () => game.declinesTheDraw(theirs),
+      takesADrawOffer: () => context.route(`**/lichess/api/board/game/${id}/draw/yes`, async route => {
+        await route.fulfill({json: {ok: true}});
+        game.offersADraw(side);
+      }),
+      agreesTheDraw: () => context.route(`**/lichess/api/board/game/${id}/draw/yes`, async route => {
+        await route.fulfill({json: {ok: true}});
+        game.ends('draw');
       }),
       turnsMovesAway: () => context.route(playersMoves, route =>
         route.fulfill({status: 400, json: {error: 'Not your turn, or game already over'}}))
