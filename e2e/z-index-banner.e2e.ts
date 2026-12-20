@@ -1,7 +1,13 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/history-writes';
 import {
-  feedbackOn, hydration, pillSwitch, siteFrame, wholeOnTop, zIndexTab
+  feedbackOn,
+  hydration,
+  pillSwitch,
+  siteFrame,
+  wholeOnTop,
+  zIndexTab,
+  withoutHttps
 } from './__test_support';
 
 const buildPage = 'demos/z-index/lets-build-this-feature/';
@@ -183,4 +189,12 @@ test('given let’s build this feature’s page before its script runs, Raise a 
   await controls.raisesABanner();
 
   await expect(controls.newestBanner()).toBeVisible();
+});
+
+test('a raised banner shows on a page without https', async ({page, baseURL}) => {
+  await page.goto(await withoutHttps(page, new URL(buildPage, baseURL)));
+
+  await zIndexTab(page).raisesABanner();
+
+  await expect(zIndexTab(page).newestBanner()).toBeVisible();
 });
