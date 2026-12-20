@@ -436,6 +436,9 @@ jobs:
         run: printf '%s' "$REVIEW_FINDINGS" | node scripts/review/report.mjs >> "$GITHUB_STEP_SUMMARY"
 
   ready:
+    # main requires a check named ready, so a draft's partial run reports under another name: it can't stand in for
+    # the full run, and a draft whose tests pass shows green
+    name: ${{ github.event.pull_request.draft && 'draft checks' || 'ready' }}
     needs: [changes, build, lint, test, journeys, audited, lighthouse, lighthouse_scores, review]
     if: always()
     runs-on: ubuntu-26.04
@@ -447,8 +450,7 @@ jobs:
         run: |
           echo "$RESULTS"
           if [ "$DRAFT" = true ]; then
-            echo "A draft runs only the tests its changes touch, and no review, so it is not ready; mark it ready with gh pr ready"
-            exit 1
+            echo "A draft runs only the tests its changes touch, and no review; mark it ready with gh pr ready for the full run"
           fi
           if grep -qE 'failure|cancelled' <<< "$RESULTS"; then
             exit 1
