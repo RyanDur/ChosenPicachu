@@ -1,12 +1,15 @@
 import {maybe, not} from '@ryandur/sand';
 import {store} from '@components/store';
-import type {Page} from '@page';
+import {type Page, phoneQuery} from '@page';
 import {environment} from '@transport';
+
+type Layout = 'phone' | 'desktop';
 
 export type Tab = Page & Readonly<Record<'sessionStorage', Page['localStorage']>> & {
   readonly arrivesAt: (address: string) => void;
   readonly wentTo: () => readonly string[];
   readonly goesThroughHistoryTo: (at: string) => void;
+  readonly turnsInto: (layout: Layout) => void;
 };
 
 export type FreshBrowser = {
@@ -98,7 +101,19 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
       const tab = Symbol('tab');
       const address = store<string, string>({slice: {initial: '/', reduce: (_, next) => next}});
       const left = store<readonly string[], string>({slice: {initial: [], reduce: (gone, next) => [...gone, next]}});
+      const layout = store<Layout, Layout>({slice: {initial: 'desktop', reduce: (_, next) => next}});
       return {
+        turnsInto: next => {
+          layout.dispatch(next);
+          queueMicrotask(() => tellsTheTabs(itself => itself === tab, new Event('change')));
+        },
+        matchMedia: query => ({
+          get matches() {
+            return query === phoneQuery && layout.state === 'phone';
+          },
+          addEventListener: (type, listener) => heard.dispatch(joins(heard.state, {tab, type, listener})),
+          removeEventListener: (type, listener) => heard.dispatch(leaves(heard.state, {tab, type, listener}))
+        }),
         arrivesAt: address.dispatch,
         wentTo: () => left.state,
         goesThroughHistoryTo: at => {

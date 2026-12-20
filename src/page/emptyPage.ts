@@ -5,6 +5,7 @@ export const emptyPage: Page = {
   removeEventListener: () => undefined,
   dispatchEvent: () => true,
   origin: '',
+  matchMedia: () => ({matches: false, addEventListener: () => undefined, removeEventListener: () => undefined}),
   document: {activeElement: null, visibilityState: 'visible'},
   location: {search: '', assign: () => undefined},
   localStorage: {
