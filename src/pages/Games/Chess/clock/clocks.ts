@@ -1,5 +1,6 @@
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
+import {counted} from './counted';
 
 export type ClockUnit = 'seconds' | 'minutes' | 'hours';
 
@@ -20,8 +21,6 @@ const shortestOnlineInSeconds = 180;
 
 // Lichess counts the added seconds of forty moves toward the length of a game
 const movesCounted = 40;
-
-const counted = (count: number, units: string): string => `${count} ${count === 1 ? units.slice(0, -1) : units}`;
 
 const startingSeconds = ({amount, unit}: WholeGame): number => amount * secondsIn[unit];
 
