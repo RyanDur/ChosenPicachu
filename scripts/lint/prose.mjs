@@ -16,6 +16,7 @@ const breakAtTheStart = /^[ \t]*\r?\n/;
 const proseOnTheLine = /^[ \t]*[^ \t\r\n]/;
 const spacesOnly = /^[ \t]+$/;
 const whitespaceOnly = /^[ \t\r\n]*$/;
+const spacesAtTheEnd = /[ \t]+$/;
 const spaceBetweenWords = /\S(?= \S)/g;
 const breakBeforeAWord = /^\r?\n([ \t]*)(?=[^\s<{])/;
 
@@ -248,11 +249,12 @@ const withinTheLimit = {
           const nextIndent = lineEnd.map(([, indent]) => indent).orElse(indentBelow(lastBreakWithin.text, number));
           const movedText = line.slice(lastBreakWithin.at).trimStart();
           const columnsMovedBack = line.length - movedText.length - nextIndent.length;
-          const fitsOnceMoved = nextIndent.length + movedText.trimEnd().length <= limit;
+          const textShown = movedText.replace(spacesAtTheEnd, '');
+          const fitsOnceMoved = nextIndent.length + textShown.length <= limit;
           const breaksAgain = breaks.some(({at}) => at > lastBreakWithin.at && at - columnsMovedBack <= limit);
           if (not(fitsOnceMoved || breaksAgain)) return;
           const replacedTo = endsAt + lineEnd.map(([lineBreak]) => lineBreak.length).orElse(0);
-          const textBeforeJoined = lineEnd.map(() => `${movedText.trimEnd()} `).orElse(movedText);
+          const textBeforeJoined = lineEnd.map(() => `${textShown} `).orElse(movedText);
           context.report({
             loc: {line: number, column: limit},
             messageId: 'long',
