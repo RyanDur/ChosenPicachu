@@ -284,6 +284,26 @@ describe('reading the chat in a second tab', () => {
     expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi'], ['iris_mori', 'good luck']]);
   });
 
+  test('should have no field, since a line would show only in the other tab', async () => {
+    const {chat} = await opensASecondTab();
+
+    await chat.answers(1, [line('iris_mori', 'hi')]);
+
+    await gameChat.says('hi');
+    expect(await gameChat.fieldIfAny()).toBeNull();
+  });
+
+  test('should have the field once the other tab is closed, and leave the player where they are', async () => {
+    const {chat, letGo} = await opensASecondTab();
+    await chat.answers(1, [line('iris_mori', 'hi')]);
+    await gameChat.goesToTheLog();
+
+    letGo();
+
+    await gameChat.field();
+    expect(await gameChat.log()).toHaveFocus();
+  });
+
   test('should show new lines once the other tab is closed', async () => {
     const {chat, streams, letGo} = await opensASecondTab();
     await chat.answers(1, [line('iris_mori', 'hi')]);

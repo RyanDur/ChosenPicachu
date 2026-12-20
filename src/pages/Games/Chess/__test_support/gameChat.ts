@@ -19,12 +19,19 @@ const saysIfAny = async (words: string): Promise<HTMLElement | null> => within(a
 
 const field = async (): Promise<HTMLElement> => within(await card()).findByRole('textbox', {name: 'Your message'});
 
+const fieldIfAny = async (): Promise<HTMLElement | null> =>
+  within(await card()).queryByRole('textbox', {name: 'Your message'});
+
 const types = async (words: string): Promise<void> => userEvent.type(await field(), words);
 
 const send = async (): Promise<HTMLElement> => within(await card()).findByRole('button', {name: 'Send'});
 
 export const gameChat = {
   field,
+  fieldIfAny,
+  log,
+  goesToTheLog: async (): Promise<void> => userEvent.click(await log()),
+  heading: async (): Promise<HTMLElement> => within(await card()).findByRole('heading', {name: 'Chat'}),
   send,
   types,
   pressesEnter: (): Promise<void> => types('{Enter}'),

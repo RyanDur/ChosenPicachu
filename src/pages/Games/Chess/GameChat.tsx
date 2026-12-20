@@ -5,6 +5,7 @@ import {Chat, WhyLinesMissing} from './lichess';
 import {newestLine} from './newestLine';
 import {SayToOpponent} from './SayToOpponent';
 import {useGameChat} from './useGameChat';
+import {usePlaceInTheChat} from './usePlaceInTheChat';
 import './GameChat.css';
 
 const missingSaid: Record<WhyLinesMissing, string> = {
@@ -28,11 +29,12 @@ const nameOf: Record<Speaker, (opponent: string) => string> = {
 const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
 export const GameChat: FC = () => {
-  const {isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
+  const {hasAField, isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
+  const place = usePlaceInTheChat(hasAField);
   return whenItCanBeRead(({opponent, lines, missing}) =>
     <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name"
-      onSubmit={({currentTarget: card}) => newestLine.bringsIntoView(card)}>
-      <h3 id="chess-chat-name" className="serif sub-title bold">Chat</h3>
+      onSubmit={({currentTarget: card}) => newestLine.bringsIntoView(card)} {...place}>
+      <h3 id="chess-chat-name" className="serif sub-title bold" tabIndex={-1}>Chat</h3>
       <output className={isFollowedInAnotherTab ? 'paragraph muted-ink' : 'off-screen'}>
         {isFollowedInAnotherTab ? elsewhere : ''}
       </output>
@@ -48,6 +50,6 @@ export const GameChat: FC = () => {
             <p className="paragraph">{text}</p>
           </li>)}</ol>}
       </section>
-      <SayToOpponent/>
+      {hasAField && <SayToOpponent/>}
     </section>);
 };
