@@ -1,6 +1,6 @@
 import {Maybe, maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import type {ChallengesHeard, IncomingChallenge, WhyNotAnswered} from '../lichess';
+import type {ChallengesHeard, DeclineReason, IncomingChallenge, WhyNotAnswered} from '../lichess';
 
 type Standing = 'asking' | 'busy' | 'silent';
 
@@ -26,7 +26,7 @@ export type WaitingChange =
   | {readonly type: 'told'; readonly player: string; readonly news: ChallengesHeard}
   | About & {readonly type: 'asked'; readonly answer: Answer}
   | About & {readonly type: 'accepted'}
-  | About & {readonly type: 'declined'}
+  | About & {readonly type: 'declined'; readonly reason?: DeclineReason}
   | About & {readonly type: 'notAnswered'; readonly why: WhyNotAnswered};
 
 const initial = (player: string): Waiting => ({
@@ -87,15 +87,25 @@ const isNotAnswered = (
   return stands[why]();
 };
 
+const reasonTold: Readonly<Record<DeclineReason, string>> = {
+  later: '“maybe later”',
+  tooFast: 'the clock is too fast for you',
+  tooSlow: 'the clock is too slow for you'
+};
+
+const declinedSaid = (challenge: IncomingChallenge, reason?: DeclineReason): string => {
+  const told = maybe(reason).map(given => `, and they were told ${reasonTold[given]}`).orElse('');
+  return `You declined ${nameOf(challenge, 'another player')}’s challenge${told}.`;
+};
+
 const reduce = (held: Waiting, change: WaitingChange): Waiting => {
   const waiting = about(held, change.player);
   return unions.caseOf(change, 'type', {
     told: ({news}): Waiting => hears(waiting, news),
     asked: ({challenge: {id}, answer}): Waiting => ({...asks(waiting, {id, answer, standing: 'asking'}), said: ''}),
     accepted: ({challenge}): Waiting => opens(waiting, challenge.id),
-    declined: ({challenge}): Waiting => ({
-      ...without(waiting, challenge.id), said: `You declined ${nameOf(challenge, 'another player')}’s challenge.`
-    }),
+    declined: ({challenge, reason}): Waiting =>
+      ({...without(waiting, challenge.id), said: declinedSaid(challenge, reason)}),
     notAnswered: ({challenge, why}): Waiting => askedOf(waiting, challenge.id)
       .map(asked => isNotAnswered(waiting, asked, challenge, why)).orElse(waiting)
   });
@@ -127,7 +137,8 @@ export const waiting = {
   asked: (player: string, challenge: IncomingChallenge, answer: Answer): WaitingChange =>
     ({type: 'asked', player, challenge, answer}),
   accepted: (player: string, challenge: IncomingChallenge): WaitingChange => ({type: 'accepted', player, challenge}),
-  declined: (player: string, challenge: IncomingChallenge): WaitingChange => ({type: 'declined', player, challenge}),
+  declined: (player: string, challenge: IncomingChallenge, reason?: DeclineReason): WaitingChange =>
+    ({type: 'declined', player, challenge, reason}),
   notAnswered: (player: string, challenge: IncomingChallenge, why: WhyNotAnswered): WaitingChange =>
     ({type: 'notAnswered', player, challenge, why}),
   sentBy,

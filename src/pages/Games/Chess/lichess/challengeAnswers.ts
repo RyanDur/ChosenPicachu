@@ -6,6 +6,9 @@ import {Requests} from './requests';
 
 export type WhyNotAnswered = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'gone';
 
+// Lichess's own names for three of its reasons
+export type DeclineReason = 'later' | 'tooFast' | 'tooSlow';
+
 type Asked = {
   readonly lichessRequests: Requests;
   readonly lichess: string;
@@ -33,6 +36,7 @@ const answers = (
 
 const accept = (asked: Asked): Result.Async<void, WhyNotAnswered> => answers(asked, 'accept');
 
-const decline = (asked: Asked): Result.Async<void, WhyNotAnswered> => answers(asked, 'decline');
+const decline = ({reason, ...asked}: Asked & {readonly reason?: DeclineReason}): Result.Async<void, WhyNotAnswered> =>
+  answers(asked, 'decline', maybe(reason).map((given): Record<string, string> => ({reason: given})).orElse({}));
 
 export const challengeAnswers = {accept, decline};

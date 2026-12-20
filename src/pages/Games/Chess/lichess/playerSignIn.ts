@@ -7,7 +7,7 @@ import {Move} from '../model';
 import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
 import {challenge, ChallengeNews} from './challenge';
-import {challengeAnswers, WhyNotAnswered} from './challengeAnswers';
+import {challengeAnswers, DeclineReason, WhyNotAnswered} from './challengeAnswers';
 import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {WhyNotWhole} from './followedChat';
 import {Chat, followedGame, GameNews} from './followedGame';
@@ -174,7 +174,9 @@ export type PlayerSignIn = {
     asked: {readonly lichess: string}, tell: (news: ChallengesHeard) => void
   ) => () => void;
   readonly acceptsChallenge: (asked: GameNamed) => Result.Async<void, WhyNotAnswered>;
-  readonly declinesChallenge: (asked: GameNamed) => Result.Async<void, WhyNotAnswered>;
+  readonly declinesChallenge: (
+    asked: GameNamed & {readonly reason?: DeclineReason}
+  ) => Result.Async<void, WhyNotAnswered>;
   readonly challengesAFriend: (
     asked: FriendAsked & {readonly lichess: string}, tell: (news: ChallengeNews) => void
   ) => () => void;

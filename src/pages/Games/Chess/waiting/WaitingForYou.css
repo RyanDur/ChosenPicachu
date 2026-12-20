@@ -11,5 +11,24 @@
   flex-wrap: wrap;
   gap: var(--base);
 
-  .waiting-answer { padding: var(--base-x-0_5) var(--base-x-1_75); }
+  .waiting-arrow {
+    display: inline-block;
+    margin-inline-start: var(--base-x-0_5);
+  }
+
+  .waiting-answer {
+    padding: var(--base-x-0_5) var(--base-x-1_75);
+
+    &:has(+ :popover-open) .waiting-arrow { rotate: 180deg; }
+  }
+
+  .menu.decline-reasons {
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, inline-end span-all;
+    inline-size: calc(var(--base-x-7) * 5);
+    max-inline-size: calc(100% - var(--base-x-2));
+    margin-block: var(--base);
+  }
+
+  .waiting-terms { padding: var(--base-x-0_75) var(--base-x-1_5); }
 }

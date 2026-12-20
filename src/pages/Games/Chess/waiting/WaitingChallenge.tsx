@@ -4,6 +4,7 @@ import {BoardDiagram} from '../BoardDiagram';
 import {clocks} from '../clock';
 import type {IncomingChallenge, WhyNotPlayed} from '../lichess';
 import {turnedBoard} from '../turnedBoard';
+import {DeclineReasons} from './DeclineReasons';
 import {useWaiting} from './useWaiting';
 import {waiting} from './waiting';
 
@@ -44,6 +45,7 @@ export const WaitingChallenge: FC<WaitingChallengeProps> = ({challenge}) => {
         onClick={() => accepts(challenge)} className={acceptLook}>Accept</button>}
       <button type="button" aria-describedby={whoId} aria-disabled={isAsking}
         onClick={() => declines(challenge)} className={declineLook}>Decline</button>
+      <DeclineReasons describedBy={whoId} isHeld={isAsking} declines={reason => declines(challenge, reason)}/>
     </section>
     <output className="waiting-said paragraph muted-ink">{waiting.saidOf(held, id)}</output>
   </li>;

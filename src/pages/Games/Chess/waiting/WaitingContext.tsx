@@ -3,11 +3,11 @@ import {useNavigate} from 'react-router';
 import {has, Result} from '@ryandur/sand';
 import {useCarriedAddress} from '@navigation/search-params';
 import {chessPlaces} from '../chessPlaces';
-import {IncomingChallenge, usePlayer, WhyNotAnswered} from '../lichess';
+import {DeclineReason, IncomingChallenge, usePlayer, WhyNotAnswered} from '../lichess';
 import {TheWaiting} from './theWaiting';
 import {Answer, waiting, WaitingChange} from './waiting';
 
-type Sends = (id: string) => Result.Async<void, WhyNotAnswered>;
+type Sends = () => Result.Async<void, WhyNotAnswered>;
 
 export const WaitingContext: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, hearsChallenges, acceptsChallenge, declinesChallenge} = usePlayer();
@@ -32,16 +32,17 @@ export const WaitingContext: FC<PropsWithChildren> = ({children}) => {
   const asks = (challenge: IncomingChallenge, answer: Answer, sends: Sends, whenTaken: WaitingChange): void => {
     if (waiting.isAsking(held, challenge.id)) return;
     dispatch(waiting.asked(player, challenge, answer));
-    sends(challenge.id)
+    sends()
       .onSuccess(() => dispatch(whenTaken))
       .onFailure(why => dispatch(waiting.notAnswered(player, challenge, why)));
   };
 
   const accepts = (challenge: IncomingChallenge): void =>
-    asks(challenge, 'accept', acceptsChallenge, waiting.accepted(player, challenge));
+    asks(challenge, 'accept', () => acceptsChallenge(challenge.id), waiting.accepted(player, challenge));
 
-  const declines = (challenge: IncomingChallenge): void =>
-    asks(challenge, 'decline', declinesChallenge, waiting.declined(player, challenge));
+  const declines = (challenge: IncomingChallenge, reason?: DeclineReason): void =>
+    asks(challenge, 'decline', () => declinesChallenge(challenge.id, reason),
+      waiting.declined(player, challenge, reason));
 
   return <TheWaiting.Provider value={{held, accepts, declines}}>{children}</TheWaiting.Provider>;
 };
