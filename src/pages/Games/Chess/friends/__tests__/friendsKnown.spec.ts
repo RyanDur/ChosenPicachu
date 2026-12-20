@@ -4,7 +4,7 @@ const shown = [{name: 'marco_egret'}, {name: 'iris_mori'}];
 
 const after = (...changes: readonly Change[]): FriendsKnown =>
   changes.map(change => friendsKnown.told('Ryan_D', change))
-    .reduce(friendsKnown.reduce, friendsKnown.nothingKnown('Ryan_D'));
+    .reduce(friendsKnown.reduce, friendsKnown.atFirst('Ryan_D'));
 
 const next = (known: FriendsKnown): string => friendsKnown.nextToAskAbout(known, shown).orElse('nobody');
 
