@@ -47,7 +47,8 @@ const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 
   keepingTold: (): boolean => false,
   followed: (): boolean => false,
   notPlayed: (): boolean => false,
-  playedElsewhere: (): boolean => false
+  playedElsewhere: (): boolean => false,
+  playedOn: (): boolean => false
 }).orElse(true);
 
 const settledMoves = ({out, played}: OpenGame): readonly Move[] =>

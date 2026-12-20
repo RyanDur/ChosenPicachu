@@ -65,6 +65,17 @@ describe('playing a move against the computer', () => {
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 
+  test('should leave the player on the move they were reading when the computer answers', async () => {
+    const {stream} = await opensTheBoard();
+    await chessBoard.whitePlays();
+    await chessBoard.pressMove('pawn to e4, e4');
+
+    stream.sends(lichessGame.state('e2e4 g8f6'));
+
+    await shows('f6, black knight');
+    expect(await chessBoard.playedMove('pawn to e4, e4')).toHaveFocus();
+  });
+
   test('should show where a picked up piece can go', async () => {
     await opensTheBoard();
 
