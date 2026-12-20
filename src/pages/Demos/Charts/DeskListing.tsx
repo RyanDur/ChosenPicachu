@@ -53,9 +53,8 @@ export const DeskListing: FC = () =>
         too, and the page lists them under “What the page left out”. <code
         className="monospaced">sameOmission</code> says whether two omissions tell the reader the same thing: the same
         reason, about the same entry, the same kind of chart, or the same chart with the same
-        period. <code className="monospaced">toldOnce</code> adds an
-        omission only when the list doesn’t already hold it, so a link that names candles three times hears about the
-        repeat once.</PieceNote>
+        period. <code className="monospaced">toldOnce</code> adds an omission only when the list doesn’t already hold
+        it, so a link that names candles three times hears about the repeat once.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[

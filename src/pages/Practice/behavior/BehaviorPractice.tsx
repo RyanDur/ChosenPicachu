@@ -59,8 +59,8 @@ export const BehaviorPractice: FC = () =>
     <TableReducerCarve/>
     <p className="paragraph">The market store holds the column order in
       its <code className="monospaced">arrangement</code>, and the address keeps the landed order for links and
-      Back. <code className="monospaced">marketReads.columns</code> works out the
-      columns on screen from the store’s order, so the screen is drawn from one place.</p>
+      Back. <code className="monospaced">marketReads.columns</code> works out the columns on screen from the store’s
+      order, so the screen is drawn from one place.</p>
     <p className="paragraph">AngularJS, in the <MomentLink to="frameworks">2010 moment</MomentLink>, bound model and
       view both ways. I keep one direction, the <MomentLink to="oneDirection">July 2014 moment</MomentLink>’s
       answer.</p>
@@ -69,9 +69,8 @@ export const BehaviorPractice: FC = () =>
     <p className="paragraph">An event is a name for what happened. The state’s type is a name for what is true, and it
       refuses what cannot be.</p>
     <p className="paragraph">Here is what that refusal looks like. A drag carries a column or a row, never both and
-      never neither,
-      so <code className="monospaced">Carry</code> takes one of two shapes. Each shape names its axis and what
-      it holds:</p>
+      never neither, so <code className="monospaced">Carry</code> takes one of two shapes. Each shape names its axis and
+      what it holds:</p>
     <CarryCarve/>
     <p className="paragraph">Two booleans, one for a held column and one for a held row, would let the state say both at
       once. The union has no way to say it.</p>
@@ -86,8 +85,9 @@ export const BehaviorPractice: FC = () =>
       Yaron Minsky.</p>
     <p className="paragraph">Names and types like these let the code read as sentences to the next reader, who was not
       there when I wrote it. I wrote small functions so a condition reads in
-      words: <code className="monospaced">has</code>, <code className="monospaced">not</code>, <code className="monospaced">is</code> and <code className="monospaced">notEmpty</code>, from my own
-      library, <a className="signpost" href="https://github.com/RyanDur/sand">sand</a>. Each is a line or two:</p>
+      words: <code className="monospaced">has</code>, <code className="monospaced">not</code>, <code className="monospaced">is</code> and <code className="monospaced">notEmpty</code>,
+      from my own library, <a className="signpost" href="https://github.com/RyanDur/sand">sand</a>. Each is a line or
+      two:</p>
     <PreludeCarve/>
     <p className="paragraph">Here the feedback form asks, in words I would say aloud, whether Enter was pressed on its
       own and no word is still being composed:</p>
@@ -118,9 +118,10 @@ export const BehaviorPractice: FC = () =>
     <h3 className="paragraph bold">Trusted at the boundary</h3>
     <p className="paragraph">I like to trust my boundaries. A value from a socket or a fetch is unknown until a decoder
       checks it, so I check it once, where it enters, and the code after that takes it at its type.</p>
-    <p className="paragraph"><a className="signpost" href={schemawax}>schemawax</a>, <a className="signpost" href={schemawax}>“Tiny typed data decoder”</a>, lets me write the shape once. The decoder
-      checks a value against that shape, and the type of whatever passes comes from the decoder, so the check and the
-      type cannot drift apart. Here is the decoder for a trade as Coinbase’s feed sends it:</p>
+    <p className="paragraph"><a className="signpost" href={schemawax}>schemawax</a>, <a className="signpost" href={schemawax}>“Tiny
+      typed data decoder”</a>, lets me write the shape once. The decoder checks a value against that shape, and the type
+      of whatever passes comes from the decoder, so the check and the type cannot drift apart. Here is the decoder for a
+      trade as Coinbase’s feed sends it:</p>
     <TradeDecoderCarve/>
     <p className="paragraph">A trade passes three gates on its way in. The text has to parse, the parsed value has to
       match the decoder, and its price, size and time, which the feed sends as text, have to read as numbers. The last
@@ -146,9 +147,9 @@ export const BehaviorPractice: FC = () =>
     <RecentTradesCarve/>
     <p className="paragraph">The exchange takes the result
       that <code className="monospaced">recentTrades.load</code> returns. A success goes to the reducer
-      as <code className="monospaced">historyArrived</code>. A failure goes two
-      ways: to the reducer as <code className="monospaced">historyRefused</code>, which carries no cause, and with its
-      cause to the edge, the code that decides what the page says:</p>
+      as <code className="monospaced">historyArrived</code>. A failure goes two ways: to the reducer
+      as <code className="monospaced">historyRefused</code>, which carries no cause, and with its cause to the edge, the
+      code that decides what the page says:</p>
     <HistoryCarve/>
     <p className="paragraph">In the React build, the edge turns the failure into a sentence and shows it in a banner.
       The reducer never sees why a step failed.</p>
@@ -168,9 +169,8 @@ export const BehaviorPractice: FC = () =>
       The <MomentLink to="frameworks">2010 moment</MomentLink> names four frameworks in six years; the core should
       outlast them.</p>
     <p className="paragraph">The <CarriedLink className="signpost" to={tableTutorials.addressOf('resize')}>tables
-      demo</CarriedLink> shows
-      the split. Its React build and its plain-script build take the same table store, so the same reducer answers
-      both:</p>
+      demo</CarriedLink> shows the split. Its React build and its plain-script build take the same table store, so the
+      same reducer answers both:</p>
     <BuildsCarve/>
     <p className="paragraph">The plain-script build finds its tables by their data attribute and listens for the
       table’s own events, each named for what happened.
@@ -229,45 +229,41 @@ export const BehaviorPractice: FC = () =>
       <li className="paragraph">The specs test the core as functions, because it is
         functions. <a className="signpost" href={repository.directory('src/components/DragSortableTable/model/__tests__')}>Four
           specs</a> call the table’s code with no page at
-        all: <code className="monospaced">sorting</code>, <code className="monospaced">shares</code>, <code className="monospaced">survey</code> and <code className="monospaced">tableStore</code>. They run on every pull request that changes code, before it can merge.
+        all: <code className="monospaced">sorting</code>, <code className="monospaced">shares</code>, <code className="monospaced">survey</code> and <code className="monospaced">tableStore</code>.
+        They run on every pull request that changes code, before it can merge.
       </li>
       <li className="paragraph">The journeys test the shell, because it touches the world. They drive the tables by
         pointer and by key in three browsers, and check the order a reader sees and the move report a screen reader
         hears. One of the repository’s rules for
-        journeys
-        reads: <a className="signpost" href={repository.file('.claude/rules/journeys.md')}>“Journeys run as a reader who
-          asks for less motion, and none is retried or skipped.”</a>
+        journeys reads: <a className="signpost" href={repository.file('.claude/rules/journeys.md')}>“Journeys run as a
+          reader who asks for less motion, and none is retried or skipped.”</a>
       </li>
-      <li className="paragraph">Every pull request that changes code
-        runs <code className="monospaced">tsc
-          -b</code> <a className="signpost" href={repository.file('.github/workflows/checks.yml')}>before it can
-            merge</a>, and the
-        check fails on one that lets a forbidden state into a type.
+      <li className="paragraph">Every pull request that changes code runs <code className="monospaced">tsc
+        -b</code> <a className="signpost" href={repository.file('.github/workflows/checks.yml')}>before it can
+          merge</a>, and the check fails on one that lets a forbidden state into a type.
       </li>
     </ul>
     <p className="paragraph">ESLint
-      refuses <code className="monospaced">useRef</code>, <code className="monospaced">createRef</code> and <code className="monospaced">forwardRef</code> in any file that
-      is not on <a className="signpost" href={repository.file('eslint.config.cjs')}>a list in its configuration</a>.
-      A ref keeps a value outside the state, where no reducer sees it and no test reads it. A file joins the list for
-      one of the four reasons the rules for components
+      refuses <code className="monospaced">useRef</code>, <code className="monospaced">createRef</code> and <code className="monospaced">forwardRef</code> in
+      any file that is not on <a className="signpost" href={repository.file('eslint.config.cjs')}>a list in its
+        configuration</a>. A ref keeps a value outside the state, where no reducer sees it and no test reads it. A file
+      joins the list for one of the four reasons the rules for components
       give: <a className="signpost" href={repository.file('.claude/rules/components.md')}>“A <code className="monospaced">useRef</code> is
         allowed only (1) to hold a <code className="monospaced">dialog</code> shown as a modal, to show it
         with <code className="monospaced">showModal()</code> or to close it when the page removes it, (2) to read the
         element’s own details, such as its measured size, when nothing else gives them, such as an event, (3) to show a
-        popover the site raises with no invoker,
-        by <code className="monospaced">showPopover()</code>, or (4) to show
-        a <code className="monospaced">dialog</code> that is not modal,
-        by <code className="monospaced">show()</code>, where a tutorial’s sample calls it,
-        so the page runs what the sample shows.”</a> Five files are on the list
+        popover the site raises with no invoker, by <code className="monospaced">showPopover()</code>, or (4) to show
+        a <code className="monospaced">dialog</code> that is not modal, by <code className="monospaced">show()</code>,
+        where a tutorial’s sample calls it, so the page runs what the sample shows.”</a> Five files are on the list
       today. <code className="monospaced">MeasuredPanel</code> reads the height its panel stands at,
-      and <code className="monospaced">DialGroup</code> reads whether each dial’s name and pills fit side by side,
-      both for the second reason. <code className="monospaced">Banners</code>, for the third, shows the site’s banner
-      in the top layer when a trouble arrives. <code className="monospaced">Modal</code> holds the feedback dialog,
-      which opens as a modal, for the first: it closes the dialog when the page removes
+      and <code className="monospaced">DialGroup</code> reads whether each dial’s name and pills fit side by side, both
+      for the second reason. <code className="monospaced">Banners</code>, for the third, shows the site’s banner in the
+      top layer when a trouble arrives. <code className="monospaced">Modal</code> holds the feedback dialog, which opens
+      as a modal, for the first: it closes the dialog when the page removes
       it. <code className="monospaced">TheQuestionThatHoldsThePage</code>, the Z-index tab’s dialog exhibit, holds the
       dialog it opens, for the first and the fourth: its sample calls <code className="monospaced">show()</code>, so its
       page does too, and it closes the dialog when the page removes it. The feedback dialog needs no other ref: its
       buttons open and close it with invoker commands, and the two scripts that close it each find it from their own
-      event, a click on the veil in a browser without <code className="monospaced">closedby</code> and the form’s
-      submit after a note is sent.</p>
+      event, a click on the veil in a browser without <code className="monospaced">closedby</code> and the form’s submit
+      after a note is sent.</p>
   </>;

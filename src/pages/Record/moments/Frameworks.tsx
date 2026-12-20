@@ -45,11 +45,9 @@ export const Frameworks: FC = () =>
       <p className="paragraph muted-ink hyphenated">The answers multiplied. React ran inside Facebook
         first, <a className="signpost" href={reactLibrary}>“first deployed on Facebook’s News Feed in 2011”</a>, and was
         open-sourced at <a className="signpost" href={reactLibrary}>“JSConf US, in May 2013”</a>; it is the 2013 moment.
-        Vue, <a className="signpost" href={vueFramework}>“first publicly announced the following February, in
-          2014”</a>, began
-        as a reaction to AngularJS; Evan
-        You: <a className="signpost" href={vueFramework}>“what if I could just extract the
-          part that I really liked about Angular and build something really lightweight”</a>.
+        Vue, <a className="signpost" href={vueFramework}>“first publicly announced the following February, in 2014”</a>,
+        began as a reaction to AngularJS; Evan You: <a className="signpost" href={vueFramework}>“what if I could just
+          extract the part that I really liked about Angular and build something really lightweight”</a>.
         Angular, <a className="signpost" href={angularFramework}>“a complete rewrite from the same team that built
           AngularJS”</a>, shipped its 2.0 release on <a className="signpost" href={angularFramework}>14 September
             2016</a>, and AngularJS’s own page now says <a className="signpost" href={whyAngularJs}>“AngularJS

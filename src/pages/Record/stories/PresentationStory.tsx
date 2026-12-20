@@ -75,11 +75,10 @@ export const PresentationStory: FC = () =>
         have time to fully test”</a>; it also let authors write JavaScript Style
       Sheets, <a className="signpost" href="https://www.w3.org/Style/LieBos2e/history/Overview.html">“thereby bypassing
         CSS entirely”</a>. The standard had fixed the language and not the rendering. The same style sheet produced
-      different pages, and
-      in <a className="signpost" href="https://thehistoryoftheweb.com/the-rise-of-css/">“the chaotic years of mixed
-        browser support, CSS became pretty unpopular among web designers”</a>. So the next decade was the browsers
-      catching up with a document finished in 1996, and the catching up was done by tests. The CSS1 Test Suite grew out
-      of the private suite Eric Meyer had built for his compatibility charts; Tim Boland of NIST
+      different pages, and in <a className="signpost" href="https://thehistoryoftheweb.com/the-rise-of-css/">“the
+        chaotic years of mixed browser support, CSS became pretty unpopular among web designers”</a>. So the next decade
+      was the browsers catching up with a document finished in 1996, and the catching up was done by tests. The CSS1
+      Test Suite grew out of the private suite Eric Meyer had built for his compatibility charts; Tim Boland of NIST
       went <a className="signpost" href="https://www.w3.org/Style/CSS/Test/CSS1/current/tsack.html">“to the effort of
         identifying more than five hundred testable statements in the CSS1 specification”</a>; and Todd Fahrner’s
       box-model acid test told every vendor what passing

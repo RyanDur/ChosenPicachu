@@ -41,8 +41,8 @@ export const Bibliography: FC = () =>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/People/Berners-Lee/1991/08/art-6484.txt"><cite>The
-              WorldWideWeb project, posted to
-              alt.hypertext</cite></a> <span className="provenance caption">Tim Berners-Lee, 6 August 1991</span>
+              WorldWideWeb project, posted to alt.hypertext</cite></a> <span className="provenance caption">Tim
+                Berners-Lee, 6 August 1991</span>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/People/Berners-Lee/1991/08/art-6487.txt"><cite>WorldWideWeb: Summary, posted to alt.hypertext</cite></a> <span className="provenance caption">Tim Berners-Lee, 6 August 1991</span>
@@ -66,9 +66,8 @@ export const Bibliography: FC = () =>
           </li>
           <li>
             <a className="signpost" href="https://www.rfc-editor.org/rfc/rfc1866"><cite>RFC 1866: Hypertext Markup
-              Language
-              2.0</cite></a> <span className="provenance caption">Tim Berners-Lee and Dan Connolly, IETF, November
-                1995</span>
+              Language 2.0</cite></a> <span className="provenance caption">Tim Berners-Lee and Dan Connolly, IETF,
+                November 1995</span>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/TR/REC-html32"><cite>HTML 3.2 Reference
@@ -88,24 +87,22 @@ export const Bibliography: FC = () =>
           </li>
           <li>
             <a className="signpost" href="https://www.smashingmagazine.com/2020/01/html5-article-section/"><cite>Why You
-              Should Choose HTML5 article Over
-              section</cite></a> <span className="provenance caption">Bruce Lawson, Smashing Magazine, 2020</span>
+              Should Choose HTML5 article Over section</cite></a> <span className="provenance caption">Bruce Lawson,
+                Smashing Magazine, 2020</span>
           </li>
           <li>
             <a className="signpost" href="https://whatwg.org/position-paper"><cite>Position Paper for the W3C Workshop
-              on Web Applications and Compound
-              Documents</cite></a> <span className="provenance caption">Mozilla and Opera, June 2004; the rejected
-                proposal, preserved by the WHATWG</span>
+              on Web Applications and Compound Documents</cite></a> <span className="provenance caption">Mozilla and
+                Opera, June 2004; the rejected proposal, preserved by the WHATWG</span>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/2004/04/webapps-cdf-ws/summary"><cite>Summary, W3C Workshop
-              on Web Applications and Compound
-              Documents</cite></a> <span className="provenance caption">Dean Jackson for the W3C, 21 July 2004</span>
+              on Web Applications and Compound Documents</cite></a> <span className="provenance caption">Dean Jackson
+                for the W3C, 21 July 2004</span>
           </li>
           <li>
             <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html"><cite>The HTML
-              Standard’s own
-              history</cite></a> <span className="provenance caption">the WHATWG, in the specification’s
+              Standard’s own history</cite></a> <span className="provenance caption">the WHATWG, in the specification’s
                 introduction</span>
           </li>
           <li>
@@ -235,8 +232,8 @@ export const Bibliography: FC = () =>
           </li>
           <li>
             <a className="signpost" href="https://262.ecma-international.org/5.1/"><cite>ECMAScript Language
-              Specification, 5.1 edition,
-              Introduction</cite></a> <span className="provenance caption">Ecma International, June 2011</span>
+              Specification, 5.1 edition, Introduction</cite></a> <span className="provenance caption">Ecma
+                International, June 2011</span>
           </li>
           <li>
             <a className="signpost" href="https://en.wikipedia.org/wiki/JavaScript"><cite>JavaScript</cite></a> <span className="provenance caption">Wikipedia</span>
@@ -366,13 +363,13 @@ export const Bibliography: FC = () =>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/WAI/WCAG21/Understanding/focus-order.html"><cite>Understanding
-              Success Criterion 2.4.3: Focus
-              Order</cite></a> <span className="provenance caption">W3C WAI, WCAG 2.1, updated 9 March 2026</span>
+              Success Criterion 2.4.3: Focus Order</cite></a> <span className="provenance caption">W3C WAI, WCAG 2.1,
+                updated 9 March 2026</span>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/WAI/WCAG21/Understanding/status-messages.html"><cite>Understanding
-              Success Criterion 4.1.3: Status
-              Messages</cite></a> <span className="provenance caption">W3C WAI, WCAG 2.1, updated 11 May 2026</span>
+              Success Criterion 4.1.3: Status Messages</cite></a> <span className="provenance caption">W3C WAI, WCAG
+                2.1, updated 11 May 2026</span>
           </li>
           <li>
             <a className="signpost" href="https://www.appcontinuum.io/"><cite>The Application

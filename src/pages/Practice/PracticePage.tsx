@@ -30,12 +30,14 @@ export const PracticePage: FC<{concern: Concern}> = ({concern}) => {
         class says what the element is, what it needs, or what is true right now, and the style sheet says what that
         means today. An event says what happened, in the past tense. A type says what is true and refuses what cannot
         be. A condition reads as a
-        sentence, <code className="monospaced">has</code>, <code className="monospaced">not</code>, <code className="monospaced">empty</code>, the same words the style sheet uses
-        in <code className="monospaced">:has()</code>, <code className="monospaced">:not()</code> and <code className="monospaced">:empty</code>. Files sit by feature too, so a change to the
-        gallery is in the gallery. <a className="signpost" href={appContinuum}>The Application Continuum</a>, a guide
-        to organizing an application as it grows, lays files out that way. It ranks the work
-        plainly: <a className="signpost" href={appContinuum}>“Naming, organizing, and reducing circular dependencies are
-          the three most important things you’ll ever do as a programmer”</a>.</p>
+        sentence, <code className="monospaced">has</code>, <code className="monospaced">not</code>, <code className="monospaced">empty</code>,
+        the same words the style sheet uses
+        in <code className="monospaced">:has()</code>, <code className="monospaced">:not()</code> and <code className="monospaced">:empty</code>.
+        Files sit by feature too, so a change to the gallery is in the
+        gallery. <a className="signpost" href={appContinuum}>The Application Continuum</a>, a guide to organizing an
+        application as it grows, lays files out that way. It ranks the work
+        plainly: <a className="signpost" href={appContinuum}>“Naming, organizing, and reducing circular dependencies
+          are the three most important things you’ll ever do as a programmer”</a>.</p>
     </header>
     <WhereThePageIsMade/>
     <Tabs label="practice" current={concerns.idOf(concern)}

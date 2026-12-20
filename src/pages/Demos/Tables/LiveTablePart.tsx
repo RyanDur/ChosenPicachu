@@ -86,12 +86,10 @@ const opening = <>
       part {chartsBook.ordinalOf(opensTheSocket)}</DemoLink> opens the socket and checks each message, so this part
     does not build it again.</p>
   <p className="paragraph">What is new here is where a trade goes once it has passed its checks. State is the values a
-    page holds and draws from, as taught in the z-index
-    part <PartLink part="why-the-popover-wins"/>. This page keeps its state in
-    a <Term word="store">store</Term>: one plain object that
-    holds the state and answers when asked. Nothing writes to the store directly. The socket tells it what happened
-    with an <Term word="action">action</Term>, a small record such as “a trade arrived”, and the store works out its
-    next state from that.</p>
+    page holds and draws from, as taught in the z-index part <PartLink part="why-the-popover-wins"/>. This page keeps
+    its state in a <Term word="store">store</Term>: one plain object that holds the state and answers when asked.
+    Nothing writes to the store directly. The socket tells it what happened with an <Term word="action">action</Term>, a
+    small record such as “a trade arrived”, and the store works out its next state from that.</p>
   <p className="paragraph">The table never hears from the socket. It asks the store for its rows, and the store works
     the rows out from the trades it holds. For each lookback it counts the trades, splits the buys from the sells, adds
     up the volume, and finds the vwap and the first and last price. A lookback is measured back from the newest trade,

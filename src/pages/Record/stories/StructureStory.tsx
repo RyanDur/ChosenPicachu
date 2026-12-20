@@ -92,15 +92,12 @@ export const StructureStory: FC = () =>
       habit of 1994, catching up with the browsers, stated as a
       rule: <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“specifications and
         implementations need to match even if this means changing the specification rather than the
-        implementations”</a>.
-      The W3C came around. It chartered a group to work with them in 2007, and that group’s design principles settle a
-      conflict in one
+        implementations”</a>. The W3C came around. It chartered a group to work with them in 2007, and that group’s
+      design principles settle a conflict in one
       sentence: <a className="signpost" href="https://www.w3.org/TR/html-design-principles/">“In case of conflict,
-        consider users over authors over implementors over specifiers over theoretical
-        purity.”</a> The two split again in
-      2011, over a finished HTML5 against a
-      standard <a className="signpost" href="https://whatwg.org/faq">“continuously
-        updated”</a>, and in 2019 signed
+        consider users over authors over implementors over specifiers over theoretical purity.”</a> The two split again
+      in 2011, over a finished HTML5 against a
+      standard <a className="signpost" href="https://whatwg.org/faq">“continuously updated”</a>, and in 2019 signed
       for <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“a single version of
         HTML going forward”</a>.</p>
     <p className="paragraph">HTML5 became a Recommendation, the W3C’s word for a finished standard, on 28 October 2014,

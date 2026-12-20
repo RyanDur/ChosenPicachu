@@ -286,13 +286,13 @@ tester.run('within-the-limit', prose.rules['within-the-limit'], {
   valid: [
     {name: 'should accept a line of prose at the limit', code: `const said = <p>\n${'x'.repeat(59)} ${'x'.repeat(60)}\n</p>;`},
     {name: 'should accept a long line whose only breaks are inside a string', code: `const said = <Tip says="${seventeenWords} ${half}">see</Tip>;`},
-    {name: 'should accept a long line with no space between two words before the limit', code: `const said = <p>\n  <a href="${page}${page}">one</a> two\n</p>;`}
+    {name: 'should accept a long line whose spaces between two words all come after the limit', code: `const said = <p>\n  <a href="${page}${page}">one</a>. Two three\n</p>;`}
   ],
   invalid: [
     {
-      name: 'should refuse a long line of prose that holds a string, and carry its end onto the line below',
+      name: 'should refuse a long line of prose that holds a string, and join its end to the prose below',
       code: `const said = <p>\n  ${seventeenWords} <code className="monospaced">one</code> two three\n  four\n</p>;`,
-      output: `const said = <p>\n  ${'words '.repeat(16).trim()}\n  words <code className="monospaced">one</code> two three\n  four\n</p>;`,
+      output: `const said = <p>\n  ${'words '.repeat(16).trim()}\n  words <code className="monospaced">one</code> two three four\n</p>;`,
       errors: [{messageId: 'long', data: {length: '153', limit: '120'}}]
     },
     {
@@ -305,6 +305,18 @@ tester.run('within-the-limit', prose.rules['within-the-limit'], {
       name: 'should indent the new line under an element that opens the long one',
       code: `const said = <div>\n  <p className="paragraph">${seventeenWords} ${half}</p>\n</div>;`,
       output: `const said = <div>\n  <p className="paragraph">${'words '.repeat(15).trim()}\n    ${'words '.repeat(12).trim()}</p>\n</div>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
+      name: 'should refuse a long line once, and break it at the last space that fits, whichever element holds it',
+      code: `const said = <p>\n  <b className="bold">one two</b> ${seventeenWords} three four\n</p>;`,
+      output: `const said = <p>\n  <b className="bold">one two</b> ${'words '.repeat(14).trim()}\n  ${'words '.repeat(3)}three four\n</p>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
+      name: 'should join the end of a long line to the prose below it when the break is in another element',
+      code: `const said = <p>\n  <b>${seventeenWords} one two</b> <a href="/">three</a>, four\n  five\n</p>;`,
+      output: `const said = <p>\n  <b>${seventeenWords} one\n  two</b> <a href="/">three</a>, four five\n</p>;`,
       errors: [{messageId: 'long'}]
     },
     {

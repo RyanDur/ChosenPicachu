@@ -104,8 +104,8 @@ const sharedPieces = <>
     <PieceNote when="Runs once for each drag, on pointerdown.">The lift. It runs when the pointer goes down on a header.
       The first and the last column are anchored, so for those it leaves at once. <code
       className="monospaced">setPointerCapture</code> tells the browser to keep sending this header the pointer’s
-      moves, wherever the pointer
-      goes. <code className="monospaced">maybe</code> wraps the header’s table in a <DemoLink
+      moves, wherever the pointer goes. <code className="monospaced">maybe</code> wraps the header’s table in
+      a <DemoLink
       to={maybeTaughtAt}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
       className="monospaced">map</code> runs only when it holds the table. Then it takes the survey, the one
       measurement of the table, and notes where the pointer was.</PieceNote>
@@ -162,12 +162,11 @@ const scriptPieces: Record<World, ReactNode> = {
         + 'move while held and each arrow key, and once more when the move ends.'}>The header that can move, <code
           className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above and records the drag.
         While the header is held, each move of the pointer records how far it has drifted, then asks the survey which
-        column is under it. When a neighbor gives
-        way, <code className="monospaced">beside</code> records the move and tells
-        the page through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small store of
-        its own, <code className="monospaced">hand</code>, and that is where these dispatches go. It holds only what the
-        trader does to the table, and part {widthPart} shows its reducer. The trades, and the order the page shows,
-        stay in the page’s store. Each move takes
+        column is under it. When a neighbor gives way, <code className="monospaced">beside</code> records the move and
+        tells the page through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small
+        store of its own, <code className="monospaced">hand</code>, and that is where these dispatches go. It holds only
+        what the trader does to the table, and part {widthPart} shows its reducer. The trades, and the order the page
+        shows, stay in the page’s store. Each move takes
         the pointer’s capture again, and once more just after it, because a cell that moves in the page loses the
         capture it held. A lost capture is read as one more move, so the drag ends only when the button is up. The
         header takes the keyboard’s focus only when it can move, and an arrow key walks it one place. Its keydown claims
@@ -184,9 +183,8 @@ const scriptPieces: Record<World, ReactNode> = {
         '<Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>',
         '<Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>')}/></PieceCode>
       <PieceNote when="Runs each time a column changes places.">The page’s answer. When the table says a column moved,
-        the page passes the move
-        to <code className="monospaced">orderKept.moved</code>. When the move lands, on the drop
-        or on the key, it passes the new order to <code className="monospaced">orderKept.landed</code>.</PieceNote>
+        the page passes the move to <code className="monospaced">orderKept.moved</code>. When the move lands, on the
+        drop or on the key, it passes the new order to <code className="monospaced">orderKept.landed</code>.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(columnsKeptSource, 'export const useColumnsKept')}/></PieceCode>
@@ -264,12 +262,10 @@ const scriptPieces: Record<World, ReactNode> = {
       ]}/></PieceCode>
       <PieceNote when={'The store is built once, when the frame loads. The rest runs each time a column changes '
         + 'places, and once more when the pointer is let go.'}>When a neighbor gives
-        way. <code className="monospaced">columnBeside</code> works out the place beside the neighbor and
-        records the crossing in the table’s own
-        store, <code className="monospaced">hand</code>, which moves the order in
-        hand. That store holds only what the trader does to the table, and part {widthPart} shows its reducer. The
-        trades, and the order the page shows, stay in
-        the page’s store. <code className="monospaced">columnShoving</code> sends a <code
+        way. <code className="monospaced">columnBeside</code> works out the place beside the neighbor and records the
+        crossing in the table’s own store, <code className="monospaced">hand</code>, which moves the order in hand. That
+        store holds only what the trader does to the table, and part {widthPart} shows its reducer. The trades, and the
+        order the page shows, stay in the page’s store. <code className="monospaced">columnShoving</code> sends a <code
           className="monospaced">column-moved</code> event from the table, then shoves the columns it passed, so they
         slide. When the pointer is let go, or a key walk ends, the table raises <code
           className="monospaced">column-landed</code>, but only when the order differs from the one the move began with.
