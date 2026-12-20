@@ -48,7 +48,7 @@ const foundSaid = (known: FriendsKnown, search: string): string => {
 const lettersForLichess = 4;
 
 const searchSaid = (known: FriendsKnown, search: string): string => {
-  if (not(has(search))) return '';
+  if (not(has(search)) || known.listing.type !== 'listed') return '';
   if (search.length < lettersForLichess) return has(friendsKnown.matching(known, search).friends)
     ? 'Showing your list. Type 4 letters or more to search all of Lichess too.'
     : 'Nobody in your list matches. Type 4 letters or more to search all of Lichess.';
