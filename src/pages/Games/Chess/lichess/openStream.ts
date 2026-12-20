@@ -29,16 +29,20 @@ type OpenStream = {
   readonly letsGo: () => void;
 };
 
-type Connection = {readonly isSettled: boolean; readonly drops: number; readonly isFinished: boolean};
+type Connection =
+  | {readonly type: 'opening'; readonly drops: number}
+  | {readonly type: 'settled'; readonly drops: number}
+  | {readonly type: 'finished'};
 
-const initial: Connection = {isSettled: false, drops: 0, isFinished: false};
+const initial: Connection = {type: 'opening', drops: 0};
 
-const reduce = (connection: Connection, change: OpenStreamChange): Connection => unions.caseOf(change, 'type', {
-  lineHeard: (): Connection => ({...connection, drops: connection.isSettled ? 0 : connection.drops}),
-  settled: (): Connection => ({...connection, isSettled: true}),
-  dropped: (): Connection => ({...connection, isSettled: false, drops: connection.drops + 1}),
-  finished: (): Connection => ({...connection, isFinished: true})
-});
+const reduce = (connection: Connection, change: OpenStreamChange): Connection =>
+  connection.type === 'finished' ? connection : unions.caseOf(change, 'type', {
+    lineHeard: (): Connection => connection.type === 'settled' ? {type: 'settled', drops: 0} : connection,
+    settled: (): Connection => ({type: 'settled', drops: connection.drops}),
+    dropped: (): Connection => ({type: 'opening', drops: connection.drops + 1}),
+    finished: (): Connection => ({type: 'finished'})
+  });
 
 // Lichess sends an empty line about every seven seconds, "to prevent the client and proxies from closing the stream"
 const silenceInMilliseconds = 20_000;
@@ -55,6 +59,7 @@ const listen = <Refusal>(
 ): OpenStream => {
   const stream = store<Connection, OpenStreamChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
+  const isFinished = (): boolean => stream.state.type === 'finished';
 
   const letsGo = (): void => {
     stream.dispatch(openStreamChange.finished());
@@ -67,7 +72,7 @@ const listen = <Refusal>(
   };
 
   const dropped = (error: HTTPError): void => {
-    if (stream.state.isFinished) return;
+    if (isFinished()) return;
     rest.told(error);
     maybe(refusals[error]).either(
       refusal => {
@@ -78,17 +83,18 @@ const listen = <Refusal>(
         stream.dispatch(openStreamChange.dropped());
         if (rest.isOn()) return rests();
         behind('silent');
-        setTimeout(opens, millisecondsToWait(stream.state.drops));
+        unions.someCaseOf(stream.state, 'type', {opening: ({drops}): number => millisecondsToWait(drops)})
+          .map(wait => setTimeout(opens, wait));
       }
     );
   };
 
   const opens = (): void => {
-    if (stream.state.isFinished) return;
+    if (isFinished()) return;
     if (rest.isOn()) return rests();
     const {signal, heard} = patience.runsOutInSilence(silenceInMilliseconds, lettingGo.signal);
     http.lines(address, line => {
-      if (stream.state.isFinished) return;
+      if (isFinished()) return;
       stream.dispatch(openStreamChange.lineHeard());
       heard();
       if (hears(line) === 'settles') stream.dispatch(openStreamChange.settled());
