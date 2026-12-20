@@ -193,10 +193,7 @@ const breaksBetweenWords = {
   }
 };
 
-/**
- * A line of prose past the limit that could break between two words. max-len skips any line that holds a string.
- * It breaks at the last space that fits, in any element on the line, and stays as it is if none does.
- */
+/** max-len skips any line that holds a string, so a line of prose that holds one needs a rule of its own. */
 /** @type {import('eslint').Rule.RuleModule} */
 const withinTheLimit = {
   meta: {
