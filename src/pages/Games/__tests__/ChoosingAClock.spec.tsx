@@ -148,6 +148,30 @@ describe('choosing a clock', () => {
     expect(clockMenu.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
   });
 
+  test('should stop saying so once the player goes back to another time', async () => {
+    signIn.gamesAfter(gamesWith('games-clock=whole&games-time=30'), gamesWith(tenPlusFive), signIn.siteBrowser());
+    await clockMenu.opener();
+    await clockMenu.startingWith('500');
+    await clockMenu.leavesTheField();
+
+    await clockMenu.goesBackWhileTyping();
+
+    await waitFor(() => expect(clockMenu.startingWithField()).toHaveValue(30));
+    expect(clockMenu.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
+  });
+
+  test('should still say so when the player changes how many play', async () => {
+    signIn.gamesAt(gamesWith(tenPlusFive));
+    await clockMenu.opener();
+    await clockMenu.startingWith('500');
+    await clockMenu.adding('75');
+
+    await newGame.forOnePlayer();
+
+    expect(clockMenu.says('Lichess takes up to 180 minutes, so this is set to 180. ' +
+      'Lichess adds up to 60 seconds a move, so this is set to 60.')).toBeInTheDocument();
+  });
+
   test('should keep the time it had when the player empties the field and leaves it', async () => {
     signIn.gamesAt(gamesWith(tenPlusFive));
     await clockMenu.opener();

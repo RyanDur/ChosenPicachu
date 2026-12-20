@@ -14,7 +14,7 @@ export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
   const {key: visit} = location;
   const settledAt = useSettledAt();
   const [amounts, dispatch] = useReducer(amountsTyped.reduce, visit, amountsTyped.initial);
-  if (amounts.visit !== visit) dispatch(amountsTyped.addressChanged(visit));
+  if (amounts.visit !== visit) dispatch(amountsTyped.addressChanged(visit, written));
   const {unwritten} = amounts;
   const chosen: ClockChoices = {...written, ...unwritten};
 

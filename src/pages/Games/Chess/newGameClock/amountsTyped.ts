@@ -20,7 +20,7 @@ type AmountsTyped = {
 type AmountsTypedChange =
   | {readonly type: 'timeTyped'; readonly unit: ClockUnit; readonly typed: number}
   | {readonly type: 'addedTyped'; readonly typed: number}
-  | {readonly type: 'addressChanged'; readonly visit: string}
+  | {readonly type: 'addressChanged'; readonly visit: string; readonly shown: ClockChoices}
   | {readonly type: 'limitsCleared'};
 
 const noLimits: LimitsMet = {time: {type: 'none'}, added: 'none'};
@@ -31,6 +31,17 @@ const limitOnTime = (unit: ClockUnit, typed: number): LimitOnTime => {
   if (typed > clockLimits.most[unit]) return {type: 'most', unit};
   return typed < 1 ? {type: 'least'} : noLimits.time;
 };
+
+const timeStillAt = (limit: LimitOnTime, shown: ClockChoices): boolean => unions.caseOf(limit, 'type', {
+  none: (): boolean => false,
+  most: ({unit}): boolean => shown['games-unit'] === unit && shown['games-time'] === clockLimits.most[unit],
+  least: (): boolean => shown['games-time'] === 1
+});
+
+const limitsStillShown = ({time, added}: LimitsMet, shown: ClockChoices): LimitsMet => ({
+  time: timeStillAt(time, shown) ? time : noLimits.time,
+  added: shown['games-added'] === clockLimits.mostSecondsAdded ? added : noLimits.added
+});
 
 const reduce = (amounts: AmountsTyped, change: AmountsTypedChange): AmountsTyped => unions.caseOf(change, 'type', {
   timeTyped: ({unit, typed}): AmountsTyped => ({
@@ -43,13 +54,15 @@ const reduce = (amounts: AmountsTyped, change: AmountsTypedChange): AmountsTyped
     unwritten: {...amounts.unwritten, 'games-added': clockLimits.secondsAddedTaken(typed)},
     limitsMet: {...amounts.limitsMet, added: typed > clockLimits.mostSecondsAdded ? 'most' : 'none'}
   }),
-  addressChanged: ({visit}): AmountsTyped => ({visit, limitsMet: amounts.limitsMet}),
+  addressChanged: ({visit, shown}): AmountsTyped =>
+    ({visit, limitsMet: limitsStillShown(amounts.limitsMet, shown)}),
   limitsCleared: (): AmountsTyped => ({...amounts, limitsMet: noLimits})
 });
 
 const timeTyped = (unit: ClockUnit, typed: number): AmountsTypedChange => ({type: 'timeTyped', unit, typed});
 const addedTyped = (typed: number): AmountsTypedChange => ({type: 'addedTyped', typed});
-const addressChanged = (visit: string): AmountsTypedChange => ({type: 'addressChanged', visit});
+const addressChanged = (visit: string, shown: ClockChoices): AmountsTypedChange =>
+  ({type: 'addressChanged', visit, shown});
 const limitsCleared = (): AmountsTypedChange => ({type: 'limitsCleared'});
 
 const timeSaid = (limit: LimitOnTime): string => unions.caseOf(limit, 'type', {
