@@ -131,7 +131,7 @@ describe('http', () => {
     });
 
     test('fails as unknown when the server answers with a status it has no name for', async () => {
-      respondWith('GET', 400);
+      respondWith('GET', 418);
 
       expect(await outcomeOf(sent())).toEqual(failure(HTTPError.UNKNOWN).inspect());
     });
@@ -189,7 +189,7 @@ describe('http', () => {
     });
 
     test('fails as unknown when the server answers with a status it has no name for', async () => {
-      respondWith('POST', 400);
+      respondWith('POST', 418);
 
       expect(await outcomeOf(sent())).toEqual(failure(HTTPError.UNKNOWN).inspect());
     });
@@ -236,10 +236,10 @@ describe('http', () => {
       expect(await sent().orNull()).toEqual(testObject);
     });
 
-    test('fails as unknown when the server turns the form down', async () => {
+    test('fails as a bad request when the server turns the form down', async () => {
       respondWith('POST', 400, JSON.stringify(testObject));
 
-      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.UNKNOWN).inspect());
+      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.BAD_REQUEST).inspect());
     });
 
     test('fails as a network error when the network is down', async () => {
@@ -375,7 +375,7 @@ describe('http', () => {
     });
 
     test('fails as unknown when the server answers with a status it has no name for', async () => {
-      respondWith('PUT', 400);
+      respondWith('PUT', 418);
 
       expect(await outcomeOf(sent())).toEqual(failure(HTTPError.UNKNOWN).inspect());
     });
@@ -427,7 +427,7 @@ describe('http', () => {
     });
 
     test('fails as unknown when the server answers with a status it has no name for', async () => {
-      respondWith('DELETE', 400);
+      respondWith('DELETE', 418);
 
       expect(await outcomeOf(sent())).toEqual(failure(HTTPError.UNKNOWN).inspect());
     });
