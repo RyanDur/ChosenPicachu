@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 
 const findExpand = (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Expand', expanded: false});
 
+const findCollapse = (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Collapse', expanded: true});
+
 const sizeLine = /^Eight parts$/;
 
 export const zIndexTab = {
@@ -23,9 +25,8 @@ export const zIndexTab = {
     userEvent.click(within(within(controls).getByRole('group', {name: dial})).getByRole('radio', {name: option})),
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
   expandCards: async (): Promise<void> => userEvent.click(await findExpand()),
-  collapseCards: async (): Promise<void> =>
-    userEvent.click(await screen.findByRole('button', {name: 'Collapse', expanded: true})),
-  findCollapse: (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Collapse', expanded: true}),
+  collapseCards: async (): Promise<void> => userEvent.click(await findCollapse()),
+  findCollapse,
   findExpand,
   collapseOnOffer: (): HTMLElement => screen.getByRole('button', {name: 'Collapse', expanded: true}),
   expandOnOffer: (): HTMLElement | null => screen.queryByRole('button', {name: 'Expand'})
