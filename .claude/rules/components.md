@@ -25,6 +25,8 @@ How things respond is the Dynamic interaction concern, `src/pages/Practice/behav
 ## State
 
 - State is owned by a context. A component reads it from the context's hook and changes it by dispatching to that context.
+- What came of something the reader did is state, even when one component shows it: a request in progress, a copy that worked, an answer that was refused. Its context is a folder beside the component, with the union, the reducer, the provider and the hook, as `Games/Chess/removal` is.
+- A component may hold only what its own element reports about itself: an image that has loaded, a measured size, where the focus is (the lead, 2026-12-19, on #1024).
 - State that changes together is one reducer: one state type, named actions, one set of transitions. The context's provider holds it through `useReducer`, or through a store from `@components/store` when middleware has to act after a change, as `DragSortableTable`, Market and Users do. Three or more `useState` calls in a file are a sign of a missing reducer.
 - Every reader choice on a page lives in the address. It is read through the context's hook over the address, such as `useControls` or `useGallery`, and never copied into state.
 - Two exceptions. One is a table's arrangement. The market store owns the column order, row order and sort, and the table's own store owns the column shares, because a move, a sort or a drag redraws from them in the same render. The address keeps where they landed, written once per landing, and gives it back when the reader arrives. In the react world a sort writes the address first and the store takes it from there; in the vanilla frame the store takes the sort first and the page writes the address (#882, #898, #903, #915).
