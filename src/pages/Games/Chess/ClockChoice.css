@@ -40,6 +40,15 @@
     position-area: block-end span-inline-start;
     position-try-fallbacks: flip-block;
 
+    @media (--phone-upright) {
+      position: absolute;
+      position-area: block-end;
+      position-try-fallbacks: none;
+      inline-size: anchor-size(inline);
+      max-inline-size: none;
+      margin-inline: 0;
+    }
+
     @media (--phone-sideways) {
       position-area: none;
       inset: 0;
@@ -78,14 +87,23 @@
     padding-block: var(--base);
   }
 
-  .clock-kinds .pill { padding-inline: 0; }
+  .clock-kinds .pill { padding-inline: var(--base-x-0_75); }
 
   .clock-rows {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--base-x-8) var(--base-x-12);
+    grid-template-columns:
+      [label-start] minmax(0, 6fr)
+      [label-end choice-start] minmax(0, 2fr)
+      minmax(0, 3fr) [choice-end];
     align-items: center;
     gap: var(--base-x-1_25);
+
+    @media (--phone) {
+      grid-template-columns: [label-start choice-start] minmax(0, 1fr) minmax(0, 3fr) [label-end choice-end];
+    }
   }
+
+  .clock-label { grid-column: label; }
 
   .clock-amount,
   .clock-field {
@@ -96,7 +114,7 @@
 
   .clock-amount { text-align: end; }
 
-  .clock-days { grid-column: 2 / -1; }
+  .clock-days { grid-column: choice; }
 
   .clock-done {
     grid-column: 2;
