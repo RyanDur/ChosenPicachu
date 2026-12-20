@@ -1,4 +1,4 @@
-import {waitFor, within} from '@testing-library/react';
+import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
@@ -122,7 +122,7 @@ describe('searching Lichess', () => {
       ['Iris_Mori', 'sol_iris', 'On Lichess, not in your list', 'iris_moreau', 'irisviel']
     );
     expect(await signIn.says('2 players on Lichess that you do not follow yet.')).toBeVisible();
-    expect(within(await friendsTab.row('iris_moreau')).getByRole('cell', {name: '1552'})).toBeVisible();
+    expect(await friendsTab.rapid('iris_moreau')).toBe('1552');
     await waitFor(async () => expect(await friendsTab.now('iris_moreau')).toBe('playing'));
     expect(await friendsTab.lastPlayed('iris_moreau')).toBe('not known');
   });
@@ -249,7 +249,7 @@ describe('following a player found on Lichess', () => {
 
     expect(await signIn.says('You now follow iris_moreau.')).toBeVisible();
     expect(await friendsTab.names()).toEqual(['iris_moreau', 'marco_egret', 'Iris_Mori', 'sol_iris']);
-    expect(within(await friendsTab.row('iris_moreau')).getByRole('cell', {name: '1552'})).toBeVisible();
+    expect(await friendsTab.rapid('iris_moreau')).toBe('1552');
     expect(await friendsTab.field()).toHaveValue('');
     expect(await friendsTab.field()).toHaveFocus();
     expect(appAddress.shown()).toBe(friendsTab.address);
