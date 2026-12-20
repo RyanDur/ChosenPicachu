@@ -52,6 +52,8 @@
     inline-size: 100%;
   }
 
+  .board-copy { display: contents; }
+
   .copy-refused { flex-basis: 100%; }
 
   .board-remover {

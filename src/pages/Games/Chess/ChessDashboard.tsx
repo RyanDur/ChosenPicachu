@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
+import {CopyingContext} from './copying';
 import {KeptBoards} from './KeptBoards';
 import {KeptWhere} from './KeptWhere';
 import {RemovalContext} from './removal';
@@ -21,5 +22,5 @@ export const ChessDashboard: FC = () =>
           to={chessPlaces.toGame(chessPlaces.newGame)} leaving={chessPlaces.moveNames}>Start a game</CarriedLink>
       </article>
     </section>
-    <RemovalContext><KeptBoards/></RemovalContext>
+    <RemovalContext><CopyingContext><KeptBoards/></CopyingContext></RemovalContext>
   </section>;
