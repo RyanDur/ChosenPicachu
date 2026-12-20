@@ -8,7 +8,7 @@ import {turnedBoard} from './turnedBoard';
 type Seated = {readonly side: Side; readonly name: string; readonly color?: Side};
 
 type OpponentNames = {
-  readonly label: string;
+  readonly seatName: string;
   readonly named: string;
   readonly namedWithin: string;
   readonly against: string;
@@ -18,12 +18,12 @@ type Seat = Pick<Opponents, 'opponent' | 'side'>;
 
 const namesOf = (opponent: Opponent): OpponentNames => unions.caseOf(opponent, 'type', {
   computer: (): OpponentNames => ({
-    label: 'Computer', named: 'The computer', namedWithin: 'the computer', against: 'the computer'
+    seatName: 'Computer', named: 'The computer', namedWithin: 'the computer', against: 'the computer'
   }),
   person: ({name}): OpponentNames => {
     const named = maybe(name).orElse('Your opponent');
     return {
-      label: named, named, namedWithin: maybe(name).orElse('your opponent'),
+      seatName: named, named, namedWithin: maybe(name).orElse('your opponent'),
       against: maybe(name).orElse('another player')
     };
   }
@@ -47,7 +47,7 @@ const tagsBesideTheClock = (kind: GameKind): readonly string[] => unions.caseOf(
 });
 
 const turnOnline = ({opponent, side}: Seat, turn: Side): string =>
-  side === turn ? 'Your move' : `${namesOf(opponent).label} to move`;
+  side === turn ? 'Your move' : `${namesOf(opponent).seatName} to move`;
 
 const toMove = (kind: GameKind, turn: Side): string => unions.caseOf(kind, 'type', {
   local: (): string => `${pieces.sideNamed(turn)} to move`,
@@ -61,7 +61,7 @@ const isOpponentsMove = (kind: GameKind, turn: Side): boolean => unions.caseOf(k
 
 const clockNamed = (kind: GameKind, side: Side): string => unions.caseOf(kind, 'type', {
   local: (): string => `${pieces.sideNamed(side)}’s clock`,
-  online: ({opponent, side: player}): string => side === player ? 'Your clock' : `${namesOf(opponent).label}’s clock`
+  online: ({opponent, side: player}): string => side === player ? 'Your clock' : `${namesOf(opponent).seatName}’s clock`
 });
 
 const removalAsked = (kind: GameKind): string => unions.caseOf(kind, 'type', {
@@ -99,7 +99,7 @@ const seats = (kind: GameKind, player: string): readonly Seated[] => unions.case
   local: (): readonly Seated[] => [{side: 'white', name: 'White'}, {side: 'black', name: 'Black'}],
   online: ({opponent, side}): readonly Seated[] => {
     const theirs = pieces.otherSide(side);
-    return [{side: theirs, name: namesOf(opponent).label, color: theirs}, {side, name: player, color: side}];
+    return [{side: theirs, name: namesOf(opponent).seatName, color: theirs}, {side, name: player, color: side}];
   }
 });
 
