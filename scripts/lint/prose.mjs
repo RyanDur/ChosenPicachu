@@ -244,7 +244,8 @@ const withinTheLimit = {
           if (not(has(chosen))) return;
           const lineStart = source.getIndexFromLoc({line: number, column: 0});
           const endsAt = lineStart + line.length;
-          const runningOn = texts.find(({range}) => range[0] <= endsAt && range[1] > endsAt);
+          const runningOn = texts.find(({range}) => range[0] < endsAt && range[1] > endsAt
+            && source.text.slice(Math.max(range[0], lineStart), endsAt).trim() !== '');
           const lineEnd = maybe(runningOn)
             .mBind(({range}) => maybe(source.text.slice(endsAt, range[1]).match(breakBeforeAWord)));
           const below = lineEnd.map(([, indent]) => indent).orElse(indentBelow(chosen.text, number));
