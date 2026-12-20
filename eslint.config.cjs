@@ -144,7 +144,7 @@ const specSyntax = sends => ({
 
 const aBarePromise = {
   selector: ':matches(AwaitExpression, NewExpression[callee.name="Promise"], CallExpression[callee.property.name="then"], ' +
-    ':function[async=true])',
+    ':function[async=true], :function[returnType.typeAnnotation.typeName.name="Promise"])',
   message: 'No bare promise in src: wrap what the platform hands over in asyncResult, or drop it with void.'
 };
 const promiseFree = {
