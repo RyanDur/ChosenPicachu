@@ -16,8 +16,11 @@ if [ "$(jq -r .hook_event_name <<<"$input")" = SessionStart ]; then
   exit 0
 fi
 [ -f "$looked" ] || { [ -f "$session" ] && cp -p "$session" "$looked"; }
-# a file git can't merge holds both sides until someone settles it; the mark stays where it is, so once git has no such file all that was written is looked at
-[ -f "$looked" ] && [ -n "$(git ls-files --unmerged)" ] && exit 0
+# a file git can't merge holds both sides until someone settles it
+if [ -f "$looked" ] && [ -n "$(git ls-files --unmerged)" ]; then
+  jq -n '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: "Nothing is linted while git holds an unmerged file; what is written meanwhile is linted once the merge is settled."}}'
+  exit 0
+fi
 # a command doesn't say what it wrote, and Claude Code runs no PostToolUse after one that fails, so this reads every file written since the hook last looked
 changed=()
 if [ -f "$looked" ]; then
