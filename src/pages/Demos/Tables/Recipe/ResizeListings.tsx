@@ -170,8 +170,9 @@ const scriptPieces: Record<World, ReactNode> = {
       ]}/></PieceCode>
       <PieceNote when="Drawn once for each header. The listeners run on focus, press, move, release and key.">The
         handle, <code
-        className="monospaced">ResizeHandle</code>. It is a button, so it takes the focus and has a name. On
-        focus it measures, so the arrow keys have shares to trade. On <code className="monospaced">pointerdown</code> it
+        className="monospaced">ResizeHandle</code>. It is a button, so it takes the focus and has a name. Safari’s
+        Tab key passes over a button that has no tabindex, so the handle writes one. On focus it measures, so the arrow
+        keys have shares to trade. On <code className="monospaced">pointerdown</code> it
         stops the press from reaching the header, which would lift the column, then keeps the pointer with <code
         className="monospaced">setPointerCapture</code>, measures, and records the grip. While it is held, each move
         dispatches <code className="monospaced">handleDragged</code>. Letting go, a cancelled pointer and a lost capture
@@ -291,7 +292,8 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       this story adds to the HTML: one button at the end of each header. It has no text, so <code
       className="monospaced">aria-label</code> names it. <code className="monospaced">data-resize-handle</code> is how
       the script finds it. <code className="monospaced">held-bar-after</code> draws its bar, and <code
-      className="monospaced">focus-ringed</code> shows when it has the keyboard’s focus.</PieceNote>
+      className="monospaced">focus-ringed</code> shows when it has the keyboard’s focus. Safari’s Tab key passes
+      over a button that has no tabindex, so the handle writes one.</PieceNote>
   </Piece>
 </AnnotatedListing>;
 
