@@ -28,8 +28,10 @@ const onACard = (clock: Clock, side: Side, left?: TimeLeft): string =>
     eachMove: (): string => 'for this move'
   })}`;
 
-// a move just begun has lost a few seconds of its days, and still says all of them
-const wholeDays = (seconds: number): number => Math.floor((seconds + secondsInHour) / secondsInDay);
+const secondsAMoveJustBegunMayHaveLost = secondsInHour;
+
+const wholeDays = (seconds: number): number =>
+  Math.floor((seconds + secondsAMoveJustBegunMayHaveLost) / secondsInDay);
 
 const ofTheMove = (seconds: number): string =>
   wholeDays(seconds) < 1 ? ofTheGame(seconds * 1000) : forAMove(wholeDays(seconds));
