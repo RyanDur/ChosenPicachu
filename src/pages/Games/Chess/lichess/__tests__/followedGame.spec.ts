@@ -1,6 +1,7 @@
 import {asyncFailure} from '@ryandur/sand';
 import {HTTPError} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
+import {Clock} from '../../clock';
 import {lichessGame} from '../__test_support/lichessGame';
 import {followedGame, GameNews} from '../followedGame';
 import {minuteOfRest} from '../minuteOfRest';
@@ -45,35 +46,37 @@ describe('following a game on Lichess', () => {
     expect(streams.tokens).toEqual(['Bearer lio_madeUp']);
   });
 
-  const clockToldFrom = async (timed: Record<string, unknown>): Promise<unknown> => {
+  const clockToldFrom = async (line: Record<string, unknown>): Promise<unknown> => {
     const streams = lichessGame.streamsAt(lichess);
     const {news} = follows();
-    (await streams.opens(1)).sends(lichessGame.full('e2e4', {timed}));
+    (await streams.opens(1)).sends(line);
     await vi.waitFor(() => expect(news).toHaveLength(1));
     return news[0].type === 'position' && news[0].clock;
   };
 
+  const clockToldOf = (timed: Clock): Promise<unknown> => clockToldFrom(lichessGame.full('e2e4', {timed}));
+
   test('should tell the clock for the whole game', async () => {
-    expect(await clockToldFrom({clock: {initial: 600_000, increment: 5000}}))
+    expect(await clockToldOf({type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 5}))
       .toEqual({type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 5});
   });
 
   test('should tell a clock that is no whole number of minutes in seconds', async () => {
-    expect(await clockToldFrom({clock: {initial: 90_000, increment: 0}}))
+    expect(await clockToldOf({type: 'wholeGame', amount: 1.5, unit: 'minutes', secondsAdded: 0}))
       .toEqual({type: 'wholeGame', amount: 90, unit: 'seconds', secondsAdded: 0});
   });
 
   test('should tell the days for each move', async () => {
-    expect(await clockToldFrom({daysPerTurn: 3})).toEqual({type: 'eachMove', days: 3});
+    expect(await clockToldOf({type: 'eachMove', days: 3})).toEqual({type: 'eachMove', days: 3});
   });
 
   test('should tell a clock with no starting time in seconds', async () => {
-    expect(await clockToldFrom({clock: {initial: 0, increment: 5000}}))
+    expect(await clockToldOf({type: 'wholeGame', amount: 0, unit: 'minutes', secondsAdded: 5}))
       .toEqual({type: 'wholeGame', amount: 0, unit: 'seconds', secondsAdded: 5});
   });
 
   test('should tell the game all the same when its clock is nothing this site knows', async () => {
-    expect(await clockToldFrom({clock: 'sundial'})).toBeUndefined();
+    expect(await clockToldFrom({...lichessGame.full('e2e4'), clock: 'sundial'})).toBeUndefined();
   });
 
   test('should tell each position that comes after', async () => {
