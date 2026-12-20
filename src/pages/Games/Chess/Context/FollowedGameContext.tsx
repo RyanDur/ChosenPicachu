@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer} from 'react';
-import {has} from '@ryandur/sand';
+import {has, not} from '@ryandur/sand';
 import {useKeptGames} from '../kept';
 import {lichessGameId, usePlayer} from '../lichess';
 import {useBoardAsked} from '../useBoardAsked';
@@ -8,10 +8,11 @@ import {TheFollowedGame} from './theFollowedGame';
 
 export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const {asked: id} = useBoardAsked();
-  const {typeOf} = useKeptGames();
+  const {typeOf, isAnothers} = useKeptGames();
   const {signedInAs, followsComputerGame} = usePlayer();
   const player = signedInAs().orElse('');
-  const isOnLichess = typeOf(id).map(type => type === 'computer').orElse(lichessGameId.isWrittenLikeOne(id));
+  const isOnLichess = not(isAnothers(id))
+    && typeOf(id).map(type => type === 'computer').orElse(lichessGameId.isWrittenLikeOne(id));
   const follows = isOnLichess && has(player);
   const [held, dispatch] = useReducer(following.reduce, following.initial);
 
