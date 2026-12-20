@@ -5,12 +5,16 @@ import {useKeptGames} from '../kept';
 import {GameNews, lichessGameId, usePlayer} from '../lichess';
 import {useBoardAsked} from '../useBoardAsked';
 import {following} from './following';
+import {notSaid} from './notSaid';
+import {saying} from './saying';
 import {TheFollowedGame} from './theFollowedGame';
+import {TheLine} from './theLine';
+import {useWaitForLichess} from './useWaitForLichess';
 
 export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const {asked: id} = useBoardAsked();
   const {gameOn, typeOf, isAnothers} = useKeptGames();
-  const {signedInAs, followsGame, readsChatWhileWaiting} = usePlayer();
+  const {signedInAs, followsGame, readsChatWhileWaiting, saysInTheGame} = usePlayer();
   const player = signedInAs().orElse('');
   const isOnLichess = not(isAnothers(id))
     && typeOf(id).map(type => type === 'online').orElse(lichessGameId.isWrittenLikeOne(id));
@@ -20,7 +24,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const hears = (news: GameNews): void => dispatch(following.told({id, player}, news));
 
   const {
-    position, chat, unanswered, refused, behind, isFollowedInAnotherTab
+    position, chat, saying: line, unanswered, refused, behind, isFollowedInAnotherTab
   } = following.heardAbout(held, {id, player});
 
   const shown = useEffectEvent(() => maybe(chat).map(({lines}) => lines).orElse([]));
@@ -39,5 +43,28 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const theFollowedGame = useMemo((): TheFollowedGame =>
     ({isOnLichess, position, chat, unanswered, refused, behind, isFollowedInAnotherTab}),
   [isOnLichess, position, chat, unanswered, refused, behind, isFollowedInAnotherTab]);
-  return <TheFollowedGame.Provider value={theFollowedGame}>{children}</TheFollowedGame.Provider>;
+
+  useWaitForLichess(saying.isWaitedFor(line) && not(has(behind)), () =>
+    dispatch(following.lineUnheard({id, player})));
+
+  const says = (): void => {
+    const words = line.typed.trim();
+    if (saying.isOut(line) || words === '') return;
+    const sent = saying.lineAfter(maybe(chat).map(({lines}) => lines).orElse([]), words);
+    dispatch(following.lineSent({id, player}, sent));
+    saysInTheGame({id, words})
+      .onSuccess(() => dispatch(following.lineTaken({id, player}, sent)))
+      .onFailure(why => dispatch(following.lineNotTaken({id, player}, sent, why)));
+  };
+
+  const theLine = {
+    typed: line.typed,
+    isOut: saying.isOut(line),
+    notSaid: saying.whyNot(line).map(notSaid.said).orElse(''),
+    types: (words: string) => dispatch(following.lineTyped({id, player}, words)),
+    says
+  };
+  return <TheFollowedGame.Provider value={theFollowedGame}>
+    <TheLine.Provider value={theLine}>{children}</TheLine.Provider>
+  </TheFollowedGame.Provider>;
 };

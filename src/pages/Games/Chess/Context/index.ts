@@ -7,3 +7,4 @@ export {useChessGame} from './useChessGame';
 export {useFollowedGame} from './useFollowedGame';
 export {useGameKind} from './useGameKind';
 export {useStillGame} from './useStillGame';
+export {useTheLine} from './useTheLine';

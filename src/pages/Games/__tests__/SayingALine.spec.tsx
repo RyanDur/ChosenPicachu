@@ -1,0 +1,201 @@
+import {waitFor} from '@testing-library/react';
+import {http, HttpResponse} from 'msw';
+import {Paths} from '@navigation';
+import {environment} from '@transport';
+import {heldClock} from '@__test_support/heldClock';
+import {server} from '@__test_support/server';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {gameChat} from '../Chess/__test_support/gameChat';
+import {lichessChat} from '../Chess/lichess/__test_support/lichessChat';
+import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
+
+const lichess = environment.lichessDomain;
+
+const aSecond = 1000;
+
+const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
+
+const notPassedOn = 'Lichess may not have passed on your message. It leaves out one much like your last two.';
+
+const busy = 'Lichess is busy. Try again in a minute.';
+
+const behind = 'Lichess stopped answering, so this board may be behind. Trying again.';
+
+const opensTheChat = async () => {
+  const browser = signIn.siteBrowser();
+  server.use(http.get(`${lichess}/api/account`, () => HttpResponse.json({username: 'Ryan_D'})));
+  signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+  const chat = lichessChat.askedAt(lichess);
+  const lines = lichessGame.linesAt(lichess);
+  const moves = lichessGame.movesAt(lichess);
+  const streams = lichessGame.streamsAt(lichess);
+  signIn.gamesAt(board, signIn.asItIs, browser);
+  const stream = await streams.live();
+  stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
+  await chessBoard.gameFound();
+  await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
+  await gameChat.card();
+  return {lines, moves, stream};
+};
+
+const says = async (words: string) => {
+  const opened = await opensTheChat();
+  await gameChat.types(words);
+  await gameChat.pressesEnter();
+  return opened;
+};
+
+const holdsTheClock = (): void => {
+  heldClock.hold();
+  onTestFinished(() => void vi.useRealTimers());
+};
+
+// the page asks Lichess one thing at a time, so a move goes out only once it has heard the answer to the line
+const isSaidOkTo = async (words: string) => {
+  const opened = await says(words);
+  await chessBoard.press('e2');
+  await chessBoard.press('e4');
+  await opened.lines.takes();
+  await opened.moves.sentInAll(1);
+  return opened;
+};
+
+describe('saying a line to the opponent', () => {
+  test('should send what was typed when the player presses Enter', async () => {
+    const {lines} = await says('good luck');
+
+    expect(await lines.sentInAll(1)).toEqual(['good luck']);
+  });
+
+  test('should send what was typed when the player presses Send', async () => {
+    const {lines} = await opensTheChat();
+    await gameChat.types('good luck');
+
+    await gameChat.pressesSend();
+
+    expect(await lines.sentInAll(1)).toEqual(['good luck']);
+  });
+
+  test('should show it in the chat as the player’s, and empty the field', async () => {
+    const {lines, stream} = await says('good luck');
+    await lines.takes();
+
+    stream.sends(lichessChat.said('Ryan_D', 'good luck'));
+
+    await waitFor(async () => expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi'], ['you', 'good luck']]));
+    expect(await gameChat.field()).toHaveValue('');
+  });
+
+  test('should leave the player in the field, ready for the next', async () => {
+    const {stream} = await says('good luck');
+
+    stream.sends(lichessChat.said('Ryan_D', 'good luck'));
+
+    await waitFor(async () => expect(await gameChat.field()).toHaveValue(''));
+    expect(await gameChat.field()).toHaveFocus();
+  });
+
+  test('should send nothing when only spaces were typed', async () => {
+    const {lines} = await says('   ');
+
+    await gameChat.types('good luck');
+    await gameChat.pressesEnter();
+
+    expect(await lines.sentInAll(1)).toEqual(['good luck']);
+  });
+
+  test('should take no more than the 140 characters Lichess does', async () => {
+    await opensTheChat();
+
+    await gameChat.types('a'.repeat(141));
+
+    expect(await gameChat.field()).toHaveValue('a'.repeat(140));
+  });
+
+  test('should send one line at a time', async () => {
+    const {lines, stream} = await says('good luck');
+    await lines.sentInAll(1);
+
+    await gameChat.pressesSend();
+    stream.sends(lichessChat.said('Ryan_D', 'good luck'));
+    await lines.takes();
+    await waitFor(async () => expect(await gameChat.field()).toHaveValue(''));
+    await gameChat.types('have fun');
+    await gameChat.pressesEnter();
+
+    expect(await lines.sentInAll(2)).toEqual(['good luck', 'have fun']);
+  });
+
+  test('should say that Send waits while a line is on its way', async () => {
+    const {lines} = await says('good luck');
+    await lines.sentInAll(1);
+
+    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
+  });
+});
+
+describe('a line that does not arrive', () => {
+  test('should be said not to have been taken, and stay to be sent again', async () => {
+    const {lines} = await says('good luck');
+
+    await lines.refuses(429);
+
+    expect(await gameChat.says(busy)).toBeVisible();
+    expect(await gameChat.field()).toHaveValue('good luck');
+  });
+
+  test('should be said to be missing five seconds after Lichess said ok', async () => {
+    holdsTheClock();
+    await isSaidOkTo('good luck');
+
+    await heldClock.moves(5 * aSecond);
+
+    expect(await gameChat.says(notPassedOn)).toBeVisible();
+    expect(await gameChat.field()).toHaveValue('good luck');
+  });
+
+  test('should not be said to be missing before that', async () => {
+    holdsTheClock();
+    await isSaidOkTo('good luck');
+
+    await heldClock.moves(3 * aSecond);
+
+    expect(await gameChat.saysIfAny(notPassedOn)).toBeNull();
+  });
+
+  test('should not be said to be missing while the connection is down', async () => {
+    holdsTheClock();
+    const {stream} = await isSaidOkTo('good luck');
+    stream.breaks();
+    await chessBoard.resultSaid(behind);
+
+    await heldClock.moves(6 * aSecond);
+
+    expect(await gameChat.saysIfAny(notPassedOn)).toBeNull();
+  });
+
+  test('should no longer be said to be missing once it arrives late', async () => {
+    holdsTheClock();
+    const {stream} = await isSaidOkTo('good luck');
+    await heldClock.moves(5 * aSecond);
+    await gameChat.says(notPassedOn);
+
+    stream.sends(lichessChat.said('Ryan_D', 'good luck'));
+
+    await waitFor(async () => expect(await gameChat.saysIfAny(notPassedOn)).toBeNull());
+    expect(await gameChat.field()).toHaveValue('');
+  });
+
+  test('should leave what the player has typed since when it arrives late', async () => {
+    const {lines, stream} = await says('good luck');
+    await lines.refuses(429);
+    await gameChat.says(busy);
+    await gameChat.types(', have fun');
+
+    stream.sends(lichessChat.said('Ryan_D', 'good luck'));
+
+    await waitFor(async () => expect(await gameChat.saysIfAny(busy)).toBeNull());
+    expect(await gameChat.field()).toHaveValue('good luck, have fun');
+  });
+});
