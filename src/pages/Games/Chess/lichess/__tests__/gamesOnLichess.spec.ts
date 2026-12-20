@@ -51,6 +51,15 @@ describe('the games a player has on Lichess', () => {
     expect((await listed())?.going.map(({id}) => id)).toEqual(['Qw8FX7qv']);
   });
 
+  test('should leave out a game whose board Lichess keeps hidden from a blindfold player', async () => {
+    listedGames.areAt(lichess, {going: [
+      listedGames.going({id: 'blindfld', fen: '8/8/8/8/8/8/8/8'}),
+      listedGames.going({id: 'Qw8FX7qv'})
+    ]});
+
+    expect((await listed())?.going.map(({id}) => id)).toEqual(['Qw8FX7qv']);
+  });
+
   test('should list a finished game with how it ended and when', async () => {
     listedGames.areAt(lichess, {finished: [
       listedGames.finished({id: 'iet0Heir', level: 2, side: 'black', status: 'mate', winner: 'white', lastMoveAt: 99})
