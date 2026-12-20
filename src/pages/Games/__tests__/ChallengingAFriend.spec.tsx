@@ -1,9 +1,7 @@
 import {waitFor} from '@testing-library/react';
-import {http, HttpResponse} from 'msw';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
-import {server} from '@__test_support/server';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {clockMenu} from '../Chess/__test_support/clockMenu';
@@ -278,7 +276,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should say nobody has the name when Lichess has no such player', async () => {
     lichessChallenge.refusedAt(lichess, 400);
-    server.use(http.get(`${lichess}/api/user/:name`, () => HttpResponse.json({error: 'Not found'}, {status: 404})));
+    lichessChallenge.findsNoPlayerAt(lichess);
     await signedInOnline();
     await newGame.forFriend('nobody_here');
 
@@ -289,7 +287,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should take a refusal as the friend’s when the player follows them', async () => {
     lichessChallenge.refusedAt(lichess, 400);
-    server.use(http.get(`${lichess}/api/user/:name`, () => HttpResponse.json({error: 'Not found'}, {status: 404})));
+    lichessChallenge.findsNoPlayerAt(lichess);
     await signedInWhileFollowing('iris_mori');
     await newGame.forFriend('iris_mori');
 
@@ -300,7 +298,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should take a refusal as the friend’s when the player follows them under other capitals', async () => {
     lichessChallenge.refusedAt(lichess, 400);
-    server.use(http.get(`${lichess}/api/user/:name`, () => HttpResponse.json({error: 'Not found'}, {status: 404})));
+    lichessChallenge.findsNoPlayerAt(lichess);
     await signedInWhileFollowing('iris_mori');
     await newGame.forFriend('Iris_Mori');
 
@@ -311,7 +309,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should look the name up when the player follows only others', async () => {
     lichessChallenge.refusedAt(lichess, 400);
-    server.use(http.get(`${lichess}/api/user/:name`, () => HttpResponse.json({error: 'Not found'}, {status: 404})));
+    lichessChallenge.findsNoPlayerAt(lichess);
     await signedInWhileFollowing('tom_vale');
     await newGame.forFriend('nobody_here');
 
