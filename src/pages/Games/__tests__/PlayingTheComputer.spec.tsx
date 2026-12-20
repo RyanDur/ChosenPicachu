@@ -66,8 +66,7 @@ describe('playing a move against the computer', () => {
 
     await chessBoard.pressInTurn('d2', 'd4');
 
-    await waitFor(() => expect(sending.sent).toHaveLength(2));
-    expect(sending.sent).toEqual(['e2e4', 'd2d4']);
+    expect(await sending.sentInAll(2)).toEqual(['e2e4', 'd2d4']);
   });
 
   test('should show the computer’s answer', async () => {
@@ -106,29 +105,37 @@ describe('playing a move against the computer', () => {
     await chessBoard.press('e7');
 
     expect(await chessBoard.resultSaid('That piece is Black’s, and it is White’s move.')).toBeVisible();
-    expect(sending.sent).toEqual([]);
+    await chessBoard.whitePlays();
+    expect(await sending.sentInAll(1)).toEqual(['e2e4']);
   });
 
   test('should wait until Lichess has shown where the game stands', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const sending = lichessGame.movesAt(lichess);
     signIn.gamesAt(`${Paths.games}?games-board=Xe0KZgVJ#chess-game`, signIn.asItIs, browserOfThePlayer());
-    await streams.live();
+    const stream = await streams.live();
 
     await chessBoard.pressInTurn('d2', 'd4');
 
     expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
-    expect(sending.sent).toEqual([]);
+    stream.sends(lichessGame.full(''));
+    await waitFor(async () => expect(await chessBoard.heard()).toBe('Your move.'));
+    await chessBoard.whitePlays();
+    expect(await sending.sentInAll(1)).toEqual(['e2e4']);
   });
 
   test('should wait for the computer before the player moves again', async () => {
-    const {sending} = await opensTheBoard();
+    const {sending, stream} = await opensTheBoard();
     await chessBoard.whitePlays();
 
     await chessBoard.pressInTurn('d2', 'd4');
 
     expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
-    expect(sending.sent).toEqual(['e2e4']);
+    await sending.takes();
+    stream.sends(lichessGame.state('e2e4 g8f6'));
+    await shows('f6, black knight');
+    await chessBoard.pressInTurn('c2', 'c4');
+    expect(await sending.sentInAll(2)).toEqual(['e2e4', 'c2c4']);
   });
 });
 
@@ -139,11 +146,12 @@ describe('a pawn that reaches the last row against the computer', () => {
     return opened;
   };
 
-  test('should ask the player what it becomes, and send nothing yet', async () => {
+  test('should ask the player what it becomes, and send only the piece they choose', async () => {
     const {sending} = await bringsThePawn();
 
     expect(chessBoard.promotionOffers()).toEqual(['Queen', 'Rook', 'Bishop', 'Knight']);
-    expect(sending.sent).toEqual([]);
+    await chessBoard.become('Knight');
+    expect(await sending.sentInAll(1)).toEqual(['b7a8n']);
   });
 
   test('should stand as the piece the player chose', async () => {
@@ -156,21 +164,14 @@ describe('a pawn that reaches the last row against the computer', () => {
       .toBe('You, pawn, b7 to a8, taking a rook, becoming a knight. Computer to move.');
   });
 
-  test('should go to Lichess as the piece the player chose', async () => {
-    const {sending} = await bringsThePawn();
-
-    await chessBoard.become('Knight');
-
-    await waitFor(() => expect(sending.sent).toEqual(['b7a8n']));
-  });
-
   test('should go back when the player takes the move back, and send nothing', async () => {
     const {sending} = await bringsThePawn();
 
     await chessBoard.takeTheMoveBack();
 
     expect(await chessBoard.nameOf('b7')).toBe('b7, white pawn');
-    expect(sending.sent).toEqual([]);
+    await chessBoard.pressInTurn('d2', 'd4');
+    expect(await sending.sentInAll(1)).toEqual(['d2d4']);
   });
 
   test('should go back when Lichess does not allow the piece the player chose', async () => {
@@ -190,7 +191,8 @@ describe('a pawn that reaches the last row against the computer', () => {
 
     await shows('d4, white pawn');
     expect(chessBoard.promotionIfAny()).toBeNull();
-    expect(sending.sent).toEqual([]);
+    await chessBoard.pressInTurn('c2', 'c4');
+    expect(await sending.sentInAll(1)).toEqual(['c2c4']);
   });
 });
 
