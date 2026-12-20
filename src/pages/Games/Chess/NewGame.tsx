@@ -1,4 +1,4 @@
-import {FC, useState} from 'react';
+import {FC, useEffect, useEffectEvent, useState} from 'react';
 import {useNavigate} from 'react-router';
 import {unions} from '@components/unions';
 import {ModalOpener} from '@components/Modal';
@@ -7,6 +7,7 @@ import {CarriedLink} from '@navigation/carried-link';
 import {useCarriedAddress} from '@navigation/search-params';
 import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
+import {useKeptGames} from './kept';
 import {KeptWhere} from './KeptWhere';
 import {ColorAsked, signInDialogId, useHeldFocus, usePlayer, WhyNotStarted} from './lichess';
 import {turnedBoard} from './turnedBoard';
@@ -14,6 +15,9 @@ import {useNewGame} from './useNewGame';
 import './NewGame.css';
 
 type Start = {readonly type: 'ready'} | {readonly type: 'asking'} | {
+  readonly type: 'started';
+  readonly id: string;
+} | {
   readonly type: 'notStarted';
   readonly why: WhyNotStarted;
 };
@@ -41,7 +45,8 @@ const goLook = 'new-game-go club-pressable borderless rounded-corners paragraph 
 
 export const NewGame: FC = () => {
   const {players, level, color, forPlayers, atLevel, playing} = useNewGame();
-  const {whenSignedIn, whenSigningIn, whenSignedOut, startsComputerGame} = usePlayer();
+  const {whenSignedIn, whenSigningIn, whenSignedOut, signedInAs, startsComputerGame} = usePlayer();
+  const {keep} = useKeptGames();
   const {held, watched} = useHeldFocus();
   const carried = useCarriedAddress().without(chessPlaces.leftAtTheBoard);
   const navigate = useNavigate();
@@ -51,10 +56,25 @@ export const NewGame: FC = () => {
   const asks = (): void => {
     if (start.type === 'asking') return;
     setStart({type: 'asking'});
-    startsComputerGame({level: Number(level), color})
-      .onSuccess(({id}) => void navigate(carried.toward(chessPlaces.toGame(id)).address))
+    const asked = {level: Number(level), color};
+    startsComputerGame(asked)
+      .onSuccess(({id, side, player}) => {
+        const isStillSignedIn = signedInAs().map(name => name === player).orElse(false);
+        if (isStillSignedIn) {
+          keep({type: 'computer', level: asked.level, side, id, lastPlayed: Date.now(), moves: []});
+        }
+        setStart({type: 'started', id});
+      })
       .onFailure(why => setStart({type: 'notStarted', why}));
   };
+
+  const goesToTheBoard = useEffectEvent((id: string) => {
+    void navigate(carried.toward(chessPlaces.toGame(id)).address);
+  });
+
+  useEffect(() => {
+    unions.someCaseOf(start, 'type', {started: ({id}): void => goesToTheBoard(id)});
+  }, [start]);
 
   const signInFirst = <>Lichess’s computer needs you signed in.</>;
 
@@ -79,6 +99,7 @@ export const NewGame: FC = () => {
           {whenSignedIn(() => unions.caseOf(start, 'type', {
             ready: (): string => keptOnLichess,
             asking: (): string => keptOnLichess,
+            started: (): string => keptOnLichess,
             notStarted: ({why}): string => said[why]
           }))}
           {whenSigningIn(() => signInFirst)}

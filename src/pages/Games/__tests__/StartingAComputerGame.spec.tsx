@@ -1,15 +1,21 @@
 import {waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {Paths} from '@navigation';
+import {FreshBrowser} from '@__test_support/freshBrowser';
 import {newGame} from '../Chess/__test_support/newGame';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {keptGames} from '../Chess/kept';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 
 const onePlayer = `${Paths.games}?games-players=1`;
 
-const signedIn = async (): Promise<void> => {
-  await signIn.signsIn();
+const signedIn = async () => {
+  const visit = await signIn.signsIn(true);
   await newGame.forOnePlayer();
+  return visit;
 };
+
+const keptIn = (browser: FreshBrowser) => keptGames.readFrom(browser.tab()).map(({games}) => games).orElse([]);
 
 describe('choosing a new game', () => {
   test('should be for two players, at level 3 with either color, until the player chooses', async () => {
@@ -99,6 +105,55 @@ describe('starting a game against the computer', () => {
     await waitFor(() => expect(signIn.address()).toBe(`${Paths.games}?games-board=Xe0KZgVJ#chess-game`));
   });
 
+  test('should open the game on the board', async () => {
+    newGame.lichessStarts('Xe0KZgVJ');
+    await signedIn();
+
+    await newGame.starts();
+
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
+  });
+
+  test('should keep the game as the player’s own, with its level and the color Lichess gave', async () => {
+    newGame.lichessStarts('Xe0KZgVJ');
+    const {browser} = await signedIn();
+    await newGame.atLevel('5');
+
+    await newGame.starts();
+
+    await waitFor(() => expect(keptIn(browser)).toEqual([expect.objectContaining(
+      {type: 'computer', level: 5, side: 'white', id: 'Xe0KZgVJ', owner: 'Ryan_D', moves: []}
+    )]));
+  });
+
+  test('should not keep the game for everyone when the player signs out while Lichess is answering', async () => {
+    const {asked, starts} = newGame.lichessHoldsItsAnswer();
+    const {browser} = await signedIn();
+    await newGame.starts();
+    await waitFor(() => expect(asked).toHaveLength(1));
+    signIn.signsOutInAnotherTab({browser});
+    await newGame.signInToPlay();
+
+    starts('Xe0KZgVJ');
+
+    await waitFor(() => expect(signIn.address()).toContain('games-board=Xe0KZgVJ'));
+    expect(keptIn(browser)).toEqual([]);
+  });
+
+  test('should keep the game, and leave the player where they are, when they go elsewhere before Lichess answers',
+    async () => {
+      const {asked, starts} = newGame.lichessHoldsItsAnswer();
+      const {browser} = await signedIn();
+      await newGame.starts();
+      await waitFor(() => expect(asked).toHaveLength(1));
+      await signIn.goesTo('Home');
+
+      starts('Xe0KZgVJ');
+
+      await waitFor(() => expect(keptIn(browser)).toHaveLength(1));
+      expect(signIn.address()).toBe(`${Paths.home}?games-players=1`);
+    });
+
   test('should say Lichess is busy', async () => {
     newGame.lichessAnswers(429);
     await signedIn();
@@ -153,7 +208,7 @@ describe('starting a game against the computer', () => {
   });
 
   test('should keep the sign-in another tab makes while Lichess is answering', async () => {
-    const {asked, refuses} = newGame.lichessHoldsItsRefusal();
+    const {asked, refuses} = newGame.lichessHoldsItsAnswer();
     const visit = await signIn.signsIn(true);
     await newGame.forOnePlayer();
     await newGame.starts();
