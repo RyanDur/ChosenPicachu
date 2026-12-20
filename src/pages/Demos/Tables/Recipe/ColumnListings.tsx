@@ -26,7 +26,7 @@ import arrowsSource from '@components/DragSortableTable/model/arrows.ts?sample';
 import tableStatePath from '@components/DragSortableTable/model/table-state.ts?path';
 import reducerPath from '@components/DragSortableTable/model/reducer.ts?path';
 import tableNowPath from '@components/DragSortableTable/useTableNow.ts?path';
-import dragSortablePath from '@components/DragSortableTable/useDragSortable.ts?path';
+import dragSortableSource from '@components/DragSortableTable/useDragSortable.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import rowSource from '@components/DragSortableTable/Row.tsx?sample';
@@ -58,6 +58,7 @@ import tableRoomCssPath from '../table-room.css?path';
 import tickingCssPath from '../ticking.css?path';
 import surfaceCssPath from '../../../../styles/surface.css?path';
 import bootSource from '../Builds/ArrangedColumnsTable/Vanilla/boot.ts?sample';
+import {Term} from './Term';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 const sortMenuPart = tableTutorials.ordinalOf('menu');
@@ -144,6 +145,7 @@ const scriptPieces: Record<World, ReactNode> = {
     {sharedPieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
+        ...carve.between(dragSortableSource, 'const [hand] = useState(', 'const [hand] = useState('), lines.blank,
         ...carve.unit(draggableColumnSource, 'const lift = (grab'),
         ...carve.unit(draggableColumnSource, 'const moved = (held'),
         ...carve.unit(draggableColumnSource, 'const beside = (neighbor'),
@@ -154,23 +156,24 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
         ...carve.unit(arrowsSource, 'const column: Arrows')
       ]}/></PieceCode>
-      <PieceNote when={'Runs on pointerdown, on each move while held and each arrow key, '
-        + 'and once more when the move ends.'}>The header that can move, <code
+      <PieceNote when={'The store is built once, when the table first appears. The rest runs on pointerdown, on each '
+        + 'move while held and each arrow key, and once more when the move ends.'}>The header that can move, <code
           className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above and records the drag. While
         the header is held, each move of the pointer records how far it has drifted, then asks the survey which column
         is under it. When a neighbor gives way, <code className="monospaced">beside</code> records the move and tells
         the page through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small store of
-        its own, and that is where these dispatches go. Each move takes the pointer’s capture again, and once more just
-        after it, because a cell that moves in the page loses the capture it held. A lost capture is read as one more
-        move, so the drag ends only when the button is up. The header takes the keyboard’s focus only when it can move,
-        and an arrow key walks it one place. Its keydown claims only the left and right arrows, with preventDefault, so
-        the page does not scroll and every other key keeps its use. An anchored column does not walk, a walk stops short
-        of the anchors, and the column and the one it passes both slide into their new seats. A key walk or a release
-        hands the new order to <code className="monospaced">onColumnLanded</code>, but only when it differs from the
-        order the move began with. If the page’s order changes while the column is held, as on a Back, the table lets
-        the column go and the release hands nothing. While the pointer holds a column, the arrow keys move no column, so
-        only one gesture
-        changes the order at a time.</PieceNote>
+        its own, <code className="monospaced">hand</code>, and that is where these dispatches go. It holds only what the
+        trader does to the table. The trades, and the order the page shows, stay in the page’s store. Each move takes
+        the pointer’s capture again, and once more just after it, because a cell that moves in the page loses the
+        capture it held. A lost capture is read as one more move, so the drag ends only when the button is up. The
+        header takes the keyboard’s focus only when it can move, and an arrow key walks it one place. Its keydown claims
+        only the left and right arrows, with preventDefault, so the page does not scroll and every other key keeps its
+        use. An anchored column does not walk, a walk stops short of the anchors, and the column and the one it passes
+        both slide into their new seats. A key walk or a release hands the new order to <code
+          className="monospaced">onColumnLanded</code>, but only when it differs from the order the move began with. If
+        the page’s order changes while the column is held, as on a Back, the table lets the column go and the release
+        hands nothing. While the pointer holds a column, the arrow keys move no column, so only one gesture changes the
+        order at a time.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(arrangedColumnsTableSource,
@@ -189,8 +192,9 @@ const scriptPieces: Record<World, ReactNode> = {
         drag is one step back. Whenever the reader arrives at an address, by a link, by switching builds, or by Back or
         Forward, the store takes the order from it. Only the page’s own writes are skipped, so a write still on its way
         can’t undo a quicker move. If the reader presses Back before React has drawn the landing, the address reads the
-        same before and after, and the effect never runs. So the page also listens for the browser’s own Back and
-        Forward and takes the order from the entry the reader lands on.</PieceNote>
+        same before and after, and the <Term word="effect">effect</Term> never runs. So the page also
+        listens for the browser’s own Back and Forward and takes the order from the entry the reader lands
+        on.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS"
@@ -247,18 +251,20 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
+        ...carve.between(eagerSource, 'const hand = tableStore();', 'const hand = tableStore();'), lines.blank,
         ...carve.unit(eagerSource, 'const columnShoving = ('), lines.blank,
         ...carve.unit(eagerSource, 'const columnTo = ('), lines.blank,
         ...carve.unit(eagerSource, 'const columnBeside = ('), lines.blank,
         ...carve.unit(eagerSource, 'const drop = (')
       ]}/></PieceCode>
-      <PieceNote when="Runs each time a column changes places, and once more when the pointer is let go.">When a
-        neighbor gives way. <code className="monospaced">columnBeside</code> works out the place beside the neighbor and
-        records the crossing in the table’s own store, which moves the order in
-        hand. <code className="monospaced">columnShoving</code> sends a <code
-        className="monospaced">column-moved</code> event from the table, then shoves the columns it passed, so they
+      <PieceNote when={'The store is built once, when the frame loads. The rest runs each time a column changes '
+        + 'places, and once more when the pointer is let go.'}>When a neighbor gives way. <code className="monospaced">columnBeside</code> works out the place beside the neighbor and
+        records the crossing in the table’s own store, <code className="monospaced">hand</code>, which moves the order in
+        hand. That store holds only what the trader does to the table. The trades, and the order the page shows, stay in
+        the page’s store. <code className="monospaced">columnShoving</code> sends a <code
+          className="monospaced">column-moved</code> event from the table, then shoves the columns it passed, so they
         slide. When the pointer is let go, or a key walk ends, the table raises <code
-        className="monospaced">column-landed</code>, but only when the order differs from the one the move began with.
+          className="monospaced">column-landed</code>, but only when the order differs from the one the move began with.
         If the page’s order changes while the column is held, the table lets it go and raises nothing. While the pointer
         holds a column, the arrow keys move no column, so only one gesture changes the order at
         a time.</PieceNote>
@@ -270,12 +276,18 @@ const scriptPieces: Record<World, ReactNode> = {
         the page dispatches the action above to its own store, the one that holds the trades.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(frameColumnsSource, 'const reconcileColumns = ')}/>
-      </PieceCode>
-      <PieceNote when="Runs when the store’s order differs from the order on the page.">Moves the cells. For each row of
-        the table, header row included, it puts each cell at the place its column now has in the store’s order. <code
-        className="monospaced">insertBefore</code> moves a cell that is already on the page, so nothing is made or
-        thrown away. A cell that is already in its place is left alone.</PieceNote>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.between(bootSource, 'market.subscribe(previous =>', 'market.subscribe(previous =>'), lines.blank,
+        ...carve.unit(frameColumnsSource, 'const reconcileColumns = ')
+      ]}/></PieceCode>
+      <PieceNote when={'The listener runs after every action the page’s store is sent. reconcileColumns runs when the '
+        + 'store’s order differs from the order on the page.'}>Moves the cells. After each action, the store tells every
+        listener four things: the state before the change, how to read the state now, the dispatch, and the action. This
+        listener takes only the first. It hands the table the columns as they stood, and when their order has changed,
+        the table tells the page outside the frame. For each row of the table, header row included, <code
+          className="monospaced">reconcileColumns</code> puts each cell at the place its column now has in the store’s
+        order. <code className="monospaced">insertBefore</code> moves a cell that is already on the page, so nothing is
+        made or thrown away. A cell that is already in its place is left alone.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(framedColumnsSource, 'const sharedWithThePage')}/></PieceCode>
@@ -340,7 +352,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
 const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource, travelSource, arrowsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...[...sharedCode, draggableColumnSource].map(({path}) => path), tableNowPath, dragSortablePath,
+  react: [...[...sharedCode, draggableColumnSource].map(({path}) => path), tableNowPath, dragSortableSource.path,
     tableStatePath, reducerPath, arrangedColumnsTableSource.path, inItsWorldPath, columnsKeptSource.path,
     columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath, orderTraversedSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),

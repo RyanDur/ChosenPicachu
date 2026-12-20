@@ -16,6 +16,8 @@ import sharesSource from '@components/DragSortableTable/model/shares.ts?sample';
 import stateSource from '@components/DragSortableTable/model/table-state.ts?sample';
 import modifiersSource from '@components/modifiers.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
+import reducerSource from '@components/DragSortableTable/model/reducer.ts?sample';
+import reducersSource from '@components/store/reducers.ts?sample';
 import looksSource from '@components/DragSortableTable/model/looks.ts?sample';
 import handleSource from '@components/DragSortableTable/ResizeHandle.tsx?sample';
 import lostHoldSource from '@components/DragSortableTable/lostHold.ts?sample';
@@ -72,6 +74,19 @@ const SharedPieces: FC = () => {
         column may go, into the table’s own small store, the one that holds a drag. {awakenCalled[world]} When the store
         already has shares it keeps them and takes only the new floors, so a second press does not measure over the
         widths the trader has set.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(reducerSource, 'const widths = (state'), lines.blank,
+        ...carve.unit(reducerSource, 'const answering:'), lines.blank,
+        ...carve.unit(reducersSource, 'const combined = ')
+      ]}/></PieceCode>
+      <PieceNote when="Runs on every action the table’s store is sent.">The table’s reducer, made of four: <code
+        className="monospaced">motion</code>, <code className="monospaced">widths</code>, <code
+        className="monospaced">dragging</code> and <code className="monospaced">sorting</code>. <code
+        className="monospaced">combined</code> passes each action through all four in turn. Each one answers only the
+        actions it cares about, and returns the state untouched for the rest. <code
+        className="monospaced">widths</code> answers everything a handle does.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -302,7 +317,8 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
   </Piece>
 </AnnotatedListing>;
 
-const sharedCode = [sharesSource, stateSource, modifiersSource, reportSource].map(({path}) => path);
+const sharedCode = [sharesSource, stateSource, reducerSource, reducersSource, modifiersSource, reportSource]
+  .map(({path}) => path);
 
 const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, handleSource.path, lostHoldSource.path, capturedPath, resizeDispatchSource.path,

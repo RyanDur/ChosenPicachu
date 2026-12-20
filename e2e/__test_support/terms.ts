@@ -11,7 +11,6 @@ export const terms = (page: Page) => {
     return {word, definition: scope.getByLabel(term, {exact: true}).first()};
   };
   return {
-    definedInTheFold: (fold: Locator, term: string): Promise<DefinedTerm> => termIn(fold, term),
     definedOnThePart: (exhibit: string, term: string): Promise<DefinedTerm> =>
       termIn(page.getByRole('region', {name: exhibit, exact: true}), term),
     timesShut: async (definition: Locator): Promise<() => Promise<number>> => {

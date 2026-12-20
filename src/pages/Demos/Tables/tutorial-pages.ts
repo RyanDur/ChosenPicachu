@@ -2,7 +2,7 @@ import {Maybe, maybe} from '@ryandur/sand';
 import {tableTutorialListings} from './table-tutorial-listings';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
-import {PartPlace, TablePart, tableParts} from './part-pages';
+import {PartPlace, tableParts} from './part-pages';
 
 export type Tutorial = keyof typeof tableTutorialListings;
 
@@ -21,7 +21,6 @@ type TableTutorials = {
   movedTo: (pathname: string, hash: string) => Maybe<Tutorial>;
   called: (name: string, hash: string, opened: readonly string[]) => Maybe<Tutorial>;
   retired: ReadonlyMap<string, readonly Tutorial[]>;
-  startingPart: TablePart;
 };
 
 const places: Record<Tutorial, number> = {column: 1, row: 2, menu: 3, resize: 4};
@@ -98,6 +97,5 @@ export const tableTutorials: TableTutorials = {
   at: pathname => movedTo(pathname, ''),
   movedTo,
   called,
-  retired,
-  startingPart: 'the-live-table-and-the-store'
+  retired
 };

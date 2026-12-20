@@ -14,8 +14,6 @@ const tellers = new Map<string, TablePart>([
   [livingStories.ids.store, 'the-live-table-and-the-store']
 ]);
 
-const storiesNotOnTheirPage = new Set([livingStories.ids.still, livingStories.ids.flow]);
-
 const arrivingAt = (hash: string) => (pathname: string): Path => ({pathname, search: '', hash});
 
 type StationPlace = Omit<Path, 'search'>;
@@ -44,9 +42,6 @@ const fragmentOf = (story: string): string => `#${livingStories.titleIdOf(story)
 const pageForFragment = (hash: string): Maybe<string> =>
   maybe([...tellers.keys()].find(story => fragmentOf(story) === hash)).mBind(pageTelling);
 
-const fragmentOnItsPage = (hash: string): string =>
-  [...storiesNotOnTheirPage].some(story => fragmentOf(story) === hash) ? '' : hash;
-
 const placeForStation = (hash: string): Maybe<Path> =>
   maybe(stationed.get(hash)).map(({pathname, hash: place}) => arrivingAt(place)(pathname));
 
@@ -57,11 +52,10 @@ const pageForNamedStory = (asked: Asked, pathname: string, hash: string): Maybe<
 const fromTheTab = (pathname: string, decoded: DecodedChoices, hash: string): Maybe<Path> => {
   if (pathname !== tableParts.tabAddress) return nothing();
   const asked = retiredChoices.askedIn(decoded);
-  const keepingTheFragment = arrivingAt(fragmentOnItsPage(hash));
-  return pageForFragment(hash).map(keepingTheFragment)
+  return pageForFragment(hash).map(arrivingAt(''))
     .or(() => pageForNamedTutorial(asked, hash))
     .or(() => placeForStation(hash))
-    .or(() => pageForNamedStory(asked, pathname, hash).map(keepingTheFragment));
+    .or(() => pageForNamedStory(asked, pathname, hash).map(arrivingAt(hash)));
 };
 
 const toItsOwnAddress = (pathname: string, hash: string): Maybe<Path> => {

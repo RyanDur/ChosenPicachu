@@ -36,6 +36,15 @@ describe('the code of the part Widen a column', () => {
     expect(listings.headings(demoPage.part(wideningAColumn))).toContain(listingHeadings.markup);
   });
 
+  test('says the table’s reducer is made of four, and when it runs', async () => {
+    render(<TestApp at={demosAt('tables/resize')}/>);
+
+    await tablesTab.place();
+
+    expect(listings.steps(listings.headed(demoPage.part(wideningAColumn), listingHeadings.script)))
+      .toContainEqual(['The table’s reducer, made of four', 'Runs on every action the table’s store is sent.']);
+  });
+
   test('shows the reader of the React build no HTML listing', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
@@ -52,6 +61,8 @@ describe('the code of the part Widen a column', () => {
     expect(listings.workingCode(demoPage.part(wideningAColumn))).toEqual([
       ['DragSortableTable/model/shares.ts', `${onGitHub}/components/DragSortableTable/model/shares.ts`],
       ['DragSortableTable/model/table-state.ts', `${onGitHub}/components/DragSortableTable/model/table-state.ts`],
+      ['DragSortableTable/model/reducer.ts', `${onGitHub}/components/DragSortableTable/model/reducer.ts`],
+      ['components/store/reducers.ts', `${onGitHub}/components/store/reducers.ts`],
       ['components/modifiers.ts', `${onGitHub}/components/modifiers.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/ResizeHandle.tsx', `${onGitHub}/components/DragSortableTable/ResizeHandle.tsx`],
@@ -81,6 +92,8 @@ describe('the code of the part Widen a column', () => {
     expect(listings.workingCode(demoPage.part(wideningAColumn))).toEqual([
       ['DragSortableTable/model/shares.ts', `${onGitHub}/components/DragSortableTable/model/shares.ts`],
       ['DragSortableTable/model/table-state.ts', `${onGitHub}/components/DragSortableTable/model/table-state.ts`],
+      ['DragSortableTable/model/reducer.ts', `${onGitHub}/components/DragSortableTable/model/reducer.ts`],
+      ['components/store/reducers.ts', `${onGitHub}/components/store/reducers.ts`],
       ['components/modifiers.ts', `${onGitHub}/components/modifiers.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['Vanilla/table/handle.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/handle.ts`],
