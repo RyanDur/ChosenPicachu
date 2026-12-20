@@ -1,9 +1,0 @@
-.chess-question {
-  inline-size: min(92%, calc(var(--base-x-4_25) * 10));
-  padding: var(--base-x-2);
-
-  &[open] {
-    display: grid;
-    gap: var(--base-x-1_5);
-  }
-}

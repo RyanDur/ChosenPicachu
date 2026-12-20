@@ -3,7 +3,7 @@ import {classes} from '@components';
 import {Modal} from '@components/Modal';
 import {game, pieces} from './model';
 import {useChessGame} from './Context';
-import {chessQuestionLook} from './chessQuestionLook';
+import {pieceLook} from './pieceLook';
 import './PromotionChoice.css';
 
 type PromotionChoiceProps = {
@@ -12,9 +12,10 @@ type PromotionChoiceProps = {
 };
 
 export const PromotionChoice: FC<PromotionChoiceProps> = ({id, onClose}) => {
-  const {dispatch} = useChessGame();
+  const {played, dispatch} = useChessGame();
+  const piece = classes.of(pieceLook.of(game.turn(played)), 'choice-sized');
   const asked = `${id}-asked`;
-  return <Modal id={id} className={classes.of('chess-promotion-panel', chessQuestionLook)} aria-labelledby={asked}
+  return <Modal id={id} className="chess-promotion-panel card rounded-corners lifted veiled ink" aria-labelledby={asked}
     onClose={onClose}>
     <fieldset className="chess-promotions borderless">
       <legend className="chess-promotions-asked">
@@ -22,8 +23,8 @@ export const PromotionChoice: FC<PromotionChoiceProps> = ({id, onClose}) => {
       </legend>
       {pieces.promotions.map(kind =>
         <button type="button" key={kind} commandfor={id} command="close" onClick={() => dispatch(game.became(kind))}
-          className="chess-promotion card hairline-outline rounded-corners paragraph attentive reachable">
-          <span className="chess-type choice-sized" aria-hidden="true">{pieces.glyphOf(kind)}</span>
+          className="chess-promotion wood-choice hairline-outline rounded-corners listing attentive reachable">
+          <span className={piece} aria-hidden="true">{pieces.glyphOf(kind)}</span>
           {pieces.promotionNamed(kind)}
         </button>)}
     </fieldset>
