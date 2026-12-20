@@ -10,8 +10,9 @@ import {openAKeptGame} from '../Chess/__test_support/openAKeptGame';
 import {TimeLeft} from '../Chess/clock';
 import {KeptGame, keptGames} from '../Chess/kept';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
+import {uciMoves} from '../Chess/lichess/uciMoves';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
-import {Move, Square} from '../Chess/model';
+import {Move} from '../Chess/model';
 
 const bothMovedOnce: readonly Move[] = [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}];
 
@@ -22,13 +23,10 @@ const tenMinutes: KeptGame = {
 
 const aSecond = 1000;
 
-const takenByTheQueen: readonly Square[] = [
-  'a7', 'b7', 'c7', 'd7', 'e7', 'f7', 'g7', 'h7', 'h8', 'g8', 'f8', 'd8', 'c8', 'b8', 'a8'
-];
-
-// White's queen takes everything but the king, which stays where it is each time
-const blackHasOnlyAKing: readonly Move[] = takenByTheQueen.flatMap((to, at): readonly Move[] =>
-  [{from: at === 0 ? 'd1' : takenByTheQueen[at - 1], to}, {from: 'e8', to: 'e8'}]);
+const blackHasOnlyAKing = uciMoves.readFrom(
+  'e2e3 a7a6 f1a6 h7h5 a6b7 d7d5 b7d5 e7e6 d5e6 g8f6 d1h5 f8b4 h5h8 f6g8 h8g7 d8d5 e6f7 e8e7 ' +
+  'f7g8 d5f7 g7f7 e7d8 f7c7 d8e8 c7c8 e8e7 c8b8 a8a3 b8b4 e7f6 b4a3 f6f5'
+).orElse([]);
 
 describe('the clocks beside the names', () => {
   beforeEach(() => heldClock.holdWithTheDate());

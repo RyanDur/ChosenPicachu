@@ -1,6 +1,8 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, chessMoves, openAChessGame, pressTab, siteFrame} from './__test_support';
+import {
+  chessDashboard, chessGame, chessMoves, openAChessGame, pressTab, siteFrame, stoppedClock
+} from './__test_support';
 
 const kept = (page: Page) => chessDashboard.boards(page, 'Anonymous boards on this browser');
 
@@ -192,15 +194,18 @@ test('players who go back after the first move of a timed game find that one gam
 });
 
 test('players who reload a timed game go on with the time they had left', async ({page}) => {
+  await stoppedClock(page).showing(new Date('2026-12-20T12:00:00Z'));
   await openAChessGame(page);
   await chessGame.whiteOpens(page);
   await chessGame.blackAnswers(page);
+  await page.clock.runFor(4000);
   await expect(chessGame.clock(page, 'White’s clock')).toHaveText('14:56');
 
   await page.reload();
 
-  const timeLeft = await chessGame.clock(page, 'White’s clock').textContent();
-  expect(timeLeft).toMatch(/^14:([0-4]\d|5[0-6])$/);
+  await expect(chessGame.clock(page, 'White’s clock')).toHaveText('14:56');
+  await page.clock.runFor(2000);
+  await expect(chessGame.clock(page, 'White’s clock')).toHaveText('14:54');
 });
 
 test('players who play again find the finished game kept, and open it to look at', async ({page}) => {
