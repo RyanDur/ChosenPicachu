@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # GitHub Actions sets CI, and its runners, where claude-code-action runs this hook, have no direnv.
 [ -n "$CLAUDE_ENV_FILE" ] && [ -z "$CI" ] || exit 0
-[ "$(git config --get core.hooksPath)" = .githooks ] || git config core.hooksPath .githooks
+[ -z "$(git config --get core.hooksPath)" ] && git config --local core.hooksPath .githooks
+[ "$(git config --get core.hooksPath)" = .githooks ] || tell "core.hooksPath is $(git config --get core.hooksPath), so .githooks/pre-push will not refuse a push behind origin/main. Call it from your own hooks, or check with git merge-base --is-ancestor origin/main HEAD before each push."
 tell() {
   if command -v jq >/dev/null; then
     jq -n --arg m "$1" '{systemMessage: $m, hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $m}}'
