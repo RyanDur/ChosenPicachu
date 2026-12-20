@@ -28,7 +28,7 @@ const behind = 'Lichess stopped answering, so this board may be behind. Trying a
 
 const notAnswered = 'Lichess did not answer, so you may not have resigned. If you did, the board will show it.';
 
-const notTaken = 'Lichess did not take your resignation, so the game goes on.';
+const notTaken = 'Lichess did not take your resignation. If the game has ended, the board will show it.';
 
 const kept: KeptGame = {
   type: 'computer', level: 3, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D', moves: []
@@ -270,6 +270,19 @@ describe('resigning a game against the computer', () => {
     expect(chessBoard.saidIfAny(notTaken)).toBeNull();
   });
 
+  test('should leave the result to Lichess when it refuses before it says the computer gave checkmate', async () => {
+    const {stream, resigning} = await opensTheBoard(beforeTheComputerMates);
+    await chessBoard.chooseFromTheMenu('Resign');
+    await resigning.refuses();
+    expect(await chessBoard.resultSaid(notTaken)).toBeVisible();
+
+    stream.sends(lichessGame.state(`${beforeTheComputerMates} d8h4`, 'mate', 'black'));
+
+    expect(await chessBoard.resultSaid('Checkmate. The computer wins.')).toBeVisible();
+    expect(chessBoard.saidIfAny(notTaken)).toBeNull();
+    expect(await chessBoard.menuOffers()).not.toContain('Resign');
+  });
+
   test('should say it may not have got through when Lichess does not answer', async () => {
     const {resigning} = await opensTheBoard(oneMoveEach);
     await chessBoard.chooseFromTheMenu('Resign');
@@ -280,7 +293,7 @@ describe('resigning a game against the computer', () => {
     expect(await chessBoard.heard()).toBe(notAnswered);
   });
 
-  test('should say the game goes on when Lichess refuses it', async () => {
+  test('should say Lichess did not take it when Lichess refuses it', async () => {
     const {resigning} = await opensTheBoard(oneMoveEach);
     await chessBoard.chooseFromTheMenu('Resign');
 
