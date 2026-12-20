@@ -5,7 +5,7 @@ type Choice = {readonly keep: boolean};
 
 const opener = (page: Page): Locator => page.getByRole('button', {name: 'Sign in'});
 
-const account = (page: Page): Locator => page.getByRole('button', {name: 'Account, Ryan_D'});
+const account = (page: Page, player = 'Ryan_D'): Locator => page.getByRole('button', {name: `Account, ${player}`});
 
 const signOutButton = (page: Page): Locator => page.getByRole('button', {name: 'Sign out', exact: true});
 
