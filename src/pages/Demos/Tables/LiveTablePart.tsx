@@ -131,7 +131,7 @@ const storePieces = <>
       ...carve.unit(marketSliceSource, 'export const marketSlice:'), lines.blank,
       ...carve.unit(marketStoreSource, 'export const marketStore =')
     ]}/></PieceCode>
-    <PieceNote when="The slice is built once, when the page’s script starts, and the store once, the first time a page needs it. The slice’s reduce runs on every action.">The store is built from one <Term
+    <PieceNote when="The slice is built once, when the script starts. The React build makes one store when the reader opens the demos and keeps it until they leave them. The vanilla build makes one each time a frame loads. The slice’s reduce runs on every action.">The store is built from one <Term
       word="slice">slice</Term>, which joins the trades with the rest of the page’s state, each part kept by its own
       reducer. The store takes the exchange as middleware, so every action passes through it first.</PieceNote>
   </Piece>
@@ -194,7 +194,8 @@ const scriptPieces: Record<World, ReactNode> = {
         className="monospaced">useSyncExternalStore</code> is React’s own hook for
         reading a store kept outside React. It subscribes to the store, and draws <code
         className="monospaced">Trading</code> again each time the state changes. Its last argument is the state React
-        draws from when the site is built into HTML, before any trade has arrived. The provider passes the state and
+        draws from when the site is built into HTML, before any trade has arrived, and again in the browser while React
+        takes that page over. The provider passes the state and
         the dispatch to every component inside it. The same code builds the vanilla build’s store. Only what subscribes
         to it differs.</PieceNote>
     </Piece>
