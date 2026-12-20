@@ -183,6 +183,8 @@
   font-weight: 600;
 }
 
+.steady-figures { font-variant-numeric: tabular-nums; }
+
 .upright {
   font-style: normal;
 }

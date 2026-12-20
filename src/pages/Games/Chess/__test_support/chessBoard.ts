@@ -1,7 +1,7 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {is, not} from '@ryandur/sand';
+import {is, maybe, not} from '@ryandur/sand';
 
 const pressesBeforeGivingUp = 100;
 
@@ -30,7 +30,15 @@ const turnSaid = async (): Promise<string | null> =>
 const sidesMarkedToMove = async (): Promise<(string | undefined)[]> =>
   (await sides()).filter(side => is(within(side).queryAllByText('to move').length)).map(sideNamed);
 
-const sidesRead = async (): Promise<(string | null)[]> => (await sides()).map(side => side.textContent);
+const withoutItsClock = (side: HTMLElement): string => within(side).queryAllByRole('timer')
+  .reduce((read, clock) => read.replace(maybe(clock.textContent).orElse(''), ''), maybe(side.textContent).orElse(''))
+  .trim();
+
+const sidesRead = async (): Promise<string[]> => (await sides()).map(withoutItsClock);
+
+const clock = async (name: string): Promise<HTMLElement> => within(await gameFound()).getByRole('timer', {name});
+
+const clocksIfAny = (): HTMLElement[] => screen.queryAllByRole('timer');
 
 const heard = async (): Promise<string | null> => within(await gameFound()).getByRole('status').textContent;
 
@@ -201,8 +209,8 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
-  turnSaid, sidesMarkedToMove, sidesRead, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf,
-  nameWhenFirstShown, saidWhenFirstShown,
+  turnSaid, sidesMarkedToMove, sidesRead, clock, clocksIfAny,
+  whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf, nameWhenFirstShown, saidWhenFirstShown,
   menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
   bringThePositionUpThreeTimes, claimIfAny, saidUnderTheBoard, movesCard, playedMove, focusIsInTheMoves,

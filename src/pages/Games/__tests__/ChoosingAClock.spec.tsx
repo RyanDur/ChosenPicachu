@@ -33,10 +33,10 @@ const signedInWith = async (choices: string): Promise<FreshBrowser> => {
 };
 
 describe('choosing a clock', () => {
-  test('should start with none', async () => {
+  test('should start with fifteen minutes each', async () => {
     signIn.gamesAt(Paths.games);
 
-    expect(await clockMenu.opener()).toHaveAccessibleName('The clock: no clock. Change it.');
+    expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 15 minutes each. Change it.');
   });
 
   test('should be found by its heading in the menu', async () => {
@@ -199,7 +199,7 @@ describe('choosing a clock', () => {
 
     await clockMenu.adding('5');
 
-    await waitFor(() => expect(signIn.address()).toBe(gamesWith(tenPlusFive)));
+    await waitFor(() => expect(signIn.address()).toBe(gamesWith('games-time=10&games-added=5')));
   });
 
   test('should come back to the same time after a look at the other kinds', async () => {
@@ -237,7 +237,7 @@ describe('a time still being typed', () => {
 
     await clockMenu.leavesTheField();
 
-    expect(signIn.address()).toBe(gamesWith('games-clock=whole&games-time=20'));
+    expect(signIn.address()).toBe(gamesWith('games-time=20'));
   });
 
   test('should keep both numbers when one is typed straight after the other', async () => {
@@ -289,10 +289,10 @@ describe('a clock in the address that Lichess does not take', () => {
     expect(await clockMenu.opener()).toHaveTextContent('14 days a move');
   });
 
-  test('should be no clock when it makes no sense', async () => {
+  test('should be the one it starts with when it makes no sense', async () => {
     signIn.gamesAt(gamesWith('games-clock=sundial&games-time=noon'));
 
-    expect(await clockMenu.opener()).toHaveTextContent('no clock');
+    expect(await clockMenu.opener()).toHaveTextContent('15 minutes each');
   });
 });
 

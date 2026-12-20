@@ -93,7 +93,9 @@ describe('starting a game against the computer', () => {
 
     await newGame.starts();
 
-    await waitFor(() => expect(asked).toEqual([{level: '5', color: 'black'}]));
+    await waitFor(() => expect(asked).toEqual([
+      {level: '5', color: 'black', 'clock.limit': '900', 'clock.increment': '0'}
+    ]));
   });
 
   test('should keep the player on the side Lichess was asked for when either will do', async () => {

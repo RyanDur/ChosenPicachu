@@ -1,6 +1,6 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, siteFrame} from './__test_support';
+import {chessDashboard, chessGame, hydration, siteFrame} from './__test_support';
 
 const opensTheClock = async (page: Page): Promise<void> => {
   await page.goto('games/?games-clock=whole');
@@ -33,4 +33,17 @@ test('a player who types a time and starts at once finds that time when they go 
   await page.goBack();
 
   await expect(page.getByRole('button', {name: 'The clock: 10 minutes each. Change it.'})).toBeVisible();
+});
+
+test('a player cannot open the clock before the script arrives, so no time they type is lost', async ({page}) => {
+  const clock = page.getByRole('button', {name: /^The clock: /});
+  await hydration(page).holdBack('games/');
+  await page.goto('games/');
+
+  await clock.click({force: true});
+  await expect(startingTime(page)).toBeHidden();
+
+  await hydration(page).release();
+  await clock.click();
+  await expect(startingTime(page)).toBeVisible();
 });

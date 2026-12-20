@@ -22,6 +22,16 @@ const toMove = (kind: GameKind, turn: Side): string => unions.caseOf(kind, 'type
   computer: ({side}): string => side === turn ? 'Your move' : 'Computer to move'
 });
 
+const clockNamed = (kind: GameKind, side: Side): string => unions.caseOf(kind, 'type', {
+  local: (): string => `${pieces.sideNamed(side)}’s clock`,
+  computer: ({side: player}): string => side === player ? 'Your clock' : 'Computer’s clock'
+});
+
+const sideTimedOnTheCard = (kind: GameKind, turn: Side): Side => unions.caseOf(kind, 'type', {
+  local: (): Side => turn,
+  computer: ({side}): Side => side
+});
+
 const removalAsked = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   local: (): string => 'Remove this game? It cannot be brought back.',
   computer: (): string => 'Remove this game from this browser? It stays open on Lichess.'
@@ -86,5 +96,6 @@ const heard = (kind: GameKind, reading: Reading): string => unions.someCaseOf(ki
 }).orElse(reading.heard());
 
 export const gameSetUp = {
-  title, tags, toMove, removalAsked, isPlayedHere, mayMove, gameNamed, boardTurned, namesAround, seats, said, heard
+  title, tags, toMove, clockNamed, sideTimedOnTheCard, removalAsked, isPlayedHere, mayMove, gameNamed,
+  boardTurned, namesAround, seats, said, heard
 };

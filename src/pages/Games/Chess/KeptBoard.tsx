@@ -1,6 +1,8 @@
 import {FC, useId} from 'react';
+import {has, maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {CarriedLink} from '@navigation/carried-link';
+import {timeLeftWritten} from './clock';
 import {game} from './model';
 import {useChessGame} from './Context';
 import {BoardDiagram} from './BoardDiagram';
@@ -14,7 +16,10 @@ import {movesCounted} from './movesCounted';
 import {standingLook} from './standingLook';
 
 export const KeptBoard: FC = () => {
-  const {id, kind, played, reading} = useChessGame();
+  const {id, kind, played, reading, timeLeft} = useChessGame();
+  const turn = game.turn(played);
+  const time = maybe(kind.clock)
+    .map(clock => timeLeftWritten.onACard(clock, gameSetUp.sideTimedOnTheCard(kind, turn), timeLeft)).orElse('');
   const {removal, dispatch} = useRemoval();
   const {dispatch: dispatchCopying} = useCopying();
   const asksToRemove = (): void => {
@@ -34,7 +39,11 @@ export const KeptBoard: FC = () => {
     </ul>
     {ended
       ? <p className="paragraph bold" id={standingId}>{gameSetUp.said(kind, reading)}</p>
-      : <p className={standingLook} id={standingId}>{gameSetUp.toMove(kind, game.turn(played))}</p>}
+      : <p className="board-standing" id={standingId}>
+        <span className={standingLook}>{gameSetUp.toMove(kind, turn)}</span>{
+          has(time) && <> <span
+            className="board-time card club-outlined rounded-corners caption steady-figures">{time}</span></>}
+      </p>}
     <p className="caption" id={movesPlayedId}>{movesCounted.said(played.moves)} played.</p>
     {removals.asksAbout(removal, id) ? <RemovalQuestion/> : <section className="board-ways">
       <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',

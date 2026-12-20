@@ -41,7 +41,7 @@ type Opening = {
   readonly resigns?: () => Result.Async<void, WhyNotTaken>;
 };
 
-type OpenGameStore = Store<OpenGame, OpenGameAction> & {
+export type OpenGameStore = Store<OpenGame, OpenGameAction> & {
   readonly onKept: (listener: () => void) => () => void;
 };
 
@@ -186,24 +186,30 @@ const keptNow = (action: OpenGameAction): boolean => unions.someCaseOf(action, '
   keepingTold: ({notKept}): boolean => not(has(notKept))
 }).orElse(false);
 
+// a game that could not be kept may have been removed, and leaving it must not bring it back
+const isTimedHere = ({clock, everKept, notKept, played}: OpenGame): boolean =>
+  has(clock) && everKept && not(has(notKept)) && played.judge !== 'lichess' && gameClock.isRunning(played);
+
 const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction): boolean => {
   const changed = settledMoves(after) !== settledMoves(before) || after.played.ending !== before.played.ending;
   return unions.someCaseOf(action, 'type', {
     followed: (): boolean => changed || not(before.everKept),
-    pageLeft: (): boolean => changed || (has(after.clock) && after.everKept && gameClock.isRunning(after.played))
+    pageLeft: (): boolean => changed || isTimedHere(after)
   }).orElse(madeHere(action) && not(empty(settledMoves(after))) && changed);
 };
 
-const isAboutTime = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
+// a position from Lichess comes right after the times it was sent with
+const bringsItsOwnTime = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
   timePassed: (): boolean => true,
   pageLeft: (): boolean => true,
   clockResumed: (): boolean => true,
-  timeTold: (): boolean => true
+  timeTold: (): boolean => true,
+  followed: (): boolean => true
 }).orElse(false);
 
 // the clock is read before anything is played, so a move pressed after the time is gone finds the game over
 const readingTheClockFirst = (now: () => number): Middleware<OpenGame, OpenGameAction> => open => next => action => {
-  if (has(open.state.clock) && not(isAboutTime(action))) next(openGameChange.timePassed(now()));
+  if (has(open.state.clock) && not(bringsItsOwnTime(action))) next(openGameChange.timePassed(now()));
   next(action);
 };
 

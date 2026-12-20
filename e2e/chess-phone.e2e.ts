@@ -61,7 +61,7 @@ test.describe('a game of chess on a phone held upright', () => {
 
     await expect(chessGame.movesCard(page).getByText('White resigned. Black wins.')).toBeVisible();
     await expect(page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'))
-      .toHaveText(['White', 'Black'], {useInnerText: true});
+      .toHaveText(['White 15:00', 'Black 15:00'], {useInnerText: true});
   });
 
   test('a player who opens an address with the details hidden reads once that the game is not kept', async ({page}) => {

@@ -23,7 +23,7 @@ const params = {
   'games-days': numberParam
 };
 
-const kindAtFirst: ClockKind = 'none';
+const kindAtFirst: ClockKind = 'whole';
 
 const atFirst: ClockChoices = {
   'games-clock': kindAtFirst, 'games-time': 15, 'games-unit': 'minutes', 'games-added': 0, 'games-days': 2
