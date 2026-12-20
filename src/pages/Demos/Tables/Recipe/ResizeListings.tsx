@@ -45,6 +45,12 @@ import tableFramePath from '../Frame/TableFrame.tsx?path';
 
 const awakenSource = {react: stateSource, vanilla: frameHandleSource};
 
+const awakenCalled: Record<World, ReactNode> = {
+  react: <>A handle dispatches <code className="monospaced">awoken</code>, and the store answers it
+    with <code className="monospaced">awaken</code>.</>,
+  vanilla: <><code className="monospaced">awaken</code> is what a handle calls.</>
+};
+
 const SharedPieces: FC = () => {
   const {world} = useControls();
   return <>
@@ -63,10 +69,9 @@ const SharedPieces: FC = () => {
       ]}/></PieceCode>
       <PieceNote when="Runs each time the trader focuses or presses a handle, and on every arrow key.">Keeps the
         measurement. <code className="monospaced">measure</code> puts the shares and the floors, how narrow each
-        column may go, into the table’s own small store, the one that holds a drag. <code
-        className="monospaced">awaken</code> is what a handle calls: when the store already has shares it keeps
-        them and takes only the new floors, so a second press does not measure over the widths the trader has
-        set.</PieceNote>
+        column may go, into the table’s own small store, the one that holds a drag. {awakenCalled[world]} When the store
+        already has shares it keeps them and takes only the new floors, so a second press does not measure over the
+        widths the trader has set.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
