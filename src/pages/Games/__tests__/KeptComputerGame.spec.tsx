@@ -60,7 +60,7 @@ describe('a kept game against the computer', () => {
   test('should be tagged with the computer’s level and the color played', async () => {
     opensTheDashboardWith({...asWhite, level: 6, side: 'black'});
 
-    expect(await chessDashboard.tagsOfTheFirst('Your boards')).toEqual(['computer, level 6', 'black']);
+    expect(await chessDashboard.tagsOfTheFirst('Your boards')).toEqual(['computer, level 6', 'black', 'no clock']);
   });
 
   test('should say it is the player’s move', async () => {

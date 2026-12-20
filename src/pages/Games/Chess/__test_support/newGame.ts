@@ -65,6 +65,8 @@ export const newGame = {
   signInToPlay: async (): Promise<HTMLElement> => within(await card()).findByRole('button', {name: 'Sign in to play'}),
   starts: async (): Promise<void> =>
     userEvent.click(await within(await card()).findByRole('button', {name: 'Start a game'})),
+  startsHere: async (): Promise<void> =>
+    userEvent.click(await within(await card()).findByRole('link', {name: 'Start a game'})),
   lichessStarts,
   lichessAnswers,
   lichessHoldsItsAnswer,

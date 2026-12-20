@@ -1,5 +1,6 @@
 import {not} from '@ryandur/sand';
 import {unions} from '@components/unions';
+import {clocks} from './clock';
 import {GameKind} from './kept';
 import {pieces, Players, Reading, Side, Voice} from './model';
 import {turnedBoard} from './turnedBoard';
@@ -12,8 +13,8 @@ const title = (kind: GameKind): string => unions.caseOf(kind, 'type', {
 });
 
 const tags = (kind: GameKind): readonly string[] => unions.caseOf(kind, 'type', {
-  local: ({type}): readonly string[] => [type],
-  computer: ({level, side}): readonly string[] => [`computer, level ${level}`, side]
+  local: ({type, clock}): readonly string[] => [type, clocks.said(clock)],
+  computer: ({level, side, clock}): readonly string[] => [`computer, level ${level}`, side, clocks.said(clock)]
 });
 
 const toMove = (kind: GameKind, turn: Side): string => unions.caseOf(kind, 'type', {

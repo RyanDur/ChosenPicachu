@@ -4,6 +4,8 @@ import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
+import {clocks, useClockChosen} from './clock';
+import {ClockChoice} from './ClockChoice';
 import {KeptWhere} from './KeptWhere';
 import {ColorAsked, signInDialogId, useHeldFocus, usePlayer} from './lichess';
 import {starts, useComputerGame} from './starting';
@@ -19,6 +21,8 @@ const colors: readonly Choice<ColorAsked>[] = [
   {words: 'white', value: 'white'}, {words: 'either', value: 'either'}, {words: 'black', value: 'black'}
 ];
 
+const tooFastSaid = 'The clock is too fast for an online game. Open Clock to change it.';
+
 const goLook = 'new-game-go club-pressable borderless rounded-corners paragraph bold reachable';
 
 export const NewGame: FC = () => {
@@ -28,7 +32,13 @@ export const NewGame: FC = () => {
   const {start, asksFor} = useComputerGame();
   const againstTheComputer = players === '1';
 
-  const asks = (): void => asksFor({level: Number(level), color});
+  const {clock} = useClockChosen();
+  const isTooFast = againstTheComputer && clocks.isTooFastOnline(clock);
+
+  const asks = (): void => {
+    if (isTooFast) return;
+    asksFor({level: Number(level), color, clock});
+  };
 
   const signInFirst = <>Lichess’s computer needs you signed in.</>;
 
@@ -46,12 +56,13 @@ export const NewGame: FC = () => {
         <PillGlider className="new-game-choice new-game-color" label="You play" name="color"
           choices={colors} chosen={color} onChosen={playing}/>
       </fieldset>
+      <ClockChoice isOnline={againstTheComputer}/>
     </LegendLook.Provider>
     <p className="new-game-said paragraph muted-ink">
       <output>
         {againstTheComputer
           ? <>
-            {whenSignedIn(() => starts.said(start))}
+            {whenSignedIn(() => isTooFast ? tooFastSaid : starts.said(start))}
             {whenSigningIn(() => signInFirst)}
             {whenSignedOut(() => signInFirst)}
           </>
@@ -60,13 +71,14 @@ export const NewGame: FC = () => {
     </p>
     {againstTheComputer
       ? <>
-        {whenSignedIn(() => <button type="button" className={goLook} onClick={asks} {...watched}>
+        {whenSignedIn(() => <button type="button" className={goLook} aria-disabled={isTooFast}
+          onClick={asks} {...watched}>
           Start a game</button>)}
         {whenSigningIn(() => <ModalOpener className={goLook} inert>Sign in to play</ModalOpener>)}
         {whenSignedOut(() => <ModalOpener className={goLook} modal={signInDialogId} autoFocus={held} {...watched}>
           Sign in to play</ModalOpener>)}
       </>
       : <CarriedLink className={goLook} to={chessPlaces.toGame(chessPlaces.newGame)}
-        leaving={chessPlaces.leftAtTheBoard}>Start a game</CarriedLink>}
+        leaving={chessPlaces.leftBeforeTheFirstMove}>Start a game</CarriedLink>}
   </section>;
 };

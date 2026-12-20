@@ -1,0 +1,86 @@
+.clock-choice {
+  min-inline-size: 0;
+
+  .clock-caption { margin-block-end: var(--base); }
+}
+
+.clock-opener {
+  inline-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--base);
+  block-size: var(--base-x-5);
+  min-inline-size: 0;
+  padding-inline: var(--base-x-1_5);
+  text-align: start;
+
+  @media (pointer: coarse) { block-size: var(--finger-reach); }
+
+  &:has(+ :popover-open) .clock-arrow { rotate: 180deg; }
+}
+
+.clock-menu {
+  inline-size: calc(var(--base-x-10) * 5);
+  max-inline-size: calc(100vw - var(--base-x-4));
+  padding: var(--base-x-1_75);
+
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--base-x-1_5);
+  }
+
+  &[popover] {
+    inset: auto;
+    margin: var(--base) 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block;
+
+    @media (--phone-sideways) {
+      position-area: none;
+      inset: 0;
+      margin: auto;
+      block-size: fit-content;
+      max-block-size: calc(100dvh - var(--base-x-2));
+      overflow: auto;
+    }
+  }
+
+  .clock-kinds { inline-size: 100%; }
+
+  .clock-kinds .pill { padding-inline: 0; }
+
+  .clock-rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--base-x-8) var(--base-x-12);
+    align-items: center;
+    gap: var(--base-x-1_25);
+  }
+
+  .clock-amount,
+  .clock-field {
+    min-inline-size: 0;
+    block-size: var(--base-x-5);
+    padding-inline: var(--base);
+
+    @media (pointer: coarse) { block-size: var(--finger-reach); }
+  }
+
+  .clock-amount { text-align: end; }
+
+  .clock-days { grid-column: 2 / -1; }
+
+  .clock-done {
+    align-self: end;
+    padding: var(--base-x-0_5) var(--base-x-2);
+  }
+}
+
+@supports not (position-area: block-end) {
+  .clock-menu[popover] {
+    inset: 0;
+    margin: auto;
+    block-size: fit-content;
+  }
+}

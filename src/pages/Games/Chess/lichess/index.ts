@@ -1,4 +1,5 @@
 export type {WhyNotStarted, WhyNotTaken} from './computerGame';
+export type {GameAsked} from './playerSignIn';
 export type {GameNews} from './followedGame';
 export {lichessGameId} from './lichessGameId';
 export {PlayerContext} from './PlayerContext';

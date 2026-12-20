@@ -2,6 +2,7 @@ import {asyncFailure, asyncSuccess, has, maybe, Maybe, Result} from '@ryandur/sa
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import type {Page} from '@page';
+import {Clock} from '../clock';
 import {Move} from '../model';
 import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
@@ -39,7 +40,7 @@ export type WhySignedOut = NotSignedIn | 'declined' | StorageRefusal;
 
 type Lichess = {readonly lichess: string; readonly returnTo: string};
 
-export type GameAsked = {readonly level: number; readonly color: ColorAsked};
+export type GameAsked = {readonly level: number; readonly color: ColorAsked; readonly clock?: Clock};
 
 export type MoveMade = {readonly id: string; readonly move: Move};
 

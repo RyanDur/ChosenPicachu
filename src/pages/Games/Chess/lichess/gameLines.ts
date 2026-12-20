@@ -1,11 +1,13 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {Clock} from '../clock';
 import {keptJson} from '../keptJson';
 import {game, Move, Side, ToldEnding} from '../model';
+import {lichessClock} from './lichessClock';
 import {reportedEnding} from './reportedEnding';
 import {uciMoves} from './uciMoves';
 
-export type Opponents = {readonly side: Side; readonly level: number};
+export type Opponents = {readonly side: Side; readonly level: number; readonly clock?: Clock};
 
 export type Standing = {readonly moves: readonly Move[]; readonly ending?: ToldEnding};
 
@@ -40,7 +42,7 @@ const isFirst = (line: string): boolean => line.includes('"gameFull"');
 
 const firstIn = (line: string): Maybe<Opponents & Standing> => keptJson.readBy(full)(line)
   .mBind(game => opponents(game).and(standing(game.state)))
-  .map(([playing, stands]) => ({...playing, ...stands}));
+  .map(([playing, stands]) => ({...playing, ...stands, clock: lichessClock.firstIn(line).orElse(undefined)}));
 
 const nextIn = (line: string): Maybe<Standing> => keptJson.readBy(next)(line).mBind(standing);
 

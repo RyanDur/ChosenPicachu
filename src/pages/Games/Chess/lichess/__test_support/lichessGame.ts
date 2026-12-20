@@ -20,9 +20,15 @@ const state = (moves: string, status = 'started', winner?: 'white' | 'black'): L
   type: 'gameState', moves, status, winner, wtime: 2147483647, btime: 2147483647, winc: 0, binc: 0
 });
 
-type Told = {readonly side?: 'white' | 'black'; readonly status?: string; readonly winner?: 'white' | 'black'};
+type Told = {
+  readonly side?: 'white' | 'black';
+  readonly status?: string;
+  readonly winner?: 'white' | 'black';
+  readonly timed?: Line;
+};
 
-const full = (moves: string, {side = 'white', status = 'started', winner}: Told = {}): Line => ({
+const full = (moves: string, {side = 'white', status = 'started', winner, timed}: Told = {}): Line => ({
+  ...timed,
   type: 'gameFull', id: 'Xe0KZgVJ', initialFen: 'startpos', state: state(moves, status, winner),
   white: side === 'white' ? player : computer,
   black: side === 'white' ? computer : player

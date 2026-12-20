@@ -1,0 +1,28 @@
+import {not} from '@ryandur/sand';
+import {useDecodedSearchParams} from '@navigation/search-params';
+import {ClockChoices, clockInTheAddress} from './clockInTheAddress';
+import {Clock} from './clocks';
+
+type ClockChosen = ClockChoices & {
+  readonly clock?: Clock;
+  readonly chooses: (changed: Partial<ClockChoices>) => void;
+  readonly types: (changed: Partial<ClockChoices>) => void;
+};
+
+export const useClockChosen = (): ClockChosen => {
+  const {keep, ...shown} = useDecodedSearchParams<ClockChoices, ClockChoices>(
+    clockInTheAddress.params, clockInTheAddress.atFirst
+  );
+  const chosen = clockInTheAddress.taken({
+    'games-clock': shown['games-clock'],
+    'games-time': shown['games-time'],
+    'games-unit': shown['games-unit'],
+    'games-added': shown['games-added'],
+    'games-days': shown['games-days']
+  });
+  const keeps = (replace: boolean) => (changed: Partial<ClockChoices>): void => {
+    const written = clockInTheAddress.written({...chosen, ...changed});
+    keep(written, {replace, without: clockInTheAddress.names.filter(name => not(name in written))});
+  };
+  return {...chosen, clock: clockInTheAddress.clockFrom(chosen), chooses: keeps(false), types: keeps(true)};
+};

@@ -52,7 +52,7 @@ export const GameMenu: FC = () => {
       </Entry>}
       {reading.hasEnded() && <Entry>
         {unions.caseOf(kind, 'type', {
-          local: (): ReactNode => <CarriedLink className={linkLook} to={chessPlaces.toGame(chessPlaces.newGame)}
+          local: ({clock}): ReactNode => <CarriedLink className={linkLook} to={chessPlaces.toNewGame(clock)}
             leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>,
           computer: (): ReactNode => <PlayTheComputerAgain onClick={closesItsMenu}/>
         })}

@@ -45,6 +45,32 @@ describe('following a game on Lichess', () => {
     expect(streams.tokens).toEqual(['Bearer lio_madeUp']);
   });
 
+  const clockToldFrom = async (timed: Record<string, unknown>): Promise<unknown> => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    (await streams.opens(1)).sends(lichessGame.full('e2e4', {timed}));
+    await vi.waitFor(() => expect(news).toHaveLength(1));
+    return news[0].type === 'position' && news[0].clock;
+  };
+
+  test('should tell the clock for the whole game', async () => {
+    expect(await clockToldFrom({clock: {initial: 600_000, increment: 5000}}))
+      .toEqual({type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 5});
+  });
+
+  test('should tell a clock that is no whole number of minutes in seconds', async () => {
+    expect(await clockToldFrom({clock: {initial: 90_000, increment: 0}}))
+      .toEqual({type: 'wholeGame', amount: 90, unit: 'seconds', secondsAdded: 0});
+  });
+
+  test('should tell the days for each move', async () => {
+    expect(await clockToldFrom({daysPerTurn: 3})).toEqual({type: 'eachMove', days: 3});
+  });
+
+  test('should tell the game all the same when its clock is nothing this site knows', async () => {
+    expect(await clockToldFrom({clock: 'sundial'})).toBeUndefined();
+  });
+
   test('should tell each position that comes after', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const {news} = follows();

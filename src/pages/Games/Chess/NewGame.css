@@ -2,7 +2,7 @@
   --room-for-a-caption: var(--base-x-2_25);
 
   display: grid;
-  grid-template-columns: auto repeat(5, minmax(0, 1fr));
+  grid-template-columns: auto repeat(10, minmax(0, 1fr));
   align-content: space-between;
   align-items: end;
   gap: var(--base-x-1_5);
@@ -23,19 +23,21 @@
 
   .new-game-choice .pill { padding-inline: 0; }
 
-  .new-game-players { grid-column: 2 / span 2; }
+  .new-game-players { grid-column: 2 / span 3; }
 
-  .new-game-level { grid-column: 4 / span 3; }
+  .new-game-level { grid-column: 5 / span 7; }
 
-  .new-game-color { grid-column: 2 / span 5; }
+  .new-game-color { grid-column: 2 / span 4; }
+
+  .clock-choice { grid-column: 6 / span 6; }
 
   .new-game-said {
-    grid-column: 2 / span 3;
+    grid-column: 2 / span 6;
     align-self: center;
   }
 
   .new-game-go {
-    grid-column: 5 / span 2;
+    grid-column: 8 / span 4;
     display: grid;
     place-content: center;
     padding: var(--base-x-0_5) var(--base-x-1_75);
@@ -55,5 +57,7 @@
     > .board-diagram { display: none; }
 
     .new-game-said { align-self: start; }
+
+    .new-game-level .pill { min-inline-size: 0; }
   }
 }
