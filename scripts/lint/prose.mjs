@@ -236,24 +236,29 @@ const withinTheLimit = {
         .map((line, index) => ({line, number: index + 1}))
         .filter(({line}) => line.length > limit)
         .forEach(({line, number}) => {
-          const chosen = breaksOn(line, number).filter(({at}) => at <= limit).at(-1);
-          if (not(has(chosen))) return;
+          const breaks = breaksOn(line, number);
+          const lastBreakWithin = breaks.filter(({at}) => at <= limit).at(-1);
+          if (not(has(lastBreakWithin))) return;
           const lineStart = source.getIndexFromLoc({line: number, column: 0});
           const endsAt = lineStart + line.length;
           const runningOn = texts.find(({range}) => range[0] < endsAt && range[1] > endsAt
             && source.text.slice(Math.max(range[0], lineStart), endsAt).trim() !== '');
           const lineEnd = maybe(runningOn)
             .mBind(({range}) => maybe(source.text.slice(endsAt, range[1]).match(breakBeforeAWord)));
-          const below = lineEnd.map(([, indent]) => indent).orElse(indentBelow(chosen.text, number));
-          const joined = lineEnd.map(([lineBreak]) => lineBreak.length).orElse(0);
-          const rest = line.slice(chosen.at).trimStart();
-          const kept = joined > 0 ? `${rest.trimEnd()} ` : rest;
+          const nextIndent = lineEnd.map(([, indent]) => indent).orElse(indentBelow(lastBreakWithin.text, number));
+          const movedText = line.slice(lastBreakWithin.at).trimStart();
+          const columnsMovedBack = line.length - movedText.length - nextIndent.length;
+          const fitsOnceMoved = nextIndent.length + movedText.trimEnd().length <= limit;
+          const breaksAgain = breaks.some(({at}) => at > lastBreakWithin.at && at - columnsMovedBack <= limit);
+          if (not(fitsOnceMoved || breaksAgain)) return;
+          const replacedTo = endsAt + lineEnd.map(([lineBreak]) => lineBreak.length).orElse(0);
+          const textBeforeJoined = lineEnd.map(() => `${movedText.trimEnd()} `).orElse(movedText);
           context.report({
             loc: {line: number, column: limit},
             messageId: 'long',
             data: {length: String(line.length), limit: String(limit)},
-            fix: fixer => fixer.replaceTextRange([lineStart + chosen.at, endsAt + joined],
-              `${newline}${below}${kept}`)
+            fix: fixer => fixer.replaceTextRange([lineStart + lastBreakWithin.at, replacedTo],
+              `${newline}${nextIndent}${textBeforeJoined}`)
           });
         })
     };

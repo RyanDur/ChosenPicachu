@@ -280,18 +280,17 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
   ]
 });
 
-const seventeenWords = 'words '.repeat(17).trim();
-
 tester.run('within-the-limit', prose.rules['within-the-limit'], {
   valid: [
     {name: 'should accept a line of prose at the limit', code: `const said = <p>\n${'x'.repeat(59)} ${'x'.repeat(60)}\n</p>;`},
-    {name: 'should accept a long line whose only breaks are inside a string', code: `const said = <Tip says="${seventeenWords} ${half}">see</Tip>;`},
-    {name: 'should accept a long line whose spaces between two words all come after the limit', code: `const said = <p>\n  <a href="${page}${page}">one</a>. Two three\n</p>;`}
+    {name: 'should accept a long line whose only breaks are inside a string', code: `const said = <Tip says="${long} ${half}">see</Tip>;`},
+    {name: 'should accept a long line whose spaces between two words all come after the limit', code: `const said = <p>\n  <a href="${page}${page}">one</a>. Two three\n</p>;`},
+    {name: 'should accept a long line that would still be too long after a break', code: `const said = <p>\n  <b>see also</b> <a href="${page}${page}">one</a>\n</p>;`}
   ],
   invalid: [
     {
       name: 'should refuse a long line of prose that holds a string, and join its end to the prose below',
-      code: `const said = <p>\n  ${seventeenWords} <code className="monospaced">one</code> two three\n  four\n</p>;`,
+      code: `const said = <p>\n  ${long} <code className="monospaced">one</code> two three\n  four\n</p>;`,
       output: `const said = <p>\n  ${'words '.repeat(16).trim()}\n  words <code className="monospaced">one</code> two three four\n</p>;`,
       errors: [{messageId: 'long', data: {length: '153', limit: '120'}}]
     },
@@ -303,38 +302,38 @@ tester.run('within-the-limit', prose.rules['within-the-limit'], {
     },
     {
       name: 'should indent the new line under an element that opens the long one',
-      code: `const said = <div>\n  <p className="paragraph">${seventeenWords} ${half}</p>\n</div>;`,
+      code: `const said = <div>\n  <p className="paragraph">${long} ${half}</p>\n</div>;`,
       output: `const said = <div>\n  <p className="paragraph">${'words '.repeat(15).trim()}\n    ${'words '.repeat(12).trim()}</p>\n</div>;`,
       errors: [{messageId: 'long'}]
     },
     {
       name: 'should indent the new line under an element that opens after code on the long one',
-      code: `const said = () => {\n  return <p className="paragraph">${seventeenWords} one</p>;\n};`,
+      code: `const said = () => {\n  return <p className="paragraph">${long} one</p>;\n};`,
       output: `const said = () => {\n  return <p className="paragraph">${'words '.repeat(14).trim()}\n    ${'words '.repeat(3)}one</p>;\n};`,
       errors: [{messageId: 'long'}]
     },
     {
       name: 'should indent the new line under an element that opens after prose on the long one',
-      code: `const said = <p>\n  one <b className="bold">${seventeenWords} two</b> three\n</p>;`,
+      code: `const said = <p>\n  one <b className="bold">${long} two</b> three\n</p>;`,
       output: `const said = <p>\n  one <b className="bold">${'words '.repeat(15).trim()}\n    ${'words '.repeat(2)}two</b> three\n</p>;`,
       errors: [{messageId: 'long'}]
     },
     {
       name: 'should leave one space where it joins the prose below a long line that ends in a space',
-      code: `const said = <p>\n  ${seventeenWords} one two three four \n  five\n</p>;`,
-      output: `const said = <p>\n  ${seventeenWords} one two three\n  four five\n</p>;`,
+      code: `const said = <p>\n  ${long} one two three four \n  five\n</p>;`,
+      output: `const said = <p>\n  ${long} one two three\n  four five\n</p>;`,
       errors: [{messageId: 'long'}]
     },
     {
       name: 'should refuse a long line once, and break it at the last space that fits, whichever element holds it',
-      code: `const said = <p>\n  <b className="bold">one two</b> ${seventeenWords} three four\n</p>;`,
+      code: `const said = <p>\n  <b className="bold">one two</b> ${long} three four\n</p>;`,
       output: `const said = <p>\n  <b className="bold">one two</b> ${'words '.repeat(14).trim()}\n  ${'words '.repeat(3)}three four\n</p>;`,
       errors: [{messageId: 'long'}]
     },
     {
       name: 'should join the end of a long line to the prose below it when the break is in another element',
-      code: `const said = <p>\n  <b>${seventeenWords} one two</b> <a href="/">three</a>, four\n  five\n</p>;`,
-      output: `const said = <p>\n  <b>${seventeenWords} one\n  two</b> <a href="/">three</a>, four five\n</p>;`,
+      code: `const said = <p>\n  <b>${long} one two</b> <a href="/">three</a>, four\n  five\n</p>;`,
+      output: `const said = <p>\n  <b>${long} one\n  two</b> <a href="/">three</a>, four five\n</p>;`,
       errors: [{messageId: 'long'}]
     },
     {
@@ -345,25 +344,31 @@ tester.run('within-the-limit', prose.rules['within-the-limit'], {
     },
     {
       name: 'should leave the line below alone when the long one ends in an element, where JSX shows no space',
-      code: `const said = <p>\n  ${seventeenWords} one <a className="signpost" href="/">two</a>\n  , and three\n</p>;`,
-      output: `const said = <p>\n  ${seventeenWords}\n  one <a className="signpost" href="/">two</a>\n  , and three\n</p>;`,
+      code: `const said = <p>\n  ${long} one <a className="signpost" href="/">two</a>\n  , and three\n</p>;`,
+      output: `const said = <p>\n  ${long}\n  one <a className="signpost" href="/">two</a>\n  , and three\n</p>;`,
       errors: [{messageId: 'long'}]
     },
     {
       name: 'should leave the line below alone when the long one ends in an expression',
-      code: `const said = <p>\n  ${seventeenWords} one <b className="bold">two</b> {count}\n  s are\n</p>;`,
-      output: `const said = <p>\n  ${seventeenWords}\n  one <b className="bold">two</b> {count}\n  s are\n</p>;`,
+      code: `const said = <p>\n  ${long} one <b className="bold">two</b> {count}\n  s are\n</p>;`,
+      output: `const said = <p>\n  ${long}\n  one <b className="bold">two</b> {count}\n  s are\n</p>;`,
       errors: [{messageId: 'long'}]
     },
     {
       name: 'should leave the line below alone when only a space follows the last element',
-      code: `const said = <p>\n  ${seventeenWords} one <a className="signpost" href="/">two</a> \n  three\n</p>;`,
-      output: `const said = <p>\n  ${seventeenWords}\n  one <a className="signpost" href="/">two</a> \n  three\n</p>;`,
+      code: `const said = <p>\n  ${long} one <a className="signpost" href="/">two</a> \n  three\n</p>;`,
+      output: `const said = <p>\n  ${long}\n  one <a className="signpost" href="/">two</a> \n  three\n</p>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
+      name: 'should break prose too long for two lines, though what it moves is still too long',
+      code: `const said = <p>\n  ${long} ${long} ${long}\n</p>;`,
+      output: `const said = <p>\n  ${'words '.repeat(19).trim()}\n  ${'words '.repeat(32).trim()}\n</p>;`,
       errors: [{messageId: 'long'}]
     },
     {
       name: 'should break a long line in a file written with CRLF',
-      code: `const said = <p>\r\n  ${seventeenWords} ${half}\r\n  four\r\n</p>;`,
+      code: `const said = <p>\r\n  ${long} ${half}\r\n  four\r\n</p>;`,
       output: `const said = <p>\r\n  ${'words '.repeat(19).trim()}\r\n  ${'words '.repeat(8)}four\r\n</p>;`,
       errors: [{messageId: 'long'}]
     }
