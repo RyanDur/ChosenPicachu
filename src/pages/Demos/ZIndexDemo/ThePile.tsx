@@ -41,10 +41,14 @@ const hints: Record<Step, string> = {
   'z-index': 'Move a line up or down and watch the pile.'
 };
 
-const rulesShown = (raised: RaisedCard): Line[] => lines.fromTheExhibit([
-  ...carve.unit(sheet, '.card {'),
-  ...raised === 'none' ? [] : [lines.blank, ...carve.unit(sheet, '.raised {')]
-]);
+const cardRule = carve.unit(sheet, '.card {');
+
+const rulesShown: Record<Exclude<Step, Flow>, (raised: RaisedCard) => Line[]> = {
+  overlap: () => lines.fromTheExhibit(lines.markedAt(cardRule, 'position: absolute;')),
+  'z-index': raised => lines.fromTheExhibit(raised === 'none'
+    ? cardRule
+    : [...cardRule, lines.blank, ...lines.markedAt(carve.unit(sheet, '.raised {'), 'z-index: 1;')])
+};
 
 const verdictOf = (step: Step, cardLines: CardLines, raised: RaisedCard): string => {
   const first = names[cardLines[0]];
@@ -75,7 +79,7 @@ export const ThePile: FC = () => {
       <p className="paragraph">{stories[step]}</p>
       <section className="beside">
         <PileLines/>
-        <Snippet label="CSS" lines={pileSteps.flowing(step) ? flowRules[step] : rulesShown(raised)} saysWritten={pileSteps.flowing(step)}/>
+        <Snippet label="CSS" lines={pileSteps.flowing(step) ? flowRules[step] : rulesShown[step](raised)} saysWritten={pileSteps.flowing(step)}/>
         <p className="paragraph">{hints[step]}</p>
       </section>
       {pileSteps.flowing(step)
