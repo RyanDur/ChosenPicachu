@@ -43,7 +43,7 @@ export const ChessBoard: FC = () => {
     </p>
     {squares.inOrder.map(square => {
       const onTheSquare = reading.on(square);
-      const asksWhatItBecomes = playedHere && onTheSquare.promotes();
+      const asksWhatItBecomes = onTheSquare.promotes();
       const slide = pieceSlide(onTheSquare.cameFrom(), square);
       return <button type="button" key={square}
         className={classes.of('chess-square borderless wood-focus-ringed', squareWood.on(square),

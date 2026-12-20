@@ -117,15 +117,67 @@ describe('playing a move against the computer', () => {
     expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
     expect(sending.sent).toEqual(['e2e4']);
   });
+});
 
-  test('should make a pawn on the last row a queen without asking', async () => {
-    const {sending} = await opensTheBoard(pawnAboutToArrive);
-
+describe('a pawn that reaches the last row against the computer', () => {
+  const bringsThePawn = async () => {
+    const opened = await opensTheBoard(pawnAboutToArrive);
     await chessBoard.pressInTurn('b7', 'a8');
+    return opened;
+  };
 
-    await waitFor(async () => expect(await chessBoard.heard()).toBe('You, pawn, b7 to a8, taking a rook, becoming a queen. Computer to move.'));
-    await waitFor(() => expect(sending.sent).toEqual(['b7a8q']));
+  test('should ask the player what it becomes, and send nothing yet', async () => {
+    const {sending} = await bringsThePawn();
+
+    expect(chessBoard.promotionOffers()).toEqual(['Queen', 'Rook', 'Bishop', 'Knight']);
+    expect(sending.sent).toEqual([]);
+  });
+
+  test('should stand as the piece the player chose', async () => {
+    await bringsThePawn();
+
+    await chessBoard.become('Knight');
+
+    expect(await chessBoard.nameOf('a8')).toBe('a8, white knight');
+    expect(await chessBoard.heard())
+      .toBe('You, pawn, b7 to a8, taking a rook, becoming a knight. Computer to move.');
+  });
+
+  test('should go to Lichess as the piece the player chose', async () => {
+    const {sending} = await bringsThePawn();
+
+    await chessBoard.become('Knight');
+
+    await waitFor(() => expect(sending.sent).toEqual(['b7a8n']));
+  });
+
+  test('should go back when the player takes the move back, and send nothing', async () => {
+    const {sending} = await bringsThePawn();
+
+    await chessBoard.takeTheMoveBack();
+
+    expect(await chessBoard.nameOf('b7')).toBe('b7, white pawn');
+    expect(sending.sent).toEqual([]);
+  });
+
+  test('should go back when Lichess does not allow the piece the player chose', async () => {
+    const {sending} = await bringsThePawn();
+    await chessBoard.become('Queen');
+
+    await sending.refuses();
+
+    expect(await chessBoard.resultSaid(notAllowed)).toBeVisible();
+    expect(await chessBoard.nameOf('b7')).toBe('b7, white pawn');
+  });
+
+  test('should stop being asked about when Lichess shows another move', async () => {
+    const {sending, stream} = await bringsThePawn();
+
+    stream.sends(lichessGame.state(`${pawnAboutToArrive} d2d4 g8f6`));
+
+    await shows('d4, white pawn');
     expect(chessBoard.promotionIfAny()).toBeNull();
+    expect(sending.sent).toEqual([]);
   });
 });
 
