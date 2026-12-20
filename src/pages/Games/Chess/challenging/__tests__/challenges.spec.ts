@@ -31,18 +31,15 @@ describe('a challenge to a friend', () => {
     expect(challenges.said(after({type: 'canceled'}))).toBe('Sent to iris_mori. You canceled it on Lichess.');
   });
 
-  test('should say the page cannot tell when Lichess stops answering while it waits', () => {
+  test('should say the challenge ended when the connection to Lichess drops while it waits', () => {
     expect(challenges.said(after({type: 'lost'}))).toBe(
-      'Lichess stopped answering, so this page can’t say whether iris_mori accepts. ' +
-      'If they do, the game is listed in Your boards.'
+      'The connection to Lichess dropped, and that ends a challenge. Challenge iris_mori again to send another.'
     );
   });
 
-  test('should say the page cannot tell when Lichess never answers', () => {
-    expect(challenges.said(after({type: 'notSent', why: 'silent'}))).toBe(
-      'Lichess stopped answering, so this page can’t say whether iris_mori accepts. ' +
-      'If they do, the game is listed in Your boards.'
-    );
+  test('should say the challenge was not sent when Lichess never answers', () => {
+    expect(challenges.said(after({type: 'notSent', why: 'silent'})))
+      .toBe('Lichess did not answer, so your challenge to iris_mori was not sent. Try again.');
   });
 
   test('should say Lichess is busy', () => {
