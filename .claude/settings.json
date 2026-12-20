@@ -8,6 +8,15 @@
             "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/session-start.sh"
           }
         ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/lint-edit.sh"
+          }
+        ]
       }
     ],
     "PostToolUse": [
