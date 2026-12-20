@@ -129,7 +129,7 @@ describe('the chess dashboard', () => {
   test('should tag a game played at this screen as local', async () => {
     open(aBrowserHolding(afterOneMove));
 
-    expect(await chessDashboard.tagsOfTheFirst()).toEqual(['local']);
+    expect(await chessDashboard.tagsOfTheFirst()).toEqual(['local', 'no clock']);
   });
 
   test('should open a finished game to look at, with no piece to pick up', async () => {

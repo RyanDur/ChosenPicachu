@@ -1,6 +1,7 @@
 import * as schema from 'schemawax';
 import {Paths} from '@navigation';
-import {numberParam} from '@navigation/search-params';
+import {addressQuery, numberParam} from '@navigation/search-params';
+import {Clock, clockInTheAddress} from './clock';
 
 const boardParam = {'games-board': schema.string};
 
@@ -18,19 +19,28 @@ const playHeading = 'chess-play';
 
 const gameRegion = 'chess-game';
 
+const newGame = 'new';
+
+const choicesForTheBoard = Object.keys({...moveParam, ...newGameParams});
+
 export const chessPlaces = {
   boardParam,
   moveParam,
   movesCardParam,
   newGameParams,
   moveNames: Object.keys(moveParam),
-  leftAtTheBoard: Object.keys({...moveParam, ...newGameParams}),
+  leftAtTheBoard: [...choicesForTheBoard, ...clockInTheAddress.names],
+  leftBeforeTheFirstMove: choicesForTheBoard,
   gameNames: Object.keys({...boardParam, ...moveParam}),
-  newGame: 'new',
+  newGame,
   playHeading,
   boardsHeading: 'chess-boards',
   gameRegion,
   landsOnTheGame: (hash: string): boolean => hash === `#${gameRegion}`,
   toGame: (id: string): string => `${Paths.games}?games-board=${id}#${gameRegion}`,
+  toNewGame: (clock?: Clock): string => {
+    const asked = addressQuery.fromChoices({'games-board': newGame, ...clockInTheAddress.writtenFor(clock)});
+    return `${Paths.games}${asked}#${gameRegion}`;
+  },
   dashboard: `${Paths.games}#${playHeading}`
 };

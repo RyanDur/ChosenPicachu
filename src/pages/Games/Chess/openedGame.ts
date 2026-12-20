@@ -15,13 +15,11 @@ const from = (kind: GameKind, found: Maybe<SoFar>): Game => {
 
 const hasEnded = (kept: KeptGame): boolean => game.read(from(kept, some(kept))).hasEnded();
 
-const local: GameKind = {type: 'local'};
-
 export const openedGame = {
   kindOf: (kept: Maybe<GameKind>): GameKind => kept.map(found => unions.caseOf(found, 'type', {
-    local: (): GameKind => local,
-    computer: ({type, level, side}): GameKind => ({type, level, side})
-  })).orElse(local),
+    local: ({type, clock}): GameKind => ({type, clock}),
+    computer: ({type, level, side, clock}): GameKind => ({type, level, side, clock})
+  })).orElse({type: 'local'}),
   from,
   stillGoingFirst: (games: readonly KeptGame[]): readonly KeptGame[] =>
     [...games.filter(kept => not(hasEnded(kept))), ...games.filter(hasEnded)]

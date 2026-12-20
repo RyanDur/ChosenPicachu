@@ -195,6 +195,22 @@ test('a player plays the computer again, and the finished game is a step back', 
   await expect(says(page, 'You resigned. The computer wins.')).toBeVisible();
 });
 
+test('a player sets a clock in its menu, and finds it on the card of the game', async ({page, context}) => {
+  await standInGames.opensFor(context);
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page);
+
+  await page.getByRole('button', {name: /^The clock: no clock/}).click();
+  await page.getByText('whole game', {exact: true}).click();
+  await page.getByRole('spinbutton', {name: 'Each player starts with'}).fill('10');
+  await page.getByRole('button', {name: 'Done'}).click();
+  await expect(page.getByRole('button', {name: /^The clock: 10 minutes each/})).toBeVisible();
+  await startsAGame(page);
+  await page.goBack();
+
+  await expect(page.getByRole('list', {name: 'Your boards'})).toContainText('10 minutes each');
+});
+
 test('a move Lichess turns away goes back, and the page says so', async ({page, context}) => {
   const game = await standInGames.opensFor(context);
   await game.turnsMovesAway();

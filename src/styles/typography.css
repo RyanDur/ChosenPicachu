@@ -195,6 +195,8 @@
   hyphens: auto;
 }
 
+.capitalized::first-letter { text-transform: uppercase; }
+
 .uppercase {
   text-transform: uppercase;
   letter-spacing: 0.08em;

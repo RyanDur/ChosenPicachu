@@ -73,9 +73,9 @@ const listen = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => voi
   const hears = (line: string): void => {
     if (gameLines.isFirst(line)) {
       gameLines.firstIn(line).either(
-        ({side, level, ...standing}) => {
-          following.dispatch(followingChange.opened({side, level}));
-          stands({side, level}, standing);
+        ({side, level, clock, ...standing}) => {
+          following.dispatch(followingChange.opened({side, level, clock}));
+          stands({side, level, clock}, standing);
         },
         () => gone({type: 'notFound'})
       );

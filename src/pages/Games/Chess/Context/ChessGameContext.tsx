@@ -1,7 +1,8 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
-import {maybe} from '@ryandur/sand';
+import {maybe, some} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {game, scoreSheet, SoFar} from '../model';
+import {clockInTheAddress, useClockChosen} from '../clock';
 import {GameKind, useKeptGames} from '../kept';
 import {usePlayer} from '../lichess';
 import {chessPlaces} from '../chessPlaces';
@@ -27,9 +28,11 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const {playsMove, resignsGame} = usePlayer();
   const keptSoFar = isKept(id);
   const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(chessPlaces.boardParam);
+  const {clock} = useClockChosen();
   const [kind] = useState(() => openedGame.kindOf(gameOn(id)
     .map((kept): GameKind => kept)
-    .or(() => maybe(position).map(({level, side}): GameKind => ({type: 'computer', level, side})))));
+    .or(() => maybe(position).map(({level, side, clock}): GameKind => ({type: 'computer', level, side, clock})))
+    .or(() => some<GameKind>({type: 'local', clock}))));
   const [store] = useState(() => openGame({
     opened: openedGame.from(kind, gameOn(id)
       .map((kept): SoFar => kept)
@@ -41,7 +44,8 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   }));
   const open = useSyncExternalStore(store.subscribe, () => store.state, () => store.state);
   const nameTheGame = useEffectEvent(() => {
-    if (asked === chessPlaces.newGame) keepInTheAddress({'games-board': id}, {replace: true});
+    if (asked !== chessPlaces.newGame) return;
+    keepInTheAddress({'games-board': id}, {replace: true, without: clockInTheAddress.names});
   });
 
   useEffect(() => store.onKept(() => nameTheGame()), [store]);

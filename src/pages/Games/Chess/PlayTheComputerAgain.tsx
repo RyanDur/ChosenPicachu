@@ -17,7 +17,7 @@ export const PlayTheComputerAgain: FC<PlayTheComputerAgainProps> = ({onClick}) =
   return <Item className="sub-title" onClick={event => {
     onClick(event);
     unions.someCaseOf(kind, 'type', {
-      computer: ({level, side}): void => asksFor({level, color: side}, explains)
+      computer: ({level, side, clock}): void => asksFor({level, color: side, clock}, explains)
     });
   }}>Play again</Item>;
 };

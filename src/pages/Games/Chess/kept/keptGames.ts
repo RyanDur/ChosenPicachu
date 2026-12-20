@@ -1,13 +1,15 @@
 import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {Clock} from '../clock';
 import {keptJson} from '../keptJson';
 import {Game, Side, squares} from '../model';
 import {StorageRefusal, storageRefusal} from '../storageRefusal';
 
-export type GameKind = {readonly type: 'local'} | {
+export type GameKind = {readonly type: 'local'; readonly clock?: Clock} | {
   readonly type: 'computer';
   readonly level: number;
   readonly side: Side;
+  readonly clock?: Clock;
 };
 
 export type PlayedGame = GameKind & Pick<Game, 'moves' | 'ending'> & {
@@ -50,7 +52,17 @@ const ending = schema.oneOf(
 
 const played = {lastPlayed: schema.number, moves: schema.array(move)};
 
-const leftOut = {ending, owner: schema.string};
+const clock = schema.oneOf(
+  schema.object({required: {
+    type: schema.literal('wholeGame'),
+    amount: schema.number,
+    unit: schema.literalUnion('seconds', 'minutes', 'hours'),
+    secondsAdded: schema.number
+  }}),
+  schema.object({required: {type: schema.literal('eachMove'), days: schema.number}})
+);
+
+const leftOut = {ending, clock, owner: schema.string};
 
 // games kept before there were kinds say none, and were all local
 const written = schema.oneOf(

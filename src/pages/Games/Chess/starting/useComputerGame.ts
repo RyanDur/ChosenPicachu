@@ -3,11 +3,9 @@ import {useNavigate} from 'react-router';
 import {useCarriedAddress} from '@navigation/search-params';
 import {chessPlaces} from '../chessPlaces';
 import {useKeptGames} from '../kept';
-import {ColorAsked, usePlayer} from '../lichess';
+import {GameAsked, usePlayer} from '../lichess';
 import {Start, starts} from './starts';
 import {useStart} from './useStart';
-
-type GameAsked = {readonly level: number; readonly color: ColorAsked};
 
 type ComputerGame = {
   readonly start: Start;
@@ -28,7 +26,7 @@ export const useComputerGame = (): ComputerGame => {
       .onSuccess(({id, side, player}) => {
         const isStillSignedIn = signedInAs().map(name => name === player).orElse(false);
         if (isStillSignedIn) {
-          keep({type: 'computer', level: asked.level, side, id, lastPlayed: Date.now(), moves: []});
+          keep({type: 'computer', level: asked.level, side, clock: asked.clock, id, lastPlayed: Date.now(), moves: []});
         }
         dispatch(starts.opened(id));
       })

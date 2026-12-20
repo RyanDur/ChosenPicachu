@@ -178,6 +178,19 @@ test('players who go back to the dashboard from the menu land on its Play headin
   await expect(kept(page)).toContainText(['1 move played.']);
 });
 
+test('players who go back after the first move of a timed game find that one game', async ({page}) => {
+  await page.goto('games/?games-clock=whole&games-time=10');
+  await siteFrame(page).hydrated();
+  await page.getByRole('link', {name: 'Start a game'}).click();
+  await chessGame.whiteOpens(page);
+
+  await page.goBack();
+
+  await expect(kept(page)).toContainText(['10 minutes each']);
+  await page.goForward();
+  await expect(chessGame.square(page, 'e4')).toHaveAccessibleName('e4, white pawn');
+});
+
 test('players who play again find the finished game kept, and open it to look at', async ({page}) => {
   await openAChessGame(page);
   await chessGame.whiteOpens(page);

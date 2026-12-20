@@ -2,7 +2,9 @@ import {asyncFailure, maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
 import {Move, Side} from '../model';
+import {Clock} from '../clock';
 import {bearing} from './bearing';
+import {lichessClock} from './lichessClock';
 import {patience} from './patience';
 import {Requests} from './requests';
 import {uciMoves} from './uciMoves';
@@ -16,6 +18,7 @@ type AsThePlayer = {
 type Asked = AsThePlayer & {
   readonly level: number;
   readonly side: Side;
+  readonly clock?: Clock;
 };
 
 type Resigning = AsThePlayer & {readonly id: string};
@@ -38,10 +41,12 @@ const reasons: Partial<Record<HTTPError, WhyNotStarted>> = {
   [HTTPError.NETWORK_ERROR]: 'silent'
 };
 
-const start = ({lichessRequests, lichess, token, level, side}: Asked): Result.Async<StartedGame, WhyNotStarted> =>
+const start = (
+  {lichessRequests, lichess, token, level, side, clock}: Asked
+): Result.Async<StartedGame, WhyNotStarted> =>
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/challenge/ai`,
-    {level: String(level), color: side},
+    {level: String(level), color: side, ...lichessClock.fields(clock)},
     {...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)}
   ))
     .mBind(decoded.by(given))

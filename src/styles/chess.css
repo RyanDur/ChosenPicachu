@@ -135,6 +135,11 @@
 
 .refusal-ink { color: var(--refusal-ink); }
 
+.refusal-outlined {
+  border: var(--hairline) solid var(--refusal-ink);
+  box-shadow: 0 0 0 var(--hairline) var(--refusal-ink);
+}
+
 .light-wood { background: var(--light-square-wood); }
 
 .dark-wood { background: var(--dark-square-wood); }
