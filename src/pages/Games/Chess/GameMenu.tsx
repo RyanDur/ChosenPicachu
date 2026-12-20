@@ -9,6 +9,7 @@ import {useChessGame} from './Context';
 import {chessPlaces} from './chessPlaces';
 import {gameMenuId} from './gameMenuId';
 import {gameSetUp} from './gameSetUp';
+import {usePlayer} from './lichess';
 import {PlayTheComputerAgain} from './PlayTheComputerAgain';
 import {useMovesCard} from './useMovesCard';
 import './GameMenu.css';
@@ -23,6 +24,7 @@ const closesItsMenu = ({currentTarget: chosen}: MouseEvent<HTMLButtonElement>): 
 
 export const GameMenu: FC = () => {
   const {kind, played, reading, isResigning, resigns, dispatch} = useChessGame();
+  const {whenSignedIn} = usePlayer();
   const {shown} = useMovesCard();
   const playedHere = gameSetUp.isPlayedHere(kind);
   const chooses = (chosen: () => void) => (event: MouseEvent<HTMLButtonElement>): void => {
@@ -50,13 +52,15 @@ export const GameMenu: FC = () => {
       {not(playedHere || reading.hasEnded() || isResigning) && <Entry>
         <Item className="sub-title" onClick={chooses(resigns)}>Resign</Item>
       </Entry>}
-      {reading.hasEnded() && <Entry>
-        {unions.caseOf(kind, 'type', {
-          local: ({clock}): ReactNode => <CarriedLink className={linkLook} to={chessPlaces.toNewGame(clock)}
-            leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>,
-          computer: (): ReactNode => <PlayTheComputerAgain onClick={closesItsMenu}/>
-        })}
-      </Entry>}
+      {reading.hasEnded() && unions.caseOf(kind, 'type', {
+        local: ({clock}): ReactNode => <Entry>
+          <CarriedLink className={linkLook} to={chessPlaces.toNewGame(clock)}
+            leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>
+        </Entry>,
+        computer: (): ReactNode => whenSignedIn(() => <Entry>
+          <PlayTheComputerAgain onClick={closesItsMenu}/>
+        </Entry>)
+      })}
       <Entry>
         <CarriedLink className={linkLook} to={chessPlaces.dashboard}
           leaving={chessPlaces.gameNames}>Back to the dashboard</CarriedLink>

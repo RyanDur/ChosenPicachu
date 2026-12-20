@@ -22,7 +22,7 @@ export const useComputerGame = (): ComputerGame => {
   const asksFor = (asked: GameAsked, explains?: (said: string) => void): void => {
     if (starts.isAsking(start)) return;
     dispatch(starts.asked());
-    explains?.(starts.askingSaid);
+    signedInAs().map(() => explains?.(starts.askingSaid));
     startsComputerGame(asked)
       .onSuccess(({id, side, player}) => {
         const isStillSignedIn = signedInAs().map(name => name === player).orElse(false);

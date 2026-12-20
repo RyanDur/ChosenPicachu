@@ -108,6 +108,15 @@ describe('playing the computer again', () => {
     await waitFor(async () => expect(await chessBoard.heard()).toBe('Asking Lichess for a game.'));
   });
 
+  test('should not be offered to a player who is signed out', async () => {
+    const browser = signIn.siteBrowser();
+    keptGames.writeTo(browser.tab(), {...finished, owner: undefined});
+    signIn.gamesAt(boardOf(finished.id), signIn.asItIs, browser);
+    await chessBoard.gameFound();
+
+    expect(await chessBoard.menuOffers()).toEqual(['Back to the dashboard']);
+  });
+
   test('should ask Lichess once, however often the player chooses it', async () => {
     const {asked, starts} = newGame.lichessHoldsItsAnswer();
     await opensTheBoardOf(finished);
