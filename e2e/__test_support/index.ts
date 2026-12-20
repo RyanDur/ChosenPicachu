@@ -53,6 +53,7 @@ export {standInGames} from './standInGames';
 export {playerSeat} from './playerSeat';
 export {chessMoves} from './chess-moves';
 export {chessGame} from './chessGame';
+export {gameChat} from './gameChat';
 export {chessDashboard} from './chessDashboard';
 export {blockStorage} from './blockStorage';
 export {finishedChessGame} from './finished-chess-game';

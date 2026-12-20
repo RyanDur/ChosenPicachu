@@ -1,0 +1,173 @@
+import {waitFor} from '@testing-library/react';
+import {http, HttpResponse} from 'msw';
+import {Paths} from '@navigation';
+import {environment} from '@transport';
+import {server} from '@__test_support/server';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {gameChat} from '../Chess/__test_support/gameChat';
+import {movesCardFold} from '../Chess/__test_support/movesCardFold';
+import {lichessChat} from '../Chess/lichess/__test_support/lichessChat';
+import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
+
+const lichess = environment.lichessDomain;
+
+const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
+
+type Seated = Parameters<typeof lichessGame.full>[1];
+
+const opensTheGame = async (seated: Seated = {}, moves = '', account: object = {username: 'Ryan_D'}) => {
+  const browser = signIn.siteBrowser();
+  server.use(http.get(`${lichess}/api/account`, () => HttpResponse.json(account)));
+  signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+  const chat = lichessChat.askedAt(lichess);
+  const streams = lichessGame.streamsAt(lichess);
+  signIn.gamesAt(board, signIn.asItIs, browser);
+  const stream = await streams.live();
+  stream.sends(lichessGame.full(moves, {opponent: lichessGame.person, ...seated}));
+  await chessBoard.gameFound();
+  return {chat, stream};
+};
+
+const line = lichessChat.line;
+
+describe('reading what is said in a game', () => {
+  test('should show what was said before, under who said it', async () => {
+    const {chat} = await opensTheGame();
+
+    await chat.answers(1, [line('iris_mori', 'hi'), line('ryan_d', 'good luck')]);
+
+    expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi'], ['you', 'good luck']]);
+  });
+
+  test('should show a line as it arrives', async () => {
+    const {chat, stream} = await opensTheGame();
+    await chat.answers(1, [line('iris_mori', 'hi')]);
+    await gameChat.says('hi');
+
+    stream.sends(lichessChat.said('iris_mori', 'good luck'));
+
+    await waitFor(async () =>
+      expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi'], ['iris_mori', 'good luck']]));
+  });
+
+  test('should say to a screen reader whose chat it is', async () => {
+    const {chat} = await opensTheGame();
+
+    await chat.answers(1, []);
+
+    expect(await gameChat.named()).toBe('Chat with iris_mori');
+  });
+
+  test('should say when nothing has been said', async () => {
+    const {chat} = await opensTheGame();
+
+    await chat.answers(1, []);
+
+    expect(await gameChat.says('Nothing said yet.')).toBeVisible();
+  });
+
+  test('should no longer say so once something has', async () => {
+    const {chat, stream} = await opensTheGame();
+    await chat.answers(1, []);
+    await gameChat.says('Nothing said yet.');
+
+    stream.sends(lichessChat.said('iris_mori', 'hi'));
+
+    await gameChat.says('hi');
+    expect(await gameChat.saysIfAny('Nothing said yet.')).toBeNull();
+  });
+
+  test('should leave out what Lichess itself writes', async () => {
+    const {chat} = await opensTheGame();
+
+    await chat.answers(1, [line('lichess', 'White offers draw'), line('iris_mori', 'hi')]);
+
+    expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
+  });
+
+  test('should hear an opponent whose name only contains Lichess’s', async () => {
+    const {chat} = await opensTheGame({opponent: {id: 'lichess_fan', name: 'lichess_fan'}});
+
+    await chat.answers(1, [line('lichess_fan', 'hi')]);
+
+    expect(await gameChat.linesSaid()).toEqual([['lichess_fan', 'hi']]);
+  });
+
+  test('should show the chat of a finished game', async () => {
+    const {chat} = await opensTheGame({status: 'resign', winner: 'black'}, 'e2e4');
+
+    await chat.answers(1, [line('iris_mori', 'good game')]);
+
+    expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'good game']]);
+  });
+
+  test('should say earlier lines may be missing when Lichess did not answer', async () => {
+    const {chat} = await opensTheGame();
+
+    await chat.goesSilent(1);
+
+    expect(await gameChat.says('Lichess did not answer, so earlier lines may be missing.')).toBeVisible();
+  });
+
+  test('should say earlier lines may be missing when Lichess is busy', async () => {
+    const {chat} = await opensTheGame();
+
+    await chat.refuses(1, 429);
+
+    expect(await gameChat.says('Lichess is busy, so earlier lines may be missing.')).toBeVisible();
+  });
+
+  test('should be what hiding the details hides, with the moves', async () => {
+    const {chat} = await opensTheGame();
+
+    await chat.answers(1, []);
+
+    expect(await movesCardFold.panelControlled()).toContainElement(await gameChat.card());
+  });
+
+  test('should not say nothing was said when that is not known', async () => {
+    const {chat} = await opensTheGame();
+
+    await chat.goesSilent(1);
+
+    await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
+    expect(await gameChat.saysIfAny('Nothing said yet.')).toBeNull();
+  });
+});
+
+describe('a game with no chat to read', () => {
+  // a move told after a line was heard, so by then the chat would have been asked for
+  const hearsALineAndAMove = async ({stream}: Pick<Awaited<ReturnType<typeof opensTheGame>>, 'stream'>) => {
+    stream.sends(lichessChat.said('iris_mori', 'hi'));
+    stream.sends(lichessGame.state('e2e4'));
+    await waitFor(async () => expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn'));
+  };
+
+  test('should have no chat against the computer', async () => {
+    const {chat, stream} = await opensTheGame({opponent: {aiLevel: 3}});
+
+    await hearsALineAndAMove({stream});
+
+    expect(gameChat.cardIfAny()).toBeNull();
+    expect(chat.tokens).toEqual([]);
+  });
+
+  test('should have no chat with someone without an account', async () => {
+    const {chat, stream} = await opensTheGame({opponent: lichessGame.someoneWithoutAnAccount});
+
+    await hearsALineAndAMove({stream});
+
+    expect(gameChat.cardIfAny()).toBeNull();
+    expect(chat.tokens).toEqual([]);
+  });
+
+  test('should have no chat on a child’s account', async () => {
+    const {chat, stream} = await opensTheGame({}, '', {username: 'Ryan_D', kid: true});
+
+    await hearsALineAndAMove({stream});
+
+    expect(gameChat.cardIfAny()).toBeNull();
+    expect(chat.tokens).toEqual([]);
+  });
+});

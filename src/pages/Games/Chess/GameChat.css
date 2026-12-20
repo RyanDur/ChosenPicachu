@@ -1,0 +1,39 @@
+.game-chat {
+  min-inline-size: 0;
+  padding: var(--base-x-1_75);
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-x-1_25);
+
+  .chat-log {
+    flex: 1 1 0;
+    min-block-size: var(--finger-reach);
+    padding: var(--base-x-1_5) var(--base-x-2);
+    scroll-margin-block: var(--base-x-2);
+    overflow: auto;
+    display: flex;
+    flex-direction: column-reverse;
+
+    > * { margin-block-end: auto; }
+  }
+
+  .chat-lines {
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr);
+    row-gap: var(--base);
+  }
+
+  .chat-line {
+    grid-column: 1 / span 2;
+    justify-self: start;
+    padding: var(--base-x-0_75) var(--base-x-1_5);
+
+    > * { overflow-wrap: anywhere; }
+  }
+
+  .by-the-player {
+    grid-column: 2 / span 2;
+    justify-self: end;
+  }
+}

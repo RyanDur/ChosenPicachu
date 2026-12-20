@@ -11,7 +11,7 @@ export const PlayedMove: FC<PropsWithChildren<Props>> = ({title, onClick, ...but
   return <>
     <button {...button} {...opener} type="button"
       className={classes.of('played-move borderless rounded-corners focus-ringed reachable',
-        button['aria-current'] === true ? 'turn-marked bold' : 'unfilled')}
+        button['aria-current'] === true ? 'club-marked bold' : 'unfilled')}
       onClick={event => {
         opener.onClick(event);
         maybe(onClick).map(press => press(event));

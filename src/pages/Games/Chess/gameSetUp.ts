@@ -1,4 +1,4 @@
-import {has, maybe, not} from '@ryandur/sand';
+import {has, maybe, Maybe, not, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {GameKind} from './kept';
 import {Opponent, Opponents} from './lichess';
@@ -35,6 +35,14 @@ const opponentTag = (opponent: Opponent): string => unions.caseOf(opponent, 'typ
 });
 
 const online = ({opponent, side, clock}: Opponents): GameKind => ({type: 'online', opponent, side, clock});
+
+const personAcross = (kind: GameKind): Maybe<string> => unions.caseOf(kind, 'type', {
+  local: (): Maybe<string> => nothing(),
+  online: ({opponent}): Maybe<string> => unions.caseOf(opponent, 'type', {
+    computer: (): Maybe<string> => nothing(),
+    person: ({name}): Maybe<string> => maybe(name)
+  })
+});
 
 const title = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   local: (): string => 'White against Black',
@@ -152,6 +160,6 @@ const heard = (kind: GameKind, reading: Reading, drawSaid: string): string => un
 }).orElse(reading.heard());
 
 export const gameSetUp = {
-  online, title, tagsBesideTheClock, toMove, isOpponentsMove, clockNamed, removalAsked, isPlayedHere,
+  online, personAcross, title, tagsBesideTheClock, toMove, isOpponentsMove, clockNamed, removalAsked, isPlayedHere,
   isAgainstAPerson, mayMove, gameNamed, boardTurned, namesAround, seats, opponentNamed, said, endingSaid, heard
 };

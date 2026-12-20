@@ -31,6 +31,7 @@ const lineFor = (line: object): string => `${JSON.stringify(line)}\n`;
 // a route can only answer in one piece, and Lichess keeps a game's answer open and adds a line to it for each position
 const streamed = async (id: string, opponent: Opponent) => {
   const played: string[] = [];
+  const said: {user: string; text: string}[] = [];
   const followers = new Set<ServerResponse>();
   const endings: {status: string; winner?: Side}[] = [];
   const offers: (Side | undefined)[] = [];
@@ -76,6 +77,12 @@ const streamed = async (id: string, opponent: Opponent) => {
       followers.forEach(follower =>
         follower.write(lineFor({type: 'chatLine', room: 'player', username: 'lichess', text})));
     },
+    says: (text: string): void => {
+      said.push({user: person.id, text});
+      followers.forEach(follower =>
+        follower.write(lineFor({type: 'chatLine', room: 'player', username: person.name, text})));
+    },
+    chat: () => said,
     ends: (status: string, winner?: Side): void => {
       endings.push({status, winner});
       followers.forEach(follower => follower.end(lineFor(state())));
@@ -129,9 +136,11 @@ export const standInGames = {
       route.fulfill({status: 201, json: {id, player: 'white'}}));
     await context.route(`**/lichess/api/board/game/stream/${id}`, route => route.continue({url: game.address}));
     const theirs = side === 'white' ? 'black' : 'white';
+    await context.route(`**/lichess/api/board/game/${id}/chat`, route => route.fulfill({json: game.chat()}));
     const playersMoves = `**/lichess/api/board/game/${id}/move/*`;
     return {
       plays: game.plays,
+      says: game.says,
       answersAMoveWith: (reply: string) => context.route(playersMoves, async route => {
         await route.fulfill({json: {ok: true}});
         game.plays(route.request().url().split('/').pop() ?? '');

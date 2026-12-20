@@ -10,7 +10,7 @@ import {ChatLine, gameChat, Said} from './gameChat';
 import {gameLines, Standing} from './gameLines';
 import {Rest} from './minuteOfRest';
 import {Heard, openStream, WhyBehind} from './openStream';
-import {Opponent, Opponents} from './opponents';
+import {Opponents} from './opponents';
 
 export type Position = {readonly type: 'position'} & Opponents & Standing;
 
@@ -27,8 +27,6 @@ export type Chat = {readonly lines: readonly ChatLine[]; readonly missing?: WhyN
 type ChatTold = {readonly type: 'chat'} & Chat;
 
 export type GameNews = Position | ChatTold | Behind | GameGone | FollowedBy;
-
-type Person = Extract<Opponent, {type: 'person'}>;
 
 type Asked = {
   readonly lichess: string;
@@ -59,14 +57,15 @@ const listen = ({lichess, token, player, id, rest, readsChat}: Asked, tell: (new
   const following = store<Following, FollowingChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
 
-  const personAcross = (): Maybe<Person> => following.state.opponents
-    .mBind(({opponent}) => unions.someCaseOf(opponent, 'type', {person: (person): Person => person}));
+  const personAcross = (): Maybe<string> => following.state.opponents
+    .mBind(({opponent}) => unions.someCaseOf(opponent, 'type', {person: ({name}): Maybe<string> => maybe(name)}))
+    .mBind(name => name);
 
   const chat = followedChat({
     reads: readsChat,
     tell: ({lines, missing}) => {
       if (lettingGo.signal.aborted) return;
-      personAcross().map(({name: opponent}) =>
+      personAcross().map(opponent =>
         tell({type: 'chat', lines: gameChat.between({player, opponent}, lines), missing}));
     }
   });

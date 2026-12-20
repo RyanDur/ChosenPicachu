@@ -138,7 +138,7 @@
   }
 }
 
-.turn-marked {
+.club-marked {
   background: var(--turn-ground);
   color: var(--club-ink);
   border-radius: var(--base-x-0_5);

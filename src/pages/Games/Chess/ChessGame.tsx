@@ -12,7 +12,7 @@ import {PromotionChoice} from './PromotionChoice';
 import {promotionId} from './promotionId';
 import {StepThroughTheGame} from './StepThroughTheGame';
 import {ChessNote} from './ChessNote';
-import {MovesCard} from './MovesCard';
+import {GameDetails} from './GameDetails';
 import {chessPlaces} from './chessPlaces';
 import {useListFollowingSteps} from './useListFollowingSteps';
 import './ChessGame.css';
@@ -50,7 +50,7 @@ export const ChessGame: FC = () => {
     <StepThroughTheGame/>
     <CardStandIn/>
     <ChessNote/>
-    <MovesCard/>
+    <GameDetails/>
     <output className="off-screen">{heard}</output>
     <PromotionChoice key={standingOf(played)} id={promotionId} onClose={takesTheMoveBack}/>
   </section>;
