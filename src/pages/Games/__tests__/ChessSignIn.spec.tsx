@@ -15,6 +15,12 @@ describe('signing in with Lichess', () => {
     expect(address.searchParams.get('redirect_uri')).toBe('https://site.test/games/');
   });
 
+  test('should ask Lichess for no player by name', async () => {
+    const {address} = await signIn.leaves(Paths.games);
+
+    expect(address.searchParams.has('username')).toBe(false);
+  });
+
   test('should not keep the player signed in unless they ask', async () => {
     signIn.gamesAt(Paths.games);
 

@@ -240,7 +240,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     }),
     now: () => player.state.seat,
     leaves: trip => keptSignIn.hasRoomIn(page, trip.keep).either(
-      () => roundTrip.leavingFrom(page, {...trip, wasSignedIn: player.state.seat.type === 'signedIn'}),
+      () => roundTrip.leavingFrom(page, {
+        ...trip, player: unions.someCaseOf(player.state.seat, 'type', {signedIn: ({who}): string => who.name})
+      }),
       why => asyncFailure<WhyNotLeft, string>(why)
     ),
     comesBack: (search, lichess) => maybe(search === player.state.answered ? undefined : search)

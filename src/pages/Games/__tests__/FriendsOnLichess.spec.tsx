@@ -297,6 +297,12 @@ describe('asking Lichess for leave to read who a player follows', () => {
     expect(friendsTab.listIfAny()).toBeNull();
   });
 
+  test('should ask Lichess for the player who is signed in here', async () => {
+    const {address} = await leavesToApprove();
+
+    expect(address.searchParams.get('username')).toBe('Ryan_D');
+  });
+
   test('should come back to the list, still kept on this computer', async () => {
     signIn.answers();
     signIn.accessTaken();

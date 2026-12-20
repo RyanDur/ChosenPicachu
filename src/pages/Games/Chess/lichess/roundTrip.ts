@@ -14,7 +14,7 @@ type Trip = {
   readonly returnTo: string;
   readonly from: string;
   readonly keep: boolean;
-  readonly wasSignedIn: boolean;
+  readonly player: Maybe<string>;
 };
 
 type Approved = {
@@ -49,11 +49,11 @@ const takenFrom = (browser: Browser): Maybe<Left> => attempt(() => {
 }).mBind(text => maybe(text)).mBind(keptJson.readBy(written));
 
 const leavingFrom = (
-  browser: Browser & Pick<Page, 'crypto'>, {lichess, returnTo, from, keep, wasSignedIn}: Trip
+  browser: Browser & Pick<Page, 'crypto'>, {lichess, returnTo, from, keep, player}: Trip
 ): Result.Async<string, WhyNotLeft> => {
   const left: Left = {
-    secret: proofKey.secret(browser.crypto), state: proofKey.secret(browser.crypto), from, keep, wasSignedIn,
-    permissions: permissions.asked
+    secret: proofKey.secret(browser.crypto), state: proofKey.secret(browser.crypto), from, keep,
+    wasSignedIn: player.either(() => true, () => false), permissions: permissions.asked
   };
   return proofKey.challengeFor(browser.crypto, left.secret).mBind(challenge => {
     const address = `${lichess}/oauth?${new URLSearchParams({
@@ -63,7 +63,8 @@ const leavingFrom = (
       code_challenge_method: 'S256',
       code_challenge: challenge,
       scope: permissions.inWords(permissions.asked),
-      state: left.state
+      state: left.state,
+      ...player.map((username): Record<string, string> => ({username})).orElse({})
     }).toString()}`;
     return tryCatch(() => browser.sessionStorage.setItem(storageKey, JSON.stringify(left)), () => undefined).either(
       () => asyncSuccess<string, 'blocked'>(address),
