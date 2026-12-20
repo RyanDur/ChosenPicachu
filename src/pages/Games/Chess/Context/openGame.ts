@@ -102,7 +102,12 @@ const openedAt = (open: OpenGame, soFar: SoFar): OpenGame => {
   return {...open, played: {...game.comeBackTo({...soFar, judge}), place}};
 };
 
-const followed = (open: OpenGame, {soFar}: Followed): OpenGame => {
+const judgedByLichess = (open: OpenGame): OpenGame => open.played.judge === 'lichess'
+  ? open
+  : {...open, played: {...open.played, judge: 'lichess'}};
+
+const followed = (found: OpenGame, {soFar}: Followed): OpenGame => {
+  const open = judgedByLichess(found);
   const isFirst = not(open.hasHeardFromLichess) && open.played.lastHappening.type === 'started';
   const changes = not(areSameMoves(open.played.moves, soFar.moves));
   return {...(isFirst && changes ? openedAt(open, soFar) : broughtUpTo(open, soFar)), hasHeardFromLichess: true};
