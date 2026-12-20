@@ -87,7 +87,7 @@ const finishedOnes = new URLSearchParams({
 const finished = ({ask, lichess, token, name}: Asked): Result.Async<readonly GameFinished[], HTTPError> => {
   const lines = store<readonly string[], string>({slice: {initial: [], reduce: (heard, line) => [...heard, line]}});
   const {headers} = bearing(token);
-  return ask(() => http.lines(`${lichess}/api/games/user/${encodeURIComponent(name)}?${finishedOnes}`, lines.dispatch, {
+  return ask(() => http.lines(`${lichess}/api/games/user/${name}?${finishedOnes}`, lines.dispatch, {
     headers: {...headers, accept: 'application/x-ndjson'},
     signal: patience.runsOutAfter(patience.whenStaying)
   })).map(() => readable(lines.state.map(finishedIn)));

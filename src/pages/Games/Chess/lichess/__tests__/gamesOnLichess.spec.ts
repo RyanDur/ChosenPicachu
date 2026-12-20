@@ -42,6 +42,15 @@ describe('the games a player has on Lichess', () => {
     expect((await listed())?.going.map(({id}) => id)).toEqual(['Qw8FX7qv']);
   });
 
+  test('should leave out a game still going of another kind of chess', async () => {
+    listedGames.areAt(lichess, {going: [
+      {...listedGames.going({id: 'fromSet1'}), variant: {key: 'fromPosition', name: 'From Position'}},
+      listedGames.going({id: 'Qw8FX7qv'})
+    ]});
+
+    expect((await listed())?.going.map(({id}) => id)).toEqual(['Qw8FX7qv']);
+  });
+
   test('should list a finished game with how it ended and when', async () => {
     listedGames.areAt(lichess, {finished: [
       listedGames.finished({id: 'iet0Heir', level: 2, side: 'black', status: 'mate', winner: 'white', lastMoveAt: 99})
