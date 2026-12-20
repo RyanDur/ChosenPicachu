@@ -175,6 +175,18 @@ describe('whose a kept chess game is', () => {
     expect(signIn.address()).toBe(Paths.games);
   });
 
+  test('should stay at another player’s game, and go on saying whose it is, when someone else presses Sign out', async () => {
+    opensAs('Grace', aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}), theGame);
+    signIn.accessTaken();
+    await signIn.opensTheAccount('Grace');
+
+    await signIn.signsOut();
+
+    await signIn.opener();
+    expect(signIn.address()).toBe(theGame);
+    expect(await chessDashboard.says(anothersSaid)).toBeVisible();
+  });
+
   test('should leave an anonymous game on the board when a player presses Sign out', async () => {
     opensAs('Ryan_D', aBrowserHolding(afterOneMove), theGame);
     signIn.accessTaken();

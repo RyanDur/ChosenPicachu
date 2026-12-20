@@ -47,6 +47,7 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
 
   const thePlayer = useMemo((): ThePlayer => ({
     signedInAs: () => unions.someCaseOf(signIn.now(), 'type', {signedIn: ({who}): string => who.name}),
+    justSignedOutAs: () => unions.someCaseOf(signIn.now(), 'type', {justSignedOut: ({name}): string => name}),
     whenSignedIn: show => unions.someCaseOf(seat, 'type', {
       signedIn: ({who}): ReactNode => hydrated && show(who)
     }).orElse(null),

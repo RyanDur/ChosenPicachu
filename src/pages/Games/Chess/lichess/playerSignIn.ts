@@ -8,7 +8,10 @@ import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 
-type Seat = {readonly type: 'signedOut'} | {readonly type: 'justSignedOut'} | {readonly type: 'signingIn'} | {
+type Seat = {readonly type: 'signedOut'} | {readonly type: 'signingIn'} | {
+  readonly type: 'justSignedOut';
+  readonly name: string;
+} | {
   readonly type: 'signedIn';
   readonly who: KeptSignIn;
 };
@@ -19,11 +22,14 @@ type Player = {readonly seat: Seat; readonly answered?: string};
 const lichessAnswered = 'lichess-answered';
 
 const signedOut: Seat = {type: 'signedOut'};
-const justSignedOut: Seat = {type: 'justSignedOut'};
 const signingIn: Seat = {type: 'signingIn'};
 
 const seated = (signedIn: Maybe<KeptSignIn>, otherwise: Seat): Seat =>
   signedIn.map((who): Seat => ({type: 'signedIn', who})).orElse(otherwise);
+
+const left = (seat: Seat): Seat => unions.someCaseOf(seat, 'type', {
+  signedIn: ({who}): Seat => ({type: 'justSignedOut', name: who.name})
+}).orElse(signedOut);
 
 export type WhySignedOut = NotSignedIn | 'declined' | StorageRefusal;
 
@@ -50,7 +56,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       answered: ({search}): Player => ({...held, answered: search}),
       asking: (): Player => ({...held, seat: signingIn}),
       settled: ({signedIn}): Player => ({...held, seat: seated(signedIn, signedOut)}),
-      signedOut: (): Player => ({...held, seat: justSignedOut}),
+      signedOut: (): Player => ({...held, seat: left(held.seat)}),
       reread: ({signedIn}): Player => ({...held, seat: unions.caseOf(held.seat, 'type', {
         signingIn: (seat): Seat => seat,
         signedIn: (): Seat => seated(signedIn, signedOut),
