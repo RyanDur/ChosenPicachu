@@ -6,11 +6,16 @@ import {posix} from 'node:path';
 
 const support = 'e2e/__test_support/';
 
-const runners = [
-  /^playwright\.config\./, /^vite\.config\./, /^scripts\/(lighthouse|playwright)\//, /^scripts\/ssr\.mjs$/,
-  /^package(-lock)?\.json$/, /^\.nvmrc$/, /^patches\//, /^\.github\/workflows\/checks\.yml$/
-];
 const index = `${support}index.ts`;
+
+const forPeople = /(\.md$|^docs\/|^\.claude\/)/;
+
+const config = 'playwright.config.cjs';
+
+const required = /require\('\.\/([^']+)'\)/g;
+
+/** @param {Sources} sources */
+const loadedByTheConfig = sources => [...maybe(sources[config]).orElse('').matchAll(required)].map(([, file]) => file);
 
 const named = /(?:import|export)\s+(?:type\s+)?\{([^}]*)\}\s+from\s+'(\.[^']*)'/g;
 const anyOther = /(?:import|export)\s+(?:[^{};']*\sfrom\s+)?'(\.[^']*)'/g;
@@ -71,15 +76,20 @@ const allUsedFrom = (reached, sources, home) => {
 export const journeysChanged = (changed, sources) => {
   const home = homes(sources);
   const journeys = Object.keys(sources).filter(file => file.endsWith('.e2e.ts'));
-  return changed.some(file => runners.some(runner => runner.test(file)))
+  const used = new Map(journeys.map(journey => [journey, allUsedFrom([journey], sources, home)]));
+  const reached = new Set([...used.values()].flat());
+  const everyJourneyLoads = [index, ...loadedByTheConfig(sources)];
+  const walksThemAll = changed.some(file =>
+    everyJourneyLoads.includes(file) || !(forPeople.test(file) || file.startsWith('src/') || reached.has(file)));
+  return walksThemAll
     ? journeys
-    : journeys.filter(journey => allUsedFrom([journey], sources, home).some(file => changed.includes(file)));
+    : journeys.filter(journey => maybe(used.get(journey)).orElse([]).some(file => changed.includes(file)));
 };
 
 if (import.meta.main) {
   const files = ['e2e/', support].flatMap(folder => readdirSync(folder)
     .filter(file => /\.(ts|json)$/.test(file))
     .map(file => `${folder}${file}`));
-  const sources = Object.fromEntries(files.map(file => [file, readFileSync(file, 'utf8')]));
+  const sources = Object.fromEntries([...files, config].map(file => [file, readFileSync(file, 'utf8')]));
   process.stdout.write(journeysChanged(process.argv.slice(2), sources).join('\n'));
 }

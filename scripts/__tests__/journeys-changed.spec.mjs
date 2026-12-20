@@ -10,7 +10,8 @@ const site = {
   'e2e/__test_support/playerSeat.ts': '',
   'e2e/__test_support/gallery.ts': '',
   'e2e/__test_support/point.ts': "import places from './places.json';",
-  'e2e/__test_support/places.json': '{}'
+  'e2e/__test_support/places.json': '{}',
+  'e2e/__test_support/devices.json': '{}'
 };
 
 describe('the journeys a change touches', () => {
@@ -26,17 +27,29 @@ describe('the journeys a change touches', () => {
   test('should hold every journey that uses a file they share', () =>
     expect(journeysChanged(['e2e/__test_support/journey.ts'], site)).toEqual(['e2e/chess.e2e.ts', 'e2e/gallery.e2e.ts']));
 
-  test('should hold none when only the list of page objects changed', () =>
-    expect(journeysChanged(['e2e/__test_support/index.ts'], site)).toEqual([]));
+  test('should hold every journey when the list of page objects changed', () =>
+    expect(journeysChanged(['e2e/__test_support/index.ts'], site))
+      .toEqual(['e2e/chess.e2e.ts', 'e2e/gallery.e2e.ts', 'e2e/names.e2e.ts']));
+
+  test('should hold every journey when a file of theirs that no journey imports changed', () =>
+    expect(journeysChanged(['e2e/__test_support/devices.json'], site))
+      .toEqual(['e2e/chess.e2e.ts', 'e2e/gallery.e2e.ts', 'e2e/names.e2e.ts']));
+
+  test('should hold every journey when a file the config loads changed, though only some import it', () =>
+    expect(journeysChanged(['e2e/__test_support/places.json'], {
+      ...site, 'playwright.config.cjs': "const places = require('./e2e/__test_support/places.json');"
+    })).toEqual(['e2e/chess.e2e.ts', 'e2e/gallery.e2e.ts', 'e2e/names.e2e.ts']));
+
+  test('should hold none when only words for people changed', () =>
+    expect(journeysChanged(['AGENTS.md', 'docs/contexts.md', '.claude/rules/tests.md'], site)).toEqual([]));
 
   test('should hold a journey that reads a file of the site that changed', () =>
     expect(journeysChanged(['src/pages/Home/home-listing.ts'], site)).toEqual(['e2e/names.e2e.ts']));
 
   test('should hold every journey when what runs them changed', () => {
     const runners = [
-      'playwright.config.cjs', 'scripts/lighthouse/server.mjs', 'scripts/lighthouse/fixtures/rest.json', 'scripts/ssr.mjs',
-      'scripts/playwright/journeysChanged.mjs', 'package-lock.json', 'package.json', '.nvmrc', 'patches/a.patch',
-      'vite.config.cjs', '.github/workflows/checks.yml'
+      'playwright.config.cjs', 'scripts/lighthouse/server.mjs', 'scripts/page-loading.mjs', 'scripts/ssr.mjs',
+      'package-lock.json', '.nvmrc', 'patches/a.patch', 'vite.config.cjs', '.github/workflows/checks.yml', 'index.html'
     ];
     const every = ['e2e/chess.e2e.ts', 'e2e/gallery.e2e.ts', 'e2e/names.e2e.ts'];
 
