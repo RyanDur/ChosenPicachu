@@ -4,7 +4,7 @@ import {store} from '@components/store';
 import {decoded, http, HTTPError} from '@transport';
 import {keptJson} from '../keptJson';
 import {bearing} from './bearing';
-import {idOf} from './idOf';
+import {lichessIds} from './lichessIds';
 import {patience} from './patience';
 import {Requests} from './requests';
 
@@ -115,14 +115,15 @@ const nowIn = ({online = false, playing = false}: {readonly online?: boolean; re
 const see = (
   {lichessRequests, lichess, names, leaving}: AskedByAnyone & {readonly names: readonly string[]}
 ): Result.Async<NowByName, WhyNotSeen> => {
-  const everyone = new URLSearchParams({ids: names.map(idOf).join()}).toString();
+  const everyone = new URLSearchParams({ids: names.map(lichessIds.of).join()}).toString();
   return lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/users/status?${everyone}`,
     {signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)}
   ))
     .mBind(decoded.by(around))
-    .map((answered): NowByName => new Map(names.flatMap(name => maybe(answered.find(({id}) => id === idOf(name)))
-      .map((friend): readonly (readonly [string, Now])[] => [[name, nowIn(friend)]]).orElse([]))))
+    .map((answered): NowByName => new Map(names.flatMap(name =>
+      maybe(answered.find(({id}) => id === lichessIds.of(name)))
+        .map((friend): readonly (readonly [string, Now])[] => [[name, nowIn(friend)]]).orElse([]))))
     .or(error => asyncFailure<WhyNotSeen, NowByName>(maybe(whyNotSeen[error]).orElse('silent')));
 };
 

@@ -2,7 +2,7 @@ import {has, maybe, Maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {Clock} from '../clock';
 import {pieces, Side} from '../model';
-import {idOf} from './idOf';
+import {lichessIds} from './lichessIds';
 
 export type Opponent =
   | {readonly type: 'computer'; readonly level: number}
@@ -27,7 +27,7 @@ const from = ({aiLevel, id, name}: Seat): Opponent => maybe(aiLevel)
   .orElse({type: 'person', name: has(id) ? name : undefined});
 
 const sittingIn = (seated: Seats, player: string): Maybe<Opponents> =>
-  maybe(sides.find(side => seated[side].id === idOf(player)))
+  maybe(sides.find(side => seated[side].id === lichessIds.of(player)))
     .map((side): Opponents => ({side, opponent: from(seated[pieces.otherSide(side)])}));
 
 export const opponents = {seats, from, sittingIn};
