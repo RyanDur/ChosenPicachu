@@ -4,6 +4,15 @@ import {unions} from '@components/unions';
 import {Clock, clocks} from '../clock';
 import {keptJson} from '../keptJson';
 
+const finished = {
+  clock: schema.object({required: {initial: schema.number, increment: schema.number}}), daysPerTurn: schema.number
+};
+
+type Finished = {
+  readonly clock?: {readonly initial: number; readonly increment: number};
+  readonly daysPerTurn?: number;
+};
+
 const wholeGame = schema.object({
   required: {clock: schema.object({required: {initial: schema.number, increment: schema.number}})}
 });
@@ -17,9 +26,16 @@ const fields = (clock?: Clock): Record<string, string> => maybe(clock).map(chose
   eachMove: ({days}): Record<string, string> => ({days: String(days)})
 })).orElse({});
 
+const daysEachMove = (days: number): Maybe<Clock> =>
+  days > 0 ? some<Clock>({type: 'eachMove', days}) : nothing();
+
 const firstIn = (line: string): Maybe<Clock> => keptJson.readBy(wholeGame)(line)
   .map(({clock: {initial, increment}}) => clocks.ofSeconds(initial / 1000, increment / 1000))
-  .or(() => keptJson.readBy(eachMove)(line).mBind(({daysPerTurn}) =>
-    daysPerTurn > 0 ? some<Clock>({type: 'eachMove', days: daysPerTurn}) : nothing()));
+  .or(() => keptJson.readBy(eachMove)(line).mBind(({daysPerTurn}) => daysEachMove(daysPerTurn)));
 
-export const lichessClock = {fields, firstIn};
+// Lichess writes a finished game's clock in seconds, and an open game's in milliseconds
+const ofAFinishedGame = ({clock, daysPerTurn}: Finished): Maybe<Clock> => maybe(clock)
+  .map(({initial, increment}) => clocks.ofSeconds(initial, increment))
+  .or(() => maybe(daysPerTurn).mBind(daysEachMove));
+
+export const lichessClock = {finished, fields, firstIn, ofAFinishedGame};

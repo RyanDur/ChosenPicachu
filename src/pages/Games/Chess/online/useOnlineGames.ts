@@ -1,12 +1,16 @@
 import {useContext} from 'react';
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
+import {PlayersTimeLeft} from '../clock';
 import {GameKind} from '../kept';
 import {GameGoing, GamesListed, noneListed} from '../lichess';
 import {StillBoard} from '../model';
 import {TheOnlineGames} from './theOnlineGames';
 
-type OnlineGame = StillBoard & {readonly kind: GameKind};
+type OnlineGame = StillBoard & {
+  readonly kind: Extract<GameKind, {type: 'computer'}>;
+  readonly playersTimeLeft?: PlayersTimeLeft;
+};
 
 type Online = GamesListed & {
   readonly said: string;
@@ -20,8 +24,9 @@ const missingSaid = {
   silent: 'Lichess did not answer, so some of your games may be missing here. Reload the page in a minute to ask again.'
 };
 
-const asIn = ({level, side, position}: GameGoing, ended: StillBoard['ended']): OnlineGame =>
-  ({kind: {type: 'computer', level, side}, position, ended});
+const asIn = (
+  {level, side, clock, position, playersTimeLeft}: GameGoing, ended: StillBoard['ended']
+): OnlineGame => ({kind: {type: 'computer', level, side, clock}, position, playersTimeLeft, ended});
 
 export const useOnlineGames = (): Online => {
   const online = useContext(TheOnlineGames);

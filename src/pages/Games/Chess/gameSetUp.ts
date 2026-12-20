@@ -1,6 +1,5 @@
 import {not} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {clocks} from './clock';
 import {GameKind} from './kept';
 import {Ending, endings, pieces, Players, Reading, Side, Voice} from './model';
 import {turnedBoard} from './turnedBoard';
@@ -12,9 +11,9 @@ const title = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   computer: (): string => 'You against the computer'
 });
 
-const tags = (kind: GameKind): readonly string[] => unions.caseOf(kind, 'type', {
-  local: ({type, clock}): readonly string[] => [type, clocks.said(clock)],
-  computer: ({level, side, clock}): readonly string[] => [`computer, level ${level}`, side, clocks.said(clock)]
+const tagsBesideTheClock = (kind: GameKind): readonly string[] => unions.caseOf(kind, 'type', {
+  local: ({type}): readonly string[] => [type],
+  computer: ({level, side}): readonly string[] => [`computer, level ${level}`, side]
 });
 
 const toMove = (kind: GameKind, turn: Side): string => unions.caseOf(kind, 'type', {
@@ -95,6 +94,6 @@ const heard = (kind: GameKind, reading: Reading): string => unions.someCaseOf(ki
 }).orElse(reading.heard());
 
 export const gameSetUp = {
-  title, tags, toMove, clockNamed, removalAsked, isPlayedHere, mayMove, gameNamed,
+  title, tagsBesideTheClock, toMove, clockNamed, removalAsked, isPlayedHere, mayMove, gameNamed,
   boardTurned, namesAround, seats, said, endingSaid, heard
 };

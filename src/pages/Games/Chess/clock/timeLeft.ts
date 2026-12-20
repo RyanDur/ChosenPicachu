@@ -3,6 +3,8 @@ import {clocks, WholeGame} from './clocks';
 
 export type TimeLeft = Readonly<Record<Side, number>>;
 
+export type PlayersTimeLeft = {readonly per: 'game' | 'move'; readonly seconds: number};
+
 const millisecondsInASecond = 1000;
 
 const atFirst = (clock: WholeGame): TimeLeft => {

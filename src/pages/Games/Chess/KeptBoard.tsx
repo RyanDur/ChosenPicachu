@@ -15,7 +15,7 @@ import {movesCounted} from './movesCounted';
 import {standingLook} from './standingLook';
 
 export const KeptBoard: FC = () => {
-  const {id, kind, movesPlayed, hasEnded, said, timeLeftSaid} = useStillGame();
+  const {id, kind, tags, movesPlayed, hasEnded, said, timeLeftSaid} = useStillGame();
   const {isListed} = useOnlineGames();
   const {removal, dispatch} = useRemoval();
   const {dispatch: dispatchCopying} = useCopying();
@@ -30,7 +30,7 @@ export const KeptBoard: FC = () => {
     <BoardDiagram className={gameSetUp.boardTurned(kind)}/>
     <h5 className="paragraph bold">{gameSetUp.title(kind)}</h5>
     <ul className="board-tags" aria-label="How this game was set up">
-      {gameSetUp.tags(kind).map(tag =>
+      {tags.map(tag =>
         <li key={tag} className="board-tag card club-outlined round-ended caption">{tag}</li>)}
     </ul>
     {hasEnded

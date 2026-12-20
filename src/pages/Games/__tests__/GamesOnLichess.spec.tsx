@@ -25,6 +25,8 @@ const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1
 
 const afterTwoMoves = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
 
+const secondsInAnHour = 3600;
+
 const aBrowserHolding = (...games: readonly KeptGame[]): FreshBrowser => {
   const browser = signIn.siteBrowser();
   games.forEach(game => keptGames.writeTo(browser.tab(), game));
@@ -45,8 +47,7 @@ describe('a player’s games on Lichess', () => {
     opensTheDashboard();
 
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move']);
-    expect(await chessDashboard.tagsOfTheFirst('Your boards'))
-      .toEqual(expect.arrayContaining(['computer, level 6', 'black']));
+    expect(await chessDashboard.tagsOfTheFirst('Your boards')).toEqual(['computer, level 6', 'black', 'no clock']);
     expect((await firstCard()).getByText('Your move')).toBeVisible();
     expect((await firstCard()).getByRole('link', {name: 'Continue'})).toBeVisible();
   });
@@ -190,6 +191,108 @@ describe('a player’s games on Lichess', () => {
 
     expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
     expect(await signIn.opener()).toBeVisible();
+  });
+});
+
+describe('the clock of a game on Lichess', () => {
+  const tenMinutesKept: KeptGame = {...kept, clock: {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 0}};
+
+  const timeOfTheFirst = () => chessDashboard.timeOfTheFirst('Your boards');
+
+  const tagsOfTheFirst = () => chessDashboard.tagsOfTheFirst('Your boards');
+
+  test('should say how much time the player has left', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({speed: 'rapid', secondsLeft: 600})]});
+
+    opensTheDashboard();
+
+    expect(await timeOfTheFirst()).toBe('10:00 left');
+  });
+
+  test('should say nothing of the clock it started with when Lichess gives only the time left', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({speed: 'rapid', secondsLeft: 600})]});
+
+    opensTheDashboard();
+
+    expect(await tagsOfTheFirst()).toEqual(['computer, level 3', 'white']);
+  });
+
+  test('should say the clock it started with when this browser keeps the game', async () => {
+    listedGames.areAt(lichess, {
+      going: [listedGames.going({id: kept.id, fen: afterTwoMoves, speed: 'rapid', secondsLeft: 420})]
+    });
+
+    opensTheDashboard(aBrowserHolding(tenMinutesKept));
+
+    await chessDashboard.diagramSaid('The board after 2 moves');
+    expect(await tagsOfTheFirst()).toEqual(['computer, level 3', 'white', '10 minutes each']);
+  });
+
+  test('should say the time Lichess gives, not the time this browser kept', async () => {
+    listedGames.areAt(lichess, {
+      going: [listedGames.going({id: kept.id, fen: afterTwoMoves, speed: 'rapid', secondsLeft: 420})]
+    });
+
+    opensTheDashboard(aBrowserHolding({...tenMinutesKept, timeLeft: {white: 599_000, black: 599_000}}));
+
+    await chessDashboard.diagramSaid('The board after 2 moves');
+    expect(await timeOfTheFirst()).toBe('07:00 left');
+  });
+
+  test('should say how many days are left for the move', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({secondsLeft: 48 * secondsInAnHour})]});
+
+    opensTheDashboard();
+
+    expect(await timeOfTheFirst()).toBe('2 days for this move');
+  });
+
+  test('should say two days for the move when there is an hour less', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({secondsLeft: 47 * secondsInAnHour})]});
+
+    opensTheDashboard();
+
+    expect(await timeOfTheFirst()).toBe('2 days for this move');
+  });
+
+  test('should say one day for the move when there is an hour more', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({secondsLeft: 25 * secondsInAnHour})]});
+
+    opensTheDashboard();
+
+    expect(await timeOfTheFirst()).toBe('1 day for this move');
+  });
+
+  test('should say the hours left for the move when there is less than a day', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({secondsLeft: 5 * secondsInAnHour})]});
+
+    opensTheDashboard();
+
+    expect(await timeOfTheFirst()).toBe('5:00:00 for this move');
+  });
+
+  test('should say the clock a finished game started with', async () => {
+    listedGames.areAt(lichess, {finished: [listedGames.finished({timed: {clock: {initial: 600, increment: 5}}})]});
+
+    opensTheDashboard();
+
+    expect(await tagsOfTheFirst()).toEqual(['computer, level 3', 'white', '10 minutes each, plus 5 seconds a move']);
+  });
+
+  test('should say the days a finished game gave each move', async () => {
+    listedGames.areAt(lichess, {finished: [listedGames.finished({timed: {daysPerTurn: 3}})]});
+
+    opensTheDashboard();
+
+    expect(await tagsOfTheFirst()).toEqual(['computer, level 3', 'white', '3 days a move']);
+  });
+
+  test('should say a finished game had no clock when Lichess names none', async () => {
+    listedGames.areAt(lichess, {finished: [listedGames.finished()]});
+
+    opensTheDashboard();
+
+    expect(await tagsOfTheFirst()).toEqual(['computer, level 3', 'white', 'no clock']);
   });
 });
 
