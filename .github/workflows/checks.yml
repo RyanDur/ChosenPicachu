@@ -195,7 +195,6 @@ jobs:
           - {browser: webkit, shard: 2/4}
           - {browser: webkit, shard: 3/4}
           - {browser: webkit, shard: 4/4}
-          # the stage builds the site its own way and renders each page when it is asked for, as npm run ssr does
           - {browser: chromium, shard: 1/2, render: 'on'}
           - {browser: chromium, shard: 2/2, render: 'on'}
     steps:
@@ -213,6 +212,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm ci
       - name: Take the shipped bundle
+        if: matrix.render != 'on'
         uses: actions/download-artifact@v7
         with:
           name: site
