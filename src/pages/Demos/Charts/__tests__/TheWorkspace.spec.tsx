@@ -4,7 +4,7 @@ import {outOfReadingOrder} from '@__test_support/reading-order';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
-import {clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
+import {chartsDesk, clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
 
 const theWorkspacePage = chartPageAt('the-workspace');
 
@@ -168,6 +168,18 @@ describe('the workspace part', () => {
 
     expect(await theWorkspacePart.lineLabeled('The desk report, which a screen reader announces:'))
       .toHaveTextContent(/^The desk report, which a screen reader announces: nothing yet$/);
+  });
+
+  test('should empty the desk report once Back brings another desk', async () => {
+    render(<TestApp cameFrom={theWorkspacePage} at={chartPageAt('the-workspace', '?demos-charts=price')}/>);
+    await chartsDesk.findChart('Price line');
+    await chartsDesk.addChart('Candles');
+    await waitFor(async () =>
+      expect(await theWorkspacePart.reportInTheWindow()).toHaveTextContent(/^Candles added$/));
+
+    await appAddress.back();
+
+    await waitFor(async () => expect(await theWorkspacePart.reportInTheWindow()).toBeEmptyDOMElement());
   });
 
   describe('under the desk', () => {
