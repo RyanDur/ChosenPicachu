@@ -60,6 +60,9 @@ const areAround = (
 const areNotSeen = (refusal: number): void =>
   server.use(http.get(status, () => new HttpResponse(null, {status: refusal})));
 
+const areSeenUnreadably = (): void =>
+  server.use(http.get(status, () => HttpResponse.json({online: 'marco_egret'})));
+
 const friendAsked = (request: Request): string => maybe(new URL(request.url).searchParams.get('vs')).orElse('');
 
 const playedAt = (times: Readonly<Record<string, number>>): string[] => {
@@ -100,7 +103,8 @@ const heldAt = (address: string, isHeld: (request: Request) => boolean) => {
 };
 
 export const followedPlayers = {
-  someone, manyOf, linesOf, areAt, areRefused, areCutShort, areAround, areNotSeen, playedAt, gamesRefused,
+  someone, manyOf, linesOf, areAt, areRefused, areCutShort, areAround, areNotSeen, areSeenUnreadably, playedAt,
+  gamesRefused,
   areHeld: () => heldAt(following, () => true),
   statusIsHeld: () => heldAt(status, () => true),
   gamesAreHeld: () => heldAt(playersGames, request => friendAsked(request) !== '')
