@@ -54,7 +54,9 @@ const refuses = (lichess: string, token: string): void =>
 
 const acceptsAt = (lichess: string) => heldAnswers.at(`${lichess}/api/challenge/:id/accept`, 'id');
 
+const declinesAt = (lichess: string) => heldAnswers.at(`${lichess}/api/challenge/:id/decline`, 'id');
+
 export const sentChallenges = {
   waiting, fromSomeoneWithoutAnAccount, arriving, canceled, declined, gameStarts, streamsAt, refuses,
-  acceptsAt
+  acceptsAt, declinesAt
 };

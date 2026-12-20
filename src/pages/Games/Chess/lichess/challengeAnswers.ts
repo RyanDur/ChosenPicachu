@@ -33,4 +33,6 @@ const answers = (
 
 const accept = (asked: Asked): Result.Async<void, WhyNotAnswered> => answers(asked, 'accept');
 
-export const challengeAnswers = {accept};
+const decline = (asked: Asked): Result.Async<void, WhyNotAnswered> => answers(asked, 'decline');
+
+export const challengeAnswers = {accept, decline};

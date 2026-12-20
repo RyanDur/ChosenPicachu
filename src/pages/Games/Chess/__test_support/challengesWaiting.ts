@@ -1,6 +1,7 @@
-import {screen, within} from '@testing-library/react';
+import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {not} from '@ryandur/sand';
+import {sentChallenges} from '../lichess/__test_support/sentChallenges';
 
 const card = async (who = 'marco_egret'): Promise<HTMLElement> => {
   const cards = await within(await screen.findByRole('region', {name: 'Waiting for you'})).findAllByRole('listitem');
@@ -37,6 +38,17 @@ const buttonNames = async (): Promise<(string | null)[]> =>
 
 const presses = async (name: string, who?: string): Promise<void> => userEvent.click(await button(name, who));
 
+type Stream = {readonly sends: (line: ReturnType<typeof sentChallenges.waiting>) => void};
+
+// the next challenge to arrive proves the page has heard the start
+const startsThenAnotherArrives = async (stream: Stream): Promise<void> => {
+  stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
+  await waitFor(() => expect(areNone()).toBe(true));
+  stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+  expect(await names()).toEqual(['iris_mori challenges you']);
+};
+
 export const challengesWaiting = {
-  card, names, tags, board, areNone, gamesTab, said, saidIfAny, button, buttonNames, presses
+  card, names, tags, board, areNone, gamesTab, said, saidIfAny, button, buttonNames, presses,
+  startsThenAnotherArrives
 };

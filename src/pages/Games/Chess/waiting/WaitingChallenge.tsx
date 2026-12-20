@@ -9,6 +9,10 @@ import {waiting} from './waiting';
 
 const tagLook = 'board-tag card club-outlined round-ended caption';
 
+const acceptLook = 'waiting-answer club-dimmable club-pressable borderless rounded-corners paragraph bold reachable';
+
+const declineLook = 'waiting-answer club-dimmable card hairline-outline rounded-corners paragraph attentive reachable';
+
 const yourColorBelow = 'A board set up for a new game, with your color at the bottom';
 
 const notPlayedSaid: Readonly<Record<WhyNotPlayed, string>> = {
@@ -20,7 +24,8 @@ type WaitingChallengeProps = {readonly challenge: IncomingChallenge};
 
 export const WaitingChallenge: FC<WaitingChallengeProps> = ({challenge}) => {
   const {id, color, clock, isRated, whyNotPlayed} = challenge;
-  const {held, accepts} = useWaiting();
+  const {held, accepts, declines} = useWaiting();
+  const isAsking = waiting.isAsking(held, id);
   const whoId = useId();
   return <li className="board-card club-called-out rounded-corners card">
     {color === 'either'
@@ -34,11 +39,12 @@ export const WaitingChallenge: FC<WaitingChallengeProps> = ({challenge}) => {
       {isRated && <li className={tagLook}>rated</li>}
     </ul>
     {has(whyNotPlayed) && <p className="paragraph">{notPlayedSaid[whyNotPlayed]}</p>}
-    {not(has(whyNotPlayed)) && <section className="waiting-answers">
-      <button type="button" aria-describedby={whoId} aria-disabled={waiting.isAsking(held, id)}
-        onClick={() => accepts(challenge)}
-        className="waiting-answer club-pressable borderless rounded-corners paragraph bold reachable">Accept</button>
-    </section>}
+    <section className="waiting-answers">
+      {not(has(whyNotPlayed)) && <button type="button" aria-describedby={whoId} aria-disabled={isAsking}
+        onClick={() => accepts(challenge)} className={acceptLook}>Accept</button>}
+      <button type="button" aria-describedby={whoId} aria-disabled={isAsking}
+        onClick={() => declines(challenge)} className={declineLook}>Decline</button>
+    </section>
     <output className="waiting-said paragraph muted-ink">{waiting.saidOf(held, id)}</output>
   </li>;
 };

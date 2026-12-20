@@ -97,11 +97,8 @@ describe('accepting a challenge', () => {
   test('should stay on the dashboard when the player accepts it somewhere else', async () => {
     const {stream} = await isChallenged();
 
-    stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
-    await waitFor(() => expect(challengesWaiting.areNone()).toBe(true));
-    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+    await challengesWaiting.startsThenAnotherArrives(stream);
 
-    expect(await challengesWaiting.names()).toEqual(['iris_mori challenges you']);
     expect(signIn.address()).not.toContain(marcosGame);
   });
 

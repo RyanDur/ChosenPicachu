@@ -1,10 +1,12 @@
-import {maybe, not} from '@ryandur/sand';
+import {Maybe, maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import type {ChallengesHeard, IncomingChallenge, WhyNotAnswered} from '../lichess';
 
 type Standing = 'asking' | 'busy' | 'silent';
 
-type Accepting = {readonly id: string; readonly standing: Standing};
+export type Answer = 'accept' | 'decline';
+
+type Asked = {readonly id: string; readonly answer: Answer; readonly standing: Standing};
 
 export type Waiting = {
   readonly player: string;
@@ -12,7 +14,7 @@ export type Waiting = {
   readonly challenges: readonly IncomingChallenge[];
   readonly arrived?: IncomingChallenge;
   readonly triesFailed: number;
-  readonly accepting: readonly Accepting[];
+  readonly asked: readonly Asked[];
   readonly answered: readonly string[];
   readonly opened: string;
   readonly said: string;
@@ -20,28 +22,31 @@ export type Waiting = {
 
 type About = {readonly player: string; readonly challenge: IncomingChallenge};
 
-type Change =
+export type WaitingChange =
   | {readonly type: 'told'; readonly player: string; readonly news: ChallengesHeard}
-  | About & {readonly type: 'asked'}
+  | About & {readonly type: 'asked'; readonly answer: Answer}
   | About & {readonly type: 'accepted'}
+  | About & {readonly type: 'declined'}
   | About & {readonly type: 'notAnswered'; readonly why: WhyNotAnswered};
 
 const initial = (player: string): Waiting => ({
-  player, isHeardInAnotherTab: false, challenges: [], triesFailed: 0, accepting: [], answered: [], opened: '', said: ''
+  player, isHeardInAnotherTab: false, challenges: [], triesFailed: 0, asked: [], answered: [], opened: '', said: ''
 });
 
 const about = (held: Waiting, player: string): Waiting => held.player === player ? held : initial(player);
 
-const nameOf = ({challenger}: IncomingChallenge): string => maybe(challenger).orElse('Another player');
+const nameOf = ({challenger}: IncomingChallenge, withoutOne: string): string => maybe(challenger).orElse(withoutOne);
 
-const isAccepting = ({accepting}: Waiting, asked: string): boolean => accepting.some(({id}) => id === asked);
+const askedOf = ({asked}: Waiting, about: string): Maybe<Asked> => maybe(asked.find(({id}) => id === about));
 
-const standsAt = (waiting: Waiting, id: string, standing: Standing): Waiting => ({
-  ...waiting, accepting: [...waiting.accepting.filter(asked => asked.id !== id), {id, standing}]
-});
+const isAccepting = (waiting: Waiting, id: string): boolean =>
+  askedOf(waiting, id).map(({answer}) => answer === 'accept').orElse(false);
 
-const stopsAsking = (waiting: Waiting, id: string): Waiting =>
-  ({...waiting, accepting: waiting.accepting.filter(asked => asked.id !== id)});
+const stopsAsking = (waiting: Waiting, about: string): Waiting =>
+  ({...waiting, asked: waiting.asked.filter(({id}) => id !== about)});
+
+const asks = (waiting: Waiting, asked: Asked): Waiting =>
+  ({...waiting, asked: [...stopsAsking(waiting, asked.id).asked, asked]});
 
 const without = (waiting: Waiting, id: string): Waiting => ({
   ...stopsAsking(waiting, id),
@@ -68,29 +73,35 @@ const hears = (waiting: Waiting, news: ChallengesHeard): Waiting => unions.caseO
   signInEnded: (): Waiting => initial(waiting.player)
 });
 
-const isNotAnswered = (waiting: Waiting, challenge: IncomingChallenge, why: WhyNotAnswered): Waiting => {
+const isNotAnswered = (
+  waiting: Waiting, asked: Asked, challenge: IncomingChallenge, why: WhyNotAnswered
+): Waiting => {
   const {id} = challenge;
   const stands: Record<WhyNotAnswered, () => Waiting> = {
-    busy: () => standsAt(waiting, id, 'busy'),
-    silent: () => standsAt(waiting, id, 'silent'),
-    gone: () => ({...without(waiting, id), said: `${nameOf(challenge)}’s challenge is no longer there.`}),
+    busy: () => asks(waiting, {...asked, standing: 'busy'}),
+    silent: () => asks(waiting, {...asked, standing: 'silent'}),
+    gone: () => ({...without(waiting, id), said: `${nameOf(challenge, 'Another player')}’s challenge is no longer there.`}),
     signInEnded: () => stopsAsking(waiting, id),
     signedOut: () => stopsAsking(waiting, id)
   };
-  return isAccepting(waiting, id) ? stands[why]() : waiting;
+  return stands[why]();
 };
 
-const reduce = (held: Waiting, change: Change): Waiting => {
+const reduce = (held: Waiting, change: WaitingChange): Waiting => {
   const waiting = about(held, change.player);
   return unions.caseOf(change, 'type', {
     told: ({news}): Waiting => hears(waiting, news),
-    asked: ({challenge}): Waiting => ({...standsAt(waiting, challenge.id, 'asking'), said: ''}),
+    asked: ({challenge: {id}, answer}): Waiting => ({...asks(waiting, {id, answer, standing: 'asking'}), said: ''}),
     accepted: ({challenge}): Waiting => opens(waiting, challenge.id),
-    notAnswered: ({challenge, why}): Waiting => isNotAnswered(waiting, challenge, why)
+    declined: ({challenge}): Waiting => ({
+      ...without(waiting, challenge.id), said: `You declined ${nameOf(challenge, 'another player')}’s challenge.`
+    }),
+    notAnswered: ({challenge, why}): Waiting => askedOf(waiting, challenge.id)
+      .map(asked => isNotAnswered(waiting, asked, challenge, why)).orElse(waiting)
   });
 };
 
-const sentBy = (challenge: IncomingChallenge): string => `${nameOf(challenge)} challenges you`;
+const sentBy = (challenge: IncomingChallenge): string => `${nameOf(challenge, 'Another player')} challenges you`;
 
 const arrivalSaid = ({arrived}: Waiting): string => maybe(arrived).map(challenge => `${sentBy(challenge)}.`).orElse('');
 
@@ -99,10 +110,8 @@ const counted = (count: number): string => count === 1 ? '1 challenge waiting' :
 // Lichess closes a stream now and then, and the first try after it mostly opens the next
 const isBehind = ({triesFailed}: Waiting): boolean => triesFailed > 1;
 
-const standingOf = ({accepting}: Waiting, asked: string) => maybe(accepting.find(({id}) => id === asked));
-
 const isAsking = (waiting: Waiting, id: string): boolean =>
-  standingOf(waiting, id).map(({standing}) => standing === 'asking').orElse(false);
+  askedOf(waiting, id).map(({standing}) => standing === 'asking').orElse(false);
 
 const standingSaid: Readonly<Record<Standing, string>> = {
   asking: '',
@@ -114,10 +123,12 @@ export const waiting = {
   initial,
   about,
   reduce,
-  told: (player: string, news: ChallengesHeard): Change => ({type: 'told', player, news}),
-  asked: (player: string, challenge: IncomingChallenge): Change => ({type: 'asked', player, challenge}),
-  accepted: (player: string, challenge: IncomingChallenge): Change => ({type: 'accepted', player, challenge}),
-  notAnswered: (player: string, challenge: IncomingChallenge, why: WhyNotAnswered): Change =>
+  told: (player: string, news: ChallengesHeard): WaitingChange => ({type: 'told', player, news}),
+  asked: (player: string, challenge: IncomingChallenge, answer: Answer): WaitingChange =>
+    ({type: 'asked', player, challenge, answer}),
+  accepted: (player: string, challenge: IncomingChallenge): WaitingChange => ({type: 'accepted', player, challenge}),
+  declined: (player: string, challenge: IncomingChallenge): WaitingChange => ({type: 'declined', player, challenge}),
+  notAnswered: (player: string, challenge: IncomingChallenge, why: WhyNotAnswered): WaitingChange =>
     ({type: 'notAnswered', player, challenge, why}),
   sentBy,
   arrivalSaid,
@@ -125,5 +136,5 @@ export const waiting = {
   isBehind,
   isAsking,
   saidOf: (waiting: Waiting, id: string): string =>
-    standingOf(waiting, id).map(({standing}) => standingSaid[standing]).orElse('')
+    askedOf(waiting, id).map(({standing}) => standingSaid[standing]).orElse('')
 };
