@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {classes} from '@components';
 import {LastPlayedCell} from './LastPlayedCell';
 import {useFriends} from './useFriends';
 
@@ -18,13 +17,13 @@ export const FriendsTable: FC<FriendsTableProps> = ({headedBy}) => {
           <th scope="col" className={headLook}>last played</th>
         </tr>
       </thead>
-      <tbody>
-        {shown.map((friend, at) => <tr key={friend.name}>
-          <th scope="row" className={classes.of('friend-cell friend-name bold', at > 0 && 'club-ruled-above')}>{friend.name}</th>
-          <td className={classes.of('friend-cell', at > 0 && 'club-ruled-above')}>
+      <tbody className="club-ruled-between">
+        {shown.map(friend => <tr key={friend.name}>
+          <th scope="row" className="friend-cell friend-name bold">{friend.name}</th>
+          <td className="friend-cell">
             {whenRated(friend, rating => rating, () => <span className="off-screen">no rapid games</span>)}
           </td>
-          <LastPlayedCell friend={friend.name} isFirst={at === 0}/>
+          <LastPlayedCell friend={friend.name}/>
         </tr>)}
       </tbody>
     </table>
