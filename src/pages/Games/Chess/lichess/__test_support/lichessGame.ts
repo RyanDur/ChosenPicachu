@@ -71,4 +71,10 @@ const answersWith = (lichess: string, status: number): string[] => {
   return asked;
 };
 
-export const lichessGame = {state, full, streamsAt, answersWith};
+const refuses = (lichess: string, token: string): void =>
+  server.use(http.get(`${lichess}/api/board/game/stream/:id`, ({request}) =>
+    request.headers.get('authorization') === `Bearer ${token}`
+      ? HttpResponse.json({error: 'no such token'}, {status: 401})
+      : undefined));
+
+export const lichessGame = {state, full, streamsAt, answersWith, refuses};

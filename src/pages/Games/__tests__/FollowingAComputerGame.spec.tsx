@@ -26,6 +26,8 @@ const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 
 const behind = 'Lichess stopped answering, so this board may be behind. Trying again.';
 
+const signInEnded = 'Your Lichess sign-in has ended. Sign in again.';
+
 const signInFirst = 'This game is on Lichess. Sign in to open it.';
 
 const notThere = 'There is no game against the computer at this address.';
@@ -114,6 +116,51 @@ describe('following a game against the computer', () => {
     (await streams.live()).sends(lichessGame.full('e2e4'));
 
     await waitFor(() => expect(signIn.saysIfAny(behind)).toBeNull());
+  });
+
+  describe('when the same player signs in again in another tab', () => {
+    const signsInAgainElsewhere = async () => {
+      heldClock.hold();
+      onTestFinished(() => void vi.useRealTimers());
+      const streams = lichessGame.streamsAt(lichess);
+      const browser = browserOf('Ryan_D', kept);
+      const visit = opensTheBoardIn(browser);
+      const stream = await streams.live();
+      stream.sends(lichessGame.full('e2e4'));
+      signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_newer');
+      lichessGame.refuses(lichess, 'lio_madeUp');
+      stream.breaks();
+      await chessBoard.resultSaid(behind);
+      await heldClock.moves(aSecond);
+      await waitFor(() => expect(streams.tokens).toEqual(['Bearer lio_madeUp', 'Bearer lio_newer']));
+      return {streams, visit};
+    };
+
+    test('should go on following the game', async () => {
+      const {streams} = await signsInAgainElsewhere();
+
+      (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
+
+      await waitFor(async () => expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn'));
+    });
+
+    test('should not say the sign-in has ended', async () => {
+      const {streams} = await signsInAgainElsewhere();
+
+      (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
+
+      await waitFor(async () => expect(await chessBoard.heard()).toBe('Your move.'));
+      expect(signIn.saysIfAny(signInEnded)).toBeNull();
+    });
+
+    test('should stop following when the player leaves', async () => {
+      const {streams, visit} = await signsInAgainElsewhere();
+      const followed = await streams.live();
+
+      visit.closes();
+
+      await waitFor(() => expect(followed.isLive()).toBe(false));
+    });
   });
 
   test('should follow in one tab, and in the next when that one closes', async () => {
@@ -259,7 +306,7 @@ describe('the address of a game this browser does not keep', () => {
 
     opensTheBoardIn(browserOf('Ryan_D', kept));
 
-    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await signIn.says(signInEnded)).toBeVisible();
     expect(await signIn.says(signInFirst)).toBeVisible();
   });
 });
