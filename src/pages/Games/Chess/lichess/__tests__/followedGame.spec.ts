@@ -82,9 +82,11 @@ describe('following a game on Lichess', () => {
 
     stream.sends(lichessGame.full('e2e4', {
       timed: {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 0},
-      timeLeft: {wtime: 590_000, btime: 600_000}
+      timeLeft: {white: 590_000, black: 600_000}
     }));
-    stream.sends({...lichessGame.state('e2e4 e7e5'), wtime: 590_000, btime: 585_000});
+    stream.sends({
+      ...lichessGame.state('e2e4 e7e5'), ...lichessGame.timesSent({white: 590_000, black: 585_000})
+    });
 
     await vi.waitFor(() => expect(news.map(told => told.type === 'position' && told.timeLeft))
       .toEqual([{white: 590_000, black: 600_000}, {white: 590_000, black: 585_000}]));

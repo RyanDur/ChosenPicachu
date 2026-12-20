@@ -7,6 +7,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {openAKeptGame} from '../Chess/__test_support/openAKeptGame';
+import {TimeLeft} from '../Chess/clock';
 import {KeptGame, keptGames} from '../Chess/kept';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
@@ -145,7 +146,7 @@ describe('the clocks of a game against the computer', () => {
     ...tenMinutes, type: 'computer', level: 3, side: 'white', id: 'Xe0KZgVJ', owner: 'Ryan_D'
   };
 
-  const lichessSends = async (timeLeft: {wtime: number; btime: number}): Promise<void> => {
+  const lichessSends = async (timeLeft: TimeLeft): Promise<void> => {
     const streams = lichessGame.streamsAt(environment.lichessDomain);
     const browser = signIn.siteBrowser();
     keptGames.writeTo(browser.tab(), againstTheComputer);
@@ -161,13 +162,13 @@ describe('the clocks of a game against the computer', () => {
   afterEach(() => vi.useRealTimers());
 
   test('should show the time Lichess sends', async () => {
-    await lichessSends({wtime: 500_000, btime: 42_000});
+    await lichessSends({white: 500_000, black: 42_000});
 
     await waitFor(async () => expect(await chessBoard.clock('Computer’s clock')).toHaveTextContent('00:42'));
   });
 
   test('should wait for Lichess to end the game when the player has no time left', async () => {
-    await lichessSends({wtime: aSecond, btime: 42_000});
+    await lichessSends({white: aSecond, black: 42_000});
     await waitFor(async () => expect(await chessBoard.clock('Computer’s clock')).toHaveTextContent('00:42'));
 
     await heldClock.moves(3 * aSecond);
