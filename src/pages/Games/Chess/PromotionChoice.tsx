@@ -23,7 +23,7 @@ export const PromotionChoice: FC<PromotionChoiceProps> = ({id, onClose}) => {
       </legend>
       {pieces.promotions.map(kind =>
         <button type="button" key={kind} commandfor={id} command="close" onClick={() => dispatch(game.became(kind))}
-          className="chess-promotion wood-choice hairline-outline rounded-corners listing attentive reachable">
+          className="chess-promotion wood-choice hairline-outline rounded-corners caption ink attentive reachable">
           <span className={piece} aria-hidden="true">{pieces.glyphOf(kind)}</span>
           {pieces.promotionNamed(kind)}
         </button>)}
