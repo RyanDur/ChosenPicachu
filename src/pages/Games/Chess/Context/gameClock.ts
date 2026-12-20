@@ -28,11 +28,13 @@ const millisecondsToTheNextSecond = ({left}: GameClock, played: Game): Maybe<num
   return isRunning(played) && milliseconds > 0 ? some(milliseconds % aSecond || aSecond) : nothing();
 };
 
-const readAgain = (clock: GameClock, played: Game, at: number): GameClock => {
-  const milliseconds = maybe(clock.readAt).map(before => Math.max(0, at - before)).orElse(0);
-  const left = isRunning(played) ? timeLeft.spent(clock.left, game.turn(played), milliseconds) : clock.left;
-  return {...clock, left, readAt: at};
-};
+const readAgain = (clock: GameClock, played: Game, at: number): GameClock => maybe(clock.readAt)
+  .map((before): GameClock => ({
+    ...clock,
+    left: isRunning(played) ? timeLeft.spent(clock.left, game.turn(played), Math.max(0, at - before)) : clock.left,
+    readAt: at
+  }))
+  .orElse(clock);
 
 const afterAMove = (clock: GameClock, before: Game): GameClock => runsAfter(before)
   ? {...clock, left: timeLeft.added(clock.left, game.turn(before), clock.secondsAdded)}

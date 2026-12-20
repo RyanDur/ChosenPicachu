@@ -149,6 +149,16 @@ describe('an open game on the clock', () => {
     expect(left()).toEqual({white: 57_000, black: oneMinute});
   });
 
+  test('should spend the time since it was opened when the page was never left', () => {
+    const {open, bothMoveOnce, left} = opened();
+    bothMoveOnce();
+
+    open.dispatch(openGameChange.clockResumed(800));
+    open.dispatch(openGameChange.timePassed(1000));
+
+    expect(left()).toEqual({white: 59_000, black: oneMinute});
+  });
+
   test('should not say the last move again when another tab only keeps its time', () => {
     const {open, bothMoveOnce} = opened();
     bothMoveOnce();
