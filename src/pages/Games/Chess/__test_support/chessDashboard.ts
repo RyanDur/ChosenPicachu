@@ -45,7 +45,7 @@ const hasNoBoards = (): boolean => not(screen.queryAllByRole('list', {name: eith
 const headings = async (): Promise<(string | null)[]> =>
   within(await part('Boards')).getAllByRole('heading').map(({textContent}) => textContent);
 
-const saysIfAny = (words: string): HTMLElement | null => screen.queryByText(words);
+const saysIfAny = (words: string | RegExp): HTMLElement | null => screen.queryByText(words);
 
 export const chessDashboard = {
   part, says, saysIfAny, headings, starts, cards, diagrams, continuesTheFirst, replaysTheFirst, tagsOfTheFirst,

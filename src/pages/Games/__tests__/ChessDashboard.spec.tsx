@@ -38,6 +38,20 @@ describe('the chess dashboard', () => {
     expect(await chessBoard.sidesNamed()).toEqual(['White', 'Black']);
   });
 
+  test('should say before a game that it is kept as an anonymous board while signed out', async () => {
+    open(aBrowserHolding());
+
+    expect(await chessDashboard.says('Both players share this screen. The game is kept as an anonymous board. ' +
+      'Sign in first to keep it as yours.')).toBeVisible();
+  });
+
+  test('should not say a game is kept when the browser lets nothing be kept', async () => {
+    openWithStorageBlocked(Paths.games);
+    await chessDashboard.boardsHeading();
+
+    expect(chessDashboard.saysIfAny(/The game is kept/)).toBeNull();
+  });
+
   test('should say when no games are kept', async () => {
     open(aBrowserHolding());
 

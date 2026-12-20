@@ -5,17 +5,16 @@ import {KeptGame, Shelf} from './keptGames';
 import {ownership} from './ownership';
 import {TheShelf} from './theShelf';
 
-type ShelfRead = Pick<Shelf, 'unreadable'> & {readonly blocked: boolean};
-
 type KeptGames = Pick<TheShelf, 'keep' | 'copy' | 'remove' | 'onPlayedElsewhere'> & {
   readonly yours: readonly KeptGame[];
   readonly anonymous: readonly KeptGame[];
-  readonly anyUnreadable: boolean;
+  readonly unreadable: readonly string[];
+  readonly blocked: boolean;
   readonly isAnonymous: (id: string) => boolean;
   readonly gameOn: (id: string) => Maybe<KeptGame>;
   readonly isKept: (id: string) => boolean;
   readonly isAnothers: (id: string) => boolean;
-  readonly whenRead: (show: (shelf: ShelfRead) => ReactElement) => ReactElement | null;
+  readonly whenRead: (show: () => ReactElement) => ReactElement | null;
 };
 
 const nothingKept: Shelf = {games: [], unreadable: []};
@@ -35,13 +34,11 @@ export const useKeptGames = (): KeptGames => {
     yours: seen.filter(({owner}) => has(owner)),
     anonymous,
     isAnonymous: id => anonymous.some(kept => kept.id === id),
-    anyUnreadable: has(unreadable),
+    unreadable,
+    blocked: read.map(found => found.either(() => false, () => true)).orElse(false),
     gameOn: id => maybe(seen.find(kept => kept.id === id)),
     isKept: id => seen.some(kept => kept.id === id),
     isAnothers: id => games.some(kept => kept.id === id && not(isSeen(kept))),
-    whenRead: show => read.map(found => show({
-      unreadable,
-      blocked: found.either(() => false, () => true)
-    })).orNull()
+    whenRead: show => read.map(() => show()).orNull()
   };
 };
