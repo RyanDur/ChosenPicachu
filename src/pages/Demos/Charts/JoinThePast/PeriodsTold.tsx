@@ -32,7 +32,7 @@ export const PeriodsTold: FC = () => <section aria-labelledby={periodsToldHeadin
         ...carve.unit(periodSource, 'type Opened'), lines.blank,
         ...carve.unit(periodSource, 'const lastOf')
       ]}/></PieceCode>
-      <PieceNote when="Runs each time a chart works out its candles.">The chart keeps the candles that opened within
+      <PieceNote when="Runs each time a chart works out its buckets.">The chart keeps the candles that opened within
         the period’s length of the newest one, so it holds at most the length divided by the bucket: 60 for the hour,
         24 for the day and 28 for the week.</PieceNote>
     </Piece>
