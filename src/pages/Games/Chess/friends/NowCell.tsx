@@ -1,13 +1,10 @@
-import {FC, PropsWithChildren, ReactNode} from 'react';
+import {FC, ReactNode} from 'react';
 import {Seen} from './friendsKnown';
 import {useFriends} from './useFriends';
 
-const Around: FC<PropsWithChildren> = ({children}) =>
-  <><span className="friend-dot circular club-around"/>{children}</>;
-
 const said: Record<Seen, ReactNode> = {
-  playing: <Around>playing</Around>,
-  online: <Around>online</Around>,
+  playing: <><span className="friend-dot circular club-around"/>playing</>,
+  online: <><span className="friend-dot circular club-around"/>online</>,
   offline: <><span className="friend-dot circular club-away"/>offline</>,
   notKnown: <span className="off-screen">not known</span>
 };
