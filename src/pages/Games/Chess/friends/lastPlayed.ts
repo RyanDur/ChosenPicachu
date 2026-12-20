@@ -21,7 +21,7 @@ const daysBetween = (at: number, now: number): number =>
 
 const said = (at: number, now: number): string => {
   const ago = daysBetween(at, now);
-  const {unit, days} = maybe(longestFirst.find(span => ago >= span.days)).orElse(day);
+  const {unit, days} = maybe(longestFirst.find(stretch => ago >= stretch.days)).orElse(day);
   return inWords.format(-Math.floor(ago / days), unit);
 };
 
