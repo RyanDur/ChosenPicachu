@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {has, is, not} from '@ryandur/sand';
 
-type BoardsListed = 'Your boards' | 'Anonymous boards on this browser';
+export type BoardsListed = 'Your boards' | 'Anonymous boards on this browser';
 
 const anonymous: BoardsListed = 'Anonymous boards on this browser';
 
@@ -31,8 +31,8 @@ const continuesTheFirst = async (): Promise<void> =>
 const replaysTheFirst = async (): Promise<void> =>
   userEvent.click(within((await cards())[0]).getByRole('link', {name: 'Replay'}));
 
-const tagsOfTheFirst = async (): Promise<(string | null)[]> =>
-  within(within((await cards())[0]).getByRole('list', {name: 'How this game was set up'})).getAllByRole('listitem')
+const tagsOfTheFirst = async (listed: BoardsListed = anonymous): Promise<(string | null)[]> =>
+  within(within((await cards(listed))[0]).getByRole('list', {name: 'How this game was set up'})).getAllByRole('listitem')
     .map(tag => tag.textContent);
 
 const boardsHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {name: 'Boards'});

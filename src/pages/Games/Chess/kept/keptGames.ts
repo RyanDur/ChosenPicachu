@@ -1,14 +1,21 @@
 import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {keptJson} from '../keptJson';
-import {Game, squares} from '../model';
+import {Game, Side, squares} from '../model';
 import {StorageRefusal, storageRefusal} from '../storageRefusal';
 
-export type KeptGame = Pick<Game, 'moves' | 'ending'> & {
+export type GameKind = {readonly type: 'local'} | {
+  readonly type: 'computer';
+  readonly level: number;
+  readonly side: Side;
+};
+
+export type PlayedGame = GameKind & Pick<Game, 'moves' | 'ending'> & {
   readonly id: string;
   readonly lastPlayed: number;
-  readonly owner?: string;
 };
+
+export type KeptGame = PlayedGame & {readonly owner?: string};
 
 export type Shelf = {readonly games: readonly KeptGame[]; readonly unreadable: readonly string[]};
 
@@ -27,19 +34,26 @@ const move = schema.object({
   optional: {becomes: schema.literalUnion('queen', 'rook', 'bishop', 'knight')}
 });
 
+const side = schema.literalUnion('white', 'black');
+
 const ending = schema.oneOf(
-  schema.object({required: {type: schema.literal('resigned'), side: schema.literalUnion('white', 'black')}}),
+  schema.object({required: {type: schema.literal('resigned'), side}}),
   schema.object({required: {type: schema.literal('drawn')}}),
   schema.object({required: {type: schema.literal('drawClaimed')}})
 );
 
-const written = schema.object({
-  required: {lastPlayed: schema.number, moves: schema.array(move)},
-  optional: {ending, owner: schema.string}
-});
+const played = {lastPlayed: schema.number, moves: schema.array(move)};
+
+const leftOut = {ending, owner: schema.string};
+
+// games kept before there were kinds say none, and were all local
+const written = schema.oneOf(
+  schema.object({required: {...played, type: schema.literal('computer'), level: schema.number, side}, optional: leftOut}),
+  schema.object({required: played, optional: {...leftOut, type: schema.literal('local')}})
+);
 
 const gameIn = (id: string, text: string): Maybe<KeptGame> =>
-  keptJson.readBy(written)(text).map((game): KeptGame => ({id, ...game}));
+  keptJson.readBy(written)(text).map((game): KeptGame => ({id, type: 'local', ...game}));
 
 const entriesIn = ({localStorage}: Browser): readonly Entry[] =>
   Array.from({length: localStorage.length}, (_, at) => maybe(localStorage.key(at)).orElse(''))

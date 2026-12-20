@@ -5,8 +5,10 @@ import {openedGame} from '../openedGame';
 import {TheGame} from './theGame';
 
 export const StillGame: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
-  const played = openedGame.from(useKeptGames().gameOn(id));
-  return <TheGame.Provider value={{...useContext(TheGame), id, played, reading: game.read(played)}}>
+  const kept = useKeptGames().gameOn(id);
+  const played = openedGame.from(kept);
+  const kind = openedGame.kindOf(kept);
+  return <TheGame.Provider value={{...useContext(TheGame), id, kind, played, reading: game.read(played)}}>
     {children}
   </TheGame.Provider>;
 };

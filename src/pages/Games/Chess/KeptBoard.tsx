@@ -1,19 +1,22 @@
 import {FC, useId} from 'react';
 import {classes} from '@components';
+import {unions} from '@components/unions';
 import {CarriedLink} from '@navigation/carried-link';
-import {game, pieces} from './model';
+import {game} from './model';
 import {useChessGame} from './Context';
 import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
 import {copyings, useCopying} from './copying';
 import {CopyToYourBoards} from './CopyToYourBoards';
+import {gameSetUp} from './gameSetUp';
 import {removals, useRemoval} from './removal';
 import {RemovalQuestion} from './RemovalQuestion';
 import {movesCounted} from './movesCounted';
 import {standingLook} from './standingLook';
+import {turnedBoard} from './turnedBoard';
 
 export const KeptBoard: FC = () => {
-  const {id, played, reading} = useChessGame();
+  const {id, kind, played, reading} = useChessGame();
   const {removal, dispatch} = useRemoval();
   const {dispatch: dispatchCopying} = useCopying();
   const asksToRemove = (): void => {
@@ -25,14 +28,17 @@ export const KeptBoard: FC = () => {
   const movesPlayedId = useId();
   const gameInWords = `${standingId} ${movesPlayedId}`;
   return <li className={classes.of('board-card club-outlined rounded-corners', ended ? 'club-settled' : 'card')}>
-    <BoardDiagram/>
-    <h5 className="paragraph bold">White against Black</h5>
+    <BoardDiagram className={unions.someCaseOf(kind, 'type', {
+      computer: ({side}): string => turnedBoard.withAtTheBottom(side)
+    }).orElse(undefined)}/>
+    <h5 className="paragraph bold">{gameSetUp.title(kind)}</h5>
     <ul className="board-tags" aria-label="How this game was set up">
-      <li className="board-tag card club-outlined round-ended caption">local</li>
+      {gameSetUp.tags(kind).map(tag =>
+        <li key={tag} className="board-tag card club-outlined round-ended caption">{tag}</li>)}
     </ul>
     {ended
       ? <p className="paragraph bold" id={standingId}>{reading.said()}</p>
-      : <p className={standingLook} id={standingId}>{pieces.sideNamed(game.turn(played))} to move</p>}
+      : <p className={standingLook} id={standingId}>{gameSetUp.toMove(kind, game.turn(played))}</p>}
     <p className="caption" id={movesPlayedId}>{movesCounted.said(played.moves)} played.</p>
     {removals.asksAbout(removal, id) ? <RemovalQuestion/> : <section className="board-ways">
       <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',

@@ -3,7 +3,7 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
 import {KeptGame, keptGames} from '..';
 
-const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
+const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
 const shelfIn = (page: Page) => keptGames.readFrom(page).orElse({games: [], unreadable: []});
 
@@ -36,6 +36,24 @@ describe('the games kept in a browser', () => {
     page.localStorage.setItem(keptGames.keyOf('one'), '{"lastPlayed":1,"moves":[{"from":"e2","to":"e4"}]}');
 
     expect(shelfIn(page).games).toEqual([afterOneMove]);
+  });
+
+  test('should hold a game against the computer, with its level and the side played', () => {
+    const page = freshBrowser().tab();
+    const againstTheComputer: KeptGame = {...afterOneMove, type: 'computer', level: 3, side: 'white'};
+
+    keptGames.writeTo(page, againstTheComputer);
+
+    expect(shelfIn(page).games).toEqual([againstTheComputer]);
+  });
+
+  test('should name a game against the computer that has lost its level', () => {
+    const page = freshBrowser().tab();
+    page.localStorage.setItem(
+      keptGames.keyOf('torn'), '{"type":"computer","side":"white","lastPlayed":1,"moves":[]}'
+    );
+
+    expect(shelfIn(page)).toEqual({games: [], unreadable: ['torn']});
   });
 
   test('should hold how the players ended a game', () => {

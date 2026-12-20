@@ -8,10 +8,10 @@ import {chessReplay} from '../Chess/__test_support/chessReplay';
 import {removalQuestion} from '../Chess/__test_support/removalQuestion';
 import {KeptGame, keptGames} from '../Chess/kept';
 
-const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
+const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
 const afterTwoMoves: KeptGame = {
-  id: 'two', lastPlayed: 2, moves: [{from: 'd2', to: 'd4'}, {from: 'd7', to: 'd5'}]
+  type: 'local', id: 'two', lastPlayed: 2, moves: [{from: 'd2', to: 'd4'}, {from: 'd7', to: 'd5'}]
 };
 
 const openWithTwoGames = (): Tab => {

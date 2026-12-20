@@ -11,7 +11,7 @@ type PlayThrough = 'Play it through from here' | 'Play it through from the start
 type Arrow = 'To the start of the game' | 'Back one move' | 'Forward one move' | 'To the end of the game';
 
 const fourMoves: KeptGame = {
-  id: 'finished',
+  type: 'local', id: 'finished',
   lastPlayed: 1,
   moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}, {from: 'g1', to: 'f3'}, {from: 'b8', to: 'c6'}],
   ending: {type: 'resigned', side: 'white'}
