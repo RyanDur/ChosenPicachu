@@ -4,8 +4,9 @@ import {storageRefused} from '@__test_support/storageRefused';
 import {keptSignIn} from '../keptSignIn';
 
 const noon = Date.UTC(2026, 11, 19, 12);
-const signedIn = {token: 'lio_madeUp', name: 'Ryan_D', ends: noon + 1};
-const another = {token: 'lio_another', name: 'Grace', ends: noon + 1};
+const given = ['board:play', 'follow:read'];
+const signedIn = {token: 'lio_madeUp', name: 'Ryan_D', ends: noon + 1, permissions: given};
+const another = {token: 'lio_another', name: 'Grace', ends: noon + 1, permissions: given};
 
 const blockedTab = storageRefused.altogether(freshBrowser().tab());
 
@@ -23,6 +24,15 @@ describe('the sign-in kept in this browser', () => {
     keptSignIn.writeTo(page, signedIn, false);
 
     expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...signedIn, kept: false});
+  });
+
+  test('should have been given only the games when it was kept before permissions were', () => {
+    const page = freshBrowser().tab();
+    const {token, name, ends} = signedIn;
+    page.localStorage.setItem(keptSignIn.storageKey, JSON.stringify({token, name, ends}));
+
+    expect(keptSignIn.readFrom(page, noon).orNull())
+      .toEqual({token, name, ends, permissions: ['board:play'], kept: true});
   });
 
   test('should tell a sign-in kept on this computer from one that ends with the tab', () => {

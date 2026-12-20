@@ -39,7 +39,7 @@ export const SignInDialog: FC<SignInDialogProps> = ({id, ...watched}) => {
           <a className="signpost reachable" href={`${lichessDomain}/password/reset`}>Forgot your password?</a>
         </p>
         {not(leavings.isRefused(leaving)) && <p className="sign-in-part field caption">
-          Lichess will ask whether this site may play games for you.</p>}
+          Lichess will ask whether this site may play games for you and read who you follow.</p>}
         <output className="sign-in-trouble field paragraph alarm-ink">{leavings.said(leaving)}</output>
         <button type="button" className="sign-in-part path sub-title bold attentive field hairline-outline ink reachable"
           commandfor={id} command="close">Cancel</button>

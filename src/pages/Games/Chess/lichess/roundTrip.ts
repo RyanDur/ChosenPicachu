@@ -4,6 +4,7 @@ import type {Page} from '@page';
 import {keptJson} from '../keptJson';
 import {StorageRefusal} from '../storageRefusal';
 import {clientId} from './clientId';
+import {permissions} from './permissions';
 import {proofKey} from './proofKey';
 
 type Browser = Pick<Page, 'sessionStorage'>;
@@ -16,6 +17,7 @@ type Approved = {
   readonly secret: string;
   readonly from: string;
   readonly keep: boolean;
+  readonly permissions: readonly string[];
 };
 
 export type Back = Approved | {readonly type: 'declined'; readonly from: string} | {
@@ -27,13 +29,12 @@ export type WhyNotLeft = StorageRefusal | 'insecure';
 
 const storageKey = 'lichess-round-trip';
 
-const permission = 'board:play';
-
 const written = schema.object({
-  required: {secret: schema.string, state: schema.string, from: schema.string, keep: schema.boolean}
+  required: {secret: schema.string, state: schema.string, from: schema.string, keep: schema.boolean},
+  optional: {permissions: schema.array(schema.string)}
 });
 
-type Left = schema.Output<typeof written>;
+type Left = Readonly<Omit<schema.Output<typeof written>, 'permissions'>> & {readonly permissions?: readonly string[]};
 
 const takenFrom = (browser: Browser): Maybe<Left> => attempt(() => {
   const text = browser.sessionStorage.getItem(storageKey);
@@ -44,7 +45,10 @@ const takenFrom = (browser: Browser): Maybe<Left> => attempt(() => {
 const leavingFrom = (
   browser: Browser & Pick<Page, 'crypto'>, {lichess, returnTo, from, keep}: Trip
 ): Result.Async<string, WhyNotLeft> => {
-  const left: Left = {secret: proofKey.secret(browser.crypto), state: proofKey.secret(browser.crypto), from, keep};
+  const left: Left = {
+    secret: proofKey.secret(browser.crypto), state: proofKey.secret(browser.crypto), from, keep,
+    permissions: permissions.asked
+  };
   return proofKey.challengeFor(browser.crypto, left.secret).mBind(challenge => {
     const address = `${lichess}/oauth?${new URLSearchParams({
       response_type: 'code',
@@ -52,7 +56,7 @@ const leavingFrom = (
       redirect_uri: returnTo,
       code_challenge_method: 'S256',
       code_challenge: challenge,
-      scope: permission,
+      scope: permissions.inWords(permissions.asked),
       state: left.state
     }).toString()}`;
     return tryCatch(() => browser.sessionStorage.setItem(storageKey, JSON.stringify(left)), () => undefined).either(
@@ -64,11 +68,13 @@ const leavingFrom = (
 
 const nobodyLeft: Back = {type: 'refused'};
 
-const answeredTo = ({secret, state, from, keep}: Left, answer: URLSearchParams): Back => {
+const answeredTo = (
+  {secret, state, from, keep, permissions: asked = permissions.givenBeforeTheyWereKept}: Left, answer: URLSearchParams
+): Back => {
   if (answer.get('state') !== state) return {type: 'refused', from};
   if (answer.get('error') === 'access_denied') return {type: 'declined', from};
   return maybe(answer.get('code'))
-    .map((code): Back => ({type: 'approved', code, secret, from, keep}))
+    .map((code): Back => ({type: 'approved', code, secret, from, keep, permissions: asked}))
     .orElse({type: 'refused', from});
 };
 

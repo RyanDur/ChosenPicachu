@@ -20,7 +20,7 @@ const left = async (page: Page): Promise<URLSearchParams> =>
 const asked = (sent: URLSearchParams, name: string): string => maybe(sent.get(name)).orElse('');
 
 describe('the round trip to Lichess', () => {
-  test('should ask Lichess for a code, and only to play games', async () => {
+  test('should ask Lichess for a code, to play games and to read who the player follows', async () => {
     const page = freshBrowser().tab();
     const address = new URL(await roundTrip.leavingFrom(page, trip).orElse('https://never.left'));
 
@@ -30,7 +30,7 @@ describe('the round trip to Lichess', () => {
       client_id: 'ryandur.github.io/ChosenPicachu',
       redirect_uri: 'https://site.test/games/',
       code_challenge_method: 'S256',
-      scope: 'board:play'
+      scope: 'board:play follow:read'
     });
   });
 
@@ -41,8 +41,19 @@ describe('the round trip to Lichess', () => {
     const back = roundTrip.backTo(page, `?code=given&state=${asked(sent, 'state')}`);
 
     expect(back.orNull()).toEqual({
-      type: 'approved', code: 'given', secret: expect.any(String), from: trip.from, keep: true
+      type: 'approved', code: 'given', secret: expect.any(String), from: trip.from, keep: true,
+      permissions: ['board:play', 'follow:read']
     });
+  });
+
+  test('should come back with only the games when the player left before more was asked', () => {
+    const page = freshBrowser().tab();
+    page.sessionStorage.setItem('lichess-round-trip',
+      JSON.stringify({secret: 'made up', state: 'the same', from: trip.from, keep: true}));
+
+    const back = roundTrip.backTo(page, '?code=given&state=the same');
+
+    expect(back.orNull()).toMatchObject({type: 'approved', permissions: ['board:play']});
   });
 
   test('should come back with the secret the challenge was made from', async () => {

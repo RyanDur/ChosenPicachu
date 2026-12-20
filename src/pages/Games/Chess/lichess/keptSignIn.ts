@@ -3,6 +3,7 @@ import * as schema from 'schemawax';
 import {keptJson} from '../keptJson';
 import {StorageRefusal, storageRefusal} from '../storageRefusal';
 import {SignedIn} from './account';
+import {permissions} from './permissions';
 
 type Shelf = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
@@ -15,13 +16,20 @@ const storageKey = 'lichess-sign-in';
 const trialKey = 'lichess-sign-in-trial';
 
 // "Make sure your application can handle at least 512 characters", lichess-org/api, doc/specs/lichess-api.yaml
-const longSignIn: SignedIn = {token: 'x'.repeat(512), name: 'x'.repeat(30), ends: Number.MAX_SAFE_INTEGER};
+const longSignIn: SignedIn = {
+  token: 'x'.repeat(512), name: 'x'.repeat(30), ends: Number.MAX_SAFE_INTEGER, permissions: permissions.asked
+};
 
-const written = schema.object({required: {token: schema.string, name: schema.string, ends: schema.number}});
+const written = schema.object({
+  required: {token: schema.string, name: schema.string, ends: schema.number},
+  optional: {permissions: schema.array(schema.string)}
+});
 
 const signInOn = (shelf: () => Shelf): Maybe<SignedIn> => attempt(() => shelf().getItem(storageKey))
   .mBind(text => maybe(text))
-  .mBind(keptJson.readBy(written));
+  .mBind(keptJson.readBy(written))
+  .map(({permissions: given = permissions.givenBeforeTheyWereKept, ...signedIn}): SignedIn =>
+    ({...signedIn, permissions: given}));
 
 const tokensIn = (browser: Browser): readonly string[] =>
   [signInOn(() => browser.sessionStorage), signInOn(() => browser.localStorage)]

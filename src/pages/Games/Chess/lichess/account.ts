@@ -5,7 +5,12 @@ import {bearing} from './bearing';
 import {clientId} from './clientId';
 import {patience} from './patience';
 
-export type SignedIn = {readonly token: string; readonly name: string; readonly ends: number};
+export type SignedIn = {
+  readonly token: string;
+  readonly name: string;
+  readonly ends: number;
+  readonly permissions: readonly string[];
+};
 
 export type NotSignedIn = 'busy' | 'silent' | 'refused';
 
@@ -14,6 +19,7 @@ type Approval = {
   readonly code: string;
   readonly secret: string;
   readonly returnTo: string;
+  readonly permissions: readonly string[];
   readonly now: number;
 };
 
@@ -57,14 +63,18 @@ const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Asy
       return asyncFailure<HTTPError, string>(error);
     });
 
-const signIn = ({lichess, code, secret, returnTo, now}: Approval): Result.Async<SignedIn, NotSignedIn> => {
+const signIn = (
+  {lichess, code, secret, returnTo, permissions, now}: Approval
+): Result.Async<SignedIn, NotSignedIn> => {
   const signal = patience.runsOutAfter(patience.whenStaying);
   return http.postForm<unknown>(`${lichess}/api/token`, {
     grant_type: 'authorization_code', code, code_verifier: secret, redirect_uri: returnTo, client_id: clientId
   }, {signal})
     .mBind(decoded.by(tokenGiven))
     .mBind(({access_token: token, expires_in: seconds}) => nameOf(lichess, token, signal)
-      .map((name): SignedIn => ({token, name, ends: now + seconds * millisecondsInASecond})))
+      .map((name): SignedIn => ({
+        token, name, ends: now + seconds * millisecondsInASecond, permissions
+      })))
     .or(error => asyncFailure(whyNot(error)));
 };
 
