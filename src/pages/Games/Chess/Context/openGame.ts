@@ -37,8 +37,8 @@ const told = (open: OpenGame, {notKept}: KeepingTold): OpenGame => ({
   everKept: open.everKept || not(has(notKept))
 });
 
-const isSameMove = (one: Move, other?: Move): boolean =>
-  one.from === other?.from && one.to === other.to && one.becomes === other.becomes;
+const isSameMove = (one: Move, other: Move): boolean =>
+  one.from === other.from && one.to === other.to && one.becomes === other.becomes;
 
 const areSameMoves = (some: readonly Move[], others: readonly Move[]): boolean =>
   some.length === others.length && some.every((move, at) => isSameMove(move, others[at]));
@@ -144,7 +144,8 @@ export const openGame = ({opened, isKept, keep, plays}: Opening): OpenGameStore 
   });
   held.subscribe((previous, current, dispatch) => {
     const {out} = current();
-    if (out && out !== previous.out) plays?.(out.move).onFailure(why => dispatch(openGameChange.notPlayed(out, why)));
+    maybe(out === previous.out ? undefined : out).and(maybe(plays)).map(([sent, play]) =>
+      play(sent.move).onFailure(why => dispatch(openGameChange.notPlayed(sent, why))));
   });
   return Object.freeze({
     get state() {
