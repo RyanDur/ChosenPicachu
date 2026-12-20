@@ -1,0 +1,101 @@
+import {asyncFailure, maybe, Maybe, Result} from '@ryandur/sand';
+import * as schema from 'schemawax';
+import {store} from '@components/store';
+import {decoded, http, HTTPError} from '@transport';
+import {keptJson} from '../keptJson';
+import {fen, Position, ToldEnding} from '../model';
+import {bearing} from './bearing';
+import {opponents, Opponents} from './opponents';
+import {patience} from './patience';
+import {reportedEnding} from './reportedEnding';
+import {Requests} from './requests';
+
+export type GameGoing = Opponents & {readonly id: string; readonly position: Position};
+
+export type GameFinished = GameGoing & {readonly ending: ToldEnding; readonly lastPlayed: number};
+
+export type GamesListed = {readonly going: readonly GameGoing[]; readonly finished: readonly GameFinished[]};
+
+export type WhyNotListed = 'signInEnded' | 'busy' | 'silent';
+
+type Asked = Requests & {readonly lichess: string; readonly token: string; readonly name: string};
+
+const newest = '50';
+
+const side = schema.literalUnion('white', 'black');
+
+const standardChess = schema.literal('standard');
+
+const playingNow = schema.object({required: {nowPlaying: schema.array(schema.unknown)}});
+
+const goingAgainstTheComputer = schema.object({required: {
+  gameId: schema.string,
+  color: side,
+  fen: schema.string,
+  variant: schema.object({required: {key: standardChess}}),
+  opponent: schema.object({required: {ai: schema.number}})
+}});
+
+const over = schema.object({
+  required: {
+    id: schema.string,
+    variant: standardChess,
+    status: schema.string,
+    lastMoveAt: schema.number,
+    lastFen: schema.string,
+    players: schema.object({required: opponents.seats})
+  },
+  optional: {winner: side}
+});
+
+const reasons: Partial<Record<HTTPError, WhyNotListed>> = {
+  [HTTPError.UNAUTHORIZED]: 'signInEnded',
+  [HTTPError.TOO_MANY_REQUESTS]: 'busy'
+};
+
+const readable = <T>(read: readonly Maybe<T>[]): readonly T[] =>
+  read.flatMap(found => found.map((game): readonly T[] => [game]).orElse([]));
+
+const goingIn = (written: unknown): Maybe<GameGoing> =>
+  maybe(goingAgainstTheComputer.decode(written)).mBind(({gameId: id, color, opponent: {ai: level}, fen: stands}) =>
+    fen.readFrom(stands).map((position): GameGoing => ({id, side: color, level, position})));
+
+const finishedIn = (line: string): Maybe<GameFinished> =>
+  keptJson.readBy(over)(line).mBind(({id, players, status, winner, lastMoveAt: lastPlayed, lastFen}) =>
+    opponents.sittingIn(players).and(fen.readFrom(lastFen)).mBind(([playing, position]) =>
+      maybe(reportedEnding.from({status, winner, toMove: position.turn}))
+        .map((ending): GameFinished => ({id, ...playing, position, ending, lastPlayed}))));
+
+const stillGoing = ({ask, lichess, token}: Asked): Result.Async<readonly GameGoing[], HTTPError> =>
+  ask(() => http.get<unknown>(
+    `${lichess}/api/account/playing?nb=${newest}`,
+    {...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)}
+  ))
+    .mBind(decoded.by(playingNow))
+    .map(({nowPlaying}) => readable(nowPlaying.map(goingIn)));
+
+// Lichess never rates a game against its computer, so only casual games are asked for
+const finishedOnes = new URLSearchParams({
+  max: newest,
+  rated: 'false',
+  perfType: 'ultraBullet,bullet,blitz,rapid,classical,correspondence',
+  lastFen: 'true',
+  moves: 'false',
+  tags: 'false'
+}).toString();
+
+const finished = ({ask, lichess, token, name}: Asked): Result.Async<readonly GameFinished[], HTTPError> => {
+  const lines = store<readonly string[], string>({slice: {initial: [], reduce: (heard, line) => [...heard, line]}});
+  const {headers} = bearing(token);
+  return ask(() => http.lines(`${lichess}/api/games/user/${encodeURIComponent(name)}?${finishedOnes}`, lines.dispatch, {
+    headers: {...headers, accept: 'application/x-ndjson'},
+    signal: patience.runsOutAfter(patience.whenStaying)
+  })).map(() => readable(lines.state.map(finishedIn)));
+};
+
+const list = (asked: Asked): Result.Async<GamesListed, WhyNotListed> =>
+  stillGoing(asked)
+    .mBind(going => finished(asked).map((ended): GamesListed => ({going, finished: ended})))
+    .or(error => asyncFailure(maybe(reasons[error]).orElse('silent')));
+
+export const gamesOnLichess = {list};
