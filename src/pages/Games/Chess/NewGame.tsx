@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, useId} from 'react';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
@@ -40,6 +40,7 @@ export const NewGame: FC = () => {
   const {challenge, sends, choosesAnotherGame} = useChallenge();
   const {clock} = useNewGameClock();
   const {isTooFast} = useTooFastOnline();
+  const friendForm = useId();
 
   const asksTheComputer = (): void => {
     if (isTooFast) return;
@@ -71,7 +72,7 @@ export const NewGame: FC = () => {
         choices={colors} chosen={color} onChosen={playing} disabled={against === 'someoneHere'}/>
       <ClockChoice/>
     </LegendLook.Provider>
-    <FriendField onEntered={challengesThem}/>
+    <FriendField form={friendForm} onEntered={challengesThem}/>
     <p className="new-game-said paragraph muted-ink">
       <output>
         {against === 'computer' && <SaidOnceSignedIn signInFirst="Lichess’s computer needs you signed in.">
@@ -89,7 +90,7 @@ export const NewGame: FC = () => {
     {against === 'computer' && <StartOnline isHeldBack={isTooFast || starts.isAsking(start)} onStart={asksTheComputer}>
       Start a game</StartOnline>}
     {against === 'friend' && <StartOnline isHeldBack={isTooFast || challenges.isAsking(challenge)}
-      onStart={challengesThem}>Challenge</StartOnline>}
+      form={friendForm}>Challenge</StartOnline>}
     {against === 'someoneHere' && <StartHere/>}
   </section>;
 };
