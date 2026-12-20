@@ -21,9 +21,9 @@ type Asked = AsThePlayer & {
   readonly clock?: Clock;
 };
 
-type Resigning = AsThePlayer & {readonly id: string};
+type OfTheGame = AsThePlayer & {readonly id: string};
 
-type Moving = Resigning & {readonly move: Move};
+type Moving = OfTheGame & {readonly move: Move};
 
 export type StartedGame = {readonly id: string; readonly side: Side};
 
@@ -62,7 +62,7 @@ const reasonsNotTaken: Partial<Record<HTTPError, WhyNotTaken>> = {
 };
 
 const tellsTheGame = (
-  {lichessRequests, lichess, token, id}: Resigning, what: string
+  {lichessRequests, lichess, token, id}: OfTheGame, what: string
 ): Result.Async<void, WhyNotTaken> =>
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/board/game/${id}/${what}`,
@@ -75,6 +75,10 @@ const tellsTheGame = (
 const play = ({move, ...asked}: Moving): Result.Async<void, WhyNotTaken> =>
   tellsTheGame(asked, `move/${uciMoves.written(move)}`);
 
-const resign = (asked: Resigning): Result.Async<void, WhyNotTaken> => tellsTheGame(asked, 'resign');
+const resign = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => tellsTheGame(asked, 'resign');
 
-export const onlineGame = {startAgainstTheComputer, play, resign};
+const agreesToADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => tellsTheGame(asked, 'draw/yes');
+
+const declinesADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => tellsTheGame(asked, 'draw/no');
+
+export const onlineGame = {startAgainstTheComputer, play, resign, agreesToADraw, declinesADraw};

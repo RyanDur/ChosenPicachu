@@ -21,6 +21,8 @@ export type ThePlayer = {
   readonly startsComputerGame: (asked: GameAsked) => Result.Async<PlayersGame, WhyNotStarted>;
   readonly playsMove: (made: MoveMade) => Result.Async<void, WhyNotTaken>;
   readonly resignsGame: (id: string) => Result.Async<void, WhyNotTaken>;
+  readonly agreesToADraw: (id: string) => Result.Async<void, WhyNotTaken>;
+  readonly declinesADraw: (id: string) => Result.Async<void, WhyNotTaken>;
   readonly followsGame: (id: string, tell: (news: GameNews) => void) => () => void;
   readonly listsGames: (leaving: AbortSignal) => Result.Async<GamesListed, WhyNotListed>;
   readonly friendsPermission: () => FriendsPermission;
@@ -42,6 +44,8 @@ export const ThePlayer = createContext<ThePlayer>({
   startsComputerGame: () => asyncFailure('signedOut'),
   playsMove: () => asyncFailure('signedOut'),
   resignsGame: () => asyncFailure('signedOut'),
+  agreesToADraw: () => asyncFailure('signedOut'),
+  declinesADraw: () => asyncFailure('signedOut'),
   followsGame: () => () => undefined,
   listsGames: () => asyncFailure('signedOut'),
   friendsPermission: () => 'notGiven',

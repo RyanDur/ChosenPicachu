@@ -99,6 +99,37 @@ describe('resigning a game on Lichess', () => {
   });
 });
 
+describe('answering about a draw in a game on Lichess', () => {
+  const draws = `${lichess}/api/board/game/:id/draw/:answer`;
+
+  const asked = () => ({lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'});
+
+  const answersHeard = (): unknown[] => {
+    const sent: unknown[] = [];
+    server.use(http.post(draws, ({params, request}) => {
+      sent.push({...params, authorization: request.headers.get('authorization')});
+      return HttpResponse.json({ok: true});
+    }));
+    return sent;
+  };
+
+  test('should say yes to the game, as the player, to offer or accept one', async () => {
+    const sent = answersHeard();
+
+    await onlineGame.agreesToADraw(asked()).value;
+
+    expect(sent).toEqual([{id: 'Xe0KZgVJ', answer: 'yes', authorization: 'Bearer lio_madeUp'}]);
+  });
+
+  test('should say no to the game, as the player, to decline one', async () => {
+    const sent = answersHeard();
+
+    await onlineGame.declinesADraw(asked()).value;
+
+    expect(sent).toEqual([{id: 'Xe0KZgVJ', answer: 'no', authorization: 'Bearer lio_madeUp'}]);
+  });
+});
+
 describe('playing a move in a game on Lichess', () => {
   const moves = `${lichess}/api/board/game/:id/move/:move`;
 

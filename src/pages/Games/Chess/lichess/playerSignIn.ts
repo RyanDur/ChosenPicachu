@@ -78,12 +78,14 @@ export type GameAsked = {readonly level: number; readonly color: ColorAsked; rea
 
 export type MoveMade = {readonly id: string; readonly move: Move};
 
+type GameNamed = {readonly id: string; readonly lichess: string};
+
 export type PlayersGame = StartedGame & {readonly player: string};
 
 type NotAsked = 'signedOut' | 'signInEnded';
 
 type Followed = {
-  readonly following: {readonly id: string; readonly lichess: string};
+  readonly following: GameNamed;
   readonly tell: (news: GameNews) => void;
   readonly stopping: AbortSignal;
   readonly noMoreComes: () => void;
@@ -120,11 +122,11 @@ export type PlayerSignIn = {
     asked: GameAsked & {readonly lichess: string}
   ) => Result.Async<PlayersGame, WhyNotStarted>;
   readonly playsMove: (made: MoveMade & {readonly lichess: string}) => Result.Async<void, WhyNotTaken>;
-  readonly resignsGame: (
-    asked: {readonly id: string; readonly lichess: string}
-  ) => Result.Async<void, WhyNotTaken>;
+  readonly resignsGame: (asked: GameNamed) => Result.Async<void, WhyNotTaken>;
+  readonly agreesToADraw: (asked: GameNamed) => Result.Async<void, WhyNotTaken>;
+  readonly declinesADraw: (asked: GameNamed) => Result.Async<void, WhyNotTaken>;
   readonly followsGame: (
-    asked: {readonly id: string; readonly lichess: string}, tell: (news: GameNews) => void
+    asked: GameNamed, tell: (news: GameNews) => void
   ) => () => void;
   readonly listsGames: (
     asked: {readonly lichess: string; readonly leaving: AbortSignal}
@@ -289,6 +291,10 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       onlineGame.play({...made, lichessRequests, token})),
     resignsGame: asked => asThePlayer<void, WhyNotTaken>(({token}) =>
       onlineGame.resign({...asked, lichessRequests, token})),
+    agreesToADraw: asked => asThePlayer<void, WhyNotTaken>(({token}) =>
+      onlineGame.agreesToADraw({...asked, lichessRequests, token})),
+    declinesADraw: asked => asThePlayer<void, WhyNotTaken>(({token}) =>
+      onlineGame.declinesADraw({...asked, lichessRequests, token})),
     followsGame: (following, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, game: following.id}, {
         follow: noMoreComes => {
