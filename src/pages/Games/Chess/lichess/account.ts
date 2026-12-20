@@ -3,9 +3,9 @@ import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
 import {bearing} from './bearing';
 import {clientId} from './clientId';
-import {WhyNotKnown} from './friendsOnLichess';
 import {patience} from './patience';
 import {Requests} from './requests';
+import {WhyNotKnown, whyNotKnown} from './whyNotKnown';
 
 export type SignedIn = {
   readonly token: string;
@@ -44,12 +44,6 @@ const reasons: Partial<Record<HTTPError, NotSignedIn>> = {
   [HTTPError.NETWORK_ERROR]: 'silent'
 };
 
-const whyNotKnown: Partial<Record<HTTPError, WhyNotKnown>> = {
-  [HTTPError.UNAUTHORIZED]: 'signInEnded',
-  [HTTPError.TOO_MANY_REQUESTS]: 'busy',
-  [HTTPError.CANNOT_DECODE]: 'unreadable'
-};
-
 const whyNot = (error: HTTPError): NotSignedIn => maybe(reasons[error]).orElse('refused');
 
 const takenBack = (lichess: string, token: string, signal: AbortSignal): Result.Async<void, never> =>
@@ -76,7 +70,7 @@ const accountOf = (lichess: string, token: string, signal: AbortSignal): Result.
 const isAChilds = ({lichessRequests, lichess, token}: Asked): Result.Async<boolean, WhyNotKnown> =>
   lichessRequests.ask(() => accountOf(lichess, token, patience.runsOutAfter(patience.whenStaying)))
     .mBind(decoded.by(childs))
-    .or(error => asyncFailure(maybe(whyNotKnown[error]).orElse('silent')));
+    .or(error => asyncFailure(whyNotKnown.from(error)));
 
 const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<Named, HTTPError> =>
   accountOf(lichess, token, signal)

@@ -3,12 +3,13 @@ import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
 import {ChallengeNews} from './challenge';
 import {WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {GameNews} from './followedGame';
-import {FriendsListed, NowByName, WhyNoFriends, WhyNotKnown, WhyNotSeen} from './friendsOnLichess';
+import {FriendsListed, NowByName, WhyNoFriends, WhyNotSeen} from './friendsOnLichess';
 import {WhyNotListed} from './gamesMissingFor';
 import {GamesListed} from './gamesOnLichess';
 import {KeptSignIn} from './keptSignIn';
 import {FriendAsked, FriendsPermission, GameAsked, MoveMade, PlayersGame} from './playerSignIn';
 import {WhyNotLeft} from './roundTrip';
+import {WhyNotKnown} from './whyNotKnown';
 
 type Who = Pick<KeptSignIn, 'name' | 'kept'>;
 
