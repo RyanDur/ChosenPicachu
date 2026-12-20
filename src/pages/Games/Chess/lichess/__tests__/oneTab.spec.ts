@@ -1,14 +1,17 @@
+import {maybe} from '@ryandur/sand';
 import {oneTab} from '../oneTab';
 
 // jsdom has no locks, and Node's are the same Web Locks a browser has
 const {locks} = await vi.importActual<{locks: LockManager}>('node:worker_threads');
 
-// a browser gives a lock after the script that asked has run on, and Node gives it at once
-const givenLater = new Proxy(locks, {
-  get: (held, name) => async (...asked: unknown[]) => {
-    await Promise.resolve();
-    return Reflect.apply(Reflect.get(held, name), held, asked);
-  }
+// a browser gives a lock in a task of its own, so a tab can leave after the lock is its and before it hears so
+const heardLater = (beforeItHears: () => void = () => undefined) => new Proxy(locks, {
+  get: (held, name) => (lockName: string, options: LockOptions, given: LockGrantedCallback<unknown>) =>
+    Reflect.apply(Reflect.get(held, name), held, [lockName, options, async (lock: Lock | null) => {
+      maybe(lock).map(beforeItHears);
+      await Promise.resolve();
+      return given(lock);
+    }])
 });
 
 const aTab = (game: string, browser: {locks?: LockManager} = {locks}) => {
@@ -88,13 +91,27 @@ describe('one tab following a game', () => {
   });
 
   test('should not follow in a tab that left before the browser gave it the turn', async () => {
-    const {heard, leaves} = aTab('left at once', {locks: givenLater});
+    const {heard, leaves} = aTab('left at once', {locks: heardLater()});
     leaves();
 
-    const next = aTab('left at once', {locks: givenLater});
+    const next = aTab('left at once', {locks: heardLater()});
 
     await vi.waitFor(() => expect(next.heard).toContain('follows'));
     expect(heard).toEqual([]);
+  });
+
+  test('should not follow in a tab that waited its turn and left before it heard the turn was its', async () => {
+    const leaving: (() => void)[] = [];
+    const first = aTab('left in the gap');
+    const second = aTab('left in the gap', {locks: heardLater(() => leaving.forEach(leaves => leaves()))});
+    leaving.push(second.leaves);
+    await vi.waitFor(() => expect([first.heard, second.heard]).toEqual([['follows'], ['waits']]));
+    const third = aTab('left in the gap');
+
+    first.leaves();
+
+    await vi.waitFor(() => expect(third.heard).toEqual(['waits', 'follows']));
+    expect(second.heard).toEqual(['waits']);
   });
 
   test('should follow in every tab of a browser without locks', () => {
