@@ -16,6 +16,7 @@ type FormOptions = {headers?: RequestHeaders; signal?: AbortSignal};
 export type ReadLines = (heard: (line: string) => void) => Result.Async<void, HTTPError>;
 
 const formHeaders: RequestHeaders = {'content-type': 'application/x-www-form-urlencoded'};
+const textHeaders: RequestHeaders = {'content-type': 'text/plain'};
 const formOf = (fields: Record<string, string>): string => new URLSearchParams(fields).toString();
 
 export const http = {
@@ -60,6 +61,10 @@ export const http = {
         .map(answer => asyncSuccess<ReadLines, HTTPError>(heard => linesOf(answer, heard)))
         .orElse(fail(response))),
 
+  postText: <T>(
+    endpoint: string, text: string, {signal}: {signal?: AbortSignal} = {}
+  ): Result.Async<T, HTTPError> => sendWritten(endpoint, text, {headers: textHeaders, signal}).mBind(postAnswer),
+
   put: <T>(endpoint: string, body: unknown): Result.Async<Maybe<T>, HTTPError> =>
     request(endpoint, 'PUT', {body}).mBind(response =>
       maybe(response, isNoContent).map(noBody<T>)
@@ -76,12 +81,16 @@ export const http = {
 };
 
 // sand's requesting writes every body as JSON
+const sendWritten = (
+  endpoint: string, body: string, {headers, signal}: {headers: RequestHeaders; signal?: AbortSignal}
+): Result.Async<Response, HTTPError> =>
+  asyncResult(fetch(endpoint, {method: 'POST', mode: 'cors', headers, body, signal}))
+    .or(() => asyncFailure(HTTPError.NETWORK_ERROR));
+
 const sendForm = (
   endpoint: string, fields: Record<string, string>, {headers, signal}: FormOptions
 ): Result.Async<Response, HTTPError> =>
-  asyncResult(fetch(endpoint, {
-    method: 'POST', mode: 'cors', headers: {...headers, ...formHeaders}, body: formOf(fields), signal
-  })).or(() => asyncFailure(HTTPError.NETWORK_ERROR));
+  sendWritten(endpoint, formOf(fields), {headers: {...headers, ...formHeaders}, signal});
 
 const bodyResult = (response: Response) =>
   asyncResult(response.json()).or(() => asyncFailure(HTTPError.JSON_BODY_ERROR));

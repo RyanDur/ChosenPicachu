@@ -239,3 +239,65 @@ describe('when someone last played a player they follow', () => {
     expect(await move.orNull()).toBe('played');
   });
 });
+
+describe('following a player on Lichess', () => {
+  const follows = `${lichess}/api/rel/follow/iris_moreau`;
+  const theirPage = `${lichess}/api/user/iris_moreau`;
+
+  const follow = async (): Promise<string> => {
+    const {lichessRequests, token} = asked();
+    return (await friendsOnLichess.follow({lichessRequests, lichess, token, name: 'iris_moreau'}).value)
+      .either(() => 'followed', why => why);
+  };
+
+  const isRefused = (status: number): void =>
+    server.use(http.post(follows, () => new HttpResponse(null, {status})));
+
+  const saysOk = (): void => server.use(http.post(follows, () => HttpResponse.json({ok: true})));
+
+  test('should be done once Lichess says they are followed', async () => {
+    saysOk();
+    server.use(http.get(theirPage, ({request}) =>
+      HttpResponse.json({id: 'iris_moreau', following: request.headers.get('authorization') === 'Bearer lio_madeUp'})));
+
+    expect(await follow()).toBe('followed');
+  });
+
+  test('should not be done when Lichess says ok and does not follow them', async () => {
+    saysOk();
+    server.use(http.get(theirPage, () => HttpResponse.json({id: 'iris_moreau', followable: false, following: false})));
+
+    expect(await follow()).toBe('notAdded');
+  });
+
+  test('should not be known when Lichess says ok and no more', async () => {
+    saysOk();
+    refusesAt(theirPage, 429);
+
+    expect(await follow()).toBe('silent');
+  });
+
+  test('should say the sign-in has ended', async () => {
+    isRefused(401);
+
+    expect(await follow()).toBe('signInEnded');
+  });
+
+  test('should say the player has not permitted it', async () => {
+    isRefused(403);
+
+    expect(await follow()).toBe('notPermitted');
+  });
+
+  test('should say Lichess is adding nobody right now', async () => {
+    isRefused(429);
+
+    expect(await follow()).toBe('notNow');
+  });
+
+  test('should say Lichess did not answer', async () => {
+    isRefused(500);
+
+    expect(await follow()).toBe('silent');
+  });
+});
