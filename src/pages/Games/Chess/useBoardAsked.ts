@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {NavigationType, useLocation, useNavigationType} from 'react-router';
+import {ids} from '@components';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {chessPlaces} from './chessPlaces';
 
@@ -7,7 +8,7 @@ type Sitting = {readonly visit: string; readonly newGameId: string};
 
 type BoardAsked = {readonly asked: string; readonly id: string};
 
-const sittingDownAt = (visit: string): Sitting => ({visit, newGameId: crypto.randomUUID()});
+const sittingDownAt = (visit: string): Sitting => ({visit, newGameId: ids.fresh()});
 
 export const useBoardAsked = (): BoardAsked => {
   const {'games-board': asked = ''} = useDecodedSearchParams(chessPlaces.boardParam);

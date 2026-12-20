@@ -1,3 +1,4 @@
+import {ids} from '@components';
 import {Placement} from './placement';
 
 export type Banner = {
@@ -18,7 +19,7 @@ export type BannerChange =
 
 export const bannerChange = {
   raised: (message: string): BannerRaised =>
-    ({type: 'raised', banner: {id: crypto.randomUUID(), message, leaving: false}}),
+    ({type: 'raised', banner: {id: ids.fresh(), message, leaving: false}}),
   dismissed: (id: string): BannerDismissed => ({type: 'dismissed', id}),
   lowered: (id: string): BannerLowered => ({type: 'lowered', id}),
   withdrawn: (message: string): BannerWithdrawn => ({type: 'withdrawn', message}),
