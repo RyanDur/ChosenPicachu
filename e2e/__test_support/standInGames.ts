@@ -14,6 +14,8 @@ const computer = {aiLevel: 3};
 // WebKit checks the address a route sends a request on to as another site's, and Lichess lets any site in
 const letsAnySiteIn = {'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization'};
 
+const lineFor = (line: object): string => `${JSON.stringify(line)}\n`;
+
 // a route can only answer in one piece, and Lichess keeps a game's answer open and adds a line to it for each position
 const streamed = async (id: string) => {
   const played: string[] = [];
@@ -22,7 +24,6 @@ const streamed = async (id: string) => {
   const state = () => ({type: 'gameState', moves: played.join(' '), status: 'started', ...endings.at(-1)});
   const sides: Side[] = [];
   const seats = () => sides.includes('black') ? {white: computer, black: player} : {white: player, black: computer};
-  const lineFor = (line: object): string => `${JSON.stringify(line)}\n`;
   const server = createServer((request, response) => {
     if (request.method === 'OPTIONS') {
       response.writeHead(204, letsAnySiteIn).end();
@@ -55,7 +56,27 @@ const streamed = async (id: string) => {
   };
 };
 
+const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+
+const listsOneGoing = async (context: BrowserContext): Promise<void> => {
+  await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: [{
+    gameId: firstGame, color: 'white', fen: afterOneMove, variant: {key: 'standard'}, opponent: {ai: computer.aiLevel}
+  }]}}));
+};
+
+const listsOneFinished = async (context: BrowserContext): Promise<void> => {
+  await context.route('**/lichess/api/games/user/*', route => route.fulfill({
+    contentType: 'application/x-ndjson',
+    body: lineFor({
+      id: firstGame, variant: 'standard', status: 'resign', winner: 'black', lastMoveAt: 1, lastFen: afterOneMove,
+      players: {white: {user: player}, black: computer}
+    })
+  }));
+};
+
 export const standInGames = {
+  listsOneGoing,
+  listsOneFinished,
   address: `games/?games-board=${firstGame}#chess-game`,
   opensFor: async (context: BrowserContext, {side = 'white', id = firstGame}: Opened = {}) => {
     const game = await streamed(id);

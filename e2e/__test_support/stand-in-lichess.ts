@@ -19,6 +19,9 @@ export const standInLichess = {
     await context.route('**/lichess/oauth?*', (route: Route) => route.fulfill(html(asksThePlayer(route.request()))));
     await context.route('**/lichess/logout', route => route.fulfill(html('<h1>Log out of Lichess?</h1>')));
     await context.route('**/lichess/api/account', route => route.fulfill({json: {id: username.toLowerCase(), username}}));
+    await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: []}}));
+    await context.route('**/lichess/api/games/user/*', route =>
+      route.fulfill({contentType: 'application/x-ndjson', body: ''}));
     await context.route('**/lichess/api/token', route => route.fulfill(route.request().method() === 'DELETE'
       ? {status: 204}
       : {json: {token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 31536000}}));
