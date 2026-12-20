@@ -1,4 +1,4 @@
-import {Maybe, not, nothing} from '@ryandur/sand';
+import {Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import type {ChallengeNews, WhyNotSent} from '../lichess';
 
@@ -15,16 +15,19 @@ type Heard = {
 
 type Sent = Ready | Asking | Heard;
 
-export type Challenge = {readonly player: string; readonly needsAFriend: boolean; readonly sent: Sent};
+type TurnedBack = 'noFriend' | 'ownName';
+
+export type Challenge = {readonly player: string; readonly turnedBack: Maybe<TurnedBack>; readonly sent: Sent};
 
 export type ChallengeChange =
   | {readonly type: 'asked'; readonly friend: string}
   | {readonly type: 'heard'; readonly news: ChallengeNews}
   | {readonly type: 'friendNotChosen'}
+  | {readonly type: 'ownNameChosen'}
   | {readonly type: 'otherGameChosen'}
   | {readonly type: 'playerChanged'; readonly player: string};
 
-const initial = (player: string): Challenge => ({player, needsAFriend: false, sent: {type: 'ready'}});
+const initial = (player: string): Challenge => ({player, turnedBack: nothing(), sent: {type: 'ready'}});
 
 const isSamePlayer = (one: string, other: string): boolean => one.toLowerCase() === other.toLowerCase();
 
@@ -47,14 +50,17 @@ const unlessAccepted = (sent: Sent): Sent => unions.someCaseOf(sent, 'type', {
 }).orElse({type: 'ready'});
 
 const reduce = (challenge: Challenge, change: ChallengeChange): Challenge => unions.caseOf(change, 'type', {
-  asked: ({friend}): Challenge => ({...challenge, needsAFriend: false, sent: askedOf(challenge.sent, friend)}),
-  heard: ({news}): Challenge => ({...challenge, needsAFriend: false, sent: heardOf(challenge.sent, news)}),
-  friendNotChosen: (): Challenge => ({...challenge, needsAFriend: true}),
-  otherGameChosen: (): Challenge => ({...challenge, needsAFriend: false, sent: unlessAccepted(challenge.sent)}),
+  asked: ({friend}): Challenge => ({...challenge, turnedBack: nothing(), sent: askedOf(challenge.sent, friend)}),
+  heard: ({news}): Challenge => ({...challenge, turnedBack: nothing(), sent: heardOf(challenge.sent, news)}),
+  friendNotChosen: (): Challenge => ({...challenge, turnedBack: some<TurnedBack>('noFriend')}),
+  ownNameChosen: (): Challenge => ({...challenge, turnedBack: some<TurnedBack>('ownName')}),
+  otherGameChosen: (): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent)}),
   playerChanged: ({player}): Challenge => initial(player)
 });
 
 const isAsking = ({sent}: Challenge): boolean => sent.type === 'asking';
+
+const isOwnName = ({player}: Challenge, friend: string): boolean => isSamePlayer(player, friend);
 
 const sends = (challenge: Challenge, friend: string): boolean =>
   not(isAsking(challenge) || isWaitingFor(challenge.sent, friend));
@@ -63,7 +69,8 @@ const idAccepted = (sent: Sent): Maybe<string> => unions.someCaseOf(sent, 'type'
   heard: ({news}): Maybe<string> => unions.someCaseOf(news, 'type', {accepted: ({id}): string => id})
 }).mBind(accepted => accepted);
 
-const gameAccepted = ({needsAFriend, sent}: Challenge): Maybe<string> => needsAFriend ? nothing() : idAccepted(sent);
+const gameAccepted = ({turnedBack, sent}: Challenge): Maybe<string> =>
+  turnedBack.either(() => nothing(), () => idAccepted(sent));
 
 const notSentSaid = (why: WhyNotSent, friend: string): string => {
   const sentences: Record<WhyNotSent, string> = {
@@ -95,7 +102,13 @@ const sentSaid = (sent: Sent): string => unions.caseOf(sent, 'type', {
   heard: (heard): string => heardSaid(heard)
 });
 
-const said = ({needsAFriend, sent}: Challenge): string => needsAFriend ? 'Choose a friend first.' : sentSaid(sent);
+const turnedBackSaid: Record<TurnedBack, string> = {
+  noFriend: 'Choose a friend first.',
+  ownName: 'You can’t challenge yourself.'
+};
+
+const said = ({turnedBack, sent}: Challenge): string =>
+  turnedBack.map(why => turnedBackSaid[why]).orElse(sentSaid(sent));
 
 export const challenges = {
   initial,
@@ -103,9 +116,11 @@ export const challenges = {
   asked: (friend: string): ChallengeChange => ({type: 'asked', friend}),
   heard: (news: ChallengeNews): ChallengeChange => ({type: 'heard', news}),
   friendNotChosen: (): ChallengeChange => ({type: 'friendNotChosen'}),
+  ownNameChosen: (): ChallengeChange => ({type: 'ownNameChosen'}),
   otherGameChosen: (): ChallengeChange => ({type: 'otherGameChosen'}),
   playerChanged: (player: string): ChallengeChange => ({type: 'playerChanged', player}),
   isAsking,
+  isOwnName,
   sends,
   gameAccepted,
   said
