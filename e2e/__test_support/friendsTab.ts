@@ -19,5 +19,7 @@ export const friendsTab = {
   row: (page: Page, name: string): Locator =>
     page.getByRole('table', {name: 'Who you follow'}).getByRole('row').filter({hasText: name}),
   turn: (page: Page, name: string): Locator => pages(page).getByRole('link', {name}),
+  field: (page: Page): Locator => page.getByRole('searchbox', {name: 'Search your list and Lichess'}),
+  follow: (page: Page, name: string): Locator => page.getByRole('button', {name: `Follow ${name}`}),
   approval: (page: Page): Locator => page.getByRole('button', {name: 'Continue with Lichess'})
 };

@@ -1,6 +1,9 @@
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import type {Friend, FriendsListed, Now, NowByName, WhyNoFriends, WhyNotKnown, WhyNotSeen} from '../lichess';
+import {
+  type Friend, type FriendsListed, lichessIds, type Now, type NowByName, type RatedByName, type WhyNoFriends,
+  type WhyNotFollowed, type WhyNotFound, type WhyNotKnown, type WhyNotSeen
+} from '../lichess';
 
 export type WhyMissing = Exclude<WhyNoFriends, 'signInEnded'>;
 
@@ -19,6 +22,17 @@ export type LastPlayed =
 
 export type Seen = Now | 'notKnown';
 
+export type Finding =
+  | {readonly type: 'found'; readonly term: string; readonly names: readonly string[]}
+  | {readonly type: 'notFound'; readonly term: string; readonly why: WhyNotFound};
+
+export type WhyNotAdded = Exclude<WhyNotFollowed, 'signInEnded' | 'notPermitted'>;
+
+export type Following = {readonly type: 'nobody'} | {readonly type: 'needsApproval'} | {
+  readonly type: 'asking' | 'followed';
+  readonly name: string;
+} | {readonly type: 'notAdded'; readonly name: string; readonly why: WhyNotAdded};
+
 export type FriendsKnown = {
   readonly player: string;
   readonly listing: Listing;
@@ -27,6 +41,11 @@ export type FriendsKnown = {
   readonly seen: ReadonlyMap<string, Seen>;
   readonly whyNotSeen: Maybe<WhyNotSeen>;
   readonly latestWhy: Maybe<WhyUnanswered>;
+  readonly finding: Maybe<Finding>;
+  readonly rated: RatedByName;
+  readonly whyNotRated: Maybe<WhyNotFound>;
+  readonly following: Following;
+  readonly timesFollowed: number;
 };
 
 export type Change =
@@ -37,6 +56,12 @@ export type Change =
   | {readonly type: 'stoppedAsking'; readonly why: WhyStopped}
   | {readonly type: 'seen'; readonly names: readonly string[]; readonly now: NowByName}
   | {readonly type: 'notSeen'; readonly why: WhyNotSeen}
+  | {readonly type: 'searching'}
+  | {readonly type: 'searched'; readonly finding: Finding}
+  | {readonly type: 'rated'; readonly rated: RatedByName}
+  | {readonly type: 'notRated'; readonly why: WhyNotFound}
+  | {readonly type: 'following'; readonly following: Following}
+  | {readonly type: 'followed'; readonly name: string}
   | {readonly type: 'tabLeft'};
 
 export type FriendsChange = {readonly player: string; readonly change: Change};
@@ -45,14 +70,44 @@ const nobody: FriendsListed = {friends: [], isWhole: false};
 
 const nobodySeen = (): Pick<FriendsKnown, 'seen' | 'whyNotSeen'> => ({seen: new Map(), whyNotSeen: nothing()});
 
+const nobodyFollowed: Following = {type: 'nobody'};
+
+const nothingSearched = (): Pick<
+  FriendsKnown, 'finding' | 'rated' | 'whyNotRated' | 'following' | 'timesFollowed'
+> => ({finding: nothing(), rated: new Map(), whyNotRated: nothing(), following: nobodyFollowed, timesFollowed: 0});
+
 const atFirst = (player: string): FriendsKnown => ({
-  player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing(), latestWhy: nothing(), ...nobodySeen()
+  player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing(), latestWhy: nothing(),
+  ...nobodySeen(), ...nothingSearched()
 });
 
 const about = (held: FriendsKnown, player: string): FriendsKnown =>
   held.player === player ? held : atFirst(player);
 
+const inSmallLetters = (words: string): string => words.toLowerCase();
+
+const isNamed = (name: string) => (other: {readonly name: string}): boolean =>
+  lichessIds.of(other.name) === lichessIds.of(name);
+
+const withTheNewFriend = (known: FriendsKnown, name: string): FriendsKnown => {
+  const friend: Friend = maybe(known.rated.get(name)).orElse({name, rapid: 'notKnown'});
+  return {...known, listing: unions.someCaseOf(known.listing, 'type', {
+    listed: ({listed: {friends, isWhole}}): Listing =>
+      ({type: 'listed', listed: {friends: [friend, ...friends.filter(other => not(isNamed(name)(other)))], isWhole}})
+  }).orElse(known.listing)};
+};
+
+const followed = (known: FriendsKnown, name: string): FriendsKnown => ({
+  ...withTheNewFriend(known, name),
+  ...known.following.type === 'asking' && {
+    following: {type: 'followed', name}, timesFollowed: known.timesFollowed + 1
+  }
+});
+
+const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>(['following', 'followed']);
+
 const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKnown => {
+  if (held.player !== player && answersAFollow.has(change.type)) return held;
   const known = about(held, player);
   return unions.caseOf(change, 'type', {
     asked: (): FriendsKnown => ({...known, listing: {type: 'asking'}, whyStopped: nothing()}),
@@ -65,12 +120,39 @@ const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKno
       ...known.seen, ...names.map((name): [string, Seen] => [name, maybe<Seen>(now.get(name)).orElse('notKnown')])
     ])}),
     notSeen: ({why}): FriendsKnown => ({...known, whyNotSeen: some(why), latestWhy: some(why)}),
-    tabLeft: (): FriendsKnown => ({...known, ...nobodySeen()})
+    searching: (): FriendsKnown => ({...known, finding: nothing()}),
+    searched: ({finding}): FriendsKnown => ({...known, finding: some(finding)}),
+    rated: ({rated}): FriendsKnown => ({...known, rated: new Map([...known.rated, ...rated])}),
+    notRated: ({why}): FriendsKnown => ({...known, whyNotRated: some(why), latestWhy: some(why)}),
+    following: ({following}): FriendsKnown => ({...known, following}),
+    followed: ({name}): FriendsKnown => followed(known, name),
+    tabLeft: (): FriendsKnown => ({...known, ...nobodySeen(), ...nothingSearched()})
   });
 };
 
 const listedIn = ({listing}: FriendsKnown): FriendsListed =>
   unions.someCaseOf(listing, 'type', {listed: ({listed}): FriendsListed => listed}).orElse(nobody);
+
+const matching = (known: FriendsKnown, search: string): FriendsListed => {
+  const {friends, isWhole} = listedIn(known);
+  return {friends: friends.filter(({name}) => inSmallLetters(name).includes(inSmallLetters(search))), isWhole};
+};
+
+const foundFor = ({finding}: FriendsKnown, search: string): Maybe<Finding> =>
+  finding.mBind(answer => answer.term === search ? some(answer) : nothing());
+
+const namesFound = (known: FriendsKnown, search: string): readonly string[] => foundFor(known, search)
+  .mBind(answer => unions.someCaseOf(answer, 'type', {found: ({names}): readonly string[] => names})).orElse([]);
+
+const notFollowedYet = (known: FriendsKnown, search: string): readonly Friend[] => {
+  const {friends} = listedIn(known);
+  return namesFound(known, search)
+    .filter(name => not(friends.some(isNamed(name))) && not(isNamed(name)({name: known.player})))
+    .map((name): Friend => maybe(known.rated.get(name)).orElse({name, rapid: 'notKnown'}));
+};
+
+const yetToRate = ({rated, whyNotRated}: FriendsKnown, found: readonly Friend[]): readonly string[] =>
+  whyNotRated.either(() => [], () => found.map(({name}) => name).filter(name => not(rated.has(name))));
 
 const nextToAskAbout = ({lastPlayed, whyStopped}: FriendsKnown, shown: readonly Friend[]): Maybe<string> =>
   whyStopped.either(
@@ -88,6 +170,11 @@ export const friendsKnown = {
   about,
   reduce,
   listedIn,
+  matching,
+  foundFor,
+  namesFound,
+  notFollowedYet,
+  yetToRate,
   nextToAskAbout,
   yetToSee,
   told: (player: string, change: Change): FriendsChange => ({player, change}),
@@ -98,5 +185,11 @@ export const friendsKnown = {
   stoppedAsking: (why: WhyStopped): Change => ({type: 'stoppedAsking', why}),
   seen: (names: readonly string[], now: NowByName): Change => ({type: 'seen', names, now}),
   notSeen: (why: WhyNotSeen): Change => ({type: 'notSeen', why}),
+  searching: (): Change => ({type: 'searching'}),
+  searched: (finding: Finding): Change => ({type: 'searched', finding}),
+  rated: (rated: RatedByName): Change => ({type: 'rated', rated}),
+  notRated: (why: WhyNotFound): Change => ({type: 'notRated', why}),
+  following: (following: Following): Change => ({type: 'following', following}),
+  followed: (name: string): Change => ({type: 'followed', name}),
   tabLeft: (): Change => ({type: 'tabLeft'})
 };

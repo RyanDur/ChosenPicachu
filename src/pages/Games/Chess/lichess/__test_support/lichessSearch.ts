@@ -1,0 +1,58 @@
+import {http, HttpResponse} from 'msw';
+import {maybe} from '@ryandur/sand';
+import {environment} from '@transport';
+import {server} from '@__test_support/server';
+
+type Ratings = Readonly<Record<string, number>>;
+
+const lichess = environment.lichessDomain;
+
+const search = `${lichess}/api/player/autocomplete`;
+
+const players = `${lichess}/api/users`;
+
+const follow = `${lichess}/api/rel/follow/:name`;
+
+const theirPage = `${lichess}/api/user/:name`;
+
+const refusing = (status: number) => () => new HttpResponse(null, {status});
+
+const finds = (ratings: Ratings): string[] => {
+  const asked: string[] = [];
+  server.use(
+    http.get(search, ({request}) => {
+      const term = maybe(new URL(request.url).searchParams.get('term')).orElse('');
+      asked.push(term);
+      return HttpResponse.json({result: Object.keys(ratings)
+        .filter(name => name.toLowerCase().startsWith(term.toLowerCase()))
+        .map(name => ({id: name.toLowerCase(), name}))});
+    }),
+    http.post(players, async ({request}) => HttpResponse.json((await request.text()).split(',')
+      .map(name => ({id: name.toLowerCase(), username: name, perfs: {rapid: {games: 3, rating: ratings[name]}}}))))
+  );
+  return asked;
+};
+
+const lets = (isFollowed: boolean): string[] => {
+  const asked: string[] = [];
+  server.use(
+    http.post(follow, ({params}) => {
+      asked.push(String(params.name));
+      return HttpResponse.json({ok: true});
+    }),
+    http.get(theirPage, ({params}) => {
+      const name = String(params.name);
+      return HttpResponse.json({id: name.toLowerCase(), following: isFollowed && asked.includes(name)});
+    })
+  );
+  return asked;
+};
+
+export const lichessSearch = {
+  finds,
+  isRefused: (status: number): void => server.use(http.get(search, refusing(status))),
+  ratingsAreRefused: (status: number): void => server.use(http.post(players, refusing(status))),
+  letsAPlayerFollow: () => lets(true),
+  saysOkAndFollowsNobody: () => lets(false),
+  followIsRefused: (status: number): void => server.use(http.post(follow, refusing(status)))
+};

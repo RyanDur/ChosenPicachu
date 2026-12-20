@@ -64,3 +64,38 @@ test('a player who does not approve is still signed in', async ({page, context})
   await expect(friendsTab.approval(page)).toBeVisible();
   await expect(playerSeat.account(page)).toBeVisible();
 });
+
+const strangers = [{name: 'iris_moreau', rapid: 1552}, {name: 'irisviel', rapid: 1310}];
+
+test('a player finds someone on Lichess and follows them by keyboard', async ({page, context}) => {
+  await standInFriends.follows(context, standInFriends.manyOf(23));
+  await standInFriends.canFind(context, strangers);
+  await friendsTab.opensSignedIn(page);
+
+  await friendsTab.field(page).pressSequentially('iris');
+  await expect(page.getByText('2 players on Lichess that you do not follow yet.')).toBeVisible();
+  await expect(friendsTab.row(page, 'iris_moreau')).toContainText('1552');
+  await friendsTab.follow(page, 'iris_moreau').press('Enter');
+
+  await expect(page.getByText('You now follow iris_moreau.')).toBeVisible();
+  await expect(friendsTab.list(page).getByRole('rowheader').first()).toHaveText('iris_moreau');
+  await expect(friendsTab.field(page)).toBeFocused();
+  await expect(friendsTab.field(page)).toHaveValue('');
+  await expect(page).toHaveURL(/\/games\/\?games-tab=friends$/);
+});
+
+test('a player edits the middle of a search and keeps their place in it', async ({page, context}) => {
+  await standInFriends.follows(context, standInFriends.manyOf(23));
+  await standInFriends.canFind(context, strangers);
+  await friendsTab.opensSignedIn(page);
+  await friendsTab.field(page).pressSequentially('imori');
+  await friendsTab.field(page).press('ArrowLeft');
+  await friendsTab.field(page).press('ArrowLeft');
+  await friendsTab.field(page).press('ArrowLeft');
+  await friendsTab.field(page).press('ArrowLeft');
+
+  await friendsTab.field(page).pressSequentially('ris_');
+
+  await expect(friendsTab.field(page)).toHaveValue('iris_mori');
+  await expect(page.getByText('Showing 1 to 3 of 3 in your list that match.')).toBeVisible();
+});

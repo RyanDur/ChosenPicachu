@@ -13,7 +13,7 @@ const pageLook = 'friends-page club-outlined rounded-corners paragraph reachable
 const offeredLook = classes.of(pageLook, 'club-dimmable card ink attentive');
 
 const PageStep: FC<PageStepProps> = ({to, isOff, children}) => {
-  const {address} = useCarriedAddress().without(chessPlaces.tabNames).toward(chessPlaces.friends(to));
+  const {address} = useCarriedAddress().without(chessPlaces.friendsPageNames).toward(chessPlaces.friends(to));
   const href = useHref(address);
   const goes = useLinkClickHandler<HTMLAnchorElement>(address, {preventScrollReset: true});
   return <a className={offeredLook} href={isOff ? undefined : href} role={isOff ? 'link' : undefined}
@@ -28,7 +28,7 @@ export const FriendPageLinks: FC = () => {
     <ol className="friends-page-numbers">
       {numbers.map(number => <li key={number}>
         <CarriedLink className={number === page ? classes.of(pageLook, 'club-ink-filled') : offeredLook}
-          to={chessPlaces.friends(number)} leaving={chessPlaces.tabNames} preventScrollReset
+          to={chessPlaces.friends(number)} leaving={chessPlaces.friendsPageNames} preventScrollReset
           aria-label={`Page ${number}`} aria-current={number === page ? 'page' : undefined}>
           {number}</CarriedLink>
       </li>)}

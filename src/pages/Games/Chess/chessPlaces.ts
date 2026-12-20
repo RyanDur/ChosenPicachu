@@ -17,7 +17,11 @@ const newGameParams = {
   'games-color': schema.literalUnion('white', 'either', 'black')
 };
 
-const friendsParams = {'games-tab': schema.literal('friends'), 'games-friends-page': numberParam};
+const friendsPageParam = {'games-friends-page': numberParam};
+
+const friendsSearchParam = {'games-friends-search': schema.string};
+
+const friendsParams = {'games-tab': schema.literal('friends'), ...friendsPageParam, ...friendsSearchParam};
 
 const playHeading = 'chess-play';
 
@@ -36,6 +40,8 @@ export const chessPlaces = {
   newGameParams,
   friendsParams,
   tabNames,
+  friendsSearchNames: Object.keys(friendsSearchParam),
+  friendsPageNames: Object.keys(friendsPageParam),
   friends: (page = 1): string => `${Paths.games}${addressQuery.fromChoices({
     'games-tab': 'friends', ...page > 1 && {'games-friends-page': page}
   })}`,

@@ -121,7 +121,9 @@ const cancels = async (): Promise<void> =>
   userEvent.click(within(dialog()).getByRole('button', {name: 'Cancel'}));
 
 const whatLichessWillAsk = (): HTMLElement | null =>
-  within(dialog()).queryByText('Lichess will ask whether this site may play games for you and read who you follow.');
+  within(dialog()).queryByText(
+    'Lichess will ask whether this site may play games for you, read who you follow, and follow players for you.'
+  );
 
 const goesOn = async (): Promise<void> =>
   userEvent.click(within(dialog()).getByRole('button', {name: 'Continue with Lichess'}));

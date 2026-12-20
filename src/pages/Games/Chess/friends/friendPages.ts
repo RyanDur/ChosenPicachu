@@ -17,7 +17,7 @@ const numbersAround = (page: number, last: number): readonly number[] => {
   return Array.from({length: Math.min(last, numbersShown)}, (_, at) => first + at);
 };
 
-const opened = <Friend>({friends, isWhole}: Listed<Friend>, asked: number): FriendPage<Friend> => {
+const opened = <Friend>({friends, isWhole}: Listed<Friend>, asked: number, whichSaid = ''): FriendPage<Friend> => {
   const last = Math.max(1, Math.ceil(friends.length / friendsToAPage));
   const page = Math.min(last, Math.max(1, asked));
   const before = (page - 1) * friendsToAPage;
@@ -28,7 +28,7 @@ const opened = <Friend>({friends, isWhole}: Listed<Friend>, asked: number): Frie
     page,
     last,
     numbers: numbersAround(page, last),
-    said: isWhole ? `${showing} of ${friends.length}.` : `${showing}.`
+    said: `${showing}${isWhole ? ` of ${friends.length}` : ''}${whichSaid}.`
   };
 };
 

@@ -1,0 +1,331 @@
+import {waitFor, within} from '@testing-library/react';
+import {Paths} from '@navigation';
+import {environment} from '@transport';
+import {appAddress} from '@__test_support/address';
+import {FreshBrowser} from '@__test_support/freshBrowser';
+import {friendsTab} from '../Chess/__test_support/friendsTab';
+import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
+import {lichessSearch} from '../Chess/lichess/__test_support/lichessSearch';
+import {listedGames} from '../Chess/lichess/__test_support/listedGames';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
+
+const twoPermissions = ['board:play', 'follow:read'];
+
+const all = [...twoPermissions, 'follow:write'];
+
+const browserOf = (permissions: readonly string[]): FreshBrowser => {
+  const browser = signIn.siteBrowser();
+  signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp', permissions);
+  return browser;
+};
+
+const opensAs = (permissions: readonly string[], at = friendsTab.address) =>
+  signIn.gamesAt(at, signIn.asItIs, browserOf(permissions));
+
+const comesFromHome = (at: string) => signIn.gamesAfter(Paths.home, at, browserOf(all));
+
+const searchedFor = (words: string): string => `${friendsTab.address}&games-friends-search=${words}`;
+
+beforeEach(() => {
+  listedGames.areAt(environment.lichessDomain, {});
+  followedPlayers.areAround({});
+  followedPlayers.areAt([
+    followedPlayers.someone('marco_egret', 1611), followedPlayers.someone('Iris_Mori', 1498),
+    followedPlayers.someone('sol_iris', 1700)
+  ]);
+});
+
+describe('searching the players someone follows', () => {
+  test('should keep those with the letters anywhere in their name', async () => {
+    const asked = lichessSearch.finds({});
+    opensAs(all);
+
+    await friendsTab.searchesFor('iri');
+
+    expect(await friendsTab.names()).toEqual(['Iris_Mori', 'sol_iris']);
+    expect(await signIn.says('Showing 1 to 2 of 2 in your list that match.')).toBeVisible();
+    expect(await signIn.says('Showing your list. Type 4 letters or more to search all of Lichess too.')).toBeVisible();
+    expect(asked).toEqual([]);
+  });
+
+  test('should say so when nobody matches', async () => {
+    opensAs(all);
+
+    await friendsTab.searchesFor('zed');
+
+    expect(await signIn.says('Nobody in your list matches. Type 4 letters or more to search all of Lichess.'))
+      .toBeVisible();
+  });
+
+  test('should be in the address, from the first page', async () => {
+    followedPlayers.areAt(followedPlayers.manyOf(20));
+    opensAs(all, `${friendsTab.address}&games-friends-page=2`);
+
+    await friendsTab.searchesFor('fri');
+
+    expect(appAddress.shown()).toBe(searchedFor('fri'));
+    expect(await signIn.says('Showing 1 to 8 of 20 in your list that match.')).toBeVisible();
+  });
+
+  test('should stay on as the pages turn', async () => {
+    followedPlayers.areAt(followedPlayers.manyOf(20));
+    opensAs(all, searchedFor('fri'));
+    await friendsTab.list();
+
+    await friendsTab.turnsTo('Next');
+
+    expect(await signIn.says('Showing 9 to 16 of 20 in your list that match.')).toBeVisible();
+    expect(await friendsTab.field()).toHaveValue('fri');
+  });
+
+  test('should be one step for Back, however many letters were typed', async () => {
+    comesFromHome(Paths.games);
+    await friendsTab.opens('Friends');
+    await friendsTab.searchesFor('iri');
+
+    await appAddress.back();
+
+    expect(appAddress.shown()).toBe(Paths.games);
+  });
+
+  test('should show the search the player goes back to', async () => {
+    followedPlayers.areAt(followedPlayers.manyOf(20));
+    comesFromHome(searchedFor('fri'));
+    await friendsTab.list();
+    await friendsTab.turnsTo('Next');
+    await friendsTab.searchesFor('friend_1');
+
+    await appAddress.back();
+
+    await waitFor(async () => expect(await friendsTab.field()).toHaveValue('fri'));
+  });
+
+  test('should be there for someone who follows nobody', async () => {
+    followedPlayers.areAt([]);
+
+    opensAs(all);
+
+    expect(await friendsTab.field()).toBeVisible();
+  });
+});
+
+describe('searching Lichess', () => {
+  test('should show the players not yet followed, apart from the list', async () => {
+    followedPlayers.areAround({iris_moreau: 'playing'});
+    lichessSearch.finds({Iris_Mori: 1498, iris_moreau: 1552, irisviel: 1310});
+    opensAs(all);
+
+    await friendsTab.searchesFor('iris');
+
+    expect(await friendsTab.followButton('iris_moreau')).toBeVisible();
+    expect(await friendsTab.names()).toEqual(
+      ['Iris_Mori', 'sol_iris', 'On Lichess, not in your list', 'iris_moreau', 'irisviel']
+    );
+    expect(await signIn.says('2 players on Lichess that you do not follow yet.')).toBeVisible();
+    expect(within(await friendsTab.row('iris_moreau')).getByRole('cell', {name: '1552'})).toBeVisible();
+    await waitFor(async () => expect(await friendsTab.now('iris_moreau')).toBe('playing'));
+    expect(await friendsTab.lastPlayed('iris_moreau')).toBe('not known');
+  });
+
+  test('should wait for the player to stop typing', async () => {
+    const asked = lichessSearch.finds({iris_moreau: 1552});
+    opensAs(all);
+
+    await friendsTab.searchesFor('iris_m');
+
+    await friendsTab.followButton('iris_moreau');
+    expect(asked).toEqual(['iris_m']);
+  });
+
+  test('should say when it is under way', async () => {
+    lichessSearch.finds({iris_moreau: 1552});
+    opensAs(all);
+
+    await friendsTab.searchesFor('iris');
+
+    expect(await signIn.says('Searching Lichess.')).toBeVisible();
+    expect(await signIn.says('1 player on Lichess that you do not follow yet.')).toBeVisible();
+  });
+
+  test('should say so when everyone found is followed', async () => {
+    lichessSearch.finds({Iris_Mori: 1498});
+    opensAs(all);
+
+    await friendsTab.searchesFor('iris');
+
+    expect(await signIn.says('Everyone found is already in your list.')).toBeVisible();
+  });
+
+  test('should say so when nobody is found', async () => {
+    lichessSearch.finds({});
+    opensAs(all);
+
+    await friendsTab.searchesFor('zedd');
+
+    expect(await signIn.says('Nobody in your list or on Lichess has a name starting with “zedd”.')).toBeVisible();
+  });
+
+  test('should leave out the player themself', async () => {
+    lichessSearch.finds({Ryan_D: 1400, ryan_dahl: 1500});
+    opensAs(all);
+
+    await friendsTab.searchesFor('ryan');
+
+    await friendsTab.followButton('ryan_dahl');
+    expect(friendsTab.offered()).toEqual(['Follow ryan_dahl']);
+  });
+
+  test('should still search the list when Lichess is busy', async () => {
+    lichessSearch.isRefused(429);
+    opensAs(all);
+
+    await friendsTab.searchesFor('iris');
+
+    expect(await signIn.says('Lichess is busy, so only your own list was searched. Try again in a minute.'))
+      .toBeVisible();
+    expect(await friendsTab.names()).toEqual(['Iris_Mori', 'sol_iris']);
+  });
+
+  test('should still search the list when Lichess does not answer', async () => {
+    lichessSearch.isRefused(500);
+    opensAs(all);
+
+    await friendsTab.searchesFor('iris');
+
+    expect(await signIn.says('Lichess did not answer, so only your own list was searched. Try again in a minute.'))
+      .toBeVisible();
+  });
+
+  test('should offer the players found when their ratings are missing', async () => {
+    lichessSearch.finds({iris_moreau: 1552});
+    lichessSearch.ratingsAreRefused(500);
+    opensAs(all);
+
+    await friendsTab.searchesFor('iris');
+
+    expect(await friendsTab.followButton('iris_moreau')).toBeVisible();
+    expect(await signIn.says('Lichess did not answer, so the ratings of the players found may be missing here. ' +
+      'Reload the page in a minute to ask again.')).toBeVisible();
+  });
+});
+
+describe('following a player found on Lichess', () => {
+  const opensOnIris = (permissions = all) => opensAs(permissions, searchedFor('iris'));
+
+  beforeEach(() => {
+    lichessSearch.finds({iris_moreau: 1552, irisviel: 1310});
+  });
+
+  test('should put them first in the list, and clear the search', async () => {
+    const asked = lichessSearch.letsAPlayerFollow();
+    opensOnIris();
+
+    await friendsTab.follows('iris_moreau');
+
+    expect(await signIn.says('You now follow iris_moreau.')).toBeVisible();
+    expect(await friendsTab.names()).toEqual(['iris_moreau', 'marco_egret', 'Iris_Mori', 'sol_iris']);
+    expect(within(await friendsTab.row('iris_moreau')).getByRole('cell', {name: '1552'})).toBeVisible();
+    expect(await friendsTab.field()).toHaveValue('');
+    expect(await friendsTab.field()).toHaveFocus();
+    expect(appAddress.shown()).toBe(friendsTab.address);
+    expect(asked).toEqual(['iris_moreau']);
+  });
+
+  test('should ask when the two last played once they are followed', async () => {
+    const asked = followedPlayers.playedAt({iris_moreau: Date.now()});
+    lichessSearch.letsAPlayerFollow();
+    opensOnIris();
+    await friendsTab.followButton('iris_moreau');
+    expect(asked).not.toContain('iris_moreau');
+
+    await friendsTab.follows('iris_moreau');
+
+    await waitFor(async () => expect(await friendsTab.lastPlayed('iris_moreau')).toBe('today'));
+  });
+
+  test('should not be said when Lichess says ok and follows nobody', async () => {
+    lichessSearch.saysOkAndFollowsNobody();
+    opensOnIris();
+
+    await friendsTab.follows('iris_moreau');
+
+    expect(await signIn.says(
+      'Lichess did not add iris_moreau to the players you follow. They may not accept followers.')).toBeVisible();
+    expect(friendsTab.offered()).toContain('Follow iris_moreau');
+  });
+
+  test('should say Lichess is adding nobody right now', async () => {
+    lichessSearch.followIsRefused(429);
+    opensOnIris();
+
+    await friendsTab.follows('iris_moreau');
+
+    expect(await signIn.says('Lichess is not adding anyone to the players you follow right now. Try again later.'))
+      .toBeVisible();
+  });
+
+  test('should say the player may not have been added when Lichess does not answer', async () => {
+    lichessSearch.followIsRefused(500);
+    opensOnIris();
+
+    await friendsTab.follows('iris_moreau');
+
+    expect(await signIn.says(
+      'Lichess did not answer, so iris_moreau may not have been added. Reload the page to see.'
+    )).toBeVisible();
+  });
+});
+
+describe('asking Lichess for leave to follow players', () => {
+  const question = 'Lichess has not let this site follow players for you. Continue to Lichess, and it asks you ' +
+    'whether this site may.';
+
+  beforeEach(() => {
+    lichessSearch.finds({iris_moreau: 1552});
+  });
+
+  test('should come at the first Follow, which sends nothing', async () => {
+    const asked = lichessSearch.letsAPlayerFollow();
+    const {leftFor} = opensAs(twoPermissions, searchedFor('iris'));
+    await friendsTab.followButton('iris_moreau');
+    expect(friendsTab.approvalIfAny()).toBeNull();
+
+    await friendsTab.follows('iris_moreau');
+
+    expect(await signIn.says(question)).toBeVisible();
+    expect(await friendsTab.approval()).toBeVisible();
+    expect(asked).toEqual([]);
+    expect(leftFor()).toEqual([]);
+  });
+
+  test('should come when Lichess says it has no leave', async () => {
+    lichessSearch.followIsRefused(403);
+    opensAs(all, searchedFor('iris'));
+
+    await friendsTab.follows('iris_moreau');
+
+    expect(await signIn.says(question)).toBeVisible();
+    expect(await friendsTab.approval()).toBeVisible();
+  });
+
+  test('should bring the player back to their search, to press Follow again', async () => {
+    const asked = lichessSearch.letsAPlayerFollow();
+    signIn.answers();
+    signIn.accessTaken();
+    const {leftFor, closes, browser, page} = opensAs(twoPermissions, searchedFor('iris'));
+    await friendsTab.follows('iris_moreau');
+    await friendsTab.asksLichess();
+    await waitFor(() => expect(leftFor()).toHaveLength(1));
+    const address = new URL(leftFor()[0]);
+    closes();
+
+    signIn.comesBack({address, browser, page}, {code: 'given'});
+
+    await friendsTab.followButton('iris_moreau');
+    expect(address.searchParams.get('scope')).toBe('board:play follow:read follow:write');
+    expect(appAddress.shown()).toBe(searchedFor('iris'));
+    expect(asked).toEqual([]);
+    await friendsTab.follows('iris_moreau');
+    expect(await signIn.says('You now follow iris_moreau.')).toBeVisible();
+  });
+});

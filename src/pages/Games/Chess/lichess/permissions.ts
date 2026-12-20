@@ -1,6 +1,6 @@
-type Permission = 'board:play' | 'follow:read';
+export type Permission = 'board:play' | 'follow:read' | 'follow:write';
 
-const asked: readonly Permission[] = ['board:play', 'follow:read'];
+const asked: readonly Permission[] = ['board:play', 'follow:read', 'follow:write'];
 
 const givenBeforeTheyWereKept: readonly Permission[] = ['board:play'];
 
