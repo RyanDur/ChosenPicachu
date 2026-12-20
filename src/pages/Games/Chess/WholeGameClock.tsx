@@ -41,7 +41,7 @@ export const WholeGameClock: FC = () => {
     <section className="clock-rows paragraph">
       {unitChosen === 'seconds'
         ? <>
-          <label htmlFor={secondsId}>Each player starts with</label>
+          <label className="clock-label" htmlFor={secondsId}>Each player starts with</label>
           <select id={secondsId} className={classes.of('clock-field', clockFieldLook)} value={amount}
             onChange={picksSeconds}>
             {clockLimits.seconds.map(offered => <option key={offered} value={offered}>{offered}</option>)}

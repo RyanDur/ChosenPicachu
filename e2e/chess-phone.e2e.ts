@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {blockStorage, chessGame, chessMoves, devices, openAChessGame, siteFrame} from './__test_support';
+import {blockStorage, chessDashboard, chessGame, chessMoves, devices, openAChessGame, siteFrame} from './__test_support';
 
 test.describe('a game of chess on a phone held upright', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
@@ -87,5 +87,30 @@ test.describe('a game of chess on a phone held upright', () => {
     await page.keyboard.press('Enter');
 
     await expect(page.getByRole('button', {name: 'e4, white pawn', exact: true})).toBeFocused();
+  });
+});
+
+test.describe('the Games page on a phone held upright', () => {
+  test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
+
+  test('every choice on the New game card is in view without scrolling sideways', async ({page}) => {
+    await chessDashboard.opens(page);
+
+    for (const choice of await chessDashboard.newGameChoices(page).all()) {
+      await choice.scrollIntoViewIfNeeded();
+      await expect(choice).toBeInViewport({ratio: 1});
+    }
+  });
+
+  test('the clock menu shows both of its labels in full', async ({page}) => {
+    await chessDashboard.opens(page);
+
+    await chessDashboard.opensTheClock(page);
+
+    for (const label of ['Each player starts with', 'Added after each move']) {
+      const shown = chessDashboard.saysInTheClockMenu(page, label);
+      await shown.scrollIntoViewIfNeeded();
+      await expect(shown).toBeInViewport({ratio: 1});
+    }
   });
 });

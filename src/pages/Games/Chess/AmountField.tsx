@@ -19,7 +19,7 @@ export const AmountField: FC<AmountFieldProps> = ({label, value, onChange, onBlu
     maybe(onBlur).map(tells => tells(event));
   };
   return <>
-    <label htmlFor={id}>{label}</label>
+    <label className="clock-label" htmlFor={id}>{label}</label>
     <input {...limits} type="number" id={id} step={1} inputMode="numeric"
       className={classes.of('clock-amount', clockFieldLook)}
       value={isEmptied ? '' : value} onChange={changes} onBlur={leaves}/>
