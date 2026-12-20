@@ -122,7 +122,7 @@ const oneExport = ruleWith('a file exports one module or one component, and its 
     'ExportNamedDeclaration, ExportDefaultDeclaration, ExportAllDeclaration': node => {
       const values = valuesExportedBy(node);
       count += values;
-      if (count > 1 && values > 0) report(node, 'a file exports one module or one component, and this is a second (.claude/rules/architecture.md)');
+      if (count > 1 && values > 0) report(node, 'a file exports one module or one component, and this is a second (.claude/rules/modules.md)');
     }
   };
 });

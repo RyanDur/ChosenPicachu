@@ -14,13 +14,7 @@ paths:
 - Every directory of code has an index, and its exports leave through it. Code outside imports the directory, never a file inside it. `src` has no index, because nothing imports it as a module.
 - An index exports only what code outside imports, by name, from the files directly in it. A subdirectory exports through its own index, and an importer reaches that subdirectory directly.
 
-## What a file exports
-
-- A `.ts` file exports one module, and a `.tsx` file one component, with their types.
-- A module is an object whose name is its namespace: `export const candles: Candles = {mergeLive, bucketTrades};`. Its behaviors are always called as methods on that name, `candles.mergeLive(...)`, never destructured or imported loose.
-- A module is a function only when it needs something to be built from, or holds state of its own, such as a store, so that each caller and each test gets a fresh one. Why: Ryan, 2026-11-07, "it onlu needs to be a function if it needs something … else it is just an object and the name serves as a form of namespace".
-- A hook, `use…`, is exported as a function from a file of its own name.
-- A file that holds one shared value and no behavior, such as the phone's media query, exports that value under its own name: `export const phoneQuery = ...`.
+What a file exports, and when a module is an object, a function or a hook, is in `.claude/rules/modules.md`.
 
 ## What an index pulls in
 
