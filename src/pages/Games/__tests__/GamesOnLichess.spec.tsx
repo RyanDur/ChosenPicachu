@@ -1,5 +1,4 @@
-import {waitFor, within} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
@@ -70,7 +69,7 @@ const playsOnInAnotherTabOnceLichessHasListedTheGame = async (): Promise<void> =
   await chessDashboard.diagramSaid('The board after 3 moves');
 };
 
-const firstCard = async () => within((await chessDashboard.cards('Your boards'))[0]);
+const firstCard = () => chessDashboard.firstOf('Your boards');
 
 describe('a player’s games on Lichess', () => {
   test('should be listed in a browser that keeps none of them', async () => {
@@ -80,8 +79,8 @@ describe('a player’s games on Lichess', () => {
 
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move']);
     expect(await chessDashboard.tagsOfTheFirst('Your boards')).toEqual(['computer, level 6', 'black', 'no clock']);
-    expect((await firstCard()).getByText('Your move')).toBeVisible();
-    expect((await firstCard()).getByRole('link', {name: 'Continue'})).toBeVisible();
+    expect(chessDashboard.wordsOn(await firstCard(), 'Your move')).toBeVisible();
+    expect(chessDashboard.continueOf(await firstCard())).toBeVisible();
   });
 
   test('should say whose move it is when it is the computer’s', async () => {
@@ -89,7 +88,7 @@ describe('a player’s games on Lichess', () => {
 
     opensTheDashboard();
 
-    expect((await firstCard()).getByText('Computer to move')).toBeVisible();
+    expect(chessDashboard.wordsOn(await firstCard(), 'Computer to move')).toBeVisible();
   });
 
   test('should name the person they are against', async () => {
@@ -97,10 +96,10 @@ describe('a player’s games on Lichess', () => {
 
     opensTheDashboard();
 
-    expect((await firstCard()).getByRole('heading', {name: 'You against iris_mori'})).toBeVisible();
+    expect(chessDashboard.headingOf(await firstCard(), 'You against iris_mori')).toBeVisible();
     expect(await chessDashboard.tagsOfTheFirst('Your boards')).toEqual(['online', 'white', 'no clock']);
-    expect((await firstCard()).getByText('iris_mori to move')).toBeVisible();
-    expect((await firstCard()).getByRole('link', {name: 'Continue'})).toBeVisible();
+    expect(chessDashboard.wordsOn(await firstCard(), 'iris_mori to move')).toBeVisible();
+    expect(chessDashboard.continueOf(await firstCard())).toBeVisible();
   });
 
   test('should say how a finished one against a friend ended, and offer to replay it', async () => {
@@ -110,8 +109,8 @@ describe('a player’s games on Lichess', () => {
 
     opensTheDashboard();
 
-    expect((await firstCard()).getByText('You resigned. iris_mori wins.')).toBeVisible();
-    expect((await firstCard()).getByRole('link', {name: 'Replay'})).toBeVisible();
+    expect(chessDashboard.wordsOn(await firstCard(), 'You resigned. iris_mori wins.')).toBeVisible();
+    expect(chessDashboard.replayOf(await firstCard())).toBeVisible();
   });
 
   test('should say how a finished one ended, and offer to replay it', async () => {
@@ -119,8 +118,8 @@ describe('a player’s games on Lichess', () => {
 
     opensTheDashboard();
 
-    expect((await firstCard()).getByText('You resigned. The computer wins.')).toBeVisible();
-    expect((await firstCard()).getByRole('link', {name: 'Replay'})).toBeVisible();
+    expect(chessDashboard.wordsOn(await firstCard(), 'You resigned. The computer wins.')).toBeVisible();
+    expect(chessDashboard.replayOf(await firstCard())).toBeVisible();
   });
 
   test('should say a finished one is too fast to open here when Lichess does not send it', async () => {
@@ -146,7 +145,7 @@ describe('a player’s games on Lichess', () => {
     await playsOnInAnotherTabOnceLichessHasListedTheGame();
 
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 3 moves']);
-    expect((await firstCard()).getByText('Computer to move')).toBeVisible();
+    expect(chessDashboard.wordsOn(await firstCard(), 'Computer to move')).toBeVisible();
   });
 
   test('should show a move another tab played while Lichess was asked', async () => {
@@ -174,8 +173,8 @@ describe('a player’s games on Lichess', () => {
 
     await chessDashboard.diagramSaid('A board set up for a new game');
     const [startedElsewhere, forTwoPlayers] = await chessDashboard.cards('Your boards');
-    expect(within(startedElsewhere).queryByRole('button', {name: 'Remove'})).toBeNull();
-    expect(within(forTwoPlayers).getByRole('button', {name: 'Remove'})).toBeVisible();
+    expect(chessDashboard.removeOf(startedElsewhere)).toBeNull();
+    expect(chessDashboard.removeOf(forTwoPlayers)).toBeVisible();
   });
 
   test('should move to the finished games when another tab ends it', async () => {
@@ -193,14 +192,14 @@ describe('a player’s games on Lichess', () => {
     await chessDashboard.diagramSaid('The board after 3 moves');
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move', 'The board after 3 moves']);
     const [, ended] = await chessDashboard.cards('Your boards');
-    expect(within(ended).getByText('You resigned. The computer wins.')).toBeVisible();
-    expect(within(ended).getByRole('link', {name: 'Replay'})).toBeVisible();
+    expect(chessDashboard.wordsOn(ended, 'You resigned. The computer wins.')).toBeVisible();
+    expect(chessDashboard.replayOf(ended)).toBeVisible();
   });
 
   test('should still offer no Remove once another tab has played on', async () => {
     await playsOnInAnotherTabOnceLichessHasListedTheGame();
 
-    expect((await firstCard()).queryByRole('button', {name: 'Remove'})).toBeNull();
+    expect(chessDashboard.removeOf(await firstCard())).toBeNull();
   });
 
   test('should offer no Remove', async () => {
@@ -209,7 +208,7 @@ describe('a player’s games on Lichess', () => {
     opensTheDashboard(aBrowserHolding(kept));
 
     await chessDashboard.diagramSaid('The board after 2 moves');
-    expect((await firstCard()).queryByRole('button', {name: 'Remove'})).toBeNull();
+    expect(chessDashboard.removeOf(await firstCard())).toBeNull();
   });
 
   test('should leave Remove on a kept game Lichess no longer lists', async () => {
@@ -218,7 +217,7 @@ describe('a player’s games on Lichess', () => {
     opensTheDashboard(aBrowserHolding(kept));
 
     await chessDashboard.diagramSaid('The board after 1 move');
-    expect((await firstCard()).getByRole('button', {name: 'Remove'})).toBeVisible();
+    expect(chessDashboard.removeOf(await firstCard())).toBeVisible();
   });
 
   test('should show the kept copy while Lichess is asked', async () => {
@@ -236,7 +235,7 @@ describe('a player’s games on Lichess', () => {
     opensTheDashboard(aBrowserHolding(kept));
 
     await waitFor(() => expect(sent).toHaveLength(1));
-    expect((await firstCard()).queryByRole('button', {name: 'Remove'})).toBeNull();
+    expect(chessDashboard.removeOf(await firstCard())).toBeNull();
   });
 
   test('should leave Remove on a game for two players while Lichess is asked', async () => {
@@ -245,7 +244,7 @@ describe('a player’s games on Lichess', () => {
     opensTheDashboard(aBrowserHolding(local));
 
     await waitFor(() => expect(sent).toHaveLength(1));
-    expect((await firstCard()).getByRole('button', {name: 'Remove'})).toBeVisible();
+    expect(chessDashboard.removeOf(await firstCard())).toBeVisible();
   });
 
   test('should offer Remove on a kept game once Lichess has not answered', async () => {
@@ -253,7 +252,7 @@ describe('a player’s games on Lichess', () => {
 
     opensTheDashboard(aBrowserHolding(kept));
 
-    expect(await (await firstCard()).findByRole('button', {name: 'Remove'})).toBeVisible();
+    expect(await chessDashboard.removeOffered(await firstCard())).toBeVisible();
   });
 
   test('should offer Remove again to a player who signs in after Lichess ended their sign-in', async () => {
@@ -265,7 +264,7 @@ describe('a player’s games on Lichess', () => {
 
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_another');
 
-    expect(await (await firstCard()).findByRole('button', {name: 'Remove'})).toBeVisible();
+    expect(await chessDashboard.removeOffered(await firstCard())).toBeVisible();
   });
 
   test('should leave Remove on an anonymous game while Lichess is asked', async () => {
@@ -275,7 +274,7 @@ describe('a player’s games on Lichess', () => {
 
     await waitFor(() => expect(sent).toHaveLength(1));
     const [card] = await chessDashboard.cards('Anonymous boards on this browser');
-    expect(within(card).getByRole('button', {name: 'Remove'})).toBeVisible();
+    expect(chessDashboard.removeOf(card)).toBeVisible();
   });
 
   test('should leave Remove on an anonymous copy of a game Lichess lists', async () => {
@@ -285,7 +284,7 @@ describe('a player’s games on Lichess', () => {
 
     await firstCard();
     const [card] = await chessDashboard.cards('Anonymous boards on this browser');
-    expect(within(card).getByRole('button', {name: 'Remove'})).toBeVisible();
+    expect(chessDashboard.removeOf(card)).toBeVisible();
   });
 
   test('should ask about removing on the anonymous copy alone', async () => {
@@ -294,10 +293,10 @@ describe('a player’s games on Lichess', () => {
     await firstCard();
     const [card] = await chessDashboard.cards('Anonymous boards on this browser');
 
-    await userEvent.click(within(card).getByRole('button', {name: 'Remove'}));
+    await chessDashboard.removes(card);
 
-    expect(within(card).getByRole('button', {name: 'Keep it'})).toBeVisible();
-    expect((await firstCard()).queryByRole('button', {name: 'Keep it'})).toBeNull();
+    expect(chessDashboard.keepItOf(card)).toBeVisible();
+    expect(chessDashboard.keepItOf(await firstCard())).toBeNull();
   });
 
   test('should not hold up a move in the game the player opens before Lichess has answered', async () => {
@@ -306,7 +305,7 @@ describe('a player’s games on Lichess', () => {
     const sending = lichessGame.movesAt(lichess);
     opensTheDashboard(aBrowserHolding(kept));
     await waitFor(() => expect(sent).toHaveLength(1));
-    await userEvent.click((await firstCard()).getByRole('link', {name: /^Continue/}));
+    await chessDashboard.continues(await firstCard());
     (await streams.live()).sends(lichessGame.full(''));
     await waitFor(async () => expect(await chessBoard.heard()).toBe('Your move.'));
 
@@ -319,24 +318,24 @@ describe('a player’s games on Lichess', () => {
     const {sent, lets} = listedGames.areHeldAt(lichess, {going: [listedGames.going({id: kept.id})]});
     opensTheDashboard(aBrowserHolding({...local, lastPlayed: 9}, kept));
     await waitFor(() => expect(sent).toHaveLength(1));
-    (await firstCard()).getByRole('link', {name: 'Continue'}).focus();
+    chessDashboard.continueOf(await firstCard()).focus();
 
     lets.answer();
 
     await waitFor(async () => expect(await chessDashboard.diagrams('Your boards'))
       .toEqual(['The board after 1 move', 'The board after 3 moves']));
-    expect(within((await chessDashboard.cards('Your boards'))[1]).getByRole('link', {name: 'Continue'})).toHaveFocus();
+    expect(chessDashboard.continueOf((await chessDashboard.cards('Your boards'))[1])).toHaveFocus();
   });
 
   test('should keep the focus on the link when Lichess’s answer replaces the kept copy', async () => {
     const {lets} = listedGames.areHeldAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
     opensTheDashboard(aBrowserHolding(kept));
-    (await firstCard()).getByRole('link', {name: 'Continue'}).focus();
+    chessDashboard.continueOf(await firstCard()).focus();
 
     lets.answer();
 
     await chessDashboard.diagramSaid('The board after 2 moves');
-    expect((await firstCard()).getByRole('link', {name: 'Continue'})).toHaveFocus();
+    expect(chessDashboard.continueOf(await firstCard())).toHaveFocus();
   });
 
   test('should come in Lichess’s order while they are going, before the games of two players here', async () => {
@@ -429,12 +428,12 @@ describe('a player’s games on Lichess', () => {
     const browser = aBrowserHolding(kept);
     listedGames.areAt(lichess, {});
     opensTheDashboard(browser);
-    await (await firstCard()).findByRole('button', {name: 'Remove'});
+    await chessDashboard.removeOffered(await firstCard());
 
     await signsOutAndBackInBeforeLichessAnswers(browser);
 
     expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
-    expect((await firstCard()).queryByRole('button', {name: 'Remove'})).toBeNull();
+    expect(chessDashboard.removeOf(await firstCard())).toBeNull();
   });
 
   test('should not go on saying Lichess did not answer when the same player signs out and back in', async () => {
@@ -494,7 +493,7 @@ describe('the clock of a game on Lichess', () => {
 
     opensTheDashboard();
 
-    expect((await firstCard()).getByRole('link')).toHaveAccessibleDescription('Computer to move 1 move played.');
+    expect(chessDashboard.linkOf(await firstCard())).toHaveAccessibleDescription('Computer to move 1 move played.');
   });
 
   test('should say no time while the computer is to move, though this browser kept some', async () => {
@@ -505,7 +504,7 @@ describe('the clock of a game on Lichess', () => {
     opensTheDashboard(aBrowserHolding({...tenMinutesKept, timeLeft: {white: 599_000, black: 599_000}}));
 
     await chessDashboard.diagramSaid('The board after 1 move');
-    expect((await firstCard()).getByRole('link')).toHaveAccessibleDescription('Computer to move 1 move played.');
+    expect(chessDashboard.linkOf(await firstCard())).toHaveAccessibleDescription('Computer to move 1 move played.');
   });
 
   test('should say nothing of the clock it started with when Lichess gives only the time left', async () => {
@@ -709,7 +708,7 @@ describe('what Your boards says', () => {
 
     await chessDashboard.says('Lichess is busy, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.');
-    expect((await firstCard()).getByRole('button', {name: 'Remove'})).toBeVisible();
+    expect(chessDashboard.removeOf(await firstCard())).toBeVisible();
   });
 
   test('should not say there are none when none are going and the finished ones are refused', async () => {
