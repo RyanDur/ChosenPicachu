@@ -168,8 +168,9 @@ const reducedWith = (
       ? {...playedOn(open, game.sentBack(out.after, notPlayed.said(why))), out: undefined}
       : open,
     timePassed: ({at}): OpenGame => readAt(open, at),
-    pageLeft: ({at}): OpenGame => readAt(open, at),
-    clockResumed: ({at}): OpenGame => withClock(open, {readAt: at}),
+    pageLeft: ({at}): OpenGame => withClock(readAt(open, at), {readAt: undefined}),
+    clockResumed: ({at}): OpenGame =>
+      withClock(open, {readAt: maybe(open.clock).mBind(({readAt}) => maybe(readAt)).orElse(at)}),
     timeTold: ({left, at}): OpenGame => withClock(open, {left, readAt: at}),
     resigning: (): OpenGame => ({...open, isResigning: true}),
     notResigned: ({why}): OpenGame => has(open.played.ending)
