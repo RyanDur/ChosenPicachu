@@ -14,7 +14,7 @@ How things show is the Presentation concern, `src/pages/Practice/presentation/Pr
 - A tag is styled only in the reset. Everywhere else a rule names a class, so a table's cells and a fold's parts wear a word. Why: a rule on a bare tag reaches every such element a later change puts inside the component, and the class list no longer says what the element is.
 - A component's sheet stays near the component: in its own directory or any directory above it, so a family's shared sheet sits at the family's root. The shared words in `src/styles` always count. ESLint refuses a class no sheet's selector reads, and an own class put behind a shared word. Why: Ryan, 2026-10-09, "in a react app, keep the specific style sheet near the component, and all the shared styles at the root", and "Own dir or ancestor".
 - DragSortableTable's parts write their own structural classes, and a page passes only its column words. The vanilla table frame is its own world and counts the sheets it imports (Ryan, 2026-10-09, "Parts dress themselves").
-- Every custom property a sheet defines is read somewhere in `src`, by `var()` or spelled with its dashes in a script, or is held by a lint rule in `scripts/lint`, as `chosen/named-breakpoints` holds the breakpoints in spacing.css. One nothing reads is deleted, and stylelint's `chosen/token-read` refuses it.
+- Every custom property a sheet defines is read somewhere in `src`, by `var()` or spelled with its dashes in a script, or is held by a lint rule in `scripts/lint`, as `chosen/named-breakpoints` holds the breakpoints in spacing.css. One nothing reads is deleted, and stylelint's `chosen/token-read` refuses it. Why: Ryan, 2026-11-27, "yes, add the lints", after review kept finding rules the code broke as it was written, an unread token among them.
 
 ## Layout
 
@@ -28,12 +28,12 @@ How things show is the Presentation concern, `src/pages/Practice/presentation/Pr
 ## Breakpoints
 
 - A sheet breaks only at a breakpoint spacing.css names, or at one `stylelint.config.cjs` lists as that sheet's own. `chosen/named-breakpoints` refuses the rest. It holds only the number, not whether the query reads < or <=, and a sheet left on an old number passes while another name still holds that number.
-- A query more than one sheet needs is written once, as a custom media in spacing.css, and read by name, as `@media (--phone)`. `scripts/customMedia.mjs` expands it through PostCSS for the build, the dev server, the frames and the drawings, since no browser reads one yet. The same lint refuses a custom media spacing.css doesn't define, one defined in any other sheet, and a query that writes out one spacing.css defines in the same spelling, whatever the order of its conditions. A copy spelled another way, with a media type or a breakpoint before its feature, is the review's to catch.
+- A query more than one sheet needs is written once, as a custom media in spacing.css, and read by name, as `@media (--phone)`. `scripts/customMedia.mjs` expands it through PostCSS for the build, the dev server, the frames and the drawings, since no browser reads one yet. The same lint refuses a custom media spacing.css doesn't define, one defined in any other sheet, and a query that writes out one spacing.css defines in the same spelling, whatever the order of its conditions. A copy spelled another way, with a media type or a breakpoint before its feature, is the review's to catch. Why: the sheets copied the phone query by hand, and a check on their numbers alone let a copy drift, so Ryan approved `postcss-custom-media` and `@csstools/postcss-global-data` on 2026-12-05.
 - A script and a `media` attribute can't read a custom media, so `phoneQuery.ts` and the Practice drawings' media strings repeat `--phone` and `--nav-in-a-row`. `scripts/__tests__/phone-query.spec.mjs` holds them to spacing.css.
 
 ## Type and prose
 
-- The site's bold is 600 everywhere, through the `bold` modifier in `src/styles/typography.css`, and the frame's sheets declare no font.
+- The site's bold is 600 everywhere, through the `bold` modifier in `src/styles/typography.css`, and the frame's sheets declare no font. Why: one weight in one place. A sheet that writes its own weight or size drifts from the rest, and a change to the type scale has to reach every word.
 - Prose reaches across the container it sits in. No width cap, a measure or any other, stops a paragraph partway across its part of the page. Where words sit beside code or a drawing, that column is their container and they fill it. Why: Ryan, 2026-10-04, "I do not want the text to just suddenly stop in a random part of the page".
 - Text flows: explanatory prose has no line-length clamp, and each run takes the room its row gives it, as the recipe steps do. Look at the other demos before writing a layout rule, so every demo reads the same way.
 
@@ -64,6 +64,6 @@ How things show is the Presentation concern, `src/pages/Practice/presentation/Pr
 
 ## Diagrams
 
-- A diagram grows to its desktop size and no further, sits in the middle of a wider column, which centers it, and shrinks to a phone's column with its words held at caption size. Its lines stay hairlines through [vector-effect](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/vector-effect). Why: stretched to their column, a label read 27px on an upright iPad and 11px on a phone (#29).
+- A diagram grows to its desktop size and no further, sits in the middle of a wider column, which centers it, and shrinks to a phone's column with its words held at caption size. Its lines stay hairlines through [vector-effect](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/vector-effect). Why: stretched to their column, a label read 27px on an upright iPad and 11px on a phone (#29). Capped at the drawing's own 320px, they read too small on a desktop, so Ryan set the cap at the desktop size.
 - Lettering that is part of the picture, not words to read, shrinks with it: the source printed on the home drawing's slab, and the Record's small plates. Why: Ryan, 2026-11-19, of the slab, "it should look like html, just smaller".
 - The home drawing's two calls letter at 7px, well below caption size, and start where their event word starts, so they read as supporting words (Ryan, 2026-11-20 and 2026-11-21).
