@@ -31,12 +31,12 @@ export const SignInDialog: FC<SignInDialogProps> = ({id, ...watched}) => {
     onClose={() => dispatch(leavings.closed())}>
     <form className="sign-in-form" onSubmit={goOn} {...watched}>
       <h2 id={headingId} className="sign-in-part field sub-title bold">Sign in</h2>
-      <p className="sign-in-part field paragraph">Use your Lichess account. You type your password on Lichess, and
-        this site never sees it.</p>
+      <p className="sign-in-part field paragraph">Signing in keeps your games and lets you play other people. Use your
+        Lichess account. You type your password on Lichess, and this site never sees it.</p>
       <label className="sign-in-part sign-in-keep field paragraph reachable">
         <input type="checkbox" name="keep"/>Keep me signed in on this computer</label>
-      <p className="sign-in-part field caption">Unticked, you are signed in for this tab only. On a shared computer,
-        leave it unticked and sign out when you are done.</p>
+      <p className="sign-in-part field caption">Unticked, closing this tab signs you out of this site. Leave it
+        unticked on a shared computer.</p>
       <fieldset className="sign-in-actions">
         <legend className="off-screen">Continue or cancel</legend>
         <button type="submit" className="sign-in-part path sub-title bold attentive inverse-filled borderless reachable">
