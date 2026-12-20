@@ -19,7 +19,7 @@ export const chessGame = {
   saysInTheGame: (page: Page, words: string): Locator => region(page).getByRole('paragraph').filter({hasText: words}),
   announced: (page: Page): Locator => region(page).getByRole('status'),
   sides: (page: Page): Locator => page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'),
-  showDetails: (page: Page): Locator => page.getByRole('button', {name: 'Show details'}),
+  showDetailsButton: (page: Page): Locator => page.getByRole('button', {name: 'Show details'}),
   piece,
   board,
   square: (page: Page, name: string): Locator => board(page).getByRole('button', {name: new RegExp(`^${name},`)}),
