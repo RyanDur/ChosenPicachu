@@ -71,8 +71,14 @@ for file in "${changed[@]}"; do
 done
 count=$((${#sheets[@]} + ${#scripts[@]} + ${#pages[@]}))
 [ "$count" -gt 0 ] || passes
-[ "$count" -le 200 ] || { echo "$count files changed at once, too many for the lint-on-edit hook; run npm run lint, npm run lint:css and npm run lint:style." >&2; exit 2; }
-[ -d node_modules ] || { echo 'The lint-on-edit hook needs node_modules; run npm ci to lint each file as it is written.' >&2; exit 1; }
+[ "$count" -le 200 ] || { echo "$count files changed at once, too many for the lint-on-edit hook; run npm run lint, npm run lint:css and npm run lint:style."$'\n'"$rules" >&2; names_the_rules; exit 2; }
+if [ ! -d node_modules ]; then
+  names_the_rules
+  # exit 1 would show Claude nothing, so the note goes to the person and the rules to Claude
+  jq -n --arg rules "$rules" '{systemMessage: "The lint-on-edit hook needs node_modules; run npm ci to lint each file as it is written."}
+    + if $rules == "" then {} else {hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: $rules}} end'
+  exit 0
+fi
 failed=
 report=
 lint() {
