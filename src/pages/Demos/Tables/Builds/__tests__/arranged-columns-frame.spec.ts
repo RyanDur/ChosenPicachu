@@ -1,4 +1,4 @@
-import {waitFor, within} from '@testing-library/react';
+import {waitFor} from '@testing-library/react';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {vanillaFrame} from '../../Frame/__test_support';
@@ -14,7 +14,7 @@ describe('the arranged columns frame', () => {
   test('should give no row a grip and no column a menu or a handle', () => {
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
 
-    expect(within(vanillaFrame.table()).queryAllByRole('button', {hidden: true})).toEqual([]);
+    expect(vanillaFrame.controls()).toEqual([]);
   });
 
   test('should move a column one place to the right on the right arrow, and keep the focus on its header', async () => {

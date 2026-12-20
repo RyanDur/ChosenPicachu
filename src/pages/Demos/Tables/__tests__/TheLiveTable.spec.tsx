@@ -1,4 +1,4 @@
-import {render, screen, waitFor} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
@@ -34,8 +34,8 @@ describe('the live table on its part', () => {
     tradeHistoryAnswers([]);
     render(<TestApp at={theLivePart}/>);
 
-    expect(await screen.findByRole('figure',
-      {name: 'The table · a number the newest trade raised is green, and one it lowered is orange'}))
+    expect(await stillTable.findWindow(
+      'The table · a number the newest trade raised is green, and one it lowered is orange'))
       .toContainElement(await stillTable.found());
   });
 
@@ -44,7 +44,7 @@ describe('the live table on its part', () => {
     render(<TestApp at={theLivePart}/>);
 
     const path = await tradePath.found();
-    const tableWindow = await screen.findByRole('figure', {name: /^The table · /});
+    const tableWindow = await stillTable.findWindow(/^The table · /);
 
     expect(path.compareDocumentPosition(tableWindow)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
@@ -52,8 +52,8 @@ describe('the live table on its part', () => {
   test('should show the vanilla table in a window whose bar says what its colors mean', async () => {
     render(<TestApp at={theVanillaPart}/>);
 
-    expect(await screen.findByRole('figure',
-      {name: 'The table · a number the newest trade raised is green, and one it lowered is orange'}))
+    expect(await stillTable.findWindow(
+      'The table · a number the newest trade raised is green, and one it lowered is orange'))
       .toContainElement(await stillTable.found());
   });
 
@@ -62,7 +62,7 @@ describe('the live table on its part', () => {
 
     const path = await tradePath.found();
 
-    const tableWindow = await screen.findByRole('figure', {name: /^The table · /});
+    const tableWindow = await stillTable.findWindow(/^The table · /);
 
     expect(path.compareDocumentPosition(tableWindow)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(path).toHaveTextContent('waiting for the first trade');
@@ -73,12 +73,12 @@ describe('the live table on its part', () => {
       const feed = await theLivePartStreaming();
       await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
       broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
-      await screen.findByText(/^1 trade held/);
+      await demoPage.findSays(/^1 trade held/);
 
       await dials.choose('world', 'Vanilla');
 
       expect(await tradePath.step('2 · an action')).toHaveTextContent('waiting for the first trade');
-      expect(await screen.findByText('No trades held in the last hour.')).toBeVisible();
+      expect(await demoPage.findSays('No trades held in the last hour.')).toBeVisible();
     });
 
   test('should fill its numbers from the market’s recent trades', async () => {
@@ -94,8 +94,8 @@ describe('the live table on its part', () => {
     tradeHistoryRefuses();
     render(<TestApp at={theLivePart}/>);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/the trade history/);
-    expect(screen.queryByText(refusal)).not.toBeInTheDocument();
+    expect(await demoPage.findAlert()).toHaveTextContent(/the trade history/);
+    expect(demoPage.saysIfAny(refusal)).not.toBeInTheDocument();
   });
 
   test('should name the five steps of a trade’s path, in order', async () => {
@@ -177,7 +177,7 @@ describe('the live table on its part', () => {
 
     broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-    expect(await screen.findByText('2 trades held. The last write changed 30 of 30 cells.')).toBeVisible();
+    expect(await demoPage.findSays('2 trades held. The last write changed 30 of 30 cells.')).toBeVisible();
   });
 
   test('should count a lone trade held as one', async () => {
@@ -186,7 +186,7 @@ describe('the live table on its part', () => {
 
     broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
 
-    expect(await screen.findByText('1 trade held. The last write changed 25 of 30 cells.')).toBeVisible();
+    expect(await demoPage.findSays('1 trade held. The last write changed 25 of 30 cells.')).toBeVisible();
   });
 
   test('while the recent past is still on its way, should say how many trades the store holds, and nothing of a write',
@@ -198,7 +198,7 @@ describe('the live table on its part', () => {
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-      expect(await screen.findByText('2 trades held.')).toBeVisible();
+      expect(await demoPage.findSays('2 trades held.')).toBeVisible();
     });
 
   test('before the first trade, should say the store holds none in the last hour, and nothing of a write', async () => {
@@ -206,7 +206,7 @@ describe('the live table on its part', () => {
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
 
-    expect(screen.getByText('No trades held in the last hour.')).toBeVisible();
+    expect(demoPage.says('No trades held in the last hour.')).toBeVisible();
   });
 
   test('should keep the number the trader is reading in its row and column when a trade arrives that does not count toward it',

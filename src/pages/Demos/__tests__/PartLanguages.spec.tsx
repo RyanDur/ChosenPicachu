@@ -1,4 +1,4 @@
-import {isInaccessible, render, within} from '@testing-library/react';
+import {isInaccessible, render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 import {demosAt, partsIndex} from '@pages/Demos/__test_support';
@@ -11,7 +11,7 @@ describe('the languages each part uses, in the parts list', () => {
 
     const index = await partsIndex.find();
 
-    expect(within(partsIndex.entryOf(index, 'The measured height')).getByText('Uses HTML, CSS and JavaScript.'))
+    expect(partsIndex.entrySaying(index, 'The measured height', 'Uses HTML, CSS and JavaScript.'))
       .toBeInTheDocument();
   });
 
@@ -20,7 +20,7 @@ describe('the languages each part uses, in the parts list', () => {
 
     const index = await partsIndex.find();
 
-    expect(within(partsIndex.entryOf(index, 'An accordion in HTML alone')).getByText('Uses HTML.')).toBeInTheDocument();
+    expect(partsIndex.entrySaying(index, 'An accordion in HTML alone', 'Uses HTML.')).toBeInTheDocument();
   });
 
   test('should say the max-height guess uses HTML and CSS', async () => {
@@ -28,7 +28,7 @@ describe('the languages each part uses, in the parts list', () => {
 
     const index = await partsIndex.find();
 
-    expect(within(partsIndex.entryOf(index, 'The max-height guess')).getByText('Uses HTML and CSS.')).toBeInTheDocument();
+    expect(partsIndex.entrySaying(index, 'The max-height guess', 'Uses HTML and CSS.')).toBeInTheDocument();
   });
 
   test('should say how a sliding fold moves uses CSS', async () => {
@@ -36,7 +36,7 @@ describe('the languages each part uses, in the parts list', () => {
 
     const index = await partsIndex.find();
 
-    expect(within(partsIndex.entryOf(index, 'How a sliding fold moves')).getByText('Uses CSS.')).toBeInTheDocument();
+    expect(partsIndex.entrySaying(index, 'How a sliding fold moves', 'Uses CSS.')).toBeInTheDocument();
   });
 
   test('should keep the marks out of what a screen reader hears', async () => {
@@ -44,7 +44,7 @@ describe('the languages each part uses, in the parts list', () => {
 
     const index = await partsIndex.find();
 
-    expect(isInaccessible(within(partsIndex.entryOf(index, 'The measured height')).getByText('JS'))).toBe(true);
+    expect(isInaccessible(partsIndex.entrySaying(index, 'The measured height', 'JS'))).toBe(true);
   });
 
   test('should say what a filled mark means after the last part', async () => {
@@ -53,8 +53,8 @@ describe('the languages each part uses, in the parts list', () => {
     const index = await partsIndex.find();
 
     expect(outOfReadingOrder([
-      within(index).getByRole('link', {name: 'How a sliding fold moves'}),
-      within(index).getByText(filledMarkMeans)
+      partsIndex.linkIn(index, 'How a sliding fold moves'),
+      partsIndex.saying(index, filledMarkMeans)
     ])).toEqual([]);
   });
 
@@ -63,7 +63,7 @@ describe('the languages each part uses, in the parts list', () => {
 
     const index = await partsIndex.find();
 
-    expect(isInaccessible(within(index).getByText(filledMarkMeans))).toBe(true);
+    expect(isInaccessible(partsIndex.saying(index, filledMarkMeans))).toBe(true);
   });
 
   test('should mark no languages on the tables tab, and show no legend', async () => {
@@ -72,8 +72,8 @@ describe('the languages each part uses, in the parts list', () => {
     const index = await partsIndex.find();
 
     expect([
-      within(index).queryByText(/^Uses (HTML|CSS|JavaScript)/),
-      within(index).queryByText(filledMarkMeans)
+      partsIndex.sayingIfAny(index, /^Uses (HTML|CSS|JavaScript)/),
+      partsIndex.sayingIfAny(index, filledMarkMeans)
     ]).toEqual([null, null]);
   });
 });

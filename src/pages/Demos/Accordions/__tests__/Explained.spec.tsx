@@ -1,4 +1,4 @@
-import {render, within} from '@testing-library/react';
+import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {accordionPartListings, accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {appAddress} from '@__test_support/address';
@@ -248,7 +248,7 @@ describe('the exhibit’s source', () => {
 
     const itsSource = await explanation.part(source);
 
-    expect(within(itsSource).getAllByRole('figure')[0]).toBe(listings.headed(itsSource, listingHeading));
+    expect(explanation.firstFigureIn(itsSource)).toBe(listings.headed(itsSource, listingHeading));
   });
 
   test('should, with exclusive chosen, give each number in the listing a note under it', async () => {

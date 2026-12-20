@@ -51,6 +51,8 @@ export const vanillaFrame = {
       orderingBoot.into(document);
     }),
   table: (): HTMLElement => screen.getByRole('table', {name: 'Live totals by lookback'}),
+  controls: (): HTMLElement[] =>
+    within(screen.getByRole('table', {name: 'Live totals by lookback'})).queryAllByRole('button', {hidden: true}),
   header,
   row,
   grip,

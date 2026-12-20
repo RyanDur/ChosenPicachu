@@ -1,5 +1,4 @@
 import {render} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt, dials} from '@pages/Demos/__test_support';
 import {tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
@@ -138,7 +137,7 @@ describe('the stories the table is sliced into', () => {
     render(<TestApp at={theSlicesPage}/>);
     await tablesTab.place();
 
-    await userEvent.click(demoPage.signpost('story'));
+    await demoPage.followSignpost('story');
 
     expect(await demoPage.findTitle('Let’s build this feature')).toBeVisible();
   });

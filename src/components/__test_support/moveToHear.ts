@@ -1,0 +1,20 @@
+import {screen} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {heldClock} from '@__test_support/heldClock';
+
+const longerThanTheMouseMustRest = 200;
+
+const move = (): HTMLElement => screen.getByRole('button', {name: 'Nf3'});
+
+const mouseCrosses = async (): Promise<void> => {
+  await userEvent.hover(move());
+  await userEvent.unhover(move());
+};
+
+export const moveToHear = {
+  inWords: 'Knight to King’s Bishop three',
+  words: (): HTMLElement | null => screen.queryByText(moveToHear.inWords),
+  mouseRests: async (): Promise<void> => userEvent.hover(move()),
+  mouseCrosses,
+  untilItWouldHaveShown: (): Promise<void> => heldClock.moves(longerThanTheMouseMustRest)
+};

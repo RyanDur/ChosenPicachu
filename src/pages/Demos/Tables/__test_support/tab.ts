@@ -122,5 +122,7 @@ export const tablesTab = {
   },
   drawnSketch: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
   sketchColumns: async (exhibit: string): Promise<string[]> =>
-    within(await sketch(exhibit)).getAllByRole('columnheader').map(column => computeAccessibleName(column))
+    within(await sketch(exhibit)).getAllByRole('columnheader').map(column => computeAccessibleName(column)),
+  sayingInTheWindow: async (exhibit: string, words: string): Promise<HTMLElement> =>
+    within(within(await region(exhibit)).getByRole('figure')).getByText(words)
 };

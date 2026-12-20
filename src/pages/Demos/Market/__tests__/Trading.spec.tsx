@@ -1,19 +1,19 @@
 import {FC, useState} from 'react';
-import {render, screen} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import {render} from '@testing-library/react';
 import {hydration} from '@components';
 import {EnvironmentProvider} from '@environment';
 import {environment} from '@transport';
 import {TestApp} from '@__test_support/TestApp';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {listeningFeed} from '@pages/Demos/__test_support/feed';
+import {pageAheadOfTime} from '@pages/Demos/Market/__test_support/pageAheadOfTime';
 import {Trading} from '@pages/Demos/Market/Trading';
 
 const PageBuiltAheadOfTime: FC = () => {
   const [isTakenOver, setTakenOver] = useState(false);
   return <hydration.Taken.Provider value={isTakenOver}>
     <Trading/>
-    <button type="button" onClick={() => setTakenOver(true)}>take over the page</button>
+    <button type="button" onClick={() => setTakenOver(true)}>{pageAheadOfTime.asked}</button>
   </hydration.Taken.Provider>;
 };
 
@@ -28,7 +28,7 @@ describe('the market a page reads', () => {
     await feedIsSubscribed(open);
     expect(waiting.connections()).toBe(0);
 
-    await userEvent.click(screen.getByRole('button', {name: 'take over the page'}));
+    await pageAheadOfTime.isTakenOver();
 
     await feedIsSubscribed(waiting);
   });

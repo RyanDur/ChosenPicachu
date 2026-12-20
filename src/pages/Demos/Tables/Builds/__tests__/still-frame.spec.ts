@@ -1,5 +1,4 @@
 import {waitFor} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import {maybe} from '@ryandur/sand';
 import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
@@ -82,7 +81,7 @@ describe('the still frame', () => {
     test('should tell the page which number it is and what a screen reader says of it', async () => {
       await standFilled();
 
-      await userEvent.click(stillTable.cellAt('this hour', 'vwap'));
+      await stillTable.press('this hour', 'vwap');
 
       await waitFor(() => expect(lastWords()).toBe('this hour, vwap, $50,001.93'));
       expect(pressesTold).toEqual(['hour,vwap']);
@@ -92,7 +91,7 @@ describe('the still frame', () => {
       tradeHistoryKeepsQuiet();
       stand();
 
-      await userEvent.click(stillTable.cellAt('this hour', 'vwap'));
+      await stillTable.press('this hour', 'vwap');
 
       await waitFor(() => expect(pressesTold).toEqual(['hour,vwap']));
       expect(lastWords()).toBe('nothing');
@@ -102,7 +101,7 @@ describe('the still frame', () => {
       tradeHistoryAnswers(recentTradesNewestFirst);
       stand();
 
-      await userEvent.click(stillTable.cellAt('this hour', 'vwap'));
+      await stillTable.press('this hour', 'vwap');
 
       await waitFor(() => expect(lastWords()).toBe('this hour, vwap, $50,001.93'));
       expect(pressesTold).toEqual(['hour,vwap']);

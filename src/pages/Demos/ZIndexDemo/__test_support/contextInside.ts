@@ -12,6 +12,7 @@ export const contextInside = {
   stepsTo: async (step: Step): Promise<void> =>
     userEvent.click(within(within(await screen.findByRole('region', named)).getByRole('group', {name: 'Step'}))
       .getByRole('radio', {name: step})),
+  whatWasDrawn: (): Promise<HTMLElement> => screen.findByRole('status', {name: 'what the browser drew'}),
   marks: async (): Promise<HTMLElement[]> => {
     const region = await screen.findByRole('region', named);
     return exhibitSamples.marksIn([...exhibitSamples.html(region), ...exhibitSamples.css(region)]);

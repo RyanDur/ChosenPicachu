@@ -1,4 +1,5 @@
 import {screen, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {is, not} from '@ryandur/sand';
 import {computeAccessibleName} from 'dom-accessibility-api';
 
@@ -74,6 +75,10 @@ export const explanation = {
   runsIn: (holder: HTMLElement): HTMLElement[] => within(holder).getAllByRole('listitem'),
   samplesIn,
   linkNamed: (part: HTMLElement, name: string | RegExp): HTMLElement => within(part).getByRole('link', {name}),
+  followBeside: async (part: HTMLElement, words: RegExp, name: string): Promise<void> =>
+    userEvent.click(within(runTelling(part, words)).getByRole('link', {name})),
+  buttonIfAny: (part: HTMLElement, name: RegExp): HTMLElement | null => within(part).queryByRole('button', {name}),
+  firstFigureIn: (part: HTMLElement): HTMLElement => within(part).getAllByRole('figure')[0],
   linkInProse,
   linksNamed: (part: HTMLElement, name: string | RegExp): HTMLElement[] => within(part).getAllByRole('link', {name}),
   linksTo: (part: HTMLElement, site: string): HTMLElement[] => within(part).getAllByRole('link')

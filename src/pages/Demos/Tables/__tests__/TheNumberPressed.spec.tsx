@@ -1,5 +1,4 @@
 import {render, waitFor} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import {TestApp} from '@__test_support/TestApp';
 import {paragraphOpening} from '@__test_support/paragraph';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
@@ -20,9 +19,9 @@ const standing = async (at: string): Promise<void> => {
 describe('the number a reader presses in the still table', () => {
   test('should leave an arrow held with a modifier to the browser', async () => {
     await standing(thePage);
-    await userEvent.click(stillTable.cellAt('last 5 minutes', 'vwap'));
+    await stillTable.press('last 5 minutes', 'vwap');
 
-    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
+    await stillTable.arrowLeftWithAlt();
 
     expect(stillTable.cellAt('last 5 minutes', 'vwap')).toHaveFocus();
   });
@@ -39,10 +38,10 @@ describe('the number a reader presses in the still table', () => {
     await standing(theLink);
     stillTable.section().focus();
 
-    await userEvent.tab();
+    await stillTable.tabOn();
     expect(stillTable.cellAt('last 5 minutes', 'vwap')).toHaveFocus();
 
-    await userEvent.tab();
+    await stillTable.tabOn();
     expect(stillTable.cellsWithFocus()).toEqual([]);
   });
 
@@ -51,7 +50,7 @@ describe('the number a reader presses in the still table', () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
     await stillTable.found();
 
-    await userEvent.click(stillTable.cellAt('last 5 minutes', 'vwap'));
+    await stillTable.press('last 5 minutes', 'vwap');
 
     expect(stillTable.cellAt('last 5 minutes', 'vwap')).toHaveFocus();
     expect(theLine()).toHaveTextContent('A screen reader says: press a number in the table.');

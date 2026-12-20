@@ -1,5 +1,4 @@
 import {render} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
@@ -35,7 +34,7 @@ describe('why the popover wins, on its own page', () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
     const part = await explanation.part(title);
 
-    await userEvent.click(explanation.linkNamed(explanation.runTelling(part, /built from three components: Menu, Entry and Item/), 'Charts tab’s workspace'));
+    await explanation.followBeside(part, /built from three components: Menu, Entry and Item/, 'Charts tab’s workspace');
 
     expect(await appAddress.movedOnFrom(demosAt(popoverWins))).toBe(demosAt('charts/the-workspace'));
   });
@@ -44,7 +43,7 @@ describe('why the popover wins, on its own page', () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
     const part = await explanation.part(title);
 
-    await userEvent.click(explanation.linkNamed(explanation.runTelling(part, /The site’s Menu component places a menu/), 'Charts tab’s workspace'));
+    await explanation.followBeside(part, /The site’s Menu component places a menu/, 'Charts tab’s workspace');
 
     expect(await appAddress.movedOnFrom(demosAt(popoverWins))).toBe(demosAt('charts/the-workspace'));
   });

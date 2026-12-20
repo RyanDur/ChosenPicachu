@@ -31,4 +31,7 @@ const shapesOf = async (
   return {react, vanilla: tableShape.read(screen.getByRole('region', liveAggregations))};
 };
 
-export const bothWorlds = {shapesOf};
+export const bothWorlds = {
+  shapesOf,
+  shapeNow: (): Shape => tableShape.read(screen.getByRole('region', liveAggregations))
+};

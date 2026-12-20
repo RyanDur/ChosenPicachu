@@ -1,24 +1,15 @@
-import {render, screen} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import {render} from '@testing-library/react';
 import {FC} from 'react';
 import {useShownOnApproach} from '@components';
 import {heldClock} from '@__test_support/heldClock';
-
-const longerThanTheMouseMustRest = 200;
+import {moveToHear} from '../__test_support/moveToHear';
 
 const Explained: FC = () => {
   const {opener, shown} = useShownOnApproach();
   return <p>
     <button {...opener} type="button">Nf3</button>
-    <span {...shown}>Knight to King’s Bishop three</span>
+    <span {...shown}>{moveToHear.inWords}</span>
   </p>;
-};
-
-const untilItWouldHaveShown = (): Promise<void> => heldClock.moves(longerThanTheMouseMustRest);
-
-const mouseCrossesTheButton = async (): Promise<void> => {
-  await userEvent.hover(screen.getByRole('button'));
-  await userEvent.unhover(screen.getByRole('button'));
 };
 
 describe('words shown on approach', () => {
@@ -26,30 +17,30 @@ describe('words shown on approach', () => {
     heldClock.hold();
     render(<Explained/>);
 
-    await userEvent.hover(screen.getByRole('button'));
-    await untilItWouldHaveShown();
+    await moveToHear.mouseRests();
+    await moveToHear.untilItWouldHaveShown();
 
-    expect(screen.getByText('Knight to King’s Bishop three')).toBeVisible();
+    expect(moveToHear.words()).toBeVisible();
   });
 
   test('should stay hidden when the mouse leaves before it has rested', async () => {
     heldClock.hold();
     render(<Explained/>);
 
-    await mouseCrossesTheButton();
-    await untilItWouldHaveShown();
+    await moveToHear.mouseCrosses();
+    await moveToHear.untilItWouldHaveShown();
 
-    expect(screen.getByText('Knight to King’s Bishop three')).not.toBeVisible();
+    expect(moveToHear.words()).not.toBeVisible();
   });
 
   test('should go quietly when their button goes before they show', async () => {
     heldClock.hold();
     const {unmount} = render(<Explained/>);
-    await userEvent.hover(screen.getByRole('button'));
+    await moveToHear.mouseRests();
 
     unmount();
-    await untilItWouldHaveShown();
+    await moveToHear.untilItWouldHaveShown();
 
-    expect(screen.queryByText('Knight to King’s Bishop three')).not.toBeInTheDocument();
+    expect(moveToHear.words()).not.toBeInTheDocument();
   });
 });
