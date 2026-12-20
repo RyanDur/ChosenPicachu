@@ -14,8 +14,6 @@
     block-size: calc(var(--base) * 23);
   }
 
-  .new-game-computer { display: contents; }
-
   .new-game-choice {
     inline-size: 100%;
     margin-block-start: var(--room-for-a-caption);
@@ -43,7 +41,7 @@
     padding: var(--base-x-0_5) var(--base-x-1_75);
   }
 
-  .new-game-computer:disabled .new-game-choice {
+  .new-game-choice:disabled {
     opacity: 0.45;
 
     .pill { cursor: default; }

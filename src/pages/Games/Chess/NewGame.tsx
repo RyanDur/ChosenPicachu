@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {not} from '@ryandur/sand';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {BoardDiagram} from './BoardDiagram';
 import {ClockChoice} from './ClockChoice';
@@ -44,13 +45,10 @@ export const NewGame: FC = () => {
     <LegendLook.Provider value="caption">
       <PillGlider className="new-game-choice new-game-players" label="Players" name="players"
         choices={playersOffered} chosen={players} onChosen={forPlayers}/>
-      <fieldset className="new-game-computer" disabled={players === '2'}>
-        <legend className="off-screen">The computer</legend>
-        <PillGlider className="new-game-choice new-game-level" label="Computer level" name="level"
-          choices={levels} chosen={level} onChosen={atLevel}/>
-        <PillGlider className="new-game-choice new-game-color" label="You play" name="color"
-          choices={colors} chosen={color} onChosen={playing}/>
-      </fieldset>
+      <PillGlider className="new-game-choice new-game-level" label="Computer level" name="level"
+        choices={levels} chosen={level} onChosen={atLevel} disabled={not(againstTheComputer)}/>
+      <PillGlider className="new-game-choice new-game-color" label="You play" name="color"
+        choices={colors} chosen={color} onChosen={playing} disabled={not(againstTheComputer)}/>
       <ClockChoice/>
     </LegendLook.Provider>
     <p className="new-game-said paragraph muted-ink">
