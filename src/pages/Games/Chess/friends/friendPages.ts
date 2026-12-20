@@ -1,13 +1,21 @@
 export type FriendPage<Friend> = {
   readonly shown: readonly Friend[];
   readonly page: number;
-  readonly pages: readonly number[];
+  readonly last: number;
+  readonly numbers: readonly number[];
   readonly said: string;
 };
 
 type Listed<Friend> = {readonly friends: readonly Friend[]; readonly isWhole: boolean};
 
 const friendsToAPage = 8;
+
+const numbersShown = 3;
+
+const numbersAround = (page: number, last: number): readonly number[] => {
+  const first = Math.max(1, Math.min(page - 1, last - numbersShown + 1));
+  return Array.from({length: Math.min(last, numbersShown)}, (_, at) => first + at);
+};
 
 const opened = <Friend>({friends, isWhole}: Listed<Friend>, asked: number): FriendPage<Friend> => {
   const last = Math.max(1, Math.ceil(friends.length / friendsToAPage));
@@ -18,7 +26,8 @@ const opened = <Friend>({friends, isWhole}: Listed<Friend>, asked: number): Frie
   return {
     shown,
     page,
-    pages: Array.from({length: last}, (_, at) => at + 1),
+    last,
+    numbers: numbersAround(page, last),
     said: isWhole ? `${showing} of ${friends.length}.` : `${showing}.`
   };
 };
