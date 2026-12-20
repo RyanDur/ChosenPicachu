@@ -12,13 +12,11 @@ import {patience} from './patience';
 import {reportedEnding} from './reportedEnding';
 import {Requests} from './requests';
 
-export type GameGoing = Opponents & {
-  readonly id: string;
-  readonly position: Position;
-  readonly playersTimeLeft?: PlayersTimeLeft;
-};
+export type GameOnLichess = Opponents & {readonly id: string; readonly position: Position};
 
-export type GameFinished = GameGoing & {readonly ending: ToldEnding; readonly lastPlayed: number};
+export type GameGoing = GameOnLichess & {readonly playersTimeLeft?: PlayersTimeLeft};
+
+export type GameFinished = GameOnLichess & {readonly ending: ToldEnding; readonly lastPlayed: number};
 
 export type GamesListed = {readonly going: readonly GameGoing[]; readonly finished: readonly GameFinished[]};
 
