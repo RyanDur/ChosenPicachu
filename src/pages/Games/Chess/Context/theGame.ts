@@ -16,12 +16,12 @@ type TheGame = {
   slideTo: GoTo;
   playing: boolean;
   playOrStop: () => void;
-  notKeptSaid: string;
+  warned: string;
   dispatch: Dispatch<GameAction>;
 };
 
 export const TheGame = createContext<TheGame>({
   id: '', kind: {type: 'local'}, played: game.start, movesWhenLastPlayedHere: 0, reading: game.read(game.start),
   sheet: scoreSheet.of([]), moveShown: 0, heard: '', goTo: () => undefined, slideTo: () => undefined,
-  playing: false, playOrStop: () => undefined, notKeptSaid: '', dispatch: () => undefined
+  playing: false, playOrStop: () => undefined, warned: '', dispatch: () => undefined
 });

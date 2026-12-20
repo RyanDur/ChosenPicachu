@@ -10,7 +10,7 @@ import {MovesSoFar} from './MovesSoFar';
 import './MovesCard.css';
 
 export const MovesCard: FC = () => {
-  const {kind, played, movesWhenLastPlayedHere, reading, moveShown, playing, notKeptSaid} = useChessGame();
+  const {kind, played, movesWhenLastPlayedHere, reading, moveShown, playing, warned} = useChessGame();
   const movesCard = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export const MovesCard: FC = () => {
         <> <span className="paragraph muted-ink">{moveShown} of {played.moves.length}</span></>}</h3>
       <GameMenu/>
       <p className="moves-card-said paragraph muted-ink">{gameSetUp.said(kind, reading)}</p>
-      {has(notKeptSaid) && <p className="moves-card-said paragraph muted-ink">{notKeptSaid}</p>}
+      {has(warned) && <p className="moves-card-said paragraph muted-ink">{warned}</p>}
     </header>
     <MovesSoFar key={movesWhenLastPlayedHere}/>
     {reading.hasEnded() && <BackThroughTheGame/>}

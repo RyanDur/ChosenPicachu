@@ -1,7 +1,9 @@
 import {Paths} from '@navigation';
+import {environment} from '@transport';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {removalQuestion} from '../Chess/__test_support/removalQuestion';
+import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/kept';
 
@@ -19,7 +21,10 @@ const opensWith = (game: KeptGame, at: string): void => {
 
 const opensTheDashboardWith = (game: KeptGame): void => opensWith(game, Paths.games);
 
-const opensTheBoardWith = (game: KeptGame): void => opensWith(game, `${Paths.games}?games-board=${game.id}#chess-game`);
+const opensTheBoardWith = (game: KeptGame): void => {
+  lichessGame.streamsAt(environment.lichessDomain);
+  opensWith(game, `${Paths.games}?games-board=${game.id}#chess-game`);
+};
 
 describe('a kept game against the computer', () => {
   test('should be named for the player and the computer', async () => {

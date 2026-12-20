@@ -1,23 +1,32 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
+import {maybe} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {game, scoreSheet} from '../model';
-import {useKeptGames} from '../kept';
+import {GameKind, useKeptGames} from '../kept';
 import {chessPlaces} from '../chessPlaces';
 import {gameSetUp} from '../gameSetUp';
 import {openedGame} from '../openedGame';
 import {notKept} from './notKept';
 import {openGame} from './openGame';
+import {openGameChange} from './openGameChange';
 import {sentences} from './sentences';
 import {TheGame} from './theGame';
+import {useFollowedGame} from './useFollowedGame';
 import {useMoveShown} from './useMoveShown';
+
+const behindSaid = 'Lichess stopped answering, so this board may be behind. Trying again.';
 
 export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
   const {gameOn, isKept, keep, onPlayedElsewhere} = useKeptGames();
+  const {position, isBehind} = useFollowedGame();
   const keptSoFar = isKept(id);
   const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(chessPlaces.boardParam);
-  const [kind] = useState(() => openedGame.kindOf(gameOn(id)));
+  const [kind] = useState(() => openedGame.kindOf(gameOn(id)
+    .map((kept): GameKind => kept)
+    .or(() => maybe(position).map(({level, side}): GameKind => ({type: 'computer', level, side})))));
   const [store] = useState(() => openGame({
     opened: openedGame.from(gameOn(id)),
+    isKept: keptSoFar,
     keep: ({moves, ending}) => keep({...kind, id, lastPlayed: Date.now(), moves, ending})
   }));
   const open = useSyncExternalStore(store.subscribe, () => store.state, () => store.state);
@@ -30,11 +39,16 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   useEffect(() => onPlayedElsewhere(id, kept => store.dispatch(game.playedElsewhere(kept))),
     [id, onPlayedElsewhere, store]);
 
+  useEffect(() => {
+    maybe(position).map(({moves}) => store.dispatch(openGameChange.followed(moves)));
+  }, [position, store]);
+
   const {played} = open;
   const sheet = useMemo(() => scoreSheet.of(played.moves), [played.moves]);
   const ended = useMemo(() => game.read(played).hasEnded(), [played]);
   const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
+  const behind = isBehind ? behindSaid : '';
   const theGame = {
     id,
     kind,
@@ -45,13 +59,13 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     moveShown: at,
     heard: sentences.joined(
       whenJustGoneTo(sheet.after(at).said).orElse(gameSetUp.heard(kind, reading)),
-      notKept.heard(open, keptSoFar)
+      sentences.joined(notKept.heard(open, keptSoFar), behind)
     ),
     goTo,
     slideTo,
     playing,
     playOrStop,
-    notKeptSaid: notKept.said(open, keptSoFar),
+    warned: sentences.joined(notKept.said(open, keptSoFar), behind),
     dispatch: store.dispatch
   };
   return <TheGame.Provider value={theGame}>{children}</TheGame.Provider>;

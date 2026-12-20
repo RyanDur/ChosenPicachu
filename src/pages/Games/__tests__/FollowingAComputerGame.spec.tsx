@@ -1,0 +1,235 @@
+import {waitFor} from '@testing-library/react';
+import {Paths} from '@navigation';
+import {environment} from '@transport';
+import {heldClock} from '@__test_support/heldClock';
+import {FreshBrowser} from '@__test_support/freshBrowser';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {KeptGame, keptGames} from '../Chess/kept';
+
+// jsdom has no locks, and Node's are the same Web Locks a browser has
+const {locks} = await vi.importActual<{locks: LockManager}>('node:worker_threads');
+
+const lichess = environment.lichessDomain;
+
+const aSecond = 1000;
+
+const kept: KeptGame = {
+  type: 'computer', level: 3, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',
+  moves: [{from: 'e2', to: 'e4'}]
+};
+
+const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
+
+const behind = 'Lichess stopped answering, so this board may be behind. Trying again.';
+
+const signInFirst = 'This game is on Lichess. Sign in to open it.';
+
+const notThere = 'There is no game against the computer at this address.';
+
+const browserOf = (name: string, ...games: readonly KeptGame[]): FreshBrowser => {
+  const browser = signIn.siteBrowser();
+  games.forEach(game => keptGames.writeTo(browser.tab(), game));
+  signIn.keptByAnotherTab({browser}, name, 'lio_madeUp');
+  return browser;
+};
+
+const opensTheBoardIn = (browser: FreshBrowser) => signIn.gamesAt(board, signIn.asItIs, browser);
+
+const keptIn = (browser: FreshBrowser): readonly KeptGame[] =>
+  keptGames.readFrom(browser.tab()).map(({games}) => games).orElse([]);
+
+describe('following a game against the computer', () => {
+  test('should show each position as Lichess sends it', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D', kept));
+    const stream = await streams.live();
+    stream.sends(lichessGame.full('e2e4'));
+
+    stream.sends(lichessGame.state('e2e4 e7e5'));
+
+    await waitFor(async () => expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn'));
+  });
+
+  test('should say whose move it is when the position changes', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D', kept));
+    expect(await chessBoard.heard()).toBe('Computer to move.');
+
+    (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
+
+    await waitFor(async () => expect(await chessBoard.heard()).toBe('Your move.'));
+  });
+
+  test('should keep each position in this browser', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const browser = browserOf('Ryan_D', kept);
+    opensTheBoardIn(browser);
+
+    (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
+
+    await waitFor(() =>
+      expect(keptIn(browser)[0].moves).toEqual([{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]));
+  });
+
+  test('should leave a game in its place among the boards when Lichess sends nothing new', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const browser = browserOf('Ryan_D', kept);
+    opensTheBoardIn(browser);
+    const stream = await streams.live();
+
+    stream.sends(lichessGame.full('e2e4'));
+    stream.breaks();
+
+    expect(await chessBoard.resultSaid(behind)).toBeVisible();
+    expect(keptIn(browser)).toEqual([kept]);
+  });
+
+  test('should say a position could not be kept when the browser has no more room', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const browser = browserOf('Ryan_D', kept);
+    opensTheBoardIn(browser);
+    const stream = await streams.live();
+    browser.fillsUp();
+
+    stream.sends(lichessGame.full('e2e4 e7e5 g1f3 b8c6 f1c4 g8f6'));
+
+    await waitFor(() => expect(chessBoard.noMoreRoomSaidIfAny()).toBeVisible());
+  });
+
+  test('should say the board is up to date again once Lichess answers', async () => {
+    heldClock.hold();
+    onTestFinished(() => void vi.useRealTimers());
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D', kept));
+    const stream = await streams.live();
+    stream.sends(lichessGame.full('e2e4'));
+    stream.breaks();
+    expect(await chessBoard.resultSaid(behind)).toBeVisible();
+
+    await heldClock.moves(aSecond);
+    (await streams.live()).sends(lichessGame.full('e2e4'));
+
+    await waitFor(() => expect(signIn.saysIfAny(behind)).toBeNull());
+  });
+
+  test('should follow in one tab, and in the next when that one closes', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const browser = browserOf('Ryan_D', kept);
+    const withLocks = () => signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
+    const first = withLocks();
+    const followed = await streams.live();
+    withLocks();
+    followed.sends(lichessGame.full('e2e4 e7e5'));
+    await waitFor(() => expect(keptIn(browser)[0].moves).toHaveLength(2));
+    expect(await streams.live()).toBe(followed);
+
+    first.closes();
+
+    await waitFor(async () => expect(await streams.live()).not.toBe(followed));
+  });
+});
+
+describe('the address of a game this browser does not keep', () => {
+  test('should open the game Lichess has there', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D'));
+
+    (await streams.live()).sends(lichessGame.full('e2e4', {side: 'black'}));
+
+    expect(await chessBoard.sidesRead()).toEqual(['Computer white', 'Ryan_D black to move']);
+  });
+
+  test('should keep the game it opens, a new one included', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const browser = browserOf('Ryan_D');
+    opensTheBoardIn(browser);
+
+    (await streams.live()).sends(lichessGame.full(''));
+
+    await waitFor(() => expect(keptIn(browser)).toEqual([expect.objectContaining(
+      {type: 'computer', level: 3, side: 'white', id: 'Xe0KZgVJ', owner: 'Ryan_D', moves: []}
+    )]));
+  });
+
+  test('should open the game even when the browser has no room to keep it', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const browser = browserOf('Ryan_D');
+    browser.fillsUp();
+    opensTheBoardIn(browser);
+
+    (await streams.live()).sends(lichessGame.full('e2e4'));
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+    expect(chessBoard.noMoreRoomSaidIfAny()).toBeVisible();
+  });
+
+  test('should say it is asking Lichess until the answer comes', async () => {
+    lichessGame.streamsAt(lichess);
+
+    opensTheBoardIn(browserOf('Ryan_D'));
+
+    expect(await signIn.says('Asking Lichess for this game.')).toBeVisible();
+  });
+
+  test('should say Lichess did not answer after twenty seconds of silence', async () => {
+    heldClock.hold();
+    onTestFinished(() => void vi.useRealTimers());
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D'));
+    await streams.live();
+
+    await heldClock.moves(20 * aSecond);
+
+    expect(await signIn.says('Lichess did not answer, so this game is not open. Try again in a minute.')).toBeVisible();
+  });
+
+  test('should say Lichess is busy when it is asked too often', async () => {
+    lichessGame.answersWith(lichess, 429);
+
+    opensTheBoardIn(browserOf('Ryan_D'));
+
+    expect(await signIn.says('Lichess is busy. Try again in a minute.')).toBeVisible();
+  });
+
+  test('should say there is no game there when Lichess has none', async () => {
+    lichessGame.answersWith(lichess, 404);
+
+    opensTheBoardIn(browserOf('Ryan_D'));
+
+    expect(await signIn.says(notThere)).toBeVisible();
+  });
+
+  test('should say there is no game there when it is kept for someone else', async () => {
+    lichessGame.answersWith(lichess, 404);
+
+    opensTheBoardIn(browserOf('Ann', kept));
+
+    expect(await signIn.says(notThere)).toBeVisible();
+  });
+
+  test('should ask a signed-out player to sign in', async () => {
+    signIn.gamesAt(board);
+
+    expect(await signIn.says(signInFirst)).toBeVisible();
+  });
+
+  test('should ask for a sign-in when the game is kept here for a player who is signed out', async () => {
+    const browser = signIn.siteBrowser();
+    keptGames.writeTo(browser.tab(), kept);
+
+    opensTheBoardIn(browser);
+
+    expect(await signIn.says(signInFirst)).toBeVisible();
+  });
+
+  test('should say the sign-in has ended, and ask for another, when Lichess refuses it', async () => {
+    lichessGame.answersWith(lichess, 401);
+
+    opensTheBoardIn(browserOf('Ryan_D', kept));
+
+    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await signIn.says(signInFirst)).toBeVisible();
+  });
+});

@@ -65,7 +65,7 @@ describe('following a game on Lichess', () => {
     const stream = await streams.opens(1);
     stream.sends(lichessGame.full(''));
     stream.breaks();
-    await vi.waitFor(() => expect(newest(news)).toEqual({type: 'behind'}));
+    await vi.waitFor(() => expect(newest(news)).toEqual({type: 'behind', why: 'silent'}));
 
     await heldClock.moves(aSecond);
 
@@ -107,7 +107,7 @@ describe('following a game on Lichess', () => {
 
     await heldClock.moves(20 * aSecond);
 
-    await vi.waitFor(() => expect(newest(news)).toEqual({type: 'behind'}));
+    await vi.waitFor(() => expect(newest(news)).toEqual({type: 'behind', why: 'silent'}));
   });
 
   test('should take an empty line for a stream that is still there', async () => {

@@ -61,6 +61,8 @@
 
   .board-link { padding: var(--base-x-0_5) var(--base-x-1_75); }
 
+  .sign-in-to-open { align-self: start; }
+
   @media (--phone) {
     padding-inline: var(--base-x-2);
 

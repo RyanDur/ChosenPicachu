@@ -9,13 +9,12 @@ import {AnonymousBoards} from './AnonymousBoards';
 import {YourBoards} from './YourBoards';
 import {chessPlaces} from './chessPlaces';
 import {useBoardAsked} from './useBoardAsked';
+import {notKeptSaid} from './notKeptSaid';
+import {useWhyNotOpened} from './useWhyNotOpened';
+import {WhyNotOpened} from './WhyNotOpened';
 
 const blockedSaid = 'This browser does not let this site keep games. ' +
   'You can still play, but a game is gone when you leave it.';
-
-const anothersSaid = 'That game is kept for the player who played it. Sign in as that player to open it.';
-
-const notKeptSaid = 'That game is not kept in this browser.';
 
 const unreadableSaid = (count: number): string => count === 1
   ? 'One kept game could not be read, so it is not listed.'
@@ -30,7 +29,8 @@ const movesToTheHeading = (boards: HTMLElement): void => {
 
 export const KeptBoards: FC = () => {
   const {asked} = useBoardAsked();
-  const {blocked, copy, isAnothers, remove, unreadable, whenRead} = useKeptGames();
+  const {blocked, copy, remove, unreadable, whenRead} = useKeptGames();
+  const {said: whyNotOpened} = useWhyNotOpened();
   const {removal, dispatch} = useRemoval();
   const {copying, dispatch: dispatchCopying} = useCopying();
   const copiesTheGame = (boards: HTMLElement, id: string): void => {
@@ -63,15 +63,11 @@ export const KeptBoards: FC = () => {
     gameToCopy(event).either(id => copiesTheGame(boards, id), () => removesTheGame(boards));
   };
   const foundNoGame = copyings.foundNoGame(copying);
-  const whyNotOpened = (): string => {
-    if (unreadable.includes(asked)) return 'That game could not be read.';
-    return isAnothers(asked) ? anothersSaid : notKeptSaid;
-  };
-  const shownForTheAddress = has(asked) && whyNotOpened() === notKeptSaid;
+  const shownForTheAddress = has(asked) && whyNotOpened === notKeptSaid;
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
     onSubmit={answers}>
     <h3 className="serif sub-title bold" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
-    {has(asked) && <p className="paragraph bold">{whyNotOpened()}</p>}
+    {has(asked) && <WhyNotOpened/>}
     <output className={foundNoGame && not(shownForTheAddress) ? 'paragraph bold' : 'off-screen'}>
       {foundNoGame && <span key={copyings.times(copying)}>{notKeptSaid}</span>}
     </output>
