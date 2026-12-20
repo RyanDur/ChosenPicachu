@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {ChallengeContext} from './challenging';
 import {chessPlaces} from './chessPlaces';
 import {ClubTabs} from './ClubTabs';
 import {CopyingContext} from './copying';
@@ -26,5 +27,5 @@ const ShownTab: FC = () => useFriendsAsked().isShown ? <Friends/> : <Games/>;
 
 export const ChessDashboard: FC = () => <FriendsContext>
   <ClubTabs/>
-  <ShownTab/>
+  <ChallengeContext><ShownTab/></ChallengeContext>
 </FriendsContext>;

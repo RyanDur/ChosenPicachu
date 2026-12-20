@@ -11,6 +11,8 @@ const movesCardParam = {'games-details': schema.literalUnion('shown', 'hidden')}
 
 const newGameParams = {
   'games-players': schema.literalUnion('1', '2'),
+  'games-where': schema.literalUnion('local', 'online'),
+  'games-friend': schema.string,
   'games-level': schema.literalUnion('1', '2', '3', '4', '5', '6', '7', '8'),
   'games-color': schema.literalUnion('white', 'either', 'black')
 };

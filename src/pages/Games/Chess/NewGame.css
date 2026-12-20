@@ -23,19 +23,39 @@
 
   .new-game-players { grid-column: 2 / span 3; }
 
-  .new-game-level { grid-column: 5 / span 7; }
+  .new-game-where { grid-column: 5 / span 3; }
+
+  .new-game-level { grid-column: 8 / span 4; }
 
   .new-game-color { grid-column: 2 / span 4; }
 
   .clock-choice { grid-column: 6 / span 6; }
 
+  .new-game-friend {
+    grid-column: 2 / span 4;
+    display: flex;
+    flex-direction: column;
+    gap: var(--base);
+
+    &:has(:disabled) { opacity: 0.45; }
+  }
+
+  .friend-named {
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--base-x-5);
+    padding-inline: var(--base-x-1_5);
+
+    @media (pointer: coarse) { block-size: var(--finger-reach); }
+  }
+
   .new-game-said {
-    grid-column: 2 / span 6;
+    grid-column: 6 / span 3;
     align-self: center;
   }
 
   .new-game-go {
-    grid-column: 8 / span 4;
+    grid-column: 9 / span 3;
     display: grid;
     place-content: center;
     padding: var(--base-x-0_5) var(--base-x-1_75);

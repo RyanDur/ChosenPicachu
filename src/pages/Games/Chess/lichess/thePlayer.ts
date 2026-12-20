@@ -1,12 +1,13 @@
 import {createContext, ReactNode} from 'react';
 import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
+import {ChallengeNews} from './challenge';
 import {WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {GameNews} from './followedGame';
 import {FriendsListed, NowByName, WhyNoFriends, WhyNotKnown, WhyNotSeen} from './friendsOnLichess';
 import {WhyNotListed} from './gamesMissingFor';
 import {GamesListed} from './gamesOnLichess';
 import {KeptSignIn} from './keptSignIn';
-import {FriendsPermission, GameAsked, MoveMade, PlayersGame} from './playerSignIn';
+import {FriendAsked, FriendsPermission, GameAsked, MoveMade, PlayersGame} from './playerSignIn';
 import {WhyNotLeft} from './roundTrip';
 
 type Who = Pick<KeptSignIn, 'name' | 'kept'>;
@@ -24,6 +25,7 @@ export type ThePlayer = {
   readonly agreesToADraw: (id: string) => Result.Async<void, WhyNotTaken>;
   readonly declinesADraw: (id: string) => Result.Async<void, WhyNotTaken>;
   readonly followsGame: (id: string, tell: (news: GameNews) => void) => () => void;
+  readonly challengesAFriend: (asked: FriendAsked, tell: (news: ChallengeNews) => void) => () => void;
   readonly listsGames: (leaving: AbortSignal) => Result.Async<GamesListed, WhyNotListed>;
   readonly friendsPermission: () => FriendsPermission;
   readonly listsFriends: (leaving: AbortSignal) => Result.Async<FriendsListed, WhyNoFriends | 'signedOut'>;
@@ -48,6 +50,7 @@ export const ThePlayer = createContext<ThePlayer>({
   agreesToADraw: () => asyncFailure('signedOut'),
   declinesADraw: () => asyncFailure('signedOut'),
   followsGame: () => () => undefined,
+  challengesAFriend: () => () => undefined,
   listsGames: () => asyncFailure('signedOut'),
   friendsPermission: () => 'notGiven',
   listsFriends: () => asyncFailure('signedOut'),

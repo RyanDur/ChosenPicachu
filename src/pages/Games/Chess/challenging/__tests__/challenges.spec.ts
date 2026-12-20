@@ -1,0 +1,151 @@
+import type {ChallengeNews} from '../../lichess';
+import {challenges} from '../challenges';
+
+const none = challenges.initial('Ryan_D');
+
+const asked = challenges.reduce(none, challenges.asked('iris_mori'));
+
+const after = (news: ChallengeNews) => challenges.reduce(asked, challenges.heard(news));
+
+const waiting = after({type: 'waiting', id: 'game0001'});
+
+describe('a challenge to a friend', () => {
+  test('should say Lichess is being asked until it answers', () => {
+    expect(challenges.said(asked)).toBe('Asking Lichess to send your challenge.');
+  });
+
+  test('should say it waits for them once Lichess has sent it', () => {
+    expect(challenges.said(waiting)).toBe('Sent to iris_mori. Waiting for them.');
+  });
+
+  test('should say they accepted', () => {
+    expect(challenges.said(after({type: 'accepted', id: 'game0001'})))
+      .toBe('Sent to iris_mori. They accepted.');
+  });
+
+  test('should say they declined', () => {
+    expect(challenges.said(after({type: 'declined'}))).toBe('Sent to iris_mori. They declined.');
+  });
+
+  test('should say the player canceled it on Lichess', () => {
+    expect(challenges.said(after({type: 'canceled'}))).toBe('Sent to iris_mori. You canceled it on Lichess.');
+  });
+
+  test('should say the page cannot tell when Lichess stops answering while it waits', () => {
+    expect(challenges.said(after({type: 'lost'}))).toBe(
+      'Lichess stopped answering, so this page can’t say whether iris_mori accepts. ' +
+      'If they do, the game is listed in Your boards.'
+    );
+  });
+
+  test('should say the page cannot tell when Lichess never answers', () => {
+    expect(challenges.said(after({type: 'notSent', why: 'silent'}))).toBe(
+      'Lichess stopped answering, so this page can’t say whether iris_mori accepts. ' +
+      'If they do, the game is listed in Your boards.'
+    );
+  });
+
+  test('should say Lichess is busy', () => {
+    expect(challenges.said(after({type: 'notSent', why: 'busy'})))
+      .toBe('Lichess is busy. Try again in a minute.');
+  });
+
+  test('should say they are not accepting challenges when Lichess refuses it', () => {
+    expect(challenges.said(after({type: 'notSent', why: 'refused'})))
+      .toBe('iris_mori is not accepting challenges.');
+  });
+
+  test('should say there is no such player', () => {
+    expect(challenges.said(after({type: 'notSent', why: 'noSuchPlayer'})))
+      .toBe('Lichess has no player named iris_mori.');
+  });
+
+  test('should say nothing before one is sent', () => {
+    expect(challenges.said(none)).toBe('');
+  });
+});
+
+describe('challenging a friend while a challenge waits', () => {
+  test('should say the challenge to the same friend is still waiting', () => {
+    const again = challenges.reduce(waiting, challenges.asked('iris_mori'));
+
+    expect(challenges.said(again)).toBe('Your challenge to iris_mori is still waiting.');
+  });
+
+  test('should take the same name in other capitals for the same friend', () => {
+    const again = challenges.reduce(waiting, challenges.asked('Iris_Mori'));
+
+    expect(challenges.said(again)).toBe('Your challenge to iris_mori is still waiting.');
+  });
+
+  test('should still hear the same friend accept', () => {
+    const again = challenges.reduce(waiting, challenges.asked('iris_mori'));
+
+    const accepted = challenges.reduce(again, challenges.heard({type: 'accepted', id: 'game0001'}));
+
+    expect(challenges.gameAccepted(accepted).orElse('none')).toBe('game0001');
+  });
+
+  test('should send a new one to another friend', () => {
+    expect(challenges.sends(waiting, 'tom_vale')).toBe(true);
+  });
+
+  test('should send nothing more to the same friend', () => {
+    expect(challenges.sends(waiting, 'iris_mori')).toBe(false);
+  });
+
+  test('should follow the challenge to the other friend', () => {
+    const toTom = challenges.reduce(waiting, challenges.asked('tom_vale'));
+
+    expect(challenges.said(challenges.reduce(toTom, challenges.heard({type: 'waiting', id: 'game0002'}))))
+      .toBe('Sent to tom_vale. Waiting for them.');
+  });
+});
+
+describe('sending a challenge', () => {
+  test('should send the first one', () => {
+    expect(challenges.sends(none, 'iris_mori')).toBe(true);
+  });
+
+  test('should send nothing more until Lichess has answered the last one', () => {
+    expect(challenges.sends(asked, 'tom_vale')).toBe(false);
+  });
+
+  test('should send another to the same friend once they declined', () => {
+    expect(challenges.sends(after({type: 'declined'}), 'iris_mori')).toBe(true);
+  });
+});
+
+describe('the game a challenge opens', () => {
+  test('should be there once they accept', () => {
+    expect(challenges.gameAccepted(after({type: 'accepted', id: 'game0001'})).orElse('none')).toBe('game0001');
+  });
+
+  test('should not be there while it waits', () => {
+    expect(challenges.gameAccepted(waiting).orElse('none')).toBe('none');
+  });
+});
+
+describe('a challenge with no friend chosen', () => {
+  const unnamed = challenges.reduce(waiting, challenges.friendNotChosen());
+
+  test('should ask for a friend first', () => {
+    expect(challenges.said(unnamed)).toBe('Choose a friend first.');
+  });
+
+  test('should still follow the one that waits', () => {
+    expect(challenges.said(challenges.reduce(unnamed, challenges.heard({type: 'declined'}))))
+      .toBe('Sent to iris_mori. They declined.');
+  });
+
+  test('should go once a friend is chosen', () => {
+    expect(challenges.said(challenges.reduce(unnamed, challenges.asked('tom_vale'))))
+      .toBe('Asking Lichess to send your challenge.');
+  });
+});
+
+describe('a challenge whose player has left', () => {
+  test('should say nothing to the next player', () => {
+    expect(challenges.said(challenges.reduce(waiting, challenges.playerChanged('Grace')))).toBe('');
+  });
+});

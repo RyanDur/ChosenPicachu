@@ -1,0 +1,28 @@
+import {FC, PropsWithChildren, useEffect, useReducer, useState} from 'react';
+import {has, not} from '@ryandur/sand';
+import {FriendAsked, usePlayer} from '../lichess';
+import {challenges} from './challenges';
+import {TheChallenge} from './theChallenge';
+
+type Connection = {readonly letsGo: () => void};
+
+export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
+  const {signedInAs, challengesAFriend} = usePlayer();
+  const player = signedInAs().orElse('');
+  const [challenge, dispatch] = useReducer(challenges.reduce, player, challenges.initial);
+  const [connection, setConnection] = useState<Connection>({letsGo: () => undefined});
+  if (challenge.player !== player) dispatch(challenges.playerChanged(player));
+
+  useEffect(() => connection.letsGo, [connection]);
+
+  const sends = (asked: FriendAsked): void => {
+    const friend = asked.friend.trim();
+    if (challenges.isAsking(challenge)) return;
+    if (not(has(friend))) return dispatch(challenges.friendNotChosen());
+    dispatch(challenges.asked(friend));
+    if (not(challenges.sends(challenge, friend))) return;
+    setConnection({letsGo: challengesAFriend({...asked, friend}, news => dispatch(challenges.heard(news)))});
+  };
+
+  return <TheChallenge.Provider value={{challenge, sends}}>{children}</TheChallenge.Provider>;
+};
