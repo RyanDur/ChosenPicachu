@@ -5,7 +5,6 @@ import {Friend, FriendsPermission, usePlayer} from '../lichess';
 import {FriendPage, friendPages} from './friendPages';
 import {FriendsKnown, friendsKnown, LastPlayed, Question, Seen, WhyMissing, WhyUnanswered} from './friendsKnown';
 import {TheFriends} from './theFriends';
-import {useFriendsAsked} from './useFriendsAsked';
 
 type RatingShown = {
   readonly rated: (rating: number) => ReactNode;
@@ -66,9 +65,8 @@ const listedSaid = ({friends, isWhole}: ReturnType<typeof friendsKnown.listedIn>
 };
 
 export const useFriends = (): Friends => {
-  const {known} = useContext(TheFriends);
+  const {known, page, search} = useContext(TheFriends);
   const {friendsPermission} = usePlayer();
-  const {page, search} = useFriendsAsked();
   const {listing, lastPlayed, whyStopped, seen, whyNotSeen} = known;
   const wasRefused = unions.someCaseOf(listing, 'type', {
     notListed: ({why}): boolean => why === 'notPermitted'

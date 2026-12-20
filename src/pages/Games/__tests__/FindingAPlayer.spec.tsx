@@ -82,8 +82,40 @@ describe('searching the players someone follows', () => {
 
     await friendsTab.searchesFor('fri');
 
-    expect(appAddress.shown()).toBe(searchedFor('fri'));
+    await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('fri')));
     expect(await signIn.says('Showing 1 to 8 of 20 in your list that match.')).toBeVisible();
+  });
+
+  test('should stay out of the address while the player is still typing', async () => {
+    lichessSearch.finds({});
+    opensAs(all);
+
+    await friendsTab.searchesFor('iris');
+
+    expect(appAddress.shown()).toBe(friendsTab.address);
+    await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('iris')));
+  });
+
+  test('should be in the address as soon as the player leaves the field', async () => {
+    lichessSearch.finds({});
+    opensAs(all);
+    await friendsTab.searchesFor('iris');
+
+    await friendsTab.leavesTheSearch();
+
+    expect(appAddress.shown()).toBe(searchedFor('iris'));
+  });
+
+  test('should be emptied when the Friends tab drops it from the address', async () => {
+    lichessSearch.finds({});
+    opensAs(all);
+    await friendsTab.searchesFor('iris');
+    await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('iris')));
+
+    await friendsTab.opens('Friends');
+
+    expect(appAddress.shown()).toBe(friendsTab.address);
+    expect(await friendsTab.field()).toHaveValue('');
   });
 
   test('should stay on as the pages turn', async () => {

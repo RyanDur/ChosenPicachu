@@ -4,11 +4,11 @@ import {unions} from '@components/unions';
 import {playersOnLichess, WhyNotFound} from '../lichess';
 import {Following, friendsKnown, FriendsKnown, WhyNotAdded} from './friendsKnown';
 import {TheFriends} from './theFriends';
-import {useFriendsAsked} from './useFriendsAsked';
 
 type FriendSearch = {
-  readonly search: string;
-  readonly searchFor: (words: string) => void;
+  readonly typed: string;
+  readonly types: (words: string) => void;
+  readonly leavesTheSearch: () => void;
   readonly said: string;
   readonly follow: (name: string) => void;
   readonly isFollowing: boolean;
@@ -65,12 +65,12 @@ const searchSaid = (known: FriendsKnown, search: string): string => {
 };
 
 export const useFriendSearch = (): FriendSearch => {
-  const {known, follow, searchFor} = useContext(TheFriends);
-  const {search} = useFriendsAsked();
+  const {known, typed, search, follow, types, leavesTheSearch} = useContext(TheFriends);
   const {following, timesFollowed} = known;
   return {
-    search,
-    searchFor,
+    typed,
+    types,
+    leavesTheSearch,
     follow,
     said: followingSaid(following) || searchSaid(known, search),
     isFollowing: following.type === 'asking',
