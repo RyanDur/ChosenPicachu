@@ -8,7 +8,6 @@ import {Tutorial} from '../../tutorial-pages';
 import {useShownTutorial} from '../../useShownTutorial';
 
 const vanillaFileOf: Partial<Record<Tutorial, () => string>> = {
-  menu: () => repository.file('src/pages/Demos/Tables/Frame/Vanilla/table/menus.ts'),
   resize: () => repository.file('src/pages/Demos/Tables/Frame/Vanilla/table/resize.ts')
 };
 

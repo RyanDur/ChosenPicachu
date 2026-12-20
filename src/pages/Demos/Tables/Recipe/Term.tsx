@@ -2,19 +2,15 @@ import {FC, PropsWithChildren, ReactNode} from 'react';
 import {Defined} from '@pages/Demos/Recipe';
 
 export type Word =
-  | 'survey' | 'settle' | 'seats' | 'share' | 'reconcile'
-  | 'sort' | 'standing'
+  | 'survey' | 'settle' | 'share' | 'reconcile'
   | 'store' | 'slice' | 'action' | 'reducer' | 'read' | 'middleware'
   | 'provider' | 'hook' | 'effect';
 
 const definitions: Record<Word, ReactNode> = {
   survey: 'the one measurement taken at the grab: the table’s box and the size of everything that can move',
   settle: 'the moved column or row sliding into the seat it already took, when the reader lets go of it, or at once when an arrow key moves it',
-  seats: 'the rows’ order: a row keeps its key while its seat changes',
   share: 'a column’s slice of the table’s width: a fraction, not a pixel',
   reconcile: 'changing the page’s elements to match the state, touching only the ones that differ',
-  sort: 'the chosen column and direction: what the rows rank by, held by the page beside its order',
-  standing: 'the rows’ order on screen: the seats as they stand, ranked by the sort while one holds',
   store: 'one object that holds the state. You read the state from it, send it an action with dispatch to change it, and subscribe to be told when it has changed',
   slice: 'a reducer together with the state it starts from. A store holds one slice. When the state has several parts, the slice’s reduce hands each part to its own reducer',
   action: 'a plain record of something that happened: a type that names it, and the facts about it. dispatch passes it to the reducer',

@@ -74,7 +74,8 @@ describe('the table tutorials, each on its own page', () => {
     await tablesTab.followPart('Order the rows by a measure');
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(demosAt('tables/menu'));
-    expect(await tablesTab.recipe('Order the rows by a measure')).toBeVisible();
+    await tablesTab.place();
+    expect(tablesTab.scriptShown('Order the rows by a measure')).toBeVisible();
   });
 
   test('the tutorial Move a column’s page should show its script listing', async () => {
@@ -92,7 +93,7 @@ describe('the table tutorials, each on its own page', () => {
 
     expect(tablesTab.scriptShown('Move a column')).not.toBeInTheDocument();
     expect(tablesTab.scriptShown('Move a row')).not.toBeInTheDocument();
-    expect(tablesTab.recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
+    expect(tablesTab.scriptShown('Order the rows by a measure')).not.toBeInTheDocument();
     expect(tablesTab.recipeShown('Widen a column')).not.toBeInTheDocument();
   });
 
@@ -102,7 +103,7 @@ describe('the table tutorials, each on its own page', () => {
     expect(await tablesTab.recipe('Widen a column')).toBeVisible();
     expect(aggregations.card()).toBeVisible();
     expect(tablesTab.scriptShown('Move a column')).not.toBeInTheDocument();
-    expect(tablesTab.recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
+    expect(tablesTab.scriptShown('Order the rows by a measure')).not.toBeInTheDocument();
     expect(tablesTab.titleShown('Slice the design into stories')).not.toBeInTheDocument();
   });
 
@@ -423,7 +424,8 @@ describe('a link saved to an old tables tutorial address', () => {
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu'));
-    expect(await tablesTab.recipe('Order the rows by a measure')).toBeVisible();
+    await tablesTab.place();
+    expect(tablesTab.scriptShown('Order the rows by a measure')).toBeVisible();
   });
 
   test('should open the first tutorial it names, when it names two', async () => {
