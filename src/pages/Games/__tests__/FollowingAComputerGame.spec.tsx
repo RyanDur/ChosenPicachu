@@ -30,11 +30,11 @@ const busyBehind = 'Lichess is busy, so this board may be behind. Trying again i
 
 const signInEnded = 'Your Lichess sign-in has ended. Sign in again.';
 
-const signInFirst = 'This game is on Lichess. Sign in to open it.';
+const signInFirst = 'Sign in to open that game.';
 
 const anothersSaid = 'That game is kept for the player who played it. Sign in as that player to open it.';
 
-const notThere = 'There is no game against the computer at this address.';
+const notThere = 'That game is not one of yours.';
 
 const browserOf = (name: string, ...games: readonly KeptGame[]): FreshBrowser => {
   const browser = signIn.siteBrowser();
@@ -428,6 +428,25 @@ describe('the address of a game this browser does not keep', () => {
     await signIn.player('Ann');
     await signIn.says(anothersSaid);
     expect(asked).toEqual([]);
+  });
+
+  test('should say the game is against a person when neither seat is the computer’s', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D'));
+
+    (await streams.live()).sends({...lichessGame.full(''), black: {id: 'sam', name: 'Sam'}});
+
+    expect(await signIn.says('That game is against a person. This page opens only games against the computer.'))
+      .toBeVisible();
+  });
+
+  test('should say the game could not be read when it did not start from the usual position', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D'));
+
+    (await streams.live()).sends({...lichessGame.full(''), initialFen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1'});
+
+    expect(await signIn.says('That game could not be read.')).toBeVisible();
   });
 
   test('should ask a signed-out player to sign in', async () => {
