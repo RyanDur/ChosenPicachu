@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {FC, useState} from 'react';
 import {render, waitFor} from '@testing-library/react';
 import {Route} from 'react-router';
 import * as schema from 'schemawax';
@@ -12,7 +12,7 @@ import {TestApp} from '@__test_support/TestApp';
 
 const doors = [{display: 'First', param: 'first', to: '?tab=first'}, {display: 'Second', param: 'second', to: '?tab=second'}];
 
-const Doors = () => {
+const Doors: FC = () => {
   const {tab} = useDecodedSearchParams({tab: schema.string});
   return <Tabs label="doors" current={tab} tabs={doors}/>;
 };
@@ -40,7 +40,7 @@ describe('the test app', () => {
 
   test('the page reads the search of the address the app is at from the first draw', () => {
     const page = freshBrowser().tab();
-    const FirstRead = () => <output aria-label="first read">{useState(() => page.location.search)[0]}</output>;
+    const FirstRead: FC = () => <output aria-label="first read">{useState(() => page.location.search)[0]}</output>;
 
     render(<TestApp at="/somewhere?tab=first" page={page}><FirstRead/></TestApp>);
 
@@ -67,7 +67,7 @@ describe('the test app', () => {
 
   test('the probes outlive an error no page catches', async () => {
     const boom = new Error('boom');
-    const Boom = () => {
+    const Boom: FC = () => {
       throw boom;
     };
     const caught: unknown[] = [];
@@ -81,7 +81,7 @@ describe('the test app', () => {
 
   test("an error no page catches reaches the test's error handler", async () => {
     const boom = new Error('boom');
-    const Boom = () => {
+    const Boom: FC = () => {
       throw boom;
     };
     const caught: unknown[] = [];
