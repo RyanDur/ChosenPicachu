@@ -192,9 +192,9 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(frameMenusSource, 'const announceChanged = (')
       ]}/></PieceCode>
       <PieceNote when={'The listener runs each time the trader chooses. announceChanged runs each time the state ' +
-        'changes.'}>The page’s answer, and the header’s. The page listens for <code className="monospaced">sorted</code>
-        {' '}and dispatches the action above. After the store changes, <code className="monospaced">reseat</code>, from
-        part {rowPart}, moves the rows into the new order. Then <code
+        'changes.'}>The page’s answer, and the header’s. The page listens for <code
+          className="monospaced">sorted</code> and dispatches the action above. After the store changes, <code
+          className="monospaced">reseat</code>, from part {rowPart}, moves the rows into the new order. Then <code
           className="monospaced">announceChanged</code> compares which column the rows were ordered by before with which
         it is now. If that changed, <code className="monospaced">announce</code> writes <code
           className="monospaced">aria-sort</code>, the attribute that tells a screen reader a column is sorted and which
