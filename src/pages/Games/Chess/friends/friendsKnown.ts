@@ -1,8 +1,10 @@
-import {maybe, Maybe, not, nothing} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import type {Friend, FriendsListed, WhyNoFriends} from '../lichess';
+import type {Friend, FriendsListed, WhyNoFriends, WhyNotKnown} from '../lichess';
 
 export type WhyMissing = Exclude<WhyNoFriends, 'signInEnded'>;
+
+export type WhyStopped = Exclude<WhyNotKnown, 'unreadable'> | 'signedOut';
 
 type Listing = {readonly type: 'asking'} | {readonly type: 'listed'; readonly listed: FriendsListed} | {
   readonly type: 'notListed';
@@ -18,7 +20,7 @@ export type FriendsKnown = {
   readonly player: string;
   readonly listing: Listing;
   readonly lastPlayed: ReadonlyMap<string, LastPlayed>;
-  readonly stoppedAsking: boolean;
+  readonly whyStopped: Maybe<WhyStopped>;
 };
 
 export type Change =
@@ -26,14 +28,14 @@ export type Change =
   | {readonly type: 'listed'; readonly listed: FriendsListed}
   | {readonly type: 'notListed'; readonly why: WhyMissing}
   | {readonly type: 'heard'; readonly friend: string; readonly lastPlayed: LastPlayed}
-  | {readonly type: 'stoppedAsking'};
+  | {readonly type: 'stoppedAsking'; readonly why: WhyStopped};
 
 export type FriendsChange = {readonly player: string; readonly change: Change};
 
 const nobody: FriendsListed = {friends: [], isWhole: false};
 
 const nothingKnown = (player: string): FriendsKnown =>
-  ({player, listing: {type: 'asking'}, lastPlayed: new Map(), stoppedAsking: false});
+  ({player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing()});
 
 const about = (held: FriendsKnown, player: string): FriendsKnown =>
   held.player === player ? held : nothingKnown(player);
@@ -41,22 +43,23 @@ const about = (held: FriendsKnown, player: string): FriendsKnown =>
 const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKnown => {
   const known = about(held, player);
   return unions.caseOf(change, 'type', {
-    asked: (): FriendsKnown => ({...known, listing: {type: 'asking'}}),
+    asked: (): FriendsKnown => ({...known, listing: {type: 'asking'}, whyStopped: nothing()}),
     listed: ({listed}): FriendsKnown => ({...known, listing: {type: 'listed', listed}}),
     notListed: ({why}): FriendsKnown => ({...known, listing: {type: 'notListed', why}}),
     heard: ({friend, lastPlayed}): FriendsKnown =>
       ({...known, lastPlayed: new Map([...known.lastPlayed, [friend, lastPlayed]])}),
-    stoppedAsking: (): FriendsKnown => ({...known, stoppedAsking: true})
+    stoppedAsking: ({why}): FriendsKnown => ({...known, whyStopped: some(why)})
   });
 };
 
 const listedIn = ({listing}: FriendsKnown): FriendsListed =>
   unions.someCaseOf(listing, 'type', {listed: ({listed}): FriendsListed => listed}).orElse(nobody);
 
-const nextToAskAbout = ({lastPlayed, stoppedAsking}: FriendsKnown, shown: readonly Friend[]): Maybe<string> =>
-  stoppedAsking
-    ? nothing()
-    : maybe(shown.find(({name}) => not(lastPlayed.has(name)))).map(({name}) => name);
+const nextToAskAbout = ({lastPlayed, whyStopped}: FriendsKnown, shown: readonly Friend[]): Maybe<string> =>
+  whyStopped.either(
+    () => nothing(),
+    () => maybe(shown.find(({name}) => not(lastPlayed.has(name)))).map(({name}) => name)
+  );
 
 export const friendsKnown = {
   nothingKnown,
@@ -69,5 +72,5 @@ export const friendsKnown = {
   listed: (listed: FriendsListed): Change => ({type: 'listed', listed}),
   notListed: (why: WhyMissing): Change => ({type: 'notListed', why}),
   heard: (friend: string, lastPlayed: LastPlayed): Change => ({type: 'heard', friend, lastPlayed}),
-  stoppedAsking: (): Change => ({type: 'stoppedAsking'})
+  stoppedAsking: (why: WhyStopped): Change => ({type: 'stoppedAsking', why})
 };
