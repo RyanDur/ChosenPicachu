@@ -35,12 +35,13 @@ type Asked = {
   readonly clock?: Clock;
 };
 
-type Challenged = {readonly id: Maybe<string>; readonly isOver: boolean};
+type Challenged = {readonly id: Maybe<string>; readonly isAnswered: boolean; readonly isOver: boolean};
 
-const initial: Challenged = {id: nothing(), isOver: false};
+const initial: Challenged = {id: nothing(), isAnswered: false, isOver: false};
 
 const reduce = (challenged: Challenged, change: ChallengeChange): Challenged => unions.caseOf(change, 'type', {
   sent: ({id}): Challenged => ({...challenged, id: some(id)}),
+  answered: (): Challenged => ({...challenged, isAnswered: true}),
   over: (): Challenged => ({...challenged, isOver: true})
 });
 
@@ -72,9 +73,13 @@ const send = (
   };
 
   // Lichess makes the challenge only once its answer starts, so one never answered was never sent
-  const waitsForTheChallenge = (): void => {
-    setTimeout(() => challenged.state.id.either(() => undefined, () => connection.abort()), patience.whenStaying);
+  const waitsForTheAnswer = (): void => {
+    setTimeout(() => {
+      if (not(challenged.state.isAnswered)) connection.abort();
+    }, patience.whenStaying);
   };
+
+  const isAnswered = (): void => challenged.dispatch(challengeChange.answered());
 
   const hears = (line: string): void => {
     if (challenged.state.isOver) return;
@@ -104,15 +109,21 @@ const send = (
   const loses = (): void => ends({type: 'lost'});
 
   lichessRequests.ask(() => {
-    waitsForTheChallenge();
+    waitsForTheAnswer();
     return http.postFormForLines(
       `${lichess}/api/challenge/${encodeURIComponent(friend)}`,
       {rated: 'false', color: side, keepAliveStream: 'true', ...lichessClock.fields(clock)},
       {...bearing(token), signal: connection.signal}
     );
   })
-    .onSuccess(read => read(hears).onSuccess(loses).onFailure(loses))
-    .onFailure(isTurnedDown);
+    .onSuccess(read => {
+      isAnswered();
+      read(hears).onSuccess(loses).onFailure(loses);
+    })
+    .onFailure(error => {
+      isAnswered();
+      isTurnedDown(error);
+    });
 
   return letsGo;
 };

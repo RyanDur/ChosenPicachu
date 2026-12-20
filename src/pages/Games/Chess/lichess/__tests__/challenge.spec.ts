@@ -270,6 +270,29 @@ describe('a refused challenge to a name that is not on the list of friends', () 
     expect(await told(1)).toEqual([{type: 'notSent', why: 'refused'}]);
   });
 
+  test('should give the look-up ten seconds of its own when Lichess was slow to refuse the challenge', async () => {
+    const lookedUp: unknown[] = [];
+    server.use(
+      http.post(`${lichess}/api/challenge/:name`, async () => {
+        await delay(8 * aSecond);
+        return HttpResponse.json({error: 'no'}, {status: 400});
+      }),
+      http.get(`${lichess}/api/user/:name`, async ({params}) => {
+        lookedUp.push(params.name);
+        await delay(3 * aSecond);
+        return HttpResponse.json({error: 'Not found'}, {status: 404});
+      })
+    );
+    heldClock.hold();
+    const {told} = challengesUnlisted();
+    await heldClock.moves(8 * aSecond);
+    await vi.waitFor(() => expect(lookedUp).toHaveLength(1));
+
+    await heldClock.moves(3 * aSecond);
+
+    expect(await told(1)).toEqual([{type: 'notSent', why: 'noSuchPlayer'}]);
+  });
+
   test('should look the name up as it was typed, and not as the player', async () => {
     const lookedUp = refusedAndLookedUp(() => HttpResponse.json({error: 'Not found'}, {status: 404}));
 
