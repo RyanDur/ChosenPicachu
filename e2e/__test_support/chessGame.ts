@@ -3,6 +3,8 @@ import {chessMoves} from './chess-moves';
 
 const board = (page: Page): Locator => page.getByRole('group', {name: 'The board'});
 
+const promotion = (page: Page): Locator => page.getByRole('dialog', {name: 'The pawn becomes a'});
+
 const opensTheMenu = (page: Page): Promise<void> => page.getByRole('button', {name: 'Game', exact: true}).click();
 
 export const chessGame = {
@@ -16,6 +18,8 @@ export const chessGame = {
     await board(page).getByRole('button', {name: 'e4, white pawn', exact: true}).waitFor();
     await page.waitForURL(address => address.searchParams.get('games-board') !== 'new');
   },
+  promotion,
+  becomes: (page: Page, piece: string): Promise<void> => promotion(page).getByRole('button', {name: piece}).click(),
   opensTheMenu,
   returnsToTheDashboard: async (page: Page): Promise<void> => {
     await opensTheMenu(page);
