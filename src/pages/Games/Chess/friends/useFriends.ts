@@ -1,9 +1,9 @@
 import {ReactNode, useContext} from 'react';
-import {empty, maybe, not} from '@ryandur/sand';
+import {empty, has, maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Friend, FriendsPermission, usePlayer} from '../lichess';
 import {FriendPage, friendPages} from './friendPages';
-import {friendsKnown, LastPlayed, WhyMissing, WhyStopped} from './friendsKnown';
+import {FriendsKnown, friendsKnown, LastPlayed, Seen, WhyMissing, WhyStopped} from './friendsKnown';
 import {TheFriends} from './theFriends';
 import {useFriendsAsked} from './useFriendsAsked';
 
@@ -13,6 +13,7 @@ type Friends = {
   readonly said: string;
   readonly opened: FriendPage<Friend>;
   readonly whenRated: (friend: Friend, show: (rating: number) => ReactNode, unrated: () => ReactNode) => ReactNode;
+  readonly whenSeen: (name: string, show: (seen: Seen) => ReactNode) => ReactNode;
   readonly whenHeard: (name: string, show: (heard: LastPlayed) => ReactNode, unheard: () => ReactNode) => ReactNode;
 };
 
@@ -22,9 +23,19 @@ const missingSaid: Record<WhyMissing, string> = {
   notPermitted: ''
 };
 
-const stoppedSaid: Record<WhyStopped, string> = {
-  busy: 'Lichess is busy, so when you last played may be missing here. Reload the page in a minute to ask again.',
-  silent: 'Lichess did not answer, so when you last played may be missing here. Reload the page in a minute to ask again.'
+const reasons: Record<WhyStopped, string> = {
+  busy: 'Lichess is busy',
+  silent: 'Lichess did not answer'
+};
+
+const unansweredSaid = ({whyNotSeen, whyStopped}: FriendsKnown): string => {
+  const notSeen = whyNotSeen.map(why => reasons[why]).orElse('');
+  const stopped = whyStopped.map(why => reasons[why]).orElse('');
+  const missing = [has(notSeen) ? 'who is online' : '', has(stopped) ? 'when you last played' : '']
+    .filter(has).join(' and ');
+  return has(missing)
+    ? `${stopped || notSeen}, so ${missing} may be missing here. Reload the page in a minute to ask again.`
+    : '';
 };
 
 const listedSaid = ({friends, isWhole}: ReturnType<typeof friendsKnown.listedIn>): string => {
@@ -37,7 +48,7 @@ export const useFriends = (): Friends => {
   const known = useContext(TheFriends);
   const {friendsPermission} = usePlayer();
   const {page} = useFriendsAsked();
-  const {listing, lastPlayed, whyStopped} = known;
+  const {listing, lastPlayed, whyStopped, seen, whyNotSeen} = known;
   const wasRefused = unions.someCaseOf(listing, 'type', {
     notListed: ({why}): boolean => why === 'notPermitted'
   }).orElse(false);
@@ -49,10 +60,12 @@ export const useFriends = (): Friends => {
   const needsApproval: Record<FriendsPermission, boolean> = {given: wasRefused, notGiven: true, beingGiven: false};
   return {
     needsApproval: needsApproval[friendsPermission()],
-    said: saidOfTheList || whyStopped.map(why => stoppedSaid[why]).orElse(''),
+    said: saidOfTheList || unansweredSaid(known),
     opened: friendPages.opened(friendsKnown.listedIn(known), page),
     stoppedAsking: whyStopped.either(() => true, () => false),
     whenRated: ({rapid}, show, unrated) => maybe(rapid).map(show).orElse(unrated()),
+    whenSeen: (name, show) => maybe(seen.get(name))
+      .or(() => whyNotSeen.map((): Seen => 'notKnown')).map(show).orElse(null),
     whenHeard: (name, show, unheard) => maybe(lastPlayed.get(name)).map(show).orElse(unheard())
   };
 };

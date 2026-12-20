@@ -8,7 +8,7 @@ import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
 import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {followedGame, GameNews} from './followedGame';
-import {friendsOnLichess, FriendsListed, WhyNoFriends, WhyNotKnown} from './friendsOnLichess';
+import {FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotKnown, WhyNotSeen} from './friendsOnLichess';
 import {WhyNotListed} from './gamesMissingFor';
 import {gamesOnLichess, GamesListed} from './gamesOnLichess';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
@@ -138,6 +138,9 @@ export type PlayerSignIn = {
   readonly lastPlayedWith: (
     asked: {readonly lichess: string; readonly friend: string; readonly leaving: AbortSignal}
   ) => Result.Async<Maybe<number>, WhyNotKnown | 'signedOut'>;
+  readonly seesFriends: (
+    asked: {readonly lichess: string; readonly names: readonly string[]; readonly leaving: AbortSignal}
+  ) => Result.Async<NowByName, WhyNotSeen>;
   readonly signsOut: (lichess: string) => void;
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
@@ -313,6 +316,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       friendsOnLichess.list({...asked, lichessRequests, token})),
     lastPlayedWith: asked => readsAsThePlayer<Maybe<number>, WhyNotKnown>(({token, name}) =>
       friendsOnLichess.lastPlayedWith({...asked, lichessRequests, token, name})),
+    seesFriends: asked => friendsOnLichess.see({...asked, lichessRequests}),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());
     },

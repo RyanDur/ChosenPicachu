@@ -4,7 +4,7 @@ import {chessDashboard, friendsTab, playerSeat, standInFriends, standInGames, st
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
-test('a signed-in player sees who they follow, and when they last played', async ({page, context}) => {
+test('a signed-in player sees who they follow, who is around, and when they last played', async ({page, context}) => {
   await standInFriends.follows(context, standInFriends.manyOf(23));
   await chessDashboard.opens(page);
   await playerSeat.signsIn(page);
@@ -12,6 +12,9 @@ test('a signed-in player sees who they follow, and when they last played', async
   await friendsTab.tab(page, 'Friends').click();
 
   await expect(page.getByText('Showing 1 to 8 of 23.')).toBeVisible();
+  await expect(friendsTab.row(page, 'marco_egret')).toContainText('playing');
+  await expect(friendsTab.row(page, 'iris_mori')).toContainText('online');
+  await expect(friendsTab.row(page, 'quinn_young')).toContainText('offline');
   await expect(friendsTab.row(page, 'iris_mori')).toContainText('yesterday');
   await expect(friendsTab.row(page, 'chidi_okoro')).toContainText('never with you');
 });

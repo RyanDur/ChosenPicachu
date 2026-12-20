@@ -77,6 +77,7 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
     listsFriends: leaving => signIn.listsFriends({lichess, leaving}).onFailure(sayWhenSignInEnded),
     lastPlayedWith: (friend, leaving) =>
       signIn.lastPlayedWith({lichess, friend, leaving}).onFailure(sayWhenSignInEnded),
+    seesFriends: (names, leaving) => signIn.seesFriends({lichess, names, leaving}),
     signsOut: () => signIn.signsOut(lichess),
     signsOutOfBoth: () => {
       signIn.signsOutToLeave(lichess).onComplete(() => page.location.assign(`${lichess}/logout`));

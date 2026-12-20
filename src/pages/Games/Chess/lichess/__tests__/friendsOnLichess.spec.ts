@@ -8,6 +8,7 @@ import {requests} from '../requests';
 
 const lichess = 'https://lichess.test';
 const following = `${lichess}/api/rel/following`;
+const status = `${lichess}/api/users/status`;
 const games = `${lichess}/api/games/user/Ryan_D`;
 
 const asked = (leaving = new AbortController()) =>
@@ -144,6 +145,53 @@ describe('the players someone follows on Lichess', () => {
     refusesAt(following, 429);
 
     expect(await whyNotListed()).toBe('busy');
+  });
+});
+
+describe('which players are around', () => {
+  const around = async (...names: readonly string[]): Promise<readonly (readonly [string, string])[] | string> =>
+    (await friendsOnLichess.see({...asked(), names}).value).either(seen => [...seen], why => why);
+
+  test('should be matched to the names asked about, whatever their capitals or order', async () => {
+    server.use(http.get(status, ({request}) =>
+      HttpResponse.json(new URL(request.url).searchParams.get('ids') === 'iris_mori,marco_egret'
+        ? [{id: 'marco_egret', name: 'marco_egret'}, {id: 'iris_mori', name: 'Iris_Mori', online: true}] : [])));
+
+    expect(await around('Iris_Mori', 'marco_egret')).toEqual([['Iris_Mori', 'online'], ['marco_egret', 'offline']]);
+  });
+
+  test('should be playing for someone online and in a game', async () => {
+    server.use(http.get(status, () => HttpResponse.json([{id: 'ana', name: 'ana', online: true, playing: true}])));
+
+    expect(await around('ana')).toEqual([['ana', 'playing']]);
+  });
+
+  test('should leave out someone Lichess does not know', async () => {
+    server.use(http.get(status, () => HttpResponse.json([{id: 'ana', name: 'ana'}])));
+
+    expect(await around('ana', 'nobody')).toEqual([['ana', 'offline']]);
+  });
+
+  test('should say Lichess is busy', async () => {
+    refusesAt(status, 429);
+
+    expect(await around('ana')).toBe('busy');
+  });
+
+  test('should be given up on when Lichess goes silent', async () => {
+    heldClock.hold();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    server.use(http.get(status, async () => {
+      await delay('infinite');
+      return HttpResponse.json([]);
+    }));
+    const why = around('ana');
+
+    await heldClock.moves(10_000);
+
+    expect(await why).toBe('silent');
   });
 });
 

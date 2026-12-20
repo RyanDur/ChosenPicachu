@@ -38,9 +38,16 @@
   .friend-cell {
     padding: var(--base-x-1_5);
     text-align: start;
+
+    @media (--phone) { padding-inline: 0 var(--base); }
   }
 
-  .friend-name { overflow-wrap: anywhere; }
+  .friend-dot {
+    display: inline-block;
+    inline-size: var(--base);
+    block-size: var(--base);
+    margin-inline-end: var(--base);
+  }
 
   .friends-foot {
     align-self: stretch;

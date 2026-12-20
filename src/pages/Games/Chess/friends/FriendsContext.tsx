@@ -24,16 +24,17 @@ const whenNotKnown: Record<WhyNotKnown | 'signedOut', (friend: string) => Maybe<
 };
 
 export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
-  const {signedInAs, friendsPermission, listsFriends, lastPlayedWith} = usePlayer();
+  const {signedInAs, friendsPermission, listsFriends, seesFriends, lastPlayedWith} = usePlayer();
   const {isShown, page} = useFriendsAsked();
   const player = signedInAs().orElse('');
   const [held, dispatch] = useReducer(friendsKnown.reduce, friendsKnown.atFirst(player));
   const known = friendsKnown.about(held, player);
   const listed = friendsKnown.listedIn(known);
   const mayAsk = isShown && friendsPermission() === 'given';
-  const next = mayAsk
-    ? friendsKnown.nextToAskAbout(known, friendPages.opened(listed, page).shown).orElse('')
-    : '';
+  const shown = mayAsk ? friendPages.opened(listed, page).shown : [];
+  const yetToSee = friendsKnown.yetToSee(known, shown);
+  const namesToSee = yetToSee.join();
+  const next = friendsKnown.nextToAskAbout(known, shown).orElse('');
 
   const heardBefore = (leaving: AbortSignal) => (change: Change): void => {
     if (not(leaving.aborted)) dispatch(friendsKnown.told(player, change));
@@ -48,6 +49,13 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
       .onFailure(why => hears(friendsKnown.notListed(whyMissing[why])));
   });
 
+  const asksWhoIsAround = useEffectEvent((leaving: AbortSignal): void => {
+    const hears = heardBefore(leaving);
+    seesFriends(yetToSee, leaving)
+      .onSuccess(now => hears(friendsKnown.seen(yetToSee, now)))
+      .onFailure(why => hears(friendsKnown.notSeen(why)));
+  });
+
   const asksWhenTheyPlayed = useEffectEvent((leaving: AbortSignal): void => {
     const hears = heardBefore(leaving);
     lastPlayedWith(next, leaving)
@@ -57,6 +65,10 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   });
 
   useEffect(() => mayAsk ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAsk]);
+  useEffect(() => mayAsk
+    ? () => dispatch(friendsKnown.told(player, friendsKnown.tabLeft()))
+    : undefined, [player, mayAsk]);
+  useEffect(() => has(namesToSee) ? asked.untilLeaving(asksWhoIsAround) : undefined, [player, namesToSee]);
   useEffect(() => has(next) ? asked.untilLeaving(asksWhenTheyPlayed) : undefined, [player, next]);
 
   return <TheFriends.Provider value={known}>{children}</TheFriends.Provider>;

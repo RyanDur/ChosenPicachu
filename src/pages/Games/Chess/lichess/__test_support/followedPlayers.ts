@@ -10,6 +10,8 @@ type Answer = {readonly friend: string; readonly lets: (answer: Response) => voi
 
 const following = `${environment.lichessDomain}/api/rel/following`;
 
+const status = `${environment.lichessDomain}/api/users/status`;
+
 const playersGames = `${environment.lichessDomain}/api/games/user/:name`;
 
 const linesOf = (lines: readonly Written[]): HttpResponse<string> =>
@@ -38,6 +40,25 @@ const areCutShort = (followed: readonly Written[]): void => {
     }
   }))));
 };
+
+const idsAsked = (request: Request): readonly string[] =>
+  maybe(new URL(request.url).searchParams.get('ids')).map(ids => ids.split(',')).orElse([]);
+
+const areAround = (
+  around: Readonly<Record<string, 'online' | 'playing'>>, unknownToLichess = ''
+): (readonly string[])[] => {
+  const asked: (readonly string[])[] = [];
+  server.use(http.get(status, ({request}) => {
+    const ids = idsAsked(request);
+    asked.push(ids);
+    return HttpResponse.json(ids.filter(id => id !== unknownToLichess).map(id =>
+      ({id, name: id, ...maybe(around[id]).map((now): Written => ({online: true, [now]: true})).orElse({})})));
+  }));
+  return asked;
+};
+
+const areNotSeen = (refusal: number): void =>
+  server.use(http.get(status, () => new HttpResponse(null, {status: refusal})));
 
 const friendAsked = (request: Request): string => maybe(new URL(request.url).searchParams.get('vs')).orElse('');
 
@@ -79,7 +100,8 @@ const heldAt = (address: string, isHeld: (request: Request) => boolean) => {
 };
 
 export const followedPlayers = {
-  someone, manyOf, linesOf, areAt, areRefused, areCutShort, playedAt, gamesRefused,
+  someone, manyOf, linesOf, areAt, areRefused, areCutShort, areAround, areNotSeen, playedAt, gamesRefused,
   areHeld: () => heldAt(following, () => true),
+  statusIsHeld: () => heldAt(status, () => true),
   gamesAreHeld: () => heldAt(playersGames, request => friendAsked(request) !== '')
 };
