@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import {render, waitFor} from '@testing-library/react';
 import {Route} from 'react-router';
 import * as schema from 'schemawax';
@@ -35,6 +36,15 @@ describe('the test app', () => {
     await tabStrip('doors').open('Second');
 
     await waitFor(() => expect(page.location.search).toBe('?tab=second'));
+  });
+
+  test('the page reads the search of the address the app is at from the first draw', () => {
+    const page = freshBrowser().tab();
+    const FirstRead = () => <output aria-label="first read">{useState(() => page.location.search)[0]}</output>;
+
+    render(<TestApp at="/somewhere?tab=first" page={page}><FirstRead/></TestApp>);
+
+    expect(appAddress.firstRead()).toBe('?tab=first');
   });
 
   test('Back returns to the address the reader came from', async () => {

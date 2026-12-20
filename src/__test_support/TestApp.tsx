@@ -63,6 +63,11 @@ const siteRooms = roomsOpenedBy(eagerly);
 
 const described = (error: unknown): string => error instanceof Error ? error.message : String(error);
 
+const openedAt = (page: Tab, at: string): Tab => {
+  page.arrivesAt(at);
+  return page;
+};
+
 const routed = (children: ReactNode): boolean =>
   Children.toArray(children).every(child => isValidElement(child) && child.type === Route);
 
@@ -83,7 +88,7 @@ const routesAt = (at: string, children: ReactNode): RouteObject[] =>
 export const TestApp: FC<Props> = ({
   at = '/', cameFrom, feed, environment: overrides = {}, pageHasFocus = () => document.hasFocus(), page: given, children
 }) => {
-  const [page] = useState(() => maybe(given).orElse(freshBrowser().tab()));
+  const [page] = useState(() => openedAt(maybe(given).orElse(freshBrowser().tab()), at));
   const backable = has(cameFrom);
   const [memory] = useState(() => createMemoryRouter([{
     id: 'probes',

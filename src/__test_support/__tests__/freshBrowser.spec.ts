@@ -58,15 +58,14 @@ describe('a fresh browser', () => {
   test('should tell no tab of a write that changes nothing', async () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    page.localStorage.setItem('theme', 'dark');
-    await waitFor(() => expect(page.localStorage.getItem('theme')).toBe('dark'));
     const heard = keysHeardBy(browser.tab());
 
+    page.localStorage.setItem('theme', 'dark');
     page.localStorage.setItem('theme', 'dark');
     page.localStorage.setItem('size', 'large');
 
     await waitFor(() => expect(heard).toContain('size'));
-    expect(heard).toEqual(['size']);
+    expect(heard).toEqual(['theme', 'size']);
   });
 
   test('should tell no tab of removing what was never stored', async () => {
@@ -79,6 +78,16 @@ describe('a fresh browser', () => {
 
     await waitFor(() => expect(heard).toContain('size'));
     expect(heard).toEqual(['size']);
+  });
+
+  test('should refuse a write once filled up, however little room there was', () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    page.localStorage.setItem('a', 'x'.repeat(4_999_999));
+
+    browser.fillsUp();
+
+    expect(() => page.localStorage.setItem('b', 'x')).toThrow('The quota has been exceeded.');
   });
 
   test('should tell a listener once, however often it was added', async () => {

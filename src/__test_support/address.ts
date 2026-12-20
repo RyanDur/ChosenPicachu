@@ -10,6 +10,7 @@ export const appAddress = {
   back: async (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'browser back'})),
   forward: async (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'browser forward'})),
   shown,
+  firstRead: (): string => screen.getByRole('status', {name: 'first read'}).textContent,
   path,
   search,
   fragment: (): string => screen.getByRole('status', {name: 'url fragment'}).textContent,
