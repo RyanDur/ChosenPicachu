@@ -1,6 +1,8 @@
 .chess-game {
   --flank: 1fr;
   --board-room: var(--board-down);
+  --names-row: auto;
+  --below-the-board: 0px;
 
   margin: var(--base-x-2) var(--base-x-2) 0;
   display: grid;
@@ -8,6 +10,7 @@
     minmax(0, var(--flank))
     [board-start] minmax(0, var(--board-room)) [board-end]
     minmax(0, var(--flank));
+  grid-template-rows: var(--names-row);
   justify-items: stretch;
   row-gap: var(--base-x-1_25);
 
@@ -38,7 +41,7 @@
     @supports (writing-mode: sideways-lr) {
       --board-room: min(100cqw - var(--base-x-2) * 2, var(--board-down));
 
-      grid-template-rows: auto var(--board-room) auto;
+      grid-template-rows: var(--names-row) calc(var(--board-room) + var(--below-the-board)) auto;
 
       .chess-sides { grid-row: 1 / span 3; }
 
@@ -62,7 +65,7 @@
       minmax(0, var(--spread)) [board-end]
       minmax(0, var(--flank));
     grid-template-rows:
-      repeat(2, auto) minmax(0, var(--steps-row)) repeat(2, auto) var(--note-room) minmax(0, var(--card-row));
+      var(--names-row) auto minmax(0, var(--steps-row)) repeat(2, auto) var(--note-room) minmax(0, var(--card-row));
     row-gap: 0;
     align-content: start;
 
@@ -129,7 +132,7 @@
     --left-by-the-board: calc(100cqi - var(--base-x-2) * 2 - var(--narrowest-board));
     --moves-room: minmax(min(27rem + var(--beside), var(--left-by-the-board)), 1fr);
 
-    grid-template-rows: auto [beside-start note-start] auto [note-end] minmax(0, 1fr) [beside-end];
+    grid-template-rows: var(--names-row) [beside-start note-start] auto [note-end] minmax(0, 1fr) [beside-end];
     row-gap: 0;
 
     .chess-sides { margin-block-end: var(--base-x-1_25); }
@@ -156,6 +159,39 @@
 
     .moves-card-away &:has(> :is(.chess-note:not(:empty), .card-stand-in)) {
       --words-room: calc(var(--beside) + 10rem);
+    }
+  }
+
+  &.names-around-the-board {
+    --names-row: var(--base-x-2_5);
+    --below-the-board: var(--player-below);
+
+    .chess-sides {
+      grid-row: 1 / span 2;
+      display: grid;
+      grid-template-rows: auto;
+      align-content: space-between;
+    }
+
+    .chess-side {
+      grid-row: auto;
+      flex-direction: row;
+    }
+
+    .chess-board {
+      grid-row: 2;
+      margin-block-end: var(--below-the-board);
+    }
+
+    @media (--short-landscape) {
+      --names-row: calc(var(--base-x-2_5) + var(--base-x-1_25));
+
+      .chess-sides {
+        grid-row: 1 / beside-end;
+        margin-block-end: 0;
+      }
+
+      .chess-board { grid-row: beside; }
     }
   }
 }

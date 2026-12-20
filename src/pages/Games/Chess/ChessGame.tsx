@@ -1,5 +1,6 @@
 import {FC, SyntheticEvent} from 'react';
 import {maybe} from '@ryandur/sand';
+import {classes} from '@components';
 import {game, Game} from './model';
 import {useChessGame} from './Context';
 import {boardButtons} from './boardButtons';
@@ -32,7 +33,8 @@ export const ChessGame: FC = () => {
         .map(pawn => pawn.focus());
     });
   };
-  return <section className="chess-game" id={chessPlaces.gameRegion} tabIndex={-1}
+  const namesAround = gameSetUp.sideAtTheBottom(kind).map(() => 'names-around-the-board').orElse('');
+  return <section className={classes.of('chess-game', namesAround)} id={chessPlaces.gameRegion} tabIndex={-1}
     aria-label={gameSetUp.gameNamed(kind)} onClick={followsTheStep} onChange={followsTheStep}>
     <ChessSides/>
     <ChessBoard/>

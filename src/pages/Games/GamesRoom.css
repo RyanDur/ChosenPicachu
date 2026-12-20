@@ -12,6 +12,10 @@
     [panel-end] minmax(0, var(--beside-the-panel));
   align-self: start;
 
+  &:has(.names-around-the-board) {
+    --board-down: max(21.6rem, 100dvh - var(--board-chrome) - var(--player-below));
+  }
+
   &:has(.moves-card-away) {
     --beside-the-panel: 1fr;
     --beyond-the-board: 0fr;
