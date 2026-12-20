@@ -1,6 +1,7 @@
 import {ReactNode, useContext} from 'react';
-import {empty, has, maybe, not} from '@ryandur/sand';
+import {empty, has, maybe, not, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
+import {useIsPhone} from '@page';
 import {Friend, FriendsPermission, usePlayer} from '../lichess';
 import {FriendPage, friendPages} from './friendPages';
 import {FriendsKnown, friendsKnown, LastPlayed, Question, Seen, WhyMissing, WhyUnanswered} from './friendsKnown';
@@ -40,8 +41,13 @@ const reasons: Record<WhyUnanswered, string> = {
 
 const inAList = new Intl.ListFormat('en-US', {type: 'conjunction'});
 
+type Unanswered = Pick<FriendsKnown, 'whyNotSeen' | 'whyNotRated' | 'whyStopped' | 'unanswered'>;
+
+const onAPhone = ({whyNotSeen, unanswered}: FriendsKnown): Unanswered =>
+  ({whyNotSeen, unanswered, whyNotRated: nothing(), whyStopped: nothing()});
+
 const unansweredSaid = (
-  {whyNotSeen, whyNotRated, whyStopped, unanswered}: FriendsKnown, found: readonly Friend[]
+  {whyNotSeen, whyNotRated, whyStopped, unanswered}: Unanswered, found: readonly Friend[]
 ): string => {
   const notSeen = whyNotSeen.map(why => reasons[why]).orElse('');
   const notRated = has(found) ? whyNotRated.map(why => reasons[why]).orElse('') : '';
@@ -68,6 +74,7 @@ const listedSaid = ({friends, isWhole}: ReturnType<typeof friendsKnown.listedIn>
 export const useFriends = (): Friends => {
   const {known, page, search} = useContext(TheFriends);
   const {friendsPermission} = usePlayer();
+  const isPhone = useIsPhone();
   const {listing, lastPlayed, whyStopped, seen, whyNotSeen} = known;
   const wasRefused = unions.someCaseOf(listing, 'type', {
     notListed: ({why}): boolean => why === 'notPermitted'
@@ -81,7 +88,7 @@ export const useFriends = (): Friends => {
   const needsApproval: Record<FriendsPermission, boolean> = {given: wasRefused, notGiven: true, beingGiven: false};
   return {
     needsApproval: needsApproval[friendsPermission('follow:read')],
-    said: saidOfTheList || unansweredSaid(known, found),
+    said: saidOfTheList || unansweredSaid(isPhone ? onAPhone(known) : known, found),
     isListed: listing.type === 'listed',
     search,
     opened: friendPages.opened(

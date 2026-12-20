@@ -8,12 +8,6 @@
 
     @media (--narrow-window) { --above-the-card: 32.9rem; }
 
-    @media (--phone) { --above-the-card: 26rem; }
-
-    @media (--phone-sideways) {
-      &:has(.found-head) { --shortest-card: 26rem; }
-    }
-
     min-inline-size: 0;
     max-block-size: max(var(--shortest-card), 100dvh - var(--above-the-card));
     padding: var(--base-x-1_75) var(--base-x-2);
@@ -21,6 +15,8 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--base);
+
+    @media (--phone) { max-block-size: none; }
   }
 
   .friends-top {
@@ -62,7 +58,7 @@
     padding: var(--base-x-1_5);
     text-align: start;
 
-    @media (--phone) { padding-inline: 0 var(--base); }
+    @media (--phone) { padding: var(--base-x-0_5) var(--base) var(--base-x-0_5) 0; }
   }
 
   .found-head { padding-block-start: var(--base-x-2); }
@@ -73,6 +69,7 @@
     @media (--phone) {
       position: sticky;
       inset-inline-end: 0;
+      block-size: 5.3rem;
       padding-inline: var(--base) 0;
     }
   }

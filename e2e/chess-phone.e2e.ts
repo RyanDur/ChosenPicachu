@@ -1,6 +1,8 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {blockStorage, chessGame, chessMoves, devices, openAChessGame, siteFrame} from './__test_support';
+import {
+  blockStorage, chessGame, chessMoves, devices, friendsTab, openAChessGame, siteFrame, standInFriends, standInLichess
+} from './__test_support';
 
 test.describe('a game of chess on a phone held upright', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
@@ -83,5 +85,21 @@ test.describe('a game of chess on a phone held upright', () => {
     await page.keyboard.press('Enter');
 
     await expect(chessGame.piece(page, 'e4, white pawn')).toBeFocused();
+  });
+});
+
+test.describe('the players someone follows, on a phone held upright', () => {
+  test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
+
+  test('eight of them are listed, each with what they are doing now and a Challenge', async ({page, context}) => {
+    await standInLichess.answersFor(context, 'Ryan_D');
+    await standInFriends.follows(context, standInFriends.manyOf(23));
+
+    await friendsTab.opensSignedIn(page);
+
+    await expect(friendsTab.columns(page)).toHaveText(['player', 'now', 'what you can do']);
+    await expect(friendsTab.challenges(page)).toHaveCount(8);
+    await expect(friendsTab.doingNow(page)).toHaveCount(8);
+    await expect(friendsTab.says(page, 'Showing 1 to 8 of 23.')).toBeVisible();
   });
 });

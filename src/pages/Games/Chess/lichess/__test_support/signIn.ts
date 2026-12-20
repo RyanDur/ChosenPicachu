@@ -31,6 +31,11 @@ const notSecure: Varied = page => ({
   ...page, crypto: {getRandomValues: bytes => page.crypto.getRandomValues(bytes)}
 });
 
+const onAPhone: Varied = page => {
+  page.turnsInto('phone');
+  return page;
+};
+
 const siteBrowser = (): FreshBrowser => freshBrowser('https://site.test');
 
 const visits = (at: string, browser: FreshBrowser, page: Tab, cameFrom?: string): Visit => {
@@ -192,7 +197,7 @@ const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
 export const signIn = {
-  siteBrowser, gamesAt, gamesAfter, asItIs, notSecure,
+  siteBrowser, gamesAt, gamesAfter, asItIs, notSecure, onAPhone,
   keepsNothing: storageRefused.altogether,
   keepsOnlyForTheTab: storageRefused.onTheComputer, keepsNothingMore: storageRefused.whenWriting,
   forgetsNothing: storageRefused.whenRemoving,
