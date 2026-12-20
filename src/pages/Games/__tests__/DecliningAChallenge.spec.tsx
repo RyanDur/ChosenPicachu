@@ -109,6 +109,51 @@ describe('declining a challenge', () => {
   });
 });
 
+describe('declining a challenge with a reason', () => {
+  const declinesSaying = async (reason: string) => {
+    const challenged = await isChallenged();
+    await challengesWaiting.declinesSaying(reason);
+    await challenged.declining.sentInAll(1);
+    return challenged.declining;
+  };
+
+  test('should tell the other player maybe later', async () => {
+    const declining = await declinesSaying('Not now, maybe later');
+
+    await declining.takes();
+
+    expect(await challengesWaiting.said(
+      'You declined marco_egret’s challenge, and they were told “maybe later”.')).toBeVisible();
+    expect(declining.forms).toEqual(['reason=later']);
+  });
+
+  test('should tell the other player the clock is too fast', async () => {
+    const declining = await declinesSaying('That clock is too fast for me');
+
+    await declining.takes();
+
+    expect(await challengesWaiting.said(
+      'You declined marco_egret’s challenge, and they were told the clock is too fast for you.')).toBeVisible();
+    expect(declining.forms).toEqual(['reason=tooFast']);
+  });
+
+  test('should tell the other player the clock is too slow', async () => {
+    const declining = await declinesSaying('That clock is too slow for me');
+
+    await declining.takes();
+
+    expect(await challengesWaiting.said(
+      'You declined marco_egret’s challenge, and they were told the clock is too slow for you.')).toBeVisible();
+    expect(declining.forms).toEqual(['reason=tooSlow']);
+  });
+
+  test('should be held while Lichess answers', async () => {
+    await declines();
+
+    expect(await challengesWaiting.button('Decline with a reason')).toHaveAttribute('aria-disabled', 'true');
+  });
+});
+
 describe('the focus after declining', () => {
   test('should go to Decline on the next challenge when that game can’t be played here', async () => {
     const {stream, declining} = await declines();

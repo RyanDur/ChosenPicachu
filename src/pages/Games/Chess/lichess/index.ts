@@ -4,7 +4,7 @@ export {ApprovalQuestion} from './ApprovalQuestion';
 export type {FriendsListed, Now, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen} from './friendsOnLichess';
 export type {ChallengesHeard, FriendAsked, FriendsPermission, GameAsked} from './playerSignIn';
 export type {Chat, GameNews} from './followedGame';
-export type {WhyNotAnswered} from './challengeAnswers';
+export type {DeclineReason, WhyNotAnswered} from './challengeAnswers';
 export type {IncomingChallenge, WhyNotPlayed} from './challengeLines';
 export {gamesMissingFor, type WhyMissing} from './gamesMissingFor';
 export type {GameOnLichess, GamesListed} from './gamesOnLichess';

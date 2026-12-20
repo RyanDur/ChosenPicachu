@@ -38,6 +38,11 @@ const buttonNames = async (): Promise<(string | null)[]> =>
 
 const presses = async (name: string, who?: string): Promise<void> => userEvent.click(await button(name, who));
 
+const declinesSaying = async (reason: string): Promise<void> => {
+  await presses('Decline with a reason');
+  await userEvent.click(within(await card()).getByRole('button', {name: reason, hidden: true}));
+};
+
 type Stream = {readonly sends: (line: ReturnType<typeof sentChallenges.waiting>) => void};
 
 // the next challenge to arrive proves the page has heard the start
@@ -49,6 +54,6 @@ const startsThenAnotherArrives = async (stream: Stream): Promise<void> => {
 };
 
 export const challengesWaiting = {
-  card, names, tags, board, areNone, gamesTab, said, saidIfAny, button, buttonNames, presses,
+  card, names, tags, board, areNone, gamesTab, said, saidIfAny, button, buttonNames, presses, declinesSaying,
   startsThenAnotherArrives
 };
