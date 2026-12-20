@@ -12,3 +12,4 @@
 @custom-media --low-window (width <= 1100px) and (height <= 600px);
 @custom-media --low-sideways (width <= 1100px) and (height <= 600px) and (--sideways-window);
 @custom-media --phone-sideways (--phone) and (--sideways-window);
+@custom-media --sideways-either-way (height <= 500px) and (--sideways-window), (width <= 1100px) and (--sideways-window);
