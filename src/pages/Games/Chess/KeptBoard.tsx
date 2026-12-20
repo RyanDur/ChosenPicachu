@@ -12,7 +12,6 @@ import {removals, useRemoval} from './removal';
 import {RemovalQuestion} from './RemovalQuestion';
 import {movesCounted} from './movesCounted';
 import {standingLook} from './standingLook';
-import {turnedBoard} from './turnedBoard';
 
 export const KeptBoard: FC = () => {
   const {id, kind, played, reading} = useChessGame();
@@ -27,7 +26,7 @@ export const KeptBoard: FC = () => {
   const movesPlayedId = useId();
   const gameInWords = `${standingId} ${movesPlayedId}`;
   return <li className={classes.of('board-card club-outlined rounded-corners', ended ? 'club-settled' : 'card')}>
-    <BoardDiagram className={gameSetUp.sideAtTheBottom(kind).map(turnedBoard.withAtTheBottom).orElse('')}/>
+    <BoardDiagram className={gameSetUp.boardTurned(kind)}/>
     <h5 className="paragraph bold">{gameSetUp.title(kind)}</h5>
     <ul className="board-tags" aria-label="How this game was set up">
       {gameSetUp.tags(kind).map(tag =>
