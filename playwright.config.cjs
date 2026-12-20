@@ -3,9 +3,9 @@ const {empty, has, maybe, not} = require('@ryandur/sand');
 
 const {assertionPatience} = require('./e2e/__test_support/patience.json');
 const devices = require('./e2e/__test_support/devices.json');
-const stagePort = maybe(process.env.STAGE_PORT).orElse('4517');
-const stage = `http://localhost:${stagePort}/ChosenPicachu/`;
 const rendersOnTheServer = process.env.STAGE_RENDER === 'on';
+const stagePort = maybe(process.env.STAGE_PORT).orElse(rendersOnTheServer ? '4520' : '4517');
+const stage = `http://localhost:${stagePort}/ChosenPicachu/`;
 const smoke = '**/smoke.e2e.ts';
 const browserless = '**/names.e2e.ts';
 // WebKit stalls the next page load after a worker has run every a11y page
