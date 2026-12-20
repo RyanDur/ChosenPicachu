@@ -30,7 +30,7 @@ test.describe('a game of chess on a phone held upright', () => {
     await siteFrame(page).hydrated();
 
     await expect(chessGame.movesCard(page)).toBeVisible();
-    await expect(chessGame.showDetails(page)).toBeHidden();
+    await expect(chessGame.showDetailsButton(page)).toBeHidden();
   });
 
   test('a player who opens an address with the details hidden claims a draw, and is not told to show them', async ({page}) => {
