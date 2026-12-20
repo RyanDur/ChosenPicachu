@@ -72,6 +72,10 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
       sayWhenSignInEnded(news.type);
       tell(news);
     }),
+    challengesAFriend: (asked, tell) => signIn.challengesAFriend({...asked, lichess}, news => {
+      if (news.type === 'notSent') sayWhenSignInEnded(news.why);
+      tell(news);
+    }),
     listsGames: leaving => signIn.listsGames({lichess, leaving}).onFailure(sayWhenSignInEnded),
     friendsPermission: signIn.friendsPermission,
     listsFriends: leaving => signIn.listsFriends({lichess, leaving}).onFailure(sayWhenSignInEnded),

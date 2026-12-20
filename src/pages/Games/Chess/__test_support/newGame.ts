@@ -53,7 +53,14 @@ const lichessHoldsItsAnswer = () => {
 const startButton = async (): Promise<HTMLElement> =>
   within(await card()).findByRole('button', {name: 'Start a game'});
 
+const friendField = async (): Promise<HTMLElement> =>
+  within(await card()).findByRole('searchbox', {name: 'Friend'});
+
+const challengeButton = async (): Promise<HTMLElement> =>
+  within(await card()).findByRole('button', {name: 'Challenge'});
+
 const players = 'Players';
+const where = 'Where';
 const level = 'Computer level';
 const color = 'You play';
 
@@ -64,6 +71,20 @@ export const newGame = {
   forTwoPlayers: (): Promise<void> => chooses(players, '2 players'),
   atLevel: (chosen: string): Promise<void> => chooses(level, chosen),
   playing: (chosen: string): Promise<void> => chooses(color, chosen),
+  where: (chosen: 'local' | 'online'): Promise<HTMLElement> => choice(where, chosen),
+  online: (): Promise<void> => chooses(where, 'online'),
+  local: (): Promise<void> => chooses(where, 'local'),
+  friendField,
+  forFriend: async (name: string): Promise<void> => {
+    await userEvent.clear(await friendField());
+    await userEvent.type(await friendField(), name);
+  },
+  challengeButton,
+  challenges: async (): Promise<void> => userEvent.click(await challengeButton()),
+  gameLinkIfAny: (): HTMLElement | null => screen.queryByRole('link', {name: 'Go to the game.'}),
+  goesToTheGame: async (): Promise<void> =>
+    userEvent.click(await within(await card()).findByRole('link', {name: 'Go to the game.'})),
+  said: async (): Promise<string | null> => within(await card()).getByRole('status').textContent,
   says: async (words: string): Promise<HTMLElement> => within(await card()).findByText(words),
   signInToPlay: async (): Promise<HTMLElement> => within(await card()).findByRole('button', {name: 'Sign in to play'}),
   startButton,

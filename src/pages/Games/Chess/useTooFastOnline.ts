@@ -12,9 +12,9 @@ type TooFastOnline = {
 const tooFastSaid = 'Too fast for an online game.';
 
 export const useTooFastOnline = (): TooFastOnline => {
-  const {players} = useNewGame();
+  const {against} = useNewGame();
   const {clock} = useNewGameClock();
-  const enough = players === '1' ? clocks.enoughOnline(clock) : nothing();
+  const enough = against === 'someoneHere' ? nothing() : clocks.enoughOnline(clock);
   return {
     isTooFast: enough.map(() => true).orElse(false),
     tooFastSaid,

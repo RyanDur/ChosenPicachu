@@ -9,6 +9,8 @@ type Answer = {
   readonly isLetGo: () => boolean;
 };
 
+type Asked = {readonly friend: string; readonly fields: Record<string, string>};
+
 // the fields Lichess's JsonView.scala writes for a challenge, cut down to the ones a reader would tell it by
 const sent = {id: 'Xe0KZgVJ', status: 'created', rated: false, color: 'white', finalColor: 'white'};
 
@@ -31,10 +33,21 @@ const answersAt = (lichess: string) => {
       }
     })
   )));
-  return (): Promise<Answer> => vi.waitFor(() => {
-    expect(answers).toHaveLength(1);
-    return answers[0];
+  return (time = 1): Promise<Answer> => vi.waitFor(() => {
+    expect(answers.length).toBeGreaterThanOrEqual(time);
+    return answers[time - 1];
   });
 };
 
-export const lichessChallenge = {sent, answersAt};
+const refusedAt = (lichess: string, status: number): Asked[] => {
+  const asked: Asked[] = [];
+  server.use(http.post(`${lichess}/api/challenge/:name`, async ({params, request}) => {
+    asked.push({
+      friend: String(params.name), fields: Object.fromEntries(new URLSearchParams(await request.text()))
+    });
+    return HttpResponse.json({error: 'no'}, {status});
+  }));
+  return asked;
+};
+
+export const lichessChallenge = {sent, answersAt, refusedAt};

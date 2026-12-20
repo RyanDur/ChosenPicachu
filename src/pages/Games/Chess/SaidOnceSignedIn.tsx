@@ -1,9 +1,9 @@
 import {FC, PropsWithChildren} from 'react';
 import {usePlayer} from './lichess';
 
-const signInFirst = 'Lichess’s computer needs you signed in.';
+type SaidOnceSignedInProps = PropsWithChildren<{readonly signInFirst: string}>;
 
-export const SaidOfTheComputer: FC<PropsWithChildren> = ({children}) => {
+export const SaidOnceSignedIn: FC<SaidOnceSignedInProps> = ({signInFirst, children}) => {
   const {whenSignedIn, whenSigningIn, whenSignedOut} = usePlayer();
   return <>
     {whenSignedIn(() => children)}
