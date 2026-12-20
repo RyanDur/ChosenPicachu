@@ -150,6 +150,18 @@ describe('a player’s games on Lichess', () => {
     expect(await (await firstCard()).findByRole('button', {name: 'Remove'})).toBeVisible();
   });
 
+  test('should offer Remove again to a player who signs in after Lichess ended their sign-in', async () => {
+    const browser = aBrowserHolding(kept);
+    listedGames.areRefusedAt(lichess, 401);
+    opensTheDashboard(browser);
+    await signIn.opener();
+    listedGames.areAt(lichess, {});
+
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_another');
+
+    expect(await (await firstCard()).findByRole('button', {name: 'Remove'})).toBeVisible();
+  });
+
   test('should keep the focus on a link whose card Lichess’s answer moves down', async () => {
     const {sent, lets} = listedGames.areHeldAt(lichess, {going: [listedGames.going({id: kept.id})]});
     opensTheDashboard(aBrowserHolding({...local, lastPlayed: 9}, kept));
