@@ -1,32 +1,27 @@
-import {DOMAttributes, FC, SubmitEvent, useState} from 'react';
-import {empty} from '@ryandur/sand';
+import {DOMAttributes, FC, SubmitEvent} from 'react';
+import {not} from '@ryandur/sand';
 import {Modal} from '@components/Modal';
 import {useEnvironment} from '@environment';
-import {WhyNotLeft} from './roundTrip';
-import {signInNotKept} from './signInNotKept';
+import {leavings, useLeaving} from './leaving';
 import {usePlayer} from './usePlayer';
 import './SignInDialog.css';
 
 const headingId = 'lichess-sign-in-heading';
-
-const said: Record<WhyNotLeft, string> = {
-  ...signInNotKept,
-  insecure: 'Signing in needs a secure page, one whose address starts with https.'
-};
 
 type SignInDialogProps = {readonly id: string} & Pick<DOMAttributes<HTMLElement>, 'onFocus' | 'onBlur'>;
 
 export const SignInDialog: FC<SignInDialogProps> = ({id, ...watched}) => {
   const {lichessDomain} = useEnvironment();
   const {leavesForLichess} = usePlayer();
-  const [whyNotLeft, setWhyNotLeft] = useState<WhyNotLeft>();
+  const {leaving, dispatch} = useLeaving();
   const goOn = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    setWhyNotLeft(undefined);
-    leavesForLichess(new FormData(event.currentTarget).has('keep')).onFailure(setWhyNotLeft);
+    dispatch(leavings.tried());
+    leavesForLichess(new FormData(event.currentTarget).has('keep'))
+      .onFailure(why => dispatch(leavings.refused(why)));
   };
   return <Modal id={id} aria-labelledby={headingId} className="sign-in-dialog backdrop veiled ink"
-    onClose={() => setWhyNotLeft(undefined)}>
+    onClose={() => dispatch(leavings.closed())}>
     <form className="sign-in-form" onSubmit={goOn} {...watched}>
       <h2 id={headingId} className="sign-in-part field sub-title bold">Sign in</h2>
       <p className="sign-in-part field paragraph">Use your Lichess account. You type your password on Lichess, and
@@ -43,9 +38,9 @@ export const SignInDialog: FC<SignInDialogProps> = ({id, ...watched}) => {
           <a className="signpost reachable" href={`${lichessDomain}/signup`}>Create a Lichess account</a>
           <a className="signpost reachable" href={`${lichessDomain}/password/reset`}>Forgot your password?</a>
         </p>
-        {empty(whyNotLeft) && <p className="sign-in-part field caption">
+        {not(leavings.isRefused(leaving)) && <p className="sign-in-part field caption">
           Lichess will ask whether this site may play games for you.</p>}
-        <output className="sign-in-trouble field paragraph alarm-ink">{whyNotLeft && said[whyNotLeft]}</output>
+        <output className="sign-in-trouble field paragraph alarm-ink">{leavings.said(leaving)}</output>
         <button type="button" className="sign-in-part path sub-title bold attentive field hairline-outline ink reachable"
           commandfor={id} command="close">Cancel</button>
       </fieldset>
