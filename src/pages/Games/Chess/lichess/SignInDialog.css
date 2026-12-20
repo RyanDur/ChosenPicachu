@@ -1,15 +1,16 @@
 .sign-in-dialog {
   inline-size: min(92%, 45ch);
+  padding: var(--base-x-3);
 }
 
 .sign-in-form {
   display: grid;
-  gap: var(--base);
+  gap: var(--base-x-2);
 }
 
 .sign-in-actions { display: contents; }
 
-.sign-in-part { padding: var(--base) var(--base-x-2); }
+.sign-in-button { padding-block: var(--base); }
 
 .sign-in-keep {
   display: flex;
@@ -18,24 +19,13 @@
 }
 
 .sign-in-links {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
   justify-content: space-between;
-  gap: var(--base);
-
-  @media (pointer: coarse) {
-    row-gap: 0;
-    padding-block: 0;
-  }
+  gap: var(--base-x-2);
 }
 
-.sign-in-trouble {
-  padding-inline: var(--base-x-2);
-
-  &:empty { position: absolute; }
-
-  &:not(:empty) { padding-block: var(--base-x-0_5); }
-}
+.sign-in-trouble:empty { position: absolute; }
 
 @media (height <= 600px) {
   .sign-in-form:has(.sign-in-trouble:not(:empty)) { row-gap: var(--base-x-0_5); }
@@ -49,6 +39,4 @@
     grid-template-rows: repeat(4, auto);
     grid-template-columns: 1fr 1fr;
   }
-
-  .sign-in-trouble:not(:empty) { padding-block: var(--base-x-0_25); }
 }
