@@ -66,8 +66,7 @@ const playedOn = (open: OpenGame, action: GameAction): OpenGame => {
   };
 };
 
-// a pawn on the last row becomes a queen without asking until #965 is built
-const asAQueen = (open: OpenGame): OpenGame =>
+const promotedWithoutAsking = (open: OpenGame): OpenGame =>
   has(open.played.promoting) ? playedOn(open, game.became('queen')) : open;
 
 const withTheMoveOut = ({played: {moves: after}}: OpenGame, open: OpenGame): OpenGame => {
@@ -76,7 +75,7 @@ const withTheMoveOut = ({played: {moves: after}}: OpenGame, open: OpenGame): Ope
 };
 
 const playedOnLichess = (open: OpenGame, action: GameAction): OpenGame =>
-  withTheMoveOut(open, asAQueen(playedOn(open, action)));
+  withTheMoveOut(open, promotedWithoutAsking(playedOn(open, action)));
 
 const broughtUpTo = (open: OpenGame, moves: readonly Move[]): OpenGame => {
   const stillOut = maybe(open.out).map(({after}) => areSameMoves(after, moves)).orElse(false);
