@@ -17,9 +17,22 @@ const whiteAtTheBottom: ArrowSteps = {
   ArrowDown: 'left'
 };
 
-const isUpright = (board: HTMLElement): boolean => getComputedStyle(board).writingMode === 'sideways-lr';
+const blackAtTheBottom: ArrowSteps = {
+  ArrowLeft: 'down',
+  ArrowRight: 'up',
+  ArrowUp: 'left',
+  ArrowDown: 'right'
+};
+
+const turned: Readonly<Partial<Record<string, ArrowSteps>>> = {
+  white: whiteAtTheBottom,
+  black: blackAtTheBottom
+};
+
+const atTheBottomOf = (board: HTMLElement): string =>
+  getComputedStyle(board).getPropertyValue('--at-the-bottom').trim();
 
 const on = (board: HTMLElement, key: string): Maybe<Step> =>
-  maybe((isUpright(board) ? whiteAtTheBottom : whiteAtTheLeft)[key]);
+  maybe(maybe(turned[atTheBottomOf(board)]).orElse(whiteAtTheLeft)[key]);
 
 export const arrowSteps = {on};

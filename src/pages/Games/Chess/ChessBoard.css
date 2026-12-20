@@ -89,12 +89,56 @@
 
   @supports (writing-mode: sideways-lr) {
     @media (--phone-upright) {
+      --at-the-bottom: white;
+
       writing-mode: sideways-lr;
 
       .slid-in {
         --slid-across: var(--slid-rows);
         --slid-down: calc(var(--slid-columns) * -1);
       }
+    }
+  }
+
+  /* WebKit gives no press to part of a board that writing-mode turns, unless both its sides are set */
+  &.white-at-the-bottom {
+    --at-the-bottom: white;
+
+    writing-mode: horizontal-tb;
+
+    .chess-square:nth-of-type(8n + 1) { grid-row: 8; }
+    .chess-square:nth-of-type(8n + 2) { grid-row: 7; }
+    .chess-square:nth-of-type(8n + 3) { grid-row: 6; }
+    .chess-square:nth-of-type(8n + 4) { grid-row: 5; }
+    .chess-square:nth-of-type(8n + 5) { grid-row: 4; }
+    .chess-square:nth-of-type(8n + 6) { grid-row: 3; }
+    .chess-square:nth-of-type(8n + 7) { grid-row: 2; }
+    .chess-square:nth-of-type(8n + 8) { grid-row: 1; }
+
+    .slid-in {
+      --slid-across: var(--slid-rows);
+      --slid-down: calc(var(--slid-columns) * -1);
+    }
+  }
+
+  &.black-at-the-bottom {
+    --at-the-bottom: black;
+
+    writing-mode: horizontal-tb;
+    grid-auto-flow: column;
+
+    .chess-square:nth-of-type(n + 1) { grid-column: 8; }
+    .chess-square:nth-of-type(n + 9) { grid-column: 7; }
+    .chess-square:nth-of-type(n + 17) { grid-column: 6; }
+    .chess-square:nth-of-type(n + 25) { grid-column: 5; }
+    .chess-square:nth-of-type(n + 33) { grid-column: 4; }
+    .chess-square:nth-of-type(n + 41) { grid-column: 3; }
+    .chess-square:nth-of-type(n + 49) { grid-column: 2; }
+    .chess-square:nth-of-type(n + 57) { grid-column: 1; }
+
+    .slid-in {
+      --slid-across: calc(var(--slid-rows) * -1);
+      --slid-down: var(--slid-columns);
     }
   }
 }
