@@ -77,6 +77,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     playing,
     playOrStop,
     warned: sentences.joined(notKept.said(open, keptSoFar), mayBeBehind),
+    isResigning: open.isResigning,
     resigns: () => store.dispatch(openGameChange.resigning()),
     dispatch: store.dispatch
   };

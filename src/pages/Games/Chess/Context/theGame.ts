@@ -18,6 +18,7 @@ type TheGame = {
   playing: boolean;
   playOrStop: () => void;
   warned: string;
+  isResigning: boolean;
   resigns: () => void;
   dispatch: Dispatch<GameAction>;
 };
@@ -26,5 +27,5 @@ export const TheGame = createContext<TheGame>({
   id: '', kind: {type: 'local'}, played: game.start, hasCaughtUp: false, movesMadeHere: 0,
   reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '',
   goTo: () => undefined, slideTo: () => undefined, playing: false, playOrStop: () => undefined,
-  warned: '', resigns: () => undefined, dispatch: () => undefined
+  warned: '', isResigning: false, resigns: () => undefined, dispatch: () => undefined
 });

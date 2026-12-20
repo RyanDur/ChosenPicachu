@@ -22,7 +22,7 @@ const closesItsMenu = ({currentTarget: chosen}: MouseEvent<HTMLButtonElement>): 
 };
 
 export const GameMenu: FC = () => {
-  const {kind, played, reading, resigns, dispatch} = useChessGame();
+  const {kind, played, reading, isResigning, resigns, dispatch} = useChessGame();
   const {shown} = useMovesCard();
   const playedHere = gameSetUp.isPlayedHere(kind);
   const chooses = (chosen: () => void) => (event: MouseEvent<HTMLButtonElement>): void => {
@@ -47,7 +47,7 @@ export const GameMenu: FC = () => {
             onClick={plays(game.resigned(played))}>{pieces.sideNamed(game.turn(played))} resigns</Item>
         </Entry>
       </>}
-      {not(playedHere || reading.hasEnded()) && <Entry>
+      {not(playedHere || reading.hasEnded() || isResigning) && <Entry>
         <Item className="sub-title" onClick={chooses(resigns)}>Resign</Item>
       </Entry>}
       {reading.hasEnded() && <Entry>
