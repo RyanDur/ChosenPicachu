@@ -3,6 +3,7 @@ export type {GameAsked} from './playerSignIn';
 export type {GameNews} from './followedGame';
 export type {GameGoing, GamesListed, WhyNotListed} from './gamesOnLichess';
 export {lichessGameId} from './lichessGameId';
+export {noneListed} from './noneListed';
 export {PlayerContext} from './PlayerContext';
 export {PlayerSeat} from './PlayerSeat';
 export type {ColorAsked} from './sideToPlay';

@@ -2,7 +2,7 @@ import {Maybe, not, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {game, Game, SoFar} from './model';
 import {GameKind, KeptGame} from './kept';
-import {GamesListed} from './lichess';
+import {noneListed} from './lichess';
 
 const judgeOf = (kind: GameKind, soFar: SoFar): Game['judge'] => unions.caseOf(kind, 'type', {
   local: (): Game['judge'] => undefined,
@@ -15,8 +15,6 @@ const from = (kind: GameKind, found: Maybe<SoFar>): Game => {
 };
 
 const hasEnded = (kept: KeptGame): boolean => game.read(from(kept, some(kept))).hasEnded();
-
-const noneListed: GamesListed = {going: [], finished: []};
 
 const stillGoingFirst = (kept: readonly KeptGame[], {going, finished} = noneListed): readonly string[] => {
   const listed = [...going, ...finished];
