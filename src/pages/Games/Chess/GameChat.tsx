@@ -8,11 +8,14 @@ const busy = 'Lichess is busy, so earlier lines may be missing.';
 
 const silent = 'Lichess did not answer, so earlier lines may be missing.';
 
+const elsewhere = 'New lines arrive in the other tab where this game is open.';
+
 export const GameChat: FC = () => {
-  const {whenItCanBeRead} = useGameChat();
+  const {isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
   return whenItCanBeRead(({opponent, lines, missing}) =>
     <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name">
       <h3 id="chess-chat-name" className="serif sub-title bold">Chat</h3>
+      {isFollowedInAnotherTab && <p className="paragraph muted-ink">{elsewhere}</p>}
       {has(missing) && <p className="paragraph muted-ink">{missing === 'busy' ? busy : silent}</p>}
       <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
         className="chat-log club-outlined focus-ringed">

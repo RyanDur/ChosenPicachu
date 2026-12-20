@@ -2,10 +2,12 @@ import {waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
+import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {gameChat} from '../Chess/__test_support/gameChat';
 import {movesCardFold} from '../Chess/__test_support/movesCardFold';
+import {keptGames} from '../Chess/kept';
 import {lichessChat} from '../Chess/lichess/__test_support/lichessChat';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
@@ -133,6 +135,63 @@ describe('reading what is said in a game', () => {
 
     await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
     expect(await gameChat.saysIfAny('Nothing said yet.')).toBeNull();
+  });
+});
+
+describe('reading the chat in a second tab', () => {
+  const elsewhere = 'New lines arrive in the other tab where this game is open.';
+
+  const opensASecondTab = async (account: object = {username: 'Ryan_D'}) => {
+    const browser = signIn.siteBrowser();
+    server.use(http.get(`${lichess}/api/account`, () => HttpResponse.json(account)));
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    keptGames.writeTo(browser.tab(), {
+      id: 'Xe0KZgVJ', type: 'online', opponent: {type: 'person', name: 'iris_mori'}, side: 'white',
+      lastPlayed: 1, owner: 'Ryan_D', moves: []
+    });
+    const chat = lichessChat.askedAt(lichess);
+    const streams = lichessGame.streamsAt(lichess);
+    const {locks, letGo} = heldLocks();
+    signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
+    await chessBoard.gameFound();
+    return {chat, streams, letGo};
+  };
+
+  test('should show what was said before it opened', async () => {
+    const {chat} = await opensASecondTab();
+
+    await chat.answers(1, [line('iris_mori', 'hi')]);
+
+    expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
+  });
+
+  test('should say where new lines arrive', async () => {
+    const {chat} = await opensASecondTab();
+
+    await chat.answers(1, []);
+
+    expect(await gameChat.says(elsewhere)).toBeVisible();
+  });
+
+  test('should say earlier lines may be missing when Lichess did not answer', async () => {
+    const {chat} = await opensASecondTab();
+
+    await chat.goesSilent(1);
+
+    expect(await gameChat.says('Lichess did not answer, so earlier lines may be missing.')).toBeVisible();
+  });
+
+  test('should show new lines once the other tab is closed', async () => {
+    const {chat, streams, letGo} = await opensASecondTab();
+    await chat.answers(1, [line('iris_mori', 'hi')]);
+    await gameChat.says('hi');
+    letGo();
+    (await streams.live()).sends(lichessGame.full('', {opponent: lichessGame.person}));
+
+    await chat.answers(2, [line('iris_mori', 'hi'), line('iris_mori', 'good luck')]);
+
+    await gameChat.says('good luck');
+    expect(await gameChat.saysIfAny(elsewhere)).toBeNull();
   });
 });
 

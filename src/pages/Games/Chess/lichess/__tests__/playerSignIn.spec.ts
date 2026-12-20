@@ -1,5 +1,6 @@
 import {http, HttpResponse} from 'msw';
 import {freshBrowser} from '@__test_support/freshBrowser';
+import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
 import {lichessChat} from '../__test_support/lichessChat';
 import {lichessGame} from '../__test_support/lichessGame';
@@ -309,5 +310,44 @@ describe('the chat of a game against a person', () => {
     await vi.waitFor(() => expect(opened.asked).toHaveLength(2));
     expect(opened.chat.tokens).toEqual([]);
     expect(opened.news.map(({type}) => type)).not.toContain('chat');
+  });
+});
+
+describe('the chat of a game another tab follows', () => {
+  const waitsItsTurn = () => {
+    server.use(http.get(`${lichess}/api/account`, () => HttpResponse.json({username: 'Ryan_D'})));
+    const chat = lichessChat.askedAt(lichess);
+    const browser = freshBrowser();
+    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    const news: GameNews[] = [];
+    const signIn = playerSignIn({...browser.tab(), navigator: {locks: heldLocks().locks}});
+    const stops = signIn.followsGame(
+      {lichess, id: 'Xe0KZgVJ', opponent: 'iris_mori'}, heard => void news.push(heard)
+    );
+    onTestFinished(stops);
+    return {chat, news, stops, signIn};
+  };
+
+  test('should be told once, as it was when the tab opened', async () => {
+    const {chat, news} = waitsItsTurn();
+
+    await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
+
+    await vi.waitFor(() => expect(news).toEqual([
+      {type: 'followedBy', tab: 'another'}, {type: 'chat', lines: [{by: 'opponent', text: 'hi'}]}
+    ]));
+  });
+
+  test('should not be told once the player has left the game', async () => {
+    const {chat, news, stops, signIn} = waitsItsTurn();
+    await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
+    stops();
+
+    await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
+
+    // requests go out one at a time, so an answer to the next one comes after the chat's
+    server.use(http.get(`${lichess}/api/rel/following`, () => followedPlayers.linesOf([])));
+    await signIn.listsFriends({lichess, leaving: new AbortController().signal}).value;
+    expect(news).toEqual([{type: 'followedBy', tab: 'another'}]);
   });
 });

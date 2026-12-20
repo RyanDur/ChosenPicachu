@@ -68,7 +68,7 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
     resignsGame: id => signIn.resignsGame({id, lichess}).onFailure(sayWhenSignInEnded),
     agreesToADraw: id => signIn.agreesToADraw({id, lichess}).onFailure(sayWhenSignInEnded),
     declinesADraw: id => signIn.declinesADraw({id, lichess}).onFailure(sayWhenSignInEnded),
-    followsGame: (id, tell) => signIn.followsGame({id, lichess}, news => {
+    followsGame: (followed, tell) => signIn.followsGame({...followed, lichess}, news => {
       sayWhenSignInEnded(news.type);
       tell(news);
     }),
