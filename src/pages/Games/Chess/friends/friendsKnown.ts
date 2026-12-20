@@ -169,6 +169,9 @@ const notFollowedYet = (known: FriendsKnown, search: string): readonly Friend[] 
     .map((name): Friend => maybe(known.rated.get(name)).orElse({name, rapid: 'notKnown'}));
 };
 
+const foundThePlayer = (known: FriendsKnown, search: string): boolean =>
+  namesFound(known, search).some(name => isNamed(known.player)({name}));
+
 const onlyFoundThePlayer = (known: FriendsKnown, search: string): boolean => {
   const names = namesFound(known, search);
   return has(names) && names.every(name => isNamed(known.player)({name}));
@@ -203,6 +206,7 @@ export const friendsKnown = {
   matching,
   foundFor,
   namesFound,
+  foundThePlayer,
   onlyFoundThePlayer,
   notFollowedYet,
   ratingOf,

@@ -309,6 +309,16 @@ describe('searching Lichess', () => {
     expect(friendsTab.offered()).toEqual(['Follow ryan_dahl']);
   });
 
+  test('should say everyone else is followed when the player is found beside them', async () => {
+    followedPlayers.areAt([followedPlayers.someone('ryan_dahl')]);
+    lichessSearch.finds({Ryan_D: 1400, ryan_dahl: 1700});
+    opensAs(all);
+
+    await friendsTab.searchesFor('ryan');
+
+    expect(await signIn.says('Everyone else found is already in your list.')).toBeVisible();
+  });
+
   test('should say so when the player is the only one found, whoever else their list has', async () => {
     followedPlayers.areAt([followedPlayers.someone('not_ryan_d')]);
     lichessSearch.finds({Ryan_D: 1400});

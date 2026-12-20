@@ -40,7 +40,9 @@ const foundSaid = (known: FriendsKnown, search: string): string => {
   const found = friendsKnown.notFollowedYet(known, search).length;
   if (found > 0) return `${found} ${found === 1 ? 'player' : 'players'} on Lichess that you do not follow yet.`;
   if (friendsKnown.onlyFoundThePlayer(known, search)) return 'The only player found on Lichess is you.';
-  if (has(friendsKnown.namesFound(known, search))) return 'Everyone found is already in your list.';
+  if (has(friendsKnown.namesFound(known, search))) return friendsKnown.foundThePlayer(known, search)
+    ? 'Everyone else found is already in your list.'
+    : 'Everyone found is already in your list.';
   return has(friendsKnown.matching(known, search).friends)
     ? `Showing your list. Nobody else on Lichess has a name starting with “${search}”.`
     : `Nobody in your list or on Lichess has a name starting with “${search}”.`;
