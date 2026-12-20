@@ -28,15 +28,15 @@ type OpenStream = {
   readonly letsGo: () => void;
 };
 
-type Standing = {readonly isSettled: boolean; readonly drops: number; readonly isFinished: boolean};
+type Connection = {readonly isSettled: boolean; readonly drops: number; readonly isFinished: boolean};
 
-const initial: Standing = {isSettled: false, drops: 0, isFinished: false};
+const initial: Connection = {isSettled: false, drops: 0, isFinished: false};
 
-const reduce = (standing: Standing, change: OpenStreamChange): Standing => unions.caseOf(change, 'type', {
-  lineHeard: (): Standing => ({...standing, drops: standing.isSettled ? 0 : standing.drops}),
-  settled: (): Standing => ({...standing, isSettled: true}),
-  dropped: (): Standing => ({...standing, isSettled: false, drops: standing.drops + 1}),
-  finished: (): Standing => ({...standing, isFinished: true})
+const reduce = (connection: Connection, change: OpenStreamChange): Connection => unions.caseOf(change, 'type', {
+  lineHeard: (): Connection => ({...connection, drops: connection.isSettled ? 0 : connection.drops}),
+  settled: (): Connection => ({...connection, isSettled: true}),
+  dropped: (): Connection => ({...connection, isSettled: false, drops: connection.drops + 1}),
+  finished: (): Connection => ({...connection, isFinished: true})
 });
 
 // Lichess sends an empty line about every seven seconds, "to prevent the client and proxies from closing the stream"
@@ -52,7 +52,7 @@ const millisecondsToWait = (drops: number): number =>
 const listen = <Refusal>(
   {address, token, rest, refusals}: Asked<Refusal>, {hears, behind, refused}: Told<Refusal>
 ): OpenStream => {
-  const stream = store<Standing, OpenStreamChange>({slice: {initial, reduce}});
+  const stream = store<Connection, OpenStreamChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
 
   const letsGo = (): void => {
