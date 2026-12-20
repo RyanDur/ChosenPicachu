@@ -4,6 +4,7 @@ import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {newGame} from '../Chess/__test_support/newGame';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/kept';
@@ -191,6 +192,19 @@ describe('the address of a game this browser does not keep', () => {
     opensTheBoardIn(browserOf('Ryan_D'));
 
     expect(await signIn.says('Lichess is busy. Try again in a minute.')).toBeVisible();
+  });
+
+  test('should send Lichess no start in the minute after it was asked for the game too often', async () => {
+    const asked = newGame.lichessStarts('Xe0KZgVJ');
+    lichessGame.answersWith(lichess, 429);
+    opensTheBoardIn(browserOf('Ryan_D'));
+    await signIn.says('Lichess is busy. Try again in a minute.');
+    await newGame.forOnePlayer();
+
+    await newGame.starts();
+
+    expect(await newGame.says('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(asked).toEqual([]);
   });
 
   test('should say there is no game there when Lichess has none', async () => {

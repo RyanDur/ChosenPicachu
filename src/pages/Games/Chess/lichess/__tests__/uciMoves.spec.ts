@@ -9,6 +9,10 @@ describe('the moves Lichess sends', () => {
     expect(uciMoves.readFrom('').orNull()).toEqual([]);
   });
 
+  test('should read castling as the king’s own two squares', () => {
+    expect(uciMoves.readFrom('e1g1').orNull()).toEqual([{from: 'e1', to: 'g1'}]);
+  });
+
   test('should say what a pawn becomes', () => {
     expect(uciMoves.readFrom('e7e8n').orNull()).toEqual([{from: 'e7', to: 'e8', becomes: 'knight'}]);
   });

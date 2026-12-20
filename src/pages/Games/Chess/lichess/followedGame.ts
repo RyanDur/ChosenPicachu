@@ -5,6 +5,7 @@ import {http, HTTPError} from '@transport';
 import {bearing} from './bearing';
 import {FollowingChange, followingChange} from './followingChange';
 import {gameLines, Opponents, Standing} from './gameLines';
+import {Rest} from './minuteOfRest';
 
 export type Position = {readonly type: 'position'} & Opponents & Standing;
 
@@ -14,20 +15,23 @@ type Behind = {readonly type: 'behind'; readonly why: 'busy' | 'silent'};
 
 export type GameNews = Position | Behind | GameGone;
 
-type Asked = {readonly lichess: string; readonly token: string; readonly id: string};
+type Asked = {readonly lichess: string; readonly token: string; readonly id: string; readonly rest: Rest};
 
 type Following = {
   readonly linesHeard: number;
+  readonly isOpen: boolean;
   readonly drops: number;
   readonly opponents: Maybe<Opponents>;
   readonly ended: boolean;
 };
 
 const reduce = (following: Following, change: FollowingChange): Following => unions.caseOf(change, 'type', {
-  lineHeard: (): Following => ({...following, linesHeard: following.linesHeard + 1}),
-  opened: ({opponents}): Following => ({...following, drops: 0, opponents: some(opponents)}),
+  lineHeard: (): Following => ({
+    ...following, linesHeard: following.linesHeard + 1, drops: following.isOpen ? 0 : following.drops
+  }),
+  opened: ({opponents}): Following => ({...following, isOpen: true, opponents: some(opponents)}),
   finished: (): Following => ({...following, ended: true}),
-  dropped: (): Following => ({...following, drops: following.drops + 1}),
+  dropped: (): Following => ({...following, isOpen: false, drops: following.drops + 1}),
   letGo: (): Following => ({...following, ended: true})
 });
 
@@ -43,12 +47,11 @@ const goneFor: Partial<Record<HTTPError, GameGone>> = {
   [HTTPError.NOT_FOUND]: {type: 'notFound'}
 };
 
-const millisecondsToWait = (drops: number, error: HTTPError): number => error === HTTPError.TOO_MANY_REQUESTS
-  ? longestWaitInMilliseconds
-  : Math.min(longestWaitInMilliseconds, firstWaitInMilliseconds * 2 ** (drops - 1));
+const millisecondsToWait = (drops: number): number =>
+  Math.min(longestWaitInMilliseconds, firstWaitInMilliseconds * 2 ** (drops - 1));
 
-const follow = ({lichess, token, id}: Asked, tell: (news: GameNews) => void): () => void => {
-  const initial: Following = {linesHeard: 0, drops: 0, opponents: nothing(), ended: false};
+const follow = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => void): () => void => {
+  const initial: Following = {linesHeard: 0, isOpen: false, drops: 0, opponents: nothing(), ended: false};
   const following = store<Following, FollowingChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
 
@@ -77,17 +80,25 @@ const follow = ({lichess, token, id}: Asked, tell: (news: GameNews) => void): ()
     following.state.opponents.and(gameLines.nextIn(line)).map(([opponents, standing]) => stands(opponents, standing));
   };
 
+  const rests = (): void => {
+    tell({type: 'behind', why: 'busy'});
+    rest.whenOver(opens);
+  };
+
   const dropped = (error: HTTPError): void => {
     if (following.state.ended) return;
+    rest.told(error);
     maybe(goneFor[error]).either(gone, () => {
       following.dispatch(followingChange.dropped());
-      tell({type: 'behind', why: error === HTTPError.TOO_MANY_REQUESTS ? 'busy' : 'silent'});
-      setTimeout(opens, millisecondsToWait(following.state.drops, error));
+      if (rest.isOn()) return rests();
+      tell({type: 'behind', why: 'silent'});
+      setTimeout(opens, millisecondsToWait(following.state.drops));
     });
   };
 
   const opens = (): void => {
     if (following.state.ended) return;
+    if (rest.isOn()) return rests();
     const connection = new AbortController();
     const listens = (): void => {
       const {linesHeard} = following.state;
