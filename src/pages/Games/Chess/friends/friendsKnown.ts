@@ -186,6 +186,7 @@ export const friendsKnown = {
   listedIn,
   matching,
   foundFor,
+  namesFound,
   onlyFoundThePlayer,
   notFollowedYet,
   yetToRate,
