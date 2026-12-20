@@ -51,9 +51,14 @@ const offerIn = ({offer: known}: Draws, {offered, moves}: DrawHeard): Maybe<Draw
 
 const stands = ({offer}: Draws): boolean => maybe(offer).map(standing => standing.stands).orElse(false);
 
-const declinedBy = ({offer, asked}: Draws, at: number): Maybe<Declined> => {
-  if (maybe(offer).map(({isPlayers}) => isPlayers).orElse(false)) return some<Declined>({by: 'opponent', at});
-  return asked === 'declining' ? some<Declined>({by: 'player', at}) : nothing();
+// Lichess lets nobody take an offer back, so one that goes with no move after it was declined by the other side
+// (Drawer.no in Drawer.scala, lichess-org/lila)
+const declinedBy = ({offer: before}: Draws, {moves, shown}: DrawHeard): Maybe<Declined> => {
+  const at = shown.length;
+  return maybe(before).mBind(offer => {
+    if (offer.isPlayers) return some<Declined>({by: 'opponent', at});
+    return isTurnedDownBy(offer, moves) ? nothing() : some<Declined>({by: 'player', at});
+  });
 };
 
 const withTheOffer = (draws: Draws, offer: DrawOffer): Draws => offer.isPlayers
@@ -66,7 +71,7 @@ const heardFrom = (draws: Draws, heard: DrawHeard): Draws => {
   return {
     ...now,
     asked: undefined,
-    declined: declinedBy(draws, heard.shown.length).or(() => maybe(draws.declined)).orElse(undefined)
+    declined: declinedBy(draws, heard).or(() => maybe(draws.declined)).orElse(undefined)
   };
 };
 
