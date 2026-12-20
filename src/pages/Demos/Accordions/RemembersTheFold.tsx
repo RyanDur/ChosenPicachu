@@ -89,7 +89,8 @@ export const RemembersTheFold: FC = () => {
       </li>
       <li className="run">
         <p className="paragraph">Now a rule has to match on whether the {input} is checked. A class is a name an
-          element wears so a rule can pick it out. <Mdn path="Web/CSS/:checked">:checked</Mdn> is a pseudo-class, a selector that picks an element
+          element wears so a rule can pick it
+          out. <Mdn path="Web/CSS/:checked">:checked</Mdn> is a pseudo-class, a selector that picks an element
           by its state: here, a checked {input}. The ~ is
           a <Mdn path="Web/CSS/Subsequent-sibling_combinator">combinator</Mdn>, a symbol between two selectors
           that says how their elements relate; it picks the siblings that come after the element on its left, the
@@ -134,8 +135,8 @@ export const RemembersTheFold: FC = () => {
               <OffScreenNotGone/>
             </li>
             <li className="run">
-              <p className="paragraph">The bar wears the dark look the built accordions on this tab wear, so I keep that look
-                out of the bar’s own style sheet. It comes from shared classes, and the bar wears them: the classes
+              <p className="paragraph">The bar wears the dark look the built accordions on this tab wear, so I keep that
+                look out of the bar’s own style sheet. It comes from shared classes, and the bar wears them: the classes
                 sit in the element’s class attribute, so their rules apply. <code
                 className="monospaced">inverse-filled</code> sets light words on a dark ground, <code
                 className="monospaced">field-outlined</code> draws a hairline in the light ground’s color around each

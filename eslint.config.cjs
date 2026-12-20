@@ -328,7 +328,7 @@ module.exports = [
       sourceType: 'module'
     },
     plugins: {'@stylistic': stylistic, wrap, prose},
-    rules: {...shape, ...markup, 'prose/breaks-between-words': 'error'}
+    rules: {...shape, ...markup, 'prose/breaks-between-words': 'error', 'prose/within-the-limit': 'error'}
   },
   {
     files: ['**/*.{js,mjs,cjs,ts,tsx}'],

@@ -101,7 +101,8 @@ const sharedPieces = <>
       ...carve.unit(surveySource, 'const of = (')
     ]}/></PieceCode>
     <PieceNote when="Runs once for each drag, inside the lift.">The survey’s other half. Part {columnPart} used the
-      table and the width of each column. <code className="monospaced">rowHeights</code> asks the browser how tall each row
+      table and the width of each
+      column. <code className="monospaced">rowHeights</code> asks the browser how tall each row
       of the body is, in the order the rows stand. <code className="monospaced">of</code> puts the two measurements
       together, and both are taken once, at the lift.</PieceNote>
   </Piece>

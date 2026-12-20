@@ -104,7 +104,8 @@ const sharedPieces = <>
     <PieceNote when="Runs once for each drag, on pointerdown.">The lift. It runs when the pointer goes down on a header.
       The first and the last column are anchored, so for those it leaves at once. <code
       className="monospaced">setPointerCapture</code> tells the browser to keep sending this header the pointer’s
-      moves, wherever the pointer goes. <code className="monospaced">maybe</code> wraps the header’s table in a <DemoLink
+      moves, wherever the pointer
+      goes. <code className="monospaced">maybe</code> wraps the header’s table in a <DemoLink
       to={maybeTaughtAt}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
       className="monospaced">map</code> runs only when it holds the table. Then it takes the survey, the one
       measurement of the table, and notes where the pointer was.</PieceNote>
@@ -159,9 +160,10 @@ const scriptPieces: Record<World, ReactNode> = {
       ]}/></PieceCode>
       <PieceNote when={'The store is built once, when the table first appears. The rest runs on pointerdown, on each '
         + 'move while held and each arrow key, and once more when the move ends.'}>The header that can move, <code
-          className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above and records the drag. While
-        the header is held, each move of the pointer records how far it has drifted, then asks the survey which column
-        is under it. When a neighbor gives way, <code className="monospaced">beside</code> records the move and tells
+          className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above and records the drag.
+        While the header is held, each move of the pointer records how far it has drifted, then asks the survey which
+        column is under it. When a neighbor gives
+        way, <code className="monospaced">beside</code> records the move and tells
         the page through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small store of
         its own, <code className="monospaced">hand</code>, and that is where these dispatches go. It holds only what the
         trader does to the table, and part {widthPart} shows its reducer. The trades, and the order the page shows,
@@ -182,7 +184,8 @@ const scriptPieces: Record<World, ReactNode> = {
         '<Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>',
         '<Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>')}/></PieceCode>
       <PieceNote when="Runs each time a column changes places.">The page’s answer. When the table says a column moved,
-        the page passes the move to <code className="monospaced">orderKept.moved</code>. When the move lands, on the drop
+        the page passes the move
+        to <code className="monospaced">orderKept.moved</code>. When the move lands, on the drop
         or on the key, it passes the new order to <code className="monospaced">orderKept.landed</code>.</PieceNote>
     </Piece>
     <Piece>
@@ -260,8 +263,10 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(eagerSource, 'const drop = (')
       ]}/></PieceCode>
       <PieceNote when={'The store is built once, when the frame loads. The rest runs each time a column changes '
-        + 'places, and once more when the pointer is let go.'}>When a neighbor gives way. <code className="monospaced">columnBeside</code> works out the place beside the neighbor and
-        records the crossing in the table’s own store, <code className="monospaced">hand</code>, which moves the order in
+        + 'places, and once more when the pointer is let go.'}>When a neighbor gives
+        way. <code className="monospaced">columnBeside</code> works out the place beside the neighbor and
+        records the crossing in the table’s own
+        store, <code className="monospaced">hand</code>, which moves the order in
         hand. That store holds only what the trader does to the table, and part {widthPart} shows its reducer. The
         trades, and the order the page shows, stay in
         the page’s store. <code className="monospaced">columnShoving</code> sends a <code
@@ -294,9 +299,9 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(framedColumnsSource, 'const sharedWithThePage')}/></PieceCode>
-      <PieceNote when="Runs when the page sends its choices, and each time a move lands.">The frame’s half. When the page
-        sends its choices, the frame puts the columns in the order they carry and says it’s ready. When a move lands,
-        the frame tells the page the new order, and the page writes it into the address.</PieceNote>
+      <PieceNote when="Runs when the page sends its choices, and each time a move lands.">The frame’s half. When the
+        page sends its choices, the frame puts the columns in the order they carry and says it’s ready. When a move
+        lands, the frame tells the page the new order, and the page writes it into the address.</PieceNote>
     </Piece>
     {reportPiece}
   </AnnotatedListing>

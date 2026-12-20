@@ -63,8 +63,11 @@ export const StructurePractice: FC = () =>
       Where a page has tabs, a nav named by the tabs’ own label.</p>
     <p className="paragraph">Landmarks are what a screen reader lists and jumps to. Where one kind appears more than
       once, I name each, so a screen reader can tell them apart.
-      The <a className="signpost" href={landmarkRegions}>Authoring Practices</a> put it plainly: <a className="signpost" href={landmarkRegions}>“If a specific landmark role is used more than once on a page,
-        provide each instance of that landmark with a unique label.”</a> A heading inside a section doesn’t name it;
+      The <a className="signpost" href={landmarkRegions}>Authoring
+        Practices</a> put it
+      plainly: <a className="signpost" href={landmarkRegions}>“If a specific landmark role is used more than once on a
+        page, provide each instance of that landmark with a unique
+        label.”</a> A heading inside a section doesn’t name it;
       the section points to its heading with aria-labelledby or, where it has none, takes a label. A section with no
       name is no landmark, so a screen reader passes over it; on this site such a section carries a part’s look or a
       sticky panel, or a role no element has, as the banners do below. The landmark elements,
@@ -75,7 +78,8 @@ export const StructurePractice: FC = () =>
       its other side: I write a role only where no element does the job. The banners are a section with
       the role alert, because there is no alert element to reach for. The role makes the section a live region, a
       part of the page whose changes a screen reader reads out. What the role buys is a screen reader announcing a new
-      note without being asked, as taught in the z-index part <PartLink part="lets-build-this-feature"/>. It is one of the few
+      note without being asked, as taught in the z-index
+      part <PartLink part="lets-build-this-feature"/>. It is one of the few
       roles this site writes; the part on ARIA below lists them all.</p>
     <h3 className="paragraph bold" id={structureParts.elements} tabIndex={-1}>From the content to the element</h3>
     <p className="paragraph">I start from what the content is and pick the element for it. The platform
@@ -95,14 +99,18 @@ export const StructurePractice: FC = () =>
       className="monospaced">toggle</code> event.
       A modal <Mdn path="Web/HTML/Element/dialog">dialog</Mdn> holds focus, makes the rest of the page inert
       behind its backdrop, and closes on Escape. A <Mdn path="Web/HTML/Global_attributes/popover">popover</Mdn> lives
-      in the top layer and closes on Escape or a click outside it. A <Mdn path="Web/HTML/Element/form">form</Mdn> refuses an empty required field in the browser’s own words.
+      in the top layer and closes on Escape or a click outside it.
+      A <Mdn path="Web/HTML/Element/form">form</Mdn> refuses an empty required field in the browser’s own words.
       An <Mdn path="Web/HTML/Element/output">output</Mdn> is announced when its contents change.
       A <Mdn path="Web/HTML/Element/fieldset">fieldset</Mdn> groups controls under
       its <Mdn path="Web/HTML/Element/legend">legend</Mdn>. A th with <Mdn path="Web/HTML/Element/th#scope"><code
-      className="monospaced">scope</code></Mdn> tells a screen reader which header a cell belongs to. <Mdn path="Web/API/Invoker_Commands_API">Invoker commands</Mdn> open a popover or a dialog with no script, as the
+      className="monospaced">scope</code></Mdn> tells a screen reader which header a cell belongs
+      to. <Mdn path="Web/API/Invoker_Commands_API">Invoker
+        commands</Mdn> open a popover or a dialog with no script, as the
       feedback dialog’s buttons do. I reach for one of these before any script.</p>
-    <p className="paragraph">Three attributes carry three jobs. A data attribute attaches a behavior: <code className="monospaced">data-row-grip</code> says a grip can be dragged, and the script finds grips by it. A
-      class says how the element looks, in the
+    <p className="paragraph">Three attributes carry three jobs. A data attribute attaches a
+      behavior: <code className="monospaced">data-row-grip</code> says a grip can be dragged, and the script finds grips
+      by it. A class says how the element looks, in the
       vocabulary the Presentation tab describes. An id locates one thing: a label’s for, a section’s aria-labelledby,
       a fragment link. Three jobs on three attributes, so none is overloaded: no behavior hung on a class, no look
       hung on an id.</p>
@@ -114,16 +122,20 @@ export const StructurePractice: FC = () =>
       On the cell, <code className="monospaced">data-column</code> names its column for the script, so the column’s
       name in the class list only dresses it.
       Inside the cell, <code className="monospaced">data-resize-handle</code> and <code
-      className="monospaced">data-sort-toggle</code> sit on the buttons that do those things. <code className="monospaced">popovertarget</code> names the sort menu by its id, and the menu is a menu element, a
-      popover, whose buttons
+      className="monospaced">data-sort-toggle</code> sit on the buttons that do those
+      things. <code className="monospaced">popovertarget</code> names the sort menu by its id, and the menu is a menu
+      element, a popover, whose buttons
       close it with <code className="monospaced">popovertargetaction</code> set to hide. Every element is a real one
-      with its role, th with <code className="monospaced">scope</code> col, button, menu, li, and nothing here needs ARIA beyond a name.</p>
+      with its role, th
+      with <code className="monospaced">scope</code> col, button, menu, li, and nothing here needs ARIA beyond a
+      name.</p>
     <p className="paragraph">The script attaches itself by the same attribute, <code
       className="monospaced">data-drag-sortable</code>.</p>
     <AttachmentCarve/>
     <p className="paragraph"><code className="monospaced">orderingBoot.ts</code>, in its <code
-      className="monospaced">into</code> function, finds its tables with <code className="monospaced">table[data-drag-sortable]</code>, builds the behavior onto each, and listens for what
-      the table reports: <code className="monospaced">column-moved</code>, <code
+      className="monospaced">into</code> function, finds its tables
+      with <code className="monospaced">table[data-drag-sortable]</code>, builds the behavior onto each, and listens for
+      what the table reports: <code className="monospaced">column-moved</code>, <code
       className="monospaced">row-moved</code> and <code className="monospaced">sorted</code>, custom
       events on the table itself, the way a platform element reports <code className="monospaced">change</code> or <code
       className="monospaced">toggle</code>. The page dispatches what happened to its store, and the state
@@ -153,7 +165,8 @@ export const StructurePractice: FC = () =>
       twenty
       props and does whatever they say is a div under a longer name: nothing about it says what it is, and every caller
       has to know all of it. One component, one new behavior, named for it, the way
-      one class is one look. The drag-sortable table is not one component but parts that each do one thing: <a className="signpost" href={repository.file('src/components/DragSortableTable/RowGrip.tsx')}>RowGrip</a> can be
+      one class is one look. The drag-sortable table is not one component but parts that each do one
+      thing: <a className="signpost" href={repository.file('src/components/DragSortableTable/RowGrip.tsx')}>RowGrip</a> can be
       dragged by
       hand or by key, <a className="signpost"
       href={repository.file('src/components/DragSortableTable/ResizeHandle.tsx')}>ResizeHandle</a> resizes, <a className="signpost"
@@ -176,10 +189,12 @@ export const StructurePractice: FC = () =>
     <h3 className="paragraph bold">ARIA last</h3>
     <p className="paragraph">The elements mean something beyond how they look. A nav tells a screen reader
       these links are for getting around; a button tells it a press will do something. The right element gives you
-      that for free, with <a className="signpost" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA">“built-in keyboard
-        accessibility, roles and states”</a> in
-      MDN’s words. Use a meaningless element instead and you rebuild all of it in script. The field has a saying, <a className="signpost" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA">“No ARIA is better
-        than bad ARIA”</a>: WebAIM
+      that for free,
+      with <a className="signpost" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA">“built-in
+        keyboard accessibility, roles and states”</a> in
+      MDN’s words. Use a meaningless element instead and you rebuild all of it in script. The field has a
+      saying, <a className="signpost" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA">“No ARIA is
+        better than bad ARIA”</a>: WebAIM
       found pages using ARIA
       had <a className="signpost" href="https://webaim.org/projects/million/">41 percent more detected errors</a> than
       pages without.
@@ -187,7 +202,8 @@ export const StructurePractice: FC = () =>
       became
       components and the back button became state.</p>
     <p className="paragraph">A div is for when I want an element that says nothing. Sometimes that is
-      right, but the standard still calls it an element <a className="signpost" href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-div-element">“of
+      right, but the standard still calls it an
+      element <a className="signpost" href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-div-element">“of
         last resort, for when no other element is suitable”</a>. The
       survey above says most screen reader users move through a long page by its headings, and a page built of
       divs gives them nothing to move by. Everywhere else the element says what it is. A figure has its caption, a list
@@ -207,14 +223,21 @@ export const StructurePractice: FC = () =>
       feedback dialog, the rail, and every button whose text is a glyph, the dismiss on a banner, the grip on a row,
       the resize handle on a column.</p>
     <p className="paragraph">States come from the platform wherever it has one, <code
-      className="monospaced">open</code> on a details, <code className="monospaced">checked</code> on a box, <code className="monospaced">disabled</code> on a button.
-      I write four by hand, where the platform has none. <code className="monospaced">aria-sort</code> marks which way a th’s column is sorted, because a th has no sort state of
-      its own. <code className="monospaced">aria-current</code> marks the one of several that is current: the rail’s page, a tab,
-      a menu’s chosen item. <code className="monospaced">aria-expanded</code> says that a button has opened something the platform does not
-      know is open: the Expand button on the pile of cards in the z-index part <PartLink part="why-third-is-on-top"/>, and the Hide
+      className="monospaced">open</code> on a
+      details, <code className="monospaced">checked</code> on a
+      box, <code className="monospaced">disabled</code> on a button.
+      I write four by hand, where the platform has
+      none. <code className="monospaced">aria-sort</code> marks which way a th’s column is sorted, because a th has no
+      sort state of its
+      own. <code className="monospaced">aria-current</code> marks the one of several that is current: the rail’s page, a
+      tab, a menu’s chosen
+      item. <code className="monospaced">aria-expanded</code> says that a button has opened something the platform does
+      not know is open: the Expand button on the pile of cards in the z-index
+      part <PartLink part="why-third-is-on-top"/>, and the Hide
       parts button beside each part. <code
-      className="monospaced">aria-hidden</code> hides what a screen reader should not read as prose. An image’s <code className="monospaced">alt</code> is its text for a screen reader. I hide each drawing whole, since its
-      caption says what it shows: a drawing in the page’s markup by <code className="monospaced">aria-hidden</code>,
+      className="monospaced">aria-hidden</code> hides what a screen reader should not read as prose. An
+      image’s <code className="monospaced">alt</code> is its text for a screen reader. I hide each drawing whole, since
+      its caption says what it shows: a drawing in the page’s markup by <code className="monospaced">aria-hidden</code>,
       and a drawing served as an image, like the landmark map, by an empty <code className="monospaced">alt</code>. I
       hide the lettering of a glyph, a dial’s axis label and a code
       sample’s language label, since the button’s, the dial’s or the sample’s name already says it.</p>
@@ -248,11 +271,14 @@ export const StructurePractice: FC = () =>
         Demos specs call it wherever an order is a claim.
       </li>
       <li className="paragraph"><code className="monospaced">stylelint</code> refuses a selector on an obsolete element
-        and prints <a className="signpost" href={repository.file('stylelint.config.cjs')}>“obsolete element — this is a strict
-          html5 site”</a>.
+        and
+        prints <a className="signpost" href={repository.file('stylelint.config.cjs')}>“obsolete element — this is a
+          strict html5 site”</a>.
       </li>
     </ul>
-    <p className="paragraph">The rule the review holds is one line in the rules for tests: <a className="signpost" href={repository.file('.claude/rules/tests.md')}>“Tests find what a reader finds: by role, label
-      and text, never by class.”</a> A test that found a thing by its class would pass where a reader could not find
+    <p className="paragraph">The rule the review holds is one line in the rules for
+      tests: <a className="signpost" href={repository.file('.claude/rules/tests.md')}>“Tests find what a reader finds:
+        by role, label and text, never by
+        class.”</a> A test that found a thing by its class would pass where a reader could not find
       it.</p>
   </>;

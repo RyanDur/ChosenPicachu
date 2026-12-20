@@ -22,7 +22,15 @@ export const PresentationStory: FC = () =>
         choice made by the browser”</a>,
       mocked <a className="signpost" href="http://1997.webhistory.org/www.lists/www-talk.1994q1/0648.html">“the ‘ha
         ha, you can’t control what your documents look like in HTML’ philosophy”</a>, and answered the
-      question: <a className="signpost" href="http://1997.webhistory.org/www.lists/www-talk.1994q1/0648.html">“What can you do about it? Probably nothing.”</a> Then he named the pressure behind it, the <a className="signpost" href="http://1997.webhistory.org/www.lists/www-talk.1994q1/0648.html">“hordes (literally) of people”</a> who wanted to control what their documents looked like <a className="signpost" href="http://1997.webhistory.org/www.lists/www-talk.1994q1/0648.html">“in ways that would be trivial in TeX, Microsoft Word, and every other common text processing environment”</a>, and signed off: <a className="signpost" href="http://1997.webhistory.org/www.lists/www-talk.1994q1/0648.html">“Sorry, you’re screwed.”</a> HTML said what a thing was and nothing about how it looked, and the authors arriving by the thousand wanted the second as much as the first.</p>
+      question: <a className="signpost" href="http://1997.webhistory.org/www.lists/www-talk.1994q1/0648.html">“What can
+        you do about it? Probably nothing.”</a> Then he named the pressure behind it,
+      the <a className="signpost" href="http://1997.webhistory.org/www.lists/www-talk.1994q1/0648.html">“hordes
+        (literally) of people”</a> who wanted to control what their documents looked
+      like <a className="signpost" href="http://1997.webhistory.org/www.lists/www-talk.1994q1/0648.html">“in ways that
+        would be trivial in TeX, Microsoft Word, and every other common text processing environment”</a>, and signed
+      off: <a className="signpost" href="http://1997.webhistory.org/www.lists/www-talk.1994q1/0648.html">“Sorry, you’re
+        screwed.”</a> HTML said what a thing was and nothing about how it looked, and the authors arriving by the
+      thousand wanted the second as much as the first.</p>
     <p className="paragraph">The browsers gave them the look as tags, because tags were what a browser could ship by
       itself. Three days after Håkon Wium Lie published his style sheet draft, Andreessen announced the first beta of
       Mozilla, which became Netscape Navigator, and its answer to the same authors was new elements, center among
@@ -65,7 +73,23 @@ export const PresentationStory: FC = () =>
         rules into snippets of Javascript”</a>, a set of features its
       developers <a className="signpost" href="https://www.w3.org/Style/LieBos2e/history/Overview.html">“did not
         have time to fully test”</a>; it also let authors write JavaScript Style
-      Sheets, <a className="signpost" href="https://www.w3.org/Style/LieBos2e/history/Overview.html">“thereby bypassing CSS entirely”</a>. The standard had fixed the language and not the rendering. The same style sheet produced different pages, and in <a className="signpost" href="https://thehistoryoftheweb.com/the-rise-of-css/">“the chaotic years of mixed browser support, CSS became pretty unpopular among web designers”</a>. So the next decade was the browsers catching up with a document finished in 1996, and the catching up was done by tests. The CSS1 Test Suite grew out of the private suite Eric Meyer had built for his compatibility charts; Tim Boland of NIST went <a className="signpost" href="https://www.w3.org/Style/CSS/Test/CSS1/current/tsack.html">“to the effort of identifying more than five hundred testable statements in the CSS1 specification”</a>; and Todd Fahrner’s box-model acid test told every vendor what passing meant, <a className="signpost" href="https://www.w3.org/Style/CSS/Test/CSS1/current/test5526c.htm">“All discrepancies should be traceable to CSS1 implementation shortcomings.”</a> None of 1998’s browsers managed it. Tantek Çelik’s doctype switch, which read a page’s doctype to choose between a browser’s old rendering and the standard one, let a browser keep its old bugs for old pages and render new pages by the book, and his team’s Internet Explorer 5 for the Macintosh, in March 2000, was by Hoffmann’s account <a className="signpost" href="https://thehistoryoftheweb.com/look-back-history-css/">“the first browser with full CSS Level 1 support”</a>.</p>
+      Sheets, <a className="signpost" href="https://www.w3.org/Style/LieBos2e/history/Overview.html">“thereby bypassing
+        CSS entirely”</a>. The standard had fixed the language and not the rendering. The same style sheet produced
+      different pages, and
+      in <a className="signpost" href="https://thehistoryoftheweb.com/the-rise-of-css/">“the chaotic years of mixed
+        browser support, CSS became pretty unpopular among web designers”</a>. So the next decade was the browsers
+      catching up with a document finished in 1996, and the catching up was done by tests. The CSS1 Test Suite grew out
+      of the private suite Eric Meyer had built for his compatibility charts; Tim Boland of NIST
+      went <a className="signpost" href="https://www.w3.org/Style/CSS/Test/CSS1/current/tsack.html">“to the effort of
+        identifying more than five hundred testable statements in the CSS1 specification”</a>; and Todd Fahrner’s
+      box-model acid test told every vendor what passing
+      meant, <a className="signpost" href="https://www.w3.org/Style/CSS/Test/CSS1/current/test5526c.htm">“All
+        discrepancies should be traceable to CSS1 implementation shortcomings.”</a> None of 1998’s browsers managed it.
+      Tantek Çelik’s doctype switch, which read a page’s doctype to choose between a browser’s old rendering and the
+      standard one, let a browser keep its old bugs for old pages and render new pages by the book, and his team’s
+      Internet Explorer 5 for the Macintosh, in March 2000, was by Hoffmann’s
+      account <a className="signpost" href="https://thehistoryoftheweb.com/look-back-history-css/">“the first browser
+        with full CSS Level 1 support”</a>.</p>
     <p className="paragraph">In October 2002 Douglas Bowman relaunched Wired
       News <a className="signpost" href="https://meyerweb.com/eric/thoughts/2002/10/11/wired-with-standards/">“using no
         tables to lay out the page, but instead applying CSS to XHTML”</a>, on a site

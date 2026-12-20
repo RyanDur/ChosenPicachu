@@ -16,6 +16,8 @@ const breakAtTheStart = /^[ \t]*\r?\n/;
 const proseOnTheLine = /^[ \t]*[^ \t\r\n]/;
 const spacesOnly = /^[ \t]+$/;
 const whitespaceOnly = /^[ \t\r\n]*$/;
+const spaceBetweenWords = /\S(?= +\S)/g;
+const breakBeforeAWord = /^\r?\n([ \t]*)(?=[^\s<{])/;
 
 /** A space held in `{' '}` at a line's end, which JSX needs only because the break sits beside an element. */
 /** @type {import('eslint').Rule.RuleModule} */
@@ -145,12 +147,12 @@ const breaksBetweenWords = {
         const {expression, parent} = held;
         if (expression.type !== 'Literal' || expression.value !== ' ') return;
         if (parent.type !== 'JSXElement' && parent.type !== 'JSXFragment') return;
-        const lineBreak = source.text.slice(held.range[1]).match(lineBreakAhead);
-        if (empty(lineBreak)) return;
         const report = fix => context.report({node: held, messageId: 'beside', fix});
         const lineNumber = held.loc.start.line;
         const textBeforeSpace = source.text.slice(held.range[0] - held.loc.start.column, held.range[0]);
         if (textBeforeSpace.trim() === '') return report(null);
+        const lineBreak = source.text.slice(held.range[1]).match(lineBreakAhead);
+        if (empty(lineBreak)) return;
         const nextAt = held.range[1] + lineBreak[0].length;
         const nextLineNumber = source.getLocFromIndex(nextAt).line;
         const nextLineIndent = lineBreak[1];
@@ -186,6 +188,61 @@ const breaksBetweenWords = {
         const within = moves.find(move => move.lines.every(([text, , was]) => text.length <= Math.max(limit, was)));
         const exempted = moves.find(move => move.lines.every(([text, exemptLine]) => fits(text, exemptLine)));
         return report(maybe(within).or(() => maybe(exempted)).map(move => move.fix).orNull());
+      }
+    };
+  }
+};
+
+/** A line of prose past the limit that could break between two words. max-len skips any line that holds a string. */
+/** @type {import('eslint').Rule.RuleModule} */
+const withinTheLimit = {
+  meta: {
+    type: 'layout',
+    fixable: 'whitespace',
+    schema: [],
+    messages: {long: 'this line of prose is {{length}} characters; break it between two words by {{limit}}'}
+  },
+  create(context) {
+    const source = context.sourceCode;
+    const newline = source.text.includes('\r\n') ? '\r\n' : '\n';
+    /**
+     * @param {any} text
+     * @param {number} number
+     * @returns {string}
+     */
+    const indentBelow = ({parent}, number) => {
+      const indent = source.lines[number - 1].match(indentOfLine)[0];
+      const opensTheLine = parent.loc.start.line === number && parent.loc.start.column === indent.length;
+      return opensTheLine ? `${indent}  ` : indent;
+    };
+    return {
+      JSXText: text => {
+        const {start, end} = text.loc;
+        source.lines.slice(start.line - 1, end.line)
+          .map((line, at) => ({line, number: start.line + at}))
+          .filter(({line}) => line.length > limit)
+          .forEach(({line, number}) => {
+            const from = number === start.line ? start.column : 0;
+            const to = number === end.line ? end.column : line.length;
+            const breakAt = [...line.slice(from, to).matchAll(spaceBetweenWords)]
+              .map(({index}) => from + index + 1)
+              .filter(at => at <= limit)
+              .at(-1);
+            if (not(has(breakAt))) return;
+            const lineStart = source.getIndexFromLoc({line: number, column: 0});
+            const kept = line.slice(breakAt).trimStart();
+            const lineEnd = source.text.slice(lineStart + line.length, text.range[1]).match(breakBeforeAWord);
+            const runsOn = number < end.line && has(lineEnd);
+            const below = runsOn ? lineEnd[1] : indentBelow(text, number);
+            context.report({
+              loc: {line: number, column: limit},
+              messageId: 'long',
+              data: {length: String(line.length), limit: String(limit)},
+              fix: fixer => fixer.replaceTextRange(
+                [lineStart + breakAt, lineStart + line.length + (runsOn ? lineEnd[0].length : 0)],
+                `${newline}${below}${kept}${runsOn ? ' ' : ''}`)
+            });
+          });
       }
     };
   }
@@ -264,7 +321,7 @@ const americanSpelling = {
 };
 
 export const prose = {
-  rules: {'breaks-between-words': breaksBetweenWords, 'american-spelling': americanSpelling},
+  rules: {'breaks-between-words': breaksBetweenWords, 'within-the-limit': withinTheLimit, 'american-spelling': americanSpelling},
   patterns: {
     spaceClosedAtLineEnd,
     endsInWord,

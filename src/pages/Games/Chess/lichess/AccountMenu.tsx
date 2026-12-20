@@ -18,7 +18,8 @@ export const AccountMenu: FC<AccountMenuProps> = ({autoFocus, onFocus, onBlur}) 
     </button>
     <Menu id={menuId} popover="auto" aria-label="Account" className="account-menu backdrop hairline-outline"
       onFocus={onFocus} onBlur={onBlur}>
-      <Entry className="account-said field paragraph">Signed in with Lichess as <strong className="bold">{name}</strong>, {kept
+      <Entry className="account-said field paragraph">Signed in with Lichess
+        as <strong className="bold">{name}</strong>, {kept
         ? 'and kept signed in on this computer.' : 'for this tab only.'} Signing out asks Lichess to cancel
         this site’s access to the account.</Entry>
       <Entry className="field"><Item className="paragraph bold" onClick={signsOut}>Sign out</Item></Entry>

@@ -197,8 +197,8 @@ const scriptPieces: Record<World, ReactNode> = {
         'changes.'}>The page’s answer, and the header’s. The page listens for <code
           className="monospaced">sorted</code> and dispatches the action above. After the store changes, <code
           className="monospaced">reseat</code>, from part {rowPart}, moves the rows into the new order. Then <code
-          className="monospaced">announceChanged</code> compares the column the rows were ordered by, and which way, with
-        the column and the way now. If either changed, <code className="monospaced">announce</code> writes <code
+          className="monospaced">announceChanged</code> compares the column the rows were ordered by, and which way,
+        with the column and the way now. If either changed, <code className="monospaced">announce</code> writes <code
           className="monospaced">aria-sort</code>, the attribute that tells a screen reader a column is sorted and which
         way, on that header and takes it off the others.</PieceNote>
     </Piece>

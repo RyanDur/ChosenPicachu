@@ -9,7 +9,8 @@ export const StructureStory: FC = () =>
         It is not a programming language, but rather a language that identifies the meaning, purpose, and structure of
         text within a document.
       </p></blockquote>
-      <figcaption className={attributionLook}><a className="signpost" href="https://html.com/html5/">html.com, on HTML</a></figcaption>
+      <figcaption className={attributionLook}><a className="signpost" href="https://html.com/html5/">html.com, on
+        HTML</a></figcaption>
     </figure>
     <p className="paragraph">The rule this story ends on follows from that definition: choose the element that means
       what the content is. What follows is how HTML became that kind of language.</p>
@@ -28,7 +29,8 @@ export const StructureStory: FC = () =>
       is <a className="signpost" href="https://info.cern.ch/hypertext/WWW/MarkUp/Tags.html">“completely
         historical, deriving from the AAP tag set”</a>, the Association of American Publishers’ tags. He did
       not like the grammar, and said so in a
-      parenthesis, <a className="signpost" href="https://www.w3.org/People/Berners-Lee/1991/08/art-6484.txt">“SGML (ugh! but standard)”</a>. Standard counted for more than taste.</p>
+      parenthesis, <a className="signpost" href="https://www.w3.org/People/Berners-Lee/1991/08/art-6484.txt">“SGML (ugh!
+        but standard)”</a>. Standard counted for more than taste.</p>
     <p className="paragraph">One tag was his own. Links inside a document were already for sale, and the 1990 proposal
       he wrote with Robert Cailliau budgets licenses for two commercial hypertext systems. What those systems could not
       do fits in one line of that
@@ -53,7 +55,12 @@ export const StructureStory: FC = () =>
         in common use prior to June 1994”</a>, named
       2.0 <a className="signpost" href="https://www.rfc-editor.org/rfc/rfc1866">“to distinguish it
         from the previous informal specifications”</a>. Netscape, formed in November 1994,
-      meanwhile <a className="signpost" href="https://www.w3.org/People/Raggett/book4/ch02.html">“began inventing its own HTML tags as it pleased without first openly discussing them with the Web community”</a>, and when the W3C, the World Wide Web Consortium Berners-Lee founded in 1994, took the pen, HTML 3.2 in January 1997 <a className="signpost" href="https://www.w3.org/People/Raggett/book4/ch02.html">“took the existing IETF HTML 2 standard and incorporated features from HTML+ and HTML 3”</a>. From the first list to the first standard, HTML was written down after it was in use. On paper it was still an application of SGML.</p>
+      meanwhile <a className="signpost" href="https://www.w3.org/People/Raggett/book4/ch02.html">“began inventing its
+        own HTML tags as it pleased without first openly discussing them with the Web community”</a>, and when the W3C,
+      the World Wide Web Consortium Berners-Lee founded in 1994, took the pen, HTML 3.2 in January
+      1997 <a className="signpost" href="https://www.w3.org/People/Raggett/book4/ch02.html">“took the existing IETF HTML
+        2 standard and incorporated features from HTML+ and HTML 3”</a>. From the first list to the first standard, HTML
+      was written down after it was in use. On paper it was still an application of SGML.</p>
     <p className="paragraph">In 1998 the W3C stopped working on HTML. The HTML Standard’s own history records
       that <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“the W3C membership
         decided to stop evolving HTML and instead begin work on an XML-based equivalent, called XHTML”</a>, and when
@@ -64,7 +71,9 @@ export const StructureStory: FC = () =>
       RSS, <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“rather than
         as a replacement for existing deployed technologies (like HTML)”</a>, and the pages people wrote stayed
       HTML. In 2003 the W3C’s own XForms, its XML forms
-      language, <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“sparked a renewed interest in evolving HTML itself, rather than finding replacements for it”</a>, and a draft extending HTML4’s forms appeared under Opera’s copyright.</p>
+      language, <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“sparked a
+        renewed interest in evolving HTML itself, rather than finding replacements for it”</a>, and a draft extending
+      HTML4’s forms appeared under Opera’s copyright.</p>
     <p className="paragraph">In June 2004 the browser makers brought that draft to the W3C’s workshop on web
       applications and asked for HTML back. Mozilla and Opera’s position paper warned
       of <a className="signpost" href="https://whatwg.org/position-paper">“a rising threat of single-vendor
@@ -75,7 +84,25 @@ export const StructureStory: FC = () =>
         voted No.”</a>, and the
       W3C <a className="signpost" href="https://www.w3.org/2004/04/webapps-cdf-ws/summary">“does not intend
         to put any resources into”</a> it; the HTML Standard’s history says the
-      proposal <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“conflicted with the previously chosen direction for the web’s evolution”</a>, so it <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“voted to continue developing XML-based replacements instead”</a>. Shortly after, Apple, Mozilla and Opera founded the WHATWG, a working group of their own, and took the draft with them. Their method was three principles, and the second is the habit of 1994, catching up with the browsers, stated as a rule: <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“specifications and implementations need to match even if this means changing the specification rather than the implementations”</a>. The W3C came around. It chartered a group to work with them in 2007, and that group’s design principles settle a conflict in one sentence: <a className="signpost" href="https://www.w3.org/TR/html-design-principles/">“In case of conflict, consider users over authors over implementors over specifiers over theoretical purity.”</a> The two split again in 2011, over a finished HTML5 against a standard <a className="signpost" href="https://whatwg.org/faq">“continuously updated”</a>, and in 2019 signed for <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“a single version of HTML going forward”</a>.</p>
+      proposal <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“conflicted with
+        the previously chosen direction for the web’s evolution”</a>, so
+      it <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“voted to continue
+        developing XML-based replacements instead”</a>. Shortly after, Apple, Mozilla and Opera founded the WHATWG, a
+      working group of their own, and took the draft with them. Their method was three principles, and the second is the
+      habit of 1994, catching up with the browsers, stated as a
+      rule: <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“specifications and
+        implementations need to match even if this means changing the specification rather than the
+        implementations”</a>.
+      The W3C came around. It chartered a group to work with them in 2007, and that group’s design principles settle a
+      conflict in one
+      sentence: <a className="signpost" href="https://www.w3.org/TR/html-design-principles/">“In case of conflict,
+        consider users over authors over implementors over specifiers over theoretical
+        purity.”</a> The two split again in
+      2011, over a finished HTML5 against a
+      standard <a className="signpost" href="https://whatwg.org/faq">“continuously
+        updated”</a>, and in 2019 signed
+      for <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html">“a single version of
+        HTML going forward”</a>.</p>
     <p className="paragraph">HTML5 became a Recommendation, the W3C’s word for a finished standard, on 28 October 2014,
       and the HTML Standard states the break with SGML that the browsers had made since
       Mosaic. <a className="signpost" href="https://html.spec.whatwg.org/multipage/parsing.html">“While the HTML syntax

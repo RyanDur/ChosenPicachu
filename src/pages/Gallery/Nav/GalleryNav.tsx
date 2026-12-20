@@ -35,14 +35,13 @@ export const GalleryNav: FC<Props> = ({id}) => {
       <output className="info field">
         Page {currentPage.toLocaleString()} of {totalPages.toLocaleString()}
       </output>)}
-    {hasNextPage && <>
-      {' '}<CarriedLink to={addressWith({'gallery-page': nextPage}, path)}
-        className="page next field attentive bold">
-        <span className="off-screen-on-a-phone">next page</span>
-      </CarriedLink> <CarriedLink to={addressWith({'gallery-page': lastPage}, path)}
-        className="page last field attentive bold">
-        <span className="off-screen-on-a-phone">last page</span>
-      </CarriedLink>
+    {hasNextPage && <> <CarriedLink to={addressWith({'gallery-page': nextPage}, path)}
+      className="page next field attentive bold">
+      <span className="off-screen-on-a-phone">next page</span>
+    </CarriedLink> <CarriedLink to={addressWith({'gallery-page': lastPage}, path)}
+      className="page last field attentive bold">
+      <span className="off-screen-on-a-phone">last page</span>
+    </CarriedLink>
     </>}
   </nav>;
 };

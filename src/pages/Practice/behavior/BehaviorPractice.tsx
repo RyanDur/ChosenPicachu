@@ -57,7 +57,9 @@ export const BehaviorPractice: FC = () =>
     <p className="paragraph">The table’s reducer is small reducers combined, and it ignores any event that is not the
       table’s:</p>
     <TableReducerCarve/>
-    <p className="paragraph">The market store holds the column order in its <code className="monospaced">arrangement</code>, and the address keeps the landed order for links and Back. <code className="monospaced">marketReads.columns</code> works out the
+    <p className="paragraph">The market store holds the column order in
+      its <code className="monospaced">arrangement</code>, and the address keeps the landed order for links and
+      Back. <code className="monospaced">marketReads.columns</code> works out the
       columns on screen from the store’s order, so the screen is drawn from one place.</p>
     <p className="paragraph">AngularJS, in the <MomentLink to="frameworks">2010 moment</MomentLink>, bound model and
       view both ways. I keep one direction, the <MomentLink to="oneDirection">July 2014 moment</MomentLink>’s
@@ -66,8 +68,9 @@ export const BehaviorPractice: FC = () =>
     <h3 className="paragraph bold">Code that reads as sentences</h3>
     <p className="paragraph">An event is a name for what happened. The state’s type is a name for what is true, and it
       refuses what cannot be.</p>
-    <p className="paragraph">Here is what that refusal looks like. A drag carries a column or a row, never both and never
-      neither, so <code className="monospaced">Carry</code> takes one of two shapes. Each shape names its axis and what
+    <p className="paragraph">Here is what that refusal looks like. A drag carries a column or a row, never both and
+      never neither,
+      so <code className="monospaced">Carry</code> takes one of two shapes. Each shape names its axis and what
       it holds:</p>
     <CarryCarve/>
     <p className="paragraph">Two booleans, one for a held column and one for a held row, would let the state say both at
@@ -133,14 +136,17 @@ export const BehaviorPractice: FC = () =>
     <h3 className="paragraph bold">When something fails</h3>
     <p className="paragraph">A fetch can fail, and I don’t want every step after it to check.
       sand’s <code className="monospaced">Result</code> is either a success or a failure, and its README says the
-      failure <a className="signpost" href={sand}>“rides along untouched until you decide what to do with it”</a>. <code className="monospaced">map</code> and <code className="monospaced">mBind</code> work on a success and let
-      a failure pass.</p>
+      failure <a className="signpost" href={sand}>“rides along untouched until you decide what to do with
+        it”</a>. <code className="monospaced">map</code> and <code className="monospaced">mBind</code> work on a success
+      and let a failure pass.</p>
     <TwoTracks/>
     <p className="paragraph">Here is <code className="monospaced">recentTrades.load</code>, the request for recent
       trades. It runs three steps: fetch the response, check it against a decoder, turn it into trades. If a step
       fails, the steps after it do not run:</p>
     <RecentTradesCarve/>
-    <p className="paragraph">The exchange takes the result that <code className="monospaced">recentTrades.load</code> returns. A success goes to the reducer as <code className="monospaced">historyArrived</code>. A failure goes two
+    <p className="paragraph">The exchange takes the result
+      that <code className="monospaced">recentTrades.load</code> returns. A success goes to the reducer
+      as <code className="monospaced">historyArrived</code>. A failure goes two
       ways: to the reducer as <code className="monospaced">historyRefused</code>, which carries no cause, and with its
       cause to the edge, the code that decides what the page says:</p>
     <HistoryCarve/>
@@ -161,7 +167,8 @@ export const BehaviorPractice: FC = () =>
       path that state changes come in. Change the framework, or remove it, and only the shell changes.
       The <MomentLink to="frameworks">2010 moment</MomentLink> names four frameworks in six years; the core should
       outlast them.</p>
-    <p className="paragraph">The <CarriedLink className="signpost" to={tableTutorials.addressOf('resize')}>tables demo</CarriedLink> shows
+    <p className="paragraph">The <CarriedLink className="signpost" to={tableTutorials.addressOf('resize')}>tables
+      demo</CarriedLink> shows
       the split. Its React build and its plain-script build take the same table store, so the same reducer answers
       both:</p>
     <BuildsCarve/>
@@ -219,27 +226,37 @@ export const BehaviorPractice: FC = () =>
     <p className="paragraph">Nobody checks the state test by eye. Three gates hold the site to it, and ESLint holds one
       more rule.</p>
     <ul className="practice-list">
-      <li className="paragraph">The specs test the core as functions, because it is functions. <a className="signpost" href={repository.directory('src/components/DragSortableTable/model/__tests__')}>Four
-        specs</a> call the table’s code with no page at all: <code className="monospaced">sorting</code>, <code className="monospaced">shares</code>, <code className="monospaced">survey</code> and <code className="monospaced">tableStore</code>. They run on every pull request that changes code, before it can merge.
+      <li className="paragraph">The specs test the core as functions, because it is
+        functions. <a className="signpost" href={repository.directory('src/components/DragSortableTable/model/__tests__')}>Four
+          specs</a> call the table’s code with no page at
+        all: <code className="monospaced">sorting</code>, <code className="monospaced">shares</code>, <code className="monospaced">survey</code> and <code className="monospaced">tableStore</code>. They run on every pull request that changes code, before it can merge.
       </li>
       <li className="paragraph">The journeys test the shell, because it touches the world. They drive the tables by
         pointer and by key in three browsers, and check the order a reader sees and the move report a screen reader
         hears. One of the repository’s rules for
-        journeys reads: <a className="signpost" href={repository.file('.claude/rules/journeys.md')}>“Journeys run as a reader who asks for less
-          motion, and none is retried or skipped.”</a>
+        journeys
+        reads: <a className="signpost" href={repository.file('.claude/rules/journeys.md')}>“Journeys run as a reader who
+          asks for less motion, and none is retried or skipped.”</a>
       </li>
-      <li className="paragraph">Every pull request that changes code runs <code className="monospaced">tsc -b</code> <a className="signpost" href={repository.file('.github/workflows/checks.yml')}>before it can merge</a>, and the
+      <li className="paragraph">Every pull request that changes code
+        runs <code className="monospaced">tsc
+          -b</code> <a className="signpost" href={repository.file('.github/workflows/checks.yml')}>before it can
+            merge</a>, and the
         check fails on one that lets a forbidden state into a type.
       </li>
     </ul>
-    <p className="paragraph">ESLint refuses <code className="monospaced">useRef</code>, <code className="monospaced">createRef</code> and <code className="monospaced">forwardRef</code> in any file that
+    <p className="paragraph">ESLint
+      refuses <code className="monospaced">useRef</code>, <code className="monospaced">createRef</code> and <code className="monospaced">forwardRef</code> in any file that
       is not on <a className="signpost" href={repository.file('eslint.config.cjs')}>a list in its configuration</a>.
       A ref keeps a value outside the state, where no reducer sees it and no test reads it. A file joins the list for
-      one of the four reasons the rules for components give: <a className="signpost" href={repository.file('.claude/rules/components.md')}>“A <code className="monospaced">useRef</code> is
+      one of the four reasons the rules for components
+      give: <a className="signpost" href={repository.file('.claude/rules/components.md')}>“A <code className="monospaced">useRef</code> is
         allowed only (1) to hold a <code className="monospaced">dialog</code> shown as a modal, to show it
-        with <code className="monospaced">showModal()</code> or to close it when the page removes it, (2) to read the element’s own details, such as its
-        measured size, when nothing else gives them, such as an event, (3) to show a popover the site raises with no
-        invoker, by <code className="monospaced">showPopover()</code>, or (4) to show a <code className="monospaced">dialog</code> that is not modal,
+        with <code className="monospaced">showModal()</code> or to close it when the page removes it, (2) to read the
+        element’s own details, such as its measured size, when nothing else gives them, such as an event, (3) to show a
+        popover the site raises with no invoker,
+        by <code className="monospaced">showPopover()</code>, or (4) to show
+        a <code className="monospaced">dialog</code> that is not modal,
         by <code className="monospaced">show()</code>, where a tutorial’s sample calls it,
         so the page runs what the sample shows.”</a> Five files are on the list
       today. <code className="monospaced">MeasuredPanel</code> reads the height its panel stands at,

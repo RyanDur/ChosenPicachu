@@ -41,7 +41,8 @@ export const Bibliography: FC = () =>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/People/Berners-Lee/1991/08/art-6484.txt"><cite>The
-              WorldWideWeb project, posted to alt.hypertext</cite></a> <span className="provenance caption">Tim Berners-Lee, 6 August 1991</span>
+              WorldWideWeb project, posted to
+              alt.hypertext</cite></a> <span className="provenance caption">Tim Berners-Lee, 6 August 1991</span>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/People/Berners-Lee/1991/08/art-6487.txt"><cite>WorldWideWeb: Summary, posted to alt.hypertext</cite></a> <span className="provenance caption">Tim Berners-Lee, 6 August 1991</span>
@@ -51,7 +52,8 @@ export const Bibliography: FC = () =>
               Web</cite></a> <span className="provenance caption">W3C</span>
           </li>
           <li>
-            <a className="signpost" href="https://resilientwebdesign.com/"><cite>Resilient Web Design</cite></a> <span className="provenance caption">Jeremy Keith, 2016</span>
+            <a className="signpost" href="https://resilientwebdesign.com/"><cite>Resilient Web
+              Design</cite></a> <span className="provenance caption">Jeremy Keith, 2016</span>
           </li>
         </ul>
       </section>
@@ -64,17 +66,21 @@ export const Bibliography: FC = () =>
           </li>
           <li>
             <a className="signpost" href="https://www.rfc-editor.org/rfc/rfc1866"><cite>RFC 1866: Hypertext Markup
-              Language 2.0</cite></a> <span className="provenance caption">Tim Berners-Lee and Dan Connolly, IETF, November 1995</span>
+              Language
+              2.0</cite></a> <span className="provenance caption">Tim Berners-Lee and Dan Connolly, IETF, November
+                1995</span>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/TR/REC-html32"><cite>HTML 3.2 Reference
               Specification</cite></a> <span className="provenance caption">W3C Recommendation, 14 January 1997</span>
           </li>
           <li>
-            <a className="signpost" href="https://html.com/html5/"><cite>HTML5 Basics</cite></a> <span className="provenance caption">html.com, undated</span>
+            <a className="signpost" href="https://html.com/html5/"><cite>HTML5
+              Basics</cite></a> <span className="provenance caption">html.com, undated</span>
           </li>
           <li>
-            <a className="signpost" href="https://html.com/deprecated/"><cite>Deprecated HTML features</cite></a> <span className="provenance caption">html.com</span>
+            <a className="signpost" href="https://html.com/deprecated/"><cite>Deprecated HTML
+              features</cite></a> <span className="provenance caption">html.com</span>
           </li>
           <li>
             <a className="signpost" href="https://www.infoq.com/news/2011/05/html5-design/"><cite>Jeremy Keith on the
@@ -82,28 +88,34 @@ export const Bibliography: FC = () =>
           </li>
           <li>
             <a className="signpost" href="https://www.smashingmagazine.com/2020/01/html5-article-section/"><cite>Why You
-              Should Choose HTML5 article Over section</cite></a> <span className="provenance caption">Bruce Lawson, Smashing Magazine, 2020</span>
+              Should Choose HTML5 article Over
+              section</cite></a> <span className="provenance caption">Bruce Lawson, Smashing Magazine, 2020</span>
           </li>
           <li>
             <a className="signpost" href="https://whatwg.org/position-paper"><cite>Position Paper for the W3C Workshop
-              on Web Applications and Compound Documents</cite></a> <span className="provenance caption">Mozilla and Opera, June 2004; the rejected proposal, preserved by the
-                WHATWG</span>
+              on Web Applications and Compound
+              Documents</cite></a> <span className="provenance caption">Mozilla and Opera, June 2004; the rejected
+                proposal, preserved by the WHATWG</span>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/2004/04/webapps-cdf-ws/summary"><cite>Summary, W3C Workshop
-              on Web Applications and Compound Documents</cite></a> <span className="provenance caption">Dean Jackson for the W3C, 21 July 2004</span>
+              on Web Applications and Compound
+              Documents</cite></a> <span className="provenance caption">Dean Jackson for the W3C, 21 July 2004</span>
           </li>
           <li>
             <a className="signpost" href="https://html.spec.whatwg.org/multipage/introduction.html"><cite>The HTML
-              Standard’s own history</cite></a> <span className="provenance caption">the WHATWG, in the specification’s introduction</span>
+              Standard’s own
+              history</cite></a> <span className="provenance caption">the WHATWG, in the specification’s
+                introduction</span>
           </li>
           <li>
-            <a className="signpost" href="https://whatwg.org/faq"><cite>The WHATWG FAQ</cite></a> <span className="provenance caption">the WHATWG</span>
+            <a className="signpost" href="https://whatwg.org/faq"><cite>The WHATWG
+              FAQ</cite></a> <span className="provenance caption">the WHATWG</span>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/TR/html-design-principles/"><cite>HTML Design
-              Principles</cite></a> <span className="provenance caption">Anne van Kesteren and Maciej Stachowiak, W3C Working Draft, 26 November
-                2007</span>
+              Principles</cite></a> <span className="provenance caption">Anne van Kesteren and Maciej Stachowiak, W3C
+                Working Draft, 26 November 2007</span>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/TR/2014/REC-html5-20141028/"><cite>HTML5</cite></a> <span className="provenance caption">Ian Hickson, Robin Berjon, Steve Faulkner, Travis Leithead, Erika Doyle
@@ -140,7 +152,8 @@ export const Bibliography: FC = () =>
               Survey #10</cite></a> <span className="provenance caption">WebAIM, 2024</span>
           </li>
           <li>
-            <a className="signpost" href="https://webaim.org/projects/million/"><cite>The WebAIM Million</cite></a> <span className="provenance caption">WebAIM</span>
+            <a className="signpost" href="https://webaim.org/projects/million/"><cite>The WebAIM
+              Million</cite></a> <span className="provenance caption">WebAIM</span>
           </li>
           <li>
             <a className="signpost" href="https://web.archive.org/web/20141221170539/https://www.w3.org/standards/webdesign/htmlcss.html"><cite>HTML and CSS</cite></a> <span className="provenance caption">the W3C, archived 21 December 2014; the definitions survive only in the archive</span>
@@ -162,10 +175,12 @@ export const Bibliography: FC = () =>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/"><cite>Landmark
-              Regions</cite></a> <span className="provenance caption">W3C WAI, ARIA Authoring Practices Guide, undated</span>
+              Regions</cite></a> <span className="provenance caption">W3C WAI, ARIA Authoring Practices Guide,
+                undated</span>
           </li>
           <li>
-            <a className="signpost" href="https://www.w3.org/TR/using-aria/"><cite>Using ARIA</cite></a> <span className="provenance caption">W3C, discontinued draft, 24 February 2026</span>
+            <a className="signpost" href="https://www.w3.org/TR/using-aria/"><cite>Using
+              ARIA</cite></a> <span className="provenance caption">W3C, discontinued draft, 24 February 2026</span>
           </li>
           <li>
             <a className="signpost" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details"><cite>The
@@ -220,7 +235,8 @@ export const Bibliography: FC = () =>
           </li>
           <li>
             <a className="signpost" href="https://262.ecma-international.org/5.1/"><cite>ECMAScript Language
-              Specification, 5.1 edition, Introduction</cite></a> <span className="provenance caption">Ecma International, June 2011</span>
+              Specification, 5.1 edition,
+              Introduction</cite></a> <span className="provenance caption">Ecma International, June 2011</span>
           </li>
           <li>
             <a className="signpost" href="https://en.wikipedia.org/wiki/JavaScript"><cite>JavaScript</cite></a> <span className="provenance caption">Wikipedia</span>
@@ -229,10 +245,12 @@ export const Bibliography: FC = () =>
             <a className="signpost" href="https://en.wikipedia.org/wiki/XMLHttpRequest"><cite>XMLHttpRequest</cite></a> <span className="provenance caption">Wikipedia</span>
           </li>
           <li>
-            <a className="signpost" href="https://en.wikipedia.org/wiki/Google_Maps"><cite>Google Maps</cite></a> <span className="provenance caption">Wikipedia</span>
+            <a className="signpost" href="https://en.wikipedia.org/wiki/Google_Maps"><cite>Google
+              Maps</cite></a> <span className="provenance caption">Wikipedia</span>
           </li>
           <li>
-            <a className="signpost" href="https://prototypejs.org/"><cite>Prototype JavaScript framework</cite></a> <span className="provenance caption">prototypejs.org</span>
+            <a className="signpost" href="https://prototypejs.org/"><cite>Prototype JavaScript
+              framework</cite></a> <span className="provenance caption">prototypejs.org</span>
           </li>
           <li>
             <a className="signpost" href="https://en.wikipedia.org/wiki/Prototype_JavaScript_Framework"><cite>Prototype
@@ -266,7 +284,8 @@ export const Bibliography: FC = () =>
             <a className="signpost" href="https://en.wikipedia.org/wiki/AngularJS"><cite>AngularJS</cite></a> <span className="provenance caption">Wikipedia</span>
           </li>
           <li>
-            <a className="signpost" href="https://angularjs.org/"><cite>Why AngularJS?</cite></a> <span className="provenance caption">angularjs.org, undated</span>
+            <a className="signpost" href="https://angularjs.org/"><cite>Why
+              AngularJS?</cite></a> <span className="provenance caption">angularjs.org, undated</span>
           </li>
           <li>
             <a className="signpost" href="https://github.com/angular/angular.js/blob/master/CHANGELOG.md"><cite>AngularJS changelog</cite></a> <span className="provenance caption">the angular.js repository on GitHub, undated</span>
@@ -331,13 +350,15 @@ export const Bibliography: FC = () =>
             <a className="signpost" href="https://web.archive.org/web/20071002213206/http://www.adaptivepath.com/ideas/essays/archives/000385.php"><cite>Ajax: A New Approach to Web Applications</cite></a> <span className="provenance caption">Jesse James Garrett, Adaptive Path, 18 February 2005; archived</span>
           </li>
           <li>
-            <a className="signpost" href="https://en.wikipedia.org/wiki/Brendan_Eich"><cite>Brendan Eich</cite></a> <span className="provenance caption">Wikipedia</span>
+            <a className="signpost" href="https://en.wikipedia.org/wiki/Brendan_Eich"><cite>Brendan
+              Eich</cite></a> <span className="provenance caption">Wikipedia</span>
           </li>
           <li>
             <a className="signpost" href="https://en.wikipedia.org/wiki/Prototype-based_programming"><cite>Prototype-based programming</cite></a> <span className="provenance caption">Wikipedia</span>
           </li>
           <li>
-            <a className="signpost" href="https://tc39.es/process-document/"><cite>The TC39 Process</cite></a> <span className="provenance caption">TC39, Ecma International</span>
+            <a className="signpost" href="https://tc39.es/process-document/"><cite>The TC39
+              Process</cite></a> <span className="provenance caption">TC39, Ecma International</span>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/WAI/WCAG21/Understanding/keyboard.html"><cite>Understanding
@@ -345,14 +366,17 @@ export const Bibliography: FC = () =>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/WAI/WCAG21/Understanding/focus-order.html"><cite>Understanding
-              Success Criterion 2.4.3: Focus Order</cite></a> <span className="provenance caption">W3C WAI, WCAG 2.1, updated 9 March 2026</span>
+              Success Criterion 2.4.3: Focus
+              Order</cite></a> <span className="provenance caption">W3C WAI, WCAG 2.1, updated 9 March 2026</span>
           </li>
           <li>
             <a className="signpost" href="https://www.w3.org/WAI/WCAG21/Understanding/status-messages.html"><cite>Understanding
-              Success Criterion 4.1.3: Status Messages</cite></a> <span className="provenance caption">W3C WAI, WCAG 2.1, updated 11 May 2026</span>
+              Success Criterion 4.1.3: Status
+              Messages</cite></a> <span className="provenance caption">W3C WAI, WCAG 2.1, updated 11 May 2026</span>
           </li>
           <li>
-            <a className="signpost" href="https://www.appcontinuum.io/"><cite>The Application Continuum</cite></a> <span className="provenance caption">appcontinuum.io, undated</span>
+            <a className="signpost" href="https://www.appcontinuum.io/"><cite>The Application
+              Continuum</cite></a> <span className="provenance caption">appcontinuum.io, undated</span>
           </li>
           <li>
             <a className="signpost" href="https://github.com/RyanDur/sand"><cite>sand</cite></a> <span className="provenance caption">Ryan Durling’s library, GitHub, version 10.0.0</span>
@@ -371,7 +395,9 @@ export const Bibliography: FC = () =>
             <a className="signpost" href="https://fsharpforfunandprofit.com/posts/designing-with-types-making-illegal-states-unrepresentable/"><cite>Designing with types: Making illegal states unrepresentable</cite></a> <span className="provenance caption">Scott Wlaschin, F# for fun and profit, 14 January 2013</span>
           </li>
           <li>
-            <a className="signpost" href="https://fsharpforfunandprofit.com/rop/"><cite>Railway Oriented Programming</cite></a> <span className="provenance caption">Scott Wlaschin, F# for fun and profit, 2014</span>
+            <a className="signpost" href="https://fsharpforfunandprofit.com/rop/"><cite>Railway Oriented
+              Programming</cite></a> <span className="provenance caption">Scott Wlaschin, F# for fun and profit,
+                2014</span>
           </li>
         </ul>
       </section>
@@ -400,7 +426,8 @@ export const Bibliography: FC = () =>
             <a className="signpost" href="https://legacy.reactjs.org/blog/2020/12/21/data-fetching-with-react-server-components.html"><cite>Introducing Zero-Bundle-Size React Server Components</cite></a> <span className="provenance caption">React blog, 21 December 2020</span>
           </li>
           <li>
-            <a className="signpost" href="https://nextjs.org/blog/next-13-4"><cite>Next.js 13.4</cite></a> <span className="provenance caption">Next.js blog, 4 May 2023</span>
+            <a className="signpost" href="https://nextjs.org/blog/next-13-4"><cite>Next.js
+              13.4</cite></a> <span className="provenance caption">Next.js blog, 4 May 2023</span>
           </li>
           <li>
             <a className="signpost" href="https://web.dev/rendering-on-the-web/"><cite>Rendering on the

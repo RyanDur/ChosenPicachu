@@ -26,7 +26,8 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(historySource, 'const periodCandles')}/></PieceCode>
-    <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">The chain. A <code
+    <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">The chain.
+      A <code
       className="monospaced">Result.Async</code> is a value that arrives later and holds one of two things: what we
       asked for, or the reason we did not get it. <code className="monospaced">mBind</code> runs the next check only on
       a success, and <code className="monospaced">map</code> changes the value a success holds. A failure passes both
@@ -34,7 +35,8 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(httpSource, 'const request = ')}/></PieceCode>
-    <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">Check 1: did the request reach the exchange? <code
+    <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">Check 1: did
+      the request reach the exchange? <code
       className="monospaced">requesting</code> sends it. The last argument is the reason to carry if it never
       arrives.</PieceNote>
   </Piece>

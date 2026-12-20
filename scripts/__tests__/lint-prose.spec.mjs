@@ -20,6 +20,7 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     {name: 'should accept a quotation mark that ends the line before an element', code: 'const said = <p>\n  read “\n  <a href="/">the record</a>”\n</p>;'},
     {name: 'should accept a space held mid-line', code: 'const said = <p>\n  read the{\' \'}<a href="/">record</a>\n</p>;'},
     {name: 'should accept a line break held at a line\'s end, which a code sample keeps', code: 'const sample = <span>\n  x =&gt;{\'\\n\'}\n</span>;'},
+    {name: 'should accept a space after an expression that ends a line', code: 'const said = <p>\n  {count} <b>one</b>\n</p>;'},
     {name: 'should leave a space held as an attribute value alone', code: 'export const said = <abbr title={\' \'}\n  className="term"/>;'},
     {name: 'should accept an expression on its own line before a closing tag with nothing after the tag', code: 'const said = <p>\n  {count}\n</p>;'},
     {name: 'should accept a break after an opening tag, which JSX drops', code: 'const said = <p>\n  read <a href="/">\n    {n} part</a> on\n</p>;'},
@@ -111,6 +112,12 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     {
       name: 'should leave a space held on a line of its own to a person',
       code: 'const said = <p>\n  read the\n  {\' \'}\n  <a href="/">record</a>\n</p>;',
+      output: null,
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should leave a space held at the start of a line of words to a person',
+      code: 'const said = <p>\n  <code>read</code>\n  {\' \'}holds a name\n</p>;',
       output: null,
       errors: [{messageId: 'beside'}]
     },
@@ -269,6 +276,42 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       code: `const said = <p>\n  ${'w'.repeat(50)} words{' '}\n  <i>part\n  </i> carry ${'w'.repeat(50)}\n</p>;`,
       output: `const said = <p>\n  ${'w'.repeat(50)} words <i>part\n  </i> carry ${'w'.repeat(50)}\n</p>;`,
       errors: [{messageId: 'beside'}, {messageId: 'beside'}]
+    }
+  ]
+});
+
+const seventeenWords = 'words '.repeat(17).trim();
+
+tester.run('within-the-limit', prose.rules['within-the-limit'], {
+  valid: [
+    {name: 'should accept a line of prose at the limit', code: `const said = <p>\n${'x'.repeat(59)} ${'x'.repeat(60)}\n</p>;`},
+    {name: 'should accept a long line whose only breaks are inside a string', code: `const said = <Tip says="${seventeenWords} ${half}">see</Tip>;`},
+    {name: 'should accept a long line with no space between two words before the limit', code: `const said = <p>\n  <a href="${page}${page}">one</a> two\n</p>;`}
+  ],
+  invalid: [
+    {
+      name: 'should refuse a long line of prose that holds a string, and carry its end onto the line below',
+      code: `const said = <p>\n  ${seventeenWords} <code className="monospaced">one</code> two three\n  four\n</p>;`,
+      output: `const said = <p>\n  ${'words '.repeat(16).trim()}\n  words <code className="monospaced">one</code> two three\n  four\n</p>;`,
+      errors: [{messageId: 'long', data: {length: '153', limit: '120'}}]
+    },
+    {
+      name: 'should join the end of a long line to the prose below it',
+      code: `const said = <p>\n  <a href="${page}">one</a> ${half}\n  four\n</p>;`,
+      output: `const said = <p>\n  <a href="${page}">one</a> ${'words '.repeat(6).trim()}\n  ${'words '.repeat(4)}four\n</p>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
+      name: 'should indent the new line under an element that opens the long one',
+      code: `const said = <div>\n  <p className="paragraph">${seventeenWords} ${half}</p>\n</div>;`,
+      output: `const said = <div>\n  <p className="paragraph">${'words '.repeat(15).trim()}\n    ${'words '.repeat(12).trim()}</p>\n</div>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
+      name: 'should break a long line in a file written with CRLF',
+      code: `const said = <p>\r\n  ${seventeenWords} ${half}\r\n  four\r\n</p>;`,
+      output: `const said = <p>\r\n  ${'words '.repeat(19).trim()}\r\n  ${'words '.repeat(8)}four\r\n</p>;`,
+      errors: [{messageId: 'long'}]
     }
   ]
 });

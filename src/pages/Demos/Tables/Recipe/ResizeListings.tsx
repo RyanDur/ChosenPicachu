@@ -117,7 +117,8 @@ const SharedPieces: FC = () => {
       <PieceNote when="Runs on every move of a held handle, and on every arrow key.">The trade. The table keeps its
         width, so a column widens only by taking from a neighbor. <code className="monospaced">given</code> is how much
         changes hands: the amount asked for, cut so that neither column goes under its floor. The column gains it and
-        the neighbor gives it up, so the shares still add up to 100. <code className="monospaced">neighborOf</code> picks
+        the neighbor gives it up, so the shares still add up to
+        100. <code className="monospaced">neighborOf</code> picks
         the neighbor: the next column, or the one before for the last column.</PieceNote>
     </Piece>
     <Piece>
@@ -150,8 +151,8 @@ const SharedPieces: FC = () => {
         ...carve.unit(sharesSource, 'const resizeArrows = '), lines.blank,
         ...carve.unit(sharesSource, 'const resizeArrowLifted = ')
       ]}/></PieceCode>
-      <PieceNote when="Runs on each arrow key, and when it comes up.">The handle, by keyboard. The right arrow trades two
-        shares toward the column and the left arrow two away. An arrow pressed with Alt, Control or Command is a
+      <PieceNote when="Runs on each arrow key, and when it comes up.">The handle, by keyboard. The right arrow trades
+        two shares toward the column and the left arrow two away. An arrow pressed with Alt, Control or Command is a
         shortcut of the browser’s, so <code className="monospaced">leftToTheBrowser</code> leaves it alone. <code
         className="monospaced">stopPropagation</code> keeps the key from reaching the header, where the same arrows
         move the column. <code className="monospaced">resizeArrowLifted</code> tells the table when the key comes up,
@@ -260,7 +261,8 @@ const scriptPieces: Record<World, ReactNode> = {
         a share reaches the page. After the store changes, <code className="monospaced">dress</code> goes through the
         columns. <code className="monospaced">dressColumn</code> gives each header the class <code
         className="monospaced">shared</code>, writes its share as <code className="monospaced">--share</code>, and
-        rewrites the handle’s name. <code className="monospaced">--share</code> is a custom property: a value set by name
+        rewrites the handle’s
+        name. <code className="monospaced">--share</code> is a custom property: a value set by name
         on an element and read back in the style sheet. The script sets no width. While the store has no shares, <code
         className="monospaced">undressColumn</code> takes all of that off, and the style sheet’s own widths
         stand.</PieceNote>
@@ -274,11 +276,12 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(stateSource, 'const give = ')
       ]}/></PieceCode>
       <PieceNote when={'Runs when the page sends its choices, when the reader goes Back or Forward, and each time a ' +
-        'resize ends with a new share.'}>The frame’s half. When a resize ends with a new report, the frame tells the page
-        the shares, and the page writes them into the address, so a copied link opens with the same widths. When the
-        page sends shares, the frame gives them to the table’s store. The link may come from a wider window, so <code
-          className="monospaced">give</code> first raises any column that is under its floor here. When the page says the
-        address has none, the store forgets its own, and the style sheet’s widths come back.</PieceNote>
+        'resize ends with a new share.'}>The frame’s half. When a resize ends with a new report, the frame tells the
+        page the shares, and the page writes them into the address, so a copied link opens with the same widths. When
+        the page sends shares, the frame gives them to the table’s store. The link may come from a wider window,
+        so <code
+          className="monospaced">give</code> first raises any column that is under its floor here. When the page says
+        the address has none, the store forgets its own, and the style sheet’s widths come back.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };

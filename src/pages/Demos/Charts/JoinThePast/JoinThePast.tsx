@@ -33,7 +33,8 @@ const socketPart = chartsBook.openASocket;
 const ThePastJoined: FC = () =>
   <section className="join-the-past">
     <p className="paragraph">The exchange also answers plain requests over <Mdn
-      path="Web/API/Fetch_API">HTTP</Mdn>. Trades are grouped into equal buckets of time, and each bucket becomes one <DemoLink
+      path="Web/API/Fetch_API">HTTP</Mdn>. Trades are grouped into equal buckets of time, and each bucket becomes
+      one <DemoLink
       to={candleDefinedAt}>candle</DemoLink>, its open, high, low and close. The chart shows one period, <DemoLink
       to={chartsBook.address(chartsBook.joinThePast)}
       heading={periodsToldHeadingId}>the last hour, day or week</DemoLink>, as the trader chooses. We ask the exchange

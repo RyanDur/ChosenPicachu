@@ -47,9 +47,10 @@ export const Concert: FC = () =>
       and the browsers caught up with it over the years that followed. The principles name what that separation was
       for: <a className="signpost" href="https://www.w3.org/TR/html-design-principles/">“HTML should allow separation of
         content and presentation.”</a> HTML allowed it once there was a language to separate presentation into.</p>
-    <p id={concertParagraphs.styleInScript} className="paragraph hyphenated" tabIndex={-1}>Script covered for style twice. The
-      first time was Navigator 4, which ran CSS as script,
-      as <CarriedLink className="signpost" to={`#${moments.headings.needOutrunsStandards.id}`}>the 1996 moment</CarriedLink> tells, and
+    <p id={concertParagraphs.styleInScript} className="paragraph hyphenated" tabIndex={-1}>Script covered for style
+      twice. The first time was Navigator 4, which ran CSS as script,
+      as <CarriedLink className="signpost" to={`#${moments.headings.needOutrunsStandards.id}`}>the 1996
+        moment</CarriedLink> tells, and
       also let developers write JavaScript Style Sheets, bypassing CSS entirely. JavaScript Style Sheets did not survive
       the browser. The second time was 2014, when Christopher Chedeau listed Facebook’s <a className="signpost"
       href="https://speakerdeck.com/vjeux/react-css-in-js">“Problems
@@ -69,10 +70,10 @@ export const Concert: FC = () =>
       href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM">“Before
         shadow DOM was made available to web developers, browsers were already using it to encapsulate the inner
         structure of an element.”</a> A video element’s controls live there.</p>
-    <p id={concertParagraphs.customElements} className="paragraph hyphenated" tabIndex={-1}>Script covered for structure too.
-      When interfaces became applications, builders needed components, self-contained pieces carrying structure, style
-      and behavior together, and in 2013 script built them because markup had no such thing. The HTML Standard’s answer
-      is custom elements, which <a className="signpost"
+    <p id={concertParagraphs.customElements} className="paragraph hyphenated" tabIndex={-1}>Script covered for structure
+      too. When interfaces became applications, builders needed components, self-contained pieces carrying structure,
+      style and behavior together, and in 2013 script built them because markup had no such thing. The HTML Standard’s
+      answer is custom elements, which <a className="signpost"
       href="https://html.spec.whatwg.org/multipage/custom-elements.html">“provide a way for
         authors to build their own fully-featured DOM elements”</a>. The one rule on their names is that a custom
       element’s name contains a hyphen, which <a className="signpost"

@@ -115,7 +115,8 @@ const markupPieces: Record<World, ReactNode> = {
       'cellFor(row, \'buys\')', '</tr>)}', eachMeasureInJsx)}/></PieceCode>
       <PieceNote when="Runs each time the page is drawn."><code className="monospaced">StillTable</code> is a
         component, a function that writes a piece of the page, as taught in the z-index part <ZIndexPartLink
-        part="why-the-popover-wins"/>. It writes the table with the browser’s own elements: a th for each header, a th to start each row, and a td for each number. <code className="monospaced">scope="col"</code> says
+        part="why-the-popover-wins"/>. It writes the table with the browser’s own elements: a th for each header, a th
+        to start each row, and a td for each number. <code className="monospaced">scope="col"</code> says
         a header names every cell under it, and <code className="monospaced">scope="row"</code> every cell beside it,
         so a screen reader says each number with its lookback and its measure. The rows come from the market, filled
         by the script below, and <code className="monospaced">aria-busy</code> tells a screen reader the numbers
@@ -126,7 +127,8 @@ const markupPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.withoutImports(useNumberCellsSource)}/></PieceCode>
       <PieceNote when="Runs for each number, each time the table is drawn."><code
-        className="monospaced">cellFor</code> gives each td its classes, its place in the Tab order and what it does when
+        className="monospaced">cellFor</code> gives each td its classes, its place in the Tab order and what it does
+        when
         pressed. <code className="monospaced">tabIndex</code> is 0 on one number and -1 on the rest, so Tab stops once
         among the numbers, and a script can move the focus to any of them. The 0 is on the pressed number, or on the
         first one before any press. A click presses a number, and so do Enter, Space and the arrow keys. The press puts
@@ -184,8 +186,8 @@ const markupPieces: Record<World, ReactNode> = {
       <PieceNote when={'Filled when the page loads, and again at each press of “show other numbers”. '
         + `Part ${livePart} keeps it current.`}>The
         body: one row for each lookback. Each row starts with a header cell of its own. <code
-          className="monospaced">scope="row"</code> says it names every cell beside it, so the lookback is said with each
-        number in the row. <code className="monospaced">hover-approached</code> tints the row under the
+          className="monospaced">scope="row"</code> says it names every cell beside it, so the lookback is said with
+        each number in the row. <code className="monospaced">hover-approached</code> tints the row under the
         pointer. <code className="monospaced">tabindex</code> is 0 on the first number and -1 on the rest, so Tab stops
         once among the numbers, and a script can move the focus to any of them. When a number is pressed, the script
         below moves the 0 to it, and the class <code className="monospaced">ringed</code>, which draws the
@@ -219,7 +221,8 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
     <PieceCode><InkedLines label="CSS" lines={carve.between(stillCss, '.lookback { width', '.change { width')}/>
     </PieceCode>
     <PieceNote when="Never changes.">The width each column opens at, as a share of the table. The widths are in the
-      style sheet because a width is layout, and the HTML holds only the data. Part {tableTutorials.ordinalOf('resize')}’s
+      style sheet because a width is layout, and the HTML holds only the data.
+      Part {tableTutorials.ordinalOf('resize')}’s
       table opens at widths of its own, sized for headers that carry a menu and a handle.</PieceNote>
   </Piece>
   <Piece>
@@ -306,7 +309,8 @@ const scriptPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const show =')}/></PieceCode>
       <PieceNote when={'Runs when the market answers or refuses, when the page first sends the reader’s choices, and '
-        + 'again at each change of widths and each press of “show other numbers”.'}>The one place that writes the table: the rows, <code className="monospaced">aria-busy</code> and the line under it,
+        + 'again at each change of widths and each press of “show other numbers”.'}>The one place that writes the table:
+        the rows, <code className="monospaced">aria-busy</code> and the line under it,
         all from the numbers being shown.</PieceNote>
     </Piece>
     <Piece>
@@ -325,8 +329,9 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(pressedCellsSource, 'const mark ='), lines.blank,
         ...carve.unit(pressedCellsSource, 'const listen =')
       ]}/></PieceCode>
-      <PieceNote when="Listens from when the frame loads, and moves the mark whenever the table is shown.">A click presses
-        a number, and so do Enter, Space and the arrow keys. <code className="monospaced">mark</code> then gives that
+      <PieceNote when="Listens from when the frame loads, and moves the mark whenever the table is shown.">A click
+        presses a number, and so do Enter, Space and the arrow
+        keys. <code className="monospaced">mark</code> then gives that
         cell the 0 and the class, and takes them from the others.</PieceNote>
     </Piece>
     {arrowPieces}
