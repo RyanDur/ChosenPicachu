@@ -122,6 +122,18 @@ describe('starting a game against the computer', () => {
     expect(asked).toHaveLength(1);
   });
 
+  test('should open the board Lichess starts after the player chose another game while it was asked', async () => {
+    const {asked, starts} = newGame.lichessHoldsItsAnswer();
+    await signedIn();
+    await newGame.starts();
+    await waitFor(() => expect(asked).toHaveLength(1));
+    await newGame.forTwoPlayers();
+
+    starts('Xe0KZgVJ');
+
+    await waitFor(() => expect(signIn.address()).toContain('games-board=Xe0KZgVJ'));
+  });
+
   test('should say Lichess is being asked until it answers', async () => {
     newGame.lichessHoldsItsAnswer();
     await signedIn();
