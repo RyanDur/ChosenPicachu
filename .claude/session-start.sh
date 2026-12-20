@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # GitHub Actions sets CI, and its runners, where claude-code-action runs this hook, have no direnv.
 [ -n "$CLAUDE_ENV_FILE" ] && [ -z "$CI" ] || exit 0
+[ "$(git config --get core.hooksPath)" = .githooks ] || git config core.hooksPath .githooks
 tell() {
   if command -v jq >/dev/null; then
     jq -n --arg m "$1" '{systemMessage: $m, hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $m}}'
