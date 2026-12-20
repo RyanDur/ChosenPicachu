@@ -1,5 +1,6 @@
 import {FC, useId} from 'react';
-import {classes} from '@components';
+import {not} from '@ryandur/sand';
+import {classes, useHydrated} from '@components';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {ClockKind, clocks} from './clock';
 import {EachMoveClock} from './EachMoveClock';
@@ -20,7 +21,7 @@ export const ClockChoice: FC = () => {
   const inWords = clocks.said(clock);
   return <fieldset className="clock-choice">
     <legend className="clock-caption caption">Clock</legend>
-    <button type="button" popoverTarget={menuId}
+    <button type="button" popoverTarget={menuId} disabled={not(useHydrated())}
       aria-label={`The clock: ${inWords}. ${isTooFast ? `${tooFastSaid} ` : ''}Change it.`}
       className={classes.of('clock-opener card rounded-corners paragraph attentive reachable',
         isTooFast ? 'refusal-outlined refusal-ink' : 'club-outlined ringed-when-open')}>

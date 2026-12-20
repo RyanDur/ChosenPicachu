@@ -9,6 +9,7 @@ import {chessPlaces} from '../chessPlaces';
 import {gameSetUp} from '../gameSetUp';
 import {openedGame} from '../openedGame';
 import {WhyBehind} from './following';
+import {gameClock} from './gameClock';
 import {notKept} from './notKept';
 import {openGame} from './openGame';
 import {openGameChange} from './openGameChange';
@@ -16,6 +17,7 @@ import {sentences} from './sentences';
 import {TheGame} from './theGame';
 import {useFollowedGame} from './useFollowedGame';
 import {useMoveShown} from './useMoveShown';
+import {useRunningClock} from './useRunningClock';
 
 const behindSaid: Readonly<Record<WhyBehind, string>> = {
   silent: 'Lichess stopped answering, so this board may be behind. Trying again.',
@@ -38,7 +40,9 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
       .map((kept): SoFar => kept)
       .or(() => maybe(position))),
     isKept: keptSoFar,
-    keep: ({moves, ending}) => keep({...kind, id, lastPlayed: Date.now(), moves, ending}),
+    clock: gameClock.from(kind.clock, gameOn(id).mBind(kept => maybe(kept.timeLeft))
+      .or(() => maybe(position?.timeLeft)).orElse(undefined)).orElse(undefined),
+    keep: ({moves, ending, timeLeft}) => keep({...kind, id, lastPlayed: Date.now(), moves, ending, timeLeft}),
     plays: gameSetUp.isPlayedHere(kind) ? undefined : move => playsMove({id, move}),
     resigns: () => resignsGame(id)
   }));
@@ -50,12 +54,20 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
 
   useEffect(() => store.onKept(() => nameTheGame()), [store]);
 
-  useEffect(() => onPlayedElsewhere(id, kept => store.dispatch(game.playedElsewhere(kept))),
-    [id, onPlayedElsewhere, store]);
+  useEffect(() => onPlayedElsewhere(id, kept => {
+    store.dispatch(game.playedElsewhere(kept));
+    maybe(kept.timeLeft).map(left => store.dispatch(openGameChange.timeTold(left, Date.now())));
+  }),
+  [id, onPlayedElsewhere, store]);
 
   useEffect(() => {
-    maybe(position).map(({moves, ending}) => store.dispatch(openGameChange.followed({moves, ending})));
+    maybe(position).map(({moves, ending, timeLeft}) => {
+      maybe(timeLeft).map(left => store.dispatch(openGameChange.timeTold(left, Date.now())));
+      store.dispatch(openGameChange.followed({moves, ending}));
+    });
   }, [position, store]);
+
+  useRunningClock(store, open);
 
   const {played} = open;
   const sheet = useMemo(() => scoreSheet.of(played.moves), [played.moves]);
@@ -68,6 +80,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     kind,
     played,
     hasCaughtUp: open.hasHeardFromLichess || isFollowedInAnotherTab,
+    timeLeft: open.clock?.left,
     movesMadeHere: open.movesMadeHere,
     reading,
     sheet,

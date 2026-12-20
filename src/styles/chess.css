@@ -141,6 +141,21 @@
   border-radius: var(--base-x-0_5);
 }
 
+.clock-running {
+  border: var(--hairline) solid var(--clock-ground);
+  background: var(--clock-ground);
+  color: var(--white);
+
+  --clock-ground: var(--club);
+}
+
+.clock-low { --clock-ground: var(--refusal-ink); }
+
+.clock-out {
+  border: var(--hairline) solid var(--refusal-ink);
+  color: var(--refusal-ink);
+}
+
 .refusal-ink { color: var(--refusal-ink); }
 
 .refusal-outlined {

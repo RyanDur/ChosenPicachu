@@ -13,6 +13,11 @@ export const chessGame = {
   square: (page: Page, name: string): Locator => board(page).getByRole('button', {name: new RegExp(`^${name},`)}),
   stepsUnderTheBoard: (page: Page): Locator => page.getByRole('group', {name: 'Step through the game', exact: true}),
   movesCard: (page: Page): Locator => page.getByRole('region', {name: 'Moves', exact: true}),
+  clock: (page: Page, name: string): Locator => page.getByRole('timer', {name}),
+  blackAnswers: async (page: Page): Promise<void> => {
+    await chessMoves.pressed(board(page), /^e7,/, /^e5,/);
+    await board(page).getByRole('button', {name: 'e5, black pawn', exact: true}).waitFor();
+  },
   whiteOpens: async (page: Page): Promise<void> => {
     await chessMoves.pressed(board(page), /^e2,/, /^e4,/);
     await board(page).getByRole('button', {name: 'e4, white pawn', exact: true}).waitFor();

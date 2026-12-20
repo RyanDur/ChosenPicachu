@@ -191,6 +191,18 @@ test('players who go back after the first move of a timed game find that one gam
   await expect(chessGame.square(page, 'e4')).toHaveAccessibleName('e4, white pawn');
 });
 
+test('players who reload a timed game go on with the time they had left', async ({page}) => {
+  await openAChessGame(page);
+  await chessGame.whiteOpens(page);
+  await chessGame.blackAnswers(page);
+  await expect(chessGame.clock(page, 'White’s clock')).toHaveText('14:56');
+
+  await page.reload();
+
+  const timeLeft = await chessGame.clock(page, 'White’s clock').textContent();
+  expect(timeLeft).toMatch(/^14:([0-4]\d|5[0-6])$/);
+});
+
 test('players who play again find the finished game kept, and open it to look at', async ({page}) => {
   await openAChessGame(page);
   await chessGame.whiteOpens(page);

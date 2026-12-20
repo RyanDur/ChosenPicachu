@@ -5,6 +5,10 @@ const hold = (): void => {
   vi.useFakeTimers({toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true});
 };
 
+const holdWithTheDate = (): void => {
+  vi.useFakeTimers({toFake: ['setTimeout', 'clearTimeout', 'Date'], shouldAdvanceTime: true});
+};
+
 // React's act check lifts only inside RTL's async wrapper, and waitFor is the public way in;
 // waitFor times itself out on the held clock, which real time moves too, so the headroom is a whole move:
 // more than vitest's test timeout, which then reports a real hang
@@ -16,4 +20,4 @@ const moves = async (milliseconds: number): Promise<void> => {
   if ('thrown' in outcome) throw outcome.thrown;
 };
 
-export const heldClock = {hold, moves};
+export const heldClock = {hold, holdWithTheDate, moves};

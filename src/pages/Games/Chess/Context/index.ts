@@ -1,4 +1,5 @@
 export {ChessGameContext} from './ChessGameContext';
+export {gameClock} from './gameClock';
 export {FollowedGameContext} from './FollowedGameContext';
 export {StillGame} from './StillGame';
 export {useChessGame} from './useChessGame';

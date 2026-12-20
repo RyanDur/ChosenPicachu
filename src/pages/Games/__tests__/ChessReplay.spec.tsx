@@ -394,7 +394,7 @@ describe('the address of a move', () => {
     await chessBoard.found();
     await chessBoard.followFromTheMenu('Play again');
 
-    await waitFor(() => expect(chessReplay.address()).toBe('?games-board=new'));
+    await waitFor(() => expect(chessReplay.address()).toBe('?games-board=new&games-clock=none'));
   });
 });
 

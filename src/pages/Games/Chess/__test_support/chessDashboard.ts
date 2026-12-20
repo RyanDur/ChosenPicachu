@@ -35,6 +35,9 @@ const tagsOfTheFirst = async (listed: BoardsListed = anonymous): Promise<(string
   within(within((await cards(listed))[0]).getByRole('list', {name: 'How this game was set up'})).getAllByRole('listitem')
     .map(tag => tag.textContent);
 
+const timeOfTheFirst = async (listed: BoardsListed = anonymous): Promise<string | null> =>
+  within((await cards(listed))[0]).getByText(/ left$| for this move$/).textContent;
+
 const boardsHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {name: 'Boards'});
 
 const heard = (): string[] => within(screen.getByRole('region', {name: 'Boards'})).getAllByRole('status')
@@ -51,5 +54,5 @@ const saysIfAny = (words: string | RegExp): HTMLElement | null => screen.queryBy
 
 export const chessDashboard = {
   part, says, showsOnThePage, saysIfAny, headings, starts, cards, diagrams, continuesTheFirst, replaysTheFirst,
-  tagsOfTheFirst, linkOfTheFirst, hasNoBoards, boardsHeading, heard
+  tagsOfTheFirst, timeOfTheFirst, linkOfTheFirst, hasNoBoards, boardsHeading, heard
 };

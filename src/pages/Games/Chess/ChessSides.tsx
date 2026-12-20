@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {has} from '@ryandur/sand';
 import {classes} from '@components';
 import {useChessGame} from './Context';
+import {SideClock} from './SideClock';
 import {gameSetUp} from './gameSetUp';
 import {usePlayer} from './lichess';
 import {Side} from './model';
@@ -25,7 +26,8 @@ export const ChessSides: FC = () => {
       const beside = besideTheName(side);
       return <li key={side} className="chess-side bold">{name}{
         has(color) && <> <span className="caption muted-ink">{color}</span></>}{
-        has(beside) && <> <span className={besideLook}>{beside}</span></>}</li>;
+        has(beside) && <> <span className={besideLook}>{beside}</span></>}{
+        has(kind.clock) && <> <SideClock side={side} clock={kind.clock}/></>}</li>;
     })}
   </ul>;
 };

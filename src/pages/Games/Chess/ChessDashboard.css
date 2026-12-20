@@ -43,6 +43,14 @@
 
   .board-tag { padding: var(--hairline) var(--base); }
 
+  .board-standing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--base-x-0_75);
+  }
+
+  .board-time { padding: var(--hairline) var(--base-x-0_75); }
+
   .board-ways {
     display: flex;
     flex-wrap: wrap;

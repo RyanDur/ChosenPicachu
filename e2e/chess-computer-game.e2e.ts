@@ -200,8 +200,7 @@ test('a player sets a clock in its menu, and finds it on the card of the game', 
   await opens(page, 'games/');
   await playerSeat.signsIn(page);
 
-  await page.getByRole('button', {name: /^The clock: no clock/}).click();
-  await page.getByText('whole game', {exact: true}).click();
+  await page.getByRole('button', {name: /^The clock: 15 minutes each/}).click();
   await page.getByRole('spinbutton', {name: 'Each player starts with'}).fill('10');
   await page.getByRole('button', {name: 'Done'}).click();
   await expect(page.getByRole('button', {name: /^The clock: 10 minutes each/})).toBeVisible();

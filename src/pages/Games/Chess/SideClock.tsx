@@ -1,0 +1,34 @@
+import {FC} from 'react';
+import {maybe, not} from '@ryandur/sand';
+import {classes} from '@components';
+import {Clock, TimeLeft, timeLeftWritten} from './clock';
+import {gameClock, useChessGame} from './Context';
+import {gameSetUp} from './gameSetUp';
+import {Side} from './model';
+
+type Standing = 'waiting' | 'running' | 'low' | 'out';
+
+const looks: Readonly<Record<Standing, string>> = {
+  waiting: 'card club-outlined muted-ink',
+  running: 'clock-running bold',
+  low: 'clock-running clock-low bold',
+  out: 'card clock-out bold'
+};
+
+const lowInMilliseconds = 20_000;
+
+const millisecondsOn = (clock: Clock, side: Side, timeLeft?: TimeLeft): number =>
+  clock.type === 'wholeGame' ? maybe(timeLeft).map(left => left[side]).orElse(Infinity) : Infinity;
+
+export const SideClock: FC<{side: Side; clock: Clock}> = ({side, clock}) => {
+  const {kind, played, reading, timeLeft} = useChessGame();
+  const milliseconds = millisecondsOn(clock, side, timeLeft);
+  const standing = (): Standing => {
+    if (reading.hasEnded()) return milliseconds === 0 ? 'out' : 'waiting';
+    if (not(reading.isToMove(side) && gameClock.isRunning(played))) return 'waiting';
+    return milliseconds <= lowInMilliseconds ? 'low' : 'running';
+  };
+  return <span role="timer" aria-label={gameSetUp.clockNamed(kind, side)}
+    className={classes.of('side-clock rounded-corners steady-figures', looks[standing()])}>{
+      timeLeftWritten.onTheClock(clock, side, timeLeft)}</span>;
+};
