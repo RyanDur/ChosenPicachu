@@ -34,7 +34,7 @@ What things are is the Structure concern, `src/pages/Practice/structure/Structur
   - `bare card` for an input, under a bold `field` label bar. A frame `select` goes without `bare`, so it keeps its native border and arrow.
   - `path attentive field reachable` for a bar with a word, and `icon-button borderless field attentive reachable` for an icon.
   - `hairline-outline` for a secondary, and `alarm-ink` for a refusal.
-- The frame never wears an exhibit's dress: `card rounded-corners lifted`, bordered inputs or filled buttons. Why: when it does, a reader can no longer tell the site from what it shows.
+- The frame never wears an exhibit's dress: `card rounded-corners lifted`, bordered inputs or filled buttons. A frame `select` is the one bordered input the frame has, and the frame's other inputs wear `card` only as a ground, under `bare`. Why: when it does, a reader can no longer tell the site from what it shows.
 - A primary button is the site's inverted bar, `--field-inverse` with the `--field` word. Every state is drawn: approach on hover and focus, the `--ring` on focus-visible, `--press-glow` on active, and `--smoke` or `--ink-muted` when disabled, with no hover. Why: a state that isn't drawn is a state the reader can't see ([WCAG 2.4.7](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible.html)).
 
 ## Forms and modals
