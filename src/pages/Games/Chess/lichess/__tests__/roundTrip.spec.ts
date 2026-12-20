@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {maybe, nothing, some} from '@ryandur/sand';
 import type {Page} from '@page';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
@@ -10,7 +10,7 @@ const trip = {
   returnTo: 'https://site.test/games/',
   from: '/games/?games-board=kept#chess-game',
   keep: true,
-  wasSignedIn: false
+  player: nothing()
 };
 
 const keepsNothing = storageRefused.altogether(freshBrowser().tab());
@@ -49,7 +49,7 @@ describe('the round trip to Lichess', () => {
 
   test('should remember that the player was signed in when they left', async () => {
     const page = freshBrowser().tab();
-    await roundTrip.leavingFrom(page, {...trip, wasSignedIn: true}).value;
+    await roundTrip.leavingFrom(page, {...trip, player: some('Ryan_D')}).value;
 
     const back = roundTrip.backTo(page, '?error=access_denied&state=made-up');
 
