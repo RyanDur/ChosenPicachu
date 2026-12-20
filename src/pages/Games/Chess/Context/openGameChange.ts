@@ -1,3 +1,4 @@
+import {TimeLeft} from '../clock';
 import {Move, SoFar} from '../model';
 import {NotKept} from '../kept';
 import {WhyNotTaken} from '../lichess';
@@ -9,10 +10,19 @@ export type NotPlayed = {readonly type: 'notPlayed'; readonly out: OutMove; read
 export type Resigning = {readonly type: 'resigning'};
 export type NotResigned = {readonly type: 'notResigned'; readonly why: WhyNotTaken};
 
+export type TimePassed = {readonly type: 'timePassed'; readonly at: number};
+export type PageLeft = {readonly type: 'pageLeft'; readonly at: number};
+export type ClockResumed = {readonly type: 'clockResumed'; readonly at: number};
+export type TimeTold = {readonly type: 'timeTold'; readonly left: TimeLeft; readonly at: number};
+
 export const openGameChange = {
   keepingTold: (notKept?: NotKept): KeepingTold => ({type: 'keepingTold', notKept}),
   followed: (soFar: SoFar): Followed => ({type: 'followed', soFar}),
   notPlayed: (out: OutMove, why: WhyNotTaken): NotPlayed => ({type: 'notPlayed', out, why}),
   resigning: (): Resigning => ({type: 'resigning'}),
-  notResigned: (why: WhyNotTaken): NotResigned => ({type: 'notResigned', why})
+  notResigned: (why: WhyNotTaken): NotResigned => ({type: 'notResigned', why}),
+  timePassed: (at: number): TimePassed => ({type: 'timePassed', at}),
+  pageLeft: (at: number): PageLeft => ({type: 'pageLeft', at}),
+  clockResumed: (at: number): ClockResumed => ({type: 'clockResumed', at}),
+  timeTold: (left: TimeLeft, at: number): TimeTold => ({type: 'timeTold', left, at})
 };

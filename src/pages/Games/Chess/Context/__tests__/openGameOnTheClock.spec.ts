@@ -1,0 +1,178 @@
+import {has, success} from '@ryandur/sand';
+import {store} from '@components/store';
+import {TimeLeft} from '../../clock';
+import {game, Square} from '../../model';
+import {openGame} from '../openGame';
+import {openGameChange} from '../openGameChange';
+
+const oneMinute = 60_000;
+
+type Kept = {readonly moves: number; readonly timeLeft?: TimeLeft};
+
+const keptWith = (moves: number, timeLeft?: TimeLeft): Kept => ({moves, timeLeft});
+
+const opened = ({secondsAdded = 0, left = {white: oneMinute, black: oneMinute}} = {}) => {
+  const time = store<number, number>({slice: {initial: 0, reduce: (now, milliseconds) => now + milliseconds}});
+  const written = store<readonly Kept[], Kept>({slice: {initial: [], reduce: (all, kept) => [...all, kept]}});
+  const open = openGame({
+    opened: game.start,
+    isKept: false,
+    clock: {secondsAdded, left},
+    now: () => time.state,
+    keep: ({moves, timeLeft}) => {
+      written.dispatch(keptWith(moves.length, timeLeft));
+      return success(undefined);
+    }
+  });
+  const plays = (from: Square, to: Square): void => {
+    open.dispatch(game.pressed(from));
+    open.dispatch(game.pressed(to));
+  };
+  open.dispatch(openGameChange.clockResumed(time.state));
+  return {
+    open,
+    plays,
+    passes: time.dispatch,
+    bothMoveOnce: () => {
+      plays('e2', 'e4');
+      plays('e7', 'e5');
+    },
+    left: () => open.state.clock?.left,
+    lastKept: () => written.state[written.state.length - 1]
+  };
+};
+
+describe('an open game on the clock', () => {
+  test('should hold both clocks still until both sides have moved', () => {
+    const {plays, passes, left} = opened();
+
+    passes(5000);
+    plays('e2', 'e4');
+    passes(5000);
+    plays('e7', 'e5');
+
+    expect(left()).toEqual({white: oneMinute, black: oneMinute});
+  });
+
+  test('should spend the time of the side to move', () => {
+    const {open, bothMoveOnce, passes, left} = opened();
+    bothMoveOnce();
+
+    passes(4000);
+    open.dispatch(openGameChange.timePassed(4000));
+
+    expect(left()).toEqual({white: 56_000, black: oneMinute});
+  });
+
+  test('should add the seconds to the clock of the side that moved', () => {
+    const {bothMoveOnce, plays, passes, left} = opened({secondsAdded: 5});
+    bothMoveOnce();
+
+    passes(2000);
+    plays('g1', 'f3');
+
+    expect(left()).toEqual({white: 63_000, black: oneMinute});
+  });
+
+  test('should add no seconds for the first move of each side', () => {
+    const {bothMoveOnce, left} = opened({secondsAdded: 5});
+
+    bothMoveOnce();
+
+    expect(left()).toEqual({white: oneMinute, black: oneMinute});
+  });
+
+  test('should end the game when the side to move has no time left', () => {
+    const {open, bothMoveOnce} = opened();
+    bothMoveOnce();
+
+    open.dispatch(openGameChange.timePassed(oneMinute));
+
+    expect(game.read(open.state.played).said()).toBe('White ran out of time. Black wins.');
+  });
+
+  test('should not play a move pressed after the time is gone', () => {
+    const {open, bothMoveOnce, plays, passes} = opened();
+    bothMoveOnce();
+
+    passes(oneMinute);
+    plays('g1', 'f3');
+
+    expect(open.state.played.moves).toHaveLength(2);
+  });
+
+  test('should hold the clocks still once the game has ended', () => {
+    const {open, bothMoveOnce, left} = opened();
+    bothMoveOnce();
+    open.dispatch(game.drawAgreed());
+
+    open.dispatch(openGameChange.timePassed(9000));
+
+    expect(left()).toEqual({white: oneMinute, black: oneMinute});
+  });
+
+  test('should keep the time left with each move', () => {
+    const {bothMoveOnce, plays, passes, lastKept} = opened();
+    bothMoveOnce();
+
+    passes(4000);
+    plays('g1', 'f3');
+
+    expect(lastKept()).toEqual({moves: 3, timeLeft: {white: 56_000, black: oneMinute}});
+  });
+
+  test('should keep the time left when the page is left', () => {
+    const {open, bothMoveOnce, lastKept} = opened();
+    bothMoveOnce();
+
+    open.dispatch(openGameChange.pageLeft(7000));
+
+    expect(lastKept()).toEqual({moves: 2, timeLeft: {white: 53_000, black: oneMinute}});
+  });
+
+  test('should keep nothing when the page is left before a move', () => {
+    const {open, lastKept} = opened();
+
+    open.dispatch(openGameChange.pageLeft(7000));
+
+    expect(has(lastKept())).toBe(false);
+  });
+
+  test('should not spend the time the page was away', () => {
+    const {open, bothMoveOnce, left} = opened();
+    bothMoveOnce();
+    open.dispatch(openGameChange.pageLeft(1000));
+
+    open.dispatch(openGameChange.clockResumed(50_000));
+    open.dispatch(openGameChange.timePassed(52_000));
+
+    expect(left()).toEqual({white: 57_000, black: oneMinute});
+  });
+
+  test('should take the time another tab kept', () => {
+    const {open, bothMoveOnce, left} = opened();
+    bothMoveOnce();
+
+    open.dispatch(openGameChange.timeTold({white: 30_000, black: 40_000}, 0));
+
+    expect(left()).toEqual({white: 30_000, black: 40_000});
+  });
+});
+
+describe('an open game on Lichess’s clock', () => {
+  test('should wait for Lichess to end the game when the time is gone', () => {
+    const open = openGame({
+      opened: game.comeBackTo({
+        moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'lichess'
+      }),
+      isKept: true,
+      keep: () => success(undefined),
+      clock: {secondsAdded: 0, left: {white: 1000, black: 1000}}
+    });
+    open.dispatch(openGameChange.clockResumed(0));
+
+    open.dispatch(openGameChange.timePassed(5000));
+
+    expect(game.read(open.state.played).hasEnded()).toBe(false);
+  });
+});
