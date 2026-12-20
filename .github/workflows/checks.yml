@@ -204,7 +204,7 @@ jobs:
             mapfile -t changed < "$RUNNER_TEMP/changed"
             node scripts/playwright/journeysChanged.mjs "${changed[@]}" > "$RUNNER_TEMP/journeys"
             if [ ! -s "$RUNNER_TEMP/journeys" ]; then
-              echo "This draft changes no journey, page object or what runs them, so none ran; marking it ready walks them all" >> "$GITHUB_STEP_SUMMARY"
+              echo "No changed file was traced to a journey, so none ran: a change to the site's own components, hooks and styles is not traced. Marking it ready walks them all" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             mapfile -t only < "$RUNNER_TEMP/journeys"
