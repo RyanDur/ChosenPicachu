@@ -5,7 +5,7 @@ import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
 import {
   chartsPage, chessDashboard, chessGame, documentScrollY, friendsTab, gameChat, playerSeat,
-  recordPage, siteFrame, standInFriends, standInGames, standInLichess, violationsOf
+  recordPage, siteFrame, standInChallenges, standInFriends, standInGames, standInLichess, violationsOf, waitingForYou
 } from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -105,6 +105,24 @@ test('players found on Lichess have no accessibility violations', async ({page, 
   const found = await new AxeBuilder({page}).withTags(standards).analyze();
 
   expect(violationsOf(found)).toEqual([]);
+});
+
+test('a challenge waiting, and the reasons to decline it, have no accessibility violations', async ({page, context}) => {
+  await standInLichess.answersFor(context, 'Ryan_D');
+  await standInChallenges.waitsFor(context);
+  await chessDashboard.opens(page);
+  await playerSeat.signsIn(page);
+  await expect(waitingForYou.region(page)).toBeVisible();
+
+  const waiting = await new AxeBuilder({page}).withTags(standards).analyze();
+
+  await waitingForYou.withAReason(page).click();
+  await expect(waitingForYou.reason(page, 'Not now, maybe later')).toBeVisible();
+
+  const reasons = await new AxeBuilder({page}).withTags(standards).analyze();
+
+  expect(violationsOf(waiting)).toEqual([]);
+  expect(violationsOf(reasons)).toEqual([]);
 });
 
 test('a game against the computer has no accessibility violations', async ({page, context}) => {

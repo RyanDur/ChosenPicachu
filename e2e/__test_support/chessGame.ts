@@ -24,7 +24,7 @@ export const chessGame = {
   stepsUnderTheBoard: (page: Page): Locator => page.getByRole('group', {name: 'Step through the game', exact: true}),
   movesCard,
   asksToSignIn: (page: Page): Locator => page.getByText('Sign in to open that game.'),
-  saysOnTheMovesCard: (page: Page, words: string): Locator => movesCard(page).getByText(words),
+  saysOnTheMovesCard: (page: Page, words: string | RegExp): Locator => movesCard(page).getByText(words),
   drawOffered: (page: Page): Locator => movesCard(page).getByRole('alert'),
   blackResigns: async (page: Page): Promise<void> => {
     await opensTheMenu(page);

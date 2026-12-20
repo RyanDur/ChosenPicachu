@@ -1,5 +1,5 @@
-import {createServer, ServerResponse} from 'node:http';
 import type {BrowserContext, Page} from '@playwright/test';
+import {openLines} from './openLines';
 
 type Side = 'white' | 'black';
 
@@ -23,16 +23,9 @@ const listed = {
   person: {source: 'friend', opponent: {id: person.id, username: person.name}}
 };
 
-// WebKit checks the address a route sends a request on to as another site's, and Lichess lets any site in
-const letsAnySiteIn = {'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization'};
-
-const lineFor = (line: object): string => `${JSON.stringify(line)}\n`;
-
-// a route can only answer in one piece, and Lichess keeps a game's answer open and adds a line to it for each position
-const streamed = async (id: string, opponent: Opponent) => {
+const streamed = async (context: BrowserContext, id: string, opponent: Opponent) => {
   const played: string[] = [];
   const said: {user: string; text: string}[] = [];
-  const followers = new Set<ServerResponse>();
   const endings: {status: string; winner?: Side}[] = [];
   const offers: (Side | undefined)[] = [];
   // Lichess leaves a side's field out when it offers no draw
@@ -45,51 +38,34 @@ const streamed = async (id: string, opponent: Opponent) => {
   const sides: Side[] = [];
   const seats = () => sides.includes('black')
     ? {white: seatOf[opponent], black: player} : {white: player, black: seatOf[opponent]};
-  const server = createServer((request, response) => {
-    if (request.method === 'OPTIONS') {
-      response.writeHead(204, letsAnySiteIn).end();
-      return;
-    }
-    followers.add(response);
-    response.on('close', () => followers.delete(response));
-    response.writeHead(200, {'content-type': 'application/x-ndjson', ...letsAnySiteIn});
-    response.write(lineFor({
-      type: 'gameFull', id, variant: {key: 'standard', name: 'Standard'}, initialFen: 'startpos', ...seats(), state: state()
-    }));
-  });
-  await new Promise<void>(listening => server.listen(0, '127.0.0.1', listening));
-  const bound = server.address();
+  const lines = await openLines.servedAt(context, `**/lichess/api/board/game/stream/${id}`, () => ({
+    type: 'gameFull', id, variant: {key: 'standard', name: 'Standard'}, initialFen: 'startpos',
+    ...seats(), state: state()
+  }));
   return {
-    address: typeof bound === 'object' && bound ? `http://127.0.0.1:${bound.port}/` : '',
     takes: (side: Side): void => void sides.push(side),
     plays: (move: string): void => {
       played.push(move);
-      followers.forEach(follower => follower.write(lineFor(state())));
+      lines.adds(state());
     },
     offersADraw: (side: Side): void => {
       offers.push(side);
-      followers.forEach(follower => follower.write(lineFor(state())));
+      lines.adds(state());
     },
     // Lichess tells a declined draw only in the game's chat, in English
     declinesTheDraw: (side: Side): void => {
       offers.push(undefined);
       const text = `${side === 'white' ? 'White' : 'Black'} declines draw`;
-      followers.forEach(follower =>
-        follower.write(lineFor({type: 'chatLine', room: 'player', username: 'lichess', text})));
+      lines.adds({type: 'chatLine', room: 'player', username: 'lichess', text});
     },
     says: (text: string): void => {
       said.push({user: person.id, text});
-      followers.forEach(follower =>
-        follower.write(lineFor({type: 'chatLine', room: 'player', username: person.name, text})));
+      lines.adds({type: 'chatLine', room: 'player', username: person.name, text});
     },
     chat: () => said,
     ends: (status: string, winner?: Side): void => {
       endings.push({status, winner});
-      followers.forEach(follower => follower.end(lineFor(state())));
-    },
-    closes: (): void => {
-      server.closeAllConnections();
-      server.close();
+      lines.endsWith(state());
     }
   };
 };
@@ -106,7 +82,7 @@ const listsOneGoing = async (context: BrowserContext, against: Opponent = 'compu
 const listsOneFinished = async (context: BrowserContext): Promise<void> => {
   await context.route('**/lichess/api/games/user/*', route => route.fulfill({
     contentType: 'application/x-ndjson',
-    body: lineFor({
+    body: openLines.lineFor({
       id: firstGame, source: 'ai', variant: 'standard', status: 'resign', winner: 'black', lastMoveAt: 1,
       moves: 'e4', lastFen: afterOneMove,
       players: {white: {user: player}, black: computer}
@@ -128,13 +104,11 @@ export const standInGames = {
   listsOneFinished,
   address: `games/?games-board=${firstGame}#chess-game`,
   opensFor: async (context: BrowserContext, {side = 'white', id = firstGame, opponent = 'computer'}: Opened = {}) => {
-    const game = await streamed(id, opponent);
+    const game = await streamed(context, id, opponent);
     game.takes(side);
-    context.on('close', () => game.closes());
     // `player` in Lichess's answer is whose turn it is, never which side the player has
     await context.route('**/lichess/api/challenge/ai', route =>
       route.fulfill({status: 201, json: {id, player: 'white'}}));
-    await context.route(`**/lichess/api/board/game/stream/${id}`, route => route.continue({url: game.address}));
     const theirs = side === 'white' ? 'black' : 'white';
     await context.route(`**/lichess/api/board/game/${id}/chat`, route => route.fulfill({json: game.chat()}));
     const playersMoves = `**/lichess/api/board/game/${id}/move/*`;

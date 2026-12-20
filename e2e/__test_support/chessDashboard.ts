@@ -45,5 +45,9 @@ export const chessDashboard = {
   noBoardsYet: (page: Page): Locator =>
     page.getByText('None yet. Start a game while you are signed in, and it is listed here.'),
   boardNamed: (page: Page, name: string): Locator => page.getByRole('heading', {name}),
+  playHeading: (page: Page): Locator => page.getByRole('heading', {name: 'Play', exact: true}),
+  says: (page: Page, words: string): Locator => page.getByText(words),
+  gamesTab: (page: Page, name: string): Locator =>
+    page.getByRole('navigation', {name: 'Chess club'}).getByRole('link', {name}),
   boards
 };
