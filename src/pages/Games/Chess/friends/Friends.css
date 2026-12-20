@@ -40,6 +40,8 @@
     align-self: stretch;
     min-block-size: 0;
     overflow: auto;
+
+    @media (--phone) { padding-inline: var(--base-x-0_5); }
   }
 
   .friends-table {
