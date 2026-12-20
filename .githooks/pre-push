@@ -1,6 +1,6 @@
 #!/bin/sh
 [ -n "$CI" ] && exit 0
-if ! git fetch -q origin main 2>/dev/null; then
+if ! git fetch -q origin +refs/heads/main:refs/remotes/origin/main 2>/dev/null; then
   echo "pre-push: couldn't fetch origin/main, so this push went unchecked against it." >&2
   exit 0
 fi
