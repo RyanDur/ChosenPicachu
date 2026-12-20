@@ -18,7 +18,7 @@ type Asked = {
   readonly id: string;
 };
 
-type Names = {readonly player: string; readonly opponent: string};
+export type Names = {readonly player: string; readonly opponent: string};
 
 const saidBefore = schema.array(
   schema.object({required: {user: schema.string, text: schema.string}}).andThen(({user: name, text}) => ({name, text}))

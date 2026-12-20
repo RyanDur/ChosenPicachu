@@ -9,9 +9,9 @@ import {account, NotSignedIn, SignedIn} from './account';
 import {challenge, ChallengeNews} from './challenge';
 import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {WhyNotWhole} from './followedChat';
-import {followedGame, GameNews} from './followedGame';
+import {Chat, followedGame, GameNews} from './followedGame';
 import {FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotSeen} from './friendsOnLichess';
-import {gameChat, Said} from './gameChat';
+import {gameChat, Names, Said} from './gameChat';
 import {WhyNotListed} from './gamesMissingFor';
 import {gamesOnLichess, GamesListed} from './gamesOnLichess';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
@@ -95,6 +95,8 @@ type GameNamed = {readonly id: string; readonly lichess: string};
 
 export type PlayersGame = StartedGame & {readonly player: string};
 
+export type GameFollowed = {readonly id: string; readonly opponent?: string};
+
 type NotAsked = 'signedOut' | 'signInEnded';
 
 type Followed = {
@@ -103,6 +105,8 @@ type Followed = {
   readonly stopping: AbortSignal;
   readonly noMoreComes: () => void;
 };
+
+type Waiting = Pick<Followed, 'following' | 'tell'> & {readonly waiting: AbortSignal};
 
 const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
   position: ({ending}): boolean => has(ending),
@@ -142,7 +146,7 @@ export type PlayerSignIn = {
   readonly agreesToADraw: (asked: GameNamed) => Result.Async<void, WhyNotTaken>;
   readonly declinesADraw: (asked: GameNamed) => Result.Async<void, WhyNotTaken>;
   readonly followsGame: (
-    asked: GameNamed, tell: (news: GameNews) => void
+    asked: GameFollowed & {readonly lichess: string}, tell: (news: GameNews) => void
   ) => () => void;
   readonly challengesAFriend: (
     asked: FriendAsked & {readonly lichess: string}, tell: (news: ChallengeNews) => void
@@ -268,6 +272,17 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       : readsAsThePlayer<readonly Said[], WhyNotKnown>(({token}) =>
         gameChat.read({lichessRequests, lichess, token, id})));
 
+  const readsChatWhileWaiting = ({following, tell, waiting}: Waiting, names: Names): void => {
+    const tells = (chat: Chat): void => {
+      if (not(waiting.aborted)) tell({type: 'chat', ...chat});
+    };
+    readsChat(following)
+      .onSuccess(said => tells({lines: gameChat.between(names, said)}))
+      .onFailure(why => {
+        if (why !== 'withheld') tells({lines: [], missing: why});
+      });
+  };
+
   const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhyNotSignedIn> => {
     const replaced = keptSignIn.tokensIn(page);
     return keptSignIn.writeTo(page, signedIn, keep).either(
@@ -390,16 +405,27 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       onlineGame.agreesToADraw({...asked, lichessRequests, token})),
     declinesADraw: asked => asThePlayer<void, WhyNotTaken>(({token}) =>
       onlineGame.declinesADraw({...asked, lichessRequests, token})),
-    followsGame: (following, tell) => unions.someCaseOf(player.state.seat, 'type', {
-      signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, game: following.id}, {
-        follow: noMoreComes => {
-          const leaving = new AbortController();
-          tell({type: 'followedBy', tab: 'this'});
-          followsAs(who, {following, tell, stopping: leaving.signal, noMoreComes});
-          return () => leaving.abort();
-        },
-        waits: () => tell({type: 'followedBy', tab: 'another'})
-      })
+    followsGame: ({opponent, ...following}, tell) => unions.someCaseOf(player.state.seat, 'type', {
+      signedIn: ({who}): () => void => {
+        const waiting = new AbortController();
+        const stops = oneTab.follows({locks: page.navigator.locks, game: following.id}, {
+          follow: noMoreComes => {
+            const leaving = new AbortController();
+            tell({type: 'followedBy', tab: 'this'});
+            followsAs(who, {following, tell, stopping: leaving.signal, noMoreComes});
+            return () => leaving.abort();
+          },
+          waits: () => {
+            tell({type: 'followedBy', tab: 'another'});
+            maybe(opponent).map(name =>
+              readsChatWhileWaiting({following, tell, waiting: waiting.signal}, {player: who.name, opponent: name}));
+          }
+        });
+        return () => {
+          waiting.abort();
+          stops();
+        };
+      }
     }).orElse(() => undefined),
     challengesAFriend: (asked, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who}): () => void => challengesAs(who, asked, tell)

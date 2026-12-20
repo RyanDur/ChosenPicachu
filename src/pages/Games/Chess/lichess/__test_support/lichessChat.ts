@@ -1,3 +1,4 @@
+import {waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
 
@@ -16,7 +17,7 @@ const askedAt = (lichess: string) => {
     return new Promise<Response>(resolve => waiting.push(resolve));
   }));
   const answered = async (time: number, answer: Response): Promise<void> => {
-    await vi.waitFor(() => expect(waiting.length).toBeGreaterThanOrEqual(time));
+    await waitFor(() => expect(waiting.length).toBeGreaterThanOrEqual(time));
     waiting[time - 1](answer);
   };
   return {

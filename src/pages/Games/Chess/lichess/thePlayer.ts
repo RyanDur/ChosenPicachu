@@ -7,7 +7,7 @@ import {FriendsListed, NowByName, WhyNoFriends, WhyNotSeen} from './friendsOnLic
 import {WhyNotListed} from './gamesMissingFor';
 import {GamesListed} from './gamesOnLichess';
 import {KeptSignIn} from './keptSignIn';
-import {FriendAsked, FriendsPermission, GameAsked, MoveMade, PlayersGame} from './playerSignIn';
+import {FriendAsked, FriendsPermission, GameAsked, GameFollowed, MoveMade, PlayersGame} from './playerSignIn';
 import {WhyNotLeft} from './roundTrip';
 import {WhyNotKnown} from './whyNotKnown';
 
@@ -25,7 +25,7 @@ export type ThePlayer = {
   readonly resignsGame: (id: string) => Result.Async<void, WhyNotTaken>;
   readonly agreesToADraw: (id: string) => Result.Async<void, WhyNotTaken>;
   readonly declinesADraw: (id: string) => Result.Async<void, WhyNotTaken>;
-  readonly followsGame: (id: string, tell: (news: GameNews) => void) => () => void;
+  readonly followsGame: (followed: GameFollowed, tell: (news: GameNews) => void) => () => void;
   readonly challengesAFriend: (asked: FriendAsked, tell: (news: ChallengeNews) => void) => () => void;
   readonly listsGames: (leaving: AbortSignal) => Result.Async<GamesListed, WhyNotListed>;
   readonly friendsPermission: () => FriendsPermission;
