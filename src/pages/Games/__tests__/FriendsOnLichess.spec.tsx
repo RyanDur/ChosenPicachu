@@ -248,17 +248,16 @@ describe('which of the players someone follows are around', () => {
     expect(asked).toEqual([Array.from({length: 8}, (_, at) => `friend_${at + 1}`)]);
   });
 
-  test('should be asked before when they last played', async () => {
+  test('should show who is online while when they last played is still being asked', async () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
-    const status = followedPlayers.statusIsHeld();
-    const asked = followedPlayers.playedAt({});
+    followedPlayers.areAround({marco_egret: 'online'});
+    const games = followedPlayers.gamesAreHeld();
 
     opensAs(both);
 
-    const question = await status.next();
-    expect(asked).toEqual([]);
-    question.lets(Response.json([{id: 'marco_egret', name: 'marco_egret'}]));
-    await waitFor(() => expect(asked).toEqual(['marco_egret']));
+    await games.next();
+    expect(await friendsTab.now('marco_egret')).toBe('online');
+    expect(await friendsTab.lastPlayed('marco_egret')).toBe('');
   });
 
   test('should be asked afresh when the tab is opened again', async () => {
