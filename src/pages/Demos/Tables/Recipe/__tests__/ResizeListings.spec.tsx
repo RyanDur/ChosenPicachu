@@ -68,7 +68,8 @@ describe('the code of the part Widen a column', () => {
       ['DragSortableTable/DraggableColumn.tsx', `${onGitHub}/components/DragSortableTable/DraggableColumn.tsx`],
       ['DragSortableTable/Column.tsx', `${onGitHub}/components/DragSortableTable/Column.tsx`],
       ['DragSortableTable/model/looks.ts', `${onGitHub}/components/DragSortableTable/model/looks.ts`],
-      ['DragSortableTable/Table.css', `${onGitHub}/components/DragSortableTable/Table.css`]
+      ['DragSortableTable/Table.css', `${onGitHub}/components/DragSortableTable/Table.css`],
+      ['Builds/still-table.css', `${onGitHub}/pages/Demos/Tables/Builds/still-table.css`]
     ]);
   });
 
@@ -95,6 +96,7 @@ describe('the code of the part Widen a column', () => {
       ['Frame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/Frame/TableFrame.tsx`],
       ['Tables/useColumnShares.ts', `${onGitHub}/pages/Demos/Tables/useColumnShares.ts`],
       ['DragSortableTable/Table.css', `${onGitHub}/components/DragSortableTable/Table.css`],
+      ['Builds/still-table.css', `${onGitHub}/pages/Demos/Tables/Builds/still-table.css`],
       ['Vanilla/widened-columns-table.html', `${onGitHub}/pages/Demos/Tables/Builds/WidenedColumnsTable/Vanilla/widened-columns-table.html`]
     ]);
   });
