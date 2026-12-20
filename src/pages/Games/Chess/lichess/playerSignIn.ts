@@ -321,6 +321,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   const unlessSignedOut = (why: NotSignedIn): WhyNotSignedIn => {
     readAgain();
+    if (has(keptSignIn.tokensIn(page))) return why;
     return unions.someCaseOf(player.state.seat, 'type', {
       signedOut: (): WhyNotSignedIn => 'signedOutMeanwhile', justSignedOut: (): WhyNotSignedIn => 'signedOutMeanwhile'
     }).orElse(why);

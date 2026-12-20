@@ -518,6 +518,10 @@ describe('asking Lichess for leave to read who a player follows', () => {
     followedPlayers.areAround({});
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   const onlyTheGames = ['board:play'];
 
   const leavesToApprove = async (keep = true) => {
@@ -728,6 +732,15 @@ describe('asking Lichess for leave to read who a player follows', () => {
     await signIn.goesTo('Games');
     await signIn.opener();
   };
+
+  test('should say Lichess is busy when the sign-in ran out while Lichess was answering', async () => {
+    const {lets} = await waitsForTheAnswer();
+    vi.setSystemTime(Date.now() + 2 * 60 * 60 * 1000);
+
+    lets.beBusy();
+
+    expect(await signIn.says('Lichess is busy, so you are still signed out. Try again in a minute.')).toBeVisible();
+  });
 
   test('should say nothing when Lichess is busy after the player signed out', async () => {
     const {lets} = await waitsForTheAnswer();
