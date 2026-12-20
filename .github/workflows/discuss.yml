@@ -184,8 +184,12 @@ jobs:
             echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | .status][0] // "none")') || exit 1
-          read -r runStatus reviewStatus <<< "$review"
+          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | .status + " " + (.conclusion // "")][0] // "none")') || exit 1
+          read -r runStatus reviewStatus reviewConclusion <<< "$review"
+          if [ "$reviewStatus $reviewConclusion" = 'completed success' ]; then
+            echo "The review of $head had already passed, so it was not rerun" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           case "$runStatus $reviewStatus" in
             completed\ *) ;;
             *\ none|*\ requested|*\ waiting|*\ pending|*\ queued)
