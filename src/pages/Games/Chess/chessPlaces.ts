@@ -8,6 +8,12 @@ const moveParam = {'games-move': numberParam};
 
 const movesCardParam = {'games-details': schema.literalUnion('shown', 'hidden')};
 
+const newGameParams = {
+  'games-players': schema.literalUnion('1', '2'),
+  'games-level': schema.literalUnion('1', '2', '3', '4', '5', '6', '7', '8'),
+  'games-color': schema.literalUnion('white', 'either', 'black')
+};
+
 const playHeading = 'chess-play';
 
 const gameRegion = 'chess-game';
@@ -16,7 +22,9 @@ export const chessPlaces = {
   boardParam,
   moveParam,
   movesCardParam,
+  newGameParams,
   moveNames: Object.keys(moveParam),
+  leftAtTheBoard: Object.keys({...moveParam, ...newGameParams}),
   gameNames: Object.keys({...boardParam, ...moveParam}),
   newGame: 'new',
   playHeading,

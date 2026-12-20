@@ -1,4 +1,6 @@
-import {FC, PropsWithChildren, ReactNode, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
+import {
+  FC, PropsWithChildren, ReactNode, useCallback, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore
+} from 'react';
 import {useHref, useLocation, useNavigate} from 'react-router';
 import {maybe, not} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
@@ -11,7 +13,8 @@ import {playerSignIn, WhySignedOut} from './playerSignIn';
 import {signInNotKept} from './signInNotKept';
 import {ThePlayer} from './thePlayer';
 
-const said: Record<WhySignedOut, string> = {
+const said: Record<WhySignedOut | 'signInEnded', string> = {
+  signInEnded: 'Your Lichess sign-in has ended. Sign in again.',
   declined: 'You said no on Lichess, so you are still signed out.',
   silent: 'Lichess did not answer, so you are still signed out. Try again in a minute.',
   busy: 'Lichess is busy, so you are still signed out. Try again in a minute.',
@@ -31,10 +34,10 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   const [signIn] = useState(() => playerSignIn(page));
   const seat = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
 
-  const sayWhySignedOut = (why: WhySignedOut): void => {
+  const sayWhySignedOut = useCallback((why: keyof typeof said): void => {
     const say = (): void => dispatchBanner(bannerChange.raised(said[why]));
     unions.someCaseOf(signIn.now(), 'type', {signedOut: (): void => say(), justSignedOut: (): void => say()});
-  };
+  }, [dispatchBanner, signIn]);
 
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
@@ -62,10 +65,13 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
     }),
     leavesForLichess: keep => signIn.leaves({lichess, returnTo, from, keep})
       .map(address => page.location.assign(address)),
+    startsComputerGame: asked => signIn.startsComputerGame({...asked, lichess}).onFailure(why => {
+      if (why === 'signInEnded') sayWhySignedOut(why);
+    }),
     signsOut: () => signIn.signsOut(lichess),
     signsOutOfBoth: () => {
       signIn.signsOutToLeave(lichess).onComplete(() => page.location.assign(`${lichess}/logout`));
     }
-  }), [from, hydrated, lichess, page, returnTo, seat, signIn]);
+  }), [from, hydrated, lichess, page, returnTo, sayWhySignedOut, seat, signIn]);
   return <ThePlayer.Provider value={thePlayer}>{children}</ThePlayer.Provider>;
 };

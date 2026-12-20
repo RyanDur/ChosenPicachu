@@ -44,7 +44,7 @@ export const GameMenu: FC = () => {
       </>}
       {reading.hasEnded() && <Entry>
         <CarriedLink className={linkLook} to={chessPlaces.toGame(chessPlaces.newGame)}
-          leaving={chessPlaces.moveNames} replace={false}>Play again</CarriedLink>
+          leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>
       </Entry>}
       <Entry>
         <CarriedLink className={linkLook} to={chessPlaces.dashboard}

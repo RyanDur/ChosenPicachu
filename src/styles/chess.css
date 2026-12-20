@@ -80,6 +80,11 @@
 
 .club-outlined { border: var(--hairline) solid var(--club-rule); }
 
+.club-choices {
+  --field-inverse: var(--club);
+  --ring: var(--club);
+}
+
 .club-ruled-above { border-block-start: var(--hairline) solid var(--club-line); }
 
 .club-dimmable[aria-disabled="true"] {
