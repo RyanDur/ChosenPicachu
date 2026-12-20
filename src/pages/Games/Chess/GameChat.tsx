@@ -1,0 +1,30 @@
+import {FC} from 'react';
+import {has, is, not} from '@ryandur/sand';
+import {classes} from '@components';
+import {useGameChat} from './useGameChat';
+import './GameChat.css';
+
+const busy = 'Lichess is busy, so earlier lines may be missing.';
+
+const silent = 'Lichess did not answer, so earlier lines may be missing.';
+
+export const GameChat: FC = () => {
+  const {whenItCanBeRead} = useGameChat();
+  return whenItCanBeRead(({opponent, lines, missing}) =>
+    <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name">
+      <h3 id="chess-chat-name" className="serif sub-title bold">Chat</h3>
+      {has(missing) && <p className="paragraph muted-ink">{missing === 'busy' ? busy : silent}</p>}
+      <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
+        className="chat-log club-outlined focus-ringed">
+        {not(lines.length) && not(has(missing)) && <p className="paragraph muted-ink">Nothing said yet.</p>}
+        {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text}, at) => {
+          const isThePlayers = by === 'player';
+          return <li key={at} className={classes.of('chat-line', isThePlayers
+            ? 'by-the-player club-marked' : 'club-grounded slightly-rounded')}>
+            <p className="caption bold ink">{isThePlayers ? 'you' : opponent}</p>
+            <p className="paragraph">{text}</p>
+          </li>;
+        })}</ol>}
+      </section>
+    </section>);
+};

@@ -607,6 +607,16 @@ describe('following a game on Lichess', () => {
       expect(chatIn(news)).toEqual([]);
     });
 
+    test('should not be asked for against someone without an account', async () => {
+      const {asked, readsChat} = saysBefore();
+      const {news, stream} = await opensAgainstAPerson(readsChat, {opponent: lichessGame.someoneWithoutAnAccount});
+      stream.sends(lichessGame.state('e2e4'));
+
+      await vi.waitFor(() => expect(news).toHaveLength(2));
+
+      expect(asked).toEqual([]);
+    });
+
     test('should not be asked for against the computer', async () => {
       const {asked, readsChat} = saysBefore();
       const {news, stream} = await opensAgainstAPerson(readsChat, {opponent: {aiLevel: 3}});

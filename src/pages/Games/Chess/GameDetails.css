@@ -1,0 +1,35 @@
+.game-details {
+  --moves-share: auto;
+  --chat-share: minmax(22svh, auto);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--moves-share);
+  row-gap: var(--base-x-2);
+  align-content: start;
+
+  &:has(> .game-chat) { grid-template-rows: var(--moves-share) var(--chat-share); }
+
+  @media (--phone-upright) { --chat-share: minmax(27svh, auto); }
+
+  @media (--sideways-window) {
+    --moves-share: minmax(min-content, 1fr);
+    --chat-share: minmax(min-content, 1.3fr);
+
+    row-gap: var(--base-x-1_5);
+    align-content: stretch;
+
+    &:where(:has(> .game-chat):has(.back-through-the-game)) {
+      --moves-share: minmax(min-content, 2.4fr);
+      --chat-share: minmax(min-content, 1fr);
+    }
+  }
+
+  @media (--short-landscape) {
+    --chat-share: minmax(59svh, auto);
+
+    &:not(:has(> .game-chat)) { --moves-share: minmax(0, 1fr); }
+
+    .moves-card { overflow-y: auto; }
+  }
+}

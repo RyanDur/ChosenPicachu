@@ -6,6 +6,8 @@
 
 .rounded-corners { border-radius: var(--radius); }
 
+.slightly-rounded { border-radius: var(--base-x-0_5); }
+
 .bottom-rounded-corners {
   border-end-start-radius: var(--radius);
   border-end-end-radius: var(--radius);

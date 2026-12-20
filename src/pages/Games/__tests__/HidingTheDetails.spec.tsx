@@ -20,10 +20,10 @@ describe('hiding the details of a chess game', () => {
     expect(await movesCardFold.hideButton()).toBeVisible();
   });
 
-  test('should say the button controls the Moves card', async () => {
+  test('should say the button controls what holds the Moves card', async () => {
     open('?games-board=new');
 
-    expect(await movesCardFold.panelControlled()).toBe(await chessBoard.movesCard());
+    expect(await movesCardFold.panelControlled()).toContainElement(await chessBoard.movesCard());
   });
 
   test('should offer to show the details, with the focus still there, once they are hidden', async () => {

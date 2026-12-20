@@ -4,8 +4,8 @@ import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
 import {
-  chartsPage, chessDashboard, chessGame, documentScrollY, friendsTab, openAChessGame, playerSeat, recordPage,
-  standInFriends, standInGames, standInLichess, violationsOf
+  chartsPage, chessDashboard, chessGame, documentScrollY, friendsTab, gameChat, openAChessGame, playerSeat,
+  recordPage, standInFriends, standInGames, standInLichess, violationsOf
 } from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -114,6 +114,22 @@ test('a game against the computer has no accessibility violations', async ({page
 
   expect(violationsOf(signedOut)).toEqual([]);
   expect(violationsOf(open)).toEqual([]);
+});
+
+test('a game against a person has no accessibility violations with lines in its chat', async ({page, context}) => {
+  await standInLichess.answersFor(context, 'Ryan_D');
+  const game = await standInGames.opensFor(context, {opponent: 'person'});
+  game.says('hi');
+  game.says('good luck');
+  await standInGames.listsOneGoing(context, 'person');
+  await chessDashboard.opens(page);
+  await playerSeat.signsIn(page);
+  await chessDashboard.goesOnWithTheirGame(page);
+  await expect(gameChat.linesWith(page, 'iris_mori')).toHaveCount(2);
+
+  const results = await new AxeBuilder({page}).withTags(standards).analyze();
+
+  expect(violationsOf(results)).toEqual([]);
 });
 
 test('the record has no accessibility violations with its folds open', async ({page}) => {

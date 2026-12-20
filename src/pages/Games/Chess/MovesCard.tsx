@@ -5,7 +5,6 @@ import {useChessGame} from './Context';
 import {DrawOffer} from './DrawOffer';
 import {GameMenu} from './GameMenu';
 import {gameSetUp} from './gameSetUp';
-import {movesCardId} from './movesCardId';
 import {movesInTheList} from './movesInTheList';
 import {MovesSoFar} from './MovesSoFar';
 import './MovesCard.css';
@@ -18,7 +17,7 @@ export const MovesCard: FC = () => {
     maybe(playing ? movesCard.current : undefined).map(card => movesInTheList.bringsIntoView(card, moveShown));
   }, [playing, moveShown]);
 
-  return <section ref={movesCard} id={movesCardId} className="moves-card card club-outlined rounded-corners"
+  return <section ref={movesCard} className="moves-card card club-outlined rounded-corners"
     aria-labelledby="chess-moves-name">
     <header className="moves-card-head">
       <h3><span id="chess-moves-name" className="serif sub-title bold">Moves</span>{reading.hasEnded() &&
