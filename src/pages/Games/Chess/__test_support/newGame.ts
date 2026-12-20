@@ -57,7 +57,7 @@ const startButton = async (): Promise<HTMLElement> =>
   within(await card()).findByRole('button', {name: 'Start a game'});
 
 const friendField = async (): Promise<HTMLElement> =>
-  within(await card()).findByRole('searchbox', {name: 'Friend'});
+  within(await card()).findByRole('combobox', {name: 'Friend'});
 
 const challengeButton = async (): Promise<HTMLElement> =>
   within(await card()).findByRole('button', {name: 'Challenge'});
@@ -78,6 +78,9 @@ export const newGame = {
   online: (): Promise<void> => chooses(where, 'online'),
   local: (): Promise<void> => chooses(where, 'local'),
   friendField,
+  suggested: async (): Promise<(string | null)[]> => within(
+    within(await card()).getByRole('listbox', {hidden: true})
+  ).queryAllByRole('option', {hidden: true}).map(name => name.getAttribute('value')),
   forFriend: async (name: string): Promise<void> => {
     await userEvent.clear(await friendField());
     await userEvent.type(await friendField(), name);

@@ -18,7 +18,8 @@ type Sent = Ready | Asking | Heard;
 type TurnedBack =
   | {readonly type: 'noFriend'}
   | {readonly type: 'ownName'}
-  | {readonly type: 'notAPlayersName'; readonly friend: string};
+  | {readonly type: 'notAPlayersName'; readonly friend: string}
+  | {readonly type: 'notInTheList'; readonly friend: string};
 
 export type Challenge = {readonly player: string; readonly turnedBack: Maybe<TurnedBack>; readonly sent: Sent};
 
@@ -28,6 +29,7 @@ export type ChallengeChange =
   | {readonly type: 'friendNotChosen'}
   | {readonly type: 'ownNameChosen'}
   | {readonly type: 'notAPlayersName'; readonly friend: string}
+  | {readonly type: 'notInTheList'; readonly friend: string}
   | {readonly type: 'otherGameChosen'}
   | {readonly type: 'playerChanged'; readonly player: string};
 
@@ -60,6 +62,7 @@ const reduce = (challenge: Challenge, change: ChallengeChange): Challenge => uni
   ownNameChosen: (): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'ownName'})}),
   notAPlayersName: ({friend}): Challenge =>
     ({...challenge, turnedBack: some<TurnedBack>({type: 'notAPlayersName', friend})}),
+  notInTheList: ({friend}): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'notInTheList', friend})}),
   otherGameChosen: (): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent)}),
   playerChanged: ({player}): Challenge => initial(player)
 });
@@ -119,7 +122,8 @@ const sentSaid = (sent: Sent): string => unions.caseOf(sent, 'type', {
 const turnedBackSaid = (turnedBack: TurnedBack): string => unions.caseOf(turnedBack, 'type', {
   noFriend: (): string => 'Choose a friend first.',
   ownName: (): string => 'You can’t challenge yourself.',
-  notAPlayersName: ({friend}): string => notSentSaid('noSuchPlayer', friend)
+  notAPlayersName: ({friend}): string => notSentSaid('noSuchPlayer', friend),
+  notInTheList: ({friend}): string => `${friend} is not in your list. Follow them on the Friends tab first.`
 });
 
 const said = ({turnedBack, sent}: Challenge): string => turnedBack.map(turnedBackSaid).orElse(sentSaid(sent));
@@ -132,6 +136,7 @@ export const challenges = {
   friendNotChosen: (): ChallengeChange => ({type: 'friendNotChosen'}),
   ownNameChosen: (): ChallengeChange => ({type: 'ownNameChosen'}),
   notAPlayersName: (friend: string): ChallengeChange => ({type: 'notAPlayersName', friend}),
+  notInTheList: (friend: string): ChallengeChange => ({type: 'notInTheList', friend}),
   otherGameChosen: (): ChallengeChange => ({type: 'otherGameChosen'}),
   playerChanged: (player: string): ChallengeChange => ({type: 'playerChanged', player}),
   isAsking,

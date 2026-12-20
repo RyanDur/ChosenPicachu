@@ -7,6 +7,7 @@ import {asked} from '../asked';
 import {chessPlaces} from '../chessPlaces';
 import {useWrittenOnceStill} from '../useWrittenOnceStill';
 import {playersOnLichess, usePlayer, WhyNoFriends, WhyNotFollowed, WhyNotKnown} from '../lichess';
+import {useNewGame} from '../useNewGame';
 import {friendPages} from './friendPages';
 import {Change, Following, friendsKnown, LastPlayed, WhyMissing} from './friendsKnown';
 import {TheFriends} from './theFriends';
@@ -50,7 +51,10 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const [held, dispatch] = useReducer(friendsKnown.reduce, friendsKnown.atFirst(player));
   const known = friendsKnown.about(held, player);
   const listed = friendsKnown.listedIn(known);
-  const mayAsk = isShown && friendsPermission('follow:read') === 'given';
+  const {against} = useNewGame();
+  const mayRead = friendsPermission('follow:read') === 'given';
+  const mayAsk = isShown && mayRead;
+  const mayAskForTheList = mayRead && (isShown || against === 'friend');
   const location = useLocation();
   const {key: visit} = location;
   const settledAt = useSettledAt();
@@ -143,7 +147,9 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   useWrittenOnceStill(writes, unwritten);
   const clearsTheSearch = useEffectEvent(writes);
 
-  useEffect(() => mayAsk ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAsk]);
+  useEffect(
+    () => mayAskForTheList ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAskForTheList]
+  );
   useEffect(() => mayAsk
     ? () => dispatch(friendsKnown.told(player, friendsKnown.tabLeft()))
     : undefined, [player, mayAsk]);
