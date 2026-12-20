@@ -99,6 +99,8 @@ const isOutOfReach = (): void =>
 
 const opener = (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Sign in'});
 
+const openerIfAny = (): HTMLElement | null => screen.queryByRole('button', {name: 'Sign in'});
+
 const dialog = (): HTMLElement => screen.getByRole('dialog', {name: 'Sign in'});
 
 const opens = async (): Promise<void> => userEvent.click(await opener());
@@ -192,7 +194,7 @@ export const signIn = {
   keepsOnlyForTheTab: storageRefused.onTheComputer, keepsNothingMore: storageRefused.whenWriting,
   forgetsNothing: storageRefused.whenRemoving,
   answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
-  isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack, goesTo, holdsItsAnswer,
+  isOutOfReach, opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, comesBack, goesTo, holdsItsAnswer,
   asksToBeKept, asksNotToBeKept, cancels, whatLichessWillAsk,
   signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab, signsOutInAnotherTab,
   opensTheAccount,

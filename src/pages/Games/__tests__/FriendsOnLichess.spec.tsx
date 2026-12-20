@@ -485,6 +485,22 @@ describe('asking Lichess for leave to read who a player follows', () => {
     expect(await signIn.player('Ryan_D')).toBeVisible();
   });
 
+  test('should say it is signing in when the sign-in ends in another tab before Lichess answers', async () => {
+    const {lets} = signIn.holdsItsAnswer();
+    signIn.accessTaken();
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    const left = await leavesToApprove();
+    signIn.comesBack(left, {code: 'given'});
+    await signIn.says('Asking Lichess who you follow.');
+
+    signIn.signsOutInAnotherTab(left);
+
+    expect(await signIn.says('Signing in…')).toBeVisible();
+    expect(signIn.openerIfAny()).toBeNull();
+    lets.answer();
+    expect(await signIn.player('Ryan_D')).toBeVisible();
+  });
+
   test('should sign in whoever approved when the player has signed out meanwhile', async () => {
     const {lets} = signIn.holdsItsAnswer('Grace');
     signIn.accessTaken();
