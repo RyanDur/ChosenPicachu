@@ -5,7 +5,6 @@ import {classes} from '@components';
 import {Paths} from '@navigation';
 import {useCarriedAddress} from '@navigation/search-params';
 import {KeptGamesContext, useKeptGames} from './kept';
-import {usePlayer} from './lichess';
 import {ChessGameContext} from './Context';
 import {ChessDashboard} from './ChessDashboard';
 import {ChessGame} from './ChessGame';
@@ -17,8 +16,7 @@ import './ChessClub.css';
 
 const ChessRoom: FC = () => {
   const {asked, id} = useBoardAsked();
-  const {isKept, isAnothers} = useKeptGames();
-  const {whenSignedOut} = usePlayer();
+  const {isKept, isOfWhoJustLeft} = useKeptGames();
   const plainDashboard = useCarriedAddress().without(chessPlaces.gameNames).toward(Paths.games).address;
   const {shown} = useMovesCard();
   const opens = asked === chessPlaces.newGame || isKept(asked);
@@ -29,7 +27,7 @@ const ChessRoom: FC = () => {
       {opens && <MovesCardFold/>}
     </header>
     {opens ? <ChessGameContext key={id} id={id}><ChessGame/></ChessGameContext> : <ChessDashboard/>}
-    {whenSignedOut(({justNow}) => justNow && isAnothers(asked) && <Navigate replace to={plainDashboard}/>)}
+    {isOfWhoJustLeft(asked) && <Navigate replace to={plainDashboard}/>}
   </article>;
 };
 
