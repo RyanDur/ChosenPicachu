@@ -1,0 +1,94 @@
+import {waitFor} from '@testing-library/react';
+import {Paths} from '@navigation';
+import {environment} from '@transport';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {newGame} from '../Chess/__test_support/newGame';
+import {KeptGame, keptGames} from '../Chess/kept';
+import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
+
+const finished: KeptGame = {
+  type: 'computer', level: 6, side: 'black', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',
+  moves: [{from: 'e2', to: 'e4'}], ending: {type: 'resigned', side: 'black'}
+};
+
+const boardOf = (id: string): string => `${Paths.games}?games-board=${id}#chess-game`;
+
+const opensTheBoardOf = async (game: KeptGame) => {
+  lichessGame.streamsAt(environment.lichessDomain);
+  const browser = signIn.siteBrowser();
+  keptGames.writeTo(browser.tab(), game);
+  signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+  signIn.gamesAt(boardOf(game.id), signIn.asItIs, browser);
+  await chessBoard.gameFound();
+  return browser;
+};
+
+describe('playing the computer again', () => {
+  test('should ask Lichess for the same level and color', async () => {
+    const asked = newGame.lichessStarts('aNewGame');
+    await opensTheBoardOf(finished);
+
+    await chessBoard.chooseFromTheMenu('Play again');
+
+    await waitFor(() => expect(asked).toEqual([{level: '6', color: 'black'}]));
+  });
+
+  test('should open the new game', async () => {
+    newGame.lichessStarts('aNewGame');
+    await opensTheBoardOf(finished);
+
+    await chessBoard.chooseFromTheMenu('Play again');
+
+    await waitFor(() => expect(signIn.address()).toBe(boardOf('aNewGame')));
+    expect(chessBoard.saidIfAny('You resigned. The computer wins.')).toBeNull();
+  });
+
+  test('should keep the new game beside the finished one', async () => {
+    newGame.lichessStarts('aNewGame');
+    const browser = await opensTheBoardOf(finished);
+
+    await chessBoard.chooseFromTheMenu('Play again');
+
+    await waitFor(() => expect(keptGames.readFrom(browser.tab()).map(({games}) => games.map(({id}) => id)).orElse([]))
+      .toEqual(expect.arrayContaining(['Xe0KZgVJ', 'aNewGame'])));
+  });
+
+  test('should not be offered while the game is on', async () => {
+    await opensTheBoardOf({...finished, ending: undefined});
+
+    expect(await chessBoard.menuOffers()).not.toContain('Play again');
+  });
+
+  test('should say why, and leave the result in place, when Lichess does not start one', async () => {
+    newGame.lichessAnswers(429);
+    await opensTheBoardOf(finished);
+
+    await chessBoard.chooseFromTheMenu('Play again');
+
+    expect(await chessBoard.resultSaid('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(await chessBoard.resultSaid('You resigned. The computer wins.')).toBeVisible();
+  });
+
+  test('should be heard when Lichess does not start one', async () => {
+    newGame.lichessIsOutOfReach();
+    await opensTheBoardOf(finished);
+
+    await chessBoard.chooseFromTheMenu('Play again');
+
+    await waitFor(async () => expect(await chessBoard.heard())
+      .toBe('Lichess did not answer, so no game opened here. Try again in a minute.'));
+  });
+
+  test('should ask Lichess once, however often the player chooses it', async () => {
+    const {asked, starts} = newGame.lichessHoldsItsAnswer();
+    await opensTheBoardOf(finished);
+    await chessBoard.chooseFromTheMenu('Play again');
+
+    await chessBoard.chooseFromTheMenu('Play again');
+
+    starts('aNewGame');
+    await waitFor(() => expect(signIn.address()).toBe(boardOf('aNewGame')));
+    expect(asked).toHaveLength(1);
+  });
+});

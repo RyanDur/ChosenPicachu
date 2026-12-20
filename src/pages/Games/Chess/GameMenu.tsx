@@ -8,6 +8,7 @@ import {useChessGame} from './Context';
 import {chessPlaces} from './chessPlaces';
 import {gameMenuId} from './gameMenuId';
 import {gameSetUp} from './gameSetUp';
+import {PlayTheComputerAgain} from './PlayTheComputerAgain';
 import {useMovesCard} from './useMovesCard';
 import './GameMenu.css';
 
@@ -51,6 +52,9 @@ export const GameMenu: FC = () => {
       {playedHere && reading.hasEnded() && <Entry>
         <CarriedLink className={linkLook} to={chessPlaces.toGame(chessPlaces.newGame)}
           leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>
+      </Entry>}
+      {kind.type === 'computer' && reading.hasEnded() && <Entry>
+        <PlayTheComputerAgain level={kind.level} side={kind.side} onClick={closesItsMenu}/>
       </Entry>}
       <Entry>
         <CarriedLink className={linkLook} to={chessPlaces.dashboard}
