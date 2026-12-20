@@ -93,6 +93,8 @@
 
 .club-ruled-above { border-block-start: var(--hairline) solid var(--club-line); }
 
+.club-ruled-between > * + * > * { border-block-start: var(--hairline) solid var(--club-line); }
+
 .club-dimmable[aria-disabled="true"] {
   border-color: var(--club-line);
   color: var(--club-rule);
