@@ -13,6 +13,9 @@ const notAllowed = 'Lichess did not allow that move, so your piece is back where
 
 const notAnswered = 'Lichess did not answer, so your move may not have been played. If it was, the board will show it.';
 
+const signInChanged = 'Your sign-in changed before Lichess took that move, so your piece is back where it was. '
+  + 'Make the move again.';
+
 const readyToCastle = 'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5';
 
 const pawnAboutToArrive = 'a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 b8c6';
@@ -90,6 +93,18 @@ describe('playing a move against the computer', () => {
     await chessBoard.press('e7');
 
     expect(await chessBoard.resultSaid('That piece is Black’s, and it is White’s move.')).toBeVisible();
+    expect(sending.sent).toEqual([]);
+  });
+
+  test('should wait until Lichess has shown where the game stands', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const sending = lichessGame.movesAt(lichess);
+    signIn.gamesAt(`${Paths.games}?games-board=Xe0KZgVJ#chess-game`, signIn.asItIs, browserOfThePlayer());
+    await streams.live();
+
+    await chessBoard.pressInTurn('d2', 'd4');
+
+    expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
     expect(sending.sent).toEqual([]);
   });
 
@@ -208,6 +223,17 @@ describe('a move Lichess does not take', () => {
     await waitFor(() => expect(signIn.saysIfAny('Your Lichess sign-in has ended. Sign in again.')).toBeVisible());
   });
 
+  test('should not say the sign-in changed when it has ended', async () => {
+    const {sending} = await opensTheBoard();
+    await chessBoard.whitePlays();
+
+    await sending.refuses(401);
+
+    expect(await chessBoard.resultSaid('That game is kept for the player who played it. ' +
+      'Sign in as that player to open it.')).toBeVisible();
+    expect(chessBoard.saidIfAny(signInChanged)).toBeNull();
+  });
+
   test('should say the sign-in changed when the player has signed in again since', async () => {
     const {sending, browser} = await opensTheBoard();
     await chessBoard.whitePlays();
@@ -216,8 +242,7 @@ describe('a move Lichess does not take', () => {
 
     await sending.refuses(401);
 
-    expect(await chessBoard.resultSaid('Your sign-in changed before Lichess took that move, ' +
-      'so your piece is back where it was. Make the move again.')).toBeVisible();
+    expect(await chessBoard.resultSaid(signInChanged)).toBeVisible();
   });
 
   test('should let the player move again', async () => {

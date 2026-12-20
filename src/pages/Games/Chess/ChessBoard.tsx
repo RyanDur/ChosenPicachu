@@ -19,10 +19,10 @@ const offerLook: Readonly<Record<Offer, string>> = {
 };
 
 export const ChessBoard: FC = () => {
-  const {kind, played, reading, dispatch} = useChessGame();
+  const {kind, played, reading, hasHeardFromLichess, dispatch} = useChessGame();
   const {place} = played;
   const playedHere = gameSetUp.isPlayedHere(kind);
-  const mayMove = gameSetUp.mayMove(kind, reading);
+  const mayMove = gameSetUp.mayMove(kind, reading, hasHeardFromLichess);
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
     if (event.key === 'Escape') dispatch(game.letGo());
