@@ -11,9 +11,9 @@ const anonymously = 'Both players share this screen. The game is kept as an anon
 export const KeptWhere: FC = () => {
   const {blocked} = useKeptGames();
   const {whenSignedIn, whenSigningIn, whenSignedOut} = usePlayer();
-  return not(blocked) && <span className="paragraph muted-ink">
+  return not(blocked) && <p className="paragraph muted-ink">
     {whenSignedIn(() => inYourBoards)}
     {whenSigningIn(() => anonymously)}
     {whenSignedOut(() => anonymously)}
-  </span>;
+  </p>;
 };
