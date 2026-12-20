@@ -1,16 +1,18 @@
-import {useContext} from 'react';
-import {empty, not} from '@ryandur/sand';
+import {ReactNode, useContext} from 'react';
+import {empty, maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Friend, FriendsPermission, usePlayer} from '../lichess';
 import {FriendPage, friendPages} from './friendPages';
-import {FriendsKnown, friendsKnown, WhyMissing} from './friendsKnown';
+import {FriendsKnown, friendsKnown, LastPlayed, WhyMissing} from './friendsKnown';
 import {TheFriends} from './theFriends';
 import {useFriendsAsked} from './useFriendsAsked';
 
-type Friends = Pick<FriendsKnown, 'lastPlayed' | 'stoppedAsking'> & {
+type Friends = Pick<FriendsKnown, 'stoppedAsking'> & {
   readonly needsApproval: boolean;
   readonly said: string;
   readonly opened: FriendPage<Friend>;
+  readonly whenRated: (friend: Friend, show: (rating: number) => ReactNode, unrated: () => ReactNode) => ReactNode;
+  readonly whenHeard: (name: string, show: (heard: LastPlayed) => ReactNode, unheard: () => ReactNode) => ReactNode;
 };
 
 const missingSaid: Record<WhyMissing, string> = {
@@ -42,7 +44,8 @@ export const useFriends = (): Friends => {
       notListed: ({why}): string => missingSaid[why]
     }),
     opened: friendPages.opened(friendsKnown.listedIn(known), page),
-    lastPlayed,
-    stoppedAsking
+    stoppedAsking,
+    whenRated: ({rapid}, show, unrated) => maybe(rapid).map(show).orElse(unrated()),
+    whenHeard: (name, show, unheard) => maybe(lastPlayed.get(name)).map(show).orElse(unheard())
   };
 };
