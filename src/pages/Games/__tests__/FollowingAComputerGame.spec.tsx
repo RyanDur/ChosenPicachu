@@ -231,18 +231,21 @@ describe('two tabs on the same game', () => {
 
     await chessBoard.pressInTurn('d2', 'd4');
 
-    await waitFor(() => expect(sending.sent).toEqual(['d2d4']));
+    expect(await sending.sentInAll(1)).toEqual(['d2d4']);
     expect(await streams.live()).toBe(followed);
   });
 
   test('should take no move in the second once Lichess tells the first that the game has ended', async () => {
     const {sending, followed} = await opensTwoTabs();
+    const askedToStart = newGame.lichessAnswers(429);
     followed.sends(lichessGame.state('e2e4 e7e5', 'resign', 'black'));
     expect(await chessBoard.resultSaid('You resigned. The computer wins.')).toBeVisible();
 
     await chessBoard.pressInTurn('d2', 'd4');
 
     expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
+    await chessBoard.chooseFromTheMenu('Play again');
+    await waitFor(() => expect(askedToStart).toHaveLength(1));
     expect(sending.sent).toEqual([]);
   });
 
@@ -250,24 +253,30 @@ describe('two tabs on the same game', () => {
     const streams = lichessGame.streamsAt(lichess);
     const sending = lichessGame.movesAt(lichess);
     opensATabIn(browserOf('Ryan_D', playersMove));
-    await streams.live();
+    const stream = await streams.live();
     await boardWaits();
 
     await chessBoard.pressInTurn('d2', 'd4');
 
     expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
-    expect(sending.sent).toEqual([]);
+    stream.sends(lichessGame.full('e2e4 e7e5'));
+    await boardTakesMoves();
+    await chessBoard.pressInTurn('c2', 'c4');
+    expect(await sending.sentInAll(1)).toEqual(['c2c4']);
   });
 
   test('should wait for Lichess in the second once it takes over', async () => {
-    const {sending, first} = await opensTwoTabs();
+    const {streams, sending, first} = await opensTwoTabs();
     first.closes();
     await boardWaits();
 
     await chessBoard.pressInTurn('d2', 'd4');
 
     expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
-    expect(sending.sent).toEqual([]);
+    (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
+    await boardTakesMoves();
+    await chessBoard.pressInTurn('c2', 'c4');
+    expect(await sending.sentInAll(1)).toEqual(['c2c4']);
   });
 
   test('should not ask what a pawn becomes while the second waits for Lichess', async () => {
