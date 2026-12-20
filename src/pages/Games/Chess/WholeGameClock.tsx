@@ -1,16 +1,16 @@
 import {ChangeEvent, FC, useId} from 'react';
 import {maybe, notEmpty} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {classes} from '@components';
 import {AmountField} from './AmountField';
 import {clockLimits, useClockChosen} from './clock';
+import {clockFieldLook} from './clockFieldLook';
 import {limitsMet, useLimitMet} from './limitMet';
 import {useTooFastOnline} from './useTooFastOnline';
 
 const amountsAtFirst = {seconds: 30, minutes: 15, hours: 1};
 
 const unit = schema.literalUnion('seconds', 'minutes', 'hours');
-
-const fieldLook = 'clock-field card club-outlined rounded-corners paragraph reachable';
 
 export const WholeGameClock: FC = () => {
   const {
@@ -45,13 +45,15 @@ export const WholeGameClock: FC = () => {
       {unitChosen === 'seconds'
         ? <>
           <label htmlFor={secondsId}>Each player starts with</label>
-          <select id={secondsId} className={fieldLook} value={amount} onChange={picksSeconds}>
+          <select id={secondsId} className={classes.of('clock-field', clockFieldLook)} value={amount}
+            onChange={picksSeconds}>
             {clockLimits.seconds.map(offered => <option key={offered} value={offered}>{offered}</option>)}
           </select>
         </>
         : <AmountField label="Each player starts with" value={amount} min={1} max={most} onTyped={startsWith}/>}
       <label className="off-screen" htmlFor={unitId}>Unit</label>
-      <select id={unitId} className={fieldLook} value={unitChosen} onChange={picksUnit}>
+      <select id={unitId} className={classes.of('clock-field', clockFieldLook)} value={unitChosen}
+        onChange={picksUnit}>
         {Object.keys(amountsAtFirst).map(offered => <option key={offered} value={offered}>{offered}</option>)}
       </select>
       <AmountField label="Added after each move" value={secondsAdded} min={0} max={clockLimits.mostSecondsAdded}

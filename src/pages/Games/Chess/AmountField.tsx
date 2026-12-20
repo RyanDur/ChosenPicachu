@@ -1,5 +1,7 @@
 import {ChangeEvent, FC, useId, useState} from 'react';
 import {maybe} from '@ryandur/sand';
+import {classes} from '@components';
+import {clockFieldLook} from './clockFieldLook';
 
 type AmountFieldProps = {
   readonly label: string;
@@ -22,7 +24,7 @@ export const AmountField: FC<AmountFieldProps> = ({label, value, min, max, whenE
   return <>
     <label htmlFor={id}>{label}</label>
     <input type="number" id={id} min={min} max={max} step={1} inputMode="numeric"
-      className="clock-amount card club-outlined rounded-corners paragraph reachable"
+      className={classes.of('clock-amount', clockFieldLook)}
       value={isEmptied ? '' : String(value)} onChange={typed} onBlur={() => setIsEmptied(false)}/>
   </>;
 };
