@@ -14,7 +14,7 @@ import {
   ColumnOpening,
   HowWeWillKnow,
   MenuListings,
-  ResizeRecipe,
+  ResizeListings,
   RowOpening,
   RowListings,
   StoryThisPartBuilds,
@@ -39,7 +39,7 @@ const recipes: Record<Tutorial, FC> = {
   column: ColumnListings,
   row: RowListings,
   menu: MenuListings,
-  resize: ResizeRecipe
+  resize: ResizeListings
 };
 
 const introductions: Record<Tutorial, string> = {
