@@ -44,7 +44,6 @@ const start = ({lichessRequests, lichess, token, level, side}: Asked): Result.As
     .map(({id}): StartedGame => ({id, side}))
     .or(error => asyncFailure(maybe(reasons[error]).orElse('refused')));
 
-// a server in trouble may have played the move, so only an answer about the move refuses it
 const reasonsNotPlayed: Partial<Record<HTTPError, WhyNotPlayed>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
