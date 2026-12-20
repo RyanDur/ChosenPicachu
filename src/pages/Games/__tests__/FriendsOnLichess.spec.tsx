@@ -1,4 +1,4 @@
-import {waitFor, within} from '@testing-library/react';
+import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
@@ -39,7 +39,7 @@ describe('the players someone follows on Lichess', () => {
 
     expect(await friendsTab.names()).toEqual(['marco_egret', 'Iris_Mori']);
     expect(appAddress.shown()).toBe(friendsTab.address);
-    expect(within(await friendsTab.row('Iris_Mori')).getByRole('cell', {name: '1498'})).toBeVisible();
+    expect(await friendsTab.saysBeside('Iris_Mori', '1498')).toBeVisible();
   });
 
   test('should be one part of the page, not two of one name', async () => {
@@ -56,7 +56,7 @@ describe('the players someone follows on Lichess', () => {
 
     opensAs(both);
 
-    expect(within(await friendsTab.row('vera_petrov')).getByRole('cell', {name: 'no rapid games'})).toBeVisible();
+    expect(await friendsTab.saysBeside('vera_petrov', 'no rapid games')).toBeVisible();
   });
 
   test('should say Lichess is being asked until it answers', async () => {
