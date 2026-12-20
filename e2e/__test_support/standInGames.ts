@@ -69,7 +69,7 @@ const listsOneFinished = async (context: BrowserContext): Promise<void> => {
   await context.route('**/lichess/api/games/user/*', route => route.fulfill({
     contentType: 'application/x-ndjson',
     body: lineFor({
-      id: firstGame, variant: 'standard', status: 'resign', winner: 'black', lastMoveAt: 1, lastFen: afterOneMove,
+      id: firstGame, variant: 'standard', status: 'resign', winner: 'black', lastMoveAt: 1, moves: 'e4', lastFen: afterOneMove,
       players: {white: {user: player}, black: computer}
     })
   }));
