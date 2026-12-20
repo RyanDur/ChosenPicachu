@@ -66,7 +66,7 @@ const saidOf = (ending: Ending, {named, namedWithin, wins}: Players): string => 
       + 'The game is a draw.'
     : `${named(side)} ran out of time. ${wins(pieces.otherSide(side))}.`,
   drawnWithNoReason: (): string => 'The game is a draw.',
-  calledOff: (): string => 'The game was called off before both sides had moved. Nobody wins.',
+  calledOff: (): string => 'The game was called off. Nobody wins.',
   over: ({winner}): string => `The game is over. ${maybe(winner).map(wins).orElse('Nobody wins')}.`,
   stalemated: (): string => 'Stalemate. The game is a draw.',
   tooFewPieces: (): string => 'Neither side has the pieces to give checkmate. The game is a draw.',
