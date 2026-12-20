@@ -1,6 +1,7 @@
 import {asyncFailure, asyncSuccess, has, maybe, Maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
+import {unions} from '@components/unions';
 import {decoded, http, HTTPError} from '@transport';
 import {PlayersTimeLeft} from '../clock';
 import {keptJson} from '../keptJson';
@@ -69,6 +70,7 @@ const over = schema.object({
     lastMoveAt: schema.number,
     lastFen: schema.string,
     moves: schema.string,
+    source: schema.string,
     players: schema.object({required: {white: finishedSeat, black: finishedSeat}})
   },
   optional: {winner: side, ...lichessClock.finished}
@@ -109,12 +111,17 @@ const hiddenIn = (written: unknown): Maybe<string> => maybe(goingNow.decode(writ
 const endedAt = (lastFen: string, moves: string): Maybe<Position> => fen.readFrom(lastFen)
   .map((position): Position => ({...position, movesPlayed: moves.split(' ').filter(move => has(move)).length}));
 
+const staysListed = (opponent: Opponent, source: string): boolean => unions.caseOf(opponent, 'type', {
+  computer: (): boolean => true,
+  person: (): boolean => source === 'friend'
+});
+
 const finishedIn = (line: string, player: string): Maybe<GameFinished> =>
   keptJson.readBy(over)(line).mBind(({
-    id, players, status, winner, lastMoveAt: lastPlayed, lastFen, moves, ...timed
+    id, players, source, status, winner, lastMoveAt: lastPlayed, lastFen, moves, ...timed
   }) =>
     opponents.sittingIn(players, player)
-      .mBind(playing => maybe(playing.opponent.type === 'computer' ? playing : undefined))
+      .mBind(playing => maybe(staysListed(playing.opponent, source) ? playing : undefined))
       .and(endedAt(lastFen, moves)).mBind(([playing, position]) =>
         maybe(reportedEnding.from({status, winner, toMove: position.turn}))
           .map((ending): GameFinished => ({
@@ -130,7 +137,6 @@ const stillGoing = ({lichessRequests, lichess, token, leaving}: Asked): Result.A
     .map(({nowPlaying}): StillGoing =>
       ({going: readable(nowPlaying.map(goingIn)), hidden: readable(nowPlaying.map(hiddenIn))}));
 
-// Lichess never rates a game against its computer, so only casual games are asked for
 const finishedOnes = new URLSearchParams({
   max: newest,
   rated: 'false',
