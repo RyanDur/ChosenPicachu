@@ -1,0 +1,208 @@
+import {waitFor} from '@testing-library/react';
+import {Paths} from '@navigation';
+import {tabbing} from '@pages/Demos/__test_support/tab-to';
+import {environment} from '@transport';
+import {challengesWaiting} from '../Chess/__test_support/challengesWaiting';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
+import {sentChallenges} from '../Chess/lichess/__test_support/sentChallenges';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
+
+const lichess = environment.lichessDomain;
+
+const marcosGame = 'games-board=Xe0KZgVJ';
+
+const gone = 'marco_egret’s challenge is no longer there.';
+
+const isChallenged = async (sent: Parameters<typeof sentChallenges.waiting>[0] = {}) => {
+  const streams = sentChallenges.streamsAt(lichess);
+  const accepting = sentChallenges.acceptsAt(lichess);
+  const games = lichessGame.streamsAt(lichess);
+  const browser = signIn.siteBrowser();
+  signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+  signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+  const stream = await streams.live();
+  stream.sends(sentChallenges.waiting(sent));
+  await challengesWaiting.card();
+  return {stream, accepting, games};
+};
+
+const accepts = async () => {
+  const challenged = await isChallenged();
+  await challengesWaiting.presses('Accept');
+  await challenged.accepting.sentInAll(1);
+  return challenged;
+};
+
+const isInTheGame = () => waitFor(() => expect(signIn.address()).toContain(marcosGame));
+
+const goesBack = async () => {
+  await chessBoard.followFromTheMenu('Back to the dashboard');
+  await waitFor(() => expect(signIn.address()).not.toContain(marcosGame));
+};
+
+describe('accepting a challenge', () => {
+  test('should open the game, with the color that was left to the player', async () => {
+    const {accepting, games} = await accepts();
+
+    await accepting.takes();
+
+    await isInTheGame();
+    (await games.live()).sends(lichessGame.full('', {
+      side: 'black', opponent: {id: 'marco_egret', name: 'marco_egret'}
+    }));
+    expect(await chessDashboard.says(/You play black\.$/)).toBeVisible();
+    expect(accepting.sent).toEqual(['Xe0KZgVJ']);
+  });
+
+  test('should be asked only once while Lichess answers', async () => {
+    const {accepting, games} = await accepts();
+
+    await challengesWaiting.presses('Accept');
+
+    expect(await challengesWaiting.button('Accept')).toHaveAttribute('aria-disabled', 'true');
+    await accepting.takes();
+    await games.live();
+    expect(accepting.sent).toHaveLength(1);
+  });
+
+  test('should open the game as soon as it starts, and not again when Lichess answers', async () => {
+    const {stream, accepting, games} = await accepts();
+
+    stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
+    await isInTheGame();
+    (await games.live()).sends(lichessGame.full('', {side: 'black'}));
+    await goesBack();
+    await accepting.takes();
+
+    await waitFor(() => expect(challengesWaiting.areNone()).toBe(true));
+    expect(signIn.address()).not.toContain(marcosGame);
+  });
+
+  test('should not open the game again when it starts after Lichess answered', async () => {
+    const {stream, accepting, games} = await accepts();
+
+    await accepting.takes();
+    await isInTheGame();
+    (await games.live()).sends(lichessGame.full('', {side: 'black'}));
+    await goesBack();
+    stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
+    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+
+    expect(await challengesWaiting.names()).toEqual(['iris_mori challenges you']);
+    expect(signIn.address()).not.toContain(marcosGame);
+  });
+
+  test('should stay on the dashboard when the player accepts it somewhere else', async () => {
+    const {stream} = await isChallenged();
+
+    stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
+    await waitFor(() => expect(challengesWaiting.areNone()).toBe(true));
+    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+
+    expect(await challengesWaiting.names()).toEqual(['iris_mori challenges you']);
+    expect(signIn.address()).not.toContain(marcosGame);
+  });
+
+  test('should say the challenge is gone when Lichess no longer has it', async () => {
+    const {accepting} = await accepts();
+
+    await accepting.refuses(404);
+
+    expect(await challengesWaiting.said(gone)).toBeVisible();
+    expect(challengesWaiting.areNone()).toBe(true);
+  });
+
+  test('should keep the challenge when Lichess is busy', async () => {
+    const {accepting} = await accepts();
+
+    await accepting.refuses(429);
+
+    expect(await challengesWaiting.said('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(await challengesWaiting.button('Accept')).not.toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should open the game that starts though Lichess did not answer', async () => {
+    const {stream, accepting} = await accepts();
+    await accepting.goesSilent();
+    expect(await challengesWaiting.said('Lichess did not answer. Try again.')).toBeVisible();
+
+    stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
+
+    await isInTheGame();
+  });
+
+  test('should end the sign-in when Lichess refuses it', async () => {
+    const {accepting} = await accepts();
+
+    await accepting.refuses(401);
+
+    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(challengesWaiting.areNone()).toBe(true);
+  });
+});
+
+describe('a challenge this site can’t play', () => {
+  test('should say a game too fast for this site can be accepted on Lichess', async () => {
+    await isChallenged({speed: 'bullet'});
+
+    expect(await chessDashboard.says('This game is too fast to play here. You can accept it on Lichess.')).toBeVisible();
+    expect(await challengesWaiting.buttonNames()).not.toContain('Accept');
+  });
+
+  test('should say a game that is not standard chess can’t be played here', async () => {
+    await isChallenged({variant: 'chess960'});
+
+    expect(await chessDashboard.says('This game is not standard chess, so it can’t be played here.')).toBeVisible();
+    expect(await challengesWaiting.buttonNames()).not.toContain('Accept');
+  });
+});
+
+describe('the focus when a challenge leaves', () => {
+  test('should go to the next challenge', async () => {
+    const {stream, accepting} = await accepts();
+    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+    await challengesWaiting.card('iris_mori');
+
+    await accepting.refuses(404);
+
+    await waitFor(async () => expect(await challengesWaiting.button('Accept', 'iris_mori')).toHaveFocus());
+  });
+
+  test('should go to the Play heading when there is no other', async () => {
+    const {stream} = await accepts();
+
+    stream.sends(sentChallenges.canceled());
+
+    await waitFor(() => expect(chessDashboard.playHeading()).toHaveFocus());
+  });
+
+  test('should go to the next challenge when the one that has it is taken back', async () => {
+    const {stream} = await isChallenged();
+    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+    await challengesWaiting.card('iris_mori');
+    await tabbing.to(await challengesWaiting.button('Accept'));
+
+    stream.sends(sentChallenges.canceled());
+
+    await waitFor(async () => expect(await challengesWaiting.button('Accept', 'iris_mori')).toHaveFocus());
+    expect(await challengesWaiting.names()).toEqual(['iris_mori challenges you']);
+  });
+
+  test('should not be taken while nothing on the page has it', async () => {
+    await isChallenged();
+
+    expect(document.body).toHaveFocus();
+  });
+
+  test('should stay where it is once it has left the challenge', async () => {
+    const {stream} = await accepts();
+    await signIn.opensTheAccount();
+
+    stream.sends(sentChallenges.canceled());
+
+    await waitFor(() => expect(challengesWaiting.areNone()).toBe(true));
+    expect(await signIn.player('Ryan_D')).toHaveFocus();
+  });
+});

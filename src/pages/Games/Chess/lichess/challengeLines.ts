@@ -71,11 +71,13 @@ const sentIn = (line: string, player: string): Maybe<Sent> => keptJson.readBy(se
       isNew: has(compat)
     })));
 
+const takenBackIn = (line: string): Maybe<string> =>
+  keptJson.readBy(takenBack)(line).map(({challenge}) => challenge.id);
+
 // a challenge's id becomes its game's
-const goneIn = (line: string): Maybe<string> => keptJson.readBy(takenBack)(line).map(({challenge}) => challenge.id)
-  .or(() => keptJson.readBy(started)(line).map(({game}) => game.id));
+const startedIn = (line: string): Maybe<string> => keptJson.readBy(started)(line).map(({game}) => game.id);
 
 // the empty line Lichess sends every seven seconds comes after every challenge that was waiting
 const isListWhole = (line: string): boolean => not(has(line.trim()));
 
-export const challengeLines = {sentIn, goneIn, isListWhole};
+export const challengeLines = {sentIn, takenBackIn, startedIn, isListWhole};

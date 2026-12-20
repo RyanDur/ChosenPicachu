@@ -1,9 +1,9 @@
-import {waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {server} from '@__test_support/server';
 import {Clock, TimeLeft} from '../../clock';
+import {heldAnswers} from './heldAnswers';
 import {lichessStreams} from './lichessStreams';
 
 type Line = Record<string, unknown>;
@@ -83,34 +83,11 @@ const refuses = (lichess: string, token: string): void =>
       ? HttpResponse.json({error: 'no such token'}, {status: 401})
       : undefined));
 
-const holdsItsAnswers = (address: string, named: string) => {
-  const sent: string[] = [];
-  const answers: ((answer: Response) => void)[] = [];
-  server.use(http.post(address, ({params}) => {
-    sent.push(String(params[named]));
-    return new Promise<Response>(resolve => answers.push(resolve));
-  }));
-  const answered = async (answer: Response): Promise<void> => {
-    await waitFor(() => expect(answers).not.toHaveLength(0));
-    answers.splice(0).forEach(hear => hear(answer));
-  };
-  return {
-    sent,
-    sentInAll: (count: number): Promise<readonly string[]> => waitFor(() => {
-      expect(sent).toHaveLength(count);
-      return sent;
-    }),
-    takes: (): Promise<void> => answered(HttpResponse.json({ok: true})),
-    refuses: (status = 400): Promise<void> => answered(HttpResponse.json({error: 'no'}, {status})),
-    goesSilent: (): Promise<void> => answered(HttpResponse.error())
-  };
-};
+const movesAt = (lichess: string) => heldAnswers.at(`${lichess}/api/board/game/:id/move/:move`, 'move');
 
-const movesAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/:id/move/:move`, 'move');
+const resignationsAt = (lichess: string) => heldAnswers.at(`${lichess}/api/board/game/:id/resign`, 'id');
 
-const resignationsAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/:id/resign`, 'id');
-
-const drawAnswersAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/:id/draw/:answer`, 'answer');
+const drawAnswersAt = (lichess: string) => heldAnswers.at(`${lichess}/api/board/game/:id/draw/:answer`, 'answer');
 
 export const lichessGame = {
   person, someoneWithoutAnAccount, movesAt, resignationsAt, drawAnswersAt, state, offersADraw, declinesTheDraw,

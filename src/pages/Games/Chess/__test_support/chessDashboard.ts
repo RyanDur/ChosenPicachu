@@ -11,7 +11,9 @@ const boards = async (listed: BoardsListed): Promise<HTMLElement> => screen.find
 
 const part = (name: string): Promise<HTMLElement> => screen.findByRole('region', {name});
 
-const says = (words: string): Promise<HTMLElement> => screen.findByText(words);
+const says = (words: string | RegExp): Promise<HTMLElement> => screen.findByText(words);
+
+const playHeading = (): HTMLElement => screen.getByRole('heading', {name: 'Play'});
 
 const showsOnThePage = (words: string): Promise<HTMLElement> => screen.findByText(words, {ignore: 'output, output *'});
 
@@ -78,7 +80,7 @@ const removes = async (card: HTMLElement): Promise<void> =>
 const continues = async (card: HTMLElement): Promise<void> => userEvent.click(continueOf(card));
 
 export const chessDashboard = {
-  part, says, showsOnThePage, saysIfAny, headings, starts, cards, diagrams, diagramSaid, continuesTheFirst,
+  part, says, playHeading, showsOnThePage, saysIfAny, headings, starts, cards, diagrams, diagramSaid, continuesTheFirst,
   replaysTheFirst, tagsOfTheFirst, timeOfTheFirst, linkOfTheFirst, hasNoBoards, boardsHeading, heard, firstOf, wordsOn,
   headingOf, linkOf, continueOf, replayOf, removeOf, removeOffered, keepItOf, removes, continues
 };
