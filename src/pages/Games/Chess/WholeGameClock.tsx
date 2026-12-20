@@ -47,7 +47,7 @@ export const WholeGameClock: FC = () => {
   };
 
   return <>
-    <p className="clock-rows paragraph">
+    <section className="clock-rows paragraph">
       {unitChosen === 'seconds'
         ? <>
           <label htmlFor={secondsId}>Each player starts with</label>
@@ -65,7 +65,7 @@ export const WholeGameClock: FC = () => {
       <AmountField label="Added after each move" value={secondsAdded} min={0} max={clockLimits.mostSecondsAdded}
         onChange={adds}/>
       <span className="muted-ink">seconds</span>
-    </p>
+    </section>
     <output className="caption refusal-ink">{maybe(limitsMet.said(limitMet), notEmpty).orElse(enoughSaid)}</output>
     <p className="caption muted-ink">Added seconds keep a long game from ending only because a clock ran out. Zero is
       fine.</p>

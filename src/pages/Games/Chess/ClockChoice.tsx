@@ -1,14 +1,14 @@
 import {FC, useId} from 'react';
 import {classes} from '@components';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
-import {clocks, useClockChosen} from './clock';
+import {ClockKind, clocks, useClockChosen} from './clock';
 import {EachMoveClock} from './EachMoveClock';
 import {limitsMet, useLimitMet} from './limitMet';
 import {useTooFastOnline} from './useTooFastOnline';
 import {WholeGameClock} from './WholeGameClock';
 import './ClockChoice.css';
 
-const kinds: readonly Choice<'none' | 'whole' | 'move'>[] = [
+const kinds: readonly Choice<ClockKind>[] = [
   {words: 'no clock', value: 'none'}, {words: 'whole game', value: 'whole'}, {words: 'each move', value: 'move'}
 ];
 
@@ -19,7 +19,7 @@ export const ClockChoice: FC = () => {
   const menuId = useId();
   const titleId = useId();
   const inWords = clocks.said(clock);
-  const picksAKind = (chosen: 'none' | 'whole' | 'move'): void => {
+  const picksAKind = (chosen: ClockKind): void => {
     dispatch(limitsMet.cleared());
     chooses({'games-clock': chosen});
   };
