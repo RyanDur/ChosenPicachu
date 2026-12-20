@@ -40,7 +40,7 @@ export const ClockChoice: FC<ClockChoiceProps> = ({isOnline}) => {
     </button>
     <section id={menuId} popover="auto" className="clock-menu card club-outlined rounded-corners lifted"
       aria-labelledby={titleId}>
-      <p className="clock-title serif sub-title bold" id={titleId}>Clock</p>
+      <h4 className="clock-title serif sub-title bold" id={titleId}>Clock</h4>
       <LegendLook.Provider value="off-screen">
         <PillGlider className="clock-kinds" label="The kind of clock" name="clock" choices={kinds} chosen={kind}
           onChosen={picksAKind}/>
@@ -50,10 +50,10 @@ export const ClockChoice: FC<ClockChoiceProps> = ({isOnline}) => {
         {kind === 'whole' && <WholeGameClock enoughSaid={enoughSaid}/>}
         {kind === 'move' && <EachMoveClock/>}
       </section>
-      <p className="clock-foot club-grounded club-ruled-above">
+      <section className="clock-foot club-grounded club-ruled-above">
         <button type="button" popoverTarget={menuId} popoverTargetAction="hide"
           className="clock-done club-pressable borderless rounded-corners paragraph bold reachable">Done</button>
-      </p>
+      </section>
     </section>
   </fieldset>;
 };

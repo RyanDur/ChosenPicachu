@@ -36,6 +36,13 @@ describe('choosing a clock', () => {
     expect(await clockMenu.opener()).toHaveAccessibleName('The clock: no clock. Change it.');
   });
 
+  test('should be found by its heading in the menu', async () => {
+    signIn.gamesAt(Paths.games);
+    await clockMenu.opener();
+
+    expect(clockMenu.title()).toBeInTheDocument();
+  });
+
   test('should say the clock in words', async () => {
     signIn.gamesAt(Paths.games);
 
