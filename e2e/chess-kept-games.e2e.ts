@@ -202,6 +202,7 @@ test('players who reload a timed game go on with the time they had left', async 
   await expect(chessGame.clock(page, 'White’s clock')).toHaveText('14:56');
 
   await page.reload();
+  await siteFrame(page).hydrated();
 
   await expect(chessGame.clock(page, 'White’s clock')).toHaveText('14:56');
   await page.clock.runFor(2000);
