@@ -77,13 +77,19 @@ const heardFrom = (draws: Draws, heard: DrawHeard): Draws => {
 
 const asking = (draws: Draws, asked: DrawAsked): Draws => ({...draws, asked});
 
-const taken = (draws: Draws, asked: DrawAsked, shown: readonly Move[]): Draws => {
-  if (draws.asked !== asked) return draws;
-  if (asked === 'offering') return {...draws, asked: 'offered'};
-  if (asked === 'accepting') return {...draws, asked: 'accepted'};
-  const offer = maybe(draws.offer).map((before): DrawOffer => ({...before, stands: false})).orElse(undefined);
-  return {...draws, offer, asked: undefined, declined: {by: 'player', at: shown.length}};
+const whenTaken: Readonly<Record<DrawAsked, (draws: Draws, shown: readonly Move[]) => Draws>> = {
+  offering: draws => ({...draws, asked: 'offered'}),
+  accepting: draws => ({...draws, asked: 'accepted'}),
+  declining: (draws, shown) => ({
+    ...draws,
+    offer: maybe(draws.offer).map((before): DrawOffer => ({...before, stands: false})).orElse(undefined),
+    asked: undefined,
+    declined: {by: 'player', at: shown.length}
+  })
 };
+
+const taken = (draws: Draws, asked: DrawAsked, shown: readonly Move[]): Draws =>
+  draws.asked === asked ? whenTaken[asked](draws, shown) : draws;
 
 const notTaken = (draws: Draws): Draws => ({...draws, asked: undefined});
 
@@ -107,10 +113,12 @@ const toSend = ({asked}: Draws): Maybe<DrawAsked> =>
 const unheard = ({asked}: Draws): Maybe<Unheard> =>
   maybe(asked === 'offered' || asked === 'accepted' ? asked : undefined);
 
+const whoDeclined: Readonly<Record<Declined['by'], News>> = {player: 'youDeclined', opponent: 'theyDeclined'};
+
 const news = (draws: Draws, shown: readonly Move[]): Maybe<News> => isWaiting(draws)
   ? some<News>('waiting')
   : maybe(draws.declined).mBind(({by, at}) => maybe(at === shown.length ? by : undefined))
-    .map((by): News => by === 'player' ? 'youDeclined' : 'theyDeclined');
+    .map((by): News => whoDeclined[by]);
 
 const said = (draws: Draws, shown: readonly Move[], opponent: string): string => {
   const sentences: Record<News, string> = {

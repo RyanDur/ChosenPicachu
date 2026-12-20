@@ -6,7 +6,7 @@ import {TimeLeft} from '../clock';
 import {NotKept} from '../kept';
 import {WhyNotTaken} from '../lichess';
 import {drawFailures} from './drawFailures';
-import {DrawAsked, Draws, draws} from './draws';
+import {DrawAsked, Draws, draws, Unheard} from './draws';
 import {GameClock, gameClock} from './gameClock';
 import {notPlayed} from './notPlayed';
 import {notResigned} from './notResigned';
@@ -182,13 +182,18 @@ const drawNotTaken = (open: OpenGame, {asked, why}: DrawNotTaken): OpenGame => o
   ? drawExplained(open, drawFailures.said(asked, why))
   : open;
 
-const drawUnheard = (open: OpenGame): OpenGame => draws.unheard(open.draws).map(unheard => {
-  if (unheard === 'offered') return drawExplained(open, drawFailures.unheardSaid(unheard));
-  const told = draws.notTaken(open.draws);
-  return draws.isOffered(told, open.played.moves)
-    ? drawExplained(open, drawFailures.unheardSaid(unheard))
-    : {...open, draws: told};
-}).orElse(open);
+const whenUnheard: Readonly<Record<Unheard, (open: OpenGame) => OpenGame>> = {
+  offered: open => drawExplained(open, drawFailures.unheardSaid('offered')),
+  accepted: open => {
+    const told = draws.notTaken(open.draws);
+    return draws.isOffered(told, open.played.moves)
+      ? drawExplained(open, drawFailures.unheardSaid('accepted'))
+      : {...open, draws: told};
+  }
+};
+
+const drawUnheard = (open: OpenGame): OpenGame =>
+  draws.unheard(open.draws).map(unheard => whenUnheard[unheard](open)).orElse(open);
 
 type Reduced<Action> = (open: OpenGame, action: Action) => OpenGame;
 
