@@ -3,6 +3,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {FreshBrowser} from '@__test_support/freshBrowser';
+import {heldClock} from '@__test_support/heldClock';
 import {friendsTab} from '../Chess/__test_support/friendsTab';
 import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {lichessSearch} from '../Chess/lichess/__test_support/lichessSearch';
@@ -12,6 +13,8 @@ import {signIn} from '../Chess/lichess/__test_support/signIn';
 const twoPermissions = ['board:play', 'follow:read'];
 
 const all = [...twoPermissions, 'follow:write'];
+
+const longerThanTypingSettles = 400;
 
 const browserOf = (permissions: readonly string[]): FreshBrowser => {
   const browser = signIn.siteBrowser();
@@ -25,6 +28,8 @@ const opensAs = (permissions: readonly string[], at = friendsTab.address) =>
 const comesFromHome = (at: string) => signIn.gamesAfter(Paths.home, at, browserOf(all));
 
 const searchedFor = (words: string): string => `${friendsTab.address}&games-friends-search=${words}`;
+
+afterEach(() => vi.useRealTimers());
 
 beforeEach(() => {
   listedGames.areAt(environment.lichessDomain, {});
@@ -118,6 +123,36 @@ describe('searching the players someone follows', () => {
     expect(await friendsTab.field()).toHaveValue('');
   });
 
+  test('should keep the caret where the player edits, across the write', async () => {
+    lichessSearch.finds({});
+    opensAs(all);
+    await friendsTab.searchesFor('imori');
+    await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('imori')));
+    await friendsTab.typesAt(1, 'r');
+    await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('irmori')));
+
+    await friendsTab.typesWhereTheCaretIs('x');
+
+    expect(await friendsTab.field()).toHaveValue('irxmori');
+  });
+
+  test('should leave the search Back reaches inside the pause as it was', async () => {
+    heldClock.hold();
+    lichessSearch.finds({});
+    followedPlayers.areAt(followedPlayers.manyOf(20));
+    comesFromHome(searchedFor('fri'));
+    await friendsTab.list();
+    await friendsTab.turnsTo('Next');
+    await friendsTab.keepsTyping('e');
+
+    await friendsTab.goesBackWhileTyping();
+    await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('fri')));
+    await heldClock.moves(longerThanTypingSettles);
+
+    expect(appAddress.shown()).toBe(searchedFor('fri'));
+    expect(await friendsTab.field()).toHaveValue('fri');
+  });
+
   test('should stay on as the pages turn', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(20));
     opensAs(all, searchedFor('fri'));
@@ -140,6 +175,7 @@ describe('searching the players someone follows', () => {
   });
 
   test('should show the search the player goes back to', async () => {
+    lichessSearch.finds({});
     followedPlayers.areAt(followedPlayers.manyOf(20));
     comesFromHome(searchedFor('fri'));
     await friendsTab.list();
