@@ -1,0 +1,355 @@
+import {waitFor, within} from '@testing-library/react';
+import {Paths} from '@navigation';
+import {environment} from '@transport';
+import {appAddress} from '@__test_support/address';
+import {FreshBrowser} from '@__test_support/freshBrowser';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {friendsTab} from '../Chess/__test_support/friendsTab';
+import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
+import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
+import {listedGames} from '../Chess/lichess/__test_support/listedGames';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
+
+const {someone, manyOf, linesOf} = followedPlayers;
+
+const lichess = environment.lichessDomain;
+
+const both = ['board:play', 'follow:read'];
+
+const browserOf = (permissions: readonly string[]): FreshBrowser => {
+  const browser = signIn.siteBrowser();
+  signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp', permissions);
+  return browser;
+};
+
+const opensAs = (permissions: readonly string[], at = friendsTab.address) =>
+  signIn.gamesAt(at, signIn.asItIs, browserOf(permissions));
+
+describe('the players someone follows on Lichess', () => {
+  beforeEach(() => {
+    listedGames.areAt(lichess, {});
+  });
+
+  test('should be on the Friends tab, in Lichess’s order', async () => {
+    followedPlayers.areAt([someone('marco_egret', 1611), someone('Iris_Mori', 1498)]);
+    opensAs(both, Paths.games);
+
+    await friendsTab.opens('Friends');
+
+    expect(await friendsTab.names()).toEqual(['marco_egret', 'Iris_Mori']);
+    expect(appAddress.shown()).toBe(friendsTab.address);
+    expect(within(await friendsTab.row('Iris_Mori')).getByRole('cell', {name: '1498'})).toBeVisible();
+  });
+
+  test('should say when one has no rapid games', async () => {
+    followedPlayers.areAt([someone('vera_petrov')]);
+
+    opensAs(both);
+
+    expect(within(await friendsTab.row('vera_petrov')).getByRole('cell', {name: 'no rapid games'})).toBeVisible();
+  });
+
+  test('should say Lichess is being asked until it answers', async () => {
+    const held = followedPlayers.areHeld();
+
+    opensAs(both);
+
+    await held.next();
+    expect(await signIn.says('Asking Lichess who you follow.')).toBeVisible();
+  });
+
+  test('should say so when the player follows nobody', async () => {
+    followedPlayers.areAt([]);
+
+    opensAs(both);
+
+    expect(await signIn.says('You follow nobody on Lichess yet. Follow a player there, and they are listed here.'))
+      .toBeVisible();
+  });
+
+  test('should say Lichess is busy', async () => {
+    followedPlayers.areRefused(429);
+
+    opensAs(both);
+
+    expect(await signIn.says(
+      'Lichess is busy, so the players you follow are missing here. Reload the page in a minute to ask again.'
+    )).toBeVisible();
+  });
+
+  test('should say Lichess did not answer', async () => {
+    followedPlayers.areRefused(500);
+
+    opensAs(both);
+
+    expect(await signIn.says(
+      'Lichess did not answer, so the players you follow are missing here. Reload the page in a minute to ask again.'
+    )).toBeVisible();
+  });
+
+  test('should not be counted as a whole list when Lichess stops partway', async () => {
+    followedPlayers.areCutShort(manyOf(9));
+
+    opensAs(both);
+
+    expect(await signIn.says('Lichess stopped before the end of your list, so some players may be missing here. ' +
+      'Reload the page in a minute to ask again.')).toBeVisible();
+    expect(await signIn.says('Showing 1 to 8.')).toBeVisible();
+  });
+
+  test('should not be offered to someone signed out', async () => {
+    signIn.gamesAt(friendsTab.address);
+
+    expect(await chessDashboard.part('Play')).toBeVisible();
+    expect(friendsTab.tabsIfAny()).toBeNull();
+  });
+
+  test('should leave the plain address when the player goes back to their games', async () => {
+    followedPlayers.areAt(manyOf(9));
+    opensAs(both, `${friendsTab.address}&games-friends-page=2`);
+
+    await friendsTab.opens('Games');
+
+    expect(await chessDashboard.part('Play')).toBeVisible();
+    expect(appAddress.shown()).toBe(Paths.games);
+  });
+});
+
+describe('the pages of the players someone follows', () => {
+  beforeEach(() => {
+    listedGames.areAt(lichess, {});
+  });
+
+  test('should show eight at a time, and the page in the address', async () => {
+    followedPlayers.areAt(manyOf(23));
+    opensAs(both);
+    expect(await signIn.says('Showing 1 to 8 of 23.')).toBeVisible();
+
+    await friendsTab.turnsTo('Page 2');
+
+    expect(await signIn.says('Showing 9 to 16 of 23.')).toBeVisible();
+    expect(appAddress.shown()).toBe(`${friendsTab.address}&games-friends-page=2`);
+    expect(friendsTab.page('Page 2')).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('should leave the number out of the address on the first page', async () => {
+    followedPlayers.areAt(manyOf(9));
+    opensAs(both, `${friendsTab.address}&games-friends-page=2`);
+    await friendsTab.list();
+
+    await friendsTab.turnsTo('Previous');
+
+    expect(appAddress.shown()).toBe(friendsTab.address);
+  });
+
+  test('should keep the keyboard on Next when there is no page after', async () => {
+    followedPlayers.areAt(manyOf(9));
+    opensAs(both);
+    await friendsTab.list();
+
+    await friendsTab.turnsTo('Next');
+
+    await waitFor(() => expect(friendsTab.page('Next')).toHaveAttribute('aria-disabled', 'true'));
+    expect(friendsTab.page('Next')).toHaveFocus();
+  });
+
+  test('should show the last page when the address asks for one past it', async () => {
+    followedPlayers.areAt(manyOf(9));
+
+    opensAs(both, `${friendsTab.address}&games-friends-page=7`);
+
+    expect(await signIn.says('Showing 9 to 9 of 9.')).toBeVisible();
+  });
+
+  test('should not be there when one page holds them all', async () => {
+    followedPlayers.areAt(manyOf(8));
+
+    opensAs(both);
+
+    await friendsTab.list();
+    expect(friendsTab.pagesIfAny()).toBeNull();
+  });
+});
+
+describe('when someone last played a player they follow', () => {
+  beforeEach(() => {
+    listedGames.areAt(lichess, {});
+  });
+
+  test('should be said once Lichess has answered', async () => {
+    followedPlayers.areAt([someone('marco_egret'), someone('iris_mori')]);
+    followedPlayers.playedAt({marco_egret: Date.now()});
+
+    opensAs(both);
+
+    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
+    await waitFor(async () => expect(await friendsTab.lastPlayed('iris_mori')).toBe('never with you'));
+  });
+
+  test('should be asked only about the players on show', async () => {
+    followedPlayers.areAt(manyOf(9));
+    const asked = followedPlayers.playedAt({});
+
+    opensAs(both);
+
+    await waitFor(async () => expect(await friendsTab.lastPlayed('friend_8')).toBe('never with you'));
+    expect(asked).not.toContain('friend_9');
+  });
+
+  test('should be kept while the player looks at their games', async () => {
+    followedPlayers.areAt([someone('marco_egret')]);
+    const asked = followedPlayers.playedAt({marco_egret: Date.now()});
+    opensAs(both);
+    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
+    await friendsTab.opens('Games');
+
+    await friendsTab.opens('Friends');
+
+    expect(await friendsTab.lastPlayed('marco_egret')).toBe('today');
+    expect(asked).toEqual(['marco_egret']);
+  });
+
+  test('should not be asked about the next player when Lichess is busy', async () => {
+    followedPlayers.areAt([someone('marco_egret'), someone('iris_mori')]);
+    const asked = followedPlayers.gamesRefused(429);
+
+    opensAs(both);
+
+    await waitFor(async () => expect(await friendsTab.lastPlayed('iris_mori')).toBe('not known'));
+    expect(asked).toEqual(['marco_egret']);
+  });
+});
+
+describe('leaving the players someone follows before Lichess has answered', () => {
+  beforeEach(() => {
+    listedGames.areAt(lichess, {});
+  });
+
+  test('should drop the question about a player when the page turns', async () => {
+    followedPlayers.areAt(manyOf(9));
+    const games = followedPlayers.gamesAreHeld();
+    opensAs(both);
+    const first = await games.next();
+
+    await friendsTab.turnsTo('Next');
+
+    expect((await games.next(2)).friend).toBe('friend_9');
+    expect(first.isDropped()).toBe(true);
+  });
+
+  test('should let a move through when a game opens, and ask for the list again after', async () => {
+    const held = followedPlayers.areHeld();
+    const streams = lichessGame.streamsAt(lichess);
+    const moves = lichessGame.movesAt(lichess);
+    signIn.gamesAfter(Paths.home, `${Paths.games}?games-board=Xe0KZgVJ#chess-game`, browserOf(both));
+    (await streams.live()).sends(lichessGame.full(''));
+    await chessBoard.followFromTheMenu('Back to the dashboard');
+    await friendsTab.opens('Friends');
+    const list = await held.next();
+
+    await appAddress.back();
+    await appAddress.back();
+    (await streams.opens(2)).sends(lichessGame.full(''));
+    await chessBoard.whitePlays();
+
+    expect(await moves.sentInAll(1)).toEqual(['e2e4']);
+    expect(list.isDropped()).toBe(true);
+    await moves.takes();
+    await appAddress.forward();
+    await appAddress.forward();
+    (await held.next(2)).lets(linesOf([someone('marco_egret')]));
+    expect(await friendsTab.names()).toEqual(['marco_egret']);
+  });
+});
+
+describe('asking Lichess for leave to read who a player follows', () => {
+  beforeEach(() => {
+    listedGames.areAt(lichess, {});
+  });
+
+  const onlyTheGames = ['board:play'];
+
+  const leavesToApprove = async (keep = true) => {
+    const browser = signIn.siteBrowser();
+    if (keep) signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_before', onlyTheGames);
+    const visit = signIn.gamesAt(friendsTab.address, signIn.asItIs, browser);
+    await friendsTab.asksLichess();
+    await waitFor(() => expect(visit.leftFor()).toHaveLength(1));
+    visit.closes();
+    return {address: new URL(visit.leftFor()[0]), browser, page: visit.page};
+  };
+
+  test('should wait for the player to press', async () => {
+    const {leftFor} = opensAs(onlyTheGames);
+
+    expect(await friendsTab.approval()).toBeVisible();
+    expect(leftFor()).toEqual([]);
+    expect(friendsTab.listIfAny()).toBeNull();
+  });
+
+  test('should come back to the list, still kept on this computer', async () => {
+    signIn.answers();
+    signIn.accessTaken();
+    followedPlayers.areAt([someone('marco_egret')]);
+
+    const {closes, visitsInANewTab} = signIn.comesBack(await leavesToApprove(), {code: 'given'});
+
+    expect(await friendsTab.names()).toEqual(['marco_egret']);
+    expect(appAddress.shown()).toBe(friendsTab.address);
+    closes();
+    visitsInANewTab(friendsTab.address);
+    expect(await friendsTab.names()).toEqual(['marco_egret']);
+  });
+
+  test('should leave the player signed in and say nothing when they decline', async () => {
+    signIn.comesBack(await leavesToApprove(), {error: 'access_denied'});
+
+    expect(await friendsTab.approval()).toBeVisible();
+    expect(await signIn.player('Ryan_D')).toBeVisible();
+    expect(signIn.saysIfAny('You said no on Lichess, so you are still signed out.')).toBeNull();
+  });
+
+  test('should not ask again while Lichess is being told yes', async () => {
+    const {lets} = signIn.holdsItsAnswer();
+    signIn.accessTaken();
+    followedPlayers.areAt([someone('marco_egret')]);
+    signIn.comesBack(await leavesToApprove(), {code: 'given'});
+
+    expect(await signIn.says('Asking Lichess who you follow.')).toBeVisible();
+    expect(friendsTab.approvalIfAny()).toBeNull();
+    lets.answer();
+    expect(await friendsTab.names()).toEqual(['marco_egret']);
+  });
+
+  test('should say the approval did not come, and leave the player signed in', async () => {
+    signIn.answersWith(429);
+
+    signIn.comesBack(await leavesToApprove(), {code: 'given'});
+
+    expect(await signIn.says('Lichess is busy, so it has not approved this yet. Try again in a minute.')).toBeVisible();
+    expect(await signIn.player('Ryan_D')).toBeVisible();
+  });
+
+  test('should say the browser has no room for the approval, and keep the sign-in before it', async () => {
+    const taken = signIn.accessTaken();
+    signIn.answers('Ryan_D_longer');
+    const left = await leavesToApprove();
+    left.browser.fillsUp();
+
+    signIn.comesBack(left, {code: 'given'});
+
+    expect(await signIn.says('This browser has no more room to keep the approval. Remove a game and try again.'))
+      .toBeVisible();
+    expect(await signIn.player('Ryan_D')).toBeVisible();
+    expect(taken).toEqual(['Bearer lio_madeUp']);
+  });
+
+  test('should be asked again when Lichess says it has no leave', async () => {
+    followedPlayers.areRefused(403);
+
+    opensAs(both);
+
+    expect(await friendsTab.approval()).toBeVisible();
+  });
+});

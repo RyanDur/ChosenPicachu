@@ -1,5 +1,5 @@
 import {createServer, ServerResponse} from 'node:http';
-import type {BrowserContext} from '@playwright/test';
+import type {BrowserContext, Page} from '@playwright/test';
 
 type Side = 'white' | 'black';
 
@@ -75,7 +75,16 @@ const listsOneFinished = async (context: BrowserContext): Promise<void> => {
   }));
 };
 
+const askedFrom = (page: Page): readonly string[] => {
+  const asked: string[] = [];
+  page.on('request', request => {
+    if (request.url().includes('/lichess/api/account/playing')) asked.push(request.url());
+  });
+  return asked;
+};
+
 export const standInGames = {
+  askedFrom,
   listsOneGoing,
   listsOneFinished,
   address: `games/?games-board=${firstGame}#chess-game`,

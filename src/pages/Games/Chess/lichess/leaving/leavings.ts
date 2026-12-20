@@ -1,6 +1,5 @@
 import {unions} from '@components/unions';
 import {WhyNotLeft} from '../roundTrip';
-import {signInNotKept} from '../signInNotKept';
 
 export type Leaving = {readonly type: 'notRefused'} | {readonly type: 'refused'; readonly why: WhyNotLeft};
 
@@ -23,12 +22,7 @@ const closed = (): LeavingChange => ({type: 'closed'});
 
 const isRefused = ({type}: Leaving): boolean => type === 'refused';
 
-const reasons: Record<WhyNotLeft, string> = {
-  ...signInNotKept,
-  insecure: 'Signing in needs a secure page, one whose address starts with https.'
-};
-
-const said = (leaving: Leaving): string =>
+const said = (leaving: Leaving, reasons: Record<WhyNotLeft, string>): string =>
   unions.someCaseOf(leaving, 'type', {refused: ({why}): string => reasons[why]}).orElse('');
 
 export const leavings = {initial, reduce, tried, refused, closed, isRefused, said};

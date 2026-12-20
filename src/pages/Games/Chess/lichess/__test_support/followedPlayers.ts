@@ -1,0 +1,85 @@
+import {waitFor} from '@testing-library/react';
+import {http, HttpResponse} from 'msw';
+import {maybe, not} from '@ryandur/sand';
+import {environment} from '@transport';
+import {server} from '@__test_support/server';
+
+type Written = Record<string, unknown>;
+
+type Answer = {readonly friend: string; readonly lets: (answer: Response) => void; readonly isDropped: () => boolean};
+
+const following = `${environment.lichessDomain}/api/rel/following`;
+
+const playersGames = `${environment.lichessDomain}/api/games/user/:name`;
+
+const linesOf = (lines: readonly Written[]): HttpResponse<string> =>
+  new HttpResponse(lines.map(line => `${JSON.stringify(line)}\n`).join(''));
+
+const someone = (username: string, rating?: number): Written => ({
+  id: username.toLowerCase(), username, perfs: {
+    rapid: maybe(rating).map(known => ({games: 12, rating: known})).orElse({games: 0, rating: 1500})
+  }
+});
+
+const manyOf = (howMany: number): readonly Written[] =>
+  Array.from({length: howMany}, (_, at) => someone(`friend_${at + 1}`, 1500));
+
+const areAt = (followed: readonly Written[]): void => server.use(http.get(following, () => linesOf(followed)));
+
+const areRefused = (status: number): void =>
+  server.use(http.get(following, () => new HttpResponse(null, {status})));
+
+const areCutShort = (followed: readonly Written[]): void => {
+  const encoder = new TextEncoder();
+  server.use(http.get(following, () => new HttpResponse(new ReadableStream({
+    start: stream => {
+      followed.forEach(line => stream.enqueue(encoder.encode(`${JSON.stringify(line)}\n`)));
+      setTimeout(() => stream.error(new Error('the line went dead')), 20);
+    }
+  }))));
+};
+
+const friendAsked = (request: Request): string => maybe(new URL(request.url).searchParams.get('vs')).orElse('');
+
+const playedAt = (times: Readonly<Record<string, number>>): string[] => {
+  const asked: string[] = [];
+  server.use(http.get(playersGames, ({request}) => {
+    const friend = friendAsked(request);
+    if (friend) asked.push(friend);
+    return linesOf(maybe(times[friend]).map(lastMoveAt => [{id: 'iet0Heir', lastMoveAt}]).orElse([]));
+  }));
+  return asked;
+};
+
+const gamesRefused = (status: number): string[] => {
+  const asked: string[] = [];
+  server.use(http.get(playersGames, ({request}) => {
+    const friend = friendAsked(request);
+    if (not(friend)) return linesOf([]);
+    asked.push(friend);
+    return new HttpResponse(null, {status});
+  }));
+  return asked;
+};
+
+const heldAt = (address: string, isHeld: (request: Request) => boolean) => {
+  const answers: Answer[] = [];
+  server.use(http.get(address, ({request}) => isHeld(request)
+    ? new Promise<Response>(resolve => answers.push({
+      friend: friendAsked(request), lets: resolve, isDropped: () => request.signal.aborted
+    }))
+    : undefined));
+  return {
+    asked: (): readonly string[] => answers.map(({friend}) => friend),
+    next: (time = 1): Promise<Answer> => waitFor(() => {
+      expect(answers.length).toBeGreaterThanOrEqual(time);
+      return answers[time - 1];
+    })
+  };
+};
+
+export const followedPlayers = {
+  someone, manyOf, linesOf, areAt, areRefused, areCutShort, playedAt, gamesRefused,
+  areHeld: () => heldAt(following, () => true),
+  gamesAreHeld: () => heldAt(playersGames, request => friendAsked(request) !== '')
+};

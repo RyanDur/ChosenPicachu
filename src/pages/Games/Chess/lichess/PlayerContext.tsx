@@ -9,6 +9,7 @@ import {unions} from '@components/unions';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
 import {usePage} from '@page';
+import {approvalNotGiven} from './approvalNotGiven';
 import {playerSignIn, WhySignedOut} from './playerSignIn';
 import {signInNotKept} from './signInNotKept';
 import {ThePlayer} from './thePlayer';
@@ -39,6 +40,10 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
     unions.someCaseOf(signIn.now(), 'type', {signedOut: (): void => say(), justSignedOut: (): void => say()});
   }, [dispatchBanner, signIn]);
 
+  const sayWhyNotApproved = useCallback((why: WhySignedOut): void => {
+    if (why !== 'declined') dispatchBanner(bannerChange.raised(approvalNotGiven[why]));
+  }, [dispatchBanner]);
+
   const sayWhenSignInEnded = useCallback((why: string): void => {
     if (why === 'signInEnded') sayWhySignedOut(why);
   }, [sayWhySignedOut]);
@@ -46,7 +51,7 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
       void navigate(maybe(back.from).orElse(Paths.games), {replace: true});
-      back.signedIn.onFailure(sayWhySignedOut);
+      back.signedIn.onFailure(back.wasSignedIn ? sayWhyNotApproved : sayWhySignedOut);
     });
   });
 
@@ -77,6 +82,10 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
       tell(news);
     }),
     listsGames: leaving => signIn.listsGames({lichess, leaving}).onFailure(sayWhenSignInEnded),
+    friendsPermission: signIn.friendsPermission,
+    listsFriends: leaving => signIn.listsFriends({lichess, leaving}).onFailure(sayWhenSignInEnded),
+    lastPlayedWith: (friend, leaving) =>
+      signIn.lastPlayedWith({lichess, friend, leaving}).onFailure(sayWhenSignInEnded),
     signsOut: () => signIn.signsOut(lichess),
     signsOutOfBoth: () => {
       signIn.signsOutToLeave(lichess).onComplete(() => page.location.assign(`${lichess}/logout`));

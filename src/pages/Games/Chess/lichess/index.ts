@@ -1,5 +1,7 @@
 export type {WhyNotStarted, WhyNotTaken} from './computerGame';
-export type {GameAsked} from './playerSignIn';
+export {ApprovalQuestion} from './ApprovalQuestion';
+export type {Friend, FriendsListed, WhyNoFriends, WhyNotKnown} from './friendsOnLichess';
+export type {FriendsPermission, GameAsked} from './playerSignIn';
 export type {GameNews} from './followedGame';
 export {gamesMissingFor, type WhyMissing} from './gamesMissingFor';
 export type {GameOnLichess, GamesListed} from './gamesOnLichess';

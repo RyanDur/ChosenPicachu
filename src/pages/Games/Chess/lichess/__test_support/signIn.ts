@@ -170,8 +170,11 @@ const leavesTheAccessUnanswered = (): void =>
     return new HttpResponse(null);
   }));
 
-const keptByAnotherTab = ({browser}: {readonly browser: FreshBrowser}, name: string, token: string): void =>
-  browser.tab().localStorage.setItem('lichess-sign-in', JSON.stringify({token, name, ends: Date.now() + 3600000}));
+const keptByAnotherTab = (
+  {browser}: {readonly browser: FreshBrowser}, name: string, token: string, permissions?: readonly string[]
+): void => browser.tab().localStorage.setItem(
+  'lichess-sign-in', JSON.stringify({token, name, permissions, ends: Date.now() + 3600000})
+);
 
 const signsOutInAnotherTab = ({browser}: {readonly browser: FreshBrowser}): void =>
   browser.tab().localStorage.removeItem('lichess-sign-in');

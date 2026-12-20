@@ -1,0 +1,45 @@
+import type {BrowserContext} from '@playwright/test';
+import {maybe} from '@ryandur/sand';
+
+type Followed = {readonly name: string; readonly rapid?: number; readonly daysAgo?: number};
+
+const millisecondsInADay = 86_400_000;
+
+const lineFor = (line: object): string => `${JSON.stringify(line)}\n`;
+
+const lined = (lines: readonly object[]) => ({contentType: 'application/x-ndjson', body: lines.map(lineFor).join('')});
+
+const someone = ({name, rapid}: Followed): object => ({
+  id: name,
+  username: name,
+  perfs: {rapid: maybe(rapid).map(rating => ({games: 12, rating})).orElse({games: 0, rating: 1500})}
+});
+
+const lastGameWith = ({daysAgo}: Followed): readonly object[] =>
+  maybe(daysAgo).map(days => [{id: 'iet0Heir', lastMoveAt: Date.now() - days * millisecondsInADay}]).orElse([]);
+
+const follows = async (context: BrowserContext, followed: readonly Followed[]): Promise<void> => {
+  await context.route('**/lichess/api/rel/following', route => route.fulfill(lined(followed.map(someone))));
+  await context.route('**/lichess/api/games/user/*', route => {
+    const friend = new URL(route.request().url()).searchParams.get('vs');
+    return route.fulfill(lined(followed.filter(({name}) => name === friend).flatMap(lastGameWith)));
+  });
+};
+
+const named = ['marco_egret', 'iris_mori', 'quinn_young', 'vera_petrov', 'ana_lima', 'bjorn_dahl', 'chidi_okoro', 'dara_lynch'];
+
+const daysAgo = [0, 1, 2, 8, 22, 31, undefined, 400];
+
+export const standInFriends = {
+  follows,
+  mayNotBeRead: async (context: BrowserContext): Promise<void> => {
+    await context.route('**/lichess/api/rel/following', route =>
+      route.fulfill({status: 403, json: {error: 'Missing scope'}}));
+  },
+  manyOf: (howMany: number): readonly Followed[] => Array.from({length: howMany}, (_, at) => ({
+    name: at < named.length ? named[at] : `${named[at % named.length]}_${at}`,
+    rapid: at % 4 === 3 ? undefined : 1400 + at * 17,
+    daysAgo: daysAgo[at % daysAgo.length]
+  })),
+  address: 'games/?games-tab=friends'
+};
