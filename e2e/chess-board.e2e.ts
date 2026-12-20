@@ -282,7 +282,7 @@ test('a player whose pawn reaches the last row chooses what it becomes', async (
   const game = chessGame.region(page);
   await chessMoves.whiteReachesTheLastRow(game);
 
-  await page.getByRole('dialog', {name: 'The pawn becomes a'}).getByRole('button', {name: 'Queen'}).click();
+  await chessGame.becomes(page, 'Queen');
 
   await expect(game.getByRole('button', {name: 'b8, white queen', exact: true})).toBeFocused();
   await expect(game.getByRole('status')).toHaveText('White pawn, b7 to b8, becoming a queen. Black to move');
@@ -291,7 +291,7 @@ test('a player whose pawn reaches the last row chooses what it becomes', async (
 test('a player takes back a pawn’s move to the last row, and is back on the pawn each way', async ({page}) => {
   await openAChessGame(page);
   const game = chessGame.region(page);
-  const choice = page.getByRole('dialog', {name: 'The pawn becomes a'});
+  const choice = chessGame.promotion(page);
   const pawn = game.getByRole('button', {name: 'b7, white pawn', exact: true});
   await chessMoves.whiteReachesTheLastRow(game);
 

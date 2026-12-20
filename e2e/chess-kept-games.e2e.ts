@@ -2,8 +2,6 @@ import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chessDashboard, chessGame, chessMoves, openAChessGame, pressTab, siteFrame} from './__test_support';
 
-const promotion = (page: Page) => page.getByRole('dialog', {name: 'The pawn becomes a'});
-
 const kept = (page: Page) => chessDashboard.boards(page, 'Anonymous boards on this browser');
 
 test('players who go Back from a game find it on the dashboard', async ({page}) => {
@@ -142,7 +140,7 @@ test('a player on a move in the list stays on it when another tab plays', async 
 const askedWhatThePawnBecomes = async (page: Page, context: BrowserContext): Promise<Page> => {
   await openAChessGame(page);
   await chessMoves.whiteReachesTheLastRow(chessGame.board(page));
-  await expect(promotion(page)).toBeVisible();
+  await expect(chessGame.promotion(page)).toBeVisible();
   const otherTab = await context.newPage();
   await otherTab.goto(page.url());
   await siteFrame(otherTab).hydrated();
@@ -154,7 +152,7 @@ test('the question of what a pawn becomes closes when another tab plays instead'
 
   await chessMoves.pressed(chessGame.board(otherTab), /^d2,/, /^d4,/);
 
-  await expect(promotion(page)).toBeHidden();
+  await expect(chessGame.promotion(page)).toBeHidden();
   await expect(chessGame.board(page).getByRole('button', {name: 'd4, white pawn', exact: true})).toBeVisible();
   await expect(chessGame.board(page).getByRole('button', {name: /^b8,/})).toBeFocused();
 });
@@ -165,7 +163,7 @@ test('the question of what a pawn becomes closes when another tab ends the game'
   await chessGame.opensTheMenu(otherTab);
   await otherTab.getByRole('button', {name: 'White resigns'}).click();
 
-  await expect(promotion(page)).toBeHidden();
+  await expect(chessGame.promotion(page)).toBeHidden();
   await expect(page.getByRole('paragraph').filter({hasText: /^White resigned. Black wins.$/})).toBeVisible();
   await expect(chessGame.board(page).getByRole('button', {name: /^b8,/})).toBeFocused();
 });

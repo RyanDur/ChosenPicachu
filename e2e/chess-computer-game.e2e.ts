@@ -135,7 +135,7 @@ test('a player whose pawn reaches the last row against the computer chooses what
   await chessGame.square(page, 'b7').click();
   await chessGame.square(page, 'a8').click();
 
-  await page.getByRole('dialog', {name: 'The pawn becomes a'}).getByRole('button', {name: 'Queen'}).click();
+  await chessGame.becomes(page, 'Queen');
 
   await expect(chessGame.square(page, 'f6')).toHaveAccessibleName('f6, black knight');
   await expect(chessGame.square(page, 'a8')).toHaveAccessibleName('a8, white queen');
