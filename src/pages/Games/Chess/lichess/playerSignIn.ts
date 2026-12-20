@@ -145,6 +145,17 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     })
   }).orElse(asyncFailure<Why | NotAsked, T>('signedOut'));
 
+  const readsAsThePlayer = <T, Why>(
+    asks: (who: KeptSignIn) => Result.Async<T, Why | NotAsked>
+  ): Result.Async<T, Why | NotAsked> => {
+    const readsAs = (who: KeptSignIn): Result.Async<T, Why | NotAsked> => asks(who).or(why => {
+      if (why !== 'signInEnded') return asyncFailure<Why | NotAsked, T>(why);
+      tokenRefused(who.token);
+      return signedInAgain(who).map(readsAs).orElse(asyncFailure<Why | NotAsked, T>(why));
+    });
+    return asThePlayer<T, Why>(readsAs);
+  };
+
   const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhySignedOut> => {
     const replaced = keptSignIn.tokensIn(page);
     return keptSignIn.writeTo(page, signedIn, keep).either(
@@ -225,7 +236,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         waits: () => tell({type: 'followedBy', tab: 'another'})
       })
     }).orElse(() => undefined),
-    listsGames: lichess => asThePlayer<GamesListed, WhyNotListed>(({token, name}) =>
+    listsGames: lichess => readsAsThePlayer<GamesListed, WhyNotListed>(({token, name}) =>
       gamesOnLichess.list({lichessRequests, lichess, token, name})),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());
