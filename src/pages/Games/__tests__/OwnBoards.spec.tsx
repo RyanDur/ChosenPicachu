@@ -7,6 +7,8 @@ import {KeptGame, keptGames} from '../Chess/kept';
 
 const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
+const afterTwoMoves: KeptGame = {...afterOneMove, id: 'two', moves: [...afterOneMove.moves, {from: 'e7', to: 'e5'}]};
+
 const theGame = `${Paths.games}?games-board=one#chess-game`;
 
 const anothersSaid = 'That game is kept for the player who played it. Sign in as that player to open it.';
@@ -40,7 +42,38 @@ describe('whose a kept chess game is', () => {
   test('should list a game to its owner', async () => {
     opensAs('Ryan_D', aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}), Paths.games);
 
-    expect(await chessDashboard.diagrams()).toEqual(['The board after 1 move']);
+    expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move']);
+  });
+
+  test('should list a player’s own games above the anonymous ones', async () => {
+    opensAs('Ryan_D', aBrowserHolding(afterOneMove, {...afterTwoMoves, owner: 'Ryan_D'}), Paths.games);
+
+    expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 2 moves']);
+    expect(await chessDashboard.diagrams('Anonymous boards on this browser')).toEqual(['The board after 1 move']);
+    expect(await chessDashboard.headings()).toEqual([
+      'Boards', 'Your boards', 'White against Black', 'Anonymous boards on this browser', 'White against Black'
+    ]);
+  });
+
+  test('should say who a player’s own games are shown to', async () => {
+    opensAs('Ryan_D', aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}), Paths.games);
+
+    expect(await chessDashboard.says('Games you played at this screen while signed in. ' +
+      'This browser keeps them, and shows them only while you are signed in.')).toBeVisible();
+  });
+
+  test('should say how to have a game of one’s own when a signed-in player has none', async () => {
+    opensAs('Ryan_D', aBrowserHolding(afterOneMove), Paths.games);
+
+    expect(await chessDashboard.says('None yet. A game you play at this screen while signed in is kept here.'))
+      .toBeVisible();
+  });
+
+  test('should offer no list of one’s own while signed out', async () => {
+    opensSignedOut(aBrowserHolding(afterOneMove), Paths.games);
+
+    expect(await chessDashboard.headings())
+      .toEqual(['Boards', 'Anonymous boards on this browser', 'White against Black']);
   });
 
   test('should take names that differ only in their capitals for one player', async () => {
