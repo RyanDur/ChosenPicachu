@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {store} from '@components/store';
 import type {Page} from '@page';
 import {environment} from '@transport';
@@ -65,6 +65,15 @@ const storageOver = (kept: Kept, tellsOf: (written: Written) => void = () => und
   };
 };
 
+const isTheSameAs = (one: Hearing) => (other: Hearing): boolean =>
+  one.tab === other.tab && one.type === other.type && one.listener === other.listener;
+
+const leaves = (heard: readonly Hearing[], hearing: Hearing): readonly Hearing[] =>
+  heard.filter(other => not(isTheSameAs(hearing)(other)));
+
+const joins = (heard: readonly Hearing[], hearing: Hearing): readonly Hearing[] =>
+  heard.some(isTheSameAs(hearing)) ? heard : [...heard, hearing];
+
 const tells = (listener: EventListenerOrEventListenerObject, event: Event): void =>
   typeof listener === 'function' ? listener(event) : listener.handleEvent(event);
 
@@ -100,10 +109,9 @@ export const freshBrowser = (): FreshBrowser => {
           tellsTheTabs(other => other !== tab, new StorageEvent('storage', written)))),
         sessionStorage: storageOver(nothingKept()),
         addEventListener: (type: string, listener: EventListenerOrEventListenerObject) =>
-          heard.dispatch([...heard.state, {tab, type, listener}]),
+          heard.dispatch(joins(heard.state, {tab, type, listener})),
         removeEventListener: (type: string, listener: EventListenerOrEventListenerObject) =>
-          heard.dispatch(heard.state.filter(hearing =>
-            !(hearing.tab === tab && hearing.type === type && hearing.listener === listener))),
+          heard.dispatch(leaves(heard.state, {tab, type, listener})),
         dispatchEvent: event => {
           tellsTheTabs(itself => itself === tab, event);
           return true;
