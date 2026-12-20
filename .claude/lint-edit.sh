@@ -3,23 +3,44 @@
 [ -n "$CI" ] && exit 0
 cd "$CLAUDE_PROJECT_DIR" || exit 0
 command -v jq >/dev/null || { echo 'The lint-on-edit hook needs jq; install it to lint each file as it is written.' >&2; exit 1; }
+input=$(cat)
+edited=$(jq -r '.tool_input.file_path // empty' <<<"$input")
+changed=()
+if [ -n "$edited" ]; then
+  case "$edited" in
+    "$CLAUDE_PROJECT_DIR"/*) edited=${edited#"$CLAUDE_PROJECT_DIR"/} ;;
+    /*) exit 0 ;;
+  esac
+  [ -f "$edited" ] || exit 0
+  git check-ignore -q "$edited" || changed=("$edited")
+else
+  # a command doesn't say what it wrote, and Claude Code runs no PostToolUse after one that fails, so this reads every file written since the hook last looked
+  looked="${TMPDIR:-/tmp}/lint-edit-$(jq -r '.session_id // "none"' <<<"$input")"
+  [ -f "$looked" ] || { touch "$looked"; exit 0; }
+  looking=$(mktemp "$looked.XXXXXX") || exit 0
+  since=$(date -r "$looked" +%s)
+  while IFS= read -r file; do
+    # find compares whole timestamps, where macOS's bash compares only their seconds
+    [ -f "$file" ] && [ -n "$(find "$file" -newer "$looked")" ] && changed+=("$file")
+  done < <({
+    git -c core.quotePath=false diff --name-only HEAD
+    git -c core.quotePath=false ls-files --others --exclude-standard
+    git -c core.quotePath=false log --since="@$((since - 1))" --format= --name-only HEAD
+  } 2>/dev/null | sort -u)
+  mv "$looking" "$looked"
+fi
+sheets=() scripts=() pages=()
+for file in "${changed[@]}"; do
+  case "$file" in
+    coverage/*) ;;
+    src/*.css) sheets+=("$file") ;;
+    *.ts | *.tsx | *.js | *.mjs | *.cjs) scripts+=("$file") ;;
+    src/*.html) pages+=("$file") ;;
+  esac
+done
+[ $((${#sheets[@]} + ${#scripts[@]} + ${#pages[@]})) -gt 0 ] || exit 0
 [ -d node_modules ] || { echo 'The lint-on-edit hook needs node_modules; run npm ci to lint each file as it is written.' >&2; exit 1; }
-file=$(jq -r '.tool_input.file_path // empty')
-[ -n "$file" ] && [ -f "$file" ] || exit 0
-case "$file" in
-  "$CLAUDE_PROJECT_DIR"/*) file=${file#"$CLAUDE_PROJECT_DIR"/} ;;
-  /*) exit 0 ;;
-esac
-git check-ignore -q "$file" && exit 0
-failed=
 # the session's direnv export reaches its Bash commands, not hooks, so the linters run under .nvmrc's Node through direnv
-case "$file" in
-  coverage/*) exit 0 ;;
-  src/*.css) linters=(stylelint) ;;
-  *.ts | *.tsx | *.js | *.mjs | *.cjs) linters=(oxlint eslint) ;;
-  src/*.html) linters=(eslint) ;;
-  *) exit 0 ;;
-esac
 node_note=
 if command -v direnv >/dev/null && DIRENV_LOG_FORMAT= direnv exec . true >/dev/null 2>&1; then
   run() { DIRENV_LOG_FORMAT= direnv exec . "$@"; }
@@ -27,15 +48,15 @@ else
   run() { "$@"; }
   node_note=$'\n(.envrc did not load, so these ran under the Node that started Claude Code; run direnv status to see why.)'
 fi
+failed=
 report=
-for linter in "${linters[@]}"; do
-  case "$linter" in
-    stylelint) out=$(run npx stylelint --max-warnings 0 "$file" 2>&1) || failed=1 ;;
-    oxlint) out=$(run npx oxlint --type-aware --deny-warnings "$file" 2>&1) || failed=1 ;;
-    eslint) out=$(run npx eslint --no-warn-ignored --max-warnings 0 "$file" 2>&1) || failed=1 ;;
-  esac
-  report="$report$out"$'\n'
-done
+lint() {
+  local out
+  out=$(run npx "$@" 2>&1) || { failed=1; report="$report$out"$'\n'; }
+}
+[ ${#sheets[@]} -gt 0 ] && lint stylelint --max-warnings 0 "${sheets[@]}"
+[ ${#scripts[@]} -gt 0 ] && lint oxlint --type-aware --deny-warnings "${scripts[@]}"
+[ $((${#scripts[@]} + ${#pages[@]})) -gt 0 ] && lint eslint --no-warn-ignored --max-warnings 0 "${scripts[@]}" "${pages[@]}"
 [ -z "$failed" ] && exit 0
-printf 'The linters CI runs refuse %s:\n%s%s\n' "$file" "$report" "$node_note" >&2
+printf 'The linters CI runs refuse what was just written:\n%s%s\n' "$report" "$node_note" >&2
 exit 2
