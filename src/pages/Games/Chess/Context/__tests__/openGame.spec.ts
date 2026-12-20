@@ -1,10 +1,12 @@
-import {asyncSuccess, success} from '@ryandur/sand';
+import {asyncFailure, asyncSuccess, success} from '@ryandur/sand';
 import {store} from '@components/store';
 import {game, Game} from '../../model';
 import {openGame} from '../openGame';
 import {openGameChange} from '../openGameChange';
 
 type Moves = Game['moves'];
+
+type Plays = Parameters<typeof openGame>[0]['plays'];
 
 describe('an open game', () => {
   const opened = () => {
@@ -37,23 +39,23 @@ describe('an open game', () => {
     expect(written()).toEqual([]);
   });
 
-  test('should count the moves there were when one was last played here', () => {
+  test('should count a move made here', () => {
     const {open} = opened();
 
     open.dispatch(game.pressed('e2'));
     open.dispatch(game.pressed('e4'));
 
-    expect(open.state.movesWhenLastPlayedHere).toBe(1);
+    expect(open.state.movesMadeHere).toBe(1);
   });
 
-  test('should not count a move made in another tab as played here', () => {
+  test('should not count a move made in another tab', () => {
     const {open} = opened();
     open.dispatch(game.pressed('e2'));
     open.dispatch(game.pressed('e4'));
 
     open.dispatch(game.playedElsewhere({moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]}));
 
-    expect(open.state.movesWhenLastPlayedHere).toBe(1);
+    expect(open.state.movesMadeHere).toBe(1);
   });
 
   test('should keep the next move made here after one made in another tab', () => {
@@ -71,7 +73,7 @@ describe('an open game on Lichess', () => {
   const kingsPawn = {from: 'e2', to: 'e4'} as const;
   const knight = {from: 'g8', to: 'f6'} as const;
 
-  const opened = () => {
+  const opened = (plays: Plays = () => asyncSuccess(undefined)) => {
     const written = store<readonly Moves[], Moves>({slice: {initial: [], reduce: (all, moves) => [...all, moves]}});
     const open = openGame({
       opened: game.start,
@@ -80,7 +82,7 @@ describe('an open game on Lichess', () => {
         written.dispatch(moves);
         return success(undefined);
       },
-      plays: () => asyncSuccess(undefined)
+      plays
     });
     open.dispatch(openGameChange.followed([]));
     open.dispatch(game.pressed('e2'));
@@ -119,6 +121,17 @@ describe('an open game on Lichess', () => {
     open.dispatch(game.playedElsewhere({moves: [kingsPawn, knight]}));
 
     expect(open.state.played.moves).toEqual([kingsPawn, knight]);
+  });
+
+  test('should count the same when a move is sent back, and one more at the next', async () => {
+    const {open} = opened(() => asyncFailure('refused'));
+    await vi.waitFor(() => expect(open.state.played.moves).toEqual([]));
+    const whenSentBack = open.state.movesMadeHere;
+
+    open.dispatch(game.pressed('d2'));
+    open.dispatch(game.pressed('d4'));
+
+    expect([whenSentBack, open.state.movesMadeHere]).toEqual([1, 2]);
   });
 
   test('should slide the computer’s move into place', () => {

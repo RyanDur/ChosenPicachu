@@ -61,7 +61,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     kind,
     played,
     hasCaughtUp: open.hasHeardFromLichess || isFollowedInAnotherTab,
-    movesWhenLastPlayedHere: open.movesWhenLastPlayedHere,
+    movesMadeHere: open.movesMadeHere,
     reading,
     sheet,
     moveShown: at,
