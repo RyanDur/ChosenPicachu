@@ -21,6 +21,10 @@ const knightsOutAndBack: KeptGame['moves'] = [
   {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'}
 ];
 
+const samePositionFiveTimes: KeptGame = {...asWhite, moves: Array.from({length: 4}, () => knightsOutAndBack).flat()};
+
+const samePositionFiveTimesOnLichess = Array.from({length: 4}, () => 'g1f3 g8f6 f3g1 f6g8').join(' ');
+
 const opensWith = (game: KeptGame, at: string, ...others: readonly KeptGame[]): void => {
   const browser = signIn.siteBrowser();
   [...others, game].forEach(one => keptGames.writeTo(browser.tab(), one));
@@ -127,13 +131,24 @@ describe('the board of a game against the computer', () => {
   });
 
   test('should say the ending Lichess gives in place of the one its board shows', async () => {
-    const streams = opensTheBoardWith({...asWhite, moves: Array.from({length: 4}, () => knightsOutAndBack).flat()});
+    const streams = opensTheBoardWith(samePositionFiveTimes);
     expect(await chessBoard.resultSaid('The same position has come up five times. The game is a draw.')).toBeVisible();
 
-    const played = Array.from({length: 4}, () => 'g1f3 g8f6 f3g1 f6g8').join(' ');
-    (await streams.live()).sends(lichessGame.full(played, {status: 'draw'}));
+    (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess, {status: 'draw'}));
 
     expect(await chessBoard.resultSaid('The game is a draw.')).toBeVisible();
+  });
+
+  test('should let the player move when Lichess says a game its board shows as drawn goes on', async () => {
+    const sending = lichessGame.movesAt(environment.lichessDomain);
+    const streams = opensTheBoardWith(samePositionFiveTimes);
+    expect(await chessBoard.resultSaid('The same position has come up five times. The game is a draw.')).toBeVisible();
+
+    (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess));
+    expect(await chessBoard.resultSaid('Your move. You play white.')).toBeVisible();
+    await chessBoard.whitePlays();
+
+    expect(await sending.sentInAll(1)).toEqual(['e2e4']);
   });
 
   test('should tell a screen reader whose move it is', async () => {
