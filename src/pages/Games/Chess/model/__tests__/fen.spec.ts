@@ -61,6 +61,10 @@ describe('a position written in Forsyth–Edwards Notation', () => {
     expect(isRead('xnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1')).toBe(false);
   });
 
+  test('should not be read when the side to move is a capital letter', () => {
+    expect(isRead('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR W KQkq - 0 1')).toBe(false);
+  });
+
   test('should not be read when a row is missing', () => {
     expect(isRead('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP b KQkq - 0 1')).toBe(false);
   });

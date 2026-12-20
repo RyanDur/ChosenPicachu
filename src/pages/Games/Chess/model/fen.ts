@@ -11,7 +11,7 @@ type Standing = readonly [Square, Piece];
 
 const ranksAsWritten = [8, 7, 6, 5, 4, 3, 2, 1] as const;
 
-const position = /^(?<rows>[1-8pnbrqk/]+) (?<turn>[wb]) \S+ \S+ \d+ (?<moveNumber>\d+)$/i;
+const position = /^(?<rows>[1-8pnbrqkPNBRQK/]+) (?<turn>[wb]) \S+ \S+ \d+ (?<moveNumber>\d+)$/;
 
 const kinds: Readonly<Record<string, Kind>> = {
   k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn'
