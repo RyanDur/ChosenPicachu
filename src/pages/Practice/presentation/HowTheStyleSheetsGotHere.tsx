@@ -57,7 +57,8 @@ export const HowTheStyleSheetsGotHere: FC = () =>
       day <a className="signpost" href={commits.tableFolders}>each table got a folder of its own</a>. On August 13 the
       words for placement and surfaces <a className="signpost" href={commits.wordsGivenSheets}>got style sheets of their
         own</a>, <code className="monospaced">center</code> and <code className="monospaced">rounded-corners</code> among
-      them, and <a className="signpost" href={commits.sharedGone}><code className="monospaced">shared.css</code> went</a>. It
+      them,
+      and <a className="signpost" href={commits.sharedGone}><code className="monospaced">shared.css</code> went</a>. It
       had held a link’s look, a way to put something off screen and a rule for view transitions. Each moved to a style
       sheet named for what it holds.</p>
     <p className="paragraph">In October the lints took up the split itself. Since October

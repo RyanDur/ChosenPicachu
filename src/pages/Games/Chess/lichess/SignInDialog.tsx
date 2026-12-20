@@ -28,8 +28,8 @@ export const SignInDialog: FC<SignInDialogProps> = ({id, ...watched}) => {
         this site never sees it.</p>
       <label className="sign-in-part sign-in-keep field paragraph reachable">
         <input type="checkbox" name="keep"/>Keep me signed in on this computer</label>
-      <p className="sign-in-part field caption">Unticked, you are signed in for this tab only. On a shared computer, leave
-        it unticked and sign out when you are done.</p>
+      <p className="sign-in-part field caption">Unticked, you are signed in for this tab only. On a shared computer,
+        leave it unticked and sign out when you are done.</p>
       <fieldset className="sign-in-actions">
         <legend className="off-screen">Continue or cancel</legend>
         <button type="submit" className="sign-in-part path sub-title bold attentive inverse-filled borderless reachable">

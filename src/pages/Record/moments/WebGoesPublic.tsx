@@ -17,22 +17,29 @@ export const WebGoesPublic: FC = () =>
     <FullerStory>
       <p className="paragraph muted-ink hyphenated">Someone had asked the group whether anyone knew of work on hypertext
         links that could retrieve from many different sources. Berners-Lee’s reply is the web’s answer. The
-        project <a className="signpost" href={altHypertextReply}>“aims to allow links to be made to any information anywhere”</a>; its
+        project <a className="signpost" href={altHypertextReply}>“aims to allow links to be made to any information
+          anywhere”</a>; its
         address format carries an access method, a hostname and a path, so one link could reach a local file, an FTP
         archive or an HTTP server. There was a prototype editor for the NeXT and a line-mode browser
-        that <a className="signpost" href={altHypertextReply}>“runs on almost anything”</a>, and a server on CERN’s mainframe that
-        served the computer center’s documentation. The code was <a className="signpost" href={altHypertextReply}>“available by
-          anonymous FTP from info.cern.ch”</a>, <a className="signpost" href={altHypertextReply}>“copyright CERN but free
+        that <a className="signpost" href={altHypertextReply}>“runs on almost
+          anything”</a>, and a server on CERN’s mainframe that
+        served the computer center’s documentation. The code
+        was <a className="signpost" href={altHypertextReply}>“available by
+          anonymous FTP from
+          info.cern.ch”</a>, <a className="signpost" href={altHypertextReply}>“copyright CERN but free
             distribution and use is not normally a problem”</a>. The project, he
-        wrote, <a className="signpost" href={altHypertextReply}>“was started to allow high energy physicists to share data,
-          news, and documentation”</a>, and then: <a className="signpost" href={altHypertextReply}>“Collaborators
+        wrote, <a className="signpost" href={altHypertextReply}>“was started to allow high energy physicists to share
+          data, news, and documentation”</a>, and then: <a className="signpost" href={altHypertextReply}>“Collaborators
             welcome!”</a> A newsgroup is a public discussion board that predates the web; alt.hypertext was the
         one for people who cared about linked documents.</p>
-      <p className="paragraph muted-ink hyphenated">The summary he posted an hour later says what the project was for and
-        how to join it. It <a className="signpost" href={altHypertextSummary}>“started with the philosophy that much academic
+      <p className="paragraph muted-ink hyphenated">The summary he posted an hour later says what the project was for
+        and how to join it.
+        It <a className="signpost" href={altHypertextSummary}>“started with the philosophy that much academic
           information should be freely available to anyone”</a>. For a reader there were two operations, following a
-        link and giving keywords, and <a className="signpost" href={altHypertextSummary}>“these are the only operations necessary to
-          access the entire world of data”</a>. For a provider, <a className="signpost" href={altHypertextSummary}>“making a web
+        link and giving keywords,
+        and <a className="signpost" href={altHypertextSummary}>“these are the only operations necessary to
+          access the entire world of
+          data”</a>. For a provider, <a className="signpost" href={altHypertextSummary}>“making a web
             is as simple as writing a few SGML files which point to your existing data”</a>,
         and <a className="signpost" href={altHypertextSummary}>“any file available by anonymous FTP can be immediately
           linked into a web”</a>. <a className="signpost" href={altHypertextSummary}>“The very small start-up effort is
@@ -44,9 +51,11 @@ export const WebGoesPublic: FC = () =>
         beyond the program that read it.</p>
       <p className="paragraph muted-ink hyphenated">W3C’s history lists the browser going to a limited audience in March
         and to CERN’s central machines in May; the August postings are the first it lists beyond CERN. In October the
-        project started its mailing lists, <a className="signpost" href={w3cHistory}>www-talk</a> among them, and the record
+        project started its mailing
+        lists, <a className="signpost" href={w3cHistory}>www-talk</a> among them, and the record
         of HTML from then on is a record of that list. In December Paul Kunz installed the first server outside Europe,
-        at SLAC. The history counts <a className="signpost" href={w3cHistory}>“Around 50 known HTTP servers”</a> in January
+        at SLAC. The history
+        counts <a className="signpost" href={w3cHistory}>“Around 50 known HTTP servers”</a> in January
         1993 and <a className="signpost" href={w3cHistory}>“Over 200 known HTTP servers”</a> by October, the month after
         NCSA released <a className="signpost" href={w3cHistory}>“working versions of Mosaic browser for all common
           platforms: X, PC/Windows and Macintosh”</a>. Between the two counts, on 30 April 1993, CERN’s directors

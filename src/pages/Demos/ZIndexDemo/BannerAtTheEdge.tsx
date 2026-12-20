@@ -149,7 +149,8 @@ export const BannerAtTheEdge: FC = () => {
       </ResultLine>
     </figure>
     <ExhibitFoot>
-      <strong className="bold">A fixed banner, in a card and on the page.</strong> Three steps: the banner written inside
+      <strong className="bold">A fixed banner, in a card and on the
+        page.</strong> Three steps: the banner written inside
       a card, the same banner written at the page’s level and what that does to the Tab order, and what happens there
       when a bigger number arrives.
     </ExhibitFoot>

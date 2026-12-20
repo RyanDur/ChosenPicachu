@@ -34,7 +34,8 @@ const told: Record<Way, Told> = {
     verdict: 'The dialog opens under its button, centered across the page, and overlaps card two.',
     whatTheWayDid: <>show() opens the dialog where we wrote it. The browser’s own rule gives an open dialog position:
       absolute and centers it from side to side, so it leaves the flow and the cards stay where they were. It is still a
-      box on the page. It stacks by the rules of <PartTermLink part="why-third-is-on-top">parts {firstStackingPart} to {lastStackingPart}</PartTermLink>,
+      box on the page. It stacks by the rules
+      of <PartTermLink part="why-third-is-on-top">parts {firstStackingPart} to {lastStackingPart}</PartTermLink>,
       and the page around it keeps working. No command opens a dialog as one more box on the page, so this way still
       needs script.</>,
     whereWeMeetIt: 'A panel that stays open while we keep working, such as a find box.',

@@ -15,15 +15,17 @@ const computerworldInterview = 'https://web.archive.org/web/20191215100745/https
 export const NeedOutrunsStandards: FC = () =>
   <MonthMoment heading={moments.headings.needOutrunsStandards}>
     <p className={momentInBriefLook}>Markup carried presentation for years because nothing else could, columns and
-      fonts written as tags, and in the chaotic years of mixed browser support <a className="signpost" href={riseOfCss}>designers leaned on tables
+      fonts written as tags, and in the chaotic years of mixed browser
+      support <a className="signpost" href={riseOfCss}>designers leaned on tables
         and spacer gifs</a>: vendor tags on every side, and in Navigator 4, which came the next year, CSS
       itself <a className="signpost" href={cssSaga}>run as JavaScript</a>. The same page looked one way in one browser
       and another in the other.</p>
     <p className="paragraph muted-ink hyphenated">The markup of the time said it plainly:</p>
     <PeriodSample name="Netscape’s markup of 1996: columns and a font as tags">{'<MULTICOL COLS="3" GUTTER="25">\n  <P><FONT SIZE="4" COLOR="RED">This would be some font broken up into columns</FONT></P>\n</MULTICOL>'}</PeriodSample>
     <p className="paragraph muted-ink hyphenated">Layout and paint, written as structure. Netscape, Hoffmann
-      writes, <a className="signpost" href={cssLookBack}>“simply extended HTML to include presentational, unstandardized HTML
-        tags that could be used to design web pages”</a>, and <a className="signpost" href={cssLookBack}>“it wasn’t long before
+      writes, <a className="signpost" href={cssLookBack}>“simply extended HTML to include presentational, unstandardized
+        HTML tags that could be used to design web
+        pages”</a>, and <a className="signpost" href={cssLookBack}>“it wasn’t long before
           web pages lost all semantic value”</a>. While CSS was still a draft
       it <a className="signpost" href={cssLookBack}>“pressed on with presentational HTML elements like multicol, layer,
         and the dreaded blink tag”</a>. Center had shipped in the first Mozilla beta, three days after Lie’s
@@ -44,7 +46,8 @@ export const NeedOutrunsStandards: FC = () =>
       succeeded, <a className="signpost" href={cssSaga}>“the Web would have had one more style sheet than
         necessary”</a>.</p>
     <p className="paragraph muted-ink hyphenated">Designers stopped trusting CSS. The same page looked one way in
-      Internet Explorer and another in Navigator. In <a className="signpost" href={riseOfCss}>“the chaotic years of mixed
+      Internet Explorer and another in Navigator.
+      In <a className="signpost" href={riseOfCss}>“the chaotic years of mixed
         browser support, CSS became pretty unpopular among web designers”</a>,
       who <a className="signpost" href={riseOfCss}>“leaned on HTML data tables (or spacer gifs), which allowed them to
         lay things out to exact dimensions”</a>. Hoffmann’s verdict on the
@@ -52,8 +55,10 @@ export const NeedOutrunsStandards: FC = () =>
         practice.”</a></p>
     <p className="paragraph muted-ink hyphenated">JavaScript fought the same war under a different flag. Microsoft
       shipped its own JavaScript, JScript, in Internet Explorer 3 that August, under a different name
-      because <a className="signpost" href={infoworldInterview}>“Microsoft couldn’t get a license from Sun”</a>, and the two
-      dialects differed. Eich’s reading is that the browser war <a className="signpost" href={computerworldInterview}>“forced
+      because <a className="signpost" href={infoworldInterview}>“Microsoft couldn’t get a license from
+        Sun”</a>, and the two
+      dialects differed. Eich’s reading is that the browser
+      war <a className="signpost" href={computerworldInterview}>“forced
         premature standardization after a furious period of innovation”</a>: Netscape took the language to Ecma in
       November 1996, and the standard got a name nobody owned, ECMAScript. The standard, and why that name, is the
       1997 moment.</p>

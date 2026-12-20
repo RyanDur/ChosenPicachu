@@ -51,7 +51,8 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">Two charts of the same trades have to agree. The price line and the candles draw
             from two things the store keeps: the live trades from the socket, and the past it fetched for each period.
             The pressure and the pie draw from the live trades alone. No chart keeps numbers of its own; each works
-            them out every time it draws. The price line and the candles group trades with the same <code className="monospaced">bucketTrades</code>, from <DemoLink
+            them out every time it draws. The price line and the candles group trades with the
+            same <code className="monospaced">bucketTrades</code>, from <DemoLink
             to={chartsBook.address(bucketsPart)}>part {chartsBook.ordinalOf(bucketsPart)}</DemoLink>, and join the
             fetched past to the live trades with the same <code className="monospaced">mergeLive</code>, from <DemoLink
             to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink>. Set to the same

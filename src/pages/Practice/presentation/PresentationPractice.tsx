@@ -48,7 +48,8 @@ export const PresentationPractice: FC = () =>
         token.</dd>
       <dt className="paragraph bold">Name</dt>
       <dd className="paragraph">A look is one word any element can wear, named for the need.
-        The <a className="signpost" href={classLint}>class lint</a> holds what a lint can, refusing a class no style sheet
+        The <a className="signpost" href={classLint}>class
+          lint</a> holds what a lint can, refusing a class no style sheet
         reads and a class list that does not put the component’s own class first. The naming is mine to keep.
         Wathan’s <a className="signpost" href={wathan.address}>essay</a> is
         where I agree, and Tailwind’s <a className="signpost" href={utilityFirst.address}>utility-first page</a> is
@@ -57,8 +58,9 @@ export const PresentationPractice: FC = () =>
       <dd className="paragraph">Classes, never a tag, outside the reset.
         The <a className="signpost" href={stylelintConfig}>selector lint</a> holds it. A browser matches a selector
         from right to left: David Hyatt, writing for Mozilla’s own engineers in 2000, called the rightmost part the
-        key selector, <a className="signpost" href={hyatt.address}>“the part that matches the element being matched, rather than its
-          ancestors”</a>.
+        key
+        selector, <a className="signpost" href={hyatt.address}>“the part that matches the element being matched, rather
+          than its ancestors”</a>.
         So <code className="monospaced">nav a</code> starts from every link on the page,
         while <code className="monospaced">.home .opening</code> starts from the few elements that carry the class. A
         class also says more: <code className="monospaced">rail-path</code> says what a link is for,
@@ -72,23 +74,29 @@ export const PresentationPractice: FC = () =>
     <p className="paragraph">CSS has one global scope, so every rule can reach every element. The field put the look in
       other places first, before the platform had a token, an order or a scope of its own. A reset put the defaults in
       the author’s hands: Eric Meyer’s <a className="signpost" href={resetCss.address}>reset</a> zeroed
-      the browser’s margins, padding and borders and evened out its line heights and heading sizes, <a className="signpost" href={resetReloaded.address}>“a starting point for creating your own defaults”</a> in
+      the browser’s margins, padding and borders and evened out its line heights and heading
+      sizes, <a className="signpost" href={resetReloaded.address}>“a starting point for creating your own
+        defaults”</a> in
       2007, and Nicolas Gallagher and Jonathan
       Neal’s <a className="signpost" href={normalizeCss.address}>normalize.css</a> kept the
       defaults worth keeping instead,
       to <a className="signpost" href={aboutNormalizeCss.address}>“preserve useful browser defaults rather than erasing
         them”</a>,
-      in 2012. A preprocessor put the values in a build step, in a language the browser never sees: <a className="signpost" href={libSass.address}>Sass</a>, which Hampton Catlin created and which has been supported
-      since 2006,
+      in 2012. A preprocessor put the values in a build step, in a language the browser never
+      sees: <a className="signpost" href={libSass.address}>Sass</a>, which Hampton Catlin created and which has been
+      supported since 2006,
       and <a className="signpost" href={aboutLess.address}>Less</a>, which Alexis Sellier made in 2009. A framework put
       the look in the library, taken whole: <a className="signpost" href={aboutBootstrap.address}>Bootstrap</a>, made
       at Twitter and released in 2011. A methodology put it in a convention, held as long as every author keeps it:
       Nicole Sullivan’s <a className="signpost" href={objectOrientedCss.address}>OOCSS</a>, Jonathan
       Snook’s <a className="signpost" href={smacss.address}>SMACSS</a> of
-      2011, <a className="signpost" href={smacss.address}>“more style guide than rigid framework”</a>, and BEM, which has
+      2011, <a className="signpost" href={smacss.address}>“more style guide than rigid
+        framework”</a>, and BEM, which has
       its own paragraph below. CSS in script put it in the component, with a build that scopes the
       names: <a className="signpost" href={cssModules.address}>CSS Modules</a> from 2015
-      and <a className="signpost" href={styledComponents.address}>styled-components</a> from 2016; the Record’s <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink> tells how that began. Utilities put the theme
+      and <a className="signpost" href={styledComponents.address}>styled-components</a> from 2016; the
+      Record’s <MomentLink to="someoneNeedsComponents">2013
+        moment</MomentLink> tells how that began. Utilities put the theme
       in the class name: Adam Wathan’s essay of
       2017, <a className="signpost" href={wathan.address}>CSS Utility Classes and “Separation of Concerns”</a>, and
       Tailwind after it.</p>
@@ -98,35 +106,49 @@ export const PresentationPractice: FC = () =>
       2022, <a className="signpost" href={nestingSelector.address}>nesting</a> since December 2023
       and <a className="signpost" href={scope.address}>@scope</a> since March 2026, newly
       available. <a className="signpost" href={container.address}>Container queries</a>, since February 2023,
-      and <a className="signpost" href={has.address}>:has()</a>, since December 2023, let a rule ask how wide an element’s
-      container is and what an element contains. A selector alone could not ask either.</p>
+      and <a className="signpost" href={has.address}>:has()</a>, since December 2023, let a rule ask how wide an
+      element’s container is and what an element contains. A selector alone could not ask either.</p>
     <h3 className="paragraph bold">What this site keeps</h3>
     <p className="paragraph"><a className="signpost" href={bem.address}>BEM</a> is Yandex’s method, and it began at
-      scale. Its <a className="signpost" href={bemHistory.address}>history</a> says that by 2006 <a className="signpost" href={bemHistory.address}>“any changes to the code of one page affected the code of other
-        pages”</a>,
-      with more than a hundred services sharing one style library. The answer was the independent block, which <a className="signpost" href={bemHistory.address}>“can be used anywhere on the page”</a> any number of times. From
-      Lego 2.0 in 2009, the second version of that shared block library, came a rule for where a block lives: <a className="signpost" href={bemHistory.address}>“each block is stored in a separate folder; each technology is
-        represented by a separate file inside the folder”</a>.
-      BEM names every part and every variant through its block: <code className="monospaced">card__title</code> and <code className="monospaced">card_lifted</code> in Yandex’s own spelling, <code className="monospaced">card--lifted</code> in the two-dash style many teams use. Every selector is one
-      class, so nothing depends on where a block sits.</p>
+      scale.
+      Its <a className="signpost" href={bemHistory.address}>history</a> says that by
+      2006 <a className="signpost" href={bemHistory.address}>“any changes to the code of one page affected the code of
+        other pages”</a>,
+      with more than a hundred services sharing one style library. The answer was the independent block,
+      which <a className="signpost" href={bemHistory.address}>“can be used anywhere on the
+        page”</a> any number of times. From
+      Lego 2.0 in 2009, the second version of that shared block library, came a rule for where a block
+      lives: <a className="signpost" href={bemHistory.address}>“each block is stored in a separate folder; each
+        technology is represented by a separate file inside the folder”</a>.
+      BEM names every part and every variant through its
+      block: <code className="monospaced">card__title</code> and <code className="monospaced">card_lifted</code> in
+      Yandex’s own
+      spelling, <code className="monospaced">card--lifted</code> in the two-dash style many teams use. Every selector is
+      one class, so nothing depends on where a block sits.</p>
     <p className="paragraph">I keep two things from BEM:</p>
     <ul className="practice-list">
       <li className="paragraph">the block as the unit</li>
       <li className="paragraph">the folder per block, which is how the site’s shared components and its tables are laid
         out, with their style sheets beside their parts</li>
     </ul>
-    <p className="paragraph">I give up the scoping of every look to its block. In BEM, <code className="monospaced">lifted</code> on a card and <code className="monospaced">lifted</code> on a menu are
+    <p className="paragraph">I give up the scoping of every look to its block. In
+      BEM, <code className="monospaced">lifted</code> on a card
+      and <code className="monospaced">lifted</code> on a menu are
       two modifiers and two rules, so nothing is shared by accident, and a BEM author writes the same look twice. Mine
       is one word any block can wear, because a look is the style sheet’s job. BEM also has no separate idea of a
-      state, since a modifier <a className="signpost" href={bemHistory.address}>“defines the appearance, state, and sometimes the behavior of
-        the block”</a>.
+      state, since a
+      modifier <a className="signpost" href={bemHistory.address}>“defines the appearance, state, and sometimes the
+        behavior of the block”</a>.
       I split them, and the class list below says why.</p>
     <p className="paragraph">Tailwind’s own advice on reuse is the part I agree with most. Its page
       on <a className="signpost" href={stylingWithUtilities.address}>styling with utility classes</a> says to start with
       utilities and not to abstract until the duplication is real. A repeat you can fix with one loop or one
-      multi-cursor edit earns nothing, since <a className="signpost" href={stylingWithUtilities.address}>“there’s no benefit to introducing any additional
-        abstraction”</a>.
-      When styles do repeat across files, <a className="signpost" href={stylingWithUtilities.address}>“the best strategy is to create a component”</a> in
+      multi-cursor edit earns nothing,
+      since <a className="signpost" href={stylingWithUtilities.address}>“there’s no benefit to introducing any
+        additional abstraction”</a>.
+      When styles do repeat across
+      files, <a className="signpost" href={stylingWithUtilities.address}>“the best strategy is to create a
+        component”</a> in
       the framework, or a template partial, rather than a CSS class. I keep two things from that: no shared look before
       its second use, and every value from a constrained set. I give up two: the value in the class name, and reuse in
       the component rather than the style sheet.</p>
@@ -141,8 +163,10 @@ export const PresentationPractice: FC = () =>
       number. <a className="signpost" href={sheet('colors')}>colors.css</a> names
       the raw values first, a palette of named colors, and then the roles a component
       reads: <code className="monospaced">field</code>, <code className="monospaced">field-inverse</code>, <code className="monospaced">card</code>. A component never reads a raw value, so a change of palette is a change
-      to one file. <a className="signpost" href={sheet('spacing')}>spacing.css</a> names one base, <code className="monospaced">0.8rem</code>, and most sizes as multiples of the base. Four kinds of size it names
-      outside that scale:</p>
+      to one
+      file. <a className="signpost" href={sheet('spacing')}>spacing.css</a> names one
+      base, <code className="monospaced">0.8rem</code>, and most sizes as multiples of the base. Four kinds of size it
+      names outside that scale:</p>
     <ul className="practice-list">
       <li className="paragraph">the hairlines, in pixels, so they do not scale with the type;</li>
       <li className="paragraph">the corner radii: a pixel value for the small one, rems for the soft one and the
@@ -180,19 +204,24 @@ export const PresentationPractice: FC = () =>
       not import, since each component imports its own. A component’s style sheet holds its structure only, the grid and
       placement of that one component, named for it and kept beside it. A family of components shares a style sheet at
       the family’s root, as the
-      tables’ <code className="monospaced">still-table.css</code> sits beside the folders of the tables that share it.</p>
+      tables’ <code className="monospaced">still-table.css</code> sits beside the folders of the tables that share
+      it.</p>
     <p className="paragraph">Stylelint rules hold three of the five: place, value and
-      selector. <code className="monospaced">selector-max-type</code>, for a tag selector outside the reset, prints <a className="signpost" href={stylelintConfig}>“a tag is styled only in src/styles/reset.css; give the element a
-        class”</a>. <code className="monospaced">property-allowed-list</code>, for a look in a component style sheet, prints that the
-      property <a className="signpost" href={stylelintConfig}>“is a look; a component sheet holds structure, and a look is a word
-        in src/styles that the element wears as a class”</a>.
+      selector. <code className="monospaced">selector-max-type</code>, for a tag selector outside the reset,
+      prints <a className="signpost" href={stylelintConfig}>“a tag is styled only in src/styles/reset.css; give the
+        element a
+        class”</a>. <code className="monospaced">property-allowed-list</code>, for a look in a component style sheet,
+      prints that the
+      property <a className="signpost" href={stylelintConfig}>“is a look; a component sheet holds structure, and a look
+        is a word in src/styles that the element wears as a class”</a>.
       The rules for a number where a token belongs, and for a token nothing declares, name the property. BEM and SMACSS
       held their lines by convention; this repository holds them by lint rules that fail the commit.</p>
     <WhereARuleLives/>
     <p className="paragraph">I use neither <code className="monospaced">@layer</code> for the order
-      nor <code className="monospaced">@scope</code> for a rule’s reach, because the import order above gives the cascade
-      its order and a component’s own classes, with its rules keyed on them, give a rule its reach. The cost is that the
-      order lives in <code className="monospaced">index.css</code>, a list a reader has to know to open, rather than in
+      nor <code className="monospaced">@scope</code> for a rule’s reach, because the import order above gives the
+      cascade its order and a component’s own classes, with its rules keyed on them, give a rule its reach. The cost is
+      that the order lives
+      in <code className="monospaced">index.css</code>, a list a reader has to know to open, rather than in
       a rule that says so. I do nest a rule inside another where it belongs, as most style sheets here do. So I give up
       BEM’s one-class selector, and a nested rule depends on the class around it. A rule nests
       under its component’s class when it belongs to that component alone; a look any element can wear stays a single
@@ -205,11 +234,14 @@ export const PresentationPractice: FC = () =>
     <p className="paragraph"><a className="signpost" href={wathan.address}>Compose a look from a shared set of pieces
       rather than write it again</a>:
       that is Wathan’s rule, and mine. Where I part
-      from Tailwind is what a utility is named for, and Tailwind states its side plainly: <a className="signpost" href={utilityFirst.address}>“You aren’t wasting energy inventing class names”</a>. Its case
+      from Tailwind is what a utility is named for, and Tailwind states its side
+      plainly: <a className="signpost" href={utilityFirst.address}>“You aren’t wasting energy inventing class
+        names”</a>. Its case
       is that a name is a cost, so stop paying it, and the CSS stops growing. I think the energy is not wasted; it is
-      the writer paying once what every reader would otherwise pay each time. Tailwind’s <code className="monospaced">shadow-md</code> and <code className="monospaced">p-4</code> name the value, so a
-      reader who knows the system sees what the element looks like, and a change of design is a change to every
-      element. Mine name the need: <code className="monospaced">lifted</code> says why the style is there, and the
+      the writer paying once what every reader would otherwise pay each time.
+      Tailwind’s <code className="monospaced">shadow-md</code> and <code className="monospaced">p-4</code> name the
+      value, so a reader who knows the system sees what the element looks like, and a change of design is a change to
+      every element. Mine name the need: <code className="monospaced">lifted</code> says why the style is there, and the
       style sheet says what lifted means today, through a token. Change the token and every lifted element follows; the
       markup never held the value. That is the separation the <MomentLink to="presentationLeavesHome">1994
         draft</MomentLink> argued for, the look leaving the markup for a
@@ -221,16 +253,21 @@ export const PresentationPractice: FC = () =>
     <p className="paragraph">The value a class stands for lives in the style sheet, so the name still fits when the
       value changes. A class list reads left to right: nouns, then needs, then states.</p>
     <ColumnHeaderClassList/>
-    <p className="paragraph">The nouns say what the element is: <code className="monospaced">header-cell</code> and <code className="monospaced">cell</code> name a part of the table, and the table’s own style sheet, kept
-      beside it, says how that part is laid out. The needs say what the element asks of the design: <code className="monospaced">muted-bar-below</code> and <code className="monospaced">focus-ringed</code> are
+    <p className="paragraph">The nouns say what the element
+      is: <code className="monospaced">header-cell</code> and <code className="monospaced">cell</code> name a part of
+      the table, and the table’s own style sheet, kept beside it, says how that part is laid out. The needs say what the
+      element asks of the
+      design: <code className="monospaced">muted-bar-below</code> and <code className="monospaced">focus-ringed</code> are
       words from the shared style sheets, each resolved through a token, so the style sheet decides what a muted bar or
       a focus ring is today and every element that asks for one follows. The states say what is true right now. The
-      platform already names most of them, such as <code className="monospaced">:hover</code>, <code className="monospaced">:focus</code>, <code className="monospaced">:invalid</code> and <code className="monospaced">:checked</code>, so a rule uses
+      platform already names most of them, such
+      as <code className="monospaced">:hover</code>, <code className="monospaced">:focus</code>, <code className="monospaced">:invalid</code> and <code className="monospaced">:checked</code>, so a rule uses
       those <a className="signpost" href={pseudoClasses.address}>pseudo-classes</a>, and I
       write no class. I add a state name only where the platform has no
       word: <code className="monospaced">carried</code> for the column or row being
-      dragged, <code className="monospaced">settling</code> for the one sliding back into place, <code className="monospaced">shoved</code> for a neighbor pushed aside. One style sheet, the table’s, says what
-      each does. Carried and settling use the same rules for a column and a row; only the lengths handed in differ.
+      dragged, <code className="monospaced">settling</code> for the one sliding back into
+      place, <code className="monospaced">shoved</code> for a neighbor pushed aside. One style sheet, the table’s, says
+      what each does. Carried and settling use the same rules for a column and a row; only the lengths handed in differ.
       Shoved has a rule per direction: two across for columns, two down for rows.</p>
     <h3 className="paragraph bold">What the style sheet owes the reader</h3>
     <p className="paragraph">Presentation has duties of its own. Motion is a preference the reader can set, so the
@@ -242,7 +279,9 @@ export const PresentationPractice: FC = () =>
     <h3 className="paragraph bold">Where the platform catches up</h3>
     <p className="paragraph">Workarounds go away as the platform catches up. I can move a checkbox off screen, where a
       screen reader still reads it and no one sees it. Its label then carries the design, and the checked state
-      changes it. Select options had no such way round, and now they need none: they can be styled with <a className="signpost" href={customizableSelect.address}>appearance: base-select</a> in Chromium, and a browser
+      changes it. Select options had no such way round, and now they need none: they can be styled
+      with <a className="signpost" href={customizableSelect.address}>appearance:
+        base-select</a> in Chromium, and a browser
       without it will <a className="signpost" href={customizableSelect.address}>“fall back to a classic select
         experience”</a>. That
       is the record’s pattern since the <MomentLink to="needOutrunsStandards">1996 moment</MomentLink>: a workaround,

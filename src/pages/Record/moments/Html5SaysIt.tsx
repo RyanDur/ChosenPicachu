@@ -12,10 +12,11 @@ const htmlSyntax = 'https://html.spec.whatwg.org/multipage/syntax.html';
 
 export const Html5SaysIt: FC = () =>
   <MonthMoment heading={moments.headings.html5SaysIt}>
-    <p className={momentInBriefLook}>The W3C’s HTML working group published its <a className="signpost" href={htmlDesignPrinciples}>HTML Design
-      Principles</a> as a working draft on 26 November 2007, with its priority of
-      constituencies, <a className="signpost" href={htmlDesignPrinciples}>“users over authors over implementors over specifiers
-        over theoretical purity”</a>, and HTML5 became a Recommendation
+    <p className={momentInBriefLook}>The W3C’s HTML working group published
+      its <a className="signpost" href={htmlDesignPrinciples}>HTML Design
+        Principles</a> as a working draft on 26 November 2007, with its priority of
+      constituencies, <a className="signpost" href={htmlDesignPrinciples}>“users over authors over implementors over
+        specifiers over theoretical purity”</a>, and HTML5 became a Recommendation
       on <a className="signpost" href={html5Recommendation}>28 October 2014</a>. html.com’s summary lists the
       objectives: semantic markup, separation of design from content,
       and <a className="signpost" href={htmlCom}>“reducing the overlap between HTML, CSS, and
@@ -27,15 +28,17 @@ export const Html5SaysIt: FC = () =>
         phones, RSS readers”</a>, so provide the meaning and let presentation adapt.</p>
     <p className="paragraph muted-ink hyphenated">The principles came first, in November 2007, as a W3C working draft,
       HTML Design Principles, from the working group chartered to work with the WHATWG. Its rule for conflicts is one
-      sentence: <a className="signpost" href={htmlDesignPrinciples}>“In case of conflict, consider users over authors over
-        implementors over specifiers over theoretical purity.”</a> Its rule for the past, pave the cowpaths, is the line
+      sentence: <a className="signpost" href={htmlDesignPrinciples}>“In case of conflict, consider users over authors
+        over implementors over specifiers over theoretical
+        purity.”</a> Its rule for the past, pave the cowpaths, is the line
       the concert below quotes when it reaches 2007. Jeremy Keith presented them as six: avoid needless complexity;
       support existing content; solve real problems; pave the cowpaths, adopting what
       is <a className="signpost" href={infoQ}>“widely accepted”</a> instead of inventing anew; degrade gracefully;
       and priority of constituencies: <a className="signpost" href={infoQ}>“users &gt; authors &gt; implementors
         &gt; specifiers &gt; theoretical purity”</a>.</p>
     <p className="paragraph muted-ink hyphenated">HTML5 itself became a W3C Recommendation
-      on <a className="signpost" href={html5Recommendation}>28 October 2014</a>, seven years after the principles. And there
+      on <a className="signpost" href={html5Recommendation}>28 October
+        2014</a>, seven years after the principles. And there
       was a quiet break with the past, which the Standard states. <a className="signpost" href={htmlParsing}>“While the
         HTML syntax described in this specification bears a close resemblance to SGML and XML, it is a separate
         language with its own parsing rules”</a>, and <a className="signpost" href={htmlParsing}>“few (if any) web

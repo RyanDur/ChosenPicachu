@@ -17,9 +17,8 @@ export const TheMinutes: FC = () => {
     <ol className="past-minutes little-view" aria-labelledby={barId}>
       {minutes.map(({candle, kind}) => {
         const words = <>
-          <time dateTime={new Date(candle.openedAt).toISOString()}>{thePast.clockTime(candle.openedAt)}</time>
-          {' '}<data className="large-body bold" value={candle.close}>{candle.close}</data>
-          {' '}{minuteWords[kind]}
+          <time dateTime={new Date(candle.openedAt).toISOString()}>{thePast.clockTime(candle.openedAt)}</time> <data
+            className="large-body bold" value={candle.close}>{candle.close}</data> {minuteWords[kind]}
         </>;
         return <li key={`${kind} ${candle.openedAt}`}
           className={classes.of('past-minute caption rounded-corners', minuteLook[kind])}>
