@@ -100,7 +100,7 @@
     }
   }
 
-  @media (orientation: landscape) {
+  @media (--sideways-window) {
     --beside: var(--base-x-4);
     --card-room: 32rem;
     --card-track: calc(var(--card-room) + var(--beside));
