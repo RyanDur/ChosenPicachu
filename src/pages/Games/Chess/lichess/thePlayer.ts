@@ -7,7 +7,7 @@ type Who = Pick<KeptSignIn, 'name' | 'kept'>;
 
 export type ThePlayer = {
   readonly signedInAs: () => Maybe<string>;
-  readonly justSignedOutAs: () => Maybe<string>;
+  readonly onSignedOut: (heard: () => void) => () => void;
   readonly whenSignedIn: (show: (who: Who) => ReactNode) => ReactNode;
   readonly whenSigningIn: (show: () => ReactNode) => ReactNode;
   readonly whenSignedOut: (show: (signedOut: {readonly justNow: boolean}) => ReactNode) => ReactNode;
@@ -18,7 +18,7 @@ export type ThePlayer = {
 
 export const ThePlayer = createContext<ThePlayer>({
   signedInAs: nothing,
-  justSignedOutAs: nothing,
+  onSignedOut: () => () => undefined,
   whenSignedIn: () => null,
   whenSigningIn: () => null,
   whenSignedOut: show => show({justNow: false}),

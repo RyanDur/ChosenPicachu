@@ -1,10 +1,11 @@
-import {FC} from 'react';
-import {Navigate} from 'react-router';
+import {FC, useEffect, useEffectEvent} from 'react';
+import {useNavigate} from 'react-router';
 import {not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Paths} from '@navigation';
 import {useCarriedAddress} from '@navigation/search-params';
 import {KeptGamesContext, useKeptGames} from './kept';
+import {usePlayer} from './lichess';
 import {ChessGameContext} from './Context';
 import {ChessDashboard} from './ChessDashboard';
 import {ChessGame} from './ChessGame';
@@ -16,9 +17,15 @@ import './ChessClub.css';
 
 const ChessRoom: FC = () => {
   const {asked, id} = useBoardAsked();
-  const {isKept, isOfWhoJustLeft} = useKeptGames();
+  const {isKept, isYours} = useKeptGames();
+  const {onSignedOut} = usePlayer();
+  const navigate = useNavigate();
   const plainDashboard = useCarriedAddress().without(chessPlaces.gameNames).toward(Paths.games).address;
   const {shown} = useMovesCard();
+  const leavesYourGame = useEffectEvent(() => {
+    if (isYours(asked)) void navigate(plainDashboard, {replace: true});
+  });
+  useEffect(() => onSignedOut(() => leavesYourGame()), [onSignedOut]);
   const opens = asked === chessPlaces.newGame || isKept(asked);
   return <article className={classes.of('chess-club club-grounded', not(shown) && 'moves-card-away')}
     aria-labelledby="chess-club-name">
@@ -27,7 +34,6 @@ const ChessRoom: FC = () => {
       {opens && <MovesCardFold/>}
     </header>
     {opens ? <ChessGameContext key={id} id={id}><ChessGame/></ChessGameContext> : <ChessDashboard/>}
-    {isOfWhoJustLeft(asked) && <Navigate replace to={plainDashboard}/>}
   </article>;
 };
 

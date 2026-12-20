@@ -8,10 +8,7 @@ import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 
-type Seat = {readonly type: 'signedOut'} | {readonly type: 'signingIn'} | {
-  readonly type: 'justSignedOut';
-  readonly name: string;
-} | {
+type Seat = {readonly type: 'signedOut'} | {readonly type: 'signingIn'} | {readonly type: 'justSignedOut'} | {
   readonly type: 'signedIn';
   readonly who: KeptSignIn;
 };
@@ -28,7 +25,7 @@ const seated = (signedIn: Maybe<KeptSignIn>, otherwise: Seat): Seat =>
   signedIn.map((who): Seat => ({type: 'signedIn', who})).orElse(otherwise);
 
 const left = (seat: Seat): Seat => unions.someCaseOf(seat, 'type', {
-  signedIn: ({who}): Seat => ({type: 'justSignedOut', name: who.name})
+  signedIn: (): Seat => ({type: 'justSignedOut'})
 }).orElse(signedOut);
 
 export type WhySignedOut = NotSignedIn | 'declined' | StorageRefusal;
@@ -39,6 +36,7 @@ type Arrived = {readonly from?: string; readonly signedIn: Result.Async<SignedIn
 
 export type PlayerSignIn = {
   readonly subscribe: (changed: () => void) => () => void;
+  readonly onSignedOut: (heard: () => void) => () => void;
   readonly now: () => Seat;
   readonly leaves: (
     trip: Lichess & {readonly from: string; readonly keep: boolean}
@@ -114,6 +112,10 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         stopHearing();
       };
     },
+    onSignedOut: heard => player.subscribe((previous, current) => {
+      const {seat} = current();
+      if (seat !== previous.seat) unions.someCaseOf(seat, 'type', {justSignedOut: (): void => heard()});
+    }),
     now: () => player.state.seat,
     leaves: trip => keptSignIn.hasRoomIn(page, trip.keep).either(
       () => roundTrip.leavingFrom(page, trip),
