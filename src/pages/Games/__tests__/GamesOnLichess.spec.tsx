@@ -39,6 +39,14 @@ const opensTheDashboard = (browser = signIn.siteBrowser(), player = 'Ryan_D') =>
   return signIn.gamesAt(Paths.games, signIn.asItIs, browser);
 };
 
+// Lichess is asked one thing at a time, so a game it refuses to start has waited for every answer before it
+const everyListHasBeenAnswered = async (): Promise<void> => {
+  newGame.lichessAnswers(400);
+  await newGame.forOnePlayer();
+  await newGame.starts();
+  await newGame.says('Lichess could not start the game. Try again in a minute.');
+};
+
 const firstCard = async () => within((await chessDashboard.cards('Your boards'))[0]);
 
 describe('a player’s games on Lichess', () => {
@@ -178,8 +186,25 @@ describe('a player’s games on Lichess', () => {
 
     lets.answer();
 
+    await everyListHasBeenAnswered();
     expect(await chessDashboard.says(
       'None yet. Start a game while you are signed in, and it is listed here.')).toBeVisible();
+  });
+
+  test('should not hide from the next player that Lichess did not answer them', async () => {
+    const browser = signIn.siteBrowser();
+    const {sent, lets} = listedGames.areHeldAt(lichess, {going: [listedGames.going()]});
+    opensTheDashboard(browser);
+    await waitFor(() => expect(sent.length).toBeGreaterThan(0));
+    listedGames.areRefusedAt(lichess, 500);
+    signIn.keptByAnotherTab({browser}, 'Grace', 'lio_another');
+    await signIn.player('Grace');
+
+    lets.answer();
+
+    await everyListHasBeenAnswered();
+    expect(await chessDashboard.says('Lichess did not answer, so some of your games may be missing here. ' +
+      'Reload the page in a minute to ask again.')).toBeVisible();
   });
 
   test('should be taken off the page when another player signs in', async () => {

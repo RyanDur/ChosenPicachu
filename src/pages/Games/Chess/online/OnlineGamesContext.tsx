@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useState} from 'react';
 import {has} from '@ryandur/sand';
 import {usePlayer} from '../lichess';
-import {onlineGames} from './onlineGames';
+import {OnlineGames, onlineGames} from './onlineGames';
 import {TheOnlineGames} from './theOnlineGames';
 
 export const OnlineGamesContext: FC<PropsWithChildren> = ({children}) => {
@@ -9,10 +9,14 @@ export const OnlineGamesContext: FC<PropsWithChildren> = ({children}) => {
   const player = signedInAs().orElse('');
   const [lastHeard, setLastHeard] = useState(() => onlineGames.asking(player));
   const asks = useEffectEvent((): void => {
+    const hears = (heard: OnlineGames): void => {
+      const isStillSignedIn = signedInAs().map(name => name === player).orElse(false);
+      if (isStillSignedIn) setLastHeard(heard);
+    };
     listsGames()
-      .onSuccess(games => setLastHeard(onlineGames.listed(player, games)))
+      .onSuccess(games => hears(onlineGames.listed(player, games)))
       .onFailure(why => {
-        if (why !== 'signedOut' && why !== 'signInEnded') setLastHeard(onlineGames.notListed(player, why));
+        if (why !== 'signedOut' && why !== 'signInEnded') hears(onlineGames.notListed(player, why));
       });
   });
   useEffect(() => {
