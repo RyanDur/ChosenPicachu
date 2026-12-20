@@ -139,6 +139,14 @@
 
 .dark-wood { background: var(--dark-square-wood); }
 
+.wood-choice {
+  background: var(--light-square-wood);
+
+  @media (hover: hover) {
+    &:hover:not(:active) { box-shadow: 0 0 0 var(--hairline) currentcolor; }
+  }
+}
+
 .wood-framed {
   background: var(--board-frame-wood);
   box-shadow: var(--board-frame-shadow);
@@ -182,7 +190,7 @@
     inset 0 0 0 calc(var(--hairline-x-3) * 2 + var(--hairline-x-4)) var(--picked);
 }
 
-.choice-sized { --piece-size: calc(var(--base-x-3) + var(--base-x-0_25)); }
+.choice-sized { --piece-size: var(--base-x-4_25); }
 
 .white-piece {
   color: var(--white);

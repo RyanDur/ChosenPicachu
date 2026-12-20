@@ -1,3 +1,15 @@
+.chess-promotion-panel {
+  position-anchor: --chess-board;
+  place-self: anchor-center;
+  inline-size: min(anchor-size(inline) * 0.92, var(--base-x-9) * 5);
+  padding: var(--base-x-2);
+
+  &[open] {
+    display: grid;
+    gap: var(--base-x-1_5);
+  }
+}
+
 .chess-promotions {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -18,11 +30,4 @@
   justify-self: start;
   margin-inline-start: calc(var(--base-x-0_75) * -1);
   padding-inline: var(--base-x-0_75);
-}
-
-.chess-promotion-panel {
-  @media (--phone-upright) {
-    position-anchor: --chess-board;
-    align-self: anchor-center;
-  }
 }
