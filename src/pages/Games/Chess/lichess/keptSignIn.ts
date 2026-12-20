@@ -22,7 +22,7 @@ const longSignIn: SignedIn = {
 
 const written = schema.object({
   required: {token: schema.string, name: schema.string, ends: schema.number},
-  optional: {permissions: schema.array(schema.string)}
+  optional: {permissions: schema.array(schema.string), isAChilds: schema.boolean}
 });
 
 const signInOn = (shelf: () => Shelf): Maybe<SignedIn> => attempt(() => shelf().getItem(storageKey))
@@ -56,6 +56,15 @@ const forgetTokenIn = (browser: Browser, token: string): void => {
   forgetOn(() => browser.localStorage);
 };
 
+const learnIn = (browser: Browser, {token, isAChilds}: Pick<SignedIn, 'token' | 'isAChilds'>): void => {
+  const learnOn = (shelf: () => Shelf): void => {
+    signInOn(shelf).map(signedIn => signedIn.token === token
+      && attempt(() => shelf().setItem(storageKey, JSON.stringify({...signedIn, isAChilds}))));
+  };
+  learnOn(() => browser.sessionStorage);
+  learnOn(() => browser.localStorage);
+};
+
 const chosenIn = (browser: Browser, keep: boolean): Shelf => keep ? browser.localStorage : browser.sessionStorage;
 
 const otherIn = (browser: Browser, keep: boolean): Shelf => chosenIn(browser, not(keep));
@@ -73,4 +82,4 @@ const writeTo = (browser: Browser, signedIn: SignedIn, keep: boolean): Result<vo
   attempt(() => otherIn(browser, keep).removeItem(storageKey));
 });
 
-export const keptSignIn = {storageKey, readFrom, tokensIn, hasRoomIn, writeTo, forgetIn, forgetTokenIn};
+export const keptSignIn = {storageKey, readFrom, tokensIn, hasRoomIn, writeTo, learnIn, forgetIn, forgetTokenIn};

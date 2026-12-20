@@ -37,8 +37,30 @@ describe('the player’s Lichess account', () => {
         token: 'lio_madeUp',
         name: 'Ryan_D',
         ends: Date.UTC(2026, 11, 19, 13),
-        permissions: ['board:play', 'follow:read']
+        permissions: ['board:play', 'follow:read'],
+        isAChilds: false
       });
+  });
+
+  test('should be known for a child’s when Lichess says it is', async () => {
+    server.use(tokenGiven(), http.get(`${lichess}/api/account`, () =>
+      HttpResponse.json({username: 'Ryan_D', kid: true})));
+
+    expect(await account.signIn(approval).map(({isAChilds}) => isAChilds).orNull()).toBe(true);
+  });
+
+  test('should be known not to be a child’s when Lichess leaves that out', async () => {
+    server.use(tokenGiven(), nameGiven());
+
+    expect(await account.signIn(approval).map(({isAChilds}) => isAChilds).orNull()).toBe(false);
+  });
+
+  test('should be signed in all the same when whether it is a child’s cannot be read', async () => {
+    server.use(tokenGiven(), http.get(`${lichess}/api/account`, () =>
+      HttpResponse.json({username: 'Ryan_D', kid: 'perhaps'})));
+
+    expect(await account.signIn(approval).map(({name, isAChilds}) => ({name, isAChilds})).orNull())
+      .toEqual({name: 'Ryan_D', isAChilds: undefined});
   });
 
   test('should give Lichess the code with the secret it was asked for with', async () => {

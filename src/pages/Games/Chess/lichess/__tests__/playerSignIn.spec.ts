@@ -5,7 +5,7 @@ import {followedPlayers} from '../__test_support/followedPlayers';
 import {lichessChallenge} from '../__test_support/lichessChallenge';
 import {signIn as seat} from '../__test_support/signIn';
 import type {ChallengeNews} from '../challenge';
-import {playerSignIn} from '../playerSignIn';
+import {PlayerSignIn, playerSignIn} from '../playerSignIn';
 
 const lichess = 'https://lichess.test';
 
@@ -185,5 +185,70 @@ describe('challenging a friend', () => {
     letsGo();
 
     await vi.waitFor(() => expect(body.isLetGo()).toBe(true));
+  });
+});
+
+describe('whether the player’s account is a child’s', () => {
+  const keptBeforeItWasAsked = () => {
+    const browser = freshBrowser();
+    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    return browser;
+  };
+
+  const accountIs = (answer: () => Response) => {
+    const asked: (string | null)[] = [];
+    server.use(http.get(`${lichess}/api/account`, ({request}) => {
+      asked.push(request.headers.get('authorization'));
+      return answer();
+    }));
+    return asked;
+  };
+
+  const whether = async (signIn: PlayerSignIn): Promise<unknown> =>
+    (await signIn.isAChilds(lichess).value).either((answer): unknown => answer, why => why);
+
+  test('should be asked of Lichess for a sign-in kept before it was', async () => {
+    accountIs(() => HttpResponse.json({username: 'Ryan_D', kid: true}));
+
+    expect(await whether(playerSignIn(keptBeforeItWasAsked().tab()))).toBe(true);
+  });
+
+  test('should be asked once', async () => {
+    const asked = accountIs(() => HttpResponse.json({username: 'Ryan_D'}));
+    const signIn = playerSignIn(keptBeforeItWasAsked().tab());
+
+    const answers = [await whether(signIn), await whether(signIn)];
+
+    expect({answers, asked}).toEqual({answers: [false, false], asked: ['Bearer lio_old']});
+  });
+
+  test('should not be asked again in a tab opened later', async () => {
+    const asked = accountIs(() => HttpResponse.json({username: 'Ryan_D', kid: true}));
+    const browser = keptBeforeItWasAsked();
+    await whether(playerSignIn(browser.tab()));
+
+    expect(await whether(playerSignIn(browser.tab()))).toBe(true);
+    expect(asked).toHaveLength(1);
+  });
+
+  test('should stay unknown when Lichess does not answer', async () => {
+    accountIs(() => HttpResponse.error());
+
+    expect(await whether(playerSignIn(keptBeforeItWasAsked().tab()))).toBe('silent');
+  });
+
+  test('should stay unknown when the answer cannot be read', async () => {
+    accountIs(() => HttpResponse.json({username: 'Ryan_D', kid: 'perhaps'}));
+
+    expect(await whether(playerSignIn(keptBeforeItWasAsked().tab()))).toBe('unreadable');
+  });
+
+  test('should be asked again after Lichess did not answer', async () => {
+    accountIs(() => HttpResponse.error());
+    const signIn = playerSignIn(keptBeforeItWasAsked().tab());
+    await whether(signIn);
+    accountIs(() => HttpResponse.json({username: 'Ryan_D', kid: true}));
+
+    expect(await whether(signIn)).toBe(true);
   });
 });
