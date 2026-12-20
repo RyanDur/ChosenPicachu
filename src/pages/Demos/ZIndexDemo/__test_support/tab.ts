@@ -22,8 +22,11 @@ export const zIndexTab = {
   choose: async (controls: HTMLElement, dial: string, option: string): Promise<void> =>
     userEvent.click(within(within(controls).getByRole('group', {name: dial})).getByRole('radio', {name: option})),
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
-  findExpand,
   expandCards: async (): Promise<void> => userEvent.click(await findExpand()),
+  collapseCards: async (): Promise<void> =>
+    userEvent.click(await screen.findByRole('button', {name: 'Collapse', expanded: true})),
+  findCollapse: (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Collapse', expanded: true}),
+  findExpand,
   collapseOnOffer: (): HTMLElement => screen.getByRole('button', {name: 'Collapse', expanded: true}),
   expandOnOffer: (): HTMLElement | null => screen.queryByRole('button', {name: 'Expand'})
 };

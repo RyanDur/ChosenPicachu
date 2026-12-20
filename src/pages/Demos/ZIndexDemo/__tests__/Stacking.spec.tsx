@@ -3,7 +3,7 @@ import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
-import {stackingPile} from '@pages/Demos/ZIndexDemo/__test_support';
+import {stackingPile, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const partOne = 'z-index/why-third-is-on-top';
 
@@ -47,6 +47,44 @@ describe('part one’s stacking pile', () => {
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-raised=third$/));
     expect(stackingPile.card(await stackingPile.findCardRaised(), 'Third')).toBeChecked();
+  });
+
+  test('should open collapsed when the address says nothing of it', async () => {
+    render(<TestApp at={demosAt(partOne)}/>);
+
+    expect(await zIndexTab.findExpand()).toBeVisible();
+  });
+
+  test('should open expanded from an address that says so', async () => {
+    render(<TestApp at={demosAt(partOne, '?demos-pile-cards=expanded')}/>);
+
+    expect(await zIndexTab.findCollapse()).toBeVisible();
+  });
+
+  test('should write that it is expanded into the address, beside the raised card', async () => {
+    render(<TestApp at={demosAt(partOne, '?demos-raised=second')}/>);
+
+    await zIndexTab.expandCards();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('?demos-raised=second&demos-pile-cards=expanded'));
+  });
+
+  test('should leave nothing of it in the address once collapsed again', async () => {
+    render(<TestApp at={demosAt(partOne, '?demos-raised=second&demos-pile-cards=expanded')}/>);
+
+    await zIndexTab.collapseCards();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-raised=second$/));
+  });
+
+  test('should collapse again on Back', async () => {
+    render(<TestApp cameFrom="/" at={demosAt(partOne)}/>);
+    await zIndexTab.expandCards();
+    await zIndexTab.findCollapse();
+
+    await appAddress.back();
+
+    expect(await zIndexTab.findExpand()).toBeVisible();
   });
 });
 
