@@ -17,6 +17,7 @@ import {LinkLine} from './LinkLine';
 import {BackLine} from './BackLine';
 import {MessyDeskLink} from './MessyDeskLink';
 import {CopyDeskLink} from './CopyDeskLink';
+import {DeskCopyProvider} from './DeskCopyProvider';
 import {useDeskLink} from './useDeskLink';
 import {deskExhibit} from './desk-exhibit';
 import {DeskListing} from './DeskListing';
@@ -74,7 +75,8 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">The <TabLink to={DemoTopics.accordions}>dials</TabLink> on this site are
             kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
-          <p className="desk-links paragraph"><MessyDeskLink/><CopyDeskLink key={deskLink.orElse('')}/></p>
+          <p className="desk-links paragraph"><MessyDeskLink/>
+            <DeskCopyProvider key={deskLink.orElse('')}><CopyDeskLink/></DeskCopyProvider></p>
           <figure className="desk-window little-window card hairline-outline rounded-corners">
             <figcaption className="little-bar caption uppercase field hairline-rule-below">The desk · press +, press ×,
               drag a grip, or focus a chart and press an arrow key</figcaption>
