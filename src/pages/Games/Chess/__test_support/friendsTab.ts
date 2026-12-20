@@ -26,6 +26,7 @@ export const friendsTab = {
   tabsIfAny: (): HTMLElement | null => screen.queryByRole('navigation', {name: 'Chess club'}),
   list,
   listIfAny: (): HTMLElement | null => screen.queryByRole('table', {name: 'Who you follow'}),
+  parts: (): HTMLElement[] => screen.getAllByRole('region', {name: 'Who you follow'}),
   names,
   row,
   lastPlayed: async (friend: string): Promise<string | null> =>

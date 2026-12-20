@@ -40,6 +40,15 @@ describe('the players someone follows on Lichess', () => {
     expect(within(await friendsTab.row('Iris_Mori')).getByRole('cell', {name: '1498'})).toBeVisible();
   });
 
+  test('should be one part of the page, not two of one name', async () => {
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    opensAs(both);
+
+    await friendsTab.list();
+
+    expect(friendsTab.parts()).toHaveLength(1);
+  });
+
   test('should say when one has no rapid games', async () => {
     followedPlayers.areAt([followedPlayers.someone('vera_petrov')]);
 

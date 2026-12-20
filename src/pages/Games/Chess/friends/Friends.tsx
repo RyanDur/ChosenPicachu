@@ -9,7 +9,7 @@ import './Friends.css';
 export const Friends: FC = () => {
   const headingId = useId();
   const {needsApproval, said, opened} = useFriends();
-  return <section className="chess-friends" aria-labelledby={headingId}>
+  return <section className="chess-friends">
     <section className="friends-card card rounded-corners lifted">
       <h3 className="serif sub-title bold" id={headingId}>Who you follow</h3>
       {needsApproval
