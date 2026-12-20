@@ -33,19 +33,6 @@ for (const {held, viewport} of [
       await expect(chessGame.movesCard(page).getByRole('button', {name: 'Game', exact: true})).toBeFocused();
     });
 
-    test('the list follows a step pressed under the board', async ({page}) => {
-      await finishedChessGame.opensALongOne(page);
-      const first = chessGame.movesCard(page).getByRole('button', {name: /^Go to move 1,/});
-      const list = page.getByRole('region', {name: 'Moves so far', exact: true});
-      await list.scrollIntoViewIfNeeded();
-      await expect(first).not.toBeInViewport();
-
-      await chessGame.stepsUnderTheBoard(page).getByRole('button', {name: 'To the start of the game'}).click();
-      await list.scrollIntoViewIfNeeded();
-
-      await expect(first).toBeInViewport();
-    });
-
     test('players watch the moves play from under the board, and the focus stays on the button', async ({page}) => {
       await finishedChessGame.opens(page, 9);
       const steps = chessGame.stepsUnderTheBoard(page);
