@@ -16,9 +16,10 @@ export const CopyDeskLink: FC = () => {
   const deskLink = useDeskLink().whole;
   const [{outcome, press}, dispatch] = useDeskCopy();
   const copies = (link: string): void => {
-    const copied = (): void => dispatch(deskCopy.answered(press + 1, 'copied'));
-    const refused = (): void => dispatch(deskCopy.answered(press + 1, 'refused'));
-    dispatch(deskCopy.asked());
+    const pressed = press + 1;
+    const copied = (): void => dispatch(deskCopy.answered(pressed, 'copied'));
+    const refused = (): void => dispatch(deskCopy.answered(pressed, 'refused'));
+    dispatch(deskCopy.asked(pressed));
     maybe(clipboard).either(
       board => void asyncTryCatch(() => board.writeText(link), () => 'refused')
         .onSuccess(copied)
