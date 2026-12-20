@@ -1,15 +1,27 @@
 .app-header > .player-seat {
-  grid-row: 1;
-  grid-column: 1 / -1;
+  grid-area: search;
   place-self: center end;
   display: flex;
   align-items: center;
   gap: var(--base);
-  max-inline-size: 60%;
   margin-inline-end: var(--page-inset);
   padding: var(--base) var(--base-x-1_5);
 
   &[inert] { visibility: hidden; }
 
+  @media (width <= 1547px) {
+    justify-self: stretch;
+    min-inline-size: 0;
+  }
+
   @media (width <= 1100px) { margin-inline-end: 0; }
+}
+
+@media (width <= 1547px) {
+  #root .app-header:has(> .player-seat) {
+    grid-template-columns: minmax(0, 1fr) fit-content(60%);
+    grid-template-areas: 'title search';
+
+    @media (width <= 600px) { padding-block-end: var(--base); }
+  }
 }
