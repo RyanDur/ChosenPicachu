@@ -86,7 +86,8 @@ export const aggregations = {
   },
   resizeHandle,
   widenByKey: async (measure: string): Promise<void> => {
-    await userEvent.click(resizeHandle(measure));
+    within(card()).getByRole('button', {name: `sort ${measure}`}).focus();
+    await userEvent.tab();
     await userEvent.keyboard('{ArrowRight}');
   },
   handOn,
