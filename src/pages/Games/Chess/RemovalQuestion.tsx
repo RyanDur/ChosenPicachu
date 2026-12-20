@@ -1,12 +1,12 @@
 import {FC} from 'react';
-import {useChessGame} from './Context';
+import {useStillGame} from './Context';
 import {copyings, useCopying} from './copying';
 import {gameSetUp} from './gameSetUp';
 import {removals, useRemoval} from './removal';
 import './RemovalQuestion.css';
 
 export const RemovalQuestion: FC = () => {
-  const {kind} = useChessGame();
+  const {kind} = useStillGame();
   const {removal, dispatch} = useRemoval();
   const {dispatch: dispatchCopying} = useCopying();
   const keepsIt = (): void => {

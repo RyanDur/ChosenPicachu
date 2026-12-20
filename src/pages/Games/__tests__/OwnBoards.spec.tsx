@@ -57,24 +57,10 @@ describe('whose a kept chess game is', () => {
     ]);
   });
 
-  test('should say who a player’s own games are shown to', async () => {
-    opensAs('Ryan_D', aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}), Paths.games);
-
-    expect(await chessDashboard.says('Games you played at this screen while signed in. ' +
-      'This browser keeps them, and shows them only while you are signed in.')).toBeVisible();
-  });
-
   test('should say before a game that it is kept in the signed-in player’s boards', async () => {
     opensAs('Ryan_D', signIn.siteBrowser(), Paths.games);
 
     expect(await chessDashboard.says('Both players share this screen. The game is kept in your boards.')).toBeVisible();
-  });
-
-  test('should say how to have a game of one’s own when a signed-in player has none', async () => {
-    opensAs('Ryan_D', aBrowserHolding(afterOneMove), Paths.games);
-
-    expect(await chessDashboard.says('None yet. A game you play at this screen while signed in is kept here.'))
-      .toBeVisible();
   });
 
   test('should offer no list of one’s own while signed out', async () => {

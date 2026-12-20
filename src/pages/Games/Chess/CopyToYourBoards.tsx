@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
-import {useChessGame} from './Context';
+import {useStillGame} from './Context';
 import {copyings, useCopying} from './copying';
 import {useKeptGames} from './kept';
 import {usePlayer} from './lichess';
@@ -8,7 +8,7 @@ import {usePlayer} from './lichess';
 type CopyToYourBoardsProps = {readonly 'aria-describedby': string};
 
 export const CopyToYourBoards: FC<CopyToYourBoardsProps> = described => {
-  const {id} = useChessGame();
+  const {id} = useStillGame();
   const {isAnonymous} = useKeptGames();
   const {whenSignedIn} = usePlayer();
   const {copying} = useCopying();

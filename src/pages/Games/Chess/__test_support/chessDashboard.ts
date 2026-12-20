@@ -23,6 +23,8 @@ const cards = async (listed: BoardsListed = anonymous): Promise<HTMLElement[]> =
 const diagrams = async (listed: BoardsListed = anonymous): Promise<string[]> =>
   within(await boards(listed)).getAllByRole('img').map(diagram => computeAccessibleName(diagram));
 
+const diagramSaid = (words: string): Promise<HTMLElement> => screen.findByRole('img', {name: words});
+
 const linkOfTheFirst = async (): Promise<HTMLElement> => within((await cards())[0]).getByRole('link');
 
 const continuesTheFirst = async (): Promise<void> =>
@@ -53,6 +55,6 @@ const headings = async (): Promise<(string | null)[]> =>
 const saysIfAny = (words: string | RegExp): HTMLElement | null => screen.queryByText(words);
 
 export const chessDashboard = {
-  part, says, showsOnThePage, saysIfAny, headings, starts, cards, diagrams, continuesTheFirst, replaysTheFirst,
-  tagsOfTheFirst, timeOfTheFirst, linkOfTheFirst, hasNoBoards, boardsHeading, heard
+  part, says, showsOnThePage, saysIfAny, headings, starts, cards, diagrams, diagramSaid, continuesTheFirst,
+  replaysTheFirst, tagsOfTheFirst, timeOfTheFirst, linkOfTheFirst, hasNoBoards, boardsHeading, heard
 };

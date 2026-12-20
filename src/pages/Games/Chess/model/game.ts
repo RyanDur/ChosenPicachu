@@ -10,6 +10,7 @@ import {arbiter, GameStanding, Refusal, Standing} from './arbiter';
 import {Ending, endings, Players, ToldEnding} from './endings';
 import {material} from './material';
 import {positions} from './positions';
+import {Position} from './fen';
 
 type Happening =
   | {readonly type: 'started'}
@@ -62,6 +63,8 @@ export type Game = {
   readonly judge?: 'lichess';
   readonly lastHappening: Happening;
 };
+
+export type StillBoard = {readonly position: Position; readonly ended: Maybe<Ending>};
 
 export type SoFar = Pick<Game, 'moves' | 'ending'>;
 
@@ -172,6 +175,11 @@ const endingOf = (played: Game): Maybe<Ending> =>
 const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orElse(false);
 
 const hasAMoveLeft = (played: Game): boolean => arbiter.hasAMove(standingOf(played));
+
+const still = (played: Game): StillBoard => ({
+  position: {placed: placementOf(played), turn: turn(played), movesPlayed: played.moves.length},
+  ended: endingOf(played)
+});
 
 const resigned = (played: Game): Ended => ended({type: 'resigned', side: turn(played)});
 const ranOutOfTime = (played: Game): Ended => {
@@ -366,7 +374,7 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
 
 export const game = {
   areSameMoves,
-  start, reduce, placement: placementOf, read, hasEnded, pressed, turn, reason,
+  start, reduce, placement: placementOf, read, still, hasEnded, pressed, turn, reason,
   placeMoved, became, letGo, resigned, ranOutOfTime, drawAgreed, drawClaimed, playedElsewhere, playedOn, sentBack,
   ended, explained, comeBackTo, hasAMoveLeft
 };

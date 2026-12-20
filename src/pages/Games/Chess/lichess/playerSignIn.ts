@@ -8,6 +8,7 @@ import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
 import {computerGame, StartedGame, WhyNotStarted, WhyNotTaken} from './computerGame';
 import {followedGame, GameNews} from './followedGame';
+import {gamesOnLichess, GamesListed, WhyNotListed} from './gamesOnLichess';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {minuteOfRest} from './minuteOfRest';
 import {oneTab} from './oneTab';
@@ -83,6 +84,7 @@ export type PlayerSignIn = {
   readonly followsComputerGame: (
     asked: {readonly id: string; readonly lichess: string}, tell: (news: GameNews) => void
   ) => () => void;
+  readonly listsGames: (lichess: string) => Result.Async<GamesListed, WhyNotListed>;
   readonly signsOut: (lichess: string) => void;
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
@@ -219,6 +221,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         waits: () => tell({type: 'followedBy', tab: 'another'})
       })
     }).orElse(() => undefined),
+    listsGames: lichess => asThePlayer<GamesListed, WhyNotListed>(({token, name}) =>
+      gamesOnLichess.list({lichessRequests, lichess, token, name})),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());
     },

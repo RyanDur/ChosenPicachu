@@ -14,6 +14,7 @@ export const server = setupServer(
   http.get(environment.harvardDomain, () => HttpResponse.error()),
   http.get(`${environment.vamDomain}/objects/search`, () => HttpResponse.error()),
   http.get(`${environment.clevelandDomain}/`, () => HttpResponse.error()),
+  http.get(`${environment.lichessDomain}/api/account/playing`, () => HttpResponse.error()),
   http.all(environment.usersDomain, () => HttpResponse.error()),
   http.all(`${environment.usersDomain}/*`, () => HttpResponse.error()),
   http.get(`${environment.aicPictures}/:image/info.json`, () => HttpResponse.json({})),

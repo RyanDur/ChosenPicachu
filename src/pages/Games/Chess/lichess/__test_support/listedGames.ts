@@ -15,6 +15,8 @@ type Finished = Pick<Going, 'id' | 'level' | 'side'> & {
 
 type Lists = {readonly going?: readonly Written[]; readonly finished?: readonly Written[]};
 
+type Held = {readonly sent: readonly Sent[]; readonly lets: {readonly answer: () => void}};
+
 type Sent = {
   readonly path: string;
   readonly authorization: string | null;
@@ -49,7 +51,9 @@ const finishedAgainstAPerson = (): Written => ({
   players: {white: player, black: {user: {name: 'iris_mori', id: 'iris_mori'}, rating: 1498}}
 });
 
-const areAt = (lichess: string, {going: stillGoing = [], finished: over = []}: Lists): Sent[] => {
+const answerAt = (
+  lichess: string, {going: stillGoing = [], finished: over = []}: Lists, allowed: Promise<void>
+): Sent[] => {
   const sent: Sent[] = [];
   const hears = (request: Request): void => {
     const {pathname, searchParams} = new URL(request.url);
@@ -60,8 +64,9 @@ const areAt = (lichess: string, {going: stillGoing = [], finished: over = []}: L
     });
   };
   server.use(
-    http.get(`${lichess}/api/account/playing`, ({request}) => {
+    http.get(`${lichess}/api/account/playing`, async ({request}) => {
       hears(request);
+      await allowed;
       return HttpResponse.json({nbMyTurn: 0, nowPlaying: stillGoing});
     }),
     http.get(`${lichess}/api/games/user/:name`, ({request}) => {
@@ -74,4 +79,17 @@ const areAt = (lichess: string, {going: stillGoing = [], finished: over = []}: L
   return sent;
 };
 
-export const listedGames = {areAt, going, goingAgainstAPerson, finished, finishedAgainstAPerson};
+const areAt = (lichess: string, lists: Lists): Sent[] => answerAt(lichess, lists, Promise.resolve());
+
+const areHeldAt = (lichess: string, lists: Lists): Held => {
+  const heard: (() => void)[] = [];
+  const allowed = new Promise<void>(resolve => heard.push(resolve));
+  return {sent: answerAt(lichess, lists, allowed), lets: {answer: () => heard.forEach(hear => hear())}};
+};
+
+const areRefusedAt = (lichess: string, status: number): void =>
+  server.use(http.get(`${lichess}/api/account/playing`, () => new HttpResponse(null, {status})));
+
+export const listedGames = {
+  areAt, areHeldAt, areRefusedAt, going, goingAgainstAPerson, finished, finishedAgainstAPerson
+};

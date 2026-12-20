@@ -2,7 +2,7 @@ import {not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {clocks} from './clock';
 import {GameKind} from './kept';
-import {pieces, Players, Reading, Side, Voice} from './model';
+import {Ending, endings, pieces, Players, Reading, Side, Voice} from './model';
 import {turnedBoard} from './turnedBoard';
 
 type Seated = {readonly side: Side; readonly name: string; readonly color?: Side};
@@ -80,6 +80,10 @@ const said = (kind: GameKind, reading: Reading): string => unions.someCaseOf(kin
     .orElse(`${turnAgainstTheComputer(side, reading)} You play ${side}.`)
 }).orElse(reading.said());
 
+const endingSaid = (kind: GameKind, ending: Ending): string => unions.someCaseOf(kind, 'type', {
+  computer: ({side}): string => endings.saidOf(ending, youAndTheComputer(side))
+}).orElse(endings.said(ending));
+
 const againstTheComputer = (player: Side, reading: Reading): Voice => ({
   mover: ({side, kind}) => `${youAndTheComputer(player).named(side)}, ${kind}`,
   castler: side => side === player ? 'You castle' : 'The computer castles',
@@ -92,5 +96,5 @@ const heard = (kind: GameKind, reading: Reading): string => unions.someCaseOf(ki
 
 export const gameSetUp = {
   title, tags, toMove, clockNamed, removalAsked, isPlayedHere, mayMove, gameNamed,
-  boardTurned, namesAround, seats, said, heard
+  boardTurned, namesAround, seats, said, endingSaid, heard
 };

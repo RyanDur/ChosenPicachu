@@ -2,6 +2,7 @@ import {createContext, ReactNode} from 'react';
 import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
 import {WhyNotStarted, WhyNotTaken} from './computerGame';
 import {GameNews} from './followedGame';
+import {GamesListed, WhyNotListed} from './gamesOnLichess';
 import {KeptSignIn} from './keptSignIn';
 import {GameAsked, MoveMade, PlayersGame} from './playerSignIn';
 import {WhyNotLeft} from './roundTrip';
@@ -19,6 +20,7 @@ export type ThePlayer = {
   readonly playsMove: (made: MoveMade) => Result.Async<void, WhyNotTaken>;
   readonly resignsGame: (id: string) => Result.Async<void, WhyNotTaken>;
   readonly followsComputerGame: (id: string, tell: (news: GameNews) => void) => () => void;
+  readonly listsGames: () => Result.Async<GamesListed, WhyNotListed>;
   readonly signsOut: () => void;
   readonly signsOutOfBoth: () => void;
 };
@@ -34,6 +36,7 @@ export const ThePlayer = createContext<ThePlayer>({
   playsMove: () => asyncFailure('signedOut'),
   resignsGame: () => asyncFailure('signedOut'),
   followsComputerGame: () => () => undefined,
+  listsGames: () => asyncFailure('signedOut'),
   signsOut: () => undefined,
   signsOutOfBoth: () => undefined
 });

@@ -38,7 +38,7 @@ test('the next player at the browser does not see the boards of the one who sign
   await standInLichess.saysYes(page);
 
   await expect(page.getByRole('button', {name: 'Account, Grace'})).toBeVisible();
-  await expect(page.getByText('None yet. A game you play at this screen while signed in is kept here.')).toBeVisible();
+  await expect(page.getByText('None yet. Start a game while you are signed in, and it is listed here.')).toBeVisible();
   await expect(page.getByRole('heading', {name: 'White against Black'})).toHaveCount(0);
 });
 
