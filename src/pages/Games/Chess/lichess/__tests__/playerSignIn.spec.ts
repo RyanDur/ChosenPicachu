@@ -2,7 +2,9 @@ import {http, HttpResponse} from 'msw';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {server} from '@__test_support/server';
 import {followedPlayers} from '../__test_support/followedPlayers';
+import {lichessChallenge} from '../__test_support/lichessChallenge';
 import {signIn as seat} from '../__test_support/signIn';
+import type {ChallengeNews} from '../challenge';
 import {playerSignIn} from '../playerSignIn';
 
 const lichess = 'https://lichess.test';
@@ -92,5 +94,96 @@ describe('asking about friends when Lichess refuses a sign-in and another tab ha
       .lastPlayedWith({lichess, friend: 'marco_egret', leaving: new AbortController().signal}).value;
 
     expect(played.either(at => at.orElse(0), why => why)).toBe(1700000000000);
+  });
+});
+
+describe('challenging a friend', () => {
+  const challengesIn = (browser = freshBrowser()) => {
+    const signIn = playerSignIn(browser.tab());
+    signIn.subscribe(() => undefined);
+    const heard: ChallengeNews[] = [];
+    const letsGo = signIn.challengesAFriend(
+      {lichess, friend: 'iris_mori', isListed: true, color: 'white'}, news => void heard.push(news)
+    );
+    const told = (count: number): Promise<readonly ChallengeNews[]> => vi.waitFor(() => {
+      expect(heard).toHaveLength(count);
+      return heard;
+    });
+    return {signIn, letsGo, told};
+  };
+
+  const isWaiting = async () => {
+    const browser = freshBrowser();
+    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    const answer = lichessChallenge.answersAt(lichess);
+    const challenged = challengesIn(browser);
+    const body = await answer();
+    body.sends(lichessChallenge.sent);
+    await challenged.told(1);
+    return {...challenged, browser, body};
+  };
+
+  test('should say nobody is signed in when nobody is', async () => {
+    expect(await challengesIn().told(1)).toEqual([{type: 'notSent', why: 'signedOut'}]);
+  });
+
+  test('should be sent as the player', async () => {
+    const browser = freshBrowser();
+    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    const sent: (string | null)[] = [];
+    server.use(http.post(`${lichess}/api/challenge/:name`, ({request}) => {
+      sent.push(request.headers.get('authorization'));
+      return HttpResponse.json({error: 'no'}, {status: 400});
+    }));
+
+    await challengesIn(browser).told(1);
+
+    expect(sent).toEqual(['Bearer lio_old']);
+  });
+
+  test('should sign the player out when Lichess refuses the sign-in', async () => {
+    const browser = freshBrowser();
+    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    server.use(http.post(`${lichess}/api/challenge/:name`, () => new HttpResponse(null, {status: 401})));
+
+    const {signIn, told} = challengesIn(browser);
+
+    expect(await told(1)).toEqual([{type: 'notSent', why: 'signInEnded'}]);
+    expect(signIn.now()).toEqual({type: 'signedOut'});
+  });
+
+  test('should be let go when the player signs out', async () => {
+    const {signIn, body} = await isWaiting();
+    seat.accessTaken();
+
+    signIn.signsOut(lichess);
+
+    await vi.waitFor(() => expect(body.isLetGo()).toBe(true));
+  });
+
+  test('should be let go when another tab signs in as somebody else', async () => {
+    const {browser, body} = await isWaiting();
+
+    seat.keptByAnotherTab({browser}, 'Grace', 'lio_new');
+
+    await vi.waitFor(() => expect(body.isLetGo()).toBe(true));
+  });
+
+  test('should go on waiting when another tab signs in again as the player', async () => {
+    const {browser, body, told} = await isWaiting();
+    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new');
+    await Promise.resolve();
+
+    body.sends({done: 'accepted'});
+
+    expect(await told(2)).toEqual([{type: 'waiting', id: 'Xe0KZgVJ'}, {type: 'accepted', id: 'Xe0KZgVJ'}]);
+  });
+
+  test('should be let go when the page asks to', async () => {
+    const {letsGo, body} = await isWaiting();
+
+    letsGo();
+
+    await vi.waitFor(() => expect(body.isLetGo()).toBe(true));
   });
 });
