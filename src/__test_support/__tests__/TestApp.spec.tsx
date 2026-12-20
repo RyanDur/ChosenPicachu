@@ -45,6 +45,16 @@ describe('the test app', () => {
     await waitFor(() => expect(appAddress.shown()).toBe('/before'));
   });
 
+  test('the page reads the search of the address Back returns to', async () => {
+    const page = freshBrowser().tab();
+    render(<TestApp cameFrom="/before?tab=first" at="/somewhere?tab=second" page={page}><Doors/></TestApp>);
+    expect(page.location.search).toBe('?tab=second');
+
+    await appAddress.back();
+
+    await waitFor(() => expect(page.location.search).toBe('?tab=first'));
+  });
+
   test('the probes outlive an error no page catches', async () => {
     const boom = new Error('boom');
     const Boom = () => {
