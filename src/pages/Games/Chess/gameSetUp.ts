@@ -31,10 +31,11 @@ const isPlayedHere = (kind: GameKind): boolean => unions.caseOf(kind, 'type', {
   computer: (): boolean => false
 });
 
-const mayMove = (kind: GameKind, reading: Reading, hasHeardFromLichess: boolean): boolean => unions.caseOf(kind, 'type', {
-  local: (): boolean => not(reading.hasEnded()),
-  computer: ({side}): boolean => hasHeardFromLichess && reading.isToMove(side)
-});
+const mayMove = (kind: GameKind, reading: Reading, hasCaughtUp: boolean): boolean =>
+  unions.caseOf(kind, 'type', {
+    local: (): boolean => not(reading.hasEnded()),
+    computer: ({side}): boolean => hasCaughtUp && reading.isToMove(side)
+  });
 
 const gameNamed = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   local: (): string => 'A game of chess for two players at this screen',

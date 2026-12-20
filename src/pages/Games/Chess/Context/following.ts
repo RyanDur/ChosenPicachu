@@ -14,11 +14,14 @@ type Following = {
   readonly position?: Position;
   readonly unanswered: Unanswered;
   readonly behind?: WhyBehind;
+  readonly isFollowedInAnotherTab: boolean;
 };
 
 type Told = {readonly type: 'told'; readonly asked: Asked; readonly news: GameNews};
 
-const askingFor = (asked: Asked): Following => ({asked, unanswered: 'asking'});
+const askingFor = (asked: Asked): Following => ({
+  asked, unanswered: 'asking', isFollowedInAnotherTab: false
+});
 
 const heardAbout = (held: Following, asked: Asked): Following =>
   held.asked.id === asked.id && held.asked.player === asked.player ? held : askingFor(asked);
@@ -30,6 +33,7 @@ const reduce = (held: Following, {asked, news}: Told): Following => {
   return unions.caseOf(news, 'type', {
     position: (position): Following => ({...following, position, behind: undefined}),
     behind: ({why}): Following => ({...following, unanswered: why, behind: why}),
+    followedBy: ({tab}): Following => ({...following, isFollowedInAnotherTab: tab === 'another'}),
     notFound: (): Following => ({...askingFor(asked), unanswered: 'notFound'}),
     signInEnded: (): Following => askingFor(asked)
   });

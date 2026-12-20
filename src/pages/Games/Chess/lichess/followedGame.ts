@@ -13,7 +13,9 @@ type GameGone = {readonly type: 'signInEnded'} | {readonly type: 'notFound'};
 
 type Behind = {readonly type: 'behind'; readonly why: 'busy' | 'silent'};
 
-export type GameNews = Position | Behind | GameGone;
+type FollowedBy = {readonly type: 'followedBy'; readonly tab: 'this' | 'another'};
+
+export type GameNews = Position | Behind | GameGone | FollowedBy;
 
 type Asked = {readonly lichess: string; readonly token: string; readonly id: string; readonly rest: Rest};
 

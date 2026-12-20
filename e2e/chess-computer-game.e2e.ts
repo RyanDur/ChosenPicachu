@@ -90,20 +90,23 @@ test('a signed-out player who opens a game’s address signs in and is at its bo
 
 test('a game goes on in a second tab when the first one closes', async ({page, context}) => {
   const game = await standInGames.opensFor(context);
+  await game.answersAMoveWith('g8f6');
   await opens(page, 'games/');
   await playerSeat.signsIn(page, {keep: true});
   await startsAGame(page);
   const other = await context.newPage();
   await opens(other, standInGames.address);
-  game.plays('e2e4');
+  await chessGame.square(other, 'e2').click();
+  await chessGame.square(other, 'e4').click();
   await expect(pawnOnE4(page)).toBeVisible();
-  await expect(pawnOnE4(other)).toBeVisible();
+  await expect(chessGame.square(other, 'f6')).toHaveAccessibleName('f6, black knight');
 
   await page.close();
+  game.plays('d2d4');
   game.plays('e7e5');
 
-  await expect(says(other, 'Your move. You play white.')).toBeVisible();
   await expect(chessGame.square(other, 'e5')).toHaveAccessibleName('e5, black pawn');
+  await expect(says(other, 'Your move. You play white.')).toBeVisible();
 });
 
 test('a player makes a move, and the computer answers it', async ({page, context}) => {

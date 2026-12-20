@@ -2,22 +2,33 @@ import {asyncResult, maybe} from '@ryandur/sand';
 
 type Locks = Pick<LockManager, 'request'>;
 
-type Follow = () => () => void;
+type Turn = {
+  readonly follow: () => () => void;
+  readonly waits: () => void;
+};
 
-const inTurn = (locks: Locks, game: string, follow: Follow): () => void => {
+const inTurn = (locks: Locks, game: string, {follow, waits}: Turn): () => void => {
+  const name = `chess-game:${game}`;
   const leaving = new AbortController();
   // a lock is held until a promise settles, and a writer's `closed` settles when the tab closes it
   const turn = new WritableStream().getWriter();
   leaving.signal.addEventListener('abort', () => void turn.close());
-  asyncResult(locks.request(`chess-game:${game}`, {signal: leaving.signal}, () => {
+  const taken = () => {
     leaving.signal.addEventListener('abort', follow());
     return turn.closed;
-  }));
+  };
+  const waitsItsTurn = (): void => {
+    waits();
+    asyncResult(locks.request(name, {signal: leaving.signal}, taken));
+  };
+  // a browser refuses a request that has both `ifAvailable` and a `signal`
+  asyncResult(locks.request(name, {ifAvailable: true}, lock =>
+    leaving.signal.aborted ? undefined : maybe(lock).either(taken, waitsItsTurn)));
   return () => leaving.abort();
 };
 
 // a browser gives a page served over plain http no locks
-const follows = ({locks, game}: {readonly locks?: Locks; readonly game: string}, follow: Follow): () => void =>
-  maybe(locks).either(held => inTurn(held, game, follow), follow);
+const follows = ({locks, game}: {readonly locks?: Locks; readonly game: string}, turn: Turn): () => void =>
+  maybe(locks).either(held => inTurn(held, game, turn), turn.follow);
 
 export const oneTab = {follows};
