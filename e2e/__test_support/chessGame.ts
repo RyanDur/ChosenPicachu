@@ -3,6 +3,8 @@ import {chessMoves} from './chess-moves';
 
 const board = (page: Page): Locator => page.getByRole('group', {name: 'The board'});
 
+const piece = (page: Page, name: string): Locator => board(page).getByRole('button', {name, exact: true});
+
 const promotion = (page: Page): Locator => page.getByRole('dialog', {name: 'The pawn becomes a'});
 
 const movesCard = (page: Page): Locator => page.getByRole('region', {name: 'Moves', exact: true});
@@ -18,7 +20,7 @@ export const chessGame = {
   announced: (page: Page): Locator => region(page).getByRole('status'),
   sides: (page: Page): Locator => page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'),
   showDetails: (page: Page): Locator => page.getByRole('button', {name: 'Show details'}),
-  piece: (page: Page, name: string): Locator => board(page).getByRole('button', {name, exact: true}),
+  piece,
   board,
   square: (page: Page, name: string): Locator => board(page).getByRole('button', {name: new RegExp(`^${name},`)}),
   stepsUnderTheBoard: (page: Page): Locator => page.getByRole('group', {name: 'Step through the game', exact: true}),
@@ -46,11 +48,11 @@ export const chessGame = {
   clock: (page: Page, name: string): Locator => page.getByRole('timer', {name}),
   blackAnswers: async (page: Page): Promise<void> => {
     await chessMoves.pressed(board(page), /^e7,/, /^e5,/);
-    await board(page).getByRole('button', {name: 'e5, black pawn', exact: true}).waitFor();
+    await piece(page, 'e5, black pawn').waitFor();
   },
   whiteOpens: async (page: Page): Promise<void> => {
     await chessMoves.pressed(board(page), /^e2,/, /^e4,/);
-    await board(page).getByRole('button', {name: 'e4, white pawn', exact: true}).waitFor();
+    await piece(page, 'e4, white pawn').waitFor();
     await page.waitForURL(address => address.searchParams.get('games-board') !== 'new');
   },
   promotion,
