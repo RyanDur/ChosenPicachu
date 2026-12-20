@@ -164,6 +164,8 @@ const endingOf = (played: Game): Maybe<Ending> =>
 
 const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orElse(false);
 
+const hasAMoveLeft = (played: Game): boolean => arbiter.hasAMove(standingOf(played));
+
 const resigned = (played: Game): Ended => ended({type: 'resigned', side: turn(played)});
 const drawAgreed = (): Ended => ended({type: 'drawn'});
 const drawClaimed = (): Ended => ended({type: 'drawClaimed'});
@@ -353,5 +355,5 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
 export const game = {
   start, reduce, placement: placementOf, read, pressed, turn, reason,
   placeMoved, became, letGo, resigned, drawAgreed, drawClaimed, playedElsewhere, playedOn, sentBack,
-  ended, explained, comeBackTo
+  ended, explained, comeBackTo, hasAMoveLeft
 };

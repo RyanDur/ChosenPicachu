@@ -25,6 +25,14 @@ const samePositionFiveTimes: KeptGame = {...asWhite, moves: Array.from({length: 
 
 const samePositionFiveTimesOnLichess = Array.from({length: 4}, () => 'g1f3 g8f6 f3g1 f6g8').join(' ');
 
+const stalematedWithNoEndingKept: KeptGame = {...asWhite, moves: [
+  {from: 'e2', to: 'e3'}, {from: 'a7', to: 'a5'}, {from: 'd1', to: 'h5'}, {from: 'a8', to: 'a6'},
+  {from: 'h5', to: 'a5'}, {from: 'h7', to: 'h5'}, {from: 'h2', to: 'h4'}, {from: 'a6', to: 'h6'},
+  {from: 'a5', to: 'c7'}, {from: 'f7', to: 'f6'}, {from: 'c7', to: 'd7'}, {from: 'e8', to: 'f7'},
+  {from: 'd7', to: 'b7'}, {from: 'd8', to: 'd3'}, {from: 'b7', to: 'b8'}, {from: 'd3', to: 'h7'},
+  {from: 'b8', to: 'c8'}, {from: 'f7', to: 'g6'}, {from: 'c8', to: 'e6'}
+]};
+
 const opensWith = (game: KeptGame, at: string, ...others: readonly KeptGame[]): void => {
   const browser = signIn.siteBrowser();
   [...others, game].forEach(one => keptGames.writeTo(browser.tab(), one));
@@ -79,6 +87,18 @@ describe('a kept game against the computer', () => {
     expect(await chessDashboard.says('Checkmate. The computer wins.')).toBeVisible();
   });
 
+  test('should be a draw when its last move left no move and no ending was kept', async () => {
+    opensTheDashboardWith(stalematedWithNoEndingKept);
+
+    expect(await chessDashboard.says('Stalemate. The game is a draw.')).toBeVisible();
+  });
+
+  test('should say whose move it is when only this site’s rules would end it', async () => {
+    opensTheDashboardWith(samePositionFiveTimes);
+
+    expect(await chessDashboard.says('Your move')).toBeVisible();
+  });
+
   test('should come after the games still going when it ended in checkmate and no ending was kept', async () => {
     opensTheDashboardWith({...matedWithNoEndingKept, lastPlayed: 2}, {...asWhite, id: 'aStillOn', lastPlayed: 1});
 
@@ -130,22 +150,21 @@ describe('the board of a game against the computer', () => {
     expect(await chessBoard.resultSaid('Checkmate. The computer wins.')).toBeVisible();
   });
 
-  test('should say the ending Lichess gives in place of the one its board shows', async () => {
+  test('should go on until Lichess says it is a draw when only this site’s rules would end it', async () => {
     const streams = opensTheBoardWith(samePositionFiveTimes);
-    expect(await chessBoard.resultSaid('The same position has come up five times. The game is a draw.')).toBeVisible();
+    expect(await chessBoard.resultSaid('Your move. You play white.')).toBeVisible();
 
     (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess, {status: 'draw'}));
 
     expect(await chessBoard.resultSaid('The game is a draw.')).toBeVisible();
   });
 
-  test('should let the player move when Lichess says a game its board shows as drawn goes on', async () => {
+  test('should let the player move when Lichess says it goes on and only this site’s rules would end it', async () => {
     const sending = lichessGame.movesAt(environment.lichessDomain);
     const streams = opensTheBoardWith(samePositionFiveTimes);
-    expect(await chessBoard.resultSaid('The same position has come up five times. The game is a draw.')).toBeVisible();
 
     (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess));
-    expect(await chessBoard.resultSaid('Your move. You play white.')).toBeVisible();
+    await waitFor(async () => expect(await chessBoard.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
     await chessBoard.whitePlays();
 
     expect(await sending.sentInAll(1)).toEqual(['e2e4']);
