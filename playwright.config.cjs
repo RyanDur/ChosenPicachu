@@ -1,5 +1,5 @@
 const {defineConfig} = require('@playwright/test');
-const {empty, has, maybe} = require('@ryandur/sand');
+const {empty, has, maybe, not} = require('@ryandur/sand');
 
 const {assertionPatience} = require('./e2e/__test_support/patience.json');
 const devices = require('./e2e/__test_support/devices.json');
@@ -40,7 +40,7 @@ module.exports = defineConfig({
     env: {STAGE_PORT: stagePort},
     url: stage,
     timeout: 120_000,
-    reuseExistingServer: empty(process.env.CI)
+    reuseExistingServer: not(rendersOnTheServer) && empty(process.env.CI)
   },
   projects: [
     ...engines.flatMap(({browserName, testIgnore}) => [
