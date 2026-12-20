@@ -12,7 +12,7 @@ import {GameClock, gameClock} from './gameClock';
 import {notPlayed} from './notPlayed';
 import {notResigned} from './notResigned';
 import {
-  AskedAboutADraw, ClockResumed, DrawNotTaken, DrawTaken, Followed, KeepingTold, NotPlayed, NotResigned, OfferUnheard,
+  AskedAboutADraw, ClockResumed, DrawNotTaken, DrawTaken, DrawUnheard, Followed, KeepingTold, NotPlayed, NotResigned,
   openGameChange, OutMove, PageHidden, PageLeft, Resigning, TimePassed, TimeTold
 } from './openGameChange';
 
@@ -20,7 +20,7 @@ type PlayedElsewhere = Extract<GameAction, {type: 'playedElsewhere'}>;
 
 type TimeAction = TimePassed | PageHidden | PageLeft | ClockResumed | TimeTold;
 
-type DrawAction = AskedAboutADraw | DrawTaken | DrawNotTaken | OfferUnheard;
+type DrawAction = AskedAboutADraw | DrawTaken | DrawNotTaken | DrawUnheard;
 
 type OpenGameAction =
   GameAction | KeepingTold | Followed | NotPlayed | Resigning | NotResigned | DrawAction | TimeAction;
@@ -69,7 +69,7 @@ const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 
   askedAboutADraw: (): boolean => false,
   drawTaken: (): boolean => false,
   drawNotTaken: (): boolean => false,
-  offerUnheard: (): boolean => false,
+  drawUnheard: (): boolean => false,
   clockResumed: (): boolean => false,
   timeTold: (): boolean => false,
   playedElsewhere: (): boolean => false,
@@ -183,6 +183,14 @@ const drawNotTaken = (open: OpenGame, {asked, why}: DrawNotTaken): OpenGame => o
   ? drawExplained(open, asked === 'offering' ? drawNotOffered.said(why) : drawNotAnswered.said(why))
   : open;
 
+const drawUnheard = (open: OpenGame): OpenGame => draws.unheard(open.draws).map(unheard => {
+  if (unheard === 'offered') return drawExplained(open, drawNotOffered.unheard);
+  const told = draws.notTaken(open.draws);
+  return draws.isOffered(told, open.played.moves)
+    ? drawExplained(open, drawNotAnswered.unheard)
+    : {...open, draws: told};
+}).orElse(open);
+
 type Reduced<Action> = (open: OpenGame, action: Action) => OpenGame;
 
 const reducedWith = (
@@ -208,7 +216,7 @@ const reducedWith = (
     askedAboutADraw: ({asked}): OpenGame => ({...open, draws: draws.asking(open.draws, asked)}),
     drawTaken: ({asked}): OpenGame => withDraws(open, open, draws.taken(open.draws, asked, open.played.moves)),
     drawNotTaken: (refused): OpenGame => drawNotTaken(open, refused),
-    offerUnheard: (): OpenGame => draws.isUnheard(open.draws) ? drawExplained(open, drawNotOffered.unheard) : open,
+    drawUnheard: (): OpenGame => drawUnheard(open),
     timePassed: ({at}): OpenGame => readAt(open, at),
     pageHidden: ({at}): OpenGame => readAt(open, at),
     pageLeft: ({at}): OpenGame => withClock(readAt(open, at), {readAt: undefined}),

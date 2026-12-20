@@ -11,5 +11,6 @@ const reasons: Readonly<Record<WhyNotTaken, string>> = {
 };
 
 export const drawNotAnswered = {
-  said: (why: WhyNotTaken): string => reasons[why]
+  said: (why: WhyNotTaken): string => reasons[why],
+  unheard: 'Lichess may not have taken your answer on the draw. Answer again.'
 };
