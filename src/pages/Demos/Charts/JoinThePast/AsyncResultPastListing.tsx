@@ -74,15 +74,18 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
     <PieceNote when="Runs on every body that was JSON.">Check 4: is it rows of six numbers? <code
       className="monospaced">decoded.by</code> runs a decoder over the body. <code
       className="monospaced">HistoryRowsDecoder</code> is written with schemawax. It keeps each row that is six
-      numbers, and fails when the answer has rows and none of them is. <code className="monospaced">decode</code> hands
-      back the rows, or null. <DemoLink to={maybeTaughtAt}><code className="monospaced">maybe</code></DemoLink> wraps
-      the rows, or nothing for null. <code className="monospaced">map</code> makes the rows a success, and <code
+      numbers, and fails when the answer has rows and none of them is. <code
+      className="monospaced">HistoryRowDecoder</code> checks that a row has six places, and <code
+      className="monospaced">CandleFields</code>, in the next piece, checks that each one holds a number. <code
+      className="monospaced">decode</code> hands back the rows, or null. <DemoLink to={maybeTaughtAt}><code
+      className="monospaced">maybe</code></DemoLink> wraps the rows, or nothing for null. <code
+      className="monospaced">map</code> makes the rows a success, and <code
       className="monospaced">orElse</code> makes nothing a failure with its reason.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(historySource, 'const CandleFields')}/></PieceCode>
-    <PieceNote when={pieceRuns.once}>The six numbers. <code className="monospaced">CandleFields</code> is the part of
-      the decoder that says a row is six numbers.</PieceNote>
+    <PieceNote when={pieceRuns.once}>The six numbers. <code className="monospaced">CandleFields</code> is a tuple, a
+      list with a fixed number of places. Here there are six, and each has to hold a number.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(historySource, 'const toCandle = ')}/></PieceCode>
