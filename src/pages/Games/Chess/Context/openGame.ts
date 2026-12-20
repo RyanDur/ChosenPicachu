@@ -16,7 +16,7 @@ export type OpenGame = {
   readonly notKept?: NotKept;
   readonly newlyNotKept: boolean;
   readonly everKept: boolean;
-  readonly movesWhenLastPlayedHere: number;
+  readonly movesMadeHere: number;
 };
 
 type Opening = {
@@ -62,7 +62,7 @@ const playedOn = (open: OpenGame, action: GameAction): OpenGame => {
     ...open,
     played,
     newlyNotKept: open.newlyNotKept && sameHappening,
-    movesWhenLastPlayedHere: playedHere ? played.moves.length : open.movesWhenLastPlayedHere
+    movesMadeHere: open.movesMadeHere + (playedHere ? 1 : 0)
   };
 };
 
@@ -131,7 +131,7 @@ export const openGame = ({opened, isKept, keep, plays}: Opening): OpenGameStore 
     hasHeardFromLichess: false,
     newlyNotKept: false,
     everKept: isKept,
-    movesWhenLastPlayedHere: 0
+    movesMadeHere: 0
   };
   const held = store<OpenGame, OpenGameAction>({
     slice: {initial, reduce: reducedFor(has(plays))}
