@@ -13,6 +13,7 @@ export type Page = Pick<Window, 'dispatchEvent' | 'origin'> & {
   readonly location: Pick<Location, 'search' | 'assign'>;
   readonly localStorage: Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem' | 'removeItem'>;
   readonly sessionStorage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+  readonly navigator: {readonly locks?: Pick<LockManager, 'request'>};
   readonly crypto: Pick<Crypto, 'getRandomValues'> & {readonly subtle?: Pick<SubtleCrypto, 'digest'>};
 };
 
