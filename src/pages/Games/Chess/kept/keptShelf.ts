@@ -1,4 +1,5 @@
 import {failure, Maybe, maybe, not, Result} from '@ryandur/sand';
+import {ids} from '@components';
 import {store} from '@components/store';
 import type {Page} from '@page';
 import {StorageRefusal} from '../storageRefusal';
@@ -54,7 +55,7 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
     },
     copy: id => {
       const copied: Result<void, NotKept> = keptOn(id)
-        .map(game => keptGames.writeTo(page, ownedBy(signedInAs(), {...game, id: crypto.randomUUID()})))
+        .map(game => keptGames.writeTo(page, ownedBy(signedInAs(), {...game, id: ids.fresh()})))
         .orElse(failure('removed'));
       readAgain();
       return copied;
