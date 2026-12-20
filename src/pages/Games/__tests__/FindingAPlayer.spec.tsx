@@ -153,6 +153,19 @@ describe('searching the players someone follows', () => {
     expect(await friendsTab.field()).toHaveValue('fri');
   });
 
+  test('should turn the pages of the search shown, before it reaches the address', async () => {
+    lichessSearch.finds({});
+    followedPlayers.areAt(followedPlayers.manyOf(20));
+    opensAs(all, `${friendsTab.address}&games-friends-page=3`);
+    await friendsTab.list();
+
+    await friendsTab.keepsTyping('fri');
+    await friendsTab.turnsTo('Page 2');
+
+    expect(await signIn.says('Showing 9 to 16 of 20 in your list that match.')).toBeVisible();
+    expect(await friendsTab.field()).toHaveValue('fri');
+  });
+
   test('should stay on as the pages turn', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(20));
     opensAs(all, searchedFor('fri'));
