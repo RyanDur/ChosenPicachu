@@ -66,7 +66,7 @@ export const HowTheStyleSheetsGotHere: FC = () =>
       and <a className="signpost" href={commits.strayClassRefused}>a class has to come from</a> a style sheet beside the
       element, above it, or shared. I had cleared every look out of the component style sheets first, so the structure
       rule started with no exceptions.</p>
-    <p className="paragraph">In December a breakpoint had a name
+    <p className="paragraph">In December a media query could read a breakpoint’s name
       again: <code className="monospaced">spacing.css</code> <a className="signpost" href={commits.phoneNamed}>names the
         phone’s media query</a> with <code className="monospaced">@custom-media</code>, which the build turns into plain
       media queries.</p>
