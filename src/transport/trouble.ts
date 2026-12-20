@@ -9,6 +9,7 @@ const phrases: Record<HTTPError, string> = {
   [HTTPError.TOO_MANY_REQUESTS]: 'is busy',
   [HTTPError.CANNOT_DECODE]: 'sent something unreadable',
   [HTTPError.JSON_BODY_ERROR]: 'sent something unreadable',
+  [HTTPError.BAD_REQUEST]: 'failed',
   [HTTPError.UNKNOWN]: 'failed'
 };
 

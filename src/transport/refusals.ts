@@ -1,6 +1,7 @@
 import {HTTPError} from './HTTPError';
 
 export const refusals: Partial<Record<number, HTTPError>> = {
+  400: HTTPError.BAD_REQUEST,
   401: HTTPError.UNAUTHORIZED,
   403: HTTPError.FORBIDDEN,
   404: HTTPError.NOT_FOUND,
