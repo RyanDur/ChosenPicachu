@@ -182,4 +182,44 @@ describe('the shelf of kept games', () => {
 
     expect(keptIn(page)).toEqual([{...afterTwoMoves, owner: 'Ryan_D'}]);
   });
+
+  test('should copy an anonymous game as the signed-in player’s own, and leave the anonymous one', () => {
+    const page = freshBrowser().tab();
+    const drawn: KeptGame = {...afterOneMove, ending: {type: 'drawn'}};
+    keptGames.writeTo(page, drawn);
+
+    shelfOn(page, 'Ryan_D').copy('one');
+
+    const [copied] = keptIn(page).filter(({id}) => id !== 'one');
+    expect(copied).toEqual({...drawn, id: copied.id, owner: 'Ryan_D'});
+    expect(keptIn(page)).toContainEqual(drawn);
+  });
+
+  test('should list a copy as soon as it is made', () => {
+    const page = freshBrowser().tab();
+    keptGames.writeTo(page, afterOneMove);
+    const shelf = shelfOn(page, 'Ryan_D');
+
+    shelf.copy('one');
+
+    expect(listedOn(shelf)).toHaveLength(2);
+  });
+
+  test('should say the browser is full when there is no room for a copy', () => {
+    const browser = freshBrowser();
+    keptGames.writeTo(browser.tab(), afterOneMove);
+    browser.fillsUp();
+
+    expect(shelfOn(browser.tab(), 'Ryan_D').copy('one').either(() => 'copied', reason => reason)).toBe('full');
+  });
+
+  test('should copy nothing when the game was removed unheard', () => {
+    const browser = freshBrowser();
+    keptGames.writeTo(browser.tab(), afterOneMove);
+    const shelf = shelfOn(browser.tab(), 'Ryan_D');
+    browser.loses(keptGames.keyOf('one'));
+
+    expect(shelf.copy('one').either(() => 'copied', reason => reason)).toBe('removed');
+    expect(listedOn(shelf)).toEqual([]);
+  });
 });

@@ -5,6 +5,7 @@ import {game, pieces} from './model';
 import {useChessGame} from './Context';
 import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
+import {CopyToYourBoards} from './CopyToYourBoards';
 import {removals, useRemoval} from './removal';
 import {RemovalQuestion} from './RemovalQuestion';
 import {movesCounted} from './movesCounted';
@@ -32,6 +33,7 @@ export const KeptBoard: FC = () => {
         ended ? 'card hairline-outline attentive' : 'club-pressable bold')}
       to={chessPlaces.toGame(id)} leaving={chessPlaces.moveNames}
       aria-describedby={gameInWords}>{ended ? 'Replay' : 'Continue'}</CarriedLink>
+      <CopyToYourBoards aria-describedby={gameInWords}/>
       <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={() => dispatch(removals.asked(id))}
         aria-describedby={gameInWords}
         className="board-remover muted-ink underlined unfilled borderless rounded-corners paragraph attentive reachable">Remove</button>

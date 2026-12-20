@@ -1,0 +1,15 @@
+import {screen, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {chessDashboard} from './chessDashboard';
+
+const named = {name: 'Copy to my boards'};
+
+const button = async (): Promise<HTMLElement> =>
+  within((await chessDashboard.cards('Anonymous boards on this browser'))[0]).getByRole('button', named);
+
+export const boardCopy = {
+  button,
+  asksForOne: async (): Promise<void> => userEvent.click(await button()),
+  offersIfAny: (): HTMLElement[] => screen.queryAllByRole('button', named),
+  refusalSaid: (): Promise<HTMLElement> => screen.findByText('This browser did not let this site copy the game.')
+};

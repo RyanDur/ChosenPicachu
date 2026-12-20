@@ -13,12 +13,16 @@ export type KeptShelf = {
   readonly subscribe: (changed: () => void) => () => void;
   readonly now: () => Result<Shelf, StorageRefusal>;
   readonly keep: (game: PlayedGame) => Result<void, NotKept>;
+  readonly copy: (id: string) => Result<void, NotKept>;
   readonly remove: (id: string) => Result<void, StorageRefusal>;
   readonly onPlayedElsewhere: (id: string, listener: (game: KeptGame) => void) => () => void;
 };
 
 const holds = ({games, unreadable}: Shelf, id: string): boolean =>
   games.some(game => game.id === id) || unreadable.includes(id);
+
+const ownedBy = (owner: Maybe<string>, game: PlayedGame): KeptGame =>
+  owner.map((name): KeptGame => ({...game, owner: name})).orElse(game);
 
 type ShelfRead = Result<Shelf, StorageRefusal>;
 
@@ -29,10 +33,7 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
     && read().map(there => not(holds(there, id))).orElse(false);
   const keptOn = (id: string): Maybe<KeptGame> =>
     maybe(read().map(({games}) => games).orElse([]).find(game => game.id === id));
-  const owned = (game: PlayedGame): KeptGame => {
-    const owner = keptOn(game.id).map(kept => maybe(kept.owner)).orElse(signedInAs());
-    return owner.map((name): KeptGame => ({...game, owner: name})).orElse(game);
-  };
+  const ownerOf = (id: string): Maybe<string> => keptOn(id).map(kept => maybe(kept.owner)).orElse(signedInAs());
   const readAgain = (): void => shelf.dispatch(shelfChange.found(read()));
   return {
     subscribe: changed => {
@@ -45,9 +46,18 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
     },
     now: () => shelf.state,
     keep: game => {
-      const written = wasRemovedElsewhere(game.id) ? failure<NotKept, void>('removed') : keptGames.writeTo(page, owned(game));
+      const written = wasRemovedElsewhere(game.id)
+        ? failure<NotKept, void>('removed')
+        : keptGames.writeTo(page, ownedBy(ownerOf(game.id), game));
       readAgain();
       return written;
+    },
+    copy: id => {
+      const copied: Result<void, NotKept> = keptOn(id)
+        .map(game => keptGames.writeTo(page, ownedBy(signedInAs(), {...game, id: crypto.randomUUID()})))
+        .orElse(failure('removed'));
+      readAgain();
+      return copied;
     },
     remove: id => {
       const removed = keptGames.removeFrom(page, id);
