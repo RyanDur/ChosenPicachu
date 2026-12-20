@@ -14,13 +14,12 @@
   }
 
   .kept-boards {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
     gap: var(--base-x-1_5);
   }
 
   .board-card {
-    inline-size: min(100%, 30rem);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: repeat(5, max-content) 1fr;
@@ -31,10 +30,6 @@
   }
 
   .new-board { inline-size: min(100%, 61.2rem); }
-
-  @container games-room (width < 66rem) {
-    .board-card { inline-size: 100%; }
-  }
 
   .board-card > * { grid-column: 2; }
 
@@ -69,11 +64,10 @@
   @media (--phone) {
     padding-inline: var(--base-x-2);
 
-    .board-card { inline-size: 100%; }
-
     .board-link { padding-inline: var(--base-x-1_25); }
 
     .new-board {
+      inline-size: 100%;
       display: flex;
       flex-direction: column;
 
@@ -87,9 +81,6 @@
   }
 
   @media (--phone-sideways) {
-    .kept-boards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .kept-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 }
