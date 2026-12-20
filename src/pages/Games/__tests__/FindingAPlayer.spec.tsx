@@ -240,6 +240,16 @@ describe('searching Lichess', () => {
     expect(await signIn.says('Nobody in your list or on Lichess has a name starting with “zedd”.')).toBeVisible();
   });
 
+  test('should say nobody else was found when Lichess finds nobody and the list has a match', async () => {
+    lichessSearch.finds({});
+    opensAs(all);
+
+    await friendsTab.searchesFor('iris');
+
+    expect(await signIn.says('Showing your list. Nobody else on Lichess has a name starting with “iris”.'))
+      .toBeVisible();
+  });
+
   test('should leave out the player themself', async () => {
     lichessSearch.finds({Ryan_D: 1400, ryan_dahl: 1500});
     opensAs(all);
