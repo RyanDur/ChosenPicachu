@@ -66,6 +66,7 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
     declinesADraw: id => signIn.declinesADraw({id, lichess}),
     followsGame: (followed, tell) => signIn.followsGame({...followed, lichess}, tell),
     readsChatWhileWaiting: (asked, tell) => signIn.readsChatWhileWaiting({...asked, lichess}, tell),
+    hearsChallenges: tell => signIn.hearsChallenges({lichess}, tell),
     challengesAFriend: (asked, tell) => signIn.challengesAFriend({...asked, lichess}, tell),
     listsGames: leaving => signIn.listsGames({lichess, leaving}),
     friendsPermission: signIn.friendsPermission,

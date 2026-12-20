@@ -22,6 +22,8 @@ export const standInLichess = {
     await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: []}}));
     await context.route('**/lichess/api/games/user/*', route =>
       route.fulfill({contentType: 'application/x-ndjson', body: ''}));
+    // left unanswered, like a stream on which nothing has come yet
+    await context.route('**/lichess/api/stream/event', () => undefined);
     await context.route('**/lichess/api/token', route => route.fulfill(route.request().method() === 'DELETE'
       ? {status: 204}
       : {json: {token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 31536000}}));

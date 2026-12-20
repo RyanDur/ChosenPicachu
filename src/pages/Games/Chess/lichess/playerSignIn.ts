@@ -16,6 +16,7 @@ import {
 import {ChatLine, gameChat, Names, Said} from './gameChat';
 import {WhyNotListed} from './gamesMissingFor';
 import {gamesOnLichess, GamesListed} from './gamesOnLichess';
+import {ChallengesNews, incomingChallenges} from './incomingChallenges';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {minuteOfRest} from './minuteOfRest';
 import {oneTab} from './oneTab';
@@ -105,14 +106,24 @@ export type ChatAsked = {readonly id: string; readonly opponent: string};
 
 type NotAsked = 'signedOut' | 'signInEnded';
 
-type Followed = {
-  readonly following: GameFollowed & {readonly lichess: string};
-  readonly tell: (news: GameNews) => void;
+type HeardIn = {readonly type: 'heardIn'; readonly tab: 'this' | 'another'};
+
+export type ChallengesHeard = ChallengesNews | HeardIn;
+
+type Followed<News> = {
+  readonly listens: (who: KeptSignIn, hears: (news: News) => void, stopping: AbortSignal) => () => void;
+  readonly isTheLast: (news: News) => boolean;
+  readonly tell: (news: News) => void;
   readonly stopping: AbortSignal;
   readonly noMoreComes: () => void;
 };
 
-type Waiting = Pick<Followed, 'tell'> & {readonly following: GameNamed; readonly waiting: AbortSignal};
+type Waiting = Pick<Followed<GameNews>, 'tell'> & {readonly following: GameNamed; readonly waiting: AbortSignal};
+
+type FollowedInTurn<News> = Pick<Followed<News>, 'listens' | 'isTheLast' | 'tell'> & {
+  readonly turnOf: (who: KeptSignIn) => string;
+  readonly inTab: (tab: 'this' | 'another') => void;
+};
 
 const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
   position: ({ending}): boolean => has(ending),
@@ -157,6 +168,9 @@ export type PlayerSignIn = {
   ) => () => void;
   readonly readsChatWhileWaiting: (
     asked: ChatAsked & {readonly lichess: string}, tell: (news: GameNews) => void
+  ) => () => void;
+  readonly hearsChallenges: (
+    asked: {readonly lichess: string}, tell: (news: ChallengesHeard) => void
   ) => () => void;
   readonly challengesAFriend: (
     asked: FriendAsked & {readonly lichess: string}, tell: (news: ChallengeNews) => void
@@ -216,22 +230,33 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     unions.someCaseOf(player.state.seat, 'type', {signedIn: ({who}): KeptSignIn => who})
       .mBind(who => maybe(who.name === name && who.token !== token ? who : undefined));
 
-  const followsAs = (who: KeptSignIn, followed: Followed): void => {
-    const {following, tell, stopping, noMoreComes} = followed;
-    const hears = (news: GameNews): void => {
+  const followsAs = <News extends {readonly type: string}>(who: KeptSignIn, followed: Followed<News>): void => {
+    const {listens, isTheLast, tell, stopping, noMoreComes} = followed;
+    const hears = (news: News): void => {
       tell(news);
       if (isTheLast(news)) noMoreComes();
     };
-    const asked = {
-      ...following, token: who.token, player: who.name, rest, readsChat: () => readsChat(following, stopping)
-    };
-    const stops = followedGame.listen(asked, news => {
+    const stops = listens(who, news => {
       if (news.type !== 'signInEnded') return hears(news);
       tokenRefused(who.token);
       signedInAgain(who).either(again => followsAs(again, followed), () => hears(news));
-    });
+    }, stopping);
     stopping.addEventListener('abort', stops);
   };
+
+  const followsInTurn = <News extends {readonly type: string}>(
+    {turnOf, inTab, ...followed}: FollowedInTurn<News>
+  ): () => void => unions.someCaseOf(player.state.seat, 'type', {
+    signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, name: turnOf(who)}, {
+      follow: noMoreComes => {
+        const leaving = new AbortController();
+        inTab('this');
+        followsAs(who, {...followed, stopping: leaving.signal, noMoreComes});
+        return () => leaving.abort();
+      },
+      waits: () => inTab('another')
+    })
+  }).orElse(() => undefined);
 
   const asThePlayer = <T, Why>(
     asks: (who: KeptSignIn) => Result.Async<T, Why | NotAsked>
@@ -433,17 +458,15 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       onlineGame.agreesToADraw({...asked, lichessRequests, token})),
     declinesADraw: asked => asThePlayer<void, WhyNotTaken>(({token}) =>
       onlineGame.declinesADraw({...asked, lichessRequests, token})),
-    followsGame: (following, tell) => unions.someCaseOf(player.state.seat, 'type', {
-      signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, game: following.id}, {
-        follow: noMoreComes => {
-          const leaving = new AbortController();
-          tell({type: 'followedBy', tab: 'this'});
-          followsAs(who, {following, tell, stopping: leaving.signal, noMoreComes});
-          return () => leaving.abort();
-        },
-        waits: () => tell({type: 'followedBy', tab: 'another'})
-      })
-    }).orElse(() => undefined),
+    followsGame: (following, tell) => followsInTurn<GameNews>({
+      turnOf: () => `chess-game:${following.id}`,
+      inTab: tab => tell({type: 'followedBy', tab}),
+      listens: ({token, name}, hears, stopping) => followedGame.listen({
+        ...following, token, player: name, rest, readsChat: () => readsChat(following, stopping)
+      }, hears),
+      isTheLast,
+      tell
+    }),
     readsChatWhileWaiting: ({opponent, ...following}, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who}): () => void => {
         const waiting = new AbortController();
@@ -451,6 +474,13 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         return () => waiting.abort();
       }
     }).orElse(() => undefined),
+    hearsChallenges: (asked, tell) => followsInTurn<ChallengesNews>({
+      turnOf: ({name}) => `chess-challenges:${name.toLowerCase()}`,
+      inTab: tab => tell({type: 'heardIn', tab}),
+      listens: ({token, name}, hears) => incomingChallenges.listen({...asked, token, player: name, rest}, hears),
+      isTheLast: ({type}) => type === 'signInEnded',
+      tell
+    }),
     challengesAFriend: (asked, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who}): () => void => challengesAs(who, asked, tell)
     }).either(letsGo => letsGo, () => {

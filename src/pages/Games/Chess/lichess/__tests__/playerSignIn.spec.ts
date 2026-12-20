@@ -6,10 +6,11 @@ import {lichessChat} from '../__test_support/lichessChat';
 import {lichessGame} from '../__test_support/lichessGame';
 import {followedPlayers} from '../__test_support/followedPlayers';
 import {lichessChallenge} from '../__test_support/lichessChallenge';
+import {sentChallenges} from '../__test_support/sentChallenges';
 import {signIn as seat} from '../__test_support/signIn';
 import type {ChallengeNews} from '../challenge';
 import {GameNews} from '../followedGame';
-import {PlayerSignIn, playerSignIn} from '../playerSignIn';
+import {ChallengesHeard, PlayerSignIn, playerSignIn} from '../playerSignIn';
 
 const lichess = 'https://lichess.test';
 
@@ -363,5 +364,43 @@ describe('the chat of a game another tab follows', () => {
 
     await aRequestAfterTheChatIsAnswered();
     expect(news).toEqual([{type: 'followedBy', tab: 'another'}]);
+  });
+});
+
+describe('hearing challenges', () => {
+  const hearsAfterSigningInElsewhereAs = (name: string) => {
+    const browser = freshBrowser();
+    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    const signIn = playerSignIn(browser.tab());
+    seat.keptByAnotherTab({browser}, name, 'lio_new');
+    const streams = sentChallenges.streamsAt(lichess);
+    sentChallenges.refuses(lichess, 'lio_old');
+    const heard: ChallengesHeard[] = [];
+    onTestFinished(signIn.hearsChallenges({lichess}, news => void heard.push(news)));
+    return {signIn, streams, heard};
+  };
+
+  test('should go on with the new sign-in when another tab signed in again as the player', async () => {
+    const {streams, heard} = hearsAfterSigningInElsewhereAs('Ryan_D');
+
+    (await streams.opens(1)).sends(sentChallenges.waiting());
+
+    await vi.waitFor(() => expect(heard.map(({type}) => type)).toEqual(['heardIn', 'waiting']));
+    expect(streams.tokens).toEqual(['Bearer lio_new']);
+  });
+
+  test('should end, and hear nobody else’s, when another tab signed in as somebody else', async () => {
+    const {streams, heard} = hearsAfterSigningInElsewhereAs('Grace');
+
+    await vi.waitFor(() => expect(heard.map(({type}) => type)).toEqual(['heardIn', 'signInEnded']));
+    expect(streams.timesOpened()).toBe(0);
+  });
+
+  test('should hear nothing with nobody signed in', () => {
+    const heard: ChallengesHeard[] = [];
+
+    playerSignIn(freshBrowser().tab()).hearsChallenges({lichess}, news => void heard.push(news))();
+
+    expect(heard).toEqual([]);
   });
 });

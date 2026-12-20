@@ -2,7 +2,7 @@ export type {ChallengeNews, WhyNotSent} from './challenge';
 export type {WhyNotStarted, WhyNotTaken} from './onlineGame';
 export {ApprovalQuestion} from './ApprovalQuestion';
 export type {FriendsListed, Now, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen} from './friendsOnLichess';
-export type {FriendAsked, FriendsPermission, GameAsked} from './playerSignIn';
+export type {ChallengesHeard, FriendAsked, FriendsPermission, GameAsked} from './playerSignIn';
 export type {Chat, GameNews} from './followedGame';
 export {gamesMissingFor, type WhyMissing} from './gamesMissingFor';
 export type {GameOnLichess, GamesListed} from './gamesOnLichess';

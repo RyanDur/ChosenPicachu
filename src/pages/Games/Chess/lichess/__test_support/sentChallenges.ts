@@ -1,3 +1,5 @@
+import {http, HttpResponse} from 'msw';
+import {server} from '@__test_support/server';
 import {lichessStreams} from './lichessStreams';
 
 type Line = Record<string, unknown>;
@@ -35,4 +37,10 @@ const gameStarts = (id: string): Line => ({type: 'gameStart', game: {id, gameId:
 
 const streamsAt = (lichess: string) => lichessStreams.openedAt(`${lichess}/api/stream/event`);
 
-export const sentChallenges = {waiting, arriving, canceled, declined, gameStarts, streamsAt};
+const refuses = (lichess: string, token: string): void =>
+  server.use(http.get(`${lichess}/api/stream/event`, ({request}) =>
+    request.headers.get('authorization') === `Bearer ${token}`
+      ? HttpResponse.json({error: 'no such token'}, {status: 401})
+      : undefined));
+
+export const sentChallenges = {waiting, arriving, canceled, declined, gameStarts, streamsAt, refuses};

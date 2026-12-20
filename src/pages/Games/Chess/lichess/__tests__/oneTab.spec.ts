@@ -14,10 +14,10 @@ const heardLater = (beforeItHears: () => void = () => undefined) => new Proxy(lo
     }])
 });
 
-const aTab = (game: string, browser: {locks?: LockManager} = {locks}) => {
+const aTab = (name: string, browser: {locks?: LockManager} = {locks}) => {
   const heard: string[] = [];
   const givingUp: (() => void)[] = [];
-  const leaves = oneTab.follows({locks: browser.locks, game}, {
+  const leaves = oneTab.follows({locks: browser.locks, name}, {
     follow: givesUpTheTurn => {
       givingUp.push(givesUpTheTurn);
       heard.push('follows');
@@ -29,14 +29,14 @@ const aTab = (game: string, browser: {locks?: LockManager} = {locks}) => {
   return {heard, leaves, givesUpTheTurn: () => givingUp.forEach(givesUp => givesUp())};
 };
 
-describe('one tab following a game', () => {
+describe('one tab following what Lichess sends', () => {
   test('should follow in the only tab', async () => {
     const {heard} = aTab('alone');
 
     await vi.waitFor(() => expect(heard).toEqual(['follows']));
   });
 
-  test('should stop when the tab leaves the game', async () => {
+  test('should stop when the tab leaves', async () => {
     const {heard, leaves} = aTab('left');
     await vi.waitFor(() => expect(heard).toEqual(['follows']));
 
@@ -45,7 +45,7 @@ describe('one tab following a game', () => {
     expect(heard).toEqual(['follows', 'stops']);
   });
 
-  test('should wait in a second tab on the same game', async () => {
+  test('should wait in a second tab following the same', async () => {
     const first = aTab('shared');
     const second = aTab('shared');
     const other = aTab('another');

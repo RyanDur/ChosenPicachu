@@ -14,6 +14,7 @@ import {chessPlaces} from './chessPlaces';
 import {StartContext} from './starting';
 import {useBoardAsked} from './useBoardAsked';
 import {useMovesCard} from './useMovesCard';
+import {WaitingContext} from './waiting';
 import './ChessClub.css';
 
 const ChessRoom: FC = () => {
@@ -45,5 +46,7 @@ const ChessRoom: FC = () => {
 };
 
 export const ChessClub: FC = () => <KeptGamesContext>
-  <FollowedGameContext><ChessRoom/></FollowedGameContext>
+  <FollowedGameContext>
+    <WaitingContext><ChessRoom/></WaitingContext>
+  </FollowedGameContext>
 </KeptGamesContext>;
