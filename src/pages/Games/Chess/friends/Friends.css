@@ -67,7 +67,7 @@
 
   .found-head { padding-block-start: var(--base-x-2); }
 
-  .follow-cell {
+  .friend-choice {
     text-align: end;
 
     @media (--phone) {
@@ -77,7 +77,10 @@
     }
   }
 
-  .follow-go { padding: var(--base-x-0_5) var(--base-x-1_5); }
+  .friend-go {
+    display: inline-block;
+    padding: var(--base-x-0_5) var(--base-x-1_5);
+  }
 
   .friend-dot {
     display: inline-block;

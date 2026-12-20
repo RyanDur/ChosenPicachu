@@ -23,6 +23,7 @@ export const friendsTab = {
   says: (page: Page, words: string): Locator => page.getByText(words),
   turn: (page: Page, name: string): Locator => pages(page).getByRole('link', {name}),
   field: (page: Page): Locator => page.getByRole('searchbox', {name: 'Search your list and Lichess'}),
+  challenge: (page: Page, name: string): Locator => page.getByRole('link', {name: `Challenge ${name}`}),
   follow: (page: Page, name: string): Locator => page.getByRole('button', {name: `Follow ${name}`}),
   approval: (page: Page): Locator => page.getByRole('button', {name: 'Continue with Lichess'})
 };

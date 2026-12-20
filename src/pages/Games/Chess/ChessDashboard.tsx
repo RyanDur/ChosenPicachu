@@ -1,9 +1,9 @@
 import {FC} from 'react';
-import {ChallengeContext} from './challenging';
+import {ChallengeContext, useChallenge} from './challenging';
 import {chessPlaces} from './chessPlaces';
 import {ClubTabs} from './ClubTabs';
 import {CopyingContext} from './copying';
-import {Friends, FriendsContext, useFriendsAsked} from './friends';
+import {Friends, FriendsChallenged, FriendsContext, useFriendsAsked} from './friends';
 import {KeptBoards} from './KeptBoards';
 import {NewGame} from './NewGame';
 import {NewGameClockContext} from './newGameClock';
@@ -29,7 +29,12 @@ const Games: FC = () =>
     </OnlineGamesContext>
   </section>;
 
-const ShownTab: FC = () => useFriendsAsked().isShown ? <Friends/> : <Games/>;
+const ShownTab: FC = () => {
+  const {choosesAFriend} = useChallenge();
+  return useFriendsAsked().isShown
+    ? <FriendsChallenged challenges={choosesAFriend}><Friends/></FriendsChallenged>
+    : <Games/>;
+};
 
 export const ChessDashboard: FC = () => <FriendsContext>
   <ClubTabs/>

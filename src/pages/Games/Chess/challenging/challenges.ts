@@ -31,6 +31,7 @@ export type ChallengeChange =
   | {readonly type: 'notAPlayersName'; readonly friend: string}
   | {readonly type: 'notInTheList'; readonly friend: string}
   | {readonly type: 'otherGameChosen'}
+  | {readonly type: 'friendChosen'}
   | {readonly type: 'playerChanged'; readonly player: string};
 
 const initial = (player: string): Challenge => ({player, turnedBack: nothing(), sent: {type: 'ready'}});
@@ -55,6 +56,14 @@ const unlessAccepted = (sent: Sent): Sent => unions.someCaseOf(sent, 'type', {
   heard: (heard): Sent => unions.someCaseOf(heard.news, 'type', {accepted: (): Sent => heard}).orElse({type: 'ready'})
 }).orElse({type: 'ready'});
 
+const unlessOver = (sent: Sent): Sent => unions.someCaseOf(sent, 'type', {
+  asking: (asking): Sent => asking,
+  heard: (heard): Sent => unions.someCaseOf(heard.news, 'type', {
+    waiting: (): Sent => heard,
+    accepted: (): Sent => heard
+  }).orElse({type: 'ready'})
+}).orElse({type: 'ready'});
+
 const reduce = (challenge: Challenge, change: ChallengeChange): Challenge => unions.caseOf(change, 'type', {
   asked: ({friend}): Challenge => ({...challenge, turnedBack: nothing(), sent: askedOf(challenge.sent, friend)}),
   heard: ({news}): Challenge => ({...challenge, turnedBack: nothing(), sent: heardOf(challenge.sent, news)}),
@@ -64,6 +73,7 @@ const reduce = (challenge: Challenge, change: ChallengeChange): Challenge => uni
     ({...challenge, turnedBack: some<TurnedBack>({type: 'notAPlayersName', friend})}),
   notInTheList: ({friend}): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'notInTheList', friend})}),
   otherGameChosen: (): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent)}),
+  friendChosen: (): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessOver(challenge.sent)}),
   playerChanged: ({player}): Challenge => initial(player)
 });
 
@@ -138,6 +148,7 @@ export const challenges = {
   notAPlayersName: (friend: string): ChallengeChange => ({type: 'notAPlayersName', friend}),
   notInTheList: (friend: string): ChallengeChange => ({type: 'notInTheList', friend}),
   otherGameChosen: (): ChallengeChange => ({type: 'otherGameChosen'}),
+  friendChosen: (): ChallengeChange => ({type: 'friendChosen'}),
   playerChanged: (player: string): ChallengeChange => ({type: 'playerChanged', player}),
   isAsking,
   isOwnName,

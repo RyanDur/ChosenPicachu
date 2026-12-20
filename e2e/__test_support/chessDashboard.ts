@@ -22,6 +22,8 @@ const boards = (page: Page, listed: BoardsListed): Locator =>
 const copyButton = (page: Page): Locator =>
   boards(page, 'Anonymous boards on this browser').getByRole('button', {name: 'Copy to my boards'});
 
+const newGame = (page: Page): Locator => page.getByRole('region', {name: 'New game'});
+
 export const chessDashboard = {
   opens,
   startsAGame,
@@ -49,5 +51,11 @@ export const chessDashboard = {
   says: (page: Page, words: string): Locator => page.getByText(words),
   gamesTab: (page: Page, name: string): Locator =>
     page.getByRole('navigation', {name: 'Chess club'}).getByRole('link', {name}),
-  boards
+  boards,
+  where: (page: Page, chosen: 'local' | 'online'): Locator => newGame(page).getByRole('radio', {name: chosen}),
+  friend: (page: Page): Locator => newGame(page).getByRole('combobox', {name: 'Friend'}),
+  challenges: (page: Page): Promise<void> => newGame(page).getByRole('button', {name: 'Challenge'}).click(),
+  saidOfTheChallenge: (page: Page): Locator => newGame(page).getByRole('status'),
+  goesToTheGame: (page: Page): Promise<void> =>
+    newGame(page).getByRole('link', {name: 'Go to the game.'}).click()
 };

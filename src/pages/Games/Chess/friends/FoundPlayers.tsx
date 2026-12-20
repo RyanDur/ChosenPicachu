@@ -16,9 +16,9 @@ export const FoundPlayers: FC = () => {
       <NowCell friend={player.name}/>
       <RatingCell friend={player.name}/>
       <td className="friend-cell"><span className="off-screen">not known</span></td>
-      <td className="friend-cell follow-cell card">
+      <td className="friend-cell friend-choice card">
         <button type="button" aria-label={`Follow ${player.name}`} aria-disabled={isFollowing}
-          className="follow-go club-pressable borderless rounded-corners paragraph bold reachable"
+          className="friend-go club-pressable borderless rounded-corners paragraph bold reachable"
           onClick={() => follow(player.name)}>Follow</button>
       </td>
     </tr>)}

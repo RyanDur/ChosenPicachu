@@ -41,6 +41,10 @@ export const chessPlaces = {
   newGameParams,
   friendsParams,
   tabNames,
+  leftToChallenge: [...tabNames, 'games-players'],
+  toChallenge: (friend: string): string => `${Paths.games}${addressQuery.fromChoices({
+    'games-where': 'online', 'games-friend': friend
+  })}#${playHeading}`,
   friendsSearchNames: Object.keys(friendsSearchParam),
   friendsPageNames: Object.keys(friendsPageParam),
   friends: (page = 1, search = ''): string => `${Paths.games}${addressQuery.fromChoices({

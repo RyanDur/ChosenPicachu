@@ -60,6 +60,8 @@ const leavesTheSearch = async (): Promise<void> => {
 const followButton = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Follow ${name}`});
 
 export const friendsTab = {
+  challenges: async (name: string): Promise<void> =>
+    userEvent.click(within(await row(name)).getByRole('link', {name: `Challenge ${name}`})),
   field,
   searchesFor,
   keepsTyping,
