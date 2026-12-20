@@ -7,5 +7,10 @@
 
   .draw-offered { margin-inline-end: auto; }
 
+  .draw-answers {
+    display: flex;
+    gap: var(--base);
+  }
+
   .draw-answer { padding: var(--base-x-0_5) var(--base-x-1_75); }
 }

@@ -8,9 +8,11 @@ export const DrawOffer: FC = () => {
   return draw.isOffered && <section className="draw-offer club-outlined club-grounded rounded-corners">
     <p className="draw-offered paragraph" role="alert">
       <strong className="bold">{gameSetUp.opponentNamed(kind)}</strong> offers a draw.</p>
-    <button type="button" onClick={draw.accepts}
-      className="draw-answer club-pressable borderless rounded-corners paragraph bold reachable">Accept</button>
-    <button type="button" onClick={draw.declines}
-      className="draw-answer card hairline-outline rounded-corners paragraph attentive reachable">Decline</button>
+    <section className="draw-answers">
+      <button type="button" onClick={draw.accepts}
+        className="draw-answer club-pressable borderless rounded-corners paragraph bold reachable">Accept</button>
+      <button type="button" onClick={draw.declines}
+        className="draw-answer card hairline-outline rounded-corners paragraph attentive reachable">Decline</button>
+    </section>
   </section>;
 };
