@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import type {Page} from '@page';
 import {appAddress} from '@__test_support/address';
-import {freshBrowser} from '@__test_support/freshBrowser';
+import {FreshBrowser, freshBrowser} from '@__test_support/freshBrowser';
 import {site} from '@pages/__test_support/site';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
@@ -13,6 +13,9 @@ import {keptGames, KeptGame} from '../Chess/kept';
 
 const keptIn = (page: Page): readonly KeptGame[] =>
   keptGames.readFrom(page).map(({games}) => games).orElse([]);
+
+const removedElsewhere = (browser: FreshBrowser, page: Page): void =>
+  keptIn(page).forEach(({id}) => browser.loses(keptGames.keyOf(id)));
 
 const blackAnswers = async (): Promise<void> => {
   await chessBoard.press('e7');
@@ -64,7 +67,7 @@ describe('keeping a chess game', () => {
     const page = browser.tab();
     openAChessGame(page);
     await chessBoard.whitePlays();
-    keptIn(page).forEach(({id}) => browser.loses(keptGames.keyOf(id)));
+    removedElsewhere(browser, page);
 
     await blackAnswers();
 
@@ -230,7 +233,7 @@ describe('keeping a chess game', () => {
     browser.fillsUp();
     await blackAnswers();
 
-    keptIn(page).forEach(({id}) => browser.loses(keptGames.keyOf(id)));
+    removedElsewhere(browser, page);
     await chessBoard.press('d2');
     await chessBoard.press('d4');
 

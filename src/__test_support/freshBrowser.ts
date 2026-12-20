@@ -87,7 +87,11 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
 
   return {
     loses: key => kept.dispatch(without(kept.state, key)),
-    fillsUp: () => holds(kept, filler, 'x'.repeat(room - taken(without(kept.state, filler)) - filler.length)),
+    fillsUp: () => {
+      const others = without(kept.state, filler);
+      const left = Math.max(0, room - taken(others) - filler.length);
+      kept.dispatch(new Map([...others, [filler, 'x'.repeat(left)]]));
+    },
     hasRoomAgain: () => kept.dispatch(without(kept.state, filler)),
     tab: () => {
       const tab = Symbol('tab');
