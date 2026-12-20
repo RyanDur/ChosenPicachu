@@ -110,6 +110,12 @@ describe('the games a player has on Lichess', () => {
     ]);
   });
 
+  test('should list a finished game against the computer that Lichess gives no source', async () => {
+    listedGames.areAt(lichess, {finished: [{...listedGames.finished({id: 'iet0Heir'}), source: null}]});
+
+    expect((await listed())?.finished.map(({id}) => id)).toEqual(['iet0Heir']);
+  });
+
   test('should say who resigned when Lichess names only the winner', async () => {
     listedGames.areAt(lichess, {finished: [listedGames.finished({status: 'resign', winner: 'black'})]});
 
