@@ -33,8 +33,9 @@ export const ChessGame: FC = () => {
         .map(pawn => pawn.focus());
     });
   };
-  return <section className={classes.of('chess-game', gameSetUp.namesAround(kind))} id={chessPlaces.gameRegion} tabIndex={-1}
-    aria-label={gameSetUp.gameNamed(kind)} onClick={followsTheStep} onChange={followsTheStep}>
+  return <section className={classes.of('chess-game', gameSetUp.namesAround(kind))}
+    id={chessPlaces.gameRegion} tabIndex={-1} aria-label={gameSetUp.gameNamed(kind)}
+    onClick={followsTheStep} onChange={followsTheStep}>
     <ChessSides/>
     <ChessBoard/>
     <StepThroughTheGame/>

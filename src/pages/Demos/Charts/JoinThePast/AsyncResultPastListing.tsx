@@ -52,9 +52,9 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
     <PieceNote when="Runs when the answer arrives.">Check 2: did the exchange say yes? <code
       className="monospaced">isOk</code> asks whether the status is 200. If it is, we go on to read the body. If it is
       not, <code className="monospaced">fail</code> looks up the reason for that status: a bad request,
-      unauthorized, forbidden, not found, too many requests, a server error, or unknown for any other status. <code className="monospaced">headers</code> are
-      sent along with the request, and a <code className="monospaced">signal</code> lets the caller stop it early. This
-      chart passes neither.</PieceNote>
+      unauthorized, forbidden, not found, too many requests, a server error, or unknown for any other status. <code
+      className="monospaced">headers</code> are sent along with the request, and a <code
+      className="monospaced">signal</code> lets the caller stop it early. This chart passes neither.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(httpSource, 'const bodyResult')}/></PieceCode>
