@@ -1,3 +1,4 @@
+import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
@@ -130,6 +131,53 @@ describe('whose a kept chess game is', () => {
     signIn.signsOutInAnotherTab({browser});
 
     expect(await chessDashboard.says(anothersSaid)).toBeVisible();
+    expect(signIn.address()).toBe(theGame);
+  });
+
+  test('should leave a player’s game for the plain dashboard when they press Sign out', async () => {
+    opensAs('Ryan_D', aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}), theGame);
+    signIn.accessTaken();
+    await signIn.opensTheAccount();
+
+    await signIn.signsOut();
+
+    await chessDashboard.boardsHeading();
+    expect(signIn.address()).toBe(Paths.games);
+    expect(chessDashboard.saysIfAny(anothersSaid)).toBeNull();
+  });
+
+  test('should go on keeping a player’s game when they press Sign out', async () => {
+    const browser = aBrowserHolding({...afterOneMove, owner: 'Ryan_D'});
+    opensAs('Ryan_D', browser, theGame);
+    signIn.accessTaken();
+    await signIn.opensTheAccount();
+
+    await signIn.signsOut();
+
+    await chessDashboard.boardsHeading();
+    expect(ownersIn(browser)).toEqual(['Ryan_D']);
+  });
+
+  test('should leave a player’s game for the plain dashboard before they go on to Lichess to sign out there', async () => {
+    const {leftFor} = opensAs('Ryan_D', aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}), theGame);
+    signIn.accessTaken();
+    await signIn.opensTheAccount();
+
+    await signIn.signsOutOfBoth();
+
+    await waitFor(() => expect(leftFor()).toHaveLength(1));
+    expect(signIn.address()).toBe(Paths.games);
+  });
+
+  test('should leave an anonymous game on the board when a player presses Sign out', async () => {
+    opensAs('Ryan_D', aBrowserHolding(afterOneMove), theGame);
+    signIn.accessTaken();
+    await signIn.opensTheAccount();
+
+    await signIn.signsOut();
+
+    await signIn.opener();
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
     expect(signIn.address()).toBe(theGame);
   });
 

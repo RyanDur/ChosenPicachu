@@ -18,7 +18,9 @@ export const CopyToYourBoards: FC<CopyToYourBoardsProps> = described => {
   };
   return whenSignedIn(() => isAnonymous(id) && <>
     <button type="button" onClick={copies} {...described}
-      className="board-link card hairline-outline rounded-corners paragraph attentive reachable">Copy to my boards</button>
+      className="board-link card hairline-outline rounded-corners paragraph attentive reachable">
+      Copy to my boards
+    </button>
     <output className={refused ? 'copy-refused paragraph' : 'off-screen'}>
       {times > 0 && <span key={times}>{refused
         ? 'This browser did not let this site copy the game.'
