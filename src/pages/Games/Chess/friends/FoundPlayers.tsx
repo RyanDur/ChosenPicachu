@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {NotKnown} from './NotKnown';
 import {NowCell} from './NowCell';
 import {RatingCell} from './RatingCell';
 import {useFriends} from './useFriends';
@@ -16,7 +15,7 @@ export const FoundPlayers: FC = () => {
       <th scope="row" className="friend-cell unbroken bold">{player.name}</th>
       <NowCell friend={player.name}/>
       <RatingCell friend={player}/>
-      <td className="friend-cell"><NotKnown/></td>
+      <td className="friend-cell"><span className="off-screen">not known</span></td>
       <td className="friend-cell follow-cell card">
         <button type="button" aria-label={`Follow ${player.name}`} aria-disabled={isFollowing}
           className="follow-go club-pressable borderless rounded-corners paragraph bold reachable"
