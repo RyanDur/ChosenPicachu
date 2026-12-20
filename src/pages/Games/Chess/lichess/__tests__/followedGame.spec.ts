@@ -1,0 +1,181 @@
+import {heldClock} from '@__test_support/heldClock';
+import {lichessGame} from '../__test_support/lichessGame';
+import {followedGame, GameNews} from '../followedGame';
+
+const lichess = 'https://lichess.test';
+const aSecond = 1000;
+
+const follows = () => {
+  const news: GameNews[] = [];
+  const stops = followedGame.follow({lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'}, told => void news.push(told));
+  onTestFinished(stops);
+  return {news, stops};
+};
+
+const moves = [{from: 'e2', to: 'e4'}];
+
+const newest = (news: readonly GameNews[]): GameNews => news[news.length - 1];
+
+describe('following a game on Lichess', () => {
+  beforeEach(() => {
+    heldClock.hold();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  test('should tell the side the player has, the computer’s level and the moves so far', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+
+    (await streams.opens(1)).sends(lichessGame.full('e2e4', {side: 'black'}));
+
+    await vi.waitFor(() => expect(news).toEqual([{type: 'position', side: 'black', level: 3, moves, over: false}]));
+    expect(streams.tokens).toEqual(['Bearer lio_madeUp']);
+  });
+
+  test('should tell each position that comes after', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+    stream.sends(lichessGame.full(''));
+
+    stream.sends(lichessGame.state('e2e4'));
+
+    await vi.waitFor(() =>
+      expect(newest(news)).toEqual({type: 'position', side: 'white', level: 3, moves, over: false}));
+  });
+
+  test('should pass over the lines that are not about the position', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+    stream.staysOpen();
+    stream.sends({type: 'chatLine', room: 'player', username: 'lichess', text: 'hello'});
+
+    stream.sends(lichessGame.full(''));
+
+    await vi.waitFor(() => expect(news).toHaveLength(1));
+  });
+
+  test('should say the game is behind, and open it again, when the stream drops', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+    stream.sends(lichessGame.full(''));
+    stream.breaks();
+    await vi.waitFor(() => expect(newest(news)).toEqual({type: 'behind'}));
+
+    await heldClock.moves(aSecond);
+
+    (await streams.opens(2)).sends(lichessGame.full('e2e4'));
+    await vi.waitFor(() => expect(newest(news)).toMatchObject({type: 'position', moves}));
+  });
+
+  test('should wait longer each time the stream will not open', async () => {
+    const asked = lichessGame.answersWith(lichess, 502);
+    follows();
+    await vi.waitFor(() => expect(asked).toHaveLength(1));
+    await heldClock.moves(aSecond);
+    await vi.waitFor(() => expect(asked).toHaveLength(2));
+
+    await heldClock.moves(aSecond);
+
+    expect(asked).toHaveLength(2);
+    await heldClock.moves(aSecond);
+    await vi.waitFor(() => expect(asked).toHaveLength(3));
+  });
+
+  test('should wait a minute when Lichess says there are too many requests', async () => {
+    const asked = lichessGame.answersWith(lichess, 429);
+    follows();
+    await vi.waitFor(() => expect(asked).toHaveLength(1));
+
+    await heldClock.moves(50 * aSecond);
+
+    expect(asked).toHaveLength(1);
+    await heldClock.moves(10 * aSecond);
+    await vi.waitFor(() => expect(asked).toHaveLength(2));
+  });
+
+  test('should take twenty seconds without a line for a dropped stream', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    (await streams.opens(1)).sends(lichessGame.full(''));
+    await vi.waitFor(() => expect(news).toHaveLength(1));
+
+    await heldClock.moves(20 * aSecond);
+
+    await vi.waitFor(() => expect(newest(news)).toEqual({type: 'behind'}));
+  });
+
+  test('should take an empty line for a stream that is still there', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+    stream.sends(lichessGame.full(''));
+    await vi.waitFor(() => expect(news).toHaveLength(1));
+    await heldClock.moves(15 * aSecond);
+    stream.staysOpen();
+
+    await heldClock.moves(15 * aSecond);
+
+    expect(news).toHaveLength(1);
+  });
+
+  test('should leave a finished game alone once Lichess closes it', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+    stream.sends(lichessGame.full('e2e4', {status: 'resign'}));
+    stream.closes();
+    await vi.waitFor(() => expect(news).toHaveLength(1));
+
+    await heldClock.moves(60 * aSecond);
+
+    expect(news).toEqual([{type: 'position', side: 'white', level: 3, moves, over: true}]);
+    expect(streams.timesOpened()).toBe(1);
+  });
+
+  test('should say the sign-in has ended, and ask no more, when Lichess no longer takes the token', async () => {
+    const asked = lichessGame.answersWith(lichess, 401);
+    const {news} = follows();
+    await vi.waitFor(() => expect(news).toEqual([{type: 'signInEnded'}]));
+
+    await heldClock.moves(60 * aSecond);
+
+    expect(asked).toHaveLength(1);
+  });
+
+  test('should say the game is not there, and ask no more, when Lichess has none of the player’s', async () => {
+    const asked = lichessGame.answersWith(lichess, 404);
+    const {news} = follows();
+    await vi.waitFor(() => expect(news).toEqual([{type: 'notFound'}]));
+
+    await heldClock.moves(60 * aSecond);
+
+    expect(asked).toHaveLength(1);
+  });
+
+  test('should say the game is not there when it is not against the computer', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+
+    (await streams.opens(1)).sends({...lichessGame.full(''), black: {id: 'sam', name: 'Sam'}});
+
+    await vi.waitFor(() => expect(news).toEqual([{type: 'notFound'}]));
+  });
+
+  test('should tell nothing more once nobody follows', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news, stops} = follows();
+    await streams.opens(1);
+
+    stops();
+
+    await heldClock.moves(60 * aSecond);
+    expect(news).toEqual([]);
+    expect(streams.timesOpened()).toBe(1);
+  });
+});

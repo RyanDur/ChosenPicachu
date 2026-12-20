@@ -1,0 +1,115 @@
+import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {store} from '@components/store';
+import {unions} from '@components/unions';
+import {http, HTTPError} from '@transport';
+import {bearing} from './bearing';
+import {FollowingChange, followingChange} from './followingChange';
+import {gameLines, Opponents, Standing} from './gameLines';
+
+type Position = {readonly type: 'position'} & Opponents & Standing;
+
+type GameGone = {readonly type: 'signInEnded'} | {readonly type: 'notFound'};
+
+export type GameNews = Position | {readonly type: 'behind'} | GameGone;
+
+type Asked = {readonly lichess: string; readonly token: string; readonly id: string};
+
+type Following = {
+  readonly linesHeard: number;
+  readonly drops: number;
+  readonly opponents: Maybe<Opponents>;
+  readonly ended: boolean;
+};
+
+const reduce = (following: Following, change: FollowingChange): Following => unions.caseOf(change, 'type', {
+  lineHeard: (): Following => ({...following, linesHeard: following.linesHeard + 1}),
+  opened: ({opponents}): Following => ({...following, drops: 0, opponents: some(opponents)}),
+  finished: (): Following => ({...following, ended: true}),
+  dropped: (): Following => ({...following, drops: following.drops + 1}),
+  letGo: (): Following => ({...following, ended: true})
+});
+
+// Lichess sends an empty line about every seven seconds, "to prevent the client and proxies from closing the stream"
+const silenceInMilliseconds = 20_000;
+
+const firstWaitInMilliseconds = 1000;
+
+const longestWaitInMilliseconds = 60_000;
+
+const goneFor: Partial<Record<HTTPError, GameGone>> = {
+  [HTTPError.UNAUTHORIZED]: {type: 'signInEnded'},
+  [HTTPError.NOT_FOUND]: {type: 'notFound'}
+};
+
+const millisecondsToWait = (drops: number, error: HTTPError): number => error === HTTPError.TOO_MANY_REQUESTS
+  ? longestWaitInMilliseconds
+  : Math.min(longestWaitInMilliseconds, firstWaitInMilliseconds * 2 ** (drops - 1));
+
+const follow = ({lichess, token, id}: Asked, tell: (news: GameNews) => void): () => void => {
+  const initial: Following = {linesHeard: 0, drops: 0, opponents: nothing(), ended: false};
+  const following = store<Following, FollowingChange>({slice: {initial, reduce}});
+  const lettingGo = new AbortController();
+
+  const gone = (news: GameGone): void => {
+    following.dispatch(followingChange.letGo());
+    lettingGo.abort();
+    tell(news);
+  };
+
+  const stands = (opponents: Opponents, {moves, over}: Standing): void => {
+    if (over) following.dispatch(followingChange.finished());
+    tell({type: 'position', ...opponents, moves, over});
+  };
+
+  const hears = (line: string): void => {
+    if (gameLines.isFirst(line)) {
+      gameLines.firstIn(line).either(
+        ({side, level, ...standing}) => {
+          following.dispatch(followingChange.opened({side, level}));
+          stands({side, level}, standing);
+        },
+        () => gone({type: 'notFound'})
+      );
+      return;
+    }
+    following.state.opponents.and(gameLines.nextIn(line)).map(([opponents, standing]) => stands(opponents, standing));
+  };
+
+  const dropped = (error: HTTPError): void => {
+    if (following.state.ended) return;
+    maybe(goneFor[error]).either(gone, () => {
+      following.dispatch(followingChange.dropped());
+      tell({type: 'behind'});
+      setTimeout(opens, millisecondsToWait(following.state.drops, error));
+    });
+  };
+
+  const opens = (): void => {
+    if (following.state.ended) return;
+    const connection = new AbortController();
+    const listens = (): void => {
+      const {linesHeard} = following.state;
+      setTimeout(() => {
+        if (following.state.linesHeard === linesHeard) connection.abort();
+      }, silenceInMilliseconds);
+    };
+    lettingGo.signal.addEventListener('abort', () => connection.abort(), {signal: connection.signal});
+    listens();
+    http.lines(`${lichess}/api/board/game/stream/${id}`, line => {
+      if (following.state.ended) return;
+      following.dispatch(followingChange.lineHeard());
+      listens();
+      hears(line);
+    }, {...bearing(token), signal: connection.signal})
+      .onSuccess(() => dropped(HTTPError.NETWORK_ERROR))
+      .onFailure(dropped);
+  };
+
+  opens();
+  return () => {
+    following.dispatch(followingChange.letGo());
+    lettingGo.abort();
+  };
+};
+
+export const followedGame = {follow};
