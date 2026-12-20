@@ -98,7 +98,7 @@ lint() {
 }
 [ ${#sheets[@]} -gt 0 ] && lint stylelint --max-warnings 0 "${sheets[@]}"
 # oxlint given some files of scripts/ alone loses Node's types and refuses sound code, so it reads the whole tree and the changed files' lines are kept
-if [ ${#scripts[@]} -gt 0 ] && ! out=$(run npx oxlint --type-aware --deny-warnings -f unix 2>&1); then
+if [ ${#scripts[@]} -gt 0 ] && ! out=$(run node_modules/.bin/oxlint --type-aware --deny-warnings -f unix 2>&1); then
   out=$(awk -F: '
     NR == FNR {changed[$0]; next}
     /^[^ ]+:[0-9]+:[0-9]+: / {if ($1 in changed) print; next}
