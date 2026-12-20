@@ -15,11 +15,13 @@ import {TheGame} from './theGame';
 import {useFollowedGame} from './useFollowedGame';
 import {useMoveShown} from './useMoveShown';
 
-const behindSaid = 'Lichess stopped answering, so this board may be behind. Trying again.';
+const silentSaid = 'Lichess stopped answering, so this board may be behind. Trying again.';
+
+const busySaid = 'Lichess is busy, so this board may be behind. Trying again in a minute.';
 
 export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
   const {gameOn, isKept, keep, onPlayedElsewhere} = useKeptGames();
-  const {position, isBehind} = useFollowedGame();
+  const {position, unanswered, isBehind} = useFollowedGame();
   const {playsMove} = usePlayer();
   const keptSoFar = isKept(id);
   const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(chessPlaces.boardParam);
@@ -51,6 +53,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const ended = useMemo(() => game.read(played).hasEnded(), [played]);
   const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
+  const behindSaid = unanswered === 'busy' ? busySaid : silentSaid;
   const behind = isBehind ? behindSaid : '';
   const theGame = {
     id,
