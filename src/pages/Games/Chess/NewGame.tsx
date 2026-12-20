@@ -93,20 +93,22 @@ export const NewGame: FC = () => {
           choices={colors} chosen={color} onChosen={playing}/>
       </fieldset>
     </LegendLook.Provider>
-    <output className="new-game-said caption">
-      {againstTheComputer
-        ? <>
-          {whenSignedIn(() => unions.caseOf(start, 'type', {
-            ready: (): string => keptOnLichess,
-            asking: (): string => keptOnLichess,
-            started: (): string => keptOnLichess,
-            notStarted: ({why}): string => said[why]
-          }))}
-          {whenSigningIn(() => signInFirst)}
-          {whenSignedOut(() => signInFirst)}
-        </>
-        : <KeptWhere/>}
-    </output>
+    <p className="new-game-said paragraph muted-ink">
+      <output>
+        {againstTheComputer
+          ? <>
+            {whenSignedIn(() => unions.caseOf(start, 'type', {
+              ready: (): string => keptOnLichess,
+              asking: (): string => keptOnLichess,
+              started: (): string => keptOnLichess,
+              notStarted: ({why}): string => said[why]
+            }))}
+            {whenSigningIn(() => signInFirst)}
+            {whenSignedOut(() => signInFirst)}
+          </>
+          : <KeptWhere/>}
+      </output>
+    </p>
     {againstTheComputer
       ? <>
         {whenSignedIn(() => <button type="button" className={goLook} onClick={asks} {...watched}>
