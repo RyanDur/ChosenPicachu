@@ -183,7 +183,6 @@ jobs:
           reviewJob() {
             retrying gh run view "$run" --json jobs -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.startedAt) \(.conclusion)"'
           }
-          # a review gathers the threads after its job starts, so one that started later than the resolving has read it
           readTheAgreement() {
             if [[ ! "$1" > "$RESOLVED_AT" ]]; then return 1; fi
             echo "The review of $head started after the thread was resolved, so it reads the agreement itself and was not rerun" >> "$GITHUB_STEP_SUMMARY"
@@ -194,7 +193,7 @@ jobs:
             echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | .status + " " + (.startedAt // "-") + " " + (.conclusion // "")][0] // "none")') || exit 1
+          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | .status + " " + .startedAt + " " + (.conclusion // "")][0] // "none")') || exit 1
           read -r runStatus reviewStatus reviewStarted reviewConclusion <<< "$review"
           if [ "$reviewStatus $reviewConclusion" = 'completed success' ]; then
             echo "The review of $head had already passed, so it was not rerun" >> "$GITHUB_STEP_SUMMARY"
