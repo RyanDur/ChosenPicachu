@@ -7,7 +7,7 @@ import {server} from '@__test_support/server';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {gameChat} from '../Chess/__test_support/gameChat';
 import {movesCardFold} from '../Chess/__test_support/movesCardFold';
-import {keptGames} from '../Chess/kept';
+import {KeptGame, keptGames} from '../Chess/kept';
 import {lichessChat} from '../Chess/lichess/__test_support/lichessChat';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
@@ -141,20 +141,22 @@ describe('reading what is said in a game', () => {
 describe('reading the chat in a second tab', () => {
   const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
-  const opensASecondTab = async (account: object = {username: 'Ryan_D'}) => {
+  const keptGame: KeptGame = {
+    id: 'Xe0KZgVJ', type: 'online', opponent: {type: 'person', name: 'iris_mori'}, side: 'white',
+    lastPlayed: 1, owner: 'Ryan_D', moves: []
+  };
+
+  const opensASecondTab = async (account: object = {username: 'Ryan_D'}, kept: readonly KeptGame[] = [keptGame]) => {
     const browser = signIn.siteBrowser();
     server.use(http.get(`${lichess}/api/account`, () => HttpResponse.json(account)));
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
-    keptGames.writeTo(browser.tab(), {
-      id: 'Xe0KZgVJ', type: 'online', opponent: {type: 'person', name: 'iris_mori'}, side: 'white',
-      lastPlayed: 1, owner: 'Ryan_D', moves: []
-    });
+    kept.forEach(game => keptGames.writeTo(browser.tab(), game));
     const chat = lichessChat.askedAt(lichess);
     const streams = lichessGame.streamsAt(lichess);
     const {locks, letGo} = heldLocks();
     signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
-    await chessBoard.gameFound();
-    return {chat, streams, letGo};
+    await chessBoard.clubFound();
+    return {chat, streams, letGo, browser};
   };
 
   test('should show what was said before it opened', async () => {
@@ -162,6 +164,16 @@ describe('reading the chat in a second tab', () => {
 
     await chat.answers(1, [line('iris_mori', 'hi')]);
 
+    expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
+  });
+
+  test('should show what was said before it opened once the other tab keeps the game', async () => {
+    const {chat, browser} = await opensASecondTab({username: 'Ryan_D'}, []);
+
+    keptGames.writeTo(browser.tab(), keptGame);
+    await chessBoard.gameFound();
+
+    await chat.answers(1, [line('iris_mori', 'hi')]);
     expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
   });
 
