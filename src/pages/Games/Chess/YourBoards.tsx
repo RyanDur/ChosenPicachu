@@ -16,7 +16,7 @@ export const YourBoards: FC = () => {
   return whenSignedIn(() => <section className="boards-listed" aria-labelledby={headingId}>
     <h4 className="paragraph bold" id={headingId}>Your boards</h4>
     <p className="caption">Games you play while signed in, shown only while you are signed in. This browser keeps games
-      for two players. Lichess keeps games against its computer, and your newest are listed here.</p>
+      for two players. Lichess keeps your online games, and your newest are listed here.</p>
     <output className={has(said) ? 'caption' : 'off-screen'}>{said}</output>
     {areAllHere && empty(boards) && <p className="caption">None yet. Start a game while you are signed in, and it is
       listed here.</p>}

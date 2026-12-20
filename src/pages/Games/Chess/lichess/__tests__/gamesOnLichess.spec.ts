@@ -62,10 +62,30 @@ describe('the games a player has on Lichess', () => {
     expect((await listed())?.going.map(({id}) => id)).toEqual(['urgent01', 'anytime1']);
   });
 
-  test('should leave out a game still going against a person', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.goingAgainstAPerson(), listedGames.going({id: 'Qw8FX7qv'})]});
+  test('should list a game still going against a person, with their name', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.goingAgainstAPerson({side: 'black'})]});
 
-    expect((await listed())?.going.map(({id}) => id)).toEqual(['Qw8FX7qv']);
+    expect((await listed())?.going).toMatchObject([
+      {id: 'aPerson1', opponent: {type: 'person', name: 'iris_mori'}, side: 'black'}
+    ]);
+  });
+
+  test('should leave a person’s title out of their name', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.goingAgainstATitledPerson()]});
+
+    expect((await listed())?.going.map(({opponent}) => opponent)).toEqual([{type: 'person', name: 'iris_mori'}]);
+  });
+
+  test('should give no name to a person without an account', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.goingAgainstSomeoneWithoutAnAccount()]});
+
+    expect((await listed())?.going.map(({opponent}) => opponent)).toEqual([{type: 'person'}]);
+  });
+
+  test('should say a game against a person is hidden when Lichess hides its board', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.goingAgainstAPerson({fen: listedGames.hiddenBoard})]});
+
+    expect(await listed()).toMatchObject({going: [], hidden: ['aPerson1']});
   });
 
   test('should leave out a game still going of another kind of chess', async () => {
