@@ -261,6 +261,16 @@ describe('following a game on Lichess', () => {
     expect(streams.timesOpened()).toBe(1);
   });
 
+  test('should let go of the stream once the game has ended', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    follows();
+    const stream = await streams.opens(1);
+
+    stream.sends(lichessGame.full('e2e4', {status: 'resign', winner: 'black'}));
+
+    await vi.waitFor(() => expect(stream.isLive()).toBe(false));
+  });
+
   test('should say the sign-in has ended, and ask no more, when Lichess no longer takes the token', async () => {
     const asked = lichessGame.answersWith(lichess, 401);
     const {news} = follows();

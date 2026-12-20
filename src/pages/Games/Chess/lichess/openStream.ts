@@ -68,15 +68,16 @@ const listen = <Refusal>(
   const lettingGo = new AbortController();
   const isFinished = (): boolean =>
     unions.someCaseOf(stream.state, 'type', {finished: (): boolean => true}).orElse(false);
-  const answers: Record<Heard, () => void> = {
-    settles: () => stream.dispatch(openStreamChange.settled()),
-    'goes on': () => undefined,
-    ends: () => stream.dispatch(openStreamChange.finished())
-  };
 
   const letsGo = (): void => {
     stream.dispatch(openStreamChange.finished());
     lettingGo.abort();
+  };
+
+  const answers: Record<Heard, () => void> = {
+    settles: () => stream.dispatch(openStreamChange.settled()),
+    'goes on': () => undefined,
+    ends: letsGo
   };
 
   const rests = (): void => {
