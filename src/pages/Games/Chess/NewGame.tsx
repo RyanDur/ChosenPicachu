@@ -9,9 +9,9 @@ import {FriendField} from './FriendField';
 import {KeptWhere} from './KeptWhere';
 import {ColorAsked} from './lichess';
 import {useNewGameClock} from './newGameClock';
+import {newGameGoLook} from './newGameGoLook';
 import {useNewGameFriend} from './newGameFriend';
 import {SaidOnceSignedIn} from './SaidOnceSignedIn';
-import {StartHere} from './StartHere';
 import {StartOnline} from './StartOnline';
 import {starts, useComputerGame} from './starting';
 import {turnedBoard} from './turnedBoard';
@@ -93,6 +93,7 @@ export const NewGame: FC = () => {
       Start a game</StartOnline>}
     {against === 'friend' && <StartOnline isHeldBack={isTooFast || challenges.isAsking(challenge)}
       form={friendForm}>Challenge</StartOnline>}
-    {against === 'someoneHere' && <StartHere/>}
+    {against === 'someoneHere' && <CarriedLink className={newGameGoLook} to={chessPlaces.toGame(chessPlaces.newGame)}
+      leaving={chessPlaces.leftBeforeTheFirstMove}>Start a game</CarriedLink>}
   </section>;
 };
