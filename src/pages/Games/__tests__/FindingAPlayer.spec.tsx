@@ -248,7 +248,8 @@ describe('following a player found on Lichess', () => {
     await friendsTab.follows('iris_moreau');
 
     expect(await signIn.says('You now follow iris_moreau.')).toBeVisible();
-    expect(await friendsTab.names()).toEqual(['iris_moreau', 'marco_egret', 'Iris_Mori', 'sol_iris']);
+    await waitFor(async () =>
+      expect(await friendsTab.names()).toEqual(['iris_moreau', 'marco_egret', 'Iris_Mori', 'sol_iris']));
     expect(await friendsTab.rapid('iris_moreau')).toBe('1552');
     expect(await friendsTab.field()).toHaveValue('');
     expect(await friendsTab.field()).toHaveFocus();
