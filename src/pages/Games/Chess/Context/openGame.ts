@@ -1,18 +1,23 @@
 import {empty, has, maybe, not, Result} from '@ryandur/sand';
-import {store, Store} from '@components/store';
+import {Middleware, store, Store} from '@components/store';
 import {unions} from '@components/unions';
 import {game, Game, GameAction, Move, SoFar} from '../model';
+import {TimeLeft} from '../clock';
 import {NotKept} from '../kept';
 import {WhyNotTaken} from '../lichess';
+import {GameClock, gameClock} from './gameClock';
 import {notPlayed} from './notPlayed';
 import {notResigned} from './notResigned';
 import {
-  Followed, KeepingTold, NotPlayed, NotResigned, openGameChange, OutMove, Resigning
+  ClockResumed, Followed, KeepingTold, NotPlayed, NotResigned, openGameChange, OutMove, PageLeft, Resigning,
+  TimePassed, TimeTold
 } from './openGameChange';
 
 type PlayedElsewhere = Extract<GameAction, {type: 'playedElsewhere'}>;
 
-type OpenGameAction = GameAction | KeepingTold | Followed | NotPlayed | Resigning | NotResigned;
+type TimeAction = TimePassed | PageLeft | ClockResumed | TimeTold;
+
+type OpenGameAction = GameAction | KeepingTold | Followed | NotPlayed | Resigning | NotResigned | TimeAction;
 
 export type OpenGame = {
   readonly played: Game;
@@ -23,12 +28,15 @@ export type OpenGame = {
   readonly newlyNotKept: boolean;
   readonly everKept: boolean;
   readonly movesMadeHere: number;
+  readonly clock?: GameClock;
 };
 
 type Opening = {
   readonly opened: Game;
   readonly isKept: boolean;
-  readonly keep: (played: SoFar) => Result<void, NotKept>;
+  readonly keep: (played: SoFar & {readonly timeLeft?: TimeLeft}) => Result<void, NotKept>;
+  readonly clock?: GameClock;
+  readonly now?: () => number;
   readonly plays?: (move: Move) => Result.Async<void, WhyNotTaken>;
   readonly resigns?: () => Result.Async<void, WhyNotTaken>;
 };
@@ -56,6 +64,8 @@ const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 
   notPlayed: (): boolean => false,
   resigning: (): boolean => false,
   notResigned: (): boolean => false,
+  clockResumed: (): boolean => false,
+  timeTold: (): boolean => false,
   playedElsewhere: (): boolean => false,
   playedOn: (): boolean => false
 }).orElse(true);
@@ -74,6 +84,23 @@ const playedOn = (open: OpenGame, action: GameAction): OpenGame => {
     movesMadeHere: open.movesMadeHere + (playedHere ? 1 : 0)
   };
 };
+
+const playedOnTheClock = (open: OpenGame, action: GameAction): OpenGame => {
+  const after = playedOn(open, action);
+  return after.played.moves.length > open.played.moves.length
+    ? {...after, clock: maybe(open.clock).map(clock => gameClock.afterAMove(clock, open.played)).orElse(undefined)}
+    : after;
+};
+
+const readAt = (open: OpenGame, at: number): OpenGame => maybe(open.clock).map((held): OpenGame => {
+  const clock = gameClock.readAgain(held, open.played, at);
+  const timed = {...open, clock};
+  const endsHere = open.played.judge !== 'lichess' && gameClock.hasRunOut(clock, open.played);
+  return endsHere ? playedOn(timed, game.ranOutOfTime(open.played)) : timed;
+}).orElse(open);
+
+const withClock = (open: OpenGame, told: Partial<GameClock>): OpenGame =>
+  maybe(open.clock).map((clock): OpenGame => ({...open, clock: {...clock, ...told}})).orElse(open);
 
 const withTheMoveOut = ({played: {moves: after}}: OpenGame, open: OpenGame): OpenGame => {
   const {moves} = open.played;
@@ -134,6 +161,10 @@ const reducedWith = (
     notPlayed: ({out, why}): OpenGame => open.out === out
       ? {...playedOn(open, game.sentBack(out.after, notPlayed.said(why))), out: undefined}
       : open,
+    timePassed: ({at}): OpenGame => readAt(open, at),
+    pageLeft: ({at}): OpenGame => readAt(open, at),
+    clockResumed: ({at}): OpenGame => withClock(open, {readAt: at}),
+    timeTold: ({left, at}): OpenGame => withClock(open, {left, readAt: at}),
     resigning: (): OpenGame => ({...open, isResigning: true}),
     notResigned: ({why}): OpenGame => has(open.played.ending)
       ? open
@@ -141,7 +172,7 @@ const reducedWith = (
   });
 };
 
-const reducedHere = reducedWith(playedOn, playedOn);
+const reducedHere = reducedWith(playedOnTheClock, playedOn);
 
 const reducedOnLichess = reducedWith(playedOnLichess, (open, {soFar}) => broughtUpTo(open, soFar));
 
@@ -152,26 +183,44 @@ const keptNow = (action: OpenGameAction): boolean => unions.someCaseOf(action, '
 const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction): boolean => {
   const changed = settledMoves(after) !== settledMoves(before) || after.played.ending !== before.played.ending;
   return unions.someCaseOf(action, 'type', {
-    followed: (): boolean => changed || not(before.everKept)
+    followed: (): boolean => changed || not(before.everKept),
+    pageLeft: (): boolean => changed || (has(after.clock) && after.everKept && gameClock.isRunning(after.played))
   }).orElse(madeHere(action) && not(empty(settledMoves(after))) && changed);
 };
 
-export const openGame = ({opened, isKept, keep, plays, resigns}: Opening): OpenGameStore => {
+const isAboutTime = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
+  timePassed: (): boolean => true,
+  pageLeft: (): boolean => true,
+  clockResumed: (): boolean => true,
+  timeTold: (): boolean => true
+}).orElse(false);
+
+// the clock is read before anything is played, so a move pressed after the time is gone finds the game over
+const readingTheClockFirst = (now: () => number): Middleware<OpenGame, OpenGameAction> => open => next => action => {
+  if (has(open.state.clock) && not(isAboutTime(action))) next(openGameChange.timePassed(now()));
+  next(action);
+};
+
+export const openGame = (
+  {opened, isKept, keep, plays, resigns, clock, now = Date.now}: Opening
+): OpenGameStore => {
   const initial: OpenGame = {
     played: opened,
     isResigning: false,
     hasHeardFromLichess: false,
     newlyNotKept: false,
     everKept: isKept,
-    movesMadeHere: 0
+    movesMadeHere: 0,
+    clock
   };
   const held = store<OpenGame, OpenGameAction>({
-    slice: {initial, reduce: has(plays) ? reducedOnLichess : reducedHere}
+    slice: {initial, reduce: has(plays) ? reducedOnLichess : reducedHere},
+    middleware: [readingTheClockFirst(now)]
   });
   held.subscribe((previous, current, dispatch, action) => {
     const open = current();
     if (not(worthKeeping(previous, open, action))) return;
-    dispatch(keep({moves: settledMoves(open), ending: open.played.ending})
+    dispatch(keep({moves: settledMoves(open), ending: open.played.ending, timeLeft: open.clock?.left})
       .either(() => openGameChange.keepingTold(), openGameChange.keepingTold));
   });
   held.subscribe((previous, current, dispatch) => {

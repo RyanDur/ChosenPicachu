@@ -8,6 +8,7 @@ import {OnASquare, Placement, placement} from './placement';
 import {check} from './check';
 import {arbiter, GameStanding, Refusal, Standing} from './arbiter';
 import {Ending, endings, Players, ToldEnding} from './endings';
+import {material} from './material';
 import {positions} from './positions';
 
 type Happening =
@@ -167,6 +168,11 @@ const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orE
 const hasAMoveLeft = (played: Game): boolean => arbiter.hasAMove(standingOf(played));
 
 const resigned = (played: Game): Ended => ended({type: 'resigned', side: turn(played)});
+const ranOutOfTime = (played: Game): Ended => {
+  const side = turn(played);
+  const isDrawn = not(material.canGiveCheckmate(placementOf(played), pieces.otherSide(side)));
+  return ended({type: 'ranOutOfTime', side, isDrawn});
+};
 const drawAgreed = (): Ended => ended({type: 'drawn'});
 const drawClaimed = (): Ended => ended({type: 'drawClaimed'});
 
@@ -353,7 +359,7 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
 };
 
 export const game = {
-  start, reduce, placement: placementOf, read, pressed, turn, reason,
-  placeMoved, became, letGo, resigned, drawAgreed, drawClaimed, playedElsewhere, playedOn, sentBack,
+  start, reduce, placement: placementOf, read, hasEnded, pressed, turn, reason,
+  placeMoved, became, letGo, resigned, ranOutOfTime, drawAgreed, drawClaimed, playedElsewhere, playedOn, sentBack,
   ended, explained, comeBackTo, hasAMoveLeft
 };
