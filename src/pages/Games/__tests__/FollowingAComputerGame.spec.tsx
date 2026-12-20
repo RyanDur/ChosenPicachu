@@ -26,6 +26,8 @@ const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 
 const behind = 'Lichess stopped answering, so this board may be behind. Trying again.';
 
+const busyBehind = 'Lichess is busy, so this board may be behind. Trying again in a minute.';
+
 const signInEnded = 'Your Lichess sign-in has ended. Sign in again.';
 
 const signInFirst = 'This game is on Lichess. Sign in to open it.';
@@ -102,6 +104,22 @@ describe('following a game against the computer', () => {
     stream.sends(lichessGame.full('e2e4 e7e5 g1f3 b8c6 f1c4 g8f6'));
 
     await waitFor(() => expect(chessBoard.noMoreRoomSaidIfAny()).toBeVisible());
+  });
+
+  test('should say the board may be behind because Lichess is busy when it asks for a wait', async () => {
+    heldClock.hold();
+    onTestFinished(() => void vi.useRealTimers());
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D', kept));
+    const stream = await streams.live();
+    stream.sends(lichessGame.full('e2e4'));
+    lichessGame.answersWith(lichess, 429);
+    stream.breaks();
+    await chessBoard.resultSaid(behind);
+
+    await heldClock.moves(aSecond);
+
+    expect(await chessBoard.resultSaid(busyBehind)).toBeVisible();
   });
 
   test('should say the board is up to date again once Lichess answers', async () => {
