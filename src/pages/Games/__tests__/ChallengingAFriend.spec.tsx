@@ -2,8 +2,10 @@ import {waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
+import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {clockMenu} from '../Chess/__test_support/clockMenu';
 import {friendsTab} from '../Chess/__test_support/friendsTab';
 import {newGame} from '../Chess/__test_support/newGame';
 import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
@@ -14,6 +16,8 @@ import {signIn} from '../Chess/lichess/__test_support/signIn';
 const lichess = environment.lichessDomain;
 
 const online = `${Paths.games}?games-where=online`;
+
+const longerThanTypingSettles = 400;
 
 const signedInOnline = async () => {
   const visit = await signIn.signsIn(true);
@@ -67,7 +71,7 @@ describe('choosing a game against a friend', () => {
 
     await newGame.forFriend('iris_mori');
 
-    expect(signIn.address()).toBe(`${online}&games-friend=iris_mori`);
+    await waitFor(() => expect(signIn.address()).toBe(`${online}&games-friend=iris_mori`));
   });
 
   test('should fill in the friend the address names', async () => {
@@ -82,6 +86,51 @@ describe('choosing a game against a friend', () => {
     expect(await newGame.says('Playing online needs you signed in.')).toBeVisible();
     expect(await newGame.signInToPlay()).toBeVisible();
     expect(await newGame.friendField()).toBeDisabled();
+  });
+});
+
+describe('a friend’s name still being typed', () => {
+  beforeEach(() => heldClock.hold());
+
+  afterEach(() => vi.useRealTimers());
+
+  test('should stay out of the address until the player stops typing', async () => {
+    await signedInOnline();
+
+    await newGame.forFriend('iris_mori');
+
+    expect(signIn.address()).toBe(online);
+  });
+
+  test('should be in the address as soon as the player leaves the field', async () => {
+    await signedInOnline();
+    await newGame.forFriend('iris_mori');
+
+    await newGame.leavesTheFriendField();
+
+    expect(signIn.address()).toBe(`${online}&games-friend=iris_mori`);
+  });
+
+  test('should be dropped when the player goes back', async () => {
+    const {browser, closes} = await signIn.signsIn(true);
+    closes();
+    signIn.gamesAfter(Paths.games, online, browser);
+    await newGame.forFriend('iris_mori');
+
+    await clockMenu.goesBackWhileTyping();
+    await waitFor(() => expect(signIn.address()).toBe(Paths.games));
+    await heldClock.moves(longerThanTypingSettles);
+
+    expect(signIn.address()).toBe(Paths.games);
+  });
+
+  test('should be the friend Enter challenges before the address has it', async () => {
+    const asked = lichessChallenge.refusedAt(lichess, 429);
+    await signedInOnline();
+
+    await newGame.forFriend('iris_mori{Enter}');
+
+    await waitFor(() => expect(asked).toEqual([expect.objectContaining({friend: 'iris_mori'})]));
   });
 });
 
