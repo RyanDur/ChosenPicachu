@@ -258,6 +258,27 @@ describe('two tabs on the same game', () => {
     expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
     expect(sending.sent).toEqual([]);
   });
+
+  test('should follow in the second when Lichess has no more to send the first, which is still open', async () => {
+    const {streams, followed} = await opensTwoTabs();
+
+    followed.sends(lichessGame.state('e2e4 e7e5', 'resign'));
+
+    await waitFor(async () => expect(await streams.live()).not.toBe(followed));
+  });
+
+  test('should go on following in the first while it is only behind', async () => {
+    heldClock.hold();
+    onTestFinished(() => void vi.useRealTimers());
+    const {streams, followed} = await opensTwoTabs();
+    const timesOpened = streams.timesOpened();
+
+    followed.breaks();
+    await heldClock.moves(aSecond);
+
+    await waitFor(() => expect(streams.timesOpened()).toBe(timesOpened + 1));
+    await boardTakesMoves();
+  });
 });
 
 describe('the address of a game this browser does not keep', () => {
