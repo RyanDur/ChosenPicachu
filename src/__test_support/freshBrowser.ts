@@ -107,7 +107,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         },
         origin,
         document: window.document,
-        crypto: {subtle: window.crypto.subtle, getRandomValues: bytes => bytes},
+        crypto: window.crypto,
         navigator: {},
         location: {
           get search() {
