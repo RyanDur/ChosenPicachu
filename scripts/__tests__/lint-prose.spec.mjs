@@ -320,6 +320,12 @@ tester.run('within-the-limit', prose.rules['within-the-limit'], {
       errors: [{messageId: 'long'}]
     },
     {
+      name: 'should keep a run of spaces whole, which a code sample lines up with',
+      code: `const sample = <pre>\n  ${'words '.repeat(18)}ones  ${half}\n</pre>;`,
+      output: `const sample = <pre>\n  ${'words '.repeat(18).trim()}\n  ones  ${half}\n</pre>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
       name: 'should break a long line in a file written with CRLF',
       code: `const said = <p>\r\n  ${seventeenWords} ${half}\r\n  four\r\n</p>;`,
       output: `const said = <p>\r\n  ${'words '.repeat(19).trim()}\r\n  ${'words '.repeat(8)}four\r\n</p>;`,
