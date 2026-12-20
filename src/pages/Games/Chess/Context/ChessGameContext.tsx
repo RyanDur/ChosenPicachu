@@ -55,8 +55,8 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   useEffect(() => store.onKept(() => nameTheGame()), [store]);
 
   useEffect(() => onPlayedElsewhere(id, kept => {
-    store.dispatch(game.playedElsewhere(kept));
     maybe(kept.timeLeft).map(left => store.dispatch(openGameChange.timeTold(left, Date.now())));
+    store.dispatch(game.playedElsewhere(kept));
   }),
   [id, onPlayedElsewhere, store]);
 
