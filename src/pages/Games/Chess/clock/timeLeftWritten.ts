@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {secondsInDay} from 'date-fns/constants';
+import {secondsInDay, secondsInHour} from 'date-fns/constants';
 import {unions} from '@components/unions';
 import {Side} from '../model';
 import {Clock} from './clocks';
@@ -28,8 +28,11 @@ const onACard = (clock: Clock, side: Side, left?: TimeLeft): string =>
     eachMove: (): string => 'for this move'
   })}`;
 
+// a move just begun has lost a few seconds of its days, and still says all of them
+const wholeDays = (seconds: number): number => Math.floor((seconds + secondsInHour) / secondsInDay);
+
 const ofTheMove = (seconds: number): string =>
-  seconds < secondsInDay ? ofTheGame(seconds * 1000) : forAMove(Math.round(seconds / secondsInDay));
+  seconds < secondsInDay ? ofTheGame(seconds * 1000) : forAMove(wholeDays(seconds));
 
 const ofThePlayer = ({per, seconds}: PlayersTimeLeft): string =>
   per === 'move' ? `${ofTheMove(seconds)} for this move` : `${ofTheGame(seconds * 1000)} left`;
