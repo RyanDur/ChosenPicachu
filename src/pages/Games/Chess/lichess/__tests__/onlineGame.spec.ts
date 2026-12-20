@@ -1,7 +1,7 @@
 import {delay, http, HttpResponse} from 'msw';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
-import {computerGame} from '../computerGame';
+import {onlineGame} from '../onlineGame';
 import {minuteOfRest} from '../minuteOfRest';
 import {requests} from '../requests';
 
@@ -12,7 +12,7 @@ const asked = () => ({
 } as const);
 
 const whyNot = async (): Promise<string> =>
-  (await computerGame.start(asked()).value).either(() => 'started', why => why);
+  (await onlineGame.start(asked()).value).either(() => 'started', why => why);
 
 describe('starting a game against Lichess’s computer', () => {
   afterEach(() => {
@@ -22,7 +22,7 @@ describe('starting a game against Lichess’s computer', () => {
   test('should give the side the player asked for, whoever Lichess says is to move', async () => {
     server.use(http.post(start, () => HttpResponse.json({id: 'Xe0KZgVJ', player: 'white'}, {status: 201})));
 
-    expect(await computerGame.start(asked()).orNull()).toEqual({id: 'Xe0KZgVJ', side: 'black'});
+    expect(await onlineGame.start(asked()).orNull()).toEqual({id: 'Xe0KZgVJ', side: 'black'});
   });
 
   const sent = async (): Promise<unknown[]> => {
@@ -34,7 +34,7 @@ describe('starting a game against Lichess’s computer', () => {
       });
       return HttpResponse.json({id: 'Xe0KZgVJ', player: 'white'}, {status: 201});
     }));
-    await computerGame.start(asked()).value;
+    await onlineGame.start(asked()).value;
     return requestsSent;
   };
 
@@ -91,7 +91,7 @@ describe('resigning a game on Lichess', () => {
       return HttpResponse.json({ok: true});
     }));
 
-    await computerGame.resign({
+    await onlineGame.resign({
       lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'
     }).value;
 
@@ -102,7 +102,7 @@ describe('resigning a game on Lichess', () => {
 describe('playing a move in a game on Lichess', () => {
   const moves = `${lichess}/api/board/game/:id/move/:move`;
 
-  const played = async (): Promise<string> => (await computerGame.play({
+  const played = async (): Promise<string> => (await onlineGame.play({
     lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp',
     id: 'Xe0KZgVJ', move: {from: 'e2', to: 'e4'}
   }).value).either(() => 'played', why => why);

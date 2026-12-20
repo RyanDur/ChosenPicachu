@@ -1,6 +1,6 @@
 import {createContext, ReactNode} from 'react';
 import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
-import {WhyNotStarted, WhyNotTaken} from './computerGame';
+import {WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {GameNews} from './followedGame';
 import {FriendsListed, WhyNoFriends, WhyNotKnown} from './friendsOnLichess';
 import {WhyNotListed} from './gamesMissingFor';
@@ -21,7 +21,7 @@ export type ThePlayer = {
   readonly startsComputerGame: (asked: GameAsked) => Result.Async<PlayersGame, WhyNotStarted>;
   readonly playsMove: (made: MoveMade) => Result.Async<void, WhyNotTaken>;
   readonly resignsGame: (id: string) => Result.Async<void, WhyNotTaken>;
-  readonly followsComputerGame: (id: string, tell: (news: GameNews) => void) => () => void;
+  readonly followsGame: (id: string, tell: (news: GameNews) => void) => () => void;
   readonly listsGames: (leaving: AbortSignal) => Result.Async<GamesListed, WhyNotListed>;
   readonly friendsPermission: () => FriendsPermission;
   readonly listsFriends: (leaving: AbortSignal) => Result.Async<FriendsListed, WhyNoFriends | 'signedOut'>;
@@ -42,7 +42,7 @@ export const ThePlayer = createContext<ThePlayer>({
   startsComputerGame: () => asyncFailure('signedOut'),
   playsMove: () => asyncFailure('signedOut'),
   resignsGame: () => asyncFailure('signedOut'),
-  followsComputerGame: () => () => undefined,
+  followsGame: () => () => undefined,
   listsGames: () => asyncFailure('signedOut'),
   friendsPermission: () => 'notGiven',
   listsFriends: () => asyncFailure('signedOut'),

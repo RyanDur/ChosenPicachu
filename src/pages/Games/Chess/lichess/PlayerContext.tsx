@@ -66,7 +66,7 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
     startsComputerGame: asked => signIn.startsComputerGame({...asked, lichess}).onFailure(sayWhenSignInEnded),
     playsMove: made => signIn.playsMove({...made, lichess}).onFailure(sayWhenSignInEnded),
     resignsGame: id => signIn.resignsGame({id, lichess}).onFailure(sayWhenSignInEnded),
-    followsComputerGame: (id, tell) => signIn.followsComputerGame({id, lichess}, news => {
+    followsGame: (id, tell) => signIn.followsGame({id, lichess}, news => {
       sayWhenSignInEnded(news.type);
       tell(news);
     }),

@@ -6,7 +6,7 @@ import {Clock} from '../clock';
 import {Move} from '../model';
 import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
-import {computerGame, StartedGame, WhyNotStarted, WhyNotTaken} from './computerGame';
+import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {followedGame, GameNews} from './followedGame';
 import {friendsOnLichess, FriendsListed, WhyNoFriends, WhyNotKnown} from './friendsOnLichess';
 import {WhyNotListed} from './gamesMissingFor';
@@ -124,7 +124,7 @@ export type PlayerSignIn = {
   readonly resignsGame: (
     asked: {readonly id: string; readonly lichess: string}
   ) => Result.Async<void, WhyNotTaken>;
-  readonly followsComputerGame: (
+  readonly followsGame: (
     asked: {readonly id: string; readonly lichess: string}, tell: (news: GameNews) => void
   ) => () => void;
   readonly listsGames: (
@@ -284,13 +284,13 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         return {from: back.from, trip, signedIn: answered(back, lichess)};
       }),
     startsComputerGame: ({color, ...asked}) => asThePlayer<PlayersGame, WhyNotStarted>(({token, name}) =>
-      computerGame.start({...asked, side: sideToPlay.from(color, page.crypto), lichessRequests, token})
+      onlineGame.start({...asked, side: sideToPlay.from(color, page.crypto), lichessRequests, token})
         .map((started): PlayersGame => ({...started, player: name}))),
     playsMove: made => asThePlayer<void, WhyNotTaken>(({token}) =>
-      computerGame.play({...made, lichessRequests, token})),
+      onlineGame.play({...made, lichessRequests, token})),
     resignsGame: asked => asThePlayer<void, WhyNotTaken>(({token}) =>
-      computerGame.resign({...asked, lichessRequests, token})),
-    followsComputerGame: (following, tell) => unions.someCaseOf(player.state.seat, 'type', {
+      onlineGame.resign({...asked, lichessRequests, token})),
+    followsGame: (following, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, game: following.id}, {
         follow: noMoreComes => {
           const leaving = new AbortController();
