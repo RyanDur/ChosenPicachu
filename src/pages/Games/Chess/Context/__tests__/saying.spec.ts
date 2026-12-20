@@ -9,7 +9,9 @@ const theirs = (text: string): Line => ({by: 'opponent', text});
 
 const line = saying.lineAfter([mine('hi')], 'good luck');
 
-const sent = saying.sending(saying.nothingSaid, line);
+const typed = saying.typing(saying.nothingSaid, 'good luck');
+
+const sent = saying.sending(typed, line);
 
 const taken = saying.taken(sent, line);
 
@@ -28,20 +30,20 @@ describe('a line on its way to Lichess', () => {
     const heard = saying.heard(taken, [mine('hi'), mine('good luck')]);
 
     expect(saying.isOut(heard)).toBe(false);
-    expect(heard.cameBack).toEqual({times: 1, words: 'good luck'});
+    expect(heard.typed).toBe('');
   });
 
   test('should be back even when Lichess has changed its words', () => {
     const loud = saying.lineAfter([], 'GOOD LUCK');
 
-    expect(saying.heard(saying.sending(saying.nothingSaid, loud), [mine('good luck')]).cameBack.times).toBe(1);
+    expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, loud), [mine('good luck')]))).toBe(false);
   });
 
   test('should still be out when the opponent says something meanwhile', () => {
     const heard = saying.heard(taken, [mine('hi'), theirs('hello')]);
 
     expect(saying.isOut(heard)).toBe(true);
-    expect(heard.cameBack.times).toBe(0);
+    expect(heard.typed).toBe('good luck');
   });
 
   test('should hold back no other line once it is back', () => {
@@ -53,6 +55,10 @@ describe('a line on its way to Lichess', () => {
 });
 
 describe('a line Lichess did not take', () => {
+  test('should still be there to send again', () => {
+    expect(saying.notTaken(sent, line, 'busy').typed).toBe('good luck');
+  });
+
   test('should say why', () => {
     expect(saying.whyNot(saying.notTaken(sent, line, 'busy')).orNull()).toBe('busy');
   });
@@ -86,7 +92,13 @@ describe('a line Lichess said ok to and never showed', () => {
     const late = saying.heard(unheard, [mine('hi'), mine('good luck')]);
 
     expect(saying.whyNot(late).orNull()).toBeNull();
-    expect(late.cameBack).toEqual({times: 1, words: 'good luck'});
+    expect(late.typed).toBe('');
+  });
+
+  test('should leave what the player has typed since when it is late', () => {
+    const typedSince = saying.typing(unheard, 'are you there?');
+
+    expect(saying.heard(typedSince, [mine('hi'), mine('good luck')]).typed).toBe('are you there?');
   });
 });
 

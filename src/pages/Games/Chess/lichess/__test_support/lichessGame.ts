@@ -89,7 +89,9 @@ const resignationsAt = (lichess: string) => heldAnswers.at(`${lichess}/api/board
 
 const drawAnswersAt = (lichess: string) => heldAnswers.at(`${lichess}/api/board/game/:id/draw/:answer`, 'answer');
 
+const linesAt = (lichess: string) => heldAnswers.toFormsAt(`${lichess}/api/board/game/:id/chat`, 'text');
+
 export const lichessGame = {
-  person, someoneWithoutAnAccount, movesAt, resignationsAt, drawAnswersAt, state, offersADraw, declinesTheDraw,
+  person, someoneWithoutAnAccount, movesAt, resignationsAt, drawAnswersAt, linesAt, state, offersADraw, declinesTheDraw,
   timesSent, full, streamsAt, answersWith, refuses
 };

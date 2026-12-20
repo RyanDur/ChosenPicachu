@@ -13,12 +13,11 @@ type Sent = {
   readonly whyNot?: WhyNotSaid;
 };
 
-export type Saying = {
-  readonly sent?: Sent;
-  readonly cameBack: {readonly times: number; readonly words: string};
-};
+export type Saying = {readonly typed: string; readonly sent?: Sent};
 
-const nothingSaid: Saying = {cameBack: {times: 0, words: ''}};
+const nothingSaid: Saying = {typed: ''};
+
+const typing = (held: Saying, typed: string): Saying => ({...held, typed});
 
 const playersIn = (lines: Lines): number => lines.filter(({by}) => by === 'player').length;
 
@@ -45,12 +44,12 @@ const unheard = (held: Saying): Saying => maybe(isWaitedFor(held) ? held.sent : 
 // so a line has arrived only once the chat holds one more of the player's
 const heard = (held: Saying, lines: Lines): Saying => maybe(held.sent)
   .mBind(({line}) => maybe(playersIn(lines) > line.playersBefore ? line : undefined))
-  .map(({words}): Saying => ({cameBack: {times: held.cameBack.times + 1, words}})).orElse(held);
+  .map(({words}): Saying => ({typed: held.typed.trim() === words ? '' : held.typed})).orElse(held);
 
 const isOut = ({sent}: Saying): boolean => maybe(sent).map(({stands}) => stands !== 'notSaid').orElse(false);
 
 const whyNot = ({sent}: Saying): Maybe<WhyNotSaid> => maybe(sent).mBind(line => maybe(line.whyNot));
 
 export const saying = {
-  nothingSaid, lineAfter, sending, taken, notTaken, unheard, heard, isOut, isWaitedFor, whyNot
+  nothingSaid, typing, lineAfter, sending, taken, notTaken, unheard, heard, isOut, isWaitedFor, whyNot
 };

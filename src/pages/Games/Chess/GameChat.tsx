@@ -2,6 +2,8 @@ import {FC} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Chat, WhyLinesMissing} from './lichess';
+import {newestLine} from './newestLine';
+import {SayToOpponent} from './SayToOpponent';
 import {useGameChat} from './useGameChat';
 import './GameChat.css';
 
@@ -28,7 +30,8 @@ const elsewhere = 'New lines arrive in the other tab where this game is open.';
 export const GameChat: FC = () => {
   const {isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
   return whenItCanBeRead(({opponent, lines, missing}) =>
-    <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name">
+    <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name"
+      onSubmit={({currentTarget: card}) => newestLine.bringsIntoView(card)}>
       <h3 id="chess-chat-name" className="serif sub-title bold">Chat</h3>
       <output className={isFollowedInAnotherTab ? 'paragraph muted-ink' : 'off-screen'}>
         {isFollowedInAnotherTab ? elsewhere : ''}
@@ -45,5 +48,6 @@ export const GameChat: FC = () => {
             <p className="paragraph">{text}</p>
           </li>)}</ol>}
       </section>
+      <SayToOpponent/>
     </section>);
 };

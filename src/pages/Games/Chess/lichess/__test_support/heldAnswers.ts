@@ -1,14 +1,17 @@
 import {waitFor} from '@testing-library/react';
-import {http, HttpResponse} from 'msw';
+import {http, HttpResponse, PathParams} from 'msw';
 import {server} from '@__test_support/server';
 
-const at = (address: string, named: string) => {
+type Sent = {readonly params: PathParams; readonly form: string};
+
+const holds = (address: string, heardIn: (sent: Sent) => string) => {
   const sent: string[] = [];
   const forms: string[] = [];
   const answers: ((answer: Response) => void)[] = [];
   server.use(http.post(address, async ({params, request}) => {
-    forms.push(await request.text());
-    sent.push(String(params[named]));
+    const form = await request.text();
+    forms.push(form);
+    sent.push(heardIn({params, form}));
     return new Promise<Response>(resolve => answers.push(resolve));
   }));
   const answered = async (answer: Response): Promise<void> => {
@@ -28,4 +31,9 @@ const at = (address: string, named: string) => {
   };
 };
 
-export const heldAnswers = {at};
+const at = (address: string, named: string) => holds(address, ({params}) => String(params[named]));
+
+const toFormsAt = (address: string, field: string) =>
+  holds(address, ({form}) => String(new URLSearchParams(form).get(field)));
+
+export const heldAnswers = {at, toFormsAt};

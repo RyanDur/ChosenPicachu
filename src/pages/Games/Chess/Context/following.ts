@@ -26,6 +26,7 @@ type Following = {
 type Told = {readonly type: 'told'; readonly asked: Asked; readonly news: GameNews};
 
 type AboutALine =
+  | {readonly type: 'lineTyped'; readonly asked: Asked; readonly typed: string}
   | {readonly type: 'lineSent'; readonly asked: Asked; readonly line: LineSent}
   | {readonly type: 'lineTaken'; readonly asked: Asked; readonly line: LineSent}
   | {readonly type: 'lineNotTaken'; readonly asked: Asked; readonly line: LineSent; readonly why: WhyNotTaken}
@@ -43,6 +44,8 @@ const isAbout = (held: Following, asked: Asked): boolean =>
 const heardAbout = (held: Following, asked: Asked): Following => isAbout(held, asked) ? held : askingFor(asked);
 
 const told = (asked: Asked, news: GameNews): Told => ({type: 'told', asked, news});
+
+const lineTyped = (asked: Asked, typed: string): AboutALine => ({type: 'lineTyped', asked, typed});
 
 const lineSent = (asked: Asked, line: LineSent): AboutALine => ({type: 'lineSent', asked, line});
 
@@ -74,6 +77,7 @@ const reduce = (held: Following, change: Told | AboutALine): Following => {
     isAbout(held, change.asked) ? {...held, saying: after(held.saying)} : held;
   return unions.caseOf(change, 'type', {
     told: (heard): Following => afterNews(held, heard),
+    lineTyped: ({typed}): Following => saidWith(said => saying.typing(said, typed)),
     lineSent: ({line}): Following => saidWith(said => saying.sending(said, line)),
     lineTaken: ({line}): Following => saidWith(said => saying.taken(said, line)),
     lineNotTaken: ({line, why}): Following => saidWith(said => saying.notTaken(said, line, why)),
@@ -85,6 +89,7 @@ export const following = {
   initial: askingFor({id: '', player: ''}),
   reduce,
   told,
+  lineTyped,
   lineSent,
   lineTaken,
   lineNotTaken,

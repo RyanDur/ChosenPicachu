@@ -32,6 +32,27 @@
     > * { overflow-wrap: anywhere; }
   }
 
+  .say-to-opponent {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--base);
+  }
+
+  .line-typed {
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--base-x-5);
+    padding-inline: var(--base-x-1_5);
+  }
+
+  .send-line { padding-inline: var(--base-x-1_75); }
+
+  .line-not-said {
+    grid-column: 1 / -1;
+
+    &:not(:empty) { margin-block-start: var(--base); }
+  }
+
   .by-the-player {
     grid-column: 2 / span 2;
     justify-self: end;
