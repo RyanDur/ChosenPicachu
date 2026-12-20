@@ -208,6 +208,18 @@ describe('a draw offer Lichess took and does not show', () => {
     expect(await chessBoard.resultSaid(notPassedOn)).toBeVisible();
   });
 
+  test('should say so on a board that has been open a while', async () => {
+    holdsTheClock();
+    const {answering} = await opensTheBoard();
+    await heldClock.moves(6 * aSecond);
+    await chessBoard.chooseFromTheMenu('Offer a draw');
+    await answering.takes();
+
+    await heldClock.moves(5 * aSecond);
+
+    expect(await chessBoard.resultSaid(notPassedOn)).toBeVisible();
+  });
+
   test('should say nothing of it before that', async () => {
     await isTaken();
 

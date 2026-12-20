@@ -267,6 +267,24 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
   });
 });
 
+describe('an accepted draw on a board that has been open a while', () => {
+  test('should show the offer again after five seconds too, and say why', async () => {
+    heldClock.hold();
+    onTestFinished(() => void vi.useRealTimers());
+    const {stream, answering} = await opensTheBoard();
+    await heldClock.moves(6 * aSecond);
+    stream.sends(lichessGame.offersADraw(oneMoveEach, 'black'));
+    await drawOffer.accepts();
+    await answering.takes();
+
+    await heldClock.moves(5 * aSecond);
+
+    expect(await chessBoard.resultSaid('Lichess may not have taken your answer on the draw. Answer again.'))
+      .toBeVisible();
+    expect(await drawOffer.saidOnTheCard()).toEqual(['iris_mori offers a draw.']);
+  });
+});
+
 describe('declining a draw', () => {
   test('should tell Lichess no', async () => {
     const {answering} = await isOfferedADraw();
