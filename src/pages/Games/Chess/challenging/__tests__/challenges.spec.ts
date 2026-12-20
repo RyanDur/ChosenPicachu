@@ -173,25 +173,19 @@ describe('choosing another kind of game', () => {
     expect(saidAfter(challenges.reduce(none, challenges.friendNotChosen()))).toBe('');
   });
 
-  test('should keep a challenge Lichess is being asked for', () => {
-    expect(saidAfter(asked)).toBe('Asking Lichess to send your challenge.');
+  test('should clear a challenge Lichess is being asked for', () => {
+    expect(saidAfter(asked)).toBe('');
   });
 
-  test('should keep a challenge that waits', () => {
-    expect(saidAfter(waiting)).toBe('Sent to iris_mori. Waiting for them.');
-  });
-
-  test('should say again that a challenge sent twice waits', () => {
-    expect(saidAfter(challenges.reduce(waiting, challenges.asked('iris_mori'))))
-      .toBe('Sent to iris_mori. Waiting for them.');
+  test('should clear a challenge that waits', () => {
+    expect(saidAfter(waiting)).toBe('');
   });
 
   test('should keep a challenge they accepted', () => {
     expect(afterNews({type: 'accepted', id: 'Xe0KZgVJ'})).toBe('Sent to iris_mori. They accepted.');
   });
 
-  test('should keep a challenge that waits behind the ask for a friend', () => {
-    expect(saidAfter(challenges.reduce(waiting, challenges.friendNotChosen())))
-      .toBe('Sent to iris_mori. Waiting for them.');
+  test('should clear a challenge that waits behind the ask for a friend', () => {
+    expect(saidAfter(challenges.reduce(waiting, challenges.friendNotChosen()))).toBe('');
   });
 });

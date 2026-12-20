@@ -42,18 +42,15 @@ const heardOf = (sent: Sent, news: ChallengeNews): Sent => unions.caseOf(sent, '
   heard: ({friend}): Sent => ({type: 'heard', friend, news, isAskedAgain: false})
 });
 
-const unlessOver = (sent: Sent): Sent => unions.someCaseOf(sent, 'type', {
-  heard: (heard): Sent => unions.someCaseOf(heard.news, 'type', {
-    waiting: (): Sent => ({...heard, isAskedAgain: false}),
-    accepted: (): Sent => heard
-  }).orElse({type: 'ready'})
-}).orElse(sent);
+const unlessAccepted = (sent: Sent): Sent => unions.someCaseOf(sent, 'type', {
+  heard: (heard): Sent => unions.someCaseOf(heard.news, 'type', {accepted: (): Sent => heard}).orElse({type: 'ready'})
+}).orElse({type: 'ready'});
 
 const reduce = (challenge: Challenge, change: ChallengeChange): Challenge => unions.caseOf(change, 'type', {
   asked: ({friend}): Challenge => ({...challenge, needsAFriend: false, sent: askedOf(challenge.sent, friend)}),
   heard: ({news}): Challenge => ({...challenge, needsAFriend: false, sent: heardOf(challenge.sent, news)}),
   friendNotChosen: (): Challenge => ({...challenge, needsAFriend: true}),
-  otherGameChosen: (): Challenge => ({...challenge, needsAFriend: false, sent: unlessOver(challenge.sent)}),
+  otherGameChosen: (): Challenge => ({...challenge, needsAFriend: false, sent: unlessAccepted(challenge.sent)}),
   playerChanged: ({player}): Challenge => initial(player)
 });
 
