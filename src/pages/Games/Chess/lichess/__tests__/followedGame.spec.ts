@@ -67,6 +67,11 @@ describe('following a game on Lichess', () => {
     expect(await clockToldFrom({daysPerTurn: 3})).toEqual({type: 'eachMove', days: 3});
   });
 
+  test('should tell a clock with no starting time in seconds', async () => {
+    expect(await clockToldFrom({clock: {initial: 0, increment: 5000}}))
+      .toEqual({type: 'wholeGame', amount: 0, unit: 'seconds', secondsAdded: 5});
+  });
+
   test('should tell the game all the same when its clock is nothing this site knows', async () => {
     expect(await clockToldFrom({clock: 'sundial'})).toBeUndefined();
   });

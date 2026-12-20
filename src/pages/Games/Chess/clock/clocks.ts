@@ -48,6 +48,7 @@ const enoughOnline = (clock?: Clock): Maybe<string> => maybe(clock).mBind(chosen
 const isTooFastOnline = (clock?: Clock): boolean => enoughOnline(clock).map(() => true).orElse(false);
 
 const largestUnitOf = (seconds: number): ClockUnit => {
+  if (seconds === 0) return 'seconds';
   if (seconds % secondsIn.hours === 0) return 'hours';
   return seconds % secondsIn.minutes === 0 ? 'minutes' : 'seconds';
 };
