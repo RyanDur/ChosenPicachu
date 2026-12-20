@@ -104,7 +104,7 @@
     --words-room: 0px;
 
     grid-template-columns:
-      minmax(var(--words-room), var(--flank))
+      minmax(0, var(--flank))
       [board-start] minmax(var(--narrowest-board), var(--board-room)) [board-end moves-start]
       var(--moves-room) [moves-end]
       minmax(var(--words-room), var(--flank));
