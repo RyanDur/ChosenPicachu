@@ -27,7 +27,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, friendsPermission, listsFriends, lastPlayedWith} = usePlayer();
   const {isShown, page} = useFriendsAsked();
   const player = signedInAs().orElse('');
-  const [held, dispatch] = useReducer(friendsKnown.reduce, friendsKnown.nothingKnown(player));
+  const [held, dispatch] = useReducer(friendsKnown.reduce, friendsKnown.atFirst(player));
   const known = friendsKnown.about(held, player);
   const listed = friendsKnown.listedIn(known);
   const mayAsk = isShown && friendsPermission() === 'given';

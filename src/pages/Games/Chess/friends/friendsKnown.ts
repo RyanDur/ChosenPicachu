@@ -34,11 +34,11 @@ export type FriendsChange = {readonly player: string; readonly change: Change};
 
 const nobody: FriendsListed = {friends: [], isWhole: false};
 
-const nothingKnown = (player: string): FriendsKnown =>
+const atFirst = (player: string): FriendsKnown =>
   ({player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing()});
 
 const about = (held: FriendsKnown, player: string): FriendsKnown =>
-  held.player === player ? held : nothingKnown(player);
+  held.player === player ? held : atFirst(player);
 
 const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKnown => {
   const known = about(held, player);
@@ -62,7 +62,7 @@ const nextToAskAbout = ({lastPlayed, whyStopped}: FriendsKnown, shown: readonly 
   );
 
 export const friendsKnown = {
-  nothingKnown,
+  atFirst,
   about,
   reduce,
   listedIn,
