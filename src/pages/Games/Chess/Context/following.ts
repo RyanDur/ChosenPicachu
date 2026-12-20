@@ -1,5 +1,6 @@
 import {unions} from '@components/unions';
-import {Chat, GameNews} from '../lichess';
+import {Chat, GameNews, WhyNotTaken} from '../lichess';
+import {LineSent, Saying, saying} from './saying';
 
 type Asked = {readonly id: string; readonly player: string};
 
@@ -15,6 +16,7 @@ type Following = {
   readonly asked: Asked;
   readonly position?: Position;
   readonly chat?: Chat;
+  readonly saying: Saying;
   readonly unanswered: Unanswered;
   readonly refused?: Refused;
   readonly behind?: WhyBehind;
@@ -23,22 +25,40 @@ type Following = {
 
 type Told = {readonly type: 'told'; readonly asked: Asked; readonly news: GameNews};
 
+type AboutALine =
+  | {readonly type: 'lineSent'; readonly asked: Asked; readonly line: LineSent}
+  | {readonly type: 'lineTaken'; readonly asked: Asked; readonly line: LineSent}
+  | {readonly type: 'lineNotTaken'; readonly asked: Asked; readonly line: LineSent; readonly why: WhyNotTaken}
+  | {readonly type: 'lineUnheard'; readonly asked: Asked};
+
 const askingFor = (asked: Asked): Following => ({
-  asked, unanswered: 'asking', isFollowedInAnotherTab: false
+  asked, saying: saying.nothingSaid, unanswered: 'asking', isFollowedInAnotherTab: false
 });
 
 const refusedFor = (asked: Asked, why: Refused): Following => ({...askingFor(asked), refused: why});
 
-const heardAbout = (held: Following, asked: Asked): Following =>
-  held.asked.id === asked.id && held.asked.player === asked.player ? held : askingFor(asked);
+const isAbout = (held: Following, asked: Asked): boolean =>
+  held.asked.id === asked.id && held.asked.player === asked.player;
+
+const heardAbout = (held: Following, asked: Asked): Following => isAbout(held, asked) ? held : askingFor(asked);
 
 const told = (asked: Asked, news: GameNews): Told => ({type: 'told', asked, news});
 
-const reduce = (held: Following, {asked, news}: Told): Following => {
+const lineSent = (asked: Asked, line: LineSent): AboutALine => ({type: 'lineSent', asked, line});
+
+const lineTaken = (asked: Asked, line: LineSent): AboutALine => ({type: 'lineTaken', asked, line});
+
+const lineNotTaken = (asked: Asked, line: LineSent, why: WhyNotTaken): AboutALine =>
+  ({type: 'lineNotTaken', asked, line, why});
+
+const lineUnheard = (asked: Asked): AboutALine => ({type: 'lineUnheard', asked});
+
+const afterNews = (held: Following, {asked, news}: Told): Following => {
   const following = heardAbout(held, asked);
   return unions.caseOf(news, 'type', {
     position: (position): Following => ({...following, position, behind: undefined}),
-    chat: ({lines, missing}): Following => ({...following, chat: {lines, missing}}),
+    chat: ({lines, missing}): Following =>
+      ({...following, chat: {lines, missing}, saying: saying.heard(following.saying, lines)}),
     behind: ({why}): Following => ({...following, unanswered: why, behind: why}),
     followedBy: ({tab}): Following => ({...following, isFollowedInAnotherTab: tab === 'another'}),
     notFound: (): Following => refusedFor(asked, 'notFound'),
@@ -49,9 +69,25 @@ const reduce = (held: Following, {asked, news}: Told): Following => {
   });
 };
 
+const reduce = (held: Following, change: Told | AboutALine): Following => {
+  const saidWith = (after: (said: Saying) => Saying): Following =>
+    isAbout(held, change.asked) ? {...held, saying: after(held.saying)} : held;
+  return unions.caseOf(change, 'type', {
+    told: (heard): Following => afterNews(held, heard),
+    lineSent: ({line}): Following => saidWith(said => saying.sending(said, line)),
+    lineTaken: ({line}): Following => saidWith(said => saying.taken(said, line)),
+    lineNotTaken: ({line, why}): Following => saidWith(said => saying.notTaken(said, line, why)),
+    lineUnheard: (): Following => saidWith(saying.unheard)
+  });
+};
+
 export const following = {
   initial: askingFor({id: '', player: ''}),
   reduce,
   told,
+  lineSent,
+  lineTaken,
+  lineNotTaken,
+  lineUnheard,
   heardAbout
 };
