@@ -9,6 +9,7 @@ const button = async (): Promise<HTMLElement> =>
 
 export const boardCopy = {
   button,
+  asksForTheOneOffered: async (): Promise<void> => userEvent.click(await screen.findByRole('button', named)),
   asksForOne: async (): Promise<void> => userEvent.click(await button()),
   offersIfAny: (): HTMLElement[] => screen.queryAllByRole('button', named),
   refusalSaid: (): Promise<HTMLElement> => screen.findByText('This browser did not let this site copy the game.')
