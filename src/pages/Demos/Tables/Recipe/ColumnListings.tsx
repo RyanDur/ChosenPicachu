@@ -119,8 +119,10 @@ const sharedPieces = <>
       ...carve.unit(surveySource, 'const deadZone = ('), lines.blank,
       ...carve.between(surveySource, 'const held = deadZone(', ': nothing();')
     ]}/></PieceCode>
-    <PieceNote when="Runs on every move of the pointer during a drag.">When a neighbor gives way. <code
-      className="monospaced">struck</code> is the column the pointer is over, and <code
+    <PieceNote when="Runs on every move of the pointer during a drag.">When a neighbor gives way. The
+      lines from <code className="monospaced">held</code> on are the end of <code
+      className="monospaced">struckPast</code>, which answers with the column the pointer has gone far enough into, or
+      with nothing. <code className="monospaced">struck</code> is the column the pointer is over, and <code
       className="monospaced">home</code> is where the carried column sits. The pointer has to go a quarter of the way
       into the struck column before the two change places, or half the difference in their widths when that is more,
       which is the case when a narrow column passes a much wider one. Without that margin, a narrow column that passed
