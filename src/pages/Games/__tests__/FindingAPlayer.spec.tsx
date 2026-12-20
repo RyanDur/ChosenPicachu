@@ -147,6 +147,30 @@ describe('searching Lichess', () => {
     expect(await signIn.says('1 player on Lichess that you do not follow yet.')).toBeVisible();
   });
 
+  test('should say nothing of the search while the list is missing', async () => {
+    followedPlayers.areRefused(429);
+    lichessSearch.finds({iris_moreau: 1552});
+
+    opensAs(all, searchedFor('iris'));
+
+    expect(await signIn.says(
+      'Lichess is busy, so the players you follow are missing here. Reload the page in a minute to ask again.'
+    )).toBeVisible();
+    expect(signIn.saysIfAny('Searching Lichess.')).toBeNull();
+  });
+
+  test('should say nothing of the search while the list is missing, however short', async () => {
+    followedPlayers.areRefused(429);
+
+    opensAs(all, searchedFor('iri'));
+
+    expect(await signIn.says(
+      'Lichess is busy, so the players you follow are missing here. Reload the page in a minute to ask again.'
+    )).toBeVisible();
+    expect(signIn.saysIfAny('Nobody in your list matches. Type 4 letters or more to search all of Lichess.'))
+      .toBeNull();
+  });
+
   test('should say so when everyone found is followed', async () => {
     lichessSearch.finds({Iris_Mori: 1498});
     opensAs(all);
