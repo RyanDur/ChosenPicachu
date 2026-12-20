@@ -38,8 +38,8 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
       void navigate(maybe(back.from).orElse(Paths.games), {replace: true});
-      back.signedIn.onFailure(why => {
-        failedTrip.said({trip: back.trip, seat: signIn.now(), why}).map(say);
+      back.signedIn.onFailure(failed => {
+        failedTrip.said({...failed, seat: signIn.now()}).map(say);
       });
     });
   });
