@@ -73,35 +73,28 @@ const timeLeft = schema.object({required: {white: schema.number, black: schema.n
 
 const leftOut = {ending, clock, timeLeft, owner: schema.string};
 
+type Unnamed = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id'>;
+
+const againstTheComputer = schema.object({
+  required: {...played, type: schema.literal('computer'), level: schema.number, side}, optional: leftOut
+}).andThen(({type, level, ...online}): Unnamed => ({...online, type: 'online', opponent: {type, level}}));
+
+const againstAPerson = schema.object({
+  required: {...played, type: schema.literal('person'), side}, optional: {...leftOut, name: schema.string}
+}).andThen(({type, name, ...online}): Unnamed => ({...online, type: 'online', opponent: {type, name}}));
+
 // games kept before there were kinds say none, and were all local
-const written = schema.oneOf(
-  schema.object({required: {...played, type: schema.literal('computer'), level: schema.number, side}, optional: leftOut}),
-  schema.object({
-    required: {...played, type: schema.literal('person'), side}, optional: {...leftOut, name: schema.string}
-  }),
-  schema.object({required: played, optional: {...leftOut, type: schema.literal('local')}})
-);
+const onThisScreen = schema.object({required: played, optional: {...leftOut, type: schema.literal('local')}})
+  .andThen((local): Unnamed => ({...local, type: 'local'}));
 
-type Written = schema.Output<typeof written>;
-
-const keptAs = (id: string, game: Written): KeptGame => {
-  if (game.type === 'computer') {
-    const {type, level, ...online} = game;
-    return {...online, id, type: 'online', opponent: {type, level}};
-  }
-  if (game.type === 'person') {
-    const {type, name, ...online} = game;
-    return {...online, id, type: 'online', opponent: {type, name}};
-  }
-  return {...game, id, type: 'local'};
-};
+const written = schema.oneOf(againstTheComputer, againstAPerson, onThisScreen);
 
 const gameIn = (id: string, text: string): Maybe<KeptGame> =>
-  keptJson.readBy(written)(text).map(game => keptAs(id, game));
+  keptJson.readBy(written)(text).map((game): KeptGame => ({...game, id}));
 
 type ToWrite = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id' | 'type' | 'opponent'> & Opponent;
 
-const writtenFor = (game: Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id'>): ToWrite =>
+const writtenFor = (game: Unnamed): ToWrite =>
   unions.caseOf(game, 'type', {
     local: (local): ToWrite => local,
     online: ({opponent, ...online}): ToWrite => ({...online, ...opponent})
