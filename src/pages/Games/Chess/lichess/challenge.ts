@@ -7,7 +7,7 @@ import {Clock} from '../clock';
 import {keptJson} from '../keptJson';
 import {Side} from '../model';
 import {bearing} from './bearing';
-import {ChallengeChange, challengeChange} from './challengeChange';
+import {ChallengedChange, challengedChange} from './challengedChange';
 import {lichessClock} from './lichessClock';
 import {WhyNotStarted} from './onlineGame';
 import {patience} from './patience';
@@ -17,13 +17,13 @@ type Waiting = {readonly type: 'waiting'; readonly id: string};
 
 type Accepted = {readonly type: 'accepted'; readonly id: string};
 
-type Unanswered = {readonly type: 'declined' | 'canceled' | 'lost'};
+type Ended = {readonly type: 'declined' | 'canceled' | 'lost'};
 
 export type WhyNotSent = WhyNotStarted | 'noSuchPlayer';
 
 type NotSent = {readonly type: 'notSent'; readonly why: WhyNotSent};
 
-export type ChallengeNews = Waiting | Accepted | Unanswered | NotSent;
+export type ChallengeNews = Waiting | Accepted | Ended | NotSent;
 
 type Asked = {
   readonly lichessRequests: Requests;
@@ -39,7 +39,7 @@ type Challenged = {readonly id: Maybe<string>; readonly isAnswered: boolean; rea
 
 const initial: Challenged = {id: nothing(), isAnswered: false, isOver: false};
 
-const reduce = (challenged: Challenged, change: ChallengeChange): Challenged => unions.caseOf(change, 'type', {
+const reduce = (challenged: Challenged, change: ChallengedChange): Challenged => unions.caseOf(change, 'type', {
   sent: ({id}): Challenged => ({...challenged, id: some(id)}),
   answered: (): Challenged => ({...challenged, isAnswered: true}),
   over: (): Challenged => ({...challenged, isOver: true})
@@ -61,11 +61,11 @@ const reasons: Partial<Record<HTTPError, WhyNotStarted>> = {
 const send = (
   {lichessRequests, lichess, token, friend, isListed, side, clock}: Asked, tell: (news: ChallengeNews) => void
 ): () => void => {
-  const challenged = store<Challenged, ChallengeChange>({slice: {initial, reduce}});
+  const challenged = store<Challenged, ChallengedChange>({slice: {initial, reduce}});
   const connection = new AbortController();
 
   const letsGo = (): void => {
-    challenged.dispatch(challengeChange.over());
+    challenged.dispatch(challengedChange.over());
     connection.abort();
   };
 
@@ -82,12 +82,12 @@ const send = (
     }, patience.whenStaying);
   };
 
-  const isAnswered = (): void => challenged.dispatch(challengeChange.answered());
+  const isAnswered = (): void => challenged.dispatch(challengedChange.answered());
 
   const hears = (line: string): void => {
     if (challenged.state.isOver) return;
     keptJson.readBy(sent)(line).map(({id}) => {
-      challenged.dispatch(challengeChange.sent(id));
+      challenged.dispatch(challengedChange.sent(id));
       tell({type: 'waiting', id});
     });
     challenged.state.id.and(keptJson.readBy(answered)(line))
