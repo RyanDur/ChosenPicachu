@@ -9,7 +9,7 @@ export type WhyBehind = Extract<GameNews, {type: 'behind'}>['why'];
 
 export type Unanswered = 'asking' | 'busy' | 'silent';
 
-export type Refused = 'notFound' | 'againstAPerson' | 'unreadable';
+export type Refused = 'notFound' | 'againstAPerson' | 'notStandard' | 'unreadable';
 
 type Following = {
   readonly asked: Asked;
@@ -41,6 +41,7 @@ const reduce = (held: Following, {asked, news}: Told): Following => {
     followedBy: ({tab}): Following => ({...following, isFollowedInAnotherTab: tab === 'another'}),
     notFound: (): Following => refusedFor(asked, 'notFound'),
     againstAPerson: (): Following => refusedFor(asked, 'againstAPerson'),
+    notStandard: (): Following => refusedFor(asked, 'notStandard'),
     unreadable: (): Following => refusedFor(asked, 'unreadable'),
     signInEnded: (): Following => askingFor(asked)
   });

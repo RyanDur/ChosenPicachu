@@ -31,7 +31,9 @@ const streamed = async (id: string) => {
     followers.add(response);
     response.on('close', () => followers.delete(response));
     response.writeHead(200, {'content-type': 'application/x-ndjson', ...letsAnySiteIn});
-    response.write(lineFor({type: 'gameFull', id, initialFen: 'startpos', ...seats(), state: state()}));
+    response.write(lineFor({
+      type: 'gameFull', id, variant: {key: 'standard', name: 'Standard'}, initialFen: 'startpos', ...seats(), state: state()
+    }));
   });
   await new Promise<void>(listening => server.listen(0, '127.0.0.1', listening));
   const bound = server.address();

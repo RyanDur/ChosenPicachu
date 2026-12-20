@@ -43,7 +43,7 @@ const timesSent = ({white, black}: TimeLeft): Line => ({wtime: white, btime: bla
 
 const full = (moves: string, {side = 'white', status = 'started', winner, timed, timeLeft}: Told = {}): Line => ({
   ...maybe(timed).map(clockSent).orElse({}),
-  type: 'gameFull', id: 'Xe0KZgVJ', initialFen: 'startpos',
+  type: 'gameFull', id: 'Xe0KZgVJ', variant: {key: 'standard', name: 'Standard'}, initialFen: 'startpos',
   state: {...state(moves, status, winner), ...maybe(timeLeft).map(timesSent).orElse({})},
   white: side === 'white' ? player : computer,
   black: side === 'white' ? computer : player

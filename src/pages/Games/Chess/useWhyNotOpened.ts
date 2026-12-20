@@ -16,6 +16,7 @@ const unansweredSaid: Readonly<Record<Unanswered, string>> = {
 const refusedSaid: Readonly<Record<Refused, string>> = {
   notFound: 'That game is not one of yours.',
   againstAPerson: 'That game is against a person. This page opens only games against the computer.',
+  notStandard: 'That game is not standard chess from the usual start, so this page can’t open it.',
   unreadable: unreadableSaid
 };
 

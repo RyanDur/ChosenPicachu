@@ -295,11 +295,29 @@ describe('following a game on Lichess', () => {
     await vi.waitFor(() => expect(news).toEqual([{type: 'againstAPerson'}]));
   });
 
-  test('should say the game could not be read when it did not start from the usual position', async () => {
+  test('should say the game is not standard when it did not start from the usual position', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const {news} = follows();
 
     (await streams.opens(1)).sends({...lichessGame.full(''), initialFen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1'});
+
+    await vi.waitFor(() => expect(news).toEqual([{type: 'notStandard'}]));
+  });
+
+  test('should say the game is not standard when it is another kind of chess', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+
+    (await streams.opens(1)).sends({...lichessGame.full(''), variant: {key: 'antichess', name: 'Antichess'}});
+
+    await vi.waitFor(() => expect(news).toEqual([{type: 'notStandard'}]));
+  });
+
+  test('should say the game could not be read when Lichess’s answer does not decode', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+
+    (await streams.opens(1)).sends({...lichessGame.full(''), state: 'nothing like a state'});
 
     await vi.waitFor(() => expect(news).toEqual([{type: 'unreadable'}]));
   });

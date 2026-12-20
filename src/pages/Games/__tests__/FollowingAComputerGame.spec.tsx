@@ -440,13 +440,31 @@ describe('the address of a game this browser does not keep', () => {
       .toBeVisible();
   });
 
-  test('should say the game could not be read when it did not start from the usual position', async () => {
+  test('should say the page opens only standard chess when the game did not start from the usual position', async () => {
     const streams = lichessGame.streamsAt(lichess);
     opensTheBoardIn(browserOf('Ryan_D'));
 
     (await streams.live()).sends({...lichessGame.full(''), initialFen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1'});
 
+    expect(await signIn.says(
+      'That game is not standard chess from the usual start, so this page can’t open it.')).toBeVisible();
+  });
+
+  test('should say the game could not be read when Lichess’s answer does not decode', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D'));
+
+    (await streams.live()).sends({...lichessGame.full(''), state: 'nothing like a state'});
+
     expect(await signIn.says('That game could not be read.')).toBeVisible();
+  });
+
+  test('should close a game kept here when Lichess says it is not the player’s', async () => {
+    lichessGame.answersWith(lichess, 404);
+
+    opensTheBoardIn(browserOf('Ryan_D', kept));
+
+    expect(await signIn.says(notThere)).toBeVisible();
   });
 
   test('should ask a signed-out player to sign in', async () => {
