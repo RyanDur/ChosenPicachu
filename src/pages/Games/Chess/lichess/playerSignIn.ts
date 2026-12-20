@@ -208,7 +208,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       tell(news);
       if (isTheLast(news)) noMoreComes();
     };
-    const asked = {...following, token: who.token, player: who.name, rest, readsChat: () => readsChat(following)};
+    const asked = {
+      ...following, token: who.token, player: who.name, rest, readsChat: () => readsChat(following, stopping)
+    };
     const stops = followedGame.listen(asked, news => {
       if (news.type !== 'signInEnded') return hears(news);
       tokenRefused(who.token);
@@ -270,19 +272,19 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   // Lichess keeps chat from a child's account on the stream, and its answer for earlier lines does not check
   const readsChat = (
-    {id, lichess}: Followed['following']
+    {id, lichess}: Followed['following'], leaving: AbortSignal
   ): Result.Async<readonly Said[], WhyNotWhole | 'withheld'> => isAChilds(lichess)
     .or(() => asyncSuccess<boolean, WhyNotWhole | 'withheld'>(true))
     .mBind(mayBeAChilds => mayBeAChilds
       ? asyncFailure<WhyNotWhole | 'withheld', readonly Said[]>('withheld')
       : readsAsThePlayer<readonly Said[], WhyNotKnown>(({token}) =>
-        gameChat.read({lichessRequests, lichess, token, id})));
+        gameChat.read({lichessRequests, lichess, token, id, leaving})));
 
   const readsTheChatOnce = ({following, tell, waiting}: Waiting, names: Names): void => {
     const tells = (chat: Chat): void => {
       if (not(waiting.aborted)) tell({type: 'chat', ...chat});
     };
-    readsChat(following)
+    readsChat(following, waiting)
       .onSuccess(said => tells({lines: gameChat.between(names, said)}))
       .onFailure(why => {
         if (whyLinesMissing.isOne(why)) tells({lines: [], missing: why});

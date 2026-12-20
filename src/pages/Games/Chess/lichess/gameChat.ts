@@ -16,6 +16,7 @@ type Asked = {
   readonly lichess: string;
   readonly token: string;
   readonly id: string;
+  readonly leaving: AbortSignal;
 };
 
 export type Names = {readonly player: string; readonly opponent: string};
@@ -30,9 +31,9 @@ const saidNow = schema.object({
   }
 });
 
-const read = ({lichessRequests, lichess, token, id}: Asked): Result.Async<readonly Said[], WhyNotKnown> =>
+const read = ({lichessRequests, lichess, token, id, leaving}: Asked): Result.Async<readonly Said[], WhyNotKnown> =>
   lichessRequests.ask(() => http.get<unknown>(`${lichess}/api/board/game/${id}/chat`, {
-    ...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)
+    ...bearing(token), signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)
   }).mBind(decoded.by(saidBefore))).or(error => asyncFailure(whyNotKnown.from(error)));
 
 const saidIn = (line: string): Maybe<Said> =>
