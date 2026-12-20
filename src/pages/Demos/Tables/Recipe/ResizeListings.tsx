@@ -61,10 +61,11 @@ const SharedPieces: FC = () => {
         ...carve.unit(awakenSource[world], 'const awaken = ')
       ]}/></PieceCode>
       <PieceNote when="Runs each time the trader focuses or presses a handle, and on every arrow key.">Keeps the
-        measurement. <code className="monospaced">measure</code> puts the shares and the floors into the table’s own
-        small store, the one that holds a drag. <code className="monospaced">awaken</code> is what a handle calls: when
-        the store already has shares it keeps them and takes only the new floors, so a second press does not measure
-        over the widths the trader has set.</PieceNote>
+        measurement. <code className="monospaced">measure</code> puts the shares and the floors, how narrow each
+        column may go, into the table’s own small store, the one that holds a drag. <code
+        className="monospaced">awaken</code> is what a handle calls: when the store already has shares it keeps
+        them and takes only the new floors, so a second press does not measure over the widths the trader has
+        set.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
