@@ -117,7 +117,13 @@ const handMadeEvents = {
   message: 'No fireEvent (scripts/review/tests.md): a press, a drag or a key goes through userEvent in the page object, ' +
     'and an event only the browser sends is a journey\'s.'
 };
-const specImports = {'no-restricted-imports': ['error', {paths: [typeTests], patterns: [handMadeEvents]}]};
+const manualAct = {
+  regex: '^(@testing-library/(react|dom)(/.*)?|react)$',
+  importNames: ['act'],
+  message: 'No act (scripts/review/tests.md): Testing Library\'s own calls wrap the updates they cause. Act through ' +
+    'userEvent, and wait for what comes later with findBy or waitFor.'
+};
+const specImports = {'no-restricted-imports': ['error', {paths: [typeTests], patterns: [handMadeEvents, manualAct]}]};
 const markup = {'no-restricted-syntax': ['error', comparedToUndefined, bareInlineCode, inlineAction, childrenInProps]};
 const modulesOnly = {
   presence: {'no-restricted-syntax': [...presence['no-restricted-syntax'], aClass]},
