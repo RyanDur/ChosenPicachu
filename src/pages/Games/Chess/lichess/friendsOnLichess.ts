@@ -7,22 +7,19 @@ import {bearing} from './bearing';
 import {lichessIds} from './lichessIds';
 import {patience} from './patience';
 import {Requests} from './requests';
+import {WhyNotKnown, whyNotKnown} from './whyNotKnown';
 
 export type Friend = {readonly name: string; readonly rapid?: number};
 
 export type FriendsListed = {readonly friends: readonly Friend[]; readonly isWhole: boolean};
 
-type WhyNotAnswered = 'signInEnded' | 'busy' | 'silent';
-
-export type WhyNoFriends = WhyNotAnswered | 'notPermitted';
-
-export type WhyNotKnown = WhyNotAnswered | 'unreadable';
+export type WhyNoFriends = 'signInEnded' | 'busy' | 'silent' | 'notPermitted';
 
 export type Now = 'playing' | 'online' | 'offline';
 
 export type NowByName = ReadonlyMap<string, Now>;
 
-export type WhyNotSeen = Exclude<WhyNotAnswered, 'signInEnded'> | 'unreadable';
+export type WhyNotSeen = Exclude<WhyNotKnown, 'signInEnded'>;
 
 type AskedByAnyone = {
   readonly lichessRequests: Requests;
@@ -51,13 +48,9 @@ const whyNotSeen: Partial<Record<HTTPError, WhyNotSeen>> = {
   [HTTPError.CANNOT_DECODE]: 'unreadable'
 };
 
-const whyNotAnswered: Partial<Record<HTTPError, WhyNotAnswered>> = {
-  [HTTPError.UNAUTHORIZED]: 'signInEnded',
-  [HTTPError.TOO_MANY_REQUESTS]: 'busy'
-};
-
 const whyNoFriends: Partial<Record<HTTPError, WhyNoFriends>> = {
-  ...whyNotAnswered,
+  [HTTPError.UNAUTHORIZED]: 'signInEnded',
+  [HTTPError.TOO_MANY_REQUESTS]: 'busy',
   // Lichess answers 403 when the player has not let this site read who they follow
   [HTTPError.FORBIDDEN]: 'notPermitted'
 };
@@ -103,7 +96,7 @@ const lastPlayedWith = (
 ): Result.Async<Maybe<number>, WhyNotKnown> => {
   const newest = new URLSearchParams({vs: friend, max: '1', moves: 'false', tags: 'false'}).toString();
   return linesAt(`${asked.lichess}/api/games/user/${name}?${newest}`, asked)
-    .or(({error}) => asyncFailure<WhyNotKnown, readonly string[]>(maybe(whyNotAnswered[error]).orElse('silent')))
+    .or(({error}) => asyncFailure<WhyNotKnown, readonly string[]>(whyNotKnown.from(error)))
     .mBind(([game]) => not(has(game))
       ? asyncSuccess<Maybe<number>, WhyNotKnown>(nothing())
       : keptJson.readBy(played)(game).map(({lastMoveAt}) => asyncSuccess<Maybe<number>, WhyNotKnown>(some(lastMoveAt)))

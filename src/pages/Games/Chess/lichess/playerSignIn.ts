@@ -9,7 +9,7 @@ import {account, NotSignedIn, SignedIn} from './account';
 import {challenge, ChallengeNews} from './challenge';
 import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {followedGame, GameNews} from './followedGame';
-import {FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotKnown, WhyNotSeen} from './friendsOnLichess';
+import {FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotSeen} from './friendsOnLichess';
 import {WhyNotListed} from './gamesMissingFor';
 import {gamesOnLichess, GamesListed} from './gamesOnLichess';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
@@ -20,6 +20,7 @@ import {requests} from './requests';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 import {ColorAsked, sideToPlay} from './sideToPlay';
+import {WhyNotKnown} from './whyNotKnown';
 
 type SignedInSeat = {readonly type: 'signedIn'; readonly who: KeptSignIn; readonly isApproving: boolean};
 
