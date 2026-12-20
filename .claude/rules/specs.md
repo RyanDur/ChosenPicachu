@@ -3,6 +3,8 @@ paths:
   - "src/**/__tests__/**"
   - "src/**/__test_support/**"
   - "scripts/__tests__/**"
+  - "backend/**/__tests__/**"
+  - "test-setup.ts"
 ---
 
 # Specs
