@@ -27,7 +27,7 @@ export const FriendsTable: FC<FriendsTableProps> = ({headedBy}) => {
         {shown.map(friend => <tr key={friend.name}>
           <th scope="row" className="friend-cell unbroken bold">{friend.name}</th>
           <NowCell friend={friend.name}/>
-          <RatingCell friend={friend}/>
+          <RatingCell friend={friend.name}/>
           <LastPlayedCell friend={friend.name}/>
           {has(found) && <td className="friend-cell"/>}
         </tr>)}

@@ -20,7 +20,7 @@ type Friends = {
   readonly search: string;
   readonly opened: FriendPage<Friend>;
   readonly found: readonly Friend[];
-  readonly whenRated: (friend: Friend, shown: RatingShown) => ReactNode;
+  readonly whenRated: (name: string, shown: RatingShown) => ReactNode;
   readonly whenSeen: (name: string, show: (seen: Seen) => ReactNode) => ReactNode;
   readonly whenHeard: (name: string, show: (heard: LastPlayed) => ReactNode, unheard: () => ReactNode) => ReactNode;
 };
@@ -89,7 +89,7 @@ export const useFriends = (): Friends => {
     ),
     found,
     stoppedAsking: whyStopped.either(() => true, () => false),
-    whenRated: ({rapid}, {rated, notKnown, unrated}) => maybe(rapid)
+    whenRated: (name, {rated, notKnown, unrated}) => maybe(friendsKnown.ratingOf(known, name).rapid)
       .map(rating => rating === 'notKnown' ? notKnown() : rated(rating)).orElse(unrated()),
     whenSeen: (name, show) => maybe(seen.get(name))
       .or(() => whyNotSeen.map((): Seen => 'notKnown')).map(show).orElse(null),
