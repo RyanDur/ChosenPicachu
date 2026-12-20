@@ -138,6 +138,45 @@ describe('an open game on the clock', () => {
     expect(has(lastKept())).toBe(false);
   });
 
+  test('should keep the time left when the page is hidden', () => {
+    const {open, bothMoveOnce, lastKept} = opened();
+    bothMoveOnce();
+
+    open.dispatch(openGameChange.pageHidden(7000));
+
+    expect(lastKept()).toEqual({moves: 2, timeLeft: {white: 53_000, black: oneMinute}});
+  });
+
+  test('should go on spending the time while the page is hidden', () => {
+    const {open, bothMoveOnce, passes, left} = opened();
+    bothMoveOnce();
+    passes(1000);
+    open.dispatch(openGameChange.pageHidden(1000));
+
+    open.dispatch(openGameChange.timePassed(5000));
+
+    expect(left()).toEqual({white: 55_000, black: oneMinute});
+  });
+
+  test('should spend the time once when the page is hidden and then left', () => {
+    const {open, bothMoveOnce, passes, lastKept} = opened();
+    bothMoveOnce();
+    passes(4000);
+    open.dispatch(openGameChange.pageHidden(4000));
+
+    open.dispatch(openGameChange.pageLeft(7000));
+
+    expect(lastKept()).toEqual({moves: 2, timeLeft: {white: 53_000, black: oneMinute}});
+  });
+
+  test('should keep nothing when the page is hidden before a move', () => {
+    const {open, lastKept} = opened();
+
+    open.dispatch(openGameChange.pageHidden(7000));
+
+    expect(has(lastKept())).toBe(false);
+  });
+
   test('should not spend the time the page was away', () => {
     const {open, bothMoveOnce, left} = opened();
     bothMoveOnce();
@@ -194,5 +233,25 @@ describe('an open game on Lichess’s clock', () => {
     open.dispatch(openGameChange.timePassed(5000));
 
     expect(game.read(open.state.played).hasEnded()).toBe(false);
+  });
+
+  test('should leave the times to Lichess when the page is hidden', () => {
+    const written = store<readonly Kept[], Kept>({slice: {initial: [], reduce: (all, kept) => [...all, kept]}});
+    const open = openGame({
+      opened: game.comeBackTo({
+        moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'lichess'
+      }),
+      isKept: true,
+      keep: ({moves, timeLeft}) => {
+        written.dispatch(keptWith(moves.length, timeLeft));
+        return success(undefined);
+      },
+      clock: {secondsAdded: 0, left: {white: 10_000, black: 10_000}}
+    });
+    open.dispatch(openGameChange.clockResumed(0));
+
+    open.dispatch(openGameChange.pageHidden(5000));
+
+    expect(written.state).toEqual([]);
   });
 });

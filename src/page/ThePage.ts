@@ -9,7 +9,7 @@ type Listening = {
 export type Page = Pick<Window, 'dispatchEvent' | 'origin'> & {
   readonly addEventListener: Listening;
   readonly removeEventListener: Listening;
-  readonly document: Pick<Document, 'activeElement'>;
+  readonly document: Pick<Document, 'activeElement' | 'visibilityState'>;
   readonly location: Pick<Location, 'search' | 'assign'>;
   readonly localStorage: Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem' | 'removeItem'>;
   readonly sessionStorage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
