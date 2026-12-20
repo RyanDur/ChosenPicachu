@@ -8,7 +8,10 @@ type RatingCellProps = {readonly friend: Friend};
 export const RatingCell: FC<RatingCellProps> = ({friend}) => {
   const {whenRated} = useFriends();
   return <td className="friend-cell">
-    {whenRated(friend, rating => rating === 'notKnown' ? <NotKnown/> : rating,
-      () => <span className="off-screen">no rapid games</span>)}
+    {whenRated(friend, {
+      rated: rating => rating,
+      notKnown: () => <NotKnown/>,
+      unrated: () => <span className="off-screen">no rapid games</span>
+    })}
   </td>;
 };
