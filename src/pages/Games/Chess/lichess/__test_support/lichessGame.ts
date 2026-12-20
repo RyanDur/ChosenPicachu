@@ -90,6 +90,11 @@ const movesAt = (lichess: string) => {
   };
   return {
     sent,
+    // requests to Lichess go one at a time, in order, so a move sent by mistake shows before the next one
+    sentInAll: (count: number): Promise<readonly string[]> => waitFor(() => {
+      expect(sent).toHaveLength(count);
+      return sent;
+    }),
     takes: (): Promise<void> => answered(HttpResponse.json({ok: true})),
     refuses: (status = 400): Promise<void> => answered(HttpResponse.json({error: 'no'}, {status})),
     goesSilent: (): Promise<void> => answered(HttpResponse.error())
