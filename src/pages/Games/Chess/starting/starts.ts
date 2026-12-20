@@ -35,16 +35,16 @@ const keptWhere = 'The game is kept in this browser and on Lichess.';
 
 const couldNotStart = 'Lichess could not start the game. Try again in a minute.';
 
-const reasons: Record<Exclude<WhyNotStarted, 'signedOut'>, string> = {
-  busy: 'Lichess is busy. Try again in a minute.',
-  silent: 'Lichess did not answer, so no game opened here. Try again in a minute.',
-  refused: couldNotStart,
-  signInEnded: couldNotStart
+const reasons: Record<WhyNotStarted, Maybe<string>> = {
+  busy: some('Lichess is busy. Try again in a minute.'),
+  silent: some('Lichess did not answer, so no game opened here. Try again in a minute.'),
+  refused: some(couldNotStart),
+  signInEnded: some(couldNotStart),
+  signedOut: nothing()
 };
 
 const whyFailed = (start: Start): Maybe<string> =>
-  unions.someCaseOf(start, 'type', {failed: ({why}): WhyNotStarted => why})
-    .mBind(why => why === 'signedOut' ? nothing() : some(reasons[why]));
+  unions.someCaseOf(start, 'type', {failed: ({why}): Maybe<string> => reasons[why]}).mBind(because => because);
 
 const said = (start: Start): string => whyFailed(start).orElse(keptWhere);
 
