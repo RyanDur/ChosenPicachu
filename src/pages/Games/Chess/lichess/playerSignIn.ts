@@ -36,6 +36,8 @@ type Lichess = {readonly lichess: string; readonly returnTo: string};
 
 export type GameAsked = {readonly level: number; readonly color: ColorAsked};
 
+export type PlayersGame = StartedGame & {readonly player: string};
+
 type Arrived = {readonly from?: string; readonly signedIn: Result.Async<SignedIn, WhySignedOut>};
 
 export type PlayerSignIn = {
@@ -48,7 +50,7 @@ export type PlayerSignIn = {
   readonly comesBack: (search: string, lichess: Lichess) => Maybe<Arrived>;
   readonly startsComputerGame: (
     asked: GameAsked & {readonly lichess: string}
-  ) => Result.Async<StartedGame, WhyNotStarted>;
+  ) => Result.Async<PlayersGame, WhyNotStarted>;
   readonly signsOut: (lichess: string) => void;
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
@@ -136,13 +138,15 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         return {from: back.from, signedIn: answered(back, lichess)};
       }),
     startsComputerGame: asked => unions.someCaseOf(player.state.seat, 'type', {
-      signedIn: ({who: {token}}): Result.Async<StartedGame, WhyNotStarted> =>
-        computerGame.start({...asked, ask, token}).onFailure(why => {
-          if (why !== 'signInEnded') return;
-          keptSignIn.forgetTokenIn(page, token);
-          readAgain();
-        })
-    }).orElse(asyncFailure<WhyNotStarted, StartedGame>('signInEnded')),
+      signedIn: ({who: {token, name}}): Result.Async<PlayersGame, WhyNotStarted> =>
+        computerGame.start({...asked, ask, token})
+          .map((started): PlayersGame => ({...started, player: name}))
+          .onFailure(why => {
+            if (why !== 'signInEnded') return;
+            keptSignIn.forgetTokenIn(page, token);
+            readAgain();
+          })
+    }).orElse(asyncFailure<WhyNotStarted, PlayersGame>('signInEnded')),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());
     },

@@ -31,16 +31,20 @@ const lichessAnswers = (status: number): string[] => {
   return asked;
 };
 
-const lichessHoldsItsRefusal = () => {
-  const heard: (() => void)[] = [];
-  const told = new Promise<void>(resolve => heard.push(resolve));
+const lichessHoldsItsAnswer = () => {
+  const heard: ((answer: Response) => void)[] = [];
+  const told = new Promise<Response>(resolve => heard.push(resolve));
   const asked: string[] = [];
   server.use(http.post(start, async ({request}) => {
     asked.push(String(request.headers.get('authorization')));
-    await told;
-    return new HttpResponse(null, {status: 401});
+    return await told;
   }));
-  return {asked, refuses: (): void => heard.forEach(hear => hear())};
+  return {
+    asked,
+    refuses: (): void => heard.forEach(hear => hear(new HttpResponse(null, {status: 401}))),
+    starts: (id: string): void =>
+      heard.forEach(hear => hear(HttpResponse.json({id, player: 'white'}, {status: 201})))
+  };
 };
 
 const players = 'Players';
@@ -60,6 +64,6 @@ export const newGame = {
     userEvent.click(await within(await card()).findByRole('button', {name: 'Start a game'})),
   lichessStarts,
   lichessAnswers,
-  lichessHoldsItsRefusal,
+  lichessHoldsItsAnswer,
   lichessIsOutOfReach: (): void => server.use(http.post(start, () => HttpResponse.error()))
 };
