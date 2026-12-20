@@ -62,7 +62,7 @@
   }
 }
 
-@media (--narrow-window) and (height <= 600px) {
+@media (--narrow-short-window) {
   #root .app-header .gallery-readout {
     margin-inline-start: 0;
   }

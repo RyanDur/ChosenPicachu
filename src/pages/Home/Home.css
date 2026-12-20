@@ -121,7 +121,7 @@
   }
 }
 
-@media (--narrow-window) and (height <= 600px) {
+@media (--narrow-short-window) {
   .home .page-pulled-apart .drawing {
     --between-the-bars: calc(100svh - var(--foot-reach));
     --drawing-column: min(100cqi, var(--between-the-bars) * var(--drawn-width-per-height));

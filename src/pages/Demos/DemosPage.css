@@ -48,7 +48,7 @@
   }
 }
 
-@media (--narrow-window) and (height <= 600px) {
+@media (--narrow-short-window) {
   .tabs.demo-tabs {
     position: static;
   }

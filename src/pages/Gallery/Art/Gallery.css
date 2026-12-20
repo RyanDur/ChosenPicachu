@@ -78,7 +78,7 @@
   }
 }
 
-@media (--narrow-window) and (height <= 600px) {
+@media (--narrow-short-window) {
   #art-gallery {
     padding-block-start: var(--base-x-2_5);
     grid-template-columns: repeat(2, 1fr);

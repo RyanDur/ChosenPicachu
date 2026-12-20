@@ -12,7 +12,7 @@ type Drawing<Frame extends string> = {
 };
 
 // a media attribute cannot read a custom property or a custom media, so these repeat --phone's upright query and
-// --nav-in-a-row
+// --narrow-window
 const phoneHeldUpright = '(width <= 600px)';
 const railAboveTheHeader = '(width <= 1100px)';
 

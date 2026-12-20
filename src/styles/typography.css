@@ -103,7 +103,7 @@
     font-size: var(--base-x-2);
   }
 
-  @media (--narrow-window) and (height <= 600px) {
+  @media (--narrow-short-window) {
     font-size: var(--text-title);
   }
 }
@@ -133,7 +133,7 @@
   }
 }
 
-@media (--narrow-window) and (height <= 600px) {
+@media (--narrow-short-window) {
   .rail-path,
   .rail-aside {
     font-size: var(--text-title);
