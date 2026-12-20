@@ -1,0 +1,65 @@
+import {http, HttpResponse} from 'msw';
+import {server} from '@__test_support/server';
+
+type Line = Record<string, unknown>;
+
+type Stream = {
+  readonly sends: (line: Line) => void;
+  readonly staysOpen: () => void;
+  readonly closes: () => void;
+  readonly breaks: () => void;
+};
+
+const computer = {aiLevel: 3};
+const player = {id: 'ryan_d', name: 'Ryan_D', title: null, rating: 1500};
+
+const state = (moves: string, status = 'started'): Line => ({
+  type: 'gameState', moves, status, wtime: 2147483647, btime: 2147483647, winc: 0, binc: 0
+});
+
+const full = (moves: string, {side = 'white', status = 'started'} = {}): Line => ({
+  type: 'gameFull', id: 'Xe0KZgVJ', initialFen: 'startpos', state: state(moves, status),
+  white: side === 'white' ? player : computer,
+  black: side === 'white' ? computer : player
+});
+
+const streamsAt = (lichess: string) => {
+  const opened: Stream[] = [];
+  const tokens: (string | null)[] = [];
+  const encoder = new TextEncoder();
+  server.use(http.get(`${lichess}/api/board/game/stream/:id`, ({request}) => {
+    tokens.push(request.headers.get('authorization'));
+    return new HttpResponse(new ReadableStream<Uint8Array>({
+      start: body => {
+        const breaks = (): void => body.error(new Error('the line went dead'));
+        // a browser breaks the body off when its request is aborted, and msw does not
+        request.signal.addEventListener('abort', breaks);
+        opened.push({
+          sends: line => body.enqueue(encoder.encode(`${JSON.stringify(line)}\n`)),
+          staysOpen: () => body.enqueue(encoder.encode('\n')),
+          closes: () => body.close(),
+          breaks
+        });
+      }
+    }));
+  }));
+  return {
+    tokens,
+    timesOpened: (): number => opened.length,
+    opens: async (time: number): Promise<Stream> => {
+      await vi.waitFor(() => expect(opened.length).toBeGreaterThanOrEqual(time));
+      return opened[time - 1];
+    }
+  };
+};
+
+const answersWith = (lichess: string, status: number): string[] => {
+  const asked: string[] = [];
+  server.use(http.get(`${lichess}/api/board/game/stream/:id`, ({params}) => {
+    asked.push(String(params.id));
+    return HttpResponse.json({error: 'no'}, {status});
+  }));
+  return asked;
+};
+
+export const lichessGame = {state, full, streamsAt, answersWith};
