@@ -28,23 +28,18 @@ const sometimesTold = {winner, wtime: schema.number, btime: schema.number};
 
 const state = schema.object({required: {moves: schema.string, status: schema.string}, optional: sometimesTold});
 
-const usualStart = 'startpos';
-
 const standardChess = 'standard';
 
 const full = schema.object({
   required: {
     type: schema.literal('gameFull'),
     variant: schema.object({required: {key: schema.literal(standardChess)}}),
-    initialFen: schema.literal(usualStart),
     ...opponents.seats,
     state
   }
 });
 
-const setUp = schema.object({
-  required: {variant: schema.object({required: {key: schema.string}}), initialFen: schema.string}
-});
+const setUp = schema.object({required: {variant: schema.object({required: {key: schema.string}})}});
 
 const seated = schema.object({required: opponents.seats});
 
@@ -76,7 +71,7 @@ const isAgainstAPerson = (line: string): boolean => keptJson.readBy(seated)(line
   .orElse(false);
 
 const isNotStandard = (line: string): boolean => keptJson.readBy(setUp)(line)
-  .map(({variant, initialFen}) => variant.key !== standardChess || initialFen !== usualStart)
+  .map(({variant}) => variant.key !== standardChess)
   .orElse(false);
 
 type Unopened = 'againstAPerson' | 'notStandard' | 'unreadable';

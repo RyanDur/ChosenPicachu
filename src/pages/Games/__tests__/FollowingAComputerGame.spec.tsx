@@ -452,7 +452,11 @@ describe('the address of a game this browser does not keep', () => {
     const streams = lichessGame.streamsAt(lichess);
     opensTheBoardIn(browserOf('Ryan_D'));
 
-    (await streams.live()).sends({...lichessGame.full(''), initialFen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1'});
+    (await streams.live()).sends({
+      ...lichessGame.full(''),
+      variant: {key: 'fromPosition', name: 'From Position'},
+      initialFen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1'
+    });
 
     expect(await signIn.says(
       'That game is not standard chess from the usual start, so this page can’t open it.')).toBeVisible();
