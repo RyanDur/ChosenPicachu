@@ -1,14 +1,16 @@
-import {has, maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {has, maybe, Maybe, nothing, Result, some} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {HTTPError} from '@transport';
 import {TimeLeft} from '../clock';
 import {pieces, Side} from '../model';
+import {followedChat, WhyNotWhole} from './followedChat';
 import {FollowingChange, followingChange} from './followingChange';
+import {ChatLine, gameChat, Said} from './gameChat';
 import {gameLines, Standing} from './gameLines';
 import {Rest} from './minuteOfRest';
 import {Heard, openStream, WhyBehind} from './openStream';
-import {Opponents} from './opponents';
+import {Opponent, Opponents} from './opponents';
 
 export type Position = {readonly type: 'position'} & Opponents & Standing;
 
@@ -20,7 +22,13 @@ type Behind = {readonly type: 'behind'; readonly why: WhyBehind};
 
 type FollowedBy = {readonly type: 'followedBy'; readonly tab: 'this' | 'another'};
 
-export type GameNews = Position | Behind | GameGone | FollowedBy;
+export type Chat = {readonly lines: readonly ChatLine[]; readonly missing?: WhyNotWhole};
+
+type ChatTold = {readonly type: 'chat'} & Chat;
+
+export type GameNews = Position | ChatTold | Behind | GameGone | FollowedBy;
+
+type Person = Extract<Opponent, {type: 'person'}>;
 
 type Asked = {
   readonly lichess: string;
@@ -28,6 +36,7 @@ type Asked = {
   readonly player: string;
   readonly id: string;
   readonly rest: Rest;
+  readonly readsChat: () => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
 };
 
 type Following = {readonly opponents: Maybe<Opponents>; readonly lastHeard: Maybe<Standing>};
@@ -46,11 +55,29 @@ const goneFor: Partial<Record<HTTPError, GameGone>> = {
   [HTTPError.BAD_REQUEST]: {type: 'tooFast'}
 };
 
-const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews) => void): () => void => {
+const listen = ({lichess, token, player, id, rest, readsChat}: Asked, tell: (news: GameNews) => void): () => void => {
   const following = store<Following, FollowingChange>({slice: {initial, reduce}});
+  const lettingGo = new AbortController();
+
+  const personAcross = (): Maybe<Person> => following.state.opponents
+    .mBind(({opponent}) => unions.someCaseOf(opponent, 'type', {person: (person): Person => person}));
+
+  const chat = followedChat({
+    reads: readsChat,
+    tell: ({lines, missing}) => {
+      if (lettingGo.signal.aborted) return;
+      personAcross().map(({name: opponent}) =>
+        tell({type: 'chat', lines: gameChat.between({player, opponent}, lines), missing}));
+    }
+  });
+
+  const letsGo = (): void => {
+    lettingGo.abort();
+    stream.letsGo();
+  };
 
   const gone = (news: GameGone): void => {
-    stream.letsGo();
+    letsGo();
     tell(news);
   };
 
@@ -74,6 +101,7 @@ const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews
     if (gameLines.isFirst(line)) return gameLines.firstIn(line, player).either(
       ({side, opponent, clock, ...standing}): Heard => {
         following.dispatch(followingChange.opened({side, opponent, clock}));
+        personAcross().map(chat.opened);
         return stands({side, opponent, clock}, standing) === 'ends' ? 'ends' : 'settles';
       },
       (): Heard => {
@@ -81,6 +109,7 @@ const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews
         return 'goes on';
       }
     );
+    personAcross().and(gameChat.saidIn(line)).map(([, said]) => chat.hears(said));
     const heard = following.state.opponents.and(gameLines.nextIn(line))
       .map(([opponents, standing]) => stands(opponents, standing));
     following.state.opponents.and(gameLines.whoDeclinedIn(line)).map(([opponents, by]) => declined(opponents, by));
@@ -91,7 +120,7 @@ const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews
     {address: `${lichess}/api/board/game/stream/${id}`, token, rest, refusals: goneFor},
     {hears, behind: why => tell({type: 'behind', why}), refused: tell}
   );
-  return stream.letsGo;
+  return letsGo;
 };
 
 export const followedGame = {listen};

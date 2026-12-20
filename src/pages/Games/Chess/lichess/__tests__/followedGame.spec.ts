@@ -1,18 +1,24 @@
-import {asyncFailure} from '@ryandur/sand';
+import {asyncFailure, asyncResult, asyncSuccess, Result} from '@ryandur/sand';
 import {HTTPError} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {Clock} from '../../clock';
+import {lichessChat} from '../__test_support/lichessChat';
 import {lichessGame} from '../__test_support/lichessGame';
 import {followedGame, GameNews} from '../followedGame';
+import {Said} from '../gameChat';
 import {minuteOfRest} from '../minuteOfRest';
 import {requests} from '../requests';
 
 const lichess = 'https://lichess.test';
 const aSecond = 1000;
 
-const follows = (rest = minuteOfRest()) => {
+type ReadsChat = () => Result.Async<readonly Said[], 'withheld'>;
+
+const withheld: ReadsChat = () => asyncFailure('withheld');
+
+const follows = (rest = minuteOfRest(), readsChat = withheld) => {
   const news: GameNews[] = [];
-  const asked = {lichess, token: 'lio_madeUp', player: 'Ryan_D', id: 'Xe0KZgVJ', rest};
+  const asked = {lichess, token: 'lio_madeUp', player: 'Ryan_D', id: 'Xe0KZgVJ', rest, readsChat};
   const stops = followedGame.listen(asked, told => void news.push(told));
   onTestFinished(stops);
   return {news, stops};
@@ -26,6 +32,9 @@ const closesOnceOpen = (stream: Awaited<ReturnType<ReturnType<typeof lichessGame
 };
 
 const newest = (news: readonly GameNews[]): GameNews => news[news.length - 1];
+
+const whoOffers = (news: readonly GameNews[]): unknown[] =>
+  news.flatMap(told => told.type === 'position' ? [told.drawOfferedBy] : []);
 
 describe('following a game on Lichess', () => {
   beforeEach(() => {
@@ -353,9 +362,6 @@ describe('following a game on Lichess', () => {
   });
 
   describe('when a draw is offered', () => {
-    const whoOffers = (news: readonly GameNews[]): unknown[] =>
-      news.map(told => told.type === 'position' && told.drawOfferedBy);
-
     const opensAgainstAPerson = async () => {
       const streams = lichessGame.streamsAt(lichess);
       const {news} = follows();
@@ -508,6 +514,109 @@ describe('following a game on Lichess', () => {
 
     await heldClock.moves(60 * aSecond);
     expect(streams.timesOpened()).toBe(1);
+  });
+
+  describe('what is said in it', () => {
+    const saysBefore = (...lines: readonly Said[]) => {
+      const asked: string[] = [];
+      const readsChat: ReadsChat = () => {
+        asked.push('asked');
+        return asyncSuccess(lines);
+      };
+      return {asked, readsChat};
+    };
+
+    const hi = {name: 'iris_mori', text: 'hi'};
+
+    const chatIn = (news: readonly GameNews[]): readonly GameNews[] => news.filter(({type}) => type === 'chat');
+
+    const opensAgainstAPerson = async (readsChat: ReadsChat, told: Parameters<typeof lichessGame.full>[1] = {}) => {
+      const streams = lichessGame.streamsAt(lichess);
+      const {news, stops} = follows(minuteOfRest(), readsChat);
+      const stream = await streams.opens(1);
+      stream.sends(lichessGame.full('', {opponent: lichessGame.person, ...told}));
+      return {news, stops, stream, streams};
+    };
+
+    test('should be told from before the game was opened here', async () => {
+      const {news} = await opensAgainstAPerson(saysBefore(hi, {name: 'ryan_d', text: 'hello'}).readsChat);
+
+      await vi.waitFor(() => expect(chatIn(news)).toEqual([
+        {type: 'chat', lines: [{by: 'opponent', text: 'hi'}, {by: 'player', text: 'hello'}]}
+      ]));
+    });
+
+    test('should be told as it arrives', async () => {
+      const {news, stream} = await opensAgainstAPerson(saysBefore().readsChat);
+      await vi.waitFor(() => expect(chatIn(news)).toHaveLength(1));
+
+      stream.sends(lichessChat.said('iris_mori', 'hi'));
+
+      await vi.waitFor(() =>
+        expect(newest(news)).toEqual({type: 'chat', lines: [{by: 'opponent', text: 'hi'}]}));
+    });
+
+    test('should leave out the line that says a draw was declined, which still ends the offer', async () => {
+      const {news, stream} = await opensAgainstAPerson(saysBefore().readsChat);
+      stream.sends(lichessGame.offersADraw('e2e4', 'white'));
+
+      stream.sends(lichessGame.declinesTheDraw('black'));
+      stream.sends(lichessChat.said('iris_mori', 'not yet'));
+
+      await vi.waitFor(() =>
+        expect(newest(news)).toEqual({type: 'chat', lines: [{by: 'opponent', text: 'not yet'}]}));
+      expect(whoOffers(news)).toEqual([undefined, 'white', undefined]);
+    });
+
+    test('should be asked for again when the stream opens again', async () => {
+      const {asked, readsChat} = saysBefore(hi);
+      const {stream, streams} = await opensAgainstAPerson(readsChat);
+      await vi.waitFor(() => expect(asked).toHaveLength(1));
+      stream.breaks();
+      await heldClock.moves(aSecond);
+
+      (await streams.opens(2)).sends(lichessGame.full('', {opponent: lichessGame.person}));
+
+      await vi.waitFor(() => expect(asked).toHaveLength(2));
+    });
+
+    test('should be told of a finished game after its stream is let go', async () => {
+      const answers: ((lines: readonly Said[]) => void)[] = [];
+      const {news} = await opensAgainstAPerson(
+        () => asyncResult(new Promise<readonly Said[]>(resolve => answers.push(resolve))).or(() => withheld()),
+        {status: 'resign', winner: 'black'}
+      );
+      await vi.waitFor(() => expect(answers).toHaveLength(1));
+
+      answers[0]([hi]);
+
+      await vi.waitFor(() => expect(newest(news)).toEqual({type: 'chat', lines: [{by: 'opponent', text: 'hi'}]}));
+    });
+
+    test('should not be told once nobody follows', async () => {
+      const answers: ((lines: readonly Said[]) => void)[] = [];
+      const {news, stops} = await opensAgainstAPerson(
+        () => asyncResult(new Promise<readonly Said[]>(resolve => answers.push(resolve))).or(() => withheld())
+      );
+      await vi.waitFor(() => expect(answers).toHaveLength(1));
+      stops();
+
+      answers[0]([hi]);
+
+      await heldClock.moves(aSecond);
+      expect(chatIn(news)).toEqual([]);
+    });
+
+    test('should not be asked for against the computer', async () => {
+      const {asked, readsChat} = saysBefore();
+      const {news, stream} = await opensAgainstAPerson(readsChat, {opponent: {aiLevel: 3}});
+      stream.sends(lichessChat.said('lichess', 'Takeback sent'));
+      stream.sends(lichessGame.state('e2e4'));
+
+      await vi.waitFor(() => expect(news).toHaveLength(2));
+
+      expect(asked).toEqual([]);
+    });
   });
 
   test('should tell nothing more once nobody follows', async () => {

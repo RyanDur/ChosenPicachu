@@ -8,8 +8,10 @@ import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
 import {challenge, ChallengeNews} from './challenge';
 import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
+import {WhyNotWhole} from './followedChat';
 import {followedGame, GameNews} from './followedGame';
 import {FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotSeen} from './friendsOnLichess';
+import {gameChat, Said} from './gameChat';
 import {WhyNotListed} from './gamesMissingFor';
 import {gamesOnLichess, GamesListed} from './gamesOnLichess';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
@@ -104,6 +106,7 @@ type Followed = {
 
 const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
   position: ({ending}): boolean => has(ending),
+  chat: (): boolean => false,
   behind: (): boolean => false,
   followedBy: (): boolean => false,
   notFound: (): boolean => true,
@@ -195,7 +198,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       tell(news);
       if (isTheLast(news)) noMoreComes();
     };
-    const stops = followedGame.listen({...following, token: who.token, player: who.name, rest}, news => {
+    const asked = {...following, token: who.token, player: who.name, rest, readsChat: () => readsChat(following)};
+    const stops = followedGame.listen(asked, news => {
       if (news.type !== 'signInEnded') return hears(news);
       tokenRefused(who.token);
       signedInAgain(who).either(again => followsAs(again, followed), () => hears(news));
@@ -244,6 +248,25 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       letsGo();
     };
   };
+
+  const isAChilds = (lichess: string): Result.Async<boolean, WhyNotKnown | 'signedOut'> =>
+    readsAsThePlayer<boolean, WhyNotKnown>(({token, isAChilds: known}) => maybe(known).either(
+      answer => asyncSuccess<boolean, WhyNotKnown>(answer),
+      () => account.isAChilds({lichessRequests, lichess, token}).onSuccess(answer => {
+        keptSignIn.learnIn(page, {token, isAChilds: answer});
+        readAgain();
+      })
+    ));
+
+  // Lichess keeps chat from a child's account on the stream, and its answer for earlier lines does not check
+  const readsChat = (
+    {id, lichess}: Followed['following']
+  ): Result.Async<readonly Said[], WhyNotWhole | 'withheld'> => isAChilds(lichess)
+    .or(() => asyncSuccess<boolean, WhyNotWhole | 'withheld'>(true))
+    .mBind(mayBeAChilds => mayBeAChilds
+      ? asyncFailure<WhyNotWhole | 'withheld', readonly Said[]>('withheld')
+      : readsAsThePlayer<readonly Said[], WhyNotKnown>(({token}) =>
+        gameChat.read({lichessRequests, lichess, token, id})));
 
   const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhyNotSignedIn> => {
     const replaced = keptSignIn.tokensIn(page);
@@ -386,13 +409,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     }),
     listsGames: asked => readsAsThePlayer<GamesListed, WhyNotListed>(({token, name}) =>
       gamesOnLichess.list({...asked, lichessRequests, token, name})),
-    isAChilds: lichess => readsAsThePlayer<boolean, WhyNotKnown>(({token, isAChilds: known}) => maybe(known).either(
-      answer => asyncSuccess<boolean, WhyNotKnown>(answer),
-      () => account.isAChilds({lichessRequests, lichess, token}).onSuccess(isAChilds => {
-        keptSignIn.learnIn(page, {token, isAChilds});
-        readAgain();
-      })
-    )),
+    isAChilds,
     friendsPermission: () => permissionIn(player.state.seat),
     listsFriends: asked => readsAsThePlayer<FriendsListed, WhyNoFriends>(({token}) =>
       friendsOnLichess.list({...asked, lichessRequests, token})),
