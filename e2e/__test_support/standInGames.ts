@@ -52,8 +52,9 @@ export const standInGames = {
     const game = await streamed();
     game.takes(side);
     context.on('close', () => game.closes());
+    // `player` in Lichess's answer is whose turn it is, never which side the player has
     await context.route('**/lichess/api/challenge/ai', route =>
-      route.fulfill({status: 201, json: {id, player: side}}));
+      route.fulfill({status: 201, json: {id, player: 'white'}}));
     await context.route('**/lichess/api/board/game/stream/*', route => route.continue({url: game.address}));
     return {plays: game.plays};
   }

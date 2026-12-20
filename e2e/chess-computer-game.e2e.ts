@@ -7,10 +7,10 @@ const opens = async (page: Page, address: string): Promise<void> => {
   await siteFrame(page).hydrated();
 };
 
-const startsAGame = async (page: Page): Promise<void> => {
+const startsAGame = async (page: Page, color: 'white' | 'black' = 'white'): Promise<void> => {
   await pillSwitch(page, 'Players').choose('1 player');
   await pillSwitch(page, 'Computer level').choose('3');
-  await pillSwitch(page, 'You play').choose('white');
+  await pillSwitch(page, 'You play').choose(color);
   await page.getByRole('button', {name: 'Start a game'}).click();
   await expect(chessGame.board(page)).toBeVisible();
 };
@@ -29,6 +29,18 @@ test('a signed-in player starts a game against the computer, and it is their mov
   await startsAGame(page);
 
   await expect(says(page, 'Your move. You play white.')).toBeVisible();
+});
+
+test('a signed-in player who asks for black waits for the computer’s first move', async ({page, context}) => {
+  const game = await standInGames.opensFor(context, 'black');
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page);
+
+  await startsAGame(page, 'black');
+  await expect(says(page, 'Computer to move. You play black.')).toBeVisible();
+  game.plays('e2e4');
+
+  await expect(says(page, 'Your move. You play black.')).toBeVisible();
 });
 
 test('a player who reloads is still in their game against the computer', async ({page, context}) => {

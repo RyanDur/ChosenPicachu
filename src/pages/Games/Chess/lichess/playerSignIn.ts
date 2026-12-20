@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 import type {Page} from '@page';
 import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
-import {ColorAsked, computerGame, StartedGame, WhyNotStarted} from './computerGame';
+import {computerGame, StartedGame, WhyNotStarted} from './computerGame';
 import {followedGame, GameNews} from './followedGame';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {minuteOfRest} from './minuteOfRest';
@@ -12,6 +12,7 @@ import {oneTab} from './oneTab';
 import {requests} from './requests';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
+import {ColorAsked, sideToPlay} from './sideToPlay';
 
 type Seat = {readonly type: 'signedOut'} | {readonly type: 'signingIn'} | {readonly type: 'justSignedOut'} | {
   readonly type: 'signedIn';
@@ -169,9 +170,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         player.dispatch(seatChange.answered(search));
         return {from: back.from, signedIn: answered(back, lichess)};
       }),
-    startsComputerGame: asked => unions.someCaseOf(player.state.seat, 'type', {
+    startsComputerGame: ({color, ...asked}) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who: {token, name}}): Result.Async<PlayersGame, WhyNotStarted> =>
-        computerGame.start({...asked, lichessRequests, token})
+        computerGame.start({...asked, side: sideToPlay.from(color, page.crypto), lichessRequests, token})
           .map((started): PlayersGame => ({...started, player: name}))
           .onFailure(why => {
             if (why === 'signInEnded') tokenRefused(token);

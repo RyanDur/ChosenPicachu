@@ -8,7 +8,7 @@ import {requests} from '../requests';
 const lichess = 'https://lichess.test';
 const start = `${lichess}/api/challenge/ai`;
 const asked = () => ({
-  lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', level: 3, color: 'white'
+  lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', level: 3, side: 'white'
 } as const);
 
 const whyNot = async (): Promise<string> =>
@@ -19,13 +19,13 @@ describe('starting a game against Lichess’s computer', () => {
     vi.useRealTimers();
   });
 
-  test('should give the game’s id and the color the player got', async () => {
-    server.use(http.post(start, () => HttpResponse.json({id: 'Xe0KZgVJ', player: 'black'}, {status: 201})));
+  test('should give the side the player asked for, whoever Lichess says is to move', async () => {
+    server.use(http.post(start, () => HttpResponse.json({id: 'Xe0KZgVJ', player: 'white'}, {status: 201})));
 
-    expect(await computerGame.start({...asked(), color: 'either'}).orNull()).toEqual({id: 'Xe0KZgVJ', side: 'black'});
+    expect(await computerGame.start({...asked(), side: 'black'}).orNull()).toEqual({id: 'Xe0KZgVJ', side: 'black'});
   });
 
-  const sent = async (color: 'white' | 'either'): Promise<unknown[]> => {
+  const sent = async (): Promise<unknown[]> => {
     const requestsSent: unknown[] = [];
     server.use(http.post(start, async ({request}) => {
       requestsSent.push({
@@ -34,16 +34,12 @@ describe('starting a game against Lichess’s computer', () => {
       });
       return HttpResponse.json({id: 'Xe0KZgVJ', player: 'white'}, {status: 201});
     }));
-    await computerGame.start({...asked(), color}).value;
+    await computerGame.start(asked()).value;
     return requestsSent;
   };
 
   test('should ask for the level and the color, as the player', async () => {
-    expect(await sent('white')).toEqual([{authorization: 'Bearer lio_madeUp', fields: {level: '3', color: 'white'}}]);
-  });
-
-  test('should leave the color to Lichess when either will do', async () => {
-    expect(await sent('either')).toEqual([{authorization: 'Bearer lio_madeUp', fields: {level: '3', color: 'random'}}]);
+    expect(await sent()).toEqual([{authorization: 'Bearer lio_madeUp', fields: {level: '3', color: 'white'}}]);
   });
 
   test('should say the sign-in has ended when Lichess no longer takes the token', async () => {
