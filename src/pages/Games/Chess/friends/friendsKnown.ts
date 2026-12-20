@@ -112,7 +112,7 @@ const followed = (known: FriendsKnown, name: string): FriendsKnown => ({
   ...withTheNewFriend(known, name),
   ...known.following.type === 'asking' && {
     following: {type: 'followed', name}, timesFollowed: known.timesFollowed + 1,
-    searchField: {...known.searchField, unwritten: ''}
+    searchField: {...known.searchField, unwritten: ''}, whyNotRated: nothing()
   }
 });
 
@@ -178,8 +178,11 @@ const ratingOf = (known: FriendsKnown, name: string): Friend => maybe(known.rate
   .or(() => maybe(listedIn(known).friends.find(isNamed(name))))
   .orElse({name, rapid: 'notKnown'});
 
-const yetToRate = ({rated, whyNotRated}: FriendsKnown, found: readonly Friend[]): readonly string[] =>
-  whyNotRated.either(() => [], () => found.map(({name}) => name).filter(name => not(rated.has(name))));
+const yetToRate = (known: FriendsKnown, found: readonly Friend[]): readonly string[] => {
+  const followedUnrated = listedIn(known).friends.filter(({rapid}) => rapid === 'notKnown');
+  return known.whyNotRated.either(() => [], () => [...found, ...followedUnrated]
+    .map(({name}) => name).filter(name => not(known.rated.has(name))));
+};
 
 const nextToAskAbout = ({lastPlayed, whyStopped}: FriendsKnown, shown: readonly Friend[]): Maybe<string> =>
   whyStopped.either(
