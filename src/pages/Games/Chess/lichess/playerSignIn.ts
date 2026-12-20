@@ -72,6 +72,8 @@ const permissionIn = (seat: Seat): FriendsPermission => unions.someCaseOf(seat, 
 
 export type WhySignedOut = NotSignedIn | 'declined' | 'anotherPlayer' | 'signedOutMeanwhile' | StorageRefusal;
 
+export type WhyNotSignedIn = Exclude<WhySignedOut, 'anotherPlayer'>;
+
 type Lichess = {readonly lichess: string; readonly returnTo: string};
 
 export type GameAsked = {readonly level: number; readonly color: ColorAsked; readonly clock?: Clock};
@@ -102,12 +104,14 @@ const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
   signInEnded: (): boolean => true
 });
 
-export type Trip = 'signIn' | 'approval' | 'notFromThisTab';
+export type TripFailed =
+  | {readonly trip: 'signIn'; readonly why: WhyNotSignedIn}
+  | {readonly trip: 'approval'; readonly why: WhySignedOut}
+  | {readonly trip: 'notFromThisTab'; readonly why: WhySignedOut};
 
 type Arrived = {
   readonly from?: string;
-  readonly trip: Trip;
-  readonly signedIn: Result.Async<SignedIn, WhySignedOut>;
+  readonly signedIn: Result.Async<SignedIn, TripFailed>;
 };
 
 export type PlayerSignIn = {
@@ -205,25 +209,39 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     return asThePlayer<T, Why>(readsAs);
   };
 
-  const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhySignedOut> => {
+  const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhyNotSignedIn> => {
     const replaced = keptSignIn.tokensIn(page);
     return keptSignIn.writeTo(page, signedIn, keep).either(
       () => {
         account.signOut(lichess, replaced);
-        return asyncSuccess<SignedIn, WhySignedOut>(signedIn);
+        return asyncSuccess<SignedIn, WhyNotSignedIn>(signedIn);
       },
       why => {
         account.signOut(lichess, [signedIn.token]);
-        return asyncFailure<WhySignedOut, SignedIn>(why);
+        return asyncFailure<WhyNotSignedIn, SignedIn>(why);
       }
     );
   };
 
-  const unlessSignedOut = (why: WhySignedOut): WhySignedOut => {
+  const unlessSignedOut = (why: NotSignedIn): WhyNotSignedIn => {
     readAgain();
     return unions.someCaseOf(player.state.seat, 'type', {
-      signedOut: (): WhySignedOut => 'signedOutMeanwhile', justSignedOut: (): WhySignedOut => 'signedOutMeanwhile'
+      signedOut: (): WhyNotSignedIn => 'signedOutMeanwhile', justSignedOut: (): WhyNotSignedIn => 'signedOutMeanwhile'
     }).orElse(why);
+  };
+
+  const forTheSignIn = (lichess: string, signedIn: SignedIn): Result.Async<SignedIn, WhyNotSignedIn> => {
+    readAgain();
+    const signedOutMeanwhile = (): Result.Async<SignedIn, WhyNotSignedIn> => {
+      account.signOut(lichess, [signedIn.token]);
+      return asyncFailure('signedOutMeanwhile');
+    };
+    return unions.caseOf(player.state.seat, 'type', {
+      signingIn: (): Result.Async<SignedIn, WhyNotSignedIn> => asyncSuccess(signedIn),
+      signedIn: (): Result.Async<SignedIn, WhyNotSignedIn> => asyncSuccess(signedIn),
+      signedOut: signedOutMeanwhile,
+      justSignedOut: signedOutMeanwhile
+    });
   };
 
   const forTheSeat = (lichess: string, signedIn: SignedIn): Result.Async<SignedIn, WhySignedOut> => {
@@ -241,21 +259,24 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     });
   };
 
-  const answered = (back: Back, {lichess, returnTo}: Lichess): Result.Async<SignedIn, WhySignedOut> =>
+  const answered = <Why extends WhySignedOut>(
+    back: Back, {lichess, returnTo}: Lichess,
+    seated: (lichess: string, signedIn: SignedIn) => Result.Async<SignedIn, Why>
+  ): Result.Async<SignedIn, Why | WhyNotSignedIn> =>
     unions.caseOf(back, 'type', {
-      approved: ({code, secret, keep, permissions: given}): Result.Async<SignedIn, WhySignedOut> => {
+      approved: ({code, secret, keep, permissions: given}): Result.Async<SignedIn, Why | WhyNotSignedIn> => {
         player.dispatch(back.wasSignedIn ? seatChange.approving() : seatChange.asking());
         return account.signIn({lichess, code, secret, returnTo, permissions: given, now: Date.now()})
-          .or(why => asyncFailure<WhySignedOut, SignedIn>(unlessSignedOut(why)))
-          .mBind(signedIn => forTheSeat(lichess, signedIn))
-          .mBind(signedIn => keeps(lichess, signedIn, keep))
+          .or(why => asyncFailure<Why | WhyNotSignedIn, SignedIn>(unlessSignedOut(why)))
+          .mBind((signedIn): Result.Async<SignedIn, Why | WhyNotSignedIn> => seated(lichess, signedIn))
+          .mBind((signedIn): Result.Async<SignedIn, Why | WhyNotSignedIn> => keeps(lichess, signedIn, keep))
           .onComplete(() => {
             player.dispatch(seatChange.settled(read()));
             page.dispatchEvent(new Event(lichessAnswered));
           });
       },
-      declined: ({type}): Result.Async<SignedIn, WhySignedOut> => asyncFailure(type),
-      refused: ({type}): Result.Async<SignedIn, WhySignedOut> => asyncFailure(type)
+      declined: ({type}): Result.Async<SignedIn, Why | WhyNotSignedIn> => asyncFailure(type),
+      refused: ({type}): Result.Async<SignedIn, Why | WhyNotSignedIn> => asyncFailure(type)
     });
 
   const tokensForgotten = (): readonly string[] => {
@@ -291,9 +312,13 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       .mBind(answer => roundTrip.backTo(page, answer))
       .map(back => {
         player.dispatch(seatChange.answered(search));
-        const trip = maybe(back.from)
-          .map((): Trip => back.wasSignedIn ? 'approval' : 'signIn').orElse('notFromThisTab');
-        return {from: back.from, trip, signedIn: answered(back, lichess)};
+        const fromThisTab = maybe(back.from).map((): boolean => true).orElse(false);
+        const signedIn = back.wasSignedIn
+          ? answered(back, lichess, forTheSeat).or(why => asyncFailure<TripFailed, SignedIn>(
+            fromThisTab ? {trip: 'approval', why} : {trip: 'notFromThisTab', why}))
+          : answered(back, lichess, forTheSignIn).or(why => asyncFailure<TripFailed, SignedIn>(
+            fromThisTab ? {trip: 'signIn', why} : {trip: 'notFromThisTab', why}));
+        return {from: back.from, signedIn};
       }),
     startsComputerGame: ({color, ...asked}) => asThePlayer<PlayersGame, WhyNotStarted>(({token, name}) =>
       onlineGame.startAgainstTheComputer({...asked, side: sideToPlay.from(color, page.crypto), lichessRequests, token})

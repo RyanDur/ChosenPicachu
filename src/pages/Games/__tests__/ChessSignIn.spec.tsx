@@ -281,6 +281,18 @@ describe('signing in with Lichess', () => {
     expect(await signIn.player('Iris')).toBeVisible();
   });
 
+  test('should sign in as the one Lichess names when another tab signed someone in meanwhile', async () => {
+    const taken = signIn.accessTaken();
+    signIn.answers('Ryan_D');
+    const left = await signIn.leaves(Paths.games, true);
+    signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
+
+    signIn.comesBack(left, {code: 'given'});
+
+    expect(await signIn.player('Ryan_D')).toBeVisible();
+    await waitFor(() => expect(taken).toEqual(['Bearer lio_iris']));
+  });
+
   test('should say Lichess did not answer when another tab signed someone in meanwhile', async () => {
     signIn.isOutOfReach();
     const left = await signIn.leaves(Paths.games, true);
