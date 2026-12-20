@@ -5,8 +5,7 @@ import {game, Game, GameAction, Move, SoFar} from '../model';
 import {TimeLeft} from '../clock';
 import {NotKept} from '../kept';
 import {WhyNotTaken} from '../lichess';
-import {drawNotAnswered} from './drawNotAnswered';
-import {drawNotOffered} from './drawNotOffered';
+import {drawFailures} from './drawFailures';
 import {DrawAsked, Draws, draws} from './draws';
 import {GameClock, gameClock} from './gameClock';
 import {notPlayed} from './notPlayed';
@@ -180,14 +179,14 @@ const drawExplained = (open: OpenGame, because: string): OpenGame => has(open.pl
   : {...playedOn(open, game.explained(because)), draws: draws.notTaken(open.draws)};
 
 const drawNotTaken = (open: OpenGame, {asked, why}: DrawNotTaken): OpenGame => open.draws.asked === asked
-  ? drawExplained(open, asked === 'offering' ? drawNotOffered.said(why) : drawNotAnswered.said(why))
+  ? drawExplained(open, drawFailures.said(asked, why))
   : open;
 
 const drawUnheard = (open: OpenGame): OpenGame => draws.unheard(open.draws).map(unheard => {
-  if (unheard === 'offered') return drawExplained(open, drawNotOffered.unheard);
+  if (unheard === 'offered') return drawExplained(open, drawFailures.unheardSaid(unheard));
   const told = draws.notTaken(open.draws);
   return draws.isOffered(told, open.played.moves)
-    ? drawExplained(open, drawNotAnswered.unheard)
+    ? drawExplained(open, drawFailures.unheardSaid(unheard))
     : {...open, draws: told};
 }).orElse(open);
 

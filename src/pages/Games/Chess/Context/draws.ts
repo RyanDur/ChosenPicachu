@@ -8,7 +8,7 @@ type DrawOffer = Offered & {readonly madeAt: number; readonly stands: boolean};
 export type DrawAsked = 'offering' | 'accepting' | 'declining';
 
 // Lichess said ok, and no line of the game has shown what came of it
-type Unheard = 'offered' | 'accepted';
+export type Unheard = 'offered' | 'accepted';
 
 type Declined = {readonly by: 'player' | 'opponent'; readonly at: number};
 
