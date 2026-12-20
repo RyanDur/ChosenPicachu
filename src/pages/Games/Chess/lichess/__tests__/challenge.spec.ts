@@ -285,6 +285,23 @@ describe('a refused challenge to a name that is not on the list of friends', () 
     expect(lookedUp).toEqual([]);
   });
 
+  test('should free Lichess’s line for the next request once it is let go while the player is looked up', async () => {
+    const lookedUp = refusedAndLookedUp(async () => {
+      await delay('infinite');
+      return new HttpResponse(null);
+    });
+    heldClock.hold();
+    const lichessRequests = requests(minuteOfRest());
+    const {letsGo} = challenges(lichessRequests, {isListed: false});
+    await vi.waitFor(() => expect(lookedUp).toHaveLength(1));
+    const answered: string[] = [];
+
+    letsGo();
+    lichessRequests.ask(() => asyncSuccess<string, HTTPError>('after it')).onSuccess(answer => answered.push(answer));
+
+    await vi.waitFor(() => expect(answered).toEqual(['after it']));
+  });
+
   test('should tell nothing once it is let go while the player is looked up', async () => {
     const answers: ((answer: Response) => void)[] = [];
     const lookedUp = refusedAndLookedUp(() => new Promise<Response>(resolve => answers.push(resolve)));

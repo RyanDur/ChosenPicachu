@@ -91,7 +91,7 @@ const send = (
   // Lichess refuses a name nobody has and a friend who takes no challenges with the same 400
   const looksThePlayerUp = (): void => {
     lichessRequests.ask(() => http.get<unknown>(
-      `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: patience.runsOutAfter(patience.whenStaying)}
+      `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: patience.runsOutOnLeaving(patience.whenStaying, connection.signal)}
     ))
       .onSuccess(() => isNotSent('refused'))
       .onFailure(error => isNotSent(error === HTTPError.NOT_FOUND ? 'noSuchPlayer' : 'refused'));
