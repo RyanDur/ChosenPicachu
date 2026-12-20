@@ -17,7 +17,7 @@
 
   &:has(> .side-clock) { grid-template: "said clock" / auto var(--clock-track); }
 
-  @media (width <= 1100px) {
+  @media (--narrow-window) {
     --beside-each: var(--base-x-0_75);
     --clock-track: minmax(6rem, auto);
   }
