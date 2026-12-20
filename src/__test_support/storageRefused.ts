@@ -43,5 +43,17 @@ export const storageRefused = {
       setItem: tab.localStorage.setItem,
       removeItem: refused
     }
+  }),
+  whenWriting: (tab: Tab): Tab => ({
+    ...tab,
+    localStorage: {
+      get length() {
+        return tab.localStorage.length;
+      },
+      key: tab.localStorage.key,
+      getItem: tab.localStorage.getItem,
+      setItem: refused,
+      removeItem: tab.localStorage.removeItem
+    }
   })
 };
