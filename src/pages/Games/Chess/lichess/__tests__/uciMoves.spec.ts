@@ -1,0 +1,19 @@
+import {uciMoves} from '../uciMoves';
+
+describe('the moves Lichess sends', () => {
+  test('should be read in the order they were played', () => {
+    expect(uciMoves.readFrom('e2e4 g8f6').orNull()).toEqual([{from: 'e2', to: 'e4'}, {from: 'g8', to: 'f6'}]);
+  });
+
+  test('should be none before the first move', () => {
+    expect(uciMoves.readFrom('').orNull()).toEqual([]);
+  });
+
+  test('should say what a pawn becomes', () => {
+    expect(uciMoves.readFrom('e7e8n').orNull()).toEqual([{from: 'e7', to: 'e8', becomes: 'knight'}]);
+  });
+
+  test('should not be read at all when one of them names no square', () => {
+    expect(uciMoves.readFrom('e2e4 z9f6').orNull()).toBeNull();
+  });
+});
