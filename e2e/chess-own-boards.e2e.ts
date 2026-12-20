@@ -27,6 +27,25 @@ test('a player finds a game they started in another browser, and goes on with it
   await expect(chessGame.square(page, 'e4')).toHaveAccessibleName('e4, white pawn');
 });
 
+test('a player goes on with their game against a person, and gets an answer', async ({page, context}) => {
+  const game = await standInGames.opensFor(context, {opponent: 'person'});
+  game.plays('e2e4');
+  game.plays('e7e5');
+  await game.answersAMoveWith('b8c6');
+  await standInGames.listsOneGoing(context, 'person');
+  await chessDashboard.opens(page);
+  await playerSeat.signsIn(page);
+  await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You against iris_mori']);
+
+  await chessDashboard.boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click();
+  await expect(chessGame.movesCard(page).getByText('Your move. You play white.')).toBeVisible();
+  await chessGame.square(page, 'g1').click();
+  await chessGame.square(page, 'f3').click();
+
+  await expect(chessGame.square(page, 'c6')).toHaveAccessibleName('c6, black knight');
+  await expect(chessGame.square(page, 'f3')).toHaveAccessibleName('f3, white knight');
+});
+
 test('a player finds how a game they finished in another browser ended', async ({page, context}) => {
   await standInGames.listsOneFinished(context);
   await chessDashboard.opens(page);
