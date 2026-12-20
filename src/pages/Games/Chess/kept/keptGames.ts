@@ -73,19 +73,19 @@ const timeLeft = schema.object({required: {white: schema.number, black: schema.n
 
 const leftOut = {ending, clock, timeLeft, owner: schema.string};
 
-type Unnamed = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id'>;
+type WithoutAnId = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id'>;
 
 const againstTheComputer = schema.object({
   required: {...played, type: schema.literal('computer'), level: schema.number, side}, optional: leftOut
-}).andThen(({type, level, ...online}): Unnamed => ({...online, type: 'online', opponent: {type, level}}));
+}).andThen(({type, level, ...online}): WithoutAnId => ({...online, type: 'online', opponent: {type, level}}));
 
 const againstAPerson = schema.object({
   required: {...played, type: schema.literal('person'), side}, optional: {...leftOut, name: schema.string}
-}).andThen(({type, name, ...online}): Unnamed => ({...online, type: 'online', opponent: {type, name}}));
+}).andThen(({type, name, ...online}): WithoutAnId => ({...online, type: 'online', opponent: {type, name}}));
 
 // games kept before there were kinds say none, and were all local
 const onThisScreen = schema.object({required: played, optional: {...leftOut, type: schema.literal('local')}})
-  .andThen((local): Unnamed => ({...local, type: 'local'}));
+  .andThen((local): WithoutAnId => ({...local, type: 'local'}));
 
 const written = schema.oneOf(againstTheComputer, againstAPerson, onThisScreen);
 
@@ -94,7 +94,7 @@ const gameIn = (id: string, text: string): Maybe<KeptGame> =>
 
 type ToWrite = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id' | 'type' | 'opponent'> & Opponent;
 
-const writtenFor = (game: Unnamed): ToWrite =>
+const writtenFor = (game: WithoutAnId): ToWrite =>
   unions.caseOf(game, 'type', {
     local: (local): ToWrite => local,
     online: ({opponent, ...online}): ToWrite => ({...online, ...opponent})
