@@ -1,6 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {render} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
 import {Tabs} from '@navigation/Tabs';
 import {tabStrip} from '@navigation/Tabs/__test_support/tabStrip';
 import {expect} from 'vitest';
@@ -48,5 +48,16 @@ describe('Tabs', () => {
     render(<TestApp at={tab3.to}><Tabs label="tabs under test" current={tab2.param} tabs={[tab1, tab2, tab3]}/></TestApp>);
 
     expect(tabs.current()).toEqual([tab2.display]);
+  });
+
+  it('should leave behind the choices a tab says it leaves, and keep the rest', async () => {
+    const games = {display: 'Games', param: 'games', to: path, leaving: ['games-tab']};
+    render(<TestApp at={`${path}?games-tab=friends&games-details=hidden`}>
+      <Tabs label="tabs under test" tabs={[games]}/>
+    </TestApp>);
+
+    await tabs.open(games.display);
+
+    expect(screen.getByLabelText('url search')).toHaveTextContent(/^\?games-details=hidden$/);
   });
 });
