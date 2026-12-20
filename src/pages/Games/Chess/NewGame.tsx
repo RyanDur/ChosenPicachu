@@ -24,7 +24,7 @@ const colors: readonly Choice<ColorAsked>[] = [
 
 const tooFastSaid = 'The clock is too fast for an online game. Open Clock to change it.';
 
-const goLook = 'new-game-go club-pressable borderless rounded-corners paragraph bold reachable';
+const goLook = 'new-game-go club-pressable smoked-while-disabled borderless rounded-corners paragraph bold reachable';
 
 export const NewGame: FC = () => {
   const {players, level, color, forPlayers, atLevel, playing} = useNewGame();

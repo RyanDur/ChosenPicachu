@@ -120,16 +120,19 @@
   &:visited { color: var(--white); }
 
   &:focus-visible {
-    background: var(--club-approached);
     outline: var(--hairline-x-2) solid var(--ring);
     outline-offset: var(--hairline-x-2);
   }
 
-  @media (hover: hover) {
-    &:hover { background: var(--club-approached); }
-  }
+  &:where(:not(:disabled, [aria-disabled="true"])) {
+    &:focus-visible { background: var(--club-approached); }
 
-  &:active { box-shadow: var(--press-glow); }
+    @media (hover: hover) {
+      &:hover { background: var(--club-approached); }
+    }
+
+    &:active { box-shadow: var(--press-glow); }
+  }
 }
 
 .turn-marked {
