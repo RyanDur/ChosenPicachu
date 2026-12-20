@@ -3,6 +3,7 @@ import {useDecodedSearchParams} from '@navigation/search-params';
 import {game, scoreSheet} from '../model';
 import {useKeptGames} from '../kept';
 import {chessPlaces} from '../chessPlaces';
+import {gameSetUp} from '../gameSetUp';
 import {openedGame} from '../openedGame';
 import {notKept} from './notKept';
 import {openGame} from './openGame';
@@ -43,7 +44,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     sheet,
     moveShown: at,
     heard: sentences.joined(
-      whenJustGoneTo(sheet.after(at).said).orElse(reading.heard()),
+      whenJustGoneTo(sheet.after(at).said).orElse(gameSetUp.heard(kind, reading)),
       notKept.heard(open, keptSoFar)
     ),
     goTo,

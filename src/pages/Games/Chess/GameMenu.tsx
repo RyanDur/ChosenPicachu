@@ -7,6 +7,7 @@ import {game, GameAction, pieces} from './model';
 import {useChessGame} from './Context';
 import {chessPlaces} from './chessPlaces';
 import {gameMenuId} from './gameMenuId';
+import {gameSetUp} from './gameSetUp';
 import {useMovesCard} from './useMovesCard';
 import './GameMenu.css';
 
@@ -19,8 +20,9 @@ const closesItsMenu = ({currentTarget: chosen}: MouseEvent<HTMLButtonElement>): 
 };
 
 export const GameMenu: FC = () => {
-  const {played, reading, dispatch} = useChessGame();
+  const {kind, played, reading, dispatch} = useChessGame();
   const {shown} = useMovesCard();
+  const playedHere = gameSetUp.isPlayedHere(kind);
   const plays = (action: GameAction) => (event: MouseEvent<HTMLButtonElement>): void => {
     closesItsMenu(event);
     dispatch(action);
@@ -30,10 +32,10 @@ export const GameMenu: FC = () => {
       popoverTarget={gameMenuId}>Game<span className="chess-menu-arrow" aria-hidden="true">▾</span></button>
     <Menu key={shown ? 'shown' : 'hidden'} id={gameMenuId} tabIndex={-1} popover="auto"
       className="card rounded-corners lifted" aria-label="Game">
-      {reading.canClaimADraw() && <Entry>
+      {playedHere && reading.canClaimADraw() && <Entry>
         <Item className="sub-title" onClick={plays(game.drawClaimed())}>Claim a draw</Item>
       </Entry>}
-      {not(reading.hasEnded()) && <>
+      {playedHere && not(reading.hasEnded()) && <>
         <Entry>
           <Item className="sub-title" onClick={plays(game.drawAgreed())}>Agree a draw</Item>
         </Entry>
@@ -42,7 +44,7 @@ export const GameMenu: FC = () => {
             onClick={plays(game.resigned(played))}>{pieces.sideNamed(game.turn(played))} resigns</Item>
         </Entry>
       </>}
-      {reading.hasEnded() && <Entry>
+      {playedHere && reading.hasEnded() && <Entry>
         <CarriedLink className={linkLook} to={chessPlaces.toGame(chessPlaces.newGame)}
           leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>
       </Entry>}

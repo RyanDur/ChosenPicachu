@@ -3,6 +3,7 @@ import {maybe} from '@ryandur/sand';
 import {game, Game} from './model';
 import {useChessGame} from './Context';
 import {boardButtons} from './boardButtons';
+import {gameSetUp} from './gameSetUp';
 import {ChessSides} from './ChessSides';
 import {ChessBoard} from './ChessBoard';
 import {PromotionChoice} from './PromotionChoice';
@@ -19,7 +20,7 @@ const standingOf = ({moves, ending}: Game): string =>
   `${moves.length} ${maybe(ending).map(({type}) => type).orElse('going on')}`;
 
 export const ChessGame: FC = () => {
-  const {played, heard, dispatch} = useChessGame();
+  const {kind, played, heard, dispatch} = useChessGame();
   const followsTheStep = useListFollowingSteps();
   const takesTheMoveBack = ({currentTarget: choice}: SyntheticEvent<HTMLDialogElement>): void => {
     maybe(played.promoting).map(({from}) => {
@@ -32,7 +33,7 @@ export const ChessGame: FC = () => {
     });
   };
   return <section className="chess-game" id={chessPlaces.gameRegion} tabIndex={-1}
-    aria-label="A game of chess for two players at this screen" onClick={followsTheStep} onChange={followsTheStep}>
+    aria-label={gameSetUp.gameNamed(kind)} onClick={followsTheStep} onChange={followsTheStep}>
     <ChessSides/>
     <ChessBoard/>
     <StepThroughTheGame/>

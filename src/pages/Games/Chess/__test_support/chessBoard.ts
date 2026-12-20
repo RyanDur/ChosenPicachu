@@ -8,7 +8,7 @@ const pressesBeforeGivingUp = 100;
 const found = (): Promise<HTMLElement> => screen.findByRole('group', {name: 'The board'});
 
 const gameFound = (): Promise<HTMLElement> =>
-  screen.findByRole('region', {name: 'A game of chess for two players at this screen'});
+  screen.findByRole('region', {name: /^A game of chess/});
 
 const clubFound = (): Promise<HTMLElement> => screen.findByRole('article', {name: 'Chess club'});
 
