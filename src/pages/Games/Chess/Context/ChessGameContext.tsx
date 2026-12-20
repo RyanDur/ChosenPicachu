@@ -7,6 +7,7 @@ import {usePlayer} from '../lichess';
 import {chessPlaces} from '../chessPlaces';
 import {gameSetUp} from '../gameSetUp';
 import {openedGame} from '../openedGame';
+import {WhyBehind} from './following';
 import {notKept} from './notKept';
 import {openGame} from './openGame';
 import {openGameChange} from './openGameChange';
@@ -15,13 +16,14 @@ import {TheGame} from './theGame';
 import {useFollowedGame} from './useFollowedGame';
 import {useMoveShown} from './useMoveShown';
 
-const silentSaid = 'Lichess stopped answering, so this board may be behind. Trying again.';
-
-const busySaid = 'Lichess is busy, so this board may be behind. Trying again in a minute.';
+const behindSaid: Readonly<Record<WhyBehind, string>> = {
+  silent: 'Lichess stopped answering, so this board may be behind. Trying again.',
+  busy: 'Lichess is busy, so this board may be behind. Trying again in a minute.'
+};
 
 export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
   const {gameOn, isKept, keep, onPlayedElsewhere} = useKeptGames();
-  const {position, unanswered, isBehind} = useFollowedGame();
+  const {position, behind} = useFollowedGame();
   const {playsMove} = usePlayer();
   const keptSoFar = isKept(id);
   const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(chessPlaces.boardParam);
@@ -53,8 +55,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const ended = useMemo(() => game.read(played).hasEnded(), [played]);
   const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
-  const behindSaid = unanswered === 'busy' ? busySaid : silentSaid;
-  const behind = isBehind ? behindSaid : '';
+  const mayBeBehind = maybe(behind).map(why => behindSaid[why]).orElse('');
   const theGame = {
     id,
     kind,
@@ -66,13 +67,13 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     moveShown: at,
     heard: sentences.joined(
       whenJustGoneTo(sheet.after(at).said).orElse(gameSetUp.heard(kind, reading)),
-      sentences.joined(notKept.heard(open, keptSoFar), behind)
+      sentences.joined(notKept.heard(open, keptSoFar), mayBeBehind)
     ),
     goTo,
     slideTo,
     playing,
     playOrStop,
-    warned: sentences.joined(notKept.said(open, keptSoFar), behind),
+    warned: sentences.joined(notKept.said(open, keptSoFar), mayBeBehind),
     dispatch: store.dispatch
   };
   return <TheGame.Provider value={theGame}>{children}</TheGame.Provider>;

@@ -1,14 +1,14 @@
 import {createContext} from 'react';
 import {GameNews} from '../lichess';
-import {Unanswered} from './following';
+import {Unanswered, WhyBehind} from './following';
 
 export type TheFollowedGame = {
   readonly isOnLichess: boolean;
   readonly position?: Extract<GameNews, {type: 'position'}>;
   readonly unanswered: Unanswered;
-  readonly isBehind: boolean;
+  readonly behind?: WhyBehind;
 };
 
 export const TheFollowedGame = createContext<TheFollowedGame>({
-  isOnLichess: false, unanswered: 'asking', isBehind: false
+  isOnLichess: false, unanswered: 'asking'
 });

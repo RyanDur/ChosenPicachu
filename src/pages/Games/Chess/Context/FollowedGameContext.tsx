@@ -21,8 +21,8 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
 
   useEffect(() => follows ? startsFollowing() : undefined, [id, player, follows]);
 
-  const {position, unanswered, isBehind} = following.heardAbout(held, {id, player});
+  const {position, unanswered, behind} = following.heardAbout(held, {id, player});
   const theFollowedGame = useMemo((): TheFollowedGame =>
-    ({isOnLichess, position, unanswered, isBehind}), [isOnLichess, position, unanswered, isBehind]);
+    ({isOnLichess, position, unanswered, behind}), [isOnLichess, position, unanswered, behind]);
   return <TheFollowedGame.Provider value={theFollowedGame}>{children}</TheFollowedGame.Provider>;
 };
