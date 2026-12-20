@@ -3,6 +3,7 @@ import {HTTPError} from './HTTPError';
 const phrases: Record<HTTPError, string> = {
   [HTTPError.NETWORK_ERROR]: 'could not be reached',
   [HTTPError.SERVER_ERROR]: 'is having trouble',
+  [HTTPError.UNAUTHORIZED]: 'turned the request away',
   [HTTPError.FORBIDDEN]: 'turned the request away',
   [HTTPError.NOT_FOUND]: 'has nothing at that address',
   [HTTPError.TOO_MANY_REQUESTS]: 'is busy',

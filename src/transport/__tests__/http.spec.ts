@@ -2,7 +2,7 @@ import {http as handle, HttpResponse} from 'msw';
 import {http, HTTPError} from '..';
 import type {HTTPMethod} from '../http';
 import {faker} from '@faker-js/faker';
-import {failure, Result} from '@ryandur/sand';
+import {failure, Result, success} from '@ryandur/sand';
 import {server} from '@__test_support/server';
 
 const testObject = {foo: faker.lorem.words()};
@@ -100,10 +100,10 @@ describe('http', () => {
       expect(await outcomeOf(sent())).toEqual(failure(HTTPError.FORBIDDEN).inspect());
     });
 
-    test('fails as forbidden when the server does not know who asked', async () => {
+    test('fails as unauthorized when the server does not know who asked', async () => {
       respondWith('GET', 401, JSON.stringify(testObject));
 
-      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.FORBIDDEN).inspect());
+      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.UNAUTHORIZED).inspect());
     });
 
     test('fails as not found when the server has nothing at the address', async () => {
@@ -164,10 +164,10 @@ describe('http', () => {
       expect(await outcomeOf(sent())).toEqual(failure(HTTPError.FORBIDDEN).inspect());
     });
 
-    test('fails as forbidden when the server does not know who asked', async () => {
+    test('fails as unauthorized when the server does not know who asked', async () => {
       respondWith('POST', 401, JSON.stringify(testObject));
 
-      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.FORBIDDEN).inspect());
+      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.UNAUTHORIZED).inspect());
     });
 
     test('fails as not found when the server has nothing at the address', async () => {
@@ -218,6 +218,18 @@ describe('http', () => {
       }]);
     });
 
+    test('carries the headers it is given', async () => {
+      const asked: (string | null)[] = [];
+      server.use(handle.post(endpoint, ({request}) => {
+        asked.push(request.headers.get('authorization'));
+        return HttpResponse.json(testObject);
+      }));
+
+      await http.postForm(endpoint, {level: '3'}, {headers: {authorization: 'bearer token'}}).value;
+
+      expect(asked).toEqual(['bearer token']);
+    });
+
     test('gives back the body the server answered OK with', async () => {
       respondWith('POST', 200, JSON.stringify(testObject));
 
@@ -234,6 +246,80 @@ describe('http', () => {
       networkFailsFor('POST');
 
       expect(await outcomeOf(sent())).toEqual(failure(HTTPError.NETWORK_ERROR).inspect());
+    });
+  });
+
+  describe('a get read by its lines', () => {
+    const encoder = new TextEncoder();
+
+    const answersInPieces = (pieces: readonly Uint8Array[], ended: 'closed' | 'broken' = 'closed') =>
+      server.use(handle.get(endpoint, () => new HttpResponse(new ReadableStream<Uint8Array>({
+        start: body => {
+          pieces.forEach(piece => body.enqueue(piece));
+          if (ended === 'closed') body.close();
+        },
+        pull: body => body.error(new Error('the line went dead'))
+      }))));
+
+    const linesHeard = async () => {
+      const heard: string[] = [];
+      const outcome = await outcomeOf(http.lines(endpoint, line => void heard.push(line)));
+      return {heard, outcome};
+    };
+
+    test('hands over each line, however the body was cut up', async () => {
+      answersInPieces(['{"one":', '1}\n{"two"', ':2}\n'].map(piece => encoder.encode(piece)));
+
+      expect((await linesHeard()).heard).toEqual(['{"one":1}', '{"two":2}']);
+    });
+
+    test('hands over a letter that arrives in two pieces whole', async () => {
+      const bytes = encoder.encode('né\n');
+      answersInPieces([bytes.slice(0, 2), bytes.slice(2)]);
+
+      expect((await linesHeard()).heard).toEqual(['né']);
+    });
+
+    test('hands over an empty line', async () => {
+      answersInPieces([encoder.encode('\n')]);
+
+      expect((await linesHeard()).heard).toEqual(['']);
+    });
+
+    test('hands over a last line that nothing ends', async () => {
+      answersInPieces([encoder.encode('one\ntwo')]);
+
+      expect((await linesHeard()).heard).toEqual(['one', 'two']);
+    });
+
+    test('succeeds when the server closes the body', async () => {
+      answersInPieces([encoder.encode('one\n')]);
+
+      expect((await linesHeard()).outcome).toEqual(success(undefined).inspect());
+    });
+
+    test('fails as a network error when the body breaks off', async () => {
+      answersInPieces([encoder.encode('one\n')], 'broken');
+
+      expect((await linesHeard()).outcome).toEqual(failure(HTTPError.NETWORK_ERROR).inspect());
+    });
+
+    test('carries the headers it is given', async () => {
+      const asked: (string | null)[] = [];
+      server.use(handle.get(endpoint, ({request}) => {
+        asked.push(request.headers.get('authorization'));
+        return new HttpResponse('');
+      }));
+
+      await http.lines(endpoint, () => undefined, {headers: {authorization: 'bearer token'}}).value;
+
+      expect(asked).toEqual(['bearer token']);
+    });
+
+    test('fails as unauthorized when the server does not know who asked', async () => {
+      respondWith('GET', 401);
+
+      expect((await linesHeard()).outcome).toEqual(failure(HTTPError.UNAUTHORIZED).inspect());
     });
   });
 
@@ -264,10 +350,10 @@ describe('http', () => {
       expect(await outcomeOf(sent())).toEqual(failure(HTTPError.FORBIDDEN).inspect());
     });
 
-    test('fails as forbidden when the server does not know who asked', async () => {
+    test('fails as unauthorized when the server does not know who asked', async () => {
       respondWith('PUT', 401, JSON.stringify(testObject));
 
-      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.FORBIDDEN).inspect());
+      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.UNAUTHORIZED).inspect());
     });
 
     test('fails as not found when the server has nothing at the address', async () => {
@@ -316,10 +402,10 @@ describe('http', () => {
       expect(await outcomeOf(sent())).toEqual(failure(HTTPError.FORBIDDEN).inspect());
     });
 
-    test('fails as forbidden when the server does not know who asked', async () => {
+    test('fails as unauthorized when the server does not know who asked', async () => {
       respondWith('DELETE', 401, JSON.stringify(testObject));
 
-      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.FORBIDDEN).inspect());
+      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.UNAUTHORIZED).inspect());
     });
 
     test('fails as not found when the server has nothing at the address', async () => {
