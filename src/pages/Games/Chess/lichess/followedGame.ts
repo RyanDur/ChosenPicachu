@@ -3,6 +3,7 @@ import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {http, HTTPError} from '@transport';
 import {TimeLeft} from '../clock';
+import {pieces, Side} from '../model';
 import {bearing} from './bearing';
 import {FollowingChange, followingChange} from './followingChange';
 import {gameLines, Standing} from './gameLines';
@@ -34,6 +35,7 @@ type Following = {
   readonly isOpen: boolean;
   readonly drops: number;
   readonly opponents: Maybe<Opponents>;
+  readonly lastHeard: Maybe<Standing>;
   readonly ended: boolean;
 };
 
@@ -42,6 +44,7 @@ const reduce = (following: Following, change: FollowingChange): Following => uni
     ...following, linesHeard: following.linesHeard + 1, drops: following.isOpen ? 0 : following.drops
   }),
   opened: ({opponents}): Following => ({...following, isOpen: true, opponents: some(opponents)}),
+  stood: ({standing}): Following => ({...following, lastHeard: some(standing)}),
   finished: (): Following => ({...following, ended: true}),
   dropped: (): Following => ({...following, isOpen: false, drops: following.drops + 1}),
   letGo: (): Following => ({...following, ended: true})
@@ -65,7 +68,9 @@ const millisecondsToWait = (drops: number): number =>
   Math.min(longestWaitInMilliseconds, firstWaitInMilliseconds * 2 ** (drops - 1));
 
 const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews) => void): () => void => {
-  const initial: Following = {linesHeard: 0, isOpen: false, drops: 0, opponents: nothing(), ended: false};
+  const initial: Following = {
+    linesHeard: 0, isOpen: false, drops: 0, opponents: nothing(), lastHeard: nothing(), ended: false
+  };
   const following = store<Following, FollowingChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
 
@@ -75,12 +80,20 @@ const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews
     tell(news);
   };
 
-  const stands = (opponents: Opponents, {moves, ending, timeLeft}: Standing): void => {
+  const stands = (opponents: Opponents, standing: Standing): void => {
+    const {moves, ending, timeLeft, drawOfferedBy} = standing;
+    following.dispatch(followingChange.stood(standing));
     if (has(ending)) following.dispatch(followingChange.finished());
     // a game without a clock, or with days for a move, comes with times that say nothing
     const onTheClock = maybe(opponents.clock).and(maybe(timeLeft))
       .mBind(([clock, left]) => unions.someCaseOf(clock, 'type', {wholeGame: (): TimeLeft => left}));
-    tell({type: 'position', ...opponents, moves, ending, timeLeft: onTheClock.orElse(undefined)});
+    tell({type: 'position', ...opponents, moves, ending, timeLeft: onTheClock.orElse(undefined), drawOfferedBy});
+  };
+
+  const declined = (opponents: Opponents, by: Side): void => {
+    following.state.lastHeard
+      .mBind(standing => maybe(standing.drawOfferedBy === pieces.otherSide(by) ? standing : undefined))
+      .map(({moves}) => stands(opponents, {moves}));
   };
 
   const hears = (line: string): void => {
@@ -95,6 +108,7 @@ const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews
       return;
     }
     following.state.opponents.and(gameLines.nextIn(line)).map(([opponents, standing]) => stands(opponents, standing));
+    following.state.opponents.and(gameLines.whoDeclinedIn(line)).map(([opponents, by]) => declined(opponents, by));
   };
 
   const rests = (): void => {
