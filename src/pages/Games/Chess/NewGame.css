@@ -3,11 +3,12 @@
 
   display: grid;
   grid-template-columns:
-    auto minmax(0, 12fr) minmax(0, 3fr) minmax(0, 1fr) minmax(0, 8fr) minmax(0, 6fr) minmax(0, 10fr);
+    auto minmax(0, 12fr) [as-many-gaps-as-where-start] 0 0 [as-many-gaps-as-where-end]
+    minmax(0, 3fr) minmax(0, 1fr) minmax(0, 8fr) minmax(0, 6fr) minmax(0, 10fr);
   grid-template-areas:
-    "diagram players where where where level level"
-    "diagram color color color clock clock clock"
-    "diagram friend friend said said said go";
+    "diagram players players players where where where level level"
+    "diagram color color color color color clock clock clock"
+    "diagram friend friend friend friend said said said go";
   align-content: space-between;
   align-items: end;
   gap: var(--base-x-1_5);
@@ -76,12 +77,14 @@
   }
 
   @media (pointer: coarse) {
-    grid-template-columns: auto minmax(0, 15fr) minmax(0, 1fr) minmax(0, 4fr) minmax(0, 10fr) minmax(0, 10fr);
+    grid-template-columns:
+      auto minmax(0, 15fr) minmax(0, 1fr) minmax(0, 4fr) [as-many-gaps-as-players-start] 0 [as-many-gaps-as-players-end]
+      minmax(0, 10fr) minmax(0, 10fr);
     grid-template-areas:
-      "diagram players players players where where"
-      "diagram level level level level level"
-      "diagram color color clock clock clock"
-      "diagram friend said said said go";
+      "diagram players players players where where where"
+      "diagram level level level level level level"
+      "diagram color color clock clock clock clock"
+      "diagram friend said said said said go";
   }
 
   @container dashboard-part (width <= 690px) {
