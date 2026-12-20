@@ -235,6 +235,17 @@ describe('two tabs on the same game', () => {
     expect(await streams.live()).toBe(followed);
   });
 
+  test('should take no move in the second once Lichess tells the first that the game has ended', async () => {
+    const {sending, followed} = await opensTwoTabs();
+    followed.sends(lichessGame.state('e2e4 e7e5', 'resign', 'black'));
+    expect(await chessBoard.resultSaid('You resigned. The computer wins.')).toBeVisible();
+
+    await chessBoard.pressInTurn('d2', 'd4');
+
+    expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
+    expect(sending.sent).toEqual([]);
+  });
+
   test('should wait for Lichess in the only tab', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const sending = lichessGame.movesAt(lichess);
