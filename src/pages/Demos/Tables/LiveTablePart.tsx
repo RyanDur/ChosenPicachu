@@ -27,6 +27,9 @@ import cellsPath from '../Market/cells.ts?path';
 import countsPath from '../Market/counts.ts?path';
 import recentTradesPath from '../Market/recent-trades.ts?path';
 import liveTradesPath from '../Market/live-trades.ts?path';
+import tradingSource from '../Market/Trading/Trading.tsx?sample';
+import useExchangePath from '../Market/Trading/useExchange.ts?path';
+import marketContextPath from '../Market/Trading/MarketContext.ts?path';
 import marketReadPath from '../Market/Trading/useMarketRead.ts?path';
 import marketRefusalPath from './Builds/market-refusal.ts?path';
 import marketTroublePath from './Builds/market-trouble.ts?path';
@@ -68,7 +71,7 @@ import stillCssPath from './Builds/still-table.css?path';
 import tableRoomCssPath from './table-room.css?path';
 import tickingCssPath from './ticking.css?path';
 import surfaceCss from '../../../styles/surface.css?sample';
-import {HowWeWillKnow, StoreRecipe, StoryThisPartBuilds, Term, WhatWePutInFrontOfTheTrader} from './Recipe';
+import {HowWeWillKnow, StoryThisPartBuilds, Term, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableInItsWorld} from './LiveTableInItsWorld';
@@ -128,9 +131,9 @@ const storePieces = <>
       ...carve.unit(marketSliceSource, 'export const marketSlice:'), lines.blank,
       ...carve.unit(marketStoreSource, 'export const marketStore =')
     ]}/></PieceCode>
-    <PieceNote when="The slice is built once, when the page’s script starts, and the store when the table first appears. The slice’s reduce runs on every action.">The store joins the trades with the rest of the
-      page’s state, each part kept by its own reducer, and takes the exchange as middleware, so every action passes
-      through it first.</PieceNote>
+    <PieceNote when="The slice is built once, when the page’s script starts, and the store once, the first time a page needs it. The slice’s reduce runs on every action.">The store is built from one <Term
+      word="slice">slice</Term>, which joins the trades with the rest of the page’s state, each part kept by its own
+      reducer. The store takes the exchange as middleware, so every action passes through it first.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
@@ -138,12 +141,15 @@ const storePieces = <>
       ...carve.unit(heldTradesSource, 'const markedAgainstLastShown ='), lines.blank,
       ...carve.unit(heldTradesSource, 'const rowsComparedAgainst ='), lines.blank,
       ...carve.unit(heldTradesSource, 'const markedAgainstWhatTheLiveTableShowed ='), lines.blank,
-      ...carve.unit(heldTradesSource, 'export const heldTrades =')
+      ...carve.unit(heldTradesSource, 'export const heldTrades ='), lines.blank,
+      ...carve.between(marketReadsSource, 'lookbackRows: ({trades})', 'lookbackRows: ({trades})')
     ]}/></PieceCode>
-    <PieceNote when="Runs each time the state changes.">The rows are worked out when they are asked for. The store
-      keeps only the rows last shown, so each number can say which way the newest trades moved it. Until the next
-      delivery after the recent past arrives, is refused or is never asked for, the table marks and counts against
-      dashes, since dashes are what it showed while it waited.</PieceNote>
+    <PieceNote when="Runs each time the state changes.">The rows are worked out when they are asked for. <code
+      className="monospaced">lookbackRows</code> is the <Term word="read">read</Term> that asks for them, so the table
+      asks the store a question and never works the answer out itself. The store keeps only the rows last
+      shown, so each number can say which way the newest trades moved it. Until the next delivery after the recent past
+      arrives, is refused or is never asked for, the table marks and counts against dashes, since dashes are what it
+      showed while it waited.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
@@ -179,6 +185,18 @@ const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     {storePieces}
     <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(tradingSource, 'export const Trading')}/></PieceCode>
+      <PieceNote when="Runs when the page arrives, and again each time the state changes.">How React follows the
+        store. <code className="monospaced">Trading</code> is a <Term word="provider">provider</Term>. It gets the store
+        from <code className="monospaced">useExchange</code>, a <Term word="hook">hook</Term> that builds it once, with
+        the exchange as its middleware. <code className="monospaced">useSyncExternalStore</code> is React’s own hook for
+        reading a store kept outside React. It subscribes to the store, and draws <code
+        className="monospaced">Trading</code> again each time the state changes. Its last argument is the state React
+        draws from when the site is built into HTML, before any trade has arrived. The provider passes the state and
+        the dispatch to every component inside it. The same code builds the vanilla build’s store. Only what subscribes
+        to it differs.</PieceNote>
+    </Piece>
+    <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(liveSnapshotSource, 'export const useLiveSnapshot ='), lines.blank,
         ...carve.between(liveTableSource, '<td className={numberCellLook} data-ticked={row.trades.ticked}>',
@@ -205,7 +223,8 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(fillSource, 'const fill =')
       ]}/></PieceCode>
       <PieceNote when="Runs once, when the frame loads. What it subscribes runs each time the state changes.">The frame
-        builds a store of its own over a socket of its own. Each time the state changes, it writes the rows. When
+        builds a store of its own over a socket of its own, with the same code that builds the React build’s store. Only
+        what subscribes to it differs. Each time the state changes, it writes the rows. When
         what it holds changes, it tells its page, for the path above the window and the line under the table, and it
         answers its page’s ask once the frame has loaded. It says under the table when the feed stopped or the market
         refused the recent past.</PieceNote>
@@ -236,7 +255,8 @@ const tradePathCode = [tradePathComponentPath, tradePathStepLookPath, tradePathN
 const workingCode: Record<World, readonly string[]> = {
   react: [inItsWorldPath, tradesHeldByTheStorePath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
     ...tradePathCode, tradesHeldSaidPath, headerCellLookPath, rowHeaderLookPath, numberCellLookPath,
-    directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveSnapshotSource.path, marketReadPath,
+    directionWordPath, useTableSnapshotPath, tableSnapshotPath, tradingSource.path, useExchangePath,
+    marketContextPath, liveSnapshotSource.path, marketReadPath,
     stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
     tradePathCssPath, surfaceCss.path],
   vanilla: [inItsWorldPath, tradesHeldByTheFramePath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
@@ -270,6 +290,5 @@ export const LiveTablePart: FC = () => <>
       an old one leaves it, while the session only grows.</p>
     <TheCode/>
   </LiveExhibit>
-  <StoreRecipe/>
   <WhatWePutInFrontOfTheTrader/>
 </>;

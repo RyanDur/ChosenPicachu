@@ -9,7 +9,6 @@ export {DesignAsk} from './DesignAsk';
 export {TablesStories} from './TablesStories';
 export {Term} from './Term';
 export {TradePath} from './TradePath';
-export {StoreRecipe} from './StoreRecipe';
 export {StoryThisPartBuilds} from './StoryThisPartBuilds';
 export {HowWeWillKnow} from './HowWeWillKnow';
 export {WhatWePutInFrontOfTheTrader} from './WhatWePutInFrontOfTheTrader';

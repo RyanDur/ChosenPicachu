@@ -6,11 +6,11 @@ import {foldLook} from './foldLook';
 import {foldBarLook} from './foldBarLook';
 import {foldCardLook} from './foldCardLook';
 
-type Told = PropsWithChildren<{titleId: string; can: string; soThat: string; open?: boolean}>;
+type Told = PropsWithChildren<{titleId: string; can: string; soThat: string}>;
 
-export const Story: FC<Told> = ({titleId, can, soThat, children, open}) =>
+export const Story: FC<Told> = ({titleId, can, soThat, children}) =>
   <li tabIndex={-1}>
-    <details className={foldLook} open={open} aria-labelledby={titleId}>
+    <details className={foldLook} aria-labelledby={titleId}>
       <CountedSteps>
         <summary className={foldBarLook}>
           <hgroup className={classes.of('story', foldCardLook)}>

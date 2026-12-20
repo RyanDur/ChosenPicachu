@@ -1,13 +1,12 @@
-import {render, waitFor} from '@testing-library/react';
+import {render} from '@testing-library/react';
 import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
-import {stillTable} from '@pages/Demos/Tables/Builds/__test_support/still-table';
-import {explanation, listings, recipeFolds} from '@pages/Demos/Recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/Recipe';
+import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
 import {headingsOver} from '@__test_support/headings-over';
-import {outOfReadingOrder} from '@__test_support/reading-order';
 
 const theNeed = 'Start with the need';
 const theNeedsPage = demosAt('tables/the-need-and-its-clues');
@@ -24,7 +23,6 @@ const theStory = 'The story';
 const theStillTablesPage = demosAt('tables/the-still-table');
 const theLiveTable = 'Watch the market live';
 const theLiveExhibit = 'The table, kept current by a store';
-const theStoreStory = 'A table the trader can rearrange keeps a store of its own';
 const theLiveTablesPage = demosAt('tables/the-live-table-and-the-store');
 const standingStill = 'The table, standing still';
 
@@ -701,6 +699,9 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Tables/DirectionWord.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/DirectionWord.tsx'],
         ['StillTable/useTableSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/useTableSnapshot.ts'],
         ['StillTable/table-snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/table-snapshot.ts'],
+        ['Trading/Trading.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/Trading/Trading.tsx'],
+        ['Trading/useExchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/Trading/useExchange.ts'],
+        ['Trading/MarketContext.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/Trading/MarketContext.ts'],
         ['LiveTable/useLiveSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/useLiveSnapshot.ts'],
         ['Trading/useMarketRead.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/Trading/useMarketRead.ts'],
         ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
@@ -775,30 +776,13 @@ describe('the tables tab’s parts, each on its own page', () => {
       ]);
     });
 
-  test('the part Watch the market live should tell the table’s own store as a story, open', async () => {
+  test('the part Watch the market live should say how React follows the store, and when', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
 
     await tablesTab.place();
 
-    expect(recipeFolds.fold(demoPage.part(theLiveTable), theStoreStory)).toHaveAttribute('open');
-  });
-
-  test('the part Watch the market live should show the live table before the table’s own store story', async () => {
-    render(<TestApp at={theLiveTablesPage}/>);
-
-    await tablesTab.place();
-
-    const live = demoPage.part(theLiveTable);
-    expect(outOfReadingOrder([
-      stillTable.regionIn(live),
-      recipeFolds.fold(live, theStoreStory)
-    ])).toEqual([]);
-  });
-
-  test('the part Watch the market live should tell the table’s own store in the vanilla world too', async () => {
-    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
-
-    expect(await demoPage.findTitle(theStoreStory)).toBeInTheDocument();
+    expect(listings.steps(listings.headed(demoPage.part(theLiveTable), listingHeadings.script)))
+      .toContainEqual(['How React follows the store', 'Runs when the page arrives, and again each time the state changes.']);
   });
 
   test('should title the part Watch the market live with its tab', async () => {
@@ -854,15 +838,12 @@ describe('a link saved to a story when it was on the tables tab', () => {
     expect(appAddress.fragment()).toBe('');
   });
 
-  test('should land on the store story a saved link points at, on its page', async () => {
+  test('should open the part Watch the market live at its top when a saved link points at the store story', async () => {
     const old = demosAt('tables', '?living=store');
     render(<TestApp at={`${old}#living-store-story`}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(theLiveTablesPage);
-    await tablesTab.place();
-    const store = recipeFolds.fold(demoPage.part(theLiveTable), theStoreStory);
-    await waitFor(() => expect(recipeFolds.itemOf(store)).toHaveFocus());
-    expect(appAddress.fragment()).toBe('#living-store-story');
+    expect(appAddress.fragment()).toBe('');
   });
 
   test('should open the page of the story its place points to, whatever story it names, without a place that page lacks',

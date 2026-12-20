@@ -55,10 +55,9 @@ test('a reader who follows a link out of the part Watch the market live and come
 test.describe('a reader with script turned off', () => {
   test.use({javaScriptEnabled: false});
 
-  test('finds the store story of the part Watch the market live open as its page first draws', async ({page}) => {
+  test('reads how React follows the store in the part Watch the market live', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
 
-    await expect(page.getByRole('group', {name: 'A table the trader can rearrange keeps a store of its own'}))
-      .toHaveAttribute('open');
+    await expect(page.getByText('How React follows the store.')).toBeVisible();
   });
 });

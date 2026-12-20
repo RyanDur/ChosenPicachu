@@ -104,22 +104,22 @@ const tables: Record<Tutorial, FC> = {
   resize: WidenedTable
 };
 
-const StartsWhereTheStoreWasBuilt: FC = () => {
-  const startingAt = tableParts.told(tableTutorials.startingPart);
-  const to = tableParts.addressOf(tableTutorials.startingPart);
+const StartsWithBothStoresBuilt: FC = () => {
+  const {ordinal, name} = tableParts.told('the-live-table-and-the-store');
   return <p className="paragraph">
-    This tutorial starts where part {startingAt.ordinal} of the tables tab,
-    “<DemoLink to={to}>{startingAt.name}</DemoLink>”, ends,
-    with the page’s store, the table’s own store, and the actions each takes through its dispatch. If those are
-    new to you, read that part first.
+    This tutorial starts with two stores already built. Part {ordinal} of the tables tab,
+    “<DemoLink to={tableParts.addressOf('the-live-table-and-the-store')}>{name}</DemoLink>”, builds the page’s store,
+    and part {tableTutorials.ordinalOf('column')},
+    “<DemoLink to={tableTutorials.addressOf('column')}>{tableTutorials.nameOf('column')}</DemoLink>”, builds the
+    table’s own. If either is new to you, read that part first.
   </p>;
 };
 
 const openings: Record<Tutorial, FC> = {
   column: ColumnOpening,
   row: RowOpening,
-  menu: StartsWhereTheStoreWasBuilt,
-  resize: StartsWhereTheStoreWasBuilt
+  menu: StartsWithBothStoresBuilt,
+  resize: StartsWithBothStoresBuilt
 };
 
 export const TutorialPage: FC = () =>

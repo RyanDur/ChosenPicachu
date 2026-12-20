@@ -1,6 +1,6 @@
 import {Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {accordions, chartsPage, fingerTap, foldsAFingerLeavesShut, galleryPage, popoverExhibit, recordPage, siteFrame, tablesDemo, zIndexTab} from './__test_support';
+import {accordions, chartsPage, fingerTap, foldsAFingerLeavesShut, galleryPage, popoverExhibit, recordPage, siteFrame, whichCardIsOnTop, zIndexTab} from './__test_support';
 const opensFromAFingerOnItsName = async (page: Page, name: string): Promise<void> => {
   await page.goto('demos/accordions/');
   const fold = accordions.tab(page).htmlAloneFold(name);
@@ -87,13 +87,15 @@ const opensTheGallerySettings = async (page: Page): Promise<void> => {
   await expect(gallery.sheet).toBeVisible();
 };
 
-const opensEveryHowIBuiltItFold = async (page: Page): Promise<void> => {
-  await page.goto('demos/tables/the-live-table-and-the-store/');
+const opensTheAnswer = async (page: Page): Promise<void> => {
+  await page.goto('demos/z-index/why-a-fixed-banner-still-loses/');
   await siteFrame(page).hydrated();
-  const reveals = tablesDemo(page).howIBuiltIt;
-  await expect(reveals.first()).toBeVisible();
+  const asking = whichCardIsOnTop(page);
+  await expect(asking.answer).toBeHidden();
 
-  expect(await foldsAFingerLeavesShut(page, await reveals.all())).toEqual([]);
+  await fingerTap(page, asking.summary);
+
+  await expect(asking.answer).toBeVisible();
 };
 
 const closesABanner = async (page: Page): Promise<void> => {
@@ -132,8 +134,7 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
 
   test('opens the gallery settings from a finger that lands just off their tile', ({page}) => opensTheGallerySettings(page));
 
-  test('opens every how I built it fold on the part Watch the market live from a finger that lands just off its bar',
-    ({page}) => opensEveryHowIBuiltItFold(page));
+  test('opens the answer to which card is on top from a finger that lands just off show the answer', ({page}) => opensTheAnswer(page));
 
   test('closes basalt, open at load in the accordion in HTML alone, from a finger that lands just off its name', ({page}) => closesBasaltFromAFingerOnItsName(page));
 

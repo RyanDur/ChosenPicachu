@@ -142,7 +142,7 @@ describe('the table tutorials, each on its own page', () => {
     ]);
   });
 
-  test('a tutorial’s page should link to the part Watch the market live, where it starts, with the build carried and both stories open',
+  test('the tutorial Order the rows by a measure should link to the part that builds the page’s store, with the build carried',
     async () => {
       const from = demosAt('tables/menu', '?demos-world=vanilla');
       render(<TestApp at={from}/>);
@@ -151,6 +151,16 @@ describe('the table tutorials, each on its own page', () => {
 
       expect(await appAddress.movedOnFrom(from))
         .toBe(demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'));
+    });
+
+  test('the tutorial Order the rows by a measure should link to the part that builds the table’s own store, with the build carried',
+    async () => {
+      const from = demosAt('tables/menu', '?demos-world=vanilla');
+      render(<TestApp at={from}/>);
+
+      await tablesTab.follow('Move a column');
+
+      expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables/column', '?demos-world=vanilla'));
     });
 
   test('the build chosen on the tables tab should carry into the tutorial it opens', async () => {
