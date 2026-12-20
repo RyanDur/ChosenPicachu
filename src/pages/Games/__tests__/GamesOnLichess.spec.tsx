@@ -28,6 +28,8 @@ const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1
 
 const afterTwoMoves = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
 
+const endedAfterTwoMoves = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1';
+
 const secondsInAnHour = 3600;
 
 const aBrowserHolding = (...games: readonly KeptGame[]): FreshBrowser => {
@@ -248,8 +250,8 @@ describe('a player’s games on Lichess', () => {
 
   test('should come in one run with the finished games kept here, the newest first', async () => {
     listedGames.areAt(lichess, {finished: [
-      listedGames.finished({id: 'newest01', lastMoveAt: 9, lastFen: afterTwoMoves}),
-      listedGames.finished({id: 'oldest01', lastMoveAt: 1, lastFen: afterOneMove})
+      listedGames.finished({id: 'newest01', lastMoveAt: 9, lastFen: endedAfterTwoMoves, moves: 'e4 e5'}),
+      listedGames.finished({id: 'oldest01', lastMoveAt: 1})
     ]});
 
     opensTheDashboard(aBrowserHolding({...local, ending: {type: 'drawn'}}));

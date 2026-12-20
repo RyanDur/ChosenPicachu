@@ -1,4 +1,4 @@
-import {asyncFailure, maybe, Maybe, Result} from '@ryandur/sand';
+import {asyncFailure, has, maybe, Maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
 import {decoded, http, HTTPError} from '@transport';
@@ -59,6 +59,7 @@ const over = schema.object({
     status: schema.string,
     lastMoveAt: schema.number,
     lastFen: schema.string,
+    moves: schema.string,
     players: schema.object({required: opponents.seats})
   },
   optional: {winner: side, ...lichessClock.finished}
@@ -81,9 +82,13 @@ const goingIn = (written: unknown): Maybe<GameGoing> =>
       fen.readFrom(stands).map((position): GameGoing =>
         ({id, side: color, level, position, playersTimeLeft: timeLeftAt(speed, secondsLeft)})));
 
+// Lichess numbers the move in every `lastFen` as the first, so the moves themselves are counted
+const endedAt = (lastFen: string, moves: string): Maybe<Position> => fen.readFrom(lastFen)
+  .map((position): Position => ({...position, movesPlayed: moves.split(' ').filter(move => has(move)).length}));
+
 const finishedIn = (line: string): Maybe<GameFinished> =>
-  keptJson.readBy(over)(line).mBind(({id, players, status, winner, lastMoveAt: lastPlayed, lastFen, ...timed}) =>
-    opponents.sittingIn(players).and(fen.readFrom(lastFen)).mBind(([playing, position]) =>
+  keptJson.readBy(over)(line).mBind(({id, players, status, winner, lastMoveAt: lastPlayed, lastFen, moves, ...timed}) =>
+    opponents.sittingIn(players).and(endedAt(lastFen, moves)).mBind(([playing, position]) =>
       maybe(reportedEnding.from({status, winner, toMove: position.turn}))
         .map((ending): GameFinished => ({
           id, ...playing, clock: lichessClock.ofAFinishedGame(timed).orElse(undefined), position, ending, lastPlayed
@@ -103,7 +108,7 @@ const finishedOnes = new URLSearchParams({
   rated: 'false',
   perfType: 'ultraBullet,bullet,blitz,rapid,classical,correspondence',
   lastFen: 'true',
-  moves: 'false',
+  moves: 'true',
   tags: 'false'
 }).toString();
 

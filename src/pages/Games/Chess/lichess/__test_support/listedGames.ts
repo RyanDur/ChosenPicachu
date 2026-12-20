@@ -18,6 +18,7 @@ type Finished = Pick<Going, 'id' | 'level' | 'side'> & {
   readonly winner?: Side;
   readonly lastMoveAt?: number;
   readonly lastFen?: string;
+  readonly moves?: string;
   readonly timed?: Written;
 };
 
@@ -32,6 +33,9 @@ type Sent = {
 };
 
 const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+
+// Lichess numbers the move in every `lastFen` as the first, however long the game
+const endedAfterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
 
 const player = {user: {name: 'Ryan_D', id: 'ryan_d'}, rating: 1500};
 
@@ -48,11 +52,12 @@ const goingAgainstAPerson = (): Written =>
   ({...going({id: 'aPerson1'}), source: 'friend', opponent: {id: 'iris_mori', username: 'iris_mori', rating: 1498}});
 
 const finished = ({
-  id = 'iet0Heir', level = 3, side = 'white', status = 'mate', winner = side, lastMoveAt = 1, lastFen = afterOneMove, timed
+  id = 'iet0Heir', level = 3, side = 'white', status = 'mate', winner = side, lastMoveAt = 1,
+  lastFen = endedAfterOneMove, moves = 'e4', timed
 }: Finished = {}): Written => ({
   ...timed,
   id, rated: false, variant: 'standard', speed: 'correspondence', perf: 'correspondence', createdAt: 1, lastMoveAt,
-  status, source: 'ai', winner, lastFen, lastMove: 'e2e4',
+  status, source: 'ai', winner, moves, lastFen, lastMove: 'e2e4',
   players: side === 'white' ? {white: player, black: {aiLevel: level}} : {white: {aiLevel: level}, black: player}
 });
 

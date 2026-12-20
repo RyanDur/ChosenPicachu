@@ -116,6 +116,14 @@ describe('the games a player has on Lichess', () => {
     expect((await listed())?.finished.map(({id}) => id)).toEqual(['iet0Heir']);
   });
 
+  test('should count the moves a finished game had', async () => {
+    listedGames.areAt(lichess, {finished: [listedGames.finished({
+      lastFen: 'rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 1', moves: 'e4 e5 f4'
+    })]});
+
+    expect((await listed())?.finished.map(({position}) => position.movesPlayed)).toEqual([3]);
+  });
+
   test('should leave out a game it cannot read, and list the rest', async () => {
     listedGames.areAt(lichess, {finished: [
       {...listedGames.finished(), lastFen: 'no position'}, listedGames.finished({id: 'iet0Heir'})
@@ -147,7 +155,7 @@ describe('the games a player has on Lichess', () => {
         authorization: 'Bearer lio_madeUp',
         asked: {
           max: '50', rated: 'false', perfType: 'ultraBullet,bullet,blitz,rapid,classical,correspondence',
-          lastFen: 'true', moves: 'false', tags: 'false'
+          lastFen: 'true', moves: 'true', tags: 'false'
         }
       }
     ]);
