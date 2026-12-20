@@ -45,9 +45,10 @@ const OneState: FC = () => {
           <Says>The page’s <Term word="provider">provider</Term>, Trading, creates its store once, with the exchange
             as its middleware, and subscribes to it. The charts and the tables below the provider read the same trades
             and the same arrangement.</Says>
-          <Says>A <Term word="hook">hook</Term> builds the page’s store with the exchange, and its
-            one <Term word="effect">effect</Term> dispatches the request when the page arrives and the release when it
-            leaves.</Says>
+          <Says>A <Term word="hook">hook</Term> builds the page’s store with the exchange. Its
+            one <Term word="effect">effect</Term> asks for the feed once React has taken over the page that was built
+            ahead of time, and lets the feed go when the reader leaves. A trade that arrived any sooner would make React
+            start that first draw again.</Says>
           <Says><code className="monospaced">useDragSortable</code> creates the table’s own store once, empty, and every
             part inside <code className="monospaced">DragSortable</code>,
             the provider, reads and writes through that one.</Says>
