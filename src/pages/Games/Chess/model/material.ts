@@ -1,4 +1,5 @@
-import {Kind} from './pieces';
+import {not} from '@ryandur/sand';
+import {Kind, pieces, Side} from './pieces';
 import {Placement} from './placement';
 import {squares} from './squares';
 
@@ -14,4 +15,20 @@ const isTooLittle = (placed: Placement): boolean =>
   [...placed.values()].every(({kind}) => tooWeakAlone.includes(kind))
     && (placed.size <= 3 || onlyBishopsOnOneShade(placed));
 
-export const material = {isTooLittle};
+const besideTheKing = (placed: Placement, side: Side): readonly Kind[] =>
+  [...placed.values()].filter(piece => piece.side === side && piece.kind !== 'king').map(({kind}) => kind);
+
+const isOneKnight = (kinds: readonly Kind[]): boolean => kinds.length === 1 && kinds[0] === 'knight';
+
+// a lone knight, or bishops on one shade, give checkmate only when a piece of the other side shuts its own king in
+const canGiveCheckmate = (placed: Placement, side: Side): boolean => {
+  const own = besideTheKing(placed, side);
+  const others = besideTheKing(placed, pieces.otherSide(side));
+  if (own.length === 0) return false;
+  if (isOneKnight(own)) return others.some(kind => kind !== 'queen');
+  if (own.every(kind => kind === 'bishop'))
+    return not(onOneShade(placed)) || others.some(kind => kind === 'knight' || kind === 'pawn');
+  return true;
+};
+
+export const material = {isTooLittle, canGiveCheckmate};
