@@ -4,6 +4,13 @@ import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet} from '../model'
 import {GameKind} from '../kept';
 import {GoTo} from './useMoveShown';
 
+type TheDraw = {
+  readonly isOffered: boolean;
+  readonly said: string;
+  readonly accepts: () => void;
+  readonly declines: () => void;
+};
+
 type TheGame = {
   id: string;
   kind: GameKind;
@@ -22,6 +29,7 @@ type TheGame = {
   warned: string;
   isResigning: boolean;
   resigns: () => void;
+  draw: TheDraw;
   dispatch: Dispatch<GameAction>;
 };
 
@@ -29,5 +37,6 @@ export const TheGame = createContext<TheGame>({
   id: '', kind: {type: 'local'}, played: game.start, hasCaughtUp: false, movesMadeHere: 0,
   reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '',
   goTo: () => undefined, slideTo: () => undefined, playing: false, playOrStop: () => undefined,
-  warned: '', isResigning: false, resigns: () => undefined, dispatch: () => undefined
+  warned: '', isResigning: false, resigns: () => undefined,
+  draw: {isOffered: false, said: '', accepts: () => undefined, declines: () => undefined}, dispatch: () => undefined
 });

@@ -5,24 +5,30 @@ import {game, Game, GameAction, Move, SoFar} from '../model';
 import {TimeLeft} from '../clock';
 import {NotKept} from '../kept';
 import {WhyNotTaken} from '../lichess';
+import {drawNotAnswered} from './drawNotAnswered';
+import {DrawAsked, Draws, draws} from './draws';
 import {GameClock, gameClock} from './gameClock';
 import {notPlayed} from './notPlayed';
 import {notResigned} from './notResigned';
 import {
-  ClockResumed, Followed, KeepingTold, NotPlayed, NotResigned, openGameChange, OutMove, PageHidden, PageLeft,
-  Resigning, TimePassed, TimeTold
+  AskedAboutADraw, ClockResumed, DrawNotTaken, DrawTaken, Followed, KeepingTold, NotPlayed, NotResigned, openGameChange,
+  OutMove, PageHidden, PageLeft, Resigning, TimePassed, TimeTold
 } from './openGameChange';
 
 type PlayedElsewhere = Extract<GameAction, {type: 'playedElsewhere'}>;
 
 type TimeAction = TimePassed | PageHidden | PageLeft | ClockResumed | TimeTold;
 
-type OpenGameAction = GameAction | KeepingTold | Followed | NotPlayed | Resigning | NotResigned | TimeAction;
+type DrawAction = AskedAboutADraw | DrawTaken | DrawNotTaken;
+
+type OpenGameAction =
+  GameAction | KeepingTold | Followed | NotPlayed | Resigning | NotResigned | DrawAction | TimeAction;
 
 export type OpenGame = {
   readonly played: Game;
   readonly out?: OutMove;
   readonly isResigning: boolean;
+  readonly draws: Draws;
   readonly hasHeardFromLichess: boolean;
   readonly notKept?: NotKept;
   readonly newlyNotKept: boolean;
@@ -39,6 +45,7 @@ type Opening = {
   readonly now?: () => number;
   readonly plays?: (move: Move) => Result.Async<void, WhyNotTaken>;
   readonly resigns?: () => Result.Async<void, WhyNotTaken>;
+  readonly asksAboutADraw?: (asked: DrawAsked) => Result.Async<void, WhyNotTaken>;
 };
 
 export type OpenGameStore = Store<OpenGame, OpenGameAction> & {
@@ -58,10 +65,14 @@ const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 
   notPlayed: (): boolean => false,
   resigning: (): boolean => false,
   notResigned: (): boolean => false,
+  askedAboutADraw: (): boolean => false,
+  drawTaken: (): boolean => false,
+  drawNotTaken: (): boolean => false,
   clockResumed: (): boolean => false,
   timeTold: (): boolean => false,
   playedElsewhere: (): boolean => false,
-  playedOn: (): boolean => false
+  playedOn: (): boolean => false,
+  standingTold: (): boolean => false
 }).orElse(true);
 
 const settledMoves = ({out, played}: OpenGame): readonly Move[] =>
@@ -133,12 +144,38 @@ const judgedByLichess = (open: OpenGame): OpenGame => open.played.judge === 'lic
   ? open
   : {...open, played: {...open.played, judge: 'lichess'}};
 
-const followed = (found: OpenGame, {soFar}: Followed): OpenGame => {
+const withDraws = (before: OpenGame, open: OpenGame, told: Draws): OpenGame => {
+  const isNews = told.declined !== open.draws.declined
+    && open.played.lastHappening === before.played.lastHappening;
+  return {...(isNews ? playedOn(open, game.standingTold()) : open), draws: told};
+};
+
+// Lichess ends every draw the same way, and an offer that stood with no move after it says which were agreed
+const endedAsAgreed = (open: OpenGame, {soFar, offered}: Followed): SoFar => {
+  const {moves, ending} = soFar;
+  const isDrawn = maybe(ending).map(({type}) => type === 'drawnWithNoReason').orElse(false);
+  const isAgreed = isDrawn && game.areSameMoves(settledMoves(open), moves)
+    && draws.stands(draws.heardFrom(open.draws, {offered, moves, shown: moves}));
+  return isAgreed ? {moves, ending: {type: 'drawn'}} : soFar;
+};
+
+const caughtUpWith = (found: OpenGame, soFar: SoFar): OpenGame => {
   const open = judgedByLichess(found);
   const isFirst = not(open.hasHeardFromLichess) && open.played.lastHappening.type === 'started';
   const changes = not(game.areSameMoves(open.played.moves, soFar.moves));
   return {...(isFirst && changes ? openedAt(open, soFar) : broughtUpTo(open, soFar)), hasHeardFromLichess: true};
 };
+
+const followed = (found: OpenGame, heard: Followed): OpenGame => {
+  const {soFar: {moves}, offered} = heard;
+  const open = caughtUpWith(found, endedAsAgreed(found, heard));
+  return withDraws(found, open, draws.heardFrom(open.draws, {offered, moves, shown: open.played.moves}));
+};
+
+const drawNotTaken = (open: OpenGame, {asked, why}: DrawNotTaken): OpenGame =>
+  open.draws.asked !== asked || has(open.played.ending)
+    ? open
+    : {...playedOn(open, game.explained(drawNotAnswered.said(why))), draws: draws.notTaken(open.draws)};
 
 type Reduced<Action> = (open: OpenGame, action: Action) => OpenGame;
 
@@ -156,11 +193,15 @@ const reducedWith = (
     playedOn: (further): OpenGame => playedOn(open, further),
     sentBack: (back): OpenGame => playedOn(open, back),
     explained: (explaining): OpenGame => playedOn(open, explaining),
+    standingTold: (telling): OpenGame => playedOn(open, telling),
     playedElsewhere: (elsewhere): OpenGame => caughtUp(open, elsewhere),
     followed: (following): OpenGame => followed(open, following),
     notPlayed: ({out, why}): OpenGame => open.out === out
       ? {...playedOn(open, game.sentBack(out.after, notPlayed.said(why))), out: undefined}
       : open,
+    askedAboutADraw: ({asked}): OpenGame => ({...open, draws: draws.asking(open.draws, asked)}),
+    drawTaken: ({asked}): OpenGame => withDraws(open, open, draws.taken(open.draws, asked, open.played.moves)),
+    drawNotTaken: (refused): OpenGame => drawNotTaken(open, refused),
     timePassed: ({at}): OpenGame => readAt(open, at),
     pageHidden: ({at}): OpenGame => readAt(open, at),
     pageLeft: ({at}): OpenGame => withClock(readAt(open, at), {readAt: undefined}),
@@ -210,11 +251,12 @@ const readingTheClockFirst = (now: () => number): Middleware<OpenGame, OpenGameA
 };
 
 export const openGame = (
-  {opened, isKept, keep, plays, resigns, clock, now = Date.now}: Opening
+  {opened, isKept, keep, plays, resigns, asksAboutADraw, clock, now = Date.now}: Opening
 ): OpenGameStore => {
   const initial: OpenGame = {
     played: opened,
     isResigning: false,
+    draws: draws.none,
     hasHeardFromLichess: false,
     newlyNotKept: false,
     everKept: isKept,
@@ -240,6 +282,13 @@ export const openGame = (
   held.subscribe((previous, current, dispatch) => {
     if (previous.isResigning || not(current().isResigning)) return;
     maybe(resigns).map(resign => resign().onFailure(why => dispatch(openGameChange.notResigned(why))));
+  });
+  held.subscribe((previous, current, dispatch) => {
+    const {asked} = current().draws;
+    maybe(asked === previous.draws.asked ? undefined : asked).and(maybe(asksAboutADraw))
+      .map(([sent, asks]) => asks(sent)
+        .onSuccess(() => dispatch(openGameChange.drawTaken(sent)))
+        .onFailure(why => dispatch(openGameChange.drawNotTaken(sent, why))));
   });
   return Object.freeze({
     get state() {

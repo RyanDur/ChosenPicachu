@@ -151,7 +151,9 @@ const movesAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/
 
 const resignationsAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/:id/resign`, 'id');
 
+const drawAnswersAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/:id/draw/:answer`, 'answer');
+
 export const lichessGame = {
-  person, someoneWithoutAnAccount, movesAt, resignationsAt, state, offersADraw, declinesTheDraw, timesSent, full,
-  streamsAt, answersWith, refuses
+  person, someoneWithoutAnAccount, movesAt, resignationsAt, drawAnswersAt, state, offersADraw, declinesTheDraw,
+  timesSent, full, streamsAt, answersWith, refuses
 };

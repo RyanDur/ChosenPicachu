@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {game, scoreSheet, SoFar} from '../model';
 import {clockInTheAddress, useClockChosen} from '../clock';
@@ -8,6 +8,7 @@ import {usePlayer} from '../lichess';
 import {chessPlaces} from '../chessPlaces';
 import {gameSetUp} from '../gameSetUp';
 import {openedGame} from '../openedGame';
+import {draws} from './draws';
 import {WhyBehind} from './following';
 import {gameClock} from './gameClock';
 import {notKept} from './notKept';
@@ -29,7 +30,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const {gameOn, isKept, keep, onPlayedElsewhere} = useKeptGames();
   const {position, behind, isFollowedInAnotherTab} = useFollowedGame();
   const {kindOr} = useGameKind(id);
-  const {playsMove, resignsGame} = usePlayer();
+  const {playsMove, resignsGame, agreesToADraw, declinesADraw} = usePlayer();
   const keptSoFar = isKept(id);
   const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(chessPlaces.boardParam);
   const {clock} = useClockChosen();
@@ -44,7 +45,8 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     keep: ({moves, ending, timeLeft, everKept}) =>
       keep({...kind, id, lastPlayed: Date.now(), moves, ending, timeLeft}, {everKept}),
     plays: gameSetUp.isPlayedHere(kind) ? undefined : move => playsMove({id, move}),
-    resigns: () => resignsGame(id)
+    resigns: () => resignsGame(id),
+    asksAboutADraw: asked => asked === 'declining' ? declinesADraw(id) : agreesToADraw(id)
   }));
   const open = useSyncExternalStore(store.subscribe, () => store.state, () => store.state);
   const nameTheGame = useEffectEvent(() => {
@@ -61,9 +63,10 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   [id, onPlayedElsewhere, store]);
 
   useEffect(() => {
-    maybe(position).map(({moves, ending, timeLeft}) => {
+    maybe(position).map(({moves, ending, timeLeft, side, drawOfferedBy}) => {
       maybe(timeLeft).map(left => store.dispatch(openGameChange.timeTold(left, Date.now())));
-      store.dispatch(openGameChange.followed({moves, ending}));
+      store.dispatch(openGameChange.followed({moves, ending}, maybe(drawOfferedBy)
+        .map(by => ({by, isPlayers: by === side})).orElse(undefined)));
     });
   }, [position, store]);
 
@@ -75,6 +78,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
   const mayBeBehind = maybe(ended ? undefined : behind).map(why => behindSaid[why]).orElse('');
+  const drawSaid = draws.said(open.draws, played.moves);
   const theGame = {
     id,
     kind,
@@ -86,7 +90,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     sheet,
     moveShown: at,
     heard: sentences.joined(
-      whenJustGoneTo(sheet.after(at).said).orElse(gameSetUp.heard(kind, reading)),
+      whenJustGoneTo(sheet.after(at).said).orElse(gameSetUp.heard(kind, reading, drawSaid)),
       sentences.joined(notKept.heard(open, keptSoFar), mayBeBehind)
     ),
     goTo,
@@ -96,6 +100,12 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     warned: sentences.joined(notKept.said(open, keptSoFar), mayBeBehind),
     isResigning: open.isResigning,
     resigns: () => store.dispatch(openGameChange.resigning()),
+    draw: {
+      isOffered: not(ended) && draws.isOffered(open.draws, played.moves),
+      said: drawSaid,
+      accepts: () => store.dispatch(openGameChange.askedAboutADraw('accepting')),
+      declines: () => store.dispatch(openGameChange.askedAboutADraw('declining'))
+    },
     dispatch: store.dispatch
   };
   return <TheGame.Provider value={theGame}>{children}</TheGame.Provider>;

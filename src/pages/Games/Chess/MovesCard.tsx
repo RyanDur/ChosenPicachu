@@ -2,6 +2,7 @@ import {FC, useEffect, useRef} from 'react';
 import {has, maybe} from '@ryandur/sand';
 import {BackThroughTheGame} from './BackThroughTheGame';
 import {useChessGame} from './Context';
+import {DrawOffer} from './DrawOffer';
 import {GameMenu} from './GameMenu';
 import {gameSetUp} from './gameSetUp';
 import {movesCardId} from './movesCardId';
@@ -10,7 +11,7 @@ import {MovesSoFar} from './MovesSoFar';
 import './MovesCard.css';
 
 export const MovesCard: FC = () => {
-  const {kind, played, movesMadeHere, reading, moveShown, playing, warned} = useChessGame();
+  const {kind, played, movesMadeHere, reading, moveShown, playing, warned, draw} = useChessGame();
   const movesCard = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -23,8 +24,9 @@ export const MovesCard: FC = () => {
       <h3><span id="chess-moves-name" className="serif sub-title bold">Moves</span>{reading.hasEnded() &&
         <> <span className="paragraph muted-ink">{moveShown} of {played.moves.length}</span></>}</h3>
       <GameMenu/>
-      <p className="moves-card-said paragraph muted-ink">{gameSetUp.said(kind, reading)}</p>
+      <p className="moves-card-said paragraph muted-ink">{gameSetUp.said(kind, reading, draw.said)}</p>
       {has(warned) && <p className="moves-card-said paragraph muted-ink">{warned}</p>}
+      <DrawOffer/>
     </header>
     <MovesSoFar key={movesMadeHere}/>
     {reading.hasEnded() && <BackThroughTheGame/>}
