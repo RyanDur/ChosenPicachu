@@ -79,13 +79,13 @@ describe('a draw the other player offers', () => {
     expect(await drawOffer.saidUnderTheBoard()).toEqual([]);
   });
 
-  test('should be gone when they take it back', async () => {
+  test('should be gone, and said to be declined, when the player declines it in another place', async () => {
     const {stream} = await isOfferedADraw();
 
-    stream.sends(lichessGame.state(oneMoveEach));
+    stream.sends(lichessGame.declinesTheDraw('white'));
 
     await noOfferIsShown();
-    expect(await chessBoard.resultSaid('Your move. You play white.')).toBeVisible();
+    expect(await chessBoard.resultSaid('You declined the draw. Your move. You play white.')).toBeVisible();
   });
 
   test('should be gone once the game has ended', async () => {
@@ -235,9 +235,9 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
     expect(await drawOffer.saidOnTheCard()).toEqual([]);
   });
 
-  test('should say nothing of it when they have taken the offer back', async () => {
+  test('should say nothing of it when the player has declined the offer in another place', async () => {
     const {stream} = await isAccepted();
-    stream.sends(lichessGame.state(oneMoveEach));
+    stream.sends(lichessGame.declinesTheDraw('white'));
     await waitFor(async () => expect(await chessBoard.menuOffers()).toContain('Offer a draw'));
 
     await heldClock.moves(6 * aSecond);
@@ -286,6 +286,8 @@ describe('an accepted draw on a board that has been open a while', () => {
 });
 
 describe('declining a draw', () => {
+  const notSent = 'Lichess did not answer, so your answer may not have been sent.';
+
   test('should tell Lichess no', async () => {
     const {answering} = await isOfferedADraw();
 
@@ -320,6 +322,18 @@ describe('declining a draw', () => {
     stream.sends(lichessGame.declinesTheDraw('white'));
 
     expect(await chessBoard.resultSaid('You declined the draw. Your move. You play white.')).toBeVisible();
+  });
+
+  test('should say so when Lichess tells of it after it did not answer', async () => {
+    const {stream, answering} = await isOfferedADraw();
+    await drawOffer.declines();
+    await answering.goesSilent();
+    await chessBoard.resultSaid(notSent);
+
+    stream.sends(lichessGame.declinesTheDraw('white'));
+
+    expect(await chessBoard.resultSaid('You declined the draw. Your move. You play white.')).toBeVisible();
+    expect(chessBoard.saidIfAny(notSent)).not.toBeInTheDocument();
   });
 
   test('should no longer be said after the player’s next move', async () => {

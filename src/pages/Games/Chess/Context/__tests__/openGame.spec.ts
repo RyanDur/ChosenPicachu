@@ -1,6 +1,7 @@
 import {asyncFailure, asyncSuccess, success} from '@ryandur/sand';
 import {store} from '@components/store';
 import {game, Game} from '../../model';
+import {draws} from '../draws';
 import {openGame} from '../openGame';
 import {openGameChange} from '../openGameChange';
 
@@ -163,5 +164,50 @@ describe('a pawn on the last row of an open game on Lichess', () => {
     open.dispatch(openGameChange.followed({moves: before}));
 
     expect(open.state.played.promoting).toEqual({from: 'b7', to: 'a8'});
+  });
+});
+
+describe('a decline Lichess did not answer', () => {
+  const kingsPawn = {from: 'e2', to: 'e4'} as const;
+  const knight = {from: 'g8', to: 'f6'} as const;
+  const offered = {by: 'white', isPlayers: false} as const;
+
+  const declinedInSilence = () => {
+    const open = openGame({
+      opened: game.start,
+      isKept: false,
+      keep: () => success(undefined),
+      plays: () => asyncSuccess(undefined)
+    });
+    open.dispatch(openGameChange.followed({moves: [kingsPawn]}, offered));
+    open.dispatch(openGameChange.askedAboutADraw('declining'));
+    open.dispatch(openGameChange.drawNotTaken('declining', 'silent'));
+    return open;
+  };
+
+  const saidOf = ({state}: ReturnType<typeof openGame>) => draws.said(state.draws, state.played.moves, 'iris_mori');
+
+  test('should be the player’s when Lichess sends the game without the offer', () => {
+    const open = declinedInSilence();
+
+    open.dispatch(openGameChange.followed({moves: [kingsPawn]}));
+
+    expect(saidOf(open)).toBe('You declined the draw.');
+  });
+
+  test('should not be said of an offer the player’s move turned down', () => {
+    const open = declinedInSilence();
+
+    open.dispatch(openGameChange.followed({moves: [kingsPawn, knight]}, offered));
+
+    expect(saidOf(open)).toBe('');
+  });
+
+  test('should not be said when their move and the offer’s end arrive together', () => {
+    const open = declinedInSilence();
+
+    open.dispatch(openGameChange.followed({moves: [kingsPawn, knight]}));
+
+    expect(saidOf(open)).toBe('');
   });
 });
