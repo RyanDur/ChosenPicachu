@@ -178,6 +178,14 @@ describe('a challenge that waits for a friend', () => {
     expect(signIn.address()).toBe(`${Paths.games}?games-board=Xe0KZgVJ#chess-game`);
   });
 
+  test('should say there is a link to the game with the news that they accepted', async () => {
+    const {body} = await isWaitingFor();
+
+    body.sends({done: 'accepted'});
+
+    expect(await newGame.gameLinkSaid()).toBeVisible();
+  });
+
   test('should offer no game while it waits', async () => {
     await isWaitingFor();
 
