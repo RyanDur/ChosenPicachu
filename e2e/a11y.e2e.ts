@@ -69,7 +69,7 @@ test('a player’s own boards and the anonymous ones have no accessibility viola
   await playerSeat.signsIn(page);
   await page.getByRole('button', {name: 'Copy to my boards'}).click();
   await expect(page.getByRole('list', {name: 'Your boards'})).toBeVisible();
-  // the press scrolls the page, and axe faults a control the sticky header then covers in part
+  // axe's target-size rule counts a control the press's scroll leaves part-way under the sticky tab bar as too small
   await page.mouse.wheel(0, -3000);
   await expect.poll(() => documentScrollY(page)).toBe(0);
 
