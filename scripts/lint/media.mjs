@@ -1,4 +1,4 @@
-import {is, not} from '@ryandur/sand';
+import {is, maybe, not} from '@ryandur/sand';
 import {existsSync, readFileSync} from 'node:fs';
 import {join, relative} from 'node:path';
 
@@ -27,31 +27,70 @@ const spelledOut = query => query
   .replace(/ \)/g, ')')
   .replace(/ ?, ?/g, ', ');
 
+/** @typedef {{name: string, query: string}} CustomMedia */
+
 /**
- * @param {string} list
- * @returns {string[]}
+ * @param {string} condition
+ * @returns {(media: CustomMedia) => boolean}
  */
-const queriesOfList = list => spelledOut(list).split(', ').map(query => query.split(' and ').toSorted().join(' and '));
+const isReadBy = condition => ({name}) => condition === `(${name.toLowerCase()})`;
+
+/**
+ * @param {string[][]} before
+ * @param {string[][]} next
+ * @returns {string[][]}
+ */
+const everyPairOf = (before, next) => before.flatMap(conditions => next.map(more => [...conditions, ...more]));
+
+/**
+ * @param {string} condition
+ * @param {CustomMedia[]} customMedia
+ * @returns {string[][]}
+ */
+const writtenOutFully = (condition, customMedia) => maybe(customMedia.find(isReadBy(condition)))
+  .map(read => conditionsIn(read.query, customMedia.filter(other => other !== read)))
+  .orElse([[condition]]);
 
 /**
  * @param {string} list
- * @param {string} written
+ * @param {CustomMedia[]} customMedia
+ * @returns {string[][]}
+ */
+const conditionsIn = (list, customMedia) => spelledOut(list).split(', ').flatMap(query => query.split(' and ')
+  .map(condition => writtenOutFully(condition, customMedia))
+  .reduce(everyPairOf, [[]]));
+
+/**
+ * @param {string} list
+ * @param {CustomMedia[]} customMedia
+ * @returns {string[]}
+ */
+const queriesStoodFor = (list, customMedia) => conditionsIn(list, customMedia)
+  .map(conditions => [...new Set(conditions)].toSorted().join(' and '));
+
+/**
+ * @param {string[]} queries
+ * @param {string[]} others
  * @returns {boolean}
  */
-const holdsEveryQueryOf = (list, written) => {
-  const queries = queriesOfList(list);
-  return queriesOfList(written).every(query => queries.includes(query));
-};
+const holdsAll = (queries, others) => others.every(query => queries.includes(query));
 
 /**
- * A definition can read another name, and a sheet can write out that name's query or keep the name.
- * @param {string} query
- * @param {{name: string, query: string}[]} defined
+ * @param {string} list
+ * @param {CustomMedia[]} customMedia
  * @returns {string[]}
  */
-const spellingsOf = (query, defined) => [query, ...defined
-  .filter(({name}) => query.includes(`(${name})`))
-  .flatMap(read => spellingsOf(query.replaceAll(`(${read.name})`, read.query), defined.filter(other => other !== read)))];
+const namesWrittenOut = (list, customMedia) => {
+  const queries = queriesStoodFor(list, customMedia);
+  const readByName = spelledOut(list).split(', ').filter(query => customMedia.some(isReadBy(query)))
+    .map(name => queriesStoodFor(name, customMedia));
+  const writtenOut = customMedia
+    .map(({name, query}) => ({name, stoodFor: queriesStoodFor(query, customMedia)}))
+    .filter(({stoodFor}) => holdsAll(queries, stoodFor) && not(readByName.some(read => holdsAll(read, stoodFor))));
+  const isPartOfAnother = ({stoodFor}) => writtenOut.some(other =>
+    other.stoodFor.length > stoodFor.length && holdsAll(other.stoodFor, stoodFor));
+  return writtenOut.filter(media => not(isPartOfAnother(media))).map(({name}) => name);
+};
 
 /**
  * @param {string} query
@@ -191,10 +230,8 @@ const namedBreakpointsRule = (primary, {
     .filter(name => not(customMedia.some(media => media.name === name)))
     .map(namedBreakpointsMessages.undefinedCustomMedia)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
-  mediaQueries.forEach(query => customMedia
-    .filter(media => spellingsOf(media.query, customMedia)
-      .some(spelling => holdsEveryQueryOf(mediaListOf(query), spelling)))
-    .map(({name}) => namedBreakpointsMessages.writtenOut(name))
+  mediaQueries.forEach(query => namesWrittenOut(mediaListOf(query), customMedia)
+    .map(namedBreakpointsMessages.writtenOut)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   const broken = queries.flatMap(breakpointsIn);
   ownBreakpoints.filter(listed => not(broken.includes(listed))).forEach(listed =>

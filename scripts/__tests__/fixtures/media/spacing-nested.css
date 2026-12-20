@@ -1,0 +1,14 @@
+:root {
+  --no-gutters: 600px;
+  --nav-in-a-row: 1100px;
+  --search-under-the-title: 600px;
+  --room-to-stand-open: 600px;
+  --phone-held-upright: 600px;
+  --phone-on-its-side: 1100px;
+}
+
+@custom-media --phone (width <= 600px), (width <= 1100px) and (height <= 600px);
+@custom-media --sideways-window (orientation: landscape);
+@custom-media --low-window (width <= 1100px) and (height <= 600px);
+@custom-media --low-sideways (width <= 1100px) and (height <= 600px) and (--sideways-window);
+@custom-media --phone-sideways (--phone) and (--sideways-window);
