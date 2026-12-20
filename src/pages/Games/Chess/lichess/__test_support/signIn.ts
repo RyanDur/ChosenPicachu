@@ -32,9 +32,9 @@ const notSecure: Varied = page => ({
 
 const siteBrowser = (): FreshBrowser => freshBrowser('https://site.test');
 
-const visits = (at: string, browser: FreshBrowser, page: Tab): Visit => {
+const visits = (at: string, browser: FreshBrowser, page: Tab, cameFrom?: string): Visit => {
   const leftBefore = page.wentTo().length;
-  const {unmount} = render(createElement(TestApp, {at, page}));
+  const {unmount} = render(createElement(TestApp, {at, page, cameFrom}));
   return {
     browser,
     page,
@@ -47,6 +47,9 @@ const visits = (at: string, browser: FreshBrowser, page: Tab): Visit => {
 
 const gamesAt = (at: string, varied = asItIs, browser = siteBrowser()): Visit =>
   visits(at, browser, varied(browser.tab()));
+
+const gamesAfter = (cameFrom: string, at: string, browser: FreshBrowser): Visit =>
+  visits(at, browser, browser.tab(), cameFrom);
 
 const player = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Account, ${name}`});
 
@@ -176,7 +179,7 @@ const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
 export const signIn = {
-  siteBrowser, gamesAt, asItIs, notSecure,
+  siteBrowser, gamesAt, gamesAfter, asItIs, notSecure,
   keepsNothing: storageRefused.altogether,
   keepsOnlyForTheTab: storageRefused.onTheComputer,
   forgetsNothing: storageRefused.whenRemoving,

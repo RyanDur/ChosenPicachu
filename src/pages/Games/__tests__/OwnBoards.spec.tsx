@@ -1,5 +1,6 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
+import {appAddress} from '@__test_support/address';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
@@ -150,6 +151,21 @@ describe('whose a kept chess game is', () => {
     await chessDashboard.boardsHeading();
     expect(signIn.address()).toBe(Paths.games);
     expect(chessDashboard.saysIfAny(anothersSaid)).toBeNull();
+  });
+
+  test('should stay at a player’s game, and say whose it is, when they go Back to it after signing out on the dashboard', async () => {
+    const browser = aBrowserHolding({...afterOneMove, owner: 'Ryan_D'});
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    signIn.gamesAfter(theGame, Paths.games, browser);
+    signIn.accessTaken();
+    await signIn.opensTheAccount();
+    await signIn.signsOut();
+    await signIn.opener();
+
+    await appAddress.back();
+
+    expect(await chessDashboard.says(anothersSaid)).toBeVisible();
+    expect(signIn.address()).toBe(theGame);
   });
 
   test('should go on keeping a player’s game when they press Sign out', async () => {

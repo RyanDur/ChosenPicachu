@@ -14,7 +14,7 @@ type KeptGames = Pick<TheShelf, 'keep' | 'copy' | 'remove' | 'onPlayedElsewhere'
   readonly gameOn: (id: string) => Maybe<KeptGame>;
   readonly isKept: (id: string) => boolean;
   readonly isAnothers: (id: string) => boolean;
-  readonly isOfWhoJustLeft: (id: string) => boolean;
+  readonly isYours: (id: string) => boolean;
   readonly whenRead: (show: () => ReactElement) => ReactElement | null;
 };
 
@@ -22,18 +22,18 @@ const nothingKept: Shelf = {games: [], unreadable: []};
 
 export const useKeptGames = (): KeptGames => {
   const {read, keep, copy, remove, onPlayedElsewhere} = useContext(TheShelf);
-  const {signedInAs, justSignedOutAs} = usePlayer();
+  const {signedInAs} = usePlayer();
   const isSeen = ownership.letsSee(signedInAs());
-  const wasSeen = ownership.letsSee(justSignedOutAs());
   const {games, unreadable} = read.map(found => found.orElse(nothingKept)).orElse(nothingKept);
   const seen = games.filter(isSeen);
+  const yours = seen.filter(({owner}) => has(owner));
   const anonymous = seen.filter(({owner}) => not(has(owner)));
   return {
     keep,
     copy,
     remove,
     onPlayedElsewhere,
-    yours: seen.filter(({owner}) => has(owner)),
+    yours,
     anonymous,
     isAnonymous: id => anonymous.some(kept => kept.id === id),
     unreadable,
@@ -41,7 +41,7 @@ export const useKeptGames = (): KeptGames => {
     gameOn: id => maybe(seen.find(kept => kept.id === id)),
     isKept: id => seen.some(kept => kept.id === id),
     isAnothers: id => games.some(kept => kept.id === id && not(isSeen(kept))),
-    isOfWhoJustLeft: id => games.some(kept => kept.id === id && has(kept.owner) && wasSeen(kept)),
+    isYours: id => yours.some(kept => kept.id === id),
     whenRead: show => read.map(() => show()).orNull()
   };
 };
