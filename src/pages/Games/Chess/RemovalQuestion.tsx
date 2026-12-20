@@ -1,9 +1,12 @@
 import {FC} from 'react';
+import {useChessGame} from './Context';
 import {copyings, useCopying} from './copying';
+import {gameSetUp} from './gameSetUp';
 import {removals, useRemoval} from './removal';
 import './RemovalQuestion.css';
 
 export const RemovalQuestion: FC = () => {
+  const {kind} = useChessGame();
   const {removal, dispatch} = useRemoval();
   const {dispatch: dispatchCopying} = useCopying();
   const keepsIt = (): void => {
@@ -13,7 +16,7 @@ export const RemovalQuestion: FC = () => {
   const refusals = removals.refusals(removal);
   return <form>
     <fieldset className="removal-question borderless">
-      <legend className="removal-asked paragraph bold">Remove this game? It cannot be brought back.</legend>
+      <legend className="removal-asked paragraph bold">{gameSetUp.removalAsked(kind)}</legend>
       <button type="button" autoFocus onClick={keepsIt}
         className="board-link card hairline-outline rounded-corners paragraph attentive reachable">Keep it</button>
       <button type="submit"

@@ -6,7 +6,7 @@ import {removalQuestion} from '../Chess/__test_support/removalQuestion';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/kept';
 
-const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
+const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
 const aBrowserHolding = (game: KeptGame): FreshBrowser => {
   const browser = signIn.siteBrowser();

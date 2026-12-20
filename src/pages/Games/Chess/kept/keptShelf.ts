@@ -3,12 +3,10 @@ import {ids} from '@components';
 import {store} from '@components/store';
 import type {Page} from '@page';
 import {StorageRefusal} from '../storageRefusal';
-import {KeptGame, keptGames, Shelf} from './keptGames';
+import {KeptGame, keptGames, PlayedGame, Shelf} from './keptGames';
 import {ShelfChange, shelfChange} from './shelfChange';
 
 export type NotKept = StorageRefusal | 'removed';
-
-type PlayedGame = Omit<KeptGame, 'owner'>;
 
 export type KeptShelf = {
   readonly subscribe: (changed: () => void) => () => void;

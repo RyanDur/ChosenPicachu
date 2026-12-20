@@ -14,9 +14,10 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const {gameOn, isKept, keep, onPlayedElsewhere} = useKeptGames();
   const keptSoFar = isKept(id);
   const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(chessPlaces.boardParam);
+  const [kind] = useState(() => openedGame.kindOf(gameOn(id)));
   const [store] = useState(() => openGame({
     opened: openedGame.from(gameOn(id)),
-    keep: ({moves, ending}) => keep({id, lastPlayed: Date.now(), moves, ending})
+    keep: ({moves, ending}) => keep({...kind, id, lastPlayed: Date.now(), moves, ending})
   }));
   const open = useSyncExternalStore(store.subscribe, () => store.state, () => store.state);
   const nameTheGame = useEffectEvent(() => {
@@ -35,6 +36,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
   const theGame = {
     id,
+    kind,
     played,
     movesWhenLastPlayedHere: open.movesWhenLastPlayedHere,
     reading,

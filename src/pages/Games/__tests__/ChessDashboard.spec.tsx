@@ -7,10 +7,10 @@ import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
 import {KeptGame, keptGames} from '../Chess/kept';
 
-const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
+const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
 const afterTwoMoves: KeptGame = {
-  id: 'two', lastPlayed: 2, moves: [{from: 'd2', to: 'd4'}, {from: 'd7', to: 'd5'}]
+  type: 'local', id: 'two', lastPlayed: 2, moves: [{from: 'd2', to: 'd4'}, {from: 'd7', to: 'd5'}]
 };
 
 const aBrowserHolding = (...games: readonly KeptGame[]): Tab => {
