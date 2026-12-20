@@ -140,7 +140,7 @@ jobs:
           only=()
           if [ "$DRAFT" = true ]; then
             started=$(git merge-base HEAD "$BASE")
-            if ! git diff --name-only "$started" HEAD | grep -qvE '^src/|^docs/|^[^/]*\.md$'; then
+            if ! git diff --name-only "$started" HEAD | grep -qvE '^src/|^docs/|\.md$'; then
               only=(--changed "$started" --passWithNoTests)
             fi
           fi
