@@ -2,7 +2,7 @@ import {http as handle, HttpResponse} from 'msw';
 import {http, HTTPError} from '..';
 import type {HTTPMethod} from '../http';
 import {faker} from '@faker-js/faker';
-import {failure, Result, success} from '@ryandur/sand';
+import {asyncFailure, failure, Result, success} from '@ryandur/sand';
 import {server} from '@__test_support/server';
 
 const testObject = {foo: faker.lorem.words()};
@@ -369,8 +369,8 @@ describe('http', () => {
     test('hands over each line as it comes', async () => {
       const body = answersWithABody();
       const {heard, hear} = heardFrom();
-      const answer = postedTo().mBind(read => read(hear));
-      await postedTo().value;
+      const answered = await postedTo().value;
+      const answer = answered.either(read => read(hear), asyncFailure<HTTPError, void>);
       body.sends('one\n');
       await vi.waitFor(() => expect(heard).toEqual(['one']));
 
