@@ -303,6 +303,20 @@ describe('following a game on Lichess', () => {
     ]));
   });
 
+  test('should go on with the game when the other player writes the name of Lichess’s first line', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+    stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
+    stream.sends({type: 'chatLine', room: 'player', username: 'iris_mori', text: 'gameFull'});
+
+    stream.sends(lichessGame.state('e2e4'));
+
+    await vi.waitFor(() => expect(news).toMatchObject([
+      {type: 'position', moves: []}, {type: 'position', moves}
+    ]));
+  });
+
   test('should tell the moves that are left when one is taken back', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const {news} = follows();
