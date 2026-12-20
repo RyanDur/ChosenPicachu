@@ -16,7 +16,7 @@ import {standingLook} from './standingLook';
 
 export const KeptBoard: FC = () => {
   const {id, kind, tags, movesPlayed, hasEnded, said, timeLeftSaid} = useStillGame();
-  const {mayBeListed} = useOnlineGames();
+  const isRemovable = not(useOnlineGames().mayBeListed(id, kind));
   const {removal, dispatch} = useRemoval();
   const {dispatch: dispatchCopying} = useCopying();
   const asksToRemove = (): void => {
@@ -41,13 +41,13 @@ export const KeptBoard: FC = () => {
             className="board-time card club-outlined rounded-corners caption steady-figures">{timeLeftSaid}</span></>}
       </p>}
     <p className="caption" id={movesPlayedId}>{movesCounted.said(movesPlayed)} played.</p>
-    {removals.asksAbout(removal, id) ? <RemovalQuestion/> : <section className="board-ways">
+    {isRemovable && removals.asksAbout(removal, id) ? <RemovalQuestion/> : <section className="board-ways">
       <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
         hasEnded ? 'card hairline-outline attentive' : 'club-pressable bold')}
       to={chessPlaces.toGame(id)} leaving={chessPlaces.leftAtTheBoard}
       aria-describedby={gameInWords}>{hasEnded ? 'Replay' : 'Continue'}</CarriedLink>
       <CopyToYourBoards aria-describedby={gameInWords}/>
-      {not(mayBeListed(id, kind)) && <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={asksToRemove}
+      {isRemovable && <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={asksToRemove}
         aria-describedby={gameInWords}
         className="board-remover muted-ink underlined unfilled borderless rounded-corners paragraph attentive reachable">Remove</button>}
     </section>}
