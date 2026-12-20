@@ -4,8 +4,8 @@ import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
 import {
-  chartsPage, chessDashboard, chessGame, friendsTab, openAChessGame, playerSeat, recordPage, standInFriends,
-  standInGames, standInLichess, violationsOf
+  chartsPage, chessDashboard, chessGame, documentScrollY, friendsTab, openAChessGame, playerSeat, recordPage,
+  standInFriends, standInGames, standInLichess, violationsOf
 } from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -69,6 +69,9 @@ test('a player’s own boards and the anonymous ones have no accessibility viola
   await playerSeat.signsIn(page);
   await page.getByRole('button', {name: 'Copy to my boards'}).click();
   await expect(page.getByRole('list', {name: 'Your boards'})).toBeVisible();
+  // the press scrolls the page, and axe faults a control the sticky header then covers in part
+  await page.mouse.wheel(0, -3000);
+  await expect.poll(() => documentScrollY(page)).toBe(0);
 
   const results = await new AxeBuilder({page}).withTags(standards).analyze();
 
