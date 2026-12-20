@@ -31,6 +31,16 @@ const signedInAt = async (address: string): Promise<void> => {
   visitsAgain(address);
 };
 
+const signedInWhileFollowing = async (friend: string): Promise<void> => {
+  followedPlayers.areAt([followedPlayers.someone(friend)]);
+  followedPlayers.areAround({});
+  followedPlayers.playedAt({});
+  await signedInOnline();
+  await friendsTab.opens('Friends');
+  await friendsTab.row(friend);
+  await friendsTab.opens('Games');
+};
+
 const isWaitingFor = async (friend = 'iris_mori') => {
   const answer = lichessChallenge.answersAt(lichess);
   const visit = await signedInOnline();
@@ -248,6 +258,39 @@ describe('challenging a friend from the New game card', () => {
     lichessChallenge.refusedAt(lichess, 400);
     server.use(http.get(`${lichess}/api/user/:name`, () => HttpResponse.json({error: 'Not found'}, {status: 404})));
     await signedInOnline();
+    await newGame.forFriend('nobody_here');
+
+    await newGame.challenges();
+
+    expect(await newGame.says('Lichess has no player named nobody_here.')).toBeVisible();
+  });
+
+  test('should take a refusal as the friend’s when the player follows them', async () => {
+    lichessChallenge.refusedAt(lichess, 400);
+    server.use(http.get(`${lichess}/api/user/:name`, () => HttpResponse.json({error: 'Not found'}, {status: 404})));
+    await signedInWhileFollowing('iris_mori');
+    await newGame.forFriend('iris_mori');
+
+    await newGame.challenges();
+
+    expect(await newGame.says('iris_mori is not accepting challenges.')).toBeVisible();
+  });
+
+  test('should take a refusal as the friend’s when the player follows them under other capitals', async () => {
+    lichessChallenge.refusedAt(lichess, 400);
+    server.use(http.get(`${lichess}/api/user/:name`, () => HttpResponse.json({error: 'Not found'}, {status: 404})));
+    await signedInWhileFollowing('iris_mori');
+    await newGame.forFriend('Iris_Mori');
+
+    await newGame.challenges();
+
+    expect(await newGame.says('Iris_Mori is not accepting challenges.')).toBeVisible();
+  });
+
+  test('should look the name up when the player follows only others', async () => {
+    lichessChallenge.refusedAt(lichess, 400);
+    server.use(http.get(`${lichess}/api/user/:name`, () => HttpResponse.json({error: 'Not found'}, {status: 404})));
+    await signedInWhileFollowing('tom_vale');
     await newGame.forFriend('nobody_here');
 
     await newGame.challenges();

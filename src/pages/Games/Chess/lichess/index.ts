@@ -7,6 +7,7 @@ export type {GameNews} from './followedGame';
 export {gamesMissingFor, type WhyMissing} from './gamesMissingFor';
 export type {GameOnLichess, GamesListed} from './gamesOnLichess';
 export {lichessGameId} from './lichessGameId';
+export {lichessIds} from './lichessIds';
 export {noneListed} from './noneListed';
 export type {Opponent, Opponents} from './opponents';
 export {PlayerContext} from './PlayerContext';

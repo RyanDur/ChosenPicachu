@@ -6,6 +6,7 @@ import {challenges, useChallenge} from './challenging';
 import {chessPlaces} from './chessPlaces';
 import {ClockChoice} from './ClockChoice';
 import {FriendField} from './FriendField';
+import {useListedFriends} from './friends';
 import {KeptWhere} from './KeptWhere';
 import {ColorAsked} from './lichess';
 import {useNewGameClock} from './newGameClock';
@@ -41,6 +42,7 @@ export const NewGame: FC = () => {
   const {start, asksFor} = useComputerGame();
   const {challenge, sends, choosesAnotherGame, whenAccepted} = useChallenge();
   const {clock} = useNewGameClock();
+  const {isListed} = useListedFriends();
   const {isTooFast} = useTooFastOnline();
   const friendForm = useId();
 
@@ -51,7 +53,7 @@ export const NewGame: FC = () => {
 
   const challengesThem = (): void => {
     if (isTooFast) return;
-    sends({friend, isListed: false, color, clock});
+    sends({friend, isListed: isListed(friend), color, clock});
   };
 
   const choosing = <Chosen,>(chooses: (chosen: Chosen) => void) => (chosen: Chosen): void => {
