@@ -5,7 +5,9 @@ import type {Page} from '@page';
 import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
 import {ColorAsked, computerGame, StartedGame, WhyNotStarted} from './computerGame';
+import {followedGame, GameNews} from './followedGame';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
+import {oneTab} from './oneTab';
 import {requests} from './requests';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
@@ -51,6 +53,9 @@ export type PlayerSignIn = {
   readonly startsComputerGame: (
     asked: GameAsked & {readonly lichess: string}
   ) => Result.Async<PlayersGame, WhyNotStarted>;
+  readonly followsComputerGame: (
+    asked: {readonly id: string; readonly lichess: string}, tell: (news: GameNews) => void
+  ) => () => void;
   readonly signsOut: (lichess: string) => void;
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
@@ -74,6 +79,11 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   }});
   const {ask} = requests();
   const readAgain = (): void => player.dispatch(seatChange.reread(read()));
+
+  const tokenRefused = (token: string): void => {
+    keptSignIn.forgetTokenIn(page, token);
+    readAgain();
+  };
 
   const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhySignedOut> => {
     const replaced = keptSignIn.tokensIn(page);
@@ -142,11 +152,16 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         computerGame.start({...asked, ask, token})
           .map((started): PlayersGame => ({...started, player: name}))
           .onFailure(why => {
-            if (why !== 'signInEnded') return;
-            keptSignIn.forgetTokenIn(page, token);
-            readAgain();
+            if (why === 'signInEnded') tokenRefused(token);
           })
     }).orElse(asyncFailure<WhyNotStarted, PlayersGame>('signInEnded')),
+    followsComputerGame: ({id, lichess}, tell) => unions.someCaseOf(player.state.seat, 'type', {
+      signedIn: ({who: {token}}): () => void => oneTab.follows({locks: page.navigator.locks, game: id}, () =>
+        followedGame.follow({lichess, token, id}, news => {
+          if (news.type === 'signInEnded') tokenRefused(token);
+          tell(news);
+        }))
+    }).orElse(() => undefined),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());
     },

@@ -3,7 +3,7 @@ import {notKept} from '../notKept';
 import {OpenGame} from '../openGame';
 
 const removedElsewhere: OpenGame = {
-  played: game.start, movesWhenLastPlayedHere: 0, notKept: 'removed', newlyNotKept: true
+  played: game.start, movesWhenLastPlayedHere: 0, notKept: 'removed', newlyNotKept: true, everKept: true
 };
 
 describe('what an open game says about not being kept', () => {

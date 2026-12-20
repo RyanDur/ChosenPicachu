@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {http, HttpResponse} from 'msw';
 import {environment} from '@transport';
 import {server} from '@__test_support/server';
+import {lichessGame} from '../lichess/__test_support/lichessGame';
 
 const card = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'New game'});
 
@@ -14,6 +15,7 @@ const chooses = async (group: string, words: string): Promise<void> => userEvent
 const start = `${environment.lichessDomain}/api/challenge/ai`;
 
 const lichessStarts = (id: string): Record<string, string>[] => {
+  lichessGame.streamsAt(environment.lichessDomain);
   const asked: Record<string, string>[] = [];
   server.use(http.post(start, async ({request}) => {
     asked.push(Object.fromEntries(new URLSearchParams(await request.text())));
@@ -32,6 +34,7 @@ const lichessAnswers = (status: number): string[] => {
 };
 
 const lichessHoldsItsAnswer = () => {
+  lichessGame.streamsAt(environment.lichessDomain);
   const heard: ((answer: Response) => void)[] = [];
   const told = new Promise<Response>(resolve => heard.push(resolve));
   const asked: string[] = [];

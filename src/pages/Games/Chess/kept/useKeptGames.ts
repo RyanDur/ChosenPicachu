@@ -1,7 +1,7 @@
 import {ReactElement, useContext} from 'react';
 import {has, Maybe, maybe, not} from '@ryandur/sand';
 import {usePlayer} from '../lichess';
-import {KeptGame, Shelf} from './keptGames';
+import {GameKind, KeptGame, Shelf} from './keptGames';
 import {ownership} from './ownership';
 import {TheShelf} from './theShelf';
 
@@ -15,6 +15,7 @@ type KeptGames = Pick<TheShelf, 'keep' | 'copy' | 'remove' | 'onPlayedElsewhere'
   readonly isKept: (id: string) => boolean;
   readonly isAnothers: (id: string) => boolean;
   readonly isYours: (id: string) => boolean;
+  readonly typeOf: (id: string) => Maybe<GameKind['type']>;
   readonly whenRead: (show: () => ReactElement) => ReactElement | null;
 };
 
@@ -42,6 +43,7 @@ export const useKeptGames = (): KeptGames => {
     isKept: id => seen.some(kept => kept.id === id),
     isAnothers: id => games.some(kept => kept.id === id && not(isSeen(kept))),
     isYours: id => yours.some(kept => kept.id === id),
+    typeOf: id => maybe(games.find(kept => kept.id === id)).map(({type}) => type),
     whenRead: show => read.map(() => show()).orNull()
   };
 };

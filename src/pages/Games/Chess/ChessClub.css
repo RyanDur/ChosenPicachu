@@ -9,8 +9,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--base-x-1_5);
     padding: var(--base-x-1_5) var(--base-x-3);
   }
+
+  .playing-whom { margin-inline-start: auto; }
 
   .moves-card-fold {
     margin-block: calc(var(--base-x-1_5) * -1);

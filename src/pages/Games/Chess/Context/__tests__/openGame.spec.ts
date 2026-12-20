@@ -10,6 +10,7 @@ describe('an open game', () => {
     const written = store<readonly Moves[], Moves>({slice: {initial: [], reduce: (all, moves) => [...all, moves]}});
     const open = openGame({
       opened: game.start,
+      isKept: false,
       keep: ({moves}) => {
         written.dispatch(moves);
         return success(undefined);

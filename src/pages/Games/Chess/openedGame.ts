@@ -8,7 +8,7 @@ const hasEnded = (kept: KeptGame): boolean => game.read(game.comeBackTo(kept)).h
 const local: GameKind = {type: 'local'};
 
 export const openedGame = {
-  kindOf: (kept: Maybe<KeptGame>): GameKind => kept.map(found => unions.caseOf(found, 'type', {
+  kindOf: (kept: Maybe<GameKind>): GameKind => kept.map(found => unions.caseOf(found, 'type', {
     local: (): GameKind => local,
     computer: ({type, level, side}): GameKind => ({type, level, side})
   })).orElse(local),

@@ -10,7 +10,7 @@ import {PromotionChoice} from './PromotionChoice';
 import {promotionId} from './promotionId';
 import {StepThroughTheGame} from './StepThroughTheGame';
 import {ChessNote} from './ChessNote';
-import {NotKeptNote} from './NotKeptNote';
+import {WarningNote} from './WarningNote';
 import {MovesCard} from './MovesCard';
 import {chessPlaces} from './chessPlaces';
 import {useListFollowingSteps} from './useListFollowingSteps';
@@ -37,7 +37,7 @@ export const ChessGame: FC = () => {
     <ChessSides/>
     <ChessBoard/>
     <StepThroughTheGame/>
-    <NotKeptNote/>
+    <WarningNote/>
     <ChessNote/>
     <MovesCard/>
     <output className="off-screen">{heard}</output>

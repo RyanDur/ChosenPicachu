@@ -1,9 +1,12 @@
+import {waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
+import {not} from '@ryandur/sand';
 import {server} from '@__test_support/server';
 
 type Line = Record<string, unknown>;
 
 type Stream = {
+  readonly isLive: () => boolean;
   readonly sends: (line: Line) => void;
   readonly staysOpen: () => void;
   readonly closes: () => void;
@@ -35,6 +38,7 @@ const streamsAt = (lichess: string) => {
         // a browser breaks the body off when its request is aborted, and msw does not
         request.signal.addEventListener('abort', breaks);
         opened.push({
+          isLive: () => not(request.signal.aborted),
           sends: line => body.enqueue(encoder.encode(`${JSON.stringify(line)}\n`)),
           staysOpen: () => body.enqueue(encoder.encode('\n')),
           closes: () => body.close(),
@@ -46,6 +50,11 @@ const streamsAt = (lichess: string) => {
   return {
     tokens,
     timesOpened: (): number => opened.length,
+    live: (): Promise<Stream> => waitFor(() => {
+      const live = opened.filter(({isLive}) => isLive());
+      expect(live).not.toHaveLength(0);
+      return live[live.length - 1];
+    }),
     opens: async (time: number): Promise<Stream> => {
       await vi.waitFor(() => expect(opened.length).toBeGreaterThanOrEqual(time));
       return opened[time - 1];

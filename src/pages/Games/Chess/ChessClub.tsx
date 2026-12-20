@@ -1,12 +1,12 @@
 import {FC, useEffect, useEffectEvent} from 'react';
 import {useNavigate} from 'react-router';
-import {not} from '@ryandur/sand';
+import {has, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Paths} from '@navigation';
 import {useCarriedAddress} from '@navigation/search-params';
 import {KeptGamesContext, useKeptGames} from './kept';
 import {usePlayer} from './lichess';
-import {ChessGameContext} from './Context';
+import {ChessGameContext, FollowedGameContext, useFollowedGame} from './Context';
 import {ChessDashboard} from './ChessDashboard';
 import {ChessGame} from './ChessGame';
 import {MovesCardFold} from './MovesCardFold';
@@ -18,6 +18,7 @@ import './ChessClub.css';
 const ChessRoom: FC = () => {
   const {asked, id} = useBoardAsked();
   const {isKept, isYours} = useKeptGames();
+  const {isOnLichess, position, unanswered} = useFollowedGame();
   const {onSignedOut} = usePlayer();
   const navigate = useNavigate();
   const plainDashboard = useCarriedAddress().without(chessPlaces.gameNames).toward(Paths.games).address;
@@ -26,15 +27,19 @@ const ChessRoom: FC = () => {
     if (isYours(asked)) void navigate(plainDashboard, {replace: true});
   });
   useEffect(() => onSignedOut(() => leavesYourGame()), [onSignedOut]);
-  const opens = asked === chessPlaces.newGame || isKept(asked);
+  const isThere = not(isOnLichess && unanswered === 'notFound');
+  const opens = asked === chessPlaces.newGame || has(position) || isKept(asked) && isThere;
   return <article className={classes.of('chess-club club-grounded', not(shown) && 'moves-card-away')}
     aria-labelledby="chess-club-name">
     <header className="chess-club-head club-filled inverse-ink">
       <h2 className="serif sub-title bold" id="chess-club-name">Chess club</h2>
+      {opens && isOnLichess && <p className="playing-whom paragraph">You against the computer</p>}
       {opens && <MovesCardFold/>}
     </header>
     {opens ? <ChessGameContext key={id} id={id}><ChessGame/></ChessGameContext> : <ChessDashboard/>}
   </article>;
 };
 
-export const ChessClub: FC = () => <KeptGamesContext><ChessRoom/></KeptGamesContext>;
+export const ChessClub: FC = () => <KeptGamesContext>
+  <FollowedGameContext><ChessRoom/></FollowedGameContext>
+</KeptGamesContext>;

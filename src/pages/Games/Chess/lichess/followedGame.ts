@@ -6,11 +6,13 @@ import {bearing} from './bearing';
 import {FollowingChange, followingChange} from './followingChange';
 import {gameLines, Opponents, Standing} from './gameLines';
 
-type Position = {readonly type: 'position'} & Opponents & Standing;
+export type Position = {readonly type: 'position'} & Opponents & Standing;
 
 type GameGone = {readonly type: 'signInEnded'} | {readonly type: 'notFound'};
 
-export type GameNews = Position | {readonly type: 'behind'} | GameGone;
+type Behind = {readonly type: 'behind'; readonly why: 'busy' | 'silent'};
+
+export type GameNews = Position | Behind | GameGone;
 
 type Asked = {readonly lichess: string; readonly token: string; readonly id: string};
 
@@ -79,7 +81,7 @@ const follow = ({lichess, token, id}: Asked, tell: (news: GameNews) => void): ()
     if (following.state.ended) return;
     maybe(goneFor[error]).either(gone, () => {
       following.dispatch(followingChange.dropped());
-      tell({type: 'behind'});
+      tell({type: 'behind', why: error === HTTPError.TOO_MANY_REQUESTS ? 'busy' : 'silent'});
       setTimeout(opens, millisecondsToWait(following.state.drops, error));
     });
   };
