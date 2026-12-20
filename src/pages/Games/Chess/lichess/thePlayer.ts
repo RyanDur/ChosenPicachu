@@ -2,7 +2,7 @@ import {createContext, ReactNode} from 'react';
 import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
 import {WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {GameNews} from './followedGame';
-import {FriendsListed, WhyNoFriends, WhyNotKnown} from './friendsOnLichess';
+import {FriendsListed, NowByName, WhyNoFriends, WhyNotKnown, WhyNotSeen} from './friendsOnLichess';
 import {WhyNotListed} from './gamesMissingFor';
 import {GamesListed} from './gamesOnLichess';
 import {KeptSignIn} from './keptSignIn';
@@ -30,6 +30,7 @@ export type ThePlayer = {
   readonly lastPlayedWith: (
     friend: string, leaving: AbortSignal
   ) => Result.Async<Maybe<number>, WhyNotKnown | 'signedOut'>;
+  readonly seesFriends: (names: readonly string[], leaving: AbortSignal) => Result.Async<NowByName, WhyNotSeen>;
   readonly signsOut: () => void;
   readonly signsOutOfBoth: () => void;
 };
@@ -51,6 +52,7 @@ export const ThePlayer = createContext<ThePlayer>({
   friendsPermission: () => 'notGiven',
   listsFriends: () => asyncFailure('signedOut'),
   lastPlayedWith: () => asyncFailure('signedOut'),
+  seesFriends: () => asyncFailure('silent'),
   signsOut: () => undefined,
   signsOutOfBoth: () => undefined
 });

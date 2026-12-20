@@ -1,9 +1,10 @@
 import {asyncFailure, asyncSuccess, has, maybe, Maybe, not, nothing, Result, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
-import {http, HTTPError} from '@transport';
+import {decoded, http, HTTPError} from '@transport';
 import {keptJson} from '../keptJson';
 import {bearing} from './bearing';
+import {idOf} from './idOf';
 import {patience} from './patience';
 import {Requests} from './requests';
 
@@ -17,12 +18,19 @@ export type WhyNoFriends = WhyNotAnswered | 'notPermitted';
 
 export type WhyNotKnown = WhyNotAnswered | 'unreadable';
 
-type Asked = {
+export type Now = 'playing' | 'online' | 'offline';
+
+export type NowByName = ReadonlyMap<string, Now>;
+
+export type WhyNotSeen = Exclude<WhyNotAnswered, 'signInEnded'>;
+
+type AskedByAnyone = {
   readonly lichessRequests: Requests;
   readonly lichess: string;
-  readonly token: string;
   readonly leaving: AbortSignal;
 };
+
+type Asked = AskedByAnyone & {readonly token: string};
 
 const someone = schema.object({
   required: {username: schema.string},
@@ -32,6 +40,13 @@ const someone = schema.object({
 });
 
 const played = schema.object({required: {lastMoveAt: schema.number}});
+
+const around = schema.array(schema.object({
+  required: {id: schema.string},
+  optional: {online: schema.boolean, playing: schema.boolean}
+}));
+
+const whyNotSeen: Partial<Record<HTTPError, WhyNotSeen>> = {[HTTPError.TOO_MANY_REQUESTS]: 'busy'};
 
 const whyNotAnswered: Partial<Record<HTTPError, WhyNotAnswered>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
@@ -92,4 +107,23 @@ const lastPlayedWith = (
         .orElse(asyncFailure('unreadable')));
 };
 
-export const friendsOnLichess = {list, lastPlayedWith};
+const nowIn = ({online = false, playing = false}: {readonly online?: boolean; readonly playing?: boolean}): Now => {
+  if (playing) return 'playing';
+  return online ? 'online' : 'offline';
+};
+
+const see = (
+  {lichessRequests, lichess, names, leaving}: AskedByAnyone & {readonly names: readonly string[]}
+): Result.Async<NowByName, WhyNotSeen> => {
+  const everyone = new URLSearchParams({ids: names.map(idOf).join()}).toString();
+  return lichessRequests.ask(() => http.get<unknown>(
+    `${lichess}/api/users/status?${everyone}`,
+    {signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)}
+  ))
+    .mBind(decoded.by(around))
+    .map((answered): NowByName => new Map(names.flatMap(name => maybe(answered.find(({id}) => id === idOf(name)))
+      .map((friend): readonly (readonly [string, Now])[] => [[name, nowIn(friend)]]).orElse([]))))
+    .or(error => asyncFailure<WhyNotSeen, NowByName>(maybe(whyNotSeen[error]).orElse('silent')));
+};
+
+export const friendsOnLichess = {list, lastPlayedWith, see};

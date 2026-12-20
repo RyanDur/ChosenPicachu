@@ -13,6 +13,7 @@
   --club-frost: rgb(244, 246, 249);
   --club-slate: rgb(102, 118, 138);
   --club-pearl: rgb(205, 214, 224);
+  --club-fern: rgb(46, 125, 50);
   --midnight: rgb(19, 28, 40);
   --ebony: rgb(20, 10, 8);
   --ivory: rgb(246, 236, 212);
@@ -164,6 +165,10 @@
   border: var(--hairline) solid var(--refusal-ink);
   box-shadow: 0 0 0 var(--hairline) var(--refusal-ink);
 }
+
+.club-around { background: var(--club-fern); }
+
+.club-away { background: var(--smoke); }
 
 .light-wood { background: var(--light-square-wood); }
 

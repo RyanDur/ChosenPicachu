@@ -1,7 +1,12 @@
 import type {BrowserContext} from '@playwright/test';
-import {maybe} from '@ryandur/sand';
+import {has, maybe} from '@ryandur/sand';
 
-type Followed = {readonly name: string; readonly rapid?: number; readonly daysAgo?: number};
+type Followed = {
+  readonly name: string;
+  readonly rapid?: number;
+  readonly daysAgo?: number;
+  readonly now?: 'online' | 'playing';
+};
 
 const millisecondsInADay = 86_400_000;
 
@@ -20,6 +25,11 @@ const lastGameWith = ({daysAgo}: Followed): readonly object[] =>
 
 const follows = async (context: BrowserContext, followed: readonly Followed[]): Promise<void> => {
   await context.route('**/lichess/api/rel/following', route => route.fulfill(lined(followed.map(someone))));
+  await context.route('**/lichess/api/users/status?*', route => {
+    const ids = maybe(new URL(route.request().url()).searchParams.get('ids')).orElse('').split(',');
+    return route.fulfill({json: followed.filter(({name}) => ids.includes(name)).map(({name, now}) =>
+      ({id: name, name, online: has(now), playing: now === 'playing'}))});
+  });
   await context.route('**/lichess/api/games/user/*', route => {
     const friend = new URL(route.request().url()).searchParams.get('vs');
     return route.fulfill(lined(followed.filter(({name}) => name === friend).flatMap(lastGameWith)));
@@ -27,6 +37,8 @@ const follows = async (context: BrowserContext, followed: readonly Followed[]): 
 };
 
 const named = ['marco_egret', 'iris_mori', 'quinn_young', 'vera_petrov', 'ana_lima', 'bjorn_dahl', 'chidi_okoro', 'dara_lynch'];
+
+const now = ['playing', 'online', undefined, undefined] as const;
 
 const daysAgo = [0, 1, 2, 8, 22, 31, undefined, 400];
 
@@ -39,7 +51,8 @@ export const standInFriends = {
   manyOf: (howMany: number): readonly Followed[] => Array.from({length: howMany}, (_, at) => ({
     name: at < named.length ? named[at] : `${named[at % named.length]}_${at}`,
     rapid: at % 4 === 3 ? undefined : 1400 + at * 17,
-    daysAgo: daysAgo[at % daysAgo.length]
+    daysAgo: daysAgo[at % daysAgo.length],
+    now: now[at % now.length]
   })),
   address: 'games/?games-tab=friends'
 };

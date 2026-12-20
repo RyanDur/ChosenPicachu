@@ -1,6 +1,6 @@
 export type {WhyNotStarted, WhyNotTaken} from './onlineGame';
 export {ApprovalQuestion} from './ApprovalQuestion';
-export type {Friend, FriendsListed, WhyNoFriends, WhyNotKnown} from './friendsOnLichess';
+export type {Friend, FriendsListed, Now, NowByName, WhyNoFriends, WhyNotKnown, WhyNotSeen} from './friendsOnLichess';
 export type {FriendsPermission, GameAsked} from './playerSignIn';
 export type {GameNews} from './followedGame';
 export {gamesMissingFor, type WhyMissing} from './gamesMissingFor';
