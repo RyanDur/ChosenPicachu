@@ -13,14 +13,23 @@ const asWhite: KeptGame = {
   moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]
 };
 
-const opensWith = (game: KeptGame, at: string): void => {
+const matedWithNoEndingKept: KeptGame = {...asWhite, moves: [
+  {from: 'f2', to: 'f3'}, {from: 'e7', to: 'e5'}, {from: 'g2', to: 'g4'}, {from: 'd8', to: 'h4'}
+]};
+
+const knightsOutAndBack: KeptGame['moves'] = [
+  {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'}
+];
+
+const opensWith = (game: KeptGame, at: string, ...others: readonly KeptGame[]): void => {
   const browser = signIn.siteBrowser();
-  keptGames.writeTo(browser.tab(), game);
+  [...others, game].forEach(one => keptGames.writeTo(browser.tab(), one));
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   signIn.gamesAt(at, signIn.asItIs, browser);
 };
 
-const opensTheDashboardWith = (game: KeptGame): void => opensWith(game, Paths.games);
+const opensTheDashboardWith = (game: KeptGame, ...others: readonly KeptGame[]): void =>
+  opensWith(game, Paths.games, ...others);
 
 const opensTheBoardWith = (game: KeptGame) => {
   const streams = lichessGame.streamsAt(environment.lichessDomain);
@@ -60,6 +69,21 @@ describe('a kept game against the computer', () => {
     expect(await chessDashboard.says('You resigned. The computer wins.')).toBeVisible();
   });
 
+  test('should say who won when its last move gave checkmate and no ending was kept', async () => {
+    opensTheDashboardWith(matedWithNoEndingKept);
+
+    expect(await chessDashboard.says('Checkmate. The computer wins.')).toBeVisible();
+  });
+
+  test('should come after the games still going when it ended in checkmate and no ending was kept', async () => {
+    opensTheDashboardWith({...matedWithNoEndingKept, lastPlayed: 2}, {...asWhite, id: 'aStillOn', lastPlayed: 1});
+
+    const [first, second] = await chessDashboard.cards('Your boards');
+
+    expect(first).toHaveTextContent('Your move');
+    expect(second).toHaveTextContent('Checkmate. The computer wins.');
+  });
+
   test('should be removed from this browser only, and say so', async () => {
     opensTheDashboardWith(asWhite);
 
@@ -94,6 +118,22 @@ describe('the board of a game against the computer', () => {
     ]});
 
     expect(await chessBoard.resultSaid('Check. Your move. You play white.')).toBeVisible();
+  });
+
+  test('should say who won before Lichess answers when it ended in checkmate and no ending was kept', async () => {
+    opensTheBoardWith(matedWithNoEndingKept);
+
+    expect(await chessBoard.resultSaid('Checkmate. The computer wins.')).toBeVisible();
+  });
+
+  test('should say the ending Lichess gives in place of the one its board shows', async () => {
+    const streams = opensTheBoardWith({...asWhite, moves: Array.from({length: 4}, () => knightsOutAndBack).flat()});
+    expect(await chessBoard.resultSaid('The same position has come up five times. The game is a draw.')).toBeVisible();
+
+    const played = Array.from({length: 4}, () => 'g1f3 g8f6 f3g1 f6g8').join(' ');
+    (await streams.live()).sends(lichessGame.full(played, {status: 'draw'}));
+
+    expect(await chessBoard.resultSaid('The game is a draw.')).toBeVisible();
   });
 
   test('should tell a screen reader whose move it is', async () => {

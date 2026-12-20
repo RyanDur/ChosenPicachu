@@ -3,10 +3,15 @@ import {unions} from '@components/unions';
 import {game, Game, SoFar} from './model';
 import {GameKind, KeptGame} from './kept';
 
-const from = (kind: GameKind, soFar: Maybe<SoFar>): Game => game.comeBackTo({
-  ...soFar.map(({moves, ending}): SoFar => ({moves, ending})).orElse({moves: []}),
-  judge: kind.type === 'computer' ? 'lichess' : undefined
+const judgeOf = (kind: GameKind, soFar: SoFar): Game['judge'] => unions.caseOf(kind, 'type', {
+  local: (): Game['judge'] => undefined,
+  computer: (): Game['judge'] => game.read(game.comeBackTo(soFar)).hasEnded() ? undefined : 'lichess'
 });
+
+const from = (kind: GameKind, found: Maybe<SoFar>): Game => {
+  const soFar = found.map(({moves, ending}): SoFar => ({moves, ending})).orElse({moves: []});
+  return game.comeBackTo({...soFar, judge: judgeOf(kind, soFar)});
+};
 
 const hasEnded = (kept: KeptGame): boolean => game.read(from(kept, some(kept))).hasEnded();
 
