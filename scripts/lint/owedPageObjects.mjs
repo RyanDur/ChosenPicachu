@@ -1,4 +1,3 @@
-/** Tests written before the lint, each still past its page object. A commit that touches one takes it off the list. */
 export const owedPageObjects = {
   journeys: [
     'e2e/a11y.e2e.ts',

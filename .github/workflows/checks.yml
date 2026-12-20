@@ -9,8 +9,6 @@ on:
   schedule:
     - cron: '0 8 * * *'
   workflow_dispatch:
-# A draft runs the lints, the build, and the specs and journeys its changes touch. A pull request marked ready runs
-# everything, whatever its draft ran, so nothing a draft leaves out reaches main
 concurrency:
   group: checks-${{ github.event.pull_request.number || format('{0}-{1}', github.event_name, github.ref) }}
   cancel-in-progress: true
@@ -206,7 +204,7 @@ jobs:
             mapfile -t changed < "$RUNNER_TEMP/changed"
             node scripts/playwright/journeysChanged.mjs "${changed[@]}" > "$RUNNER_TEMP/journeys"
             if [ ! -s "$RUNNER_TEMP/journeys" ]; then
-              echo "This draft changes no journey and nothing a journey uses, so none ran" >> "$GITHUB_STEP_SUMMARY"
+              echo "This draft changes no journey, page object or what runs them, so none ran; marking it ready walks them all" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
             mapfile -t only < "$RUNNER_TEMP/journeys"
@@ -436,8 +434,6 @@ jobs:
         run: printf '%s' "$REVIEW_FINDINGS" | node scripts/review/report.mjs >> "$GITHUB_STEP_SUMMARY"
 
   ready:
-    # main requires a check named ready, so a draft's partial run reports under another name: it can't stand in for
-    # the full run, and a draft whose tests pass shows green
     name: ${{ github.event.pull_request.draft && 'draft checks' || 'ready' }}
     needs: [changes, build, lint, test, journeys, audited, lighthouse, lighthouse_scores, review]
     if: always()
