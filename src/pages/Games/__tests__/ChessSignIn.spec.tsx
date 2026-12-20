@@ -126,6 +126,7 @@ describe('signing in with Lichess', () => {
 
     await waitFor(() => expect(signIn.address()).toBe(Paths.games));
     expect(signIn.saysIfAny('Lichess could not sign you in. Try again.')).toBeNull();
+    expect(signIn.saysIfAny('Lichess could not approve this. Try again.')).toBeNull();
   });
 
   test('should sign in for the tab where the browser keeps only what the tab needs', async () => {
@@ -275,7 +276,20 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(left, {code: 'given'});
 
+    expect(await signIn.says(fullSaid)).toBeVisible();
     await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
+    expect(await signIn.player('Iris')).toBeVisible();
+  });
+
+  test('should say Lichess did not answer when another tab signed someone in meanwhile', async () => {
+    signIn.isOutOfReach();
+    const left = await signIn.leaves(Paths.games, true);
+    signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
+
+    signIn.comesBack(left, {code: 'given'});
+
+    expect(await signIn.says('Lichess did not answer, so it has not approved this yet. Try again in a minute.'))
+      .toBeVisible();
     expect(await signIn.player('Iris')).toBeVisible();
   });
 

@@ -9,20 +9,11 @@ import {unions} from '@components/unions';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
 import {usePage} from '@page';
-import {approvalNotGiven} from './approvalNotGiven';
-import {playerSignIn, WhySignedOut} from './playerSignIn';
-import {signInNotKept} from './signInNotKept';
+import {failedTrip} from './failedTrip';
+import {playerSignIn} from './playerSignIn';
 import {ThePlayer} from './thePlayer';
 
-const said: Record<WhySignedOut | 'signInEnded', string> = {
-  signInEnded: 'Your Lichess sign-in has ended. Sign in again.',
-  declined: 'You said no on Lichess, so you are still signed out.',
-  silent: 'Lichess did not answer, so you are still signed out. Try again in a minute.',
-  busy: 'Lichess is busy, so you are still signed out. Try again in a minute.',
-  refused: 'Lichess could not sign you in. Try again.',
-  anotherPlayer: approvalNotGiven.anotherPlayer,
-  ...signInNotKept
-};
+const signInEnded = 'Your Lichess sign-in has ended. Sign in again.';
 
 export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
@@ -36,27 +27,19 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   const [signIn] = useState(() => playerSignIn(page));
   const seat = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
 
-  const sayWhySignedOut = useCallback((why: keyof typeof said): void => {
-    const say = (): void => dispatchBanner(bannerChange.raised(said[why]));
-    unions.someCaseOf(signIn.now(), 'type', {signedOut: (): void => say(), justSignedOut: (): void => say()});
-  }, [dispatchBanner, signIn]);
-
-  const sayWhyNotApproved = useCallback((why: WhySignedOut): void => {
-    if (why !== 'declined') unions.someCaseOf(signIn.now(), 'type', {
-      signedIn: (): void => dispatchBanner(bannerChange.raised(approvalNotGiven[why]))
-    });
-  }, [dispatchBanner, signIn]);
+  const say = useCallback((sentence: string): void => dispatchBanner(bannerChange.raised(sentence)), [dispatchBanner]);
 
   const sayWhenSignInEnded = useCallback((why: string): void => {
-    if (why === 'signInEnded') sayWhySignedOut(why);
-  }, [sayWhySignedOut]);
+    if (why === 'signInEnded') unions.someCaseOf(signIn.now(), 'type', {
+      signedOut: (): void => say(signInEnded), justSignedOut: (): void => say(signInEnded)
+    });
+  }, [say, signIn]);
 
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
       void navigate(maybe(back.from).orElse(Paths.games), {replace: true});
       back.signedIn.onFailure(why => {
-        sayWhySignedOut(why);
-        if (back.wasSignedIn) sayWhyNotApproved(why);
+        failedTrip.said({trip: back.trip, seat: signIn.now(), why}).map(say);
       });
     });
   });

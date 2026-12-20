@@ -1,0 +1,31 @@
+import {Maybe, nothing, some} from '@ryandur/sand';
+import {unions} from '@components/unions';
+import {approvalNotGiven} from './approvalNotGiven';
+import type {Seat, Trip, WhySignedOut} from './playerSignIn';
+import {signInNotKept} from './signInNotKept';
+
+type Failed = {readonly trip: Trip; readonly seat: Seat; readonly why: WhySignedOut};
+
+const stillSignedOut: Record<WhySignedOut, string> = {
+  declined: 'You said no on Lichess, so you are still signed out.',
+  silent: 'Lichess did not answer, so you are still signed out. Try again in a minute.',
+  busy: 'Lichess is busy, so you are still signed out. Try again in a minute.',
+  refused: 'Lichess could not sign you in. Try again.',
+  anotherPlayer: approvalNotGiven.anotherPlayer,
+  ...signInNotKept
+};
+
+const withSomeoneSignedIn: Record<Trip, (why: Exclude<WhySignedOut, 'declined'>) => Maybe<string>> = {
+  signIn: why => some({...approvalNotGiven, ...signInNotKept}[why]),
+  approval: why => some(approvalNotGiven[why]),
+  notFromThisTab: nothing
+};
+
+const said = ({trip, seat, why}: Failed): Maybe<string> => unions.caseOf(seat, 'type', {
+  signedOut: (): Maybe<string> => some(stillSignedOut[why]),
+  justSignedOut: (): Maybe<string> => some(stillSignedOut[why]),
+  signingIn: (): Maybe<string> => nothing(),
+  signedIn: (): Maybe<string> => why === 'declined' ? nothing() : withSomeoneSignedIn[trip](why)
+});
+
+export const failedTrip = {said};
