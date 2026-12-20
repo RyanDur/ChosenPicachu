@@ -11,8 +11,11 @@ tell() {
   exit 0
 }
 notice=
-if top=$(git rev-parse --show-toplevel 2>/dev/null) && cd "$top" && [ -f .githooks/pre-push ] && hooks=$(git rev-parse --git-path hooks); then
+if top=$(git rev-parse --show-toplevel 2>/dev/null) && cd "$top" && [ -f .githooks/pre-push ]; then
+  stale=$(git config --local --get core.hooksPath)
+  [ -n "$stale" ] && [ ! -d "${stale/#\~/$HOME}" ] && git config --local --unset core.hooksPath
   own=$(git config --get core.hooksPath)
+  hooks=$(git rev-parse --git-common-dir)/hooks
   if [ -n "$own" ] && grep -qs '\.githooks/pre-push\|up-to-date rule' "${own/#\~/$HOME}/pre-push"; then
     :
   elif [ -n "$own" ]; then
