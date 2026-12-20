@@ -20,7 +20,7 @@ import {useFollowedGame} from './useFollowedGame';
 import {useGameKind} from './useGameKind';
 import {useMoveShown} from './useMoveShown';
 import {useRunningClock} from './useRunningClock';
-import {useUnheardOffer} from './useUnheardOffer';
+import {useUnheardDraw} from './useUnheardDraw';
 
 const behindSaid: Readonly<Record<WhyBehind, string>> = {
   silent: 'Lichess stopped answering, so this board may be behind. Trying again.',
@@ -72,7 +72,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   }, [position, store]);
 
   useRunningClock(store, open);
-  useUnheardOffer(store, open, has(behind));
+  useUnheardDraw(store, open, has(behind));
 
   const {played} = open;
   const sheet = useMemo(() => scoreSheet.of(played.moves), [played.moves]);

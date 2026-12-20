@@ -13,7 +13,7 @@ export type NotResigned = {readonly type: 'notResigned'; readonly why: WhyNotTak
 export type AskedAboutADraw = {readonly type: 'askedAboutADraw'; readonly asked: DrawAsked};
 export type DrawTaken = {readonly type: 'drawTaken'; readonly asked: DrawAsked};
 export type DrawNotTaken = {readonly type: 'drawNotTaken'; readonly asked: DrawAsked; readonly why: WhyNotTaken};
-export type OfferUnheard = {readonly type: 'offerUnheard'};
+export type DrawUnheard = {readonly type: 'drawUnheard'};
 
 export type TimePassed = {readonly type: 'timePassed'; readonly at: number};
 export type PageLeft = {readonly type: 'pageLeft'; readonly at: number};
@@ -30,7 +30,7 @@ export const openGameChange = {
   askedAboutADraw: (asked: DrawAsked): AskedAboutADraw => ({type: 'askedAboutADraw', asked}),
   drawTaken: (asked: DrawAsked): DrawTaken => ({type: 'drawTaken', asked}),
   drawNotTaken: (asked: DrawAsked, why: WhyNotTaken): DrawNotTaken => ({type: 'drawNotTaken', asked, why}),
-  offerUnheard: (): OfferUnheard => ({type: 'offerUnheard'}),
+  drawUnheard: (): DrawUnheard => ({type: 'drawUnheard'}),
   timePassed: (at: number): TimePassed => ({type: 'timePassed', at}),
   pageLeft: (at: number): PageLeft => ({type: 'pageLeft', at}),
   pageHidden: (at: number): PageHidden => ({type: 'pageHidden', at}),
