@@ -20,7 +20,7 @@ const unreadableSaid = (count: number): string => count === 1
 
 export const KeptBoards: FC = () => {
   const {asked} = useBoardAsked();
-  const {isAnothers, remove, whenRead} = useKeptGames();
+  const {blocked, isAnothers, remove, unreadable, whenRead} = useKeptGames();
   const {removal, dispatch} = useRemoval();
   const removesTheGame = (event: SyntheticEvent<HTMLElement>): void => {
     event.preventDefault();
@@ -35,14 +35,14 @@ export const KeptBoards: FC = () => {
       () => dispatch(removals.refused())
     ));
   };
-  const whyNotOpened = (unreadable: readonly string[]): string => {
+  const whyNotOpened = (): string => {
     if (unreadable.includes(asked)) return 'That game could not be read.';
     return isAnothers(asked) ? anothersSaid : 'That game is not kept in this browser.';
   };
-  return whenRead(({unreadable, blocked}) => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
+  return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
     onSubmit={removesTheGame}>
     <h3 className="serif sub-title bold" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
-    {has(asked) && <p className="paragraph bold">{whyNotOpened(unreadable)}</p>}
+    {has(asked) && <p className="paragraph bold">{whyNotOpened()}</p>}
     {has(unreadable) && <p className="caption">{unreadableSaid(unreadable.length)}</p>}
     {blocked ? <p className="caption">{blockedSaid}</p> : <>
       <YourBoards/>

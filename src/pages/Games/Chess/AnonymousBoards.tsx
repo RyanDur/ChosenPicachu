@@ -1,5 +1,5 @@
 import {FC, useId} from 'react';
-import {empty, has, not} from '@ryandur/sand';
+import {empty, has} from '@ryandur/sand';
 import {useKeptGames} from './kept';
 import {StillGame} from './Context';
 import {KeptBoard} from './KeptBoard';
@@ -7,12 +7,12 @@ import {openedGame} from './openedGame';
 
 export const AnonymousBoards: FC = () => {
   const headingId = useId();
-  const {anonymous, anyUnreadable} = useKeptGames();
+  const {anonymous, unreadable} = useKeptGames();
   return <section className="boards-listed">
     <h4 className="paragraph bold" id={headingId}>Anonymous boards on this browser</h4>
     <p className="caption">Games played at this screen while signed out. Everyone who uses this browser can see them, play
       them back and remove them.</p>
-    {empty(anonymous) && not(anyUnreadable) && <p className="caption">None yet.</p>}
+    {empty(anonymous) && empty(unreadable) && <p className="caption">None yet.</p>}
     {has(anonymous) && <ul className="kept-boards" aria-labelledby={headingId}>
       {openedGame.stillGoingFirst(anonymous).map(({id}) => <StillGame key={id} id={id}><KeptBoard/></StillGame>)}
     </ul>}
