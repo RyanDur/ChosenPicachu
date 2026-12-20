@@ -13,15 +13,17 @@ const givenLater = new Proxy(locks, {
 
 const aTab = (game: string, browser: {locks?: LockManager} = {locks}) => {
   const heard: string[] = [];
+  const givingUp: (() => void)[] = [];
   const leaves = oneTab.follows({locks: browser.locks, game}, {
-    follow: () => {
+    follow: givesUpTheTurn => {
+      givingUp.push(givesUpTheTurn);
       heard.push('follows');
       return () => void heard.push('stops');
     },
     waits: () => void heard.push('waits')
   });
   onTestFinished(leaves);
-  return {heard, leaves};
+  return {heard, leaves, givesUpTheTurn: () => givingUp.forEach(givesUp => givesUp())};
 };
 
 describe('one tab following a game', () => {
@@ -57,6 +59,18 @@ describe('one tab following a game', () => {
     first.leaves();
 
     await vi.waitFor(() => expect(second.heard).toEqual(['waits', 'follows']));
+  });
+
+  test('should follow in the second tab once the first gives up its turn, and let the first leave later', async () => {
+    const first = aTab('given away');
+    const second = aTab('given away');
+    await vi.waitFor(() => expect([first.heard, second.heard]).toEqual([['follows'], ['waits']]));
+
+    first.givesUpTheTurn();
+
+    await vi.waitFor(() => expect(second.heard).toEqual(['waits', 'follows']));
+    first.leaves();
+    expect(first.heard).toEqual(['follows', 'stops']);
   });
 
   test('should pass over a tab that left while it waited', async () => {

@@ -51,7 +51,16 @@ type Followed = {
   readonly following: {readonly id: string; readonly lichess: string};
   readonly tell: (news: GameNews) => void;
   readonly stopping: AbortSignal;
+  readonly noMoreComes: () => void;
 };
+
+const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
+  position: ({over}): boolean => over,
+  behind: (): boolean => false,
+  followedBy: (): boolean => false,
+  notFound: (): boolean => true,
+  signInEnded: (): boolean => true
+});
 
 type Arrived = {readonly from?: string; readonly signedIn: Result.Async<SignedIn, WhySignedOut>};
 
@@ -104,11 +113,16 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     unions.someCaseOf(player.state.seat, 'type', {signedIn: ({who}): KeptSignIn => who})
       .mBind(who => maybe(who.name === name && who.token !== token ? who : undefined));
 
-  const followsAs = (who: KeptSignIn, {following, tell, stopping}: Followed): void => {
+  const followsAs = (who: KeptSignIn, followed: Followed): void => {
+    const {following, tell, stopping, noMoreComes} = followed;
+    const hears = (news: GameNews): void => {
+      tell(news);
+      if (isTheLast(news)) noMoreComes();
+    };
     const stops = followedGame.listen({...following, token: who.token, rest}, news => {
-      if (news.type !== 'signInEnded') return tell(news);
+      if (news.type !== 'signInEnded') return hears(news);
       tokenRefused(who.token);
-      signedInAgain(who).either(again => followsAs(again, {following, tell, stopping}), () => tell(news));
+      signedInAgain(who).either(again => followsAs(again, followed), () => hears(news));
     });
     stopping.addEventListener('abort', stops);
   };
@@ -190,10 +204,10 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       computerGame.play({...made, lichessRequests, token})),
     followsComputerGame: (following, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, game: following.id}, {
-        follow: () => {
+        follow: noMoreComes => {
           const leaving = new AbortController();
           tell({type: 'followedBy', tab: 'this'});
-          followsAs(who, {following, tell, stopping: leaving.signal});
+          followsAs(who, {following, tell, stopping: leaving.signal, noMoreComes});
           return () => leaving.abort();
         },
         waits: () => tell({type: 'followedBy', tab: 'another'})
