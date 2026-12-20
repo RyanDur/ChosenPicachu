@@ -52,6 +52,7 @@ export const friendsTab = {
   names,
   row,
   now: under('now'),
+  rapid: under('rapid'),
   lastPlayed: under('last played'),
   page,
   pagesIfAny: (): HTMLElement | null => screen.queryByRole('navigation', {name: 'Pages of your list'}),

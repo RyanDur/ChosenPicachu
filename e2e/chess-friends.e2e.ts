@@ -11,7 +11,7 @@ test('a signed-in player sees who they follow, who is around, and when they last
 
   await friendsTab.tab(page, 'Friends').click();
 
-  await expect(page.getByText('Showing 1 to 8 of 23.')).toBeVisible();
+  await expect(friendsTab.says(page, 'Showing 1 to 8 of 23.')).toBeVisible();
   await expect(friendsTab.row(page, 'marco_egret')).toContainText('playing');
   await expect(friendsTab.row(page, 'iris_mori')).toContainText('online');
   await expect(friendsTab.row(page, 'quinn_young')).toContainText('offline');
@@ -37,7 +37,7 @@ test('a player turning pages by keyboard keeps their place on the last one', asy
 
   await friendsTab.turn(page, 'Next').press('Enter');
 
-  await expect(page.getByText('Showing 9 to 9 of 9.')).toBeVisible();
+  await expect(friendsTab.says(page, 'Showing 9 to 9 of 9.')).toBeVisible();
   await expect(friendsTab.turn(page, 'Next')).toHaveAttribute('aria-disabled', 'true');
   await expect(friendsTab.turn(page, 'Next')).toBeFocused();
 });
@@ -73,12 +73,12 @@ test('a player finds someone on Lichess and follows them by keyboard', async ({p
   await friendsTab.opensSignedIn(page);
 
   await friendsTab.field(page).pressSequentially('iris');
-  await expect(page.getByText('2 players on Lichess that you do not follow yet.')).toBeVisible();
+  await expect(friendsTab.says(page, '2 players on Lichess that you do not follow yet.')).toBeVisible();
   await expect(friendsTab.row(page, 'iris_moreau')).toContainText('1552');
   await friendsTab.follow(page, 'iris_moreau').press('Enter');
 
-  await expect(page.getByText('You now follow iris_moreau.')).toBeVisible();
-  await expect(friendsTab.list(page).getByRole('rowheader').first()).toHaveText('iris_moreau');
+  await expect(friendsTab.says(page, 'You now follow iris_moreau.')).toBeVisible();
+  await expect(friendsTab.firstName(page)).toHaveText('iris_moreau');
   await expect(friendsTab.field(page)).toBeFocused();
   await expect(friendsTab.field(page)).toHaveValue('');
   await expect(page).toHaveURL(/\/games\/\?games-tab=friends$/);
@@ -97,5 +97,5 @@ test('a player edits the middle of a search and keeps their place in it', async 
   await friendsTab.field(page).pressSequentially('ris_');
 
   await expect(friendsTab.field(page)).toHaveValue('iris_mori');
-  await expect(page.getByText('Showing 1 to 3 of 3 in your list that match.')).toBeVisible();
+  await expect(friendsTab.says(page, 'Showing 1 to 3 of 3 in your list that match.')).toBeVisible();
 });
