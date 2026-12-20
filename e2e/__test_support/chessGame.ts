@@ -1,11 +1,24 @@
 import type {Locator, Page} from '@playwright/test';
+import {chessMoves} from './chess-moves';
 
 const board = (page: Page): Locator => page.getByRole('group', {name: 'The board'});
+
+const opensTheMenu = (page: Page): Promise<void> => page.getByRole('button', {name: 'Game', exact: true}).click();
 
 export const chessGame = {
   region: (page: Page): Locator => page.getByRole('region', {name: 'A game of chess for two players at this screen'}),
   board,
   square: (page: Page, name: string): Locator => board(page).getByRole('button', {name: new RegExp(`^${name},`)}),
   stepsUnderTheBoard: (page: Page): Locator => page.getByRole('group', {name: 'Step through the game', exact: true}),
-  movesCard: (page: Page): Locator => page.getByRole('region', {name: 'Moves', exact: true})
+  movesCard: (page: Page): Locator => page.getByRole('region', {name: 'Moves', exact: true}),
+  whiteOpens: async (page: Page): Promise<void> => {
+    await chessMoves.pressed(board(page), /^e2,/, /^e4,/);
+    await board(page).getByRole('button', {name: 'e4, white pawn', exact: true}).waitFor();
+    await page.waitForURL(address => address.searchParams.get('games-board') !== 'new');
+  },
+  opensTheMenu,
+  returnsToTheDashboard: async (page: Page): Promise<void> => {
+    await opensTheMenu(page);
+    await page.getByRole('link', {name: 'Back to the dashboard'}).click();
+  }
 };

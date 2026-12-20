@@ -99,8 +99,7 @@ test('players leave while the moves play, and the dashboard stays', async ({page
   await control(page, 'Play it through from here').click();
   await expect(heading(page)).not.toHaveText('Moves 2 of 12');
 
-  await page.getByRole('button', {name: 'Game', exact: true}).click();
-  await page.getByRole('link', {name: 'Back to the dashboard', exact: true}).click();
+  await chessGame.returnsToTheDashboard(page);
 
   await expect(page.getByRole('region', {name: 'Play', exact: true})).toBeVisible();
   await expect(page).not.toHaveURL(/games-move/);

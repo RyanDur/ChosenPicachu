@@ -52,6 +52,7 @@ export {standInLichess} from './stand-in-lichess';
 export {playerSeat} from './playerSeat';
 export {chessMoves} from './chess-moves';
 export {chessGame} from './chessGame';
+export {chessDashboard} from './chessDashboard';
 export {blockStorage} from './blockStorage';
 export {finishedChessGame} from './finished-chess-game';
 export {withoutHttps} from './withoutHttps';
