@@ -5,6 +5,11 @@ import {posix} from 'node:path';
 /** @typedef {Record<string, string>} Sources each file's path under the repository's root, and its text */
 
 const support = 'e2e/__test_support/';
+
+const runners = [
+  /^playwright\.config\./, /^vite\.config\./, /^scripts\/(lighthouse|playwright)\//, /^scripts\/ssr\.mjs$/,
+  /^package(-lock)?\.json$/, /^\.nvmrc$/, /^patches\//, /^\.github\/workflows\/checks\.yml$/
+];
 const index = `${support}index.ts`;
 
 const named = /(?:import|export)\s+(?:type\s+)?\{([^}]*)\}\s+from\s+'(\.[^']*)'/g;
@@ -30,8 +35,6 @@ const homes = sources => new Map([...maybe(sources[index]).orElse('').matchAll(n
   .flatMap(([, names, to]) => namesIn(names).map(name => /** @type {const} */ ([name, fileAt(index, to, sources)]))));
 
 /**
- * The index is never itself what a journey uses: a name taken from it leads to the file that holds it. So a new page
- * object, which every journey's import passes by, picks only the journeys that use it.
  * @param {string} file
  * @param {Sources} sources
  * @param {Map<string, string>} home
@@ -67,9 +70,10 @@ const allUsedFrom = (reached, sources, home) => {
  */
 export const journeysChanged = (changed, sources) => {
   const home = homes(sources);
-  return Object.keys(sources)
-    .filter(file => file.endsWith('.e2e.ts'))
-    .filter(journey => allUsedFrom([journey], sources, home).some(file => changed.includes(file)));
+  const journeys = Object.keys(sources).filter(file => file.endsWith('.e2e.ts'));
+  return changed.some(file => runners.some(runner => runner.test(file)))
+    ? journeys
+    : journeys.filter(journey => allUsedFrom([journey], sources, home).some(file => changed.includes(file)));
 };
 
 if (import.meta.main) {
