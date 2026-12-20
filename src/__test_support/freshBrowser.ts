@@ -6,7 +6,7 @@ import {environment} from '@transport';
 export type Tab = Page & Readonly<Record<'sessionStorage', Page['localStorage']>> & {
   readonly arrivesAt: (address: string) => void;
   readonly wentTo: () => readonly string[];
-  readonly movesThroughHistory: () => void;
+  readonly goesThroughHistoryTo: (at: string) => void;
 };
 
 export type FreshBrowser = {
@@ -101,7 +101,10 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
       return {
         arrivesAt: address.dispatch,
         wentTo: () => left.state,
-        movesThroughHistory: () => tellsTheTabs(itself => itself === tab, new PopStateEvent('popstate')),
+        goesThroughHistoryTo: at => {
+          address.dispatch(at);
+          tellsTheTabs(itself => itself === tab, new PopStateEvent('popstate'));
+        },
         origin,
         document: window.document,
         crypto: {subtle: window.crypto.subtle, getRandomValues: bytes => bytes},

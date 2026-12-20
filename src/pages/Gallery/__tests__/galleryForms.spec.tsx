@@ -9,28 +9,30 @@ import {pageControl} from '@pages/Gallery/PageControl/__test_support';
 import {galleryForms} from '../galleryForms';
 
 const tab = freshBrowser().tab();
+const forRoses = `${Paths.artGallery}?gallery-search=roses`;
+const pageTwo = `${Paths.artGallery}?gallery-page=2`;
 
 beforeAll(() => galleryForms({...tab, document}).putBackOnBackAndForward());
 
 describe('moving back through history', () => {
   test('the gallery search drops words typed and shows the address\'s words', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?gallery-search=roses`}/>);
+    render(<TestApp at={forRoses}/>);
     await galleryWall.framesAppear();
     await searchPage.bar.type(' and lilies');
 
-    tab.movesThroughHistory();
+    tab.goesThroughHistoryTo(forRoses);
 
     await waitFor(() => expect(searchPage.bar.query()).toHaveValue('roses'));
   });
 
   test('the gallery page field drops a page typed and shows the address\'s page', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?gallery-page=2`}/>);
+    render(<TestApp at={pageTwo}/>);
     await galleryWall.framesAppear();
     await pageControl.typePage('5');
 
-    tab.movesThroughHistory();
+    tab.goesThroughHistoryTo(pageTwo);
 
     await waitFor(() => expect(pageControl.pageField()).toHaveValue(2));
   });
