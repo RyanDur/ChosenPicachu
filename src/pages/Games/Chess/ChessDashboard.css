@@ -57,10 +57,7 @@
     inline-size: 100%;
   }
 
-  .copy-refused {
-    order: 1;
-    flex-basis: 100%;
-  }
+  .copy-refused { flex-basis: 100%; }
 
   .board-remover {
     margin-inline-start: auto;

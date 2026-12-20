@@ -8,7 +8,7 @@ import {openedGame} from './openedGame';
 export const AnonymousBoards: FC = () => {
   const headingId = useId();
   const {anonymous, unreadable} = useKeptGames();
-  return <section className="boards-listed">
+  return <section className="boards-listed" aria-labelledby={headingId}>
     <h4 className="paragraph bold" id={headingId}>Anonymous boards on this browser</h4>
     <p className="caption">Games played at this screen while signed out. Everyone who uses this browser can see them, play
       them back and remove them.</p>

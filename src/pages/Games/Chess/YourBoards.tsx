@@ -10,7 +10,7 @@ export const YourBoards: FC = () => {
   const headingId = useId();
   const {yours} = useKeptGames();
   const {whenSignedIn} = usePlayer();
-  return whenSignedIn(() => <section className="boards-listed">
+  return whenSignedIn(() => <section className="boards-listed" aria-labelledby={headingId}>
     <h4 className="paragraph bold" id={headingId}>Your boards</h4>
     <p className="caption">Games you played at this screen while signed in. This browser keeps them, and shows them
       only while you are signed in.</p>
