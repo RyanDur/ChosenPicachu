@@ -72,9 +72,9 @@
     row-gap: 0;
     align-content: start;
 
-    &:has(> .step-through-the-game) {
-      --steps-row: calc(var(--above-each) + 2 * var(--club-step) + var(--base-x-0_75));
-    }
+    &:has(> .step-through-the-game) { --steps-row: calc(var(--above-each) + var(--club-step)); }
+
+    &:has(.play-through) { --steps-row: calc(var(--above-each) + 2 * var(--club-step) + var(--base-x-0_75)); }
 
     .step-through-the-game { grid-row: 3; }
 
