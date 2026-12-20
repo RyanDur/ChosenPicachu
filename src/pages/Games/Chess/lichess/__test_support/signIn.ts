@@ -73,10 +73,10 @@ const keepsThePlayerWaiting = (): void =>
     return new HttpResponse(null);
   }));
 
-const holdsItsAnswer = () => {
+const holdsItsAnswer = (name = 'Ryan_D') => {
   const heard: ((allowed: boolean) => void)[] = [];
   const allowed = new Promise<boolean>(resolve => heard.push(resolve));
-  answers();
+  answers(name);
   server.use(http.post(`${environment.lichessDomain}/api/token`, async () => await allowed
     ? HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 3600})
     : new HttpResponse(null, {status: 400})));
