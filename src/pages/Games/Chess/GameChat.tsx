@@ -1,12 +1,15 @@
 import {FC} from 'react';
 import {has, is, not} from '@ryandur/sand';
 import {classes} from '@components';
+import {WhyLinesMissing} from './lichess';
 import {useGameChat} from './useGameChat';
 import './GameChat.css';
 
-const busy = 'Lichess is busy, so earlier lines may be missing.';
-
-const silent = 'Lichess did not answer, so earlier lines may be missing.';
+const missingSaid: Record<WhyLinesMissing, string> = {
+  busy: 'Lichess is busy, so earlier lines may be missing.',
+  silent: 'Lichess did not answer, so earlier lines may be missing.',
+  unreadable: 'Lichess sent something unreadable, so earlier lines may be missing.'
+};
 
 const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
@@ -16,7 +19,7 @@ export const GameChat: FC = () => {
     <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name">
       <h3 id="chess-chat-name" className="serif sub-title bold">Chat</h3>
       {isFollowedInAnotherTab && <p className="paragraph muted-ink">{elsewhere}</p>}
-      {has(missing) && <p className="paragraph muted-ink">{missing === 'busy' ? busy : silent}</p>}
+      {has(missing) && <p className="paragraph muted-ink">{missingSaid[missing]}</p>}
       <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
         className="chat-log club-outlined focus-ringed">
         {not(lines.length) && not(has(missing)) && <p className="paragraph muted-ink">Nothing said yet.</p>}

@@ -11,6 +11,7 @@ import {gameLines, Standing} from './gameLines';
 import {Rest} from './minuteOfRest';
 import {Heard, openStream, WhyBehind} from './openStream';
 import {Opponents} from './opponents';
+import {WhyLinesMissing} from './whyLinesMissing';
 
 export type Position = {readonly type: 'position'} & Opponents & Standing;
 
@@ -22,7 +23,7 @@ type Behind = {readonly type: 'behind'; readonly why: WhyBehind};
 
 type FollowedBy = {readonly type: 'followedBy'; readonly tab: 'this' | 'another'};
 
-export type Chat = {readonly lines: readonly ChatLine[]; readonly missing?: WhyNotWhole};
+export type Chat = {readonly lines: readonly ChatLine[]; readonly missing?: WhyLinesMissing};
 
 type ChatTold = {readonly type: 'chat'} & Chat;
 

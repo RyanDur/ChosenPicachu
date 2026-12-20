@@ -153,4 +153,44 @@ describe('following what is said in a game', () => {
 
     expect(told).toEqual([]);
   });
+
+  test('should tell nothing once the sign-in has ended', async () => {
+    const told: ChatHeard[] = [];
+    const asked: string[] = [];
+    const followed = followedChat({
+      reads: () => {
+        asked.push('asked');
+        return asyncFailure('signInEnded');
+      },
+      tell: heard => void told.push(heard)
+    });
+    followed.opened();
+
+    await vi.waitFor(() => {
+      followed.hears(goodLuck);
+      expect(asked).toHaveLength(2);
+    });
+
+    expect(told).toEqual([]);
+  });
+
+  test('should tell nothing once the player has signed out', async () => {
+    const told: ChatHeard[] = [];
+    const asked: string[] = [];
+    const followed = followedChat({
+      reads: () => {
+        asked.push('asked');
+        return asyncFailure('signedOut');
+      },
+      tell: heard => void told.push(heard)
+    });
+    followed.opened();
+
+    await vi.waitFor(() => {
+      followed.hears(goodLuck);
+      expect(asked).toHaveLength(2);
+    });
+
+    expect(told).toEqual([]);
+  });
 });
