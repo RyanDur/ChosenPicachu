@@ -12,7 +12,7 @@ const asked = () => ({
 } as const);
 
 const whyNot = async (): Promise<string> =>
-  (await onlineGame.start(asked()).value).either(() => 'started', why => why);
+  (await onlineGame.startAgainstTheComputer(asked()).value).either(() => 'started', why => why);
 
 describe('starting a game against Lichess’s computer', () => {
   afterEach(() => {
@@ -22,7 +22,7 @@ describe('starting a game against Lichess’s computer', () => {
   test('should give the side the player asked for, whoever Lichess says is to move', async () => {
     server.use(http.post(start, () => HttpResponse.json({id: 'Xe0KZgVJ', player: 'white'}, {status: 201})));
 
-    expect(await onlineGame.start(asked()).orNull()).toEqual({id: 'Xe0KZgVJ', side: 'black'});
+    expect(await onlineGame.startAgainstTheComputer(asked()).orNull()).toEqual({id: 'Xe0KZgVJ', side: 'black'});
   });
 
   const sent = async (): Promise<unknown[]> => {
@@ -34,7 +34,7 @@ describe('starting a game against Lichess’s computer', () => {
       });
       return HttpResponse.json({id: 'Xe0KZgVJ', player: 'white'}, {status: 201});
     }));
-    await onlineGame.start(asked()).value;
+    await onlineGame.startAgainstTheComputer(asked()).value;
     return requestsSent;
   };
 
