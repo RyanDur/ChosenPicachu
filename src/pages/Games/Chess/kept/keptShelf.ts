@@ -3,6 +3,7 @@ import {store} from '@components/store';
 import type {Page} from '@page';
 import {StorageRefusal} from '../storageRefusal';
 import {KeptGame, keptGames, Shelf} from './keptGames';
+import {ShelfChange, shelfChange} from './shelfChange';
 
 export type NotKept = StorageRefusal | 'removed';
 
@@ -21,10 +22,10 @@ type ShelfRead = Result<Shelf, StorageRefusal>;
 
 export const keptShelf = (page: Page): KeptShelf => {
   const read = (): ShelfRead => keptGames.readFrom(page);
-  const shelf = store<ShelfRead, ShelfRead>({slice: {initial: read(), reduce: (_, found) => found}});
+  const shelf = store<ShelfRead, ShelfChange>({slice: {initial: read(), reduce: (_, found) => found.shelf}});
   const wasRemovedElsewhere = (id: string): boolean => shelf.state.map(listed => holds(listed, id)).orElse(false)
     && read().map(there => not(holds(there, id))).orElse(false);
-  const readAgain = (): void => shelf.dispatch(read());
+  const readAgain = (): void => shelf.dispatch(shelfChange.found(read()));
   return {
     subscribe: changed => {
       const stopHearing = shelf.subscribe(() => changed());
