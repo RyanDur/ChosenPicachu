@@ -67,9 +67,9 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
           '<svg className="sparkline"', '</Axes>', '{/* …the line */}')
       ]}/></PieceCode>
       <PieceNote when={runsOnEveryDraw}>How the chart tells <code className="monospaced">Axes</code> what to
-        label. <code className="monospaced">PriceChart</code>, the workspace’s live price line, hands it over through <code
-        className="monospaced">ChartAxes</code>: which chart it is, the extent of the candles, the room the time axis
-        leaves after the newest candle, two buckets wide, and the function that writes each price. <code
+        label. <code className="monospaced">PriceChart</code>, the workspace’s live price line, hands it over
+        through <code className="monospaced">ChartAxes</code>: which chart it is, the extent of the candles, the room
+        the time axis leaves after the newest candle, two buckets wide, and the function that writes each price. <code
         className="monospaced">Axes</code> reads it with <code className="monospaced">useChartAxes</code>, a hook: a
         function a component calls to read something React holds, such as a context. When no chart wraps <code
         className="monospaced">Axes</code> in <code className="monospaced">ChartAxes</code>, the hook throws rather than
