@@ -32,12 +32,16 @@ describe('the journeys a change touches', () => {
   test('should hold a journey that reads a file of the site that changed', () =>
     expect(journeysChanged(['src/pages/Home/home-listing.ts'], site)).toEqual(['e2e/names.e2e.ts']));
 
-  test.each([
-    'playwright.config.cjs', 'scripts/lighthouse/server.mjs', 'scripts/lighthouse/fixtures/rest.json', 'scripts/ssr.mjs',
-    'scripts/playwright/journeysChanged.mjs', 'package-lock.json', 'package.json', '.nvmrc', 'patches/a.patch',
-    'vite.config.cjs', '.github/workflows/checks.yml'
-  ])('should hold every journey when %s, which runs them, changed', runner =>
-    expect(journeysChanged([runner], site)).toEqual(['e2e/chess.e2e.ts', 'e2e/gallery.e2e.ts', 'e2e/names.e2e.ts']));
+  test('should hold every journey when what runs them changed', () => {
+    const runners = [
+      'playwright.config.cjs', 'scripts/lighthouse/server.mjs', 'scripts/lighthouse/fixtures/rest.json', 'scripts/ssr.mjs',
+      'scripts/playwright/journeysChanged.mjs', 'package-lock.json', 'package.json', '.nvmrc', 'patches/a.patch',
+      'vite.config.cjs', '.github/workflows/checks.yml'
+    ];
+    const every = ['e2e/chess.e2e.ts', 'e2e/gallery.e2e.ts', 'e2e/names.e2e.ts'];
+
+    expect(runners.map(runner => journeysChanged([runner], site))).toEqual(runners.map(() => every));
+  });
 
   test('should hold none when nothing a journey uses changed', () =>
     expect(journeysChanged(['src/pages/Games/Chess/ChessClub.tsx'], site)).toEqual([]));
