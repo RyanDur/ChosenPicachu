@@ -8,6 +8,7 @@ import {
   AnnotatedListing, carve, InkedLines, lines, listingHeadings, Mdn, Piece, PieceCode, PieceNote
 } from '../Recipe';
 import {maybeTaughtAt} from './maybe-taught';
+import {pieceRuns} from './pieceRuns';
 import {pressureDefinedAt} from './pressure-defined';
 import priceSource from './PriceChart/PriceChart.tsx?sample';
 import axesSource from './Axes/Axes.tsx?sample';
@@ -32,6 +33,15 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(axisExtentSource, 'type Bounds'), lines.blank,
         ...carve.unit(axisExtentSource, 'export type AxisExtent'), lines.blank,
+        ...carve.unit(chartAxesSource, 'export type ChartAxes')
+      ]}/></PieceCode>
+      <PieceNote when={pieceRuns.never}>The types. <code className="monospaced">Bounds</code> is what the labels are
+        drawn from: the high, the low and the times. <code className="monospaced">AxisExtent</code> holds the bounds,
+        or nothing before the first candle arrives. <code className="monospaced">ChartAxes</code> is all that <code
+        className="monospaced">Axes</code> is told about its chart.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(axisExtentSource, 'const extentOf'), lines.blank,
         ...carve.unit(axisExtentSource, 'const of ='), lines.blank,
         ...carve.unit(axisExtentSource, 'const ofCandles'), lines.blank,
@@ -45,16 +55,19 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
         then it writes nothing.</PieceNote>
     </Piece>
     <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(chartAxesSource, 'export const ChartAxes')}/></PieceCode>
+      <PieceNote when={pieceRuns.once}>Where the chart’s details go. <code className="monospaced">ChartAxes</code> is a
+        React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, and it holds nothing until a chart
+        fills it.</PieceNote>
+    </Piece>
+    <Piece>
       <PieceCode><InkedLines label="TS" lines={[
-        ...carve.unit(chartAxesSource, 'export type ChartAxes'), lines.blank,
-        ...carve.unit(chartAxesSource, 'export const ChartAxes'), lines.blank,
         ...carve.unit(useChartAxesSource, 'export const useChartAxes'), lines.blank,
         ...carve.elided(carve.between(priceSource, '<ChartAxes.Provider', '</ChartAxes.Provider>'),
           '<svg className="sparkline"', '</Axes>', '{/* …the line */}')
       ]}/></PieceCode>
       <PieceNote when={runsOnEveryDraw}>How the chart tells <code className="monospaced">Axes</code> what to
-        label. <code className="monospaced">PriceChart</code>, the workspace’s live price line, hands it over through a
-        React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, <code
+        label. <code className="monospaced">PriceChart</code>, the workspace’s live price line, hands it over through <code
         className="monospaced">ChartAxes</code>: which chart it is, the extent of the candles, the room the time axis
         leaves after the newest candle, two buckets wide, and the function that writes each price. <code
         className="monospaced">Axes</code> reads it with <code className="monospaced">useChartAxes</code>, a hook: a

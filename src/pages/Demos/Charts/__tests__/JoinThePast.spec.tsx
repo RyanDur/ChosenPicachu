@@ -295,10 +295,13 @@ describe('the listing of the fetch and the join', () => {
       ['Ask', 'Runs when the page’s script starts, and again each time the reader chooses a period.'],
       ['The chain', 'Runs when the page’s script starts, and again each time the reader chooses a period.'],
       ['Check 1', 'Runs when the page’s script starts, and again each time the reader chooses a period.'],
+      ['The type', 'Never runs. Types are checked before the script runs, and are gone when it does.'],
       ['Check 2', 'Runs when the answer arrives.'],
       ['Check 3', 'Runs on every answer the exchange said yes to.'],
       ['Check 4', 'Runs on every body that was JSON.'],
+      ['The six numbers', 'Runs once, when the page’s script starts.'],
       ['Name the numbers', 'Runs for every fetched row.'],
+      ['Turn the list around', 'Runs on every body that passed all four checks.'],
       ['Use it, or fail', 'Runs once, when the chain ends.'],
       ['Stop', 'Runs when the reader leaves, or asks for the same period again before the answer arrives.'],
       ['The cut', 'Runs each time the chart is drawn.'],
@@ -350,6 +353,7 @@ describe('the join the past part', () => {
     render(<TestApp at={thePastPage}/>);
 
     expect(await joinThePast.periodsToldSteps()).toEqual([
+      ['The types', 'Never runs. Types are checked before the script runs, and are gone when it does.'],
       ['Each period has a length of time and a bucket length for a candle', 'Runs once, when the page’s script starts.'],
       ['The chart keeps the candles that opened within the period’s length of the newest one, so it holds at most the '
         + 'length divided by the bucket', 'Runs each time a chart works out its buckets.']
