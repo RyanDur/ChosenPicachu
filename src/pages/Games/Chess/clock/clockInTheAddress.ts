@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {numberParam} from '@navigation/search-params';
 import {unions} from '@components/unions';
@@ -36,14 +36,14 @@ const taken = (choices: ClockChoices): ClockChoices => ({
   'games-days': clockLimits.daysTaken(choices['games-days'])
 });
 
-const clockFrom = (choices: ClockChoices): Clock | undefined => {
+const clockFrom = (choices: ClockChoices): Maybe<Clock> => {
   const {
     'games-clock': kind, 'games-time': amount, 'games-unit': unit, 'games-added': secondsAdded, 'games-days': days
   } = taken(choices);
-  const clockOf: Readonly<Record<ClockKind, Clock | undefined>> = {
-    none: undefined,
-    whole: {type: 'wholeGame', amount, unit, secondsAdded},
-    move: {type: 'eachMove', days}
+  const clockOf: Readonly<Record<ClockKind, Maybe<Clock>>> = {
+    none: nothing(),
+    whole: some<Clock>({type: 'wholeGame', amount, unit, secondsAdded}),
+    move: some<Clock>({type: 'eachMove', days})
   };
   return clockOf[kind];
 };

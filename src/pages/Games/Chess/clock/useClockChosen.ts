@@ -24,5 +24,10 @@ export const useClockChosen = (): ClockChosen => {
     const written = clockInTheAddress.written({...chosen, ...changed});
     keep(written, {replace, without: clockInTheAddress.names.filter(name => not(name in written))});
   };
-  return {...chosen, clock: clockInTheAddress.clockFrom(chosen), chooses: keeps(false), types: keeps(true)};
+  return {
+    ...chosen,
+    clock: clockInTheAddress.clockFrom(chosen).orElse(undefined),
+    chooses: keeps(false),
+    types: keeps(true)
+  };
 };
