@@ -11,6 +11,7 @@ import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
 import {chartsBook} from './charts-book';
 import {chartsBookPlace} from './place-in-the-book';
 import {ChartDesk} from './ChartDesk';
+import {DeskReportProvider} from './DeskReportProvider';
 import {DeskVerdict} from './DeskVerdict';
 import {LeftOutEntry} from './LeftOutEntry';
 import {LinkLine} from './LinkLine';
@@ -81,7 +82,7 @@ export const TheWorkspace: FC = () => {
             <figcaption className="little-bar caption uppercase field hairline-rule-below">The desk · press +, press ×,
               drag a grip, or focus a chart and press an arrow key</figcaption>
             <section className="little-view">
-              <ChartDesk/>
+              <DeskReportProvider><ChartDesk/></DeskReportProvider>
             </section>
           </figure>
           <DeskVerdict/>

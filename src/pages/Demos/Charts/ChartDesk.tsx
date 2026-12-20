@@ -1,5 +1,5 @@
 import {Entry, Item, Menu} from '@components/Menu';
-import {FC, useId, useReducer} from 'react';
+import {FC, useId} from 'react';
 import {createPath} from 'react-router';
 import {maybe, Maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
@@ -13,7 +13,7 @@ import {marketReads} from '../Market';
 import {useMarketRead} from '../Market/Trading';
 import {useDesk} from './useDesk';
 import {desk} from './desk';
-import {deskReport} from './deskReport';
+import {useDeskReport} from './useDeskReport';
 import {useChartTravel} from './useChartTravel';
 import {Grip} from './Grip';
 import {Dismissal} from './Dismissal';
@@ -40,12 +40,8 @@ const doorwayNames: Record<ChartKind, string> = {
 export const ChartDesk: FC = () => {
   const {tradeProduct} = useEnvironment();
   const status = useMarketRead(marketReads.feedStatus);
-  const {seats, charts, absentKinds, add, remove, reorder} = useDesk();
-  const [report, reportChanged] = useReducer(deskReport.reduce, charts, deskReport.quiet);
-  if (deskReport.behind(report, charts)) {
-    reportChanged(deskReport.seen(charts));
-  }
-  const reported = (words: string, onDesk: string): void => reportChanged(deskReport.reported(words, onDesk));
+  const {seats, absentKinds, add, remove, reorder} = useDesk();
+  const {said, reported} = useDeskReport();
   const reportLabel = useId();
   const hydrated = useHydrated();
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
@@ -113,6 +109,6 @@ export const ChartDesk: FC = () => {
     })}
     </ol>
     <p className="paragraph"><span id={reportLabel} className="bold">The desk report, which a screen reader
-      announces:</span> <output aria-labelledby={reportLabel}>{report.said}</output>{not(has(report.said)) && 'nothing yet'}</p>
+      announces:</span> <output aria-labelledby={reportLabel}>{said}</output>{not(has(said)) && 'nothing yet'}</p>
   </>;
 };
