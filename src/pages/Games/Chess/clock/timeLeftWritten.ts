@@ -36,7 +36,11 @@ const wholeDays = (seconds: number): number =>
 const ofTheMove = (seconds: number): string =>
   wholeDays(seconds) < 1 ? ofTheGame(seconds * 1000) : forAMove(wholeDays(seconds));
 
-const ofThePlayer = ({per, seconds}: PlayersTimeLeft): string =>
-  per === 'move' ? `${ofTheMove(seconds)} for this move` : `${ofTheGame(seconds * 1000)} left`;
+const leftFor: Record<PlayersTimeLeft['per'], (seconds: number) => string> = {
+  move: seconds => `${ofTheMove(seconds)} for this move`,
+  game: seconds => `${ofTheGame(seconds * 1000)} left`
+};
+
+const ofThePlayer = ({per, seconds}: PlayersTimeLeft): string => leftFor[per](seconds);
 
 export const timeLeftWritten = {ofTheGame, forAMove, onTheClock, onACard, ofThePlayer};
