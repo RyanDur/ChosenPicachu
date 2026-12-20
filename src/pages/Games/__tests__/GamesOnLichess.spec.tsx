@@ -724,6 +724,23 @@ describe('what Your boards says', () => {
   });
 });
 
+describe('starting a game against the computer', () => {
+  test('should be back at the dashboard one step after the board opens', async () => {
+    newGame.lichessStarts('Xe0KZgVJ');
+    lichessGame.streamsAt(lichess);
+    const browser = signIn.siteBrowser();
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    signIn.gamesAfter(Paths.home, Paths.games, browser);
+    await newGame.forOnePlayer();
+    await newGame.starts();
+    await waitFor(() => expect(signIn.address()).toContain('games-board=Xe0KZgVJ'));
+
+    await appAddress.back();
+
+    await waitFor(() => expect(signIn.address()).not.toContain('games-board'));
+  });
+});
+
 describe('starting a game while Lichess is asked for the others', () => {
   afterEach(() => {
     vi.useRealTimers();

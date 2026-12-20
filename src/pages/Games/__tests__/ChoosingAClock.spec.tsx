@@ -309,6 +309,14 @@ describe('a clock too fast for an online game', () => {
       'or 2 minutes with 2 or more seconds added after each move.')).toBeInTheDocument();
   });
 
+  test('should mark Start a game unavailable', async () => {
+    await signedInWith(twoMinutes);
+
+    await newGame.says(tooFastOnTheCard);
+
+    expect(await newGame.startButton()).toHaveAttribute('aria-disabled', 'true');
+  });
+
   test('should start no game', async () => {
     const asked = newGame.lichessStarts('Xe0KZgVJ');
     await signedInWith(twoMinutes);
