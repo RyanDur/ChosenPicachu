@@ -1,7 +1,9 @@
 import {waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
-import {not} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
+import {unions} from '@components/unions';
 import {server} from '@__test_support/server';
+import {Clock} from '../../clock';
 
 type Line = Record<string, unknown>;
 
@@ -24,11 +26,20 @@ type Told = {
   readonly side?: 'white' | 'black';
   readonly status?: string;
   readonly winner?: 'white' | 'black';
-  readonly timed?: Line;
+  readonly timed?: Clock;
 };
 
+const millisecondsIn = {seconds: 1000, minutes: 60_000, hours: 3_600_000};
+
+const clockSent = (clock: Clock): Line => unions.caseOf(clock, 'type', {
+  wholeGame: ({amount, unit, secondsAdded}): Line => ({
+    clock: {initial: amount * millisecondsIn[unit], increment: secondsAdded * millisecondsIn.seconds}
+  }),
+  eachMove: ({days}): Line => ({daysPerTurn: days})
+});
+
 const full = (moves: string, {side = 'white', status = 'started', winner, timed}: Told = {}): Line => ({
-  ...timed,
+  ...maybe(timed).map(clockSent).orElse({}),
   type: 'gameFull', id: 'Xe0KZgVJ', initialFen: 'startpos', state: state(moves, status, winner),
   white: side === 'white' ? player : computer,
   black: side === 'white' ? computer : player
