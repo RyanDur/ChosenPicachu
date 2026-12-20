@@ -268,19 +268,25 @@ describe('a refused challenge to a name that is not on the list of friends', () 
     expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'refused'}]);
   });
 
-  test('should be refused when the player cannot be looked up', async () => {
+  test('should not be heard from Lichess when the player cannot be looked up', async () => {
     refusedAndLookedUp(() => HttpResponse.error());
 
-    expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'refused'}]);
+    expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
   });
 
-  test('should be refused when Lichess is too busy to look the player up', async () => {
+  test('should not be heard from Lichess when it fails to look the player up', async () => {
+    refusedAndLookedUp(() => new HttpResponse(null, {status: 500}));
+
+    expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
+  });
+
+  test('should find Lichess busy when it is too busy to look the player up', async () => {
     refusedAndLookedUp(() => new HttpResponse(null, {status: 429}));
 
-    expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'refused'}]);
+    expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'busy'}]);
   });
 
-  test('should be refused when the player has not been looked up in ten seconds', async () => {
+  test('should not be heard from Lichess when the player has not been looked up in ten seconds', async () => {
     const lookedUp = refusedAndLookedUp(async () => {
       await delay('infinite');
       return new HttpResponse(null);
@@ -291,7 +297,7 @@ describe('a refused challenge to a name that is not on the list of friends', () 
 
     await heldClock.moves(10 * aSecond);
 
-    expect(await told(1)).toEqual([{type: 'notSent', why: 'refused'}]);
+    expect(await told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
   });
 
   test('should give the look-up ten seconds of its own when Lichess was slow to refuse the challenge', async () => {
