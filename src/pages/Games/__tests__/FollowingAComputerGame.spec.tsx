@@ -430,6 +430,14 @@ describe('the address of a game this browser does not keep', () => {
     expect(asked).toEqual([]);
   });
 
+  test('should say the game is too fast to open here, and where it opens', async () => {
+    lichessGame.answersWith(lichess, 400);
+
+    opensTheBoardIn(browserOf('Ryan_D'));
+
+    expect(await signIn.says('That game is too fast to open here. You can open it on Lichess.')).toBeVisible();
+  });
+
   test('should say the game is against a person when neither seat is the computer’s', async () => {
     const streams = lichessGame.streamsAt(lichess);
     opensTheBoardIn(browserOf('Ryan_D'));

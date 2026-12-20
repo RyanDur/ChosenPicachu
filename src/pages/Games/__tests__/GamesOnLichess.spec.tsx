@@ -6,6 +6,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/__test_support/newGame';
+import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {listedGames} from '../Chess/lichess/__test_support/listedGames';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/kept';
@@ -67,6 +68,16 @@ describe('a player’s games on Lichess', () => {
 
     expect((await firstCard()).getByText('You resigned. The computer wins.')).toBeVisible();
     expect((await firstCard()).getByRole('link', {name: 'Replay'})).toBeVisible();
+  });
+
+  test('should say a finished one is too fast to open here when Lichess does not send it', async () => {
+    listedGames.areAt(lichess, {finished: [listedGames.finished({timed: {clock: {initial: 60, increment: 0}}})]});
+    lichessGame.answersWith(lichess, 400);
+    opensTheDashboard();
+
+    await chessDashboard.replaysTheFirst('Your boards');
+
+    expect(await signIn.says('That game is too fast to open here. You can open it on Lichess.')).toBeVisible();
   });
 
   test('should be drawn as Lichess has it when this browser keeps it too', async () => {

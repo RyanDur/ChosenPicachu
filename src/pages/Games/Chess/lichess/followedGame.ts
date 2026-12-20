@@ -11,7 +11,9 @@ import {Opponents} from './opponents';
 
 export type Position = {readonly type: 'position'} & Opponents & Standing;
 
-type GameGone = {readonly type: 'signInEnded' | 'notFound' | 'againstAPerson' | 'notStandard' | 'unreadable'};
+type GameGone = {
+  readonly type: 'signInEnded' | 'notFound' | 'tooFast' | 'againstAPerson' | 'notStandard' | 'unreadable';
+};
 
 type Behind = {readonly type: 'behind'; readonly why: 'busy' | 'silent'};
 
@@ -50,7 +52,7 @@ const goneFor: Partial<Record<HTTPError, GameGone>> = {
   [HTTPError.UNAUTHORIZED]: {type: 'signInEnded'},
   [HTTPError.NOT_FOUND]: {type: 'notFound'},
   // Lichess answers 400 for a game too fast for its Board API
-  [HTTPError.BAD_REQUEST]: {type: 'notFound'}
+  [HTTPError.BAD_REQUEST]: {type: 'tooFast'}
 };
 
 const millisecondsToWait = (drops: number): number =>

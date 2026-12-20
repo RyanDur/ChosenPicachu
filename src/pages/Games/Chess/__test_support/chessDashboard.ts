@@ -30,8 +30,8 @@ const linkOfTheFirst = async (): Promise<HTMLElement> => within((await cards())[
 const continuesTheFirst = async (): Promise<void> =>
   userEvent.click(within((await cards())[0]).getByRole('link', {name: 'Continue'}));
 
-const replaysTheFirst = async (): Promise<void> =>
-  userEvent.click(within((await cards())[0]).getByRole('link', {name: 'Replay'}));
+const replaysTheFirst = async (listed: BoardsListed = anonymous): Promise<void> =>
+  userEvent.click(within((await cards(listed))[0]).getByRole('link', {name: 'Replay'}));
 
 const tagsOfTheFirst = async (listed: BoardsListed = anonymous): Promise<(string | null)[]> =>
   within(within((await cards(listed))[0]).getByRole('list', {name: 'How this game was set up'})).getAllByRole('listitem')
