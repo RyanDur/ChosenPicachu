@@ -22,6 +22,22 @@ describe('the games kept in a browser', () => {
     expect(shelfIn(page).games).toEqual([afterOneMove]);
   });
 
+  test('should hold whose game it is', () => {
+    const page = freshBrowser().tab();
+    const owned: KeptGame = {...afterOneMove, owner: 'Ryan_D'};
+
+    keptGames.writeTo(page, owned);
+
+    expect(shelfIn(page).games).toEqual([owned]);
+  });
+
+  test('should hold a game written before games had owners, as nobody’s', () => {
+    const page = freshBrowser().tab();
+    page.localStorage.setItem(keptGames.keyOf('one'), '{"lastPlayed":1,"moves":[{"from":"e2","to":"e4"}]}');
+
+    expect(shelfIn(page).games).toEqual([afterOneMove]);
+  });
+
   test('should hold how the players ended a game', () => {
     const page = freshBrowser().tab();
     const resigned: KeptGame = {...afterOneMove, ending: {type: 'resigned', side: 'black'}};

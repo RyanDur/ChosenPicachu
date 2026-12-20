@@ -1,4 +1,5 @@
 import {waitFor} from '@testing-library/react';
+import {maybe} from '@ryandur/sand';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
 import type {Page} from '@page';
@@ -9,6 +10,8 @@ const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', t
 
 const afterTwoMoves: KeptGame = {...afterOneMove, moves: [...afterOneMove.moves, {from: 'e7', to: 'e5'}]};
 
+const shelfOn = (page: Page, signedInAs?: string) => keptShelf(page, () => maybe(signedInAs));
+
 const keptIn = (page: Page): readonly KeptGame[] => keptGames.readFrom(page).map(({games}) => games).orElse([]);
 
 const listedOn = (shelf: ReturnType<typeof keptShelf>): readonly string[] =>
@@ -16,7 +19,7 @@ const listedOn = (shelf: ReturnType<typeof keptShelf>): readonly string[] =>
 
 describe('the shelf of kept games', () => {
   test('should no longer list a game once it is removed', () => {
-    const shelf = keptShelf(freshBrowser().tab());
+    const shelf = shelfOn(freshBrowser().tab());
     shelf.keep(afterOneMove);
 
     shelf.remove('one');
@@ -25,7 +28,7 @@ describe('the shelf of kept games', () => {
   });
 
   test('should list the game played last first once it is kept', () => {
-    const shelf = keptShelf(freshBrowser().tab());
+    const shelf = shelfOn(freshBrowser().tab());
     shelf.keep({...afterOneMove, id: 'newer', lastPlayed: 2});
 
     shelf.keep({...afterOneMove, id: 'older', lastPlayed: 1});
@@ -35,7 +38,7 @@ describe('the shelf of kept games', () => {
   });
 
   test('should list a game once, however often it is kept', () => {
-    const shelf = keptShelf(freshBrowser().tab());
+    const shelf = shelfOn(freshBrowser().tab());
     shelf.keep(afterOneMove);
 
     shelf.keep(afterTwoMoves);
@@ -45,7 +48,7 @@ describe('the shelf of kept games', () => {
 
   test('should list a game another tab keeps', async () => {
     const browser = freshBrowser();
-    const shelf = keptShelf(browser.tab());
+    const shelf = shelfOn(browser.tab());
     onTestFinished(shelf.subscribe(() => undefined));
 
     keptGames.writeTo(browser.tab(), afterOneMove);
@@ -55,7 +58,7 @@ describe('the shelf of kept games', () => {
 
   test('should list a game another tab kept unheard once it keeps one itself', () => {
     const browser = freshBrowser();
-    const shelf = keptShelf(browser.tab());
+    const shelf = shelfOn(browser.tab());
     keptGames.writeTo(browser.tab(), afterOneMove);
 
     shelf.keep({...afterTwoMoves, id: 'two', lastPlayed: 2});
@@ -64,7 +67,7 @@ describe('the shelf of kept games', () => {
   });
 
   test('should list a game it keeps once the browser that refused its first reading lets it', () => {
-    const shelf = keptShelf(storageRefused.atFirst(freshBrowser().tab()));
+    const shelf = shelfOn(storageRefused.atFirst(freshBrowser().tab()));
 
     shelf.keep(afterOneMove);
 
@@ -74,7 +77,7 @@ describe('the shelf of kept games', () => {
   test('should go on listing a game the browser does not let it remove', () => {
     const page = freshBrowser().tab();
     keptGames.writeTo(page, afterOneMove);
-    const shelf = keptShelf(storageRefused.whenRemoving(page));
+    const shelf = shelfOn(storageRefused.whenRemoving(page));
 
     shelf.remove('one');
 
@@ -83,7 +86,7 @@ describe('the shelf of kept games', () => {
 
   test('should not list a game the browser has no room for', () => {
     const browser = freshBrowser();
-    const shelf = keptShelf(browser.tab());
+    const shelf = shelfOn(browser.tab());
     browser.fillsUp();
 
     shelf.keep(afterOneMove);
@@ -93,7 +96,7 @@ describe('the shelf of kept games', () => {
 
   test('should keep on with a game that is still in the browser', () => {
     const page = freshBrowser().tab();
-    const shelf = keptShelf(page);
+    const shelf = shelfOn(page);
     shelf.keep(afterOneMove);
 
     shelf.keep(afterTwoMoves);
@@ -104,7 +107,7 @@ describe('the shelf of kept games', () => {
   test('should not bring back a game whose removal it never heard', () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    const shelf = keptShelf(page);
+    const shelf = shelfOn(page);
     shelf.keep(afterOneMove);
     browser.loses(keptGames.keyOf('one'));
 
@@ -115,7 +118,7 @@ describe('the shelf of kept games', () => {
 
   test('should say a game was removed when it does not keep it for that', () => {
     const browser = freshBrowser();
-    const shelf = keptShelf(browser.tab());
+    const shelf = shelfOn(browser.tab());
     shelf.keep(afterOneMove);
     browser.loses(keptGames.keyOf('one'));
 
@@ -124,7 +127,7 @@ describe('the shelf of kept games', () => {
 
   test('should stop listing a removed game once it is asked to keep it', () => {
     const browser = freshBrowser();
-    const shelf = keptShelf(browser.tab());
+    const shelf = shelfOn(browser.tab());
     shelf.keep(afterOneMove);
     browser.loses(keptGames.keyOf('one'));
 
@@ -136,7 +139,7 @@ describe('the shelf of kept games', () => {
   test('should keep a game the browser had no room for once there is room', () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    const shelf = keptShelf(page);
+    const shelf = shelfOn(page);
     browser.fillsUp();
     shelf.keep(afterOneMove);
     browser.hasRoomAgain();
@@ -144,5 +147,39 @@ describe('the shelf of kept games', () => {
     shelf.keep(afterTwoMoves);
 
     expect(keptIn(page)).toEqual([afterTwoMoves]);
+  });
+
+  test('should keep a new game as the signed-in player’s own', () => {
+    const page = freshBrowser().tab();
+
+    shelfOn(page, 'Ryan_D').keep(afterOneMove);
+
+    expect(keptIn(page)).toEqual([{...afterOneMove, owner: 'Ryan_D'}]);
+  });
+
+  test('should keep a new game as nobody’s while signed out', () => {
+    const page = freshBrowser().tab();
+
+    shelfOn(page).keep(afterOneMove);
+
+    expect(keptIn(page).map(({owner}) => owner)).toEqual([undefined]);
+  });
+
+  test('should leave an anonymous game anonymous when a signed-in player plays on in it', () => {
+    const page = freshBrowser().tab();
+    shelfOn(page).keep(afterOneMove);
+
+    shelfOn(page, 'Ryan_D').keep(afterTwoMoves);
+
+    expect(keptIn(page)).toEqual([afterTwoMoves]);
+  });
+
+  test('should leave a game its owner’s when a move is kept while signed out', () => {
+    const page = freshBrowser().tab();
+    shelfOn(page, 'Ryan_D').keep(afterOneMove);
+
+    shelfOn(page).keep(afterTwoMoves);
+
+    expect(keptIn(page)).toEqual([{...afterTwoMoves, owner: 'Ryan_D'}]);
   });
 });

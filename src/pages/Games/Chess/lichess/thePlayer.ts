@@ -1,11 +1,12 @@
 import {createContext, ReactNode} from 'react';
-import {asyncFailure, Result} from '@ryandur/sand';
+import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
 import {KeptSignIn} from './keptSignIn';
 import {WhyNotLeft} from './roundTrip';
 
 type Who = Pick<KeptSignIn, 'name' | 'kept'>;
 
 export type ThePlayer = {
+  readonly signedInAs: () => Maybe<string>;
   readonly whenSignedIn: (show: (who: Who) => ReactNode) => ReactNode;
   readonly whenSigningIn: (show: () => ReactNode) => ReactNode;
   readonly whenSignedOut: (show: (signedOut: {readonly justNow: boolean}) => ReactNode) => ReactNode;
@@ -15,6 +16,7 @@ export type ThePlayer = {
 };
 
 export const ThePlayer = createContext<ThePlayer>({
+  signedInAs: nothing,
   whenSignedIn: () => null,
   whenSigningIn: () => null,
   whenSignedOut: show => show({justNow: false}),

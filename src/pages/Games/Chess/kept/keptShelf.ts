@@ -1,4 +1,4 @@
-import {failure, maybe, not, Result} from '@ryandur/sand';
+import {failure, Maybe, maybe, not, Result} from '@ryandur/sand';
 import {store} from '@components/store';
 import type {Page} from '@page';
 import {StorageRefusal} from '../storageRefusal';
@@ -7,10 +7,12 @@ import {ShelfChange, shelfChange} from './shelfChange';
 
 export type NotKept = StorageRefusal | 'removed';
 
+type PlayedGame = Omit<KeptGame, 'owner'>;
+
 export type KeptShelf = {
   readonly subscribe: (changed: () => void) => () => void;
   readonly now: () => Result<Shelf, StorageRefusal>;
-  readonly keep: (game: KeptGame) => Result<void, NotKept>;
+  readonly keep: (game: PlayedGame) => Result<void, NotKept>;
   readonly remove: (id: string) => Result<void, StorageRefusal>;
   readonly onPlayedElsewhere: (id: string, listener: (game: KeptGame) => void) => () => void;
 };
@@ -20,11 +22,17 @@ const holds = ({games, unreadable}: Shelf, id: string): boolean =>
 
 type ShelfRead = Result<Shelf, StorageRefusal>;
 
-export const keptShelf = (page: Page): KeptShelf => {
+export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShelf => {
   const read = (): ShelfRead => keptGames.readFrom(page);
   const shelf = store<ShelfRead, ShelfChange>({slice: {initial: read(), reduce: (_, found) => found.shelf}});
   const wasRemovedElsewhere = (id: string): boolean => shelf.state.map(listed => holds(listed, id)).orElse(false)
     && read().map(there => not(holds(there, id))).orElse(false);
+  const keptOn = (id: string): Maybe<KeptGame> =>
+    maybe(read().map(({games}) => games).orElse([]).find(game => game.id === id));
+  const owned = (game: PlayedGame): KeptGame => {
+    const owner = keptOn(game.id).map(kept => maybe(kept.owner)).orElse(signedInAs());
+    return owner.map((name): KeptGame => ({...game, owner: name})).orElse(game);
+  };
   const readAgain = (): void => shelf.dispatch(shelfChange.found(read()));
   return {
     subscribe: changed => {
@@ -37,7 +45,7 @@ export const keptShelf = (page: Page): KeptShelf => {
     },
     now: () => shelf.state,
     keep: game => {
-      const written = wasRemovedElsewhere(game.id) ? failure<NotKept, void>('removed') : keptGames.writeTo(page, game);
+      const written = wasRemovedElsewhere(game.id) ? failure<NotKept, void>('removed') : keptGames.writeTo(page, owned(game));
       readAgain();
       return written;
     },
@@ -49,7 +57,7 @@ export const keptShelf = (page: Page): KeptShelf => {
     onPlayedElsewhere: (id, listener) => {
       const hear = ({key}: StorageEvent): void => {
         if (key !== keptGames.keyOf(id)) return;
-        read().map(({games}) => maybe(games.find(game => game.id === id)).map(listener));
+        keptOn(id).map(listener);
       };
       page.addEventListener('storage', hear);
       return () => page.removeEventListener('storage', hear);
