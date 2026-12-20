@@ -1,5 +1,5 @@
 import {useContext} from 'react';
-import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {has, maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {PlayersTimeLeft} from '../clock';
 import {GameKind} from '../kept';
@@ -15,7 +15,7 @@ type OnlineGame = StillBoard & {
 type Online = GamesListed & {
   readonly said: string;
   readonly haveArrived: boolean;
-  readonly isListed: (id: string) => boolean;
+  readonly mayBeListed: (id: string, kind: GameKind) => boolean;
   readonly gameOn: (id: string) => Maybe<OnlineGame>;
 };
 
@@ -36,6 +36,7 @@ export const useOnlineGames = (): Online => {
   const gameOn = (id: string): Maybe<OnlineGame> => maybe(going.find(game => game.id === id))
     .map(game => asIn(game, nothing()))
     .or(() => maybe(finished.find(game => game.id === id)).map(game => asIn(game, some(game.ending))));
+  const isAsking = online.type === 'asking' && has(online.player);
   return {
     going,
     finished,
@@ -45,7 +46,7 @@ export const useOnlineGames = (): Online => {
       notListed: ({why}): string => missingSaid[why]
     }),
     haveArrived: online.type === 'listed',
-    isListed: id => gameOn(id).map(() => true).orElse(false),
+    mayBeListed: (id, {type}) => gameOn(id).map(() => true).orElse(isAsking && type === 'computer'),
     gameOn
   };
 };

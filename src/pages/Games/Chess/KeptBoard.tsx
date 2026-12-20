@@ -16,7 +16,7 @@ import {standingLook} from './standingLook';
 
 export const KeptBoard: FC = () => {
   const {id, kind, tags, movesPlayed, hasEnded, said, timeLeftSaid} = useStillGame();
-  const {isListed} = useOnlineGames();
+  const {mayBeListed} = useOnlineGames();
   const {removal, dispatch} = useRemoval();
   const {dispatch: dispatchCopying} = useCopying();
   const asksToRemove = (): void => {
@@ -47,7 +47,7 @@ export const KeptBoard: FC = () => {
       to={chessPlaces.toGame(id)} leaving={chessPlaces.leftAtTheBoard}
       aria-describedby={gameInWords}>{hasEnded ? 'Replay' : 'Continue'}</CarriedLink>
       <CopyToYourBoards aria-describedby={gameInWords}/>
-      {not(isListed(id)) && <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={asksToRemove}
+      {not(mayBeListed(id, kind)) && <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={asksToRemove}
         aria-describedby={gameInWords}
         className="board-remover muted-ink underlined unfilled borderless rounded-corners paragraph attentive reachable">Remove</button>}
     </section>}

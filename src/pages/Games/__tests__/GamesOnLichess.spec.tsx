@@ -124,6 +124,45 @@ describe('a player’s games on Lichess', () => {
     expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
   });
 
+  test('should offer no Remove while Lichess is asked whether it lists the game', async () => {
+    const {sent} = listedGames.areHeldAt(lichess, {});
+
+    opensTheDashboard(aBrowserHolding(kept));
+
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect((await firstCard()).queryByRole('button', {name: 'Remove'})).toBeNull();
+  });
+
+  test('should leave Remove on a game for two players while Lichess is asked', async () => {
+    const {sent} = listedGames.areHeldAt(lichess, {});
+
+    opensTheDashboard(aBrowserHolding(local));
+
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect((await firstCard()).getByRole('button', {name: 'Remove'})).toBeVisible();
+  });
+
+  test('should offer Remove on a kept game once Lichess has not answered', async () => {
+    listedGames.areRefusedAt(lichess, 500);
+
+    opensTheDashboard(aBrowserHolding(kept));
+
+    expect(await (await firstCard()).findByRole('button', {name: 'Remove'})).toBeVisible();
+  });
+
+  test('should keep the focus on a link whose card Lichess’s answer moves down', async () => {
+    const {sent, lets} = listedGames.areHeldAt(lichess, {going: [listedGames.going({id: kept.id})]});
+    opensTheDashboard(aBrowserHolding({...local, lastPlayed: 9}, kept));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    (await firstCard()).getByRole('link', {name: 'Continue'}).focus();
+
+    lets.answer();
+
+    await waitFor(async () => expect(await chessDashboard.diagrams('Your boards'))
+      .toEqual(['The board after 1 move', 'The board after 3 moves']));
+    expect(within((await chessDashboard.cards('Your boards'))[1]).getByRole('link', {name: 'Continue'})).toHaveFocus();
+  });
+
   test('should keep the focus on the link when Lichess’s answer replaces the kept copy', async () => {
     const {lets} = listedGames.areHeldAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
     opensTheDashboard(aBrowserHolding(kept));
