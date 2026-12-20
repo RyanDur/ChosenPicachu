@@ -7,7 +7,7 @@ import {pieces, Side} from '../model';
 import {FollowingChange, followingChange} from './followingChange';
 import {gameLines, Standing} from './gameLines';
 import {Rest} from './minuteOfRest';
-import {openStream, WhyBehind} from './openStream';
+import {Heard, openStream, WhyBehind} from './openStream';
 import {Opponents} from './opponents';
 
 export type Position = {readonly type: 'position'} & Opponents & Standing;
@@ -70,20 +70,21 @@ const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews
       .map(({moves}) => stands(opponents, {moves}));
   };
 
-  const hears = (line: string): void => {
-    if (gameLines.isFirst(line)) {
-      gameLines.firstIn(line, player).either(
-        ({side, opponent, clock, ...standing}) => {
-          stream.settles();
-          following.dispatch(followingChange.opened({side, opponent, clock}));
-          stands({side, opponent, clock}, standing);
-        },
-        () => gone({type: gameLines.whyNotOpened(line, player)})
-      );
-      return;
-    }
+  const hears = (line: string): Heard => {
+    if (gameLines.isFirst(line)) return gameLines.firstIn(line, player).either(
+      ({side, opponent, clock, ...standing}): Heard => {
+        following.dispatch(followingChange.opened({side, opponent, clock}));
+        stands({side, opponent, clock}, standing);
+        return 'settles';
+      },
+      (): Heard => {
+        gone({type: gameLines.whyNotOpened(line, player)});
+        return 'goes on';
+      }
+    );
     following.state.opponents.and(gameLines.nextIn(line)).map(([opponents, standing]) => stands(opponents, standing));
     following.state.opponents.and(gameLines.whoDeclinedIn(line)).map(([opponents, by]) => declined(opponents, by));
+    return 'goes on';
   };
 
   const stream = openStream.listen<GameGone>(

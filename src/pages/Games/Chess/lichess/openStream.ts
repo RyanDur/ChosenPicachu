@@ -9,6 +9,8 @@ import {patience} from './patience';
 
 export type WhyBehind = 'busy' | 'silent';
 
+export type Heard = 'settles' | 'goes on';
+
 type Asked<Refusal> = {
   readonly address: string;
   readonly token: string;
@@ -17,13 +19,12 @@ type Asked<Refusal> = {
 };
 
 type Told<Refusal> = {
-  readonly hears: (line: string) => void;
+  readonly hears: (line: string) => Heard;
   readonly behind: (why: WhyBehind) => void;
   readonly refused: (refusal: Refusal) => void;
 };
 
 type OpenStream = {
-  readonly settles: () => void;
   readonly finishes: () => void;
   readonly letsGo: () => void;
 };
@@ -90,7 +91,7 @@ const listen = <Refusal>(
       if (stream.state.isFinished) return;
       stream.dispatch(openStreamChange.lineHeard());
       heard();
-      hears(line);
+      if (hears(line) === 'settles') stream.dispatch(openStreamChange.settled());
     }, {...bearing(token), signal})
       .onSuccess(() => dropped(HTTPError.NETWORK_ERROR))
       .onFailure(dropped);
@@ -98,7 +99,6 @@ const listen = <Refusal>(
 
   opens();
   return {
-    settles: () => stream.dispatch(openStreamChange.settled()),
     finishes: () => stream.dispatch(openStreamChange.finished()),
     letsGo
   };
