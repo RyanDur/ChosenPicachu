@@ -44,7 +44,9 @@ const longestWaitInMilliseconds = 60_000;
 
 const goneFor: Partial<Record<HTTPError, GameGone>> = {
   [HTTPError.UNAUTHORIZED]: {type: 'signInEnded'},
-  [HTTPError.NOT_FOUND]: {type: 'notFound'}
+  [HTTPError.NOT_FOUND]: {type: 'notFound'},
+  // Lichess answers 400 for a game too fast for its Board API
+  [HTTPError.BAD_REQUEST]: {type: 'notFound'}
 };
 
 const millisecondsToWait = (drops: number): number =>

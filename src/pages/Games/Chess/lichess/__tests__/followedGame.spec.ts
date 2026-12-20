@@ -213,6 +213,16 @@ describe('following a game on Lichess', () => {
     expect(asked).toHaveLength(1);
   });
 
+  test('should say the game is not there, and ask no more, when it is too fast for Lichess to send here', async () => {
+    const asked = lichessGame.answersWith(lichess, 400);
+    const {news} = follows();
+    await vi.waitFor(() => expect(news).toEqual([{type: 'notFound'}]));
+
+    await heldClock.moves(60 * aSecond);
+
+    expect(asked).toHaveLength(1);
+  });
+
   test('should say the game is not there when it is not against the computer', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const {news} = follows();
