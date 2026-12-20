@@ -9,7 +9,7 @@ paths:
 ---
 # Modules and types
 
-What the types allow, how failure travels and what names say are in `scripts/review/design.md`. Read it before you shape a module, a type or a name. A file that breaks a rule here comes into line when a commit touches it, never in a sweep.
+What the types allow, how failure travels and what names say are in `scripts/review/design.md`. Read it before you shape a module, a type or a name. A file that breaks a rule here comes into line when a commit touches it. The only sweep is a lint's debt pass, as `.claude/rules/lints.md` runs it.
 
 ## Modules
 
