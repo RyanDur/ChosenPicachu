@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
 import {maybe} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
-import {game, scoreSheet} from '../model';
+import {game, scoreSheet, SoFar} from '../model';
 import {GameKind, useKeptGames} from '../kept';
 import {usePlayer} from '../lichess';
 import {chessPlaces} from '../chessPlaces';
@@ -31,7 +31,9 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     .map((kept): GameKind => kept)
     .or(() => maybe(position).map(({level, side}): GameKind => ({type: 'computer', level, side})))));
   const [store] = useState(() => openGame({
-    opened: openedGame.from(gameOn(id)),
+    opened: openedGame.from(gameOn(id)
+      .map((kept): SoFar => kept)
+      .or(() => maybe(position))),
     isKept: keptSoFar,
     keep: ({moves, ending}) => keep({...kind, id, lastPlayed: Date.now(), moves, ending}),
     plays: gameSetUp.isPlayedHere(kind) ? undefined : move => playsMove({id, move})
