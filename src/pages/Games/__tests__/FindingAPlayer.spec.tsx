@@ -57,6 +57,25 @@ describe('searching the players someone follows', () => {
       .toBeVisible();
   });
 
+  test('should show the list alone, with no word of Lichess, for a search Lichess cannot be asked for', async () => {
+    const asked = lichessSearch.finds({iris_moreau: 1552});
+    opensAs(all);
+
+    await friendsTab.searchesFor('_iris');
+
+    expect(await signIn.says('Showing your list.')).toBeVisible();
+    expect(await friendsTab.names()).toEqual(['sol_iris']);
+    expect(asked).toEqual([]);
+  });
+
+  test('should say nobody matches, with no word of Lichess, for a search Lichess cannot be asked for', async () => {
+    opensAs(all);
+
+    await friendsTab.searchesFor('iris m');
+
+    expect(await signIn.says('Nobody in your list matches.')).toBeVisible();
+  });
+
   test('should be in the address, from the first page', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(20));
     opensAs(all, `${friendsTab.address}&games-friends-page=2`);
