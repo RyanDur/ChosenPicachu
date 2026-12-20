@@ -4,7 +4,7 @@ import type {Friend, FriendsListed, WhyNoFriends, WhyNotKnown} from '../lichess'
 
 export type WhyMissing = Exclude<WhyNoFriends, 'signInEnded'>;
 
-export type WhyStopped = Exclude<WhyNotKnown, 'unreadable'> | 'signedOut';
+export type WhyStopped = Exclude<WhyNotKnown, 'unreadable' | 'signInEnded'>;
 
 type Listing = {readonly type: 'asking'} | {readonly type: 'listed'; readonly listed: FriendsListed} | {
   readonly type: 'notListed';
