@@ -59,7 +59,7 @@ export type Game = {
   readonly lastHappening: Happening;
 };
 
-type SoFar = Pick<Game, 'moves' | 'ending'>;
+export type SoFar = Pick<Game, 'moves' | 'ending'>;
 
 export type GoneBack = {readonly upTo: number; readonly steppedForward: boolean};
 

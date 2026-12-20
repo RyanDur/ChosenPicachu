@@ -303,6 +303,15 @@ describe('the address of a game this browser does not keep', () => {
     expect(await chessBoard.sidesRead()).toEqual(['Computer white', 'Ryan_D black to move']);
   });
 
+  test('should show the game as Lichess has it from the first board on', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    opensTheBoardIn(browserOf('Ryan_D'));
+
+    (await streams.live()).sends(lichessGame.full('e2e4'));
+
+    expect(await chessBoard.nameWhenFirstShown('e4')).toBe('e4, white pawn');
+  });
+
   test('should keep the game it opens, a new one included', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const browser = browserOf('Ryan_D');
@@ -324,7 +333,7 @@ describe('the address of a game this browser does not keep', () => {
     (await streams.live()).sends(lichessGame.full('e2e4'));
 
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
-    expect(chessBoard.noMoreRoomSaidIfAny()).toBeVisible();
+    await waitFor(() => expect(chessBoard.noMoreRoomSaidIfAny()).toBeVisible());
   });
 
   test('should say it is asking Lichess until the answer comes', async () => {

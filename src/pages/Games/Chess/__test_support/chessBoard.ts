@@ -1,4 +1,4 @@
-import {screen, within} from '@testing-library/react';
+import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {is, not} from '@ryandur/sand';
@@ -57,6 +57,11 @@ const stepHolding = async (modifier: 'Alt' | 'Control' | 'Meta', key: 'ArrowLeft
 };
 
 const nameOf = async (name: string): Promise<string> => computeAccessibleName(await square(name));
+
+// `waitFor` asks again the moment the page changes, before an effect can change it further
+const nameWhenFirstShown = (name: string): Promise<string> => waitFor(() => computeAccessibleName(
+  within(screen.getByRole('group', {name: 'The board'})).getByRole('button', {name: new RegExp(`^${name},`)})
+));
 
 const enter = async (): Promise<void> => {
   await userEvent.keyboard('{Enter}');
@@ -192,6 +197,7 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf,
+  nameWhenFirstShown,
   menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
   bringThePositionUpThreeTimes, claimIfAny, saidUnderTheBoard, movesCard, playedMove, focusIsInTheMoves,
