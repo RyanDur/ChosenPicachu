@@ -16,7 +16,7 @@ const breakAtTheStart = /^[ \t]*\r?\n/;
 const proseOnTheLine = /^[ \t]*[^ \t\r\n]/;
 const spacesOnly = /^[ \t]+$/;
 const whitespaceOnly = /^[ \t\r\n]*$/;
-const spaceBetweenWords = /\S(?= +\S)/g;
+const spaceBetweenWords = /\S(?= \S)/g;
 const breakBeforeAWord = /^\r?\n([ \t]*)(?=[^\s<{])/;
 
 /** A space held in `{' '}` at a line's end, which JSX needs only because the break sits beside an element. */

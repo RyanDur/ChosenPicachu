@@ -15,7 +15,8 @@ export const FeedLog: FC = () => {
         {newestFirst.map(message => <li key={message.at} className="feed-message caption">
           {madeUpFeed.kept(message, checksWritten)
             ? <code className="monospaced ellipsis">{message.text}</code>
-            : <s className="muted-ink ellipsis"><code className="monospaced">{message.text}</code></s>} <span>{madeUpFeed.saidOf(message, checksWritten)}</span>
+            : <s className="muted-ink ellipsis"><code className="monospaced">{message.text}</code></s>} <span>{
+            madeUpFeed.saidOf(message, checksWritten)}</span>
         </li>)}
       </ol>
       <p className="caption monospaced">the newest message: {madeUpFeed.newestTraced(newestFirst, checksWritten)}</p>
