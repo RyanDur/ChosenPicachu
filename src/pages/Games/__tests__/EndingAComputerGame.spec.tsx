@@ -31,7 +31,8 @@ const notAnswered = 'Lichess did not answer, so you may not have resigned. If yo
 const notTaken = 'Lichess did not take your resignation. If the game has ended, the board will show it.';
 
 const kept: KeptGame = {
-  type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D', moves: []
+  type: 'online', opponent: {type: 'computer', level: 3}, side: 'white',
+  id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D', moves: []
 };
 
 const browserOfThePlayer = (game = kept): FreshBrowser => {

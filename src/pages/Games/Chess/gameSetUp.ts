@@ -23,7 +23,8 @@ const namesOf = (opponent: Opponent): OpponentNames => unions.caseOf(opponent, '
   person: ({name}): OpponentNames => {
     const named = maybe(name).orElse('Your opponent');
     return {
-      label: named, named, namedWithin: maybe(name).orElse('your opponent'), against: maybe(name).orElse('another player')
+      label: named, named, namedWithin: maybe(name).orElse('your opponent'),
+      against: maybe(name).orElse('another player')
     };
   }
 });
