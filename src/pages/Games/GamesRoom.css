@@ -18,7 +18,7 @@
   }
 
   @media (--short-landscape) {
-    &:has(.moves-card-away .chess-note:not(:empty)) {
+    &:has(.moves-card-away :is(.chess-note:not(:empty), .chess-game > .card-stand-in)) {
       --beside-the-panel: 0fr;
       --beyond-the-board: 1fr;
     }

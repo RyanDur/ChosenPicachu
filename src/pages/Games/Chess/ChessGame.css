@@ -53,7 +53,14 @@
     --steps-row: 0px;
     --card-below: 28rem;
     --board-room: min(var(--board-down), max(64rem, var(--board-down) - var(--card-below)));
+    --spread: 0fr;
 
+    grid-template-columns:
+      minmax(0, var(--flank))
+      [board-start] minmax(0, var(--spread))
+      minmax(0, var(--board-room))
+      minmax(0, var(--spread)) [board-end]
+      minmax(0, var(--flank));
     grid-template-rows:
       repeat(2, auto) minmax(0, var(--steps-row)) repeat(2, auto) var(--note-room) minmax(0, var(--card-row));
     row-gap: 0;
@@ -81,7 +88,8 @@
     }
 
     .moves-card-away & {
-      --board-room: var(--board-down);
+      --flank: 0fr;
+      --spread: 1fr;
       --note-room: 0px;
       --card-row: 0fr;
       --steps-row: 0px;
@@ -93,12 +101,13 @@
     --narrowest-board: 0px;
     --beside: var(--base-x-4);
     --moves-room: minmax(calc(32rem + var(--beside)), 1fr);
+    --words-room: 0px;
 
     grid-template-columns:
-      minmax(0, var(--flank))
+      minmax(var(--words-room), var(--flank))
       [board-start] minmax(var(--narrowest-board), var(--board-room)) [board-end moves-start]
       var(--moves-room) [moves-end]
-      minmax(0, var(--flank));
+      minmax(var(--words-room), var(--flank));
 
     .chess-note:empty { display: none; }
 
@@ -117,7 +126,8 @@
   @media (--short-landscape) {
     --narrowest-board: 21.6rem;
     --beside: var(--base-x-2);
-    --moves-room: minmax(calc(27rem + var(--beside)), 1fr);
+    --left-by-the-board: calc(100cqi - var(--base-x-2) * 2 - var(--narrowest-board));
+    --moves-room: minmax(min(27rem + var(--beside), var(--left-by-the-board)), 1fr);
 
     grid-template-rows: auto [beside-start note-start] auto [note-end] minmax(0, 1fr) [beside-end];
     row-gap: 0;
@@ -137,5 +147,15 @@
     }
 
     .chess-note:not(:empty) { margin-block-end: var(--base-x-1_25); }
+
+    > .card-stand-in {
+      grid-area: note-end / board-end / beside-end / -1;
+      align-self: start;
+      margin-inline-start: var(--beside);
+    }
+
+    .moves-card-away &:has(> :is(.chess-note:not(:empty), .card-stand-in)) {
+      --words-room: calc(var(--beside) + 10rem);
+    }
   }
 }
