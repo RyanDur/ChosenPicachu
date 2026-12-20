@@ -47,7 +47,6 @@ export const owedPageObjects = {
     'e2e/z-index-popover.e2e.ts'
   ],
   specs: [
-    'src/pages/Games/__tests__/FriendsOnLichess.spec.tsx',
     'src/pages/Games/__tests__/PlayingAPerson.spec.tsx'
   ]
 };

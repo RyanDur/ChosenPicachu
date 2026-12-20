@@ -12,6 +12,9 @@ const list = (): Promise<HTMLElement> => screen.findByRole('table', {name: 'Who 
 const row = async (friend: string): Promise<HTMLElement> =>
   within(await list()).getByRole('row', {name: new RegExp(`^${friend}( |$)`)});
 
+const saysBeside = async (friend: string, words: string): Promise<HTMLElement> =>
+  within(await row(friend)).getByRole('cell', {name: words});
+
 const under = (heading: string) => async (friend: string): Promise<string | null> => {
   const table = within(await list());
   const column = table.getAllByRole('columnheader').indexOf(table.getByRole('columnheader', {name: heading}));
@@ -51,6 +54,7 @@ export const friendsTab = {
   parts: (): HTMLElement[] => screen.getAllByRole('region', {name: 'Who you follow'}),
   names,
   row,
+  saysBeside,
   now: under('now'),
   rapid: under('rapid'),
   lastPlayed: under('last played'),
