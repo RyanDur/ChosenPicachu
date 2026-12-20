@@ -11,6 +11,10 @@ const isNoContent = answered(204);
 
 type RequestHeaders = Record<string, string>;
 
+type FormOptions = {headers?: RequestHeaders; signal?: AbortSignal};
+
+export type ReadLines = (heard: (line: string) => void) => Result.Async<void, HTTPError>;
+
 const formHeaders: RequestHeaders = {'content-type': 'application/x-www-form-urlencoded'};
 const formOf = (fields: Record<string, string>): string => new URLSearchParams(fields).toString();
 
@@ -39,17 +43,22 @@ export const http = {
   ): Result.Async<T, HTTPError> =>
     request(endpoint, 'POST', {body, headers}).mBind(postAnswer),
 
-  // sand's requesting writes every body as JSON
   postForm: <T>(
     endpoint: string,
     fields: Record<string, string>,
-    {headers, signal}: {headers?: RequestHeaders; signal?: AbortSignal} = {}
+    options: FormOptions = {}
   ): Result.Async<T, HTTPError> =>
-    asyncResult(fetch(endpoint, {
-      method: 'POST', mode: 'cors', headers: {...headers, ...formHeaders}, body: formOf(fields), signal
-    }))
-      .or(() => asyncFailure(HTTPError.NETWORK_ERROR))
-      .mBind(postAnswer),
+    sendForm(endpoint, fields, options).mBind(postAnswer),
+
+  postFormForLines: (
+    endpoint: string,
+    fields: Record<string, string>,
+    options: FormOptions = {}
+  ): Result.Async<ReadLines, HTTPError> =>
+    sendForm(endpoint, fields, options).mBind(response =>
+      maybe(response, isOk)
+        .map(answer => asyncSuccess<ReadLines, HTTPError>(heard => linesOf(answer, heard)))
+        .orElse(fail(response))),
 
   put: <T>(endpoint: string, body: unknown): Result.Async<Maybe<T>, HTTPError> =>
     request(endpoint, 'PUT', {body}).mBind(response =>
@@ -65,6 +74,14 @@ export const http = {
       maybe(response, isNoContent).map(noBody<never>)
         .orElse(fail(response)))
 };
+
+// sand's requesting writes every body as JSON
+const sendForm = (
+  endpoint: string, fields: Record<string, string>, {headers, signal}: FormOptions
+): Result.Async<Response, HTTPError> =>
+  asyncResult(fetch(endpoint, {
+    method: 'POST', mode: 'cors', headers: {...headers, ...formHeaders}, body: formOf(fields), signal
+  })).or(() => asyncFailure(HTTPError.NETWORK_ERROR));
 
 const bodyResult = (response: Response) =>
   asyncResult(response.json()).or(() => asyncFailure(HTTPError.JSON_BODY_ERROR));
