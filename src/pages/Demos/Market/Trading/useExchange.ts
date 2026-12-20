@@ -1,4 +1,6 @@
 import {useEffect, useState} from 'react';
+import {not} from '@ryandur/sand';
+import {useHydrated} from '@components';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {useEnvironment} from '@environment';
 import {usePagePaints} from '@page';
@@ -22,10 +24,13 @@ export const useExchange = (): MarketStore => {
   const [store] = useState(() =>
     marketStore(exchange(environment, paints, trouble => dispatchBanner(bannerChange.raised(said(trouble))))));
 
+  // a trade that arrives while React takes the page over makes it start that draw again
+  const hydrated = useHydrated();
   useEffect(() => {
+    if (not(hydrated)) return undefined;
     store.dispatch(marketActions.feedRequested());
     return () => store.dispatch(marketActions.feedReleased());
-  }, [store]);
+  }, [store, hydrated]);
 
   return store;
 };
