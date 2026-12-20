@@ -139,7 +139,7 @@ const stillGoing = ({lichessRequests, lichess, token, leaving}: Asked): Result.A
 
 const finishedOnes = new URLSearchParams({
   max: newest,
-  // with rated games asked for too, a run of them against strangers would push the games played here out of the newest
+  // Lichess sends only the newest games asked for, and rated ones would crowd out the casual ones
   rated: 'false',
   perfType: 'ultraBullet,bullet,blitz,rapid,classical,correspondence',
   lastFen: 'true',
