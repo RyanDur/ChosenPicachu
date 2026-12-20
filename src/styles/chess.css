@@ -55,6 +55,7 @@
     inset 0 -2px 0 rgb(from var(--black) r g b / 0.4), 0 10px 22px rgb(from var(--board-frame) r g b / 0.35);
 
   --board-chrome: 26.8rem;
+  --player-below: calc(var(--base-x-1_25) + var(--base-x-2_5));
   --board-down: max(21.6rem, 100dvh - var(--board-chrome));
 
   @media (--short-landscape) { --board-chrome: 7.6rem; }
