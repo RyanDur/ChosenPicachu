@@ -66,9 +66,14 @@ const toItsOwnAddress = (pathname: string, hash: string): Maybe<Path> => {
     .map(tutorial => arrivingAt(kept)(tableTutorials.addressOf(tutorial)));
 };
 
+const toTheTopOfItsPart = (pathname: string, hash: string): Maybe<Path> =>
+  pageForFragment(hash).mBind(page => page === pathname ? some(arrivingAt('')(page)) : nothing());
+
 export const tablesOldLinks: Mover = {
   movedFrom: (pathname, decoded, hash) =>
-    fromTheTab(pathname, decoded, hash).or(() => toItsOwnAddress(pathname, hash)),
+    fromTheTab(pathname, decoded, hash)
+      .or(() => toTheTopOfItsPart(pathname, hash))
+      .or(() => toItsOwnAddress(pathname, hash)),
   choicesImpliedAt: () => ({}),
   retired: retiredChoices
 };

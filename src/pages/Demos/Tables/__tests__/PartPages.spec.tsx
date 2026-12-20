@@ -1,4 +1,4 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
@@ -844,6 +844,13 @@ describe('a link saved to a story when it was on the tables tab', () => {
 
     expect(await appAddress.movedOnFrom(old)).toBe(theLiveTablesPage);
     expect(appAddress.fragment()).toBe('');
+  });
+
+  test('should open the part Watch the market live at its top when a link to its page points at the store story', async () => {
+    render(<TestApp at={`${theLiveTablesPage}#living-store-story`}/>);
+
+    await waitFor(() => expect(appAddress.fragment()).toBe(''));
+    expect(tablesTab.titles('Watch the market live', 2)).toHaveLength(1);
   });
 
   test('should open the page of the story its place points to, whatever story it names, without a place that page lacks',
