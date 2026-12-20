@@ -3,6 +3,7 @@ import {delay, http, HttpResponse} from 'msw';
 import {HTTPError} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
+import {lichessChallenge} from '../__test_support/lichessChallenge';
 import {challenge, ChallengeNews} from '../challenge';
 import {minuteOfRest} from '../minuteOfRest';
 import {requests} from '../requests';
@@ -10,37 +11,6 @@ import {requests} from '../requests';
 const lichess = 'https://lichess.test';
 
 const aSecond = 1000;
-
-// the fields Lichess's JsonView.scala writes for a challenge, cut down to the ones a reader would tell it by
-const sentChallenge = {id: 'Xe0KZgVJ', status: 'created', rated: false, color: 'white', finalColor: 'white'};
-
-type Answer = {readonly sends: (line: object) => void; readonly staysOpen: () => void;
-  readonly closes: () => void; readonly breaks: () => void; readonly isLetGo: () => boolean;};
-
-const answersAt = () => {
-  const answers: Answer[] = [];
-  const encoder = new TextEncoder();
-  server.use(http.post(`${lichess}/api/challenge/:name`, ({request}) => new HttpResponse(
-    new ReadableStream<Uint8Array>({
-      start: body => {
-        const breaks = (): void => body.error(new Error('the line went dead'));
-        // a browser breaks the body off when its request is aborted, and msw does not
-        request.signal.addEventListener('abort', breaks);
-        answers.push({
-          sends: line => body.enqueue(encoder.encode(`${JSON.stringify(line)}\n`)),
-          staysOpen: () => body.enqueue(encoder.encode('\n')),
-          closes: () => body.close(),
-          breaks,
-          isLetGo: () => request.signal.aborted
-        });
-      }
-    })
-  )));
-  return (): Promise<Answer> => vi.waitFor(() => {
-    expect(answers).toHaveLength(1);
-    return answers[0];
-  });
-};
 
 const challenges = (lichessRequests = requests(minuteOfRest()), {friend = 'iris_mori', isListed = true} = {}) => {
   const heard: ChallengeNews[] = [];
@@ -56,10 +26,10 @@ const challenges = (lichessRequests = requests(minuteOfRest()), {friend = 'iris_
 };
 
 const isWaiting = async () => {
-  const answer = answersAt();
+  const answer = lichessChallenge.answersAt(lichess);
   const challenged = challenges();
   const body = await answer();
-  body.sends(sentChallenge);
+  body.sends(lichessChallenge.sent);
   await challenged.told(1);
   return {...challenged, body};
 };
@@ -104,9 +74,9 @@ describe('challenging a friend on Lichess', () => {
 
   test('should let a move be sent while the challenge waits', async () => {
     const lichessRequests = requests(minuteOfRest());
-    const answer = answersAt();
+    const answer = lichessChallenge.answersAt(lichess);
     const {told} = challenges(lichessRequests);
-    (await answer()).sends(sentChallenge);
+    (await answer()).sends(lichessChallenge.sent);
     await told(1);
 
     const move = await lichessRequests.ask(() => asyncSuccess<string, HTTPError>('moved')).value;
