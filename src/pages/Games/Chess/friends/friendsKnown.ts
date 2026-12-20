@@ -25,6 +25,7 @@ export type FriendsKnown = {
   readonly whyStopped: Maybe<WhyStopped>;
   readonly seen: ReadonlyMap<string, Seen>;
   readonly whyNotSeen: Maybe<WhyNotSeen>;
+  readonly latestWhy: Maybe<WhyStopped>;
 };
 
 export type Change =
@@ -43,8 +44,9 @@ const nobody: FriendsListed = {friends: [], isWhole: false};
 
 const nobodySeen = (): Pick<FriendsKnown, 'seen' | 'whyNotSeen'> => ({seen: new Map(), whyNotSeen: nothing()});
 
-const atFirst = (player: string): FriendsKnown =>
-  ({player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing(), ...nobodySeen()});
+const atFirst = (player: string): FriendsKnown => ({
+  player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing(), latestWhy: nothing(), ...nobodySeen()
+});
 
 const about = (held: FriendsKnown, player: string): FriendsKnown =>
   held.player === player ? held : atFirst(player);
@@ -57,11 +59,11 @@ const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKno
     notListed: ({why}): FriendsKnown => ({...known, listing: {type: 'notListed', why}}),
     heard: ({friend, lastPlayed}): FriendsKnown =>
       ({...known, lastPlayed: new Map([...known.lastPlayed, [friend, lastPlayed]])}),
-    stoppedAsking: ({why}): FriendsKnown => ({...known, whyStopped: some(why)}),
+    stoppedAsking: ({why}): FriendsKnown => ({...known, whyStopped: some(why), latestWhy: some(why)}),
     seen: ({names, now}): FriendsKnown => ({...known, seen: new Map([
       ...known.seen, ...names.map((name): [string, Seen] => [name, maybe<Seen>(now.get(name)).orElse('notKnown')])
     ])}),
-    notSeen: ({why}): FriendsKnown => ({...known, whyNotSeen: some(why)}),
+    notSeen: ({why}): FriendsKnown => ({...known, whyNotSeen: some(why), latestWhy: some(why)}),
     tabLeft: (): FriendsKnown => ({...known, ...nobodySeen()})
   });
 };

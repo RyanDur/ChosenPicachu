@@ -19,7 +19,8 @@ type Friends = {
 
 const missingSaid: Record<WhyMissing, string> = {
   busy: 'Lichess is busy, so the players you follow are missing here. Reload the page in a minute to ask again.',
-  silent: 'Lichess did not answer, so the players you follow are missing here. Reload the page in a minute to ask again.',
+  silent: 'Lichess did not answer, so the players you follow are missing here. ' +
+    'Reload the page in a minute to ask again.',
   notPermitted: ''
 };
 
@@ -28,13 +29,15 @@ const reasons: Record<WhyStopped, string> = {
   silent: 'Lichess did not answer'
 };
 
-const unansweredSaid = ({whyNotSeen, whyStopped}: FriendsKnown): string => {
+const unansweredSaid = ({whyNotSeen, whyStopped, latestWhy}: FriendsKnown): string => {
   const notSeen = whyNotSeen.map(why => reasons[why]).orElse('');
   const stopped = whyStopped.map(why => reasons[why]).orElse('');
   const missing = [has(notSeen) ? 'who is online' : '', has(stopped) ? 'when you last played' : '']
     .filter(has).join(' and ');
+  const reason = whyNotSeen.and(whyStopped).mBind(() => latestWhy).map(why => reasons[why])
+    .orElse(stopped || notSeen);
   return has(missing)
-    ? `${stopped || notSeen}, so ${missing} may be missing here. Reload the page in a minute to ask again.`
+    ? `${reason}, so ${missing} may be missing here. Reload the page in a minute to ask again.`
     : '';
 };
 
