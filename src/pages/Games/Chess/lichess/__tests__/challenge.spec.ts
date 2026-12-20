@@ -186,6 +186,24 @@ describe('a challenge Lichess does not send', () => {
     expect(await challenges().told(1)).toEqual([{type: 'notSent', why: 'busy'}]);
   });
 
+  test('should not blame the friend when Lichess fails', async () => {
+    answeredWith(500);
+
+    expect(await challenges().told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
+  });
+
+  test('should not blame the friend when Lichess is unavailable', async () => {
+    answeredWith(503);
+
+    expect(await challenges().told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
+  });
+
+  test('should not blame the friend when Lichess turns the request away', async () => {
+    answeredWith(403);
+
+    expect(await challenges().told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
+  });
+
   test('should be for a silent Lichess when it cannot be reached', async () => {
     server.use(http.post(`${lichess}/api/challenge/:name`, () => HttpResponse.error()));
 

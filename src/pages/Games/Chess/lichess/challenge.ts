@@ -52,7 +52,10 @@ const answered = schema.object({required: {done: schema.literalUnion('accepted',
 const reasons: Partial<Record<HTTPError, WhyNotStarted>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
-  [HTTPError.NETWORK_ERROR]: 'silent'
+  [HTTPError.NETWORK_ERROR]: 'silent',
+  [HTTPError.SERVER_ERROR]: 'silent',
+  [HTTPError.FORBIDDEN]: 'silent',
+  [HTTPError.UNKNOWN]: 'silent'
 };
 
 const send = (
