@@ -1,4 +1,4 @@
-import {render, screen, waitFor} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {FC} from 'react';
 import {useShownOnApproach} from '@components';
@@ -23,14 +23,16 @@ const mouseCrossesTheButton = async (): Promise<void> => {
 
 describe('words shown on approach', () => {
   test('should show once the mouse has rested on their button', async () => {
+    heldClock.hold();
     render(<Explained/>);
 
     await userEvent.hover(screen.getByRole('button'));
+    await untilItWouldHaveShown();
 
-    await waitFor(() => expect(screen.getByText('Knight to King’s Bishop three')).toBeVisible());
+    expect(screen.getByText('Knight to King’s Bishop three')).toBeVisible();
   });
 
-  test('should stay hidden when the mouse leaves before the page redraws', async () => {
+  test('should stay hidden when the mouse leaves before it has rested', async () => {
     heldClock.hold();
     render(<Explained/>);
 
