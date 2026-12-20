@@ -83,6 +83,22 @@ describe('starting a game against Lichess’s computer', () => {
   });
 });
 
+describe('resigning a game on Lichess', () => {
+  test('should tell Lichess which game, as the player', async () => {
+    const sent: unknown[] = [];
+    server.use(http.post(`${lichess}/api/board/game/:id/resign`, ({params, request}) => {
+      sent.push({...params, authorization: request.headers.get('authorization')});
+      return HttpResponse.json({ok: true});
+    }));
+
+    await computerGame.resign({
+      lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'
+    }).value;
+
+    expect(sent).toEqual([{id: 'Xe0KZgVJ', authorization: 'Bearer lio_madeUp'}]);
+  });
+});
+
 describe('playing a move in a game on Lichess', () => {
   const moves = `${lichess}/api/board/game/:id/move/:move`;
 

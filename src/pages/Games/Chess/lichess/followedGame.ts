@@ -1,4 +1,4 @@
-import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {has, maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {http, HTTPError} from '@transport';
@@ -65,9 +65,9 @@ const listen = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => voi
     tell(news);
   };
 
-  const stands = (opponents: Opponents, {moves, over}: Standing): void => {
-    if (over) following.dispatch(followingChange.finished());
-    tell({type: 'position', ...opponents, moves, over});
+  const stands = (opponents: Opponents, {moves, ending}: Standing): void => {
+    if (has(ending)) following.dispatch(followingChange.finished());
+    tell({type: 'position', ...opponents, moves, ending});
   };
 
   const hears = (line: string): void => {

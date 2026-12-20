@@ -1,19 +1,23 @@
 import {empty, has, maybe, not, Result} from '@ryandur/sand';
 import {store, Store} from '@components/store';
 import {unions} from '@components/unions';
-import {game, Game, GameAction, Move} from '../model';
+import {game, Game, GameAction, Move, SoFar} from '../model';
 import {NotKept} from '../kept';
-import {WhyNotPlayed} from '../lichess';
+import {WhyNotTaken} from '../lichess';
 import {notPlayed} from './notPlayed';
-import {Followed, KeepingTold, NotPlayed, openGameChange, OutMove} from './openGameChange';
+import {notResigned} from './notResigned';
+import {
+  Followed, KeepingTold, NotPlayed, NotResigned, openGameChange, OutMove, Resigning
+} from './openGameChange';
 
 type PlayedElsewhere = Extract<GameAction, {type: 'playedElsewhere'}>;
 
-type OpenGameAction = GameAction | KeepingTold | Followed | NotPlayed;
+type OpenGameAction = GameAction | KeepingTold | Followed | NotPlayed | Resigning | NotResigned;
 
 export type OpenGame = {
   readonly played: Game;
   readonly out?: OutMove;
+  readonly isResigning: boolean;
   readonly hasHeardFromLichess: boolean;
   readonly notKept?: NotKept;
   readonly newlyNotKept: boolean;
@@ -24,8 +28,9 @@ export type OpenGame = {
 type Opening = {
   readonly opened: Game;
   readonly isKept: boolean;
-  readonly keep: (played: Pick<Game, 'moves' | 'ending'>) => Result<void, NotKept>;
-  readonly plays?: (move: Move) => Result.Async<void, WhyNotPlayed>;
+  readonly keep: (played: SoFar) => Result<void, NotKept>;
+  readonly plays?: (move: Move) => Result.Async<void, WhyNotTaken>;
+  readonly resigns?: () => Result.Async<void, WhyNotTaken>;
 };
 
 type OpenGameStore = Store<OpenGame, OpenGameAction> & {
@@ -49,6 +54,8 @@ const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 
   keepingTold: (): boolean => false,
   followed: (): boolean => false,
   notPlayed: (): boolean => false,
+  resigning: (): boolean => false,
+  notResigned: (): boolean => false,
   playedElsewhere: (): boolean => false,
   playedOn: (): boolean => false
 }).orElse(true);
@@ -76,20 +83,29 @@ const withTheMoveOut = ({played: {moves: after}}: OpenGame, open: OpenGame): Ope
 const playedOnLichess = (open: OpenGame, action: GameAction): OpenGame =>
   withTheMoveOut(open, playedOn(open, action));
 
-const broughtUpTo = (open: OpenGame, moves: readonly Move[]): OpenGame => {
-  const stillOut = maybe(open.out).map(({after}) => areSameMoves(after, moves)).orElse(false);
+const endedWhereItStands = (open: OpenGame, {ending}: SoFar): OpenGame => has(open.played.ending)
+  ? open
+  : maybe(ending).map(reached => playedOn(open, game.ended(reached))).orElse(open);
+
+const broughtUpTo = (open: OpenGame, soFar: SoFar): OpenGame => {
+  const stillOut = not(has(soFar.ending))
+    && maybe(open.out).map(({after}) => areSameMoves(after, soFar.moves)).orElse(false);
   if (stillOut) return open;
   const settled = {...open, out: undefined};
-  return areSameMoves(open.played.moves, moves) ? settled : playedOn(settled, game.playedOn(moves));
+  return areSameMoves(open.played.moves, soFar.moves)
+    ? endedWhereItStands(settled, soFar)
+    : playedOn(settled, game.playedOn(soFar));
 };
 
-const openedAt = (open: OpenGame, moves: readonly Move[]): OpenGame =>
-  ({...open, played: {...game.comeBackTo({moves}), place: open.played.place}});
+const openedAt = (open: OpenGame, soFar: SoFar): OpenGame => {
+  const {place, judge} = open.played;
+  return {...open, played: {...game.comeBackTo({...soFar, judge}), place}};
+};
 
-const followed = (open: OpenGame, {moves}: Followed): OpenGame => {
+const followed = (open: OpenGame, {soFar}: Followed): OpenGame => {
   const isFirst = not(open.hasHeardFromLichess) && open.played.lastHappening.type === 'started';
-  const changes = not(areSameMoves(open.played.moves, moves));
-  return {...(isFirst && changes ? openedAt(open, moves) : broughtUpTo(open, moves)), hasHeardFromLichess: true};
+  const changes = not(areSameMoves(open.played.moves, soFar.moves));
+  return {...(isFirst && changes ? openedAt(open, soFar) : broughtUpTo(open, soFar)), hasHeardFromLichess: true};
 };
 
 type Reduced<Action> = (open: OpenGame, action: Action) => OpenGame;
@@ -107,17 +123,22 @@ const reducedWith = (
     ended: playing,
     playedOn: (further): OpenGame => playedOn(open, further),
     sentBack: (back): OpenGame => playedOn(open, back),
+    explained: (explaining): OpenGame => playedOn(open, explaining),
     playedElsewhere: (elsewhere): OpenGame => caughtUp(open, elsewhere),
     followed: (following): OpenGame => followed(open, following),
     notPlayed: ({out, why}): OpenGame => open.out === out
       ? {...playedOn(open, game.sentBack(out.after, notPlayed.said(why))), out: undefined}
-      : open
+      : open,
+    resigning: (): OpenGame => ({...open, isResigning: true}),
+    notResigned: ({why}): OpenGame => has(open.played.ending)
+      ? open
+      : {...playedOn(open, game.explained(notResigned.said(why))), isResigning: false}
   });
 };
 
 const reducedHere = reducedWith(playedOn, playedOn);
 
-const reducedOnLichess = reducedWith(playedOnLichess, (open, {soFar}) => broughtUpTo(open, soFar.moves));
+const reducedOnLichess = reducedWith(playedOnLichess, (open, {soFar}) => broughtUpTo(open, soFar));
 
 const keptNow = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
   keepingTold: ({notKept}): boolean => not(has(notKept))
@@ -130,9 +151,10 @@ const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction)
   }).orElse(madeHere(action) && not(empty(settledMoves(after))) && changed);
 };
 
-export const openGame = ({opened, isKept, keep, plays}: Opening): OpenGameStore => {
+export const openGame = ({opened, isKept, keep, plays, resigns}: Opening): OpenGameStore => {
   const initial: OpenGame = {
     played: opened,
+    isResigning: false,
     hasHeardFromLichess: false,
     newlyNotKept: false,
     everKept: isKept,
@@ -151,6 +173,10 @@ export const openGame = ({opened, isKept, keep, plays}: Opening): OpenGameStore 
     const {out} = current();
     maybe(out === previous.out ? undefined : out).and(maybe(plays)).map(([sent, play]) =>
       play(sent.move).onFailure(why => dispatch(openGameChange.notPlayed(sent, why))));
+  });
+  held.subscribe((previous, current, dispatch) => {
+    if (previous.isResigning || not(current().isResigning)) return;
+    maybe(resigns).map(resign => resign().onFailure(why => dispatch(openGameChange.notResigned(why))));
   });
   return Object.freeze({
     get state() {

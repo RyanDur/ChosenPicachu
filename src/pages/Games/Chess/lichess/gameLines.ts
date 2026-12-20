@@ -1,14 +1,19 @@
-import {maybe, Maybe, not} from '@ryandur/sand';
+import {maybe, Maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {keptJson} from '../keptJson';
-import {Move, Side} from '../model';
+import {game, Move, Side, ToldEnding} from '../model';
+import {reportedEnding} from './reportedEnding';
 import {uciMoves} from './uciMoves';
 
 export type Opponents = {readonly side: Side; readonly level: number};
 
-export type Standing = {readonly moves: readonly Move[]; readonly over: boolean};
+export type Standing = {readonly moves: readonly Move[]; readonly ending?: ToldEnding};
 
-const state = schema.object({required: {moves: schema.string, status: schema.string}});
+type Told = {readonly moves: string; readonly status: string; readonly winner?: Side};
+
+const winner = schema.literalUnion('white', 'black');
+
+const state = schema.object({required: {moves: schema.string, status: schema.string}, optional: {winner}});
 
 // Lichess's server leaves out the computer's id and name, though its documents say every player has both
 const seat = schema.object({optional: {aiLevel: schema.number}});
@@ -18,13 +23,14 @@ const full = schema.object({
 });
 
 const next = schema.object({
-  required: {type: schema.literal('gameState'), moves: schema.string, status: schema.string}
+  required: {type: schema.literal('gameState'), moves: schema.string, status: schema.string},
+  optional: {winner}
 });
 
-const stillPlayed: readonly string[] = ['created', 'started'];
-
-const standing = ({moves, status}: {moves: string; status: string}): Maybe<Standing> =>
-  uciMoves.readFrom(moves).map((read): Standing => ({moves: read, over: not(stillPlayed.includes(status))}));
+const standing = ({moves, ...told}: Told): Maybe<Standing> => uciMoves.readFrom(moves).map((read): Standing => {
+  const toMove = game.turn(game.comeBackTo({moves: read}));
+  return {moves: read, ending: reportedEnding.from({...told, toMove})};
+});
 
 const opponents = ({white, black}: {white: {aiLevel?: number}; black: {aiLevel?: number}}): Maybe<Opponents> =>
   maybe(black.aiLevel).map((level): Opponents => ({side: 'white', level}))

@@ -1,4 +1,4 @@
-import {has, maybe, Maybe, not} from '@ryandur/sand';
+import {has, maybe, Maybe, not, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from './squares';
 import {Piece, pieces, Promoted, Side} from './pieces';
@@ -7,7 +7,7 @@ import {Move} from './move';
 import {OnASquare, Placement, placement} from './placement';
 import {check} from './check';
 import {arbiter, GameStanding, Refusal, Standing} from './arbiter';
-import {Ending, endings, SaidByThePlayers} from './endings';
+import {Ending, endings, Players, ToldEnding} from './endings';
 import {positions} from './positions';
 
 type Happening =
@@ -17,6 +17,7 @@ type Happening =
   | {readonly type: 'moved'}
   | {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal}
   | {readonly type: 'sentBack'; readonly because: string}
+  | {readonly type: 'explained'; readonly because: string}
   | {readonly type: 'reasonCleared'}
   | {readonly type: 'ended'};
 
@@ -42,6 +43,7 @@ export type Reading = {
   readonly isWonBy: (side: Side) => boolean;
   readonly isDrawn: () => boolean;
   readonly said: () => string;
+  readonly endingSaidOf: (players: Players) => Maybe<string>;
   readonly heard: () => string;
   readonly heardIn: (voice: Voice) => string;
   readonly canClaimADraw: () => boolean;
@@ -55,11 +57,14 @@ export type Game = {
   readonly movedHere?: Move;
   readonly picked?: Square;
   readonly promoting?: Move;
-  readonly ending?: SaidByThePlayers;
+  readonly ending?: ToldEnding;
+  readonly judge?: 'lichess';
   readonly lastHappening: Happening;
 };
 
 export type SoFar = Pick<Game, 'moves' | 'ending'>;
+
+type Opened = SoFar & Pick<Game, 'judge'>;
 
 export type GoneBack = {readonly upTo: number; readonly steppedForward: boolean};
 
@@ -71,12 +76,14 @@ type Promoting = {readonly type: 'promoting'; readonly move: Move};
 type Became = {readonly type: 'became'; readonly kind: Promoted};
 type LetGo = {readonly type: 'letGo'};
 type TurnedAway = {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal};
-type Ended = {readonly type: 'ended'; readonly ending: SaidByThePlayers};
+type Ended = {readonly type: 'ended'; readonly ending: ToldEnding};
 type PlayedElsewhere = {readonly type: 'playedElsewhere'; readonly soFar: SoFar};
-type PlayedOn = {readonly type: 'playedOn'; readonly moves: readonly Move[]};
+type PlayedOn = {readonly type: 'playedOn'; readonly soFar: SoFar};
 type SentBack = {readonly type: 'sentBack'; readonly moves: readonly Move[]; readonly because: string};
+type Explained = {readonly type: 'explained'; readonly because: string};
 
-export type GameAction = PlaceMoved | Pressed | Became | LetGo | Ended | PlayedElsewhere | PlayedOn | SentBack;
+export type GameAction =
+  PlaceMoved | Pressed | Became | LetGo | Ended | PlayedElsewhere | PlayedOn | SentBack | Explained;
 
 type Change = Exclude<GameAction, Pressed | Became> | Picked | Put | Promoting | TurnedAway;
 
@@ -91,24 +98,34 @@ const became = (kind: Promoted): Became => ({type: 'became', kind});
 const letGo = (): LetGo => ({type: 'letGo'});
 const turnedAway = (square: Square, refusal: Refusal): TurnedAway => ({type: 'turnedAway', square, refusal});
 const playedElsewhere = (soFar: SoFar): PlayedElsewhere => ({type: 'playedElsewhere', soFar});
-const playedOn = (moves: readonly Move[]): PlayedOn => ({type: 'playedOn', moves});
+const playedOn = (soFar: SoFar): PlayedOn => ({type: 'playedOn', soFar});
+const ended = (ending: ToldEnding): Ended => ({type: 'ended', ending});
+const explained = (because: string): Explained => ({type: 'explained', because});
 const sentBack = (moves: readonly Move[], because: string): SentBack => ({type: 'sentBack', moves, because});
 
-const comeBackTo = ({moves, ending}: SoFar): Game => {
+const comeBackTo = ({moves, ending, judge}: Opened): Game => {
   const place = maybe(moves[moves.length - 1]).map(({to}) => to).orElse(start.place);
-  return {...start, place, moves, ending};
+  return {...start, place, moves, ending, judge};
 };
+
+const broughtTo = ({place, judge}: Game, soFar: SoFar): Game => ({...comeBackTo({...soFar, judge}), place});
 
 const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappening, 'type', {
   turnedAway: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}}),
-  sentBack: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}})
+  sentBack: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}}),
+  explained: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}})
 }).orElse(played);
 
 const changed = (played: Game, change: Change): Game => unions.caseOf(change, 'type', {
   placeMoved: ({to}): Game => ({...played, place: to}),
   picked: ({square}): Game => ({...played, place: square, picked: square, lastHappening: {type: 'pickedUp', square}}),
-  put: ({move}): Game =>
-    ({place: move.to, moves: [...played.moves, move], movedHere: move, lastHappening: {type: 'moved'}}),
+  put: ({move}): Game => ({
+    place: move.to,
+    moves: [...played.moves, move],
+    movedHere: move,
+    judge: played.judge,
+    lastHappening: {type: 'moved'}
+  }),
   promoting: ({move}): Game => ({...played, place: move.to, promoting: move}),
   letGo: (): Game => maybe(played.picked)
     .map((square): Game =>
@@ -116,20 +133,20 @@ const changed = (played: Game, change: Change): Game => unions.caseOf(change, 't
     .orElse(withNoReason(played)),
   turnedAway: ({square, refusal}): Game =>
     ({...played, place: square, lastHappening: {type: 'turnedAway', square, refusal}}),
-  ended: ({ending}): Game => ({...played, picked: undefined, ending, lastHappening: {type: 'ended'}}),
+  ended: ({ending}): Game =>
+    ({...played, picked: undefined, promoting: undefined, ending, lastHappening: {type: 'ended'}}),
   playedElsewhere: ({soFar}): Game => ({
-    ...comeBackTo(soFar),
-    place: played.place,
+    ...broughtTo(played, soFar),
     lastHappening: {type: has(soFar.ending) ? 'ended' : 'moved'}
   }),
-  playedOn: ({moves}): Game => ({
-    ...comeBackTo({moves}),
-    place: played.place,
-    movedHere: moves.length > played.moves.length ? moves[moves.length - 1] : undefined,
+  playedOn: ({soFar}): Game => ({
+    ...broughtTo(played, soFar),
+    movedHere: soFar.moves.length > played.moves.length ? soFar.moves[soFar.moves.length - 1] : undefined,
     lastHappening: {type: 'moved'}
   }),
   sentBack: ({moves, because}): Game =>
-    ({...comeBackTo({moves}), place: played.place, lastHappening: {type: 'sentBack', because}})
+    ({...broughtTo(played, {moves}), lastHappening: {type: 'sentBack', because}}),
+  explained: ({because}): Game => ({...played, lastHappening: {type: 'explained', because}})
 });
 
 const placementAfter = (moves: readonly Move[]): Placement => moves.reduce(placement.moved, placement.starting);
@@ -142,13 +159,14 @@ const standingOf = (played: Game): Standing =>
   ({placed: placementOf(played), moves: played.moves, turn: turn(played)});
 
 const endingOf = (played: Game): Maybe<Ending> =>
-  maybe<Ending>(played.ending).or(() => endings.reachedOnTheBoard(standingOf(played)));
+  maybe<Ending>(played.ending)
+    .or(() => played.judge === 'lichess' ? nothing() : endings.reachedOnTheBoard(standingOf(played)));
 
 const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orElse(false);
 
-const resigned = (played: Game): Ended => ({type: 'ended', ending: {type: 'resigned', side: turn(played)}});
-const drawAgreed = (): Ended => ({type: 'ended', ending: {type: 'drawn'}});
-const drawClaimed = (): Ended => ({type: 'ended', ending: {type: 'drawClaimed'}});
+const resigned = (played: Game): Ended => ended({type: 'resigned', side: turn(played)});
+const drawAgreed = (): Ended => ended({type: 'drawn'});
+const drawClaimed = (): Ended => ended({type: 'drawClaimed'});
 
 const sideOn = (placed: Placement, square: Square): Maybe<Side> =>
   placement.pieceOn(placed, square).map(piece => piece.side);
@@ -198,10 +216,11 @@ const whatAnActionDoes = (played: Game, action: GameAction): Change => unions.ca
   pressed: ({square}): Change => whatAPressDoes(played, square),
   became: ({kind}): Change => whatAChoiceDoes(played, kind),
   letGo: (escaped): Change => escaped,
-  ended: (ended): Change => ended,
+  ended: (ending): Change => ending,
   playedElsewhere: (elsewhere): Change => elsewhere,
   playedOn: (further): Change => further,
-  sentBack: (back): Change => back
+  sentBack: (back): Change => back,
+  explained: (explaining): Change => explaining
 });
 
 const reduce = (played: Game, action: GameAction): Game =>
@@ -263,13 +282,15 @@ const heardOf = (played: Game, voice: Voice): string => unions.caseOf(played.las
   moved: (): string => moveHeard(played, voice),
   turnedAway: ({square, refusal}): string => `${pieceSaid(played, square)}. ${arbiter.reasonFor(refusal)}`,
   sentBack: ({because}): string => because,
+  explained: ({because}): string => because,
   reasonCleared: (): string => '',
   ended: (): string => voice.standing
 });
 
 const reason = ({lastHappening}: Game): string => unions.someCaseOf(lastHappening, 'type', {
   turnedAway: ({refusal}): string => arbiter.reasonFor(refusal),
-  sentBack: ({because}): string => because
+  sentBack: ({because}): string => because,
+  explained: ({because}): string => because
 }).orElse('');
 
 const asItStood = (played: Game, {upTo, steppedForward}: GoneBack): Game => {
@@ -299,8 +320,9 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
     isToMove: asked => not(over) && asked === side,
     isCheck: () => isCheck,
     isWonBy: asked => winner.map(won => won === asked).orElse(false),
-    isDrawn: () => over && winner.map(() => false).orElse(true),
+    isDrawn: () => ending.map(endings.isDraw).orElse(false),
     said: () => said,
+    endingSaidOf: players => ending.map(reached => endings.saidOf(reached, players)),
     heard: () => heardOf(shown, bySide(canClaimADraw ? `${said}. ${claimSaid}` : said)),
     heardIn: voice => heardOf(shown, voice),
     canClaimADraw: () => canClaimADraw,
@@ -331,5 +353,5 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
 export const game = {
   start, reduce, placement: placementOf, read, pressed, turn, reason,
   placeMoved, became, letGo, resigned, drawAgreed, drawClaimed, playedElsewhere, playedOn, sentBack,
-  comeBackTo
+  ended, explained, comeBackTo
 };

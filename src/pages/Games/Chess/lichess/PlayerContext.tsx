@@ -39,6 +39,10 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
     unions.someCaseOf(signIn.now(), 'type', {signedOut: (): void => say(), justSignedOut: (): void => say()});
   }, [dispatchBanner, signIn]);
 
+  const sayWhenSignInEnded = useCallback((why: string): void => {
+    if (why === 'signInEnded') sayWhySignedOut(why);
+  }, [sayWhySignedOut]);
+
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
       void navigate(maybe(back.from).orElse(Paths.games), {replace: true});
@@ -65,20 +69,17 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
     }),
     leavesForLichess: keep => signIn.leaves({lichess, returnTo, from, keep})
       .map(address => page.location.assign(address)),
-    startsComputerGame: asked => signIn.startsComputerGame({...asked, lichess}).onFailure(why => {
-      if (why === 'signInEnded') sayWhySignedOut(why);
-    }),
-    playsMove: made => signIn.playsMove({...made, lichess}).onFailure(why => {
-      if (why === 'signInEnded') sayWhySignedOut(why);
-    }),
+    startsComputerGame: asked => signIn.startsComputerGame({...asked, lichess}).onFailure(sayWhenSignInEnded),
+    playsMove: made => signIn.playsMove({...made, lichess}).onFailure(sayWhenSignInEnded),
+    resignsGame: id => signIn.resignsGame({id, lichess}).onFailure(sayWhenSignInEnded),
     followsComputerGame: (id, tell) => signIn.followsComputerGame({id, lichess}, news => {
-      if (news.type === 'signInEnded') sayWhySignedOut(news.type);
+      sayWhenSignInEnded(news.type);
       tell(news);
     }),
     signsOut: () => signIn.signsOut(lichess),
     signsOutOfBoth: () => {
       signIn.signsOutToLeave(lichess).onComplete(() => page.location.assign(`${lichess}/logout`));
     }
-  }), [from, hydrated, lichess, page, returnTo, sayWhySignedOut, seat, signIn]);
+  }), [from, hydrated, lichess, page, returnTo, sayWhenSignInEnded, seat, signIn]);
   return <ThePlayer.Provider value={thePlayer}>{children}</ThePlayer.Provider>;
 };

@@ -84,7 +84,7 @@ describe('an open game on Lichess', () => {
       },
       plays
     });
-    open.dispatch(openGameChange.followed([]));
+    open.dispatch(openGameChange.followed({moves: []}));
     open.dispatch(game.pressed('e2'));
     open.dispatch(game.pressed('e4'));
     return {open, written: () => written.state};
@@ -93,7 +93,7 @@ describe('an open game on Lichess', () => {
   test('should show the move that is out when Lichess sends the moves before it again', () => {
     const {open} = opened();
 
-    open.dispatch(openGameChange.followed([]));
+    open.dispatch(openGameChange.followed({moves: []}));
 
     expect(open.state.played.moves).toEqual([kingsPawn]);
   });
@@ -101,7 +101,7 @@ describe('an open game on Lichess', () => {
   test('should show the move Lichess has in place of the one that is out', () => {
     const {open} = opened();
 
-    open.dispatch(openGameChange.followed([{from: 'd2', to: 'd4'}]));
+    open.dispatch(openGameChange.followed({moves: [{from: 'd2', to: 'd4'}]}));
 
     expect(open.state.played.moves).toEqual([{from: 'd2', to: 'd4'}]);
   });
@@ -137,7 +137,7 @@ describe('an open game on Lichess', () => {
   test('should slide the computer’s move into place', () => {
     const {open} = opened();
 
-    open.dispatch(openGameChange.followed([kingsPawn, knight]));
+    open.dispatch(openGameChange.followed({moves: [kingsPawn, knight]}));
 
     expect(game.read(open.state.played).on('f6').cameFrom().orNull()).toBe('g8');
   });
@@ -156,11 +156,11 @@ describe('a pawn on the last row of an open game on Lichess', () => {
       keep: () => success(undefined),
       plays: () => asyncSuccess(undefined)
     });
-    open.dispatch(openGameChange.followed(before));
+    open.dispatch(openGameChange.followed({moves: before}));
     open.dispatch(game.pressed('b7'));
     open.dispatch(game.pressed('a8'));
 
-    open.dispatch(openGameChange.followed(before));
+    open.dispatch(openGameChange.followed({moves: before}));
 
     expect(open.state.played.promoting).toEqual({from: 'b7', to: 'a8'});
   });

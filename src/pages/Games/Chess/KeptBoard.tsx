@@ -33,7 +33,7 @@ export const KeptBoard: FC = () => {
         <li key={tag} className="board-tag card club-outlined round-ended caption">{tag}</li>)}
     </ul>
     {ended
-      ? <p className="paragraph bold" id={standingId}>{reading.said()}</p>
+      ? <p className="paragraph bold" id={standingId}>{gameSetUp.said(kind, reading)}</p>
       : <p className={standingLook} id={standingId}>{gameSetUp.toMove(kind, game.turn(played))}</p>}
     <p className="caption" id={movesPlayedId}>{movesCounted.said(played.moves)} played.</p>
     {removals.asksAbout(removal, id) ? <RemovalQuestion/> : <section className="board-ways">

@@ -24,19 +24,20 @@ const behindSaid: Readonly<Record<WhyBehind, string>> = {
 export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
   const {gameOn, isKept, keep, onPlayedElsewhere} = useKeptGames();
   const {position, behind, isFollowedInAnotherTab} = useFollowedGame();
-  const {playsMove} = usePlayer();
+  const {playsMove, resignsGame} = usePlayer();
   const keptSoFar = isKept(id);
   const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(chessPlaces.boardParam);
   const [kind] = useState(() => openedGame.kindOf(gameOn(id)
     .map((kept): GameKind => kept)
     .or(() => maybe(position).map(({level, side}): GameKind => ({type: 'computer', level, side})))));
   const [store] = useState(() => openGame({
-    opened: openedGame.from(gameOn(id)
+    opened: openedGame.from(kind, gameOn(id)
       .map((kept): SoFar => kept)
       .or(() => maybe(position))),
     isKept: keptSoFar,
     keep: ({moves, ending}) => keep({...kind, id, lastPlayed: Date.now(), moves, ending}),
-    plays: gameSetUp.isPlayedHere(kind) ? undefined : move => playsMove({id, move})
+    plays: gameSetUp.isPlayedHere(kind) ? undefined : move => playsMove({id, move}),
+    resigns: () => resignsGame(id)
   }));
   const open = useSyncExternalStore(store.subscribe, () => store.state, () => store.state);
   const nameTheGame = useEffectEvent(() => {
@@ -49,7 +50,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     [id, onPlayedElsewhere, store]);
 
   useEffect(() => {
-    maybe(position).map(({moves}) => store.dispatch(openGameChange.followed(moves)));
+    maybe(position).map(({moves, ending}) => store.dispatch(openGameChange.followed({moves, ending})));
   }, [position, store]);
 
   const {played} = open;
@@ -76,6 +77,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     playing,
     playOrStop,
     warned: sentences.joined(notKept.said(open, keptSoFar), mayBeBehind),
+    resigns: () => store.dispatch(openGameChange.resigning()),
     dispatch: store.dispatch
   };
   return <TheGame.Provider value={theGame}>{children}</TheGame.Provider>;

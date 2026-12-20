@@ -18,7 +18,9 @@ type Asked = AsThePlayer & {
   readonly side: Side;
 };
 
-type Moving = AsThePlayer & {readonly id: string; readonly move: Move};
+type Resigning = AsThePlayer & {readonly id: string};
+
+type Moving = Resigning & {readonly move: Move};
 
 export type StartedGame = {readonly id: string; readonly side: Side};
 
@@ -26,7 +28,7 @@ type WhyNotDone = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'refused';
 
 export type WhyNotStarted = WhyNotDone;
 
-export type WhyNotPlayed = WhyNotDone;
+export type WhyNotTaken = WhyNotDone;
 
 const given = schema.object({required: {id: schema.string}});
 
@@ -46,7 +48,7 @@ const start = ({lichessRequests, lichess, token, level, side}: Asked): Result.As
     .map(({id}): StartedGame => ({id, side}))
     .or(error => asyncFailure(maybe(reasons[error]).orElse('refused')));
 
-const reasonsNotPlayed: Partial<Record<HTTPError, WhyNotPlayed>> = {
+const reasonsNotTaken: Partial<Record<HTTPError, WhyNotTaken>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
   [HTTPError.BAD_REQUEST]: 'refused',
@@ -54,13 +56,20 @@ const reasonsNotPlayed: Partial<Record<HTTPError, WhyNotPlayed>> = {
   [HTTPError.NOT_FOUND]: 'refused'
 };
 
-const play = ({lichessRequests, lichess, token, id, move}: Moving): Result.Async<void, WhyNotPlayed> =>
+const tellsTheGame = (
+  {lichessRequests, lichess, token, id}: Resigning, what: string
+): Result.Async<void, WhyNotTaken> =>
   lichessRequests.ask(() => http.postForm<unknown>(
-    `${lichess}/api/board/game/${id}/move/${uciMoves.written(move)}`,
+    `${lichess}/api/board/game/${id}/${what}`,
     {},
     {...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)}
   ))
     .map((): void => undefined)
-    .or(error => asyncFailure(maybe(reasonsNotPlayed[error]).orElse('silent')));
+    .or(error => asyncFailure(maybe(reasonsNotTaken[error]).orElse('silent')));
 
-export const computerGame = {start, play};
+const play = ({move, ...asked}: Moving): Result.Async<void, WhyNotTaken> =>
+  tellsTheGame(asked, `move/${uciMoves.written(move)}`);
+
+const resign = (asked: Resigning): Result.Async<void, WhyNotTaken> => tellsTheGame(asked, 'resign');
+
+export const computerGame = {start, play, resign};
