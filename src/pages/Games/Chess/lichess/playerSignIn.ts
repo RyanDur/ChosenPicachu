@@ -85,7 +85,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     })
   }});
   const rest = minuteOfRest();
-  const {ask} = requests(rest);
+  const lichessRequests = requests(rest);
   const readAgain = (): void => player.dispatch(seatChange.reread(read()));
 
   const tokenRefused = (token: string): void => {
@@ -171,7 +171,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       }),
     startsComputerGame: asked => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who: {token, name}}): Result.Async<PlayersGame, WhyNotStarted> =>
-        computerGame.start({...asked, ask, token})
+        computerGame.start({...asked, lichessRequests, token})
           .map((started): PlayersGame => ({...started, player: name}))
           .onFailure(why => {
             if (why === 'signInEnded') tokenRefused(token);

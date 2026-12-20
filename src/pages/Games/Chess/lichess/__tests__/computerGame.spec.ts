@@ -7,7 +7,9 @@ import {requests} from '../requests';
 
 const lichess = 'https://lichess.test';
 const start = `${lichess}/api/challenge/ai`;
-const asked = () => ({...requests(minuteOfRest()), lichess, token: 'lio_madeUp', level: 3, color: 'white'} as const);
+const asked = () => ({
+  lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', level: 3, color: 'white'
+} as const);
 
 const whyNot = async (): Promise<string> =>
   (await computerGame.start(asked()).value).either(() => 'started', why => why);
