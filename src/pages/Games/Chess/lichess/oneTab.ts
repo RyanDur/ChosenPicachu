@@ -7,8 +7,7 @@ type Turn = {
   readonly waits: () => void;
 };
 
-const inTurn = (locks: Locks, game: string, {follow, waits}: Turn): () => void => {
-  const name = `chess-game:${game}`;
+const inTurn = (locks: Locks, name: string, {follow, waits}: Turn): () => void => {
   const leaving = new AbortController();
   const turnOver = new AbortController();
   // a lock is held until a promise settles, and a writer's `closed` settles when the tab closes it
@@ -31,7 +30,7 @@ const inTurn = (locks: Locks, game: string, {follow, waits}: Turn): () => void =
 };
 
 // a browser gives a page served over plain http no locks
-const follows = ({locks, game}: {readonly locks?: Locks; readonly game: string}, turn: Turn): () => void =>
-  maybe(locks).either(held => inTurn(held, game, turn), () => turn.follow(() => undefined));
+const follows = ({locks, name}: {readonly locks?: Locks; readonly name: string}, turn: Turn): () => void =>
+  maybe(locks).either(held => inTurn(held, name, turn), () => turn.follow(() => undefined));
 
 export const oneTab = {follows};

@@ -11,10 +11,12 @@ import {NewGameFriendContext} from './newGameFriend';
 import {OnlineGamesContext} from './online';
 import {RemovalContext} from './removal';
 import {StartContext} from './starting';
+import {WaitingForYou} from './waiting';
 import './ChessDashboard.css';
 
 const Games: FC = () =>
   <section className="chess-dashboard">
+    <WaitingForYou/>
     <section className="dashboard-part" aria-labelledby={chessPlaces.playHeading}>
       <h3 className="serif sub-title bold" id={chessPlaces.playHeading} tabIndex={-1}>Play</h3>
       <StartContext><NewGameClockContext><NewGameFriendContext>

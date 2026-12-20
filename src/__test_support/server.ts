@@ -16,6 +16,8 @@ export const server = setupServer(
   http.get(`${environment.clevelandDomain}/`, () => HttpResponse.error()),
   http.get(`${environment.lichessDomain}/api/account`, () => HttpResponse.error()),
   http.get(`${environment.lichessDomain}/api/account/playing`, () => HttpResponse.error()),
+  // a player with no challenge waiting hears nothing on this stream
+  http.get(`${environment.lichessDomain}/api/stream/event`, () => new HttpResponse(new ReadableStream<Uint8Array>())),
   http.all(environment.usersDomain, () => HttpResponse.error()),
   http.all(`${environment.usersDomain}/*`, () => HttpResponse.error()),
   http.get(`${environment.aicPictures}/:image/info.json`, () => HttpResponse.json({})),
