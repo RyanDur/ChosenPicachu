@@ -11,7 +11,7 @@ type GameAsked = {readonly level: number; readonly color: ColorAsked};
 
 type ComputerGame = {
   readonly start: Start;
-  readonly asksFor: (asked: GameAsked) => void;
+  readonly asksFor: (asked: GameAsked, explains?: (because: string) => void) => void;
 };
 
 export const useComputerGame = (): ComputerGame => {
@@ -21,7 +21,7 @@ export const useComputerGame = (): ComputerGame => {
   const carried = useCarriedAddress().without(chessPlaces.leftAtTheBoard);
   const navigate = useNavigate();
 
-  const asksFor = (asked: GameAsked): void => {
+  const asksFor = (asked: GameAsked, explains?: (because: string) => void): void => {
     if (starts.isAsking(start)) return;
     dispatch(starts.asked());
     startsComputerGame(asked)
@@ -32,7 +32,10 @@ export const useComputerGame = (): ComputerGame => {
         }
         dispatch(starts.opened(id));
       })
-      .onFailure(why => dispatch(starts.failed(why)));
+      .onFailure(why => {
+        dispatch(starts.failed(why));
+        starts.reasonFor(why).map(because => explains?.(because));
+      });
   };
 
   const goesToTheBoard = useEffectEvent((id: string) => {
