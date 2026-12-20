@@ -442,6 +442,24 @@ describe('asking Lichess for leave to read who a player follows', () => {
     expect(await friendsTab.names()).toEqual(['marco_egret']);
   });
 
+  test('should not ask again when another tab keeps a game while Lichess is being told yes', async () => {
+    const {lets} = signIn.holdsItsAnswer();
+    signIn.accessTaken();
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    const left = await leavesToApprove();
+    signIn.comesBack(left, {code: 'given'});
+    await signIn.says('Asking Lichess who you follow.');
+
+    left.browser.tab().localStorage.setItem('chess-games', '[]');
+    await friendsTab.opens('Games');
+    await friendsTab.opens('Friends');
+
+    expect(await signIn.says('Asking Lichess who you follow.')).toBeVisible();
+    expect(friendsTab.approvalIfAny()).toBeNull();
+    lets.answer();
+    expect(await friendsTab.names()).toEqual(['marco_egret']);
+  });
+
   test('should say the approval did not come, and leave the player signed in', async () => {
     signIn.answersWith(429);
 

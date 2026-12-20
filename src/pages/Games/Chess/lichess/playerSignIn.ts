@@ -20,11 +20,13 @@ import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 import {ColorAsked, sideToPlay} from './sideToPlay';
 
-export type Seat = {readonly type: 'signedOut'} | {readonly type: 'signingIn'} | {readonly type: 'justSignedOut'} | {
-  readonly type: 'signedIn';
-  readonly who: KeptSignIn;
-  readonly isApproving: boolean;
-};
+type SignedInSeat = {readonly type: 'signedIn'; readonly who: KeptSignIn; readonly isApproving: boolean};
+
+export type Seat =
+  | {readonly type: 'signedOut'}
+  | {readonly type: 'signingIn'}
+  | {readonly type: 'justSignedOut'}
+  | SignedInSeat;
 
 export type FriendsPermission = 'given' | 'notGiven' | 'beingGiven';
 
@@ -46,6 +48,10 @@ const left = (seat: Seat): Seat => unions.someCaseOf(seat, 'type', {
 const approving = (seat: Seat): Seat => unions.someCaseOf(seat, 'type', {
   signedIn: (signedIn): Seat => ({...signedIn, isApproving: true})
 }).orElse(signingIn);
+
+const stillApproving = (before: SignedInSeat, after: Seat): Seat => unions.someCaseOf(after, 'type', {
+  signedIn: (seat): Seat => ({...seat, isApproving: before.isApproving && before.who.name === seat.who.name})
+}).orElse(after);
 
 const permissionIn = (seat: Seat): FriendsPermission => unions.someCaseOf(seat, 'type', {
   signedIn: ({who, isApproving}): FriendsPermission => {
@@ -137,7 +143,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       signedOut: (): Player => ({...held, seat: left(held.seat)}),
       reread: ({signedIn}): Player => ({...held, seat: unions.caseOf(held.seat, 'type', {
         signingIn: (seat): Seat => seat,
-        signedIn: (): Seat => seated(signedIn, signedOut),
+        signedIn: (seat): Seat => stillApproving(seat, seated(signedIn, signedOut)),
         signedOut: (): Seat => seated(signedIn, signedOut),
         justSignedOut: (): Seat => seated(signedIn, signedOut)
       })})
