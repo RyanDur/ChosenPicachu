@@ -174,6 +174,10 @@ const onlyFoundThePlayer = (known: FriendsKnown, search: string): boolean => {
   return has(names) && names.every(name => isNamed(known.player)({name}));
 };
 
+const ratingOf = (known: FriendsKnown, name: string): Friend => maybe(known.rated.get(name))
+  .or(() => maybe(listedIn(known).friends.find(isNamed(name))))
+  .orElse({name, rapid: 'notKnown'});
+
 const yetToRate = ({rated, whyNotRated}: FriendsKnown, found: readonly Friend[]): readonly string[] =>
   whyNotRated.either(() => [], () => found.map(({name}) => name).filter(name => not(rated.has(name))));
 
@@ -198,6 +202,7 @@ export const friendsKnown = {
   namesFound,
   onlyFoundThePlayer,
   notFollowedYet,
+  ratingOf,
   yetToRate,
   nextToAskAbout,
   yetToSee,

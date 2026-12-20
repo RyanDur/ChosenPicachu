@@ -14,7 +14,7 @@ export const FoundPlayers: FC = () => {
     {found.map(player => <tr key={player.name}>
       <th scope="row" className="friend-cell unbroken bold">{player.name}</th>
       <NowCell friend={player.name}/>
-      <RatingCell friend={player}/>
+      <RatingCell friend={player.name}/>
       <td className="friend-cell"><span className="off-screen">not known</span></td>
       <td className="friend-cell follow-cell card">
         <button type="button" aria-label={`Follow ${player.name}`} aria-disabled={isFollowing}

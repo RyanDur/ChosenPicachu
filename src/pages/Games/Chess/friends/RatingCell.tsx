@@ -1,8 +1,7 @@
 import {FC} from 'react';
-import {Friend} from '../lichess';
 import {useFriends} from './useFriends';
 
-type RatingCellProps = {readonly friend: Friend};
+type RatingCellProps = {readonly friend: string};
 
 export const RatingCell: FC<RatingCellProps> = ({friend}) => {
   const {whenRated} = useFriends();
