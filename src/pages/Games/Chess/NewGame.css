@@ -1,18 +1,21 @@
 .new-game {
   --room-for-a-caption: var(--base-x-2_25);
-  --room-between: var(--base-x-1_5);
 
   display: grid;
-  grid-template-columns: auto repeat(40, minmax(0, 1fr));
+  grid-template-columns:
+    auto minmax(0, 12fr) minmax(0, 3fr) minmax(0, 1fr) minmax(0, 8fr) minmax(0, 6fr) minmax(0, 10fr);
+  grid-template-areas:
+    "diagram players where where where level level"
+    "diagram color color color clock clock clock"
+    "diagram friend friend said said said go";
   align-content: space-between;
   align-items: end;
-  gap: var(--room-between) 0;
+  gap: var(--base-x-1_5);
   padding: var(--base-x-1_5);
 
-  > :not(.board-diagram) { margin-inline-start: var(--room-between); }
-
   > .board-diagram {
-    grid-area: 1 / 1 / span 3;
+    grid-area: diagram;
+    align-self: start;
     inline-size: calc(var(--base) * 23);
     block-size: calc(var(--base) * 23);
   }
@@ -24,18 +27,18 @@
 
   .new-game-choice .pill { padding-inline: 0; }
 
-  .new-game-players { grid-column: 2 / span 12; }
+  .new-game-players { grid-area: players; }
 
-  .new-game-where { grid-column: 14 / span 12; }
+  .new-game-where { grid-area: where; }
 
-  .new-game-level { grid-column: 26 / span 16; }
+  .new-game-level { grid-area: level; }
 
-  .new-game-color { grid-column: 2 / span 16; }
+  .new-game-color { grid-area: color; }
 
-  .clock-choice { grid-column: 18 / span 24; }
+  .clock-choice { grid-area: clock; }
 
   .new-game-friend {
-    grid-column: 2 / span 15;
+    grid-area: friend;
     display: flex;
     flex-direction: column;
     gap: var(--base);
@@ -53,12 +56,12 @@
   }
 
   .new-game-said {
-    grid-column: 17 / span 15;
+    grid-area: said;
     align-self: center;
   }
 
   .new-game-go {
-    grid-column: 32 / span 10;
+    grid-area: go;
     display: grid;
     place-content: center;
     padding: var(--base-x-0_5) var(--base-x-0_75);
@@ -71,16 +74,12 @@
   }
 
   @media (pointer: coarse) {
-    > .board-diagram {
-      grid-row-end: span 4;
-      align-self: start;
-    }
-
-    .new-game-players { grid-column: 2 / span 20; }
-
-    .new-game-where { grid-column: 22 / span 20; }
-
-    .new-game-level { grid-column: 2 / span 40; }
+    grid-template-columns: auto minmax(0, 15fr) minmax(0, 1fr) minmax(0, 4fr) minmax(0, 10fr) minmax(0, 10fr);
+    grid-template-areas:
+      "diagram players players players where where"
+      "diagram level level level level level"
+      "diagram color color clock clock clock"
+      "diagram friend said said said go";
   }
 
   @container dashboard-part (width <= 690px) {
@@ -89,8 +88,6 @@
     align-items: stretch;
 
     > .board-diagram { display: none; }
-
-    > :not(.board-diagram) { margin-inline-start: 0; }
 
     .new-game-said { align-self: start; }
 
