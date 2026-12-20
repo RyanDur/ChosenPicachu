@@ -1,6 +1,7 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
+import {appAddress} from '@__test_support/address';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {removalQuestion} from '../Chess/__test_support/removalQuestion';
@@ -43,9 +44,25 @@ const opensWith = (game: KeptGame, at: string, ...others: readonly KeptGame[]): 
 const opensTheDashboardWith = (game: KeptGame, ...others: readonly KeptGame[]): void =>
   opensWith(game, Paths.games, ...others);
 
+const boardOf = (game: KeptGame): string => `${Paths.games}?games-board=${game.id}#chess-game`;
+
+const opensTheDashboardAfterTheBoardOf = (game: KeptGame) => {
+  const streams = lichessGame.streamsAt(environment.lichessDomain);
+  const browser = signIn.siteBrowser();
+  keptGames.writeTo(browser.tab(), game);
+  signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+  signIn.gamesAfter(boardOf(game), Paths.games, browser);
+  return {
+    streams,
+    otherTab: browser.tab(),
+    movesKept: (): readonly number[] =>
+      keptGames.readFrom(browser.tab()).map(({games}) => games.map(({moves}) => moves.length)).orElse([])
+  };
+};
+
 const opensTheBoardWith = (game: KeptGame) => {
   const streams = lichessGame.streamsAt(environment.lichessDomain);
-  opensWith(game, `${Paths.games}?games-board=${game.id}#chess-game`);
+  opensWith(game, boardOf(game));
   return streams;
 };
 
@@ -114,6 +131,29 @@ describe('a kept game against the computer', () => {
     await removalQuestion.asksAbout(0, 'Your boards');
 
     expect(await removalQuestion.shownForAComputerGame()).toBeVisible();
+  });
+
+  test('should be kept again when the player opens it after removing it', async () => {
+    const {streams, movesKept} = opensTheDashboardAfterTheBoardOf(asWhite);
+    await removalQuestion.removesTheComputerGame();
+    await waitFor(() => expect(movesKept()).toEqual([]));
+
+    await appAddress.back();
+    (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
+
+    await waitFor(() => expect(movesKept()).toEqual([2]));
+  });
+
+  test('should be kept again when the player opens it after another tab removed it', async () => {
+    const {streams, otherTab, movesKept} = opensTheDashboardAfterTheBoardOf(asWhite);
+    await chessDashboard.cards('Your boards');
+    keptGames.removeFrom(otherTab, asWhite.id);
+    await waitFor(() => expect(chessDashboard.hasNoBoards()).toBe(true));
+
+    await appAddress.back();
+    (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
+
+    await waitFor(() => expect(movesKept()).toEqual([2]));
   });
 });
 

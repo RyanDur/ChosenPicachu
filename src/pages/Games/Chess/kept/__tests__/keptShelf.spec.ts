@@ -111,7 +111,21 @@ describe('the shelf of kept games', () => {
     shelf.keep(afterOneMove);
     browser.loses(keptGames.keyOf('one'));
 
-    shelf.keep(afterTwoMoves);
+    shelf.keep(afterTwoMoves, {everKept: true});
+
+    expect(keptIn(page)).toEqual([]);
+  });
+
+  test('should not bring back a game whose removal it heard', async () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    keptGames.writeTo(page, afterOneMove);
+    const shelf = shelfOn(page);
+    onTestFinished(shelf.subscribe(() => undefined));
+    keptGames.removeFrom(browser.tab(), 'one');
+    await waitFor(() => expect(listedOn(shelf)).toEqual([]));
+
+    expect(shelf.keep(afterTwoMoves, {everKept: true}).either(() => 'kept', reason => reason)).toBe('removed');
 
     expect(keptIn(page)).toEqual([]);
   });
@@ -122,7 +136,7 @@ describe('the shelf of kept games', () => {
     shelf.keep(afterOneMove);
     browser.loses(keptGames.keyOf('one'));
 
-    expect(shelf.keep(afterTwoMoves).either(() => 'kept', reason => reason)).toBe('removed');
+    expect(shelf.keep(afterTwoMoves, {everKept: true}).either(() => 'kept', reason => reason)).toBe('removed');
   });
 
   test('should stop listing a removed game once it is asked to keep it', () => {
@@ -131,7 +145,7 @@ describe('the shelf of kept games', () => {
     shelf.keep(afterOneMove);
     browser.loses(keptGames.keyOf('one'));
 
-    shelf.keep(afterTwoMoves);
+    shelf.keep(afterTwoMoves, {everKept: true});
 
     expect(listedOn(shelf)).toEqual([]);
   });

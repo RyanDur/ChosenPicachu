@@ -42,7 +42,8 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     isKept: keptSoFar,
     clock: gameClock.from(kind.clock, gameOn(id).mBind(kept => maybe(kept.timeLeft))
       .or(() => maybe(position).mBind(sent => maybe(sent.timeLeft))).orElse(undefined)).orElse(undefined),
-    keep: ({moves, ending, timeLeft}) => keep({...kind, id, lastPlayed: Date.now(), moves, ending, timeLeft}),
+    keep: ({moves, ending, timeLeft, everKept}) =>
+      keep({...kind, id, lastPlayed: Date.now(), moves, ending, timeLeft}, {everKept}),
     plays: gameSetUp.isPlayedHere(kind) ? undefined : move => playsMove({id, move}),
     resigns: () => resignsGame(id)
   }));

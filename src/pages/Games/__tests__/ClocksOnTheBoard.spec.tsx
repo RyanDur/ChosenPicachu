@@ -137,6 +137,18 @@ describe('the clocks beside the names', () => {
     expect(keptGames.readFrom(otherTab).map(({games}) => games[0].ending).orElse(undefined)).toBeUndefined();
   });
 
+  test('should go to the dashboard, and stay there, when another tab removes the game', async () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    openAKeptGame(tenMinutes, page);
+    await chessBoard.found();
+
+    keptGames.removeFrom(browser.tab(), tenMinutes.id);
+
+    expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
+    expect(keptGames.readFrom(page).map(({games}) => games).orElse([tenMinutes])).toEqual([]);
+  });
+
   test('should say on the dashboard the time of the side to move', async () => {
     const page = freshBrowser().tab();
     keptGames.writeTo(page, {...tenMinutes, timeLeft: {white: 60_000, black: 42_000}});
