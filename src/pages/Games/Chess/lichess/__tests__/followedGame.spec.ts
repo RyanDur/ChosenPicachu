@@ -485,6 +485,16 @@ describe('following a game on Lichess', () => {
     await vi.waitFor(() => expect(news).toEqual([{type: 'notFound'}]));
   });
 
+  test('should let go of the stream when its game is not one the player can follow', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    follows();
+    const stream = await streams.opens(1);
+
+    stream.sends({...lichessGame.full(''), variant: {key: 'antichess', name: 'Antichess'}});
+
+    await vi.waitFor(() => expect(stream.isLive()).toBe(false));
+  });
+
   test('should say the game is not standard when it did not start from the usual position', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const {news} = follows();
