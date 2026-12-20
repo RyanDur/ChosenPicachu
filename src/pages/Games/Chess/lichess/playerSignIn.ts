@@ -1,4 +1,4 @@
-import {asyncFailure, asyncSuccess, has, maybe, Maybe, not, Result} from '@ryandur/sand';
+import {asyncFailure, asyncSuccess, has, maybe, Maybe, Result} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import type {Page} from '@page';
@@ -60,7 +60,7 @@ const permissionIn = (seat: Seat): FriendsPermission => unions.someCaseOf(seat, 
   }
 }).orElse('notGiven');
 
-export type WhySignedOut = NotSignedIn | 'declined' | 'anotherPlayer' | StorageRefusal;
+export type WhySignedOut = NotSignedIn | 'declined' | 'anotherPlayer' | 'signedOutHere' | StorageRefusal;
 
 type Lichess = {readonly lichess: string; readonly returnTo: string};
 
@@ -210,12 +210,17 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   };
 
   const forTheSeat = (lichess: string, signedIn: SignedIn): Result.Async<SignedIn, WhySignedOut> => {
-    const isSomeoneElse = unions.someCaseOf(player.state.seat, 'type', {
-      signedIn: ({who}): boolean => who.name !== signedIn.name
-    }).orElse(false);
-    if (not(isSomeoneElse)) return asyncSuccess(signedIn);
-    account.signOut(lichess, [signedIn.token]);
-    return asyncFailure('anotherPlayer');
+    const refused = (why: WhySignedOut): Result.Async<SignedIn, WhySignedOut> => {
+      account.signOut(lichess, [signedIn.token]);
+      return asyncFailure(why);
+    };
+    return unions.caseOf(player.state.seat, 'type', {
+      signingIn: (): Result.Async<SignedIn, WhySignedOut> => asyncSuccess(signedIn),
+      signedIn: ({who}): Result.Async<SignedIn, WhySignedOut> =>
+        who.name === signedIn.name ? asyncSuccess(signedIn) : refused('anotherPlayer'),
+      signedOut: (): Result.Async<SignedIn, WhySignedOut> => refused('signedOutHere'),
+      justSignedOut: (): Result.Async<SignedIn, WhySignedOut> => refused('signedOutHere')
+    });
   };
 
   const answered = (back: Back, {lichess, returnTo}: Lichess): Result.Async<SignedIn, WhySignedOut> =>

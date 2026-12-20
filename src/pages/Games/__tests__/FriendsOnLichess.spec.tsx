@@ -3,6 +3,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {FreshBrowser} from '@__test_support/freshBrowser';
+import {banners} from '@banners/__test_support/banners';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {friendsTab} from '../Chess/__test_support/friendsTab';
@@ -483,6 +484,25 @@ describe('asking Lichess for leave to read who a player follows', () => {
     closes();
     visitsInANewTab(friendsTab.address);
     expect(await signIn.player('Ryan_D')).toBeVisible();
+  });
+
+  test('should keep nothing of the answer when the player signs out before it comes', async () => {
+    const {lets} = signIn.holdsItsAnswer();
+    const taken = signIn.accessTaken();
+    const left = await leavesToApprove();
+    const {closes, visitsAgain} = signIn.comesBack(left, {code: 'given'});
+    await signIn.says('Asking Lichess who you follow.');
+    await signIn.opensTheAccount();
+    await signIn.signsOut();
+
+    lets.answer();
+
+    await waitFor(() => expect(taken).toEqual(['Bearer lio_before', 'Bearer lio_madeUp']));
+    expect(await signIn.opener()).toBeVisible();
+    expect(banners.panel()).toBeNull();
+    closes();
+    visitsAgain(Paths.games);
+    expect(await signIn.opener()).toBeVisible();
   });
 
   test('should say it is signing in when the sign-in ends in another tab before Lichess answers', async () => {
