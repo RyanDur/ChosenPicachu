@@ -32,6 +32,14 @@ const opensFinishedAmong = (address: string, ...rooms: readonly ReactNode[]): vo
 
 const opensUnfinished = (address = ''): void => opens(address, {...fourMoves, ending: undefined});
 
+const knightsOutAndBack: KeptGame['moves'] =
+  [{from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'}];
+
+const opensOneMoveBeforeTheFifthTime = (address = ''): void => {
+  const aPositionFiveTimes = [...knightsOutAndBack, ...knightsOutAndBack, ...knightsOutAndBack, ...knightsOutAndBack];
+  opens(address, {type: 'local', id: 'nearlyDrawn', lastPlayed: 1, moves: aPositionFiveTimes.slice(0, -1)});
+};
+
 const opensEndedBeforeAnyMove = (): void => opens('', {...fourMoves, moves: [], ending: {type: 'drawn'}});
 
 const card = async (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Moves'});
@@ -88,7 +96,8 @@ const followsTheLinkToTheBoard = async (): Promise<void> =>
 const address = (): string | null => screen.getByLabelText('url search').textContent;
 
 export const chessReplay = {
-  opensFinished, opensFinishedAmong, opensUnfinished, opensEndedBeforeAnyMove, stepsAreStillDuringThePressOf,
-  replacesTheAddressInPlace, followsTheLinkToTheFirstMove, followsTheLinkToTheBoard, heading, arrow, presses,
-  pressesMove, playThrough, playThroughIfAny, pressesPlayThrough, marked, says, slider, controlsIfAny, address
+  opensFinished, opensFinishedAmong, opensUnfinished, opensEndedBeforeAnyMove, opensOneMoveBeforeTheFifthTime,
+  stepsAreStillDuringThePressOf, replacesTheAddressInPlace, followsTheLinkToTheFirstMove, followsTheLinkToTheBoard,
+  heading, arrow, presses, pressesMove, playThrough, playThroughIfAny, pressesPlayThrough, marked, says, slider,
+  controlsIfAny, address
 };

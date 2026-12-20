@@ -154,10 +154,9 @@ describe('the result of a game whose details are hidden', () => {
   });
 
   test('should stand beside both sides after a draw the board brought', async () => {
-    open('?games-board=new&games-details=hidden');
+    chessReplay.opensOneMoveBeforeTheFifthTime('&games-details=hidden');
 
-    await chessBoard.bringThePositionUpThreeTimes();
-    await chessBoard.bringThePositionUpThreeTimes();
+    await chessBoard.pressInTurn('f6', 'g8');
 
     expect(await chessBoard.sidesRead()).toEqual(['White draw', 'Black draw']);
   });
