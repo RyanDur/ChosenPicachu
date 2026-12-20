@@ -1,19 +1,12 @@
 import {waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
-import {maybe, not} from '@ryandur/sand';
+import {maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {server} from '@__test_support/server';
 import {Clock, TimeLeft} from '../../clock';
+import {lichessStreams} from './lichessStreams';
 
 type Line = Record<string, unknown>;
-
-type Stream = {
-  readonly isLive: () => boolean;
-  readonly sends: (line: Line) => void;
-  readonly staysOpen: () => void;
-  readonly closes: () => void;
-  readonly breaks: () => void;
-};
 
 const computer = {aiLevel: 3};
 const person = {id: 'iris_mori', name: 'iris_mori', title: null, rating: 1498};
@@ -73,41 +66,7 @@ const full = (
   black: side === 'white' ? opponent : player
 });
 
-const streamsAt = (lichess: string) => {
-  const opened: Stream[] = [];
-  const tokens: (string | null)[] = [];
-  const encoder = new TextEncoder();
-  server.use(http.get(`${lichess}/api/board/game/stream/:id`, ({request}) => {
-    tokens.push(request.headers.get('authorization'));
-    return new HttpResponse(new ReadableStream<Uint8Array>({
-      start: body => {
-        const breaks = (): void => body.error(new Error('the line went dead'));
-        // a browser breaks the body off when its request is aborted, and msw does not
-        request.signal.addEventListener('abort', breaks);
-        opened.push({
-          isLive: () => not(request.signal.aborted),
-          sends: line => body.enqueue(encoder.encode(`${JSON.stringify(line)}\n`)),
-          staysOpen: () => body.enqueue(encoder.encode('\n')),
-          closes: () => body.close(),
-          breaks
-        });
-      }
-    }));
-  }));
-  return {
-    tokens,
-    timesOpened: (): number => opened.length,
-    live: (): Promise<Stream> => waitFor(() => {
-      const live = opened.filter(({isLive}) => isLive());
-      expect(live).not.toHaveLength(0);
-      return live[live.length - 1];
-    }),
-    opens: async (time: number): Promise<Stream> => {
-      await vi.waitFor(() => expect(opened.length).toBeGreaterThanOrEqual(time));
-      return opened[time - 1];
-    }
-  };
-};
+const streamsAt = (lichess: string) => lichessStreams.openedAt(`${lichess}/api/board/game/stream/:id`);
 
 const answersWith = (lichess: string, status: number): string[] => {
   const asked: string[] = [];

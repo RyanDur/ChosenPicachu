@@ -13,6 +13,12 @@ type Finished = {
   readonly daysPerTurn?: number;
 };
 
+const proposed = schema.object({optional: {
+  limit: schema.number, increment: schema.number, daysPerTurn: schema.number
+}});
+
+type Proposed = {readonly limit?: number; readonly increment?: number; readonly daysPerTurn?: number};
+
 const wholeGame = schema.object({
   required: {clock: schema.object({required: {initial: schema.number, increment: schema.number}})}
 });
@@ -38,4 +44,8 @@ const ofAFinishedGame = ({clock, daysPerTurn}: Finished): Maybe<Clock> => maybe(
   .map(({initial, increment}) => clocks.ofSeconds(initial, increment))
   .or(() => maybe(daysPerTurn).mBind(daysEachMove));
 
-export const lichessClock = {finished, fields, firstIn, ofAFinishedGame};
+const ofAChallenge = ({limit, increment, daysPerTurn}: Proposed): Maybe<Clock> => maybe(limit).and(maybe(increment))
+  .map(([seconds, secondsAdded]) => clocks.ofSeconds(seconds, secondsAdded))
+  .or(() => maybe(daysPerTurn).mBind(daysEachMove));
+
+export const lichessClock = {finished, proposed, fields, firstIn, ofAFinishedGame, ofAChallenge};
