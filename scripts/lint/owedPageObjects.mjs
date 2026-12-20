@@ -1,6 +1,5 @@
 export const owedPageObjects = {
   journeys: [
-    'e2e/a11y.e2e.ts',
     'e2e/accordion-parts.e2e.ts',
     'e2e/accordions-measured.e2e.ts',
     'e2e/accordions.e2e.ts',

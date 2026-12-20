@@ -5,7 +5,7 @@ import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
 import {
   chartsPage, chessDashboard, chessGame, documentScrollY, friendsTab, gameChat, openAChessGame, playerSeat,
-  recordPage, standInFriends, standInGames, standInLichess, violationsOf
+  recordPage, siteFrame, standInFriends, standInGames, standInLichess, violationsOf
 } from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -27,7 +27,7 @@ const validator = new HtmlValidate({
 for (const {name, path, ready, loaded} of pages) {
   test(`the ${name} page has no accessibility violations`, async ({page}) => {
     await page.goto(path);
-    await expect(page.getByRole(ready).first()).toBeVisible({timeout: 30_000});
+    await expect(siteFrame(page).readyPart(ready)).toBeVisible({timeout: 30_000});
     if (loaded) await expect(loaded(page)).toBeVisible({timeout: 30_000});
 
     const results = await new AxeBuilder({page}).withTags(standards).analyze();
@@ -67,8 +67,8 @@ test('a player’s own boards and the anonymous ones have no accessibility viola
   await chessGame.whiteOpens(page);
   await chessGame.returnsToTheDashboard(page);
   await playerSeat.signsIn(page);
-  await page.getByRole('button', {name: 'Copy to my boards'}).click();
-  await expect(page.getByRole('list', {name: 'Your boards'})).toBeVisible();
+  await chessDashboard.copiesToTheirBoards(page);
+  await expect(chessDashboard.boards(page, 'Your boards')).toHaveCount(1);
   // axe's target-size rule counts a control the press's scroll leaves part-way under the sticky tab bar as too small
   await page.mouse.wheel(0, -3000);
   await expect.poll(() => documentScrollY(page)).toBe(0);
@@ -101,7 +101,7 @@ test('a game against the computer has no accessibility violations', async ({page
   await standInLichess.answersFor(context, 'Ryan_D');
   await standInGames.opensFor(context);
   await page.goto(standInGames.address);
-  await expect(page.getByText('Sign in to open that game.')).toBeVisible();
+  await expect(chessGame.asksToSignIn(page)).toBeVisible();
 
   const signedOut = await new AxeBuilder({page}).withTags(standards).analyze();
 
@@ -136,7 +136,7 @@ test('the record has no accessibility violations with its folds open', async ({p
   const record = recordPage(page);
   await page.goto('record/');
   await expect(record.timelineStories.last()).toBeVisible();
-  await record.researchFold.getByRole('heading', {name: 'The research'}).click();
+  await record.opensTheResearch();
 
   const found = violationsOf(await new AxeBuilder({page}).withTags(standards).analyze());
   for (const story of await record.timelineStories.all()) {
@@ -152,7 +152,7 @@ test('the record has no accessibility violations with its folds open', async ({p
 for (const {name, path, ready, loaded} of pages) {
   test(`the ${name} page is conforming html`, async ({page}) => {
     await page.goto(path);
-    await expect(page.getByRole(ready).first()).toBeVisible({timeout: 30_000});
+    await expect(siteFrame(page).readyPart(ready)).toBeVisible({timeout: 30_000});
     if (loaded) await expect(loaded(page)).toBeVisible({timeout: 30_000});
 
     const report = await validator.validateString(await page.content());
