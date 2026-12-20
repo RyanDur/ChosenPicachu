@@ -50,4 +50,8 @@ const refusedAt = (lichess: string, status: number): Asked[] => {
   return asked;
 };
 
-export const lichessChallenge = {sent, answersAt, refusedAt};
+const findsNoPlayerAt = (lichess: string): void => {
+  server.use(http.get(`${lichess}/api/user/:name`, () => HttpResponse.json({error: 'Not found'}, {status: 404})));
+};
+
+export const lichessChallenge = {sent, answersAt, refusedAt, findsNoPlayerAt};
