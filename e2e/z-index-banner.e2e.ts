@@ -192,7 +192,7 @@ test('given let’s build this feature’s page before its script runs, Raise a 
 });
 
 test('a raised banner shows on a page without https', async ({page, baseURL}) => {
-  await page.goto(await withoutHttps(page, new URL(buildPage, baseURL)));
+  await page.goto(await withoutHttps.addressOf(page, new URL(buildPage, baseURL)));
 
   await zIndexTab(page).raisesABanner();
 
