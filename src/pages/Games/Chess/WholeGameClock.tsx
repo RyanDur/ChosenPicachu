@@ -18,7 +18,7 @@ const typedIn = ({value, valueAsNumber}: HTMLInputElement): Maybe<number> =>
 export const WholeGameClock: FC = () => {
   const {
     'games-time': amount, 'games-unit': unitChosen, 'games-added': secondsAdded,
-    limitSaid, chooses, typesTheTime, typesWhatIsAdded, leavesTheField
+    limitsSaid, chooses, typesTheTime, typesWhatIsAdded, leavesTheField
   } = useNewGameClock();
   const {enoughSaid} = useTooFastOnline();
   const unitId = useId();
@@ -58,7 +58,7 @@ export const WholeGameClock: FC = () => {
         onChange={adds} onBlur={leavesTheField}/>
       <span className="muted-ink">seconds</span>
     </section>
-    <output className="caption refusal-ink">{maybe(limitSaid, notEmpty).orElse(enoughSaid)}</output>
+    <output className="caption refusal-ink">{maybe(limitsSaid, notEmpty).orElse(enoughSaid)}</output>
     <p className="caption muted-ink">Added seconds keep a long game from ending only because a clock ran out. Zero is
       fine.</p>
   </>;
