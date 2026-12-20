@@ -12,15 +12,14 @@ const goesOnAgainstAPerson = async (page: Page, context: BrowserContext) => {
   await chessDashboard.opens(page);
   await playerSeat.signsIn(page);
   await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You against iris_mori']);
-  await chessDashboard.boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click();
-  await expect(chessGame.movesCard(page).getByText('Your move. You play white.')).toBeVisible();
+  await chessDashboard.goesOnWithTheirGame(page);
+  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
   return game;
 };
 
 test('a signed-in player finds the game they finished under their own boards', async ({page}) => {
   await chessDashboard.playsAGameSignedIn(page);
-  await chessGame.opensTheMenu(page);
-  await page.getByRole('button', {name: 'Black resigns'}).click();
+  await chessGame.blackResigns(page);
 
   await chessGame.returnsToTheDashboard(page);
 
@@ -35,7 +34,7 @@ test('a player finds a game they started in another browser, and goes on with it
   await playerSeat.signsIn(page);
   await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['computer, level 3']);
 
-  await chessDashboard.boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click();
+  await chessDashboard.goesOnWithTheirGame(page);
 
   await expect(chessGame.square(page, 'e4')).toHaveAccessibleName('e4, white pawn');
 });
@@ -55,12 +54,11 @@ test('a player offers a draw, hears it was declined, and the game goes on', asyn
   const game = await goesOnAgainstAPerson(page, context);
   await game.takesADrawOffer();
 
-  await chessGame.opensTheMenu(page);
-  await page.getByRole('button', {name: 'Offer a draw'}).click();
-  await expect(chessGame.movesCard(page).getByText('You offered a draw. Waiting for them.')).toBeVisible();
+  await chessGame.offersADraw(page);
+  await expect(chessGame.saysOnTheMovesCard(page, 'You offered a draw. Waiting for them.')).toBeVisible();
   game.declinesTheDraw();
 
-  await expect(chessGame.movesCard(page).getByText('iris_mori declined the draw. Your move.')).toBeVisible();
+  await expect(chessGame.saysOnTheMovesCard(page, 'iris_mori declined the draw. Your move.')).toBeVisible();
   await chessGame.square(page, 'g1').click();
   await expect(chessGame.square(page, 'g1')).toHaveAccessibleName('g1, white knight, picked up');
 });
@@ -69,11 +67,11 @@ test('a player accepts a draw they are offered, and no piece can be picked up', 
   const game = await goesOnAgainstAPerson(page, context);
   await game.agreesTheDraw();
   game.offersADraw();
-  await expect(chessGame.movesCard(page).getByRole('alert')).toHaveText('iris_mori offers a draw.');
+  await expect(chessGame.drawOffered(page)).toHaveText('iris_mori offers a draw.');
 
-  await chessGame.movesCard(page).getByRole('button', {name: 'Accept'}).click();
+  await chessGame.acceptsTheDraw(page);
 
-  await expect(chessGame.movesCard(page).getByText('Draw agreed.')).toBeVisible();
+  await expect(chessGame.saysOnTheMovesCard(page, 'Draw agreed.')).toBeVisible();
   await chessGame.square(page, 'g1').press('Enter');
   await expect(chessGame.square(page, 'g1')).toHaveAccessibleName('g1, white knight');
 });
@@ -85,7 +83,7 @@ test('a player finds how a game they finished in another browser ended', async (
   await playerSeat.signsIn(page);
 
   await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You resigned. The computer wins.']);
-  await expect(chessDashboard.boards(page, 'Your boards').getByRole('link', {name: 'Replay'})).toBeVisible();
+  await expect(chessDashboard.replayOfTheirGame(page)).toBeVisible();
 });
 
 test('a player copies an anonymous board to their own, and the anonymous one stays', async ({page}) => {
@@ -94,12 +92,11 @@ test('a player copies an anonymous board to their own, and the anonymous one sta
   await chessGame.returnsToTheDashboard(page);
   await playerSeat.signsIn(page);
 
-  await chessDashboard.boards(page, 'Anonymous boards on this browser')
-    .getByRole('button', {name: 'Copy to my boards'}).press('Enter');
+  await chessDashboard.copiesToTheirBoards(page);
 
   await expect(chessDashboard.boards(page, 'Your boards')).toHaveCount(1);
   await expect(chessDashboard.boards(page, 'Anonymous boards on this browser')).toHaveCount(1);
-  await expect(page.getByRole('button', {name: 'Copy to my boards'})).toBeFocused();
+  await expect(chessDashboard.copyButton(page)).toBeFocused();
 });
 
 test('the next player at the browser does not see the boards of the one who signed out', async ({page, context}) => {
@@ -111,9 +108,9 @@ test('the next player at the browser does not see the boards of the one who sign
   await playerSeat.goesToLichess(page);
   await standInLichess.saysYes(page);
 
-  await expect(page.getByRole('button', {name: 'Account, Grace'})).toBeVisible();
-  await expect(page.getByText('None yet. Start a game while you are signed in, and it is listed here.')).toBeVisible();
-  await expect(page.getByRole('heading', {name: 'White against Black'})).toHaveCount(0);
+  await expect(playerSeat.account(page, 'Grace')).toBeVisible();
+  await expect(chessDashboard.noBoardsYet(page)).toBeVisible();
+  await expect(chessDashboard.boardNamed(page, 'White against Black')).toHaveCount(0);
 });
 
 test('a player who signs out of their own game is at the plain dashboard', async ({page}) => {

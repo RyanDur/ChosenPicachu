@@ -15,6 +15,12 @@ const startsAGame = async (page: Page): Promise<void> => {
   await chessGame.board(page).waitFor();
 };
 
+const boards = (page: Page, listed: BoardsListed): Locator =>
+  page.getByRole('list', {name: listed}).getByRole('listitem').filter({has: page.getByRole('heading')});
+
+const copyButton = (page: Page): Locator =>
+  boards(page, 'Anonymous boards on this browser').getByRole('button', {name: 'Copy to my boards'});
+
 export const chessDashboard = {
   opens,
   startsAGame,
@@ -24,6 +30,13 @@ export const chessDashboard = {
     await startsAGame(page);
     await chessGame.whiteOpens(page);
   },
-  boards: (page: Page, listed: BoardsListed): Locator =>
-    page.getByRole('list', {name: listed}).getByRole('listitem').filter({has: page.getByRole('heading')})
+  goesOnWithTheirGame: (page: Page): Promise<void> =>
+    boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click(),
+  replayOfTheirGame: (page: Page): Locator => boards(page, 'Your boards').getByRole('link', {name: 'Replay'}),
+  copyButton,
+  copiesToTheirBoards: (page: Page): Promise<void> => copyButton(page).press('Enter'),
+  noBoardsYet: (page: Page): Locator =>
+    page.getByText('None yet. Start a game while you are signed in, and it is listed here.'),
+  boardNamed: (page: Page, name: string): Locator => page.getByRole('heading', {name}),
+  boards
 };
