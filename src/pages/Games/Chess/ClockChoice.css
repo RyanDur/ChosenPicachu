@@ -31,7 +31,7 @@
 
   &:popover-open {
     display: grid;
-    grid-template-columns: var(--base-x-1_75) minmax(0, 1fr) var(--base-x-1_75);
+    grid-template-columns: var(--base-x-1_75) [content-start] minmax(0, 1fr) [content-end] var(--base-x-1_75);
   }
 
   &[popover] {
@@ -61,7 +61,7 @@
 
   .clock-title,
   .clock-kinds,
-  .clock-body { grid-column: 2; }
+  .clock-body { grid-column: content; }
 
   .clock-title { padding-block: var(--base-x-1_75) var(--base-x-1_5); }
 
@@ -93,13 +93,15 @@
     display: grid;
     grid-template-columns:
       [label-start] minmax(0, 6fr)
-      [label-end choice-start] minmax(0, 2fr)
-      minmax(0, 3fr) [choice-end];
+      [label-end choice-start amount-start] minmax(0, 2fr)
+      [amount-end unit-start] minmax(0, 3fr) [unit-end choice-end];
     align-items: center;
     gap: var(--base-x-1_25);
 
     @media (--phone) {
-      grid-template-columns: [label-start choice-start] minmax(0, 1fr) minmax(0, 3fr) [label-end choice-end];
+      grid-template-columns:
+        [label-start choice-start amount-start] minmax(0, 1fr)
+        [amount-end unit-start] minmax(0, 3fr) [unit-end label-end choice-end];
     }
   }
 
@@ -114,10 +116,15 @@
 
   .clock-amount { text-align: end; }
 
+  .clock-amount,
+  .clock-seconds { grid-column: amount; }
+
+  .clock-unit { grid-column: unit; }
+
   .clock-days { grid-column: choice; }
 
   .clock-done {
-    grid-column: 2;
+    grid-column: content;
     justify-self: end;
     padding: var(--base-x-0_5) var(--base-x-2);
   }

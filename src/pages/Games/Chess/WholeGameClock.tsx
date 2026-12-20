@@ -42,7 +42,7 @@ export const WholeGameClock: FC = () => {
       {unitChosen === 'seconds'
         ? <>
           <label className="clock-label" htmlFor={secondsId}>Each player starts with</label>
-          <select id={secondsId} className={classes.of('clock-field', clockFieldLook)} value={amount}
+          <select id={secondsId} className={classes.of('clock-seconds clock-field', clockFieldLook)} value={amount}
             onChange={picksSeconds}>
             {clockLimits.seconds.map(offered => <option key={offered} value={offered}>{offered}</option>)}
           </select>
@@ -50,13 +50,13 @@ export const WholeGameClock: FC = () => {
         : <AmountField label="Each player starts with" value={amount} min={1} max={most}
           onChange={startsWith} onBlur={leavesTheField}/>}
       <label className="off-screen" htmlFor={unitId}>Unit</label>
-      <select id={unitId} className={classes.of('clock-field', clockFieldLook)} value={unitChosen}
+      <select id={unitId} className={classes.of('clock-unit clock-field', clockFieldLook)} value={unitChosen}
         onChange={picksUnit}>
         {Object.keys(amountsAtFirst).map(offered => <option key={offered} value={offered}>{offered}</option>)}
       </select>
       <AmountField label="Added after each move" value={secondsAdded} min={0} max={clockLimits.mostSecondsAdded}
         onChange={adds} onBlur={leavesTheField}/>
-      <span className="muted-ink">seconds</span>
+      <span className="clock-unit muted-ink">seconds</span>
     </section>
     <output className="caption refusal-ink">{maybe(limitsSaid, notEmpty).orElse(enoughSaid)}</output>
     <p className="caption muted-ink">Added seconds keep a long game from ending only because a clock ran out. Zero is
