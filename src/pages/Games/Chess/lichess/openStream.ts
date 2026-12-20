@@ -64,18 +64,18 @@ const millisecondsToWait = (drops: number): number =>
 const listen = <Refusal>(
   {address, token, rest, refusals}: Asked<Refusal>, {hears, behind, refused}: Told<Refusal>
 ): OpenStream => {
-  const stream = store<Connection, OpenStreamChange>({slice: {initial, reduce}});
+  const connection = store<Connection, OpenStreamChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
   const isFinished = (): boolean =>
-    unions.someCaseOf(stream.state, 'type', {finished: (): boolean => true}).orElse(false);
+    unions.someCaseOf(connection.state, 'type', {finished: (): boolean => true}).orElse(false);
 
   const letsGo = (): void => {
-    stream.dispatch(openStreamChange.finished());
+    connection.dispatch(openStreamChange.finished());
     lettingGo.abort();
   };
 
   const answers: Record<Heard, () => void> = {
-    settles: () => stream.dispatch(openStreamChange.settled()),
+    settles: () => connection.dispatch(openStreamChange.settled()),
     'goes on': () => undefined,
     ends: letsGo
   };
@@ -94,10 +94,10 @@ const listen = <Refusal>(
         refused(refusal);
       },
       () => {
-        stream.dispatch(openStreamChange.dropped());
+        connection.dispatch(openStreamChange.dropped());
         if (rest.isOn()) return rests();
         behind('silent');
-        unions.someCaseOf(stream.state, 'type', {opening: ({drops}): number => millisecondsToWait(drops)})
+        unions.someCaseOf(connection.state, 'type', {opening: ({drops}): number => millisecondsToWait(drops)})
           .map(wait => setTimeout(opens, wait));
       }
     );
@@ -109,7 +109,7 @@ const listen = <Refusal>(
     const {signal, heard} = patience.runsOutInSilence(silenceInMilliseconds, lettingGo.signal);
     http.lines(address, line => {
       if (isFinished()) return;
-      stream.dispatch(openStreamChange.lineHeard());
+      connection.dispatch(openStreamChange.lineHeard());
       heard();
       answers[hears(line)]();
     }, {...bearing(token), signal})
