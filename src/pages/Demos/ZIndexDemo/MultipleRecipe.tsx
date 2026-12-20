@@ -92,7 +92,7 @@ export const MultipleRecipe: FC = () => {
         <Codes>
           <Snippet label="TS" lines={[
             ...carve.unit(changeSource, 'export const bannerChange = {'), lines.blank,
-            ...carve.between(newsSource, "case 'raised':", ': {...news, banners: [...news.banners, change.banner]};')
+            ...carve.between(newsSource, 'raised: ({banner})', ': {...news, banners: [...news.banners, banner]},')
           ]}/>
         </Codes>
       </Step>

@@ -1,6 +1,7 @@
 import {shares} from './shares';
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {Direction} from './sorting';
+import {unions} from '@components/unions';
 
 export type Report =
   | {readonly about: 'column'; readonly name: string; readonly landedAt: number; readonly outOf: number}
@@ -8,18 +9,12 @@ export type Report =
   | {readonly about: 'share'; readonly name: string; readonly share: number}
   | {readonly about: 'sort'; readonly name: string; readonly direction: Maybe<Direction>};
 
-const move = (report: Report): string => {
-  switch (report.about) {
-    case 'column':
-      return `${report.name} moved to column ${report.landedAt + 1} of ${report.outOf}`;
-    case 'row':
-      return `${report.name} moved to ${report.landedAt + 1} of ${report.outOf}`;
-    case 'share':
-      return `${report.name} resized to ${shares.wholePercent(report.share)}%`;
-    case 'sort':
-      return report.direction.map(direction => `${report.name} sorted ${direction}`).orElse(`${report.name} sort reset`);
-  }
-};
+const move = (report: Report): string => unions.caseOf(report, 'about', {
+  column: ({name, landedAt, outOf}): string => `${name} moved to column ${landedAt + 1} of ${outOf}`,
+  row: ({name, landedAt, outOf}): string => `${name} moved to ${landedAt + 1} of ${outOf}`,
+  share: ({name, share}): string => `${name} resized to ${shares.wholePercent(share)}%`,
+  sort: ({name, direction}): string => direction.map(sorted => `${name} sorted ${sorted}`).orElse(`${name} sort reset`)
+});
 
 export type Landing = {readonly name: string; readonly order: readonly string[]};
 

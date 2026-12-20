@@ -2,6 +2,7 @@ import {Dispatch, useEffect, useReducer} from 'react';
 import {maybe} from '@ryandur/sand';
 import {art, SearchOptions} from '@pages/Gallery/museums';
 import {Source} from '@pages/Gallery/source';
+import {unions} from '@components/unions';
 
 const suggestionPause = 300;
 
@@ -25,16 +26,11 @@ const suggestionsFor = (typed: string, source: Source, dispatch: Dispatch<DraftC
 
 const blank: Draft = {typed: '', suggestions: []};
 
-const nextDraft = (draft: Draft, change: DraftChange): Draft => {
-  switch (change.type) {
-    case 'typed':
-      return {...draft, typed: change.words};
-    case 'suggested':
-      return {...draft, suggestions: change.suggestions};
-    case 'cleared':
-      return blank;
-  }
-};
+const nextDraft = (draft: Draft, change: DraftChange): Draft => unions.caseOf(change, 'type', {
+  typed: ({words}): Draft => ({...draft, typed: words}),
+  suggested: ({suggestions}): Draft => ({...draft, suggestions}),
+  cleared: (): Draft => blank
+});
 
 type Asked = {cancel: () => void};
 

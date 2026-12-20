@@ -96,15 +96,12 @@ const motion = (state: TableState, action: TableAction): TableState => unions.so
   rowWalkedTo: (walk): TableState => rowWalked(state, walk)
 }).orElse(state);
 
-const dragging = (state: TableState, action: TableAction): TableState => {
-  switch (action.type) {
-    case 'lifted': return tableState.lift(state, action.carry, action.grab);
-    case 'drifted': return tableState.drift(state, action.moving);
-    case 'released':
-    case 'dropped': return tableState.ground(state);
-    default: return state;
-  }
-};
+const dragging = (state: TableState, action: TableAction): TableState => unions.someCaseOf(action, 'type', {
+  lifted: ({carry, grab}): TableState => tableState.lift(state, carry, grab),
+  drifted: ({moving}): TableState => tableState.drift(state, moving),
+  released: (): TableState => tableState.ground(state),
+  dropped: (): TableState => tableState.ground(state)
+}).orElse(state);
 
 const widths = (state: TableState, action: TableAction): TableState => unions.someCaseOf(action, 'type', {
   measured: ({widths, floors}): TableState => tableState.measure(state, widths, floors),

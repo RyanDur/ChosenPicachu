@@ -1,5 +1,6 @@
 import {Maybe, nothing, Result, some} from '@ryandur/sand';
 import {ReplyChange, replyChange} from '@pages/Gallery/museums/replyChange';
+import {unions} from '@components/unions';
 
 export type MuseumReply<Answer> =
   | {reply: 'unasked'; standing: Maybe<Answer>}
@@ -24,21 +25,19 @@ type MuseumReplies = {
 
 export const museumReply: MuseumReplies = {
   initial: {reply: 'unasked', standing: nothing()},
-  reduce: (reply, change) => {
-    switch (change.type) {
-      case 'asked': return {reply: 'asked', standing: museumReply.standingOf(reply)};
-      case 'answered': return {reply: 'answered', answer: change.answer};
-      case 'refused': return {reply: 'refused'};
-      case 'abandoned': return {reply: 'unasked', standing: museumReply.standingOf(reply)};
-    }
-  },
-  standingOf: reply => {
-    switch (reply.reply) {
-      case 'answered': return some(reply.answer);
-      case 'refused': return nothing();
-      default: return reply.standing;
-    }
-  },
+  reduce: <Answer>(reply: MuseumReply<Answer>, change: ReplyChange<Answer>): MuseumReply<Answer> =>
+    unions.caseOf(change, 'type', {
+      asked: (): MuseumReply<Answer> => ({reply: 'asked', standing: museumReply.standingOf(reply)}),
+      answered: ({answer}): MuseumReply<Answer> => ({reply: 'answered', answer}),
+      refused: (): MuseumReply<Answer> => ({reply: 'refused'}),
+      abandoned: (): MuseumReply<Answer> => ({reply: 'unasked', standing: museumReply.standingOf(reply)})
+    }),
+  standingOf: <Answer>(reply: MuseumReply<Answer>): Maybe<Answer> => unions.caseOf(reply, 'reply', {
+    unasked: ({standing}): Maybe<Answer> => standing,
+    asked: ({standing}): Maybe<Answer> => standing,
+    answered: ({answer}): Maybe<Answer> => some(answer),
+    refused: (): Maybe<Answer> => nothing()
+  }),
   awaited: ({reply}) => reply === 'unasked' || reply === 'asked',
   ask: (question, dispatch, refused) => {
     const abandon = (): void => {

@@ -1,4 +1,5 @@
 import {TableFrameChange} from './table-frame-change';
+import {unions} from '@components/unions';
 
 export type TableFrameState = {
   readonly frameMarkup?: string;
@@ -10,15 +11,13 @@ export type TableFrameState = {
 
 const initial: TableFrameState = {waitingForTheFrame: true};
 
-const reduce = (state: TableFrameState, change: TableFrameChange): TableFrameState => {
-  switch (change.type) {
-    case 'assembled': return {...state, frameMarkup: change.frameMarkup};
-    case 'loaded': return {...state, frame: change.frame, body: change.body, waitingForTheFrame: true};
-    case 'grown': return {...state, height: change.height};
-    case 'choicesApplied': return {...state, waitingForTheFrame: false};
-    case 'gaveUpWaiting': return change.body === state.body ? {...state, waitingForTheFrame: false} : state;
-  }
-};
+const reduce = (state: TableFrameState, change: TableFrameChange): TableFrameState => unions.caseOf(change, 'type', {
+  assembled: ({frameMarkup}): TableFrameState => ({...state, frameMarkup}),
+  loaded: ({frame, body}): TableFrameState => ({...state, frame, body, waitingForTheFrame: true}),
+  grown: ({height}): TableFrameState => ({...state, height}),
+  choicesApplied: (): TableFrameState => ({...state, waitingForTheFrame: false}),
+  gaveUpWaiting: ({body}): TableFrameState => body === state.body ? {...state, waitingForTheFrame: false} : state
+});
 
 type TableFrameModule = {
   initial: TableFrameState;

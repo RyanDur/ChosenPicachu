@@ -136,8 +136,8 @@ const sharedPieces = <>
 
 const reportPiece =
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'moved to column ${report.landedAt',
-      'moved to column ${report.landedAt')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'moved to column ${landedAt',
+      'moved to column ${landedAt')}/></PieceCode>
     <PieceNote when="Runs when a move ends in a new place.">The move report. When a column lands somewhere new, this
       sentence goes into the output element after the table, and a screen reader announces it.</PieceNote>
   </Piece>;
