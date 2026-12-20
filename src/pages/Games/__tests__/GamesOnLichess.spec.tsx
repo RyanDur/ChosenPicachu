@@ -318,6 +318,22 @@ describe('the clock of a game on Lichess', () => {
     expect(await timeOfTheFirst()).toBe('1 day for this move');
   });
 
+  test('should say one day for the move when there are twelve hours more', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 36 * secondsInAnHour})]});
+
+    opensTheDashboard();
+
+    expect(await timeOfTheFirst()).toBe('1 day for this move');
+  });
+
+  test('should say two days for the move when there are twelve hours more', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 60 * secondsInAnHour})]});
+
+    opensTheDashboard();
+
+    expect(await timeOfTheFirst()).toBe('2 days for this move');
+  });
+
   test('should say the hours left for the move when there is less than a day', async () => {
     listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 5 * secondsInAnHour})]});
 
