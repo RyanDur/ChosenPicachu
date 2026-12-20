@@ -1,28 +1,45 @@
 .chess-sides {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: start;
   min-block-size: var(--base-x-2_5);
 }
 
 .chess-side {
+  --beside-each: var(--base-x-1_25);
+  --clock-track: minmax(8.2rem, auto);
+
+  display: grid;
+  grid-template: "said" / auto;
+  column-gap: var(--beside-each);
+  justify-content: start;
+  align-items: start;
+
+  &:has(> .side-clock) { grid-template: "said clock" / auto var(--clock-track); }
+
+  @media (width <= 1100px) {
+    --beside-each: var(--base-x-0_75);
+    --clock-track: minmax(6rem, auto);
+  }
+}
+
+.chess-side-said {
+  grid-area: said;
   display: flex;
   align-items: baseline;
-  gap: var(--base-x-1_25);
+  gap: var(--beside-each);
+}
 
-  &:last-child { flex-direction: row-reverse; }
+.chess-game:not(.names-around-the-board) .chess-side:last-child {
+  &:has(> .side-clock) { grid-template: "clock said" / var(--clock-track) auto; }
 
-  @media (width <= 1100px) { gap: var(--base-x-0_75); }
+  .chess-side-said { flex-direction: row-reverse; }
 }
 
 .side-clock {
-  align-self: center;
-  flex: none;
-  min-inline-size: 8.2rem;
+  grid-area: clock;
   padding-inline: var(--base-x-0_75);
   text-align: center;
-
-  @media (width <= 1100px) { min-inline-size: 6rem; }
 }
 
 .chess-standing {
@@ -41,10 +58,13 @@
       grid-row: 3;
       min-block-size: var(--base-x-2_5);
 
-      &:last-child {
-        grid-row: 1;
-        flex-direction: row;
-      }
+      &:last-child { grid-row: 1; }
+    }
+
+    .chess-game:not(.names-around-the-board) .chess-side:last-child {
+      &:has(> .side-clock) { grid-template: "said clock" / auto var(--clock-track); }
+
+      .chess-side-said { flex-direction: row; }
     }
   }
 }
