@@ -184,6 +184,11 @@ describe('choosing another kind of game', () => {
     expect(saidAfter(waiting)).toBe('Sent to iris_mori. Waiting for them.');
   });
 
+  test('should say again that a challenge sent twice waits', () => {
+    expect(saidAfter(challenges.reduce(waiting, challenges.asked('iris_mori'))))
+      .toBe('Sent to iris_mori. Waiting for them.');
+  });
+
   test('should keep a challenge they accepted', () => {
     expect(afterNews({type: 'accepted', id: 'Xe0KZgVJ'})).toBe('Sent to iris_mori. They accepted.');
   });
