@@ -14,7 +14,11 @@ describe('the side a player gets against the computer', () => {
     expect(sideToPlay.from('black', drawing(0))).toBe('black');
   });
 
-  test('should be white or black, by chance, when either will do', () => {
-    expect([0, 1].map(byte => sideToPlay.from('either', drawing(byte)))).toEqual(['white', 'black']);
+  test('should be white when either will do and the draw is even', () => {
+    expect(sideToPlay.from('either', drawing(0))).toBe('white');
+  });
+
+  test('should be black when either will do and the draw is odd', () => {
+    expect(sideToPlay.from('either', drawing(1))).toBe('black');
   });
 });

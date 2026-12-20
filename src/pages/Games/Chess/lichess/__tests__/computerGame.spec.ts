@@ -8,7 +8,7 @@ import {requests} from '../requests';
 const lichess = 'https://lichess.test';
 const start = `${lichess}/api/challenge/ai`;
 const asked = () => ({
-  lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', level: 3, side: 'white'
+  lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', level: 3, side: 'black'
 } as const);
 
 const whyNot = async (): Promise<string> =>
@@ -22,7 +22,7 @@ describe('starting a game against Lichess’s computer', () => {
   test('should give the side the player asked for, whoever Lichess says is to move', async () => {
     server.use(http.post(start, () => HttpResponse.json({id: 'Xe0KZgVJ', player: 'white'}, {status: 201})));
 
-    expect(await computerGame.start({...asked(), side: 'black'}).orNull()).toEqual({id: 'Xe0KZgVJ', side: 'black'});
+    expect(await computerGame.start(asked()).orNull()).toEqual({id: 'Xe0KZgVJ', side: 'black'});
   });
 
   const sent = async (): Promise<unknown[]> => {
@@ -39,7 +39,7 @@ describe('starting a game against Lichess’s computer', () => {
   };
 
   test('should ask for the level and the color, as the player', async () => {
-    expect(await sent()).toEqual([{authorization: 'Bearer lio_madeUp', fields: {level: '3', color: 'white'}}]);
+    expect(await sent()).toEqual([{authorization: 'Bearer lio_madeUp', fields: {level: '3', color: 'black'}}]);
   });
 
   test('should say the sign-in has ended when Lichess no longer takes the token', async () => {
