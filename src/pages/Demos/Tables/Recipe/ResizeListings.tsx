@@ -166,11 +166,12 @@ const scriptPieces: Record<World, ReactNode> = {
         lines.blank,
         ...carve.unit(lostHoldSource, 'const released = ')
       ]}/></PieceCode>
-      <PieceNote when="Drawn once for each header. The listeners run on focus, press, move, release and key.">The handle,
-        {' '}<code className="monospaced">ResizeHandle</code>. It is a button, so it takes the focus and has a name. On
+      <PieceNote when="Drawn once for each header. The listeners run on focus, press, move, release and key.">The
+        handle, <code
+        className="monospaced">ResizeHandle</code>. It is a button, so it takes the focus and has a name. On
         focus it measures, so the arrow keys have shares to trade. On <code className="monospaced">pointerdown</code> it
         stops the press from reaching the header, which would lift the column, then keeps the pointer with <code
-          className="monospaced">setPointerCapture</code>, measures, and records the grip. While it is held, each move
+        className="monospaced">setPointerCapture</code>, measures, and records the grip. While it is held, each move
         dispatches <code className="monospaced">handleDragged</code>. Letting go, a cancelled pointer and a lost capture
         all end the resize the same way, and so does a move with no button down, which means the button came up where
         the handle could not hear it. If the held header leaves the page for a moment, as when its column moves, the
@@ -269,9 +270,9 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
     ]}/></PieceCode>
     <PieceNote when="The rules never change. A column’s width changes when --share does.">The handle, and the width. The
       handle is laid over the end of its header, from top to bottom, and its <code
-      className="monospaced">::after</code>
-    {' '}is the bar the trader sees. <code className="monospaced">touch-action: none</code> keeps a finger’s drag from
-      scrolling the page, and the cursor shows a column being resized. The rule for <code
+      className="monospaced">::after</code> is the bar the trader sees. <code
+      className="monospaced">touch-action: none</code> keeps a finger’s drag from scrolling the page, and the
+      cursor shows a column being resized. The rule for <code
       className="monospaced">shared</code> is where the layout happens: the header’s width is whatever <code
       className="monospaced">--share</code> says. The table’s layout is fixed, so the browser takes each column’s width
       from its header and not from what the cells hold. The script supplied the number and the style sheet lays the
