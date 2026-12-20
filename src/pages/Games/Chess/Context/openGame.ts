@@ -7,6 +7,8 @@ import {WhyNotPlayed} from '../lichess';
 import {notPlayed} from './notPlayed';
 import {Followed, KeepingTold, NotPlayed, openGameChange, OutMove} from './openGameChange';
 
+type PlayedElsewhere = Extract<GameAction, {type: 'playedElsewhere'}>;
+
 type OpenGameAction = GameAction | KeepingTold | Followed | NotPlayed;
 
 export type OpenGame = {
@@ -93,9 +95,12 @@ const followed = (open: OpenGame, {moves}: Followed): OpenGame => {
   return {...(isFirst && changes ? openedAt(open, moves) : broughtUpTo(open, moves)), hasHeardFromLichess: true};
 };
 
-const reducedFor = (isOnLichess: boolean) => (open: OpenGame, action: OpenGameAction): OpenGame => {
-  const playing = (played: GameAction): OpenGame =>
-    isOnLichess ? playedOnLichess(open, played) : playedOn(open, played);
+type Reduced<Action> = (open: OpenGame, action: Action) => OpenGame;
+
+const reducedWith = (
+  played: Reduced<GameAction>, caughtUp: Reduced<PlayedElsewhere>
+): Reduced<OpenGameAction> => (open, action) => {
+  const playing = (playedHere: GameAction): OpenGame => played(open, playedHere);
   return unions.caseOf(action, 'type', {
     keepingTold: (telling): OpenGame => told(open, telling),
     placeMoved: playing,
@@ -105,14 +110,17 @@ const reducedFor = (isOnLichess: boolean) => (open: OpenGame, action: OpenGameAc
     ended: playing,
     playedOn: (further): OpenGame => playedOn(open, further),
     sentBack: (back): OpenGame => playedOn(open, back),
-    playedElsewhere: (elsewhere): OpenGame =>
-      isOnLichess ? broughtUpTo(open, elsewhere.soFar.moves) : playedOn(open, elsewhere),
+    playedElsewhere: (elsewhere): OpenGame => caughtUp(open, elsewhere),
     followed: (following): OpenGame => followed(open, following),
     notPlayed: ({out, why}): OpenGame => open.out === out
       ? {...playedOn(open, game.sentBack(out.after, notPlayed.said(why))), out: undefined}
       : open
   });
 };
+
+const reducedHere = reducedWith(playedOn, playedOn);
+
+const reducedOnLichess = reducedWith(playedOnLichess, (open, {soFar}) => broughtUpTo(open, soFar.moves));
 
 const keptNow = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
   keepingTold: ({notKept}): boolean => not(has(notKept))
@@ -134,7 +142,7 @@ export const openGame = ({opened, isKept, keep, plays}: Opening): OpenGameStore 
     movesMadeHere: 0
   };
   const held = store<OpenGame, OpenGameAction>({
-    slice: {initial, reduce: reducedFor(has(plays))}
+    slice: {initial, reduce: has(plays) ? reducedOnLichess : reducedHere}
   });
   held.subscribe((previous, current, dispatch, action) => {
     const open = current();
