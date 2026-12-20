@@ -98,6 +98,7 @@ export const tablesTab = {
   scriptShown: (part: string): HTMLElement | null => maybe(screen.queryByRole('region', {name: part}))
     .map(shown => within(shown).queryByRole('figure', {name: listingHeadings.script}))
     .orNull(),
+  scriptsShown: (): HTMLElement[] => screen.queryAllByRole('figure', {name: listingHeadings.script}),
   findRadios: (name: string): Promise<HTMLElement[]> => screen.findAllByRole('radio', {name, hidden: true}),
   pick: async (...radios: string[]): Promise<void> => {
     for (const name of radios) {
