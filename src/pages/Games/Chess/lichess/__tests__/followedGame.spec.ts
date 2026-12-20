@@ -280,6 +280,18 @@ describe('following a game on Lichess', () => {
     await vi.waitFor(() => expect(stream.isLive()).toBe(false));
   });
 
+  test('should let go of the stream once the game ends after it has opened', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+    stream.sends(lichessGame.full(''));
+    await vi.waitFor(() => expect(news).toHaveLength(1));
+
+    stream.sends(lichessGame.state('e2e4', 'resign', 'black'));
+
+    await vi.waitFor(() => expect(stream.isLive()).toBe(false));
+  });
+
   test('should say the sign-in has ended, and ask no more, when Lichess no longer takes the token', async () => {
     const asked = lichessGame.answersWith(lichess, 401);
     const {news} = follows();
