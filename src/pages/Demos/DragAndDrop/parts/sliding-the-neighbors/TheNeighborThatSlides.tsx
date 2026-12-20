@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Choice, LegendDrawn, PillGlider} from '@components/PillGlider';
+import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
@@ -144,12 +144,12 @@ export const TheNeighborThatSlides: FC = () => {
         belongs.</p>
       <p className="paragraph">Where it starts is a number of places away, such as 1, -1 or -2, kept in a custom
         property, a value the style sheet can read. <code className="monospaced">--base</code> is the gap between two items.</p>
-      <LegendDrawn.Provider value={true}>
+      <LegendLook.Provider value="caption uppercase">
         <PillGlider label="The list makes room" name="makes-room" choices={makingRoomChoices} chosen={room}
           onChosen={chooseRoom}/>
         <PillGlider label="An item that changes place" name="changes-place" choices={choices} chosen={howItMoves}
           onChosen={choose}/>
-      </LegendDrawn.Provider>
+      </LegendLook.Provider>
       <ThreeItemsBehavior.Provider value={behaviors[room][howItMoves]}><ThreeItemsContext>
         <ThreeItemsWindow/>
         <Snippet label="CSS" lines={styles[howItMoves]}/>

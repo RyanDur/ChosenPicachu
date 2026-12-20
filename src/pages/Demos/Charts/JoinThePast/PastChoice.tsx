@@ -1,10 +1,10 @@
 import {FC} from 'react';
-import {LegendDrawn, PillGlider} from '@components/PillGlider';
+import {LegendLook, PillGlider} from '@components/PillGlider';
 import {useControls} from '../../Controls';
 
 export const PastChoice: FC = () => {
   const {past, change} = useControls();
-  return <LegendDrawn.Provider value={true}>
+  return <LegendLook.Provider value="caption uppercase">
     <PillGlider label="The past"
       name="past"
       choices={[
@@ -13,5 +13,5 @@ export const PastChoice: FC = () => {
       ]}
       chosen={past}
       onChosen={next => change({past: next})}/>
-  </LegendDrawn.Provider>;
+  </LegendLook.Provider>;
 };
