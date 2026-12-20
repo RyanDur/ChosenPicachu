@@ -21,6 +21,11 @@ const toMove = (kind: GameKind, turn: Side): string => unions.caseOf(kind, 'type
   computer: ({side}): string => side === turn ? 'Your move' : 'Computer to move'
 });
 
+const isComputersMove = (kind: GameKind, turn: Side): boolean => unions.caseOf(kind, 'type', {
+  local: (): boolean => false,
+  computer: ({side}): boolean => side !== turn
+});
+
 const clockNamed = (kind: GameKind, side: Side): string => unions.caseOf(kind, 'type', {
   local: (): string => `${pieces.sideNamed(side)}’s clock`,
   computer: ({side: player}): string => side === player ? 'Your clock' : 'Computer’s clock'
@@ -94,6 +99,6 @@ const heard = (kind: GameKind, reading: Reading): string => unions.someCaseOf(ki
 }).orElse(reading.heard());
 
 export const gameSetUp = {
-  title, tagsBesideTheClock, toMove, clockNamed, removalAsked, isPlayedHere, mayMove, gameNamed,
+  title, tagsBesideTheClock, toMove, isComputersMove, clockNamed, removalAsked, isPlayedHere, mayMove, gameNamed,
   boardTurned, namesAround, seats, said, endingSaid, heard
 };
