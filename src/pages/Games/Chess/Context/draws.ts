@@ -61,9 +61,10 @@ const declinedBy = ({offer: before}: Draws, {moves, shown}: DrawHeard): Maybe<De
   });
 };
 
-const withTheOffer = (draws: Draws, offer: DrawOffer): Draws => offer.isPlayers
-  ? {...draws, offer, asked: undefined, lastOfferedAt: offer.madeAt}
-  : {...draws, offer};
+const withTheOffer = (draws: Draws, offer: DrawOffer): Draws => {
+  const heard: Draws = {...draws, offer, declined: offer.stands ? undefined : draws.declined};
+  return offer.isPlayers ? {...heard, asked: undefined, lastOfferedAt: offer.madeAt} : heard;
+};
 
 const heardFrom = (draws: Draws, heard: DrawHeard): Draws => {
   const now = offerIn(draws, heard).map(offer => withTheOffer(draws, offer)).orElse({...draws, offer: undefined});
