@@ -3,10 +3,11 @@ import {useDecodedSearchParams} from '@navigation/search-params';
 import {ClockChoices, clockInTheAddress} from './clockInTheAddress';
 import {Clock} from './clocks';
 
-type ClockChosen = ClockChoices & {
+type ClockChosen = {
+  readonly chosen: ClockChoices;
   readonly clock?: Clock;
   readonly chooses: (changed: Partial<ClockChoices>) => void;
-  readonly types: (changed: Partial<ClockChoices>) => void;
+  readonly replaces: (changed: Partial<ClockChoices>) => void;
 };
 
 export const useClockChosen = (): ClockChosen => {
@@ -25,9 +26,9 @@ export const useClockChosen = (): ClockChosen => {
     keep(written, {replace, without: clockInTheAddress.names.filter(name => not(name in written))});
   };
   return {
-    ...chosen,
+    chosen,
     clock: clockInTheAddress.clockFrom(chosen).orElse(undefined),
     chooses: keeps(false),
-    types: keeps(true)
+    replaces: keeps(true)
   };
 };

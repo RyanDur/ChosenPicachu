@@ -4,10 +4,10 @@ import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
-import {useClockChosen} from './clock';
 import {ClockChoice} from './ClockChoice';
 import {KeptWhere} from './KeptWhere';
 import {ColorAsked, signInDialogId, useHeldFocus, usePlayer} from './lichess';
+import {useNewGameClock} from './newGameClock';
 import {starts, useComputerGame} from './starting';
 import {turnedBoard} from './turnedBoard';
 import {useNewGame} from './useNewGame';
@@ -33,7 +33,7 @@ export const NewGame: FC = () => {
   const {start, asksFor} = useComputerGame();
   const againstTheComputer = players === '1';
 
-  const {clock} = useClockChosen();
+  const {clock} = useNewGameClock();
   const {isTooFast} = useTooFastOnline();
 
   const asks = (): void => {

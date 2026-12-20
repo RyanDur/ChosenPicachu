@@ -1,9 +1,9 @@
 import {FC, useId} from 'react';
 import {classes} from '@components';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
-import {ClockKind, clocks, useClockChosen} from './clock';
+import {ClockKind, clocks} from './clock';
 import {EachMoveClock} from './EachMoveClock';
-import {limitsMet, useLimitMet} from './limitMet';
+import {useNewGameClock} from './newGameClock';
 import {useTooFastOnline} from './useTooFastOnline';
 import {WholeGameClock} from './WholeGameClock';
 import './ClockChoice.css';
@@ -13,16 +13,11 @@ const kinds: readonly Choice<ClockKind>[] = [
 ];
 
 export const ClockChoice: FC = () => {
-  const {'games-clock': kind, clock, chooses} = useClockChosen();
+  const {'games-clock': kind, clock, chooses} = useNewGameClock();
   const {isTooFast, tooFastSaid} = useTooFastOnline();
-  const {dispatch} = useLimitMet();
   const menuId = useId();
   const titleId = useId();
   const inWords = clocks.said(clock);
-  const picksAKind = (chosen: ClockKind): void => {
-    dispatch(limitsMet.cleared());
-    chooses({'games-clock': chosen});
-  };
   return <fieldset className="clock-choice">
     <legend className="clock-caption caption">Clock</legend>
     <button type="button" popoverTarget={menuId}
@@ -37,7 +32,7 @@ export const ClockChoice: FC = () => {
       <h4 className="clock-title serif sub-title bold" id={titleId}>Clock</h4>
       <LegendLook.Provider value="off-screen">
         <PillGlider className="clock-kinds" label="The kind of clock" name="clock" choices={kinds} chosen={kind}
-          onChosen={picksAKind}/>
+          onChosen={chosen => chooses({'games-clock': chosen})}/>
       </LegendLook.Provider>
       <section className="clock-body">
         {kind === 'none' && <p className="clock-lone paragraph muted-ink">Nobody runs out of time.</p>}

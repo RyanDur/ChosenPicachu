@@ -1,10 +1,11 @@
 import {FC, useId} from 'react';
 import {classes} from '@components';
-import {clockLimits, useClockChosen} from './clock';
+import {clockLimits} from './clock';
 import {clockFieldLook} from './clockFieldLook';
+import {useNewGameClock} from './newGameClock';
 
 export const EachMoveClock: FC = () => {
-  const {'games-days': daysChosen, chooses} = useClockChosen();
+  const {'games-days': daysChosen, chooses} = useNewGameClock();
   const id = useId();
   return <>
     <section className="clock-rows paragraph">

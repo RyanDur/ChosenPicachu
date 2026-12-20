@@ -30,7 +30,7 @@ The map was first made from the code on `main` at 82efb32b and is redrawn as the
   - *Settings*: `Settings`, `Search` and `PageControl`.
 - **Users**: `pages/Users`, its form fields (`FancyFormElements`) and its service worker (`usersServer`, `usersApi`).
 - **Games**: `pages/Games`.
-  - *Chess*: the chess club, in `pages/Games/Chess`. `model` holds the rules and how a game stands, `Context` the game a part of the page shows, `kept` the games kept in this browser, `removal` which of them a player is asked about removing, `copying` what came of copying one, `clock` the clock chosen for a game and what Lichess takes, `limitMet` which of those limits a typed number passed, `starting` how the start of a game against the computer stands, and `lichess` the player’s Lichess account: signing in (`leaving` holds why a player could not leave for Lichess), what is kept of it, and signing out.
+  - *Chess*: the chess club, in `pages/Games/Chess`. `model` holds the rules and how a game stands, `Context` the game a part of the page shows, `kept` the games kept in this browser, `removal` which of them a player is asked about removing, `copying` what came of copying one, `clock` the clock chosen for a game and what Lichess takes, `newGameClock` the clock on the New game card, with the amounts typed before the address has them and the limit one passed, `starting` how the start of a game against the computer stands, and `lichess` the player’s Lichess account: signing in (`leaving` holds why a player could not leave for Lichess), what is kept of it, and signing out.
 
 A page's `route.tsx` sits in a directory of its own, since `routes.ts` finds pages by that name.
 

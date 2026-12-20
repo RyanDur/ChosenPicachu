@@ -15,6 +15,13 @@ const types = async (label: string, typed: string): Promise<void> => {
 const picks = (label: string, option: string): Promise<void> =>
   userEvent.selectOptions(inTheMenu('combobox', label), option);
 
+// a browser's own Back takes no focus from the field, and a button on the page would
+const goesBackWhileTyping = async (): Promise<void> => {
+  const back = screen.getByRole('button', {name: 'browser back'});
+  back.addEventListener('mousedown', press => press.preventDefault(), {once: true});
+  await userEvent.click(back);
+};
+
 export const clockMenu = {
   opener,
   title: (): HTMLElement => inTheMenu('heading', 'Clock'),
@@ -26,6 +33,7 @@ export const clockMenu = {
   startingWithField: (): HTMLElement => inTheMenu('spinbutton', 'Each player starts with'),
   empties: (): Promise<void> => userEvent.clear(inTheMenu('spinbutton', 'Each player starts with')),
   addsNothing: (): Promise<void> => userEvent.clear(inTheMenu('spinbutton', 'Added after each move')),
+  goesBackWhileTyping,
   leavesTheField: (): Promise<void> => userEvent.tab(),
   startingWithSeconds: (seconds: string): Promise<void> => picks('Each player starts with', seconds),
   inUnit: (unit: string): Promise<void> => picks('Unit', unit),

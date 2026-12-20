@@ -1,6 +1,7 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {FreshBrowser} from '@__test_support/freshBrowser';
+import {heldClock} from '@__test_support/heldClock';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {clockMenu} from '../Chess/__test_support/clockMenu';
@@ -11,6 +12,8 @@ import {signIn} from '../Chess/lichess/__test_support/signIn';
 const tenPlusFive = 'games-clock=whole&games-time=10&games-added=5';
 
 const tenMinutesPlusFive = {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 5};
+
+const longerThanTypingSettles = 400;
 
 const tooFastOnTheCard = 'The clock is too fast for an online game. Open Clock to change it.';
 
@@ -141,7 +144,7 @@ describe('choosing a clock', () => {
 
     await clockMenu.adding('5');
 
-    expect(signIn.address()).toBe(gamesWith(tenPlusFive));
+    await waitFor(() => expect(signIn.address()).toBe(gamesWith(tenPlusFive)));
   });
 
   test('should come back to the same time after a look at the other kinds', async () => {
@@ -151,6 +154,58 @@ describe('choosing a clock', () => {
     await clockMenu.ofKind('whole game');
 
     expect(await clockMenu.opener()).toHaveTextContent('10 minutes each, plus 5 seconds a move');
+  });
+});
+
+describe('a time still being typed', () => {
+  const tenMinutes = gamesWith('games-clock=whole&games-time=10');
+  const thirtyMinutes = gamesWith('games-clock=whole&games-time=30');
+
+  beforeEach(() => heldClock.hold());
+
+  afterEach(() => vi.useRealTimers());
+
+  test('should be said on the card before it is in the address', async () => {
+    signIn.gamesAt(tenMinutes);
+    await clockMenu.opener();
+
+    await clockMenu.startingWith('20');
+
+    expect(await clockMenu.opener()).toHaveTextContent('20 minutes each');
+    expect(signIn.address()).toBe(tenMinutes);
+  });
+
+  test('should be in the address as soon as the player leaves the field', async () => {
+    signIn.gamesAt(tenMinutes);
+    await clockMenu.opener();
+    await clockMenu.startingWith('20');
+
+    await clockMenu.leavesTheField();
+
+    expect(signIn.address()).toBe(gamesWith('games-clock=whole&games-time=20'));
+  });
+
+  test('should keep both numbers when one is typed straight after the other', async () => {
+    signIn.gamesAt(tenMinutes);
+    await clockMenu.opener();
+
+    await clockMenu.startingWith('20');
+    await clockMenu.adding('5');
+
+    expect(await clockMenu.opener()).toHaveTextContent('20 minutes each, plus 5 seconds a move');
+  });
+
+  test('should be dropped when the player goes back', async () => {
+    signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
+    await clockMenu.opener();
+    await clockMenu.startingWith('20');
+
+    await clockMenu.goesBackWhileTyping();
+    await waitFor(() => expect(signIn.address()).toBe(thirtyMinutes));
+    await heldClock.moves(longerThanTypingSettles);
+
+    expect(signIn.address()).toBe(thirtyMinutes);
+    expect(await clockMenu.opener()).toHaveTextContent('30 minutes each');
   });
 });
 

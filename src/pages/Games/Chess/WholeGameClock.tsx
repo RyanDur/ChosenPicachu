@@ -3,9 +3,9 @@ import {maybe, Maybe, notEmpty} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {classes} from '@components';
 import {AmountField} from './AmountField';
-import {clockLimits, useClockChosen} from './clock';
+import {clockLimits} from './clock';
 import {clockFieldLook} from './clockFieldLook';
-import {limitsMet, useLimitMet} from './limitMet';
+import {useNewGameClock} from './newGameClock';
 import {useTooFastOnline} from './useTooFastOnline';
 
 const amountsAtFirst = {seconds: 30, minutes: 15, hours: 1};
@@ -17,31 +17,22 @@ const typedIn = ({value, valueAsNumber}: HTMLInputElement): Maybe<number> =>
 
 export const WholeGameClock: FC = () => {
   const {
-    'games-time': amount, 'games-unit': unitChosen, 'games-added': secondsAdded, chooses, types
-  } = useClockChosen();
+    'games-time': amount, 'games-unit': unitChosen, 'games-added': secondsAdded,
+    limitSaid, chooses, typesTheTime, typesWhatIsAdded, leavesTheField
+  } = useNewGameClock();
   const {enoughSaid} = useTooFastOnline();
-  const {limitMet, dispatch} = useLimitMet();
   const unitId = useId();
   const secondsId = useId();
   const most = clockLimits.most[unitChosen];
 
   const startsWith = ({currentTarget}: ChangeEvent<HTMLInputElement>): void => {
-    typedIn(currentTarget).map(typed => {
-      dispatch(limitsMet.timeTyped(unitChosen, typed));
-      types({'games-time': clockLimits.amountTaken(unitChosen, typed)});
-    });
+    typedIn(currentTarget).map(typesTheTime);
   };
-  const adds = ({currentTarget}: ChangeEvent<HTMLInputElement>): void => {
-    const typed = typedIn(currentTarget).orElse(0);
-    dispatch(limitsMet.addedTyped(typed));
-    types({'games-added': clockLimits.secondsAddedTaken(typed)});
-  };
-  const picksSeconds = ({currentTarget}: ChangeEvent<HTMLSelectElement>): void => {
-    dispatch(limitsMet.cleared());
+  const adds = ({currentTarget}: ChangeEvent<HTMLInputElement>): void =>
+    typesWhatIsAdded(typedIn(currentTarget).orElse(0));
+  const picksSeconds = ({currentTarget}: ChangeEvent<HTMLSelectElement>): void =>
     chooses({'games-time': Number(currentTarget.value)});
-  };
   const picksUnit = ({currentTarget}: ChangeEvent<HTMLSelectElement>): void => {
-    dispatch(limitsMet.cleared());
     maybe(unit.decode(currentTarget.value))
       .map(picked => chooses({'games-unit': picked, 'games-time': amountsAtFirst[picked]}));
   };
@@ -56,17 +47,18 @@ export const WholeGameClock: FC = () => {
             {clockLimits.seconds.map(offered => <option key={offered} value={offered}>{offered}</option>)}
           </select>
         </>
-        : <AmountField label="Each player starts with" value={amount} min={1} max={most} onChange={startsWith}/>}
+        : <AmountField label="Each player starts with" value={amount} min={1} max={most}
+          onChange={startsWith} onBlur={leavesTheField}/>}
       <label className="off-screen" htmlFor={unitId}>Unit</label>
       <select id={unitId} className={classes.of('clock-field', clockFieldLook)} value={unitChosen}
         onChange={picksUnit}>
         {Object.keys(amountsAtFirst).map(offered => <option key={offered} value={offered}>{offered}</option>)}
       </select>
       <AmountField label="Added after each move" value={secondsAdded} min={0} max={clockLimits.mostSecondsAdded}
-        onChange={adds}/>
+        onChange={adds} onBlur={leavesTheField}/>
       <span className="muted-ink">seconds</span>
     </section>
-    <output className="caption refusal-ink">{maybe(limitsMet.said(limitMet), notEmpty).orElse(enoughSaid)}</output>
+    <output className="caption refusal-ink">{maybe(limitSaid, notEmpty).orElse(enoughSaid)}</output>
     <p className="caption muted-ink">Added seconds keep a long game from ending only because a clock ran out. Zero is
       fine.</p>
   </>;
