@@ -180,11 +180,13 @@ jobs:
             echo "\`$*\` failed 20 times, the last with $(head -n 1 "$RUNNER_TEMP/retrying.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
             return 1
           }
+          verdict='([.steps[] | select(.name == "A violation stops the merge") | .conclusion][0] // "" | if . == "" then "none" else . end)'
+          told='.status + " " + .startedAt + " " + '"$verdict"' + " " + .conclusion'
           reviewJob() {
-            retrying gh run view "$run" --json jobs -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.startedAt) \(.conclusion)"'
+            retrying gh run view "$run" --json jobs -q '.jobs[] | select(.name == "review") | (.databaseId | tostring) + " " + '"$told"
           }
           readTheAgreement() {
-            case "$2" in ''|success|failure) ;; *) return 1;; esac
+            case "$2 $3" in *' '|*' success'|'failure failure') ;; *) return 1;; esac
             if [[ ! "$1" > "$RESOLVED_AT" ]]; then return 1; fi
             echo "The review of $head started after the thread was resolved, so it reads the agreement itself and was not rerun" >> "$GITHUB_STEP_SUMMARY"
           }
@@ -194,8 +196,8 @@ jobs:
             echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | .status + " " + .startedAt + " " + (.conclusion // "")][0] // "none")') || exit 1
-          read -r runStatus reviewStatus reviewStarted reviewConclusion <<< "$review"
+          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | '"$told"'][0] // "none")') || exit 1
+          read -r runStatus reviewStatus reviewStarted reviewVerdict reviewConclusion <<< "$review"
           if [ "$reviewStatus $reviewConclusion" = 'completed success' ]; then
             echo "The review of $head had already passed, so it was not rerun" >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -206,7 +208,7 @@ jobs:
               echo "Run $run lists no review job yet, or one not started, so the review reads the resolved thread itself when it runs" >> "$GITHUB_STEP_SUMMARY"
               exit 0;;
           esac
-          if readTheAgreement "$reviewStarted" "$reviewConclusion"; then exit 0; fi
+          if readTheAgreement "$reviewStarted" "$reviewVerdict" "$reviewConclusion"; then exit 0; fi
           asked=''
           for try in $(seq 20); do
             rm -f "$RUNNER_TEMP/rerun.err"
@@ -230,12 +232,12 @@ jobs:
               exit 0
             fi
             job=$(reviewJob) || exit 1
-            read -r id status started conclusion <<< "$job" || true
+            read -r id status started verdict conclusion <<< "$job" || true
             if [ -z "$id" ]; then
               echo "Run $run has no job named review, so Discuss could not rerun the review, and the pull request needs a new checks run" >> "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
-            if readTheAgreement "$started" "$conclusion"; then exit 0; fi
+            if readTheAgreement "$started" "$verdict" "$conclusion"; then exit 0; fi
             if [ -n "$asked" ] && [ "$id" != "$asked" ]; then
               echo "A newer review job, $id, has run since the rerun was asked for" >> "$GITHUB_STEP_SUMMARY"
               exit 0
