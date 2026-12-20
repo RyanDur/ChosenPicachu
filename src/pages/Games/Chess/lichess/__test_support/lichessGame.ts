@@ -92,7 +92,6 @@ const holdsItsAnswers = (address: string, named: string) => {
   };
   return {
     sent,
-    // requests to Lichess go one at a time, in order, so a move sent by mistake shows before the next one
     sentInAll: (count: number): Promise<readonly string[]> => waitFor(() => {
       expect(sent).toHaveLength(count);
       return sent;
