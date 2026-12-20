@@ -34,7 +34,7 @@ export type OpenGame = {
 type Opening = {
   readonly opened: Game;
   readonly isKept: boolean;
-  readonly keep: (played: SoFar & {readonly timeLeft?: TimeLeft}) => Result<void, NotKept>;
+  readonly keep: (played: SoFar & {readonly timeLeft?: TimeLeft; readonly everKept: boolean}) => Result<void, NotKept>;
   readonly clock?: GameClock;
   readonly now?: () => number;
   readonly plays?: (move: Move) => Result.Async<void, WhyNotTaken>;
@@ -187,8 +187,6 @@ const keptNow = (action: OpenGameAction): boolean => unions.someCaseOf(action, '
   keepingTold: ({notKept}): boolean => not(has(notKept))
 }).orElse(false);
 
-const mayHaveBeenRemoved = ({everKept, notKept}: OpenGame): boolean => not(everKept) || has(notKept);
-
 const isTimedHere = ({clock, played}: OpenGame): boolean =>
   has(clock) && played.judge !== 'lichess' && gameClock.isRunning(played);
 
@@ -196,7 +194,7 @@ const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction)
   const changed = settledMoves(after) !== settledMoves(before) || after.played.ending !== before.played.ending;
   return unions.someCaseOf(action, 'type', {
     followed: (): boolean => changed || not(before.everKept),
-    pageLeft: (): boolean => changed || (isTimedHere(after) && not(mayHaveBeenRemoved(after)))
+    pageLeft: (): boolean => changed || isTimedHere(after)
   }).orElse(madeHere(action) && not(empty(settledMoves(after))) && changed);
 };
 
@@ -234,7 +232,7 @@ export const openGame = (
     const open = current();
     if (not(worthKeeping(previous, open, action))) return;
     const timeLeft = maybe(open.clock).map(({left}) => left).orElse(undefined);
-    dispatch(keep({moves: settledMoves(open), ending: open.played.ending, timeLeft})
+    dispatch(keep({moves: settledMoves(open), ending: open.played.ending, timeLeft, everKept: open.everKept})
       .either(() => openGameChange.keepingTold(), openGameChange.keepingTold));
   });
   held.subscribe((previous, current, dispatch) => {

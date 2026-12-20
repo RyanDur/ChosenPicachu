@@ -35,6 +35,11 @@ const keepsIt = async (): Promise<void> => userEvent.click(await keepButton());
 
 const removesIt = async (): Promise<void> => userEvent.click(await removeButton());
 
+const removesTheComputerGame = async (): Promise<void> => {
+  await asksAbout(0, 'Your boards');
+  await userEvent.click(within(await shownForAComputerGame()).getByRole('button', {name: 'Remove'}));
+};
+
 const removesTheFirst = async (): Promise<void> => {
   await asksAbout(0);
   await removesIt();
@@ -44,6 +49,7 @@ const refusalSaid = (): HTMLElement => screen.getByText(refusal);
 
 export const removalQuestion = {
   shown, shownForAComputerGame,
-  asker, keepButton, removeButton, asksAbout, askedOn, leavesAWayInto, keepsIt, removesIt, removesTheFirst,
+  asker, keepButton, removeButton, asksAbout, askedOn, leavesAWayInto, keepsIt,
+  removesIt, removesTheFirst, removesTheComputerGame,
   refusal, refusalSaid
 };
