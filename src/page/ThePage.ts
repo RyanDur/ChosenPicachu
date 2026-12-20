@@ -1,7 +1,14 @@
 import {createContext} from 'react';
 import {emptyPage} from './emptyPage';
 
-export type Page = Pick<Window, 'addEventListener' | 'removeEventListener' | 'dispatchEvent' | 'origin'> & {
+type Listening = {
+  <Named extends keyof WindowEventMap>(type: Named, listener: (event: WindowEventMap[Named]) => void): void;
+  (type: string, listener: EventListenerOrEventListenerObject): void;
+};
+
+export type Page = Pick<Window, 'dispatchEvent' | 'origin'> & {
+  readonly addEventListener: Listening;
+  readonly removeEventListener: Listening;
   readonly document: Pick<Document, 'activeElement'>;
   readonly location: Pick<Location, 'search' | 'assign'>;
   readonly localStorage: Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem' | 'removeItem'>;

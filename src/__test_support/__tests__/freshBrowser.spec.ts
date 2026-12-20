@@ -81,6 +81,20 @@ describe('a fresh browser', () => {
     expect(heard).toEqual(['size']);
   });
 
+  test('should tell a listener once, however often it was added', async () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    const heard: (string | null)[] = [];
+    const hear = ({key}: StorageEvent): void => void heard.push(key);
+    page.addEventListener('storage', hear);
+    page.addEventListener('storage', hear);
+
+    browser.tab().localStorage.setItem('theme', 'dark');
+
+    await waitFor(() => expect(heard).toContain('theme'));
+    expect(heard).toEqual(['theme']);
+  });
+
   test('should share what is stored between its tabs', () => {
     const browser = freshBrowser();
 
