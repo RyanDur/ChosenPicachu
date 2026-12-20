@@ -17,6 +17,7 @@ const picks = (label: string, option: string): Promise<void> =>
 
 export const clockMenu = {
   opener,
+  title: (): HTMLElement => inTheMenu('heading', 'Clock'),
   ofKind: async (kind: 'no clock' | 'whole game' | 'each move'): Promise<void> => {
     await opener();
     await userEvent.click(inTheMenu('radio', kind));
