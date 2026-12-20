@@ -42,8 +42,10 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   }, [dispatchBanner, signIn]);
 
   const sayWhyNotApproved = useCallback((why: WhySignedOut): void => {
-    if (why !== 'declined') dispatchBanner(bannerChange.raised(approvalNotGiven[why]));
-  }, [dispatchBanner]);
+    if (why !== 'declined') unions.someCaseOf(signIn.now(), 'type', {
+      signedIn: (): void => dispatchBanner(bannerChange.raised(approvalNotGiven[why]))
+    });
+  }, [dispatchBanner, signIn]);
 
   const sayWhenSignInEnded = useCallback((why: string): void => {
     if (why === 'signInEnded') sayWhySignedOut(why);
@@ -52,7 +54,10 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
       void navigate(maybe(back.from).orElse(Paths.games), {replace: true});
-      back.signedIn.onFailure(back.wasSignedIn ? sayWhyNotApproved : sayWhySignedOut);
+      back.signedIn.onFailure(why => {
+        sayWhySignedOut(why);
+        if (back.wasSignedIn) sayWhyNotApproved(why);
+      });
     });
   });
 

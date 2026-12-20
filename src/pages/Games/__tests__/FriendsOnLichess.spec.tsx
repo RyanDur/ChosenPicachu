@@ -370,6 +370,36 @@ describe('asking Lichess for leave to read who a player follows', () => {
     expect(signIn.saysIfAny('You said no on Lichess, so you are still signed out.')).toBeNull();
   });
 
+  test('should say they are signed out when they decline after the sign-in ended', async () => {
+    const left = await leavesToApprove();
+    signIn.signsOutInAnotherTab(left);
+
+    signIn.comesBack(left, {error: 'access_denied'});
+
+    expect(await signIn.says('You said no on Lichess, so you are still signed out.')).toBeVisible();
+  });
+
+  test('should say they are signed out when Lichess is busy after the sign-in ended', async () => {
+    signIn.answersWith(429);
+    const left = await leavesToApprove();
+    signIn.signsOutInAnotherTab(left);
+
+    signIn.comesBack(left, {code: 'given'});
+
+    expect(await signIn.says('Lichess is busy, so you are still signed out. Try again in a minute.')).toBeVisible();
+  });
+
+  test('should say the browser does not let this site sign them in when nobody is signed in any more', async () => {
+    signIn.answers();
+    signIn.accessTaken();
+    const left = await leavesToApprove();
+
+    signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTheTab);
+
+    expect(await signIn.says('This browser does not let this site keep your sign-in, so it cannot sign you in.'))
+      .toBeVisible();
+  });
+
   test('should not ask again while Lichess is being told yes', async () => {
     const {lets} = signIn.holdsItsAnswer();
     signIn.accessTaken();
