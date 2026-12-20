@@ -12,7 +12,7 @@ type PlayTheComputerAgainProps = {
 export const PlayTheComputerAgain: FC<PlayTheComputerAgainProps> = ({onClick}) => {
   const {kind, dispatch} = useChessGame();
   const {asksFor} = useComputerGame();
-  const explains = (because: string): void => dispatch(game.explained(because));
+  const explains = (said: string): void => dispatch(game.explained(said));
 
   return <Item className="sub-title" onClick={event => {
     onClick(event);

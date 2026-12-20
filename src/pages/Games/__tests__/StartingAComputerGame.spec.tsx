@@ -122,6 +122,49 @@ describe('starting a game against the computer', () => {
     expect(asked).toHaveLength(1);
   });
 
+  test('should say Lichess is being asked until it answers', async () => {
+    newGame.lichessHoldsItsAnswer();
+    await signedIn();
+
+    await newGame.starts();
+
+    expect(await newGame.says('Asking Lichess for a game.')).toBeVisible();
+  });
+
+  test('should mark the button unavailable, with the focus still on it, until Lichess answers', async () => {
+    newGame.lichessHoldsItsAnswer();
+    await signedIn();
+
+    await newGame.starts();
+
+    await waitFor(async () => expect(await newGame.startButton()).toHaveAttribute('aria-disabled', 'true'));
+    expect(await newGame.startButton()).toHaveFocus();
+    expect(await newGame.startButton()).not.toBeDisabled();
+  });
+
+  test('should offer the button again when Lichess does not start the game', async () => {
+    newGame.lichessAnswers(429);
+    await signedIn();
+
+    await newGame.starts();
+
+    await newGame.says('Lichess is busy. Try again in a minute.');
+    expect(await newGame.startButton()).toHaveAttribute('aria-disabled', 'false');
+  });
+
+  test('should offer another game when the player comes back from the one that opened', async () => {
+    newGame.lichessStarts('Xe0KZgVJ');
+    await signedIn();
+    await newGame.starts();
+    await waitFor(() => expect(signIn.address()).toContain('games-board=Xe0KZgVJ'));
+
+    await chessBoard.followFromTheMenu('Back to the dashboard');
+    await newGame.forOnePlayer();
+
+    expect(await newGame.says('The game is kept in this browser and on Lichess.')).toBeVisible();
+    expect(await newGame.startButton()).toHaveAttribute('aria-disabled', 'false');
+  });
+
   test('should go to the game’s own address', async () => {
     newGame.lichessStarts('Xe0KZgVJ');
     await signedIn();
