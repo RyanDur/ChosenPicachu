@@ -6,7 +6,7 @@ import './DrawOffer.css';
 export const DrawOffer: FC = () => {
   const {kind, draw} = useChessGame();
   return draw.isOffered && <section className="draw-offer club-outlined club-grounded rounded-corners">
-    <p className="draw-offered paragraph" role="alert">
+    <p className="paragraph" role="alert">
       <strong className="bold">{gameSetUp.opponentNamed(kind)}</strong> offers a draw.</p>
     <section className="draw-answers">
       <button type="button" onClick={draw.accepts}
