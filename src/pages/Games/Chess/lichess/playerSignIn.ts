@@ -283,7 +283,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         return {from: back.from, trip, signedIn: answered(back, lichess)};
       }),
     startsComputerGame: ({color, ...asked}) => asThePlayer<PlayersGame, WhyNotStarted>(({token, name}) =>
-      onlineGame.start({...asked, side: sideToPlay.from(color, page.crypto), lichessRequests, token})
+      onlineGame.startAgainstTheComputer({...asked, side: sideToPlay.from(color, page.crypto), lichessRequests, token})
         .map((started): PlayersGame => ({...started, player: name}))),
     playsMove: made => asThePlayer<void, WhyNotTaken>(({token}) =>
       onlineGame.play({...made, lichessRequests, token})),

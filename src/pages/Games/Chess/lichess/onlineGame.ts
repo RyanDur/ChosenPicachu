@@ -41,7 +41,7 @@ const reasons: Partial<Record<HTTPError, WhyNotStarted>> = {
   [HTTPError.NETWORK_ERROR]: 'silent'
 };
 
-const start = (
+const startAgainstTheComputer = (
   {lichessRequests, lichess, token, level, side, clock}: Asked
 ): Result.Async<StartedGame, WhyNotStarted> =>
   lichessRequests.ask(() => http.postForm<unknown>(
@@ -77,4 +77,4 @@ const play = ({move, ...asked}: Moving): Result.Async<void, WhyNotTaken> =>
 
 const resign = (asked: Resigning): Result.Async<void, WhyNotTaken> => tellsTheGame(asked, 'resign');
 
-export const onlineGame = {start, play, resign};
+export const onlineGame = {startAgainstTheComputer, play, resign};
