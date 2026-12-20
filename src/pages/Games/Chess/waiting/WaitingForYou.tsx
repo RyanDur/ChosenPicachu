@@ -12,7 +12,7 @@ const behind = 'Lichess did not answer, so challenges may be missing here. This 
 const headingId = 'chess-waiting';
 
 export const WaitingForYou: FC = () => {
-  const held = useWaiting();
+  const {held} = useWaiting();
   return <>
     {held.isHeardInAnotherTab && <p className="paragraph muted-ink">{elsewhere}</p>}
     {not(empty(held.challenges)) && <section className="dashboard-part" aria-labelledby={headingId}>
@@ -21,6 +21,7 @@ export const WaitingForYou: FC = () => {
         {held.challenges.map(challenge => <WaitingChallenge key={challenge.id} challenge={challenge}/>)}
       </ul>
     </section>}
+    <output className="waiting-said paragraph muted-ink">{held.said}</output>
     {waiting.isBehind(held) && <p className="paragraph muted-ink">{behind}</p>}
   </>;
 };

@@ -29,7 +29,14 @@ const said = (words: string): Promise<HTMLElement> => screen.findByText(words, {
 
 const saidIfAny = (words: string): HTMLElement | null => screen.queryByText(words, {selector: 'output'});
 
-const presses = async (name: string, who?: string): Promise<void> =>
-  userEvent.click(within(await card(who)).getByRole('button', {name}));
+const button = async (name: string, who?: string): Promise<HTMLElement> =>
+  within(await card(who)).getByRole('button', {name});
 
-export const challengesWaiting = {card, names, tags, board, areNone, gamesTab, said, saidIfAny, presses};
+const buttonNames = async (): Promise<(string | null)[]> =>
+  within(await card()).queryAllByRole('button').map(({textContent}) => textContent);
+
+const presses = async (name: string, who?: string): Promise<void> => userEvent.click(await button(name, who));
+
+export const challengesWaiting = {
+  card, names, tags, board, areNone, gamesTab, said, saidIfAny, button, buttonNames, presses
+};

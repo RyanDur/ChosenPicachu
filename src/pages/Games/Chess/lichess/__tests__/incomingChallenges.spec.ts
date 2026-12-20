@@ -123,7 +123,9 @@ describe('hearing the challenges sent to the player', () => {
     stream.sends(sentChallenges.gameStarts('cccccccc'));
     stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
 
-    expect(namesIn(await told(4))).toEqual(['iris_mori']);
+    const news = await told(4);
+    expect(namesIn(news)).toEqual(['iris_mori']);
+    expect(news).toHaveProperty('started', 'Xe0KZgVJ');
   });
 
   test('should tell which challenge arrives, and none that was waiting already', async () => {

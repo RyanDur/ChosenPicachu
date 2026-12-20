@@ -16,7 +16,7 @@ const friends = {display: 'Friends', param: 'friends', to: chessPlaces.friends()
 export const ClubTabs: FC = () => {
   const {whenSignedIn} = usePlayer();
   const {isShown} = useFriendsAsked();
-  const {challenges} = useWaiting();
+  const {held: {challenges}} = useWaiting();
   const count = challenges.length;
   const counted = empty(challenges) ? games : {...games, waiting: {count, said: waiting.counted(count)}};
   return whenSignedIn(() =>

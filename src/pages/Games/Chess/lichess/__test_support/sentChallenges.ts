@@ -1,5 +1,6 @@
 import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
+import {heldAnswers} from './heldAnswers';
 import {lichessStreams} from './lichessStreams';
 
 type Line = Record<string, unknown>;
@@ -51,6 +52,9 @@ const refuses = (lichess: string, token: string): void =>
       ? HttpResponse.json({error: 'no such token'}, {status: 401})
       : undefined));
 
+const acceptsAt = (lichess: string) => heldAnswers.at(`${lichess}/api/challenge/:id/accept`, 'id');
+
 export const sentChallenges = {
-  waiting, fromSomeoneWithoutAnAccount, arriving, canceled, declined, gameStarts, streamsAt, refuses
+  waiting, fromSomeoneWithoutAnAccount, arriving, canceled, declined, gameStarts, streamsAt, refuses,
+  acceptsAt
 };

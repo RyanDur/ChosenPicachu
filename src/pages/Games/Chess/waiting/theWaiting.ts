@@ -1,4 +1,7 @@
 import {createContext} from 'react';
+import type {IncomingChallenge} from '../lichess';
 import {Waiting, waiting} from './waiting';
 
-export const TheWaiting = createContext<Waiting>(waiting.initial(''));
+type TheWaiting = {readonly held: Waiting; readonly accepts: (challenge: IncomingChallenge) => void};
+
+export const TheWaiting = createContext<TheWaiting>({held: waiting.initial(''), accepts: () => undefined});

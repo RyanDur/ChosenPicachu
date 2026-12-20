@@ -3,3 +3,13 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 44rem), 1fr));
   gap: var(--base-x-1_5);
 }
+
+.waiting-said:empty { position: absolute; }
+
+.waiting-answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--base);
+
+  .waiting-answer { padding: var(--base-x-0_5) var(--base-x-1_75); }
+}

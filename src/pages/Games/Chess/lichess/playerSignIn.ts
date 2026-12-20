@@ -7,6 +7,7 @@ import {Move} from '../model';
 import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
 import {challenge, ChallengeNews} from './challenge';
+import {challengeAnswers, WhyNotAnswered} from './challengeAnswers';
 import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {WhyNotWhole} from './followedChat';
 import {Chat, followedGame, GameNews} from './followedGame';
@@ -172,6 +173,7 @@ export type PlayerSignIn = {
   readonly hearsChallenges: (
     asked: {readonly lichess: string}, tell: (news: ChallengesHeard) => void
   ) => () => void;
+  readonly acceptsChallenge: (asked: GameNamed) => Result.Async<void, WhyNotAnswered>;
   readonly challengesAFriend: (
     asked: FriendAsked & {readonly lichess: string}, tell: (news: ChallengeNews) => void
   ) => () => void;
@@ -481,6 +483,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       isTheLast: ({type}) => type === 'signInEnded',
       tell
     }),
+    acceptsChallenge: asked => asThePlayer<void, WhyNotAnswered>(({token}) =>
+      challengeAnswers.accept({...asked, lichessRequests, token})),
     challengesAFriend: (asked, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who}): () => void => challengesAs(who, asked, tell)
     }).either(letsGo => letsGo, () => {
