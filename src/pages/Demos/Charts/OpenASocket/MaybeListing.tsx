@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote} from '../../Recipe';
+import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, Piece, PieceCode, PieceNote} from '../../Recipe';
 import exchangeSource from '../../Market/exchange.ts?sample';
 import coinbaseSource from '../../Market/coinbase.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -10,7 +10,7 @@ import {heldTradesHeadingId} from './heldTradesHeadingId';
 const heldForThePage = '// … held for the page, which the section below explains';
 const handedToTheStore = '// … hands the trades still held to the store, which the section below explains';
 
-export const MaybeListing: FC = () => <AnnotatedListing heading="Script · what it means, and when it runs">
+export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings.script}>
   <Piece>
     <PieceCode><InkedLines label="TS"
       lines={carve.between(exchangeSource, 'const stream = streaming(address', 'const stream = streaming(address')}/>

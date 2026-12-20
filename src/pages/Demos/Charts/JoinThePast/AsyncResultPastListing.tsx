@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote} from '../../Recipe';
+import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, Piece, PieceCode, PieceNote} from '../../Recipe';
 import {maybeTaughtAt} from '../maybe-taught';
 import {pieceRuns} from '../pieceRuns';
 import historySource from '../../Market/coinbase-history.ts?sample';
@@ -12,7 +12,7 @@ import decodedSource from '@transport/decoded.ts?sample';
 const fetchingThePeriod = 'const fetching = coinbaseHistory.periodCandles';
 const stoppingThePeriod = carve.between(exchangeSource, fetchingThePeriod, 'return () => fetching.cancel();').slice(-1);
 
-export const AsyncResultPastListing: FC = () => <AnnotatedListing heading="Script · what it means, and when it runs">
+export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listingHeadings.script}>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(historySource, 'const periodQuery'), lines.blank,
