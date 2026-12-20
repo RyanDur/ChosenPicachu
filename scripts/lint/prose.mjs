@@ -217,8 +217,7 @@ const withinTheLimit = {
      */
     const indentBelow = ({parent}, number) => {
       const indent = source.lines[number - 1].match(indentOfLine)[0];
-      const opensTheLine = parent.loc.start.line === number && parent.loc.start.column === indent.length;
-      return opensTheLine ? `${indent}  ` : indent;
+      return parent.loc.start.line === number ? `${indent}  ` : indent;
     };
     /**
      * @param {string} line
@@ -250,13 +249,14 @@ const withinTheLimit = {
             .mBind(({range}) => maybe(source.text.slice(endsAt, range[1]).match(breakBeforeAWord)));
           const below = lineEnd.map(([, indent]) => indent).orElse(indentBelow(chosen.text, number));
           const joined = lineEnd.map(([lineBreak]) => lineBreak.length).orElse(0);
-          const kept = line.slice(chosen.at).trimStart();
+          const rest = line.slice(chosen.at).trimStart();
+          const kept = joined > 0 ? `${rest.trimEnd()} ` : rest;
           context.report({
             loc: {line: number, column: limit},
             messageId: 'long',
             data: {length: String(line.length), limit: String(limit)},
             fix: fixer => fixer.replaceTextRange([lineStart + chosen.at, endsAt + joined],
-              `${newline}${below}${kept}${joined > 0 ? ' ' : ''}`)
+              `${newline}${below}${kept}`)
           });
         })
     };
