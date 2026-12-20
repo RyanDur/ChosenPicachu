@@ -21,6 +21,7 @@ type Happening =
   | {readonly type: 'sentBack'; readonly because: string}
   | {readonly type: 'explained'; readonly because: string}
   | {readonly type: 'reasonCleared'}
+  | {readonly type: 'standingTold'}
   | {readonly type: 'ended'};
 
 export type Offer = 'canMove' | 'canTake' | 'none';
@@ -85,9 +86,10 @@ type PlayedElsewhere = {readonly type: 'playedElsewhere'; readonly soFar: SoFar}
 type PlayedOn = {readonly type: 'playedOn'; readonly soFar: SoFar};
 type SentBack = {readonly type: 'sentBack'; readonly moves: readonly Move[]; readonly because: string};
 type Explained = {readonly type: 'explained'; readonly because: string};
+type StandingTold = {readonly type: 'standingTold'};
 
 export type GameAction =
-  PlaceMoved | Pressed | Became | LetGo | Ended | PlayedElsewhere | PlayedOn | SentBack | Explained;
+  PlaceMoved | Pressed | Became | LetGo | Ended | PlayedElsewhere | PlayedOn | SentBack | Explained | StandingTold;
 
 type Change = Exclude<GameAction, Pressed | Became> | Picked | Put | Promoting | TurnedAway;
 
@@ -105,6 +107,7 @@ const playedElsewhere = (soFar: SoFar): PlayedElsewhere => ({type: 'playedElsewh
 const playedOn = (soFar: SoFar): PlayedOn => ({type: 'playedOn', soFar});
 const ended = (ending: ToldEnding): Ended => ({type: 'ended', ending});
 const explained = (because: string): Explained => ({type: 'explained', because});
+const standingTold = (): StandingTold => ({type: 'standingTold'});
 const sentBack = (moves: readonly Move[], because: string): SentBack => ({type: 'sentBack', moves, because});
 
 const comeBackTo = ({moves, ending, judge}: Opened): Game => {
@@ -150,7 +153,8 @@ const changed = (played: Game, change: Change): Game => unions.caseOf(change, 't
   }),
   sentBack: ({moves, because}): Game =>
     ({...broughtTo(played, {moves}), lastHappening: {type: 'sentBack', because}}),
-  explained: ({because}): Game => ({...played, lastHappening: {type: 'explained', because}})
+  explained: ({because}): Game => ({...played, lastHappening: {type: 'explained', because}}),
+  standingTold: (): Game => ({...played, lastHappening: {type: 'standingTold'}})
 });
 
 const placementAfter = (moves: readonly Move[]): Placement => moves.reduce(placement.moved, placement.starting);
@@ -242,7 +246,8 @@ const whatAnActionDoes = (played: Game, action: GameAction): Change => unions.ca
   playedElsewhere: (elsewhere): Change => elsewhere,
   playedOn: (further): Change => further,
   sentBack: (back): Change => back,
-  explained: (explaining): Change => explaining
+  explained: (explaining): Change => explaining,
+  standingTold: (telling): Change => telling
 });
 
 const reduce = (played: Game, action: GameAction): Game =>
@@ -306,6 +311,7 @@ const heardOf = (played: Game, voice: Voice): string => unions.caseOf(played.las
   sentBack: ({because}): string => because,
   explained: ({because}): string => because,
   reasonCleared: (): string => '',
+  standingTold: (): string => voice.standing,
   ended: (): string => voice.standing
 });
 
@@ -376,5 +382,5 @@ export const game = {
   areSameMoves,
   start, reduce, placement: placementOf, read, still, hasEnded, pressed, turn, reason,
   placeMoved, became, letGo, resigned, ranOutOfTime, drawAgreed, drawClaimed, playedElsewhere, playedOn, sentBack,
-  ended, explained, comeBackTo, hasAMoveLeft
+  ended, explained, standingTold, comeBackTo, hasAMoveLeft
 };

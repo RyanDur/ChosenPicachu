@@ -1,0 +1,11 @@
+.draw-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--base-x-0_75) var(--base);
+  padding: var(--base);
+
+  .draw-offered { margin-inline-end: auto; }
+
+  .draw-answer { padding: var(--base-x-0_5) var(--base-x-1_75); }
+}

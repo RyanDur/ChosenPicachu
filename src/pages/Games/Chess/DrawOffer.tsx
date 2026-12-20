@@ -1,0 +1,16 @@
+import {FC} from 'react';
+import {useChessGame} from './Context';
+import {gameSetUp} from './gameSetUp';
+import './DrawOffer.css';
+
+export const DrawOffer: FC = () => {
+  const {kind, draw} = useChessGame();
+  return draw.isOffered && <section className="draw-offer club-outlined club-grounded rounded-corners">
+    <p className="draw-offered paragraph" role="alert">
+      <strong className="bold">{gameSetUp.opponentNamed(kind)}</strong> offers a draw.</p>
+    <button type="button" onClick={draw.accepts}
+      className="draw-answer club-pressable borderless rounded-corners paragraph bold reachable">Accept</button>
+    <button type="button" onClick={draw.declines}
+      className="draw-answer card hairline-outline rounded-corners paragraph attentive reachable">Decline</button>
+  </section>;
+};

@@ -6,12 +6,12 @@ import {useChessGame} from './Context';
 import {boardButtons} from './boardButtons';
 import {gameSetUp} from './gameSetUp';
 import {ChessSides} from './ChessSides';
+import {CardStandIn} from './CardStandIn';
 import {ChessBoard} from './ChessBoard';
 import {PromotionChoice} from './PromotionChoice';
 import {promotionId} from './promotionId';
 import {StepThroughTheGame} from './StepThroughTheGame';
 import {ChessNote} from './ChessNote';
-import {WarningNote} from './WarningNote';
 import {MovesCard} from './MovesCard';
 import {chessPlaces} from './chessPlaces';
 import {useListFollowingSteps} from './useListFollowingSteps';
@@ -19,6 +19,12 @@ import './ChessGame.css';
 
 const standingOf = ({moves, ending}: Game): string =>
   `${moves.length} ${maybe(ending).map(({type}) => type).orElse('going on')}`;
+
+const keepsTheFocus = ({currentTarget: chess, target}: SyntheticEvent<HTMLElement>): void => {
+  maybe(target instanceof Element ? target : undefined)
+    .mBind(pressed => maybe(pressed.closest('.draw-answer')))
+    .map(() => chess.focus({preventScroll: true}));
+};
 
 export const ChessGame: FC = () => {
   const {kind, played, heard, dispatch} = useChessGame();
@@ -35,11 +41,14 @@ export const ChessGame: FC = () => {
   };
   return <section className={classes.of('chess-game', gameSetUp.namesAround(kind))}
     id={chessPlaces.gameRegion} tabIndex={-1} aria-label={gameSetUp.gameNamed(kind)}
-    onClick={followsTheStep} onChange={followsTheStep}>
+    onClick={event => {
+      followsTheStep(event);
+      keepsTheFocus(event);
+    }} onChange={followsTheStep}>
     <ChessSides/>
     <ChessBoard/>
     <StepThroughTheGame/>
-    <WarningNote/>
+    <CardStandIn/>
     <ChessNote/>
     <MovesCard/>
     <output className="off-screen">{heard}</output>

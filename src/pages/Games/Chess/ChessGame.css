@@ -24,6 +24,11 @@
 
   .chess-sides { grid-row: 1; }
 
+  > .card-stand-in {
+    display: grid;
+    gap: var(--base);
+  }
+
   .moves-card-away & :is(.moves-card, .step-through-the-game) { visibility: hidden; }
 
   .pushed-last & {

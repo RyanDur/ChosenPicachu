@@ -12,5 +12,6 @@
   align-items: center;
   gap: var(--base-x-0_5) var(--base);
 
-  .moves-card-said { grid-column: 1 / -1; }
+  .moves-card-said,
+  .draw-offer { grid-column: 1 / -1; }
 }

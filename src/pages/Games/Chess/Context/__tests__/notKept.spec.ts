@@ -1,9 +1,10 @@
 import {game} from '../../model';
+import {draws} from '../draws';
 import {notKept} from '../notKept';
 import {OpenGame} from '../openGame';
 
 const removedElsewhere: OpenGame = {
-  played: game.start, isResigning: false, hasHeardFromLichess: false, movesMadeHere: 0,
+  played: game.start, isResigning: false, draws: draws.none, hasHeardFromLichess: false, movesMadeHere: 0,
   notKept: 'removed', newlyNotKept: true, everKept: true
 };
 

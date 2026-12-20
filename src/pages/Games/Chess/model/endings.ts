@@ -39,12 +39,14 @@ export type Players = {
   readonly named: (side: Side) => string;
   readonly namedWithin: (side: Side) => string;
   readonly wins: (side: Side) => string;
+  readonly drawAgreed: string;
 };
 
 const bySide: Players = {
   named: pieces.sideNamed,
   namedWithin: pieces.sideNamed,
-  wins: side => `${pieces.sideNamed(side)} wins`
+  wins: side => `${pieces.sideNamed(side)} wins`,
+  drawAgreed: 'The players agreed a draw.'
 };
 
 const reachedOnTheBoard = (standing: Standing): Maybe<Ending> => {
@@ -56,9 +58,11 @@ const reachedOnTheBoard = (standing: Standing): Maybe<Ending> => {
   return positions.timesSeen(moves) >= 5 ? some<Ending>({type: 'seenFiveTimes'}) : nothing();
 };
 
-const saidOf = (ending: Ending, {named, namedWithin, wins}: Players): string => unions.caseOf(ending, 'type', {
+const saidOf = (
+  ending: Ending, {named, namedWithin, wins, drawAgreed}: Players
+): string => unions.caseOf(ending, 'type', {
   resigned: ({side}): string => `${named(side)} resigned. ${wins(pieces.otherSide(side))}.`,
-  drawn: (): string => 'The players agreed a draw.',
+  drawn: (): string => drawAgreed,
   drawClaimed: (): string => 'The same position came up three times, and a draw was claimed.',
   checkmated: ({side}): string => `Checkmate. ${wins(pieces.otherSide(side))}.`,
   ranOutOfTime: ({side, isDrawn}): string => isDrawn
