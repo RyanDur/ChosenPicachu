@@ -1,0 +1,95 @@
+import {expect, Page} from '@playwright/test';
+import {test} from './__test_support/journey';
+import {chessGame, pillSwitch, playerSeat, siteFrame, standInGames, standInLichess} from './__test_support';
+
+const opens = async (page: Page, address: string): Promise<void> => {
+  await page.goto(address);
+  await siteFrame(page).hydrated();
+};
+
+const startsAGame = async (page: Page): Promise<void> => {
+  await pillSwitch(page, 'Players').choose('1 player');
+  await pillSwitch(page, 'Computer level').choose('3');
+  await pillSwitch(page, 'You play').choose('white');
+  await page.getByRole('button', {name: 'Start a game'}).click();
+  await expect(chessGame.board(page)).toBeVisible();
+};
+
+const says = (page: Page, words: string) => chessGame.movesCard(page).getByText(words);
+
+const pawnOnE4 = (page: Page) => chessGame.square(page, 'e4').and(page.getByRole('button', {name: 'e4, white pawn'}));
+
+test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
+
+test('a signed-in player starts a game against the computer, and it is their move', async ({page, context}) => {
+  await standInGames.opensFor(context);
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page);
+
+  await startsAGame(page);
+
+  await expect(says(page, 'Your move. You play white.')).toBeVisible();
+});
+
+test('a player who reloads is still in their game against the computer', async ({page, context}) => {
+  await standInGames.opensFor(context);
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page);
+  await startsAGame(page);
+
+  await page.reload();
+
+  await expect(says(page, 'Your move. You play white.')).toBeVisible();
+});
+
+test('a player who goes Back from a game against the computer finds it among their boards', async ({page, context}) => {
+  await standInGames.opensFor(context);
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page);
+  await startsAGame(page);
+
+  await page.goBack();
+
+  await expect(page.getByRole('list', {name: 'Your boards'})).toContainText('computer, level 3');
+});
+
+test('a signed-out player can choose a level, and is asked to sign in to play', async ({page}) => {
+  await opens(page, 'games/');
+  await pillSwitch(page, 'Players').choose('1 player');
+
+  await pillSwitch(page, 'Computer level').choose('5');
+
+  await expect(pillSwitch(page, 'Computer level').pill('5')).toBeChecked();
+  await expect(page.getByRole('button', {name: 'Sign in to play'})).toBeVisible();
+});
+
+test('a signed-out player who opens a game’s address signs in and is at its board', async ({page, context}) => {
+  const game = await standInGames.opensFor(context, 'black');
+  game.plays('e2e4');
+  await opens(page, standInGames.address);
+  await page.getByRole('region', {name: 'Boards'}).getByRole('button', {name: 'Sign in'}).click();
+
+  await playerSeat.goesOn(page);
+  await standInLichess.saysYes(page);
+
+  await expect(says(page, 'Your move. You play black.')).toBeVisible();
+  await expect(pawnOnE4(page)).toBeVisible();
+});
+
+test('a game goes on in a second tab when the first one closes', async ({page, context}) => {
+  const game = await standInGames.opensFor(context);
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page, {keep: true});
+  await startsAGame(page);
+  const other = await context.newPage();
+  await opens(other, standInGames.address);
+  game.plays('e2e4');
+  await expect(pawnOnE4(page)).toBeVisible();
+  await expect(pawnOnE4(other)).toBeVisible();
+
+  await page.close();
+  game.plays('e7e5');
+
+  await expect(says(other, 'Your move. You play white.')).toBeVisible();
+  await expect(chessGame.square(other, 'e5')).toHaveAccessibleName('e5, black pawn');
+});

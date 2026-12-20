@@ -1,0 +1,60 @@
+import {createServer, ServerResponse} from 'node:http';
+import type {BrowserContext} from '@playwright/test';
+
+type Side = 'white' | 'black';
+
+const id = 'Xe0KZgVJ';
+
+const player = {id: 'ryan_d', name: 'Ryan_D'};
+
+const computer = {aiLevel: 3};
+
+// WebKit checks the address a route sends a request on to as another site's, and Lichess lets any site in
+const letsAnySiteIn = {'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization'};
+
+// a route can only answer in one piece, and Lichess keeps a game's answer open and adds a line to it for each position
+const streamed = async () => {
+  const played: string[] = [];
+  const followers = new Set<ServerResponse>();
+  const state = () => ({type: 'gameState', moves: played.join(' '), status: 'started'});
+  const sides: Side[] = [];
+  const seats = () => sides.includes('black') ? {white: computer, black: player} : {white: player, black: computer};
+  const lineFor = (line: object): string => `${JSON.stringify(line)}\n`;
+  const server = createServer((request, response) => {
+    if (request.method === 'OPTIONS') {
+      response.writeHead(204, letsAnySiteIn).end();
+      return;
+    }
+    followers.add(response);
+    response.on('close', () => followers.delete(response));
+    response.writeHead(200, {'content-type': 'application/x-ndjson', ...letsAnySiteIn});
+    response.write(lineFor({type: 'gameFull', id, initialFen: 'startpos', ...seats(), state: state()}));
+  });
+  await new Promise<void>(listening => server.listen(0, '127.0.0.1', listening));
+  const bound = server.address();
+  return {
+    address: typeof bound === 'object' && bound ? `http://127.0.0.1:${bound.port}/` : '',
+    takes: (side: Side): void => void sides.push(side),
+    plays: (move: string): void => {
+      played.push(move);
+      followers.forEach(follower => follower.write(lineFor(state())));
+    },
+    closes: (): void => {
+      server.closeAllConnections();
+      server.close();
+    }
+  };
+};
+
+export const standInGames = {
+  address: `games/?games-board=${id}#chess-game`,
+  opensFor: async (context: BrowserContext, side: Side = 'white') => {
+    const game = await streamed();
+    game.takes(side);
+    context.on('close', () => game.closes());
+    await context.route('**/lichess/api/challenge/ai', route =>
+      route.fulfill({status: 201, json: {id, player: side}}));
+    await context.route('**/lichess/api/board/game/stream/*', route => route.continue({url: game.address}));
+    return {plays: game.plays};
+  }
+};

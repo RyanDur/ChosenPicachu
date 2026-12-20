@@ -49,6 +49,7 @@ export {stoppedClock} from './stoppedClock';
 export {stillTables} from './stillTables';
 export {openAChessGame} from './open-a-chess-game';
 export {standInLichess} from './stand-in-lichess';
+export {standInGames} from './standInGames';
 export {playerSeat} from './playerSeat';
 export {chessMoves} from './chess-moves';
 export {chessGame} from './chessGame';
