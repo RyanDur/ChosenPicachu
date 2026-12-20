@@ -41,8 +41,6 @@ const full = schema.object({
 
 const setUp = schema.object({required: {variant: schema.object({required: {key: schema.string}})}});
 
-const seated = schema.object({required: opponents.seats});
-
 const next = schema.object({
   required: {type: schema.literal('gameState'), moves: schema.string, status: schema.string},
   optional: sometimesTold
@@ -62,24 +60,17 @@ const standing = ({moves, ...told}: Told): Maybe<Standing> => uciMoves.readFrom(
 
 const isFirst = (line: string): boolean => line.includes('"gameFull"');
 
-const firstIn = (line: string): Maybe<Opponents & Standing> => keptJson.readBy(full)(line)
-  .mBind(game => opponents.sittingIn(game).and(standing(game.state)))
+const firstIn = (line: string, player: string): Maybe<Opponents & Standing> => keptJson.readBy(full)(line)
+  .mBind(game => opponents.sittingIn(game, player).and(standing(game.state)))
   .map(([playing, stands]) => ({...playing, ...stands, clock: lichessClock.firstIn(line).orElse(undefined)}));
-
-const isAgainstAPerson = (line: string): boolean => keptJson.readBy(seated)(line)
-  .map(seats => opponents.sittingIn(seats).map(() => false).orElse(true))
-  .orElse(false);
 
 const isNotStandard = (line: string): boolean => keptJson.readBy(setUp)(line)
   .map(({variant}) => variant.key !== standardChess)
   .orElse(false);
 
-type Unopened = 'againstAPerson' | 'notStandard' | 'unreadable';
+type Unopened = 'notStandard' | 'unreadable';
 
-const whyNotOpened = (line: string): Unopened => {
-  if (isAgainstAPerson(line)) return 'againstAPerson';
-  return isNotStandard(line) ? 'notStandard' : 'unreadable';
-};
+const whyNotOpened = (line: string): Unopened => isNotStandard(line) ? 'notStandard' : 'unreadable';
 
 const nextIn = (line: string): Maybe<Standing> => keptJson.readBy(next)(line).mBind(standing);
 

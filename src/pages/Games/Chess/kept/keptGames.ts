@@ -76,15 +76,24 @@ const leftOut = {ending, clock, timeLeft, owner: schema.string};
 // games kept before there were kinds say none, and were all local
 const written = schema.oneOf(
   schema.object({required: {...played, type: schema.literal('computer'), level: schema.number, side}, optional: leftOut}),
+  schema.object({
+    required: {...played, type: schema.literal('person'), side}, optional: {...leftOut, name: schema.string}
+  }),
   schema.object({required: played, optional: {...leftOut, type: schema.literal('local')}})
 );
 
 type Written = schema.Output<typeof written>;
 
 const keptAs = (id: string, game: Written): KeptGame => {
-  if (game.type !== 'computer') return {...game, id, type: 'local'};
-  const {type, level, ...online} = game;
-  return {...online, id, type: 'online', opponent: {type, level}};
+  if (game.type === 'computer') {
+    const {type, level, ...online} = game;
+    return {...online, id, type: 'online', opponent: {type, level}};
+  }
+  if (game.type === 'person') {
+    const {type, name, ...online} = game;
+    return {...online, id, type: 'online', opponent: {type, name}};
+  }
+  return {...game, id, type: 'local'};
 };
 
 const gameIn = (id: string, text: string): Maybe<KeptGame> =>

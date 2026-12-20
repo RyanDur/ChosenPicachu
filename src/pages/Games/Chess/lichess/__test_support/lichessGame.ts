@@ -16,6 +16,9 @@ type Stream = {
 };
 
 const computer = {aiLevel: 3};
+const person = {id: 'iris_mori', name: 'iris_mori', title: null, rating: 1498};
+// Lichess sends no id and no name for a player without an account
+const someoneWithoutAnAccount = {rating: 1500};
 const player = {id: 'ryan_d', name: 'Ryan_D', title: null, rating: 1500};
 
 const state = (moves: string, status = 'started', winner?: 'white' | 'black'): Line => ({
@@ -24,6 +27,7 @@ const state = (moves: string, status = 'started', winner?: 'white' | 'black'): L
 
 type Told = {
   readonly side?: 'white' | 'black';
+  readonly opponent?: Line;
   readonly status?: string;
   readonly winner?: 'white' | 'black';
   readonly timed?: Clock;
@@ -41,12 +45,14 @@ const clockSent = (clock: Clock): Line => unions.caseOf(clock, 'type', {
 
 const timesSent = ({white, black}: TimeLeft): Line => ({wtime: white, btime: black});
 
-const full = (moves: string, {side = 'white', status = 'started', winner, timed, timeLeft}: Told = {}): Line => ({
+const full = (
+  moves: string, {side = 'white', opponent = computer, status = 'started', winner, timed, timeLeft}: Told = {}
+): Line => ({
   ...maybe(timed).map(clockSent).orElse({}),
   type: 'gameFull', id: 'Xe0KZgVJ', variant: {key: 'standard', name: 'Standard'}, initialFen: 'startpos',
   state: {...state(moves, status, winner), ...maybe(timeLeft).map(timesSent).orElse({})},
-  white: side === 'white' ? player : computer,
-  black: side === 'white' ? computer : player
+  white: side === 'white' ? player : opponent,
+  black: side === 'white' ? opponent : player
 });
 
 const streamsAt = (lichess: string) => {
@@ -127,4 +133,6 @@ const movesAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/
 
 const resignationsAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/:id/resign`, 'id');
 
-export const lichessGame = {movesAt, resignationsAt, state, timesSent, full, streamsAt, answersWith, refuses};
+export const lichessGame = {
+  person, someoneWithoutAnAccount, movesAt, resignationsAt, state, timesSent, full, streamsAt, answersWith, refuses
+};

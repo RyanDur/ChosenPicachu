@@ -12,7 +12,7 @@ import {Opponents} from './opponents';
 export type Position = {readonly type: 'position'} & Opponents & Standing;
 
 type GameGone = {
-  readonly type: 'signInEnded' | 'notFound' | 'tooFast' | 'againstAPerson' | 'notStandard' | 'unreadable';
+  readonly type: 'signInEnded' | 'notFound' | 'tooFast' | 'notStandard' | 'unreadable';
 };
 
 type Behind = {readonly type: 'behind'; readonly why: 'busy' | 'silent'};
@@ -21,7 +21,13 @@ type FollowedBy = {readonly type: 'followedBy'; readonly tab: 'this' | 'another'
 
 export type GameNews = Position | Behind | GameGone | FollowedBy;
 
-type Asked = {readonly lichess: string; readonly token: string; readonly id: string; readonly rest: Rest};
+type Asked = {
+  readonly lichess: string;
+  readonly token: string;
+  readonly player: string;
+  readonly id: string;
+  readonly rest: Rest;
+};
 
 type Following = {
   readonly linesHeard: number;
@@ -58,7 +64,7 @@ const goneFor: Partial<Record<HTTPError, GameGone>> = {
 const millisecondsToWait = (drops: number): number =>
   Math.min(longestWaitInMilliseconds, firstWaitInMilliseconds * 2 ** (drops - 1));
 
-const listen = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => void): () => void => {
+const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews) => void): () => void => {
   const initial: Following = {linesHeard: 0, isOpen: false, drops: 0, opponents: nothing(), ended: false};
   const following = store<Following, FollowingChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
@@ -79,7 +85,7 @@ const listen = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => voi
 
   const hears = (line: string): void => {
     if (gameLines.isFirst(line)) {
-      gameLines.firstIn(line).either(
+      gameLines.firstIn(line, player).either(
         ({side, opponent, clock, ...standing}) => {
           following.dispatch(followingChange.opened({side, opponent, clock}));
           stands({side, opponent, clock}, standing);
