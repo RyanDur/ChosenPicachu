@@ -1,17 +1,20 @@
-import {has, maybe, Maybe, not} from '@ryandur/sand';
+import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {Move, Side} from '../model';
 
 type Offered = {readonly by: Side; readonly isPlayers: boolean};
 
 type DrawOffer = Offered & {readonly madeAt: number; readonly stands: boolean};
 
-export type DrawAsked = 'accepting' | 'declining';
+export type DrawAsked = 'offering' | 'accepting' | 'declining';
 
-type Declined = {readonly at: number};
+type Declined = {readonly by: 'player' | 'opponent'; readonly at: number};
+
+type News = 'waiting' | 'theyDeclined' | 'youDeclined';
 
 export type Draws = {
   readonly offer?: DrawOffer;
-  readonly asked?: DrawAsked;
+  readonly asked?: DrawAsked | 'offered';
+  readonly lastOfferedAt?: number;
   readonly declined?: Declined;
 };
 
@@ -20,6 +23,12 @@ export type DrawHeard = {
   readonly moves: readonly Move[];
   readonly shown: readonly Move[];
 };
+
+// Lichess takes no offer before both sides have moved, or ten moves each after the player's last one, and answers
+// all the same as if it had (playerCanOfferDraw in GameExt.scala, lichess-org/lila)
+const fewestMoves = 2;
+
+const movesBetweenOffers = 20;
 
 const none: Draws = {};
 
@@ -39,13 +48,22 @@ const offerIn = ({offer: known}: Draws, {offered, moves}: DrawHeard): Maybe<Draw
 
 const stands = ({offer}: Draws): boolean => maybe(offer).map(standing => standing.stands).orElse(false);
 
+const declinedBy = ({offer, asked}: Draws, at: number): Maybe<Declined> => {
+  if (maybe(offer).map(({isPlayers}) => isPlayers).orElse(false)) return some<Declined>({by: 'opponent', at});
+  return asked === 'declining' ? some<Declined>({by: 'player', at}) : nothing();
+};
+
+const withTheOffer = (draws: Draws, offer: DrawOffer): Draws => offer.isPlayers
+  ? {...draws, offer, asked: undefined, lastOfferedAt: offer.madeAt}
+  : {...draws, offer};
+
 const heardFrom = (draws: Draws, heard: DrawHeard): Draws => {
-  const now = {...draws, offer: offerIn(draws, heard).orElse(undefined)};
+  const now = offerIn(draws, heard).map(offer => withTheOffer(draws, offer)).orElse({...draws, offer: undefined});
   if (stands(now) || not(stands(draws))) return now;
   return {
     ...now,
     asked: undefined,
-    declined: draws.asked === 'declining' ? {at: heard.shown.length} : draws.declined
+    declined: declinedBy(draws, heard.shown.length).or(() => maybe(draws.declined)).orElse(undefined)
   };
 };
 
@@ -53,17 +71,44 @@ const asking = (draws: Draws, asked: DrawAsked): Draws => ({...draws, asked});
 
 const taken = (draws: Draws, asked: DrawAsked, shown: readonly Move[]): Draws => {
   if (draws.asked !== asked || asked === 'accepting') return draws;
+  if (asked === 'offering') return {...draws, asked: 'offered'};
   const offer = maybe(draws.offer).map((before): DrawOffer => ({...before, stands: false})).orElse(undefined);
-  return {offer, declined: {at: shown.length}};
+  return {...draws, offer, asked: undefined, declined: {by: 'player', at: shown.length}};
 };
 
 const notTaken = (draws: Draws): Draws => ({...draws, asked: undefined});
 
-const isOffered = (draws: Draws, shown: readonly Move[]): boolean => not(has(draws.asked)) && maybe(draws.offer)
+const isAnswered = ({asked}: Draws): boolean => asked === 'accepting' || asked === 'declining';
+
+const isOffered = (draws: Draws, shown: readonly Move[]): boolean => not(isAnswered(draws)) && maybe(draws.offer)
   .map(offer => not(offer.isPlayers) && offer.stands && not(isTurnedDownBy(offer, shown)))
   .orElse(false);
 
-const said = ({declined}: Draws, shown: readonly Move[]): string =>
-  maybe(declined).map(({at}) => at === shown.length).orElse(false) ? 'You declined the draw.' : '';
+const isWaiting = ({offer}: Draws): boolean =>
+  maybe(offer).map(({isPlayers, stands: isStanding}) => isPlayers && isStanding).orElse(false);
 
-export const draws = {none, stands, heardFrom, asking, taken, notTaken, isOffered, said};
+const mayOffer = (draws: Draws, {length}: readonly Move[]): boolean =>
+  not(has(draws.asked) || stands(draws)) && length >= fewestMoves
+  && maybe(draws.lastOfferedAt).map(last => length > last + movesBetweenOffers).orElse(true);
+
+const toSend = ({asked}: Draws): Maybe<DrawAsked> => maybe(asked === 'offered' ? undefined : asked);
+
+const isUnheard = ({asked}: Draws): boolean => asked === 'offered';
+
+const news = (draws: Draws, shown: readonly Move[]): Maybe<News> => isWaiting(draws)
+  ? some<News>('waiting')
+  : maybe(draws.declined).mBind(({by, at}) => maybe(at === shown.length ? by : undefined))
+    .map((by): News => by === 'player' ? 'youDeclined' : 'theyDeclined');
+
+const said = (draws: Draws, shown: readonly Move[], opponent: string): string => {
+  const sentences: Record<News, string> = {
+    waiting: 'You offered a draw. Waiting for them.',
+    theyDeclined: `${opponent} declined the draw.`,
+    youDeclined: 'You declined the draw.'
+  };
+  return news(draws, shown).map(heard => sentences[heard]).orElse('');
+};
+
+export const draws = {
+  none, stands, heardFrom, asking, taken, notTaken, isOffered, mayOffer, toSend, isUnheard, news, said
+};

@@ -78,6 +78,10 @@ const isPlayedHere = (kind: GameKind): boolean => unions.caseOf(kind, 'type', {
   online: (): boolean => false
 });
 
+const isAgainstAPerson = (kind: GameKind): boolean => unions.someCaseOf(kind, 'type', {
+  online: ({opponent}): boolean => opponent.type === 'person'
+}).orElse(false);
+
 const mayMove = (kind: GameKind, reading: Reading, hasCaughtUp: boolean): boolean =>
   unions.caseOf(kind, 'type', {
     local: (): boolean => not(reading.hasEnded()),
@@ -148,6 +152,6 @@ const heard = (kind: GameKind, reading: Reading, drawSaid: string): string => un
 }).orElse(reading.heard());
 
 export const gameSetUp = {
-  online, title, tagsBesideTheClock, toMove, isOpponentsMove, clockNamed, removalAsked, isPlayedHere, mayMove,
-  gameNamed, boardTurned, namesAround, seats, opponentNamed, said, endingSaid, heard
+  online, title, tagsBesideTheClock, toMove, isOpponentsMove, clockNamed, removalAsked, isPlayedHere,
+  isAgainstAPerson, mayMove, gameNamed, boardTurned, namesAround, seats, opponentNamed, said, endingSaid, heard
 };

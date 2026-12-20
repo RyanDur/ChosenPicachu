@@ -6,7 +6,9 @@ import {GoTo} from './useMoveShown';
 
 type TheDraw = {
   readonly isOffered: boolean;
+  readonly mayOffer: boolean;
   readonly said: string;
+  readonly offers: () => void;
   readonly accepts: () => void;
   readonly declines: () => void;
 };
@@ -38,5 +40,9 @@ export const TheGame = createContext<TheGame>({
   reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '',
   goTo: () => undefined, slideTo: () => undefined, playing: false, playOrStop: () => undefined,
   warned: '', isResigning: false, resigns: () => undefined,
-  draw: {isOffered: false, said: '', accepts: () => undefined, declines: () => undefined}, dispatch: () => undefined
+  draw: {
+    isOffered: false, mayOffer: false, said: '',
+    offers: () => undefined, accepts: () => undefined, declines: () => undefined
+  },
+  dispatch: () => undefined
 });

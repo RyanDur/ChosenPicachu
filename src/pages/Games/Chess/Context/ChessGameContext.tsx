@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
-import {maybe, not} from '@ryandur/sand';
+import {has, maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {game, scoreSheet, SoFar} from '../model';
 import {clockInTheAddress, useClockChosen} from '../clock';
@@ -20,6 +20,7 @@ import {useFollowedGame} from './useFollowedGame';
 import {useGameKind} from './useGameKind';
 import {useMoveShown} from './useMoveShown';
 import {useRunningClock} from './useRunningClock';
+import {useUnheardOffer} from './useUnheardOffer';
 
 const behindSaid: Readonly<Record<WhyBehind, string>> = {
   silent: 'Lichess stopped answering, so this board may be behind. Trying again.',
@@ -71,6 +72,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   }, [position, store]);
 
   useRunningClock(store, open);
+  useUnheardOffer(store, open, has(behind));
 
   const {played} = open;
   const sheet = useMemo(() => scoreSheet.of(played.moves), [played.moves]);
@@ -78,7 +80,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
   const mayBeBehind = maybe(ended ? undefined : behind).map(why => behindSaid[why]).orElse('');
-  const drawSaid = draws.said(open.draws, played.moves);
+  const drawSaid = draws.said(open.draws, played.moves, gameSetUp.opponentNamed(kind));
   const theGame = {
     id,
     kind,
@@ -102,7 +104,10 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     resigns: () => store.dispatch(openGameChange.resigning()),
     draw: {
       isOffered: not(ended) && draws.isOffered(open.draws, played.moves),
+      mayOffer: gameSetUp.isAgainstAPerson(kind) && open.hasHeardFromLichess && not(ended)
+        && draws.mayOffer(open.draws, played.moves),
       said: drawSaid,
+      offers: () => store.dispatch(openGameChange.askedAboutADraw('offering')),
       accepts: () => store.dispatch(openGameChange.askedAboutADraw('accepting')),
       declines: () => store.dispatch(openGameChange.askedAboutADraw('declining'))
     },
