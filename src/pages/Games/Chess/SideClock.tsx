@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
+import {unions} from '@components/unions';
 import {Clock, TimeLeft, timeLeftWritten} from './clock';
 import {gameClock, useChessGame} from './Context';
 import {gameSetUp} from './gameSetUp';
@@ -18,7 +19,8 @@ const looks: Readonly<Record<Standing, string>> = {
 const lowInMilliseconds = 20_000;
 
 const millisecondsOn = (clock: Clock, side: Side, timeLeft?: TimeLeft): number =>
-  clock.type === 'wholeGame' ? maybe(timeLeft).map(left => left[side]).orElse(Infinity) : Infinity;
+  maybe(timeLeft).mBind(left => unions.someCaseOf(clock, 'type', {wholeGame: (): number => left[side]}))
+    .orElse(Infinity);
 
 export const SideClock: FC<{side: Side; clock: Clock}> = ({side, clock}) => {
   const {kind, played, reading, timeLeft} = useChessGame();

@@ -41,7 +41,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
       .or(() => maybe(position))),
     isKept: keptSoFar,
     clock: gameClock.from(kind.clock, gameOn(id).mBind(kept => maybe(kept.timeLeft))
-      .or(() => maybe(position?.timeLeft)).orElse(undefined)).orElse(undefined),
+      .or(() => maybe(position).mBind(sent => maybe(sent.timeLeft))).orElse(undefined)).orElse(undefined),
     keep: ({moves, ending, timeLeft}) => keep({...kind, id, lastPlayed: Date.now(), moves, ending, timeLeft}),
     plays: gameSetUp.isPlayedHere(kind) ? undefined : move => playsMove({id, move}),
     resigns: () => resignsGame(id)
@@ -80,7 +80,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     kind,
     played,
     hasCaughtUp: open.hasHeardFromLichess || isFollowedInAnotherTab,
-    timeLeft: open.clock?.left,
+    timeLeft: maybe(open.clock).map(({left}) => left).orElse(undefined),
     movesMadeHere: open.movesMadeHere,
     reading,
     sheet,

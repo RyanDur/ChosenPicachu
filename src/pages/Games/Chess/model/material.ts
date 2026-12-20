@@ -1,4 +1,4 @@
-import {not} from '@ryandur/sand';
+import {empty, not} from '@ryandur/sand';
 import {Kind, pieces, Side} from './pieces';
 import {Placement} from './placement';
 import {squares} from './squares';
@@ -24,7 +24,7 @@ const isOneKnight = (kinds: readonly Kind[]): boolean => kinds.length === 1 && k
 const canGiveCheckmate = (placed: Placement, side: Side): boolean => {
   const own = besideTheKing(placed, side);
   const others = besideTheKing(placed, pieces.otherSide(side));
-  if (own.length === 0) return false;
+  if (empty(own)) return false;
   if (isOneKnight(own)) return others.some(kind => kind !== 'queen');
   if (own.every(kind => kind === 'bishop'))
     return not(onOneShade(placed)) || others.some(kind => kind === 'knight' || kind === 'pawn');

@@ -187,19 +187,19 @@ const keptNow = (action: OpenGameAction): boolean => unions.someCaseOf(action, '
   keepingTold: ({notKept}): boolean => not(has(notKept))
 }).orElse(false);
 
-// a game that could not be kept may have been removed, and leaving it must not bring it back
-const isTimedHere = ({clock, everKept, notKept, played}: OpenGame): boolean =>
-  has(clock) && everKept && not(has(notKept)) && played.judge !== 'lichess' && gameClock.isRunning(played);
+const mayHaveBeenRemoved = ({everKept, notKept}: OpenGame): boolean => not(everKept) || has(notKept);
+
+const isTimedHere = ({clock, played}: OpenGame): boolean =>
+  has(clock) && played.judge !== 'lichess' && gameClock.isRunning(played);
 
 const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction): boolean => {
   const changed = settledMoves(after) !== settledMoves(before) || after.played.ending !== before.played.ending;
   return unions.someCaseOf(action, 'type', {
     followed: (): boolean => changed || not(before.everKept),
-    pageLeft: (): boolean => changed || isTimedHere(after)
+    pageLeft: (): boolean => changed || (isTimedHere(after) && not(mayHaveBeenRemoved(after)))
   }).orElse(madeHere(action) && not(empty(settledMoves(after))) && changed);
 };
 
-// a position from Lichess or another tab comes right after the times it was sent with
 const bringsItsOwnTime = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
   timePassed: (): boolean => true,
   pageLeft: (): boolean => true,
@@ -209,7 +209,6 @@ const bringsItsOwnTime = (action: OpenGameAction): boolean => unions.someCaseOf(
   playedElsewhere: (): boolean => true
 }).orElse(false);
 
-// the clock is read before anything is played, so a move pressed after the time is gone finds the game over
 const readingTheClockFirst = (now: () => number): Middleware<OpenGame, OpenGameAction> => open => next => action => {
   if (has(open.state.clock) && not(bringsItsOwnTime(action))) next(openGameChange.timePassed(now()));
   next(action);
@@ -234,7 +233,8 @@ export const openGame = (
   held.subscribe((previous, current, dispatch, action) => {
     const open = current();
     if (not(worthKeeping(previous, open, action))) return;
-    dispatch(keep({moves: settledMoves(open), ending: open.played.ending, timeLeft: open.clock?.left})
+    const timeLeft = maybe(open.clock).map(({left}) => left).orElse(undefined);
+    dispatch(keep({moves: settledMoves(open), ending: open.played.ending, timeLeft})
       .either(() => openGameChange.keepingTold(), openGameChange.keepingTold));
   });
   held.subscribe((previous, current, dispatch) => {

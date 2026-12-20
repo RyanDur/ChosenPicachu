@@ -2,6 +2,7 @@ import {has, maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {http, HTTPError} from '@transport';
+import {TimeLeft} from '../clock';
 import {bearing} from './bearing';
 import {FollowingChange, followingChange} from './followingChange';
 import {gameLines, Opponents, Standing} from './gameLines';
@@ -68,8 +69,9 @@ const listen = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => voi
   const stands = (opponents: Opponents, {moves, ending, timeLeft}: Standing): void => {
     if (has(ending)) following.dispatch(followingChange.finished());
     // a game without a clock, or with days for a move, comes with times that say nothing
-    const onTheClock = opponents.clock?.type === 'wholeGame';
-    tell({type: 'position', ...opponents, moves, ending, timeLeft: onTheClock ? timeLeft : undefined});
+    const onTheClock = maybe(opponents.clock).and(maybe(timeLeft))
+      .mBind(([clock, left]) => unions.someCaseOf(clock, 'type', {wholeGame: (): TimeLeft => left}));
+    tell({type: 'position', ...opponents, moves, ending, timeLeft: onTheClock.orElse(undefined)});
   };
 
   const hears = (line: string): void => {

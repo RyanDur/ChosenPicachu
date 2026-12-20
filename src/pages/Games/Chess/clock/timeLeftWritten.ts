@@ -1,3 +1,4 @@
+import {maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Side} from '../model';
 import {Clock} from './clocks';
@@ -16,11 +17,14 @@ const ofTheGame = (milliseconds: number): string => {
 const forAMove = (days: number): string => counted(days, 'days');
 
 const onTheClock = (clock: Clock, side: Side, left?: TimeLeft): string => unions.caseOf(clock, 'type', {
-  wholeGame: (whole): string => ofTheGame((left ?? timeLeft.atFirst(whole))[side]),
+  wholeGame: (whole): string => ofTheGame(maybe(left).orElse(timeLeft.atFirst(whole))[side]),
   eachMove: ({days}): string => forAMove(days)
 });
 
 const onACard = (clock: Clock, side: Side, left?: TimeLeft): string =>
-  `${onTheClock(clock, side, left)} ${clock.type === 'eachMove' ? 'for this move' : 'left'}`;
+  `${onTheClock(clock, side, left)} ${unions.caseOf(clock, 'type', {
+    wholeGame: (): string => 'left',
+    eachMove: (): string => 'for this move'
+  })}`;
 
 export const timeLeftWritten = {ofTheGame, forAMove, onTheClock, onACard};
