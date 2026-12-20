@@ -70,7 +70,7 @@ const over = schema.object({
     lastMoveAt: schema.number,
     lastFen: schema.string,
     moves: schema.string,
-    source: schema.string,
+    source: schema.nullable(schema.string),
     players: schema.object({required: {white: finishedSeat, black: finishedSeat}})
   },
   optional: {winner: side, ...lichessClock.finished}
@@ -111,7 +111,7 @@ const hiddenIn = (written: unknown): Maybe<string> => maybe(goingNow.decode(writ
 const endedAt = (lastFen: string, moves: string): Maybe<Position> => fen.readFrom(lastFen)
   .map((position): Position => ({...position, movesPlayed: moves.split(' ').filter(move => has(move)).length}));
 
-const staysListed = (opponent: Opponent, source: string): boolean => unions.caseOf(opponent, 'type', {
+const staysListed = (opponent: Opponent, source: string | null): boolean => unions.caseOf(opponent, 'type', {
   computer: (): boolean => true,
   person: (): boolean => source === 'friend'
 });
