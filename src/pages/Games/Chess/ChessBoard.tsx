@@ -33,9 +33,8 @@ export const ChessBoard: FC = () => {
       boardButtons.on(event.currentTarget, to).map(button => button.focus());
     });
   };
-  return <fieldset className={classes.of('chess-board wood-framed rounded-corners borderless', gameSetUp.boardTurned(kind))}
-    onKeyDown={keyPressed}
-    aria-describedby="chess-board-keys">
+  return <fieldset onKeyDown={keyPressed} aria-describedby="chess-board-keys"
+    className={classes.of('chess-board wood-framed rounded-corners borderless', gameSetUp.boardTurned(kind))}>
     <legend className="off-screen">The board</legend>
     <p className="off-screen" id="chess-board-keys">
       {mayMove

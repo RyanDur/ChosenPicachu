@@ -87,7 +87,8 @@ describe('playing a move in a game on Lichess', () => {
   const moves = `${lichess}/api/board/game/:id/move/:move`;
 
   const played = async (): Promise<string> => (await computerGame.play({
-    lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', move: {from: 'e2', to: 'e4'}
+    lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp',
+    id: 'Xe0KZgVJ', move: {from: 'e2', to: 'e4'}
   }).value).either(() => 'played', why => why);
 
   const answeredWith = async (status: number): Promise<string> => {

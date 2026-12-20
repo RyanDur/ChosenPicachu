@@ -23,6 +23,7 @@ type TheGame = {
 
 export const TheGame = createContext<TheGame>({
   id: '', kind: {type: 'local'}, played: game.start, hasCaughtUp: false, movesMadeHere: 0,
-  reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '', goTo: () => undefined, slideTo: () => undefined,
-  playing: false, playOrStop: () => undefined, warned: '', dispatch: () => undefined
+  reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '',
+  goTo: () => undefined, slideTo: () => undefined, playing: false, playOrStop: () => undefined,
+  warned: '', dispatch: () => undefined
 });
