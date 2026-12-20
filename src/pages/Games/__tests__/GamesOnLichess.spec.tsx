@@ -58,6 +58,15 @@ const signsOutAndBackInBeforeLichessAnswers = async (browser: FreshBrowser): Pro
   await waitFor(() => expect(sent).toHaveLength(1));
 };
 
+const playsOnInAnotherTabOnceLichessHasListedTheGame = async (): Promise<void> => {
+  const browser = aBrowserHolding(kept);
+  listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
+  opensTheDashboard(browser);
+  await chessDashboard.diagramSaid('The board after 2 moves');
+  keptGames.writeTo(browser.tab(), {...kept, moves: local.moves, lastPlayed: Date.now()});
+  await chessDashboard.diagramSaid('The board after 3 moves');
+};
+
 const firstCard = async () => within((await chessDashboard.cards('Your boards'))[0]);
 
 describe('a player’s games on Lichess', () => {
@@ -109,14 +118,9 @@ describe('a player’s games on Lichess', () => {
   });
 
   test('should follow play in another tab once Lichess has listed it', async () => {
-    const browser = aBrowserHolding(kept);
-    listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
-    opensTheDashboard(browser);
-    await chessDashboard.diagramSaid('The board after 2 moves');
+    await playsOnInAnotherTabOnceLichessHasListedTheGame();
 
-    keptGames.writeTo(browser.tab(), {...kept, moves: local.moves, lastPlayed: Date.now()});
-
-    expect(await chessDashboard.diagramSaid('The board after 3 moves')).toBeVisible();
+    expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 3 moves']);
     expect((await firstCard()).getByText('Computer to move')).toBeVisible();
   });
 
@@ -169,14 +173,8 @@ describe('a player’s games on Lichess', () => {
   });
 
   test('should still offer no Remove once another tab has played on', async () => {
-    const browser = aBrowserHolding(kept);
-    listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
-    opensTheDashboard(browser);
-    await chessDashboard.diagramSaid('The board after 2 moves');
+    await playsOnInAnotherTabOnceLichessHasListedTheGame();
 
-    keptGames.writeTo(browser.tab(), {...kept, moves: local.moves, lastPlayed: Date.now()});
-
-    await chessDashboard.diagramSaid('The board after 3 moves');
     expect((await firstCard()).queryByRole('button', {name: 'Remove'})).toBeNull();
   });
 
