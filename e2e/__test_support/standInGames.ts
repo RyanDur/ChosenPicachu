@@ -56,6 +56,16 @@ export const standInGames = {
     await context.route('**/lichess/api/challenge/ai', route =>
       route.fulfill({status: 201, json: {id, player: 'white'}}));
     await context.route('**/lichess/api/board/game/stream/*', route => route.continue({url: game.address}));
-    return {plays: game.plays};
+    const playersMoves = '**/lichess/api/board/game/*/move/*';
+    return {
+      plays: game.plays,
+      answersAMoveWith: (reply: string) => context.route(playersMoves, async route => {
+        await route.fulfill({json: {ok: true}});
+        game.plays(route.request().url().split('/').pop() ?? '');
+        game.plays(reply);
+      }),
+      turnsMovesAway: () => context.route(playersMoves, route =>
+        route.fulfill({status: 400, json: {error: 'Not your turn, or game already over'}}))
+    };
   }
 };

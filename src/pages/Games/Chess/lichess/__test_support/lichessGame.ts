@@ -77,4 +77,23 @@ const refuses = (lichess: string, token: string): void =>
       ? HttpResponse.json({error: 'no such token'}, {status: 401})
       : undefined));
 
-export const lichessGame = {state, full, streamsAt, answersWith, refuses};
+const movesAt = (lichess: string) => {
+  const sent: string[] = [];
+  const answers: ((answer: Response) => void)[] = [];
+  server.use(http.post(`${lichess}/api/board/game/:id/move/:move`, ({params}) => {
+    sent.push(String(params.move));
+    return new Promise<Response>(resolve => answers.push(resolve));
+  }));
+  const answered = async (answer: Response): Promise<void> => {
+    await waitFor(() => expect(answers).not.toHaveLength(0));
+    answers.splice(0).forEach(hear => hear(answer));
+  };
+  return {
+    sent,
+    takes: (): Promise<void> => answered(HttpResponse.json({ok: true})),
+    refuses: (status = 400): Promise<void> => answered(HttpResponse.json({error: 'no'}, {status})),
+    goesSilent: (): Promise<void> => answered(HttpResponse.error())
+  };
+};
+
+export const lichessGame = {movesAt, state, full, streamsAt, answersWith, refuses};

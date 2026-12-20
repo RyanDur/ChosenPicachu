@@ -94,8 +94,8 @@ describe('the board of a game against the computer', () => {
     expect(await chessBoard.heard()).toBe('Your move.');
   });
 
-  test('should leave a piece where it is when the player presses it', async () => {
-    opensTheBoardWith(asWhite);
+  test('should leave a piece where it is when the player presses it on the computer’s move', async () => {
+    opensTheBoardWith({...asWhite, side: 'black'});
 
     await chessBoard.press('g1');
 

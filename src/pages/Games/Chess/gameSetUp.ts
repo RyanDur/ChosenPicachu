@@ -1,7 +1,7 @@
-import {Maybe} from '@ryandur/sand';
+import {Maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {GameKind} from './kept';
-import {pieces, Reading, Side} from './model';
+import {pieces, Reading, Side, Voice} from './model';
 
 type Seated = {readonly side: Side; readonly name: string; readonly color?: Side};
 
@@ -30,6 +30,11 @@ const isPlayedHere = (kind: GameKind): boolean => unions.caseOf(kind, 'type', {
   computer: (): boolean => false
 });
 
+const mayMove = (kind: GameKind, reading: Reading): boolean => unions.caseOf(kind, 'type', {
+  local: (): boolean => not(reading.hasEnded()),
+  computer: ({side}): boolean => reading.isToMove(side)
+});
+
 const gameNamed = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   local: (): string => 'A game of chess for two players at this screen',
   computer: (): string => 'A game of chess against the computer'
@@ -55,10 +60,16 @@ const said = (kind: GameKind, reading: Reading): string => unions.someCaseOf(kin
     : `${turnAgainstTheComputer(side, reading)} You play ${side}.`
 }).orElse(reading.said());
 
+const againstTheComputer = (player: Side, reading: Reading): Voice => ({
+  mover: ({side, kind}) => `${side === player ? 'You' : 'The computer'}, ${kind}`,
+  castler: side => side === player ? 'You castle' : 'The computer castles',
+  standing: reading.hasEnded() ? reading.said() : turnAgainstTheComputer(player, reading)
+});
+
 const heard = (kind: GameKind, reading: Reading): string => unions.someCaseOf(kind, 'type', {
-  computer: ({side}): string => reading.hasEnded() ? reading.said() : turnAgainstTheComputer(side, reading)
+  computer: ({side}): string => reading.heardIn(againstTheComputer(side, reading))
 }).orElse(reading.heard());
 
 export const gameSetUp = {
-  title, tags, toMove, removalAsked, isPlayedHere, gameNamed, sideAtTheBottom, seats, said, heard
+  title, tags, toMove, removalAsked, isPlayedHere, mayMove, gameNamed, sideAtTheBottom, seats, said, heard
 };

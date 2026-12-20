@@ -82,3 +82,49 @@ describe('starting a game against Lichess’s computer', () => {
     expect(await whyNot()).toBe('refused');
   });
 });
+
+describe('playing a move in a game on Lichess', () => {
+  const moves = `${lichess}/api/board/game/:id/move/:move`;
+
+  const played = async (): Promise<string> => (await computerGame.play({
+    lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', move: {from: 'e2', to: 'e4'}
+  }).value).either(() => 'played', why => why);
+
+  const answeredWith = async (status: number): Promise<string> => {
+    server.use(http.post(moves, () => HttpResponse.json({error: 'no'}, {status})));
+    return await played();
+  };
+
+  test('should send the move to its game, as the player', async () => {
+    const sent: unknown[] = [];
+    server.use(http.post(moves, ({params, request}) => {
+      sent.push({...params, authorization: request.headers.get('authorization')});
+      return HttpResponse.json({ok: true});
+    }));
+
+    expect(await played()).toBe('played');
+    expect(sent).toEqual([{id: 'Xe0KZgVJ', move: 'e2e4', authorization: 'Bearer lio_madeUp'}]);
+  });
+
+  test('should say Lichess refused when it turns the move away', async () => {
+    expect(await answeredWith(400)).toBe('refused');
+  });
+
+  test('should say Lichess is busy when it asks for a wait', async () => {
+    expect(await answeredWith(429)).toBe('busy');
+  });
+
+  test('should say the sign-in has ended when Lichess no longer takes the token', async () => {
+    expect(await answeredWith(401)).toBe('signInEnded');
+  });
+
+  test('should not say the move was refused when Lichess is in trouble, since it may have been played', async () => {
+    expect(await answeredWith(502)).toBe('silent');
+  });
+
+  test('should say Lichess is silent when it cannot be reached', async () => {
+    server.use(http.post(moves, () => HttpResponse.error()));
+
+    expect(await played()).toBe('silent');
+  });
+});

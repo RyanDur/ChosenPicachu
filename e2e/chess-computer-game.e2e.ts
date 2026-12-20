@@ -105,3 +105,32 @@ test('a game goes on in a second tab when the first one closes', async ({page, c
   await expect(says(other, 'Your move. You play white.')).toBeVisible();
   await expect(chessGame.square(other, 'e5')).toHaveAccessibleName('e5, black pawn');
 });
+
+test('a player makes a move, and the computer answers it', async ({page, context}) => {
+  const game = await standInGames.opensFor(context);
+  await game.answersAMoveWith('g8f6');
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page);
+  await startsAGame(page);
+
+  await chessGame.square(page, 'e2').click();
+  await chessGame.square(page, 'e4').click();
+
+  await expect(chessGame.square(page, 'f6')).toHaveAccessibleName('f6, black knight');
+  await expect(pawnOnE4(page)).toBeVisible();
+  await expect(says(page, 'Your move. You play white.')).toBeVisible();
+});
+
+test('a move Lichess turns away goes back, and the page says so', async ({page, context}) => {
+  const game = await standInGames.opensFor(context);
+  await game.turnsMovesAway();
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page);
+  await startsAGame(page);
+
+  await chessGame.square(page, 'e2').click();
+  await chessGame.square(page, 'e4').click();
+
+  await expect(page.getByRole('paragraph').filter({hasText: 'Lichess did not allow that move'})).toBeVisible();
+  await expect(chessGame.square(page, 'e2')).toHaveAccessibleName('e2, white pawn');
+});
