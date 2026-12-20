@@ -120,6 +120,14 @@ describe('reading what is said in a game', () => {
     expect(await gameChat.says('Lichess is busy, so earlier lines may be missing.')).toBeVisible();
   });
 
+  test('should say earlier lines may be missing when Lichess sent something unreadable', async () => {
+    const {chat} = await opensTheGame();
+
+    await chat.answersOddly(1);
+
+    expect(await gameChat.says('Lichess sent something unreadable, so earlier lines may be missing.')).toBeVisible();
+  });
+
   test('should be what hiding the details hides, with the moves', async () => {
     const {chat} = await opensTheGame();
 

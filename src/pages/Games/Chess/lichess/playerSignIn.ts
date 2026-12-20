@@ -22,6 +22,7 @@ import {requests} from './requests';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 import {ColorAsked, sideToPlay} from './sideToPlay';
+import {whyLinesMissing} from './whyLinesMissing';
 import {WhyNotKnown} from './whyNotKnown';
 
 type SignedInSeat = {readonly type: 'signedIn'; readonly who: KeptSignIn; readonly isApproving: boolean};
@@ -284,7 +285,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     readsChat(following)
       .onSuccess(said => tells({lines: gameChat.between(names, said)}))
       .onFailure(why => {
-        if (why !== 'withheld') tells({lines: [], missing: why});
+        if (whyLinesMissing.isOne(why)) tells({lines: [], missing: why});
       });
   };
 

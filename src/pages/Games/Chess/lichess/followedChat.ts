@@ -3,11 +3,12 @@ import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {ChatChange, chatChange} from './chatChange';
 import {gameChat, Said} from './gameChat';
+import {whyLinesMissing, WhyLinesMissing} from './whyLinesMissing';
 import {WhyNotKnown} from './whyNotKnown';
 
 export type WhyNotWhole = WhyNotKnown | 'signedOut';
 
-export type ChatHeard = {readonly lines: readonly Said[]; readonly missing?: WhyNotWhole};
+export type ChatHeard = {readonly lines: readonly Said[]; readonly missing?: WhyLinesMissing};
 
 type Asked = {
   readonly reads: () => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
@@ -53,7 +54,7 @@ export const followedChat = ({reads, tell}: Asked): FollowedChat => {
 
   const refused = (why: WhyNotWhole | 'withheld'): void => {
     chat.dispatch(chatChange.refused());
-    if (why !== 'withheld') tell({lines: chat.state.lines, missing: why});
+    if (whyLinesMissing.isOne(why)) tell({lines: chat.state.lines, missing: why});
   };
 
   const asks = (): void => {
