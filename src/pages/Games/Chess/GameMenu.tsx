@@ -1,7 +1,8 @@
-import {FC, MouseEvent} from 'react';
+import {FC, MouseEvent, ReactNode} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Entry, Item, itemLinkLook, Menu} from '@components/Menu';
+import {unions} from '@components/unions';
 import {CarriedLink} from '@navigation/carried-link';
 import {game, GameAction, pieces} from './model';
 import {useChessGame} from './Context';
@@ -49,12 +50,12 @@ export const GameMenu: FC = () => {
       {not(playedHere || reading.hasEnded()) && <Entry>
         <Item className="sub-title" onClick={chooses(resigns)}>Resign</Item>
       </Entry>}
-      {playedHere && reading.hasEnded() && <Entry>
-        <CarriedLink className={linkLook} to={chessPlaces.toGame(chessPlaces.newGame)}
-          leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>
-      </Entry>}
-      {kind.type === 'computer' && reading.hasEnded() && <Entry>
-        <PlayTheComputerAgain level={kind.level} side={kind.side} onClick={closesItsMenu}/>
+      {reading.hasEnded() && <Entry>
+        {unions.caseOf(kind, 'type', {
+          local: (): ReactNode => <CarriedLink className={linkLook} to={chessPlaces.toGame(chessPlaces.newGame)}
+            leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>,
+          computer: (): ReactNode => <PlayTheComputerAgain onClick={closesItsMenu}/>
+        })}
       </Entry>}
       <Entry>
         <CarriedLink className={linkLook} to={chessPlaces.dashboard}
