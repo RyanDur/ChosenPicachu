@@ -254,10 +254,16 @@ const theRunnersStorage = ['localStorage', 'sessionStorage'].map(name => ({
   message: `No ${name} of the runner's window in a spec: every spec would share it. Build a page with freshBrowser from ` +
     '@__test_support/freshBrowser and pass it to TestApp.'
 }));
+const theRunnersAddress = ['location', 'history'].map(name => ({
+  name,
+  message: `No ${name} of the runner's window in a spec: the app is never at that address. Read appAddress, or build a page ` +
+    'with freshBrowser from @__test_support/freshBrowser.'
+}));
+const theRunners = [...theRunnersStorage, ...theRunnersAddress];
 const aBrowserForEachSpec = {
-  'no-restricted-globals': ['error', ...theRunnersStorage],
+  'no-restricted-globals': ['error', ...theRunners],
   'no-restricted-properties': ['error', ...['window', 'globalThis', 'self'].flatMap(object =>
-    theRunnersStorage.map(({name, message}) => ({object, property: name, message})))]
+    theRunners.map(({name, message}) => ({object, property: name, message})))]
 };
 
 const refsRestricted = {

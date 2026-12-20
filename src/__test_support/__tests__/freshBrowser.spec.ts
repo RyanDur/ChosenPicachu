@@ -104,6 +104,18 @@ describe('a fresh browser', () => {
     expect(heard).toEqual(['theme']);
   });
 
+  test('should tell only the tab that moves through its history', () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    const moved: string[] = [];
+    page.addEventListener('popstate', () => moved.push('this tab'));
+    browser.tab().addEventListener('popstate', () => moved.push('another tab'));
+
+    page.movesThroughHistory();
+
+    expect(moved).toEqual(['this tab']);
+  });
+
   test('should share what is stored between its tabs', () => {
     const browser = freshBrowser();
 

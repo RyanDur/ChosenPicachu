@@ -1,6 +1,7 @@
 import {isInaccessible, screen, within} from '@testing-library/react';
 import {not} from '@ryandur/sand';
 import userEvent from '@testing-library/user-event';
+import {siteLinks} from '@__test_support/siteLinks';
 
 const article = (): HTMLElement => screen.getByRole('article');
 const drawing = (): HTMLElement => within(article()).getByRole('figure', {name: /^A page, pulled apart\./});
@@ -30,5 +31,5 @@ export const homePage = {
   },
   sourcesLinked: (): string[] => within(screen.getByRole('main')).getAllByRole('link')
     .map(link => link.getAttribute('href') ?? '')
-    .filter(source => new URL(source, window.location.href).origin !== window.location.origin)
+    .filter(siteLinks.leadsAway)
 };

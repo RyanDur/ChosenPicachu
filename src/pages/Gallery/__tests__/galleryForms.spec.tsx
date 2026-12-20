@@ -1,4 +1,5 @@
 import {render, waitFor} from '@testing-library/react';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
 import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
@@ -7,12 +8,9 @@ import {searchPage} from '@pages/Gallery/Search/__test_support';
 import {pageControl} from '@pages/Gallery/PageControl/__test_support';
 import {galleryForms} from '../galleryForms';
 
-const historyMovesBackBeforeReactDrawsTheMove = (): void => {
-  window.history.pushState(null, '', '#moved');
-  window.history.back();
-};
+const {addEventListener, movesThroughHistory: historyMovesBackBeforeReactDrawsTheMove} = freshBrowser().tab();
 
-beforeAll(() => galleryForms(window).putBackOnBackAndForward());
+beforeAll(() => galleryForms({document, addEventListener}).putBackOnBackAndForward());
 
 describe('moving back through history', () => {
   test('the gallery search drops words typed and shows the address\'s words', async () => {
