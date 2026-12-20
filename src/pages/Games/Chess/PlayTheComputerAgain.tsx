@@ -1,9 +1,9 @@
-import {FC, MouseEvent, useEffect, useEffectEvent} from 'react';
+import {FC, MouseEvent} from 'react';
 import {Item} from '@components/Menu';
 import {unions} from '@components/unions';
 import {game} from './model';
 import {useChessGame} from './Context';
-import {starts, useComputerGame} from './starting';
+import {useComputerGame} from './starting';
 
 type PlayTheComputerAgainProps = {
   readonly onClick: (event: MouseEvent<HTMLButtonElement>) => void;
@@ -11,15 +11,13 @@ type PlayTheComputerAgainProps = {
 
 export const PlayTheComputerAgain: FC<PlayTheComputerAgainProps> = ({onClick}) => {
   const {kind, dispatch} = useChessGame();
-  const {start, asksFor} = useComputerGame();
-  const explains = useEffectEvent((because: string) => dispatch(game.explained(because)));
-
-  useEffect(() => {
-    starts.whyFailed(start).map(because => explains(because));
-  }, [start]);
+  const {asksFor} = useComputerGame();
+  const explains = (because: string): void => dispatch(game.explained(because));
 
   return <Item className="sub-title" onClick={event => {
     onClick(event);
-    unions.someCaseOf(kind, 'type', {computer: ({level, side}): void => asksFor({level, color: side})});
+    unions.someCaseOf(kind, 'type', {
+      computer: ({level, side}): void => asksFor({level, color: side}, explains)
+    });
   }}>Play again</Item>;
 };

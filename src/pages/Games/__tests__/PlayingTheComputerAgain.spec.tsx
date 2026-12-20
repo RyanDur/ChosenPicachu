@@ -2,7 +2,9 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {movesCardFold} from '../Chess/__test_support/movesCardFold';
 import {newGame} from '../Chess/__test_support/newGame';
+import {stepsUnderTheBoard} from '../Chess/__test_support/stepsUnderTheBoard';
 import {KeptGame, keptGames} from '../Chess/kept';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
@@ -78,6 +80,22 @@ describe('playing the computer again', () => {
 
     await waitFor(async () => expect(await chessBoard.heard())
       .toBe('Lichess did not answer, so no game opened here. Try again in a minute.'));
+  });
+
+  test('should be heard once when Lichess does not start one, though the details are hidden and shown since', async () => {
+    const busy = 'Lichess is busy. Try again in a minute.';
+    newGame.lichessAnswers(429);
+    await opensTheBoardOf(finished);
+    await chessBoard.chooseFromTheMenu('Play again');
+    await waitFor(async () => expect(await chessBoard.heard()).toBe(busy));
+    await stepsUnderTheBoard.presses('Back one move');
+    await waitFor(async () => expect(await chessBoard.heard()).not.toBe(busy));
+    const heardSince = await chessBoard.heard();
+
+    await movesCardFold.hides();
+    await movesCardFold.shows();
+
+    expect(await chessBoard.heard()).toBe(heardSince);
   });
 
   test('should ask Lichess once, however often the player chooses it', async () => {

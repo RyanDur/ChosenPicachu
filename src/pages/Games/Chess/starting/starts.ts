@@ -43,9 +43,10 @@ const reasons: Record<WhyNotStarted, Maybe<string>> = {
   signedOut: nothing()
 };
 
-const whyFailed = (start: Start): Maybe<string> =>
-  unions.someCaseOf(start, 'type', {failed: ({why}): Maybe<string> => reasons[why]}).mBind(because => because);
+const reasonFor = (why: WhyNotStarted): Maybe<string> => reasons[why];
 
-const said = (start: Start): string => whyFailed(start).orElse(keptWhere);
+const said = (start: Start): string => unions.someCaseOf(start, 'type', {
+  failed: ({why}): Maybe<string> => reasonFor(why)
+}).mBind(because => because).orElse(keptWhere);
 
-export const starts = {initial, reduce, asked, opened, failed, isAsking, whenOpened, whyFailed, said};
+export const starts = {initial, reduce, asked, opened, failed, isAsking, whenOpened, reasonFor, said};
