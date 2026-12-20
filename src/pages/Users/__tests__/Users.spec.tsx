@@ -657,7 +657,8 @@ describe('the users page', () => {
     const person = aUser();
     setupUsersResponse([person]);
     const removal = userRemovalHeld(person.id, []);
-    render(<TestApp at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: person.id, mode: 'view'})}`}/>);
+    render(<TestApp cameFrom={Paths.home}
+      at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: person.id, mode: 'view'})}`}/>);
     await userForm.showing(person);
     await usersTable.remove(profile.fullName(person));
     await site.followRail('Practice');
@@ -665,8 +666,11 @@ describe('the users page', () => {
 
     removal.answer();
     await removal.rosterAnswered;
+    await site.followRail('Record');
+    await site.arrivedAt('Record');
+    await appAddress.back();
 
-    expect(appAddress.shown()).not.toContain(Paths.users);
+    expect(await site.arrivedAt('Practice')).toBeInTheDocument();
   });
 
   test('a cloned user stands once more in the roster', async () => {
