@@ -35,6 +35,8 @@ export type Following = {readonly type: 'nobody'} | {readonly type: 'needsApprov
 
 export type Question = 'whoIsOnline' | 'ratings' | 'lastPlayed';
 
+type SearchField = {readonly visit: string; readonly unwritten?: string};
+
 export type FriendsKnown = {
   readonly player: string;
   readonly listing: Listing;
@@ -48,6 +50,7 @@ export type FriendsKnown = {
   readonly whyNotRated: Maybe<WhyNotFound>;
   readonly following: Following;
   readonly timesFollowed: number;
+  readonly searchField: SearchField;
 };
 
 export type Change =
@@ -64,7 +67,8 @@ export type Change =
   | {readonly type: 'notRated'; readonly why: WhyNotFound}
   | {readonly type: 'following'; readonly following: Following}
   | {readonly type: 'followed'; readonly name: string}
-  | {readonly type: 'searchChanged'}
+  | {readonly type: 'typed'; readonly text: string}
+  | {readonly type: 'addressChanged'; readonly visit: string}
   | {readonly type: 'tabLeft'};
 
 export type FriendsChange = {readonly player: string; readonly change: Change};
@@ -84,6 +88,7 @@ const nothingSearched = (): Pick<
 
 const atFirst = (player: string): FriendsKnown => ({
   player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing(), unanswered: [],
+  searchField: {visit: ''},
   ...nobodySeen(), ...nothingSearched()
 });
 
@@ -106,7 +111,8 @@ const withTheNewFriend = (known: FriendsKnown, name: string): FriendsKnown => {
 const followed = (known: FriendsKnown, name: string): FriendsKnown => ({
   ...withTheNewFriend(known, name),
   ...known.following.type === 'asking' && {
-    following: {type: 'followed', name}, timesFollowed: known.timesFollowed + 1
+    following: {type: 'followed', name}, timesFollowed: known.timesFollowed + 1,
+    searchField: {...known.searchField, unwritten: ''}
   }
 });
 
@@ -133,8 +139,11 @@ const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKno
     notRated: ({why}): FriendsKnown => ({...known, whyNotRated: some(why), unanswered: newest(known, 'ratings')}),
     following: ({following}): FriendsKnown => ({...known, following}),
     followed: ({name}): FriendsKnown => followed(known, name),
-    searchChanged: (): FriendsKnown =>
-      ({...known, following: known.following.type === 'asking' ? known.following : nobodyFollowed}),
+    typed: ({text}): FriendsKnown => ({
+      ...known, searchField: {...known.searchField, unwritten: text},
+      following: known.following.type === 'asking' ? known.following : nobodyFollowed
+    }),
+    addressChanged: ({visit}): FriendsKnown => ({...known, searchField: {visit}}),
     tabLeft: (): FriendsKnown => ({...known, ...nobodySeen(), ...nothingSearched()})
   });
 };
@@ -206,6 +215,7 @@ export const friendsKnown = {
   notRated: (why: WhyNotFound): Change => ({type: 'notRated', why}),
   following: (following: Following): Change => ({type: 'following', following}),
   followed: (name: string): Change => ({type: 'followed', name}),
-  searchChanged: (): Change => ({type: 'searchChanged'}),
+  typed: (text: string): Change => ({type: 'typed', text}),
+  addressChanged: (visit: string): Change => ({type: 'addressChanged', visit}),
   tabLeft: (): Change => ({type: 'tabLeft'})
 };

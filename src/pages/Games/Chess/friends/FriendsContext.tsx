@@ -1,16 +1,16 @@
-import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer, useState} from 'react';
-import {has, Maybe, not, nothing, some} from '@ryandur/sand';
+import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
+import {useLocation} from 'react-router';
+import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
+import {useSettledAt} from '@navigation/settled';
 import {asked} from '../asked';
 import {chessPlaces} from '../chessPlaces';
+import {useWrittenOnceStill} from '../useWrittenOnceStill';
 import {playersOnLichess, usePlayer, WhyNoFriends, WhyNotFollowed, WhyNotKnown} from '../lichess';
 import {friendPages} from './friendPages';
 import {Change, Following, friendsKnown, LastPlayed, WhyMissing} from './friendsKnown';
 import {TheFriends} from './theFriends';
 import {useFriendsAsked} from './useFriendsAsked';
-import {useOnceStill} from './useOnceStill';
-
-const typingPause = 300;
 
 const searchNames = [...chessPlaces.friendsSearchNames, ...chessPlaces.friendsPageNames];
 
@@ -50,12 +50,16 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const known = friendsKnown.about(held, player);
   const listed = friendsKnown.listedIn(known);
   const mayAsk = isShown && friendsPermission('follow:read') === 'given';
-  const [field, setField] = useState({typed: written, wrote: written});
-  if (field.wrote !== written) setField({typed: written, wrote: written});
-  const search = field.typed.trim();
+  const location = useLocation();
+  const {key: visit} = location;
+  const settledAt = useSettledAt();
+  const {searchField} = known;
+  if (searchField.visit !== visit) dispatch(friendsKnown.told(player, friendsKnown.addressChanged(visit)));
+  const {unwritten} = searchField;
+  const typed = maybe(unwritten).orElse(written);
+  const search = typed.trim();
   const page = search === written ? pageAsked : 1;
-  const still = useOnceStill(field.typed, typingPause);
-  const mayAskForThese = mayAsk && still === field.typed;
+  const mayAskForThese = mayAsk && search === written;
   const shown = mayAskForThese ? friendPages.opened(friendsKnown.matching(known, search), page).shown : [];
   const found = mayAskForThese ? friendsKnown.notFollowedYet(known, search) : [];
   const mayFind = mayAskForThese && known.listing.type === 'listed' && playersOnLichess.canBeSearchedFor(written);
@@ -109,9 +113,6 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
       .onFailure(why => hears(friendsKnown.notRated(why)));
   });
 
-  // React cannot redraw at once from inside an effect
-  const clearsTheSearch = useEffectEvent((): void => without(searchNames, {replace: true, flushSync: false}));
-
   const tells = (change: Change): void => dispatch(friendsKnown.told(player, change));
 
   const follow = (name: string): void => {
@@ -125,23 +126,20 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
       .onFailure(why => tells(friendsKnown.following(afterARefusal[why](name))));
   };
 
-  const writes = (typed: string): void => {
-    const words = typed.trim();
-    if (words === field.wrote) return;
-    setField({typed, wrote: words});
+  // React cannot redraw at once from inside an effect, where the search is written once still
+  const writesTheAddress = (words: string): void => {
+    if (words === written) return;
     if (has(words)) return keep(
-      {'games-friends-search': typed}, {without: chessPlaces.friendsPageNames, replace: true, flushSync: false}
+      {'games-friends-search': words}, {without: chessPlaces.friendsPageNames, replace: true, flushSync: false}
     );
     without(searchNames, {replace: true, flushSync: false});
   };
-  const writesOnceStill = useEffectEvent(writes);
-
-  const types = (typed: string): void => {
-    tells(friendsKnown.searchChanged());
-    setField({...field, typed});
+  const writes = (): void => {
+    if (settledAt(location)) maybe(unwritten).map(text => writesTheAddress(text.trim()));
   };
+  useWrittenOnceStill(writes, unwritten);
+  const clearsTheSearch = useEffectEvent(writes);
 
-  useEffect(() => writesOnceStill(still), [still]);
   useEffect(() => mayAsk ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAsk]);
   useEffect(() => mayAsk
     ? () => dispatch(friendsKnown.told(player, friendsKnown.tabLeft()))
@@ -154,9 +152,11 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
     if (known.timesFollowed > 0) clearsTheSearch();
   }, [known.timesFollowed]);
 
-  const leavesTheSearch = (): void => writes(field.typed);
+  const types = (text: string): void => tells(friendsKnown.typed(text));
 
-  return <TheFriends.Provider value={{known, typed: field.typed, search, page, follow, types, leavesTheSearch}}>
+  return <TheFriends.Provider value={{
+    known, typed, search, page, follow, types, leavesTheSearch: writes
+  }}>
     {children}
   </TheFriends.Provider>;
 };

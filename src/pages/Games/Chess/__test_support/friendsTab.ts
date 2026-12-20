@@ -38,6 +38,20 @@ const searchesFor = async (words: string): Promise<void> => {
 
 const keepsTyping = async (letters: string): Promise<void> => userEvent.type(await field(), letters);
 
+const typesAt = async (caret: number, letters: string): Promise<void> =>
+  userEvent.type(await field(), letters, {initialSelectionStart: caret, initialSelectionEnd: caret});
+
+const typesWhereTheCaretIs = async (letters: string): Promise<void> => {
+  await field();
+  await userEvent.keyboard(letters);
+};
+
+const goesBackWhileTyping = async (): Promise<void> => {
+  const back = screen.getByRole('button', {name: 'browser back'});
+  back.addEventListener('mousedown', press => press.preventDefault(), {once: true});
+  await userEvent.click(back);
+};
+
 const leavesTheSearch = async (): Promise<void> => {
   await field();
   await userEvent.tab();
@@ -49,6 +63,9 @@ export const friendsTab = {
   field,
   searchesFor,
   keepsTyping,
+  typesAt,
+  typesWhereTheCaretIs,
+  goesBackWhileTyping,
   leavesTheSearch,
   followButton,
   offered: (): (string | null)[] =>
