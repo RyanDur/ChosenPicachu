@@ -104,7 +104,6 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     unions.someCaseOf(player.state.seat, 'type', {signedIn: ({who}): KeptSignIn => who})
       .mBind(who => maybe(who.name === name && who.token !== token ? who : undefined));
 
-  // signing in again in another tab takes back the token this tab follows with
   const followsAs = (who: KeptSignIn, {following, tell, stopping}: Followed): void => {
     const stops = followedGame.listen({...following, token: who.token, rest}, news => {
       if (news.type !== 'signInEnded') return tell(news);

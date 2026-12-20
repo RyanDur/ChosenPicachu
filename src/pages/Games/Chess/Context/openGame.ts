@@ -87,7 +87,6 @@ const broughtUpTo = (open: OpenGame, moves: readonly Move[]): OpenGame => {
 const openedAt = (open: OpenGame, moves: readonly Move[]): OpenGame =>
   ({...open, played: {...game.comeBackTo({moves}), place: open.played.place}});
 
-// the first position says how the game stands, and the ones after it say what was played
 const followed = (open: OpenGame, {moves}: Followed): OpenGame => {
   const isFirst = not(open.hasHeardFromLichess) && open.played.lastHappening.type === 'started';
   const changes = not(areSameMoves(open.played.moves, moves));
