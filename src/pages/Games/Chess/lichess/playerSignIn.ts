@@ -270,9 +270,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     listsGames: asked => readsAsThePlayer<GamesListed, WhyNotListed>(({token, name}) =>
       gamesOnLichess.list({...asked, lichessRequests, token, name})),
     friendsPermission: () => permissionIn(player.state.seat),
-    listsFriends: asked => asThePlayer<FriendsListed, WhyNoFriends>(({token}) =>
+    listsFriends: asked => readsAsThePlayer<FriendsListed, WhyNoFriends>(({token}) =>
       friendsOnLichess.list({...asked, lichessRequests, token})),
-    lastPlayedWith: asked => asThePlayer<Maybe<number>, WhyNotKnown>(({token, name}) =>
+    lastPlayedWith: asked => readsAsThePlayer<Maybe<number>, WhyNotKnown>(({token, name}) =>
       friendsOnLichess.lastPlayedWith({...asked, lichessRequests, token, name})),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());
