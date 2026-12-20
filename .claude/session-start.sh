@@ -2,6 +2,7 @@
 # GitHub Actions sets CI, and its runners, where claude-code-action runs this hook, have no direnv.
 [ -n "$CLAUDE_ENV_FILE" ] && [ -z "$CI" ] || exit 0
 tell() {
+  set -- "$notice${notice:+${1:+ }}$1"
   if command -v jq >/dev/null; then
     jq -n --arg m "$1" '{systemMessage: $m, hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $m}}'
   else
@@ -9,10 +10,15 @@ tell() {
   fi
   exit 0
 }
-if git rev-parse --git-dir >/dev/null 2>&1; then
-  [ -z "$(git config --get core.hooksPath)" ] && git config --local core.hooksPath .githooks
-  hooks=$(git config --get core.hooksPath)
-  [ "$hooks" = .githooks ] || printf '%s\n' "core.hooksPath is $hooks, so .githooks/pre-push will not refuse a push behind origin/main. Call it from your own hooks, or check with git merge-base --is-ancestor origin/main HEAD before each push." >&2
+notice=
+if [ -f .githooks/pre-push ] && hooks=$(git rev-parse --git-path hooks 2>/dev/null); then
+  if [ -n "$(git config --get core.hooksPath)" ]; then
+    notice="core.hooksPath is $(git config --get core.hooksPath), so the pre-push check that refuses a branch behind origin/main is not installed. Before each push, run git fetch origin main && git merge-base --is-ancestor origin/main HEAD."
+  elif [ ! -e "$hooks/pre-push" ] || grep -q 'up-to-date rule' "$hooks/pre-push"; then
+    mkdir -p "$hooks" && cp .githooks/pre-push "$hooks/pre-push" && chmod +x "$hooks/pre-push"
+  else
+    notice="$hooks/pre-push is your own, so the pre-push check that refuses a branch behind origin/main is not installed. Call .githooks/pre-push from it, or run git merge-base --is-ancestor origin/main HEAD before each push."
+  fi
 fi
 command -v direnv >/dev/null || tell "direnv not found, so Node is not pinned to .nvmrc. Install direnv, run direnv allow, and restart the session."
 # direnv writes no export when the inherited DIRENV_* say this .envrc is already loaded, as they do in a terminal with its hook.
@@ -20,3 +26,4 @@ error=$(env -u DIRENV_DIR -u DIRENV_DIFF -u DIRENV_WATCHES -u DIRENV_FILE direnv
   || { rm -f "$CLAUDE_ENV_FILE.direnv"; tell "direnv could not load .envrc, so Node is not pinned to .nvmrc: $(printf %s "$error" | sed $'s/\x1b\[[0-9;]*m//g')"; }
 cat "$CLAUDE_ENV_FILE.direnv" >>"$CLAUDE_ENV_FILE"
 rm -f "$CLAUDE_ENV_FILE.direnv"
+[ -z "$notice" ] || tell ""
