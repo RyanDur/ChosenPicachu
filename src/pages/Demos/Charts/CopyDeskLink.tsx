@@ -2,8 +2,7 @@ import {FC} from 'react';
 import {asyncTryCatch, maybe} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {DeskCopy, deskCopy} from './deskCopy';
-import {useDeskCopy} from './useDeskCopy';
+import {DeskCopy, deskCopy, useDeskCopy} from './deskCopy';
 import {useDeskLink} from './useDeskLink';
 
 const offer = 'copy the link to this desk';
