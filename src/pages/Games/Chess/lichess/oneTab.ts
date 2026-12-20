@@ -16,16 +16,17 @@ const inTurn = (locks: Locks, game: string, {follow, waits}: Turn): () => void =
   turnOver.signal.addEventListener('abort', () => void turn.close());
   leaving.signal.addEventListener('abort', () => turnOver.abort());
   const taken = () => {
+    if (leaving.signal.aborted) return;
     leaving.signal.addEventListener('abort', follow(() => turnOver.abort()));
     return turn.closed;
   };
   const waitsItsTurn = (): void => {
+    if (leaving.signal.aborted) return;
     waits();
     asyncResult(locks.request(name, {signal: leaving.signal}, taken));
   };
   // a browser refuses a request that has both `ifAvailable` and a `signal`
-  asyncResult(locks.request(name, {ifAvailable: true}, lock =>
-    leaving.signal.aborted ? undefined : maybe(lock).either(taken, waitsItsTurn)));
+  asyncResult(locks.request(name, {ifAvailable: true}, lock => maybe(lock).either(taken, waitsItsTurn)));
   return () => leaving.abort();
 };
 
