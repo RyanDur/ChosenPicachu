@@ -36,7 +36,7 @@ describe('the rules for each kind of file', () => {
   });
 
   test('should be found for the files a session changed', () => {
-    expect(rulesByFile.covering(['src/pages/Games/Games.css'])).toEqual(['.claude/rules/architecture.md', '.claude/rules/styles.md']);
+    expect(rulesByFile.covering(['src/pages/Games/GamesRoom.css'])).toEqual(['.claude/rules/architecture.md', '.claude/rules/styles.md']);
   });
 
   test('should be none for a file no rule covers', () => {
