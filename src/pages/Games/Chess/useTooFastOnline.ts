@@ -1,5 +1,6 @@
 import {nothing} from '@ryandur/sand';
-import {clocks, useClockChosen} from './clock';
+import {clocks} from './clock';
+import {useNewGameClock} from './newGameClock';
 import {useNewGame} from './useNewGame';
 
 type TooFastOnline = {
@@ -12,7 +13,7 @@ const tooFastSaid = 'Too fast for an online game.';
 
 export const useTooFastOnline = (): TooFastOnline => {
   const {players} = useNewGame();
-  const {clock} = useClockChosen();
+  const {clock} = useNewGameClock();
   const enough = players === '1' ? clocks.enoughOnline(clock) : nothing();
   return {
     isTooFast: enough.map(() => true).orElse(false),
