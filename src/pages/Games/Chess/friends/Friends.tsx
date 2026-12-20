@@ -21,7 +21,7 @@ export const Friends: FC = () => {
       </section>
       {needsApproval
         ? <ApprovalQuestion>Lichess has not told this site who you follow. Continue to Lichess, and it asks you whether
-          this site may read that.</ApprovalQuestion>
+          this site may read that, and follow players for you.</ApprovalQuestion>
         : <>
           <output className={has(said) ? 'paragraph' : 'off-screen'}>{said}</output>
           <output id={searchSaidId} className={has(search.said) ? 'caption' : 'off-screen'}>{search.said}</output>

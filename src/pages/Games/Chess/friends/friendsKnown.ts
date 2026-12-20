@@ -1,4 +1,4 @@
-import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {
   type Friend, type FriendsListed, lichessIds, type Now, type NowByName, type RatedByName, type WhyNoFriends,
@@ -151,6 +151,11 @@ const notFollowedYet = (known: FriendsKnown, search: string): readonly Friend[] 
     .map((name): Friend => maybe(known.rated.get(name)).orElse({name, rapid: 'notKnown'}));
 };
 
+const onlyFoundThePlayer = (known: FriendsKnown, search: string): boolean => {
+  const names = namesFound(known, search);
+  return has(names) && names.every(name => isNamed(known.player)({name}));
+};
+
 const yetToRate = ({rated, whyNotRated}: FriendsKnown, found: readonly Friend[]): readonly string[] =>
   whyNotRated.either(() => [], () => found.map(({name}) => name).filter(name => not(rated.has(name))));
 
@@ -172,7 +177,7 @@ export const friendsKnown = {
   listedIn,
   matching,
   foundFor,
-  namesFound,
+  onlyFoundThePlayer,
   notFollowedYet,
   yetToRate,
   nextToAskAbout,
