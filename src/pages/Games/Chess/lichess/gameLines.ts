@@ -30,6 +30,8 @@ const state = schema.object({required: {moves: schema.string, status: schema.str
 
 const standardChess = 'standard';
 
+const first = schema.object({required: {type: schema.literal('gameFull')}});
+
 const full = schema.object({
   required: {
     type: schema.literal('gameFull'),
@@ -58,7 +60,7 @@ const standing = ({moves, ...told}: Told): Maybe<Standing> => uciMoves.readFrom(
   };
 });
 
-const isFirst = (line: string): boolean => line.includes('"gameFull"');
+const isFirst = (line: string): boolean => keptJson.readBy(first)(line).map(() => true).orElse(false);
 
 const firstIn = (line: string, player: string): Maybe<Opponents & Standing> => keptJson.readBy(full)(line)
   .mBind(game => opponents.sittingIn(game, player).and(standing(game.state)))
