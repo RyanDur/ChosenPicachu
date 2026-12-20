@@ -4,13 +4,14 @@ import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
-import {clocks, useClockChosen} from './clock';
+import {useClockChosen} from './clock';
 import {ClockChoice} from './ClockChoice';
 import {KeptWhere} from './KeptWhere';
 import {ColorAsked, signInDialogId, useHeldFocus, usePlayer} from './lichess';
 import {starts, useComputerGame} from './starting';
 import {turnedBoard} from './turnedBoard';
 import {useNewGame} from './useNewGame';
+import {useTooFastOnline} from './useTooFastOnline';
 import './NewGame.css';
 
 const playersOffered: readonly Choice<'1' | '2'>[] = [{words: '1 player', value: '1'}, {words: '2 players', value: '2'}];
@@ -33,7 +34,7 @@ export const NewGame: FC = () => {
   const againstTheComputer = players === '1';
 
   const {clock} = useClockChosen();
-  const isTooFast = againstTheComputer && clocks.isTooFastOnline(clock);
+  const {isTooFast} = useTooFastOnline();
 
   const asks = (): void => {
     if (isTooFast) return;
@@ -56,7 +57,7 @@ export const NewGame: FC = () => {
         <PillGlider className="new-game-choice new-game-color" label="You play" name="color"
           choices={colors} chosen={color} onChosen={playing}/>
       </fieldset>
-      <ClockChoice isOnline={againstTheComputer}/>
+      <ClockChoice/>
     </LegendLook.Provider>
     <p className="new-game-said paragraph muted-ink">
       <output>

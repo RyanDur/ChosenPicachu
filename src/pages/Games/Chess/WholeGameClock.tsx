@@ -4,6 +4,7 @@ import * as schema from 'schemawax';
 import {AmountField} from './AmountField';
 import {clockLimits, useClockChosen} from './clock';
 import {limitsMet, useLimitMet} from './limitMet';
+import {useTooFastOnline} from './useTooFastOnline';
 
 const amountsAtFirst = {seconds: 30, minutes: 15, hours: 1};
 
@@ -11,12 +12,11 @@ const unit = schema.literalUnion('seconds', 'minutes', 'hours');
 
 const fieldLook = 'clock-field card club-outlined rounded-corners paragraph reachable';
 
-type WholeGameClockProps = {readonly enoughSaid: string};
-
-export const WholeGameClock: FC<WholeGameClockProps> = ({enoughSaid}) => {
+export const WholeGameClock: FC = () => {
   const {
     'games-time': amount, 'games-unit': unitChosen, 'games-added': secondsAdded, chooses, types
   } = useClockChosen();
+  const {enoughSaid} = useTooFastOnline();
   const {limitMet, dispatch} = useLimitMet();
   const unitId = useId();
   const secondsId = useId();

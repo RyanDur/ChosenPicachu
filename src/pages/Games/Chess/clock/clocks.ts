@@ -45,8 +45,6 @@ const enoughOnline = (clock?: Clock): Maybe<string> => maybe(clock).mBind(chosen
   eachMove: (): Maybe<string> => nothing()
 }));
 
-const isTooFastOnline = (clock?: Clock): boolean => enoughOnline(clock).map(() => true).orElse(false);
-
 const largestUnitOf = (seconds: number): ClockUnit => {
   if (seconds === 0) return 'seconds';
   if (seconds % secondsIn.hours === 0) return 'hours';
@@ -58,4 +56,4 @@ const ofSeconds = (seconds: number, secondsAdded: number): Clock => {
   return {type: 'wholeGame', amount: seconds / secondsIn[unit], unit, secondsAdded};
 };
 
-export const clocks = {said, enoughOnline, isTooFastOnline, startingSeconds, ofSeconds};
+export const clocks = {said, enoughOnline, startingSeconds, ofSeconds};
