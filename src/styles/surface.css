@@ -74,6 +74,11 @@
 }
 .accent { background: var(--accent); }
 
+.amber-filled {
+  background: var(--amber);
+  color: var(--void);
+}
+
 .raisable {
   &:hover,
   &:focus {

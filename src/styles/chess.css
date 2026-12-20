@@ -82,6 +82,8 @@
 
 .club-outlined { border: var(--hairline) solid var(--club-rule); }
 
+.club-called-out { border: var(--hairline-x-2) solid var(--club); }
+
 .ringed-when-open:has(+ :popover-open) {
   border-color: var(--club);
   box-shadow: 0 0 0 var(--hairline) var(--club);

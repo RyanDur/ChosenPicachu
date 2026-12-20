@@ -14,7 +14,7 @@ import {chessPlaces} from './chessPlaces';
 import {StartContext} from './starting';
 import {useBoardAsked} from './useBoardAsked';
 import {useMovesCard} from './useMovesCard';
-import {WaitingContext} from './waiting';
+import {ChallengeArrival, WaitingContext} from './waiting';
 import './ChessClub.css';
 
 const ChessRoom: FC = () => {
@@ -42,6 +42,7 @@ const ChessRoom: FC = () => {
     {opens ? <ChessGameContext key={id} id={id}>
       <StartContext><ChessGame/></StartContext>
     </ChessGameContext> : <ChessDashboard/>}
+    <ChallengeArrival/>
   </article>;
 };
 

@@ -2,14 +2,19 @@ import {has, maybe, Maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {Clock} from '../clock';
 import {keptJson} from '../keptJson';
-import {pieces, Side} from '../model';
+import {pieces} from '../model';
 import {lichessClock} from './lichessClock';
+import {ColorAsked} from './sideToPlay';
+
+export type WhyNotPlayed = 'tooFast' | 'notStandard';
 
 export type IncomingChallenge = {
   readonly id: string;
   readonly challenger?: string;
-  readonly side: Side;
+  readonly color: ColorAsked;
   readonly clock?: Clock;
+  readonly isRated: boolean;
+  readonly whyNotPlayed?: WhyNotPlayed;
 };
 
 export type Sent = {readonly challenge: IncomingChallenge; readonly isNew: boolean};
@@ -23,7 +28,10 @@ const sent = schema.object({
       id: schema.string,
       challenger: schema.nullable(account),
       destUser: schema.nullable(account),
-      finalColor: schema.literalUnion('white', 'black'),
+      color: schema.literalUnion('white', 'black', 'random'),
+      rated: schema.boolean,
+      speed: schema.string,
+      variant: schema.object({required: {key: schema.string}}),
       timeControl: lichessClock.proposed
     }})
   },
@@ -40,15 +48,25 @@ const started = schema.object({required: {
   type: schema.literal('gameStart'), game: schema.object({required: {id: schema.string}})
 }});
 
+// the Board API plays blitz and slower when one player challenges another
+const tooFast = ['ultraBullet', 'bullet'];
+
+const whyNotPlayed = (variant: string, speed: string): WhyNotPlayed | undefined => {
+  if (variant !== 'standard') return 'notStandard';
+  return tooFast.includes(speed) ? 'tooFast' : undefined;
+};
+
 // a Lichess id is the player's name in lower case
 const sentIn = (line: string, player: string): Maybe<Sent> => keptJson.readBy(sent)(line)
   .mBind(({challenge, compat}) => maybe(challenge.destUser?.id === player.toLowerCase() ? challenge : undefined)
-    .map(({id, challenger, finalColor, timeControl}): Sent => ({
+    .map(({id, challenger, color, timeControl, rated, variant, speed}): Sent => ({
       challenge: {
         id,
         challenger: challenger?.name,
-        side: pieces.otherSide(finalColor),
-        clock: lichessClock.ofAChallenge(timeControl).orElse(undefined)
+        color: color === 'random' ? 'either' : pieces.otherSide(color),
+        clock: lichessClock.ofAChallenge(timeControl).orElse(undefined),
+        isRated: rated,
+        whyNotPlayed: whyNotPlayed(variant.key, speed)
       },
       isNew: has(compat)
     })));
