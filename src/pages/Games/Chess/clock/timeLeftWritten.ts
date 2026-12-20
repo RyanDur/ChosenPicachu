@@ -1,9 +1,10 @@
 import {maybe} from '@ryandur/sand';
+import {secondsInDay} from 'date-fns/constants';
 import {unions} from '@components/unions';
 import {Side} from '../model';
 import {Clock} from './clocks';
 import {counted} from './counted';
-import {timeLeft, TimeLeft} from './timeLeft';
+import {PlayersTimeLeft, timeLeft, TimeLeft} from './timeLeft';
 
 const twoFigures = (count: number): string => String(count).padStart(2, '0');
 
@@ -27,4 +28,10 @@ const onACard = (clock: Clock, side: Side, left?: TimeLeft): string =>
     eachMove: (): string => 'for this move'
   })}`;
 
-export const timeLeftWritten = {ofTheGame, forAMove, onTheClock, onACard};
+const ofTheMove = (seconds: number): string =>
+  seconds < secondsInDay ? ofTheGame(seconds * 1000) : forAMove(Math.round(seconds / secondsInDay));
+
+const ofThePlayer = ({per, seconds}: PlayersTimeLeft): string =>
+  per === 'move' ? `${ofTheMove(seconds)} for this move` : `${ofTheGame(seconds * 1000)} left`;
+
+export const timeLeftWritten = {ofTheGame, forAMove, onTheClock, onACard, ofThePlayer};

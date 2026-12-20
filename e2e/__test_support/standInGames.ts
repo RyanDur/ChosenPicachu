@@ -60,7 +60,8 @@ const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1
 
 const listsOneGoing = async (context: BrowserContext): Promise<void> => {
   await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: [{
-    gameId: firstGame, color: 'white', fen: afterOneMove, variant: {key: 'standard'}, opponent: {ai: computer.aiLevel}
+    gameId: firstGame, color: 'white', fen: afterOneMove, speed: 'correspondence', variant: {key: 'standard'},
+    opponent: {ai: computer.aiLevel}
   }]}}));
 };
 

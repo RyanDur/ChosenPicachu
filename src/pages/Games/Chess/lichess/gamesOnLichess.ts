@@ -2,15 +2,21 @@ import {asyncFailure, maybe, Maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
 import {decoded, http, HTTPError} from '@transport';
+import {PlayersTimeLeft} from '../clock';
 import {keptJson} from '../keptJson';
 import {fen, Position, ToldEnding} from '../model';
 import {bearing} from './bearing';
+import {lichessClock} from './lichessClock';
 import {opponents, Opponents} from './opponents';
 import {patience} from './patience';
 import {reportedEnding} from './reportedEnding';
 import {Requests} from './requests';
 
-export type GameGoing = Opponents & {readonly id: string; readonly position: Position};
+export type GameGoing = Opponents & {
+  readonly id: string;
+  readonly position: Position;
+  readonly playersTimeLeft?: PlayersTimeLeft;
+};
 
 export type GameFinished = GameGoing & {readonly ending: ToldEnding; readonly lastPlayed: number};
 
@@ -33,13 +39,17 @@ const standardChess = schema.literal('standard');
 
 const playingNow = schema.object({required: {nowPlaying: schema.array(schema.unknown)}});
 
-const goingAgainstTheComputer = schema.object({required: {
-  gameId: schema.string,
-  color: side,
-  fen: schema.string,
-  variant: schema.object({required: {key: standardChess}}),
-  opponent: schema.object({required: {ai: schema.number}})
-}});
+const goingAgainstTheComputer = schema.object({
+  required: {
+    gameId: schema.string,
+    color: side,
+    fen: schema.string,
+    speed: schema.string,
+    variant: schema.object({required: {key: standardChess}}),
+    opponent: schema.object({required: {ai: schema.number}})
+  },
+  optional: {secondsLeft: schema.number}
+});
 
 const over = schema.object({
   required: {
@@ -50,7 +60,7 @@ const over = schema.object({
     lastFen: schema.string,
     players: schema.object({required: opponents.seats})
   },
-  optional: {winner: side}
+  optional: {winner: side, ...lichessClock.finished}
 });
 
 const reasons: Partial<Record<HTTPError, WhyNotListed>> = {
@@ -61,15 +71,22 @@ const reasons: Partial<Record<HTTPError, WhyNotListed>> = {
 const readable = <T>(read: readonly Maybe<T>[]): readonly T[] =>
   read.flatMap(found => found.map((game): readonly T[] => [game]).orElse([]));
 
+const timeLeftAt = (speed: string, secondsLeft?: number): PlayersTimeLeft | undefined => maybe(secondsLeft)
+  .map((seconds): PlayersTimeLeft => ({per: speed === 'correspondence' ? 'move' : 'game', seconds})).orElse(undefined);
+
 const goingIn = (written: unknown): Maybe<GameGoing> =>
-  maybe(goingAgainstTheComputer.decode(written)).mBind(({gameId: id, color, opponent: {ai: level}, fen: stands}) =>
-    fen.readFrom(stands).map((position): GameGoing => ({id, side: color, level, position})));
+  maybe(goingAgainstTheComputer.decode(written))
+    .mBind(({gameId: id, color, opponent: {ai: level}, fen: stands, speed, secondsLeft}) =>
+      fen.readFrom(stands).map((position): GameGoing =>
+        ({id, side: color, level, position, playersTimeLeft: timeLeftAt(speed, secondsLeft)})));
 
 const finishedIn = (line: string): Maybe<GameFinished> =>
-  keptJson.readBy(over)(line).mBind(({id, players, status, winner, lastMoveAt: lastPlayed, lastFen}) =>
+  keptJson.readBy(over)(line).mBind(({id, players, status, winner, lastMoveAt: lastPlayed, lastFen, ...timed}) =>
     opponents.sittingIn(players).and(fen.readFrom(lastFen)).mBind(([playing, position]) =>
       maybe(reportedEnding.from({status, winner, toMove: position.turn}))
-        .map((ending): GameFinished => ({id, ...playing, position, ending, lastPlayed}))));
+        .map((ending): GameFinished => ({
+          id, ...playing, clock: lichessClock.ofAFinishedGame(timed).orElse(undefined), position, ending, lastPlayed
+        }))));
 
 const stillGoing = ({lichessRequests, lichess, token}: Asked): Result.Async<readonly GameGoing[], HTTPError> =>
   lichessRequests.ask(() => http.get<unknown>(

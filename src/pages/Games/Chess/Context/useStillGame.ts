@@ -1,6 +1,6 @@
 import {useContext} from 'react';
-import {has, maybe} from '@ryandur/sand';
-import {timeLeftWritten} from '../clock';
+import {has, is, maybe, not} from '@ryandur/sand';
+import {clocks, timeLeftWritten} from '../clock';
 import {gameSetUp} from '../gameSetUp';
 import {GameKind} from '../kept';
 import {OnASquare, placement, Square} from '../model';
@@ -9,6 +9,7 @@ import {TheStillGame} from './theStillGame';
 type StillGame = {
   readonly id: string;
   readonly kind: GameKind;
+  readonly tags: readonly string[];
   readonly movesPlayed: number;
   readonly hasEnded: boolean;
   readonly said: string;
@@ -17,16 +18,20 @@ type StillGame = {
 };
 
 export const useStillGame = (): StillGame => {
-  const {id, kind, position: {placed, turn, movesPlayed}, ended, timeLeft} = useContext(TheStillGame);
+  const {id, kind, position: {placed, turn, movesPlayed}, ended, timeLeft, playersTimeLeft} = useContext(TheStillGame);
   const endingSaid = ended.map(ending => gameSetUp.endingSaid(kind, ending)).orElse('');
   const hasEnded = has(endingSaid);
+  // Lichess gives a game still going its time left, and never the clock it started with
+  const isClockUntold = is(playersTimeLeft) && not(kind.clock);
   return {
     id,
     kind,
+    tags: [...gameSetUp.tagsBesideTheClock(kind), ...(isClockUntold ? [] : [clocks.said(kind.clock)])],
     movesPlayed,
     hasEnded,
     said: hasEnded ? endingSaid : gameSetUp.toMove(kind, turn),
-    timeLeftSaid: maybe(kind.clock).map(clock => timeLeftWritten.onACard(clock, turn, timeLeft)).orElse(''),
+    timeLeftSaid: maybe(playersTimeLeft).map(timeLeftWritten.ofThePlayer)
+      .or(() => maybe(kind.clock).map(clock => timeLeftWritten.onACard(clock, turn, timeLeft))).orElse(''),
     on: square => placement.on(placed, square)
   };
 };
