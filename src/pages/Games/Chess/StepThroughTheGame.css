@@ -3,8 +3,6 @@
 
   @media (--upright-window) {
     grid-column: board;
-    justify-self: center;
-    inline-size: min(100%, var(--board-down));
     min-inline-size: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
