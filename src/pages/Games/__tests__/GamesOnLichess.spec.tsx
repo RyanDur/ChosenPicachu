@@ -320,6 +320,40 @@ describe('a player’s games on Lichess', () => {
     expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
   });
 
+  test('should be asked for, and said to be, when the same player signs out and back in', async () => {
+    const browser = aBrowserHolding(kept);
+    listedGames.areAt(lichess, {});
+    opensTheDashboard(browser);
+    await (await firstCard()).findByRole('button', {name: 'Remove'});
+    const {sent} = listedGames.areHeldAt(lichess, {});
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_another');
+
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
+    expect((await firstCard()).queryByRole('button', {name: 'Remove'})).toBeNull();
+  });
+
+  test('should not go on saying Lichess did not answer when the same player signs out and back in', async () => {
+    const browser = signIn.siteBrowser();
+    const notAnswered = 'Lichess did not answer, so some of your games may be missing here. ' +
+      'Reload the page in a minute to ask again.';
+    listedGames.areRefusedAt(lichess, 500);
+    opensTheDashboard(browser);
+    await chessDashboard.says(notAnswered);
+    const {sent} = listedGames.areHeldAt(lichess, {});
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_another');
+
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
+    expect(chessDashboard.saysIfAny(notAnswered)).toBeNull();
+  });
+
   test('should be taken off the page when another player signs in', async () => {
     const browser = signIn.siteBrowser();
     listedGames.areAt(lichess, {going: [listedGames.going()]});

@@ -18,12 +18,14 @@ export const OnlineGamesContext: FC<PropsWithChildren> = ({children}) => {
     const hears = (change: OnlineGamesChange): void => {
       if (not(leaving.aborted)) dispatch(change);
     };
+    hears(onlineGames.asked(player));
+    if (not(has(player))) return;
     listsGames(leaving)
       .onSuccess(games => hears(onlineGames.listed(player, games)))
       .onFailure(why => {
         if (why !== 'signedOut' && why !== 'signInEnded') hears(onlineGames.notListed(player, why));
       });
   });
-  useEffect(() => has(player) ? askedUntilLeaving(asks) : undefined, [player]);
+  useEffect(() => askedUntilLeaving(asks), [player]);
   return <TheOnlineGames.Provider value={onlineGames.about(online, player)}>{children}</TheOnlineGames.Provider>;
 };
