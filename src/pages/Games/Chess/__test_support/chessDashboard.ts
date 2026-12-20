@@ -13,6 +13,8 @@ const part = (name: string): Promise<HTMLElement> => screen.findByRole('region',
 
 const says = (words: string): Promise<HTMLElement> => screen.findByText(words);
 
+const showsOnThePage = (words: string): Promise<HTMLElement> => screen.findByText(words, {ignore: 'output, output *'});
+
 const starts = async (): Promise<void> => userEvent.click(await screen.findByRole('link', {name: 'Start a game'}));
 
 const cards = async (listed: BoardsListed = anonymous): Promise<HTMLElement[]> =>
@@ -48,6 +50,6 @@ const headings = async (): Promise<(string | null)[]> =>
 const saysIfAny = (words: string | RegExp): HTMLElement | null => screen.queryByText(words);
 
 export const chessDashboard = {
-  part, says, saysIfAny, headings, starts, cards, diagrams, continuesTheFirst, replaysTheFirst, tagsOfTheFirst,
-  linkOfTheFirst, hasNoBoards, boardsHeading, heard
+  part, says, showsOnThePage, saysIfAny, headings, starts, cards, diagrams, continuesTheFirst, replaysTheFirst,
+  tagsOfTheFirst, linkOfTheFirst, hasNoBoards, boardsHeading, heard
 };
