@@ -170,6 +170,18 @@ describe('the board of a game against the computer', () => {
     expect(await sending.sentInAll(1)).toEqual(['e2e4']);
   });
 
+  test('should go on when its board ended in checkmate and Lichess sends other moves and says it goes on', async () => {
+    const sending = lichessGame.movesAt(environment.lichessDomain);
+    const streams = opensTheBoardWith(matedWithNoEndingKept);
+    expect(await chessBoard.resultSaid('Checkmate. The computer wins.')).toBeVisible();
+
+    (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess));
+    expect(await chessBoard.resultSaid('Your move. You play white.')).toBeVisible();
+    await chessBoard.whitePlays();
+
+    expect(await sending.sentInAll(1)).toEqual(['e2e4']);
+  });
+
   test('should tell a screen reader whose move it is', async () => {
     opensTheBoardWith(asWhite);
 
