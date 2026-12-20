@@ -1,7 +1,8 @@
-import {failure, Maybe, maybe, not, Result} from '@ryandur/sand';
+import {failure, has, Maybe, maybe, not, nothing, Result, some} from '@ryandur/sand';
 import {ids} from '@components';
 import {store} from '@components/store';
 import type {Page} from '@page';
+import {game} from '../model';
 import {StorageRefusal} from '../storageRefusal';
 import {KeptGame, keptGames, PlayedGame, Shelf} from './keptGames';
 import {ShelfChange, shelfChange} from './shelfChange';
@@ -25,6 +26,9 @@ const ownedBy = (owner: Maybe<string>, game: PlayedGame): KeptGame =>
 
 type ShelfRead = Result<Shelf, StorageRefusal>;
 
+const isPlayedOn = (kept: KeptGame, played: PlayedGame): boolean =>
+  not(game.areSameMoves(kept.moves, played.moves)) || has(kept.ending) !== has(played.ending);
+
 export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShelf => {
   const read = (): ShelfRead => keptGames.readFrom(page);
   const shelf = store<ShelfRead, ShelfChange>({slice: {initial: read(), reduce: (_, found) => found.shelf}});
@@ -32,6 +36,9 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
   const keptOn = (id: string): Maybe<KeptGame> =>
     maybe(read().map(({games}) => games).orElse([]).find(game => game.id === id));
   const ownerOf = (id: string): Maybe<string> => keptOn(id).map(kept => maybe(kept.owner)).orElse(signedInAs());
+  const lastPlayed = (played: PlayedGame): number => keptOn(played.id)
+    .mBind((kept): Maybe<number> => isPlayedOn(kept, played) ? nothing() : some(kept.lastPlayed))
+    .orElse(played.lastPlayed);
   const readAgain = (): void => shelf.dispatch(shelfChange.found(read()));
   return {
     subscribe: changed => {
@@ -46,7 +53,7 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
     keep: (played, {everKept} = {everKept: false}) => {
       const written = everKept && isGone(played.id)
         ? failure<NotKept, void>('removed')
-        : keptGames.writeTo(page, ownedBy(ownerOf(played.id), played));
+        : keptGames.writeTo(page, ownedBy(ownerOf(played.id), {...played, lastPlayed: lastPlayed(played)}));
       readAgain();
       return written;
     },

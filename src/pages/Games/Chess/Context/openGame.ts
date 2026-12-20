@@ -52,12 +52,6 @@ const told = (open: OpenGame, {notKept}: KeepingTold): OpenGame => ({
   everKept: open.everKept || not(has(notKept))
 });
 
-const isSameMove = (one: Move, other: Move): boolean =>
-  one.from === other.from && one.to === other.to && one.becomes === other.becomes;
-
-const areSameMoves = (some: readonly Move[], others: readonly Move[]): boolean =>
-  some.length === others.length && some.every((move, at) => isSameMove(move, others[at]));
-
 const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
   keepingTold: (): boolean => false,
   followed: (): boolean => false,
@@ -116,17 +110,17 @@ const endedWhereItStands = (open: OpenGame, {ending}: SoFar): OpenGame => has(op
 
 const broughtUpTo = (open: OpenGame, soFar: SoFar): OpenGame => {
   const stillOut = not(has(soFar.ending))
-    && maybe(open.out).map(({after}) => areSameMoves(after, soFar.moves)).orElse(false);
+    && maybe(open.out).map(({after}) => game.areSameMoves(after, soFar.moves)).orElse(false);
   if (stillOut) return open;
   const settled = {...open, out: undefined};
-  return areSameMoves(open.played.moves, soFar.moves)
+  return game.areSameMoves(open.played.moves, soFar.moves)
     ? endedWhereItStands(settled, soFar)
     : playedOn(settled, game.playedOn(soFar));
 };
 
 const playedInAnotherTab = (open: OpenGame, elsewhere: PlayedElsewhere): OpenGame => {
   const {moves, ending} = elsewhere.soFar;
-  const onlyKept = areSameMoves(open.played.moves, moves) && has(ending) === has(open.played.ending);
+  const onlyKept = game.areSameMoves(open.played.moves, moves) && has(ending) === has(open.played.ending);
   return onlyKept ? open : playedOn(open, elsewhere);
 };
 
@@ -142,7 +136,7 @@ const judgedByLichess = (open: OpenGame): OpenGame => open.played.judge === 'lic
 const followed = (found: OpenGame, {soFar}: Followed): OpenGame => {
   const open = judgedByLichess(found);
   const isFirst = not(open.hasHeardFromLichess) && open.played.lastHappening.type === 'started';
-  const changes = not(areSameMoves(open.played.moves, soFar.moves));
+  const changes = not(game.areSameMoves(open.played.moves, soFar.moves));
   return {...(isFirst && changes ? openedAt(open, soFar) : broughtUpTo(open, soFar)), hasHeardFromLichess: true};
 };
 

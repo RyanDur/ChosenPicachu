@@ -94,6 +94,26 @@ describe('the shelf of kept games', () => {
     expect(listedOn(shelf)).toEqual([]);
   });
 
+  test('should leave a game where it is listed when nobody has played on', () => {
+    const shelf = shelfOn(freshBrowser().tab());
+    shelf.keep(afterOneMove);
+    shelf.keep({...afterOneMove, id: 'two', lastPlayed: 2});
+
+    shelf.keep({...afterOneMove, lastPlayed: 3, timeLeft: {white: 60_000, black: 42_000}});
+
+    expect(listedOn(shelf)).toEqual(['two', 'one']);
+  });
+
+  test('should list a game first once it ends', () => {
+    const shelf = shelfOn(freshBrowser().tab());
+    shelf.keep(afterOneMove);
+    shelf.keep({...afterOneMove, id: 'two', lastPlayed: 2});
+
+    shelf.keep({...afterOneMove, lastPlayed: 3, ending: {type: 'drawn'}});
+
+    expect(listedOn(shelf)).toEqual(['one', 'two']);
+  });
+
   test('should keep on with a game that is still in the browser', () => {
     const page = freshBrowser().tab();
     const shelf = shelfOn(page);

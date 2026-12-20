@@ -154,6 +154,12 @@ const placementAfter = (moves: readonly Move[]): Placement => moves.reduce(place
 
 const placementOf = (played: Game): Placement => placementAfter(played.moves);
 
+const isSameMove = (one: Move, other: Move): boolean =>
+  one.from === other.from && one.to === other.to && one.becomes === other.becomes;
+
+const areSameMoves = (some: readonly Move[], others: readonly Move[]): boolean =>
+  some.length === others.length && some.every((move, at) => isSameMove(move, others[at]));
+
 const turn = (played: Game): Side => played.moves.length % 2 === 0 ? 'white' : 'black';
 
 const standingOf = (played: Game): Standing =>
@@ -359,6 +365,7 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
 };
 
 export const game = {
+  areSameMoves,
   start, reduce, placement: placementOf, read, hasEnded, pressed, turn, reason,
   placeMoved, became, letGo, resigned, ranOutOfTime, drawAgreed, drawClaimed, playedElsewhere, playedOn, sentBack,
   ended, explained, comeBackTo, hasAMoveLeft
