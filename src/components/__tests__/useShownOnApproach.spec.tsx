@@ -1,7 +1,8 @@
-import {act, render, screen} from '@testing-library/react';
+import {render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {FC} from 'react';
 import {useShownOnApproach} from '@components';
+import {heldClock} from '@__test_support/heldClock';
 
 const longerThanTheMouseMustRest = 200;
 
@@ -13,8 +14,7 @@ const Explained: FC = () => {
   </p>;
 };
 
-const untilItWouldHaveShown = (): Promise<void> =>
-  act(() => new Promise<void>(waited => setTimeout(waited, longerThanTheMouseMustRest)));
+const untilItWouldHaveShown = (): Promise<void> => heldClock.moves(longerThanTheMouseMustRest);
 
 const mouseCrossesTheButton = async (): Promise<void> => {
   await userEvent.hover(screen.getByRole('button'));
@@ -26,21 +26,22 @@ describe('words shown on approach', () => {
     render(<Explained/>);
 
     await userEvent.hover(screen.getByRole('button'));
-    await untilItWouldHaveShown();
 
-    expect(screen.getByText('Knight to King’s Bishop three')).toBeVisible();
+    await waitFor(() => expect(screen.getByText('Knight to King’s Bishop three')).toBeVisible());
   });
 
   test('should stay hidden when the mouse leaves before the page redraws', async () => {
+    heldClock.hold();
     render(<Explained/>);
 
-    await act(mouseCrossesTheButton);
+    await mouseCrossesTheButton();
     await untilItWouldHaveShown();
 
     expect(screen.getByText('Knight to King’s Bishop three')).not.toBeVisible();
   });
 
   test('should go quietly when their button goes before they show', async () => {
+    heldClock.hold();
     const {unmount} = render(<Explained/>);
     await userEvent.hover(screen.getByRole('button'));
 

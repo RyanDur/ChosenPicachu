@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {act, screen, waitFor, within} from '@testing-library/react';
+import {screen, waitFor, within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import userEvent from '@testing-library/user-event';
 import {sortableTable} from '@components/DragSortableTable/__test_support';
@@ -86,7 +86,7 @@ export const aggregations = {
   },
   resizeHandle,
   widenByKey: async (measure: string): Promise<void> => {
-    act(() => resizeHandle(measure).focus());
+    await userEvent.click(resizeHandle(measure));
     await userEvent.keyboard('{ArrowRight}');
   },
   handOn,
