@@ -1,4 +1,4 @@
-import type {Page} from '@playwright/test';
+import type {Locator, Page} from '@playwright/test';
 
 export const siteFrame = (page: Page) => {
   const nav = page.getByRole('navigation', {name: 'site', includeHidden: true});
@@ -19,6 +19,7 @@ export const siteFrame = (page: Page) => {
       const said: unknown = Reflect.get(globalThis, key);
       return Array.isArray(said) ? said : [];
     }, `railLinkSaid ${name}`),
+    readyPart: (role: Parameters<Page['getByRole']>[0]): Locator => page.getByRole(role).first(),
     home: nav.getByRole('link', {name: 'Home', exact: true}),
     menu: page.getByRole('button', {name: 'Menu', exact: true}),
     feedback: page.getByRole('button', {name: 'Feedback', exact: true, includeHidden: true}),
