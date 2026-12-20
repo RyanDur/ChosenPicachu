@@ -212,13 +212,13 @@ describe('two tabs on the same game', () => {
   const boardWaits = () => waitFor(async () =>
     expect(await chessBoard.found()).toHaveAccessibleDescription('Arrow keys move between squares.'));
 
-  const opensTwoTabs = async () => {
+  const opensTwoTabs = async (moves = 'e2e4 e7e5') => {
     const streams = lichessGame.streamsAt(lichess);
     const sending = lichessGame.movesAt(lichess);
     const browser = browserOf('Ryan_D', playersMove);
     const first = opensATabIn(browser);
     const followed = await streams.live();
-    followed.sends(lichessGame.full('e2e4 e7e5'));
+    followed.sends(lichessGame.full(moves));
     await boardTakesMoves();
     first.goesToTheBackground();
     opensATabIn(browser);
@@ -257,6 +257,18 @@ describe('two tabs on the same game', () => {
 
     expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
     expect(sending.sent).toEqual([]);
+  });
+
+  test('should not ask what a pawn becomes while the second waits for Lichess', async () => {
+    const {first} = await opensTwoTabs('a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 b8c6');
+    await chessBoard.press('b7');
+    first.closes();
+    await boardWaits();
+
+    await chessBoard.press('a8');
+
+    expect(chessBoard.promotionIfAny()).toBeNull();
+    expect(await chessBoard.nameOf('b7')).toBe('b7, white pawn, picked up');
   });
 
   test('should follow in the second when Lichess has no more to send the first, which is still open', async () => {
