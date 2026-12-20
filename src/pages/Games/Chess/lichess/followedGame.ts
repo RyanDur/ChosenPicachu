@@ -79,11 +79,6 @@ const listen = (
     stream.letsGo();
   };
 
-  const gone = (news: GameGone): void => {
-    letsGo();
-    tell(news);
-  };
-
   const stands = (opponents: Opponents, standing: Standing): Heard => {
     const {moves, ending, timeLeft, drawOfferedBy} = standing;
     following.dispatch(followingChange.stood(standing));
@@ -108,8 +103,8 @@ const listen = (
         return stands({side, opponent, clock}, standing) === 'ends' ? 'ends' : 'settles';
       },
       (): Heard => {
-        gone({type: gameLines.whyNotOpened(line, player)});
-        return 'goes on';
+        tell({type: gameLines.whyNotOpened(line, player)});
+        return 'ends';
       }
     );
     personAcross().and(gameChat.saidIn(line))
