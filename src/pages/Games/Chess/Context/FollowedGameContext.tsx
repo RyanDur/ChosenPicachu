@@ -9,7 +9,7 @@ import {TheFollowedGame} from './theFollowedGame';
 export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const {asked: id} = useBoardAsked();
   const {typeOf, isAnothers} = useKeptGames();
-  const {signedInAs, followsComputerGame} = usePlayer();
+  const {signedInAs, followsGame} = usePlayer();
   const player = signedInAs().orElse('');
   const isOnLichess = not(isAnothers(id))
     && typeOf(id).map(type => type === 'online').orElse(lichessGameId.isWrittenLikeOne(id));
@@ -17,7 +17,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const [held, dispatch] = useReducer(following.reduce, following.initial);
 
   const startsFollowing = useEffectEvent(() =>
-    followsComputerGame(id, news => dispatch(following.told({id, player}, news))));
+    followsGame(id, news => dispatch(following.told({id, player}, news))));
 
   useEffect(() => follows ? startsFollowing() : undefined, [id, player, follows]);
 

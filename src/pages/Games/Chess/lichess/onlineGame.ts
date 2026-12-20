@@ -77,4 +77,4 @@ const play = ({move, ...asked}: Moving): Result.Async<void, WhyNotTaken> =>
 
 const resign = (asked: Resigning): Result.Async<void, WhyNotTaken> => tellsTheGame(asked, 'resign');
 
-export const computerGame = {start, play, resign};
+export const onlineGame = {start, play, resign};
