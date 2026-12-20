@@ -24,6 +24,8 @@ const beforeThePlayerMates = 'e2e4 e7e5 f1c4 b8c6 d1h5 g8f6';
 
 const knightsOutAndBack = 'g1f3 g8f6 f3g1 f6g8';
 
+const behind = 'Lichess stopped answering, so this board may be behind. Trying again.';
+
 const notAnswered = 'Lichess did not answer, so you may not have resigned. If you did, the board will show it.';
 
 const notTaken = 'Lichess did not take your resignation, so the game goes on.';
@@ -32,9 +34,9 @@ const kept: KeptGame = {
   type: 'computer', level: 3, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D', moves: []
 };
 
-const browserOfThePlayer = (): FreshBrowser => {
+const browserOfThePlayer = (game = kept): FreshBrowser => {
   const browser = signIn.siteBrowser();
-  keptGames.writeTo(browser.tab(), kept);
+  keptGames.writeTo(browser.tab(), game);
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   return browser;
 };
@@ -169,7 +171,7 @@ describe('how a game against the computer ended', () => {
     onTestFinished(() => void vi.useRealTimers());
     const {streams, stream} = await opensTheBoard(oneMoveEach);
     stream.breaks();
-    await chessBoard.resultSaid('Lichess stopped answering, so this board may be behind. Trying again.');
+    await chessBoard.resultSaid(behind);
 
     await heldClock.moves(aSecond);
     (await streams.live()).sends(lichessGame.full(oneMoveEach, {status: 'resign', winner: 'black'}));
@@ -186,6 +188,20 @@ describe('how a game against the computer ended', () => {
     visit.visitsAgain(board);
 
     expect(await chessBoard.resultSaid('You resigned. The computer wins.')).toBeVisible();
+  });
+
+  test('should leave nothing to warn of when Lichess cannot be reached afterwards', async () => {
+    heldClock.hold();
+    onTestFinished(() => void vi.useRealTimers());
+    const streams = lichessGame.streamsAt(lichess);
+    signIn.gamesAt(board, signIn.asItIs, browserOfThePlayer({...kept, ending: {type: 'resigned', side: 'white'}}));
+
+    (await streams.live()).breaks();
+    await heldClock.moves(aSecond);
+    await streams.live();
+
+    expect(await chessBoard.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(chessBoard.saidIfAny(behind)).toBeNull();
   });
 
   test('should leave no piece to pick up', async () => {
