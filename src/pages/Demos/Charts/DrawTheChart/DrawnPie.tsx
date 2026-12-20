@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PieFigure} from './PieFigure';
-import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
+import {AnnotatedListing, InkedLines, listingHeadings, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {ResultNote, Verdict} from '../../Exhibit';
 import {pieMeasures, pieShapes, SideWedge} from '../Pie';
 import {useBuckets} from './useBuckets';
@@ -30,7 +30,7 @@ const HtmlListing: FC = () => {
   const [bought, sold] = useBuckets().pie.cut;
   const {opening, closing} = pieShapes.sweepGates(bought);
   const middle = size / 2;
-  return <AnnotatedListing heading="HTML · what it means, and when we change it">
+  return <AnnotatedListing heading={listingHeadings.markup}>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         `<svg class="tilted-pie" aria-hidden="true" viewBox="0 0 ${size} ${size + depth}">`
@@ -118,7 +118,7 @@ const HtmlListing: FC = () => {
 };
 
 const CssListing: FC = () =>
-  <AnnotatedListing heading="CSS · what it means, and when we change it">
+  <AnnotatedListing heading={listingHeadings.styleSheet}>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '@property --explode-x {', '  syntax: \'<length>\';', '  inherits: true;', '  initial-value: 0px;', '}',

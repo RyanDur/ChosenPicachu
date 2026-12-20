@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {CandlesFigure} from './CandlesFigure';
-import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
+import {AnnotatedListing, InkedLines, listingHeadings, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {ResultNote, Verdict} from '../../Exhibit';
 import {barDepth} from '../bar-depth';
 import {sideOf} from '../sides';
@@ -22,7 +22,7 @@ const HtmlListing: FC = () => {
   const {width, height, volumeHeight} = handDrawnCandles;
   const body = {x: first.x, foot: first.bodyTop + first.bodyHeight, width: first.width, height: first.bodyHeight};
   const wick = {x: first.center, foot: first.wickBottom, width: 1, height: first.wickBottom - first.wickTop};
-  return <AnnotatedListing heading="HTML · what it means, and when we change it">
+  return <AnnotatedListing heading={listingHeadings.markup}>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '<svg class="candlesticks" aria-hidden="true"',

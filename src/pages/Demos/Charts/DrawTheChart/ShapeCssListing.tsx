@@ -1,12 +1,12 @@
 import {FC} from 'react';
-import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote} from '../../Recipe';
+import {AnnotatedListing, InkedLines, listingHeadings, Piece, PieceCode, PieceNote} from '../../Recipe';
 import {listingLines} from './listing-lines';
 import {listingNotes} from './listing-notes';
 
 const {neverChanges} = listingNotes;
 
 export const ShapeCssListing: FC = () =>
-  <AnnotatedListing heading="CSS · what it means, and when we change it">
+  <AnnotatedListing heading={listingHeadings.styleSheet}>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '.shape {',

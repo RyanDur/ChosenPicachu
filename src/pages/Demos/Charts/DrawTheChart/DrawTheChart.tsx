@@ -6,7 +6,7 @@ import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
-import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
+import {AnnotatedListing, InkedLines, listingHeadings, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '../../Exhibit';
 import {chartsBook} from '../charts-book';
 import {chartKinds} from '../chart-kinds';
@@ -56,7 +56,7 @@ const resultOf = ({prices, newestPrice, side}: Drawing): string =>
 
 const HtmlListing: FC = () => {
   const {first, points, side} = useBuckets().drawing;
-  return <AnnotatedListing heading="HTML · what it means, and when we change it">
+  return <AnnotatedListing heading={listingHeadings.markup}>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         `<svg class="hand-drawn-line ${side}"`
@@ -114,7 +114,7 @@ const HtmlListing: FC = () => {
 
 const CssListing: FC = () => {
   const {newest} = useBuckets().drawing;
-  return <AnnotatedListing heading="CSS · what it means, and when we change it">
+  return <AnnotatedListing heading={listingHeadings.styleSheet}>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '.hand-drawn-line {',
