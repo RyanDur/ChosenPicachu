@@ -192,7 +192,10 @@ describe('starting a game against the computer', () => {
     await newGame.starts();
 
     await waitFor(() => expect(keptIn(browser)).toEqual([expect.objectContaining(
-      {type: 'online', opponent: {type: 'computer', level: 5}, side: 'black', id: 'Xe0KZgVJ', owner: 'Ryan_D', moves: []}
+      {
+        type: 'online', opponent: {type: 'computer', level: 5}, side: 'black',
+        id: 'Xe0KZgVJ', owner: 'Ryan_D', moves: []
+      }
     )]));
   });
 

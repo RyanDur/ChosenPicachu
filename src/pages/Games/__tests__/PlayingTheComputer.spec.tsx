@@ -21,7 +21,8 @@ const readyToCastle = 'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5';
 const pawnAboutToArrive = 'a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 b8c6';
 
 const kept: KeptGame = {
-  type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D', moves: []
+  type: 'online', opponent: {type: 'computer', level: 3}, side: 'white',
+  id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D', moves: []
 };
 
 const browserOfThePlayer = (): FreshBrowser => {
