@@ -50,6 +50,7 @@
   .friends-head {
     position: sticky;
     inset-block-start: 0;
+    z-index: 1;
   }
 
   .friend-cell {
