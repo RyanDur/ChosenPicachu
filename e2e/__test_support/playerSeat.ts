@@ -17,10 +17,16 @@ const goesToLichess = async (page: Page, {keep}: Choice = {keep: false}): Promis
   await goesOn(page);
 };
 
+const landsOn = async (page: Page, fragment: string): Promise<void> => {
+  if (fragment) await page.locator(`${fragment}:focus`).waitFor();
+};
+
 const signsIn = async (page: Page, choice?: Choice): Promise<void> => {
+  const {hash: leftFrom} = new URL(page.url());
   await goesToLichess(page, choice);
   await standInLichess.saysYes(page);
   await account(page).waitFor();
+  await landsOn(page, leftFrom);
 };
 
 const signsOut = async (page: Page): Promise<void> => {
