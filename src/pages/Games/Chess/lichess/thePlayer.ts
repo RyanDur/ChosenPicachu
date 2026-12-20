@@ -28,7 +28,7 @@ export const ThePlayer = createContext<ThePlayer>({
   whenSigningIn: () => null,
   whenSignedOut: show => show({justNow: false}),
   leavesForLichess: () => asyncFailure('blocked'),
-  startsComputerGame: () => asyncFailure('signInEnded'),
+  startsComputerGame: () => asyncFailure('signedOut'),
   followsComputerGame: () => () => undefined,
   signsOut: () => undefined,
   signsOutOfBoth: () => undefined

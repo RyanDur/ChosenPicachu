@@ -17,7 +17,7 @@ type Asked = Requests & {
 
 export type StartedGame = {readonly id: string; readonly side: Side};
 
-export type WhyNotStarted = 'signInEnded' | 'busy' | 'silent' | 'refused';
+export type WhyNotStarted = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'refused';
 
 const colorsInLichess: Readonly<Record<ColorAsked, string>> = {white: 'white', either: 'random', black: 'black'};
 
