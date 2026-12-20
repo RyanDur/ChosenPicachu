@@ -1,6 +1,5 @@
-import {FC, useEffect, useEffectEvent, useState} from 'react';
+import {FC, useEffect, useEffectEvent} from 'react';
 import {useNavigate} from 'react-router';
-import {unions} from '@components/unions';
 import {ModalOpener} from '@components/Modal';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {CarriedLink} from '@navigation/carried-link';
@@ -9,29 +8,11 @@ import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
 import {useKeptGames} from './kept';
 import {KeptWhere} from './KeptWhere';
-import {ColorAsked, signInDialogId, useHeldFocus, usePlayer, WhyNotStarted} from './lichess';
+import {ColorAsked, signInDialogId, useHeldFocus, usePlayer} from './lichess';
+import {starts, useStart} from './starting';
 import {turnedBoard} from './turnedBoard';
 import {useNewGame} from './useNewGame';
 import './NewGame.css';
-
-type Start = {readonly type: 'ready'} | {readonly type: 'asking'} | {
-  readonly type: 'started';
-  readonly id: string;
-} | {
-  readonly type: 'notStarted';
-  readonly why: WhyNotStarted;
-};
-
-const couldNotStart = 'Lichess could not start the game. Try again in a minute.';
-
-const said: Record<WhyNotStarted, string> = {
-  busy: 'Lichess is busy. Try again in a minute.',
-  silent: 'Lichess did not answer, so no game opened here. Try again in a minute.',
-  refused: couldNotStart,
-  signInEnded: couldNotStart
-};
-
-const keptOnLichess = 'The game is kept in this browser and on Lichess.';
 
 const playersOffered: readonly Choice<'1' | '2'>[] = [{words: '1 player', value: '1'}, {words: '2 players', value: '2'}];
 
@@ -50,12 +31,12 @@ export const NewGame: FC = () => {
   const {held, watched} = useHeldFocus();
   const carried = useCarriedAddress().without(chessPlaces.leftAtTheBoard);
   const navigate = useNavigate();
-  const [start, setStart] = useState<Start>({type: 'ready'});
+  const {start, dispatch} = useStart();
   const againstTheComputer = players === '1';
 
   const asks = (): void => {
-    if (start.type === 'asking') return;
-    setStart({type: 'asking'});
+    if (starts.isAsking(start)) return;
+    dispatch(starts.asked());
     const asked = {level: Number(level), color};
     startsComputerGame(asked)
       .onSuccess(({id, side, player}) => {
@@ -63,9 +44,9 @@ export const NewGame: FC = () => {
         if (isStillSignedIn) {
           keep({type: 'computer', level: asked.level, side, id, lastPlayed: Date.now(), moves: []});
         }
-        setStart({type: 'started', id});
+        dispatch(starts.started(id));
       })
-      .onFailure(why => setStart({type: 'notStarted', why}));
+      .onFailure(why => dispatch(starts.notStarted(why)));
   };
 
   const goesToTheBoard = useEffectEvent((id: string) => {
@@ -73,7 +54,7 @@ export const NewGame: FC = () => {
   });
 
   useEffect(() => {
-    unions.someCaseOf(start, 'type', {started: ({id}): void => goesToTheBoard(id)});
+    starts.whenStarted(start, id => goesToTheBoard(id));
   }, [start]);
 
   const signInFirst = <>Lichess’s computer needs you signed in.</>;
@@ -97,12 +78,7 @@ export const NewGame: FC = () => {
       <output>
         {againstTheComputer
           ? <>
-            {whenSignedIn(() => unions.caseOf(start, 'type', {
-              ready: (): string => keptOnLichess,
-              asking: (): string => keptOnLichess,
-              started: (): string => keptOnLichess,
-              notStarted: ({why}): string => said[why]
-            }))}
+            {whenSignedIn(() => starts.said(start))}
             {whenSigningIn(() => signInFirst)}
             {whenSignedOut(() => signInFirst)}
           </>

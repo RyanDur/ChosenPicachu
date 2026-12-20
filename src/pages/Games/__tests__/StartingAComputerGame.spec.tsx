@@ -96,6 +96,19 @@ describe('starting a game against the computer', () => {
     await waitFor(() => expect(asked).toEqual([{level: '5', color: 'white'}]));
   });
 
+  test('should ask Lichess once, however often the player presses before it answers', async () => {
+    const {asked, starts} = newGame.lichessHoldsItsAnswer();
+    await signedIn();
+    await newGame.starts();
+    await waitFor(() => expect(asked).toHaveLength(1));
+
+    await newGame.starts();
+
+    starts('Xe0KZgVJ');
+    await waitFor(() => expect(signIn.address()).toContain('games-board=Xe0KZgVJ'));
+    expect(asked).toHaveLength(1);
+  });
+
   test('should go to the game’s own address', async () => {
     newGame.lichessStarts('Xe0KZgVJ');
     await signedIn();
