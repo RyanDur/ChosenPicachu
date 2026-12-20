@@ -275,6 +275,10 @@ describe('chosen/named-breakpoints', () => {
     expect(await nestedWarnings('@media (--sideways-either-way) and (height <= 600px) {}')).toEqual([]);
   });
 
+  it('should still answer when two custom media are defined through each other', async () => {
+    expect(await nestedWarnings('@media (--looped) {}')).toEqual([]);
+  });
+
   it('should accept a name that is defined through another name', async () => {
     expect(await nestedWarnings('@media (--phone-sideways) {}')).toEqual([]);
   });
