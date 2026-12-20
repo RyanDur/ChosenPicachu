@@ -30,8 +30,8 @@
   padding: 0;
 
   &:popover-open {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: var(--base-x-1_75) minmax(0, 1fr) var(--base-x-1_75);
   }
 
   &[popover] {
@@ -50,12 +50,13 @@
     }
   }
 
-  .clock-title { padding: var(--base-x-1_75) var(--base-x-1_75) var(--base-x-1_5); }
+  .clock-title,
+  .clock-kinds,
+  .clock-body { grid-column: 2; }
 
-  .clock-kinds {
-    inline-size: auto;
-    margin-inline: var(--base-x-1_75);
-  }
+  .clock-title { padding-block: var(--base-x-1_75) var(--base-x-1_5); }
+
+  .clock-kinds { inline-size: 100%; }
 
   .clock-body {
     display: flex;
@@ -63,7 +64,7 @@
     justify-content: center;
     gap: var(--base-x-1_5);
     min-block-size: calc(var(--clock-row) * 2 + var(--base-x-13));
-    padding: var(--base-x-1_5) var(--base-x-1_75);
+    padding-block: var(--base-x-1_5);
 
     @media (--phone-sideways) { min-block-size: 0; }
   }
@@ -71,9 +72,10 @@
   .clock-lone { text-align: center; }
 
   .clock-foot {
+    grid-column: 1 / -1;
     display: grid;
-    justify-content: end;
-    padding: var(--base) var(--base-x-1_75);
+    grid-template-columns: subgrid;
+    padding-block: var(--base);
   }
 
   .clock-kinds .pill { padding-inline: 0; }
@@ -96,7 +98,11 @@
 
   .clock-days { grid-column: 2 / -1; }
 
-  .clock-done { padding: var(--base-x-0_5) var(--base-x-2); }
+  .clock-done {
+    grid-column: 2;
+    justify-self: end;
+    padding: var(--base-x-0_5) var(--base-x-2);
+  }
 }
 
 @supports not (position-area: block-end) {
