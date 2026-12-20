@@ -11,7 +11,7 @@ import {CarriedLink} from '@navigation/carried-link';
 const FormAndRoster: FC = () => {
   const open = useOpened();
   return <>
-    <UserInformation className="user-form users card rounded-corners lifted padded"/>
+    <UserInformation className="users card rounded-corners lifted padded"/>
 
     <section id="user-candidates" aria-labelledby="roster-title" className="user-candidates users card rounded-corners lifted padded contained">
       <h2 id="roster-title" className="roster-title title bold">User Candidates</h2>
