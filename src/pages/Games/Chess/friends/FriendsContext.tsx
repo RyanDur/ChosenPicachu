@@ -131,6 +131,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   // React cannot redraw at once from inside an effect, where the search is written once still
   const writesTheAddress = (words: string): void => {
     if (words === written) return;
+    tells(friendsKnown.searchWritten(words));
     if (has(words)) return keep(
       {'games-friends-search': words}, {without: chessPlaces.friendsPageNames, replace: true, flushSync: false}
     );

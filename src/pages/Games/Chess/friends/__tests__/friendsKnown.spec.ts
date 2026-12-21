@@ -51,3 +51,19 @@ describe('an answer to a follow', () => {
     expect(friendsKnown.reduce(theirs, friendsKnown.told('Grace', friendsKnown.followed('sol_reyes')))).toBe(theirs);
   });
 });
+
+describe('what the player types in the search', () => {
+  const typedOver = after(
+    friendsKnown.typed('iris'), friendsKnown.searchWritten('iris'), friendsKnown.typed('iris_')
+  );
+
+  test('should be kept when the address brings the search written from it', () => {
+    expect(friendsKnown.reduce(typedOver, friendsKnown.told('Ryan_D', friendsKnown.addressChanged('next', 'iris')))
+      .searchField.unwritten).toBe('iris_');
+  });
+
+  test('should go when the address brings another search', () => {
+    expect(friendsKnown.reduce(typedOver, friendsKnown.told('Ryan_D', friendsKnown.addressChanged('back', '')))
+      .searchField.unwritten).toBeUndefined();
+  });
+});

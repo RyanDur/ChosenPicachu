@@ -37,7 +37,7 @@ export type Following =
 
 export type Question = 'whoIsOnline' | 'ratings' | 'lastPlayed';
 
-type SearchField = {readonly visit: string; readonly unwritten?: string};
+type SearchField = {readonly visit: string; readonly unwritten?: string; readonly writing?: string};
 
 export type FriendsKnown = {
   readonly player: string;
@@ -71,6 +71,7 @@ export type Change =
   | {readonly type: 'followed'; readonly name: string}
   | {readonly type: 'typed'; readonly text: string}
   | {readonly type: 'addressChanged'; readonly visit: string; readonly written: string}
+  | {readonly type: 'searchWritten'; readonly search: string}
   | {readonly type: 'tabLeft'};
 
 export type FriendsChange = {readonly player: string; readonly change: Change};
@@ -120,9 +121,8 @@ const followed = (known: FriendsKnown, name: string): FriendsKnown => ({
   }).orElse({})
 });
 
-// the address holds the search trimmed, and the field keeps a space typed around it
-const stillTyped = ({unwritten}: SearchField, written: string): Pick<SearchField, 'unwritten'> =>
-  maybe(unwritten).map(text => text.trim() === written ? {unwritten: text} : {}).orElse({});
+const keptThroughItsOwnWrite = ({unwritten, writing}: SearchField, written: string): Pick<SearchField, 'unwritten'> =>
+  writing === written ? {unwritten} : {};
 
 const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>(['following', 'followed']);
 
@@ -154,7 +154,8 @@ const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKno
       }).orElse(nobodyFollowed)
     }),
     addressChanged: ({visit, written}): FriendsKnown =>
-      ({...known, searchField: {visit, ...stillTyped(known.searchField, written)}}),
+      ({...known, searchField: {visit, ...keptThroughItsOwnWrite(known.searchField, written)}}),
+    searchWritten: ({search}): FriendsKnown => ({...known, searchField: {...known.searchField, writing: search}}),
     tabLeft: (): FriendsKnown => ({...known, ...nobodySeen(), ...nothingSearched()})
   });
 };
@@ -240,5 +241,6 @@ export const friendsKnown = {
   followed: (name: string): Change => ({type: 'followed', name}),
   typed: (text: string): Change => ({type: 'typed', text}),
   addressChanged: (visit: string, written: string): Change => ({type: 'addressChanged', visit, written}),
+  searchWritten: (search: string): Change => ({type: 'searchWritten', search}),
   tabLeft: (): Change => ({type: 'tabLeft'})
 };
