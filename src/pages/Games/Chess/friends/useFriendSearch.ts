@@ -48,18 +48,18 @@ const foundSaid = (known: FriendsKnown, search: string): string => {
     : `Nobody in your list or on Lichess has a name starting with “${search}”.`;
 };
 
-const lettersForLichess = 4;
+const typeLetters = `Type ${playersOnLichess.lettersToSearch} letters or more`;
 
 type ListSaid = {readonly list: string; readonly typeMore: string};
 
 const listSaid = (known: FriendsKnown, search: string): ListSaid => has(friendsKnown.matching(known, search).friends)
-  ? {list: 'Showing your list.', typeMore: 'Type 4 letters or more to search all of Lichess too.'}
-  : {list: 'Nobody in your list matches.', typeMore: 'Type 4 letters or more to search all of Lichess.'};
+  ? {list: 'Showing your list.', typeMore: `${typeLetters} to search all of Lichess too.`}
+  : {list: 'Nobody in your list matches.', typeMore: `${typeLetters} to search all of Lichess.`};
 
 const searchSaid = (known: FriendsKnown, search: string): string => {
   if (not(has(search)) || known.listing.type !== 'listed') return '';
   const {list, typeMore} = listSaid(known, search);
-  if (search.length < lettersForLichess) return `${list} ${typeMore}`;
+  if (search.length < playersOnLichess.lettersToSearch) return `${list} ${typeMore}`;
   if (not(playersOnLichess.canBeSearchedFor(search))) return list;
   return friendsKnown.foundFor(known, search).map(answer => unions.caseOf(answer, 'type', {
     found: (): string => foundSaid(known, search),
