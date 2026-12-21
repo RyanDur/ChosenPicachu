@@ -1,5 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
-import {maybe} from '@ryandur/sand';
+import {boxOf, type Box} from './box';
+import {drawingReads} from './drawing-reads';
 import {pillSwitch} from './pills';
 import {siteFrame} from './site';
 
@@ -9,38 +10,28 @@ type HowTheCardsSit = 'down the page' | 'along a line' | 'overlapping' | 'neithe
 
 const order: ('None' | Card)[] = ['None', 'First', 'Second', 'Third'];
 
-const cardsFromTheTopWhereAllMeet = (drawing: Locator): Promise<string[]> => drawing.evaluate(pile => {
-  pile.scrollIntoView({block: 'center'});
-  const cards = [...pile.children];
-  const boxes = cards.map(card => card.getBoundingClientRect());
-  const left = Math.max(...boxes.map(box => box.left));
-  const right = Math.min(...boxes.map(box => box.right));
-  const top = Math.max(...boxes.map(box => box.top));
-  const bottom = Math.min(...boxes.map(box => box.bottom));
-  return document.elementsFromPoint((left + right) / 2, (top + bottom) / 2)
-    .filter(element => cards.includes(element))
-    .map(found => found.textContent ?? '');
-});
+const cards: Card[] = ['First', 'Second', 'Third'];
 
-const howTheCardsSitIn = (drawing: Locator): Promise<HowTheCardsSit> => drawing.evaluate((drawn): HowTheCardsSit => {
-  drawn.scrollIntoView({block: 'center'});
-  const boxes = [...drawn.children]
-    .filter(child => ['First', 'Second', 'Third'].includes(child.textContent ?? ''))
-    .map(card => card.getBoundingClientRect());
-  const overlap = (one: DOMRect, other: DOMRect): boolean =>
-    one.left < other.right && other.left < one.right && one.top < other.bottom && other.top < one.bottom;
-  if (boxes.length !== 3) return 'neither';
-  if (boxes.some((box, at) => boxes.slice(at + 1).some(other => overlap(box, other)))) return 'overlapping';
-  if (boxes.every(box => Math.round(box.top) === Math.round(boxes[0].top))) return 'along a line';
-  if (boxes.every((box, at) => at === 0 || box.top >= boxes[at - 1].bottom)) return 'down the page';
+const meet = (one: Box, other: Box): boolean =>
+  one.x < other.x + other.width && other.x < one.x + one.width
+  && one.y < other.y + other.height && other.y < one.y + one.height;
+
+const howTheySit = (boxes: Box[]): HowTheCardsSit => {
+  if (boxes.some((box, at) => boxes.slice(at + 1).some(other => meet(box, other)))) return 'overlapping';
+  if (boxes.every(({y}) => Math.round(y) === Math.round(boxes[0].y))) return 'along a line';
+  if (boxes.slice(1).every(({y}, at) => y >= boxes[at].y + boxes[at].height)) return 'down the page';
   return 'neither';
-});
+};
 
 export const pileSteps = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The pile', exact: true});
+  const drawn = (card: Card): Locator =>
+    exhibit.getByRole('region', {name: /^What the browser draws/}).getByText(card, {exact: true});
   return {
-    cardsFromTheTop: (): Promise<string[]> => cardsFromTheTopWhereAllMeet(exhibit.getByRole('region', {name: /^What the browser draws/})),
-    howTheCardsSit: (): Promise<HowTheCardsSit> => howTheCardsSitIn(exhibit.getByRole('region', {name: /^What the browser draws/})),
+    isOnTop: (card: Card) => (): Promise<boolean> =>
+      drawingReads.takesAPressWhereAllMeet(drawn(card), cards.map(drawn)),
+    howTheCardsSit: async (): Promise<HowTheCardsSit> =>
+      howTheySit(await Promise.all(cards.map(card => boxOf(drawn(card))))),
     stepsTo: (step: Step): Promise<void> => pillSwitch(page, 'Step').choose(step),
     step: (step: Step): Locator => pillSwitch(page, 'Step').pill(step),
     arrow: (card: Card, way: 'up' | 'down'): Locator => exhibit.getByRole('button', {name: `Move the ${card} line ${way}`}),
@@ -65,21 +56,14 @@ export const stackingPile = (page: Page) => {
   const pile = page.getByRole('region', {name: 'The pile'});
   const raisedGroup = pile.getByRole('group', {name: 'card raised'});
   const expander = pile.getByRole('button', {name: 'Expand'});
-  const cardsFromTheTopAtEachCard = (): Promise<string[][]> => pile.getByRole('list').evaluate(list => {
-    list.scrollIntoView({block: 'center'});
-    const cards = [...list.children];
-    return cards.map(card => {
-      const {left, top, width, height} = card.getBoundingClientRect();
-      return document.elementsFromPoint(left + width / 2, top + height / 2)
-        .filter(element => cards.includes(element))
-        .map(found => found.textContent ?? '');
-    });
-  });
+  const drawn = (card: Card): Locator => pile.getByRole('listitem').filter({hasText: card});
   return {
     expander,
     collapser: pile.getByRole('button', {name: 'Collapse'}),
-    cardsFromTheTopAtEachCard,
-    cardsFromTheTop: async (): Promise<string[]> => maybe((await cardsFromTheTopAtEachCard()).at(-1)).orElse([]),
+    isOnTop: (card: Card) => (): Promise<boolean> =>
+      drawingReads.takesAPressWhereAllMeet(drawn(card), cards.map(drawn)),
+    takesAPress: (card: Card) => (): Promise<boolean> =>
+      drawingReads.takesAPressWhereAllMeet(drawn(card), [drawn(card)]),
     raise: async (card: Card): Promise<void> => {
       await siteFrame(page).hydrated();
       await raisedGroup.getByText(card, {exact: true}).click();
