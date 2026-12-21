@@ -175,15 +175,16 @@ test('reloading the tab’s pile after moving a line still says where the line l
 
 test('a link copied after moving a line in the tab’s pile opens with the lines in the same order', async ({page}) => {
   await page.goto('demos/z-index/?demos-pile=overlap');
-  await pileSteps(page).movesTheLineOf('First', 'down');
+  await pileSteps(page).movesTheLineOf('Third', 'up');
   await expect(page).toHaveURL(/[?&]demos-lines=/);
   const elsewhere = await page.context().newPage();
 
   await elsewhere.goto(page.url());
 
   const pile = pileSteps(elsewhere);
-  await expect.poll(pile.isOnTop('Third')).toBe(true);
-  await expect(pile.verdict).toHaveText('Third is on top. It comes last in the code.');
+  await expect(pile.arrow('First', 'up')).toHaveCount(0);
+  await expect.poll(pile.isOnTop('Second')).toBe(true);
+  await expect(pile.verdict).toHaveText('Second is on top. It comes last in the code.');
 });
 
 const givenAZIndexLandsOnTop = async (page: Page, giving: () => Promise<void>, given: Card): Promise<void> => {
