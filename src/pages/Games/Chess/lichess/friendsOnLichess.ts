@@ -105,7 +105,7 @@ const whyNotFollowed: Partial<Record<HTTPError, WhyNotFollowed>> = {
 };
 
 // lila's own limits on following answer 429 with these words, and a minute's rest lifts neither: 150 follows in
-// 72 hours (rateLimitedMsg, modules/web/src/main/ResponseBuilder.scala:26, for limit.follow at
+// 72 hours (rateLimitedMsg, modules/web/src/main/ResponseBuilder.scala:26, which this route says only for limit.follow,
 // app/controllers/Relation.scala:45), and a list already 400 long (MsgPreset.maxFollow,
 // modules/msg/src/main/MsgPreset.scala:15, at app/controllers/Relation.scala:53-57)
 const followLimits: readonly (readonly [string, WhyNotFollowed])[] = [
