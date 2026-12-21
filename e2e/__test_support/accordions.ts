@@ -139,7 +139,7 @@ const tab = (page: Page) => {
     dial: (name: 'fold type' | 'fold motion'): Locator =>
       page.getByRole('group', {name, exact: true, includeHidden: true}),
     exhibitsSource: page.getByRole('heading', {name: 'The exhibit’s source'}),
-    heading: (build: Build): Locator => page.getByRole('heading', {name: headings[build], exact: true}),
+    titleOf: (build: Build): Locator => page.getByRole('heading', {name: headings[build], exact: true}),
     opensHowItIsBuilt: (): Promise<void> => howItIsBuilt.click(),
     followsInThePanel: (part: string): Promise<void> =>
       page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name: part}).click(),

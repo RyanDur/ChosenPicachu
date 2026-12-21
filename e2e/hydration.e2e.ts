@@ -38,7 +38,7 @@ const theSiteNameBeforeTheScript = async (page: Page, path: string): Promise<voi
   await page.goto(path);
 
   await expect(siteFrame(page).title).toHaveText('Chosen Picachu');
-  await expect(siteFrame(page).main).toHaveText('');
+  await expect(siteFrame(page).pageWords).toHaveText('');
 };
 
 const theScriptDrawsItsRoom = async (page: Page, path: string, title: string, current: string): Promise<void> => {

@@ -38,7 +38,7 @@ export const galleryPage = (page: Page) => {
     museumChosen: museum.getByRole('option', {selected: true}),
     settings: page.getByRole('button', {name: /^Gallery settings/}),
     sheet,
-    buttonsInTheSheet: sheet.getByRole('button'),
+    waysToApplyTheSettings: sheet.getByRole('button'),
     openSettings: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       if (await searchField.isHidden()) await page.getByRole('button', {name: /^Gallery settings/}).click();

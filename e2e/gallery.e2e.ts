@@ -321,7 +321,7 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
 
     await gallery.openSettings();
 
-    await expect(gallery.buttonsInTheSheet).toHaveCount(0);
+    await expect(gallery.waysToApplyTheSettings).toHaveCount(0);
   });
 
   test('keeps the search when Escape empties the search field and then closes the gallery settings', async ({page}) => {
