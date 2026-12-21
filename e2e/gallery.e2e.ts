@@ -73,7 +73,7 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
   test('leaves no gallery settings panel beside the gallery', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.wall.first()).toBeVisible();
+    await expect(gallery.firstPiece).toBeVisible();
 
     await expect(gallery.settingsPanel).toHaveCount(0);
   });
@@ -81,7 +81,7 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
   test('has the search, the page number and the page size one tap away', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.wall.first()).toBeVisible();
+    await expect(gallery.firstPiece).toBeVisible();
 
     await gallery.openSettings();
 
@@ -115,7 +115,7 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
     const gallery = galleryPage(page);
     await gallery.hangPageOneOnEveryPage();
     await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.wall.first()).toBeVisible();
+    await expect(gallery.firstPiece).toBeVisible();
 
     await gallery.nextPage.tap();
 
@@ -140,7 +140,7 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
     await gallery.museum.selectOption({label: 'Harvard Art Museums'});
 
     await expect(page).toHaveURL(/gallery-tab=harvard/);
-    await expect(gallery.wall.first()).toBeVisible();
+    await expect(gallery.firstPiece).toBeVisible();
     await expect(gallery.sheet).toBeVisible();
     await expect(gallery.museum).toBeFocused();
   });
@@ -148,9 +148,9 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
   test('leaves the museum tabs to the gallery settings', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.wall.first()).toBeVisible();
+    await expect(gallery.firstPiece).toBeVisible();
 
-    await expect(gallery.doors.first()).toBeHidden();
+    await expect(gallery.firstDoor).toBeHidden();
   });
 
   test('searches from the gallery settings on Enter, with them still open on the search', async ({page}) => {
@@ -352,7 +352,7 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
   test('a tap outside the gallery settings closes them, with the gallery where it was', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.wall.first()).toBeVisible();
+    await expect(gallery.firstPiece).toBeVisible();
     await gallery.openSettings();
 
     await page.touchscreen.tap(10, 10);
@@ -391,8 +391,8 @@ test.describe('a reader on a phone, partway down the wall', {tag: '@iPhone'}, ()
     const gallery = galleryPage(page);
     await gallery.hangPageOneOnEveryPage();
     await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.wall.first()).toBeVisible();
-    await gallery.wall.nth(Math.floor(await gallery.wall.count() / 2)).scrollIntoViewIfNeeded();
+    await expect(gallery.firstPiece).toBeVisible();
+    await gallery.scrollsHalfwayDownTheWall();
     await twoFramesLater(page);
 
     await clickWhereItIs(page, gallery.nextPage);
@@ -424,7 +424,7 @@ test.describe('a reader at a desk\'s width', {tag: ['@iPadSideways', '@desktop',
   test('shows the search and the page controls with no Gallery settings button', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.wall.first()).toBeVisible();
+    await expect(gallery.firstPiece).toBeVisible();
 
     await expect(gallery.searchInTheHeader).toBeVisible();
     await expect(gallery.pageNumberInThePanel).toBeVisible();
@@ -435,7 +435,7 @@ test.describe('a reader at a desk\'s width', {tag: ['@iPadSideways', '@desktop',
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
 
-    await expect(gallery.doors.first()).toBeVisible();
+    await expect(gallery.firstDoor).toBeVisible();
   });
 });
 
@@ -524,7 +524,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await page.goto('gallery/?gallery-tab=vam&gallery-page=40');
     await siteFrame(page).hydrated();
 
-    await gallery.doors.filter({hasText: 'The Victoria and Albert Museum'}).click();
+    await gallery.doorTo('The Victoria and Albert Museum').click();
 
     await expect(page).toHaveURL(/[?&]gallery-page=40(&|$)/);
   });
@@ -622,10 +622,10 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
   test('should see each picture on the wall once it arrives', async ({page}) => {
     await page.goto('gallery/?gallery-tab=vam');
-    const works = galleryPage(page).wall;
-    await expect(works.first()).toBeVisible();
+    const gallery = galleryPage(page);
+    await expect(gallery.firstPiece).toBeVisible();
 
-    expect(await galleryPage(page).picturesNotShown()).toEqual([]);
+    expect(await gallery.picturesNotShown()).toEqual([]);
   });
 
   test('keeps the focus on a piece whose picture arrives while it holds it', async ({page}) => {
@@ -910,8 +910,8 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     const gallery = galleryPage(page);
     await gallery.hangPageOneOnEveryPage();
     await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.wall.first()).toBeVisible();
-    await gallery.wall.last().scrollIntoViewIfNeeded();
+    await expect(gallery.firstPiece).toBeVisible();
+    await gallery.lastPiece.scrollIntoViewIfNeeded();
     await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
 
     await gallery.pageNumber.fill('2');
@@ -925,7 +925,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     const gallery = galleryPage(page);
     const letThePicturesThrough = await gallery.holdEveryPicture();
     await page.goto('gallery/?gallery-tab=vam');
-    const work = gallery.wall.first();
+    const work = gallery.firstPiece;
     await expect(gallery.loadingSignOn(work)).toHaveCount(1);
 
     letThePicturesThrough();
@@ -939,7 +939,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await gallery.refuseEveryPicture();
     const letThePicturesGo = await gallery.holdEveryPicture();
     await page.goto('gallery/?gallery-tab=vam');
-    const work = gallery.wall.first();
+    const work = gallery.firstPiece;
     await expect(gallery.loadingSignOn(work)).toHaveCount(1);
 
     letThePicturesGo();
@@ -952,7 +952,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     const gallery = galleryPage(page);
     await gallery.refuseEveryPicture();
     await page.goto('gallery/?gallery-tab=vam');
-    const work = gallery.wall.first();
+    const work = gallery.firstPiece;
 
     await expect(gallery.standInOf(work)).toBeVisible();
     const said = maybe(await gallery.standInOf(work).getAttribute('alt')).orElse('');
@@ -964,8 +964,8 @@ test.describe('a reader on a phone held sideways, partway down the gallery', {ta
   test('following NEXT opens the next page at its top', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.wall.first()).toBeVisible();
-    await gallery.wall.last().scrollIntoViewIfNeeded();
+    await expect(gallery.firstPiece).toBeVisible();
+    await gallery.lastPiece.scrollIntoViewIfNeeded();
     await gallery.nextPage.scrollIntoViewIfNeeded();
     await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
 
@@ -980,7 +980,7 @@ test.describe('a keyboard reader at a desk', {tag: '@desktop'}, () => {
   test('meets the gallery right after the page controls', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.wall.first()).toBeVisible();
+    await expect(gallery.firstPiece).toBeVisible();
     await gallery.go.focus();
 
     // Firefox stops on the scrolling main before what it holds
