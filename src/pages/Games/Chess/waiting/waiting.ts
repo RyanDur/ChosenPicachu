@@ -40,13 +40,14 @@ const about = (held: Waiting, player: string): Waiting => held.player === player
 
 const nameOf = ({challenger}: IncomingChallenge, withoutOne: string): string => maybe(challenger).orElse(withoutOne);
 
-const askedOf = ({asked}: Waiting, about: string): Maybe<Asked> => maybe(asked.find(({id}) => id === about));
+const askedOf = ({asked}: Waiting, challengeId: string): Maybe<Asked> =>
+  maybe(asked.find(({id}) => id === challengeId));
 
 const isAccepting = (waiting: Waiting, id: string): boolean =>
   askedOf(waiting, id).map(({answer}) => answer === 'accept').orElse(false);
 
-const stopsAsking = (waiting: Waiting, about: string): Waiting =>
-  ({...waiting, asked: waiting.asked.filter(({id}) => id !== about)});
+const stopsAsking = (waiting: Waiting, challengeId: string): Waiting =>
+  ({...waiting, asked: waiting.asked.filter(({id}) => id !== challengeId)});
 
 const asks = (waiting: Waiting, asked: Asked): Waiting =>
   ({...waiting, asked: [...stopsAsking(waiting, asked.id).asked, asked]});
