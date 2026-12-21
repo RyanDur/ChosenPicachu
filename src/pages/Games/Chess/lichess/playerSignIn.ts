@@ -113,7 +113,7 @@ type HeardIn = {readonly type: 'heardIn'; readonly tab: 'this' | 'another'};
 export type ChallengesHeard = ChallengesNews | HeardIn;
 
 type Followed<News> = {
-  readonly listens: (who: KeptSignIn, hears: (news: News) => void, stopping: AbortSignal) => () => void;
+  readonly listens: (who: KeptSignIn, hears: (news: News) => void) => () => void;
   readonly isTheLast: (news: News) => boolean;
   readonly tell: (news: News) => void;
   readonly stopping: AbortSignal;
@@ -247,7 +247,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       if (news.type !== 'signInEnded') return hears(news);
       tokenRefused(who.token);
       signedInAgain(who).either(again => followsAs(again, followed), () => hears(news));
-    }, stopping);
+    });
     stopping.addEventListener('abort', stops);
   };
 
@@ -318,20 +318,20 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   // Lichess leaves chat out of a child's game stream; its /chat answer does not check
   const readsChat = (
-    {following: {id, lichess}, tell, waiting: leaving}: Waiting
+    {following: {id, lichess}, tell, waiting}: Waiting
   ): Result.Async<readonly Said[], WhyNotWhole | 'withheld'> => isAChilds(lichess)
     .onSuccess(isTheChilds => {
-      if (not(isTheChilds || leaving.aborted)) tell({type: 'chatAskedFor'});
+      if (not(isTheChilds || waiting.aborted)) tell({type: 'chatAskedFor'});
     })
     .mBind(isTheChilds => isTheChilds
       ? asyncFailure<WhyNotWhole | 'withheld', readonly Said[]>('withheld')
       : readsAsThePlayer<readonly Said[], WhyNotKnown>(({token}) =>
-        gameChat.read({lichessRequests, lichess, token, id, leaving})));
+        gameChat.read({lichessRequests, lichess, token, id, waiting})));
 
-  const readsTheChatOnce = ({following, tell, waiting}: Waiting, names: Names): void => followedChat({
-    reads: () => readsChat({following, tell, waiting}),
+  const readsTheChatOnce = ({following, tell, waiting: leaving}: Waiting, names: Names): void => followedChat({
+    reads: waiting => readsChat({following, tell, waiting}),
     tell: ({lines, ...heard}) => tell({type: 'chat', lines: gameChat.between(names, lines), ...heard}),
-    leaving: waiting
+    leaving
   }).opened([]);
 
   const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhyNotSignedIn> => {
@@ -468,9 +468,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     followsGame: (following, tell) => followsInTurn<GameNews>({
       turnOf: () => `chess-game:${following.id}`,
       inTab: tab => tell({type: 'followedBy', tab}),
-      listens: ({token, name}, hears, stopping) => followedGame.listen({
+      listens: ({token, name}, hears) => followedGame.listen({
         ...following, token, player: name, rest,
-        readsChat: () => readsChat({following, tell: hears, waiting: stopping})
+        readsChat: waiting => readsChat({following, tell: hears, waiting})
       }, hears),
       isTheLast,
       tell
