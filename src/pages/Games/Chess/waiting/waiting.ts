@@ -127,6 +127,9 @@ const isBehind = ({triesFailed}: Waiting): boolean => triesFailed > 1;
 const isAsking = (waiting: Waiting, id: string): boolean =>
   askedOf(waiting, id).map(({standing}) => standing === 'asking').orElse(false);
 
+const waitsOnAnAccept = ({asked}: Waiting): boolean =>
+  asked.some(({answer, standing}) => answer === 'accept' && standing === 'asking');
+
 const standingSaid: Readonly<Record<Standing, string>> = {
   asking: '',
   busy: 'Lichess is busy. Try again in a minute.',
@@ -151,6 +154,7 @@ export const waiting = {
   counted,
   isBehind,
   isAsking,
+  waitsOnAnAccept,
   saidOf: (waiting: Waiting, id: string): string =>
     askedOf(waiting, id).map(({standing}) => standingSaid[standing]).orElse('')
 };
