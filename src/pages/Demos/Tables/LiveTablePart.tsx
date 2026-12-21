@@ -10,6 +10,7 @@ import {
   lines,
   listingHeadings
 } from '../Recipe';
+import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {capWritten} from '@pages/Demos/Market';
 import {chartsBook} from '@pages/Demos/Charts';
@@ -108,9 +109,10 @@ const storePieces = <>
       ...carve.between(marketActionsSource, '  tradesArrived: action(', '  tradesArrived: action(')
     ]}/></PieceCode>
     <PieceNote when={`Runs once for each delivery: before a paint, when ${capWritten} trades are held between paints, or when the feed closes with trades still held.`}>An action says
-      what happened: these trades arrived. <code className="monospaced">actions.creatorsOf</code> makes a function
-      for each action’s name, and a call gives it the action’s fields. The socket can bring several trades between two
-      paints, so they travel together, in one action.</PieceNote>
+      what happened: these trades arrived. <DemoLink
+      to={accordionParts.addressOf('the-measured-height')}><code
+        className="monospaced">actions.creatorsOf</code></DemoLink> makes the function that builds it from its fields.
+      The socket can bring several trades between two paints, so they travel together, in one action.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'const deliver =')}/></PieceCode>

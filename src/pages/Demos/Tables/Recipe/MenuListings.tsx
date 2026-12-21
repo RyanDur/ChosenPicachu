@@ -58,13 +58,16 @@ const sharedPieces = <>
       ...carve.between(sortingSource, 'export type Choice', 'export type Choice'), lines.blank,
       ...carve.unit(sortingSource, 'const directionOf = '), lines.blank,
       ...carve.between(arrangementSource, "| {readonly type: 'sorted'", "| {readonly type: 'sorted'"), lines.blank,
+      ...carve.between(arrangementSource, 'const action = ', 'const action = '),
       ...carve.unit(arrangementSource, 'const sorted = ')
     ]}/></PieceCode>
     <PieceNote when={'The types never run. sorted runs each time the trader chooses from a menu, and when the address ' +
       'brings an ordering.'}>The three choices, and the action. Reset is a choice and not a direction, so <code
         className="monospaced">directionOf</code> turns a choice into a Maybe of a direction: some direction for
       ascending or descending, and nothing for reset. Maybe is the type from <DemoLink to={maybeTaughtAt}>Charts
-        part {maybePart}</DemoLink>. The action carries the column and that Maybe.</PieceNote>
+        part {maybePart}</DemoLink>. The action carries the column and that Maybe,
+      and <code className="monospaced">action</code> makes the function that builds it, as in
+      part {livePart}.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[

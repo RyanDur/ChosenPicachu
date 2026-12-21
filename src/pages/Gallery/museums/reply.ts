@@ -48,7 +48,7 @@ export const museumReply: MuseumReplies = {
       .map(asked => {
         const {cancel} = asked()
           .onPending(pending => pending && dispatch(replyChange.asked()))
-          .onSuccess(answer => dispatch(replyChange.answered(answer)))
+          .onSuccess(answer => dispatch(replyChange.answered({answer})))
           .onFailure(failure => {
             dispatch(replyChange.refused());
             refused(failure);
