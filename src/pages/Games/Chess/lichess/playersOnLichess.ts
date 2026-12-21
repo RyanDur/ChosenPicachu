@@ -45,7 +45,7 @@ const rate = (
     `${lichess}/api/users`, names.join(),
     {signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)}
   ))
-    .mBind(decoded.by(schema.array(writtenPlayer.asWritten)))
+    .mBind(decoded.by(schema.array(writtenPlayer.shape)))
     .map((players): RatedByName => new Map(players.map(writtenPlayer.read).map(player => [player.name, player])))
     .or(whyNot<RatedByName>);
 
