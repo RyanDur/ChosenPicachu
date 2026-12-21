@@ -1,4 +1,4 @@
-import {store} from '@components/store';
+import {reducers, store} from '@components/store';
 
 type Roll = () => number;
 
@@ -44,8 +44,10 @@ const rollInUse = store<Roll, Reseeded>({
   slice: {initial: rollFrom(Math.floor(Math.random() * 0xffffffff)), reduce: (_, {roll}) => roll}
 });
 
-const dealing = <Card>(cards: readonly Card[], change: DeckChange<Card>): readonly Card[] =>
-  change.type === 'cardDealt' ? cards.slice(1) : change.cards;
+const dealing = <Card>() => reducers.from<readonly Card[], DeckChange<Card>>({
+  cardDealt: (cards): readonly Card[] => cards.slice(1),
+  deckShuffled: (_, {cards}): readonly Card[] => cards
+});
 
 const words = ['amber', 'anchor', 'basalt', 'beacon', 'briar', 'cairn', 'cedar', 'cinder', 'cobble', 'crest',
   'dapple', 'delta', 'drift', 'ember', 'fathom', 'fern', 'flint', 'garnet', 'glade', 'grove',
@@ -107,7 +109,7 @@ const drawsWith = (roll: Roll): Draws => {
   const awayFrom = <Card>(dealt: Card | undefined, cards: readonly Card[]): readonly Card[] =>
     cards.length > 1 && cards[0] === dealt ? swapped(cards, 0, 1) : cards;
   const decked = <Card>(pool: readonly Card[]): () => Card => {
-    const deck = store<readonly Card[], DeckChange<Card>>({slice: {initial: [], reduce: dealing}});
+    const deck = store<readonly Card[], DeckChange<Card>>({slice: {initial: [], reduce: dealing<Card>()}});
     return () => {
       deck.dispatch(deck.state.length > 1 ? cardDealt() : deckShuffled(awayFrom(deck.state[0], shuffled(pool))));
       return deck.state[0];
