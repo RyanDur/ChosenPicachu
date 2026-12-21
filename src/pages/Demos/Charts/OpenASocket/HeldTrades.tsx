@@ -57,7 +57,7 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
         ...carve.unit(marketSliceSource, 'const historyArrived ='), lines.blank,
         ...carve.unit(marketSliceSource, 'const tradesReducer =')
       ]}/></PieceCode>
-      <PieceNote when="Runs each time a batch reaches the store.">The store changes only when it’s sent
+      <PieceNote when="Runs on every action.">The store changes only when it’s sent
         an <DemoLink to={liveTableAt}>action</DemoLink>, a record of what happened, here <code
         className="monospaced">tradesArrived</code> with the batch.
         A <DemoLink to={liveTableAt}>reducer</DemoLink>, a function the store runs on each action, works out the new
