@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  blockStorage, chessGame, chessMoves, devices, friendsTab, openAChessGame, siteFrame, standInFriends, standInLichess
+  blockStorage, chessGame, devices, friendsTab, openAChessGame, siteFrame, standInFriends, standInLichess
 } from './__test_support';
 
 test.describe('a game of chess on a phone held upright', () => {
@@ -38,9 +38,8 @@ test.describe('a game of chess on a phone held upright', () => {
     await page.goto('games/?games-board=new&games-details=hidden');
     await siteFrame(page).hydrated();
 
-    await chessMoves.pressed(chessGame.board(page), ...[
-      'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8'
-    ].map(name => new RegExp(`^${name},`)));
+    await chessGame.presses(page,
+      'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8');
 
     await expect(chessGame.saysInTheGame(page, claim)).toHaveText(claim, {useInnerText: true});
     await expect(chessGame.announced(page))
@@ -68,7 +67,7 @@ test.describe('a game of chess on a phone held upright', () => {
     await page.goto('games/?games-board=new&games-details=hidden');
     await siteFrame(page).hydrated();
 
-    await chessMoves.pressed(chessGame.board(page), /^e2,/, /^e4,/);
+    await chessGame.presses(page, 'e2', 'e4');
 
     await expect(chessGame.saysOnTheMovesCard(page, notKept)).toBeVisible();
     await expect(chessGame.saysInTheGame(page, notKept)).toHaveCount(1);

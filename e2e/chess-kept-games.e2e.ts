@@ -1,7 +1,7 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  chessDashboard, chessGame, chessMoves, openAChessGame, pressTab, siteFrame, stoppedClock
+  chessDashboard, chessGame, openAChessGame, pressTab, siteFrame, stoppedClock
 } from './__test_support';
 
 test('players who go Back from a game find it on the dashboard', async ({page}) => {
@@ -66,7 +66,7 @@ test('Back and Forward between two games open each as it stood', async ({page}) 
   await chessGame.whiteOpens(page);
   await chessDashboard.opens(page);
   await chessDashboard.startsAGame(page);
-  await chessMoves.pressed(chessGame.board(page), /^d2,/, /^d4,/);
+  await chessGame.presses(page, 'd2', 'd4');
   await expect(chessGame.piece(page, 'd4, white pawn')).toBeVisible();
 
   await page.goBack();
@@ -108,13 +108,13 @@ test('a game open in two tabs follows the moves made in each', async ({page, con
   await siteFrame(otherTab).hydrated();
   await chessGame.piece(page, 'd2, white pawn').focus();
 
-  await chessMoves.pressed(chessGame.board(otherTab), /^e7,/, /^e5,/);
+  await chessGame.presses(otherTab, 'e7', 'e5');
 
   await expect(chessGame.piece(page, 'e5, black pawn')).toBeVisible();
   await expect(chessGame.announced(page)).toHaveText('Black pawn, e7 to e5. White to move');
   await expect(chessGame.piece(page, 'd2, white pawn')).toBeFocused();
 
-  await chessMoves.pressed(chessGame.board(page), /^g1,/, /^f3,/);
+  await chessGame.presses(page, 'g1', 'f3');
 
   await expect(chessGame.piece(otherTab, 'f3, white knight')).toBeVisible();
 });
@@ -122,13 +122,13 @@ test('a game open in two tabs follows the moves made in each', async ({page, con
 test('a player on a move in the list stays on it when another tab plays', async ({page, context}) => {
   await openAChessGame(page);
   await chessGame.whiteOpens(page);
-  await chessMoves.pressed(chessGame.board(page), /^e7,/, /^e5,/);
+  await chessGame.presses(page, 'e7', 'e5');
   const otherTab = await context.newPage();
   await otherTab.goto(page.url());
   await siteFrame(otherTab).hydrated();
   await chessGame.moveListedAt(page, 1).focus();
 
-  await chessMoves.pressed(chessGame.board(otherTab), /^g1,/, /^f3,/);
+  await chessGame.presses(otherTab, 'g1', 'f3');
 
   await expect(chessGame.movesListed(page)).toHaveCount(3);
   await expect(chessGame.moveListedAt(page, 1)).toBeFocused();
@@ -138,7 +138,7 @@ test('a player on a move in the list stays on it when another tab plays', async 
 
 const askedWhatThePawnBecomes = async (page: Page, context: BrowserContext): Promise<Page> => {
   await openAChessGame(page);
-  await chessMoves.whiteReachesTheLastRow(chessGame.board(page));
+  await chessGame.whiteReachesTheLastRow(page);
   await expect(chessGame.promotion(page)).toBeVisible();
   const otherTab = await context.newPage();
   await otherTab.goto(page.url());
@@ -149,7 +149,7 @@ const askedWhatThePawnBecomes = async (page: Page, context: BrowserContext): Pro
 test('the question of what a pawn becomes closes when another tab plays instead', async ({page, context}) => {
   const otherTab = await askedWhatThePawnBecomes(page, context);
 
-  await chessMoves.pressed(chessGame.board(otherTab), /^d2,/, /^d4,/);
+  await chessGame.presses(otherTab, 'd2', 'd4');
 
   await expect(chessGame.promotion(page)).toBeHidden();
   await expect(chessGame.piece(page, 'd4, white pawn')).toBeVisible();

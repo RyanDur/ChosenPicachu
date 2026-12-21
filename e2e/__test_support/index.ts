@@ -53,7 +53,6 @@ export {standInGames} from './standInGames';
 export {standInChallenges} from './standInChallenges';
 export {waitingForYou} from './waitingForYou';
 export {playerSeat} from './playerSeat';
-export {chessMoves} from './chess-moves';
 export {chessGame} from './chessGame';
 export {gameChat} from './gameChat';
 export {chessDashboard} from './chessDashboard';
