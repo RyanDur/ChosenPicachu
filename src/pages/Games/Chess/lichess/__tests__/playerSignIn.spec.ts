@@ -216,77 +216,12 @@ describe('challenging a friend', () => {
   });
 });
 
-describe('whether the player’s account is a child’s', () => {
-  const keptBeforeItWasAsked = () => {
-    const browser = freshBrowser();
-    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
-    return browser;
-  };
-
-  const accountIs = (answer: () => Response) => {
+describe('the chat of a game against a person', () => {
+  const opens = async (...accounts: readonly (() => Response)[]) => {
     const asked: (string | null)[] = [];
     server.use(http.get(`${lichess}/api/account`, ({request}) => {
       asked.push(request.headers.get('authorization'));
-      return answer();
-    }));
-    return asked;
-  };
-
-  const whether = async (signIn: PlayerSignIn): Promise<unknown> =>
-    (await signIn.isAChilds(lichess).value).either((answer): unknown => answer, why => why);
-
-  test('should be asked of Lichess for a sign-in kept before it was', async () => {
-    accountIs(() => HttpResponse.json({username: 'Ryan_D', kid: true}));
-
-    expect(await whether(playerSignIn(keptBeforeItWasAsked().tab()))).toBe(true);
-  });
-
-  test('should be asked once', async () => {
-    const asked = accountIs(() => HttpResponse.json({username: 'Ryan_D'}));
-    const signIn = playerSignIn(keptBeforeItWasAsked().tab());
-
-    const answers = [await whether(signIn), await whether(signIn)];
-
-    expect({answers, asked}).toEqual({answers: [false, false], asked: ['Bearer lio_old']});
-  });
-
-  test('should not be asked again in a tab opened later', async () => {
-    const asked = accountIs(() => HttpResponse.json({username: 'Ryan_D', kid: true}));
-    const browser = keptBeforeItWasAsked();
-    await whether(playerSignIn(browser.tab()));
-
-    expect(await whether(playerSignIn(browser.tab()))).toBe(true);
-    expect(asked).toHaveLength(1);
-  });
-
-  test('should stay unknown when Lichess does not answer', async () => {
-    accountIs(() => HttpResponse.error());
-
-    expect(await whether(playerSignIn(keptBeforeItWasAsked().tab()))).toBe('silent');
-  });
-
-  test('should stay unknown when the answer cannot be read', async () => {
-    accountIs(() => HttpResponse.json({username: 'Ryan_D', kid: 'perhaps'}));
-
-    expect(await whether(playerSignIn(keptBeforeItWasAsked().tab()))).toBe('unreadable');
-  });
-
-  test('should be asked again after Lichess did not answer', async () => {
-    accountIs(() => HttpResponse.error());
-    const signIn = playerSignIn(keptBeforeItWasAsked().tab());
-    await whether(signIn);
-    accountIs(() => HttpResponse.json({username: 'Ryan_D', kid: true}));
-
-    expect(await whether(signIn)).toBe(true);
-  });
-});
-
-describe('the chat of a game against a person', () => {
-  const opens = async (account: () => Response) => {
-    const asked: string[] = [];
-    server.use(http.get(`${lichess}/api/account`, () => {
-      asked.push('account');
-      return account();
+      return accounts[Math.min(asked.length, accounts.length) - 1]();
     }));
     const chat = lichessChat.askedAt(lichess);
     const streams = lichessGame.streamsAt(lichess);
@@ -294,11 +229,16 @@ describe('the chat of a game against a person', () => {
     seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     const news: GameNews[] = [];
     const told = (heard: GameNews): void => void news.push(heard);
-    onTestFinished(playerSignIn(browser.tab()).followsGame({lichess, id: 'Xe0KZgVJ', shown: () => []}, told));
-    const stream = await streams.opens(1);
-    stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
+    const opensInATab = async (time: number) => {
+      const leaves = playerSignIn(browser.tab()).followsGame({lichess, id: 'Xe0KZgVJ', shown: () => []}, told);
+      onTestFinished(leaves);
+      const stream = await streams.opens(time);
+      stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
+      return {leaves, stream};
+    };
+    const {leaves, stream} = await opensInATab(1);
     await vi.waitFor(() => expect(asked).toHaveLength(1));
-    return {asked, chat, stream, news};
+    return {asked, chat, stream, news, leaves, opensInALaterTab: () => opensInATab(2)};
   };
 
   const hearsALineAndAMove = async ({stream, news}: Awaited<ReturnType<typeof opens>>): Promise<void> => {
@@ -335,6 +275,42 @@ describe('the chat of a game against a person', () => {
     expect(opened.chat.tokens).toEqual([]);
   });
 
+  test('should be asked for at the next line, once Lichess says the account is not a child’s', async () => {
+    const opened = await opens(() => HttpResponse.error(), () => HttpResponse.json({username: 'Ryan_D'}));
+
+    await hearsALineAndAMove(opened);
+
+    await vi.waitFor(() => expect(opened.chat.tokens).toHaveLength(1));
+  });
+
+  test('should be asked for again without asking whose account it is again', async () => {
+    const opened = await opens(() => HttpResponse.json({username: 'Ryan_D'}));
+    await opened.chat.goesSilent(1);
+    await vi.waitFor(() => expect(opened.news).toContainEqual({type: 'chat', lines: [], missing: 'silent'}));
+
+    await hearsALineAndAMove(opened);
+
+    await vi.waitFor(() => expect(opened.chat.tokens).toHaveLength(2));
+    expect(opened.asked).toEqual(['Bearer lio_old']);
+  });
+
+  test('should be asked for in a tab opened later without asking whose account it is again', async () => {
+    const opened = await opens(() => HttpResponse.json({username: 'Ryan_D'}));
+    await opened.chat.answers(1, []);
+    opened.leaves();
+
+    await opened.opensInALaterTab();
+
+    await vi.waitFor(() => expect(opened.chat.tokens).toHaveLength(2));
+    expect(opened.asked).toEqual(['Bearer lio_old']);
+  });
+
+  test('should say why earlier lines may be missing when whose account it is cannot be read', async () => {
+    const {news} = await opens(() => HttpResponse.json({username: 'Ryan_D', kid: 'perhaps'}));
+
+    await vi.waitFor(() => expect(news).toContainEqual({type: 'chat', lines: [], missing: 'unreadable'}));
+  });
+
   test('should tell a line as it arrives, saying why earlier ones may be missing, while Lichess has not said whose account it is', async () => {
     const opened = await opens(() => HttpResponse.error());
 
@@ -364,6 +340,11 @@ describe('the chat of a game another tab follows', () => {
     return {chat, news, stops, signIn};
   };
 
+  const aRequestAfterTheRest = async (signIn: PlayerSignIn): Promise<void> => {
+    server.use(http.get(`${lichess}/api/rel/following`, () => followedPlayers.linesOf([])));
+    await signIn.listsFriends({lichess, leaving: new AbortController().signal}).value;
+  };
+
   test('should be told once, as it was when the tab opened', async () => {
     const {chat, news} = waitsItsTurn();
 
@@ -375,15 +356,14 @@ describe('the chat of a game another tab follows', () => {
 
   test('should not be said to be asked for once the player has left the game', async () => {
     const answers: ((answer: Response) => void)[] = [];
-    const account = () => HttpResponse.json({username: 'Ryan_D'});
     const {chat, news, stops, signIn} = waitsItsTurn(() =>
-      answers.length ? account() : new Promise<Response>(resolve => answers.push(resolve)));
+      new Promise<Response>(resolve => answers.push(resolve)));
     await vi.waitFor(() => expect(answers).toHaveLength(1));
     stops();
 
-    answers.forEach(answer => answer(account()));
+    answers.forEach(answer => answer(HttpResponse.json({username: 'Ryan_D'})));
 
-    await signIn.isAChilds(lichess).value;
+    await aRequestAfterTheRest(signIn);
     expect(news.map(({type}) => type)).not.toContain('chatAskedFor');
     expect(chat.tokens).toEqual([]);
   });
@@ -393,14 +373,9 @@ describe('the chat of a game another tab follows', () => {
     await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
     stops();
 
-    const aRequestAfterTheChatIsAnswered = async (): Promise<void> => {
-      server.use(http.get(`${lichess}/api/rel/following`, () => followedPlayers.linesOf([])));
-      await signIn.listsFriends({lichess, leaving: new AbortController().signal}).value;
-    };
-
     await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
 
-    await aRequestAfterTheChatIsAnswered();
+    await aRequestAfterTheRest(signIn);
     expect(news.map(({type}) => type)).not.toContain('chat');
   });
 });

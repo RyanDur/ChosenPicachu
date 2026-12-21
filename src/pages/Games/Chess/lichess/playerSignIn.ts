@@ -186,7 +186,6 @@ export type PlayerSignIn = {
   readonly listsGames: (
     asked: {readonly lichess: string; readonly leaving: AbortSignal}
   ) => Result.Async<GamesListed, WhyNotListed>;
-  readonly isAChilds: (lichess: string) => Result.Async<boolean, WhyNotKnown | 'signedOut'>;
   readonly friendsPermission: (wanted: Permission) => FriendsPermission;
   readonly listsFriends: (
     asked: {readonly lichess: string; readonly leaving: AbortSignal}
@@ -502,7 +501,6 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     }),
     listsGames: asked => readsAsThePlayer<GamesListed, WhyNotListed>(({token, name}) =>
       gamesOnLichess.list({...asked, lichessRequests, token, name})),
-    isAChilds,
     friendsPermission: wanted => permissionIn(player.state.seat, wanted),
     listsFriends: asked => readsAsThePlayer<FriendsListed, WhyNoFriends>(({token}) =>
       friendsOnLichess.list({...asked, lichessRequests, token})),
