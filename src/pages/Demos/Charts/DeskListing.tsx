@@ -55,8 +55,9 @@ export const DeskListing: FC = () =>
         reason, about the same entry, the same kind of chart, or the same chart with the same
         period. It chooses with <code
         className="monospaced">unions.caseOf</code>, which takes a value that is one of several kinds and a case for
-        each kind. It reads the first omission’s <code className="monospaced">type</code>, runs the case named for it
-        with that omission, and hands back what the case answers. TypeScript refuses <code
+        each kind. Here <code className="monospaced">unions.caseOf</code> reads the first omission’s <code
+        className="monospaced">type</code>, runs the case named for it with that omission, and hands back what the case
+        answers. TypeScript refuses <code
         className="monospaced">unions.caseOf</code> when a kind has no
         case. <code className="monospaced">toldOnce</code> adds an omission only when the list doesn’t already hold it,
         so a link that names candles three times hears about the repeat once.</PieceNote>
