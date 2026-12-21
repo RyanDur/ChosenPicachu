@@ -13,10 +13,10 @@ const landsWhereTheyMeet = async (drawing: Locator, pressed: Pressed): Promise<b
     'the list': drawing.getByRole('list'),
     'card B': drawing.getByText('Card B · z-index: 1', {exact: true})
   };
-  const [list, cardB, target] = [await boxOf(drawn['the list']), await boxOf(drawn['card B']), await boxOf(drawn[pressed])];
+  const [list, cardB, pressedBox] = [await boxOf(drawn['the list']), await boxOf(drawn['card B']), await boxOf(drawn[pressed])];
   const position = {
-    x: middleOfTheOverlap(list.x, list.width, cardB.x, cardB.width) - target.x,
-    y: middleOfTheOverlap(list.y, list.height, cardB.y, cardB.height) - target.y
+    x: middleOfTheOverlap(list.x, list.width, cardB.x, cardB.width) - pressedBox.x,
+    y: middleOfTheOverlap(list.y, list.height, cardB.y, cardB.height) - pressedBox.y
   };
   return drawn[pressed].click({trial: true, position, timeout: aPressLandsWithin}).then(() => true);
 };

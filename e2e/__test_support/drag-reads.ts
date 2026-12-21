@@ -2,8 +2,8 @@ import type {Locator} from '@playwright/test';
 
 // a carry that runs past the edge of the view scrolls the page under the pointer, which no hand can do, and a finger's
 // tap lands below its target's center, where the view's edge or a stuck bar can be
-const centeredInView = (target: Locator): Promise<void> =>
-  target.evaluate(element => element.scrollIntoView({block: 'center', inline: 'center'}));
+const centeredInView = (aimedAt: Locator): Promise<void> =>
+  aimedAt.evaluate(element => element.scrollIntoView({block: 'center', inline: 'center'}));
 
 const selectedText = (table: Locator): Promise<string> =>
   table.evaluate(element => element.ownerDocument.getSelection()?.toString() ?? '');
