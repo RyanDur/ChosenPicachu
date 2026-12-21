@@ -24,6 +24,14 @@ const theLivePartStreaming = async () => {
 };
 
 describe('the live table on its part', () => {
+  test('should take the React reader from unions.someCaseOf to the charts part that defines it', async () => {
+    render(<TestApp at={theLivePart}/>);
+
+    await tablesTab.follow('unions.someCaseOf');
+
+    expect(await appAddress.movedOnFrom(theLivePart)).toBe(`${chartPageAt('open-a-socket')}?demos-world=react`);
+  });
+
   test('should show the path of a trade in the vanilla world before its frame stands', async () => {
     render(<TestApp at={theVanillaPart}/>);
 
