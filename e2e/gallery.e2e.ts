@@ -632,12 +632,12 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     const gallery = galleryPage(page);
     const letThePicturesThrough = await gallery.holdEveryPicture();
     await page.goto('gallery/?gallery-tab=vam');
-    const piece = gallery.linkOf(gallery.wall.first());
+    const piece = gallery.firstPainting;
     await piece.focus();
 
     letThePicturesThrough();
 
-    await expect(gallery.pictureOf(gallery.wall.first())).toBeVisible();
+    await expect(gallery.pictureOf(gallery.firstPiece)).toBeVisible();
     await expect(piece).toBeFocused();
   });
 
@@ -984,9 +984,9 @@ test.describe('a keyboard reader at a desk', {tag: '@desktop'}, () => {
     await gallery.go.focus();
 
     // Firefox stops on the scrolling main before what it holds
-    await tabsTo(page, gallery.doors.first(), {within: 2});
+    await tabsTo(page, gallery.firstDoor, {within: 2});
 
-    await expect(gallery.doors.first()).toBeFocused();
+    await expect(gallery.firstDoor).toBeFocused();
   });
 });
 
@@ -1001,7 +1001,7 @@ test.describe('a reader on a phone, while another museum has not answered', {tag
 
     wall.hang();
 
-    await expect(gallery.wall.first()).toBeVisible();
+    await expect(gallery.firstPiece).toBeVisible();
     await expect(gallery.loadingBars).toHaveCount(0);
   });
 });

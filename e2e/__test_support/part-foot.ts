@@ -5,6 +5,7 @@ export const partFoot = (page: Page) => {
   return {
     link: (name: string): Locator => foot.getByRole('link', {name, exact: true}),
     links: (): Locator => foot.getByRole('link'),
+    followsNext: (): Promise<void> => foot.getByRole('link', {name: /^Next: /}).click(),
     says: (words: string): Locator => foot.getByText(words, {exact: true})
   };
 };

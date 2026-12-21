@@ -166,11 +166,11 @@ const lessMotion = 'If your system asks for less motion, every fold here opens a
 
 const theFoldChoiceShowsItsName = async (page: Page, name: string, address: string): Promise<void> => {
   await page.goto(address);
-  const {row, shownNames} = dialRow(page, name);
+  const {row, shownName} = dialRow(page, name);
 
   await row.scrollIntoViewIfNeeded();
 
-  await expect(shownNames.filter({visible: true}).first(), name).toHaveText(name);
+  await expect(shownName, name).toHaveText(name);
   await expect(row).toMatchAriaSnapshot(`
     - listitem:
       - /children: equal

@@ -18,14 +18,17 @@ const theArtInstitutesOpeningPicture = '**/2d484387-2509-5e8e-2c43-22f9981972eb/
 const anyWallOfTheVictoriaAndAlbert = /\/vam\/objects\/search\?/;
 
 export const galleryPage = (page: Page) => {
+  const doors = page.getByRole('navigation', {name: 'museums'}).getByRole('link');
   const wall = page.getByRole('figure');
   const searchField = page.getByRole('combobox', {name: 'Search', exact: true});
   const museum = page.getByRole('combobox', {name: 'Museum', exact: true});
   const sheet = page.getByRole('group', {name: 'gallery settings'});
   const settingsPanel = page.getByRole('complementary', {name: 'gallery settings'});
   return {
-    doors: page.getByRole('navigation', {name: 'museums'}).getByRole('link'),
+    doors,
+    firstDoor: doors.first(),
     wall,
+    firstPiece: wall.first(),
     searchField,
     pageNumber: page.getByRole('spinbutton', {name: 'Page', exact: true}),
     pageSize: page.getByRole('spinbutton', {name: 'Per page', exact: true}),
@@ -94,7 +97,6 @@ export const galleryPage = (page: Page) => {
     refuseEveryPicture: async (): Promise<void> => {
       await page.route('**/vam-image/*/full/**', route => route.abort());
     },
-    linkOf: (work: Locator): Locator => work.getByRole('link'),
     pictureOf: (work: Locator): Locator => work.getByRole('img'),
     loadingBars: page.getByRole('progressbar', {name: 'loading gallery'}),
     standInOf: (work: Locator): Locator => work.getByRole('img', {name: / would not load$/}),
