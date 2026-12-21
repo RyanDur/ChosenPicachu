@@ -53,11 +53,13 @@ export const DeskListing: FC = () =>
         too, and the page lists them under “What the page left out”. <code
         className="monospaced">sameOmission</code> says whether two omissions tell the reader the same thing: the same
         reason, about the same entry, the same kind of chart, or the same chart with the same
-        period. Its <code
-        className="monospaced">unions.caseOf</code> reads the first omission’s <code
-        className="monospaced">why</code> and runs the case named for
-        it. <code className="monospaced">toldOnce</code> adds an omission only when the list doesn’t already hold it, so
-        a link that names candles three times hears about the repeat once.</PieceNote>
+        period. It chooses with <code
+        className="monospaced">unions.caseOf</code>, which takes a value that is one of several kinds and a case for
+        each kind. It reads the first omission’s <code className="monospaced">why</code>, runs the case named for it
+        with that omission, and hands back what the case answers. TypeScript refuses <code
+        className="monospaced">unions.caseOf</code> when a kind has no
+        case. <code className="monospaced">toldOnce</code> adds an omission only when the list doesn’t already hold it,
+        so a link that names candles three times hears about the repeat once.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
