@@ -1,5 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
-import {boxOf, type Box} from './box';
+import type {Box} from './box';
 import {drawingReads} from './drawing-reads';
 import {pileCards, type Card} from './pileCards';
 import {pillSwitch} from './pills';
@@ -28,9 +28,10 @@ export const pileSteps = (page: Page) => {
   return {
     isOnTop: (card: Card) => (): Promise<boolean> =>
       drawingReads.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
-    // expect.poll asks no more once a read throws, so cards that aren't all drawn yet answer neither
-    howTheCardsSit: (): Promise<HowTheCardsSit> =>
-      Promise.all(pileCards.map(card => boxOf(drawn(card)))).then(howTheySit, () => 'neither'),
+    howTheCardsSit: async (): Promise<HowTheCardsSit> => {
+      const boxes = await drawingReads.boxesOnceAllDrawn(pileCards.map(drawn));
+      return boxes.length === 0 ? 'neither' : howTheySit(boxes);
+    },
     stepsTo: (step: Step): Promise<void> => pillSwitch(page, 'Step').choose(step),
     step: (step: Step): Locator => pillSwitch(page, 'Step').pill(step),
     arrow: (card: Card, way: 'up' | 'down'): Locator => exhibit.getByRole('button', {name: `Move the ${card} line ${way}`}),
