@@ -5,8 +5,6 @@
   --board-side-wide: calc(var(--base) * 32);
   --board-side-widest: calc(var(--base) * 26.5);
 
-  container: new-game / inline-size;
-
   display: grid;
   grid-template-columns:
     auto minmax(0, 12fr) [as-many-gaps-as-where-start] 0 0 [as-many-gaps-as-where-end]
@@ -26,16 +24,17 @@
     grid-area: diagram;
   }
 
+  /* WebKit sizes the card's rows before the card's own container queries apply, so the bands are read from the part */
   @media (pointer: fine) {
-    @container new-game (width >= 71rem) {
+    @container dashboard-part (width >= 71rem) {
       > .board-diagram { --board-side: var(--board-side-middling); }
     }
 
-    @container new-game (width >= 76.8rem) {
+    @container dashboard-part (width >= 76.8rem) {
       > .board-diagram { --board-side: var(--board-side-wide); }
     }
 
-    @container new-game (width >= 115.9rem) {
+    @container dashboard-part (width >= 115.9rem) {
       > .board-diagram { --board-side: var(--board-side-widest); }
     }
   }
@@ -101,15 +100,15 @@
     --board-side-wide: calc(var(--base) * 42.25);
     --board-side-widest: calc(var(--base) * 37.75);
 
-    @container new-game (width >= 72.9rem) {
+    @container dashboard-part (width >= 72.9rem) {
       > .board-diagram { --board-side: var(--board-side-middling); }
     }
 
-    @container new-game (width >= 79.9rem) {
+    @container dashboard-part (width >= 79.9rem) {
       > .board-diagram { --board-side: var(--board-side-wide); }
     }
 
-    @container new-game (width >= 120.1rem) {
+    @container dashboard-part (width >= 120.1rem) {
       > .board-diagram { --board-side: var(--board-side-widest); }
     }
 
