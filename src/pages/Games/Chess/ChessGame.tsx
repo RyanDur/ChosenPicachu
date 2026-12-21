@@ -12,9 +12,12 @@ import {PromotionChoice} from './PromotionChoice';
 import {promotionId} from './promotionId';
 import {StepThroughTheGame} from './StepThroughTheGame';
 import {ChessNote} from './ChessNote';
-import {GameDetails} from './GameDetails';
+import {MovesCard} from './MovesCard';
+import {GameChat} from './GameChat';
+import {gameDetailsId} from './gameDetailsId';
 import {chessPlaces} from './chessPlaces';
 import {useListFollowingSteps} from './useListFollowingSteps';
+import './GameDetails.css';
 import './ChessGame.css';
 
 const standingOf = ({moves, ending}: Game): string =>
@@ -50,7 +53,10 @@ export const ChessGame: FC = () => {
     <StepThroughTheGame/>
     <CardStandIn/>
     <ChessNote/>
-    <GameDetails/>
+    <section id={gameDetailsId} className="game-details">
+      <MovesCard/>
+      <GameChat/>
+    </section>
     <output className="off-screen">{heard}</output>
     <PromotionChoice key={standingOf(played)} id={promotionId} onClose={takesTheMoveBack}/>
   </section>;
