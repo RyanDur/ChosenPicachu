@@ -91,10 +91,9 @@ const agreesToADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => cut
 
 const declinesADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => cutsIn(asked, 'draw/no');
 
-// a move waits for a line's answer, and the player's clock may be running
 const say = ({words, lichessRequests, ...game}: Talking): Result.Async<void, WhyNotTaken> => tellsTheGame(
   {...game, ask: lichessRequests.ask}, 'chat',
-  {fields: {room: 'player', text: words}, waits: patience.whenTalking}
+  {fields: {room: 'player', text: words}, waits: patience.whenAMoveMayWait}
 );
 
 export const onlineGame = {startAgainstTheComputer, play, resign, agreesToADraw, declinesADraw, say};

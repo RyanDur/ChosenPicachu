@@ -57,7 +57,6 @@ const lineNotTaken = (asked: Asked, line: LineSent, why: WhyNotTaken): AboutALin
 
 const lineUnheard = (asked: Asked): AboutALine => ({type: 'lineUnheard', asked});
 
-// a line the player said elsewhere can be in the answer still to come, and would count as the one they send next
 const awaited = (chat: Chat): Chat => ({...chat, isAwaited: true});
 
 const afterNews = (held: Following, {asked, news}: Told): Following => {
