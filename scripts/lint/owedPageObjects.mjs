@@ -48,7 +48,6 @@ export const owedPageObjects = {
   ],
   specs: [
     'src/pages/Games/__tests__/FriendsOnLichess.spec.tsx',
-    'src/pages/Games/__tests__/PlayingAPerson.spec.tsx',
-    'src/pages/Games/__tests__/StartingAComputerGame.spec.tsx'
+    'src/pages/Games/__tests__/PlayingAPerson.spec.tsx'
   ]
 };
