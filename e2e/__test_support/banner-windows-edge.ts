@@ -26,11 +26,11 @@ export const bannerWindowsEdge = (page: Page) => {
     lists: exhibit.getByRole('list'),
     eachBelowTheOneBefore: async (): Promise<boolean> => {
       const shown = await boxesOf(news);
-      return shown.slice(1).every(({y}, index) => y >= shown[index].y + shown[index].height);
+      return shown.length > 1 && shown.slice(1).every(({y}, index) => y >= shown[index].y + shown[index].height);
     },
     eachRightOfTheOneBefore: async (): Promise<boolean> => {
       const shown = await boxesOf(news);
-      return shown.slice(1).every(({x}, index) => x >= shown[index].x + shown[index].width);
+      return shown.length > 1 && shown.slice(1).every(({x}, index) => x >= shown[index].x + shown[index].width);
     },
     goes: (named: string): Promise<void> => directions.getByRole('button', {name: named, exact: true}).click(),
     dismissesThe: (words: string): Promise<void> => dismissOf(words).click(),
@@ -52,6 +52,7 @@ export const bannerWindowsEdge = (page: Page) => {
     pressesTheLittlePage: (): Promise<void> =>
       exhibit.getByRole('region', {name: 'The banner’s little page', exact: true}).click({position: {x: 4, y: 4}}),
     pressesToTheRightThroughTheGapBetweenTheFirstTwoBanners: async (): Promise<void> => {
+      await news.nth(1).waitFor();
       const [first, second] = await boxesOf(news);
       const gap = {
         x: Math.max(first.x, second.x),
