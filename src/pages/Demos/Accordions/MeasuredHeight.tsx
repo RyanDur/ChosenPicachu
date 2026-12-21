@@ -146,7 +146,7 @@ export const MeasuredHeight: FC = () => {
                 has updated the elements and before the browser paints them. The first answers a press by pinning
                 where the motion starts. The second, once that start is on the page, sets where it ends. The press,
                 the pinned start and the settled end are
-                actions, <code className="monospaced">pressed</code>, <code className="monospaced">pinned</code> and <code className="monospaced">settled</code>,
+                actions, records of what happened, <code className="monospaced">pressed</code>, <code className="monospaced">pinned</code> and <code className="monospaced">settled</code>,
                 and the reducer, <code className="monospaced">nextPanel</code>, makes the panel’s next state from
                 each. So the script measures the panel and pins its start with no frame showing in
                 between. <code className="monospaced">unions.caseOf</code> reads the action’s <code
