@@ -32,7 +32,7 @@ const Games: FC = () =>
 const ShownTab: FC = () => {
   const {choosesAFriend} = useChallenge();
   return useFriendsAsked().isShown
-    ? <FriendsChallenged challenges={choosesAFriend}><Friends/></FriendsChallenged>
+    ? <FriendsChallenged onChallenged={choosesAFriend}><Friends/></FriendsChallenged>
     : <Games/>;
 };
 
