@@ -13,7 +13,7 @@ export const AnonymousBoards: FC = () => {
     <p className="caption">Games played at this screen while signed out. Everyone who uses this browser can see them,
       play them back and remove them.</p>
     {empty(anonymous) && empty(unreadable) && <p className="caption">None yet.</p>}
-    {has(anonymous) && <ul className="board-cards" aria-labelledby={headingId}>
+    {has(anonymous) && <ul className="board-cards kept-boards" aria-labelledby={headingId}>
       {openedGame.stillGoingFirst(anonymous).map(id => <StillGame key={id} id={id}><KeptBoard/></StillGame>)}
     </ul>}
   </section>;
