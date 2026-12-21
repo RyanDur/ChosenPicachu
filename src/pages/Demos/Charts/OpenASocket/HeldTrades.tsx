@@ -56,25 +56,28 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
       <PieceCode><InkedLines label="TS" lines={carve.between(marketSliceSource,
         'const tradesReducer =', "feedFailed: (trades): TradesState => ({...trades, status: 'failed'}),")}/></PieceCode>
       <PieceNote when="Runs on every action.">The store changes only when it’s sent
-        an <DemoLink to={liveTableAt}>action</DemoLink>, a record of what happened, here <code
-        className="monospaced">tradesArrived</code> with the batch.
+        an <DemoLink to={liveTableAt}>action</DemoLink>, a record of what happened.
         A <DemoLink to={liveTableAt}>reducer</DemoLink>, a function the store runs on each action, works out the new
         state from the old state and the action. <code className="monospaced">reducers.fromSome</code> makes
         it from its cases: the reducer reads the action’s <code className="monospaced">type</code> and runs the case
-        named for it with the trades and the action.</PieceNote>
+        named for it with the trades and the action. The two cases here set the
+        feed’s <code className="monospaced">status</code>.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.between(marketSliceSource,
         '  tradesArrived: (trades, {trades: arrived})', '[...trades.streamed, ...arrived]),')}/></PieceCode>
-      <PieceNote when="Runs each time a batch reaches the store.">This case names the
+      <PieceNote when="Runs each time a batch reaches the store.">The action here
+        is <code className="monospaced">tradesArrived</code>, with the batch. This case names the
         batch <code className="monospaced">arrived</code>. <code className="monospaced">cap</code> keeps the
         newest {capWritten} trades for the charts to draw, the number the result above keeps. The same store also
         holds every trade of the last hour, and the last delivery, how many trades it held and the newest of them,
         for the Tables tab’s live table.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.between(marketSliceSource,
-        '  historyArrived: (trades, {trades: history})', '});')}/></PieceCode>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(marketSliceSource, 'const withHistory ='), lines.blank,
+        ...carve.between(marketSliceSource, '  historyArrived: (trades, {trades: history})', '});')
+      ]}/></PieceCode>
       <PieceNote when="Runs when the recent past arrives, is refused or is never asked for.">The
         last three cases are for the recent past. When an action has no
         case, <code className="monospaced">reducers.fromSome</code> keeps the trades as they were.</PieceNote>

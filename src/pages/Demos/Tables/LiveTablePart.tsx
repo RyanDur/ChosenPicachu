@@ -124,7 +124,7 @@ const storePieces = <>
       and an action, and returns the trades as they now are. <DemoLink
       to={chartsBook.address(opensTheSocket)}><code className="monospaced">reducers.fromSome</code></DemoLink> makes
       it from its cases: the reducer runs the case for the action, and keeps the trades as they were when it has
-      none.</PieceNote>
+      none. The two cases here set the feed’s <code className="monospaced">status</code>.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.between(marketSliceSource,
@@ -136,8 +136,8 @@ const storePieces = <>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...carve.between(marketSliceSource, '  historyArrived: (trades, {trades: history})', '});'), lines.blank,
-      ...carve.unit(marketSliceSource, 'const historyArrived =')
+      ...carve.unit(marketSliceSource, 'const withHistory ='), lines.blank,
+      ...carve.between(marketSliceSource, '  historyArrived: (trades, {trades: history})', '});')
     ]}/></PieceCode>
     <PieceNote when="Runs when the recent past arrives, is refused or is never asked for.">The recent past arrives, is
       refused or is never asked for. Each of the three also records that the recent past has settled since the last

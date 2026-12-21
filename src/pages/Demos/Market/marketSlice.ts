@@ -63,7 +63,7 @@ const settled = (trades: TradesState, history: readonly Trade[], streamed: reado
 const newestOf = (batch: readonly Trade[]): Maybe<Trade> => maybe(batch[0])
   .map(first => batch.reduce((newest, trade) => trade.tradedAt >= newest.tradedAt ? trade : newest, first));
 
-const historyArrived = (trades: TradesState, history: readonly Trade[]): TradesState => {
+const withHistory = (trades: TradesState, history: readonly Trade[]): TradesState => {
   const hydrated = settled(trades, history, trades.streamed);
   return {
     ...hydrated,
@@ -86,7 +86,7 @@ const tradesReducer = reducers.fromSome<TradesState, MarketAction>({
     },
     trades.history,
     [...trades.streamed, ...arrived]),
-  historyArrived: (trades, {trades: history}): TradesState => historyArrived(trades, history),
+  historyArrived: (trades, {trades: history}): TradesState => withHistory(trades, history),
   historyRefused: (trades): TradesState => ({...trades, historyStatus: 'refused', historySettledSinceLastDelivery: true}),
   historyUnasked: (trades): TradesState => ({...trades, historyStatus: 'unasked', historySettledSinceLastDelivery: true})
 });
