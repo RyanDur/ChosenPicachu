@@ -118,7 +118,10 @@ const storePieces = <>
       one action.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(marketSliceSource, 'const tradesReducer =')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(marketSliceSource, 'const historyArrived ='), lines.blank,
+      ...carve.unit(marketSliceSource, 'const tradesReducer =')
+    ]}/></PieceCode>
     <PieceNote when="Runs on every action.">The <Term word="reducer">reducer</Term> takes the trades as they were
       and an action, and returns the trades as they now are. New trades join the stream, and the store keeps the last
       delivery, how many trades came and the newest, for the path above the table. The recent past arrives, is
