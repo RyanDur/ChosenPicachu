@@ -3,12 +3,12 @@ import {chartKinds} from './chart-kinds';
 import {LeftOut} from './desk';
 
 const sentenceOf = (omission: LeftOut): string => unions.caseOf(omission, 'why', {
-  'unknown': ({entry}): string => `“${entry}” isn’t a chart.`,
-  'repeat': ({kind}): string => `${chartKinds.names[kind]} was already on the desk.`,
-  'unknown period': ({kind, period}): string =>
+  unknown: ({entry}): string => `“${entry}” isn’t a chart.`,
+  repeat: ({kind}): string => `${chartKinds.names[kind]} was already on the desk.`,
+  unknownPeriod: ({kind, period}): string =>
     `${chartKinds.names[kind]} has no “${period}” period, so it shows the hour.`,
-  'no periods': ({kind}): string => `${chartKinds.names[kind]} has no periods.`,
-  'none seated': (): string => 'No chart was left, so the page shows the price line.'
+  noPeriods: ({kind}): string => `${chartKinds.names[kind]} has no periods.`,
+  noneSeated: (): string => 'No chart was left, so the page shows the price line.'
 });
 
 type Omissions = {

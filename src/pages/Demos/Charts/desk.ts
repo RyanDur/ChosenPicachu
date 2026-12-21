@@ -9,10 +9,10 @@ export type Seat = {readonly kind: ChartKind; readonly period: Period};
 type Omission =
   | {readonly why: 'unknown'; readonly entry: string}
   | {readonly why: 'repeat'; readonly kind: ChartKind}
-  | {readonly why: 'unknown period'; readonly kind: ChartKind; readonly period: string}
-  | {readonly why: 'no periods'; readonly kind: ChartKind};
+  | {readonly why: 'unknownPeriod'; readonly kind: ChartKind; readonly period: string}
+  | {readonly why: 'noPeriods'; readonly kind: ChartKind};
 
-export type LeftOut = Omission | {readonly why: 'none seated'};
+export type LeftOut = Omission | {readonly why: 'noneSeated'};
 
 const periodNamed = (name?: string): Maybe<Period> => maybe(Object.values(Period).find(offered => offered === name));
 
@@ -22,10 +22,10 @@ const byTheHour = (kind: ChartKind, told: Maybe<Omission>): Seating => ({seat: {
 
 const seatedBy = (kind: ChartKind, name: string): Seating => {
   if (not(name)) return byTheHour(kind, nothing());
-  if (not(chartKinds.hasPeriods(kind))) return byTheHour(kind, some<Omission>({why: 'no periods', kind}));
+  if (not(chartKinds.hasPeriods(kind))) return byTheHour(kind, some<Omission>({why: 'noPeriods', kind}));
   return periodNamed(name).either(
     (period): Seating => ({seat: {kind, period}, told: nothing()}),
-    () => byTheHour(kind, some<Omission>({why: 'unknown period', kind, period: name}))
+    () => byTheHour(kind, some<Omission>({why: 'unknownPeriod', kind, period: name}))
   );
 };
 
@@ -42,11 +42,11 @@ const written = (seats: readonly Seat[]): string => seats.map(entryOf).join(',')
 type Reading = {readonly seats: readonly Seat[]; readonly omitted: readonly Omission[]};
 
 const sameOmission = (one: Omission, other: Omission): boolean => unions.caseOf(one, 'why', {
-  'unknown': ({entry}): boolean => other.why === 'unknown' && other.entry === entry,
-  'unknown period': ({kind, period}): boolean =>
-    other.why === 'unknown period' && other.kind === kind && other.period === period,
-  'repeat': ({kind}): boolean => other.why === 'repeat' && other.kind === kind,
-  'no periods': ({kind}): boolean => other.why === 'no periods' && other.kind === kind
+  unknown: ({entry}): boolean => other.why === 'unknown' && other.entry === entry,
+  unknownPeriod: ({kind, period}): boolean =>
+    other.why === 'unknownPeriod' && other.kind === kind && other.period === period,
+  repeat: ({kind}): boolean => other.why === 'repeat' && other.kind === kind,
+  noPeriods: ({kind}): boolean => other.why === 'noPeriods' && other.kind === kind
 });
 
 const toldOnce = (omitted: readonly Omission[], omission: Omission): readonly Omission[] =>
@@ -68,7 +68,7 @@ const dealt = (charts: string): readonly Seat[] => {
 
 const leftOut = (charts: string): readonly LeftOut[] => {
   const {seats, omitted} = reading(charts);
-  return has(omitted) && not(has(seats)) ? [...omitted, {why: 'none seated'}] : omitted;
+  return has(omitted) && not(has(seats)) ? [...omitted, {why: 'noneSeated'}] : omitted;
 };
 
 const added = (kind: ChartKind, seats: readonly Seat[]): string =>

@@ -80,7 +80,7 @@ describe('the desk', () => {
   });
 
   test('an address naming no chart it knows is told the price line stands in', () => {
-    expect(desk.leftOut('bogus')).toEqual([{why: 'unknown', entry: 'bogus'}, {why: 'none seated'}]);
+    expect(desk.leftOut('bogus')).toEqual([{why: 'unknown', entry: 'bogus'}, {why: 'noneSeated'}]);
   });
 
   test('an address naming no chart at all tells nothing', () => {
@@ -104,7 +104,7 @@ describe('the desk', () => {
   });
 
   test('a period the page does not have is told as it was typed', () => {
-    expect(desk.leftOut('candles:decade')).toEqual([{why: 'unknown period', kind: 'candles', period: 'decade'}]);
+    expect(desk.leftOut('candles:decade')).toEqual([{why: 'unknownPeriod', kind: 'candles', period: 'decade'}]);
   });
 
   test('a chart with a period the page does not have is still dealt, by the hour', () => {
@@ -112,7 +112,7 @@ describe('the desk', () => {
   });
 
   test('a period given in another case is told as it was typed', () => {
-    expect(desk.leftOut('candles:Day')).toEqual([{why: 'unknown period', kind: 'candles', period: 'Day'}]);
+    expect(desk.leftOut('candles:Day')).toEqual([{why: 'unknownPeriod', kind: 'candles', period: 'Day'}]);
   });
 
   test('a colon with no period after it is not told', () => {
@@ -121,18 +121,18 @@ describe('the desk', () => {
 
   test('a period the page does not have, given on two charts, is told for each', () => {
     expect(desk.leftOut('candles:decade,price:decade')).toEqual([
-      {why: 'unknown period', kind: 'candles', period: 'decade'},
-      {why: 'unknown period', kind: 'price', period: 'decade'}
+      {why: 'unknownPeriod', kind: 'candles', period: 'decade'},
+      {why: 'unknownPeriod', kind: 'price', period: 'decade'}
     ]);
   });
 
   test('a chart given again with its unknown period is told as a repeat', () => {
     expect(desk.leftOut('candles:decade,candles:decade'))
-      .toEqual([{why: 'unknown period', kind: 'candles', period: 'decade'}, {why: 'repeat', kind: 'candles'}]);
+      .toEqual([{why: 'unknownPeriod', kind: 'candles', period: 'decade'}, {why: 'repeat', kind: 'candles'}]);
   });
 
   test('a period given to a chart that has none is told', () => {
-    expect(desk.leftOut('pie:day')).toEqual([{why: 'no periods', kind: 'pie'}]);
+    expect(desk.leftOut('pie:day')).toEqual([{why: 'noPeriods', kind: 'pie'}]);
   });
 
   test('a chart that has no periods is still dealt when given one', () => {
@@ -140,7 +140,7 @@ describe('the desk', () => {
   });
 
   test('a chart with no periods is told so once, however many periods it is given', () => {
-    expect(desk.leftOut('pie:day,pie:week')).toEqual([{why: 'no periods', kind: 'pie'}, {why: 'repeat', kind: 'pie'}]);
+    expect(desk.leftOut('pie:day,pie:week')).toEqual([{why: 'noPeriods', kind: 'pie'}, {why: 'repeat', kind: 'pie'}]);
   });
 
   test('a chart with no periods, named with no period, is not told', () => {
@@ -164,7 +164,7 @@ describe('the desk', () => {
   });
 
   test('a period with a second colon in it is told whole, as it was typed', () => {
-    expect(desk.leftOut('candles:day:week')).toEqual([{why: 'unknown period', kind: 'candles', period: 'day:week'}]);
+    expect(desk.leftOut('candles:day:week')).toEqual([{why: 'unknownPeriod', kind: 'candles', period: 'day:week'}]);
   });
 
   test('a chart with a second colon in its period is still dealt, by the hour', () => {
@@ -173,7 +173,7 @@ describe('the desk', () => {
 
   test('a name the desk does not know is told even when it reads like a period another chart was given', () => {
     expect(desk.leftOut('candles:decade,period candles decade')).toEqual([
-      {why: 'unknown period', kind: 'candles', period: 'decade'},
+      {why: 'unknownPeriod', kind: 'candles', period: 'decade'},
       {why: 'unknown', entry: 'period candles decade'}
     ]);
   });
