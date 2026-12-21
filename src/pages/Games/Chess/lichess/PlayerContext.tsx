@@ -29,11 +29,7 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
 
   const say = useCallback((sentence: string): void => dispatchBanner(bannerChange.raised(sentence)), [dispatchBanner]);
 
-  const sayWhenSignInEnded = useCallback((why: string): void => {
-    if (why === 'signInEnded') unions.someCaseOf(signIn.now(), 'type', {
-      signedOut: (): void => say(signInEnded), justSignedOut: (): void => say(signInEnded)
-    });
-  }, [say, signIn]);
+  useEffect(() => signIn.onSignInEnded(() => say(signInEnded)), [say, signIn]);
 
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
@@ -63,30 +59,23 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
     }),
     leavesForLichess: keep => signIn.leaves({lichess, returnTo, from, keep})
       .map(address => page.location.assign(address)),
-    startsComputerGame: asked => signIn.startsComputerGame({...asked, lichess}).onFailure(sayWhenSignInEnded),
-    playsMove: made => signIn.playsMove({...made, lichess}).onFailure(sayWhenSignInEnded),
-    resignsGame: id => signIn.resignsGame({id, lichess}).onFailure(sayWhenSignInEnded),
-    agreesToADraw: id => signIn.agreesToADraw({id, lichess}).onFailure(sayWhenSignInEnded),
-    declinesADraw: id => signIn.declinesADraw({id, lichess}).onFailure(sayWhenSignInEnded),
-    followsGame: (followed, tell) => signIn.followsGame({...followed, lichess}, news => {
-      sayWhenSignInEnded(news.type);
-      tell(news);
-    }),
+    startsComputerGame: asked => signIn.startsComputerGame({...asked, lichess}),
+    playsMove: made => signIn.playsMove({...made, lichess}),
+    resignsGame: id => signIn.resignsGame({id, lichess}),
+    agreesToADraw: id => signIn.agreesToADraw({id, lichess}),
+    declinesADraw: id => signIn.declinesADraw({id, lichess}),
+    followsGame: (followed, tell) => signIn.followsGame({...followed, lichess}, tell),
     readsChatWhileWaiting: (asked, tell) => signIn.readsChatWhileWaiting({...asked, lichess}, tell),
-    challengesAFriend: (asked, tell) => signIn.challengesAFriend({...asked, lichess}, news => {
-      if (news.type === 'notSent') sayWhenSignInEnded(news.why);
-      tell(news);
-    }),
-    listsGames: leaving => signIn.listsGames({lichess, leaving}).onFailure(sayWhenSignInEnded),
+    challengesAFriend: (asked, tell) => signIn.challengesAFriend({...asked, lichess}, tell),
+    listsGames: leaving => signIn.listsGames({lichess, leaving}),
     friendsPermission: signIn.friendsPermission,
-    listsFriends: leaving => signIn.listsFriends({lichess, leaving}).onFailure(sayWhenSignInEnded),
-    lastPlayedWith: (friend, leaving) =>
-      signIn.lastPlayedWith({lichess, friend, leaving}).onFailure(sayWhenSignInEnded),
+    listsFriends: leaving => signIn.listsFriends({lichess, leaving}),
+    lastPlayedWith: (friend, leaving) => signIn.lastPlayedWith({lichess, friend, leaving}),
     seesFriends: (names, leaving) => signIn.seesFriends({lichess, names, leaving}),
     signsOut: () => signIn.signsOut(lichess),
     signsOutOfBoth: () => {
       signIn.signsOutToLeave(lichess).onComplete(() => page.location.assign(`${lichess}/logout`));
     }
-  }), [from, hydrated, lichess, page, returnTo, sayWhenSignInEnded, seat, signIn]);
+  }), [from, hydrated, lichess, page, returnTo, seat, signIn]);
   return <ThePlayer.Provider value={thePlayer}>{children}</ThePlayer.Provider>;
 };

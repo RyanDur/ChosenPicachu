@@ -35,7 +35,7 @@ export type Seat =
 
 export type FriendsPermission = 'given' | 'notGiven' | 'beingGiven';
 
-type Player = {readonly seat: Seat; readonly answered?: string};
+type Player = {readonly seat: Seat; readonly answered?: string; readonly refusedToken?: string};
 
 // a tab hears no `storage` event for what it wrote itself
 const lichessAnswered = 'lichess-answered';
@@ -136,6 +136,7 @@ type Arrived = {
 export type PlayerSignIn = {
   readonly subscribe: (changed: () => void) => () => void;
   readonly onSignedOut: (heard: () => void) => () => void;
+  readonly onSignInEnded: (heard: () => void) => () => void;
   readonly now: () => Seat;
   readonly leaves: (
     trip: Lichess & {readonly from: string; readonly keep: boolean}
@@ -186,7 +187,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       settled: ({signedIn}): Player => ({...held, seat: seated(signedIn, signedOut)}),
       signedOut: (): Player => ({...held, seat: left(held.seat)}),
       reread: ({signedIn}): Player => ({...held, seat: reread(held.seat, signedIn, signedOut)}),
-      signInEnded: ({signedIn}): Player => ({...held, seat: reread(held.seat, signedIn, signingIn)})
+      signInEnded: ({signedIn, refusedToken}): Player =>
+        ({...held, seat: reread(held.seat, signedIn, signingIn), refusedToken})
     })
   }});
   const rest = minuteOfRest();
@@ -195,7 +197,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   const tokenRefused = (token: string): void => {
     keptSignIn.forgetTokenIn(page, token);
-    player.dispatch(seatChange.signInEnded(read()));
+    player.dispatch(seatChange.signInEnded(read(), token));
   };
 
   const signedInAgain = ({name, token}: KeptSignIn): Maybe<KeptSignIn> =>
@@ -382,6 +384,12 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     onSignedOut: heard => player.subscribe((previous, current) => {
       const {seat} = current();
       if (seat !== previous.seat) unions.someCaseOf(seat, 'type', {justSignedOut: (): void => heard()});
+    }),
+    onSignInEnded: heard => player.subscribe((previous, current) => {
+      const {seat, refusedToken} = current();
+      if (refusedToken !== previous.refusedToken) unions.someCaseOf(seat, 'type', {
+        signedOut: (): void => heard(), justSignedOut: (): void => heard()
+      });
     }),
     now: () => player.state.seat,
     leaves: trip => keptSignIn.hasRoomIn(page, trip.keep).either(
