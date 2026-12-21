@@ -1,5 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
-import {drawingReads, type OnTop} from './drawing-reads';
+import {drawingReads, type Pressed} from './drawing-reads';
 import {pillSwitch} from './pills';
 
 export type NestingStep = '1 · The page' | '2 · A context inside' | '3 · The list inside' | '4 · The list outside';
@@ -11,7 +11,8 @@ export const nestingExhibit = (page: Page) => {
   return {
     stepsTo: (step: NestingStep): Promise<void> => steps.choose(step),
     step: (step: NestingStep): Locator => steps.pill(step),
-    onTopWhereTheListMeetsCardB: (): Promise<OnTop> => drawingReads.onTopWhereTheListMeetsCardB(drawing),
+    takesAPressWhereTheyMeet: (pressed: Pressed) => (): Promise<boolean> =>
+      drawingReads.takesAPressWhereTheyMeet(drawing, pressed),
     verdict: exhibit.getByRole('status', {name: 'what the browser drew'})
   };
 };

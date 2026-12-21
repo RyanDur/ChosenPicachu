@@ -11,7 +11,7 @@ test('card A wearing nothing leaves its list drawn over card B, and the drawing 
 
   await page.goto(address);
 
-  await expect.poll(exhibit.onTopWhereTheListMeetsCardB).toBe('the list');
+  await expect.poll(exhibit.takesAPressWhereTheyMeet('the list')).toBe(true);
   await expect(exhibit.cardA).toHaveText(/^Card A · no context/);
   await expect(exhibit.verdict).toHaveText('The list opens over card B. Card A forms no stacking context.');
 });
@@ -22,7 +22,7 @@ test('card A given opacity: 0.9 drops its list under card B, and the drawing say
 
   await exhibit.wears('opacity: 0.9');
 
-  await expect.poll(exhibit.onTopWhereTheListMeetsCardB).toBe('card B');
+  await expect.poll(exhibit.takesAPressWhereTheyMeet('card B')).toBe(true);
   await expect(exhibit.cardA).toHaveText(/^Card A · a context/);
   await expect(exhibit.verdict).toHaveText('The list drops under card B. Card A now forms a stacking context.');
 });
@@ -35,7 +35,7 @@ test('every property card A can wear drops its list under card B', async ({page}
   for (const worn of formsAContext) {
     await exhibit.wears(worn);
     const chosen = await expect.poll(exhibit.chosen).toBe(worn).then(() => true, () => false);
-    const under = chosen && await expect.poll(exhibit.onTopWhereTheListMeetsCardB).toBe('card B').then(() => true, () => false);
+    const under = chosen && await expect.poll(exhibit.takesAPressWhereTheyMeet('card B')).toBe(true).then(() => true, () => false);
     if (not(chosen)) wentWrong.push(`${worn}: not chosen`);
     else if (not(under)) wentWrong.push(`${worn}: list over card B`);
   }
@@ -48,17 +48,17 @@ test('a copied address opens card A wearing what it names, so its list is drawn 
 
   await page.goto(`${address}?demos-wears=transform`);
 
-  await expect.poll(exhibit.onTopWhereTheListMeetsCardB).toBe('card B');
+  await expect.poll(exhibit.takesAPressWhereTheyMeet('card B')).toBe(true);
 });
 
 test('going back past a choice puts card A back in nothing, its list over card B', async ({page}) => {
   const exhibit = whatCardAWears(page);
   await page.goto(address);
   await exhibit.wears('isolation: isolate');
-  await expect.poll(exhibit.onTopWhereTheListMeetsCardB).toBe('card B');
+  await expect.poll(exhibit.takesAPressWhereTheyMeet('card B')).toBe(true);
 
   await page.goBack();
 
   await expect.poll(exhibit.chosen).toBe('nothing');
-  await expect.poll(exhibit.onTopWhereTheListMeetsCardB).toBe('the list');
+  await expect.poll(exhibit.takesAPressWhereTheyMeet('the list')).toBe(true);
 });
