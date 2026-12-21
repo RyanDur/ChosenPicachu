@@ -53,18 +53,14 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
         away.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
-        ...carve.unit(marketSliceSource, 'const historyArrived ='), lines.blank,
-        ...carve.unit(marketSliceSource, 'const tradesReducer =')
-      ]}/></PieceCode>
+      <PieceCode><InkedLines label="TS" lines={carve.between(marketSliceSource,
+        'const tradesReducer =', "feedFailed: (): TradesState => ({...trades, status: 'failed'}),")}/></PieceCode>
       <PieceNote when="Runs on every action.">The store changes only when it’s sent
         an <DemoLink to={liveTableAt}>action</DemoLink>, a record of what happened, here <code
         className="monospaced">tradesArrived</code> with the batch.
         A <DemoLink to={liveTableAt}>reducer</DemoLink>, a function the store runs on each action, works out the new
         state from the old state and the action. <code className="monospaced">unions.someCaseOf</code> reads the
-        action’s <code className="monospaced">type</code> and runs the case named for it. It answers nothing when the
-        action has no case, and <code className="monospaced">orElse</code> then keeps the trades as they
-        were.</PieceNote>
+        action’s <code className="monospaced">type</code> and runs the case named for it.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.between(marketSliceSource,
@@ -74,6 +70,14 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
         newest {capWritten} trades for the charts to draw, the number the result above keeps. The same store also
         holds every trade of the last hour, and the last delivery, how many trades it held and the newest of them,
         for the Tables tab’s live table.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.between(marketSliceSource,
+        '  historyArrived: ({trades: history})', '}).orElse(trades);')}/></PieceCode>
+      <PieceNote when="Runs when the recent past arrives, is refused or is never asked for. The last line runs on every action.">The
+        last three cases are for the recent past. <code className="monospaced">unions.someCaseOf</code> answers nothing
+        when the action has no case, and <code className="monospaced">orElse</code> then keeps the trades as they
+        were.</PieceNote>
     </Piece>
   </AnnotatedListing>
 </section>;
