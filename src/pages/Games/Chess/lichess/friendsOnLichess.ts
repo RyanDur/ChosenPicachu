@@ -68,7 +68,7 @@ const linesAt = (
 };
 
 const friendIn = (line: string): Maybe<Friend> =>
-  keptJson.readBy(writtenPlayer.asWritten)(line).map(writtenPlayer.read);
+  keptJson.readBy(writtenPlayer.shape)(line).map(writtenPlayer.read);
 
 const friendsIn = (lines: readonly string[]): readonly Friend[] =>
   lines.flatMap(line => friendIn(line).map((friend): readonly Friend[] => [friend]).orElse([]));
