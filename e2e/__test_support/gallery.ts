@@ -2,6 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import * as schema from 'schemawax';
 import {maybe, not} from '@ryandur/sand';
+import {inTime} from './inTime';
 import {assertionPatience} from './patience';
 import {siteFrame} from './site';
 
@@ -16,6 +17,8 @@ const recordedOnTheStage = (key: string) =>
 const theArtInstitutesOpeningPicture = '**/2d484387-2509-5e8e-2c43-22f9981972eb/info.json';
 
 const anyWallOfTheVictoriaAndAlbert = /\/vam\/objects\/search\?/;
+
+const pictureOf = (work: Locator): Locator => work.getByRole('link').getByRole('img');
 
 export const galleryPage = (page: Page) => {
   const doors = page.getByRole('navigation', {name: 'museums'}).getByRole('link');
@@ -62,11 +65,8 @@ export const galleryPage = (page: Page) => {
       const missing: string[] = [];
       for (const work of await wall.all()) {
         await work.scrollIntoViewIfNeeded();
-        const alt = maybe(await work.getByRole('img', {includeHidden: true}).first().getAttribute('alt')).orElse('');
-        const shown = await work.getByRole('img', {name: alt, exact: true}).waitFor({state: 'visible', timeout: assertionPatience})
-          .then(() => true, () => false);
-        if (not(shown)) {
-          missing.push(alt);
+        if (not(await inTime(pictureOf(work).waitFor({timeout: assertionPatience})))) {
+          missing.push(maybe(await work.getByRole('img', {includeHidden: true}).first().getAttribute('alt')).orElse(''));
         }
       }
       return missing;
@@ -80,9 +80,11 @@ export const galleryPage = (page: Page) => {
       });
     },
     answerEveryWallFromTheRecording: async (): Promise<void> => {
-      const recorded = recordedOnTheStage('/vam/objects/search?page=1&page_size=8&images_exist=true');
-      await page.route(anyWallOfTheVictoriaAndAlbert, route =>
-        recorded ? route.fulfill({contentType: recorded.contentType, body: recorded.body}) : route.fallback());
+      const wallOfEight = '/vam/objects/search?page=1&page_size=8&images_exist=true';
+      const {contentType, body} = maybe(recordedOnTheStage(wallOfEight)).either(answer => answer, () => {
+        throw new Error(`the stage has no recording of ${wallOfEight}`);
+      });
+      await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({contentType, body}));
     },
     answerEverySearchWithNothing: async (): Promise<void> => {
       await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({
@@ -101,7 +103,7 @@ export const galleryPage = (page: Page) => {
     refuseEveryPicture: async (): Promise<void> => {
       await page.route('**/vam-image/*/full/**', route => route.abort());
     },
-    pictureOf: (work: Locator): Locator => work.getByRole('img'),
+    pictureOf,
     loadingBars: page.getByRole('progressbar', {name: 'loading gallery'}),
     standInOf: (work: Locator): Locator => work.getByRole('img', {name: / would not load$/}),
     loadingSignOn: (work: Locator): Locator => work.getByRole('progressbar', {name: 'loading', exact: true}),
