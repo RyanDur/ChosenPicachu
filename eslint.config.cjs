@@ -34,7 +34,6 @@ const owedReadsByScript = [
   'e2e/__test_support/banner-edge.ts',
   'e2e/__test_support/banner-windows-edge.ts',
   'e2e/__test_support/dialog-exhibit.ts',
-  'e2e/__test_support/feedback.ts',
   'e2e/__test_support/gallery.ts',
   'e2e/__test_support/in-the-window.ts',
   'e2e/__test_support/menu-beside.ts',
@@ -43,7 +42,6 @@ const owedReadsByScript = [
   'e2e/__test_support/position.ts',
   'e2e/__test_support/stacking.ts',
   'e2e/__test_support/terms.ts',
-  'e2e/feedback.e2e.ts',
   'e2e/gallery.e2e.ts'
 ];
 

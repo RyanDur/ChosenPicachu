@@ -1,4 +1,4 @@
-import type {Page, Route} from '@playwright/test';
+import type {Locator, Page, Route} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
 
@@ -33,28 +33,21 @@ export const github = async (page: Page, {refuse, answersOnce}: GitHub = {}): Pr
 export const feedbackOn = (page: Page) => {
   const dialog = page.getByRole('dialog', {name: 'Feedback'});
   const open = page.getByRole('button', {name: 'Feedback', exact: true});
-  const pressed = async (): Promise<() => Promise<string[]>> => {
-    const toggles = await page.getByRole('dialog', {name: 'Feedback', includeHidden: true}).evaluateHandle(shown => {
-      const seen: string[] = [];
-      shown.addEventListener('beforetoggle', event => {
-        if (event instanceof ToggleEvent) seen.push(event.newState);
-      });
-      return seen;
-    });
-    await open.click();
-    return () => toggles.evaluate(seen => [...seen]);
-  };
+  const status = dialog.getByRole('status');
+  const sent = page.getByRole('paragraph').filter({has: open}).getByRole('status');
+  const onGitHub = (told: Locator): Locator => told.getByRole('link', {name: 'Read it on GitHub'});
   return {
     open,
-    pressed,
     dialog,
     words: dialog.getByRole('textbox', {name: 'What did you find?'}),
     reach: dialog.getByRole('textbox', {name: 'A way to reach you, if you like'}),
     send: dialog.getByRole('button', {name: 'Send'}),
     cancel: dialog.getByRole('button', {name: 'Cancel'}),
     close: dialog.getByRole('button', {name: 'Close'}),
-    status: dialog.getByRole('status'),
+    status,
+    noteOnGitHub: onGitHub(status),
     thread: dialog.getByRole('link', {name: 'this page’s thread on GitHub'}),
-    sent: page.getByRole('paragraph').filter({has: open}).getByRole('status')
+    keptOnGitHub: onGitHub(sent),
+    everyLinkToANote: page.getByRole('link', {name: 'Read it on GitHub', includeHidden: true})
   };
 };
