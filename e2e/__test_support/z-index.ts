@@ -1,4 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
+import {not} from '@ryandur/sand';
 import {partFoot} from './part-foot';
 import {assertionPatience} from './patience';
 import {siteFrame} from './site';
@@ -21,8 +22,9 @@ export const zIndexTab = (page: Page) => {
     opensTheStory: async (story: string): Promise<Locator> => {
       await siteFrame(page).hydrated();
       const group = page.getByRole('group', {name: story, exact: true});
-      await group.getByText(story, {exact: true}).first().click();
-      await group.getByRole('list', {name: 'the steps', exact: true}).first().waitFor({timeout: assertionPatience});
+      const steps = group.getByRole('list', {name: 'the steps', exact: true}).first();
+      if (not(await steps.isVisible())) await group.getByText(story, {exact: true}).first().click();
+      await steps.waitFor({timeout: assertionPatience});
       return group;
     },
     banners,
