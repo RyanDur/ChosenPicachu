@@ -1,4 +1,4 @@
-import type {Page} from '@playwright/test';
+import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
 import {dragSortTable} from './drag-sort';
 
@@ -35,6 +35,8 @@ export const usersPage = (page: Page) => {
   return {
     sameAsHome: form.getByRole('checkbox', {name: 'Same as Home'}),
     names,
+    firstInTheRoster: names.first(),
+    rowsNamed: (lastName: string): Locator => names.filter({hasText: lastName}),
     roster: dragSortTable(page, candidates),
     alert: page.getByRole('alert'),
     firstRowActions,
@@ -52,7 +54,7 @@ export const usersPage = (page: Page) => {
       const box = await boxOf(homeState, 'the home address has no State choice');
       await page.touchscreen.tap(end === 'start' ? box.x + 4 : box.x + box.width - 4, box.y + box.height / 2);
     },
-    columns,
+    lastColumn: columns.last(),
     pointAtTheRoster: async (): Promise<void> => columns.first().hover(),
     scrollSideways: async (): Promise<void> => page.mouse.wheel(3000, 0),
     rowOf: ({firstName, lastName}: Person) => page.getByRole('rowheader', {name: `${firstName} ${lastName}`}),
