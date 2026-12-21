@@ -1,6 +1,7 @@
-import {not} from '@ryandur/sand';
 import {boxOf} from './box';
 import type {Locator, Page} from '@playwright/test';
+import {pillSwitch} from './pills';
+import {twoFramesLater} from './scrolling';
 import {siteFrame} from './site';
 
 export type Build = 'the measured checkbox build' | 'the measured radio build' | 'the checkbox build' | 'the radio build' | 'the inclusive details build' | 'the details build';
@@ -21,7 +22,7 @@ const headings: Record<Build, string> = {
 export type Part = {
   fold: Locator;
   words: Locator;
-  showsText: () => Promise<boolean>;
+  comesIntoView: () => Promise<void>;
   open: () => Promise<void>;
   close: () => Promise<void>;
   openByKeyboard: () => Promise<void>;
@@ -37,30 +38,15 @@ const focusAndPress = async (page: Page, control: Locator, key: string, times = 
   }
 };
 
-type Controls = Omit<Part, 'showsText' | 'words'>;
+type Controls = Omit<Part, 'comesIntoView' | 'words'>;
 
 type Where = {page: Page; fold: Locator; exhibit: Locator; index: number};
 
 const wordsIn = (fold: Locator): Locator => fold.getByRole('paragraph', {includeHidden: true});
 
-const textShownIn = (fold: Locator) => async (): Promise<boolean> => {
-  const text = wordsIn(fold);
-  if (not(await text.isVisible())) {
-    return false;
-  }
-  await fold.scrollIntoViewIfNeeded();
-  return text.evaluate(element => new Promise<boolean>(resolve => {
-    const watch = new IntersectionObserver(([seen]) => {
-      watch.disconnect();
-      resolve(seen.intersectionRatio > 0);
-    });
-    watch.observe(element);
-  }));
-};
-
-const readable = (fold: Locator): Pick<Part, 'showsText' | 'words'> => ({
+const readable = (fold: Locator): Pick<Part, 'comesIntoView' | 'words'> => ({
   words: wordsIn(fold),
-  showsText: textShownIn(fold)
+  comesIntoView: () => fold.scrollIntoViewIfNeeded()
 });
 
 const detailsPart = (page: Page, fold: Locator): Controls => ({
@@ -68,7 +54,7 @@ const detailsPart = (page: Page, fold: Locator): Controls => ({
   open: () => nameOn(fold).click(),
   close: () => nameOn(fold).click(),
   openByKeyboard: () => focusAndPress(page, nameOn(fold), 'Enter'),
-  isOpen: () => fold.evaluate(details => details.hasAttribute('open'))
+  isOpen: () => wordsIn(fold).isVisible()
 });
 
 const checkboxPart = (page: Page, fold: Locator): Controls => ({
@@ -120,33 +106,13 @@ const detailsBuilds: Build[] = ['the inclusive details build', 'the details buil
 
 const closeBarsBeforeTheParts = (build: Build): number => build === 'the radio build' || build === 'the measured radio build' ? 1 : 0;
 
-const pressedOnceItStartsMoving = async (fold: Locator, first: Locator, second: Locator): Promise<void> =>
-  fold.evaluate((element, {firstPress, secondPress}) => new Promise<void>((resolve, reject) => {
-    if (!(element instanceof HTMLElement && firstPress instanceof HTMLElement && secondPress instanceof HTMLElement)) {
-      reject(new Error('the fold or a press is not an element that can be clicked'));
-      return;
-    }
-    const started = (event: TransitionEvent): void => {
-      if (event.propertyName !== 'height') return;
-      element.removeEventListener('transitionstart', started);
-      secondPress.click();
-      resolve();
-    };
-    element.addEventListener('transitionstart', started);
-    firstPress.click();
-  }), {firstPress: await first.elementHandle(), secondPress: await second.elementHandle()});
-
 const tab = (page: Page) => {
   const htmlAlone = page.getByRole('region', {name: 'An accordion in HTML alone', exact: true}).first();
+  const howItIsBuilt = page.getByText('How this page builds it', {exact: true});
   const built = (build: Build): Locator =>
     page.getByRole('region', {name: headings[build], exact: true}).first();
   const folds = (build: Build): Locator =>
     detailsBuilds.includes(build) ? built(build).getByRole('group') : built(build).getByRole('listitem');
-  const pressesOfTheFirstPart = (build: Build): {opens: Locator; shuts: Locator} => {
-    const fold = folds(build).nth(closeBarsBeforeTheParts(build));
-    const opens = fold.getByRole(exclusiveBuilds.includes(build) ? 'radio' : 'checkbox');
-    return {opens, shuts: exclusiveBuilds.includes(build) ? built(build).getByRole('radio', {name: 'Close', exact: true}).first() : opens};
-  };
   const partOf = (build: Build, index: number): Part => {
     const fold = folds(build).nth(index + closeBarsBeforeTheParts(build));
     return {...partIn[build]({page, fold, exhibit: built(build), index}), ...readable(fold)};
@@ -164,36 +130,25 @@ const tab = (page: Page) => {
       await page.goto(showing(build));
       await siteFrame(page).hydrated();
       if (measuredBuilds.includes(build)) {
-        await page.getByText('How this page builds it', {exact: true}).click();
+        await howItIsBuilt.click();
       }
     },
     partOf,
     htmlAloneFold,
     htmlAloneFolds: (): Part[] => ['basalt', 'cinder', 'meadow'].map(htmlAloneFold),
-    choosesTheFoldTypeInTheExhibit: async (pill: 'Inclusive' | 'Exclusive'): Promise<void> => {
-      await siteFrame(page).hydrated();
-      const foldType = htmlAlone.getByRole('group', {name: 'fold type', exact: true});
-      await foldType.getByText(pill, {exact: true}).click();
-      await foldType.getByRole('radio', {name: pill, exact: true, checked: true, includeHidden: true}).waitFor({state: 'attached'});
-    },
-    holdsFocus: (build: Build): Promise<boolean> =>
-      built(build).evaluate(exhibit => exhibit.contains(document.activeElement)),
+    dial: (name: 'fold type' | 'fold motion'): Locator =>
+      page.getByRole('group', {name, exact: true, includeHidden: true}),
+    exhibitsSource: page.getByRole('heading', {name: 'The exhibit’s source'}),
+    heading: (build: Build): Locator => page.getByRole('heading', {name: headings[build], exact: true}),
+    opensHowItIsBuilt: (): Promise<void> => howItIsBuilt.click(),
+    followsInThePanel: (part: string): Promise<void> =>
+      page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name: part}).click(),
+    nextAfterTheRadioBuild: page.getByRole('link', {name: 'radio', exact: true}).first(),
     firstPartOf: (build: Build): Part => partOf(build, 0),
-    opensTheFirstPartThenChoosesOnceItStartsMoving: async (build: Build, motion: 'Static'): Promise<void> => {
-      await siteFrame(page).hydrated();
-      await pressedOnceItStartsMoving(partOf(build, 0).fold, pressesOfTheFirstPart(build).opens,
-        page.getByRole('group', {name: 'fold motion'}).getByRole('radio', {name: motion}));
-    },
-    closesThenOpensTheFirstPartInOneFrame: async (build: Build): Promise<void> => {
-      await siteFrame(page).hydrated();
-      const {opens, shuts} = pressesOfTheFirstPart(build);
-      await shuts.evaluate((shut, open) => {
-        if (!(shut instanceof HTMLElement && open instanceof HTMLElement)) {
-          throw new Error('a press is not an element that can be clicked');
-        }
-        shut.click();
-        open.click();
-      }, await opens.elementHandle());
+    fromItsBarClosesThenOpensTheFirstPart: async (build: Build): Promise<void> => {
+      const [shuts, opens] = exclusiveBuilds.includes(build) ? ['ArrowUp', 'ArrowDown'] : ['Space', 'Space'];
+      await page.keyboard.press(shuts);
+      await page.keyboard.press(opens);
     },
     partsOf
   };
@@ -202,20 +157,15 @@ const tab = (page: Page) => {
 const rememberedFolds = (page: Page): Locator =>
   page.getByRole('region', {name: /and a known height$/}).getByRole('radio');
 
-const rememberedFoldLabels = async (page: Page): Promise<string[]> =>
-  rememberedFolds(page)
-    .evaluateAll(toggles => toggles.map(toggle =>
-      toggle instanceof HTMLInputElement ? toggle.labels?.[0]?.textContent ?? '' : ''));
+const rememberedFoldLabels = (page: Page): Promise<string[]> => pillSwitch(page, 'folds').names();
 
 const textBelow = async (around: Locator, inside: Locator): Promise<number> => {
   const [outer, inner] = await Promise.all([boxOf(around), boxOf(inside)]);
   return inner.y + inner.height - outer.y - outer.height;
 };
 
-const plainFoldTitle = 'The fold’s own page';
-
 const plainFold = (page: Page) => {
-  const frame = page.getByTitle(plainFoldTitle);
+  const frame = page.getByTitle('The fold’s own page');
   const inside = frame.contentFrame();
   const bar = inside.getByText('measured', {exact: true});
   const panel = inside.getByRole('region', {name: 'measured', includeHidden: true});
@@ -223,22 +173,17 @@ const plainFold = (page: Page) => {
   return {
     bar,
     text,
-    countsFrameLoads: async (): Promise<void> => {
-      await page.addInitScript(title => {
-        document.addEventListener('load', event => {
-          if (event.target instanceof HTMLIFrameElement && event.target.title === title) {
-            Reflect.set(window, 'plainFoldLoads', Number(Reflect.get(window, 'plainFoldLoads') ?? 0) + 1);
-          }
-        }, true);
-      }, plainFoldTitle);
+    frame,
+    couldNotBeAssembled: page.getByRole('alert'),
+    comesByItsLink: async (): Promise<void> => {
+      const attached = page.waitForEvent('frameattached');
+      await tab(page).partLink('The measured height').click();
+      await (await attached).waitForLoadState();
+      await twoFramesLater(page);
     },
-    frameLoaded: (): Promise<boolean> => page.evaluate(() => Number(Reflect.get(window, 'plainFoldLoads') ?? 0) > 0),
     goTo: async (): Promise<void> => {
       await page.goto(measuredHeightPage);
-      await panel.evaluate(() => new Promise<void>(loaded => {
-        if (document.readyState === 'complete') loaded();
-        else window.addEventListener('load', () => loaded());
-      }));
+      await panel.waitFor({state: 'attached'});
     },
     textBelowItsPanel: (): Promise<number> => textBelow(panel, text),
     textBelowTheFrame: (): Promise<number> => textBelow(frame, text)
@@ -251,6 +196,8 @@ export const accordions = {
   measuredHeightPage,
   showing,
   nameOn,
+  textOf: (fold: Locator): Locator => fold.getByRole('region'),
+  boxOn: (fold: Locator): Locator => fold.getByRole('checkbox'),
   tab,
   plainFold,
   rememberedFolds,

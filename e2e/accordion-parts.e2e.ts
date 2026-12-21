@@ -10,7 +10,7 @@ test('a reader follows a box remembers the fold from the accordions tab to its p
 
   await expect(page).toHaveURL(/demos\/accordions\/a-box-remembers-the-fold\/$/);
   await expect(accordions.tab(page).partTitle('A box remembers the fold, and a rule reads it')).toBeVisible();
-  await expect(page.getByRole('heading', {name: 'Accordion using a radio group and a known height', exact: true})).toBeVisible();
+  await expect(accordions.tab(page).heading('the radio build')).toBeVisible();
 });
 
 test('a box remembers the fold’s page builds its fold with the fold type chosen on the tab', async ({page}) => {
@@ -20,7 +20,7 @@ test('a box remembers the fold’s page builds its fold with the fold type chose
   await accordions.tab(page).partLink('A box remembers the fold, and a rule reads it').click();
 
   await expect(page).toHaveURL(/demos\/accordions\/a-box-remembers-the-fold\/\?demos-fold-type=inclusive&demos-fold-motion=drawer$/);
-  await expect(page.getByRole('heading', {name: 'Accordion using checkboxes and a known height', exact: true})).toBeVisible();
+  await expect(accordions.tab(page).heading('the checkbox build')).toBeVisible();
 });
 
 test('a reader follows the measured height from the accordions tab to its page, with the fold it measures at its top', async ({page}) => {
@@ -31,7 +31,7 @@ test('a reader follows the measured height from the accordions tab to its page, 
 
   await expect(page).toHaveURL(/demos\/accordions\/the-measured-height\/$/);
   await expect(accordions.tab(page).partTitle('The measured height')).toBeVisible();
-  await expect(page.getByTitle('The fold’s own page')).toBeVisible();
+  await expect(accordions.plainFold(page).frame).toBeVisible();
 });
 
 test('the measured height’s page builds its fold with the fold type chosen on the tab', async ({page}) => {
@@ -39,10 +39,10 @@ test('the measured height’s page builds its fold with the fold type chosen on 
   await siteFrame(page).hydrated();
 
   await accordions.tab(page).partLink('The measured height').click();
-  await page.getByText('How this page builds it', {exact: true}).click();
+  await accordions.tab(page).opensHowItIsBuilt();
 
   await expect(page).toHaveURL(/demos\/accordions\/the-measured-height\/\?demos-fold-type=inclusive&demos-fold-motion=drawer$/);
-  await expect(page.getByRole('heading', {name: 'Accordion using checkboxes and a measured height', exact: true})).toBeVisible();
+  await expect(accordions.tab(page).heading('the measured checkbox build')).toBeVisible();
 });
 
 test('a reader follows the measured height’s foot on to what the platform gives now, with the dials kept', async ({page}) => {
@@ -52,7 +52,7 @@ test('a reader follows the measured height’s foot on to what the platform give
   await partFoot(page).link('Next: 5. What the platform gives now').click();
 
   await expect(page).toHaveURL(/demos\/accordions\/what-the-platform-gives-now\/\?demos-fold-type=exclusive&demos-fold-motion=drawer$/);
-  await expect(page.getByRole('heading', {name: 'Exclusive accordion using details elements', exact: true})).toBeVisible();
+  await expect(accordions.tab(page).heading('the details build')).toBeVisible();
 });
 
 test('a reader follows what the platform gives now’s foot on to how a sliding fold moves, with the dials kept', async ({page}) => {
@@ -72,18 +72,17 @@ test('a reader opens how a sliding fold moves from the tab, and its details fold
   await accordions.tab(page).partLink('How a sliding fold moves').click();
 
   await expect(page).toHaveURL(/demos\/accordions\/how-a-sliding-fold-moves\/\?demos-fold-type=inclusive&demos-fold-motion=drawer$/);
-  await expect(page.getByRole('heading', {name: 'Inclusive accordion using details elements', exact: true})).toBeVisible();
+  await expect(accordions.tab(page).heading('the inclusive details build')).toBeVisible();
 });
 
 test('a reader follows the panel from the max-height guess to what the platform gives now, with the fold choices carried', async ({page}) => {
   await page.goto('demos/accordions/the-max-height-guess/?demos-fold-type=inclusive&demos-fold-motion=drawer');
   await siteFrame(page).hydrated();
 
-  await page.getByRole('navigation', {name: 'Parts', exact: true})
-    .getByRole('link', {name: 'What the platform gives now'}).click();
+  await accordions.tab(page).followsInThePanel('What the platform gives now');
 
   await expect(page).toHaveURL(/demos\/accordions\/what-the-platform-gives-now\/\?demos-fold-type=inclusive&demos-fold-motion=drawer$/);
-  await expect(page.getByRole('heading', {name: 'Inclusive accordion using details elements', exact: true})).toBeVisible();
+  await expect(accordions.tab(page).heading('the inclusive details build')).toBeVisible();
 });
 
 test('a reader on the max-height guess finds no fold dial, since it has no fold for a dial to change', async ({page}) => {
@@ -91,8 +90,8 @@ test('a reader on the max-height guess finds no fold dial, since it has no fold 
   await siteFrame(page).hydrated();
 
   await expect(accordions.tab(page).partTitle('The max-height guess')).toBeVisible();
-  await expect(page.getByRole('group', {name: 'fold type', includeHidden: true})).toHaveCount(0);
-  await expect(page.getByRole('group', {name: 'fold motion', includeHidden: true})).toHaveCount(0);
+  await expect(accordions.tab(page).dial('fold type')).toHaveCount(0);
+  await expect(accordions.tab(page).dial('fold motion')).toHaveCount(0);
 });
 
 test('a reader who chooses Exclusive and Static on a box remembers the fold keeps them through the max-height guess to the measured height', async ({page}) => {

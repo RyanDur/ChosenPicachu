@@ -57,7 +57,7 @@ Playwright, Best Practices: https://playwright.dev/docs/best-practices
 - A journey's body reads as what the person does and meets, through page objects (`.claude/rules/tests.md`, `.claude/rules/journeys.md`). Why: Ryan, 2026-12-20, "make sure the tests re using page objects".
 - Locators by role with a name, then label, then text. Never CSS, XPath or test ids.
 - Web-first assertions that wait: `expect(locator).toBeVisible()`, never `expect(await locator.isVisible())`, and never a manual sleep.
-- The page is read through locators, never `page.evaluate` or `document`. A helper that reads the page by script is a finding, unless it is on `owedReadsByScript` and the commit doesn't touch it, or it is on `readsWithAReason` and the call is the one its reason in `.claude/rules/journeys.md` covers. Any other script read in a `readsWithAReason` helper is a finding. What only the browser draws is the lead's hand check.
+- The page is read through locators, never `page.evaluate` or `document`. A helper that reads the page by script is a finding, unless it is on `readsWithAReason` and the call is the one its reason in `.claude/rules/journeys.md` covers. Any other script read in a `readsWithAReason` helper is a finding. What only the browser draws is the lead's hand check.
 - A link within the site is followed, and the journey checks where the reader lands, the whole address included. ESLint refuses an assertion on such a link's `href`. A link off the site, such as MDN, is checked by the address it opens, since following it leaves the site under test.
 - Each journey stands alone with its own state. It runs in every browser the site ships to.
 
