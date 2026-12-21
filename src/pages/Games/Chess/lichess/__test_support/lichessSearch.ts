@@ -28,6 +28,7 @@ const finds = (ratings: Ratings): string[] => {
         .map(name => ({id: name.toLowerCase(), name}))});
     }),
     http.post(players, async ({request}) => HttpResponse.json((await request.text()).split(',')
+      .filter(name => name in ratings)
       .map(name => ({id: name.toLowerCase(), username: name, perfs: {rapid: {games: 3, rating: ratings[name]}}}))))
   );
   return asked;
