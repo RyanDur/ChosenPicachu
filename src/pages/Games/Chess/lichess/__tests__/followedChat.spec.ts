@@ -83,6 +83,27 @@ describe('following what is said in a game', () => {
     expect(told[1]).toEqual({lines: [hi, hi]});
   });
 
+  test('should tell a line as it arrives while Lichess is asked', async () => {
+    const {chat, told, followed} = follows();
+    followed.opened([]);
+    await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
+
+    followed.hears(goodLuck);
+
+    expect(told).toEqual([{lines: [goodLuck]}]);
+  });
+
+  test('should tell a line as it arrives once Lichess did not answer, still saying why', async () => {
+    const {chat, told, followed} = follows();
+    followed.opened([]);
+    await chat.goesSilent(1);
+    await vi.waitFor(() => expect(told).toHaveLength(1));
+
+    followed.hears(goodLuck);
+
+    expect(told[told.length - 1]).toEqual({lines: [goodLuck], missing: 'silent'});
+  });
+
   test('should tell a line once when it arrives while Lichess is asked', async () => {
     const {chat, told, followed} = follows();
     followed.opened([]);
@@ -92,7 +113,7 @@ describe('following what is said in a game', () => {
 
     await chat.answers(2, [written(hi), written(goodLuck)]);
 
-    await vi.waitFor(() => expect(told).toEqual([{lines: [hi, goodLuck]}]));
+    await vi.waitFor(() => expect(told[told.length - 1]).toEqual({lines: [hi, goodLuck]}));
   });
 
   test('should tell what was said while the stream was down once it opens again', async () => {
@@ -115,7 +136,7 @@ describe('following what is said in a game', () => {
 
     await chat.goesSilent(1);
 
-    await vi.waitFor(() => expect(told).toEqual([{lines: [goodLuck], missing: 'silent'}]));
+    await vi.waitFor(() => expect(told[told.length - 1]).toEqual({lines: [goodLuck], missing: 'silent'}));
   });
 
   test('should keep a line that arrived while Lichess was asked when it does not answer again', async () => {
@@ -127,7 +148,7 @@ describe('following what is said in a game', () => {
 
     await chat.goesSilent(2);
 
-    await vi.waitFor(() => expect(told).toEqual([{lines: [hi, goodLuck], missing: 'silent'}]));
+    await vi.waitFor(() => expect(told[told.length - 1]).toEqual({lines: [hi, goodLuck], missing: 'silent'}));
   });
 
   test('should say Lichess is busy when that is why earlier lines may be missing', async () => {
