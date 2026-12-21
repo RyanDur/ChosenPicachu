@@ -5,7 +5,7 @@ import {chessDashboard, chessGame, hydration, siteFrame} from './__test_support'
 const opensTheClock = async (page: Page): Promise<void> => {
   await page.goto('games/?games-clock=whole');
   await siteFrame(page).hydrated();
-  await chessDashboard.clock(page).click();
+  await chessDashboard.opensTheClockSetting(page);
 };
 
 const timeInTheAddress = (page: Page) => new URL(page.url()).searchParams.get('games-time');
@@ -30,11 +30,11 @@ test('a player who types a time and starts at once finds that time when they go 
   await chessGame.whiteOpens(page);
   await page.goBack();
 
-  await expect(chessDashboard.clock(page, '10 minutes each. Change it.')).toBeVisible();
+  await expect(chessDashboard.clockSetTo(page, '10 minutes each. Change it.')).toBeVisible();
 });
 
 test('a player cannot open the clock before the script arrives, so no time they type is lost', async ({page}) => {
-  const clock = chessDashboard.clock(page);
+  const clock = chessDashboard.clockSetting(page);
   await hydration(page).holdBack('games/');
   await page.goto('games/');
 

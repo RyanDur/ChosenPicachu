@@ -29,6 +29,8 @@ const asksToRemoveIt = (page: Page): Promise<void> => removeButton(page).press('
 
 const copyButton = (page: Page): Locator => keptGames(page).getByRole('button', {name: 'Copy to my boards'});
 
+const clockSetting = (page: Page): Locator => page.getByRole('button', {name: /^The clock: /});
+
 const newGame = (page: Page): Locator => page.getByRole('region', {name: 'New game'});
 
 export const chessDashboard = {
@@ -42,7 +44,9 @@ export const chessDashboard = {
   signInToPlay: (page: Page): Locator => page.getByRole('button', {name: 'Sign in to play'}),
   asksToSignInFromTheBoards: (page: Page): Promise<void> =>
     page.getByRole('region', {name: 'Boards'}).getByRole('button', {name: 'Sign in'}).click(),
-  clock: (page: Page, time = ''): Locator => page.getByRole('button', {name: `The clock: ${time}`}),
+  clockSetting,
+  clockSetTo: (page: Page, time: string): Locator => page.getByRole('button', {name: `The clock: ${time}`}),
+  opensTheClockSetting: (page: Page): Promise<void> => clockSetting(page).click(),
   startingTime: (page: Page): Locator => page.getByRole('spinbutton', {name: 'Each player starts with'}),
   closesTheClock: (page: Page): Promise<void> => page.getByRole('button', {name: 'Done'}).click(),
   theirBoards: (page: Page): Locator => page.getByRole('list', {name: 'Your boards'}),
