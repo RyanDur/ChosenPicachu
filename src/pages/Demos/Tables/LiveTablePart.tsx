@@ -11,7 +11,6 @@ import {
   listingHeadings
 } from '../Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {capWritten} from '@pages/Demos/Market';
 import {chartsBook} from '@pages/Demos/Charts';
 import {useControls} from '../Controls';
@@ -124,8 +123,7 @@ const storePieces = <>
       ...carve.unit(marketSliceSource, 'const tradesReducer =')
     ]}/></PieceCode>
     <PieceNote when="Runs on every action.">The <Term word="reducer">reducer</Term> takes the trades as they were
-      and an action, and returns the trades as they now are. <DemoLink
-      to={accordionParts.addressOf('the-measured-height')}><code className="monospaced">unions.someCaseOf</code></DemoLink> reads
+      and an action, and returns the trades as they now are. <code className="monospaced">unions.someCaseOf</code> reads
       the action’s <code className="monospaced">type</code> and runs the case named for it, and leaves the trades as
       they were when the action has no case. New trades join the stream, and the store keeps the last
       delivery, how many trades came and the newest, for the path above the table. The recent past arrives, is
