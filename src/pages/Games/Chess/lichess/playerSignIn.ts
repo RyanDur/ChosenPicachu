@@ -284,7 +284,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       })
     ));
 
-  // Lichess keeps chat from a child's account on the stream, and its answer for earlier lines does not check
+  // Lichess leaves chat out of a child's game stream; its /chat answer does not check
   const readsChat = (
     {id, lichess}: GameNamed, leaving: AbortSignal
   ): Result.Async<readonly Said[], WhyNotWhole | 'withheld'> => isAChilds(lichess)
