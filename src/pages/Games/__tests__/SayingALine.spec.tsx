@@ -22,7 +22,7 @@ const busy = 'Lichess is busy. Try again in a minute.';
 
 const behind = 'Lichess stopped answering, so this board may be behind. Trying again.';
 
-const opensTheChat = async () => {
+const opensBeforeTheChatIsRead = async () => {
   const browser = signIn.siteBrowser();
   server.use(http.get(`${lichess}/api/account`, () => HttpResponse.json({username: 'Ryan_D'})));
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
@@ -34,9 +34,14 @@ const opensTheChat = async () => {
   const stream = await streams.live();
   stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
   await chessBoard.gameFound();
+  return {chat, lines, moves, stream};
+};
+
+const opensTheChat = async () => {
+  const {chat, ...opened} = await opensBeforeTheChatIsRead();
   await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
-  await gameChat.card();
-  return {lines, moves, stream};
+  await gameChat.says('hi');
+  return opened;
 };
 
 const says = async (words: string) => {
@@ -131,6 +136,60 @@ describe('saying a line to the opponent', () => {
     const {lines} = await says('good luck');
     await lines.sentInAll(1);
 
+    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
+  });
+});
+
+describe('a line typed before Lichess has answered for the earlier ones', () => {
+  test('should be told that Send waits', async () => {
+    await opensBeforeTheChatIsRead();
+
+    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should still tell that Send waits once a line has arrived meanwhile', async () => {
+    const {stream} = await opensBeforeTheChatIsRead();
+
+    stream.sends(lichessChat.said('iris_mori', 'your move'));
+
+    await gameChat.says('your move');
+    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should stay in the field when the answer holds what the player said before, and then be sent', async () => {
+    const {chat, lines} = await opensBeforeTheChatIsRead();
+    await gameChat.types('good luck');
+    await gameChat.pressesEnter();
+
+    await chat.answers(1, [lichessChat.line('ryan_d', 'hello')]);
+    await gameChat.says('hello');
+
+    expect(await gameChat.field()).toHaveValue('good luck');
+    await gameChat.pressesEnter();
+    expect(await lines.sentInAll(1)).toEqual(['good luck']);
+  });
+
+  test('should be sent once Lichess did not answer', async () => {
+    const {chat, lines} = await opensBeforeTheChatIsRead();
+    await gameChat.types('good luck');
+    await chat.goesSilent(1);
+    await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
+
+    await gameChat.pressesEnter();
+
+    expect(await lines.sentInAll(1)).toEqual(['good luck']);
+  });
+});
+
+describe('a line typed while Lichess is asked again, after it did not answer', () => {
+  test('should be told that Send waits', async () => {
+    const {chat, stream} = await opensBeforeTheChatIsRead();
+    await chat.goesSilent(1);
+    await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
+
+    stream.sends(lichessChat.said('iris_mori', 'your move'));
+
+    await gameChat.says('your move');
     expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
   });
 });

@@ -167,14 +167,20 @@ describe('reading what is said in a game', () => {
     expect(await gameChat.says('Lichess sent something unreadable, so earlier lines may be missing.')).toBeVisible();
   });
 
-  test('should tell a screen reader when earlier lines may be missing', async () => {
+  test('should be there while Lichess has not yet answered, without saying that nothing was said', async () => {
+    await opensTheGame();
+
+    expect(await gameChat.card()).toBeVisible();
+    expect(await gameChat.saysIfAny('Nothing said yet.')).toBeNull();
+  });
+
+  test('should tell a screen reader when earlier lines may be missing, in a place it already knew', async () => {
     const {chat} = await opensTheGame();
+    const known = await gameChat.notices();
 
     await chat.refuses(1, 429);
 
-    await gameChat.says('Lichess is busy, so earlier lines may be missing.');
-    const notices = await gameChat.notices();
-    expect(notices.map(notice => notice.textContent)).toContain('Lichess is busy, so earlier lines may be missing.');
+    expect(known).toContain(await gameChat.says('Lichess is busy, so earlier lines may be missing.'));
   });
 
   test('should say the sign-in has ended when Lichess refuses it for the chat', async () => {

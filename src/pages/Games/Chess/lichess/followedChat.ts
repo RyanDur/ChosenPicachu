@@ -8,7 +8,11 @@ import {WhyNotKnown} from './whyNotKnown';
 
 export type WhyNotWhole = WhyNotKnown | 'signedOut';
 
-export type ChatHeard = {readonly lines: readonly Learned[]; readonly missing?: WhyLinesMissing};
+export type ChatHeard = {
+  readonly lines: readonly Learned[];
+  readonly missing?: WhyLinesMissing;
+  readonly isAwaited?: boolean;
+};
 
 type Asked = {
   readonly reads: () => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
@@ -120,8 +124,10 @@ export const followedChat = ({reads, tell, leaving}: Asked): FollowedChat => {
     },
     hears: said => {
       chat.dispatch(chatChange.heard(said));
-      const {lines, heardWhileAsking, missing, isWithheld} = chat.state;
-      if (not(isWithheld)) tell({lines: [...lines, ...heardWhileAsking], missing});
+      const {lines, heardWhileAsking, missing, isWithheld, isWhole} = chat.state;
+      if (not(isWithheld)) tell({
+        lines: [...lines, ...heardWhileAsking], missing, isAwaited: not(isWhole)
+      });
       if (chat.state.isAsking || not(chat.state.isWhole)) asks();
     }
   };
