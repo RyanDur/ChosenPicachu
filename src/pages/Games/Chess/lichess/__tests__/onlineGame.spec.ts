@@ -1,8 +1,10 @@
 import {delay, http, HttpResponse} from 'msw';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
-import {onlineGame} from '../onlineGame';
+import {lichessChat} from '../__test_support/lichessChat';
+import {gameChat} from '../gameChat';
 import {minuteOfRest} from '../minuteOfRest';
+import {onlineGame} from '../onlineGame';
 import {requests} from '../requests';
 
 const lichess = 'https://lichess.test';
@@ -221,5 +223,41 @@ describe('playing a move in a game on Lichess', () => {
     server.use(http.post(moves, () => HttpResponse.error()));
 
     expect(await played()).toBe('silent');
+  });
+});
+
+describe('what the player does in a game while its chat is read', () => {
+  const sentPastAChatRead = async (
+    does: (game: Parameters<typeof onlineGame.resign>[0]) => ReturnType<typeof onlineGame.resign>
+  ): Promise<readonly string[]> => {
+    const sent: string[] = [];
+    server.use(http.post(`${lichess}/api/board/game/Xe0KZgVJ/*`, ({request}) => {
+      sent.push(new URL(request.url).pathname);
+      return HttpResponse.json({ok: true});
+    }));
+    const chat = lichessChat.askedAt(lichess);
+    const game = {lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'};
+    gameChat.read({...game, leaving: new AbortController().signal});
+    await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
+    does(game);
+    await vi.waitFor(() => expect(sent).toHaveLength(1));
+    return sent;
+  };
+
+  test('should send a move without waiting for the chat', async () => {
+    expect(await sentPastAChatRead(game => onlineGame.play({...game, move: {from: 'e2', to: 'e4'}})))
+      .toEqual(['/api/board/game/Xe0KZgVJ/move/e2e4']);
+  });
+
+  test('should resign without waiting for the chat', async () => {
+    expect(await sentPastAChatRead(onlineGame.resign)).toEqual(['/api/board/game/Xe0KZgVJ/resign']);
+  });
+
+  test('should agree to a draw without waiting for the chat', async () => {
+    expect(await sentPastAChatRead(onlineGame.agreesToADraw)).toEqual(['/api/board/game/Xe0KZgVJ/draw/yes']);
+  });
+
+  test('should decline a draw without waiting for the chat', async () => {
+    expect(await sentPastAChatRead(onlineGame.declinesADraw)).toEqual(['/api/board/game/Xe0KZgVJ/draw/no']);
   });
 });

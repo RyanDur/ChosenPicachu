@@ -35,8 +35,9 @@ const saidNow = schema.object({
 });
 
 const read = ({lichessRequests, lichess, token, id, leaving}: Asked): Result.Async<readonly Said[], WhyNotKnown> =>
-  lichessRequests.ask(() => http.get<unknown>(`${lichess}/api/board/game/${id}/chat`, {
-    ...bearing(token), signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)
+  lichessRequests.askGivingWay(cutInto => http.get<unknown>(`${lichess}/api/board/game/${id}/chat`, {
+    ...bearing(token),
+    signal: patience.runsOutOnLeaving(patience.whenStaying, AbortSignal.any([leaving, cutInto]))
   }).mBind(decoded.by(saidBefore))).or(error => asyncFailure(whyNotKnown.from(error)));
 
 const saidIn = (line: string): Maybe<Said> =>

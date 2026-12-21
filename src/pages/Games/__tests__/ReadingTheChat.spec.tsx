@@ -19,7 +19,7 @@ const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 type Seated = Parameters<typeof lichessGame.full>[1];
 
 const opensTheGame = async (
-  seated: Seated = {}, moves = '', account: () => Response = () => HttpResponse.json({username: 'Ryan_D'})
+  seated: Seated = {}, moves = '', account: () => Response | Promise<Response> = () => HttpResponse.json({username: 'Ryan_D'})
 ) => {
   const browser = signIn.siteBrowser();
   server.use(http.get(`${lichess}/api/account`, account));
@@ -34,6 +34,11 @@ const opensTheGame = async (
 };
 
 const line = lichessChat.line;
+
+const heldAccount = () => {
+  const answers: ((answer: Response) => void)[] = [];
+  return {answers, asked: () => new Promise<Response>(resolve => answers.push(resolve))};
+};
 
 describe('reading what is said in a game', () => {
   test('should show what was said before, under who said it', async () => {
@@ -190,6 +195,35 @@ describe('reading what is said in a game', () => {
     (await streams.live()).sends(lichessGame.full('', {opponent: lichessGame.person}));
 
     expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+  });
+
+  test('should send a move while Lichess has not yet answered for the chat, then show what was said', async () => {
+    const sending = lichessGame.movesAt(lichess);
+    const {chat} = await opensTheGame();
+    await waitFor(() => expect(chat.tokens).toHaveLength(1));
+
+    await chessBoard.whitePlays();
+
+    expect(await sending.sentInAll(1)).toEqual(['e2e4']);
+    await sending.takes();
+    await chat.answers(2, [line('iris_mori', 'hi')]);
+    expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
+  });
+
+  test('should send a move while Lichess has not yet said whose account it is, then show what was said', async () => {
+    const sending = lichessGame.movesAt(lichess);
+    const {asked, answers} = heldAccount();
+    const {chat} = await opensTheGame({}, '', asked);
+    await waitFor(() => expect(answers).toHaveLength(1));
+
+    await chessBoard.whitePlays();
+
+    expect(await sending.sentInAll(1)).toEqual(['e2e4']);
+    await sending.takes();
+    await waitFor(() => expect(answers).toHaveLength(2));
+    answers.forEach(answer => answer(HttpResponse.json({username: 'Ryan_D'})));
+    await chat.answers(1, [line('iris_mori', 'hi')]);
+    expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
   });
 
   test('should be what hiding the details hides, with the moves', async () => {
