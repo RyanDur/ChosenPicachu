@@ -17,11 +17,17 @@ export const clickWhereItIs = async (page: Page, target: Locator): Promise<void>
 export const twoFramesLater = (page: Page): Promise<unknown> =>
   page.evaluate(() => new Promise(drawn => requestAnimationFrame(() => requestAnimationFrame(drawn))));
 
-const onceItStops = async (page: Page, stillToScroll: () => Promise<number>): Promise<number> => {
+const readings = 60;
+
+const readingsOfAStop = 5;
+
+// a turn of the wheel can move the page some frames after it is sent, so one reading like the last is not yet a stop
+const onceItStops = async (page: Page, stillToScroll: () => Promise<number>, reading = 1, alike = 1): Promise<void> => {
+  if (alike === readingsOfAStop) return;
+  if (reading > readings) throw new Error(`the page still moves after ${readings} readings`);
   const before = await stillToScroll();
   await twoFramesLater(page);
-  const now = await stillToScroll();
-  return now === before ? now : onceItStops(page, stillToScroll);
+  await onceItStops(page, stillToScroll, reading + 1, await stillToScroll() === before ? alike + 1 : 1);
 };
 
 // Firefox scrolls no more than about a page for one turn of the wheel
