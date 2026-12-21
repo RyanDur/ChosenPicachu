@@ -129,6 +129,8 @@
     flex-direction: column;
     align-items: stretch;
 
+    > .board-diagram { display: none; }
+
     .new-game-said { align-self: start; }
   }
 }
