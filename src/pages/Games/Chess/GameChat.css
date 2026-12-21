@@ -36,6 +36,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: var(--base);
+
+    &:has(.line-not-said:not(:empty)) { row-gap: var(--base); }
   }
 
   .line-typed {
@@ -47,11 +49,7 @@
 
   .send-line { padding-inline: var(--base-x-1_75); }
 
-  .line-not-said {
-    grid-column: 1 / -1;
-
-    &:not(:empty) { margin-block-start: var(--base); }
-  }
+  .line-not-said { grid-column: 1 / -1; }
 
   .by-the-player {
     grid-column: 2 / span 2;
