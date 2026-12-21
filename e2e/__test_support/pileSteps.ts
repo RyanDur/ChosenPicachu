@@ -10,12 +10,8 @@ type HowTheCardsSit = 'down the page' | 'along a line' | 'overlapping' | 'neithe
 
 const order: ('None' | Card)[] = ['None', ...pileCards];
 
-const meet = (one: Box, other: Box): boolean =>
-  one.x < other.x + other.width && other.x < one.x + one.width
-  && one.y < other.y + other.height && other.y < one.y + one.height;
-
 const howTheySit = (boxes: Box[]): HowTheCardsSit => {
-  if (boxes.some((box, at) => boxes.slice(at + 1).some(other => meet(box, other)))) return 'overlapping';
+  if (boxes.some((box, at) => boxes.slice(at + 1).some(other => drawingReads.meet([box, other])))) return 'overlapping';
   if (boxes.every(({y}) => Math.round(y) === Math.round(boxes[0].y))) return 'along a line';
   if (boxes.slice(1).every(({y}, at) => y >= boxes[at].y + boxes[at].height)) return 'down the page';
   return 'neither';
