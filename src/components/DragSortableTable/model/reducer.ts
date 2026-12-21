@@ -117,8 +117,10 @@ const widths = reducers.fromSome<TableState, TableAction>({
   handleReleased: (state, {column, pointerId}): TableState => tableState.ungripOf(state, column, pointerId)
 });
 
-const sorting = (state: TableState, action: TableAction): TableState =>
-  action.type === 'sortChosen' ? {...state, report: {about: 'sort', name: action.column, direction: action.direction}} : state;
+const sorting = reducers.fromSome<TableState, TableAction>({
+  sortChosen: (state, {column, direction}): TableState =>
+    ({...state, report: {about: 'sort', name: column, direction}})
+});
 
 const answering: Reducer<TableState, TableAction> = reducers.combined(motion, widths, dragging, sorting);
 

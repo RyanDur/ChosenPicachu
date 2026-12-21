@@ -60,8 +60,8 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
         className="monospaced">tradesArrived</code> with the batch.
         A <DemoLink to={liveTableAt}>reducer</DemoLink>, a function the store runs on each action, works out the new
         state from the old state and the action. <code className="monospaced">reducers.fromSome</code> makes
-        it from its cases: it reads the action’s <code className="monospaced">type</code> and runs the case named for
-        it.</PieceNote>
+        it from its cases: the reducer reads the action’s <code className="monospaced">type</code> and runs the case
+        named for it with the trades and the action.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.between(marketSliceSource,

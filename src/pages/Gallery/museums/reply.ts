@@ -1,5 +1,6 @@
 import {Maybe, nothing, Result, some} from '@ryandur/sand';
 import {ReplyChange, replyChange} from '@pages/Gallery/museums/replyChange';
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 
 export type MuseumReply<Answer> =
@@ -26,12 +27,12 @@ type MuseumReplies = {
 export const museumReply: MuseumReplies = {
   initial: {reply: 'unasked', standing: nothing()},
   reduce: <Answer>(reply: MuseumReply<Answer>, change: ReplyChange<Answer>): MuseumReply<Answer> =>
-    unions.caseOf(change, 'type', {
-      asked: (): MuseumReply<Answer> => ({reply: 'asked', standing: museumReply.standingOf(reply)}),
-      answered: ({answer}): MuseumReply<Answer> => ({reply: 'answered', answer}),
+    reducers.from<MuseumReply<Answer>, ReplyChange<Answer>>({
+      asked: (before): MuseumReply<Answer> => ({reply: 'asked', standing: museumReply.standingOf(before)}),
+      answered: (_, {answer}): MuseumReply<Answer> => ({reply: 'answered', answer}),
       refused: (): MuseumReply<Answer> => ({reply: 'refused'}),
-      abandoned: (): MuseumReply<Answer> => ({reply: 'unasked', standing: museumReply.standingOf(reply)})
-    }),
+      abandoned: (before): MuseumReply<Answer> => ({reply: 'unasked', standing: museumReply.standingOf(before)})
+    })(reply, change),
   standingOf: <Answer>(reply: MuseumReply<Answer>): Maybe<Answer> => unions.caseOf(reply, 'reply', {
     unasked: ({standing}): Maybe<Answer> => standing,
     asked: ({standing}): Maybe<Answer> => standing,

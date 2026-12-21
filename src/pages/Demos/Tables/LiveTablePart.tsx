@@ -122,8 +122,9 @@ const storePieces = <>
       'const tradesReducer =', "feedFailed: (trades): TradesState => ({...trades, status: 'failed'}),")}/></PieceCode>
     <PieceNote when="Runs on every action.">The <Term word="reducer">reducer</Term> takes the trades as they were
       and an action, and returns the trades as they now are. <DemoLink
-      to={chartsBook.address(opensTheSocket)}><code className="monospaced">reducers.fromSome</code></DemoLink> runs the
-      case for the action, and keeps the trades as they were when it has none.</PieceNote>
+      to={chartsBook.address(opensTheSocket)}><code className="monospaced">reducers.fromSome</code></DemoLink> makes
+      it from its cases: the reducer runs the case for the action, and keeps the trades as they were when it has
+      none.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.between(marketSliceSource,
