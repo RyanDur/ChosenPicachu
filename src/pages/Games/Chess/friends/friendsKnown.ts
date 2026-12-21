@@ -138,7 +138,8 @@ const changed = reducers.from<FriendsKnown, Change>({
   seen: (known, {names, now}): FriendsKnown => ({...known, seen: new Map([
     ...known.seen, ...names.map((name): [string, Seen] => [name, maybe<Seen>(now.get(name)).orElse('notKnown')])
   ])}),
-  notSeen: (known, {why}): FriendsKnown => ({...known, whyNotSeen: some(why), unanswered: newest(known, 'whoIsOnline')}),
+  notSeen: (known, {why}): FriendsKnown =>
+    ({...known, whyNotSeen: some(why), unanswered: newest(known, 'whoIsOnline')}),
   searching: (known): FriendsKnown => ({...known, finding: nothing()}),
   searched: (known, {finding}): FriendsKnown => ({...known, finding: some(finding)}),
   rated: (known, {rated}): FriendsKnown => ({...known, rated: new Map([...known.rated, ...rated])}),

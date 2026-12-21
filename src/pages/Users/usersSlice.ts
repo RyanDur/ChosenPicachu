@@ -26,7 +26,8 @@ const roster = reducers.fromSome<readonly User[], UsersAction>({
 
 const reporting = reducers.fromSome<FriendsReports, UsersAction>({
   friendAdded: (reports, {userId, friendId}): FriendsReports => ({...reports, [userId]: {change: 'added', friendId}}),
-  friendRemoved: (reports, {userId, friendId}): FriendsReports => ({...reports, [userId]: {change: 'removed', friendId}})
+  friendRemoved: (reports, {userId, friendId}): FriendsReports =>
+    ({...reports, [userId]: {change: 'removed', friendId}})
 });
 
 const confirming = reducers.fromSome<number, UsersAction>({
