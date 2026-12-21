@@ -19,8 +19,8 @@ describe('the hook that keeps a session to its own checkout', () => {
   };
   const writes = file => {
     const {status, stderr} = spawnSync(hook, {
-      input: JSON.stringify({tool_name: 'Write', tool_input: {file_path: `${home}/${file}`}}),
-      env: {...process.env, CI: '', CLAUDE_PROJECT_DIR: join(home, 'mine'), TMPDIR: join(home, 'scratch')},
+      input: JSON.stringify({tool_name: 'Write', tool_input: {file_path: `${home}/${file}`}, scratchpad_dir: join(home, 'scratchpad')}),
+      env: {...process.env, CI: '', CLAUDE_PROJECT_DIR: join(home, 'mine'), TMPDIR: join(home, 'temporary')},
       encoding: 'utf8'
     });
     return {isRefused: status === 2, said: stderr};
@@ -30,7 +30,8 @@ describe('the hook that keeps a session to its own checkout', () => {
     clones('mine', site);
     clones('theirs', 'https://github.com/someone/site');
     clones('other-project', 'git@github.com:someone/other.git');
-    clones('scratch/mine-too', site);
+    clones('temporary/mine-too', site);
+    clones('scratchpad/mine-as-well', site);
     mkdirSync(join(home, 'notes'));
     git(join(home, 'mine'), '-c', 'user.name=a', '-c', 'user.email=a@b.c', 'commit', '-q', '--allow-empty', '-m', 'one');
     git(join(home, 'mine'), 'worktree', 'add', '-q', join(home, 'my-worktree'));
@@ -63,7 +64,11 @@ describe('the hook that keeps a session to its own checkout', () => {
   });
 
   test('should let a clone in the temporary folder through', () => {
-    expect(writes('scratch/mine-too/src/a.ts').isRefused).toBe(false);
+    expect(writes('temporary/mine-too/src/a.ts').isRefused).toBe(false);
+  });
+
+  test('should let a clone in the session’s scratchpad through', () => {
+    expect(writes('scratchpad/mine-as-well/src/a.ts').isRefused).toBe(false);
   });
 
   test('should let another project through', () => {
