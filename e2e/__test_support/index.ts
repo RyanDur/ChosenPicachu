@@ -14,7 +14,7 @@ export {columnHeaders} from './column-headers';
 export {usersPage, type Person} from './users';
 export {violationsOf} from './axe';
 export {devices} from './devices';
-export {clickWhereItIs, documentScrollY, twoFramesLater} from './scrolling';
+export {clickWhereItIs, documentScrollY, scrollsTowardTheTop, twoFramesLater} from './scrolling';
 export {siteFrame} from './site';
 export {hydration} from './hydration';
 export {frameOf} from './frameOf';
