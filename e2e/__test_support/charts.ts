@@ -34,6 +34,7 @@ const feedStillConnecting = async (page: Page, prices: number[]): Promise<{opens
 };
 
 export const chartsPage = (page: Page) => {
+  const explainer = page.getByRole('group').filter({has: page.getByText('what am I looking at?', {exact: true})}).first();
   const linkToThisDesk = page.getByRole('paragraph').filter({hasText: 'The link to this desk:'}).getByRole('link');
   const priceCard = page.getByRole('region', {name: 'Price line'});
   const periodMenu = page.getByLabel('price period by');
@@ -82,7 +83,9 @@ export const chartsPage = (page: Page) => {
       page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name, exact: true}),
     carryByTheGrip,
     fingerOnTheGrip,
-    explainer: page.getByRole('group').filter({has: page.getByText('what am I looking at?', {exact: true})}).first(),
+    explainer,
+    explainerBar: explainer.getByText('what am I looking at?', {exact: true}),
+    explanation: explainer.getByRole('paragraph', {includeHidden: true}).first(),
     priceCard,
     priceCardScope: async (): Promise<string> =>
       `section[aria-labelledby="${await priceCard.getAttribute('aria-labelledby')}"]`,

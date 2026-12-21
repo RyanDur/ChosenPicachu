@@ -23,7 +23,7 @@ export {whichCardIsOnTop} from './asking';
 export {feedbackOn, github} from './feedback';
 export {tablesDemo} from './tables';
 export {demosPage} from './demos';
-export {fingerTap, fingertipMiss, foldsAFingerLeavesShut} from './finger';
+export {finger} from './finger';
 export {dialRow, pillSwitch, pillsAFingerCannotChoose} from './pills';
 export {sortableList} from './lists';
 export {landingList} from './landing-list';

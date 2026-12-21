@@ -1,12 +1,13 @@
 import {Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {accordions, chartsPage, fingerTap, foldsAFingerLeavesShut, galleryPage, popoverExhibit, recordPage, siteFrame, whichCardIsOnTop, zIndexTab} from './__test_support';
+import {accordions, chartsPage, finger, galleryPage, popoverExhibit, recordPage, siteFrame, whichCardIsOnTop, zIndexTab} from './__test_support';
+
 const opensFromAFingerOnItsName = async (page: Page, name: string): Promise<void> => {
   await page.goto('demos/accordions/');
   const fold = accordions.tab(page).htmlAloneFold(name);
   await expect(accordions.nameOn(fold.fold)).toBeVisible();
 
-  await fingerTap(page, accordions.nameOn(fold.fold));
+  await finger.tap(page, accordions.nameOn(fold.fold));
 
   await expect.poll(fold.isOpen).toBe(true);
 };
@@ -16,23 +17,22 @@ const closesBasaltFromAFingerOnItsName = async (page: Page): Promise<void> => {
   const basalt = accordions.tab(page).htmlAloneFold('basalt');
   await expect.poll(basalt.isOpen).toBe(true);
 
-  await fingerTap(page, accordions.nameOn(basalt.fold));
+  await finger.tap(page, accordions.nameOn(basalt.fold));
 
   await expect.poll(basalt.isOpen).toBe(false);
 };
 
 const opensAndClosesTheExplainer = async (page: Page): Promise<void> => {
   await page.goto('demos/charts/the-workspace/');
-  const fold = chartsPage(page).explainer;
-  const told = fold.getByRole('paragraph', {includeHidden: true}).first();
-  await expect(fold).toBeVisible({timeout: 30_000});
-  await expect(told).toBeHidden();
+  const charts = chartsPage(page);
+  await expect(charts.explainer).toBeVisible({timeout: 30_000});
+  await expect(charts.explanation).toBeHidden();
 
-  await fingerTap(page, fold.getByText('what am I looking at?', {exact: true}));
-  await expect(told).toBeVisible();
+  await finger.tap(page, charts.explainerBar);
+  await expect(charts.explanation).toBeVisible();
 
-  await fingerTap(page, fold.getByText('what am I looking at?', {exact: true}));
-  await expect(told).toBeHidden();
+  await finger.tap(page, charts.explainerBar);
+  await expect(charts.explanation).toBeHidden();
 };
 
 const choosesInTheMenuInTheTopLayer = async (page: Page): Promise<void> => {
@@ -40,9 +40,9 @@ const choosesInTheMenuInTheTopLayer = async (page: Page): Promise<void> => {
   await siteFrame(page).hydrated();
   const menu = popoverExhibit(page);
 
-  await fingerTap(page, menu.sortBy);
+  await finger.tap(page, menu.sortBy);
   await expect(menu.list).toBeVisible();
-  await fingerTap(page, menu.newest);
+  await finger.tap(page, menu.newest);
 
   await expect(menu.list).toBeHidden();
 };
@@ -52,7 +52,7 @@ const givesCardOneItsNineThousand = async (page: Page): Promise<void> => {
   await siteFrame(page).hydrated();
   const menu = popoverExhibit(page);
 
-  await fingerTap(page, menu.nineThousandWords);
+  await finger.tap(page, menu.nineThousandWords);
 
   await expect(menu.nineThousand).toBeChecked();
 };
@@ -62,9 +62,9 @@ const raisesABanner = async (page: Page): Promise<void> => {
   const banners = zIndexTab(page);
   await banners.raiser.click({trial: true});
 
-  await fingerTap(page, banners.raiser);
+  await finger.tap(page, banners.raiser);
 
-  await expect(page.getByRole('alert').getByRole('button', {name: /^dismiss/})).toBeVisible();
+  await expect(banners.dismissals).toBeVisible();
 };
 
 const opensEveryFoldOnTheRecord = async (page: Page): Promise<void> => {
@@ -73,7 +73,7 @@ const opensEveryFoldOnTheRecord = async (page: Page): Promise<void> => {
   await expect(record.timelineStories.first()).toBeVisible();
   await expect(record.researchFold).toBeVisible();
 
-  expect(await foldsAFingerLeavesShut(page, [...await record.timelineStories.all(), record.researchFold]))
+  expect(await finger.foldsLeftShut(page, [...await record.timelineStories.all(), record.researchFold]))
     .toEqual([]);
 };
 
@@ -82,7 +82,7 @@ const opensTheGallerySettings = async (page: Page): Promise<void> => {
   await page.goto('gallery/?gallery-tab=vam');
   await expect(gallery.settings).toBeVisible();
 
-  await fingerTap(page, gallery.settings.getByText(/\S/).first());
+  await finger.tapTheWordsOf(page, gallery.settings);
 
   await expect(gallery.sheet).toBeVisible();
 };
@@ -93,20 +93,20 @@ const opensTheAnswer = async (page: Page): Promise<void> => {
   const asking = whichCardIsOnTop(page);
   await expect(asking.answer).toBeHidden();
 
-  await fingerTap(page, asking.summary);
+  await finger.tap(page, asking.summary);
 
   await expect(asking.answer).toBeVisible();
 };
 
 const closesABanner = async (page: Page): Promise<void> => {
   await page.goto('demos/z-index/lets-build-this-feature/');
-  await zIndexTab(page).raiser.tap();
-  const dismiss = page.getByRole('alert').getByRole('button', {name: /^dismiss/}).first();
-  await expect(dismiss).toBeVisible();
+  const banners = zIndexTab(page);
+  await banners.raiser.tap();
+  await expect(banners.dismissals).toBeVisible();
 
-  await fingerTap(page, dismiss);
+  await finger.tap(page, banners.dismissals);
 
-  await expect(page.getByRole('alert').getByRole('button', {name: /^dismiss/})).toHaveCount(0);
+  await expect(banners.dismissals).toHaveCount(0);
 };
 
 test.describe('a reader on a phone held upright', {tag: '@iPhone'}, () => {
@@ -115,7 +115,7 @@ test.describe('a reader on a phone held upright', {tag: '@iPhone'}, () => {
     await siteFrame(page).hydrated();
     await siteFrame(page).menu.tap();
 
-    await fingerTap(page, siteFrame(page).nav.getByRole('link', {name: 'Users'}));
+    await finger.tap(page, siteFrame(page).railLink('Users'));
 
     await expect(page).toHaveURL(/users/);
   });

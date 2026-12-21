@@ -2,7 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {boxOf} from './box';
 import {pointerCarry} from './pointer-carry';
-import {fingertipMiss} from './finger';
+import {finger} from './finger';
 import {assertionPatience} from './patience';
 import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
@@ -79,7 +79,7 @@ export const sortableList = (page: Page) => {
       const grip = await pressable(items.first().getByRole('button', {name: /^grip for/, disabled: false}));
       const box = await boxOf(grip, 'the grip never stood');
       await grip.dragTo(items.nth(1),
-        {force: true, sourcePosition: {x: box.width / 2 + fingertipMiss, y: box.height / 2}});
+        {force: true, sourcePosition: {x: box.width / 2 + finger.miss, y: box.height / 2}});
     },
     pressOnItsLetterAndPullOnto: async (item: string, onto: string): Promise<void> => {
       const from = await middleInView(seatOf(item).getByText(item, {exact: true}));
