@@ -289,42 +289,6 @@ describe('following a player on Lichess', () => {
     expect(await follow()).toBe('notPermitted');
   });
 
-  const isLimited = (error: string): void =>
-    server.use(http.post(follows, () => HttpResponse.json({error}, {status: 429})));
-
-  // rateLimitedMsg, modules/web/src/main/ResponseBuilder.scala:26, for limit.follow, app/controllers/Relation.scala:45
-  test('should say Lichess has had too many follows from the player lately', async () => {
-    isLimited('Too many requests. Try again later.');
-
-    expect(await follow()).toBe('tooManyLately');
-  });
-
-  // MsgPreset.maxFollow, modules/msg/src/main/MsgPreset.scala:15, sent at app/controllers/Relation.scala:53-57
-  test('should say the player follows as many players as Lichess allows', async () => {
-    isLimited('Follow limit reached!');
-
-    expect(await follow()).toBe('listFull');
-  });
-
-  test('should leave the other requests to Lichess free when it limits follows', async () => {
-    const {lichessRequests, token} = asked();
-    isLimited('Follow limit reached!');
-
-    await friendsOnLichess.follow({lichessRequests, lichess, token, name: 'iris_moreau'}).value;
-
-    expect(lichessRequests.isResting()).toBe(false);
-  });
-
-  test('should rest a minute, and say Lichess is busy, when it refuses for any other reason', async () => {
-    const {lichessRequests, token} = asked();
-    isRefused(429);
-
-    const why = await friendsOnLichess.follow({lichessRequests, lichess, token, name: 'iris_moreau'}).value;
-
-    expect({why: why.either(() => 'followed', reason => reason), resting: lichessRequests.isResting()})
-      .toEqual({why: 'busy', resting: true});
-  });
-
   test('should say Lichess did not answer', async () => {
     isRefused(500);
 

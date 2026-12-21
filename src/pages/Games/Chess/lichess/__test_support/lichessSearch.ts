@@ -73,7 +73,7 @@ const holdsTheFollow = () => {
     asked.push(String(params.name));
     return HttpResponse.json({ok: true});
   }));
-  return {lets: (): void => heard.forEach(hear => hear())};
+  return {asked, lets: (): void => heard.forEach(hear => hear())};
 };
 
 export const lichessSearch = {
