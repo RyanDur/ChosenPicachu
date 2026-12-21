@@ -14,7 +14,7 @@ export const zIndexTab = (page: Page) => {
     partLink: (name: string): Locator => partsNavigation.getByRole('link', {name, exact: true}),
     partTitle: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
     saysPart: (part: number): Locator => page.getByText(`Z-index · part ${part} of 8`, {exact: true}),
-    exhibit: (name: string): Locator => page.getByRole('region', {name}),
+    exhibit: (name: string): Locator => page.getByRole('region', {name, exact: true}),
     followsTheFoot: (name: string): Promise<void> =>
       partFoot(page).link(name).click(),
     raiser,
