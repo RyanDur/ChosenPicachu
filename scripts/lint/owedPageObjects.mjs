@@ -12,7 +12,6 @@ export const owedPageObjects = {
     'e2e/chess-clock.e2e.ts',
     'e2e/chess-computer-game.e2e.ts',
     'e2e/chess-details.e2e.ts',
-    'e2e/chess-friends.e2e.ts',
     'e2e/chess-kept-games.e2e.ts',
     'e2e/chess-replay.e2e.ts',
     'e2e/chess-sign-in.e2e.ts',
