@@ -67,7 +67,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const mayFind = mayAskForThese && known.listing.type === 'listed' && playersOnLichess.canBeSearchedFor(written);
   const term = mayFind ? written : '';
   const yetToSee = friendsKnown.yetToSee(known, [...shown, ...found]);
-  const yetToRate = friendsKnown.yetToRate(known, found);
+  const yetToRate = mayAsk ? friendsKnown.yetToRate(known, found) : [];
   const namesToRate = yetToRate.join();
   const namesToSee = yetToSee.join();
   const next = friendsKnown.nextToAskAbout(known, shown).orElse('');

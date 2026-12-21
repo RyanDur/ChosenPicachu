@@ -33,6 +33,15 @@ const finds = (ratings: Ratings): string[] => {
   return asked;
 };
 
+const ratingsAreAskedFor = (): string[] => {
+  const asked: string[] = [];
+  server.use(http.post(players, async ({request}) => {
+    asked.push(await request.text());
+    return HttpResponse.json([]);
+  }));
+  return asked;
+};
+
 const lets = (isFollowed: boolean): string[] => {
   const asked: string[] = [];
   server.use(
@@ -65,6 +74,7 @@ export const lichessSearch = {
   finds,
   isRefused: (status: number): void => server.use(http.get(search, refusing(status))),
   ratingsAreRefused: (status: number): void => server.use(http.post(players, refusing(status))),
+  ratingsAreAskedFor,
   ratingsAreRefusedOnce: (status: number): void => server.use(http.post(players, refusing(status), {once: true})),
   letsAPlayerFollow: () => lets(true),
   saysOkAndFollowsNobody: () => lets(false),
