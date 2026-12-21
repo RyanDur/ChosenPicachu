@@ -35,7 +35,7 @@ export const KeptBoard: FC = () => {
         <li key={tag} className={boardTagLook}>{tag}</li>)}
     </ul>
     {hasEnded
-      ? <p className="paragraph bold" id={standingId}>{said}</p>
+      ? <p className="board-result paragraph bold" id={standingId}>{said}</p>
       : <p className="board-standing" id={standingId}>
         <span className={classes.of('board-turn', standingLook)}>{said}</span>{
           has(timeLeftSaid) && <> <span
