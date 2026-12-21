@@ -1,7 +1,6 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useIsPhone} from '@page';
-import {NameCell} from './NameCell';
 import {NowCell} from './NowCell';
 import {RatingCell} from './RatingCell';
 import {useFriends} from './useFriends';
@@ -17,7 +16,7 @@ export const FoundPlayers: FC = () => {
         On Lichess, not in your list</th>
     </tr>
     {found.map(player => <tr key={player.name}>
-      <NameCell name={player.name}/>
+      <th scope="row" className="friend-cell friend-name broken-anywhere bold">{player.name}</th>
       <NowCell friend={player.name}/>
       {not(isPhone) && <>
         <RatingCell friend={player.name}/>

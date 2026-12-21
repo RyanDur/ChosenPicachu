@@ -63,6 +63,12 @@
     @media (--phone) { padding: var(--base-x-0_5) var(--base) var(--base-x-0_5) 0; }
   }
 
+  .friend-name {
+    white-space: nowrap;
+
+    @media (--phone) { white-space: normal; }
+  }
+
   .found-head { padding-block-start: var(--base-x-2); }
 
   .friend-choice {
