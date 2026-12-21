@@ -143,6 +143,10 @@ describe('a challenge when the player chooses a friend from their list', () => {
   test('should say nothing of one that is over', () => {
     expect(challenges.said(chosen(after({type: 'declined'})))).toBe('');
   });
+
+  test('should no longer say to choose one first', () => {
+    expect(challenges.said(chosen(challenges.reduce(none, challenges.friendNotChosen())))).toBe('');
+  });
 });
 
 describe('a challenge with no friend chosen', () => {
