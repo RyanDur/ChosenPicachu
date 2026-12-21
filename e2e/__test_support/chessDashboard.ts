@@ -11,13 +11,19 @@ const opens = async (page: Page): Promise<void> => {
   await siteFrame(page).hydrated();
 };
 
+const startLink = (page: Page): Locator => page.getByRole('link', {name: 'Start a game'});
+
 const startsAGame = async (page: Page): Promise<void> => {
-  await page.getByRole('link', {name: 'Start a game'}).click();
+  await startLink(page).click();
   await chessGame.board(page).waitFor();
 };
 
 const boards = (page: Page, listed: BoardsListed): Locator =>
   page.getByRole('list', {name: listed}).getByRole('listitem').filter({has: page.getByRole('heading')});
+
+const keptGames = (page: Page): Locator => boards(page, 'Anonymous boards on this browser');
+
+const removeButton = (page: Page): Locator => keptGames(page).getByRole('button', {name: 'Remove'});
 
 const copyButton = (page: Page): Locator =>
   boards(page, 'Anonymous boards on this browser').getByRole('button', {name: 'Copy to my boards'});
@@ -26,7 +32,32 @@ const newGame = (page: Page): Locator => page.getByRole('region', {name: 'New ga
 
 export const chessDashboard = {
   opens,
+  startLink,
   startsAGame,
+  startsAgainstTheComputer: async (page: Page): Promise<void> => {
+    await page.getByRole('button', {name: 'Start a game'}).click();
+    await chessGame.board(page).waitFor();
+  },
+  signInToPlay: (page: Page): Locator => page.getByRole('button', {name: 'Sign in to play'}),
+  asksToSignInFromTheBoards: (page: Page): Promise<void> =>
+    page.getByRole('region', {name: 'Boards'}).getByRole('button', {name: 'Sign in'}).click(),
+  clock: (page: Page, time = ''): Locator => page.getByRole('button', {name: `The clock: ${time}`}),
+  startingTime: (page: Page): Locator => page.getByRole('spinbutton', {name: 'Each player starts with'}),
+  closesTheClock: (page: Page): Promise<void> => page.getByRole('button', {name: 'Done'}).click(),
+  theirBoards: (page: Page): Locator => page.getByRole('list', {name: 'Your boards'}),
+  keptGames,
+  continueLink: (page: Page): Locator => keptGames(page).getByRole('link', {name: 'Continue'}),
+  replaysTheKeptGame: (page: Page): Promise<void> => keptGames(page).getByRole('link', {name: 'Replay'}).click(),
+  removeButton,
+  asksToRemoveIt: (page: Page): Promise<void> => removeButton(page).press('Enter'),
+  removesIt: async (page: Page): Promise<void> => {
+    await removeButton(page).press('Enter');
+    await page.getByRole('group', {name: 'Remove this game?'}).getByRole('button', {name: 'Remove'}).press('Enter');
+  },
+  keepItButton: (page: Page): Locator => page.getByRole('button', {name: 'Keep it'}),
+  noGamesKept: (page: Page): Locator => page.getByText('None yet.'),
+  boardsHeading: (page: Page): Locator => page.getByRole('heading', {name: 'Boards', exact: true}),
+  playRegion: (page: Page): Locator => page.getByRole('region', {name: 'Play', exact: true}),
   playsAGameSignedIn: async (page: Page): Promise<void> => {
     await opens(page);
     await playerSeat.signsIn(page);

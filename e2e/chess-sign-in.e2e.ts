@@ -11,8 +11,6 @@ const signIn = async (page: Page, choice = {keep: false}): Promise<void> => {
   await playerSeat.signsIn(page, choice);
 };
 
-const whereTheyWere = (page: Page) => page.getByRole('link', {name: 'Start a game'});
-
 const anotherTab = async (context: BrowserContext): Promise<Page> => {
   const tab = await context.newPage();
   await openGames(tab);
@@ -32,7 +30,7 @@ test('a player signs in and is back at the game they left', async ({page}) => {
 
   await expect(playerSeat.account(page)).toBeVisible();
   await expect(page).toHaveURL(left);
-  await expect(chessGame.board(page).getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
+  await expect(chessGame.piece(page, 'e4, white pawn')).toBeVisible();
 });
 
 test('a player who did not ask to be kept is signed out in a new tab', async ({page, context}) => {
@@ -54,7 +52,7 @@ test('a player who says no on Lichess is told they are still signed out', async 
   await playerSeat.goesToLichess(page);
   await standInLichess.saysNo(page);
 
-  await expect(page.getByText('You said no on Lichess, so you are still signed out.')).toBeVisible();
+  await expect(chessDashboard.says(page, 'You said no on Lichess, so you are still signed out.')).toBeVisible();
   await expect(playerSeat.opener(page)).toBeVisible();
 });
 
@@ -73,7 +71,7 @@ test('a player is left where they were when their other tab signs in and out', a
   await signIn(page);
   await playerSeat.signsOut(page);
   await expect(playerSeat.opener(page)).toBeFocused();
-  await whereTheyWere(page).focus();
+  await chessDashboard.startLink(page).focus();
   const other = await anotherTab(context);
 
   await playerSeat.signsIn(other, {keep: true});
@@ -81,7 +79,7 @@ test('a player is left where they were when their other tab signs in and out', a
   await playerSeat.signsOut(other);
 
   await expect(playerSeat.opener(page)).toBeVisible();
-  await expect(whereTheyWere(page)).toBeFocused();
+  await expect(chessDashboard.startLink(page)).toBeFocused();
 });
 
 test('a player with the sign-in dialog open keeps their place when their other tab signs in', async ({page, context}) => {
@@ -107,8 +105,7 @@ test('a player in the account menu keeps their place when their other tab signs 
 test('a player on a shared computer goes on to sign out at Lichess', async ({page}) => {
   await signIn(page);
 
-  await playerSeat.account(page).click();
-  await page.getByRole('button', {name: 'Sign out, then go to Lichess'}).click();
+  await playerSeat.signsOutThenGoesToLichess(page);
 
   await expect(standInLichess.signOutPage(page)).toBeVisible();
   await page.goBack();

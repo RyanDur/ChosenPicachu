@@ -42,5 +42,9 @@ export const playerSeat = {
   goesOn,
   goesToLichess,
   signsIn,
-  signsOut
+  signsOut,
+  signsOutThenGoesToLichess: async (page: Page): Promise<void> => {
+    await account(page).click();
+    await page.getByRole('button', {name: 'Sign out, then go to Lichess'}).click();
+  }
 };

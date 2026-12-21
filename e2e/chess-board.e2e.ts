@@ -1,361 +1,330 @@
-import {expect, Locator, Page} from '@playwright/test';
+import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chessGame, boxOf, chessMoves, openAChessGame, pressTab, withoutHttps} from './__test_support';
 
-const whiteMovesAPawn = async (game: Locator): Promise<void> => {
-  await game.getByRole('button', {name: 'e2, white pawn'}).click();
-  await game.getByRole('button', {name: 'e4, empty'}).click();
+const whiteMovesAPawn = async (page: Page): Promise<void> => {
+  await chessGame.squareSaying(page, 'e2, white pawn').click();
+  await chessGame.squareSaying(page, 'e4, empty').click();
 };
 
 test('two players on the Games page see a board of sixty-four squares between them', async ({page}) => {
   await openAChessGame(page);
 
-  const board = chessGame.board(page);
-
-  await expect(board.getByRole('button')).toHaveCount(64);
-  await expect(board.getByRole('button', {name: 'e4, empty'})).toBeVisible();
+  await expect(chessGame.squares(page)).toHaveCount(64);
+  await expect(chessGame.squareSaying(page, 'e4, empty')).toBeVisible();
 });
 
 test('two players open a game on a page without https', async ({page, baseURL}) => {
   await page.goto(await withoutHttps.addressOf(page, new URL('games/?games-board=new', baseURL)));
 
-  await expect(chessGame.board(page).getByRole('button', {name: 'e2, white pawn'})).toBeVisible();
+  await expect(chessGame.squareSaying(page, 'e2, white pawn')).toBeVisible();
 });
 
 test('two players on the Games page find the pieces set up for a game, each named with its square', async ({page}) => {
   await openAChessGame(page);
 
-  const board = chessGame.board(page);
-
-  await expect(board.getByRole('button', {name: 'g1, white knight'})).toBeVisible();
-  await expect(board.getByRole('button', {name: 'd8, black queen'})).toBeVisible();
+  await expect(chessGame.squareSaying(page, 'g1, white knight')).toBeVisible();
+  await expect(chessGame.squareSaying(page, 'd8, black queen')).toBeVisible();
 });
 
 test('a player who presses a square steps from it with an arrow key', async ({page}) => {
   await openAChessGame(page);
-  const board = chessGame.board(page);
 
-  await board.getByRole('button', {name: /^c7, /}).click();
+  await chessGame.square(page, 'c7').click();
   await page.keyboard.press('ArrowRight');
 
-  await expect(board.getByRole('button', {name: /^c8, /})).toBeFocused();
+  await expect(chessGame.square(page, 'c8')).toBeFocused();
 });
 
 test('a player moves a pawn by pressing it and then an empty square', async ({page}) => {
   await openAChessGame(page);
-  const board = chessGame.board(page);
 
-  await board.getByRole('button', {name: 'e2, white pawn'}).click();
-  await board.getByRole('button', {name: 'e4, empty'}).click();
+  await chessGame.squareSaying(page, 'e2, white pawn').click();
+  await chessGame.squareSaying(page, 'e4, empty').click();
 
-  await expect(board.getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
-  await expect(board.getByRole('button', {name: 'e2, empty'})).toBeVisible();
+  await expect(chessGame.piece(page, 'e4, white pawn')).toBeVisible();
+  await expect(chessGame.squareSaying(page, 'e2, empty')).toBeVisible();
 });
 
 test('a player who picked a pawn up lets go of it with Escape', async ({page}) => {
   await openAChessGame(page);
-  const board = chessGame.board(page);
-  await board.getByRole('button', {name: 'e2, white pawn'}).click();
-  await expect(board.getByRole('button', {name: 'e2, white pawn, picked up'})).toBeVisible();
+  await chessGame.squareSaying(page, 'e2, white pawn').click();
+  await expect(chessGame.squareSaying(page, 'e2, white pawn, picked up')).toBeVisible();
 
   await page.keyboard.press('Escape');
 
-  await expect(board.getByRole('button', {name: 'e2, white pawn', exact: true})).toBeVisible();
+  await expect(chessGame.piece(page, 'e2, white pawn')).toBeVisible();
 });
 
 test('a player moves a pawn with the keyboard alone', async ({page}) => {
   await openAChessGame(page);
-  const board = chessGame.board(page);
-  await page.getByRole('button', {name: 'Hide details'}).focus();
+  await chessGame.hideDetailsButton(page).focus();
   await page.keyboard.press('Tab');
-  await expect(board.getByRole('button', {name: 'e2, white pawn'})).toBeFocused();
+  await expect(chessGame.squareSaying(page, 'e2, white pawn')).toBeFocused();
 
   await page.keyboard.press('Enter');
-  await expect(board.getByRole('button', {name: 'e2, white pawn, picked up'})).toBeFocused();
+  await expect(chessGame.squareSaying(page, 'e2, white pawn, picked up')).toBeFocused();
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('Enter');
 
-  await expect(board.getByRole('button', {name: 'e4, white pawn', exact: true})).toBeFocused();
-  await expect(board.getByRole('button', {name: 'e2, empty'})).toBeVisible();
+  await expect(chessGame.piece(page, 'e4, white pawn')).toBeFocused();
+  await expect(chessGame.squareSaying(page, 'e2, empty')).toBeVisible();
 });
 
 test('two players who start a game read that White is to move', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
 
-  await expect(game.getByRole('paragraph').filter({hasText: /^White to move$/})).toBeVisible();
+  await expect(chessGame.saysInTheGame(page, /^White to move$/)).toBeVisible();
 });
 
 test('two players read that the turn passes to Black once White moves', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
 
-  await whiteMovesAPawn(game);
+  await whiteMovesAPawn(page);
 
-  await expect(game.getByRole('paragraph').filter({hasText: /^Black to move$/})).toBeVisible();
+  await expect(chessGame.saysInTheGame(page, /^Black to move$/)).toBeVisible();
 });
 
 test('a player who can’t see the board hears the move and then whose turn it is', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
 
-  await whiteMovesAPawn(game);
+  await whiteMovesAPawn(page);
 
-  await expect(game.getByRole('status')).toHaveText('White pawn, e2 to e4. Black to move');
+  await expect(chessGame.announced(page)).toHaveText('White pawn, e2 to e4. Black to move');
 });
 
 test('a player who presses a black piece on White’s move picks nothing up', async ({page}) => {
   await openAChessGame(page);
-  const board = chessGame.board(page);
 
-  await board.getByRole('button', {name: 'e7, black pawn'}).click();
+  await chessGame.squareSaying(page, 'e7, black pawn').click();
 
-  await expect(board.getByRole('button', {name: 'e7, black pawn', exact: true})).toBeFocused();
-  await expect(board.getByRole('button', {name: /picked up/})).toHaveCount(0);
+  await expect(chessGame.piece(page, 'e7, black pawn')).toBeFocused();
+  await expect(chessGame.squareSaying(page, /picked up/)).toHaveCount(0);
 });
 
 test('a player takes a black pawn by putting a white one on its square', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
-  await whiteMovesAPawn(game);
-  await game.getByRole('button', {name: 'd7, black pawn'}).click();
-  await game.getByRole('button', {name: 'd5, empty'}).click();
-  await game.getByRole('button', {name: 'e4, white pawn'}).click();
+  await whiteMovesAPawn(page);
+  await chessGame.squareSaying(page, 'd7, black pawn').click();
+  await chessGame.squareSaying(page, 'd5, empty').click();
+  await chessGame.squareSaying(page, 'e4, white pawn').click();
 
-  await game.getByRole('button', {name: 'd5, black pawn'}).click();
+  await chessGame.squareSaying(page, 'd5, black pawn').click();
 
-  await expect(game.getByRole('button', {name: 'd5, white pawn', exact: true})).toBeVisible();
-  await expect(game.getByRole('button', {name: /, black /})).toHaveCount(15);
+  await expect(chessGame.piece(page, 'd5, white pawn')).toBeVisible();
+  await expect(chessGame.squareSaying(page, /, black /)).toHaveCount(15);
 });
 
 test('a player who picked one pawn up changes their mind and picks another', async ({page}) => {
   await openAChessGame(page);
-  const board = chessGame.board(page);
-  await board.getByRole('button', {name: 'e2, white pawn'}).click();
+  await chessGame.squareSaying(page, 'e2, white pawn').click();
 
-  await board.getByRole('button', {name: 'd2, white pawn'}).click();
+  await chessGame.squareSaying(page, 'd2, white pawn').click();
 
-  await expect(board.getByRole('button', {name: 'd2, white pawn, picked up'})).toBeVisible();
-  await expect(board.getByRole('button', {name: 'e2, white pawn', exact: true})).toBeVisible();
-  await expect(board.getByRole('button', {name: /, (white|black) /})).toHaveCount(32);
+  await expect(chessGame.squareSaying(page, 'd2, white pawn, picked up')).toBeVisible();
+  await expect(chessGame.piece(page, 'e2, white pawn')).toBeVisible();
+  await expect(chessGame.squareSaying(page, /, (white|black) /)).toHaveCount(32);
 });
 
 test('a player resigns on their move, and the page says who won and takes no more moves', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
-  await whiteMovesAPawn(game);
+  await whiteMovesAPawn(page);
 
-  await game.getByRole('button', {name: 'Game', exact: true}).click();
-  await game.getByRole('list', {name: 'Game'}).getByRole('button', {name: 'Black resigns'}).click();
+  await chessGame.menuButton(page).click();
+  await chessGame.menuItem(page, 'Black resigns').click();
 
-  await expect(game.getByRole('paragraph').filter({hasText: /^Black resigned. White wins.$/})).toBeVisible();
-  await game.getByRole('button', {name: 'd7, black pawn'}).press('Enter');
-  await expect(game.getByRole('button', {name: 'd7, black pawn', exact: true})).toBeFocused();
-  await expect(game.getByRole('button', {name: /picked up/})).toHaveCount(0);
+  await expect(chessGame.saysInTheGame(page, /^Black resigned. White wins.$/)).toBeVisible();
+  await chessGame.squareSaying(page, 'd7, black pawn').press('Enter');
+  await expect(chessGame.piece(page, 'd7, black pawn')).toBeFocused();
+  await expect(chessGame.squareSaying(page, /picked up/)).toHaveCount(0);
 });
 
 test('two players agree a draw, and the page says so and takes no more moves', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
-  await whiteMovesAPawn(game);
+  await whiteMovesAPawn(page);
 
-  await game.getByRole('button', {name: 'Game', exact: true}).click();
-  await game.getByRole('list', {name: 'Game'}).getByRole('button', {name: 'Agree a draw'}).click();
+  await chessGame.menuButton(page).click();
+  await chessGame.menuItem(page, 'Agree a draw').click();
 
-  await expect(game.getByRole('paragraph').filter({hasText: /^The players agreed a draw.$/})).toBeVisible();
-  await game.getByRole('button', {name: 'd7, black pawn'}).press('Enter');
-  await expect(game.getByRole('button', {name: 'd7, black pawn', exact: true})).toBeFocused();
-  await expect(game.getByRole('button', {name: /picked up/})).toHaveCount(0);
+  await expect(chessGame.saysInTheGame(page, /^The players agreed a draw.$/)).toBeVisible();
+  await chessGame.squareSaying(page, 'd7, black pawn').press('Enter');
+  await expect(chessGame.piece(page, 'd7, black pawn')).toBeFocused();
+  await expect(chessGame.squareSaying(page, /picked up/)).toHaveCount(0);
 });
 
 test('the Game menu closes once a player resigns from it', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
-  const menu = game.getByRole('list', {name: 'Game'});
-  await game.getByRole('button', {name: 'Game', exact: true}).click();
+  const menu = chessGame.menu(page);
+  await chessGame.menuButton(page).click();
   await expect(menu).toBeVisible();
 
-  await menu.getByRole('button', {name: 'White resigns'}).click();
+  await chessGame.menuItem(page, 'White resigns').click();
 
-  await expect(game.getByRole('paragraph').filter({hasText: /^White resigned. Black wins.$/})).toBeVisible();
+  await expect(chessGame.saysInTheGame(page, /^White resigned. Black wins.$/)).toBeVisible();
   await expect(menu).toBeHidden();
 });
 
 test('a player at the keyboard is back on the Game button after agreeing a draw', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
-  const opener = game.getByRole('button', {name: 'Game', exact: true});
+  const opener = chessGame.menuButton(page);
   await opener.press('Enter');
 
-  await game.getByRole('list', {name: 'Game'}).getByRole('button', {name: 'Agree a draw'}).press('Enter');
+  await chessGame.menuItem(page, 'Agree a draw').press('Enter');
 
-  await expect(game.getByRole('paragraph').filter({hasText: /^The players agreed a draw.$/})).toBeVisible();
+  await expect(chessGame.saysInTheGame(page, /^The players agreed a draw.$/)).toBeVisible();
   await expect(opener).toBeFocused();
 });
 
 test('a player who presses the other side’s piece reads why it was turned away, until they pick up their own', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
   const reason = 'That piece is Black’s, and it is White’s move.';
 
-  await game.getByRole('button', {name: 'e7, black pawn'}).click();
+  await chessGame.squareSaying(page, 'e7, black pawn').click();
 
-  await expect(game.getByRole('paragraph').filter({hasText: reason})).toBeVisible();
-  await expect(game.getByRole('status')).toHaveText(`Black pawn, e7. ${reason}`);
-  await game.getByRole('button', {name: 'e2, white pawn'}).click();
-  await expect(game.getByRole('button', {name: 'e2, white pawn, picked up'})).toBeVisible();
-  await expect(game.getByText(reason)).toHaveCount(0);
+  await expect(chessGame.saysInTheGame(page, reason)).toBeVisible();
+  await expect(chessGame.announced(page)).toHaveText(`Black pawn, e7. ${reason}`);
+  await chessGame.squareSaying(page, 'e2, white pawn').click();
+  await expect(chessGame.squareSaying(page, 'e2, white pawn, picked up')).toBeVisible();
+  await expect(chessGame.readsInTheGame(page, reason)).toHaveCount(0);
 });
 
 test('a player who presses a piece after the game has ended reads that no piece can move', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
-  await game.getByRole('button', {name: 'Game', exact: true}).click();
-  await game.getByRole('list', {name: 'Game'}).getByRole('button', {name: 'Agree a draw'}).click();
+  await chessGame.menuButton(page).click();
+  await chessGame.menuItem(page, 'Agree a draw').click();
 
-  await game.getByRole('button', {name: 'e2, white pawn'}).press('Enter');
+  await chessGame.squareSaying(page, 'e2, white pawn').press('Enter');
 
-  await expect(game.getByRole('paragraph').filter({hasText: 'The game is over, so no piece can move.'})).toBeVisible();
-  await expect(game.getByRole('paragraph').filter({hasText: 'The players agreed a draw.'})).toBeVisible();
+  await expect(chessGame.saysInTheGame(page, 'The game is over, so no piece can move.')).toBeVisible();
+  await expect(chessGame.saysInTheGame(page, 'The players agreed a draw.')).toBeVisible();
 });
 
 test('a player whose rook is blocked reads how a rook moves, and still holds it', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
   const reason = 'That move was turned away. A rook moves along its row or its column, '
     + 'and stops at the first piece in its way.';
-  await game.getByRole('button', {name: 'a1, white rook'}).click();
+  await chessGame.squareSaying(page, 'a1, white rook').click();
 
-  await game.getByRole('button', {name: 'a3, empty'}).click();
+  await chessGame.squareSaying(page, 'a3, empty').click();
 
-  await expect(game.getByRole('paragraph').filter({hasText: reason})).toBeVisible();
-  await expect(game.getByRole('status')).toHaveText(`a3. ${reason}`);
-  await expect(game.getByRole('button', {name: 'a1, white rook, picked up'})).toBeVisible();
-  await expect(game.getByRole('button', {name: 'a3, empty'})).toBeVisible();
+  await expect(chessGame.saysInTheGame(page, reason)).toBeVisible();
+  await expect(chessGame.announced(page)).toHaveText(`a3. ${reason}`);
+  await expect(chessGame.squareSaying(page, 'a1, white rook, picked up')).toBeVisible();
+  await expect(chessGame.squareSaying(page, 'a3, empty')).toBeVisible();
 });
 
 test('a player who picks up a rook sees where it can go, and takes a piece it can reach', async ({page}) => {
   await openAChessGame(page);
-  const board = chessGame.board(page);
-  await board.getByRole('button', {name: 'a2, white pawn'}).click();
-  await board.getByRole('button', {name: 'a4, empty'}).click();
-  await board.getByRole('button', {name: 'b7, black pawn'}).click();
-  await board.getByRole('button', {name: 'b5, empty'}).click();
-  await board.getByRole('button', {name: 'a4, white pawn'}).click();
-  await board.getByRole('button', {name: 'b5, black pawn'}).click();
-  await board.getByRole('button', {name: 'e7, black pawn'}).click();
-  await board.getByRole('button', {name: 'e5, empty'}).click();
+  await chessGame.squareSaying(page, 'a2, white pawn').click();
+  await chessGame.squareSaying(page, 'a4, empty').click();
+  await chessGame.squareSaying(page, 'b7, black pawn').click();
+  await chessGame.squareSaying(page, 'b5, empty').click();
+  await chessGame.squareSaying(page, 'a4, white pawn').click();
+  await chessGame.squareSaying(page, 'b5, black pawn').click();
+  await chessGame.squareSaying(page, 'e7, black pawn').click();
+  await chessGame.squareSaying(page, 'e5, empty').click();
 
-  await board.getByRole('button', {name: 'a1, white rook'}).click();
+  await chessGame.squareSaying(page, 'a1, white rook').click();
 
-  await expect(board.getByRole('button', {name: /your piece can move here$/})).toHaveCount(5);
-  await board.getByRole('button', {name: 'a7, black pawn, your piece can take here'}).click();
-  await expect(board.getByRole('button', {name: 'a7, white rook'})).toBeVisible();
-  await expect(board.getByRole('button', {name: /your piece can/})).toHaveCount(0);
+  await expect(chessGame.squareSaying(page, /your piece can move here$/)).toHaveCount(5);
+  await chessGame.squareSaying(page, 'a7, black pawn, your piece can take here').click();
+  await expect(chessGame.squareSaying(page, 'a7, white rook')).toBeVisible();
+  await expect(chessGame.squareSaying(page, /your piece can/)).toHaveCount(0);
 });
 
 test('two players read their first two moves as one row of the score sheet', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
 
-  await chessMoves.pressed(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
+  await chessMoves.pressed(chessGame.board(page), /^g1,/, /^f3,/, /^e7,/, /^e5,/);
 
-  const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '1.', exact: true})});
-  await expect(row.getByText('Nf3', {exact: true})).toBeVisible();
-  await expect(row.getByText('e5', {exact: true})).toBeVisible();
+  await expect(chessGame.scored(page, 1, 'Nf3')).toBeVisible();
+  await expect(chessGame.scored(page, 1, 'e5')).toBeVisible();
 });
 
 test('a player who takes a pawn reads the capture on the score sheet', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
-  await chessMoves.pressed(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
+  await chessMoves.pressed(chessGame.board(page), /^g1,/, /^f3,/, /^e7,/, /^e5,/);
 
-  await chessMoves.pressed(game, /^f3,/, /^e5,/);
+  await chessMoves.pressed(chessGame.board(page), /^f3,/, /^e5,/);
 
-  const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '2.', exact: true})});
-  await expect(row.getByText('Nxe5', {exact: true})).toBeVisible();
+  await expect(chessGame.scored(page, 2, 'Nxe5')).toBeVisible();
 });
 
 test('a player whose pawn reaches the last row chooses what it becomes', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
-  await chessMoves.whiteReachesTheLastRow(game);
+  await chessMoves.whiteReachesTheLastRow(chessGame.board(page));
 
   await chessGame.becomes(page, 'Queen');
 
-  await expect(game.getByRole('button', {name: 'b8, white queen', exact: true})).toBeFocused();
-  await expect(game.getByRole('status')).toHaveText('White pawn, b7 to b8, becoming a queen. Black to move');
+  await expect(chessGame.piece(page, 'b8, white queen')).toBeFocused();
+  await expect(chessGame.announced(page)).toHaveText('White pawn, b7 to b8, becoming a queen. Black to move');
 });
 
 test('a player takes back a pawn’s move to the last row, and is back on the pawn each way', async ({page}) => {
   await openAChessGame(page);
-  const game = chessGame.region(page);
-  const choice = chessGame.promotion(page);
-  const pawn = game.getByRole('button', {name: 'b7, white pawn', exact: true});
-  await chessMoves.whiteReachesTheLastRow(game);
+  const pawn = chessGame.piece(page, 'b7, white pawn');
+  await chessMoves.whiteReachesTheLastRow(chessGame.board(page));
 
-  await choice.getByRole('button', {name: 'Take the move back'}).click();
+  await chessGame.promotionChoice(page, 'Take the move back').click();
   await expect(pawn).toBeFocused();
 
   await page.keyboard.press('Enter');
-  await game.getByRole('button', {name: /^b8, empty/}).press('Enter');
-  await expect(choice.getByRole('button', {name: 'Queen'})).toBeFocused();
+  await chessGame.squareSaying(page, /^b8, empty/).press('Enter');
+  await expect(chessGame.promotionChoice(page, 'Queen')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(pawn).toBeFocused();
-  await expect(game.getByRole('paragraph').filter({hasText: /^White to move$/})).toBeVisible();
+  await expect(chessGame.saysInTheGame(page, /^White to move$/)).toBeVisible();
 });
 
 test.describe('a move in words', () => {
   const inWords = 'Knight to King’s Bishop three';
 
-  const afterAKnightMove = async (page: Page): Promise<Locator> => {
+  const afterAKnightMove = async (page: Page): Promise<void> => {
     await openAChessGame(page);
-    const game = chessGame.region(page);
-    await chessMoves.pressed(game, /^g1,/, /^f3,/);
-    return game;
+    await chessMoves.pressed(chessGame.board(page), /^g1,/, /^f3,/);
   };
 
   test('a player who points at a move reads it in words', async ({page}) => {
-    const game = await afterAKnightMove(page);
+    await afterAKnightMove(page);
 
-    await game.getByRole('button', {name: 'knight to f3'}).hover();
+    await chessGame.moveScored(page, 'knight to f3').hover();
 
-    await expect(game.getByText(inWords)).toBeVisible();
+    await expect(chessGame.readsInTheGame(page, inWords)).toBeVisible();
   });
 
   test('a player who reaches a move with the keyboard reads it in words, and Escape puts them away', async ({page}) => {
-    const game = await afterAKnightMove(page);
-    await game.getByRole('button', {name: 'Game', exact: true}).focus();
+    await afterAKnightMove(page);
+    await chessGame.menuButton(page).focus();
     await pressTab(page);
-    await expect(game.getByText(inWords)).toBeVisible();
+    await expect(chessGame.readsInTheGame(page, inWords)).toBeVisible();
 
     await page.keyboard.press('Escape');
 
-    await expect(game.getByText(inWords)).toBeHidden();
-    await expect(game.getByRole('button', {name: 'knight to f3'})).toBeFocused();
+    await expect(chessGame.readsInTheGame(page, inWords)).toBeHidden();
+    await expect(chessGame.moveScored(page, 'knight to f3')).toBeFocused();
   });
 
   test('a player who taps a move on a phone reads it in words until they tap elsewhere', {tag: '@iPhone'}, async ({page}) => {
-    const game = await afterAKnightMove(page);
-    await game.getByRole('button', {name: 'knight to f3'}).tap();
-    await expect(game.getByText(inWords)).toBeVisible();
+    await afterAKnightMove(page);
+    await chessGame.moveScored(page, 'knight to f3').tap();
+    await expect(chessGame.readsInTheGame(page, inWords)).toBeVisible();
 
-    await game.getByRole('heading', {name: 'Moves'}).tap();
+    await chessGame.movesHeading(page).tap();
 
-    await expect(game.getByText(inWords)).toBeHidden();
+    await expect(chessGame.readsInTheGame(page, inWords)).toBeHidden();
   });
 
   test('the Game menu stays open while the mouse crosses a move', async ({page}) => {
     await page.clock.install();
-    const game = await afterAKnightMove(page);
-    await game.getByRole('button', {name: 'Game', exact: true}).click();
-    const {x, y, width, height} = await boxOf(game.getByRole('button', {name: 'knight to f3'}));
+    await afterAKnightMove(page);
+    await chessGame.menuButton(page).click();
+    const {x, y, width, height} = await boxOf(chessGame.moveScored(page, 'knight to f3'));
 
     await page.mouse.move(x + width / 2, y + height / 2);
     await page.clock.runFor(1000);
 
-    await expect(game.getByText(inWords)).toBeHidden();
-    await expect(game.getByRole('list', {name: 'Game'})).toBeVisible();
+    await expect(chessGame.readsInTheGame(page, inWords)).toBeHidden();
+    await expect(chessGame.menu(page)).toBeVisible();
   });
 });
