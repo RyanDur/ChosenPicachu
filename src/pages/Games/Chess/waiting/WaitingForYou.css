@@ -1,12 +1,18 @@
 .waiting-challenges {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 44rem), 1fr));
-  gap: var(--base-x-1_5);
+  --card-border: var(--hairline-x-2);
+
+  .not-played-here { grid-area: standing; }
+
+  .waiting-said {
+    grid-row: ways-end;
+    grid-column: 1 / -1;
+  }
 }
 
 .waiting-said:empty { position: absolute; }
 
 .waiting-answers {
+  grid-area: ways;
   display: flex;
   flex-wrap: wrap;
   gap: var(--base);
