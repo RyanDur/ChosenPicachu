@@ -18,6 +18,7 @@ export type ChatHeard = {
 type Asked = {
   readonly reads: (waiting: AbortSignal) => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
   readonly tell: (heard: ChatHeard) => void;
+  readonly withheld: () => void;
   readonly leaving: AbortSignal;
 };
 
@@ -90,7 +91,7 @@ const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, '
     : {...chat, lines, nextLearned: afterTheLast(lines, chat.nextLearned)}
 });
 
-export const followedChat = ({reads, tell, leaving}: Asked): FollowedChat => {
+export const followedChat = ({reads, tell, withheld, leaving}: Asked): FollowedChat => {
   const chat = store<Chat, ChatChange>({slice: {initial, reduce}});
 
   const isStillWaiting = (waiting: AbortSignal): boolean => not(leaving.aborted) && chat.state.waiting === waiting;
@@ -111,6 +112,7 @@ export const followedChat = ({reads, tell, leaving}: Asked): FollowedChat => {
       })
       .onFailure(why => {
         if (isStillWaiting(waiting)) refused(why);
+        if (why === 'withheld' && not(leaving.aborted)) withheld();
       });
   };
 

@@ -17,7 +17,10 @@ type ReadsChat = () => Result.Async<readonly Said[], 'withheld'>;
 
 const withheld: ReadsChat = () => asyncFailure('withheld');
 
-const follows = (rest = minuteOfRest(), readsChat = withheld) => {
+const notYetAnswered: ReadsChat = () =>
+  asyncResult(new Promise<readonly Said[]>(() => undefined)).or(() => withheld());
+
+const follows = (rest = minuteOfRest(), readsChat = notYetAnswered) => {
   const news: GameNews[] = [];
   const asked = {lichess, token: 'lio_madeUp', player: 'Ryan_D', id: 'Xe0KZgVJ', rest, readsChat, shown: () => []};
   const stops = followedGame.listen(asked, told => void news.push(told));
@@ -345,7 +348,7 @@ describe('following a game on Lichess', () => {
     stream.sends(lichessGame.state('e2e4'));
 
     await vi.waitFor(() => expect(news).toMatchObject([
-      {type: 'position', moves: []}, {type: 'position', moves}
+      {type: 'position', moves: []}, {type: 'chat', lines: [chatLines.said('opponent', 'gameFull')]}, {type: 'position', moves}
     ]));
   });
 

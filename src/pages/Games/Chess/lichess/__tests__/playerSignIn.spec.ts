@@ -368,6 +368,18 @@ describe('the chat of a game another tab follows', () => {
     expect(chat.tokens).toEqual([]);
   });
 
+  test('should not be said to be withheld once the player has left the game', async () => {
+    const answers: ((answer: Response) => void)[] = [];
+    const {news, stops, signIn} = waitsItsTurn(() => new Promise<Response>(resolve => answers.push(resolve)));
+    await vi.waitFor(() => expect(answers).toHaveLength(1));
+    stops();
+
+    answers.forEach(answer => answer(HttpResponse.json({username: 'Ryan_D', kid: true})));
+
+    await aRequestAfterTheRest(signIn);
+    expect(news.map(({type}) => type)).not.toContain('chatWithheld');
+  });
+
   test('should not be told once the player has left the game', async () => {
     const {chat, news, stops, signIn} = waitsItsTurn();
     await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));

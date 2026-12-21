@@ -78,6 +78,7 @@ const listen = (
     reads: readsChat,
     tell: ({lines, ...heard}) => void personAcross().map(opponent =>
       tell({type: 'chat', lines: gameChat.between({player, opponent}, lines), ...heard})),
+    withheld: () => tell({type: 'chatWithheld'}),
     leaving: lettingGo.signal
   });
 
