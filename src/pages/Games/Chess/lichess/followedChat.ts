@@ -45,7 +45,6 @@ type Matching = {
   readonly nextLearned: number;
 };
 
-// a line already shown keeps its number when Lichess's answer holds it, so the log does not build it again
 const learnedFrom = (chat: Chat, answer: readonly Said[]): Matching => answer.reduce(
   ({lines, unmatched, nextLearned}: Matching, said): Matching =>
     maybe(unmatched.find(shown => gameChat.isSame(shown, said))).either(

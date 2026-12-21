@@ -9,7 +9,6 @@ const lichess = 'https://lichess.test';
 
 type Told = {readonly lines: readonly Said[]; readonly missing?: ChatHeard['missing']};
 
-// the order a line was learned in only keeps the log's elements, so a spec reads who said it and what
 const whoSaidWhat = ({lines, missing}: ChatHeard): Told =>
   ({lines: lines.map(({name, text}) => ({name, text})), missing});
 
