@@ -28,7 +28,9 @@ const gamesTab = (name: string): Promise<HTMLElement> =>
 
 const said = (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'output'});
 
-const saidIfAny = (words: string): HTMLElement | null => screen.queryByText(words, {selector: 'output'});
+const arrival = (words: string): Promise<HTMLElement> => screen.findByText(words);
+
+const arrivalIfAny = (words: string): HTMLElement | null => screen.queryByText(words);
 
 const button = async (name: string, who?: string): Promise<HTMLElement> =>
   within(await card(who)).getByRole('button', {name});
@@ -53,6 +55,6 @@ const startsAndIsHeardByTheNextArrival = async (stream: Stream): Promise<void> =
 };
 
 export const challengesWaiting = {
-  card, names, tags, board, areNone, gamesTab, said, saidIfAny, button, buttonNames, presses, declinesSaying,
-  startsAndIsHeardByTheNextArrival
+  card, names, tags, board, areNone, gamesTab, said, arrival, arrivalIfAny, button, buttonNames, presses,
+  declinesSaying, startsAndIsHeardByTheNextArrival
 };

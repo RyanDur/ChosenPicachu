@@ -111,7 +111,18 @@ describe('hearing that a challenge arrives', () => {
 
     stream.sends(sentChallenges.arriving());
 
-    expect(await challengesWaiting.said('marco_egret challenges you.')).toBeInTheDocument();
+    expect(await challengesWaiting.arrival('marco_egret challenges you.')).toBeInTheDocument();
+  });
+
+  test('should be said again when the same player sends another', async () => {
+    const {stream} = await opens();
+    stream.sends(sentChallenges.arriving());
+    const firstSaid = await challengesWaiting.arrival('marco_egret challenges you.');
+
+    stream.sends(sentChallenges.arriving({id: 'bbbbbbbb'}));
+
+    expect(await challengesWaiting.gamesTab('Games, 2 challenges waiting')).toBeVisible();
+    expect(await challengesWaiting.arrival('marco_egret challenges you.')).not.toBe(firstSaid);
   });
 
   test('should not be said of one that was waiting already', async () => {
@@ -120,7 +131,7 @@ describe('hearing that a challenge arrives', () => {
     stream.sends(sentChallenges.waiting());
 
     await challengesWaiting.card();
-    expect(challengesWaiting.saidIfAny('marco_egret challenges you.')).not.toBeInTheDocument();
+    expect(challengesWaiting.arrivalIfAny('marco_egret challenges you.')).not.toBeInTheDocument();
   });
 });
 
