@@ -1,18 +1,16 @@
 import {FC, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {BoardDiagram} from '../BoardDiagram';
+import {boardTagLook} from '../boardTagLook';
 import {clocks} from '../clock';
 import type {WhyNotPlayed} from '../lichess';
 import {turnedBoard} from '../turnedBoard';
+import {declineLook} from './declineLook';
 import {DeclineReasons} from './DeclineReasons';
 import {useChallengeWaiting} from './useChallengeWaiting';
 import {waiting} from './waiting';
 
-const tagLook = 'board-tag card club-outlined round-ended caption';
-
 const acceptLook = 'waiting-answer club-dimmable club-pressable borderless rounded-corners paragraph bold reachable';
-
-const declineLook = 'waiting-answer club-dimmable card hairline-outline rounded-corners paragraph attentive reachable';
 
 const yourColorBelow = 'A board set up for a new game, with your color at the bottom';
 
@@ -31,10 +29,10 @@ export const WaitingChallenge: FC = () => {
       : <BoardDiagram className={turnedBoard.withAtTheBottom(color)} aria-label={yourColorBelow}/>}
     <h4 className="paragraph bold" id={whoId}>{waiting.sentBy(challenge)}</h4>
     <ul className="board-tags" aria-label="The game they propose">
-      <li className={tagLook}>online</li>
-      <li className={tagLook}><span className="off-screen">you play </span>{color}</li>
-      <li className={tagLook}>{clocks.said(clock)}</li>
-      {isRated && <li className={tagLook}>rated</li>}
+      <li className={boardTagLook}>online</li>
+      <li className={boardTagLook}><span className="off-screen">you play </span>{color}</li>
+      <li className={boardTagLook}>{clocks.said(clock)}</li>
+      {isRated && <li className={boardTagLook}>rated</li>}
     </ul>
     {has(whyNotPlayed) && <p className="paragraph">{notPlayedSaid[whyNotPlayed]}</p>}
     <section className="waiting-answers">
