@@ -8,17 +8,11 @@ export const siteFrame = (page: Page) => {
     nav,
     title,
     railLink,
-    listenToTheRailLink: (name: string): Promise<void> => railLink(name).evaluate((link, key) => {
-      const said: string[] = [];
-      const listen = (): void => void said.push(link.getAttribute('href') ?? '');
-      listen();
-      new MutationObserver(listen).observe(link, {attributes: true, attributeFilter: ['href']});
-      Reflect.set(globalThis, key, said);
-    }, `railLinkSaid ${name}`),
-    whatTheRailLinkSaid: (name: string): Promise<unknown[]> => page.evaluate(key => {
-      const said: unknown = Reflect.get(globalThis, key);
-      return Array.isArray(said) ? said : [];
-    }, `railLinkSaid ${name}`),
+    opensInANewTab: async (name: string): Promise<Page> => {
+      const opened = page.context().waitForEvent('page');
+      await railLink(name).click({modifiers: ['ControlOrMeta']});
+      return opened;
+    },
     readyPart: (role: Parameters<Page['getByRole']>[0]): Locator => page.getByRole(role).first(),
     home: nav.getByRole('link', {name: 'Home', exact: true}),
     menu: page.getByRole('button', {name: 'Menu', exact: true}),

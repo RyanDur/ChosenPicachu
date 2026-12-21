@@ -7,6 +7,7 @@ export {joinThePast} from './join-the-past';
 export {practicePage} from './practice';
 export {recordPage} from './record';
 export {galleryPage} from './gallery';
+export {homePage} from './home';
 export {piecePage} from './piece';
 export {dragSortTable, type FingerPress, type Hold} from './drag-sort';
 export {tableWorlds, type Stage} from './table-worlds';
