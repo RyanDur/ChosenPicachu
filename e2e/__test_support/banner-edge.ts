@@ -8,7 +8,7 @@ type Drawn = 'the banner' | 'card two' | 'the help button';
 
 export const bannerAtTheEdge = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'A fixed banner, in a card and on the page', exact: true});
-  const littlePage = exhibit.getByRole('region', {name: 'The little page'});
+  const littlePage = exhibit.getByRole('region', {name: 'The little page', exact: true});
   const steps = pillSwitch(page, 'Step');
   const banner = littlePage.getByRole('paragraph').filter({hasText: /^Banner · 9999/});
   const cardTwo = littlePage.getByText('Card two · 1', {exact: true});

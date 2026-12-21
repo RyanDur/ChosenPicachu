@@ -7,11 +7,11 @@ import {pillSwitch} from './pills';
 import {siteFrame} from './site';
 
 const groupAttached = (page: Page, group: string): Promise<void> =>
-  page.getByRole('group', {name: group, exact: true}).first()
+  page.getByRole('group', {name: group, exact: true})
     .getByRole('radio').first().waitFor({state: 'attached'});
 
 const chosenWithinAMoment = (page: Page, group: string, name: string): Promise<boolean> =>
-  inTime(page.getByRole('group', {name: group, exact: true}).first()
+  inTime(page.getByRole('group', {name: group, exact: true})
     .getByRole('radio', {name, exact: true, checked: true})
     .waitFor({state: 'attached', timeout: assertionPatience}));
 

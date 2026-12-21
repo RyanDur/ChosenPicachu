@@ -18,11 +18,11 @@ const cornerOf = async (box: Locator): Promise<Spot> => {
 const exactly = (text: string): RegExp => new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`);
 
 export const positionExhibit = (page: Page) => {
-  const exhibit = page.getByRole('region', {name: 'Where Second goes'});
-  const littlePage = exhibit.getByRole('region', {name: 'The little page'});
+  const exhibit = page.getByRole('region', {name: 'Where Second goes', exact: true});
+  const littlePage = exhibit.getByRole('region', {name: 'The little page', exact: true});
   const positionPills = pillSwitch(page, 'Second’s position is');
   const parentPills = pillSwitch(page, 'And its parent is');
-  const whereSecondWent = exhibit.getByRole('status', {name: 'where Second went'});
+  const whereSecondWent = exhibit.getByRole('status', {name: 'where Second went', exact: true});
   const shownOnceChosen = async (pill: Locator, choose: () => Promise<void>): Promise<void> => {
     await siteFrame(page).hydrated();
     if (await pill.isChecked()) return;
