@@ -1,5 +1,4 @@
 import {waitFor} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import {Paths} from '@navigation';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {newGame} from '../Chess/__test_support/newGame';
@@ -74,7 +73,7 @@ describe('starting a game against the computer', () => {
   test('should open the sign-in for a signed-out player', async () => {
     signIn.gamesAt(onePlayer);
 
-    await userEvent.click(await newGame.signInToPlay());
+    await newGame.signsInToPlay();
 
     expect(signIn.dialog()).toBeVisible();
   });
