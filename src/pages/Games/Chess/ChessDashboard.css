@@ -33,22 +33,30 @@
      n * (w + 2 * (--card-padding + --card-border)) + (n - 1) * --between-cards */
 
   @container dashboard-part (width >= 61.2rem) {
-    .board-cards { --per-row: 2; }
+    .kept-boards { --per-row: 2; }
   }
 
   @container dashboard-part (width >= 92.4rem) {
-    .board-cards { --per-row: 3; }
+    .kept-boards { --per-row: 3; }
   }
 
   @container dashboard-part (width >= 123.6rem) {
-    .board-cards { --per-row: 4; }
+    .kept-boards { --per-row: 4; }
+  }
+
+  @container dashboard-part (width >= 72.8rem) {
+    .waiting-challenges { --per-row: 2; }
+  }
+
+  @container dashboard-part (width >= 146.8rem) {
+    .waiting-challenges { --per-row: 3; }
   }
 
   .board-card {
     --board-side-beside: calc(var(--base) * 18.625);
     --board-side-middling: calc(var(--base) * 21.375);
     --board-side-wide: calc(var(--base) * 18.25);
-    --board-side-widest: calc(var(--base) * 12.5);
+    --board-side-least: calc(var(--base) * 12.5);
     --stacked: "board" max-content "." 0 "title" max-content "tags" max-content "standing" max-content
       "moves" 1fr "ways" max-content / minmax(0, 1fr);
     --beside: "board title" max-content "board tags" max-content "board standing" max-content
@@ -76,12 +84,12 @@
   @media not (--phone-sideways) {
     @container dashboard-part (35.8rem <= width < 61.2rem) or (72.8rem <= width < 92.4rem)
       or (109.8rem <= width < 123.6rem) or (width >= 146.8rem) {
-      .board-card { grid-template: var(--beside); }
+      .kept-boards .board-card { grid-template: var(--beside); }
     }
 
     @container dashboard-part (35.8rem <= width < 38rem) or (72.8rem <= width < 77.2rem)
       or (109.8rem <= width < 116.4rem) or (146.8rem <= width < 155.6rem) {
-      .board-card {
+      .kept-boards .board-card {
         --board-side-in-card: var(--board-side-beside);
 
         grid-template: var(--beside-moves-below);
@@ -90,24 +98,43 @@
 
     @container dashboard-part (38rem <= width < 41.2rem) or (77.2rem <= width < 83.6rem)
       or (116.4rem <= width < 123.6rem) or (155.6rem <= width < 168.4rem) {
-      .board-card { --board-side-in-card: var(--board-side-middling); }
+      .kept-boards .board-card { --board-side-in-card: var(--board-side-middling); }
     }
 
     @container dashboard-part (41.2rem <= width < 55.2rem) or (83.6rem <= width < 92.4rem)
       or (168.4rem <= width < 224.4rem) {
-      .board-card { --board-side-in-card: var(--board-side-wide); }
+      .kept-boards .board-card { --board-side-in-card: var(--board-side-wide); }
     }
 
     @container dashboard-part (55.2rem <= width < 61.2rem) or (width >= 224.4rem) {
-      .board-card { --board-side-in-card: var(--board-side-widest); }
+      .kept-boards .board-card { --board-side-in-card: var(--board-side-least); }
+    }
+
+    .waiting-challenges .board-card {
+      --board-side-in-card: var(--board-side-least);
+
+      grid-template: var(--beside);
+    }
+
+    @container dashboard-part (35.8rem <= width < 38rem) or (72.8rem <= width < 77.2rem) {
+      .waiting-challenges .board-card { --board-side-in-card: var(--board-side-beside); }
+    }
+
+    @container dashboard-part (38rem <= width < 41.2rem) or (77.2rem <= width < 83.6rem) {
+      .waiting-challenges .board-card { --board-side-in-card: var(--board-side-middling); }
+    }
+
+    @container dashboard-part (41.2rem <= width < 55.2rem) or (83.6rem <= width < 111.6rem)
+      or (146.8rem <= width < 168rem) {
+      .waiting-challenges .board-card { --board-side-in-card: var(--board-side-wide); }
     }
   }
 
   @media (--phone-sideways) {
-    .board-cards { --per-row: 1; }
+    .kept-boards { --per-row: 1; }
 
     @container dashboard-part (width >= 72.8rem) {
-      .board-cards { --per-row: 2; }
+      .kept-boards { --per-row: 2; }
     }
 
     .board-card {
