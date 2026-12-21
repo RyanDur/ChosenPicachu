@@ -21,6 +21,7 @@ const follows = () => {
   const followed = followedChat({
     reads: waiting => gameChat.read({lichessRequests, lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', waiting}),
     tell: heard => void told.push(whoSaidWhat(heard)),
+    withheld: () => undefined,
     leaving: leaving.signal
   });
   return {chat, told, followed, leaves: () => leaving.abort()};
@@ -41,6 +42,7 @@ const refusedFor = (why: WhyNotWhole | 'withheld') => {
       return asyncFailure(why);
     },
     tell: heard => void told.push(whoSaidWhat(heard)),
+    withheld: () => undefined,
     leaving: new AbortController().signal
   });
   return {told, asked, followed};

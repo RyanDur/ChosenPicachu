@@ -2,6 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
+import {heldClock} from '@__test_support/heldClock';
 import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
@@ -509,6 +510,27 @@ describe('a game with no chat to read', () => {
 
     await waitFor(async () => expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'your move']]));
     expect(await gameChat.says('Lichess did not answer, so earlier lines may be missing.')).toBeVisible();
+    expect(chat.tokens).toEqual([]);
+  });
+
+  test('should have no chat once Lichess says the account is a child’s, however late', async () => {
+    heldClock.hold();
+    onTestFinished(() => void vi.useRealTimers());
+    const sending = lichessGame.movesAt(lichess);
+    const {asked, answers} = heldAccount();
+    const {chat} = await opensTheGame({}, '', asked);
+    await waitFor(() => expect(answers).toHaveLength(1));
+    await heldClock.moves(6000);
+    await chessBoard.whitePlays();
+    await sending.sentInAll(1);
+    await sending.takes();
+    await waitFor(() => expect(answers).toHaveLength(2));
+    await heldClock.moves(4000);
+    await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
+
+    answers.forEach(answer => answer(HttpResponse.json({username: 'Ryan_D', kid: true})));
+
+    await waitFor(() => expect(gameChat.cardIfAny()).toBeNull());
     expect(chat.tokens).toEqual([]);
   });
 

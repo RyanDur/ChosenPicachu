@@ -322,7 +322,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     {following: {id, lichess}, tell, waiting}: Waiting
   ): Result.Async<readonly Said[], WhyNotWhole | 'withheld'> => isAChilds(lichess)
     .onSuccess(isTheChilds => {
-      if (not(waiting.aborted)) tell({type: isTheChilds ? 'chatWithheld' : 'chatAskedFor'});
+      if (not(isTheChilds || waiting.aborted)) tell({type: 'chatAskedFor'});
     })
     .mBind(isTheChilds => isTheChilds
       ? asyncFailure<WhyNotWhole | 'withheld', readonly Said[]>('withheld')
@@ -332,6 +332,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   const readsTheChatOnce = ({following, tell, waiting: leaving}: Waiting, names: Names): void => followedChat({
     reads: waiting => readsChat({following, tell, waiting}),
     tell: ({lines, ...heard}) => tell({type: 'chat', lines: gameChat.between(names, lines), ...heard}),
+    withheld: () => tell({type: 'chatWithheld'}),
     leaving
   }).opened([]);
 
