@@ -1,4 +1,7 @@
-import {createContext} from 'react';
-import {Maybe, nothing} from '@ryandur/sand';
+import {createContext, ReactNode} from 'react';
 
-export const TheFriendsChallenged = createContext<Maybe<() => void>>(nothing());
+type ChallengeOffered = {
+  readonly whenOffered: (show: (onChallenged: () => void) => ReactNode) => ReactNode;
+};
+
+export const TheFriendsChallenged = createContext<ChallengeOffered>({whenOffered: () => null});
