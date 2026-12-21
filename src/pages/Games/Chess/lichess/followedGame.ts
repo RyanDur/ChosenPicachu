@@ -44,7 +44,7 @@ type Asked = {
   readonly player: string;
   readonly id: string;
   readonly rest: Rest;
-  readonly readsChat: (waiting: AbortSignal) => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
+  readonly readsChat: (leaving: AbortSignal) => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
   readonly shown: () => readonly ChatLine[];
 };
 

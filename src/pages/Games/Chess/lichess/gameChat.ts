@@ -3,6 +3,7 @@ import * as schema from 'schemawax';
 import {decoded, http} from '@transport';
 import {keptJson} from '../keptJson';
 import {bearing} from './bearing';
+import {patience} from './patience';
 import {Requests} from './requests';
 import {WhyNotKnown, whyNotKnown} from './whyNotKnown';
 
@@ -18,7 +19,7 @@ type Asked = {
   readonly lichess: string;
   readonly token: string;
   readonly id: string;
-  readonly waiting: AbortSignal;
+  readonly leaving: AbortSignal;
 };
 
 export type Names = {readonly player: string; readonly opponent: string};
@@ -33,10 +34,10 @@ const saidNow = schema.object({
   }
 });
 
-const read = ({lichessRequests, lichess, token, id, waiting}: Asked): Result.Async<readonly Said[], WhyNotKnown> =>
+const read = ({lichessRequests, lichess, token, id, leaving}: Asked): Result.Async<readonly Said[], WhyNotKnown> =>
   lichessRequests.askGivingWay(cutInto => http.get<unknown>(`${lichess}/api/board/game/${id}/chat`, {
     ...bearing(token),
-    signal: AbortSignal.any([waiting, cutInto])
+    signal: patience.runsOutOnLeaving(patience.whenStaying, AbortSignal.any([leaving, cutInto]))
   }).mBind(decoded.by(saidBefore))).or(error => asyncFailure(whyNotKnown.from(error)));
 
 const saidIn = (line: string): Maybe<Said> =>

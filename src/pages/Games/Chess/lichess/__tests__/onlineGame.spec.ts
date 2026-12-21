@@ -237,7 +237,7 @@ describe('what the player does in a game while its chat is read', () => {
     }));
     const chat = lichessChat.askedAt(lichess);
     const game = {lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'};
-    gameChat.read({...game, waiting: new AbortController().signal});
+    gameChat.read({...game, leaving: new AbortController().signal});
     await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
     does(game);
     await vi.waitFor(() => expect(sent).toHaveLength(1));
