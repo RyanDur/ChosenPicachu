@@ -2,10 +2,10 @@ import type {Locator, Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {boxOf} from './box';
 
-const aScrollbar = 16;
+const aPixelOffTheMiddle = 2;
 
 const nearer = <Edge extends string>(first: Edge, last: Edge, toTheFirst: number, toTheLast: number): Edge | 'middle' => {
-  if (Math.abs(toTheFirst - toTheLast) <= aScrollbar) return 'middle';
+  if (Math.abs(toTheFirst - toTheLast) <= aPixelOffTheMiddle) return 'middle';
   return toTheFirst < toTheLast ? first : last;
 };
 
@@ -16,10 +16,10 @@ const heightOf = (page: Page): number => maybe(page.viewportSize()).map(({height
 const placeOf = async (page: Page, shown: Locator): Promise<Place> => {
   await shown.waitFor();
   const {x, y, width, height} = await boxOf(shown);
-  const wide = maybe(page.viewportSize()).map(size => size.width).orElse(0);
+  const laidOut = await boxOf(page.getByRole('document'));
   return {
     down: nearer('top', 'bottom', y, heightOf(page) - (y + height)),
-    across: nearer('left', 'right', x, wide - (x + width))
+    across: nearer('left', 'right', x - laidOut.x, laidOut.x + laidOut.width - (x + width))
   };
 };
 
