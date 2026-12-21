@@ -18,7 +18,7 @@ const isChallenged = async (line = sentChallenges.waiting()) => {
   signIn.gamesAt(Paths.games, signIn.asItIs, browser);
   const stream = await streams.live();
   stream.sends(line);
-  return {stream, declining};
+  return {streams, stream, declining, browser};
 };
 
 const declines = async () => {
@@ -106,6 +106,28 @@ describe('declining a challenge', () => {
     await declining.takes();
 
     expect(await challengesWaiting.said(declined)).toBeVisible();
+  });
+});
+
+describe('an answer from Lichess for a player who has left', () => {
+  test('should leave the next player’s challenges as they are', async () => {
+    const {streams, declining, browser} = await declines();
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+    signIn.keptByAnotherTab({browser}, 'Grace', 'lio_another');
+    await signIn.player('Grace');
+    const stream = await streams.opens(2);
+    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori', to: 'Grace'}));
+    stream.sends(sentChallenges.waiting({id: 'cccccccc', from: 'tom_vale', to: 'Grace'}));
+    await challengesWaiting.card('tom_vale');
+
+    await declining.takes();
+
+    await challengesWaiting.presses('Decline', 'iris_mori');
+    await declining.sentInAll(2);
+    await declining.takes();
+    expect(await challengesWaiting.said('You declined iris_mori’s challenge.')).toBeVisible();
+    expect(await challengesWaiting.names()).toEqual(['tom_vale challenges you']);
   });
 });
 

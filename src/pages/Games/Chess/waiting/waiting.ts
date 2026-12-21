@@ -103,19 +103,19 @@ const declinedSaid = (challenge: IncomingChallenge, reason?: DeclineReason): str
   return `You declined ${nameOf(challenge, 'another player')}’s challenge${told}.`;
 };
 
-const reduce = (held: Waiting, change: WaitingChange): Waiting => {
-  const waiting = about(held, change.player);
-  return unions.caseOf(change, 'type', {
-    told: ({news}): Waiting => hears(waiting, news),
-    leaves: (): Waiting => initial(''),
-    asked: ({challenge: {id}, answer}): Waiting => ({...asks(waiting, {id, answer, standing: 'asking'}), said: ''}),
-    accepted: ({challenge}): Waiting => opens(waiting, challenge.id),
-    declined: ({challenge, reason}): Waiting =>
-      ({...without(waiting, challenge.id), said: declinedSaid(challenge, reason)}),
-    notAnswered: ({challenge, why}): Waiting => askedOf(waiting, challenge.id)
-      .map(asked => isNotAnswered(waiting, asked, challenge, why)).orElse(waiting)
-  });
-};
+const changed = (waiting: Waiting, change: WaitingChange): Waiting => unions.caseOf(change, 'type', {
+  told: ({news}): Waiting => hears(waiting, news),
+  leaves: (): Waiting => initial(''),
+  asked: ({challenge: {id}, answer}): Waiting => ({...asks(waiting, {id, answer, standing: 'asking'}), said: ''}),
+  accepted: ({challenge}): Waiting => opens(waiting, challenge.id),
+  declined: ({challenge, reason}): Waiting =>
+    ({...without(waiting, challenge.id), said: declinedSaid(challenge, reason)}),
+  notAnswered: ({challenge, why}): Waiting => askedOf(waiting, challenge.id)
+    .map(asked => isNotAnswered(waiting, asked, challenge, why)).orElse(waiting)
+});
+
+const reduce = (held: Waiting, change: WaitingChange): Waiting =>
+  change.type === 'told' || change.player === held.player ? changed(about(held, change.player), change) : held;
 
 const sentBy = (challenge: IncomingChallenge): string => `${nameOf(challenge, 'Another player')} challenges you`;
 
