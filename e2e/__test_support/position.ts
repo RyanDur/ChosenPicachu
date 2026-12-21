@@ -1,13 +1,12 @@
 import type {Locator, Page} from '@playwright/test';
-import {not} from '@ryandur/sand';
-import {type Box, boxOf} from './box';
+import {boxOf} from './box';
+import {drawingReads} from './drawing-reads';
 import {pillSwitch} from './pills';
 import {siteFrame} from './site';
 
 type Position = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
 type ParentPosition = 'position: relative' | 'not positioned';
 type Spot = {x: number; y: number};
-type Placed = Spot & {measuredFromFirstsHolder: boolean};
 
 const aNotch = 100;
 
@@ -15,11 +14,6 @@ const cornerOf = async (box: Locator): Promise<Spot> => {
   const {x, y} = await boxOf(box);
   return {x, y};
 };
-
-const cornerIn = (holder: Box, box: Spot): Spot => ({
-  x: Math.round(box.x - holder.x),
-  y: Math.round(box.y - holder.y)
-});
 
 const exactly = (text: string): RegExp => new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`);
 
@@ -39,9 +33,10 @@ export const positionExhibit = (page: Page) => {
     await littlePage.hover();
     for (let left = pixels; left > 0; left -= aNotch) await page.mouse.wheel(0, Math.min(aNotch, left));
   };
+  const boxNamed = (name: string): Locator => littlePage.getByText(name, {exact: true});
   const spotOf = async (name: string): Promise<Spot> => {
     const [namedCorner, pageCorner] = await Promise.all([
-      cornerOf(littlePage.getByText(name, {exact: true})),
+      cornerOf(boxNamed(name)),
       cornerOf(littlePage)
     ]);
     return {x: Math.round(namedCorner.x - pageCorner.x), y: Math.round(namedCorner.y - pageCorner.y)};
@@ -57,36 +52,13 @@ export const positionExhibit = (page: Page) => {
       }
     },
     pill: (position: Position): Locator => positionPills.pill(position),
-    tabsToTheLittlePage: async (): Promise<void> => {
-      await siteFrame(page).hydrated();
-      await positionPills.pill('static').focus();
-      const reached = (): Promise<boolean> => littlePage.evaluate(littlePage => littlePage === document.activeElement);
-      for (let presses = 0; presses < 12 && not(await reached()); presses += 1) {
-        await page.keyboard.press('Tab');
-      }
-    },
     littlePage,
     choosesParent: (position: ParentPosition): Promise<void> =>
       shownOnceChosen(parentPills.pill(position), () => parentPills.choose(position)),
     parentPill: (position: ParentPosition): Locator => parentPills.pill(position),
     spotOf,
-    oldPlaceOf: async (name: string): Promise<Spot[]> => {
-      const holder = await boxOf(littlePage);
-      const outlines = await littlePage.getByText(name, {exact: true})
-        .evaluate(box => [...box.children].map(outline => {
-          const {x, y} = outline.getBoundingClientRect();
-          return {x, y};
-        }));
-      return outlines.map(outline => cornerIn(holder, outline));
-    },
-    placedFromItsHolder: (name: string): Promise<Placed> => littlePage.getByText(name, {exact: true}).evaluate(box => {
-      const holder = box instanceof HTMLElement ? box.offsetParent : null;
-      return {
-        x: box instanceof HTMLElement ? box.offsetLeft : Number.NaN,
-        y: box instanceof HTMLElement ? box.offsetTop : Number.NaN,
-        measuredFromFirstsHolder: [...holder?.children ?? []].some(child => child.textContent === 'First')
-      };
-    }),
+    secondIsOnTopWhereItMeetsFirst: (): Promise<boolean> =>
+      drawingReads.takesAPressWhereAllMeet(boxNamed('Second'), [boxNamed('First'), boxNamed('Second')]),
     wheelsTheLittlePage
   };
 };

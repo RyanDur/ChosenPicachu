@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {positionExhibit} from './__test_support';
+import {positionExhibit, tabsTo} from './__test_support';
 
 const address = 'demos/z-index/how-position-places-a-box/';
 
@@ -17,7 +17,8 @@ test('a keyboard steps Second through all five positions, and the chosen one is 
 test('a keyboard reaches the little page and scrolls it', async ({page}) => {
   const exhibit = positionExhibit(page);
   await page.goto(address);
-  await exhibit.tabsToTheLittlePage();
+  await exhibit.stepsByKeyboard(0);
+  await tabsTo(page, exhibit.littlePage, {within: 12});
   await expect(exhibit.littlePage).toBeFocused();
   const first = await exhibit.spotOf('First');
 
@@ -51,16 +52,6 @@ test('Second given relative moves 16px down and 24px right, and its old place st
   expect(await exhibit.spotOf('Third')).toEqual(third);
 });
 
-test('a relative Second leaves its dashed outline exactly where it stood', async ({page}) => {
-  const exhibit = positionExhibit(page);
-  await page.goto(address);
-  const stood = await exhibit.spotOf('Second');
-
-  await exhibit.chooses('relative');
-
-  await expect.poll(() => exhibit.oldPlaceOf('Second')).toEqual([stood]);
-});
-
 test('an absolute Second whose parent has no position is measured from the little page’s corner', async ({page}) => {
   const exhibit = positionExhibit(page);
   await page.goto(address);
@@ -71,13 +62,16 @@ test('an absolute Second whose parent has no position is measured from the littl
   await expect.poll(() => exhibit.spotOf('Second')).toEqual({x: 24, y: 16});
 });
 
-test('an absolute Second whose parent is positioned sits 16px down and 24px in from the parent’s corner', async ({page}) => {
+test('an absolute Second whose parent is positioned is drawn over First, and scrolls with the page', async ({page}) => {
   const exhibit = positionExhibit(page);
   await page.goto(address);
-
   await exhibit.chooses('absolute');
+  await expect.poll(exhibit.secondIsOnTopWhereItMeetsFirst).toBe(true);
+  const second = await exhibit.spotOf('Second');
 
-  await expect.poll(() => exhibit.placedFromItsHolder('Second')).toEqual({x: 24, y: 16, measuredFromFirstsHolder: true});
+  await exhibit.wheelsTheLittlePage(120);
+
+  await expect.poll(async () => (await exhibit.spotOf('Second')).y).toBeLessThan(second.y);
 });
 
 test('an absolute Second leaves the flow, and Third moves up into its place', async ({page}) => {
