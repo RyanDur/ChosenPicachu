@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {tableParts} from '@pages/Demos/Tables';
 import {DemoLink} from '@pages/Demos/DemoLink';
+import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, Piece, PieceCode, PieceNote} from '../../Recipe';
 import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
 import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
@@ -10,6 +11,7 @@ import {heldTradesHeadingId} from './heldTradesHeadingId';
 import {capWritten} from '@pages/Demos/Market';
 
 const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
+const caseOfTaughtAt = accordionParts.addressOf('the-measured-height');
 
 export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingId} className="exhibit-telling">
   <h3 id={heldTradesHeadingId} className="sub-title bold">Hold the trades, and hand them to the store in batches</h3>
@@ -61,7 +63,10 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
         className="monospaced">tradesArrived</code> with the batch.
         A <DemoLink to={liveTableAt}>reducer</DemoLink>, a function the store runs on each action, works out the new
         state from the old state and the action, and this one names the
-        batch <code className="monospaced">arrived</code>. <code className="monospaced">cap</code> keeps the
+        batch <code className="monospaced">arrived</code>. <DemoLink to={caseOfTaughtAt}><code
+        className="monospaced">unions.someCaseOf</code></DemoLink> reads the action’s <code
+        className="monospaced">type</code> and runs the case named for it, and leaves the state as it was when the
+        action has no case. <code className="monospaced">cap</code> keeps the
         newest {capWritten} trades for the charts to draw, the number the result above keeps. The same store also
         holds every trade of the last hour, and the last delivery, how many trades it held and the newest of them,
         for the Tables tab’s live table.</PieceNote>

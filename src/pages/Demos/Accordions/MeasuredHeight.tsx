@@ -148,7 +148,10 @@ export const MeasuredHeight: FC = () => {
                 the pinned start and the settled end are
                 actions, <code className="monospaced">pressed</code>, <code className="monospaced">pinned</code> and <code className="monospaced">settled</code>,
                 and the reducer, <code className="monospaced">nextPanel</code>, makes the panel’s next state from
-                each. So the script measures the panel and pins its start with no frame showing in between.</p>
+                each. So the script measures the panel and pins its start with no frame showing in
+                between. <code className="monospaced">unions.caseOf</code> reads the action’s <code
+                className="monospaced">type</code> and runs the case named for it, and TypeScript refuses the call
+                when an action has no case.</p>
               <Snippet label="TS" lines={lines.fromTheExhibit([
                 ...carve.unit(panelSource, 'const motionOnPress'), lines.blank,
                 ...carve.unit(panelSource, 'const panelChange = {'), lines.blank,
