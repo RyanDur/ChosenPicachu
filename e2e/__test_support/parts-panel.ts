@@ -24,7 +24,7 @@ export const partsPanel = (page: Page) => ({
     await page.getByRole('button', {name: 'Hide parts'}).waitFor();
   },
   goToTheNextPart: (): Promise<void> =>
-    partFoot(page).links().filter({hasText: /^Next: /}).click(),
+    partFoot(page).followsNext(),
   parts: page.getByRole('navigation', {name: 'Parts', exact: true}),
   showParts: page.getByRole('button', {name: 'Show parts'}),
   world: page.getByRole('group', {name: 'world'}),
