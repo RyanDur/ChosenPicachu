@@ -57,16 +57,22 @@ const lineNotTaken = (asked: Asked, line: LineSent, why: WhyNotTaken): AboutALin
 
 const lineUnheard = (asked: Asked): AboutALine => ({type: 'lineUnheard', asked});
 
+// a line the player said elsewhere can be in the answer still to come, and would count as the one they send next
+const awaited = (chat: Chat): Chat => ({...chat, isAwaited: true});
+
 const afterNews = (held: Following, {asked, news}: Told): Following => {
   const following = heardAbout(held, asked);
   return unions.caseOf(news, 'type', {
     position: (position): Following => ({...following, position, behind: undefined}),
     chatAskedFor: (): Following =>
-      ({...following, chat: maybe(following.chat).orElse({lines: [], isAwaited: true})}),
+      ({...following, chat: awaited(maybe(following.chat).orElse({lines: [], isNotReadYet: true}))}),
+    chatWithheld: (): Following => ({...following, chat: undefined}),
     chat: ({lines, missing, isAwaited}): Following =>
       ({...following, chat: {lines, missing, isAwaited}, saying: saying.heard(following.saying, lines)}),
     behind: ({why}): Following => ({...following, unanswered: why, behind: why}),
-    followedBy: ({tab}): Following => ({...following, isFollowedInAnotherTab: tab === 'another'}),
+    followedBy: ({tab}): Following => tab === 'another'
+      ? {...following, isFollowedInAnotherTab: true}
+      : {...following, isFollowedInAnotherTab: false, chat: maybe(following.chat).map(awaited).orElse(undefined)},
     notFound: (): Following => refusedFor(asked, 'notFound'),
     tooFast: (): Following => refusedFor(asked, 'tooFast'),
     notStandard: (): Following => refusedFor(asked, 'notStandard'),

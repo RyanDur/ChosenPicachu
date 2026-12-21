@@ -47,7 +47,6 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   useWaitForLichess(saying.isWaitedFor(line) && not(has(behind)), () =>
     dispatch(following.lineUnheard({id, player})));
 
-  // the answer for the earlier lines can hold the player's, which would count as the one just sent
   const isAwaited = maybe(chat).map(said => is(said.isAwaited)).orElse(false);
 
   const sendWaits = isAwaited || saying.isOut(line);

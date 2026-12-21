@@ -131,6 +131,7 @@ const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
   position: ({ending}): boolean => has(ending),
   chat: (): boolean => false,
   chatAskedFor: (): boolean => false,
+  chatWithheld: (): boolean => false,
   behind: (): boolean => false,
   followedBy: (): boolean => false,
   notFound: (): boolean => true,
@@ -321,7 +322,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     {following: {id, lichess}, tell, waiting}: Waiting
   ): Result.Async<readonly Said[], WhyNotWhole | 'withheld'> => isAChilds(lichess)
     .onSuccess(isTheChilds => {
-      if (not(isTheChilds || waiting.aborted)) tell({type: 'chatAskedFor'});
+      if (not(waiting.aborted)) tell({type: isTheChilds ? 'chatWithheld' : 'chatAskedFor'});
     })
     .mBind(isTheChilds => isTheChilds
       ? asyncFailure<WhyNotWhole | 'withheld', readonly Said[]>('withheld')
