@@ -18,7 +18,7 @@ export const fingerTap = async (page: Page, aimedAt: Locator): Promise<void> => 
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2 + fingertipMiss);
 };
 
-const showsWhatItHolds = (fold: Locator): Promise<boolean> =>
+const showsAParagraphOrAList = (fold: Locator): Promise<boolean> =>
   fold.getByRole('paragraph').or(fold.getByRole('list')).first().waitFor({timeout: assertionPatience})
     .then(() => true, () => false);
 
@@ -27,7 +27,7 @@ export const foldsAFingerLeavesShut = async (page: Page, folds: Locator[]): Prom
   for (const fold of folds) {
     const bar = fold.getByText(/\S/).first();
     await fingerTap(page, bar);
-    if (not(await showsWhatItHolds(fold))) {
+    if (not(await showsAParagraphOrAList(fold))) {
       shut.push(maybe(await bar.textContent()).orElse(''));
     }
   }
