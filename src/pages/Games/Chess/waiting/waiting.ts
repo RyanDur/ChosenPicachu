@@ -30,6 +30,8 @@ export type WaitingChange =
   | About & {readonly type: 'declined'; readonly reason?: DeclineReason}
   | About & {readonly type: 'notAnswered'; readonly why: WhyNotAnswered};
 
+const noChallenge: IncomingChallenge = {id: '', color: 'either', isRated: false};
+
 const initial = (player: string): Waiting => ({
   player, isHeardInAnotherTab: false, challenges: [], triesFailed: 0, asked: [], answered: [], opened: '', said: ''
 });
@@ -137,6 +139,7 @@ const standingSaid: Readonly<Record<Standing, string>> = {
 };
 
 export const waiting = {
+  noChallenge,
   initial,
   about,
   reduce,
