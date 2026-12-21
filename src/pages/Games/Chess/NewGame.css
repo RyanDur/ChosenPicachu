@@ -1,7 +1,7 @@
 .new-game {
   --room-for-a-caption: var(--base-x-2_25);
-  --board-side-wide: calc(var(--base) * 32);
-  --board-side-widest: calc(var(--base) * 26.5);
+  --board-side-largest: calc(var(--base) * 32);
+  --board-side-smallest: calc(var(--base) * 26.5);
   --choices-columns:
     minmax(0, 12fr) [as-many-gaps-as-where-start] 0 0 [as-many-gaps-as-where-end]
     minmax(0, 3fr) minmax(0, 1fr) minmax(0, 8fr) minmax(0, 6fr) minmax(0, 10fr);
@@ -18,7 +18,7 @@
   padding: var(--base-x-1_5);
 
   > .board-diagram {
-    --board-side: var(--board-side-wide);
+    --board-side: var(--board-side-largest);
 
     grid-area: diagram;
   }
@@ -36,7 +36,7 @@
     }
 
     @container dashboard-part (width >= 115.9rem) {
-      > .board-diagram { --board-side: var(--board-side-widest); }
+      > .board-diagram { --board-side: var(--board-side-smallest); }
     }
   }
 
@@ -96,8 +96,8 @@
   }
 
   @media (pointer: coarse) {
-    --board-side-wide: calc(var(--base) * 42.25);
-    --board-side-widest: calc(var(--base) * 37.75);
+    --board-side-largest: calc(var(--base) * 42.25);
+    --board-side-smallest: calc(var(--base) * 37.75);
     --choices-columns:
       minmax(0, 15fr) minmax(0, 1fr) minmax(0, 4fr) [as-many-gaps-as-players-start] 0 [as-many-gaps-as-players-end]
       minmax(0, 10fr) minmax(0, 10fr);
@@ -120,7 +120,7 @@
     }
 
     @container dashboard-part (width >= 120.1rem) {
-      > .board-diagram { --board-side: var(--board-side-widest); }
+      > .board-diagram { --board-side: var(--board-side-smallest); }
     }
   }
 
