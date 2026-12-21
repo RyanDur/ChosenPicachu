@@ -8,11 +8,11 @@ test('the menu built as a popover opens in the middle of the window and stays th
   const menu = menuBeside(page);
   await page.goto(address);
   await menu.open();
-  await expect.poll(menu.centeredInTheWindow).toBe(true);
+  await expect.poll(menu.placeInTheWindow).toEqual({down: 'middle', across: 'middle'});
 
-  await menu.scrollTheLittlePage(80);
+  await menu.wheelsDownTheLittlePage(80);
 
-  await expect.poll(menu.centeredInTheWindow).toBe(true);
+  await expect.poll(menu.placeInTheWindow).toEqual({down: 'middle', across: 'middle'});
 });
 
 test('the menu anchored to its button opens below the button and follows it when the little page scrolls', async ({page}) => {
@@ -22,7 +22,7 @@ test('the menu anchored to its button opens below the button and follows it when
   await menu.open();
   await expect.poll(menu.listTopOffItsButton).toBeLessThanOrEqual(1);
 
-  await menu.scrollTheLittlePage(80);
+  await menu.wheelsDownTheLittlePage(80);
 
   await expect.poll(menu.listTopOffItsButton).toBeLessThanOrEqual(1);
 });
