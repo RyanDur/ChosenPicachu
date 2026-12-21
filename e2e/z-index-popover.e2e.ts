@@ -24,9 +24,9 @@ test.describe('the menu in the top layer', {tag: ['@iPhone', '@desktop']}, () =>
     const menu = popoverExhibit(page);
     await menu.nineThousand.click();
     await expect(menu.nineThousand).toBeChecked();
-    await menu.cutsTheWindowSoCardOneIsInItsMiddle();
+    await menu.bringsCardOneToTheMiddleOfTheWindow();
 
-    await menu.sortBy.press('Enter');
+    await menu.sortBy.click();
 
     await expect(menu.list).toBeVisible();
     await expect.poll(menu.listIsLevelWithCardOne).toBe(true);
