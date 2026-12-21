@@ -40,6 +40,10 @@ const finds = (ratings: Ratings): string[] => {
   return asked;
 };
 
+const hasClosed = (name: string): void => server.use(
+  http.get(theirPage, () => HttpResponse.json({id: name.toLowerCase(), username: name, disabled: true}))
+);
+
 const ratingsAreAskedFor = (): string[] => {
   const asked: string[] = [];
   server.use(http.post(players, async ({request}) => {
@@ -79,6 +83,7 @@ const holdsTheFollow = () => {
 export const lichessSearch = {
   holdsTheFollow,
   finds,
+  hasClosed,
   isRefused: (status: number): void => server.use(http.get(search, refusing(status))),
   ratingsAreRefused: (status: number): void => server.use(http.post(players, refusing(status))),
   ratingsAreAskedFor,

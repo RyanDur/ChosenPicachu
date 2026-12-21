@@ -72,6 +72,17 @@ describe('searching the players someone follows', () => {
     expect(await friendsTab.followButton('ab')).toBeVisible();
   });
 
+  test('should find nobody when the account with that name is closed', async () => {
+    lichessSearch.hasClosed('ab');
+    opensAs(all);
+
+    await friendsTab.searchesFor('ab');
+
+    expect(await signIn.says(
+      'Nobody on Lichess is named “ab”. Type 4 letters or more to search by how a name starts.'
+    )).toBeVisible();
+  });
+
   test('should ask for four letters after one', async () => {
     opensAs(all);
 
