@@ -14,6 +14,7 @@ const whoSaidWhat = ({lines, missing}: ChatHeard): Told =>
   ({lines: lines.map(({name, text}) => ({name, text})), missing});
 
 const follows = () => {
+  const leaving = new AbortController();
   const chat = lichessChat.askedAt(lichess);
   const lichessRequests = requests(minuteOfRest());
   const told: Told[] = [];
@@ -21,9 +22,10 @@ const follows = () => {
     reads: () => gameChat.read({
       lichessRequests, lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', leaving: new AbortController().signal
     }),
-    tell: heard => void told.push(whoSaidWhat(heard))
+    tell: heard => void told.push(whoSaidWhat(heard)),
+    leaving: leaving.signal
   });
-  return {chat, told, followed};
+  return {chat, told, followed, leaves: () => leaving.abort()};
 };
 
 const hi = {name: 'iris_mori', text: 'hi'};
@@ -40,7 +42,8 @@ const refusedFor = (why: WhyNotWhole | 'withheld') => {
       asked.push('asked');
       return asyncFailure(why);
     },
-    tell: heard => void told.push(whoSaidWhat(heard))
+    tell: heard => void told.push(whoSaidWhat(heard)),
+    leaving: new AbortController().signal
   });
   return {told, asked, followed};
 };
@@ -176,6 +179,20 @@ describe('following what is said in a game', () => {
     await chat.answers(2, [written(hi), written(goodLuck)]);
 
     await vi.waitFor(() => expect(told[told.length - 1]).toEqual({lines: [hi, goodLuck]}));
+  });
+
+  test('should tell nothing more, and not ask again, once the player has left the game', async () => {
+    const {chat, told, followed, leaves} = follows();
+    followed.opened([]);
+    await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
+    followed.hears(goodLuck);
+
+    leaves();
+    await chat.answers(1, [written(hi)]);
+    await settled();
+
+    expect(chat.tokens).toHaveLength(1);
+    expect(told).toEqual([{lines: [goodLuck]}]);
   });
 
   test('should tell nothing when the chat may not be read', async () => {

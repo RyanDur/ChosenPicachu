@@ -67,11 +67,9 @@ const listen = (
 
   const chat = followedChat({
     reads: readsChat,
-    tell: ({lines, missing}) => {
-      if (lettingGo.signal.aborted) return;
-      personAcross().map(opponent =>
-        tell({type: 'chat', lines: gameChat.between({player, opponent}, lines), missing}));
-    }
+    tell: ({lines, missing}) => void personAcross().map(opponent =>
+      tell({type: 'chat', lines: gameChat.between({player, opponent}, lines), missing})),
+    leaving: lettingGo.signal
   });
 
   const letsGo = (): void => {

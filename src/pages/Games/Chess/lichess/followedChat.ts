@@ -13,6 +13,7 @@ export type ChatHeard = {readonly lines: readonly Learned[]; readonly missing?: 
 type Asked = {
   readonly reads: () => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
   readonly tell: (heard: ChatHeard) => void;
+  readonly leaving: AbortSignal;
 };
 
 type FollowedChat = {readonly opened: (shown: readonly Learned[]) => void; readonly hears: (said: Said) => void};
@@ -84,8 +85,12 @@ const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, '
     : {...chat, lines, nextLearned: afterTheLast(lines, chat.nextLearned)}
 });
 
-export const followedChat = ({reads, tell}: Asked): FollowedChat => {
+export const followedChat = ({reads, tell, leaving}: Asked): FollowedChat => {
   const chat = store<Chat, ChatChange>({slice: {initial, reduce}});
+
+  const unlessLeft = <T>(goesOn: (heard: T) => void) => (heard: T): void => {
+    if (not(leaving.aborted)) goesOn(heard);
+  };
 
   const answered = (lines: readonly Said[]): void => {
     chat.dispatch(chatChange.answered(lines));
@@ -105,7 +110,7 @@ export const followedChat = ({reads, tell}: Asked): FollowedChat => {
   const asks = (): void => {
     if (chat.state.isAsking) return chat.dispatch(chatChange.outdated());
     chat.dispatch(chatChange.asked());
-    reads().onSuccess(answered).onFailure(refused);
+    reads().onSuccess(unlessLeft(answered)).onFailure(unlessLeft(refused));
   };
 
   return {
