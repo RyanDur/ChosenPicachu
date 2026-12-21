@@ -1,17 +1,24 @@
 import type {Locator} from '@playwright/test';
+import {boxOf} from './box';
 
-export type OnTop = 'the list' | 'card B' | 'neither' | 'not drawn yet';
+export type Pressed = 'the list' | 'card B';
 
-const onTopWhereTheListMeetsCardB = (drawing: Locator): Promise<OnTop> => drawing.evaluate((shown): OnTop => {
-  shown.scrollIntoView({block: 'center'});
-  const listed = shown.querySelector('ul');
-  const card = [...shown.children].find(child => child.textContent?.trim() === 'Card B · z-index: 1');
-  if (!listed || !card) return 'not drawn yet';
-  const [listBox, cardBox] = [listed.getBoundingClientRect(), card.getBoundingClientRect()];
-  const hit = document.elementFromPoint(
-    (Math.max(listBox.left, cardBox.left) + Math.min(listBox.right, cardBox.right)) / 2,
-    (Math.max(listBox.top, cardBox.top) + Math.min(listBox.bottom, cardBox.bottom)) / 2);
-  return listed.contains(hit) ? 'the list' : card.contains(hit) ? 'card B' : 'neither';
-});
+const aPressLandsWithin = 1_000;
 
-export const drawingReads = {onTopWhereTheListMeetsCardB};
+const middleOfTheOverlap = (start: number, length: number, otherStart: number, otherLength: number): number =>
+  (Math.max(start, otherStart) + Math.min(start + length, otherStart + otherLength)) / 2;
+
+const takesAPressWhereTheyMeet = async (drawing: Locator, pressed: Pressed): Promise<boolean> => {
+  const drawn: Record<Pressed, Locator> = {
+    'the list': drawing.getByRole('list'),
+    'card B': drawing.getByText('Card B · z-index: 1', {exact: true})
+  };
+  const [list, cardB, target] = [await boxOf(drawn['the list']), await boxOf(drawn['card B']), await boxOf(drawn[pressed])];
+  const position = {
+    x: middleOfTheOverlap(list.x, list.width, cardB.x, cardB.width) - target.x,
+    y: middleOfTheOverlap(list.y, list.height, cardB.y, cardB.height) - target.y
+  };
+  return drawn[pressed].click({trial: true, position, timeout: aPressLandsWithin}).then(() => true, () => false);
+};
+
+export const drawingReads = {takesAPressWhereTheyMeet};
