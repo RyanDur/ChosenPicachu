@@ -29,8 +29,7 @@
     gap: var(--between-cards);
   }
 
-  /* A query reads no var(), so each width below is worked out by hand: with n cards in a row, and w the room inside one,
-     n * (w + 2 * (--card-padding + --card-border)) + (n - 1) * --between-cards */
+  /* A container query reads no var() */
 
   @container dashboard-part (width >= 61.2rem) {
     .kept-boards { --per-row: 2; }
@@ -63,7 +62,7 @@
       "board moves" max-content "board ." 1fr "ways ways" max-content / auto minmax(0, 1fr);
     --beside-moves-below: "board title" max-content "board tags" max-content "board standing" max-content
       "board ." auto "moves moves" 1fr "ways ways" max-content / auto minmax(0, 1fr);
-    /* WebKit sizes a grid's rows before a grid item's own container queries apply, so the card's bands are read from the part's width and the cards in a row */
+    /* WebKit sizes a grid's rows before a grid item's own container queries apply */
     --board-side-in-card: calc((100cqw - (var(--per-row) - 1) * var(--between-cards)) / var(--per-row)
       - 2 * (var(--card-padding) + var(--card-border)));
 

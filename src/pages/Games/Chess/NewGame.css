@@ -22,8 +22,7 @@
     grid-area: diagram;
   }
 
-  /* WebKit sizes the card's rows before the card's own container queries apply, so the bands are read from the part.
-     Where the board has no room, its empty track still has a gap after it, which stands in for the padding */
+  /* WebKit sizes the card's rows before the card's own container queries apply */
   @media not (pointer: coarse) {
     @container dashboard-part (width < 81.2rem) {
       padding-inline-start: 0;
