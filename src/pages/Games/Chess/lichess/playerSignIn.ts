@@ -327,9 +327,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   const readsTheChatOnce = ({following, tell, waiting}: Waiting, names: Names): void => followedChat({
     reads: () => readsChat(following, waiting),
-    tell: ({lines, missing}) => {
-      if (not(waiting.aborted)) tell({type: 'chat', lines: gameChat.between(names, lines), missing});
-    }
+    tell: ({lines, missing}) => tell({type: 'chat', lines: gameChat.between(names, lines), missing}),
+    leaving: waiting
   }).opened([]);
 
   const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhyNotSignedIn> => {
