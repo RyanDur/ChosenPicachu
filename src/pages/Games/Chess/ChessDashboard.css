@@ -107,14 +107,16 @@
   }
 
   @media (--phone-sideways) {
-    .kept-boards { --per-row: 2; }
+    .kept-boards { --per-row: 1; }
 
-    @container dashboard-part (72.8rem <= width < 77.2rem) {
-      .board-card {
-        --board-side-in-card: var(--board-side-beside);
+    @container dashboard-part (width >= 72.8rem) {
+      .kept-boards { --per-row: 2; }
+    }
 
-        grid-template: var(--beside-moves-below);
-      }
+    .board-card {
+      --board-side-in-card: var(--board-side-beside);
+
+      grid-template: var(--beside-moves-below);
     }
 
     @container dashboard-part (77.2rem <= width < 83.6rem) {
