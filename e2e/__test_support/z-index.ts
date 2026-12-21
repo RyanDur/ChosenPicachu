@@ -1,5 +1,4 @@
 import type {Locator, Page} from '@playwright/test';
-import {not} from '@ryandur/sand';
 import {partFoot} from './part-foot';
 import {siteFrame} from './site';
 
@@ -18,9 +17,7 @@ export const zIndexTab = (page: Page) => {
     opensTheStory: async (story: string): Promise<Locator> => {
       await siteFrame(page).hydrated();
       const group = page.getByRole('group', {name: story, exact: true});
-      if (not(await group.evaluate(details => details.hasAttribute('open')))) {
-        await group.getByText(story, {exact: true}).first().click();
-      }
+      await group.getByText(story, {exact: true}).first().click();
       return group;
     },
     banners,
