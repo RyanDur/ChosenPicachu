@@ -140,8 +140,7 @@ test('a dialog opened with show() stays open when only the address’s fragment 
   await exhibit.openWith('show()');
   await exhibit.openTheDialog();
 
-  await page.evaluate(() => { location.hash = 'the-question'; });
-  await page.waitForURL(/#the-question$/);
+  await page.goto(`${page.url()}#the-question`);
 
   await expect.poll(exhibit.dialogOpen).toBe(true);
 });

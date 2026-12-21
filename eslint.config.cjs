@@ -51,7 +51,6 @@ const owedReadsByScript = [
   'e2e/__test_support/z-index.ts',
   'e2e/feedback.e2e.ts',
   'e2e/gallery.e2e.ts',
-  'e2e/z-index-dialog.e2e.ts',
   'e2e/z-index-popover.e2e.ts'
 ];
 
