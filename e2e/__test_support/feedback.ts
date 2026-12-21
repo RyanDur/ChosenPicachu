@@ -18,6 +18,6 @@ export const feedbackOn = (page: Page) => {
     noteOnGitHub: onGitHub(status),
     thread: dialog.getByRole('link', {name: 'this page’s thread on GitHub'}),
     keptOnGitHub: onGitHub(sent),
-    everyLinkToANote: page.getByRole('link', {name: 'Read it on GitHub', includeHidden: true})
+    notesOnGitHub: page.getByRole('link', {name: 'Read it on GitHub', includeHidden: true})
   };
 };

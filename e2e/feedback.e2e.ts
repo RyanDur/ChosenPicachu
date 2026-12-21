@@ -282,7 +282,7 @@ test('a second note GitHub refuses leaves no link to the first, and Cancel still
 
   await expect(feedback.status).toHaveText('GitHub turned the request away. Your words are still here.');
   await expect(feedback.cancel).toBeVisible();
-  await expect(feedback.everyLinkToANote).toHaveCount(0);
+  await expect(feedback.notesOnGitHub).toHaveCount(0);
 });
 
 test('the first line links to the page’s own thread', async ({page}) => {
