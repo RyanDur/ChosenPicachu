@@ -266,8 +266,8 @@ describe('the table that compares the two ways', () => {
 
     expect(await openASocket.wayTold('With TypeScript alone')).toEqual([
       'With TypeScript alone',
-      'Only the language: a union type with a type on each case. The compiler will not let us read the value until ' +
-      'we have asked which case we hold.',
+      'Only the language: a union type whose cases each carry a type field that names the case. The compiler ' +
+      'will not let us read the value until we have asked which case we hold.',
       'The chain reads from the inside out, because bind is a function we call and not a method on the value. We also ' +
       'keep which state the connection is in, opening, open or stopped, in a small store of its own, and read it ' +
       'when the connection opens or closes.'
