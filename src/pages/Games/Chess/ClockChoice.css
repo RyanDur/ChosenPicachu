@@ -38,7 +38,8 @@
     inset: auto;
     margin: var(--base) 0;
     position-area: block-end span-inline-start;
-    position-try-fallbacks: flip-block;
+    position-try-fallbacks: flip-block, --at-the-foot-of-the-window, --in-the-middle-of-the-window;
+    overflow: auto;
 
     @media (--phone-upright) {
       position: absolute;
@@ -55,7 +56,6 @@
       margin: auto;
       block-size: fit-content;
       max-block-size: calc(100dvh - var(--base-x-2));
-      overflow: auto;
     }
   }
 
@@ -128,6 +128,18 @@
     justify-self: end;
     padding: var(--base-x-0_5) var(--base-x-2);
   }
+}
+
+@position-try --at-the-foot-of-the-window {
+  position-area: span-all span-inline-start;
+  align-self: end;
+}
+
+@position-try --in-the-middle-of-the-window {
+  position-area: none;
+  inset: 0;
+  margin: auto;
+  max-block-size: calc(100dvh - var(--base-x-2));
 }
 
 @supports not (position-area: block-end) {
