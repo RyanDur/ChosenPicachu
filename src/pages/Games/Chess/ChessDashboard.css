@@ -136,6 +136,8 @@
     }
   }
 
+  .board-title { overflow-wrap: anywhere; }
+
   .board-tags {
     display: flex;
     flex-wrap: wrap;
@@ -148,6 +150,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--base-x-0_75);
+  }
+
+  .board-turn {
+    flex-shrink: 1;
+    overflow-wrap: anywhere;
   }
 
   .board-time { padding: var(--hairline) var(--base-x-0_75); }

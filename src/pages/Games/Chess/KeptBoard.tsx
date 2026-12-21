@@ -29,7 +29,7 @@ export const KeptBoard: FC = () => {
   const gameInWords = `${standingId} ${movesPlayedId}`;
   return <li className={classes.of('board-card club-outlined rounded-corners', hasEnded ? 'club-settled' : 'card')}>
     <BoardDiagram className={gameSetUp.boardTurned(kind)}/>
-    <h5 className="paragraph bold">{gameSetUp.title(kind)}</h5>
+    <h5 className="board-title paragraph bold">{gameSetUp.title(kind)}</h5>
     <ul className="board-tags" aria-label="How this game was set up">
       {tags.map(tag =>
         <li key={tag} className={boardTagLook}>{tag}</li>)}
@@ -37,7 +37,7 @@ export const KeptBoard: FC = () => {
     {hasEnded
       ? <p className="paragraph bold" id={standingId}>{said}</p>
       : <p className="board-standing" id={standingId}>
-        <span className={standingLook}>{said}</span>{
+        <span className={classes.of('board-turn', standingLook)}>{said}</span>{
           has(timeLeftSaid) && <> <span
             className="board-time card club-outlined rounded-corners caption steady-figures">{timeLeftSaid}</span></>}
       </p>}
