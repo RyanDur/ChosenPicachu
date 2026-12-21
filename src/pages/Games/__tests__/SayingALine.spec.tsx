@@ -186,69 +186,82 @@ describe('the chat a player has scrolled back to read', () => {
 
     expect(landings).toEqual([]);
   });
-
-  test('should stay where it is while Send waits', async () => {
-    await opensBeforeTheChatIsRead();
-    const landings = scrolling.recordLandings();
-    await gameChat.types('good luck');
-
-    await gameChat.pressesEnter();
-
-    expect(landings).toEqual([]);
-  });
 });
 
-describe('a line typed before Lichess has answered for the earlier ones', () => {
-  test('should be told that Send waits', async () => {
-    await opensBeforeTheChatIsRead();
+const noAnswer = 'Lichess did not answer, so earlier lines may be missing.';
 
+describe('a line sent while Lichess is asked for the earlier ones', () => {
+  const said = lichessChat.line('ryan_d', 'gg');
+
+  const sendsGg = async () => {
+    const opened = await opensBeforeTheChatIsRead();
+    await waitFor(() => expect(opened.chat.tokens).toHaveLength(1));
+    await gameChat.types('gg');
+    await gameChat.pressesEnter();
+    return opened;
+  };
+
+  test('should go out once Lichess has answered', async () => {
+    const {chat, lines} = await sendsGg();
+
+    await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
+
+    expect(await lines.sentInAll(1)).toEqual(['gg']);
+  });
+
+  test('should still be out when the player had said the same before', async () => {
+    const {chat} = await sendsGg();
+
+    await chat.answers(1, [said]);
+
+    await gameChat.says('gg');
+    expect(await gameChat.field()).toHaveValue('gg');
     expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
   });
 
-  test('should still tell that Send waits once a line has arrived meanwhile', async () => {
-    const {stream} = await opensBeforeTheChatIsRead();
+  test('should still be out when the opponent speaks during the asking and again after it', async () => {
+    const {chat, lines, stream} = await sendsGg();
+    stream.sends(lichessChat.said('iris_mori', 'hello?'));
+    await gameChat.says('hello?');
+    await chat.answers(1, [said]);
+    await lines.sentInAll(1);
 
     stream.sends(lichessChat.said('iris_mori', 'your move'));
 
     await gameChat.says('your move');
+    expect(await gameChat.field()).toHaveValue('gg');
     expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
   });
 
-  test('should stay in the field when the answer holds what the player said before, and then be sent', async () => {
-    const {chat, lines} = await opensBeforeTheChatIsRead();
-    await gameChat.types('good luck');
-    await gameChat.pressesEnter();
+  test('should empty the field when it arrives while Lichess is asked again', async () => {
+    const {chat, lines, stream} = await sendsGg();
+    stream.sends(lichessChat.said('iris_mori', 'hello?'));
+    await gameChat.says('hello?');
+    await chat.answers(1, [said]);
+    await lines.takes();
 
-    await chat.answers(1, [lichessChat.line('ryan_d', 'hello')]);
-    await gameChat.says('hello');
+    stream.sends(lichessChat.said('Ryan_D', 'gg'));
 
-    expect(await gameChat.field()).toHaveValue('good luck');
-    await gameChat.pressesEnter();
-    expect(await lines.sentInAll(1)).toEqual(['good luck']);
+    await waitFor(async () => expect(await gameChat.field()).toHaveValue(''));
+  });
+
+  test('should empty the field when a move has it go out first, before Lichess has answered', async () => {
+    const {chat, lines, stream} = await sendsGg();
+    await chessBoard.whitePlays();
+    await lines.takes();
+    expect(chat.tokens).toHaveLength(1);
+
+    stream.sends(lichessChat.said('Ryan_D', 'gg'));
+
+    await waitFor(async () => expect(await gameChat.field()).toHaveValue(''));
   });
 
   test('should be sent once Lichess did not answer', async () => {
-    const {chat, lines} = await opensBeforeTheChatIsRead();
-    await gameChat.types('good luck');
+    const {chat, lines} = await sendsGg();
+
     await chat.goesSilent(1);
-    await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
 
-    await gameChat.pressesEnter();
-
-    expect(await lines.sentInAll(1)).toEqual(['good luck']);
-  });
-});
-
-describe('a line typed while Lichess is asked again, after it did not answer', () => {
-  test('should be told that Send waits', async () => {
-    const {chat, stream} = await opensBeforeTheChatIsRead();
-    await chat.goesSilent(1);
-    await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
-
-    stream.sends(lichessChat.said('iris_mori', 'your move'));
-
-    await gameChat.says('your move');
-    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
+    expect(await lines.sentInAll(1)).toEqual(['gg']);
   });
 });
 
@@ -256,7 +269,7 @@ describe('a line sent while earlier lines may be missing', () => {
   test('should not count what the player said before as its arrival, once Lichess answers for the earlier lines', async () => {
     const {chat, lines, stream} = await opensBeforeTheChatIsRead();
     await chat.goesSilent(1);
-    await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
+    await gameChat.says(noAnswer);
     await gameChat.types('good luck');
     await gameChat.pressesEnter();
     await lines.takes();
@@ -268,143 +281,58 @@ describe('a line sent while earlier lines may be missing', () => {
     expect(await gameChat.field()).toHaveValue('good luck');
     expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
   });
+
+  test('should not wait for Lichess to be asked again when the opponent speaks', async () => {
+    const {chat, stream} = await opensBeforeTheChatIsRead();
+    await chat.goesSilent(1);
+    await gameChat.says(noAnswer);
+
+    stream.sends(lichessChat.said('iris_mori', 'your move'));
+
+    await gameChat.says('your move');
+    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'false');
+  });
 });
 
-describe('how long Send waits for the earlier lines', () => {
-  const noAnswer = 'Lichess did not answer, so earlier lines may be missing.';
-
+describe('how long Lichess is given to answer for the earlier lines', () => {
   const opensOnAHeldClock = async () => {
     holdsTheClock();
     const opened = await opensBeforeTheChatIsRead();
     await waitFor(() => expect(opened.chat.tokens).toHaveLength(1));
-    await gameChat.types('good luck');
     return opened;
   };
 
-  const sendWaits = async (): Promise<void> => {
-    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
-  };
-
-  const sentOnceSendIsBack = async ({lines}: Awaited<ReturnType<typeof opensOnAHeldClock>>): Promise<unknown> => {
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'false'));
-    await gameChat.pressesSend();
-    return lines.sentInAll(1);
-  };
-
-  test('should be ten seconds when Lichess never answers', async () => {
-    const opened = await opensOnAHeldClock();
+  test('should be ten seconds', async () => {
+    await opensOnAHeldClock();
     await heldClock.moves(8 * aSecond);
-    await sendWaits();
+    expect(await gameChat.saysIfAny(noAnswer)).toBeNull();
 
     await heldClock.moves(2 * aSecond);
 
-    await gameChat.says(noAnswer);
-    expect(await sentOnceSendIsBack(opened)).toEqual(['good luck']);
+    expect(await gameChat.says(noAnswer)).toBeVisible();
   });
 
-  test('should be no time at all when a line arrives in the minute after Lichess said it is busy', async () => {
-    const opened = await opensOnAHeldClock();
-    await opened.chat.refuses(1, 429);
-    await gameChat.says('Lichess is busy, so earlier lines may be missing.');
-
-    opened.stream.sends(lichessChat.said('iris_mori', 'your move'));
-
-    await gameChat.says('your move');
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'false'));
-    expect(opened.chat.tokens).toHaveLength(1);
-  });
-
-  test('should end when Lichess does not answer after a move stopped the first asking', async () => {
-    const opened = await opensOnAHeldClock();
-    await chessBoard.whitePlays();
-    await opened.moves.sentInAll(1);
-    await opened.moves.takes();
-
-    await opened.chat.goesSilent(2);
-
-    await gameChat.says(noAnswer);
-    expect(await sentOnceSendIsBack(opened)).toEqual(['good luck']);
-  });
-
-  test('should not start again when a move stops the asking', async () => {
-    const opened = await opensOnAHeldClock();
-    await heldClock.moves(6 * aSecond);
-    await chessBoard.whitePlays();
-    await opened.moves.sentInAll(1);
-    await opened.moves.takes();
-    await waitFor(() => expect(opened.chat.tokens).toHaveLength(2));
-    await sendWaits();
-
-    await heldClock.moves(4 * aSecond);
-
-    await gameChat.says(noAnswer);
-    expect(await sentOnceSendIsBack(opened)).toEqual(['good luck']);
-  });
-
-  test('should be no longer when the move that stopped the asking is not answered', async () => {
-    const opened = await opensOnAHeldClock();
-    await heldClock.moves(6 * aSecond);
-    await chessBoard.whitePlays();
-    await opened.moves.sentInAll(1);
-
-    await heldClock.moves(4 * aSecond);
-
-    await gameChat.says(noAnswer);
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'false'));
-  });
-
-  test('should not be cut short by an asking that was given up', async () => {
-    const opened = await opensOnAHeldClock();
-    await heldClock.moves(6 * aSecond);
-    await chessBoard.whitePlays();
-    await opened.moves.sentInAll(1);
-    await heldClock.moves(4 * aSecond);
-    await gameChat.says(noAnswer);
-
-    opened.stream.sends(lichessChat.said('iris_mori', 'your move'));
-    await gameChat.says('your move');
-    await opened.moves.takes();
-    await waitFor(() => expect(opened.chat.tokens).toHaveLength(2));
-
-    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
-  });
-
-  test('should not say Lichess did not answer once it has', async () => {
-    const opened = await opensOnAHeldClock();
-    await opened.chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
+  test('should no longer matter once it has answered', async () => {
+    const {chat} = await opensOnAHeldClock();
+    await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
     await gameChat.says('hi');
 
     await heldClock.moves(11 * aSecond);
 
     expect(await gameChat.saysIfAny(noAnswer)).toBeNull();
   });
+});
 
-  test('should not start again when a line arrives during the asking', async () => {
-    const opened = await opensOnAHeldClock();
-    await heldClock.moves(6 * aSecond);
-    opened.stream.sends(lichessChat.said('iris_mori', 'your move'));
+describe('the minute after Lichess said it is busy', () => {
+  test('should have a line that arrives shown, and Lichess not asked again', async () => {
+    const {chat, stream} = await opensBeforeTheChatIsRead();
+    await chat.refuses(1, 429);
+    await gameChat.says('Lichess is busy, so earlier lines may be missing.');
+
+    stream.sends(lichessChat.said('iris_mori', 'your move'));
+
     await gameChat.says('your move');
-    await opened.chat.answers(1, []);
-    await waitFor(() => expect(opened.chat.tokens).toHaveLength(2));
-    await sendWaits();
-
-    await heldClock.moves(4 * aSecond);
-
-    await gameChat.says(noAnswer);
-    expect(await sentOnceSendIsBack(opened)).toEqual(['good luck']);
-  });
-
-  test('should go on when a second line arrives while Lichess is asked again', async () => {
-    const opened = await opensOnAHeldClock();
-    opened.stream.sends(lichessChat.said('iris_mori', 'your move'));
-    await gameChat.says('your move');
-    await opened.chat.answers(1, []);
-    await waitFor(() => expect(opened.chat.tokens).toHaveLength(2));
-
-    opened.stream.sends(lichessChat.said('iris_mori', 'hello?'));
-
-    await gameChat.says('hello?');
-    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
+    expect(chat.tokens).toHaveLength(1);
   });
 });
 
@@ -521,22 +449,6 @@ describe('a line that is out when another line of the player’s arrives', () =>
 
     expect(await gameChat.says(notPassedOn)).toBeVisible();
     expect(await gameChat.field()).toHaveValue('good luck');
-  });
-});
-
-describe('the chat when the line to Lichess drops and comes back', () => {
-  test('should have Send wait while the chat is read again', async () => {
-    holdsTheClock();
-    const {chat, stream, streams} = await opensTheChat();
-    stream.breaks();
-    await gameChat.card();
-    await heldClock.moves(aSecond);
-    (await streams.opens(2)).sends(lichessGame.full('', {opponent: lichessGame.person}));
-
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true'));
-
-    await chat.answers(2, [lichessChat.line('iris_mori', 'hi')]);
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'false'));
   });
 });
 
