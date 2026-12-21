@@ -11,15 +11,17 @@ const opensSignedIn = async (page: Page): Promise<void> => {
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
-test('a challenged player sees who challenges them and to what, and the Games tab counts it', async ({page, context}) => {
-  await standInChallenges.waitsFor(context);
+test('a challenged player sees who challenges them and to what, and the Games tab counts it',
+  async ({page, context}) => {
+    await standInChallenges.waitsFor(context);
 
-  await opensSignedIn(page);
+    await opensSignedIn(page);
 
-  await expect(waitingForYou.challengeFrom(page, 'iris_mori')).toBeVisible();
-  await expect(waitingForYou.proposed(page)).toHaveText(['online', 'you play black', '10 minutes each, plus 5 seconds a move']);
-  await expect(chessDashboard.gamesTab(page, 'Games, 1 challenge waiting')).toBeVisible();
-});
+    await expect(waitingForYou.challengeFrom(page, 'iris_mori')).toBeVisible();
+    await expect(waitingForYou.proposed(page))
+      .toHaveText(['online', 'you play black', '10 minutes each, plus 5 seconds a move']);
+    await expect(chessDashboard.gamesTab(page, 'Games, 1 challenge waiting')).toBeVisible();
+  });
 
 test('a player who accepts is in the game, with the color they were offered', async ({page, context}) => {
   await standInChallenges.waitsFor(context);

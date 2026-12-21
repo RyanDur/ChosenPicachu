@@ -10,7 +10,8 @@ export const waitingForYou = {
   region,
   challengeFrom: (page: Page, who: string): Locator =>
     region(page).getByRole('heading', {name: `${who} challenges you`}),
-  proposed: (page: Page): Locator => region(page).getByRole('list', {name: 'The game they propose'}).getByRole('listitem'),
+  proposed: (page: Page): Locator =>
+    region(page).getByRole('list', {name: 'The game they propose'}).getByRole('listitem'),
   accept: (page: Page): Locator => region(page).getByRole('button', {name: 'Accept'}),
   withAReason,
   reason,

@@ -80,7 +80,9 @@ const isNotAnswered = (
   const stands: Record<WhyNotAnswered, () => Waiting> = {
     busy: () => asks(waiting, {...asked, standing: 'busy'}),
     silent: () => asks(waiting, {...asked, standing: 'silent'}),
-    gone: () => ({...without(waiting, id), said: `${nameOf(challenge, 'Another player')}’s challenge is no longer there.`}),
+    gone: () => ({
+      ...without(waiting, id), said: `${nameOf(challenge, 'Another player')}’s challenge is no longer there.`
+    }),
     signInEnded: () => stopsAsking(waiting, id),
     signedOut: () => stopsAsking(waiting, id)
   };
