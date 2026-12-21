@@ -55,12 +55,12 @@ export const GameMenu: FC = () => {
       {not(playedHere || reading.hasEnded() || isResigning) && <Entry>
         <Item className="sub-title" onClick={chooses(resigns)}>Resign</Item>
       </Entry>}
-      {reading.hasEnded() && unions.caseOf(kind, 'type', {
+      {reading.hasEnded() && unions.caseOf(kind, {
         local: ({clock}): ReactNode => <Entry>
           <CarriedLink className={linkLook} to={chessPlaces.toNewGame(clock)}
             leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>
         </Entry>,
-        online: ({opponent}): ReactNode => unions.someCaseOf(opponent, 'type', {
+        online: ({opponent}): ReactNode => unions.someCaseOf(opponent, {
           computer: (): ReactNode => whenSignedIn(() => <Entry>
             <PlayTheComputerAgain onClick={closesItsMenu}/>
           </Entry>)

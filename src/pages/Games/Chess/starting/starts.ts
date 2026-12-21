@@ -29,7 +29,7 @@ const failed = (why: WhyNotStarted): StartChange => ({type: 'failed', why});
 const isAsking = ({type}: Start): boolean => type === 'asking';
 
 const whenOpened = (start: Start, opens: (id: string) => void): void => {
-  unions.someCaseOf(start, 'type', {opened: ({id}): void => opens(id)});
+  unions.someCaseOf(start, {opened: ({id}): void => opens(id)});
 };
 
 const keptWhere = 'The game is kept in this browser and on Lichess.';
@@ -48,7 +48,7 @@ const askingSaid = 'Asking Lichess for a game.';
 
 const reasonFor = (why: WhyNotStarted): Maybe<string> => reasons[why];
 
-const said = (start: Start): string => unions.someCaseOf(start, 'type', {
+const said = (start: Start): string => unions.someCaseOf(start, {
   asking: (): Maybe<string> => some(askingSaid),
   failed: ({why}): Maybe<string> => reasonFor(why)
 }).mBind(heard => heard).orElse(keptWhere);

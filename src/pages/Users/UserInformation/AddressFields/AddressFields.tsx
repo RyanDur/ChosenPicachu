@@ -22,7 +22,7 @@ export const AddressFields: FC<PropsWithChildren<AddressFieldsAttributes>> = (
   }) => {
   const legendId = useId();
   const {address, followsHome, edit} = useAddressDraft(name);
-  const readOnly = useOpened().mode === 'viewing';
+  const readOnly = useOpened().type === 'viewing';
   const required = name === 'home' && not(readOnly);
   return <fieldset name={name} className={classes.of('address', 'shrinkable', className)} disabled={followsHome}
     aria-labelledby={legendId}>

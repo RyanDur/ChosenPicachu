@@ -25,7 +25,7 @@ const wholeGame = schema.object({
 
 const eachMove = schema.object({required: {daysPerTurn: schema.number}});
 
-const fields = (clock?: Clock): Record<string, string> => maybe(clock).map(chosen => unions.caseOf(chosen, 'type', {
+const fields = (clock?: Clock): Record<string, string> => maybe(clock).map(chosen => unions.caseOf(chosen, {
   wholeGame: (whole): Record<string, string> => ({
     'clock.limit': String(clocks.startingSeconds(whole)), 'clock.increment': String(whole.secondsAdded)
   }),

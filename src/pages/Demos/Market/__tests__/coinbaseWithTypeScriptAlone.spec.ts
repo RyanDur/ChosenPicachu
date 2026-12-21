@@ -4,7 +4,7 @@ import {coinbase, Trade} from '../coinbase';
 import {coinbaseWithTypeScriptAlone} from '../coinbaseWithTypeScriptAlone';
 
 const keptWithTypeScriptAlone = (track: Track<Trade>): Trade | null =>
-  track.kind === 'passed' ? track.held : null;
+  track.type === 'passed' ? track.held : null;
 
 const keptByBoth = (raw: string): {withMaybe: Trade | null; withTypeScriptAlone: Trade | null} => ({
   withMaybe: coinbase.decodeTrade(raw).orNull(),

@@ -16,7 +16,7 @@ const runsAfter = ({moves}: Pick<Game, 'moves'>): boolean => moves.length >= mov
 const isRunning = (played: Game): boolean => runsAfter(played) && not(game.hasEnded(played));
 
 const from = (clock?: Clock, left?: TimeLeft): Maybe<GameClock> => maybe(clock)
-  .mBind(chosen => unions.someCaseOf(chosen, 'type', {
+  .mBind(chosen => unions.someCaseOf(chosen, {
     wholeGame: (whole): GameClock =>
       ({secondsAdded: whole.secondsAdded, left: maybe(left).orElse(timeLeft.atFirst(whole))})
   }));

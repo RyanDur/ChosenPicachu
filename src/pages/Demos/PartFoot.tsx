@@ -6,11 +6,11 @@ import {unions} from '@components/unions';
 import {useThePart} from './useThePart';
 import './PartFoot.css';
 
-export type Beside = {kind: 'part'; title: string; address: string} | {kind: 'tab'; topic: DemoTopics};
-export type Onward = Beside | {kind: 'last-part-said'};
+export type Beside = {type: 'part'; title: string; address: string} | {type: 'tab'; topic: DemoTopics};
+export type Onward = Beside | {type: 'last-part-said'};
 export type WayBack = {whenThere: (show: (beside: Beside) => ReactNode) => ReactNode};
 
-const PreviousSide: FC = () => useThePart().previous.whenThere(beside => unions.caseOf(beside, 'kind', {
+const PreviousSide: FC = () => useThePart().previous.whenThere(beside => unions.caseOf(beside, {
   'part': ({address, title}): ReactNode =>
     <CarriedLink className="reachable signpost" rel="prev" to={address}>{`Previous: ${title}`}</CarriedLink>,
   'tab': ({topic}): ReactNode => <CarriedLink className="reachable signpost" rel="prev" to={demoTab.address(topic)}>
@@ -18,7 +18,7 @@ const PreviousSide: FC = () => useThePart().previous.whenThere(beside => unions.
   </CarriedLink>
 }));
 
-const NextSide: FC = () => unions.caseOf(useThePart().next, 'kind', {
+const NextSide: FC = () => unions.caseOf(useThePart().next, {
   'part': ({address, title}): ReactNode =>
     <CarriedLink className="onward reachable signpost" rel="next" to={address}>{`Next: ${title}`}</CarriedLink>,
   'tab': ({topic}): ReactNode => <CarriedLink className="onward reachable signpost" rel="next" to={demoTab.address(topic)}>

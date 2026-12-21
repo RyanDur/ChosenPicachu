@@ -4,7 +4,7 @@ import {classes} from '@components';
 import {useOpenFolds} from './useOpenFolds';
 import {reducers} from '@components/store';
 
-type Motion = {kind: 'resting'} | {kind: 'pinned'; height: number} | {kind: 'moving'; height: number};
+type Motion = {type: 'resting'} | {type: 'pinned'; height: number} | {type: 'moving'; height: number};
 
 type Panel = {shown: boolean; motion: Motion};
 
@@ -15,7 +15,7 @@ type Pinned = {readonly type: 'pinned'; readonly end: number};
 type Settled = {readonly type: 'settled'};
 type PanelChange = Pressed | Pinned | Settled;
 
-const resting: Motion = {kind: 'resting'};
+const resting: Motion = {type: 'resting'};
 
 const moves = (panel: HTMLElement): boolean => parseFloat(getComputedStyle(panel).transitionDuration) > 0;
 
@@ -24,10 +24,10 @@ const textHeight = (panel: HTMLElement): number =>
 
 const standing = (panel: HTMLElement): number => panel.getBoundingClientRect().height;
 
-const movingTo = (from: number, to: number): Motion => from === to ? resting : {kind: 'moving', height: to};
+const movingTo = (from: number, to: number): Motion => from === to ? resting : {type: 'moving', height: to};
 
-const motionOnPress = (now: Motion, open: boolean, text: number, stands: number): Motion => now.kind === 'resting'
-  ? {kind: 'pinned', height: open ? 0 : text}
+const motionOnPress = (now: Motion, open: boolean, text: number, stands: number): Motion => now.type === 'resting'
+  ? {type: 'pinned', height: open ? 0 : text}
   : movingTo(stands, open ? text : 0);
 
 const panelChange = {
@@ -44,7 +44,7 @@ const nextPanel = reducers.from<Panel, PanelChange>({
       .orElse(panel.motion)
   }),
   pinned: (panel, {end}): Panel =>
-    panel.motion.kind === 'pinned' ? {...panel, motion: movingTo(panel.motion.height, end)} : panel,
+    panel.motion.type === 'pinned' ? {...panel, motion: movingTo(panel.motion.height, end)} : panel,
   settled: (panel): Panel => ({...panel, motion: resting})
 });
 
@@ -64,7 +64,7 @@ export const MeasuredPanel: FC<PropsWithChildren<{namedBy: string}>> = ({namedBy
 
   useLayoutEffect(() => {
     const measured = panel.current;
-    if (motion.kind === 'pinned' && measured) {
+    if (motion.type === 'pinned' && measured) {
       void measured.offsetHeight;
       dispatch(panelChange.pinned(open ? textHeight(measured) : 0));
     }
@@ -75,8 +75,8 @@ export const MeasuredPanel: FC<PropsWithChildren<{namedBy: string}>> = ({namedBy
   };
 
   return <section ref={panel} aria-labelledby={namedBy}
-    className={classes.of('info-measured', motion.kind !== 'resting' && 'sized', motion.kind === 'pinned' && 'unmoving')}
-    style={motion.kind === 'resting' ? undefined : {'--measured-height': `${motion.height}px`}}
+    className={classes.of('info-measured', motion.type !== 'resting' && 'sized', motion.type === 'pinned' && 'unmoving')}
+    style={motion.type === 'resting' ? undefined : {'--measured-height': `${motion.height}px`}}
     onTransitionEnd={settled}>
     {children}
   </section>;

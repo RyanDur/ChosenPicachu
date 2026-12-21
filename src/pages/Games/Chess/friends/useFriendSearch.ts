@@ -29,7 +29,7 @@ const notFoundSaid: Record<WhyNotFound, string> = {
   silent: 'Lichess did not answer, so only your own list was searched. Try again in a minute.'
 };
 
-const followingSaid = (following: Following): string => unions.caseOf(following, 'type', {
+const followingSaid = (following: Following): string => unions.caseOf(following, {
   nobody: (): string => '',
   asking: (): string => '',
   needsApproval: (): string => 'Lichess has not let this site follow players for you. Continue to Lichess, and it ' +
@@ -67,7 +67,7 @@ const searchSaid = (known: FriendsKnown, search: string, isWritten: boolean): st
   const {list, typeMore} = listSaid(known, search);
   if (search.length < playersOnLichess.shortestName) return `${list} ${typeMore}`;
   if (not(playersOnLichess.canBeSearchedFor(search))) return list;
-  return friendsKnown.foundFor(known, search).map(answer => unions.caseOf(answer, 'type', {
+  return friendsKnown.foundFor(known, search).map(answer => unions.caseOf(answer, {
     found: (): string => foundSaid(known, search),
     notFound: ({why}): string => notFoundSaid[why]
   })).orElse(isWritten ? 'Searching Lichess.' : list);

@@ -42,7 +42,7 @@ type Told = {
 
 const millisecondsIn = {seconds: 1000, minutes: 60_000, hours: 3_600_000};
 
-const clockSent = (clock: Clock): Line => unions.caseOf(clock, 'type', {
+const clockSent = (clock: Clock): Line => unions.caseOf(clock, {
   wholeGame: ({amount, unit, secondsAdded}): Line => ({
     clock: {initial: amount * millisecondsIn[unit], increment: secondsAdded * millisecondsIn.seconds}
   }),

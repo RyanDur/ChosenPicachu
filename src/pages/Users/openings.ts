@@ -5,9 +5,9 @@ import {Paths} from '@navigation';
 import {User} from './profile';
 
 export type Opened =
-  | {readonly mode: 'adding'; readonly copying?: User}
-  | {readonly mode: 'viewing'; readonly user: User}
-  | {readonly mode: 'editing'; readonly user: User};
+  | {readonly type: 'adding'; readonly copying?: User}
+  | {readonly type: 'viewing'; readonly user: User}
+  | {readonly type: 'editing'; readonly user: User};
 
 const modes = ['view', 'edit'] as const;
 
@@ -26,10 +26,10 @@ export const openings: Openings = {
   modeInAddress: schema.literalUnion(...modes),
   of: (chosen, mode) => chosen
     .map((user): Opened => matchMode(mode, {
-      view: (): Opened => ({mode: 'viewing', user}),
-      edit: (): Opened => ({mode: 'editing', user})
-    }).orElse({mode: 'adding', copying: user}))
-    .orElse({mode: 'adding'}),
+      view: (): Opened => ({type: 'viewing', user}),
+      edit: (): Opened => ({type: 'editing', user})
+    }).orElse({type: 'adding', copying: user}))
+    .orElse({type: 'adding'}),
   at: (id, mode) => `${Paths.users}?${createSearchParams({'users-id': id, 'users-mode': mode})}`,
   copying: id => `${Paths.users}?${createSearchParams({'users-id': id})}`
 };

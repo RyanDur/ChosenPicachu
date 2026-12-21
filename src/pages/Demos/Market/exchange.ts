@@ -134,7 +134,7 @@ export const exchange = (environment: Exchange, paints: Paints, onTrouble: Troub
   const feeds = store<OpenFeeds, Opening>({slice: {initial: noFeeds, reduce: opening}});
   return next => action => {
     next(action);
-    unions.someCaseOf(action, 'type', {
+    unions.someCaseOf(action, {
       feedRequested: (): void => feeds.dispatch(feedsOpened(opened(market, paints, api.dispatch, onTrouble))),
       feedReleased: (): void => {
         [...feeds.state.closers, ...feeds.state.asked.values()].forEach(close => close());

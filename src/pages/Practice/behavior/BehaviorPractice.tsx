@@ -69,8 +69,9 @@ export const BehaviorPractice: FC = () =>
     <p className="paragraph">An event is a name for what happened. The state’s type is a name for what is true, and it
       refuses what cannot be.</p>
     <p className="paragraph">Here is what that refusal looks like. A drag carries a column or a row, never both and
-      never neither, so <code className="monospaced">Carry</code> takes one of two shapes. Each shape names its axis and
-      what it holds:</p>
+      never neither, so <code className="monospaced">Carry</code> takes one of two shapes. In each
+      shape, <code className="monospaced">type</code> says whether it is a column or a row,
+      and <code className="monospaced">held</code> says which one:</p>
     <CarryCarve/>
     <p className="paragraph">Two booleans, one for a held column and one for a held row, would let the state say both at
       once. The union has no way to say it.</p>
@@ -209,9 +210,9 @@ export const BehaviorPractice: FC = () =>
       moves <a className="signpost" href={focusOrder}>“in an order that preserves meaning and operability”</a>.</p>
     <p className="paragraph">The page also says what moved. A sighted reader watches the order change, and a screen
       reader user hears where the column or row went. The report is a
-      type. <code className="monospaced">tableReports.move</code> turns it into words with <code
+      union. <code className="monospaced">tableReports.move</code> turns it into words with <code
       className="monospaced">unions.caseOf</code>, which reads the
-      report’s <code className="monospaced">about</code> and runs the case named for it:</p>
+      report’s <code className="monospaced">type</code> and runs the case named for it:</p>
     <MoveReportCarve/>
     <p className="paragraph">Both builds write those words into an <code className="monospaced">output</code> named
       move report. An output is a status, and MDN says a screen reader announces what is posted in

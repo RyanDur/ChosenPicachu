@@ -4,12 +4,12 @@ import {Direction} from './sorting';
 import {unions} from '@components/unions';
 
 export type Report =
-  | {readonly about: 'column'; readonly name: string; readonly landedAt: number; readonly outOf: number}
-  | {readonly about: 'row'; readonly name: string; readonly landedAt: number; readonly outOf: number}
-  | {readonly about: 'share'; readonly name: string; readonly share: number}
-  | {readonly about: 'sort'; readonly name: string; readonly direction: Maybe<Direction>};
+  | {readonly type: 'column'; readonly name: string; readonly landedAt: number; readonly outOf: number}
+  | {readonly type: 'row'; readonly name: string; readonly landedAt: number; readonly outOf: number}
+  | {readonly type: 'share'; readonly name: string; readonly share: number}
+  | {readonly type: 'sort'; readonly name: string; readonly direction: Maybe<Direction>};
 
-const move = (report: Report): string => unions.caseOf(report, 'about', {
+const move = (report: Report): string => unions.caseOf(report, {
   column: ({name, landedAt, outOf}): string => `${name} moved to column ${landedAt + 1} of ${outOf}`,
   row: ({name, landedAt, outOf}): string => `${name} moved to ${landedAt + 1} of ${outOf}`,
   share: ({name, share}): string => `${name} resized to ${shares.wholePercent(share)}%`,
@@ -25,8 +25,8 @@ const landing = (axis: 'column' | 'row', orderAtLift: readonly string[], held: s
     return nothing();
   }
   const report: Report = axis === 'column'
-    ? {about: 'column', name, landedAt: to, outOf: order.length}
-    : {about: 'row', name, landedAt: to, outOf: order.length};
+    ? {type: 'column', name, landedAt: to, outOf: order.length}
+    : {type: 'row', name, landedAt: to, outOf: order.length};
   return some(report);
 };
 

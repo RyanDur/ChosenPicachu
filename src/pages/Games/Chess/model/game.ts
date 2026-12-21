@@ -118,7 +118,7 @@ const comeBackTo = ({moves, ending, judge}: Opened): Game => {
 
 const broughtTo = ({place, judge}: Game, soFar: SoFar): Game => ({...comeBackTo({...soFar, judge}), place});
 
-const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappening, 'type', {
+const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappening, {
   turnedAway: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}}),
   sentBack: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}}),
   explained: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}})
@@ -235,11 +235,11 @@ const whatAChoiceDoes = (played: Game, becomes: Promoted): Change =>
 
 const claimIsOpen = (played: Game): boolean => not(hasEnded(played)) && positions.timesSeen(played.moves) >= 3;
 
-const isClaim = (action: GameAction): boolean => unions.someCaseOf(action, 'type', {
-  ended: ({ending}): boolean => unions.someCaseOf(ending, 'type', {drawClaimed: (): boolean => true}).orElse(false)
+const isClaim = (action: GameAction): boolean => unions.someCaseOf(action, {
+  ended: ({ending}): boolean => unions.someCaseOf(ending, {drawClaimed: (): boolean => true}).orElse(false)
 }).orElse(false);
 
-const whatAnActionDoes = (played: Game, action: GameAction): Change => unions.caseOf(action, 'type', {
+const whatAnActionDoes = (played: Game, action: GameAction): Change => unions.caseOf(action, {
   placeMoved: (moved): Change => moved,
   pressed: ({square}): Change => whatAPressDoes(played, square),
   became: ({kind}): Change => whatAChoiceDoes(played, kind),
@@ -304,7 +304,7 @@ const bySide = (standing: string): Voice => ({
   standing
 });
 
-const heardOf = (played: Game, voice: Voice): string => unions.caseOf(played.lastHappening, 'type', {
+const heardOf = (played: Game, voice: Voice): string => unions.caseOf(played.lastHappening, {
   started: (): string => voice.standing,
   pickedUp: ({square}): string => `${pieceSaid(played, square)}, picked up`,
   letGo: ({square}): string => `${pieceSaid(played, square)}, let go`,
@@ -317,7 +317,7 @@ const heardOf = (played: Game, voice: Voice): string => unions.caseOf(played.las
   ended: (): string => voice.standing
 });
 
-const reason = ({lastHappening}: Game): string => unions.someCaseOf(lastHappening, 'type', {
+const reason = ({lastHappening}: Game): string => unions.someCaseOf(lastHappening, {
   turnedAway: ({refusal}): string => arbiter.reasonFor(refusal),
   sentBack: ({because}): string => because,
   explained: ({because}): string => because

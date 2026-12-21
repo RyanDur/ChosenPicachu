@@ -45,11 +45,11 @@ const checksPassedWithMaybe = (text: string): number => attempt((): unknown => J
   .orElse(0);
 
 const checksPassedWithTypeScriptAlone = (text: string): number =>
-  unions.caseOf(coinbaseWithTypeScriptAlone.parsed(text), 'kind', {
+  unions.caseOf(coinbaseWithTypeScriptAlone.parsed(text), {
     failed: (): number => 0,
-    passed: ({held: json}): number => unions.caseOf(coinbaseWithTypeScriptAlone.matched(json), 'kind', {
+    passed: ({held: json}): number => unions.caseOf(coinbaseWithTypeScriptAlone.matched(json), {
       failed: (): number => 1,
-      passed: ({held: row}): number => unions.caseOf(coinbaseWithTypeScriptAlone.toTrade(row), 'kind', {
+      passed: ({held: row}): number => unions.caseOf(coinbaseWithTypeScriptAlone.toTrade(row), {
         failed: (): number => 2,
         passed: (): number => 3
       })

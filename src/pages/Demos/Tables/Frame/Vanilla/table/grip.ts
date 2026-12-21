@@ -6,7 +6,7 @@ import {frameRows} from './rows';
 
 const gripping = (context: TableContext, grip: HTMLElement, held: string): void => {
   const {order, standing, lifted, rowNudged, rowMoved} = context;
-  grip.addEventListener('pointerdown', lifting.row(order, standing, grab => lifted({axis: 'row', held}, grab)));
+  grip.addEventListener('pointerdown', lifting.row(order, standing, grab => lifted({type: 'row', held}, grab)));
   carry.follow(grip, context);
   grip.addEventListener('keydown', arrows.row(held, standing, {nudged: nudge => rowNudged(held, nudge), moved: nudge => rowMoved(held, nudge)}));
 };

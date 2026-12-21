@@ -4,12 +4,12 @@ import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 
 export type MuseumReply<Answer> =
-  | {reply: 'unasked'; standing: Maybe<Answer>}
-  | {reply: 'asked'; standing: Maybe<Answer>}
-  | {reply: 'answered'; answer: Answer}
-  | {reply: 'refused'};
+  | {type: 'unasked'; standing: Maybe<Answer>}
+  | {type: 'asked'; standing: Maybe<Answer>}
+  | {type: 'answered'; answer: Answer}
+  | {type: 'refused'};
 
-type Unasked = Extract<MuseumReply<never>, {reply: 'unasked'}>;
+type Unasked = Extract<MuseumReply<never>, {type: 'unasked'}>;
 type Question<Answer, Failure> = () => Result.Async<Answer, Failure>;
 
 type MuseumReplies = {
@@ -25,21 +25,21 @@ type MuseumReplies = {
 };
 
 export const museumReply: MuseumReplies = {
-  initial: {reply: 'unasked', standing: nothing()},
+  initial: {type: 'unasked', standing: nothing()},
   reduce: <Answer>(reply: MuseumReply<Answer>, change: ReplyChange<Answer>): MuseumReply<Answer> =>
     reducers.from<MuseumReply<Answer>, ReplyChange<Answer>>({
-      asked: (before): MuseumReply<Answer> => ({reply: 'asked', standing: museumReply.standingOf(before)}),
-      answered: (_, {answer}): MuseumReply<Answer> => ({reply: 'answered', answer}),
-      refused: (): MuseumReply<Answer> => ({reply: 'refused'}),
-      abandoned: (before): MuseumReply<Answer> => ({reply: 'unasked', standing: museumReply.standingOf(before)})
+      asked: (before): MuseumReply<Answer> => ({type: 'asked', standing: museumReply.standingOf(before)}),
+      answered: (_, {answer}): MuseumReply<Answer> => ({type: 'answered', answer}),
+      refused: (): MuseumReply<Answer> => ({type: 'refused'}),
+      abandoned: (before): MuseumReply<Answer> => ({type: 'unasked', standing: museumReply.standingOf(before)})
     })(reply, change),
-  standingOf: <Answer>(reply: MuseumReply<Answer>): Maybe<Answer> => unions.caseOf(reply, 'reply', {
+  standingOf: <Answer>(reply: MuseumReply<Answer>): Maybe<Answer> => unions.caseOf(reply, {
     unasked: ({standing}): Maybe<Answer> => standing,
     asked: ({standing}): Maybe<Answer> => standing,
     answered: ({answer}): Maybe<Answer> => some(answer),
     refused: (): Maybe<Answer> => nothing()
   }),
-  awaited: ({reply}) => reply === 'unasked' || reply === 'asked',
+  awaited: ({type}) => type === 'unasked' || type === 'asked',
   ask: (question, dispatch, refused) => {
     const abandon = (): void => {
       dispatch(replyChange.abandoned());

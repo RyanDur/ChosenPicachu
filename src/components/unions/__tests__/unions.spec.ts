@@ -2,17 +2,17 @@ import {unions} from '@components/unions';
 
 type Move = {type: 'up'; by: number} | {type: 'down'; by: number} | {type: 'rest'};
 
-const climbed = (move: Move): number => unions.caseOf(move, 'type', {
+const climbed = (move: Move): number => unions.caseOf(move, {
   up: ({by}): number => by,
   down: ({by}): number => -by,
   rest: (): number => 0
 });
 
 const climbedOnlyUp = (move: Move): number =>
-  unions.someCaseOf(move, 'type', {up: ({by}): number => by}).orElse(0);
+  unions.someCaseOf(move, {up: ({by}): number => by}).orElse(0);
 
 const landing = (move: Move): string | undefined =>
-  unions.someCaseOf(move, 'type', {up: (): string | undefined => undefined}).orElse('the ground');
+  unions.someCaseOf(move, {up: (): string | undefined => undefined}).orElse('the ground');
 
 describe('choosing a union’s case', () => {
   test('should answer with the case its tag names, given what that case carries', () => {

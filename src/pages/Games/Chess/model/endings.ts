@@ -60,7 +60,7 @@ const reachedOnTheBoard = (standing: Standing): Maybe<Ending> => {
 
 const saidOf = (
   ending: Ending, {named, namedWithin, wins, drawAgreed}: Players
-): string => unions.caseOf(ending, 'type', {
+): string => unions.caseOf(ending, {
   resigned: ({side}): string => `${named(side)} resigned. ${wins(pieces.otherSide(side))}.`,
   drawn: (): string => drawAgreed,
   drawClaimed: (): string => 'The same position came up three times, and a draw was claimed.',
@@ -80,14 +80,14 @@ const saidOf = (
 
 const said = (ending: Ending): string => saidOf(ending, bySide);
 
-const winner = (ending: Ending): Maybe<Side> => unions.someCaseOf(ending, 'type', {
+const winner = (ending: Ending): Maybe<Side> => unions.someCaseOf(ending, {
   resigned: ({side}): Maybe<Side> => some(pieces.otherSide(side)),
   checkmated: ({side}): Maybe<Side> => some(pieces.otherSide(side)),
   ranOutOfTime: ({side, isDrawn}): Maybe<Side> => isDrawn ? nothing() : some(pieces.otherSide(side)),
   over: (over): Maybe<Side> => maybe(over.winner)
 }).mBind(won => won);
 
-const isDraw = (ending: Ending): boolean => unions.someCaseOf(ending, 'type', {
+const isDraw = (ending: Ending): boolean => unions.someCaseOf(ending, {
   calledOff: (): boolean => false,
   over: (): boolean => false
 }).orElse(winner(ending).map(() => false).orElse(true));

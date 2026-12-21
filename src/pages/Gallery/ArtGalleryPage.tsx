@@ -17,22 +17,22 @@ import './ArtGalleryPage.css';
 const settledIn = (doors: Doors): boolean => museums.all.every(({param}) => doors[param] !== 'unknown');
 
 type Shown =
-  | {readonly shown: 'wall'}
-  | {readonly shown: 'noMuseumOpen'}
-  | {readonly shown: 'movingToAnOpenMuseum'; readonly museum: Source}
-  | {readonly shown: 'loading'};
+  | {readonly type: 'wall'}
+  | {readonly type: 'noMuseumOpen'}
+  | {readonly type: 'movingToAnOpenMuseum'; readonly museum: Source}
+  | {readonly type: 'loading'};
 
 const shownFor = (known: Doors, museum?: Source): Shown => {
   const open = doors.openIn(known);
-  if (open.some(({param}) => param === museum)) return {shown: 'wall'};
-  if (not(settledIn(known))) return {shown: 'loading'};
+  if (open.some(({param}) => param === museum)) return {type: 'wall'};
+  if (not(settledIn(known))) return {type: 'loading'};
   return maybe(open[0])
-    .map(({param}): Shown => ({shown: 'movingToAnOpenMuseum', museum: param}))
-    .orElse<Shown>({shown: 'noMuseumOpen'});
+    .map(({param}): Shown => ({type: 'movingToAnOpenMuseum', museum: param}))
+    .orElse<Shown>({type: 'noMuseumOpen'});
 };
 
-const theWall = ({shown}: Shown) => ({
-  drawn: (cases: Record<Shown['shown'], () => ReactElement>): ReactElement => cases[shown]()
+const theWall = ({type}: Shown) => ({
+  drawn: (cases: Record<Shown['type'], () => ReactElement>): ReactElement => cases[type]()
 });
 
 export const ArtGalleryPage: FC = () => {
@@ -43,7 +43,7 @@ export const ArtGalleryPage: FC = () => {
 
   const open = doors.openIn(known);
   const shown = shownFor(known, museum);
-  const movingTo = shown.shown === 'movingToAnOpenMuseum' ? shown.museum : undefined;
+  const movingTo = shown.type === 'movingToAnOpenMuseum' ? shown.museum : undefined;
 
   useEffect(() => {
     if (hydrated && has(movingTo)) keep({'gallery-tab': movingTo}, {replace: true, flushSync: false});

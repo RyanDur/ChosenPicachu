@@ -181,7 +181,7 @@ describe('a lift', () => {
       at: {x: 140, y: 10}
     };
 
-    const lifted = tableReducer(walked, tableActions.lifted({axis: 'column', held: 'price'}, grab));
+    const lifted = tableReducer(walked, tableActions.lifted({type: 'column', held: 'price'}, grab));
 
     expect(walked.report).toBeDefined();
     expect(lifted.report).toBeUndefined();
@@ -191,7 +191,7 @@ describe('a lift', () => {
 describe('a held row', () => {
   const standing = ['minute', 'hour', 'session'];
   const rowHeights = {minute: 40, hour: 40, session: 40};
-  const lifted = tableReducer(tableState.resting, tableActions.lifted({axis: 'row', held: 'session'}, {
+  const lifted = tableReducer(tableState.resting, tableActions.lifted({type: 'row', held: 'session'}, {
     survey: {left: 0, top: 0, width: 360, height: 120, columnWidths: {}, rowHeights},
     box: {x: 0, y: 80, width: 360},
     at: {x: 10, y: 100}
@@ -217,7 +217,7 @@ describe('a held column', () => {
     box: {x: 60, y: 0, width: 80},
     at: {x: 100, y: 10}
   };
-  const heldTrades = tableReducer(tableState.resting, tableActions.lifted({axis: 'column', held: 'trades'}, grab));
+  const heldTrades = tableReducer(tableState.resting, tableActions.lifted({type: 'column', held: 'trades'}, grab));
   const landingOf = (state: typeof tableState.resting): readonly string[] =>
     tableState.dragOfColumn(state, 'trades').mBind(tableState.landing).orElse([]);
 
@@ -299,7 +299,7 @@ describe('a sizing', () => {
       tableActions.tradedBy('lookback', 'trades', 2),
       tableActions.arrowLifted('lookback'));
 
-    expect(ended.report).toEqual({about: 'share', name: 'lookback', share: 14.999544950163525});
+    expect(ended.report).toEqual({type: 'share', name: 'lookback', share: 14.999544950163525});
   });
 
   test('an arrow on another handle ends a keyboard resize and says its new share', () => {
@@ -308,7 +308,7 @@ describe('a sizing', () => {
       tableActions.tradedBy('lookback', 'trades', 2),
       tableActions.tradedBy('trades', 'buys', 1));
 
-    expect(ended.report).toEqual({about: 'share', name: 'lookback', share: 15});
+    expect(ended.report).toEqual({type: 'share', name: 'lookback', share: 15});
   });
 
   test('a press on another handle ends a keyboard resize and says its new share', () => {
@@ -317,7 +317,7 @@ describe('a sizing', () => {
       tableActions.tradedBy('lookback', 'trades', 2),
       tableActions.gripped('trades', {fromX: 100, pxPerShare: 10}, 1));
 
-    expect(ended.report).toEqual({about: 'share', name: 'lookback', share: 15});
+    expect(ended.report).toEqual({type: 'share', name: 'lookback', share: 15});
   });
 
   test('hands over every share once it ends on another whole percent', () => {
@@ -410,7 +410,7 @@ describe('a sizing', () => {
       tableActions.handleDragged('lookback', 'trades', 200, 1));
 
     expect(tableState.widthsOf(released).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
-    expect(released.report).toEqual({about: 'share', name: 'lookback', share: 15});
+    expect(released.report).toEqual({type: 'share', name: 'lookback', share: 15});
   });
 
   test("a second pointer's press on another handle leaves the first pointer's drag under way", () => {
@@ -431,7 +431,7 @@ describe('a sizing', () => {
       tableActions.gripped('trades', {fromX: 300, pxPerShare: 10}, 1),
       tableActions.handleDragged('trades', 'buys', 320, 1));
 
-    expect(regripped.report).toEqual({about: 'share', name: 'lookback', share: 15});
+    expect(regripped.report).toEqual({type: 'share', name: 'lookback', share: 15});
     expect(tableState.widthsOf(regripped).orNull()).toEqual({lookback: 15, trades: 40, buys: 45});
   });
 

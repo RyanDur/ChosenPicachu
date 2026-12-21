@@ -5,12 +5,12 @@ import {FeedbackChange} from './feedbackChange';
 import {github} from './github';
 
 export type Sending =
-  | {state: 'writing'}
-  | {state: 'sending'; words: string; reach: string}
-  | {state: 'refused'; why: HTTPError}
-  | {state: 'refusedBefore'; why: HTTPError};
+  | {type: 'writing'}
+  | {type: 'sending'; words: string; reach: string}
+  | {type: 'refused'; why: HTTPError}
+  | {type: 'refusedBefore'; why: HTTPError};
 
-export type SentNote = {state: 'none'} | {state: 'unread'; url: string} | {state: 'read'; url: string};
+export type SentNote = {type: 'none'} | {type: 'unread'; url: string} | {type: 'read'; url: string};
 
 export type Draft = {
   key: string;
@@ -22,17 +22,17 @@ export type Draft = {
 };
 
 const draftAt = (key: string): Draft =>
-  ({key, thread: github.discussions, words: '', reach: '', sending: {state: 'writing'}, sentNote: {state: 'none'}});
+  ({key, thread: github.discussions, words: '', reach: '', sending: {type: 'writing'}, sentNote: {type: 'none'}});
 
 const aboutPage = (draft: Draft, key: string): boolean => draft.key === key;
 const unsent = (now: string, sent: string): string => now === sent ? '' : now;
 const unsentWords = ({sending, words, reach}: Draft): Pick<Draft, 'words' | 'reach'> =>
-  sending.state === 'sending' ? {words: unsent(words, sending.words), reach: unsent(reach, sending.reach)} : {words, reach};
-const sendingOnOpening = ({sending}: Draft): Sending => unions.someCaseOf(sending, 'state', {
+  sending.type === 'sending' ? {words: unsent(words, sending.words), reach: unsent(reach, sending.reach)} : {words, reach};
+const sendingOnOpening = ({sending}: Draft): Sending => unions.someCaseOf(sending, {
   sending: (stillSending): Sending => stillSending,
-  refused: ({why}): Sending => ({state: 'refusedBefore', why})
-}).orElse({state: 'writing'});
-const readOnOpening = ({sentNote}: Draft): SentNote => sentNote.state === 'unread' ? {state: 'read', url: sentNote.url} : {state: 'none'};
+  refused: ({why}): Sending => ({type: 'refusedBefore', why})
+}).orElse({type: 'writing'});
+const readOnOpening = ({sentNote}: Draft): SentNote => sentNote.type === 'unread' ? {type: 'read', url: sentNote.url} : {type: 'none'};
 
 const reduce = reducers.from<Draft, FeedbackChange>({
   opened: (draft, {key}): Draft => ({
@@ -47,10 +47,10 @@ const reduce = reducers.from<Draft, FeedbackChange>({
   wordsEdited: (draft, {words}): Draft => ({...draft, words}),
   reachEdited: (draft, {reach}): Draft => ({...draft, reach}),
   noteSubmitted: (draft): Draft =>
-    ({...draft, sentNote: {state: 'none'}, sending: {state: 'sending', words: draft.words, reach: draft.reach}}),
+    ({...draft, sentNote: {type: 'none'}, sending: {type: 'sending', words: draft.words, reach: draft.reach}}),
   noteSent: (draft, {url}): Draft =>
-    ({...draft, ...unsentWords(draft), sentNote: {state: 'unread', url}, sending: {state: 'writing'}}),
-  noteRefused: (draft, {why}): Draft => ({...draft, sending: {state: 'refused', why}})
+    ({...draft, ...unsentWords(draft), sentNote: {type: 'unread', url}, sending: {type: 'writing'}}),
+  noteRefused: (draft, {why}): Draft => ({...draft, sending: {type: 'refused', why}})
 });
 
 export const feedbackDraft = {initial: draftAt, reduce};

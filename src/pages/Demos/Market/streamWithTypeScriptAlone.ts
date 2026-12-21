@@ -47,7 +47,7 @@ const streamOn = ({socket, product}: Opened, paints: Paints, dispatch: Dispatch,
   });
   socket.addEventListener('message', event => {
     const track = coinbaseWithTypeScriptAlone.decodeTrade(event.data);
-    if (track.kind === 'passed') arriving.hold(track.held);
+    if (track.type === 'passed') arriving.hold(track.held);
   });
   socket.addEventListener('close', () => {
     const closed: Record<SocketState, () => void> = {
@@ -73,7 +73,7 @@ const streamOn = ({socket, product}: Opened, paints: Paints, dispatch: Dispatch,
 
 const open = ({address, product}: Subscription, paints: Paints, dispatch: Dispatch, onTrouble: Trouble): () => void => {
   const socket = socketAt(address);
-  if (socket.kind === 'failed') {
+  if (socket.type === 'failed') {
     dispatch(marketActions.feedFailed());
     onTrouble({type: 'handshakeRefused'});
     return () => undefined;

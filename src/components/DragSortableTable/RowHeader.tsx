@@ -44,18 +44,18 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
     maybe(onRowMoved).map(tellMoved => tellMoved({row, to, standing}));
   };
 
-  const lift = (grab: Grab): void => dispatch(tableActions.lifted({axis: 'row', held: row}, grab));
+  const lift = (grab: Grab): void => dispatch(tableActions.lifted({type: 'row', held: row}, grab));
   const moved = (held: RowDrag) => (moving: Moving): void => {
     dispatch(tableActions.drifted(moving));
     travel.eager(survey.rowUnder(standing, held.survey), row, neighbor => beside(neighbor, held.survey))(moving);
   };
   const release = (): void => {
     drag.map(held => tableState.rowLanding(held, standing).either(landed, carriedHome));
-    settling.map(settled => dispatch(tableActions.dropped({axis: 'row', held: row}, settled, {name: label, order: standing})));
+    settling.map(settled => dispatch(tableActions.dropped({type: 'row', held: row}, settled, {name: label, order: standing})));
   };
 
   return <th {...th} scope="row" aria-label={label}
-    onAnimationEnd={() => dispatch(tableActions.settled({axis: 'row', held: row}))}
+    onAnimationEnd={() => dispatch(tableActions.settled({type: 'row', held: row}))}
     className={classes.of(
       className, ...looks.rowHeaderCell, ...looks.cellNeeds,
       ...looks.motionStates(columnCarried || carried, settlingFrom, shoved))}

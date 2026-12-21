@@ -17,7 +17,7 @@ const listingOf = ({title, artistInfo}: Art): Listing => ({
 
 const PieceHeader = () => {
   const {easel} = useArtPiece();
-  const {title, listed} = easel.reply === 'answered'
+  const {title, listed} = easel.type === 'answered'
     ? {title: easel.answer.title, listed: listingOf(easel.answer)}
     : {title: 'A piece', listed: galleryListing};
   return <Header pageName={title} listed={listed}>

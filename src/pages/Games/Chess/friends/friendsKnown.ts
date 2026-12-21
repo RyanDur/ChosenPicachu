@@ -106,7 +106,7 @@ const isNamed = (name: string) => (other: {readonly name: string}): boolean =>
 
 const withTheNewFriend = (known: FriendsKnown, name: string): FriendsKnown => {
   const friend: Friend = maybe(known.rated.get(name)).orElse({name, rapid: 'notKnown'});
-  return {...known, listing: unions.someCaseOf(known.listing, 'type', {
+  return {...known, listing: unions.someCaseOf(known.listing, {
     listed: ({listed: {friends, isWhole}}): Listing =>
       ({type: 'listed', listed: {friends: [friend, ...friends.filter(other => not(isNamed(name)(other)))], isWhole}})
   }).orElse(known.listing)};
@@ -114,7 +114,7 @@ const withTheNewFriend = (known: FriendsKnown, name: string): FriendsKnown => {
 
 const followed = (known: FriendsKnown, name: string): FriendsKnown => ({
   ...withTheNewFriend(known, name),
-  ...unions.someCaseOf(known.following, 'type', {
+  ...unions.someCaseOf(known.following, {
     asking: ({isTypedOver}): Partial<FriendsKnown> => ({
       following: {type: 'followed', name}, whyNotRated: nothing(),
       ...not(isTypedOver) && {timesFollowed: known.timesFollowed + 1, searchField: {...known.searchField, unwritten: ''}}
@@ -148,7 +148,7 @@ const changed = reducers.from<FriendsKnown, Change>({
   followed: (known, {name}): FriendsKnown => followed(known, name),
   typed: (known, {text}): FriendsKnown => ({
     ...known, searchField: {...known.searchField, unwritten: text},
-    following: unions.someCaseOf(known.following, 'type', {
+    following: unions.someCaseOf(known.following, {
       asking: (asking): Following => ({...asking, isTypedOver: true})
     }).orElse(nobodyFollowed)
   }),
@@ -162,7 +162,7 @@ const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKno
   held.player !== player && answersAFollow.has(change.type) ? held : changed(about(held, player), change);
 
 const listedIn = ({listing}: FriendsKnown): FriendsListed =>
-  unions.someCaseOf(listing, 'type', {listed: ({listed}): FriendsListed => listed}).orElse(nobody);
+  unions.someCaseOf(listing, {listed: ({listed}): FriendsListed => listed}).orElse(nobody);
 
 const matching = (known: FriendsKnown, search: string): FriendsListed => {
   const {friends, isWhole} = listedIn(known);
@@ -173,7 +173,7 @@ const foundFor = ({finding}: FriendsKnown, search: string): Maybe<Finding> =>
   finding.mBind(answer => answer.term === search ? some(answer) : nothing());
 
 const namesFound = (known: FriendsKnown, search: string): readonly string[] => foundFor(known, search)
-  .mBind(answer => unions.someCaseOf(answer, 'type', {found: ({names}): readonly string[] => names})).orElse([]);
+  .mBind(answer => unions.someCaseOf(answer, {found: ({names}): readonly string[] => names})).orElse([]);
 
 const notFollowedYet = (known: FriendsKnown, search: string): readonly Friend[] => {
   const {friends} = listedIn(known);

@@ -8,9 +8,9 @@ import {PressedNumber} from '../pressedNumber';
 import {FrameHeardChange} from './frame-heard-change';
 
 type TableHeard =
-  | {readonly kind: 'standingIn'}
-  | {readonly kind: 'stood'}
-  | {readonly kind: 'told'; readonly told: TableTold};
+  | {readonly type: 'standingIn'}
+  | {readonly type: 'stood'}
+  | {readonly type: 'told'; readonly told: TableTold};
 
 type FrameLoad = {readonly framed: Window};
 
@@ -23,15 +23,15 @@ export type FrameHeard = {
   readonly load?: FrameLoad;
 };
 
-const initial: FrameHeard = {table: {kind: 'standingIn'}};
+const initial: FrameHeard = {table: {type: 'standingIn'}};
 
 const reduce = reducers.from<FrameHeard, FrameHeardChange>({
-  stood: (heard): FrameHeard => unions.caseOf(heard.table, 'kind', {
-    standingIn: (): FrameHeard => ({...heard, table: {kind: 'stood'}}),
+  stood: (heard): FrameHeard => unions.caseOf(heard.table, {
+    standingIn: (): FrameHeard => ({...heard, table: {type: 'stood'}}),
     stood: (): FrameHeard => heard,
     told: (): FrameHeard => heard
   }),
-  told: (heard, {told}): FrameHeard => ({...heard, table: {kind: 'told', told}}),
+  told: (heard, {told}): FrameHeard => ({...heard, table: {type: 'told', told}}),
   rowsTold: (heard, {told}): FrameHeard => ({...heard, rows: told}),
   tradesHeld: (heard, {told}): FrameHeard => ({...heard, trades: told}),
   numberSaid: (heard, {said}): FrameHeard => ({...heard, said}),
@@ -39,13 +39,13 @@ const reduce = reducers.from<FrameHeard, FrameHeardChange>({
   loaded: (heard, {framed}): FrameHeard => ({table: heard.table, load: {framed}})
 });
 
-const hasStood = ({table}: FrameHeard): boolean => unions.caseOf(table, 'kind', {
+const hasStood = ({table}: FrameHeard): boolean => unions.caseOf(table, {
   standingIn: (): boolean => false,
   stood: (): boolean => true,
   told: (): boolean => true
 });
 
-const toldIn = ({table}: FrameHeard): Maybe<TableTold> => unions.someCaseOf(table, 'kind', {told: ({told}): TableTold => told});
+const toldIn = ({table}: FrameHeard): Maybe<TableTold> => unions.someCaseOf(table, {told: ({told}): TableTold => told});
 
 const rowsIn = ({rows}: FrameHeard): Maybe<RowsTold> => maybe(rows);
 

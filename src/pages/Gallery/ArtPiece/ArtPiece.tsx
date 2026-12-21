@@ -31,10 +31,10 @@ export const ArtPiece = () => {
 
   return <>
     {museumReply.awaited(easel) && <progress className={loadingLook} aria-label="loading piece"/>}
-    {easel.reply === 'answered' && <figure className="art-work">
+    {easel.type === 'answered' && <figure className="art-work">
       <Image piece={easel.answer} linkEnabled={false} className="piece hung"/>
       <figcaption className="artist-display trim hairline-outline italic caption ink">{theArtist(easel.answer).namedOr('Unknown')}</figcaption>
     </figure>}
-    {easel.reply === 'refused' && <img className={standInLook} src={noImage} alt="the museum refused to answer"/>}
+    {easel.type === 'refused' && <img className={standInLook} src={noImage} alt="the museum refused to answer"/>}
   </>;
 };

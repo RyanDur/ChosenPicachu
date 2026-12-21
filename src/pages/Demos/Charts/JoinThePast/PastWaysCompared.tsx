@@ -18,7 +18,7 @@ const pastWays: readonly Way[] = [{
   written: 'typescript-alone',
   way: 'With TypeScript alone',
   gives: 'Only the language: a promise of a union type. The compiler will not let us read the candles until we have ' +
-    'asked which kind we hold.',
+    'asked which case we hold.',
   expect: 'We write bind and the stop ourselves. A request we stop arrives as a failure, so our code has to tell a ' +
     'stop from a refusal.'
 }];

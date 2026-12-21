@@ -12,10 +12,10 @@ export type Scanned = {
   isCode: boolean[];
 };
 
-type CodeState = {within: 'code'; closesOnBrace: boolean; braces: number};
-type TagState = {within: 'tag'; closing: boolean};
-type MarkupTextState = {within: 'text'; openElements: number};
-type TemplateLiteralState = {within: 'template'; from: number};
+type CodeState = {type: 'code'; closesOnBrace: boolean; braces: number};
+type TagState = {type: 'tag'; closing: boolean};
+type MarkupTextState = {type: 'text'; openElements: number};
+type TemplateLiteralState = {type: 'template'; from: number};
 type ScanState = CodeState | TagState | MarkupTextState | TemplateLiteralState;
 
 const valueCanStart = new RegExp(String.raw`(?:^|[([{=,:;?!&|+\-*/%<>~]|\.\.\.|(?<![.$\w])(?:${typeScriptWords.beforeAValue.join('|')}))\s*$`);
@@ -116,7 +116,7 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
 
   const openTag = (scanning: Scanning, at: number): Scanning => {
     const closing = text[at + 1] === '/';
-    const inTheTag = pushed(scanning, {within: 'tag', closing});
+    const inTheTag = pushed(scanning, {type: 'tag', closing});
     const nameStart = at + (closing ? 2 : 1);
     const length = nameAt(text, nameStart);
     return length === 0 ? movedTo(inTheTag, nameStart) : recorded(inTheTag, nameStart, nameStart + length, 'tag');
@@ -124,17 +124,17 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
   const closeTag = (scanning: Scanning, closing: boolean, selfClosing: boolean): Scanning => {
     const outOfTheTag = popped(scanning);
     const around = innermost(outOfTheTag);
-    if (around.within !== 'text') return outOfTheTag;
+    if (around.type !== 'text') return outOfTheTag;
     const openElements = around.openElements + (closing ? -1 : selfClosing ? 0 : 1);
     const counted = withInnermost(outOfTheTag, {...around, openElements});
     return openElements <= 0 ? popped(counted) : counted;
   };
   const enterBraces = (scanning: Scanning, at: number): Scanning =>
-    movedTo(pushed(scanning, {within: 'code', closesOnBrace: true, braces: 0}), at + 1);
+    movedTo(pushed(scanning, {type: 'code', closesOnBrace: true, braces: 0}), at + 1);
   const leaveBraces = (scanning: Scanning, at: number): Scanning => {
     const outOfTheBraces = popped(scanning);
     const around = innermost(outOfTheBraces);
-    const resumed = around.within === 'template'
+    const resumed = around.type === 'template'
       ? withInnermost(outOfTheBraces, {...around, from: at})
       : outOfTheBraces;
     return movedTo(resumed, at + 1);
@@ -156,12 +156,12 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     if (here === '/' && regularExpressionCanStart(codeBefore(scanning.lineComments, at))) {
       return movedTo(scanning, endOfRegularExpression(text, at));
     }
-    if (here === '`') return movedTo(pushed(scanning, {within: 'template', from: at}), at + 1);
+    if (here === '`') return movedTo(pushed(scanning, {type: 'template', from: at}), at + 1);
     if ((here === '"' || here === '\'') && at !== scanning.elementEndedAt && valueCanStart.test(before)) {
       return recorded(scanning, at, endOfQuoted(text, at, here), 'string');
     }
     if (here === '<' && opensAnElement(at, before)) {
-      return openTag(pushed(scanning, {within: 'text', openElements: 0}), at);
+      return openTag(pushed(scanning, {type: 'text', openElements: 0}), at);
     }
     if (here === '}' && frame.braces === 0 && frame.closesOnBrace) return leaveBraces(scanning, at);
     const braces = frame.braces + (here === '{' ? 1 : 0) - (here === '}' ? 1 : 0);
@@ -204,9 +204,9 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
 
   const step = (scanning: Scanning): Scanning => {
     const frame = innermost(scanning);
-    if (frame.within === 'code') return inCode(scanning, frame);
-    if (frame.within === 'tag') return inTag(scanning, frame);
-    if (frame.within === 'template') return inTemplate(scanning, frame);
+    if (frame.type === 'code') return inCode(scanning, frame);
+    if (frame.type === 'tag') return inTag(scanning, frame);
+    if (frame.type === 'template') return inTemplate(scanning, frame);
     return inText(scanning);
   };
 
@@ -216,7 +216,7 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     at: 0, stack: [first], runs: [], code: [], stretch: {start: 0, end: 0}, lineComments: new Map(), elementEndedAt: -1
   });
   const last = innermost(scanned);
-  const {runs} = last.within === 'template' && last.from < text.length
+  const {runs} = last.type === 'template' && last.from < text.length
     ? withRun(scanned, last.from, text.length, 'string')
     : scanned;
   const code = new Set([...scanned.code, scanned.stretch].flatMap(positionsIn));
@@ -229,6 +229,6 @@ type Scan = {
 };
 
 export const scan: Scan = {
-  typeScript: text => scanFrom(text, {within: 'code', closesOnBrace: false, braces: 0}),
-  markup: text => scanFrom(text, {within: 'text', openElements: Number.POSITIVE_INFINITY})
+  typeScript: text => scanFrom(text, {type: 'code', closesOnBrace: false, braces: 0}),
+  markup: text => scanFrom(text, {type: 'text', openElements: Number.POSITIVE_INFINITY})
 };

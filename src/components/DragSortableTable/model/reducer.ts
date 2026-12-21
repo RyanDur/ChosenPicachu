@@ -13,7 +13,7 @@ export type TableReducer = Reducer<TableState, Foreign>;
 
 const landed = (state: TableState, carry: Carry, landing: Landing): TableState =>
   maybe(state.drag)
-    .mBind(drag => tableReports.landing(carry.axis, tableState.orderAtLift(drag), carry.held, landing))
+    .mBind(drag => tableReports.landing(carry.type, tableState.orderAtLift(drag), carry.held, landing))
     .map(report => ({...state, report}))
     .orElse(state);
 
@@ -66,10 +66,10 @@ const columnBeside = (state: TableState, beside: ColumnBeside): TableState => {
 const columnWalked = (state: TableState, walk: ColumnWalk): TableState => {
   const {name, to, widths, order} = walk;
   const from = order.indexOf(name);
-  const told = to === from ? state : {...state, report: {about: 'column' as const, name, landedAt: to, outOf: order.length}};
+  const told = to === from ? state : {...state, report: {type: 'column' as const, name, landedAt: to, outOf: order.length}};
   const shoved = columnsShoved(told, walk);
   const over = survey.distanceCrossed(order, widths, from, to);
-  return tableState.unsettle(shoved, {axis: 'column', held: name}, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
+  return tableState.unsettle(shoved, {type: 'column', held: name}, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
 };
 
 const rowBeside = (state: TableState, beside: RowBeside): TableState =>
@@ -78,9 +78,9 @@ const rowBeside = (state: TableState, beside: RowBeside): TableState =>
 const rowWalked = (state: TableState, walk: RowWalk): TableState => {
   const {row, label, to, heights, standing} = walk;
   const from = standing.indexOf(row);
-  const told = to === from ? state : {...state, report: {about: 'row' as const, name: label, landedAt: to, outOf: standing.length}};
+  const told = to === from ? state : {...state, report: {type: 'row' as const, name: label, landedAt: to, outOf: standing.length}};
   const over = survey.distanceCrossed(standing, heights, from, to);
-  return tableState.unsettle(rowsShoved(told, walk), {axis: 'row', held: row}, tableState.settlingFromSeat({x: 0, y: to > from ? -over : over}));
+  return tableState.unsettle(rowsShoved(told, walk), {type: 'row', held: row}, tableState.settlingFromSeat({x: 0, y: to > from ? -over : over}));
 };
 
 const motion = reducers.fromSome<TableState, TableAction>({
@@ -119,7 +119,7 @@ const widths = reducers.fromSome<TableState, TableAction>({
 
 const sorting = reducers.fromSome<TableState, TableAction>({
   sortChosen: (state, {column, direction}): TableState =>
-    ({...state, report: {about: 'sort', name: column, direction}})
+    ({...state, report: {type: 'sort', name: column, direction}})
 });
 
 const answering: Reducer<TableState, TableAction> = reducers.combined(motion, widths, dragging, sorting);

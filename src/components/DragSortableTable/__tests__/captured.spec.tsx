@@ -4,7 +4,7 @@ import {PointerSizing} from '../model';
 import {handleHeld} from '../__test_support';
 
 const holding = (column: string, pointerId: number): PointerSizing =>
-  ({stage: 'gripped', column, from: 20, grip: {fromX: 0, pxPerShare: 1}, pointerId, began: {}});
+  ({type: 'gripped', column, from: 20, grip: {fromX: 0, pxPerShare: 1}, pointerId, began: {}});
 
 describe('a pointer hold on a column’s handle', () => {
   it('is still held while the column’s handle captures its pointer', async () => {

@@ -79,8 +79,8 @@ const drop = (context: MountedTable): void => {
   const {drag} = hand.state;
   if (has(drag)) {
     const from = tableState.settlingAt(hand.state, order(), standing());
-    hand.dispatch(tableActions.dropped(drag, from, {name: drag.held, order: drag.axis === 'column' ? order() : standing()}));
-    if (drag.axis === 'column') {
+    hand.dispatch(tableActions.dropped(drag, from, {name: drag.held, order: drag.type === 'column' ? order() : standing()}));
+    if (drag.type === 'column') {
       settle.column(context, drag.held, from);
       if (arrangements.reordered(tableState.orderAtLift(drag), order())) {
         tableEvents.tell(context.table, 'column-landed', {column: drag.held, order: order()});
@@ -93,7 +93,7 @@ const drop = (context: MountedTable): void => {
 
 const rowLanded = ({store, standing, table}: MountedTable): void => {
   const {drag} = store.state;
-  if (has(drag) && drag.axis === 'row') {
+  if (has(drag) && drag.type === 'row') {
     tableState.rowLanding(drag, standing()).either(
       landing => tableEvents.tell(table, 'row-landed', {row: drag.held, standing: landing}),
       () => tableEvents.tell(table, 'row-carried-home', {row: drag.held, standing: standing()})
@@ -105,10 +105,10 @@ const moved = (context: MountedTable, moving: Moving): void => {
   const {store: hand, order, standing} = context;
   hand.dispatch(tableActions.drifted(moving));
   const {drag} = hand.state;
-  if (has(drag) && drag.axis === 'column') {
+  if (has(drag) && drag.type === 'column') {
     travel.eager(survey.columnUnder(order(), drag.survey), drag.held,
       neighbor => columnBeside(context, drag.held, neighbor))(moving);
-  } else if (has(drag) && drag.axis === 'row') {
+  } else if (has(drag) && drag.type === 'row') {
     travel.eager(survey.rowUnder(standing(), drag.survey), drag.held,
       neighbor => rowBeside(context, drag.held, neighbor))(moving);
   }
@@ -182,7 +182,7 @@ const wired = (context: TableContext): void => {
   wireParts(context);
   mountedTable.columnHeaders(table).forEach(th => {
     const held = mountedTable.columnOfHeader(th);
-    th.addEventListener('pointerdown', lifting.column(held, order, standing, grab => context.lifted({axis: 'column', held}, grab)));
+    th.addEventListener('pointerdown', lifting.column(held, order, standing, grab => context.lifted({type: 'column', held}, grab)));
     carry.follow(th, context);
     th.addEventListener('keydown', arrows.column(held, order, ({to, widths}) => columnTo(context, held, to, widths)));
   });

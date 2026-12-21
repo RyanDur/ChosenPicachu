@@ -267,7 +267,7 @@ describe('the market store', () => {
   it('an hour nothing has asked for is unasked', () => {
     const store = marketStore();
 
-    expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({state: 'unasked'});
+    expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'unasked'});
   });
 
   it('asking for a period loads it until its candles come', () => {
@@ -275,7 +275,7 @@ describe('the market store', () => {
 
     store.dispatch(marketActions.candlesAsked(Period.day));
 
-    expect(marketReads.periodHistoryOf(Period.day)(store.state)).toEqual({state: 'loading'});
+    expect(marketReads.periodHistoryOf(Period.day)(store.state)).toEqual({type: 'loading'});
   });
 
   it('asking again for a period that has arrived keeps its candles while the new ones are on their way', () => {
@@ -285,6 +285,6 @@ describe('the market store', () => {
 
     store.dispatch(marketActions.candlesAsked(Period.hour));
 
-    expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({state: 'arrived', candles: [candle]});
+    expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'arrived', candles: [candle]});
   });
 });

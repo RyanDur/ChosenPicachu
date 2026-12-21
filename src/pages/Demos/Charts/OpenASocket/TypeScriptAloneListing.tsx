@@ -47,7 +47,7 @@ export const TypeScriptAloneListing: FC = () => <AnnotatedListing heading="Scrip
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...carve.unit(streamSource, "if (socket.kind === 'failed')"), lines.blank,
+      ...carve.unit(streamSource, "if (socket.type === 'failed')"), lines.blank,
       ...carve.unit(streamSource, "socket.addEventListener('close'")
     ]}/></PieceCode>
     <p className={pieceNoteLook}>Fail.</p>

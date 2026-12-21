@@ -56,7 +56,7 @@ const partContents: Record<AccordionPart, PartContents> = {
 
 export const PartPage: FC<{readonly part: AccordionPart}> = ({part}) => {
   const besidePart = (beside: BookPart): Beside =>
-    ({kind: 'part', title: accordionParts.numbered(beside), address: places.address(accordionParts.whereIs(beside))});
+    ({type: 'part', title: accordionParts.numbered(beside), address: places.address(accordionParts.whereIs(beside))});
   const {name, ordinal} = accordionParts.told(part);
   const behind = bookEnds.behind(DemoTopics.accordions, accordionParts.previousOf(part).map(besidePart));
   const onward = bookEnds.onward(DemoTopics.accordions, accordionParts.nextOf(part).map(besidePart));

@@ -18,7 +18,7 @@ const aStoreOverAHistoryAnswering = (rows: unknown[]) => {
 };
 const readableRow = [1700000060, 1, 3, 2, 2.5, 1];
 const theReadableRowDrawn = {
-  state: 'arrived',
+  type: 'arrived',
   candles: [{openedAt: 1700000060000, low: 1, high: 3, open: 2, close: 2.5, volume: 1}]
 };
 const gate = (): {opened: Promise<void>; open: () => void} => {
@@ -180,12 +180,12 @@ describe('the exchange as middleware', () => {
   it('asking for a period fetches its candles into the store', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json([[1700000000, 1, 3, 2, 2.5, 1]])));
     const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, () => undefined));
-    expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({state: 'unasked'});
+    expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'unasked'});
 
     store.dispatch(marketActions.candlesAsked(Period.hour));
 
     await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({
-      state: 'arrived',
+      type: 'arrived',
       candles: [{openedAt: 1700000000000, low: 1, high: 3, open: 2, close: 2.5, volume: 1}]
     }));
   });
@@ -237,7 +237,7 @@ describe('the exchange as middleware', () => {
 
     store.dispatch(marketActions.candlesAsked(Period.day));
 
-    await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.day)(store.state)).toEqual({state: 'unavailable'}));
+    await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.day)(store.state)).toEqual({type: 'unavailable'}));
     expect(told.map(({type}) => type)).toEqual(['candlesRefused']);
   });
 
@@ -273,7 +273,7 @@ describe('the exchange as middleware', () => {
 
     store.dispatch(marketActions.candlesAsked(Period.hour));
 
-    await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({state: 'unavailable'}));
+    await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'unavailable'}));
     expect(told.map(({type}) => type)).toEqual(['candlesRefused']);
   });
 
@@ -282,7 +282,7 @@ describe('the exchange as middleware', () => {
 
     store.dispatch(marketActions.candlesAsked(Period.hour));
 
-    await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({state: 'arrived', candles: []}));
+    await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'arrived', candles: []}));
     expect(told).toEqual([]);
   });
 
@@ -292,7 +292,7 @@ describe('the exchange as middleware', () => {
 
     store.dispatch(marketActions.candlesAsked(Period.hour));
 
-    expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({state: 'unavailable'});
+    expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'unavailable'});
     expect(told).toEqual([]);
   });
 
@@ -319,7 +319,7 @@ describe('the exchange as middleware', () => {
     answer.open();
     await vi.waitFor(() => expect(answered).toBe(true));
 
-    expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({state: 'loading'});
+    expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'loading'});
     expect(told).toEqual([]);
   });
 

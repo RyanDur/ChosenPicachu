@@ -95,7 +95,7 @@ const gameIn = (id: string, text: string): Maybe<KeptGame> =>
 type ToWrite = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id' | 'type' | 'opponent'> & Opponent;
 
 const writtenFor = (game: WithoutAnId): ToWrite =>
-  unions.caseOf(game, 'type', {
+  unions.caseOf(game, {
     local: (local): ToWrite => local,
     online: ({opponent, ...online}): ToWrite => ({...online, ...opponent})
   });

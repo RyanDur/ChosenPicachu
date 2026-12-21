@@ -71,7 +71,7 @@ const listen = (
   const lettingGo = new AbortController();
 
   const personAcross = (): Maybe<string> => following.state.opponents
-    .mBind(({opponent}) => unions.someCaseOf(opponent, 'type', {person: ({name}): Maybe<string> => maybe(name)}))
+    .mBind(({opponent}) => unions.someCaseOf(opponent, {person: ({name}): Maybe<string> => maybe(name)}))
     .mBind(name => name);
 
   const chat = followedChat({
@@ -92,7 +92,7 @@ const listen = (
     following.dispatch(followingChange.stood(standing));
     // a game without a clock, or with days for a move, comes with times that say nothing
     const onTheClock = maybe(opponents.clock).and(maybe(timeLeft))
-      .mBind(([clock, left]) => unions.someCaseOf(clock, 'type', {wholeGame: (): TimeLeft => left}));
+      .mBind(([clock, left]) => unions.someCaseOf(clock, {wholeGame: (): TimeLeft => left}));
     tell({type: 'position', ...opponents, moves, ending, timeLeft: onTheClock.orElse(undefined), drawOfferedBy});
     return has(ending) ? 'ends' : 'goes on';
   };
