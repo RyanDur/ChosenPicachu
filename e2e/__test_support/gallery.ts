@@ -27,8 +27,12 @@ export const galleryPage = (page: Page) => {
   return {
     doors,
     firstDoor: doors.first(),
+    doorTo: (museum: string): Locator => doors.filter({hasText: museum}),
     wall,
     firstPiece: wall.first(),
+    lastPiece: wall.last(),
+    scrollsHalfwayDownTheWall: async (): Promise<void> =>
+      wall.nth(Math.floor(await wall.count() / 2)).scrollIntoViewIfNeeded(),
     searchField,
     pageNumber: page.getByRole('spinbutton', {name: 'Page', exact: true}),
     pageSize: page.getByRole('spinbutton', {name: 'Per page', exact: true}),
