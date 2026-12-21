@@ -16,6 +16,7 @@ export {playersOnLichess, type RatedByName, type WhyNotFound} from './playersOnL
 export type {ColorAsked} from './sideToPlay';
 export {signInDialogId} from './signInDialogId';
 export {useHeldFocus} from './useHeldFocus';
+export type {HeldFocus} from './useHeldFocus';
 export {usePlayer} from './usePlayer';
 export type {WhyLinesMissing} from './whyLinesMissing';
 export type {WhyNotKnown} from './whyNotKnown';

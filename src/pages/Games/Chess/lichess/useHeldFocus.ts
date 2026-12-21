@@ -1,7 +1,7 @@
 import {FocusEvent, useState} from 'react';
 import {usePage} from '@page';
 
-type HeldFocus = {
+export type HeldFocus = {
   readonly held: boolean;
   readonly watched: {readonly onFocus: () => void; readonly onBlur: (event: FocusEvent<HTMLElement>) => void};
 };
