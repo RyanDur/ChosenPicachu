@@ -60,10 +60,12 @@ export const bannerWindowsEdge = (page: Page) => {
         height: second.y - (first.y + first.height)
       };
       const middleOfTheGap = gap.y + gap.height / 2;
-      await exhibit.getByRole('heading').hover();
-      await wheelsAway(page, async () => {
-        const {y, height} = await boxOf(toTheRight);
-        return y + height / 2 - middleOfTheGap;
+      await wheelsAway(page, {
+        points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
+        stillToScroll: async () => {
+          const {y, height} = await boxOf(toTheRight);
+          return y + height / 2 - middleOfTheGap;
+        }
       });
       const {x, y} = drawingReads.middleOfTheOverlap([gap, await boxOf(toTheRight)]);
       await page.mouse.click(x, y);

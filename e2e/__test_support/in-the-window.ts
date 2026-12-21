@@ -23,6 +23,14 @@ const placeOf = async (page: Page, shown: Locator): Promise<Place> => {
   };
 };
 
-type InTheWindow = {placeOf: typeof placeOf; heightOf: typeof heightOf};
+// in line with the exhibit's own padding, so the wheel turns the page and never a little page inside the exhibit
+const pointsBesideWhatItHolds = async (page: Page, exhibit: Locator): Promise<void> =>
+  page.mouse.move((await boxOf(exhibit)).x + 4, heightOf(page) / 2);
 
-export const inTheWindow: InTheWindow = {placeOf, heightOf};
+type InTheWindow = {
+  placeOf: typeof placeOf;
+  heightOf: typeof heightOf;
+  pointsBesideWhatItHolds: typeof pointsBesideWhatItHolds;
+};
+
+export const inTheWindow: InTheWindow = {placeOf, heightOf, pointsBesideWhatItHolds};
