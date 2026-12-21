@@ -379,6 +379,19 @@ describe('the names in the player’s list, on the New game card', () => {
     await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori', 'tom_vale']));
   });
 
+  test('should be asked for again when the Friends tab opens after Lichess did not send them', async () => {
+    const {next} = followedPlayers.areHeld();
+    followedPlayers.areAround({});
+    followedPlayers.playedAt({});
+    await signedInOnline();
+    (await next()).lets(new Response(null, {status: 500}));
+
+    await friendsTab.opens('Friends');
+    (await next(2)).lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori', 1498)]));
+
+    expect(await friendsTab.row('iris_mori')).toBeVisible();
+  });
+
   test('should not be asked for while the game is against the computer', async () => {
     const {asked, next} = followedPlayers.areHeld();
     await signIn.signsIn(true);
