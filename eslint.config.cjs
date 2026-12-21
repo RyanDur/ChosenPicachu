@@ -29,7 +29,6 @@ const readsWithAReason = [
   'e2e/__test_support/whole-on-top.ts',
   'e2e/arrival.e2e.ts'
 ];
-const owedHrefReads = ['e2e/carried-choices.e2e.ts'];
 const owedReadsByScript = [
   'e2e/__test_support/accordions.ts',
   'e2e/__test_support/banner-edge.ts',
@@ -42,7 +41,6 @@ const owedReadsByScript = [
   'e2e/__test_support/motion.ts',
   'e2e/__test_support/popover-exhibit.ts',
   'e2e/__test_support/position.ts',
-  'e2e/__test_support/site.ts',
   'e2e/__test_support/stacking.ts',
   'e2e/__test_support/terms.ts',
   'e2e/feedback.e2e.ts',
@@ -452,7 +450,7 @@ module.exports = [
   },
   {
     files: ['e2e/**/*.ts'],
-    ignores: ['e2e/looks/**', 'e2e/media/**', ...owedHrefReads],
+    ignores: ['e2e/looks/**', 'e2e/media/**'],
     rules: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], {
       selector: "CallExpression[callee.property.name='toHaveAttribute'][arguments.0.value='href']"
         + ':not([arguments.1.value=/^https:\\/\\/(?!ryandur\\.github\\.io\\/chosenpicachu(\\/|$))/i])',

@@ -4,7 +4,6 @@ export const owedPageObjects = {
     'e2e/accordions-measured.e2e.ts',
     'e2e/accordions.e2e.ts',
     'e2e/arrival.e2e.ts',
-    'e2e/carried-choices.e2e.ts',
     'e2e/chart-chooser.e2e.ts',
     'e2e/chart-parts.e2e.ts',
     'e2e/charts.e2e.ts',
