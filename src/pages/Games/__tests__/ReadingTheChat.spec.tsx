@@ -312,7 +312,6 @@ describe('reading the chat in a second tab', () => {
 });
 
 describe('a game with no chat to read', () => {
-  // a move told after a line was heard, so by then the chat would have been asked for
   const hearsALineAndAMove = async ({stream}: Pick<Awaited<ReturnType<typeof opensTheGame>>, 'stream'>) => {
     stream.sends(lichessChat.said('iris_mori', 'hi'));
     stream.sends(lichessGame.state('e2e4'));

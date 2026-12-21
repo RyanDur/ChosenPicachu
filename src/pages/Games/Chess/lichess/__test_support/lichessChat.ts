@@ -8,7 +8,6 @@ const line = (user: string, text: string): Line => ({user, text});
 
 const said = (username: string, text: string, room = 'player') => ({type: 'chatLine', room, username, text});
 
-// each answer waits to be given, so a spec says what happens while Lichess is asked
 const askedAt = (lichess: string) => {
   const tokens: (string | null)[] = [];
   const waiting: ((answer: Response) => void)[] = [];
