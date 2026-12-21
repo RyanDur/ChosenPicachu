@@ -54,13 +54,14 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={
-        carve.between(marketSliceSource, 'tradesArrived: ({trades: arrived})', '[...trades.streamed, ...arrived]),')
+        carve.between(marketSliceSource, 'const tradesReducer =', '[...trades.streamed, ...arrived]),')
       }/></PieceCode>
       <PieceNote when="Runs each time a batch reaches the store.">The store changes only when it’s sent
         an <DemoLink to={liveTableAt}>action</DemoLink>, a record of what happened, here <code
         className="monospaced">tradesArrived</code> with the batch.
         A <DemoLink to={liveTableAt}>reducer</DemoLink>, a function the store runs on each action, works out the new
-        state from the old state and the action. <code className="monospaced">cap</code> keeps the
+        state from the old state and the action, and this one names the
+        batch <code className="monospaced">arrived</code>. <code className="monospaced">cap</code> keeps the
         newest {capWritten} trades for the charts to draw, the number the result above keeps. The same store also
         holds every trade of the last hour, and the last delivery, how many trades it held and the newest of them,
         for the Tables tab’s live table.</PieceNote>
