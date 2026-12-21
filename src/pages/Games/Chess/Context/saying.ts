@@ -3,7 +3,7 @@ import {Chat, WhyNotTaken} from '../lichess';
 
 type Lines = Chat['lines'];
 
-type Counted = {readonly playersBefore: number; readonly isInPart: boolean};
+type Counted = {readonly alreadySaid: number; readonly isInPart: boolean};
 
 export type LineSent = {readonly words: string; readonly counted: Counted};
 
@@ -22,11 +22,14 @@ const nothingSaid: Saying = {typed: ''};
 
 const typing = (held: Saying, typed: string): Saying => ({...held, typed});
 
-const playersIn = (lines: Lines): number => lines.filter(({by}) => by === 'player').length;
+// Lichess lowers the capitals of a line written in them (ChatApi.scala, lichess-org/lila)
+const timesSaid = (lines: Lines, words: string): number => lines
+  .filter(({by, text}) => by === 'player' && text.toLowerCase() === words.toLowerCase()).length;
 
-const countedIn = ({lines, missing}: Chat): Counted => ({playersBefore: playersIn(lines), isInPart: has(missing)});
+const countedIn = ({lines, missing}: Chat, words: string): Counted =>
+  ({alreadySaid: timesSaid(lines, words), isInPart: has(missing)});
 
-const lineAfter = (chat: Chat, words: string): LineSent => ({words, counted: countedIn(chat)});
+const lineAfter = (chat: Chat, words: string): LineSent => ({words, counted: countedIn(chat, words)});
 
 const sending = (held: Saying, line: LineSent): Saying =>
   ({...held, sent: {line, counted: line.counted, stands: 'out'}});
@@ -46,9 +49,9 @@ const isWaitedFor = ({sent}: Saying): boolean => maybe(sent).map(({stands}) => s
 const unheard = (held: Saying): Saying => maybe(isWaitedFor(held) ? held.sent : undefined)
   .map((sent): Saying => ({...held, sent: {...sent, stands: 'notSaid', whyNot: 'unheard'}})).orElse(held);
 
-// Lichess says ok to a line it drops, and may change the words of one it keeps (ChatApi.scala, lichess-org/lila),
-// so a line has arrived only once the chat holds one more of the player's
-const isArrivedIn = ({lines}: Chat, {counted}: Sent): boolean => playersIn(lines) > counted.playersBefore;
+// Lichess says ok to a line it drops too (ChatApi.scala, lichess-org/lila)
+const isArrivedIn = ({lines}: Chat, {line, counted}: Sent): boolean =>
+  timesSaid(lines, line.words) > counted.alreadySaid;
 
 // Lichess's whole answer can hold lines the player said before the page knew of them, so the count starts again there
 const isTheFirstWhole = ({missing}: Chat, {counted}: Sent): boolean => counted.isInPart && not(has(missing));
@@ -63,7 +66,7 @@ const lookedFor = ({sent}: Saying): Maybe<Sent> => maybe(sent)
   .mBind(line => maybe(isLookedFor(line) ? line : undefined));
 
 const heard = (held: Saying, chat: Chat): Saying => lookedFor(held).map((sent): Saying => {
-  if (isTheFirstWhole(chat, sent)) return {...held, sent: {...sent, counted: countedIn(chat)}};
+  if (isTheFirstWhole(chat, sent)) return {...held, sent: {...sent, counted: countedIn(chat, sent.line.words)}};
   return isArrivedIn(chat, sent) ? {typed: held.typed.trim() === sent.line.words ? '' : held.typed} : held;
 }).orElse(held);
 
