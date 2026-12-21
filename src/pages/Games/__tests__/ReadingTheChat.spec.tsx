@@ -18,9 +18,11 @@ const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 
 type Seated = Parameters<typeof lichessGame.full>[1];
 
-const opensTheGame = async (seated: Seated = {}, moves = '', account: object = {username: 'Ryan_D'}) => {
+const opensTheGame = async (
+  seated: Seated = {}, moves = '', account: () => Response = () => HttpResponse.json({username: 'Ryan_D'})
+) => {
   const browser = signIn.siteBrowser();
-  server.use(http.get(`${lichess}/api/account`, () => HttpResponse.json(account)));
+  server.use(http.get(`${lichess}/api/account`, account));
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   const chat = lichessChat.askedAt(lichess);
   const streams = lichessGame.streamsAt(lichess);
@@ -335,8 +337,18 @@ describe('a game with no chat to read', () => {
     expect(chat.tokens).toEqual([]);
   });
 
+  test('should show a line as it arrives, and not ask for earlier ones, when Lichess does not answer whose account it is', async () => {
+    const {chat, stream} = await opensTheGame({}, '', () => HttpResponse.error());
+
+    stream.sends(lichessChat.said('iris_mori', 'your move'));
+
+    await waitFor(async () => expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'your move']]));
+    expect(await gameChat.says('Lichess did not answer, so earlier lines may be missing.')).toBeVisible();
+    expect(chat.tokens).toEqual([]);
+  });
+
   test('should have no chat on a child’s account', async () => {
-    const {chat, stream} = await opensTheGame({}, '', {username: 'Ryan_D', kid: true});
+    const {chat, stream} = await opensTheGame({}, '', () => HttpResponse.json({username: 'Ryan_D', kid: true}));
 
     await hearsALineAndAMove({stream});
 

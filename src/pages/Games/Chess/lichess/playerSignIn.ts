@@ -288,8 +288,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   const readsChat = (
     {id, lichess}: GameNamed, leaving: AbortSignal
   ): Result.Async<readonly Said[], WhyNotWhole | 'withheld'> => isAChilds(lichess)
-    .or(() => asyncSuccess<boolean, WhyNotWhole | 'withheld'>(true))
-    .mBind(mayBeAChilds => mayBeAChilds
+    .mBind(isTheChilds => isTheChilds
       ? asyncFailure<WhyNotWhole | 'withheld', readonly Said[]>('withheld')
       : readsAsThePlayer<readonly Said[], WhyNotKnown>(({token}) =>
         gameChat.read({lichessRequests, lichess, token, id, leaving})));

@@ -40,7 +40,11 @@ const clock = async (name: string): Promise<HTMLElement> => within(await gameFou
 
 const clocksIfAny = (): HTMLElement[] => screen.queryAllByRole('timer');
 
-const heard = async (): Promise<string | null> => within(await gameFound()).getByRole('status').textContent;
+const outsideTheChat = (status: HTMLElement): boolean =>
+  not(maybe(screen.queryByRole('region', {name: 'Chat'})).map(chat => chat.contains(status)).orElse(false));
+
+const heard = async (): Promise<string | null> =>
+  maybe(within(await gameFound()).getAllByRole('status').find(outsideTheChat)).map(said => said.textContent).orElse(null);
 
 const square = async (name: string): Promise<HTMLElement> =>
   within(await found()).getByRole('button', {name: new RegExp(`^${name},`)});
