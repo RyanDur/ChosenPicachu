@@ -148,7 +148,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const clearsTheSearch = useEffectEvent(writes);
 
   useEffect(
-    () => mayAskForTheList ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAskForTheList]
+    () => mayAskForTheList ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAskForTheList, isShown]
   );
   useEffect(() => mayAsk
     ? () => dispatch(friendsKnown.told(player, friendsKnown.tabLeft()))
