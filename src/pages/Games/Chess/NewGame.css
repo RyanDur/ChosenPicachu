@@ -1,7 +1,5 @@
 .new-game {
   --room-for-a-caption: var(--base-x-2_25);
-  --board-side-narrow: calc(var(--base) * 45.5);
-  --board-side-middling: calc(var(--base) * 37.5);
   --board-side-wide: calc(var(--base) * 32);
   --board-side-widest: calc(var(--base) * 26.5);
 
@@ -19,19 +17,18 @@
   padding: var(--base-x-1_5);
 
   > .board-diagram {
-    --board-side: var(--board-side-narrow);
+    --board-side: var(--board-side-wide);
 
     grid-area: diagram;
   }
 
-  /* WebKit sizes the card's rows before the card's own container queries apply, so the bands are read from the part */
+  /* WebKit sizes the card's rows before the card's own container queries apply, so the bands are read from the part.
+     Where the board has no room, its empty track still has a gap after it, which stands in for the padding */
   @media not (pointer: coarse) {
-    @container dashboard-part (width >= 71rem) {
-      > .board-diagram { --board-side: var(--board-side-middling); }
-    }
+    @container dashboard-part (width < 81.2rem) {
+      padding-inline-start: 0;
 
-    @container dashboard-part (width >= 76.8rem) {
-      > .board-diagram { --board-side: var(--board-side-wide); }
+      > .board-diagram { display: none; }
     }
 
     @container dashboard-part (width >= 115.9rem) {
@@ -95,17 +92,13 @@
   }
 
   @media (pointer: coarse) {
-    --board-side-narrow: calc(var(--base) * 55.75);
-    --board-side-middling: calc(var(--base) * 47.75);
     --board-side-wide: calc(var(--base) * 42.25);
     --board-side-widest: calc(var(--base) * 37.75);
 
-    @container dashboard-part (width >= 72.9rem) {
-      > .board-diagram { --board-side: var(--board-side-middling); }
-    }
+    @container dashboard-part (width < 87.2rem) {
+      padding-inline-start: 0;
 
-    @container dashboard-part (width >= 79.9rem) {
-      > .board-diagram { --board-side: var(--board-side-wide); }
+      > .board-diagram { display: none; }
     }
 
     @container dashboard-part (width >= 120.1rem) {
@@ -126,8 +119,7 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-
-    > .board-diagram { display: none; }
+    padding-inline-start: var(--base-x-1_5);
 
     .new-game-said { align-self: start; }
   }

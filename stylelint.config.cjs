@@ -33,7 +33,7 @@ const ownBreakpoints = {
   'src/pages/Demos/Tables/Recipe/TradePath.css': ['592px'],
   'src/pages/Demos/ZIndexDemo/PileLines.css': ['270px'],
   'src/pages/Games/Chess/ChessDashboard.css': ['358px', '380px', '412px', '552px', '612px', '728px', '772px', '836px', '924px', '1098px', '1164px', '1236px', '1468px', '1556px', '1684px', '2244px'],
-  'src/pages/Games/Chess/NewGame.css': ['706px', '710px', '729px', '768px', '799px', '1159px', '1201px'],
+  'src/pages/Games/Chess/NewGame.css': ['706px', '812px', '872px', '1159px', '1201px'],
   'src/pages/Games/Chess/friends/Friends.css': ['480px'],
   'src/pages/Home/Home.css': ['688px'],
   'src/pages/Practice/PracticeDrawing.css': ['855px'],
