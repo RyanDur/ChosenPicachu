@@ -41,7 +41,7 @@ export const KeptBoard: FC = () => {
           has(timeLeftSaid) && <> <span
             className="board-time card club-outlined rounded-corners caption steady-figures">{timeLeftSaid}</span></>}
       </p>}
-    <p className="caption" id={movesPlayedId}>{movesCounted.said(movesPlayed)} played.</p>
+    <p className="board-moves caption" id={movesPlayedId}>{movesCounted.said(movesPlayed)} played.</p>
     {isRemovable && removals.asksAbout(removal, id) ? <RemovalQuestion/> : <section className="board-ways">
       <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
         hasEnded ? 'card hairline-outline attentive' : 'club-pressable bold')}
