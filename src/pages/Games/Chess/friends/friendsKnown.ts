@@ -1,4 +1,5 @@
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {
   type Friend, type FriendsListed, lichessIds, type Now, type NowByName, type RatedByName, type WhyNoFriends,
@@ -126,39 +127,38 @@ const keptThroughItsOwnWrite = ({unwritten, writing}: SearchField, written: stri
 
 const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>(['following', 'followed']);
 
-const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKnown => {
-  if (held.player !== player && answersAFollow.has(change.type)) return held;
-  const known = about(held, player);
-  return unions.caseOf(change, 'type', {
-    asked: (): FriendsKnown => ({...known, listing: {type: 'asking'}, whyStopped: nothing()}),
-    listed: ({listed}): FriendsKnown => ({...known, listing: {type: 'listed', listed}}),
-    notListed: ({why}): FriendsKnown => ({...known, listing: {type: 'notListed', why}}),
-    heard: ({friend, lastPlayed}): FriendsKnown =>
-      ({...known, lastPlayed: new Map([...known.lastPlayed, [friend, lastPlayed]])}),
-    stoppedAsking: ({why}): FriendsKnown =>
-      ({...known, whyStopped: some(why), unanswered: newest(known, 'lastPlayed')}),
-    seen: ({names, now}): FriendsKnown => ({...known, seen: new Map([
-      ...known.seen, ...names.map((name): [string, Seen] => [name, maybe<Seen>(now.get(name)).orElse('notKnown')])
-    ])}),
-    notSeen: ({why}): FriendsKnown => ({...known, whyNotSeen: some(why), unanswered: newest(known, 'whoIsOnline')}),
-    searching: (): FriendsKnown => ({...known, finding: nothing()}),
-    searched: ({finding}): FriendsKnown => ({...known, finding: some(finding)}),
-    rated: ({rated}): FriendsKnown => ({...known, rated: new Map([...known.rated, ...rated])}),
-    notRated: ({why}): FriendsKnown => ({...known, whyNotRated: some(why), unanswered: newest(known, 'ratings')}),
-    following: ({following}): FriendsKnown => ({...known, following}),
-    followed: ({name}): FriendsKnown => followed(known, name),
-    typed: ({text}): FriendsKnown => ({
-      ...known, searchField: {...known.searchField, unwritten: text},
-      following: unions.someCaseOf(known.following, 'type', {
-        asking: (asking): Following => ({...asking, isTypedOver: true})
-      }).orElse(nobodyFollowed)
-    }),
-    addressChanged: ({visit, written}): FriendsKnown =>
-      ({...known, searchField: {visit, ...keptThroughItsOwnWrite(known.searchField, written)}}),
-    searchWritten: ({search}): FriendsKnown => ({...known, searchField: {...known.searchField, writing: search}}),
-    tabLeft: (): FriendsKnown => ({...known, ...nobodySeen(), ...nothingSearched()})
-  });
-};
+const changed = reducers.from<FriendsKnown, Change>({
+  asked: (known): FriendsKnown => ({...known, listing: {type: 'asking'}, whyStopped: nothing()}),
+  listed: (known, {listed}): FriendsKnown => ({...known, listing: {type: 'listed', listed}}),
+  notListed: (known, {why}): FriendsKnown => ({...known, listing: {type: 'notListed', why}}),
+  heard: (known, {friend, lastPlayed}): FriendsKnown =>
+    ({...known, lastPlayed: new Map([...known.lastPlayed, [friend, lastPlayed]])}),
+  stoppedAsking: (known, {why}): FriendsKnown =>
+    ({...known, whyStopped: some(why), unanswered: newest(known, 'lastPlayed')}),
+  seen: (known, {names, now}): FriendsKnown => ({...known, seen: new Map([
+    ...known.seen, ...names.map((name): [string, Seen] => [name, maybe<Seen>(now.get(name)).orElse('notKnown')])
+  ])}),
+  notSeen: (known, {why}): FriendsKnown => ({...known, whyNotSeen: some(why), unanswered: newest(known, 'whoIsOnline')}),
+  searching: (known): FriendsKnown => ({...known, finding: nothing()}),
+  searched: (known, {finding}): FriendsKnown => ({...known, finding: some(finding)}),
+  rated: (known, {rated}): FriendsKnown => ({...known, rated: new Map([...known.rated, ...rated])}),
+  notRated: (known, {why}): FriendsKnown => ({...known, whyNotRated: some(why), unanswered: newest(known, 'ratings')}),
+  following: (known, {following}): FriendsKnown => ({...known, following}),
+  followed: (known, {name}): FriendsKnown => followed(known, name),
+  typed: (known, {text}): FriendsKnown => ({
+    ...known, searchField: {...known.searchField, unwritten: text},
+    following: unions.someCaseOf(known.following, 'type', {
+      asking: (asking): Following => ({...asking, isTypedOver: true})
+    }).orElse(nobodyFollowed)
+  }),
+  addressChanged: (known, {visit, written}): FriendsKnown =>
+    ({...known, searchField: {visit, ...keptThroughItsOwnWrite(known.searchField, written)}}),
+  searchWritten: (known, {search}): FriendsKnown => ({...known, searchField: {...known.searchField, writing: search}}),
+  tabLeft: (known): FriendsKnown => ({...known, ...nobodySeen(), ...nothingSearched()})
+});
+
+const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKnown =>
+  held.player !== player && answersAFollow.has(change.type) ? held : changed(about(held, player), change);
 
 const listedIn = ({listing}: FriendsKnown): FriendsListed =>
   unions.someCaseOf(listing, 'type', {listed: ({listed}): FriendsListed => listed}).orElse(nobody);

@@ -1,5 +1,4 @@
-import type {Slice} from '@components/store';
-import {reducers} from '@components/store';
+import {reducers, Slice} from '@components/store';
 import {Arrangement, arrangements} from '@components/DragSortableTable/model';
 import {User} from './profile';
 import {UsersAction} from './usersActions';
@@ -21,16 +20,18 @@ export type UsersState = {
 
 const ids = (users: readonly User[]): readonly string[] => users.map(({id}) => id);
 
-const roster = (users: readonly User[], action: UsersAction): readonly User[] =>
-  action.type === 'usersArrived' ? action.users : users;
+const roster = reducers.fromSome<readonly User[], UsersAction>({
+  usersArrived: (_, {users}): readonly User[] => users
+});
 
 const reporting = reducers.fromSome<FriendsReports, UsersAction>({
   friendAdded: (reports, {userId, friendId}): FriendsReports => ({...reports, [userId]: {change: 'added', friendId}}),
   friendRemoved: (reports, {userId, friendId}): FriendsReports => ({...reports, [userId]: {change: 'removed', friendId}})
 });
 
-const confirming = (count: number, action: UsersAction): number =>
-  action.type === 'userAddConfirmed' ? count + 1 : count;
+const confirming = reducers.fromSome<number, UsersAction>({
+  userAddConfirmed: (count): number => count + 1
+});
 
 const awaitingAdd = reducers.fromSome<boolean, UsersAction>({
   userAddSent: (): boolean => true,

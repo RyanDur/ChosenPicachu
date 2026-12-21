@@ -6,7 +6,8 @@ const noSwitch = {
     type: 'problem',
     messages: {
       switched: 'choose with unions.caseOf from @components/unions over a union\'s tag, or with sand\'s matchOn over a ' +
-        'plain value, each case declaring its answer\'s type (Ryan, 2026-12-05)'
+        'plain value, or write a reducer with reducers.from from @components/store, each case declaring its answer\'s ' +
+        'type (Ryan, 2026-12-05)'
     }
   },
   create(context) {
@@ -68,9 +69,8 @@ const isReducerOfCases = (context, callee) => (propertyNamed(callee, 'from') || 
 
 /**
  * The cases a call chooses among: the third argument to unions.caseOf or unions.someCaseOf, the first to reducers.from
- * or reducers.fromSome, and the second to what
- * matchOn built in this file, called at once or by the name it was given. A matcher built in another file and imported
- * is not seen here.
+ * or reducers.fromSome, and the second to what matchOn built in this file, called at once or by the name it was given.
+ * A matcher built in another file and imported is not seen here.
  * @param {import('eslint').Rule.RuleContext} context
  * @param {import('estree').CallExpression} call
  */
