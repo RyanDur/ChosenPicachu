@@ -39,8 +39,9 @@ test.describe('with a definition open', {tag: '@iPhone'}, () => {
     const {word, definition} = await opened(page);
 
     await word.tap();
-    await page.clock.runFor(1000);
 
+    await expect(definition).toBeVisible();
+    await page.clock.runFor(1000);
     await expect(definition).toBeVisible();
   });
 
