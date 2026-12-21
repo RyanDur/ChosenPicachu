@@ -68,7 +68,7 @@ const afterNews = (held: Following, {asked, news}: Told): Following => {
       ({...following, chat: awaited(maybe(following.chat).orElse({lines: [], isNotReadYet: true}))}),
     chatWithheld: (): Following => ({...following, chat: undefined}),
     chat: ({lines, missing, isAwaited}): Following =>
-      ({...following, chat: {lines, missing, isAwaited}, saying: saying.heard(following.saying, lines)}),
+      ({...following, chat: {lines, missing, isAwaited}, saying: saying.heard(following.saying, {lines, missing})}),
     behind: ({why}): Following => ({...following, unanswered: why, behind: why}),
     followedBy: ({tab}): Following => tab === 'another'
       ? {...following, isFollowedInAnotherTab: true}

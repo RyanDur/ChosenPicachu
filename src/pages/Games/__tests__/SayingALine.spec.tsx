@@ -194,6 +194,24 @@ describe('a line typed while Lichess is asked again, after it did not answer', (
   });
 });
 
+describe('a line sent while earlier lines may be missing', () => {
+  test('should not count what the player said before as its arrival, once Lichess answers for the earlier lines', async () => {
+    const {chat, lines, stream} = await opensBeforeTheChatIsRead();
+    await chat.goesSilent(1);
+    await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
+    await gameChat.types('good luck');
+    await gameChat.pressesEnter();
+    await lines.takes();
+    stream.sends(lichessChat.said('iris_mori', 'your move'));
+
+    await chat.answers(2, [lichessChat.line('ryan_d', 'hello'), lichessChat.line('iris_mori', 'your move')]);
+
+    await gameChat.says('hello');
+    expect(await gameChat.field()).toHaveValue('good luck');
+    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
+  });
+});
+
 describe('how long Send waits for the earlier lines', () => {
   const noAnswer = 'Lichess did not answer, so earlier lines may be missing.';
 

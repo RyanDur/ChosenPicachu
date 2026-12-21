@@ -58,7 +58,7 @@ describe('what is said in a followed game', () => {
 });
 
 describe('a line the player says in a followed game', () => {
-  const line = saying.lineAfter([], 'good luck');
+  const line = saying.lineAfter({lines: []}, 'good luck');
 
   const sent = following.reduce(heard(chat), following.lineSent(here, line));
 
