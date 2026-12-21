@@ -120,7 +120,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
     if (friendsPermission('follow:write') !== 'given') {
       return tells(friendsKnown.following({type: 'needsApproval'}));
     }
-    tells(friendsKnown.following({type: 'asking', name}));
+    tells(friendsKnown.following({type: 'asking', name, isTypedOver: false}));
     followsPlayer(name)
       .onSuccess(() => tells(friendsKnown.followed(name)))
       .onFailure(why => tells(friendsKnown.following(afterARefusal[why](name))));

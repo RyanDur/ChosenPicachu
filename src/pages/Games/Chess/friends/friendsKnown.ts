@@ -28,10 +28,12 @@ export type Finding =
 
 export type WhyNotAdded = Exclude<WhyNotFollowed, 'signInEnded' | 'notPermitted'>;
 
-export type Following = {readonly type: 'nobody'} | {readonly type: 'needsApproval'} | {
-  readonly type: 'asking' | 'followed';
-  readonly name: string;
-} | {readonly type: 'notAdded'; readonly name: string; readonly why: WhyNotAdded};
+export type Following =
+  | {readonly type: 'nobody'}
+  | {readonly type: 'needsApproval'}
+  | {readonly type: 'asking'; readonly name: string; readonly isTypedOver: boolean}
+  | {readonly type: 'followed'; readonly name: string}
+  | {readonly type: 'notAdded'; readonly name: string; readonly why: WhyNotAdded};
 
 export type Question = 'whoIsOnline' | 'ratings' | 'lastPlayed';
 
@@ -110,10 +112,12 @@ const withTheNewFriend = (known: FriendsKnown, name: string): FriendsKnown => {
 
 const followed = (known: FriendsKnown, name: string): FriendsKnown => ({
   ...withTheNewFriend(known, name),
-  ...known.following.type === 'asking' && {
-    following: {type: 'followed', name}, timesFollowed: known.timesFollowed + 1,
-    searchField: {...known.searchField, unwritten: ''}, whyNotRated: nothing()
-  }
+  ...unions.someCaseOf(known.following, 'type', {
+    asking: ({isTypedOver}): Partial<FriendsKnown> => ({
+      following: {type: 'followed', name}, whyNotRated: nothing(),
+      ...not(isTypedOver) && {timesFollowed: known.timesFollowed + 1, searchField: {...known.searchField, unwritten: ''}}
+    })
+  }).orElse({})
 });
 
 const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>(['following', 'followed']);
@@ -141,7 +145,9 @@ const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKno
     followed: ({name}): FriendsKnown => followed(known, name),
     typed: ({text}): FriendsKnown => ({
       ...known, searchField: {...known.searchField, unwritten: text},
-      following: known.following.type === 'asking' ? known.following : nobodyFollowed
+      following: unions.someCaseOf(known.following, 'type', {
+        asking: (asking): Following => ({...asking, isTypedOver: true})
+      }).orElse(nobodyFollowed)
     }),
     addressChanged: ({visit}): FriendsKnown => ({...known, searchField: {visit}}),
     tabLeft: (): FriendsKnown => ({...known, ...nobodySeen(), ...nothingSearched()})
