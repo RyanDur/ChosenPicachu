@@ -34,12 +34,12 @@ const opensBeforeTheChatIsRead = async () => {
   const stream = await streams.live();
   stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
   await chessBoard.gameFound();
-  return {chat, lines, moves, stream};
+  return {browser, chat, lines, moves, stream, streams};
 };
 
 const opensTheChat = async () => {
-  const {chat, ...opened} = await opensBeforeTheChatIsRead();
-  await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
+  const opened = await opensBeforeTheChatIsRead();
+  await opened.chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
   await gameChat.says('hi');
   return opened;
 };
@@ -256,6 +256,56 @@ describe('a line that does not arrive', () => {
 
     await waitFor(async () => expect(await gameChat.saysIfAny(busy)).toBeNull());
     expect(await gameChat.field()).toHaveValue('good luck, have fun');
+  });
+});
+
+describe('the chat when the player signs out in another tab', () => {
+  type Opened = Awaited<ReturnType<typeof opensTheChat>>;
+
+  const signsOutElsewhere = async ({browser}: Opened): Promise<void> => {
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+  };
+
+  const signsInElsewhere = async ({browser, streams}: Opened): Promise<void> => {
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_newer');
+    await signIn.player('Ryan_D');
+    (await streams.live()).sends(lichessGame.full('', {opponent: lichessGame.person}));
+  };
+
+  test('should go', async () => {
+    const opened = await opensTheChat();
+
+    await signsOutElsewhere(opened);
+
+    await waitFor(() => expect(gameChat.cardIfAny()).toBeNull());
+  });
+
+  test('should show each line once when they are back, with what was said meanwhile', async () => {
+    const opened = await opensTheChat();
+    await signsOutElsewhere(opened);
+
+    await signsInElsewhere(opened);
+    await opened.chat.answers(2, [lichessChat.line('iris_mori', 'hi'), lichessChat.line('iris_mori', 'still there?')]);
+
+    await gameChat.says('still there?');
+    expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi'], ['iris_mori', 'still there?']]);
+  });
+
+  test('should let them send again when a line was out as they signed out', async () => {
+    const opened = await opensTheChat();
+    await gameChat.types('good luck');
+    await gameChat.pressesEnter();
+    await opened.lines.sentInAll(1);
+    await signsOutElsewhere(opened);
+    await opened.lines.refuses(401);
+
+    await signsInElsewhere(opened);
+    await opened.chat.answers(2, [lichessChat.line('iris_mori', 'hi')]);
+
+    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'false'));
+    await gameChat.pressesSend();
+    expect(await opened.lines.sentInAll(2)).toEqual(['good luck', 'good luck']);
   });
 });
 
