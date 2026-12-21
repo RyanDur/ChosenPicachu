@@ -397,6 +397,22 @@ describe('a line that does not arrive', () => {
   });
 });
 
+describe('the chat when the line to Lichess drops and comes back', () => {
+  test('should have Send wait while the chat is read again', async () => {
+    holdsTheClock();
+    const {chat, stream, streams} = await opensTheChat();
+    stream.breaks();
+    await gameChat.card();
+    await heldClock.moves(aSecond);
+    (await streams.opens(2)).sends(lichessGame.full('', {opponent: lichessGame.person}));
+
+    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true'));
+
+    await chat.answers(2, [lichessChat.line('iris_mori', 'hi')]);
+    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'false'));
+  });
+});
+
 describe('the chat when the player signs out in another tab', () => {
   type Opened = Awaited<ReturnType<typeof opensTheChat>>;
 

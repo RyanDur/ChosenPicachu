@@ -27,13 +27,16 @@ export type Chat = {
   readonly lines: readonly ChatLine[];
   readonly missing?: WhyLinesMissing;
   readonly isAwaited?: boolean;
+  readonly isNotReadYet?: boolean;
 };
 
-type ChatTold = {readonly type: 'chat'} & Chat;
+type ChatTold = {readonly type: 'chat'} & Omit<Chat, 'isNotReadYet'>;
 
 type ChatAskedFor = {readonly type: 'chatAskedFor'};
 
-export type GameNews = Position | ChatTold | ChatAskedFor | Behind | GameGone | FollowedBy;
+type ChatWithheld = {readonly type: 'chatWithheld'};
+
+export type GameNews = Position | ChatTold | ChatAskedFor | ChatWithheld | Behind | GameGone | FollowedBy;
 
 type Asked = {
   readonly lichess: string;

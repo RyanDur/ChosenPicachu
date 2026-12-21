@@ -32,6 +32,22 @@ describe('what is said in a followed game', () => {
     expect(heard(chat, {type: 'behind', why: 'silent'}).chat).toEqual({lines: [hi]});
   });
 
+  test('should be awaited when it is asked for again', () => {
+    expect(heard(chat, {type: 'chatAskedFor'}).chat).toEqual({lines: [hi], isAwaited: true});
+  });
+
+  test('should be awaited once this tab takes the game over', () => {
+    expect(heard(chat, {type: 'followedBy', tab: 'this'}).chat).toEqual({lines: [hi], isAwaited: true});
+  });
+
+  test('should not be there yet when this tab is the first to follow the game', () => {
+    expect(heard({type: 'followedBy', tab: 'this'}).chat).toBeUndefined();
+  });
+
+  test('should go when Lichess withholds it', () => {
+    expect(heard(chat, {type: 'chatWithheld'}).chat).toBeUndefined();
+  });
+
   test('should not be shown with another game', () => {
     expect(following.heardAbout(heard(chat), elsewhere).chat).toBeUndefined();
   });
