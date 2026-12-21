@@ -309,7 +309,15 @@ describe('the chat of a game against a person', () => {
 
     await vi.waitFor(() => expect(opened.asked).toHaveLength(2));
     expect(opened.chat.tokens).toEqual([]);
-    expect(opened.news.map(({type}) => type)).not.toContain('chat');
+  });
+
+  test('should tell a line as it arrives, saying why earlier ones may be missing, while Lichess has not said whose account it is', async () => {
+    const opened = await opens(() => HttpResponse.error());
+
+    await hearsALineAndAMove(opened);
+
+    await vi.waitFor(() => expect(opened.news)
+      .toContainEqual({type: 'chat', lines: [{by: 'opponent', text: 'hi'}], missing: 'silent'}));
   });
 });
 
