@@ -144,7 +144,8 @@ describe('a challenge this site can’t play', () => {
   test('should say a game too fast for this site can be accepted on Lichess', async () => {
     await isChallenged({speed: 'bullet'});
 
-    expect(await chessDashboard.says('This game is too fast to play here. You can accept it on Lichess.')).toBeVisible();
+    expect(await chessDashboard.says('This game is too fast to play here. You can accept it on Lichess.'))
+      .toBeVisible();
     expect(await challengesWaiting.buttonNames()).not.toContain('Accept');
   });
 

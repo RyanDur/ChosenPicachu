@@ -107,23 +107,24 @@ test('players found on Lichess have no accessibility violations', async ({page, 
   expect(violationsOf(found)).toEqual([]);
 });
 
-test('a challenge waiting, and the reasons to decline it, have no accessibility violations', async ({page, context}) => {
-  await standInLichess.answersFor(context, 'Ryan_D');
-  await standInChallenges.waitsFor(context);
-  await chessDashboard.opens(page);
-  await playerSeat.signsIn(page);
-  await expect(waitingForYou.region(page)).toBeVisible();
+test('a challenge waiting, and the reasons to decline it, have no accessibility violations',
+  async ({page, context}) => {
+    await standInLichess.answersFor(context, 'Ryan_D');
+    await standInChallenges.waitsFor(context);
+    await chessDashboard.opens(page);
+    await playerSeat.signsIn(page);
+    await expect(waitingForYou.region(page)).toBeVisible();
 
-  const waiting = await new AxeBuilder({page}).withTags(standards).analyze();
+    const waiting = await new AxeBuilder({page}).withTags(standards).analyze();
 
-  await waitingForYou.withAReason(page).click();
-  await expect(waitingForYou.reason(page, 'Not now, maybe later')).toBeVisible();
+    await waitingForYou.withAReason(page).click();
+    await expect(waitingForYou.reason(page, 'Not now, maybe later')).toBeVisible();
 
-  const reasons = await new AxeBuilder({page}).withTags(standards).analyze();
+    const reasons = await new AxeBuilder({page}).withTags(standards).analyze();
 
-  expect(violationsOf(waiting)).toEqual([]);
-  expect(violationsOf(reasons)).toEqual([]);
-});
+    expect(violationsOf(waiting)).toEqual([]);
+    expect(violationsOf(reasons)).toEqual([]);
+  });
 
 test('a game against the computer has no accessibility violations', async ({page, context}) => {
   await standInLichess.answersFor(context, 'Ryan_D');
