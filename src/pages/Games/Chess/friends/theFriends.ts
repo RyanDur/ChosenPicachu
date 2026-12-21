@@ -5,6 +5,7 @@ type Friends = {
   readonly known: FriendsKnown;
   readonly typed: string;
   readonly search: string;
+  readonly isWritten: boolean;
   readonly page: number;
   readonly follow: (name: string) => void;
   readonly types: (words: string) => void;
@@ -12,6 +13,6 @@ type Friends = {
 };
 
 export const TheFriends = createContext<Friends>({
-  known: friendsKnown.atFirst(''), typed: '', search: '', page: 1,
+  known: friendsKnown.atFirst(''), typed: '', search: '', isWritten: true, page: 1,
   follow: () => undefined, types: () => undefined, leavesTheSearch: () => undefined
 });

@@ -56,7 +56,7 @@ const listSaid = (known: FriendsKnown, search: string): ListSaid => has(friendsK
   ? {list: 'Showing your list.', typeMore: `${typeLetters} to search all of Lichess too.`}
   : {list: 'Nobody in your list matches.', typeMore: `${typeLetters} to search all of Lichess.`};
 
-const searchSaid = (known: FriendsKnown, search: string): string => {
+const searchSaid = (known: FriendsKnown, search: string, isWritten: boolean): string => {
   if (not(has(search)) || known.listing.type !== 'listed') return '';
   const {list, typeMore} = listSaid(known, search);
   if (search.length < playersOnLichess.lettersToSearch) return `${list} ${typeMore}`;
@@ -64,18 +64,18 @@ const searchSaid = (known: FriendsKnown, search: string): string => {
   return friendsKnown.foundFor(known, search).map(answer => unions.caseOf(answer, 'type', {
     found: (): string => foundSaid(known, search),
     notFound: ({why}): string => notFoundSaid[why]
-  })).orElse('Searching Lichess.');
+  })).orElse(isWritten ? 'Searching Lichess.' : list);
 };
 
 export const useFriendSearch = (): FriendSearch => {
-  const {known, typed, search, follow, types, leavesTheSearch} = useContext(TheFriends);
+  const {known, typed, search, isWritten, follow, types, leavesTheSearch} = useContext(TheFriends);
   const {following, timesFollowed} = known;
   return {
     typed,
     types,
     leavesTheSearch,
     follow,
-    said: followingSaid(following) || searchSaid(known, search),
+    said: followingSaid(following) || searchSaid(known, search, isWritten),
     isFollowing: following.type === 'asking',
     needsApproval: following.type === 'needsApproval',
     timesFollowed

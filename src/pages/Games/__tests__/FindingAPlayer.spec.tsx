@@ -248,6 +248,16 @@ describe('searching Lichess', () => {
     expect(asked).toEqual(['iris_m']);
   });
 
+  test('should say only what the list shows while the player is still typing', async () => {
+    lichessSearch.finds({iris_moreau: 1552});
+    opensAs(all);
+
+    await friendsTab.searchesFor('iris');
+
+    expect(signIn.saysIfAny('Searching Lichess.')).toBeNull();
+    expect(await signIn.says('Showing your list.')).toBeVisible();
+  });
+
   test('should say when it is under way', async () => {
     lichessSearch.finds({iris_moreau: 1552});
     opensAs(all);
