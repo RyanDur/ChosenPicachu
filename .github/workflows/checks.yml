@@ -4,6 +4,8 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - main
+  merge_group:
+    types: [checks_requested]
   # A pull request audits only the pages it changes, so main is audited whole each night: Lighthouse's action and the
   # runner's Chrome aren't pinned, and a newer one can move a page no pull request touched
   schedule:
@@ -135,7 +137,7 @@ jobs:
       - name: Test
         env:
           DRAFT: ${{ github.event.pull_request.draft }}
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: |
           only=()
           if [ "$DRAFT" = true ]; then
@@ -197,7 +199,7 @@ jobs:
           PLAYWRIGHT_JSON_OUTPUT_NAME: journeys.json
           STAGE_RENDER: ${{ matrix.render }}
           DRAFT: ${{ github.event.pull_request.draft }}
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: |
           only=()
           if [ "$DRAFT" = true ]; then
@@ -246,7 +248,7 @@ jobs:
       VITE_APP_TRADE_FEED: wss://ws-feed.exchange.coinbase.com
       VITE_APP_TRADE_PRODUCT: BTC-USD
       VITE_APP_TRADE_HISTORY: https://api.exchange.coinbase.com
-      BASE: ${{ github.event.pull_request.base.sha }}
+      BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
     outputs:
       matrix: ${{ steps.audited.outputs.matrix }}
     steps:
