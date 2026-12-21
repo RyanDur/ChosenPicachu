@@ -21,6 +21,10 @@ export const menuBeside = (page: Page) => {
       }
     });
   };
+  const sortByDownTheLittlePage = async (): Promise<number> => {
+    const [button, holder] = await Promise.all([boxOf(sortBy), boxOf(littlePage)]);
+    return button.y - holder.y;
+  };
   return {
     stepsTo: (step: MenuStep): Promise<void> => steps.choose(step),
     open: async (): Promise<void> => {
@@ -38,10 +42,10 @@ export const menuBeside = (page: Page) => {
       await list.waitFor();
     },
     wheelsDownTheLittlePage: async (by: number): Promise<void> => {
-      const from = (await boxOf(sortBy)).y;
+      const from = await sortByDownTheLittlePage();
       await wheelsAway(page, {
         points: () => littlePage.hover({position: {x: 4, y: 4}}),
-        stillToScroll: async () => (await boxOf(sortBy)).y - (from - by)
+        stillToScroll: async () => await sortByDownTheLittlePage() - (from - by)
       });
     },
     listTopOffItsButton: async (): Promise<number> => {
