@@ -18,7 +18,7 @@ export const Banners: FC = () => {
     const slotClosed = event.target === event.currentTarget
       && ['grid-template-rows', 'grid-template-columns'].includes(event.propertyName);
     if (slotClosed && leaving) {
-      dispatchBanner(bannerChange.lowered(id));
+      dispatchBanner(bannerChange.lowered({id}));
     }
   };
 
@@ -33,7 +33,7 @@ export const Banners: FC = () => {
               <span className="news field rounded-corners floating hairline-outline alarm-ink">
                 {banner.message}
                 <button type="button" className="dismiss borderless unfilled glyph-icon muted-ink reachable" aria-label={`dismiss ${banner.message}`}
-                  onClick={() => dispatchBanner(bannerChange.dismissed(banner.id))}>×</button>
+                  onClick={() => dispatchBanner(bannerChange.dismissed({id: banner.id}))}>×</button>
               </span>
             </p>
           </li>)}

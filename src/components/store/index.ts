@@ -1,3 +1,4 @@
+export {actions} from './actions';
 export type {Reducer} from './reducers';
 export {reducers} from './reducers';
 export type {Slice} from './slices';
