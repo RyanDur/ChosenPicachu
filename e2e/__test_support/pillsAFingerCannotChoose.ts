@@ -2,6 +2,7 @@ import {not} from '@ryandur/sand';
 import type {Page} from '@playwright/test';
 import {assertionPatience} from './patience';
 import {finger} from './finger';
+import {inTime} from './inTime';
 import {pillSwitch} from './pills';
 import {siteFrame} from './site';
 
@@ -9,10 +10,10 @@ const groupAttached = (page: Page, group: string): Promise<void> =>
   page.getByRole('group', {name: group, exact: true}).first()
     .getByRole('radio').first().waitFor({state: 'attached'});
 
-const chosenWithinAMoment = (page: Page, group: string, name: string): Promise<boolean> => page.getByRole('group', {name: group, exact: true}).first()
-  .getByRole('radio', {name, exact: true, checked: true})
-  .waitFor({state: 'attached', timeout: assertionPatience})
-  .then(() => true, () => false);
+const chosenWithinAMoment = (page: Page, group: string, name: string): Promise<boolean> =>
+  inTime(page.getByRole('group', {name: group, exact: true}).first()
+    .getByRole('radio', {name, exact: true, checked: true})
+    .waitFor({state: 'attached', timeout: assertionPatience}));
 
 export const pillsAFingerCannotChoose = async (page: Page, group: string): Promise<string[]> => {
   await siteFrame(page).hydrated();

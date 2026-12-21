@@ -1,6 +1,7 @@
-import {errors, type Locator} from '@playwright/test';
+import type {Locator} from '@playwright/test';
 import {maybe, not} from '@ryandur/sand';
 import type {Box} from './box';
+import {inTime} from './inTime';
 import {twoFramesLater} from './scrolling';
 
 export type Pressed = 'the list' | 'card B';
@@ -46,10 +47,7 @@ const whereTheyMeetOn = async (pressed: Locator, meeting: Locator[], reading = 1
 };
 
 const landsOn = (pressed: Locator, position: Point): Promise<boolean> =>
-  pressed.click({trial: true, position, timeout: aPressLandsWithin}).then(() => true, (missed: unknown) => {
-    if (missed instanceof errors.TimeoutError) return false;
-    throw missed;
-  });
+  inTime(pressed.click({trial: true, position, timeout: aPressLandsWithin}));
 
 // a trial click that something covers scrolls and tries again, which can slide the target out from under it
 const takesAPressWhereAllMeet = async (pressed: Locator, meeting: Locator[]): Promise<boolean> => {
