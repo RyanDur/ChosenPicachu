@@ -11,7 +11,6 @@ export const owedPageObjects = {
     'e2e/demo-tabs.e2e.ts',
     'e2e/fits-the-view.e2e.ts',
     'e2e/focus.e2e.ts',
-    'e2e/gallery.e2e.ts',
     'e2e/group-trades-into-buckets.e2e.ts',
     'e2e/hydration.e2e.ts',
     'e2e/live-table.e2e.ts',
