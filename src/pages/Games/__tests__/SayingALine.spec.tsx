@@ -164,6 +164,16 @@ describe('the chat a player has scrolled back to read', () => {
     expect(landings).toEqual([]);
   });
 
+  test('should stay where it is while a line is out', async () => {
+    await says('good luck');
+    const landings = scrolling.recordLandings();
+    await gameChat.types('have fun');
+
+    await gameChat.pressesEnter();
+
+    expect(landings).toEqual([]);
+  });
+
   test('should stay where it is while Send waits', async () => {
     await opensBeforeTheChatIsRead();
     const landings = scrolling.recordLandings();
