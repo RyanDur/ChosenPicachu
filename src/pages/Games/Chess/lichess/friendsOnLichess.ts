@@ -18,7 +18,7 @@ export type Now = 'playing' | 'online' | 'offline';
 
 export type NowByName = ReadonlyMap<string, Now>;
 
-export type WhyNotFollowed = 'signInEnded' | 'notPermitted' | 'notNow' | 'notAdded' | 'silent';
+export type WhyNotFollowed = 'signInEnded' | 'notPermitted' | 'busy' | 'notNow' | 'notAdded' | 'silent';
 
 export type WhyNotSeen = Exclude<WhyNotKnown, 'signInEnded'>;
 
@@ -110,7 +110,9 @@ const follow = (
 ): Result.Async<void, WhyNotFollowed> => {
   const asThePlayer = () => ({...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)});
   return lichessRequests.askWithoutResting(() => http.postForm<unknown>(`${lichess}/api/rel/follow/${name}`, {}, asThePlayer()))
-    .or(error => asyncFailure<WhyNotFollowed, unknown>(maybe(whyNotFollowed[error]).orElse('silent')))
+    .or(error => asyncFailure<WhyNotFollowed, unknown>(lichessRequests.isResting()
+      ? 'busy'
+      : maybe(whyNotFollowed[error]).orElse('silent')))
     // Lichess answers ok when the other player has blocked this one or takes no followers, and follows nobody
     .mBind(() => lichessRequests
       .ask(() => http.get<unknown>(`${lichess}/api/user/${name}?profile=false`, asThePlayer()))

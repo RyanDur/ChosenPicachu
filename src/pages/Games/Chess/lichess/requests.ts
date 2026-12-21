@@ -10,6 +10,7 @@ type Ask = <T>(send: () => Result.Async<T, HTTPError>) => Result.Async<T, HTTPEr
 export type Requests = {
   readonly ask: Ask;
   readonly askWithoutResting: Ask;
+  readonly isResting: () => boolean;
 };
 
 const settled = (): Last => asyncSuccess<void, never>(undefined);
@@ -24,6 +25,7 @@ export const requests = (rest: Rest): Requests => {
   };
   return {
     ask: send => inLine(send).onFailure(rest.told),
-    askWithoutResting: inLine
+    askWithoutResting: inLine,
+    isResting: rest.isOn
   };
 };

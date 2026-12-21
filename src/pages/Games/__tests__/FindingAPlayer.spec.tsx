@@ -520,6 +520,17 @@ describe('following a player found on Lichess', () => {
     expect(await friendsTab.followButton('irisviel')).toBeVisible();
   });
 
+  test('should say Lichess is busy when it asked for a rest before the follow', async () => {
+    lichessSearch.ratingsAreRefused(429);
+    const asked = lichessSearch.letsAPlayerFollow();
+    opensOnIris();
+
+    await friendsTab.follows('iris_moreau');
+
+    expect(await signIn.says('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(asked).toEqual([]);
+  });
+
   test('should say Lichess did not add a player whose account is gone', async () => {
     lichessSearch.followIsRefused(404);
     opensOnIris();

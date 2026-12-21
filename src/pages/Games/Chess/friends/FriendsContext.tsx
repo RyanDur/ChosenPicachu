@@ -32,6 +32,7 @@ const whenNotKnown: Record<WhyNotKnown | 'signedOut', (friend: string) => Maybe<
 
 const afterARefusal: Record<WhyNotFollowed | 'signedOut', (name: string) => Following> = {
   notPermitted: () => ({type: 'needsApproval'}),
+  busy: name => ({type: 'notAdded', name, why: 'busy'}),
   notNow: name => ({type: 'notAdded', name, why: 'notNow'}),
   notAdded: name => ({type: 'notAdded', name, why: 'notAdded'}),
   silent: name => ({type: 'notAdded', name, why: 'silent'}),
