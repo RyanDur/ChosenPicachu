@@ -45,7 +45,7 @@ export const Image: FC<ImageProps> = (
         fetchPriority={priority ? 'high' : 'auto'}
         loading={lazy ? 'lazy' : undefined}
         srcSet={srcSet}
-        sizes="(max-width: 600px) 85vw, (max-width: 1100px) 45vw, 33vw"
+        sizes="(max-width: 37.5em) 85vw, (max-width: 68.75em) 45vw, 33vw"
         alt={piece.altText} title={piece.title}
         src={src}/>;
       return <>

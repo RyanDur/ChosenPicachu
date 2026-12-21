@@ -47,7 +47,7 @@
     margin-inline-start: var(--base-x-1_5);
   }
 
-  @media (width <= 600px), (height <= 500px) {
+  @media (width <= 37.5em), (height <= 500px) {
     .story-plate {
       float: none;
       margin-block: 0 var(--base-x-1_5);
@@ -150,7 +150,7 @@
     margin: 0;
   }
 
-  @media (width <= 600px) {
+  @media (width <= 37.5em) {
     .moments-of-a-year .moment {
       grid-template-columns: minmax(0, 1fr);
       column-gap: 0;

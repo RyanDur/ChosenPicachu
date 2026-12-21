@@ -33,7 +33,7 @@ const nestedWarnings = code =>
 
 describe('chosen/named-breakpoints', () => {
   it('should accept a query that breaks at a named breakpoint', async () => {
-    expect(await lineWarnings('@media (width <= 600px) {}')).toEqual([]);
+    expect(await lineWarnings('@media (width <= 37.5em) {}')).toEqual([]);
   });
 
   it('should read a breakpoint in rem at the root\'s 10px', async () => {
@@ -76,6 +76,45 @@ describe('chosen/named-breakpoints', () => {
       .toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
 
+  it('should refuse a breakpoint in px in a media query, and say it in em', async () => {
+    expect(await lineWarnings('@media (width <= 600px) {}'))
+      .toEqual([expect.stringMatching(/^\(width <= 600px\) .*write \(width <= 37\.5em\)/)]);
+  });
+
+  it('should refuse both lines of a range in px in a media query', async () => {
+    expect(await lineWarnings('@media (600px < width <= 1100px) {}'))
+      .toEqual([expect.stringContaining('write (37.5em < width <= 68.75em)')]);
+  });
+
+  it('should accept a height in px that spacing.css names', async () => {
+    expect(await lineWarnings('@media (height <= 600px) {}')).toEqual([]);
+  });
+
+  it('should refuse a height in em in a media query, and say it in px', async () => {
+    expect(await lineWarnings('@media (height <= 37.5em) {}'))
+      .toEqual([expect.stringMatching(/^\(height <= 37\.5em\) .*write \(height <= 600px\)/)]);
+  });
+
+  it('should refuse a height in px that spacing.css does not name', async () => {
+    expect(await lineWarnings('@media (height <= 610px) {}')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+  });
+
+  it('should refuse a height that spacing.css names only as a width', async () => {
+    expect(await lineWarnings('@media (height <= 1100px) {}')).toEqual([expect.stringContaining('1100px is not a named breakpoint')]);
+  });
+
+  it('should refuse px in an import\'s media list', async () => {
+    expect(await lineWarnings('@import url(x.css) (width <= 600px);')).toEqual([expect.stringContaining('write (width <= 37.5em)')]);
+  });
+
+  it('should read a breakpoint in px in a container query', async () => {
+    expect(await lineWarnings('@container (width <= 600px) {}')).toEqual([]);
+  });
+
+  it('should refuse a container query in em that only a media query names', async () => {
+    expect(await lineWarnings('@container (width <= 37.5em) {}')).toEqual([expect.stringContaining('37.5em is not a named breakpoint')]);
+  });
+
   it('should read a breakpoint in em', async () => {
     expect(await lineWarnings('@container (width < 14em) {}', ['14em'])).toEqual([]);
   });
@@ -85,7 +124,7 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should refuse a breakpoint written with =', async () => {
-    expect(await lineWarnings('@media (width = 610px) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
+    expect(await lineWarnings('@media (width = 38.125em) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
 
   it('should refuse a breakpoint in a unit it can\'t read', async () => {
@@ -93,19 +132,19 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should refuse a breakpoint written with calc()', async () => {
-    expect(await lineWarnings('@media (width <= calc(610px)) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
+    expect(await lineWarnings('@media (width <= calc(38.125em)) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
 
   it('should refuse a breakpoint written with calc() over two lengths', async () => {
-    expect(await lineWarnings('@media (width <= calc(610px + 1px)) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
+    expect(await lineWarnings('@media (width <= calc(38.125em + 1em)) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
 
   it('should refuse a breakpoint written with min()', async () => {
-    expect(await lineWarnings('@media (width <= min(610px, 50vw)) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
+    expect(await lineWarnings('@media (width <= min(38.125em, 50vw)) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
 
   it('should refuse a breakpoint written with nested functions', async () => {
-    expect(await lineWarnings('@media (width <= max(600px, min(50vw, 900px))) {}'))
+    expect(await lineWarnings('@media (width <= max(37.5em, min(50vw, 56.25em))) {}'))
       .toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
 
@@ -118,12 +157,12 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should read a breakpoint inside not', async () => {
-    expect(await lineWarnings('@media not (width <= 610px) {}')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+    expect(await lineWarnings('@media not (width <= 38.125em) {}')).toEqual([expect.stringContaining('38.125em is not a named breakpoint')]);
   });
 
   it('should read each breakpoint of a grouped condition', async () => {
-    expect(await lineWarnings('@media ((610px < width) or (height < 600px)) {}'))
-      .toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+    expect(await lineWarnings('@media ((38.125em < width) or (height < 600px)) {}'))
+      .toEqual([expect.stringContaining('38.125em is not a named breakpoint')]);
   });
 
   it('should refuse a breakpoint in rem that isn\'t whole px', async () => {
@@ -131,7 +170,7 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should read the media list of an import', async () => {
-    expect(await lineWarnings('@import url(x.css) (width <= 610px);')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+    expect(await lineWarnings('@import url(x.css) (width <= 38.125em);')).toEqual([expect.stringContaining('38.125em is not a named breakpoint')]);
   });
 
   it('should leave alone an import whose file is named for a size', async () => {
@@ -151,15 +190,15 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should read a media query written in capitals', async () => {
-    expect(await lineWarnings('@MEDIA (width <= 610px) {}')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+    expect(await lineWarnings('@MEDIA (width <= 38.125em) {}')).toEqual([expect.stringContaining('38.125em is not a named breakpoint')]);
   });
 
   it('should refuse a device feature', async () => {
-    expect(await lineWarnings('@media (max-device-width: 610px) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
+    expect(await lineWarnings('@media (max-device-width: 38.125em) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
 
   it('should read a breakpoint written in capitals', async () => {
-    expect(await lineWarnings('@media (width <= 610PX) {}')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+    expect(await lineWarnings('@media (width <= 38.125EM) {}')).toEqual([expect.stringContaining('38.125em is not a named breakpoint')]);
   });
 
   it('should refuse a breakpoint in rem in a media query, which reads rem at 16px', async () => {
@@ -167,7 +206,7 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should refuse a breakpoint written with max-width', async () => {
-    expect(await lineWarnings('@media (max-width: 600px) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
+    expect(await lineWarnings('@media (max-width: 37.5em) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
 
   it('should refuse a breakpoint written with inline-size', async () => {
@@ -176,32 +215,32 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should say so when spacing.css can\'t be found', async () => {
-    expect(await warningsFor('@media (width <= 600px) {}',
+    expect(await warningsFor('@media (width <= 37.5em) {}',
       {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'gone.css')}]})).toEqual([expect.stringContaining('can\'t be found')]);
   });
 
   it('should read a breakpoint written before its feature', async () => {
-    expect(await lineWarnings('@media (600px <= width) {}')).toEqual([]);
+    expect(await lineWarnings('@media (37.5em <= width) {}')).toEqual([]);
   });
 
   it('should refuse a breakpoint written before its feature that spacing.css does not name', async () => {
-    expect(await lineWarnings('@media (610px <= width) {}')).toHaveLength(1);
+    expect(await lineWarnings('@media (38.125em <= width) {}')).toHaveLength(1);
   });
 
   it('should read both lines of a range', async () => {
-    expect(await lineWarnings('@media (600px < width <= 1100px) {}')).toEqual([]);
+    expect(await lineWarnings('@media (37.5em < width <= 68.75em) {}')).toEqual([]);
   });
 
   it('should refuse the second line of a range when spacing.css does not name it', async () => {
-    expect(await lineWarnings('@media (600px < width <= 1111px) {}')).toHaveLength(1);
+    expect(await lineWarnings('@media (37.5em < width <= 69.4375em) {}')).toHaveLength(1);
   });
 
   it('should read a breakpoint however its spaces are written', async () => {
-    expect(await lineWarnings('@media (width<=610px) {}')).toHaveLength(1);
+    expect(await lineWarnings('@media (width<=38.125em) {}')).toHaveLength(1);
   });
 
   it('should refuse a breakpoint spacing.css does not name', async () => {
-    expect(await lineWarnings('@media (width <= 610px) {}')).toHaveLength(1);
+    expect(await lineWarnings('@media (width <= 38.125em) {}')).toHaveLength(1);
   });
 
   it('should accept a breakpoint the sheet lists as its own', async () => {
@@ -227,7 +266,7 @@ describe('chosen/named-breakpoints', () => {
     expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('src/gone.css has its own breakpoints listed')]);
   });
 
-  it('should refuse, on spacing.css, a named breakpoint it no longer defines in whole px', async () => {
+  it('should refuse, on spacing.css, a named breakpoint it no longer defines', async () => {
     const {results: [{warnings}]} = await stylelint.lint({
       code: ':root {}',
       codeFilename: join(fixtures, 'spacing-short.css'),
@@ -236,8 +275,15 @@ describe('chosen/named-breakpoints', () => {
     expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('--phone-on-its-side is a named breakpoint')]);
   });
 
+  it('should refuse, on spacing.css, a named width in px and a named height in em', async () => {
+    expect(await spacingNamedWarnings('spacing-other-unit.css')).toEqual([
+      expect.stringMatching(/^--phone-held-upright .*no longer defines it in em/),
+      expect.stringMatching(/^--phone-on-its-side .*no longer defines it in px/)
+    ]);
+  });
+
   it('should refuse an own breakpoint the sheet no longer breaks at', async () => {
-    expect(await lineWarnings('@media (width <= 600px) {}', ['92ch'])).toHaveLength(1);
+    expect(await lineWarnings('@media (width <= 37.5em) {}', ['92ch'])).toHaveLength(1);
   });
 
   it('should accept a query that reads a custom media spacing.css defines', async () => {
@@ -249,27 +295,27 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should refuse a query that writes out a custom media spacing.css defines', async () => {
-    expect(await lineWarnings('@media (width <= 600px), (width <= 1100px) and (height <= 600px) {}'))
+    expect(await lineWarnings('@media (width <= 37.5em), (width <= 68.75em) and (height <= 600px) {}'))
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
   it('should refuse a query that writes out a custom media among other queries, however its spaces are written', async () => {
-    expect(await lineWarnings('@media (pointer: coarse),(width<=600px), (width <= 1100px) and (height <= 600px) {}'))
+    expect(await lineWarnings('@media (pointer: coarse),(width<=37.5em), (width <= 68.75em) and (height <= 600px) {}'))
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
   it('should refuse a query that writes out a custom media with its conditions in another order', async () => {
-    expect(await lineWarnings('@media (width <= 600px), (height <= 600px) and (width <= 1100px) {}'))
+    expect(await lineWarnings('@media (width <= 37.5em), (height <= 600px) and (width <= 68.75em) {}'))
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
   it('should refuse an import whose media list writes out a custom media spacing.css defines', async () => {
-    expect(await lineWarnings('@import url(x.css) (width <= 600px), (width <= 1100px) and (height <= 600px);'))
+    expect(await lineWarnings('@import url(x.css) (width <= 37.5em), (width <= 68.75em) and (height <= 600px);'))
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
   it('should refuse a query that writes out the name a custom media reads', async () => {
-    expect(await nestedWarnings('@media (width <= 1100px) and (height <= 600px) and (orientation: landscape) {}'))
+    expect(await nestedWarnings('@media (width <= 68.75em) and (height <= 600px) and (orientation: landscape) {}'))
       .toEqual([expect.stringContaining('write (--low-sideways) in its place')]);
   });
 
@@ -279,23 +325,23 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should refuse a list written out for a custom media that adds a condition to a list', async () => {
-    expect(await nestedWarnings('@media (width <= 600px) and (orientation: landscape), '
-      + '(width <= 1100px) and (height <= 600px) and (orientation: landscape) {}'))
+    expect(await nestedWarnings('@media (width <= 37.5em) and (orientation: landscape), '
+      + '(width <= 68.75em) and (height <= 600px) and (orientation: landscape) {}'))
       .toEqual([expect.stringContaining('write (--phone-sideways) in its place')]);
   });
 
   it('should leave alone a list that adds the condition to its last query only', async () => {
-    expect(await nestedWarnings('@media (width <= 600px), (width <= 1100px) and (height <= 600px) and (pointer: coarse) {}'))
+    expect(await nestedWarnings('@media (width <= 37.5em), (width <= 68.75em) and (height <= 600px) and (pointer: coarse) {}'))
       .toEqual([]);
   });
 
   it('should name only the whole list when a query writes out a list that holds another name', async () => {
-    expect(await nestedWarnings('@media (width <= 600px), (width <= 1100px) and (height <= 600px) {}'))
+    expect(await nestedWarnings('@media (width <= 37.5em), (width <= 68.75em) and (height <= 600px) {}'))
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
   it('should refuse a list that writes out part of a custom media and names the rest', async () => {
-    expect(await nestedWarnings('@media (width <= 600px), (--low-window) {}'))
+    expect(await nestedWarnings('@media (width <= 37.5em), (--low-window) {}'))
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
@@ -305,7 +351,7 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should refuse a written-out part of a name beside that name', async () => {
-    expect(await nestedWarnings('@media (--phone), (width <= 1100px) and (height <= 600px) {}'))
+    expect(await nestedWarnings('@media (--phone), (width <= 68.75em) and (height <= 600px) {}'))
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
@@ -326,25 +372,34 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should refuse a custom media defined outside spacing.css', async () => {
-    expect(await lineWarnings('@custom-media --phone (width <= 1100px);'))
+    expect(await lineWarnings('@custom-media --phone (width <= 68.75em);'))
       .toEqual([expect.stringContaining('--phone is defined outside spacing.css')]);
   });
 
   it('should leave alone a query that adds a condition to a custom media\'s query', async () => {
-    expect(await lineWarnings('@media (width <= 600px), (width <= 1100px) and (height <= 600px) and (pointer: coarse) {}')).toEqual([]);
+    expect(await lineWarnings('@media (width <= 37.5em), (width <= 68.75em) and (height <= 600px) and (pointer: coarse) {}')).toEqual([]);
   });
 
   it('should leave alone a query that writes only part of a custom media', async () => {
-    expect(await lineWarnings('@media (width <= 1100px) and (height <= 600px) {}')).toEqual([]);
+    expect(await lineWarnings('@media (width <= 68.75em) and (height <= 600px) {}')).toEqual([]);
+  });
+
+  it('should refuse, on spacing.css, a custom media in px', async () => {
+    const {results: [{warnings}]} = await stylelint.lint({
+      code: '@custom-media --phone (width <= 600px);',
+      codeFilename: join(fixtures, 'spacing.css'),
+      config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing.css')}]}}
+    });
+    expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('write (width <= 37.5em)')]);
   });
 
   it('should refuse, on spacing.css, a custom media that breaks where spacing.css names no breakpoint', async () => {
     const {results: [{warnings}]} = await stylelint.lint({
-      code: '@custom-media --phone (width <= 610px);',
+      code: '@custom-media --phone (width <= 38.125em);',
       codeFilename: join(fixtures, 'spacing.css'),
       config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing.css')}]}}
     });
-    expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+    expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('38.125em is not a named breakpoint')]);
   });
 
   it('should refuse a custom media spacing.css doesn\'t define, written with spaces inside its parentheses', async () => {

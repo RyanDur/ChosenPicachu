@@ -132,10 +132,23 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
   unused: breakpoint => `${breakpoint} is listed as this sheet's own breakpoint, and the sheet no longer breaks at it; take it off the list`,
   /** @param {string} sheet */
   gone: sheet => `${sheet} has its own breakpoints listed, and no such sheet exists; take its entry off the list`,
-  /** @param {string} name */
-  undefinedBreakpoint: name => `${name} is a named breakpoint this rule holds the sheets to, and spacing.css no longer defines it in whole px`,
+  /**
+   * @param {string} name
+   * @param {string} unit
+   */
+  undefinedBreakpoint: (name, unit) => `${name} is a named breakpoint this rule holds the sheets to, and spacing.css no longer defines it in ${unit}`,
   /** @param {string} feature */
   unreadable: feature => `${feature} is written in a way this rule can't read; write the breakpoint as (width <= N) or (height <= N)`,
+  /**
+   * @param {string} feature
+   * @param {string} inEm
+   */
+  widthInPx: (feature, inEm) => `${feature} is in px, so a reader's larger text never moves it; write ${inEm}`,
+  /**
+   * @param {string} feature
+   * @param {string} inPx
+   */
+  heightInEm: (feature, inPx) => `${feature} is in em, so a reader's larger text makes a tall window count as short; write ${inPx}`,
   noBreakpoints: () => 'spacing.css can\'t be found, so no breakpoint can be checked',
   /** @param {string} name */
   undefinedCustomMedia: name => `${name} is not a custom media spacing.css defines; define it there with @custom-media`,
@@ -145,9 +158,21 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
   definedElsewhere: name => `${name} is defined outside spacing.css; define a custom media only in spacing.css`
 });
 
-const breakpointNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--room-to-stand-open',
-  '--phone-held-upright', '--phone-on-its-side'];
-const namedBreakpoint = new RegExp(String.raw`(?<![\w-])(${breakpointNames.join('|')}):\s*(\d+)px`, 'g');
+const widthNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--phone-held-upright'];
+const heightNames = ['--room-to-stand-open', '--phone-on-its-side'];
+const breakpointNames = [...widthNames, ...heightNames];
+
+/**
+ * @param {string[]} names
+ * @param {string} unit
+ * @returns {(spacing: string) => {name: string, measure: string}[]}
+ */
+const namedIn = (names, unit) => spacing =>
+  [...spacing.matchAll(new RegExp(String.raw`(?<![\w-])(${names.join('|')}):\s*([\d.]+${unit})\b`, 'g'))]
+    .map(([, name, measure]) => ({name, measure}));
+
+const widthsNamedIn = namedIn(widthNames, 'em');
+const heightsNamedIn = namedIn(heightNames, 'px');
 const comments = /\/\*[\s\S]*?\*\//g;
 const length = String.raw`([\d.]+(?:px|rem|ch|em))`;
 const breakpointSource = String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`;
@@ -157,6 +182,23 @@ const summedBreakpoint = /^\((?:width|height) [<>]=? calc\(([\d.]+)px \+ ([\d.]+
 const customMediaDefinition = /@custom-media\s+(--[\w-]+)\s+([^;]+);/gi;
 const customMediaRead = /\(\s*(--[\w-]+)\s*\)/g;
 
+// a media query's em is the text size the reader set in the browser, which is 16px until they change it
+const pxInAnEm = 16;
+const lengthInPx = /([\d.]+)px\b/g;
+const lengthInEm = /([\d.]+)em\b/g;
+
+/**
+ * @param {string} text
+ * @returns {string}
+ */
+const pxAsEm = text => text.replace(lengthInPx, (_, px) => `${px / pxInAnEm}em`);
+
+/**
+ * @param {string} text
+ * @returns {string}
+ */
+const emAsPx = text => text.replace(lengthInEm, (_, em) => `${em * pxInAnEm}px`);
+
 /**
  * @param {string} measure
  * @returns {string}
@@ -164,29 +206,40 @@ const customMediaRead = /\(\s*(--[\w-]+)\s*\)/g;
 const asBreakpoint = measure => measure.endsWith('rem') ? `${Math.round(parseFloat(measure) * 10)}px` : measure;
 
 /**
+ * @param {import('postcss').AtRule} query
+ * @returns {boolean}
+ */
+const asksAContainer = ({name}) => /^container$/i.test(name);
+
+/**
  * A media query, an import's included, reads rem at the initial 16px, not the root's 10px, so its rem can't be read.
  * A container query reads it at the root's, so there a calc() of one px and one rem length is read as their sum.
  * @param {import('postcss').AtRule} query
  * @returns {(feature: string) => boolean}
  */
-const readableIn = ({name}) => feature => not(/\.\d{2,}rem\b/.test(feature)) && (/^container$/i.test(name)
+const readableIn = query => feature => not(/\.\d{2,}rem\b/.test(feature)) && (asksAContainer(query)
   ? aReadableBreakpoint.test(feature) || summedBreakpoint.test(feature)
   : aReadableBreakpoint.test(feature) && not(/\drem\b/.test(feature)));
 
 /**
  * @param {string} feature
- * @returns {string[]}
+ * @returns {boolean}
  */
-const writtenLengthsIn = feature => [...feature.matchAll(queriedBreakpoint)]
-  .flatMap(([, ...lengths]) => lengths.filter(found => is(found)).map(asBreakpoint));
+const asksTheHeight = feature => /\bheight\b/.test(feature);
 
 /**
- * @param {string} feature
- * @returns {string[]}
+ * @param {import('postcss').AtRule} query
+ * @returns {(feature: string) => boolean}
  */
-const lengthsIn = feature => maybe(feature.match(summedBreakpoint))
-  .map(([, px, rem]) => [`${Math.round(parseFloat(px) + parseFloat(rem) * 10)}px`])
-  .orElse(writtenLengthsIn(feature));
+const isAWidthInPx = query => feature => not(asksAContainer(query)) && readableIn(query)(feature)
+  && not(asksTheHeight(feature)) && is(feature.match(lengthInPx));
+
+/**
+ * @param {import('postcss').AtRule} query
+ * @returns {(feature: string) => boolean}
+ */
+const isAHeightInEm = query => feature => not(asksAContainer(query)) && readableIn(query)(feature)
+  && asksTheHeight(feature) && is(feature.match(lengthInEm));
 
 const importedSheet = /^\s*(?:url\([^)]*\)|"[^"]*"|'[^']*')/i;
 const importConditions = /(?:layer|supports)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\blayer\b/gi;
@@ -206,10 +259,26 @@ const mediaListOf = ({name, params}) => /^import$/i.test(name)
 const sizeFeaturesIn = query => parenthesizedGroupsIn(spelledOut(mediaListOf(query))).filter(isASizeFeature);
 
 /**
+ * @param {string} feature
+ * @returns {string[]}
+ */
+const measuresIn = feature => maybe(feature.match(summedBreakpoint))
+  .map(([, px, rem]) => [`${Math.round(parseFloat(px) + parseFloat(rem) * 10)}px`])
+  .orElse([...feature.matchAll(queriedBreakpoint)]
+    .flatMap(([, ...lengths]) => lengths.filter(found => is(found)).map(asBreakpoint)));
+
+/**
  * @param {import('postcss').AtRule} query
  * @returns {string[]}
  */
-const breakpointsIn = query => sizeFeaturesIn(query).filter(readableIn(query)).flatMap(lengthsIn);
+const breakpointFeaturesIn = query => sizeFeaturesIn(query).filter(readableIn(query))
+  .filter(feature => not(isAWidthInPx(query)(feature) || isAHeightInEm(query)(feature)));
+
+/**
+ * @param {import('postcss').AtRule} query
+ * @returns {string[]}
+ */
+const breakpointsIn = query => breakpointFeaturesIn(query).flatMap(measuresIn);
 
 /** @type {import('stylelint').Rule} */
 const namedBreakpointsRule = (primary, {
@@ -224,18 +293,28 @@ const namedBreakpointsRule = (primary, {
     return;
   }
   const spacing = readFileSync(breakpointsFrom, 'utf8').replace(comments, '');
-  const defined = [...spacing.matchAll(namedBreakpoint)];
+  const widths = widthsNamedIn(spacing);
+  const heights = heightsNamedIn(spacing);
   const customMedia = [...spacing.matchAll(customMediaDefinition)]
     .map(([, name, query]) => ({name, query: query.trim()}));
-  const named = defined.map(([, , px]) => `${px}px`);
+  const namedFor = (query, feature) => asksAContainer(query)
+    ? [...widths, ...heights].map(({measure}) => emAsPx(measure))
+    : (asksTheHeight(feature) ? heights : widths).map(({measure}) => measure);
   const sheet = relative(theRepo, root.source?.input.file ?? '');
   const ownBreakpoints = own[sheet] ?? [];
   const queries = queriesIn(root);
   queries.forEach(query => sizeFeaturesIn(query).filter(feature => not(readableIn(query)(feature)))
     .map(namedBreakpointsMessages.unreadable)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
-  queries.forEach(query => breakpointsIn(query)
-    .filter(found => not(named.includes(found)) && not(ownBreakpoints.includes(found)))
+  queries.forEach(query => sizeFeaturesIn(query).filter(isAWidthInPx(query))
+    .map(feature => namedBreakpointsMessages.widthInPx(feature, pxAsEm(feature)))
+    .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
+  queries.forEach(query => sizeFeaturesIn(query).filter(isAHeightInEm(query))
+    .map(feature => namedBreakpointsMessages.heightInEm(feature, emAsPx(feature)))
+    .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
+  queries.forEach(query => breakpointFeaturesIn(query)
+    .flatMap(feature => measuresIn(feature).filter(found =>
+      not(namedFor(query, feature).includes(found)) && not(ownBreakpoints.includes(found))))
     .map(namedBreakpointsMessages.stray)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   const mediaQueries = queries.filter(({name}) => /^(media|import)$/i.test(name));
@@ -262,10 +341,11 @@ const namedBreakpointsRule = (primary, {
       stylelint.utils.report({
         ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.gone(listed)
       }));
-    breakpointNames.filter(name => not(defined.some(([, found]) => found === name))).forEach(name =>
-      stylelint.utils.report({
-        ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.undefinedBreakpoint(name)
-      }));
+    const isMissingFrom = defined => name => not(defined.some(found => found.name === name));
+    [
+      ...widthNames.filter(isMissingFrom(widths)).map(name => namedBreakpointsMessages.undefinedBreakpoint(name, 'em')),
+      ...heightNames.filter(isMissingFrom(heights)).map(name => namedBreakpointsMessages.undefinedBreakpoint(name, 'px'))
+    ].forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: root, message}));
   }
 };
 namedBreakpointsRule.ruleName = namedBreakpointsName;

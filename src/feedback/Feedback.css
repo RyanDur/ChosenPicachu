@@ -125,7 +125,7 @@
   padding: var(--base);
 }
 
-@media (width <= 600px), (height <= 500px) {
+@media (width <= 37.5em), (height <= 500px) {
   .feedback-dialog {
     inset: 0;
     inline-size: 100%;

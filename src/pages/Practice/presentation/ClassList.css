@@ -13,7 +13,7 @@
     max-inline-size: var(--base-x-60);
   }
 
-  @media (width < 860px) {
+  @media (width < 53.75em) {
     .class-list-wide {
       display: none;
     }

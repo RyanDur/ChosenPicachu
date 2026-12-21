@@ -14,7 +14,7 @@
         position: relative;
     }
 
-    @media (width <= 600px) {
+    @media (width <= 37.5em) {
         overflow-x: auto;
     }
 }

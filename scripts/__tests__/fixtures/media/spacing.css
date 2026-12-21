@@ -1,10 +1,10 @@
 :root {
-  --no-gutters: 600px;
-  --nav-in-a-row: 1100px;
-  --search-under-the-title: 600px;
+  --no-gutters: 37.5em;
+  --nav-in-a-row: 68.75em;
+  --search-under-the-title: 37.5em;
   --room-to-stand-open: 600px;
-  --phone-held-upright: 600px;
-  --phone-on-its-side: 1100px;
+  --phone-held-upright: 37.5em;
+  --phone-on-its-side: 500px;
 }
 
-@custom-media --phone (width <= 600px), (width <= 1100px) and (height <= 600px);
+@custom-media --phone (width <= 37.5em), (width <= 68.75em) and (height <= 600px);

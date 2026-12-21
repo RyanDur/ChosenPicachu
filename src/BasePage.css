@@ -147,7 +147,7 @@
   grid-row: 1 / -1;
 }
 
-@media (width > 1547px) {
+@media (width > 96.6875em) {
   #root {
     --side-room: minmax(0, 1fr);
 
@@ -183,13 +183,13 @@
   }
 }
 
-@media (width > 1547px) and (height > 600px) {
+@media (width > 96.6875em) and (height > 600px) {
   #root.pushed-last {
     transition: grid-template-columns var(--panel-push-duration) ease;
   }
 }
 
-@media (width <= 1547px) {
+@media (width <= 96.6875em) {
   #root {
     grid-template-columns: max-content 1fr var(--base-x-16_75);
     grid-template-areas:
@@ -328,7 +328,7 @@
   }
 }
 
-@media (600px < width <= 1100px) and (height > 600px) {
+@media (37.5em < width <= 68.75em) and (height > 600px) {
   #root .side-nav {
     width: 100%;
     flex-direction: row;
@@ -365,7 +365,7 @@
   }
 }
 
-@media (600px < width <= 1100px) and (height > 600px) {
+@media (37.5em < width <= 68.75em) and (height > 600px) {
   #root .rail:has(.feedback-item) {
     --paths-and-feedback: 9;
 
@@ -424,7 +424,7 @@
   }
 }
 
-@media (width <= 600px) {
+@media (width <= 37.5em) {
   #root .app-header {
     padding-block-start: var(--base);
     grid-template-columns: 1fr;
@@ -446,13 +446,13 @@
 }
 
 @media not (pointer: coarse) {
-  @media (width > 1100px) {
+  @media (width > 68.75em) {
     :root {
       --frame-reach: calc(var(--header-block) + var(--base));
     }
   }
 
-  @media (600px < width <= 1100px) and (height > 600px) {
+  @media (37.5em < width <= 68.75em) and (height > 600px) {
     :root {
       --frame-reach: calc(var(--header-block) + var(--filter-block) + var(--base) * 2);
     }
@@ -462,7 +462,7 @@
     }
   }
 
-  @media (width > 1100px), (600px < width <= 1100px) and (height > 600px) {
+  @media (width > 68.75em), (37.5em < width <= 68.75em) and (height > 600px) {
     :root {
       --bars-reach-start: var(--frame-reach);
     }
@@ -494,7 +494,7 @@
   }
 }
 
-@media (width > 1100px) {
+@media (width > 68.75em) {
   #root .rail {
     grid-area: nav / nav / feedback / feedback;
     align-self: start;
@@ -505,7 +505,7 @@
 }
 
 @media not (pointer: coarse) {
-  @media (width > 1100px) {
+  @media (width > 68.75em) {
     #root {
       .rail,
       .filter {
@@ -526,7 +526,7 @@
 }
 
 @media not (pointer: coarse) {
-  @media (600px < width <= 1100px) and (height > 600px) {
+  @media (37.5em < width <= 68.75em) and (height > 600px) {
     #root {
       .rail {
         z-index: 2;

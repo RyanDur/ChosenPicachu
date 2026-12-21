@@ -38,7 +38,7 @@
   }
 }
 
-@media (600px < width <= 760px) and (height > 600px) {
+@media (37.5em < width <= 47.5em) and (height > 600px) {
   :root:has(.demo-tabs) {
     --tab-bar-stuck-reach: 0px;
   }

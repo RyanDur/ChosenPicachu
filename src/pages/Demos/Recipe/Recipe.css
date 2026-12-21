@@ -68,7 +68,7 @@
     flex-basis: 100%;
   }
 
-  @media (width <= 600px) {
+  @media (width <= 37.5em) {
     .step {
       padding-inline-start: calc(var(--base-x-2_5) + var(--base));
 

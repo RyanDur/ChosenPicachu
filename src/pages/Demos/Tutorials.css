@@ -53,7 +53,7 @@
       display: none;
     }
 
-    @media (width <= 600px) {
+    @media (width <= 37.5em) {
       display: block;
 
       .tutorial-headings {
