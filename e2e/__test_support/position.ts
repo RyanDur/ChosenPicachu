@@ -24,6 +24,7 @@ export const positionExhibit = (page: Page) => {
   const parentPills = pillSwitch(page, 'And its parent is');
   const whereSecondWent = exhibit.getByRole('status', {name: 'where Second went'});
   const shownOnceChosen = async (pill: Locator, choose: () => Promise<void>): Promise<void> => {
+    await siteFrame(page).hydrated();
     if (await pill.isChecked()) return;
     const before = await whereSecondWent.textContent() ?? '';
     await choose();
