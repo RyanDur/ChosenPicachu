@@ -172,6 +172,12 @@ describe('which players are around', () => {
     expect(await around('ana', 'nobody')).toEqual([['ana', 'offline']]);
   });
 
+  test('should say Lichess did not answer when it refuses, since no sign-in was sent to end', async () => {
+    refusesAt(status, 401);
+
+    expect(await around('ana')).toBe('silent');
+  });
+
   test('should say Lichess is busy', async () => {
     refusesAt(status, 429);
 

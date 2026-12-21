@@ -43,6 +43,14 @@ describe('what was said before the page opened', () => {
     expect((await read).either((): unknown => 'read', why => why)).toBe('unreadable');
   });
 
+  test('should be missing because it cannot be read when Lichess answers with a page', async () => {
+    const chat = lichessChat.askedAt(lichess);
+    const read = reads();
+    await chat.answersWithAPage(1);
+
+    expect((await read).either((): unknown => 'read', why => why)).toBe('unreadable');
+  });
+
   test('should be missing because Lichess did not answer when it fails', async () => {
     expect(await whyNot(502)).toBe('silent');
   });

@@ -6,7 +6,8 @@ export type WhyNotKnown = 'signInEnded' | 'busy' | 'silent' | 'unreadable';
 const reasons: Partial<Record<HTTPError, WhyNotKnown>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
-  [HTTPError.CANNOT_DECODE]: 'unreadable'
+  [HTTPError.CANNOT_DECODE]: 'unreadable',
+  [HTTPError.JSON_BODY_ERROR]: 'unreadable'
 };
 
 const from = (error: HTTPError): WhyNotKnown => maybe(reasons[error]).orElse('silent');

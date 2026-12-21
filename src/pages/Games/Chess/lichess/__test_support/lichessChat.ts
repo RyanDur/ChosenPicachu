@@ -23,6 +23,7 @@ const askedAt = (lichess: string) => {
     tokens,
     answers: (time: number, lines: readonly Line[]): Promise<void> => answered(time, HttpResponse.json(lines)),
     answersOddly: (time: number): Promise<void> => answered(time, HttpResponse.json({chat: 'none'})),
+    answersWithAPage: (time: number): Promise<void> => answered(time, HttpResponse.html('<h1>Lichess</h1>')),
     refuses: (time: number, status: number): Promise<void> =>
       answered(time, HttpResponse.json({error: 'no'}, {status})),
     goesSilent: (time: number): Promise<void> => answered(time, HttpResponse.error())
