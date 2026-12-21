@@ -32,7 +32,6 @@ const readsWithAReason = [
 const owedReadsByScript = [
   'e2e/__test_support/accordions.ts',
   'e2e/__test_support/motion.ts',
-  'e2e/__test_support/terms.ts'
 ];
 
 const shape = {

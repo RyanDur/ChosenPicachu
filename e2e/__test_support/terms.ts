@@ -13,29 +13,6 @@ export const terms = (page: Page) => {
   return {
     definedOnThePart: (exhibit: string, term: string): Promise<DefinedTerm> =>
       termIn(page.getByRole('region', {name: exhibit, exact: true}), term),
-    timesShut: async (definition: Locator): Promise<() => Promise<number>> => {
-      const shut = await definition.evaluateHandle(shown => {
-        const times = {closed: 0};
-        shown.addEventListener('beforetoggle', event => {
-          if (event instanceof ToggleEvent && event.newState === 'closed') times.closed++;
-        });
-        return times;
-      });
-      return () => shut.evaluate(times => times.closed);
-    },
-    whatHappened: async (word: Locator, definition: Locator): Promise<() => Promise<string>> => {
-      const seen = await word.evaluateHandle(term => {
-        const happened: string[] = [];
-        for (const type of ['pointerdown', 'pointerup', 'focus', 'click']) {
-          term.addEventListener(type, () => happened.push(`term ${type}`));
-        }
-        document.addEventListener('keydown', ({key}) => happened.push(`${key} keydown`), true);
-        return happened;
-      });
-      await definition.evaluate((shown, happened) => shown.addEventListener('beforetoggle', event => {
-        if (event instanceof ToggleEvent) happened.push(`definition ${event.newState}`);
-      }), seen);
-      return () => seen.evaluate(happened => happened.join(' → '));
-    }
+    elsewhere: page.getByRole('heading', {level: 2, name: 'Watch the market live', exact: true})
   };
 };
