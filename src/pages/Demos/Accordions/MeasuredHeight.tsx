@@ -151,8 +151,8 @@ export const MeasuredHeight: FC = () => {
                 each. So the script measures the panel and pins its start with no frame showing in
                 between. <code className="monospaced">reducers.from</code> makes the reducer
                 from its cases. The reducer reads the action’s <code className="monospaced">type</code> and runs the
-                case named for it with the panel and the action, and TypeScript refuses the call when an action has no
-                case.</p>
+                case named for it with the panel and the action, and TypeScript
+                refuses <code className="monospaced">reducers.from</code> when an action has no case.</p>
               <Snippet label="TS" lines={lines.fromTheExhibit([
                 ...carve.unit(panelSource, 'const motionOnPress'), lines.blank,
                 ...carve.unit(panelSource, 'const panelChange = {'), lines.blank,
