@@ -48,7 +48,6 @@ const owedReadsByScript = [
   'e2e/__test_support/site.ts',
   'e2e/__test_support/stacking.ts',
   'e2e/__test_support/terms.ts',
-  'e2e/__test_support/z-index.ts',
   'e2e/feedback.e2e.ts',
   'e2e/gallery.e2e.ts'
 ];
