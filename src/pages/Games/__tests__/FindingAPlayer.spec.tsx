@@ -520,6 +520,17 @@ describe('following a player found on Lichess', () => {
     expect(await friendsTab.followButton('irisviel')).toBeVisible();
   });
 
+  test('should say Lichess did not add a player whose account is gone', async () => {
+    lichessSearch.followIsRefused(404);
+    opensOnIris();
+
+    await friendsTab.follows('iris_moreau');
+
+    expect(await signIn.says(
+      'Lichess did not add iris_moreau to the players you follow. They may not accept followers.'
+    )).toBeVisible();
+  });
+
   test('should say the player may not have been added when Lichess does not answer', async () => {
     lichessSearch.followIsRefused(500);
     opensOnIris();
