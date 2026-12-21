@@ -41,7 +41,8 @@ export const WaitingChallenge: FC<WaitingChallengeProps> = ({challenge}) => {
     </ul>
     {has(whyNotPlayed) && <p className="paragraph">{notPlayedSaid[whyNotPlayed]}</p>}
     <section className="waiting-answers">
-      {not(has(whyNotPlayed)) && <button type="button" aria-describedby={whoId} aria-disabled={isAsking}
+      {not(has(whyNotPlayed)) && <button type="button" aria-describedby={whoId}
+        aria-disabled={isAsking || waiting.waitsOnAnAccept(held)}
         onClick={() => accepts(challenge)} className={acceptLook}>Accept</button>}
       <button type="button" aria-describedby={whoId} aria-disabled={isAsking}
         onClick={() => declines(challenge)} className={declineLook}>Decline</button>

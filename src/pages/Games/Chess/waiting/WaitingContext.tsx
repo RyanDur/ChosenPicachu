@@ -39,8 +39,9 @@ export const WaitingContext: FC<PropsWithChildren> = ({children}) => {
       .onFailure(why => dispatch(waiting.notAnswered(player, challenge, why)));
   };
 
-  const accepts = (challenge: IncomingChallenge): void =>
-    asks(challenge, 'accept', () => acceptsChallenge(challenge.id), waiting.accepted(player, challenge));
+  const accepts = (challenge: IncomingChallenge): void => waiting.waitsOnAnAccept(held)
+    ? undefined
+    : asks(challenge, 'accept', () => acceptsChallenge(challenge.id), waiting.accepted(player, challenge));
 
   const declines = (challenge: IncomingChallenge, reason?: DeclineReason): void =>
     asks(challenge, 'decline', () => declinesChallenge(challenge.id, reason),

@@ -67,6 +67,18 @@ describe('accepting a challenge', () => {
     expect(accepting.sent).toHaveLength(1);
   });
 
+  test('should leave every other Accept unpressable while Lichess answers one', async () => {
+    const {stream, accepting, games} = await accepts();
+    stream.sends(sentChallenges.waiting({id: 'f1sT2aVr', from: 'iris_mori'}));
+    expect(await challengesWaiting.button('Accept', 'iris_mori')).toHaveAttribute('aria-disabled', 'true');
+
+    await challengesWaiting.presses('Accept', 'iris_mori');
+
+    await accepting.takes();
+    await games.live();
+    expect(accepting.sent).toEqual(['Xe0KZgVJ']);
+  });
+
   test('should open the game as soon as it starts, and not again when Lichess answers', async () => {
     const {stream, accepting, games} = await accepts();
 
