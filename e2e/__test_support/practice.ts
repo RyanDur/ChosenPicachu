@@ -13,10 +13,8 @@ export const practicePage = (page: Page) => {
     drawingsShownIn: (figure: Locator): Locator => figure.getByRole('img', {includeHidden: true})
       .or(figure.getByRole('presentation', {includeHidden: true}))
       .filter({visible: true}),
-    readWithTheStylesOff: (): Promise<void> => page.evaluate(() => {
-      [...document.styleSheets].forEach(sheet => {
-        sheet.disabled = true;
-      });
-    })
+    arrivesWithItsStylesOff: async (): Promise<void> => {
+      await page.route('**/*.css', route => route.fulfill({contentType: 'text/css', body: ''}));
+    }
   };
 };

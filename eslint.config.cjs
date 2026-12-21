@@ -44,7 +44,6 @@ const owedReadsByScript = [
   'e2e/__test_support/motion.ts',
   'e2e/__test_support/popover-exhibit.ts',
   'e2e/__test_support/position.ts',
-  'e2e/__test_support/practice.ts',
   'e2e/__test_support/site.ts',
   'e2e/__test_support/stacking.ts',
   'e2e/__test_support/terms.ts',
