@@ -5,21 +5,25 @@ import {Rest} from './minuteOfRest';
 
 type Last = Result.Async<void, never>;
 
+type Ask = <T>(send: () => Result.Async<T, HTTPError>) => Result.Async<T, HTTPError>;
+
 export type Requests = {
-  readonly ask: <T>(send: () => Result.Async<T, HTTPError>) => Result.Async<T, HTTPError>;
+  readonly ask: Ask;
+  readonly askWithoutResting: Ask;
 };
 
 const settled = (): Last => asyncSuccess<void, never>(undefined);
 
 export const requests = (rest: Rest): Requests => {
   const line = store<Last, Last>({slice: {initial: settled(), reduce: (_, last) => last}});
+  const inLine = <T>(send: () => Result.Async<T, HTTPError>): Result.Async<T, HTTPError> => {
+    const answer = line.state
+      .mBind(() => rest.isOn() ? asyncFailure<HTTPError, T>(HTTPError.TOO_MANY_REQUESTS) : send());
+    line.dispatch(answer.either(settled, settled));
+    return answer;
+  };
   return {
-    ask: <T>(send: () => Result.Async<T, HTTPError>) => {
-      const answer = line.state
-        .mBind(() => rest.isOn() ? asyncFailure<HTTPError, T>(HTTPError.TOO_MANY_REQUESTS) : send())
-        .onFailure(rest.told);
-      line.dispatch(answer.either(settled, settled));
-      return answer;
-    }
+    ask: send => inLine(send).onFailure(rest.told),
+    askWithoutResting: inLine
   };
 };
