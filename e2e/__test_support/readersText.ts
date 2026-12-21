@@ -1,8 +1,15 @@
-import type {Page} from '@playwright/test';
+import type {LaunchOptions} from '@playwright/test';
+
+type Engine = 'chromium' | 'firefox' | 'webkit';
+
+const asked: Record<Engine, (standard: number) => LaunchOptions> = {
+  chromium: standard => ({args: [`--blink-settings=defaultFontSize=${standard}`]}),
+  firefox: standard => ({
+    firefoxUserPrefs: {'font.size.variable.x-western': standard, 'font.size.variable.x-unicode': standard}
+  }),
+  webkit: () => ({})
+};
 
 export const readersText = {
-  isSetTo: async (page: Page, standard: number): Promise<void> => {
-    const devtools = await page.context().newCDPSession(page);
-    await devtools.send('Page.setFontSizes', {fontSizes: {standard}});
-  }
+  setTo: (standard: number, browserName: Engine): LaunchOptions => asked[browserName](standard)
 };
