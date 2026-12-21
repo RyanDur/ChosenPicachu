@@ -84,7 +84,10 @@ for (const build of accordions.measuredBuilds) {
     await part.openByKeyboard();
     await settlesWithinRounding(() => textBelowItsFold(part));
 
-    await accordions.tab(page).fromItsBarClosesThenOpensTheFirstPart(build);
+    await accordions.tab(page).shutsTheFirstPartFromItsBar(build);
+    await expect.poll(part.isOpen).toBe(false);
+    await expect.poll(() => textBelowItsFold(part)).toBeGreaterThan(layoutRounding);
+    await part.openByKeyboard();
     await settlesWithinRounding(() => textBelowItsFold(part));
     await page.setViewportSize({width: 390, height: 900});
 
