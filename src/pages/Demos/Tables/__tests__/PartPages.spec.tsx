@@ -168,6 +168,14 @@ describe('the tables tab’s parts, each on its own page', () => {
       .toEqual([['Let’s build this feature', demosAt('z-index/lets-build-this-feature')]]);
   });
 
+  test('the need’s page should say unions.someCaseOf comes from the charts part that defines it', async () => {
+    render(<TestApp at={theNeedsPage}/>);
+
+    await tablesTab.place();
+
+    expect(tablesTab.buildsOn()).toHaveTextContent('Maybe and unions.someCaseOf from its Open a socket part');
+  });
+
   test('the need’s page should link unions.caseOf to the accordions part that defines it', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
