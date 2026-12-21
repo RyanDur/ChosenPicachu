@@ -119,8 +119,6 @@ const reduce = (held: Waiting, change: WaitingChange): Waiting =>
 
 const sentBy = (challenge: IncomingChallenge): string => `${nameOf(challenge, 'Another player')} challenges you`;
 
-const arrivalSaid = ({arrived}: Waiting): string => maybe(arrived).map(challenge => `${sentBy(challenge)}.`).orElse('');
-
 const counted = (count: number): string => count === 1 ? '1 challenge waiting' : `${count} challenges waiting`;
 
 // Lichess closes a stream now and then, and the first try after it mostly opens the next
@@ -153,7 +151,6 @@ export const waiting = {
   notAnswered: (player: string, challenge: IncomingChallenge, why: WhyNotAnswered): WaitingChange =>
     ({type: 'notAnswered', player, challenge, why}),
   sentBy,
-  arrivalSaid,
   counted,
   isBehind,
   isAsking,
