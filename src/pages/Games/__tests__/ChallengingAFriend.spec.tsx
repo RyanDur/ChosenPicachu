@@ -395,8 +395,10 @@ describe('the names in the player’s list, on the New game card', () => {
   test('should not be asked for while the game is against the computer', async () => {
     const {asked, next} = followedPlayers.areHeld();
     await signIn.signsIn(true);
+    await newGame.forOnePlayer();
 
     expect(asked()).toEqual([]);
+    await newGame.forTwoPlayers();
     await newGame.online();
     await next();
     expect(asked()).toHaveLength(1);
