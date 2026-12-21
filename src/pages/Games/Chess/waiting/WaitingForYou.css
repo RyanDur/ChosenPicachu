@@ -1,6 +1,4 @@
 .waiting-challenges {
-  --card-border: var(--hairline-x-2);
-
   .not-played-here { grid-area: standing; }
 
   .waiting-said {
