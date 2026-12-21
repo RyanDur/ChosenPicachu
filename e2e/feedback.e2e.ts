@@ -97,11 +97,13 @@ test('an empty note is not sent, and the reader is put on the field it needs, wh
   await feedback.reach.press('Enter');
 
   await expect(feedback.words).toBeFocused();
+  await feedback.words.press('Enter');
   await expect(feedback.dialog).toBeVisible();
   await feedback.words.pressSequentially('The sort menu hides behind the header.');
   await feedback.reach.press('Enter');
   await expect(feedback.status).toContainText('Sent.');
   expect(posted).toHaveLength(1);
+  expect(posted[0].variables.body).toContain('The sort menu hides behind the header.');
 });
 
 const enterSendsOntoSent = async (page: Page, field: 'words' | 'reach'): Promise<void> => {
