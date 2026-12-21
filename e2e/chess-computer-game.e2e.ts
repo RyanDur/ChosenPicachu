@@ -192,10 +192,10 @@ test('a player sets a clock in its menu, and finds it on the card of the game', 
   await opens(page, 'games/');
   await playerSeat.signsIn(page);
 
-  await chessDashboard.clock(page, '15 minutes each').click();
+  await chessDashboard.clockSetTo(page, '15 minutes each').click();
   await chessDashboard.startingTime(page).fill('10');
   await chessDashboard.closesTheClock(page);
-  await expect(chessDashboard.clock(page, '10 minutes each')).toBeVisible();
+  await expect(chessDashboard.clockSetTo(page, '10 minutes each')).toBeVisible();
   await startsAGame(page);
   await page.goBack();
 
