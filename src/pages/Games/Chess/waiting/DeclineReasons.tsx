@@ -1,6 +1,7 @@
 import {FC, useId} from 'react';
 import {Entry, Item, Menu} from '@components/Menu';
 import type {DeclineReason} from '../lichess';
+import {declineLook} from './declineLook';
 import {useChallengeWaiting} from './useChallengeWaiting';
 
 const reasons: readonly {readonly reason: DeclineReason; readonly said: string}[] = [
@@ -17,7 +18,7 @@ export const DeclineReasons: FC<DeclineReasonsProps> = ({describedBy}) => {
   return <>
     <button type="button" popoverTarget={isAsking ? undefined : menuId} aria-label="Decline with a reason"
       aria-describedby={describedBy} aria-disabled={isAsking}
-      className="waiting-answer club-dimmable card hairline-outline rounded-corners paragraph attentive reachable">
+      className={declineLook}>
       with a reason<span className="waiting-arrow" aria-hidden="true">▾</span></button>
     <Menu id={menuId} popover="auto" aria-label="Decline with a reason"
       className="decline-reasons card rounded-corners lifted">

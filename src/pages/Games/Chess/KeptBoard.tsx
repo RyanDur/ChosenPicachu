@@ -4,6 +4,7 @@ import {classes} from '@components';
 import {CarriedLink} from '@navigation/carried-link';
 import {useStillGame} from './Context';
 import {BoardDiagram} from './BoardDiagram';
+import {boardTagLook} from './boardTagLook';
 import {chessPlaces} from './chessPlaces';
 import {copyings, useCopying} from './copying';
 import {CopyToYourBoards} from './CopyToYourBoards';
@@ -31,7 +32,7 @@ export const KeptBoard: FC = () => {
     <h5 className="paragraph bold">{gameSetUp.title(kind)}</h5>
     <ul className="board-tags" aria-label="How this game was set up">
       {tags.map(tag =>
-        <li key={tag} className="board-tag card club-outlined round-ended caption">{tag}</li>)}
+        <li key={tag} className={boardTagLook}>{tag}</li>)}
     </ul>
     {hasEnded
       ? <p className="paragraph bold" id={standingId}>{said}</p>
