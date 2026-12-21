@@ -32,7 +32,6 @@ export const owedPageObjects = {
     'e2e/table-parts.e2e.ts',
     'e2e/table-worlds.e2e.ts',
     'e2e/terms.e2e.ts',
-    'e2e/users.e2e.ts',
     'e2e/z-index-banner.e2e.ts',
     'e2e/z-index-parts.e2e.ts',
     'e2e/z-index-popover.e2e.ts'

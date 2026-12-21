@@ -1,5 +1,6 @@
 import type {Page} from '@playwright/test';
 import {boxOf} from './box';
+import {dragSortTable} from './drag-sort';
 
 export type Person = {
   readonly firstName: string;
@@ -16,8 +17,8 @@ export const usersPage = (page: Page) => {
   const home = form.getByRole('group', {name: /^home address$/i});
   const site = page.getByRole('navigation', {name: 'site'});
   const names = page.getByRole('table').getByRole('rowheader');
-  const roster = page.getByRole('region', {name: 'User Candidates'});
-  const columns = roster.getByRole('columnheader');
+  const candidates = page.getByRole('region', {name: 'User Candidates'});
+  const columns = candidates.getByRole('columnheader');
   const firstRowActions = page.getByRole('button', {name: /^Actions for /}).first();
   const homeState = home.getByLabel(/^State/);
   const addButton = form.getByRole('button', {name: 'Add'});
@@ -34,6 +35,8 @@ export const usersPage = (page: Page) => {
   return {
     sameAsHome: form.getByRole('checkbox', {name: 'Same as Home'}),
     names,
+    roster: dragSortTable(page, candidates),
+    alert: page.getByRole('alert'),
     firstRowActions,
     actionsOf: async (toggle = firstRowActions) => page.getByLabel(`${await toggle.getAttribute('aria-label')}, chosen`),
     viewTheFirstRow: async (): Promise<void> => {
