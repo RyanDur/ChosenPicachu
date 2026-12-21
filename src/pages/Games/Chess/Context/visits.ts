@@ -1,5 +1,5 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import {Game, GoneBack} from '../model';
 
 type Moves = Game['moves'];
@@ -41,13 +41,13 @@ const stoppedAt = (visit: Visit, upTo: number, during: Happening): Visit => ({..
   during
 }});
 
-const reduce = (visit: Visit, change: VisitChange): Visit => unions.caseOf(change, 'type', {
-  visited: ({visit: next}): Visit => next,
-  readdressed: ({key, asked}): Visit => ({...visit, key, asked}),
-  wentTo: ({upTo, saidByTheSlider, moves, during}): Visit => ({...visit, goneTo: {
+const reduce = reducers.from<Visit, VisitChange>({
+  visited: (_, {visit: next}): Visit => next,
+  readdressed: (visit, {key, asked}): Visit => ({...visit, key, asked}),
+  wentTo: (visit, {upTo, saidByTheSlider, moves, during}): Visit => ({...visit, goneTo: {
     upTo, steppedForward: upTo === moveShown(visit, moves) + 1, saidByTheSlider, during
   }}),
-  started: ({moves, during}): Visit => {
+  started: (visit, {moves, during}): Visit => {
     const at = moveShown(visit, moves);
     return {...visit, goneTo: {
       upTo: at === moves.length ? 0 : at,
@@ -57,7 +57,7 @@ const reduce = (visit: Visit, change: VisitChange): Visit => unions.caseOf(chang
       playingThrough: {moves, millisecondsUntilTheNextMove: millisecondsUntilTheFirstMove}
     }};
   },
-  playedOn: ({moves, during}): Visit => {
+  playedOn: (visit, {moves, during}): Visit => {
     const at = moveShown(visit, moves);
     return at === moves.length ? stoppedAt(visit, at, during) : {...visit, goneTo: {
       upTo: at + 1,
@@ -67,7 +67,7 @@ const reduce = (visit: Visit, change: VisitChange): Visit => unions.caseOf(chang
       playingThrough: {moves, millisecondsUntilTheNextMove: millisecondsBetweenMoves}
     }};
   },
-  stopped: ({moves, during}): Visit => stoppedAt(visit, moveShown(visit, moves), during)
+  stopped: (visit, {moves, during}): Visit => stoppedAt(visit, moveShown(visit, moves), during)
 });
 
 const visited = (visit: Visit): VisitChange => ({type: 'visited', visit});

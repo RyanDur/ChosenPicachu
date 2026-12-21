@@ -1,4 +1,4 @@
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 
 type Answer = 'copied' | 'refused';
 
@@ -10,9 +10,9 @@ export type DeskCopyChange = Asked | Answered;
 
 const unasked: DeskCopy = {outcome: 'unasked', press: 0};
 
-const reduce = (copy: DeskCopy, change: DeskCopyChange): DeskCopy => unions.caseOf(change, 'type', {
-  asked: ({press}): DeskCopy => ({outcome: 'asked', press}),
-  answered: ({press, answer}): DeskCopy => press === copy.press ? {...copy, outcome: answer} : copy
+const reduce = reducers.from<DeskCopy, DeskCopyChange>({
+  asked: (_, {press}): DeskCopy => ({outcome: 'asked', press}),
+  answered: (copy, {press, answer}): DeskCopy => press === copy.press ? {...copy, outcome: answer} : copy
 });
 
 export const deskCopy = {

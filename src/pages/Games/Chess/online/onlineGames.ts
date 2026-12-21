@@ -1,4 +1,4 @@
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import {GamesListed, WhyMissing} from '../lichess';
 
 export type OnlineGames = {readonly player: string} & (
@@ -15,10 +15,10 @@ export type OnlineGamesChange = {readonly player: string} & (
 
 const asking = (player: string): OnlineGames => ({type: 'asking', player});
 
-const reduce = (_: OnlineGames, change: OnlineGamesChange): OnlineGames => unions.caseOf(change, 'type', {
-  asked: ({player}): OnlineGames => asking(player),
-  listed: ({player, games, askedAt}): OnlineGames => ({type: 'listed', player, games, askedAt}),
-  notListed: ({player, why}): OnlineGames => ({type: 'notListed', player, why})
+const reduce = reducers.from<OnlineGames, OnlineGamesChange>({
+  asked: (_, {player}): OnlineGames => asking(player),
+  listed: (_, {player, games, askedAt}): OnlineGames => ({type: 'listed', player, games, askedAt}),
+  notListed: (_, {player, why}): OnlineGames => ({type: 'notListed', player, why})
 });
 
 const asked = (player: string): OnlineGamesChange => ({type: 'asked', player});

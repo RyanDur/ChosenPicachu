@@ -1,5 +1,5 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import {Measures} from '../../../../Market';
 import {NumbersShown} from '../../../../ReaderSettings';
 import {pressedNumber, PressedNumber} from '../../../pressedNumber';
@@ -24,12 +24,12 @@ const waitingRows = marketSnapshot.waitingRows;
 
 const initial: ShownNumbers = {market: {rows: waitingRows, busy: true, refused: false}, numbers: 'market'};
 
-const reduce = (shown: ShownNumbers, action: ShownNumbersAction): ShownNumbers => unions.caseOf(action, 'type', {
-  marketAnswered: ({rows}): ShownNumbers => ({...shown, market: {rows, busy: false, refused: false}}),
-  marketRefused: (): ShownNumbers => ({...shown, market: {rows: waitingRows, busy: false, refused: true}}),
-  noMarketToAsk: (): ShownNumbers => ({...shown, market: {rows: waitingRows, busy: false, refused: false}}),
-  readerChose: ({numbers}): ShownNumbers => ({...shown, numbers}),
-  numberPressed: ({pressed}): ShownNumbers => ({...shown, pressed})
+const reduce = reducers.from<ShownNumbers, ShownNumbersAction>({
+  marketAnswered: (shown, {rows}): ShownNumbers => ({...shown, market: {rows, busy: false, refused: false}}),
+  marketRefused: (shown): ShownNumbers => ({...shown, market: {rows: waitingRows, busy: false, refused: true}}),
+  noMarketToAsk: (shown): ShownNumbers => ({...shown, market: {rows: waitingRows, busy: false, refused: false}}),
+  readerChose: (shown, {numbers}): ShownNumbers => ({...shown, numbers}),
+  numberPressed: (shown, {pressed}): ShownNumbers => ({...shown, pressed})
 });
 
 const snapshotOf = ({market, numbers}: ShownNumbers): Snapshot => numberSets.shown(numbers, market);

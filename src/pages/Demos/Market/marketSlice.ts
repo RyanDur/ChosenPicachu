@@ -10,7 +10,7 @@ import {Tally, tradeTotals} from './trade-totals';
 import {recentTrades} from './recent-trades';
 import {MarketAction} from './marketActions';
 import {heldTrades} from './held-trades';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 
 export type HistoryStatus = 'waiting' | 'arrived' | 'refused' | 'unasked';
 
@@ -73,10 +73,10 @@ const historyArrived = (trades: TradesState, history: readonly Trade[]): TradesS
   };
 };
 
-const tradesReducer = (trades: TradesState, action: MarketAction): TradesState => unions.someCaseOf(action, 'type', {
-  feedOpened: (): TradesState => ({...trades, status: 'streaming'}),
-  feedFailed: (): TradesState => ({...trades, status: 'failed'}),
-  tradesArrived: ({trades: arrived}): TradesState => settled(
+const tradesReducer = reducers.fromSome<TradesState, MarketAction>({
+  feedOpened: (trades): TradesState => ({...trades, status: 'streaming'}),
+  feedFailed: (trades): TradesState => ({...trades, status: 'failed'}),
+  tradesArrived: (trades, {trades: arrived}): TradesState => settled(
     {
       ...trades,
       trades: [...trades.trades, ...arrived].slice(-liveTrades.cap),
@@ -86,10 +86,10 @@ const tradesReducer = (trades: TradesState, action: MarketAction): TradesState =
     },
     trades.history,
     [...trades.streamed, ...arrived]),
-  historyArrived: ({trades: history}): TradesState => historyArrived(trades, history),
-  historyRefused: (): TradesState => ({...trades, historyStatus: 'refused', historySettledSinceLastDelivery: true}),
-  historyUnasked: (): TradesState => ({...trades, historyStatus: 'unasked', historySettledSinceLastDelivery: true})
-}).orElse(trades);
+  historyArrived: (trades, {trades: history}): TradesState => historyArrived(trades, history),
+  historyRefused: (trades): TradesState => ({...trades, historyStatus: 'refused', historySettledSinceLastDelivery: true}),
+  historyUnasked: (trades): TradesState => ({...trades, historyStatus: 'unasked', historySettledSinceLastDelivery: true})
+});
 
 const unaskedCandles: CandlesState = {
   [Period.hour]: periodHistory.unasked,
@@ -97,13 +97,14 @@ const unaskedCandles: CandlesState = {
   [Period.week]: periodHistory.unasked
 };
 
-const candlesReducer = (candles: CandlesState, action: MarketAction): CandlesState => unions.someCaseOf(action, 'type', {
-  candlesAsked: ({period}): CandlesState => candles[period].state === 'arrived'
+const candlesReducer = reducers.fromSome<CandlesState, MarketAction>({
+  candlesAsked: (candles, {period}): CandlesState => candles[period].state === 'arrived'
     ? candles
     : {...candles, [period]: periodHistory.loading},
-  candlesArrived: ({period, candles: arrived}): CandlesState => ({...candles, [period]: {state: 'arrived', candles: arrived}}),
-  candlesRefused: ({period}): CandlesState => ({...candles, [period]: periodHistory.unavailable})
-}).orElse(candles);
+  candlesArrived: (candles, {period, candles: arrived}): CandlesState =>
+    ({...candles, [period]: {state: 'arrived', candles: arrived}}),
+  candlesRefused: (candles, {period}): CandlesState => ({...candles, [period]: periodHistory.unavailable})
+});
 
 const arranged = arrangements.of(
   cells.measures.map(({name}) => name),

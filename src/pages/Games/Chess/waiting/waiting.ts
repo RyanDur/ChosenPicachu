@@ -1,5 +1,5 @@
 import {Maybe, maybe, not} from '@ryandur/sand';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import type {ChallengesHeard, DeclineReason, IncomingChallenge, WhyNotAnswered} from '../lichess';
 
 type Standing = 'asking' | 'busy' | 'silent';
@@ -62,9 +62,9 @@ const without = (waiting: Waiting, id: string): Waiting => ({
 const opens = (waiting: Waiting, id: string): Waiting =>
   isAccepting(waiting, id) ? {...without(waiting, id), opened: id} : waiting;
 
-const hears = (waiting: Waiting, news: ChallengesHeard): Waiting => unions.caseOf(news, 'type', {
-  heardIn: ({tab}): Waiting => ({...initial(waiting.player), isHeardInAnotherTab: tab === 'another'}),
-  waiting: ({challenges, arrived, started}): Waiting => {
+const hears = reducers.from<Waiting, ChallengesHeard>({
+  heardIn: (waiting, {tab}): Waiting => ({...initial(waiting.player), isHeardInAnotherTab: tab === 'another'}),
+  waiting: (waiting, {challenges, arrived, started}): Waiting => {
     const heard = {
       ...waiting,
       triesFailed: 0,
@@ -73,8 +73,8 @@ const hears = (waiting: Waiting, news: ChallengesHeard): Waiting => unions.caseO
     };
     return maybe(started).map(id => opens(heard, id)).orElse(heard);
   },
-  behind: (): Waiting => ({...waiting, triesFailed: waiting.triesFailed + 1}),
-  signInEnded: (): Waiting => initial(waiting.player)
+  behind: (waiting): Waiting => ({...waiting, triesFailed: waiting.triesFailed + 1}),
+  signInEnded: (waiting): Waiting => initial(waiting.player)
 });
 
 const isNotAnswered = (
@@ -104,14 +104,14 @@ const declinedSaid = (challenge: IncomingChallenge, reason?: DeclineReason): str
   return `You declined ${nameOf(challenge, 'another player')}’s challenge${told}.`;
 };
 
-const changed = (waiting: Waiting, change: WaitingChange): Waiting => unions.caseOf(change, 'type', {
-  told: ({news}): Waiting => hears(waiting, news),
+const changed = reducers.from<Waiting, WaitingChange>({
+  told: (waiting, {news}): Waiting => hears(waiting, news),
   leaves: (): Waiting => initial(''),
-  asked: ({challenge: {id}, answer}): Waiting => ({...asks(waiting, {id, answer, standing: 'asking'}), said: ''}),
-  accepted: ({challenge}): Waiting => opens(waiting, challenge.id),
-  declined: ({challenge, reason}): Waiting =>
+  asked: (waiting, {challenge: {id}, answer}): Waiting => ({...asks(waiting, {id, answer, standing: 'asking'}), said: ''}),
+  accepted: (waiting, {challenge}): Waiting => opens(waiting, challenge.id),
+  declined: (waiting, {challenge, reason}): Waiting =>
     ({...without(waiting, challenge.id), said: declinedSaid(challenge, reason)}),
-  notAnswered: ({challenge, why}): Waiting => askedOf(waiting, challenge.id)
+  notAnswered: (waiting, {challenge, why}): Waiting => askedOf(waiting, challenge.id)
     .map(asked => isNotAnswered(waiting, asked, challenge, why)).orElse(waiting)
 });
 

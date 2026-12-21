@@ -1,4 +1,5 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {WhyNotStarted} from '../lichess';
 
@@ -15,10 +16,10 @@ export type StartChange =
 
 const initial: Start = {type: 'ready'};
 
-const reduce = (_: Start, change: StartChange): Start => unions.caseOf(change, 'type', {
+const reduce = reducers.from<Start, StartChange>({
   asked: (): Start => ({type: 'asking'}),
-  opened: ({id}): Start => ({type: 'opened', id}),
-  failed: ({why}): Start => ({type: 'failed', why})
+  opened: (_, {id}): Start => ({type: 'opened', id}),
+  failed: (_, {why}): Start => ({type: 'failed', why})
 });
 
 const asked = (): StartChange => ({type: 'asked'});

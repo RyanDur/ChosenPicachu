@@ -1,4 +1,5 @@
 import {maybe} from '@ryandur/sand';
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {Chat, GameNews, WhyNotTaken} from '../lichess';
 import {LineSent, Saying, saying} from './saying';
@@ -82,18 +83,18 @@ const afterNews = (held: Following, {asked, news}: Told): Following => {
   });
 };
 
-const reduce = (held: Following, change: Told | AboutALine): Following => {
-  const saidWith = (after: (said: Saying) => Saying): Following =>
-    isAbout(held, change.asked) ? {...held, saying: after(held.saying)} : held;
-  return unions.caseOf(change, 'type', {
-    told: (heard): Following => afterNews(held, heard),
-    lineTyped: ({typed}): Following => saidWith(said => saying.typing(said, typed)),
-    lineSent: ({line}): Following => saidWith(said => saying.sending(said, line)),
-    lineTaken: ({line}): Following => saidWith(said => saying.taken(said, line)),
-    lineNotTaken: ({line, why}): Following => saidWith(said => saying.notTaken(said, line, why)),
-    lineUnheard: (): Following => saidWith(saying.unheard)
-  });
-};
+const saidWith = (held: Following, asked: AboutALine['asked'], after: (said: Saying) => Saying): Following =>
+  isAbout(held, asked) ? {...held, saying: after(held.saying)} : held;
+
+const reduce = reducers.from<Following, Told | AboutALine>({
+  told: (held, heard): Following => afterNews(held, heard),
+  lineTyped: (held, {asked, typed}): Following => saidWith(held, asked, said => saying.typing(said, typed)),
+  lineSent: (held, {asked, line}): Following => saidWith(held, asked, said => saying.sending(said, line)),
+  lineTaken: (held, {asked, line}): Following => saidWith(held, asked, said => saying.taken(said, line)),
+  lineNotTaken: (held, {asked, line, why}): Following =>
+    saidWith(held, asked, said => saying.notTaken(said, line, why)),
+  lineUnheard: (held, {asked}): Following => saidWith(held, asked, saying.unheard)
+});
 
 export const following = {
   initial: askingFor({id: '', player: ''}),

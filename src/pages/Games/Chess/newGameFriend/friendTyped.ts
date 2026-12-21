@@ -1,4 +1,4 @@
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 
 type FriendTyped = {readonly visit: string; readonly unwritten?: string; readonly writing?: string};
 
@@ -12,10 +12,10 @@ const initial = (visit: string): FriendTyped => ({visit});
 const keptThroughItsOwnWrite = ({unwritten, writing}: FriendTyped, written: string): Pick<FriendTyped, 'unwritten'> =>
   writing === written ? {unwritten} : {};
 
-const reduce = (typed: FriendTyped, change: FriendTypedChange): FriendTyped => unions.caseOf(change, 'type', {
-  changedTo: ({name}): FriendTyped => ({...typed, unwritten: name}),
-  written: ({name}): FriendTyped => ({...typed, writing: name}),
-  addressChanged: ({visit, written}): FriendTyped => ({visit, ...keptThroughItsOwnWrite(typed, written)})
+const reduce = reducers.from<FriendTyped, FriendTypedChange>({
+  changedTo: (typed, {name}): FriendTyped => ({...typed, unwritten: name}),
+  written: (typed, {name}): FriendTyped => ({...typed, writing: name}),
+  addressChanged: (typed, {visit, written}): FriendTyped => ({visit, ...keptThroughItsOwnWrite(typed, written)})
 });
 
 export const friendTyped = {

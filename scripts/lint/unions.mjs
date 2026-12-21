@@ -63,8 +63,12 @@ const isMatchOn = (context, node) => node.type === 'CallExpression' &&
 const isUnionsCase = (context, callee) => (propertyNamed(callee, 'caseOf') || propertyNamed(callee, 'someCaseOf')) &&
   named(context, callee.object, 'unions');
 
+const isReducerOfCases = (context, callee) => (propertyNamed(callee, 'from') || propertyNamed(callee, 'fromSome')) &&
+  named(context, callee.object, 'reducers');
+
 /**
- * The cases a call chooses among: the third argument to unions.caseOf or unions.someCaseOf, and the second to what
+ * The cases a call chooses among: the third argument to unions.caseOf or unions.someCaseOf, the first to reducers.from
+ * or reducers.fromSome, and the second to what
  * matchOn built in this file, called at once or by the name it was given. A matcher built in another file and imported
  * is not seen here.
  * @param {import('eslint').Rule.RuleContext} context
@@ -72,6 +76,7 @@ const isUnionsCase = (context, callee) => (propertyNamed(callee, 'caseOf') || pr
  */
 const casesOf = (context, {callee, arguments: given}) => {
   if (isUnionsCase(context, callee)) return maybe(given[2]);
+  if (isReducerOfCases(context, callee)) return maybe(given[0]);
   const matched = isMatchOn(context, callee) ||
     (callee.type === 'Identifier' && definitionsOf(context, callee).some(made => isMatchOn(context, made)));
   return matched ? maybe(given[1]) : maybe();

@@ -1,5 +1,5 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import {ChartTravelChange} from './chart-travel-change';
 
 type Pushed = Readonly<Record<number, 'up' | 'down'>>;
@@ -13,20 +13,19 @@ export type ChartTravelState = {
 
 const initial: ChartTravelState = {armed: nothing(), aloft: nothing(), pointerYAtLastSeat: 0, pushed: {}};
 
-const reduce = (travel: ChartTravelState, change: ChartTravelChange): ChartTravelState =>
-  unions.caseOf(change, 'type', {
-    armed: ({at}): ChartTravelState => ({...travel, armed: some(at)}),
-    disarmed: (): ChartTravelState => ({...travel, armed: nothing()}),
-    lifted: ({at, pointer}): ChartTravelState => ({...travel, pointerYAtLastSeat: pointer, aloft: some(at)}),
-    swapped: ({held, to, pointer}): ChartTravelState => ({
-      ...travel,
-      pointerYAtLastSeat: pointer,
-      pushed: {[held]: to > held ? 'up' : 'down'},
-      aloft: some(to)
-    }),
-    released: (): ChartTravelState => ({...travel, aloft: nothing(), armed: nothing()}),
-    settled: (): ChartTravelState => ({...travel, pushed: {}})
-  });
+const reduce = reducers.from<ChartTravelState, ChartTravelChange>({
+  armed: (travel, {at}): ChartTravelState => ({...travel, armed: some(at)}),
+  disarmed: (travel): ChartTravelState => ({...travel, armed: nothing()}),
+  lifted: (travel, {at, pointer}): ChartTravelState => ({...travel, pointerYAtLastSeat: pointer, aloft: some(at)}),
+  swapped: (travel, {held, to, pointer}): ChartTravelState => ({
+    ...travel,
+    pointerYAtLastSeat: pointer,
+    pushed: {[held]: to > held ? 'up' : 'down'},
+    aloft: some(to)
+  }),
+  released: (travel): ChartTravelState => ({...travel, aloft: nothing(), armed: nothing()}),
+  settled: (travel): ChartTravelState => ({...travel, pushed: {}})
+});
 
 type ChartTravelModule = {
   initial: ChartTravelState;

@@ -1,6 +1,5 @@
 import {has, is, maybe, not, Result} from '@ryandur/sand';
-import {store} from '@components/store';
-import {unions} from '@components/unions';
+import {reducers, store} from '@components/store';
 import {ChatChange, chatChange} from './chatChange';
 import {gameChat, Learned, Said} from './gameChat';
 import {whyLinesMissing, WhyLinesMissing} from './whyLinesMissing';
@@ -57,17 +56,17 @@ const learnedFrom = (chat: Chat, answer: readonly Said[]): Matching => answer.re
 const afterTheLast = (lines: readonly Learned[], nextLearned: number): number =>
   Math.max(nextLearned, ...lines.map(({learned}) => learned + 1));
 
-const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, 'type', {
-  asked: (): Chat => ({...chat, isAsking: true, isOutdated: false}),
-  outdated: (): Chat => ({...chat, isOutdated: true}),
-  heard: ({said}): Chat => {
+const reduce = reducers.from<Chat, ChatChange>({
+  asked: (chat): Chat => ({...chat, isAsking: true, isOutdated: false}),
+  outdated: (chat): Chat => ({...chat, isOutdated: true}),
+  heard: (chat, {said}): Chat => {
     const heard: Learned = {...said, learned: chat.nextLearned};
     const nextLearned = chat.nextLearned + 1;
     return chat.isAsking
       ? {...chat, heardWhileAsking: [...chat.heardWhileAsking, heard], nextLearned}
       : {...chat, lines: [...chat.lines, heard], nextLearned};
   },
-  answered: ({lines}): Chat => {
+  answered: (chat, {lines}): Chat => {
     const {lines: answered, unmatched, nextLearned} = learnedFrom(chat, lines);
     return {
       ...initial,
@@ -76,14 +75,14 @@ const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, '
       lines: [...answered, ...unmatched.filter(line => chat.heardWhileAsking.includes(line))]
     };
   },
-  refused: ({missing}): Chat => ({
+  refused: (chat, {missing}): Chat => ({
     ...initial,
     lines: [...chat.lines, ...chat.heardWhileAsking],
     nextLearned: chat.nextLearned,
     missing,
     isWithheld: not(has(missing))
   }),
-  keptWhileWaiting: ({lines}): Chat => is(chat.lines.length || chat.heardWhileAsking.length)
+  keptWhileWaiting: (chat, {lines}): Chat => is(chat.lines.length || chat.heardWhileAsking.length)
     ? chat
     : {...chat, lines, nextLearned: afterTheLast(lines, chat.nextLearned)}
 });

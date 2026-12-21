@@ -1,6 +1,6 @@
 import {Address, NewUser, User} from '../profile';
 import {maybe} from '@ryandur/sand';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import {AddressName, DraftAction} from './draftActions';
 
 type Without<T, K extends keyof T> = T extends unknown ? Omit<T, K> : never;
@@ -39,25 +39,24 @@ const edited = (draft: Draft, user: Draft['user']): Draft => ({...draft, user});
 
 type Person = Draft['user']['person'];
 
-const reduce = (draft: Draft, action: DraftAction): Draft => {
-  const {user} = draft;
-  const personEdited = <Field extends keyof Person>(edit: Pick<Person, Field>): Draft =>
-    edited(draft, {...user, person: {...user.person, ...edit}});
-  return unions.caseOf(action, 'type', {
-    firstNameEdited: ({firstName}): Draft => personEdited({firstName}),
-    lastNameEdited: ({lastName}): Draft => personEdited({lastName}),
-    emailEdited: ({email}): Draft => personEdited({email}),
-    dateOfBirthEdited: ({dateOfBirth}): Draft => personEdited({dateOfBirth}),
-    addressEdited: ({name, address}): Draft => name === 'home'
-      ? edited(draft, {...user, homeAddress: address})
-      : {...draft, typedWork: address},
-    detailsEdited: ({details}): Draft => edited(draft, {...user, details}),
-    avatarDrawn: ({avatar}): Draft => ({...draft, user: {...user, avatar}, avatarsDrawn: draft.avatarsDrawn + 1}),
-    sameAsHomeChosen: ({sameAsHome}): Draft => ({...draft, sameAsHome}),
-    addSent: ({confirmedAdds}): Draft => ({...draft, confirmedAddsWhenSent: confirmedAdds}),
-    formReset: ({user: reset}): Draft => of(reset)
-  });
-};
+const personEdited = <Field extends keyof Person>(draft: Draft, edit: Pick<Person, Field>): Draft =>
+  edited(draft, {...draft.user, person: {...draft.user.person, ...edit}});
+
+const reduce = reducers.from<Draft, DraftAction>({
+  firstNameEdited: (draft, {firstName}): Draft => personEdited(draft, {firstName}),
+  lastNameEdited: (draft, {lastName}): Draft => personEdited(draft, {lastName}),
+  emailEdited: (draft, {email}): Draft => personEdited(draft, {email}),
+  dateOfBirthEdited: (draft, {dateOfBirth}): Draft => personEdited(draft, {dateOfBirth}),
+  addressEdited: (draft, {name, address}): Draft => name === 'home'
+    ? edited(draft, {...draft.user, homeAddress: address})
+    : {...draft, typedWork: address},
+  detailsEdited: (draft, {details}): Draft => edited(draft, {...draft.user, details}),
+  avatarDrawn: (draft, {avatar}): Draft =>
+    ({...draft, user: {...draft.user, avatar}, avatarsDrawn: draft.avatarsDrawn + 1}),
+  sameAsHomeChosen: (draft, {sameAsHome}): Draft => ({...draft, sameAsHome}),
+  addSent: (draft, {confirmedAdds}): Draft => ({...draft, confirmedAddsWhenSent: confirmedAdds}),
+  formReset: (_, {user: reset}): Draft => of(reset)
+});
 
 export const drafts: Drafts = {
   of,

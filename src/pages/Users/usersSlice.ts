@@ -1,5 +1,5 @@
 import type {Slice} from '@components/store';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import {Arrangement, arrangements} from '@components/DragSortableTable/model';
 import {User} from './profile';
 import {UsersAction} from './usersActions';
@@ -24,28 +24,26 @@ const ids = (users: readonly User[]): readonly string[] => users.map(({id}) => i
 const roster = (users: readonly User[], action: UsersAction): readonly User[] =>
   action.type === 'usersArrived' ? action.users : users;
 
-const reporting = (reports: FriendsReports, action: UsersAction): FriendsReports =>
-  unions.someCaseOf(action, 'type', {
-    friendAdded: ({userId, friendId}): FriendsReports => ({...reports, [userId]: {change: 'added', friendId}}),
-    friendRemoved: ({userId, friendId}): FriendsReports => ({...reports, [userId]: {change: 'removed', friendId}})
-  }).orElse(reports);
+const reporting = reducers.fromSome<FriendsReports, UsersAction>({
+  friendAdded: (reports, {userId, friendId}): FriendsReports => ({...reports, [userId]: {change: 'added', friendId}}),
+  friendRemoved: (reports, {userId, friendId}): FriendsReports => ({...reports, [userId]: {change: 'removed', friendId}})
+});
 
 const confirming = (count: number, action: UsersAction): number =>
   action.type === 'userAddConfirmed' ? count + 1 : count;
 
-const awaitingAdd = (inFlight: boolean, action: UsersAction): boolean => unions.someCaseOf(action, 'type', {
+const awaitingAdd = reducers.fromSome<boolean, UsersAction>({
   userAddSent: (): boolean => true,
   userAddConfirmed: (): boolean => false,
   userAddRefused: (): boolean => false
-}).orElse(inFlight);
+});
 
-const requesting = (request: RosterRequest, action: UsersAction): RosterRequest =>
-  unions.someCaseOf(action, 'type', {
-    opened: (): RosterRequest => 'waiting',
-    usersArrived: (): RosterRequest => 'arrived',
-    rosterRefused: (): RosterRequest => 'refused',
-    serverUnreachable: (): RosterRequest => 'unreachable'
-  }).orElse(request);
+const requesting = reducers.fromSome<RosterRequest, UsersAction>({
+  opened: (): RosterRequest => 'waiting',
+  usersArrived: (): RosterRequest => 'arrived',
+  rosterRefused: (): RosterRequest => 'refused',
+  serverUnreachable: (): RosterRequest => 'unreachable'
+});
 
 const seating = (arrangement: Arrangement, action: UsersAction): Arrangement =>
   arrangements.reducer(arrangement, action.type === 'usersArrived' ? arrangements.arrived(ids(action.users)) : action);

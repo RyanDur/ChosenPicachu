@@ -1,7 +1,6 @@
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import {store} from '@components/store';
-import {unions} from '@components/unions';
+import {reducers, store} from '@components/store';
 import {http, HTTPError} from '@transport';
 import {Clock} from '../clock';
 import {keptJson} from '../keptJson';
@@ -39,10 +38,10 @@ type Challenged = {readonly id: Maybe<string>; readonly isAnswered: boolean; rea
 
 const initial: Challenged = {id: nothing(), isAnswered: false, isOver: false};
 
-const reduce = (challenged: Challenged, change: ChallengedChange): Challenged => unions.caseOf(change, 'type', {
-  sent: ({id}): Challenged => ({...challenged, id: some(id)}),
-  answered: (): Challenged => ({...challenged, isAnswered: true}),
-  over: (): Challenged => ({...challenged, isOver: true})
+const reduce = reducers.from<Challenged, ChallengedChange>({
+  sent: (challenged, {id}): Challenged => ({...challenged, id: some(id)}),
+  answered: (challenged): Challenged => ({...challenged, isAnswered: true}),
+  over: (challenged): Challenged => ({...challenged, isOver: true})
 });
 
 const sent = schema.object({required: {id: schema.string}});

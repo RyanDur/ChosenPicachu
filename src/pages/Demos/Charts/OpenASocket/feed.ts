@@ -1,5 +1,5 @@
 import {Maybe, maybe, nothing} from '@ryandur/sand';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import {ChecksWritten, Connection} from '../../ReaderSettings';
 import {MadeUpMessage, madeUpFeed} from './made-up-feed';
 
@@ -49,10 +49,10 @@ const messageBrought = (connection: Connection, checksWritten: ChecksWritten): F
   ({type: 'messageBrought', connection, checksWritten});
 const connectionChanged = (connection: Connection): FeedAction => ({type: 'connectionChanged', connection});
 
-const reduce = (feed: Feed, action: FeedAction): Feed => unions.caseOf(action, 'type', {
-  messageArrived: ({checksWritten}): Feed => arrival(feed, checksWritten),
-  messageBrought: ({connection, checksWritten}): Feed => announcing(arrival(feed, checksWritten), connection),
-  connectionChanged: ({connection}): Feed => feed.announced.either(
+const reduce = reducers.from<Feed, FeedAction>({
+  messageArrived: (feed, {checksWritten}): Feed => arrival(feed, checksWritten),
+  messageBrought: (feed, {connection, checksWritten}): Feed => announcing(arrival(feed, checksWritten), connection),
+  connectionChanged: (feed, {connection}): Feed => feed.announced.either(
     lastAnnounced => lastAnnounced.connection === connection ? feed : announcing(feed, connection),
     () => heardSilently(feed, connection)
   )

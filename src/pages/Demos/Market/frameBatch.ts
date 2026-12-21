@@ -1,6 +1,5 @@
 import {Maybe, has, nothing, some} from '@ryandur/sand';
-import {store} from '@components/store';
-import {unions} from '@components/unions';
+import {reducers, store} from '@components/store';
 import type {Paints} from '@page';
 import {Trade} from './coinbase';
 import {liveTrades} from './live-trades';
@@ -27,9 +26,9 @@ const cleared = (): Holding => ({type: 'cleared'});
 
 const nothingHeld: Held = {trades: [], frame: nothing()};
 
-const holding = (state: Held, action: Holding): Held => unions.caseOf(action, 'type', {
-  tradeHeld: ({trade}): Held => ({...state, trades: [...state.trades, trade]}),
-  paintAsked: ({frame}): Held => ({...state, frame: some(frame)}),
+const holding = reducers.from<Held, Holding>({
+  tradeHeld: (state, {trade}): Held => ({...state, trades: [...state.trades, trade]}),
+  paintAsked: (state, {frame}): Held => ({...state, frame: some(frame)}),
   cleared: (): Held => nothingHeld
 });
 

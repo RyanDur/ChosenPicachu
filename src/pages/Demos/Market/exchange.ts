@@ -1,5 +1,5 @@
 import {Maybe, has, maybe, streaming} from '@ryandur/sand';
-import {store} from '@components/store';
+import {reducers, store} from '@components/store';
 import {unions} from '@components/unions';
 import type {Paints} from '@page';
 import {HTTPError} from '@transport';
@@ -122,9 +122,10 @@ const released = (): Opening => ({type: 'released'});
 
 const noFeeds: OpenFeeds = {closers: [], asked: new Map()};
 
-const opening = (state: OpenFeeds, action: Opening): OpenFeeds => unions.caseOf(action, 'type', {
-  feedsOpened: ({closers}): OpenFeeds => ({...state, closers}),
-  candlesAskedFor: ({period, close}): OpenFeeds => ({...state, asked: new Map([...state.asked, [period, close]])}),
+const opening = reducers.from<OpenFeeds, Opening>({
+  feedsOpened: (state, {closers}): OpenFeeds => ({...state, closers}),
+  candlesAskedFor: (state, {period, close}): OpenFeeds =>
+    ({...state, asked: new Map([...state.asked, [period, close]])}),
   released: (): OpenFeeds => noFeeds
 });
 

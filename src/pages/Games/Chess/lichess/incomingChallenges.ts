@@ -1,6 +1,5 @@
 import {not} from '@ryandur/sand';
-import {store} from '@components/store';
-import {unions} from '@components/unions';
+import {reducers, store} from '@components/store';
 import {HTTPError} from '@transport';
 import {challengeLines, IncomingChallenge, Sent} from './challengeLines';
 import {Rest} from './minuteOfRest';
@@ -39,17 +38,17 @@ const initial: Held = {challenges: [], sentSinceOpening: [], listing: 'first'};
 
 const holds = ({challenges}: Held, id: string): boolean => challenges.some(held => held.id === id);
 
-const reduce = (held: Held, change: WaitingChange): Held => unions.caseOf(change, 'type', {
-  sent: ({challenge}): Held => ({
+const reduce = reducers.from<Held, WaitingChange>({
+  sent: (held, {challenge}): Held => ({
     ...held,
     challenges: holds(held, challenge.id) ? held.challenges : [...held.challenges, challenge],
     sentSinceOpening: [...held.sentSinceOpening, challenge.id]
   }),
-  gone: ({id}): Held => ({...held, challenges: held.challenges.filter(challenge => challenge.id !== id)}),
-  listWhole: (): Held => ({
+  gone: (held, {id}): Held => ({...held, challenges: held.challenges.filter(challenge => challenge.id !== id)}),
+  listWhole: (held): Held => ({
     ...held, listing: 'whole', challenges: held.challenges.filter(({id}) => held.sentSinceOpening.includes(id))
   }),
-  dropped: (): Held => ({
+  dropped: (held): Held => ({
     ...held, sentSinceOpening: [], listing: held.listing === 'first' ? 'first' : 'again'
   })
 });

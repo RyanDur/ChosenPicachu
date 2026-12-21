@@ -1,3 +1,4 @@
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 
 type Answered = {readonly id: string; readonly times: number};
@@ -23,10 +24,10 @@ const times = (copying: Copying): number => unions.caseOf(copying, 'type', {
   gone: (answered): number => answered.times
 });
 
-const reduce = (copying: Copying, change: CopyingChange): Copying => unions.caseOf(change, 'type', {
-  copied: ({id}): Copying => ({type: 'copied', id, times: times(copying) + 1}),
-  refused: ({id}): Copying => ({type: 'refused', id, times: times(copying) + 1}),
-  gone: (): Copying => ({type: 'gone', times: times(copying) + 1}),
+const reduce = reducers.from<Copying, CopyingChange>({
+  copied: (copying, {id}): Copying => ({type: 'copied', id, times: times(copying) + 1}),
+  refused: (copying, {id}): Copying => ({type: 'refused', id, times: times(copying) + 1}),
+  gone: (copying): Copying => ({type: 'gone', times: times(copying) + 1}),
   cleared: (): Copying => initial
 });
 

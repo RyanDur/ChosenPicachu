@@ -1,6 +1,5 @@
 import {maybe} from '@ryandur/sand';
 import {Reducer, reducers} from '@components/store';
-import {unions} from '@components/unions';
 import {Foreign, TableAction, tableActions} from './actions';
 import {Landing, tableReports} from './report';
 import {PixelSizes, survey} from './survey';
@@ -84,38 +83,39 @@ const rowWalked = (state: TableState, walk: RowWalk): TableState => {
   return tableState.unsettle(rowsShoved(told, walk), {axis: 'row', held: row}, tableState.settlingFromSeat({x: 0, y: to > from ? -over : over}));
 };
 
-const motion = (state: TableState, action: TableAction): TableState => unions.someCaseOf(action, 'type', {
-  dropped: ({carry, from, landing}): TableState => tableState.unsettle(landed(state, carry, landing), carry, from),
-  unsettled: ({carry, from}): TableState => tableState.unsettle(state, carry, from),
-  settled: ({carry}): TableState => tableState.settle(state, carry),
-  shovedColumns: ({names, shove}): TableState => tableState.shoveColumns(state, names, shove),
-  shovedRows: ({keys, shove}): TableState => tableState.shoveRows(state, keys, shove),
-  columnMovedBeside: (beside): TableState => columnBeside(state, beside),
-  columnWalkedTo: (walk): TableState => columnWalked(state, walk),
-  rowMovedBeside: (beside): TableState => rowBeside(state, beside),
-  rowWalkedTo: (walk): TableState => rowWalked(state, walk)
-}).orElse(state);
+const motion = reducers.fromSome<TableState, TableAction>({
+  dropped: (state, {carry, from, landing}): TableState =>
+    tableState.unsettle(landed(state, carry, landing), carry, from),
+  unsettled: (state, {carry, from}): TableState => tableState.unsettle(state, carry, from),
+  settled: (state, {carry}): TableState => tableState.settle(state, carry),
+  shovedColumns: (state, {names, shove}): TableState => tableState.shoveColumns(state, names, shove),
+  shovedRows: (state, {keys, shove}): TableState => tableState.shoveRows(state, keys, shove),
+  columnMovedBeside: (state, beside): TableState => columnBeside(state, beside),
+  columnWalkedTo: (state, walk): TableState => columnWalked(state, walk),
+  rowMovedBeside: (state, beside): TableState => rowBeside(state, beside),
+  rowWalkedTo: (state, walk): TableState => rowWalked(state, walk)
+});
 
-const dragging = (state: TableState, action: TableAction): TableState => unions.someCaseOf(action, 'type', {
-  lifted: ({carry, grab}): TableState => tableState.lift(state, carry, grab),
-  drifted: ({moving}): TableState => tableState.drift(state, moving),
-  released: (): TableState => tableState.ground(state),
-  dropped: (): TableState => tableState.ground(state)
-}).orElse(state);
+const dragging = reducers.fromSome<TableState, TableAction>({
+  lifted: (state, {carry, grab}): TableState => tableState.lift(state, carry, grab),
+  drifted: (state, {moving}): TableState => tableState.drift(state, moving),
+  released: (state): TableState => tableState.ground(state),
+  dropped: (state): TableState => tableState.ground(state)
+});
 
-const widths = (state: TableState, action: TableAction): TableState => unions.someCaseOf(action, 'type', {
-  measured: ({widths, floors}): TableState => tableState.measure(state, widths, floors),
-  awoken: ({widths, floors}): TableState => tableState.awaken(state, widths, floors),
-  widthsGiven: ({widths, floors}): TableState => tableState.give(state, widths, floors),
-  widthsForgotten: (): TableState => tableState.forget(state),
-  tradedBy: ({column, neighbor, delta}): TableState => tableState.tradeBy(state, column, neighbor, delta),
-  arrowLifted: ({column}): TableState => tableState.endKeyedSizingOf(state, column),
-  handleLeft: ({column}): TableState => tableState.endKeyedSizingOf(state, column),
-  gripped: ({column, grip, pointerId}): TableState => tableState.grip(state, column, grip, pointerId),
-  handleDragged: ({column, neighbor, pointerAt}): TableState =>
+const widths = reducers.fromSome<TableState, TableAction>({
+  measured: (state, {widths, floors}): TableState => tableState.measure(state, widths, floors),
+  awoken: (state, {widths, floors}): TableState => tableState.awaken(state, widths, floors),
+  widthsGiven: (state, {widths, floors}): TableState => tableState.give(state, widths, floors),
+  widthsForgotten: (state): TableState => tableState.forget(state),
+  tradedBy: (state, {column, neighbor, delta}): TableState => tableState.tradeBy(state, column, neighbor, delta),
+  arrowLifted: (state, {column}): TableState => tableState.endKeyedSizingOf(state, column),
+  handleLeft: (state, {column}): TableState => tableState.endKeyedSizingOf(state, column),
+  gripped: (state, {column, grip, pointerId}): TableState => tableState.grip(state, column, grip, pointerId),
+  handleDragged: (state, {column, neighbor, pointerAt}): TableState =>
     tableState.dragHandle(state, column, neighbor, pointerAt),
-  handleReleased: ({column, pointerId}): TableState => tableState.ungripOf(state, column, pointerId)
-}).orElse(state);
+  handleReleased: (state, {column, pointerId}): TableState => tableState.ungripOf(state, column, pointerId)
+});
 
 const sorting = (state: TableState, action: TableAction): TableState =>
   action.type === 'sortChosen' ? {...state, report: {about: 'sort', name: action.column, direction: action.direction}} : state;

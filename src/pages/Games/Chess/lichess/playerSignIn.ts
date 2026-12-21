@@ -1,5 +1,5 @@
 import {asyncFailure, asyncSuccess, has, maybe, Maybe, not, Result} from '@ryandur/sand';
-import {store} from '@components/store';
+import {reducers, store} from '@components/store';
 import {unions} from '@components/unions';
 import type {Page} from '@page';
 import {Clock} from '../clock';
@@ -214,14 +214,14 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(page, Date.now());
   const player = store<Player, SeatChange>({slice: {
     initial: {seat: seated(read(), signedOut)},
-    reduce: (held, change) => unions.caseOf(change, 'type', {
-      answered: ({search}): Player => ({...held, answered: search}),
-      asking: (): Player => ({...held, seat: signingIn}),
-      approving: (): Player => ({...held, seat: approving(held.seat)}),
-      settled: ({signedIn}): Player => ({...held, seat: seated(signedIn, signedOut)}),
-      signedOut: (): Player => ({...held, seat: left(held.seat)}),
-      reread: ({signedIn}): Player => ({...held, seat: reread(held.seat, signedIn, signedOut)}),
-      signInEnded: ({signedIn, refusedToken}): Player =>
+    reduce: reducers.from<Player, SeatChange>({
+      answered: (held, {search}): Player => ({...held, answered: search}),
+      asking: (held): Player => ({...held, seat: signingIn}),
+      approving: (held): Player => ({...held, seat: approving(held.seat)}),
+      settled: (held, {signedIn}): Player => ({...held, seat: seated(signedIn, signedOut)}),
+      signedOut: (held): Player => ({...held, seat: left(held.seat)}),
+      reread: (held, {signedIn}): Player => ({...held, seat: reread(held.seat, signedIn, signedOut)}),
+      signInEnded: (held, {signedIn, refusedToken}): Player =>
         ({...held, seat: reread(held.seat, signedIn, signingIn), refusedToken})
     })
   }});

@@ -1,4 +1,4 @@
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 
 export type DeskReport = {readonly said: string; readonly onDesk: string; readonly seenOn: string};
 
@@ -8,9 +8,9 @@ type DeskReportChange = Reported | Seen;
 
 const quiet = (desk: string): DeskReport => ({said: '', onDesk: desk, seenOn: desk});
 
-const reduce = (report: DeskReport, change: DeskReportChange): DeskReport => unions.caseOf(change, 'type', {
-  reported: ({words, onDesk}): DeskReport => ({...report, said: words, onDesk}),
-  seen: ({desk}): DeskReport => desk === report.onDesk ? {...report, seenOn: desk} : quiet(desk)
+const reduce = reducers.from<DeskReport, DeskReportChange>({
+  reported: (report, {words, onDesk}): DeskReport => ({...report, said: words, onDesk}),
+  seen: (report, {desk}): DeskReport => desk === report.onDesk ? {...report, seenOn: desk} : quiet(desk)
 });
 
 export const deskReport = {
