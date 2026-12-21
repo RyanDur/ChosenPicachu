@@ -22,11 +22,11 @@ const structure = [
 ];
 
 const ownBreakpoints = {
-  'src/components/PillGlider/PillGlider.css': ['390px', '430px', '630px'],
+  'src/components/PillGlider/PillGlider.css': ['24.375em', '26.875em', '630px'],
   'src/pages/Demos/Charts/ChartDesk.css': ['870px'],
-  'src/pages/Demos/DemoTabs.css': ['760px'],
-  'src/pages/Demos/PageWithParts.css': ['900px', '16em', '44em', '22em'],
-  'src/pages/Demos/PartsIndex.css': ['900px'],
+  'src/pages/Demos/DemoTabs.css': ['47.5em'],
+  'src/pages/Demos/PageWithParts.css': ['56.25em', '16em', '44em', '22em'],
+  'src/pages/Demos/PartsIndex.css': ['56.25em'],
   'src/pages/Demos/Recipe/NumberedListing.css': ['760px'],
   'src/pages/Demos/Tables/Builds/still-table.css': ['700px'],
   'src/pages/Demos/Runs.css': ['92ch'],
@@ -38,7 +38,7 @@ const ownBreakpoints = {
   'src/pages/Games/Chess/friends/Friends.css': ['480px'],
   'src/pages/Home/Home.css': ['688px'],
   'src/pages/Practice/PracticeDrawing.css': ['855px'],
-  'src/pages/Practice/presentation/ClassList.css': ['860px'],
+  'src/pages/Practice/presentation/ClassList.css': ['53.75em'],
   'src/pages/Users/UserInformation/AddressFields/AddressFields.css': ['456px'],
   'src/styles/placement.css': ['440px']
 };

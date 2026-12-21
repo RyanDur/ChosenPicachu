@@ -52,7 +52,7 @@
     white-space: nowrap;
     cursor: pointer;
 
-    @media (width < 390px) {
+    @media (width < 24.375em) {
       padding: 0 var(--base-x-0_75);
     }
   }
@@ -61,7 +61,7 @@
 
   &:has(.pill:nth-of-type(5)):not(:has(.pill:nth-of-type(6))) {
     .pill {
-      @media (width < 430px) {
+      @media (width < 26.875em) {
         padding: 0 var(--base-x-0_5);
       }
     }

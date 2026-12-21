@@ -42,7 +42,7 @@
   }
 }
 
-@media (width > 900px) and (height > 600px) {
+@media (width > 56.25em) and (height > 600px) {
   .parts-panel .parts-index {
     gap: 0;
 

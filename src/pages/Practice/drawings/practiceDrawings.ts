@@ -13,8 +13,8 @@ type Drawing<Frame extends string> = {
 
 // a media attribute cannot read a custom property or a custom media, so these repeat --phone's upright query and
 // --narrow-window
-const phoneHeldUpright = '(width <= 600px)';
-const railAboveTheHeader = '(width <= 1100px)';
+const phoneHeldUpright = '(width <= 37.5em)';
+const railAboveTheHeader = '(width <= 68.75em)';
 
 type Box = {
   readonly label: string;
