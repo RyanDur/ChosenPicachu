@@ -9,6 +9,6 @@ export const useBannerWhileShown = (message: string): void => {
   useEffect(() => {
     const raised = bannerChange.raised(message);
     dispatchBanner(raised);
-    return () => dispatchBanner(bannerChange.lowered(raised.banner.id));
+    return () => dispatchBanner(bannerChange.lowered({id: raised.banner.id}));
   }, [dispatchBanner, message, pathname]);
 };

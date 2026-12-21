@@ -12,7 +12,7 @@ const usePlacingTheBanners = (): void => {
   const {enter, stack} = useControls();
   const dispatchBanner = useBannerDispatch();
 
-  useEffect(() => dispatchBanner(bannerChange.placed({enter, stack})),
+  useEffect(() => dispatchBanner(bannerChange.placed({placement: {enter, stack}})),
     [dispatchBanner, enter, stack]);
   useEffect(() => () => dispatchBanner(bannerChange.unplaced()), [dispatchBanner]);
 };

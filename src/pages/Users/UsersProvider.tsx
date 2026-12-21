@@ -31,7 +31,7 @@ export const UsersProvider: FC<PropsWithChildren> = ({children}) => {
     const unreachableBanner = bannerChange.raised(trouble.with('the users server')(HTTPError.NETWORK_ERROR));
     const stopWatching = usersServing.reach(maybe(workers), {
       reached: () => {
-        dispatchBanner(bannerChange.withdrawn(unreachableBanner.banner.message));
+        dispatchBanner(bannerChange.withdrawn({message: unreachableBanner.banner.message}));
         store.dispatch(usersActions.opened());
       },
       unreachable: () => {
@@ -41,7 +41,7 @@ export const UsersProvider: FC<PropsWithChildren> = ({children}) => {
     });
     return () => {
       stopWatching();
-      dispatchBanner(bannerChange.lowered(unreachableBanner.banner.id));
+      dispatchBanner(bannerChange.lowered({id: unreachableBanner.banner.id}));
     };
   }, [store, dispatchBanner, workers]);
 
