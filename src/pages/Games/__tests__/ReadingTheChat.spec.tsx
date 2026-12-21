@@ -63,6 +63,19 @@ describe('reading what is said in a game', () => {
     await waitFor(async () => expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'your move']]));
   });
 
+  test('should keep a line it showed before Lichess answers for the earlier ones, so it is not read out again', async () => {
+    const {chat, stream} = await opensTheGame();
+    stream.sends(lichessChat.said('iris_mori', 'your move'));
+    const shown = await gameChat.says('your move');
+    const earlier = [line('iris_mori', 'hi'), line('iris_mori', 'your move')];
+
+    await chat.answers(1, earlier);
+    await chat.answers(2, earlier);
+
+    await gameChat.says('hi');
+    expect(await gameChat.says('your move')).toBe(shown);
+  });
+
   test('should show a line as it arrives once Lichess did not answer for the earlier ones', async () => {
     const {chat, stream} = await opensTheGame();
     await chat.goesSilent(1);

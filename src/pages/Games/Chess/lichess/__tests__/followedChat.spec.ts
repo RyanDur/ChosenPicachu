@@ -1,21 +1,27 @@
 import {asyncFailure} from '@ryandur/sand';
 import {lichessChat} from '../__test_support/lichessChat';
 import {ChatHeard, followedChat, WhyNotWhole} from '../followedChat';
-import {gameChat} from '../gameChat';
+import {gameChat, Said} from '../gameChat';
 import {minuteOfRest} from '../minuteOfRest';
 import {requests} from '../requests';
 
 const lichess = 'https://lichess.test';
 
+type Told = {readonly lines: readonly Said[]; readonly missing?: ChatHeard['missing']};
+
+// the order a line was learned in only keeps the log's elements, so a spec reads who said it and what
+const whoSaidWhat = ({lines, missing}: ChatHeard): Told =>
+  ({lines: lines.map(({name, text}) => ({name, text})), missing});
+
 const follows = () => {
   const chat = lichessChat.askedAt(lichess);
   const lichessRequests = requests(minuteOfRest());
-  const told: ChatHeard[] = [];
+  const told: Told[] = [];
   const followed = followedChat({
     reads: () => gameChat.read({
       lichessRequests, lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', leaving: new AbortController().signal
     }),
-    tell: heard => void told.push(heard)
+    tell: heard => void told.push(whoSaidWhat(heard))
   });
   return {chat, told, followed};
 };
@@ -27,14 +33,14 @@ const goodLuck = {name: 'iris_mori', text: 'good luck'};
 const written = ({name, text}: typeof hi) => lichessChat.line(name, text);
 
 const refusedFor = (why: WhyNotWhole | 'withheld') => {
-  const told: ChatHeard[] = [];
+  const told: Told[] = [];
   const asked: string[] = [];
   const followed = followedChat({
     reads: () => {
       asked.push('asked');
       return asyncFailure(why);
     },
-    tell: heard => void told.push(heard)
+    tell: heard => void told.push(whoSaidWhat(heard))
   });
   return {told, asked, followed};
 };

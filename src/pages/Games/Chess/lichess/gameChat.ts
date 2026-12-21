@@ -9,7 +9,10 @@ import {WhyNotKnown, whyNotKnown} from './whyNotKnown';
 
 export type Said = {readonly name: string; readonly text: string};
 
-export type ChatLine = {readonly by: 'player' | 'opponent'; readonly text: string};
+// Lichess sends the earlier lines after a live one, so a line is numbered in the order this page learned of it
+export type Learned = Said & {readonly learned: number};
+
+export type ChatLine = {readonly by: 'player' | 'opponent'; readonly text: string; readonly learned: number};
 
 type Asked = {
   readonly lichessRequests: Requests;
@@ -45,16 +48,16 @@ const isSameName = (one: string, other: string): boolean => one.toLowerCase() ==
 const isSame = (one: Said, other: Said): boolean => isSameName(one.name, other.name) && one.text === other.text;
 
 // Lichess writes lines of its own in the same chat, under a name that is neither player's
-const between = ({player, opponent}: Names, said: readonly Said[]): readonly ChatLine[] =>
-  said.flatMap(({name, text}): readonly ChatLine[] => {
-    if (isSameName(name, player)) return [{by: 'player', text}];
-    return isSameName(name, opponent) ? [{by: 'opponent', text}] : [];
+const between = ({player, opponent}: Names, said: readonly Learned[]): readonly ChatLine[] =>
+  said.flatMap(({name, text, learned}): readonly ChatLine[] => {
+    if (isSameName(name, player)) return [{by: 'player', text, learned}];
+    return isSameName(name, opponent) ? [{by: 'opponent', text, learned}] : [];
   });
 
 const isSaidBy = ({player, opponent}: Names, {name}: Said): boolean =>
   [player, opponent].some(either => isSameName(either, name));
 
-const saidBy = (names: Names, lines: readonly ChatLine[]): readonly Said[] =>
-  lines.map(({by, text}): Said => ({name: names[by], text}));
+const saidBy = (names: Names, lines: readonly ChatLine[]): readonly Learned[] =>
+  lines.map(({by, text, learned}): Learned => ({name: names[by], text, learned}));
 
 export const gameChat = {read, saidIn, isSame, between, isSaidBy, saidBy};

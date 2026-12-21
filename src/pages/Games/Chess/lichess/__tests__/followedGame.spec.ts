@@ -2,6 +2,7 @@ import {asyncFailure, asyncResult, asyncSuccess, Result} from '@ryandur/sand';
 import {HTTPError} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {Clock} from '../../clock';
+import {chatLines} from '../__test_support/chatLines';
 import {lichessChat} from '../__test_support/lichessChat';
 import {lichessGame} from '../__test_support/lichessGame';
 import {followedGame, GameNews} from '../followedGame';
@@ -577,7 +578,7 @@ describe('following a game on Lichess', () => {
       const {news} = await opensAgainstAPerson(saysBefore(hi, {name: 'ryan_d', text: 'hello'}).readsChat);
 
       await vi.waitFor(() => expect(chatIn(news)).toEqual([
-        {type: 'chat', lines: [{by: 'opponent', text: 'hi'}, {by: 'player', text: 'hello'}]}
+        {type: 'chat', lines: [chatLines.said('opponent', 'hi'), chatLines.said('player', 'hello')]}
       ]));
     });
 
@@ -588,7 +589,7 @@ describe('following a game on Lichess', () => {
       stream.sends(lichessChat.said('iris_mori', 'hi'));
 
       await vi.waitFor(() =>
-        expect(newest(news)).toEqual({type: 'chat', lines: [{by: 'opponent', text: 'hi'}]}));
+        expect(newest(news)).toEqual({type: 'chat', lines: [chatLines.said('opponent', 'hi')]}));
     });
 
     test('should leave out the line that says a draw was declined, which still ends the offer', async () => {
@@ -599,7 +600,7 @@ describe('following a game on Lichess', () => {
       stream.sends(lichessChat.said('iris_mori', 'not yet'));
 
       await vi.waitFor(() =>
-        expect(newest(news)).toEqual({type: 'chat', lines: [{by: 'opponent', text: 'not yet'}]}));
+        expect(newest(news)).toEqual({type: 'chat', lines: [chatLines.said('opponent', 'not yet')]}));
       expect(whoOffers(news)).toEqual([undefined, 'white', undefined]);
     });
 
@@ -625,7 +626,7 @@ describe('following a game on Lichess', () => {
 
       answers[0]([hi]);
 
-      await vi.waitFor(() => expect(newest(news)).toEqual({type: 'chat', lines: [{by: 'opponent', text: 'hi'}]}));
+      await vi.waitFor(() => expect(newest(news)).toEqual({type: 'chat', lines: [chatLines.said('opponent', 'hi')]}));
     });
 
     test('should not be told once nobody follows', async () => {

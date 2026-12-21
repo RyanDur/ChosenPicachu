@@ -6,7 +6,9 @@ const here = {id: 'Xe0KZgVJ', player: 'Ryan_D'};
 
 const elsewhere = {id: 'iet0Heir', player: 'Ryan_D'};
 
-const chat: GameNews = {type: 'chat', lines: [{by: 'opponent', text: 'hi'}]};
+const hi = {by: 'opponent', text: 'hi', learned: 0} as const;
+
+const chat: GameNews = {type: 'chat', lines: [hi]};
 
 const position: GameNews = {type: 'position', side: 'white', opponent: {type: 'person', name: 'iris_mori'}, moves: []};
 
@@ -15,7 +17,7 @@ const heard = (...news: readonly GameNews[]) =>
 
 describe('what is said in a followed game', () => {
   test('should be held with the game', () => {
-    expect(heard(chat).chat).toEqual({lines: [{by: 'opponent', text: 'hi'}]});
+    expect(heard(chat).chat).toEqual({lines: [hi]});
   });
 
   test('should say why earlier lines may be missing', () => {
@@ -23,11 +25,11 @@ describe('what is said in a followed game', () => {
   });
 
   test('should stay when a move is played', () => {
-    expect(heard(chat, position).chat).toEqual({lines: [{by: 'opponent', text: 'hi'}]});
+    expect(heard(chat, position).chat).toEqual({lines: [hi]});
   });
 
   test('should stay when the game falls behind', () => {
-    expect(heard(chat, {type: 'behind', why: 'silent'}).chat).toEqual({lines: [{by: 'opponent', text: 'hi'}]});
+    expect(heard(chat, {type: 'behind', why: 'silent'}).chat).toEqual({lines: [hi]});
   });
 
   test('should not be shown with another game', () => {
@@ -49,7 +51,7 @@ describe('a line the player says in a followed game', () => {
   const isOut = (held: typeof sent): boolean => saying.isOut(held.saying);
 
   test('should be out until it is in the chat', () => {
-    const back = following.reduce(answered, following.told(here, {type: 'chat', lines: [{by: 'player', text: 'good luck'}]}));
+    const back = following.reduce(answered, following.told(here, {type: 'chat', lines: [{by: 'player', text: 'good luck', learned: 1}]}));
 
     expect(isOut(answered)).toBe(true);
     expect(isOut(back)).toBe(false);

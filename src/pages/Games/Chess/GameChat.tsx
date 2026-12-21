@@ -44,8 +44,8 @@ export const GameChat: FC = () => {
       <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
         className="chat-log club-outlined focus-ringed">
         {not(lines.length) && not(has(missing)) && <p className="paragraph muted-ink">Nothing said yet.</p>}
-        {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text}, at) =>
-          <li key={at} className={classes.of('chat-line', looksOf[by])}>
+        {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text, learned}) =>
+          <li key={learned} className={classes.of('chat-line', looksOf[by])}>
             <p className="caption bold ink">{nameOf[by](opponent)}</p>
             <p className="paragraph">{text}</p>
           </li>)}</ol>}
