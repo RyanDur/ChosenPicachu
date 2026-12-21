@@ -20,7 +20,8 @@ const matches = schema.object({
   required: {result: schema.array(schema.object({required: {name: schema.string}}))}
 });
 
-const player = schema.object({required: {username: schema.string}});
+// Lichess still answers for a closed account, with disabled: true (JsonView.scala:68-72, lichess-org/lila)
+const player = schema.object({required: {username: schema.string}, optional: {disabled: schema.boolean}});
 
 // Lichess's autocomplete answers three letters with an exact name only (Cached.scala:83-85, lichess-org/lila)
 const lettersToSearch = 4;
@@ -38,7 +39,7 @@ const startingWith = (answer: unknown): Result.Async<readonly string[], HTTPErro
   decoded.by(matches)(answer).map(({result}): readonly string[] => result.map(({name}) => name));
 
 const namedWholly = (answer: unknown): Result.Async<readonly string[], HTTPError> =>
-  decoded.by(player)(answer).map(({username}): readonly string[] => [username]);
+  decoded.by(player)(answer).map(({username, disabled = false}): readonly string[] => disabled ? [] : [username]);
 
 const find = (
   {lichessRequests, lichess, term, leaving}: Asked & {readonly term: string}
