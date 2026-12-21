@@ -1,6 +1,7 @@
 import {FC, useId} from 'react';
 import {Entry, Item, Menu} from '@components/Menu';
 import type {DeclineReason} from '../lichess';
+import {useChallengeWaiting} from './useChallengeWaiting';
 
 const reasons: readonly {readonly reason: DeclineReason; readonly said: string}[] = [
   {reason: 'later', said: 'Not now, maybe later'},
@@ -8,17 +9,14 @@ const reasons: readonly {readonly reason: DeclineReason; readonly said: string}[
   {reason: 'tooSlow', said: 'That clock is too slow for me'}
 ];
 
-type DeclineReasonsProps = {
-  readonly describedBy: string;
-  readonly isHeld: boolean;
-  readonly declines: (reason: DeclineReason) => void;
-};
+type DeclineReasonsProps = {readonly describedBy: string};
 
-export const DeclineReasons: FC<DeclineReasonsProps> = ({describedBy, isHeld, declines}) => {
+export const DeclineReasons: FC<DeclineReasonsProps> = ({describedBy}) => {
+  const {isAsking, declines} = useChallengeWaiting();
   const menuId = useId();
   return <>
-    <button type="button" popoverTarget={isHeld ? undefined : menuId} aria-label="Decline with a reason"
-      aria-describedby={describedBy} aria-disabled={isHeld}
+    <button type="button" popoverTarget={isAsking ? undefined : menuId} aria-label="Decline with a reason"
+      aria-describedby={describedBy} aria-disabled={isAsking}
       className="waiting-answer club-dimmable card hairline-outline rounded-corners paragraph attentive reachable">
       with a reason<span className="waiting-arrow" aria-hidden="true">▾</span></button>
     <Menu id={menuId} popover="auto" aria-label="Decline with a reason"
