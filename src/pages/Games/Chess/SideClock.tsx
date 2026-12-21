@@ -19,8 +19,7 @@ const looks: Readonly<Record<Standing, string>> = {
 const lowInMilliseconds = 20_000;
 
 const millisecondsOn = (clock: Clock, side: Side, timeLeft?: TimeLeft): number =>
-  maybe(timeLeft).mBind(left => unions.someCaseOf(clock, 'type', {wholeGame: (): number => left[side]}))
-    .orElse(Infinity);
+  maybe(timeLeft).mBind(left => unions.someCaseOf(clock, {wholeGame: (): number => left[side]})).orElse(Infinity);
 
 export const SideClock: FC<{side: Side}> = ({side}) => {
   const {kind, played, reading, timeLeft} = useChessGame();

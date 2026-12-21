@@ -7,7 +7,7 @@ import {BookPart, tablesBook} from './tables-book';
 
 type PartsBeside = {previous: WayBack; next: Onward};
 
-const besidePart = (place: PartPlace): Beside => ({kind: 'part', title: place.title, address: places.address(place)});
+const besidePart = (place: PartPlace): Beside => ({type: 'part', title: place.title, address: places.address(place)});
 
 export const tablesBookNeighbors = {
   of: (part: BookPart): PartsBeside => ({

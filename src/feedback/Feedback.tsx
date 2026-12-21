@@ -33,19 +33,19 @@ const fieldFirst = (event: SyntheticEvent<HTMLDialogElement>) => {
   }
 };
 
-const refusal = ({state}: Sending): boolean => state === 'refused' || state === 'refusedBefore';
+const refusal = ({type}: Sending): boolean => type === 'refused' || type === 'refusedBefore';
 
-const refusalSaid = ({why}: Extract<Sending, {state: 'refused' | 'refusedBefore'}>): ReactNode =>
+const refusalSaid = ({why}: Extract<Sending, {type: 'refused' | 'refusedBefore'}>): ReactNode =>
   `${trouble.with('GitHub')(why)}. Your words are still here.`;
 
 const SentNoteLink: FC = () => {
   const [{sentNote}] = useContext(drafting);
-  return sentNote.state !== 'none' && <>Sent. <a className="signpost" href={sentNote.url}>Read it on GitHub</a></>;
+  return sentNote.type !== 'none' && <>Sent. <a className="signpost" href={sentNote.url}>Read it on GitHub</a></>;
 };
 
 const NoteStatus: FC = () => {
   const [{sending}] = useContext(drafting);
-  return unions.someCaseOf(sending, 'state', {
+  return unions.someCaseOf(sending, {
     sending: (): ReactNode => 'Sending the note to GitHub.',
     refused: refusalSaid,
     refusedBefore: refusalSaid
@@ -87,7 +87,7 @@ export const Feedback: FC = () => {
 
   const send = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (draft.sending.state === 'sending') {
+    if (draft.sending.type === 'sending') {
       return;
     }
     const {words, reach} = draft;
@@ -128,8 +128,8 @@ export const Feedback: FC = () => {
         <fieldset className="feedback-actions field">
           <legend className="feedback-actions-name off-screen">Send or cancel</legend>
           <output className={classes.of('feedback-status', 'paragraph', refusal(draft.sending) && 'alarm-ink')}><NoteStatus/></output>
-          <button type="button" className="feedback-cancel path sub-title bold attentive field hairline-outline ink reachable" commandfor={feedbackDialogId} command="close">{draft.sentNote.state === 'none' ? 'Cancel' : 'Close'}</button>
-          <button type="submit" className="feedback-send path sub-title bold attentive inverse-filled borderless reachable" disabled={draft.sending.state === 'sending'}>Send</button>
+          <button type="button" className="feedback-cancel path sub-title bold attentive field hairline-outline ink reachable" commandfor={feedbackDialogId} command="close">{draft.sentNote.type === 'none' ? 'Cancel' : 'Close'}</button>
+          <button type="submit" className="feedback-send path sub-title bold attentive inverse-filled borderless reachable" disabled={draft.sending.type === 'sending'}>Send</button>
         </fieldset>
       </form>
     </Modal>}

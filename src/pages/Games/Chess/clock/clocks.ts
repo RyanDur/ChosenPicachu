@@ -27,7 +27,7 @@ const startingSeconds = ({amount, unit}: WholeGame): number => amount * secondsI
 const secondsShort = (clock: WholeGame): number =>
   shortestOnlineInSeconds - startingSeconds(clock) - movesCounted * clock.secondsAdded;
 
-const saidOf = (clock: Clock): string => unions.caseOf(clock, 'type', {
+const saidOf = (clock: Clock): string => unions.caseOf(clock, {
   wholeGame: ({amount, unit, secondsAdded}): string =>
     `${counted.of(amount, unit)} each${secondsAdded > 0 ? `, plus ${counted.of(secondsAdded, 'seconds')} a move` : ''}`,
   eachMove: ({days}): string => `${counted.of(days, 'days')} a move`
@@ -35,7 +35,7 @@ const saidOf = (clock: Clock): string => unions.caseOf(clock, 'type', {
 
 const said = (clock?: Clock): string => maybe(clock).map(saidOf).orElse('no clock');
 
-const enoughOnline = (clock?: Clock): Maybe<string> => maybe(clock).mBind(chosen => unions.caseOf(chosen, 'type', {
+const enoughOnline = (clock?: Clock): Maybe<string> => maybe(clock).mBind(chosen => unions.caseOf(chosen, {
   wholeGame: (whole): Maybe<string> => {
     if (secondsShort(whole) <= 0) return nothing();
     const secondsNeeded = Math.ceil((shortestOnlineInSeconds - startingSeconds(whole)) / movesCounted);

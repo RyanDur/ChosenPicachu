@@ -24,7 +24,7 @@ const FormButtons: FC = () => {
   const hydrated = useHydrated();
   const addWaits = useUsersSelector(usersSelectors.addWaits);
   const resetButton = <button type="reset" className="reset button secondary" disabled={not(hydrated)}>Reset</button>;
-  return unions.caseOf(open, 'mode', {
+  return unions.caseOf(open, {
     adding: (): ReactNode => <>
       {resetButton}
       <button type="submit" className="submit button primary" disabled={not(hydrated)}
@@ -40,9 +40,9 @@ const FormButtons: FC = () => {
   });
 };
 
-const shown = (open: Opened): Maybe<User> => open.mode === 'adding' ? maybe(open.copying) : some(open.user);
+const shown = (open: Opened): Maybe<User> => open.type === 'adding' ? maybe(open.copying) : some(open.user);
 
-const draftKey = (open: Opened): string => `${open.mode}:${shown(open).map(({id}) => id).orElse('')}`;
+const draftKey = (open: Opened): string => `${open.type}:${shown(open).map(({id}) => id).orElse('')}`;
 
 export const UserInformation: FC<PropsWithClassName> = ({className}) =>
   <Draft key={draftKey(useOpened())} className={className}/>;
@@ -56,7 +56,7 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
   const [draft, dispatch] = useReducer(drafts.reduce, shown(open),
     started => drafts.of(started.either(user => user, () => drafts.newUser(avatars.first))));
   const user = drafts.userIn(draft);
-  const readOnly = open.mode === 'viewing';
+  const readOnly = open.type === 'viewing';
   const required = not(readOnly);
 
   const reset = () =>
@@ -69,7 +69,7 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
     onSubmit={event => {
       event.preventDefault();
 
-      if (open.mode === 'editing') {
+      if (open.type === 'editing') {
         usersDispatch(usersActions.userUpdated({...open.user, ...user}));
         return;
       }

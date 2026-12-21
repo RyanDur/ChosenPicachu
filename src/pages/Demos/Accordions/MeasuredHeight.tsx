@@ -183,7 +183,7 @@ export const MeasuredHeight: FC = () => {
                 So the script pins the start first, with <code className="monospaced">unmoving</code>, as the plain
                 script does.</p>
               <Snippet label="TS" lines={lines.fromTheExhibit([
-                ...carve.between(panelSource, "useLayoutEffect(() => {\n    const measured = panel.current;\n    if (motion.kind === 'pinned'", '}, [motion, open]);'), lines.blank,
+                ...carve.between(panelSource, "useLayoutEffect(() => {\n    const measured = panel.current;\n    if (motion.type === 'pinned'", '}, [motion, open]);'), lines.blank,
                 ...carve.unit(panelSource, 'return <section ref={panel}')
               ])}/>
               <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(oldWayMotionCss, '.info-toggle ~ .info-measured.unmoving {'))}/>

@@ -100,11 +100,11 @@ const unaskedCandles: CandlesState = {
 };
 
 const candlesReducer = reducers.fromSome<CandlesState, MarketAction>({
-  candlesAsked: (candles, {period}): CandlesState => candles[period].state === 'arrived'
+  candlesAsked: (candles, {period}): CandlesState => candles[period].type === 'arrived'
     ? candles
     : {...candles, [period]: periodHistory.loading},
   candlesArrived: (candles, {period, candles: arrived}): CandlesState =>
-    ({...candles, [period]: {state: 'arrived', candles: arrived}}),
+    ({...candles, [period]: periodHistory.arrived(arrived)}),
   candlesRefused: (candles, {period}): CandlesState => ({...candles, [period]: periodHistory.unavailable})
 });
 

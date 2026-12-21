@@ -67,14 +67,14 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
       .map(to => maybe(onColumnMoved).map(tellMoved => tellMoved({column, to})));
   };
 
-  const lift = (grab: Grab): void => dispatch(tableActions.lifted({axis: 'column', held: column}, grab));
+  const lift = (grab: Grab): void => dispatch(tableActions.lifted({type: 'column', held: column}, grab));
   const moved = (held: ColumnDrag) => (moving: Moving): void => {
     dispatch(tableActions.drifted(moving));
     travel.eager(survey.columnUnder(order, held.survey), column, neighbor => beside(neighbor, held.survey))(moving);
   };
   const release = (): void => {
     tableState.dragOfColumn(tableNow(), column).mBind(tableState.landing).map(landed);
-    settling.map(settled => dispatch(tableActions.dropped({axis: 'column', held: column}, settled, {name: column, order})));
+    settling.map(settled => dispatch(tableActions.dropped({type: 'column', held: column}, settled, {name: column, order})));
   };
 
   return <th {...th}
@@ -92,7 +92,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
       to,
       widths
     }) => walkedTo(to, widths)) : undefined}
-    onAnimationEnd={() => dispatch(tableActions.settled({axis: 'column', held: column}))}
+    onAnimationEnd={() => dispatch(tableActions.settled({type: 'column', held: column}))}
     style={{
       '--share': width.map(shares.width).orElse(undefined),
       ...looks.placement({seat, drift, settlingFrom, shove: shoved})

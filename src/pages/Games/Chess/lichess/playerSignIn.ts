@@ -50,11 +50,11 @@ const signingIn: Seat = {type: 'signingIn'};
 const seated = (signedIn: Maybe<KeptSignIn>, otherwise: Seat): Seat =>
   signedIn.map((who): Seat => ({type: 'signedIn', who, isApproving: false})).orElse(otherwise);
 
-const left = (seat: Seat): Seat => unions.someCaseOf(seat, 'type', {
+const left = (seat: Seat): Seat => unions.someCaseOf(seat, {
   signedIn: (): Seat => ({type: 'justSignedOut'})
 }).orElse(signedOut);
 
-const approving = (seat: Seat): Seat => unions.someCaseOf(seat, 'type', {
+const approving = (seat: Seat): Seat => unions.someCaseOf(seat, {
   signedIn: (signedIn): Seat => ({...signedIn, isApproving: true})
 }).orElse(signingIn);
 
@@ -64,15 +64,14 @@ const seatedAgain = (
   .map((who): Seat => ({type: 'signedIn', who, isApproving: isApproving && who.name === before.name}))
   .orElse(isApproving ? goneWhileApproving : signedOut);
 
-const reread = (held: Seat, signedIn: Maybe<KeptSignIn>, goneWhileApproving: Seat): Seat =>
-  unions.caseOf(held, 'type', {
-    signingIn: (seat): Seat => seat,
-    signedIn: (seat): Seat => seatedAgain(seat, signedIn, goneWhileApproving),
-    signedOut: (): Seat => seated(signedIn, signedOut),
-    justSignedOut: (): Seat => seated(signedIn, signedOut)
-  });
+const reread = (held: Seat, signedIn: Maybe<KeptSignIn>, goneWhileApproving: Seat): Seat => unions.caseOf(held, {
+  signingIn: (seat): Seat => seat,
+  signedIn: (seat): Seat => seatedAgain(seat, signedIn, goneWhileApproving),
+  signedOut: (): Seat => seated(signedIn, signedOut),
+  justSignedOut: (): Seat => seated(signedIn, signedOut)
+});
 
-const permissionIn = (seat: Seat, wanted: Permission): FriendsPermission => unions.someCaseOf(seat, 'type', {
+const permissionIn = (seat: Seat, wanted: Permission): FriendsPermission => unions.someCaseOf(seat, {
   signedIn: ({who, isApproving}): FriendsPermission => {
     if (isApproving) return 'beingGiven';
     return permissions.include(who.permissions, wanted) ? 'given' : 'notGiven';
@@ -127,7 +126,7 @@ type FollowedInTurn<News> = Pick<Followed<News>, 'listens' | 'isTheLast' | 'tell
   readonly inTab: (tab: 'this' | 'another') => void;
 };
 
-const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
+const isTheLast = (news: GameNews): boolean => unions.caseOf(news, {
   position: ({ending}): boolean => has(ending),
   chat: (): boolean => false,
   chatAskedFor: (): boolean => false,
@@ -142,9 +141,9 @@ const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
 });
 
 export type TripFailed =
-  | {readonly trip: 'signIn'; readonly why: WhyNotSignedIn}
-  | {readonly trip: 'approval'; readonly why: WhySignedOut}
-  | {readonly trip: 'notFromThisTab'; readonly why: WhySignedOut};
+  | {readonly type: 'signIn'; readonly why: WhyNotSignedIn}
+  | {readonly type: 'approval'; readonly why: WhySignedOut}
+  | {readonly type: 'notFromThisTab'; readonly why: WhySignedOut};
 
 type Arrived = {
   readonly from?: string;
@@ -235,7 +234,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   };
 
   const signedInAgain = ({name, token}: KeptSignIn): Maybe<KeptSignIn> =>
-    unions.someCaseOf(player.state.seat, 'type', {signedIn: ({who}): KeptSignIn => who})
+    unions.someCaseOf(player.state.seat, {signedIn: ({who}): KeptSignIn => who})
       .mBind(who => maybe(who.name === name && who.token !== token ? who : undefined));
 
   const followsAs = <News extends {readonly type: string}>(who: KeptSignIn, followed: Followed<News>): void => {
@@ -254,7 +253,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   const followsInTurn = <News extends {readonly type: string}>(
     {turnOf, inTab, ...followed}: FollowedInTurn<News>
-  ): () => void => unions.someCaseOf(player.state.seat, 'type', {
+  ): () => void => unions.someCaseOf(player.state.seat, {
     signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, name: turnOf(who)}, {
       follow: noMoreComes => {
         const leaving = new AbortController();
@@ -268,7 +267,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   const asThePlayer = <T, Why>(
     asks: (who: KeptSignIn) => Result.Async<T, Why | NotAsked>
-  ): Result.Async<T, Why | NotAsked> => unions.someCaseOf(player.state.seat, 'type', {
+  ): Result.Async<T, Why | NotAsked> => unions.someCaseOf(player.state.seat, {
     signedIn: ({who}): Result.Async<T, Why | NotAsked> => asks(who).onFailure(why => {
       if (why === 'signInEnded') tokenRefused(who.token);
     })
@@ -285,7 +284,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     return asThePlayer<T, Why>(readsAs);
   };
 
-  const isStillSeated = ({name}: KeptSignIn): boolean => unions.someCaseOf(player.state.seat, 'type', {
+  const isStillSeated = ({name}: KeptSignIn): boolean => unions.someCaseOf(player.state.seat, {
     signedIn: ({who}): boolean => who.name === name
   }).orElse(false);
 
@@ -353,7 +352,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   const unlessSignedOut = (why: NotSignedIn): WhyNotSignedIn => {
     readAgain();
     if (has(keptSignIn.tokensIn(page))) return why;
-    return unions.someCaseOf(player.state.seat, 'type', {
+    return unions.someCaseOf(player.state.seat, {
       signedOut: (): WhyNotSignedIn => 'signedOutMeanwhile', justSignedOut: (): WhyNotSignedIn => 'signedOutMeanwhile'
     }).orElse(why);
   };
@@ -364,7 +363,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       account.signOut(lichess, [signedIn.token]);
       return asyncFailure('signedOutMeanwhile');
     };
-    return unions.caseOf(player.state.seat, 'type', {
+    return unions.caseOf(player.state.seat, {
       signingIn: (): Result.Async<SignedIn, WhyNotSignedIn> => asyncSuccess(signedIn),
       signedIn: (): Result.Async<SignedIn, WhyNotSignedIn> => asyncSuccess(signedIn),
       signedOut: signedOutMeanwhile,
@@ -378,7 +377,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       account.signOut(lichess, [signedIn.token]);
       return asyncFailure(why);
     };
-    return unions.caseOf(player.state.seat, 'type', {
+    return unions.caseOf(player.state.seat, {
       signingIn: (): Result.Async<SignedIn, WhySignedOut> => asyncSuccess(signedIn),
       signedIn: ({who}): Result.Async<SignedIn, WhySignedOut> =>
         who.name === signedIn.name ? asyncSuccess(signedIn) : refused('anotherPlayer'),
@@ -391,7 +390,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     back: Back, {lichess, returnTo}: Lichess,
     seated: (lichess: string, signedIn: SignedIn) => Result.Async<SignedIn, Why>
   ): Result.Async<SignedIn, Why | WhyNotSignedIn> =>
-    unions.caseOf(back, 'type', {
+    unions.caseOf(back, {
       approved: ({code, secret, keep, permissions: given}): Result.Async<SignedIn, Why | WhyNotSignedIn> => {
         player.dispatch(back.wasSignedIn ? seatChange.approving() : seatChange.asking());
         return account.signIn({lichess, code, secret, returnTo, permissions: given, now: Date.now()})
@@ -427,18 +426,18 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     },
     onSignedOut: heard => player.subscribe((previous, current) => {
       const {seat} = current();
-      if (seat !== previous.seat) unions.someCaseOf(seat, 'type', {justSignedOut: (): void => heard()});
+      if (seat !== previous.seat) unions.someCaseOf(seat, {justSignedOut: (): void => heard()});
     }),
     onSignInEnded: heard => player.subscribe((previous, current) => {
       const {seat, refusedToken} = current();
-      if (refusedToken !== previous.refusedToken) unions.someCaseOf(seat, 'type', {
+      if (refusedToken !== previous.refusedToken) unions.someCaseOf(seat, {
         signedOut: (): void => heard(), justSignedOut: (): void => heard()
       });
     }),
     now: () => player.state.seat,
     leaves: trip => keptSignIn.hasRoomIn(page, trip.keep).either(
       () => roundTrip.leavingFrom(page, {
-        ...trip, player: unions.someCaseOf(player.state.seat, 'type', {signedIn: ({who}): string => who.name})
+        ...trip, player: unions.someCaseOf(player.state.seat, {signedIn: ({who}): string => who.name})
       }),
       why => asyncFailure<WhyNotLeft, string>(why)
     ),
@@ -449,9 +448,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         const fromThisTab = maybe(back.from).map((): boolean => true).orElse(false);
         const signedIn = back.wasSignedIn
           ? answered(back, lichess, forTheSeat).or(why => asyncFailure<TripFailed, SignedIn>(
-            fromThisTab ? {trip: 'approval', why} : {trip: 'notFromThisTab', why}))
+            fromThisTab ? {type: 'approval', why} : {type: 'notFromThisTab', why}))
           : answered(back, lichess, forTheSignIn).or(why => asyncFailure<TripFailed, SignedIn>(
-            fromThisTab ? {trip: 'signIn', why} : {trip: 'notFromThisTab', why}));
+            fromThisTab ? {type: 'signIn', why} : {type: 'notFromThisTab', why}));
         return {from: back.from, signedIn};
       }),
     startsComputerGame: ({color, ...asked}) => asThePlayer<PlayersGame, WhyNotStarted>(({token, name}) =>
@@ -477,7 +476,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       isTheLast,
       tell
     }),
-    readsChatWhileWaiting: ({opponent, ...following}, tell) => unions.someCaseOf(player.state.seat, 'type', {
+    readsChatWhileWaiting: ({opponent, ...following}, tell) => unions.someCaseOf(player.state.seat, {
       signedIn: ({who}): () => void => {
         const leaving = new AbortController();
         readsTheChatOnce({following, tell, leaving: leaving.signal}, {player: who.name, opponent});
@@ -495,7 +494,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       challengeAnswers.accept({...asked, lichessRequests, token})),
     declinesChallenge: asked => asThePlayer<void, WhyNotAnswered>(({token}) =>
       challengeAnswers.decline({...asked, lichessRequests, token})),
-    challengesAFriend: (asked, tell) => unions.someCaseOf(player.state.seat, 'type', {
+    challengesAFriend: (asked, tell) => unions.someCaseOf(player.state.seat, {
       signedIn: ({who}): () => void => challengesAs(who, asked, tell)
     }).either(letsGo => letsGo, () => {
       tell({type: 'notSent', why: 'signedOut'});

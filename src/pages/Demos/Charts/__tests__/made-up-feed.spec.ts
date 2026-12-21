@@ -52,7 +52,7 @@ describe('the made-up feed’s trace, against decodeTrade', () => {
 });
 
 const droppedWithTypeScriptAlone = (at: number): boolean =>
-  coinbaseWithTypeScriptAlone.decodeTrade(madeUpFeed.messageAt(at).text).kind === 'failed';
+  coinbaseWithTypeScriptAlone.decodeTrade(madeUpFeed.messageAt(at).text).type === 'failed';
 
 const tracedWithTypeScriptAlone = (at: number): string =>
   madeUpFeed.traceOf(madeUpFeed.messageAt(at), 'typescript-alone');

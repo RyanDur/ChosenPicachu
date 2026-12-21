@@ -34,8 +34,8 @@ export type Seated = {
 };
 
 export type Carry =
-  | {readonly axis: 'column'; readonly held: string}
-  | {readonly axis: 'row'; readonly held: string};
+  | {readonly type: 'column'; readonly held: string}
+  | {readonly type: 'row'; readonly held: string};
 
 type Flying = {
   readonly survey: Survey;
@@ -45,11 +45,11 @@ type Flying = {
 };
 
 export type Drag =
-  | Flying & {readonly axis: 'column'; readonly held: string; readonly orderInHand: readonly string[]}
-  | Flying & {readonly axis: 'row'; readonly held: string};
+  | Flying & {readonly type: 'column'; readonly held: string; readonly orderInHand: readonly string[]}
+  | Flying & {readonly type: 'row'; readonly held: string};
 
-export type ColumnDrag = Extract<Drag, {axis: 'column'}>;
-export type RowDrag = Extract<Drag, {axis: 'row'}>;
+export type ColumnDrag = Extract<Drag, {type: 'column'}>;
+export type RowDrag = Extract<Drag, {type: 'row'}>;
 
 export type Settling = {
   readonly seat: Drift;
@@ -59,13 +59,13 @@ export type Settling = {
 export type Resized = {readonly column: string; readonly shares: ColumnWidths};
 
 type Sizing =
-  | {readonly stage: 'keyed'; readonly column: string; readonly from: number}
+  | {readonly type: 'keyed'; readonly column: string; readonly from: number}
   | {
-    readonly stage: 'gripped'; readonly column: string; readonly from: number; readonly grip: Grip;
+    readonly type: 'gripped'; readonly column: string; readonly from: number; readonly grip: Grip;
     readonly pointerId: number; readonly began: ColumnWidths;
   };
 
-export type PointerSizing = Exclude<Sizing, {stage: 'keyed'}>;
+export type PointerSizing = Exclude<Sizing, {type: 'keyed'}>;
 
 export type PointerAt = {readonly clientX: number; readonly pointerId: number};
 
@@ -110,12 +110,12 @@ const trade = (state: TableState, column: string, neighbor: string, delta: numbe
 const endSizing = ({sizing, ...state}: TableState): TableState =>
   maybe(sizing)
     .mBind(({column, from}) => maybe(state.widths).mBind(widths => maybe(widths[column]))
-      .map((share): TableState => shares.wholePercent(share) === shares.wholePercent(from) ? state : {...state, report: {about: 'share', name: column, share}}))
+      .map((share): TableState => shares.wholePercent(share) === shares.wholePercent(from) ? state : {...state, report: {type: 'share', name: column, share}}))
     .orElse(state);
 
 const resized = (before: TableState, after: TableState): Maybe<Resized> =>
   maybe(after.report)
-    .mBind(report => report !== before.report && report.about === 'share' ? some(report.name) : nothing())
+    .mBind(report => report !== before.report && report.type === 'share' ? some(report.name) : nothing())
     .mBind(column => maybe(after.widths).map((shares): Resized => ({column, shares})));
 
 const ownSizing = (state: TableState, column: string): Maybe<Sizing> =>
@@ -130,18 +130,18 @@ const startedAt = (state: TableState, column: string): Maybe<number> =>
 const tradeBy = (state: TableState, column: string, neighbor: string, delta: number): TableState => {
   const ours = sizingOf(state, column);
   return startedAt(ours, column)
-    .map((from): TableState => trade({...ours, sizing: maybe(ours.sizing).orElse<Sizing>({stage: 'keyed', column, from})}, column, neighbor, delta))
+    .map((from): TableState => trade({...ours, sizing: maybe(ours.sizing).orElse<Sizing>({type: 'keyed', column, from})}, column, neighbor, delta))
     .orElse(ours);
 };
 
 const pointerSizing = (sizing: Sizing): Maybe<PointerSizing> =>
-  sizing.stage === 'keyed' ? nothing() : some(sizing);
+  sizing.type === 'keyed' ? nothing() : some(sizing);
 
 const gripFor = (state: TableState, column: string, at: Grip, pointerId: number): TableState => {
   const ours = sizingOf(state, column);
   return startedAt(ours, column)
     .mBind(from => widthsOf(ours)
-      .map((began): TableState => ({...ours, sizing: {stage: 'gripped', column, from, grip: at, pointerId, began}})))
+      .map((began): TableState => ({...ours, sizing: {type: 'gripped', column, from, grip: at, pointerId, began}})))
     .orElse(ours);
 };
 
@@ -170,7 +170,7 @@ const ungripOf = (state: TableState, column: string, pointerId: number): TableSt
   gripOf(state, column, pointerId).map(() => endSizing(state)).orElse(state);
 
 const endKeyedSizingOf = (state: TableState, column: string): TableState =>
-  ownSizing(state, column).map(sizing => sizing.stage === 'keyed' ? endSizing(state) : state).orElse(state);
+  ownSizing(state, column).map(sizing => sizing.type === 'keyed' ? endSizing(state) : state).orElse(state);
 
 const namedShare = (state: TableState, column: string): Maybe<number> =>
   startedAt(state, column);
@@ -191,14 +191,14 @@ const unsettledTrace = <Shove>(
   Object.fromEntries(Object.entries(traces).filter(([tracedKey]) => tracedKey !== key));
 
 const unsettle = (state: TableState, carry: Carry, from: Settling): TableState =>
-  carry.axis === 'column'
+  carry.type === 'column'
     ? {...state, columnTraces: traced(state.columnTraces, carry.held, {settlingFrom: from})}
     : {...state, rowTraces: traced(state.rowTraces, carry.held, {settlingFrom: from})};
 
 const settlingFromSeat = (seat: Drift): Settling => ({seat, drift: travel.still});
 
 const settle = (state: TableState, carry: Carry): TableState =>
-  carry.axis === 'column'
+  carry.type === 'column'
     ? {...state, columnTraces: unsettledTrace(state.columnTraces, carry.held)}
     : {...state, rowTraces: unsettledTrace(state.rowTraces, carry.held)};
 
@@ -215,11 +215,11 @@ const rowsSurveyed = ({rowHeights}: Survey): readonly string[] => Object.keys(ro
 const flying = (grab: Grab): Flying => ({survey: grab.survey, box: grab.box, origin: grab.at, drift: travel.still});
 
 const columnDragOf = (held: string, grab: Grab): ColumnDrag =>
-  ({axis: 'column', held, ...flying(grab), orderInHand: columnsSurveyed(grab.survey)});
+  ({type: 'column', held, ...flying(grab), orderInHand: columnsSurveyed(grab.survey)});
 
-const rowDragOf = (held: string, grab: Grab): RowDrag => ({axis: 'row', held, ...flying(grab)});
+const rowDragOf = (held: string, grab: Grab): RowDrag => ({type: 'row', held, ...flying(grab)});
 
-const dragOf = (carry: Carry, grab: Grab): Drag => unions.caseOf(carry, 'axis', {
+const dragOf = (carry: Carry, grab: Grab): Drag => unions.caseOf(carry, {
   column: ({held}): Drag => columnDragOf(held, grab),
   row: ({held}): Drag => rowDragOf(held, grab)
 });
@@ -230,7 +230,7 @@ const lift = (state: TableState, carry: Carry, grab: Grab): TableState =>
 const drift = (state: TableState, moving: Moving): TableState =>
   has(state.drag) ? {...state, drag: {...state.drag, drift: travel.drifted(moving, state.drag.origin)}} : state;
 
-const orderAtLift = (drag: Drag): readonly string[] => unions.caseOf(drag, 'axis', {
+const orderAtLift = (drag: Drag): readonly string[] => unions.caseOf(drag, {
   column: (lifted): readonly string[] => columnsSurveyed(lifted.survey),
   row: (lifted): readonly string[] => rowsSurveyed(lifted.survey)
 });
@@ -238,7 +238,7 @@ const orderAtLift = (drag: Drag): readonly string[] => unions.caseOf(drag, 'axis
 type Destination = (orderInHand: readonly string[]) => number;
 
 const dragOfColumn = (state: TableState, name: string): Maybe<ColumnDrag> =>
-  maybe(state.drag).mBind(drag => drag.axis === 'column' && drag.held === name ? some(drag) : nothing());
+  maybe(state.drag).mBind(drag => drag.type === 'column' && drag.held === name ? some(drag) : nothing());
 
 const carriedTo = (drag: ColumnDrag, to: Destination): ColumnDrag =>
   ({...drag, orderInHand: arrangements.movedTo(drag.orderInHand, drag.held, to(drag.orderInHand))});
@@ -267,7 +267,7 @@ const seatOffset = (
   order: readonly string[],
   standing: readonly string[]
 ): Maybe<Drift> =>
-  maybe(state.drag).map(drag => drag.axis === 'column'
+  maybe(state.drag).map(drag => drag.type === 'column'
     ? {x: drag.box.x - survey.columnLeft(order, drag.survey)(drag.held), y: 0}
     : {x: 0, y: drag.box.y - survey.rowTop(standing, drag.survey)(drag.held)});
 

@@ -11,7 +11,7 @@ const ts = cases => cases.map(item => ({...item, filename: 'probe.ts'}));
 
 tester.run('no-switch', unions.rules['no-switch'], {
   valid: ts([
-    {name: 'should accept a choice made by caseOf', code: 'const at = unions.caseOf(move, \'type\', {up: (): number => 1});'}
+    {name: 'should accept a choice made by caseOf', code: 'const at = unions.caseOf(move, {up: (): number => 1});'}
   ]),
   invalid: ts([{
     name: 'should refuse a switch',
@@ -24,23 +24,23 @@ tester.run('declared-answers', unions.rules['declared-answers'], {
   valid: ts([
     {
       name: 'should accept caseOf\'s cases that each declare their answer',
-      code: 'const at = unions.caseOf(move, \'type\', {up: ({by}): number => by, down: (): number => 0});'
+      code: 'const at = unions.caseOf(move, {up: ({by}): number => by, down: (): number => 0});'
     },
     {
       name: 'should accept someCaseOf\'s cases that each declare their answer',
-      code: 'const at = unions.someCaseOf(move, \'type\', {up: ({by}): number => by});'
+      code: 'const at = unions.someCaseOf(move, {up: ({by}): number => by});'
     },
     {
       name: 'should accept a case written as a method that declares its answer',
-      code: 'const at = unions.caseOf(move, \'type\', {up(): number { return 1; }});'
+      code: 'const at = unions.caseOf(move, {up(): number { return 1; }});'
     },
     {
       name: 'should accept a case named by a const that declares its answer',
-      code: 'const one = (): number => 1;\nconst at = unions.caseOf(move, \'type\', {up: one});'
+      code: 'const one = (): number => 1;\nconst at = unions.caseOf(move, {up: one});'
     },
     {
       name: 'should accept a case named by a function that declares its answer',
-      code: 'function one(): number { return 1; }\nconst at = unions.caseOf(move, \'type\', {up: one});'
+      code: 'function one(): number { return 1; }\nconst at = unions.caseOf(move, {up: one});'
     },
     {
       name: 'should accept cases of what matchOn built that each declare their answer',
@@ -63,12 +63,12 @@ tester.run('declared-answers', unions.rules['declared-answers'], {
   invalid: ts([
     {
       name: 'should refuse a caseOf case whose answer is inferred',
-      code: 'const at = unions.caseOf(move, \'type\', {up: ({by}) => by, down: (): number => 0});',
+      code: 'const at = unions.caseOf(move, {up: ({by}) => by, down: (): number => 0});',
       errors: [{messageId: 'undeclared'}]
     },
     {
       name: 'should refuse a someCaseOf case whose answer is inferred',
-      code: 'const at = unions.someCaseOf(move, \'type\', {up: ({by}) => by});',
+      code: 'const at = unions.someCaseOf(move, {up: ({by}) => by});',
       errors: [{messageId: 'undeclared'}]
     },
     {
@@ -79,42 +79,42 @@ tester.run('declared-answers', unions.rules['declared-answers'], {
     },
     {
       name: 'should refuse a case named by a const whose answer is inferred',
-      code: 'const one = () => 1;\nconst at = unions.caseOf(move, \'type\', {up: one});',
+      code: 'const one = () => 1;\nconst at = unions.caseOf(move, {up: one});',
       errors: [{messageId: 'undeclared'}]
     },
     {
       name: 'should refuse a case named by a const whose type is not a function\'s',
-      code: 'const up: unknown = () => 1;\nconst at = unions.caseOf(move, \'type\', {up});',
+      code: 'const up: unknown = () => 1;\nconst at = unions.caseOf(move, {up});',
       errors: [{messageId: 'undeclared'}]
     },
     {
       name: 'should refuse a case named by a const whose function type gives its answer, which checks no misspelled field',
-      code: 'const up: (move: Up) => number = ({by}) => by;\nconst at = unions.caseOf(move, \'type\', {up});',
+      code: 'const up: (move: Up) => number = ({by}) => by;\nconst at = unions.caseOf(move, {up});',
       errors: [{messageId: 'undeclared'}]
     },
     {
       name: 'should refuse a case named by a const whose named type gives its answer, which checks no misspelled field',
-      code: 'const up: Climb = ({by}) => by;\nconst at = unions.caseOf(move, \'type\', {up});',
+      code: 'const up: Climb = ({by}) => by;\nconst at = unions.caseOf(move, {up});',
       errors: [{messageId: 'undeclared'}]
     },
     {
       name: 'should refuse a case named by a parameter of a function that declares its own answer',
-      code: 'const at = (one: () => number): number => unions.caseOf(move, \'type\', {up: one});',
+      code: 'const at = (one: () => number): number => unions.caseOf(move, {up: one});',
       errors: [{messageId: 'undeclared'}]
     },
     {
       name: 'should refuse a case that is not a function',
-      code: 'const at = unions.caseOf(move, \'type\', {up: steps.up});',
+      code: 'const at = unions.caseOf(move, {up: steps.up});',
       errors: [{messageId: 'undeclared'}]
     },
     {
       name: 'should refuse cases spread in from elsewhere',
-      code: 'const at = unions.caseOf(move, \'type\', {...steps});',
+      code: 'const at = unions.caseOf(move, {...steps});',
       errors: [{messageId: 'undeclared'}]
     },
     {
       name: 'should refuse cases written outside the call',
-      code: 'const at = unions.caseOf(move, \'type\', steps);',
+      code: 'const at = unions.caseOf(move, steps);',
       errors: [{messageId: 'elsewhere'}]
     },
     {
@@ -134,7 +134,7 @@ tester.run('declared-answers', unions.rules['declared-answers'], {
     },
     {
       name: 'should refuse a case of a renamed unions whose answer is inferred',
-      code: 'import {unions as union} from \'@components/unions\';\nconst at = union.caseOf(move, \'type\', {up: () => 1});',
+      code: 'import {unions as union} from \'@components/unions\';\nconst at = union.caseOf(move, {up: () => 1});',
       errors: [{messageId: 'undeclared'}]
     },
     {

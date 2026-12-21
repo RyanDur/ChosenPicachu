@@ -4,14 +4,14 @@ import {demoTab} from './demo-tab';
 import type {Beside, Onward, WayBack} from './PartFoot';
 
 const behind = (topic: DemoTopics, partBefore: Maybe<Beside>): WayBack => {
-  const before = partBefore.or(() => demoTab.previous(topic).map((previous): Beside => ({kind: 'tab', topic: previous})));
+  const before = partBefore.or(() => demoTab.previous(topic).map((previous): Beside => ({type: 'tab', topic: previous})));
   return {whenThere: show => before.map(show).orElse(null)};
 };
 
-const lastPartSaid: Onward = {kind: 'last-part-said'};
+const lastPartSaid: Onward = {type: 'last-part-said'};
 
 const onward = (topic: DemoTopics, partAfter: Maybe<Beside>): Onward =>
-  partAfter.or(() => demoTab.next(topic).map((next): Beside => ({kind: 'tab', topic: next})))
+  partAfter.or(() => demoTab.next(topic).map((next): Beside => ({type: 'tab', topic: next})))
     .map((beside): Onward => beside).orElse(lastPartSaid);
 
 type BookEnds = {

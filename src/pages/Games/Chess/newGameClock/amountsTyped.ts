@@ -33,7 +33,7 @@ const limitOnTime = (unit: ClockUnit, typed: number): LimitOnTime => {
   return typed < 1 ? {type: 'least'} : noLimits.time;
 };
 
-const timeStillAt = (limit: LimitOnTime, shown: ClockChoices): boolean => unions.caseOf(limit, 'type', {
+const timeStillAt = (limit: LimitOnTime, shown: ClockChoices): boolean => unions.caseOf(limit, {
   none: (): boolean => false,
   most: ({unit}): boolean => shown['games-unit'] === unit && shown['games-time'] === clockLimits.most[unit],
   least: (): boolean => shown['games-time'] === 1
@@ -66,7 +66,7 @@ const addressChanged = (visit: string, shown: ClockChoices): AmountsTypedChange 
   ({type: 'addressChanged', visit, shown});
 const limitsCleared = (): AmountsTypedChange => ({type: 'limitsCleared'});
 
-const timeSaid = (limit: LimitOnTime): string => unions.caseOf(limit, 'type', {
+const timeSaid = (limit: LimitOnTime): string => unions.caseOf(limit, {
   none: (): string => '',
   most: ({unit}): string =>
     `Lichess takes up to ${clockLimits.most[unit]} ${unit}, so this is set to ${clockLimits.most[unit]}.`,

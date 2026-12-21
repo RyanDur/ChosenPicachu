@@ -69,7 +69,7 @@ const partWears: Partial<Record<ZIndexPart, string>> = {'lets-build-this-feature
 
 export const PartPage: FC<{readonly part: ZIndexPart}> = ({part}) => {
   const besidePart = (beside: ZIndexPart): Beside =>
-    ({kind: 'part', title: zIndexParts.numbered(beside), address: zIndexParts.addressOf(beside)});
+    ({type: 'part', title: zIndexParts.numbered(beside), address: zIndexParts.addressOf(beside)});
   const behind = bookEnds.behind(DemoTopics.zIndex, zIndexParts.previousOf(part).map(besidePart));
   const onward = bookEnds.onward(DemoTopics.zIndex, zIndexParts.nextOf(part).map(besidePart));
   const {name, ordinal} = zIndexParts.told(part);

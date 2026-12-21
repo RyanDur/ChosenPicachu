@@ -43,15 +43,15 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => comeBack(), [search]);
 
   const thePlayer = useMemo((): ThePlayer => ({
-    signedInAs: () => unions.someCaseOf(signIn.now(), 'type', {signedIn: ({who}): string => who.name}),
+    signedInAs: () => unions.someCaseOf(signIn.now(), {signedIn: ({who}): string => who.name}),
     onSignedOut: signIn.onSignedOut,
-    whenSignedIn: show => unions.someCaseOf(seat, 'type', {
+    whenSignedIn: show => unions.someCaseOf(seat, {
       signedIn: ({who}): ReactNode => hydrated && show(who)
     }).orElse(null),
-    whenSigningIn: show => unions.someCaseOf(seat, 'type', {
+    whenSigningIn: show => unions.someCaseOf(seat, {
       signingIn: (): ReactNode => show()
     }).orElse(null),
-    whenSignedOut: show => unions.caseOf(seat, 'type', {
+    whenSignedOut: show => unions.caseOf(seat, {
       signedOut: (): ReactNode => show({justNow: false}),
       justSignedOut: (): ReactNode => show({justNow: true}),
       signingIn: (): ReactNode => null,

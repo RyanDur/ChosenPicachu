@@ -140,8 +140,8 @@ const reportPiece =
       'moved to column ${landedAt')}/></PieceCode>
     <PieceNote when="Runs when a move ends in a new place.">The move report. <DemoLink
       to={chartsBook.address(chartsBook.theWorkspace)}><code
-        className="monospaced">unions.caseOf</code></DemoLink> reads what the report is <code
-      className="monospaced">about</code> and runs the case named for it. When a column lands somewhere new, the
+        className="monospaced">unions.caseOf</code></DemoLink> reads the report’s <code
+      className="monospaced">type</code> and runs the case named for it. When a column lands somewhere new, the
       sentence in <code className="monospaced">column</code> goes into the output element after the table, and a screen
       reader announces it.</PieceNote>
   </Piece>;

@@ -88,7 +88,7 @@ const ordinalOf = (part: DragSortPart): number => all.indexOf(part) + 1;
 
 const besidePart = (part: DragSortPart, step: number): Maybe<Beside> =>
   maybe(all[all.indexOf(part) + step])
-    .map((beside): Beside => ({kind: 'part', title: `${ordinalOf(beside)}. ${beside.name}`, address: beside.address}));
+    .map((beside): Beside => ({type: 'part', title: `${ordinalOf(beside)}. ${beside.name}`, address: beside.address}));
 
 const previousOf = (part: DragSortPart): WayBack => bookEnds.behind(DemoTopics.dragAndDrop, besidePart(part, -1));
 

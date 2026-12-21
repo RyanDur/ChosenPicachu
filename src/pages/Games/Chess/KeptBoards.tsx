@@ -48,7 +48,7 @@ export const KeptBoards: FC = () => {
   };
   const removesTheGame = (boards: HTMLElement): void => {
     dispatchCopying(copyings.cleared());
-    unions.someCaseOf(removal, 'type', {
+    unions.someCaseOf(removal, {
       asking: ({id}): Result<void, StorageRefusal> => remove(id)
     }).map(result => result.either(
       () => {

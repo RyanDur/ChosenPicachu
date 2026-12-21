@@ -76,10 +76,10 @@ export const useFriends = (): Friends => {
   const {friendsPermission} = usePlayer();
   const isPhone = useIsPhone();
   const {listing, lastPlayed, whyStopped, seen, whyNotSeen} = known;
-  const wasRefused = unions.someCaseOf(listing, 'type', {
+  const wasRefused = unions.someCaseOf(listing, {
     notListed: ({why}): boolean => why === 'notPermitted'
   }).orElse(false);
-  const saidOfTheList = unions.caseOf(listing, 'type', {
+  const saidOfTheList = unions.caseOf(listing, {
     asking: (): string => 'Asking Lichess who you follow.',
     listed: ({listed}): string => listedSaid(listed),
     notListed: ({why}): string => missingSaid[why]

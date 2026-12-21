@@ -26,7 +26,7 @@ const notSignedIn: Record<Exclude<WhyNotSignedIn, 'declined' | 'signedOutMeanwhi
   ...signInNotKept
 };
 
-const besideSomeone = (failed: TripFailed): Maybe<string> => unions.caseOf(failed, 'trip', {
+const besideSomeone = (failed: TripFailed): Maybe<string> => unions.caseOf(failed, {
   signIn: ({why}): Maybe<string> => why === 'declined' || why === 'signedOutMeanwhile'
     ? nothing() : some(notSignedIn[why]),
   approval: ({why}): Maybe<string> => why === 'declined' || why === 'signedOutMeanwhile'
@@ -37,7 +37,7 @@ const besideSomeone = (failed: TripFailed): Maybe<string> => unions.caseOf(faile
 const stillSignedOutAfter = (why: WhySignedOut): Maybe<string> =>
   why === 'signedOutMeanwhile' ? nothing() : some(stillSignedOut[why]);
 
-const said = (failed: Failed): Maybe<string> => unions.caseOf(failed.seat, 'type', {
+const said = (failed: Failed): Maybe<string> => unions.caseOf(failed.seat, {
   signedOut: (): Maybe<string> => stillSignedOutAfter(failed.why),
   justSignedOut: (): Maybe<string> => stillSignedOutAfter(failed.why),
   signingIn: (): Maybe<string> => nothing(),

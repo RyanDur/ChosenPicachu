@@ -10,7 +10,7 @@ import {exchange, FeedTrouble} from '../exchange';
 import {marketActions} from '../marketActions';
 import {MarketStore, marketStore} from '../marketStore';
 
-const said = (feedTrouble: FeedTrouble): string => unions.caseOf(feedTrouble, 'type', {
+const said = (feedTrouble: FeedTrouble): string => unions.caseOf(feedTrouble, {
   handshakeRefused: (): string => 'the live feed refused the handshake',
   hungUp: (): string => 'the live feed hung up mid-stream',
   historyRefused: ({cause}): string => trouble.with('the trade history')(cause),

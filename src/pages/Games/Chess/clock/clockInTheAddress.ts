@@ -48,7 +48,7 @@ const clockFrom = (choices: ClockChoices): Maybe<Clock> => {
   return clockOf[kind];
 };
 
-const choicesOf = (clock?: Clock): ClockChoices => maybe(clock).map(chosen => unions.caseOf(chosen, 'type', {
+const choicesOf = (clock?: Clock): ClockChoices => maybe(clock).map(chosen => unions.caseOf(chosen, {
   wholeGame: ({amount, unit, secondsAdded}): ClockChoices =>
     ({...atFirst, 'games-clock': 'whole', 'games-time': amount, 'games-unit': unit, 'games-added': secondsAdded}),
   eachMove: ({days}): ClockChoices => ({...atFirst, 'games-clock': 'move', 'games-days': days})

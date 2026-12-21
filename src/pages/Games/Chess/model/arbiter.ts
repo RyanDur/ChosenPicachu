@@ -81,22 +81,21 @@ const promotes = (placed: Placement, {from, to}: Move): boolean => placement.pie
   .map(({side, kind}) => kind === 'pawn' && squares.onRank(lastRanks[side]).includes(to))
   .orElse(false);
 
-const howItMoves = (outOfReach: OutOfReach): string => unions.caseOf(outOfReach, 'kind', {
-  rook: (): string => ' A rook moves along its row or its column, and stops at the first piece in its way.',
-  bishop: (): string => ' A bishop moves along a diagonal, and stops at the first piece in its way.',
-  queen: (): string =>
-    ' A queen moves along a row, a column or a diagonal, and stops at the first piece in its way.',
-  knight: (): string => ' A knight moves two squares one way and one square to the side.',
-  king: (): string => ' A king moves one square in any direction.',
-  pawn: (): string => ' A pawn moves forward one square, or two from its starting square, when the way is empty.'
+const howItMoves: Readonly<Record<Kind, string>> = {
+  rook: ' A rook moves along its row or its column, and stops at the first piece in its way.',
+  bishop: ' A bishop moves along a diagonal, and stops at the first piece in its way.',
+  queen: ' A queen moves along a row, a column or a diagonal, and stops at the first piece in its way.',
+  knight: ' A knight moves two squares one way and one square to the side.',
+  king: ' A king moves one square in any direction.',
+  pawn: ' A pawn moves forward one square, or two from its starting square, when the way is empty.'
     + ' It takes one square forward on a diagonal.'
-});
+};
 
-const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, 'type', {
+const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, {
   gameOver: (): string => 'The game is over, so no piece can move.',
   otherSidesPiece: ({side}): string =>
     `That piece is ${pieces.sideNamed(side)}’s, and it is ${pieces.sideNamed(pieces.otherSide(side))}’s move.`,
-  outOfReach: (refused): string => `That move was turned away.${howItMoves(refused)}`,
+  outOfReach: (refused): string => `That move was turned away.${howItMoves[refused.kind]}`,
   cannotCastle: (): string => 'That move was turned away. '
     + 'To castle, the king and that rook must not have moved, the squares between them must be empty, '
     + 'and the king must not be in check or cross an attacked square.',

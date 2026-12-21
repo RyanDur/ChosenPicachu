@@ -59,7 +59,7 @@ const told = (open: OpenGame, {notKept}: KeepingTold): OpenGame => ({
   everKept: open.everKept || not(has(notKept))
 });
 
-const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
+const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, {
   keepingTold: (): boolean => false,
   followed: (): boolean => false,
   notPlayed: (): boolean => false,
@@ -235,7 +235,7 @@ const reducedHere = reducedWith(playedOnTheClock, playedInAnotherTab);
 
 const reducedOnLichess = reducedWith(playedOnLichess, (open, {soFar}) => broughtUpTo(open, soFar));
 
-const keptNow = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
+const keptNow = (action: OpenGameAction): boolean => unions.someCaseOf(action, {
   keepingTold: ({notKept}): boolean => not(has(notKept))
 }).orElse(false);
 
@@ -244,14 +244,14 @@ const isTimedHere = ({clock, played}: OpenGame): boolean =>
 
 const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction): boolean => {
   const changed = settledMoves(after) !== settledMoves(before) || after.played.ending !== before.played.ending;
-  return unions.someCaseOf(action, 'type', {
+  return unions.someCaseOf(action, {
     followed: (): boolean => changed || not(before.everKept),
     pageHidden: (): boolean => changed || isTimedHere(after),
     pageLeft: (): boolean => changed || isTimedHere(after)
   }).orElse(madeHere(action) && not(empty(settledMoves(after))) && changed);
 };
 
-const bringsItsOwnTime = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
+const bringsItsOwnTime = (action: OpenGameAction): boolean => unions.someCaseOf(action, {
   timePassed: (): boolean => true,
   pageHidden: (): boolean => true,
   pageLeft: (): boolean => true,

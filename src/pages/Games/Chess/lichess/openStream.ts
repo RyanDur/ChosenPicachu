@@ -35,14 +35,14 @@ type Connection =
 
 const initial: Connection = {type: 'opening', drops: 0};
 
-const reduce = (connection: Connection, change: OpenStreamChange): Connection => unions.caseOf(connection, 'type', {
-  opening: ({drops}): Connection => unions.caseOf(change, 'type', {
+const reduce = (connection: Connection, change: OpenStreamChange): Connection => unions.caseOf(connection, {
+  opening: ({drops}): Connection => unions.caseOf(change, {
     lineHeard: (): Connection => connection,
     settled: (): Connection => ({type: 'settled', drops}),
     dropped: (): Connection => ({type: 'opening', drops: drops + 1}),
     finished: (): Connection => ({type: 'finished'})
   }),
-  settled: ({drops}): Connection => unions.caseOf(change, 'type', {
+  settled: ({drops}): Connection => unions.caseOf(change, {
     lineHeard: (): Connection => ({type: 'settled', drops: 0}),
     settled: (): Connection => connection,
     dropped: (): Connection => ({type: 'opening', drops: drops + 1}),
@@ -66,8 +66,7 @@ const listen = <Refusal>(
 ): OpenStream => {
   const connection = store<Connection, OpenStreamChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
-  const isFinished = (): boolean =>
-    unions.someCaseOf(connection.state, 'type', {finished: (): boolean => true}).orElse(false);
+  const isFinished = (): boolean => unions.someCaseOf(connection.state, {finished: (): boolean => true}).orElse(false);
 
   const letsGo = (): void => {
     connection.dispatch(openStreamChange.finished());
@@ -97,7 +96,7 @@ const listen = <Refusal>(
         connection.dispatch(openStreamChange.dropped());
         if (rest.isOn()) return rests();
         behind('silent');
-        unions.someCaseOf(connection.state, 'type', {opening: ({drops}): number => millisecondsToWait(drops)})
+        unions.someCaseOf(connection.state, {opening: ({drops}): number => millisecondsToWait(drops)})
           .map(wait => setTimeout(opens, wait));
       }
     );

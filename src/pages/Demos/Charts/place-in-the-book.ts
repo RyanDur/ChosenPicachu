@@ -7,7 +7,7 @@ import {ChartPart, chartsBook} from './charts-book';
 type PlaceInTheBook = {place: string; previous: WayBack; next: Onward};
 
 const besidePart = (beside: ChartPart): Beside =>
-  ({kind: 'part', title: chartsBook.numbered(beside), address: chartsBook.address(beside)});
+  ({type: 'part', title: chartsBook.numbered(beside), address: chartsBook.address(beside)});
 
 const of = (part: ChartPart): PlaceInTheBook => ({
   place: `${demoTab.names[DemoTopics.charts]} · part ${chartsBook.ordinalOf(part)} of ${chartsBook.all.length}`,

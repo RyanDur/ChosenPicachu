@@ -1,7 +1,6 @@
 import {not} from '@ryandur/sand';
-import {unions} from '@components/unions';
 import {RowAndColumn, Square, squares, Way} from './squares';
-import {Piece, Side} from './pieces';
+import {Kind, Piece, Side} from './pieces';
 import {Placement, placement} from './placement';
 
 const alongRowAndColumn: readonly Way[] = ['left', 'right', 'up', 'down'];
@@ -57,14 +56,18 @@ const diagonalsForward = (side: Side): readonly RowAndColumn[] => {
 const takesForward = (placed: Placement, from: Square, side: Side): readonly Square[] =>
   squaresAt(from, diagonalsForward(side)).filter(square => holdsTheOtherSide(placed, side, square));
 
+type Reach = (placed: Placement, from: Square, piece: Piece) => readonly Square[];
+
+const reachOf: Readonly<Record<Kind, Reach>> = {
+  rook: (placed, from, {side}) => openIn(placed, from, side, alongRowAndColumn),
+  bishop: (placed, from, {side}) => openIn(placed, from, side, alongDiagonals),
+  queen: (placed, from, {side}) => openIn(placed, from, side, everyWay),
+  knight: (placed, from, {side}) => landings(placed, from, side, knightLeaps),
+  king: (placed, from, {side}) => landings(placed, from, side, kingSteps),
+  pawn: (placed, from, pawn) => [...stepsForward(placed, from, pawn), ...takesForward(placed, from, pawn.side)]
+};
+
 const of = (placed: Placement, from: Square): readonly Square[] =>
-  placement.pieceOn(placed, from).map(piece => unions.caseOf(piece, 'kind', {
-    rook: ({side}): readonly Square[] => openIn(placed, from, side, alongRowAndColumn),
-    bishop: ({side}): readonly Square[] => openIn(placed, from, side, alongDiagonals),
-    queen: ({side}): readonly Square[] => openIn(placed, from, side, everyWay),
-    knight: ({side}): readonly Square[] => landings(placed, from, side, knightLeaps),
-    king: ({side}): readonly Square[] => landings(placed, from, side, kingSteps),
-    pawn: (pawn): readonly Square[] => [...stepsForward(placed, from, pawn), ...takesForward(placed, from, pawn.side)]
-  })).orElse([]);
+  placement.pieceOn(placed, from).map(piece => reachOf[piece.kind](placed, from, piece)).orElse([]);
 
 export const reach = {of};

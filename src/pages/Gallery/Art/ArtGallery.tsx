@@ -24,7 +24,7 @@ export const ArtGallery: FC = () => {
 
   return <>
     <ul id="art-gallery">
-      {wall.reply === 'answered' && wall.answer.pieces.map((piece, index) => <li className="frame" key={piece.id}>
+      {wall.type === 'answered' && wall.answer.pieces.map((piece, index) => <li className="frame" key={piece.id}>
         <figure className="hanging">
           <Image className="piece hung" piece={piece} priority={index === 0} lazy={index >= 6}/>
           <figcaption className="placard trim hairline-outline italic caption ink">{piece.title}</figcaption>
@@ -32,8 +32,8 @@ export const ArtGallery: FC = () => {
       </li>)}
     </ul>
     {museumReply.awaited(wall) && <progress className={loadingLook} aria-label="loading gallery"/>}
-    {wall.reply === 'answered' && empty(wall.answer.pieces) &&
+    {wall.type === 'answered' && empty(wall.answer.pieces) &&
         <img className={standInLook} src={noImageGallery} alt="the museum answered with nothing"/>}
-    {wall.reply === 'refused' && <img className={standInLook} src={noImageGallery} alt="the museum refused to answer"/>}
+    {wall.type === 'refused' && <img className={standInLook} src={noImageGallery} alt="the museum refused to answer"/>}
   </>;
 };

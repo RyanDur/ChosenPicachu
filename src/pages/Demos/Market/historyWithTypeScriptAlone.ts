@@ -7,18 +7,18 @@ import {Period} from './Period';
 import {periods} from './periods';
 
 export type Fetched<T> =
-  | {readonly kind: 'succeeded'; readonly value: T}
-  | {readonly kind: 'failed'; readonly error: HTTPError};
+  | {readonly type: 'succeeded'; readonly value: T}
+  | {readonly type: 'failed'; readonly error: HTTPError};
 
-const succeeded = <T>(value: T): Fetched<T> => ({kind: 'succeeded', value});
-const failed = (error: HTTPError): Fetched<never> => ({kind: 'failed', error});
+const succeeded = <T>(value: T): Fetched<T> => ({type: 'succeeded', value});
+const failed = (error: HTTPError): Fetched<never> => ({type: 'failed', error});
 
 const bind = async <A, B>(
   fetched: Promise<Fetched<A>>,
   check: (value: A) => Fetched<B> | Promise<Fetched<B>>
 ): Promise<Fetched<B>> => {
   const result = await fetched;
-  return result.kind === 'succeeded' ? check(result.value) : result;
+  return result.type === 'succeeded' ? check(result.value) : result;
 };
 
 const requested = (uri: string, signal: AbortSignal): Promise<Fetched<Response>> =>
@@ -57,7 +57,7 @@ const candlesFor = ({base, product}: History, period: Period, dispatch: Dispatch
     if (stopper.signal.aborted) {
       return;
     }
-    if (fetched.kind === 'succeeded') {
+    if (fetched.type === 'succeeded') {
       dispatch(marketActions.candlesArrived(period, fetched.value));
     } else {
       dispatch(marketActions.candlesRefused(period));

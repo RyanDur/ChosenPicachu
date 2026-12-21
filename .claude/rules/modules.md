@@ -41,7 +41,7 @@ What the types allow, how failure travels and what names say are in `scripts/rev
 
 ## Choices and state
 
-- A choice among a union's cases, other than a reducer's on its action, is `unions.caseOf` from `@components/unions`, or `unions.someCaseOf` where only some cases answer and the rest take a fallback. A choice among plain values, such as a string union, is sand's `matchOn`, or a `Record` keyed by the union where every value answers. ESLint's `unions/no-switch` refuses a `switch`.
+- A union is tagged by a field called `type`, and a choice among its cases, other than a reducer's on its action, is `unions.caseOf` from `@components/unions`, or `unions.someCaseOf` where only some cases answer and the rest take a fallback. A choice among plain values, such as a string union, is sand's `matchOn`, or a `Record` keyed by the union where every value answers. ESLint's `unions/no-switch` refuses a `switch`.
 - Each case declares its answer's type, `({by}): State => …`, since TypeScript lets a misspelled field through in an answer it inferred. ESLint's `unions/declared-answers` refuses one that doesn't. It can't see the cases of a matcher imported from another module, so the reviewer reads those.
 - The TypeScript-alone files in Market show the language without sand, so each may use what its own part is there to show, and no more. All four branch on a union's case with `if` or a ternary.
   - Join the past's `historyWithTypeScriptAlone.ts` may also use promises, compare to `null` and `undefined`, and use `??` (#644).

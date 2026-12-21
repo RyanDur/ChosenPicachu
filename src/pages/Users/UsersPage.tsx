@@ -15,7 +15,7 @@ const FormAndRoster: FC = () => {
 
     <section id="user-candidates" aria-labelledby="roster-title" className="user-candidates users card rounded-corners lifted padded contained">
       <h2 id="roster-title" className="roster-title title bold">User Candidates</h2>
-      {open.mode === 'viewing' &&
+      {open.type === 'viewing' &&
           <CarriedLink to={Paths.users} leaving={addingLeaves} id="add-new-user" className="add-new-user button primary">Add New User</CarriedLink>}
       <UsersTable/>
     </section>

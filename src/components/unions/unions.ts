@@ -1,32 +1,30 @@
 import {maybe, Maybe} from '@ryandur/sand';
 
-type TaggedBy<Key extends PropertyKey> = Record<Key, PropertyKey>;
+type Tagged = {readonly type: PropertyKey};
 
-type Case<Union, Key extends PropertyKey, Tag, Answer> = (narrowed: Union & Record<Key, Tag>) => Answer;
+type Case<Union extends Tagged, Type, Answer> = (narrowed: Union & Record<'type', Type>) => Answer;
 
-type Cases<Union extends TaggedBy<Key>, Key extends PropertyKey, Answer> = {
-  [Tag in Union[Key]]: Case<Union, Key, Tag, Answer>
+type Cases<Union extends Tagged, Answer> = {
+  readonly [Type in Union['type']]: Case<Union, Type, Answer>
 };
 
-type SomeCases<Union extends TaggedBy<Key>, Key extends PropertyKey, Answer> = {
-  [Tag in Union[Key]]?: Case<Union, Key, Tag, Answer>
+type SomeCases<Union extends Tagged, Answer> = {
+  readonly [Type in Union['type']]?: Case<Union, Type, Answer>
 };
 
 type Unions = {
-  caseOf: <Union extends TaggedBy<Key>, Key extends PropertyKey, Answer>(
-    tagged: Union, key: Key, cases: Cases<Union, Key, Answer>
-  ) => Answer;
-  someCaseOf: <Union extends TaggedBy<Key>, Key extends PropertyKey, Answer>(
-    tagged: Union, key: Key, cases: SomeCases<Union, Key, Answer>
-  ) => Maybe<Answer>;
+  caseOf: <Union extends Tagged, Answer>(tagged: Union, cases: Cases<Union, Answer>) => Answer;
+  someCaseOf: <Union extends Tagged, Answer>(tagged: Union, cases: SomeCases<Union, Answer>) => Maybe<Answer>;
 };
 
 export const unions: Unions = {
-  caseOf: (tagged, key, cases) => cases[tagged[key]](tagged),
-  someCaseOf: <Union extends TaggedBy<Key>, Key extends PropertyKey, Answer>(
-    tagged: Union, key: Key, cases: SomeCases<Union, Key, Answer>
-  ): Maybe<Answer> => {
-    const chosenCase: Case<Union, Key, Union[Key], Answer> | undefined = cases[tagged[key]];
+  caseOf: <Union extends Tagged, Answer>(tagged: Union, cases: Cases<Union, Answer>): Answer => {
+    const type: Union['type'] = tagged.type;
+    return cases[type](tagged);
+  },
+  someCaseOf: <Union extends Tagged, Answer>(tagged: Union, cases: SomeCases<Union, Answer>): Maybe<Answer> => {
+    const type: Union['type'] = tagged.type;
+    const chosenCase: Case<Union, Union['type'], Answer> | undefined = cases[type];
     return maybe(chosenCase).mBind(chosen => maybe(chosen(tagged)));
   }
 };

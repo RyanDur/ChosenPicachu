@@ -36,7 +36,7 @@ const madeUpHistory: unknown = [
 const readWith: Record<RequestWritten, (body: unknown) => readonly Candle[]> = {
   'async-result': body =>
     maybe(coinbaseHistory.rowsDecoder.decode(body)).map(coinbaseHistory.toCandles).orElse([]),
-  'typescript-alone': body => unions.caseOf(historyWithTypeScriptAlone.rows(body), 'kind', {
+  'typescript-alone': body => unions.caseOf(historyWithTypeScriptAlone.rows(body), {
     succeeded: ({value}): readonly Candle[] => coinbaseHistory.toCandles(value),
     failed: (): readonly Candle[] => []
   })

@@ -1,29 +1,31 @@
 import {Candle} from './candles';
 
 export type PeriodHistory =
-  | {state: 'unasked'}
-  | {state: 'loading'}
-  | {state: 'unavailable'}
-  | {state: 'arrived'; candles: readonly Candle[]};
+  | {type: 'unasked'}
+  | {type: 'loading'}
+  | {type: 'unavailable'}
+  | {type: 'arrived'; candles: readonly Candle[]};
 
 const candlesOf = (history: PeriodHistory): readonly Candle[] =>
-  history.state === 'arrived' ? history.candles : [];
+  history.type === 'arrived' ? history.candles : [];
 
 const stillComing = (history: PeriodHistory): boolean =>
-  history.state === 'unasked' || history.state === 'loading';
+  history.type === 'unasked' || history.type === 'loading';
 
 type PeriodHistories = {
   unasked: PeriodHistory;
   loading: PeriodHistory;
   unavailable: PeriodHistory;
+  arrived: (candles: readonly Candle[]) => PeriodHistory;
   candlesOf: (history: PeriodHistory) => readonly Candle[];
   stillComing: (history: PeriodHistory) => boolean;
 };
 
 export const periodHistory: PeriodHistories = {
-  unasked: {state: 'unasked'},
-  loading: {state: 'loading'},
-  unavailable: {state: 'unavailable'},
+  unasked: {type: 'unasked'},
+  loading: {type: 'loading'},
+  unavailable: {type: 'unavailable'},
+  arrived: candles => ({type: 'arrived', candles}),
   candlesOf,
   stillComing
 };

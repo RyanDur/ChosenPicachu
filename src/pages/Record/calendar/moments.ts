@@ -32,11 +32,11 @@ export type MomentKey = typeof inOrder[number];
 
 export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
-type YearDate<Year extends string = string> = {readonly kind: 'year'; readonly year: Year};
+type YearDate<Year extends string = string> = {readonly type: 'year'; readonly year: Year};
 
 type DateWithMonth<Year extends string = string> =
-  | {readonly kind: 'month'; readonly year: Year; readonly month: Month}
-  | {readonly kind: 'day'; readonly year: Year; readonly month: Month; readonly day: number};
+  | {readonly type: 'month'; readonly year: Year; readonly month: Month}
+  | {readonly type: 'day'; readonly year: Year; readonly month: Month; readonly day: number};
 
 export type YearHeading<Year extends string = string> = {date: YearDate<Year>; title: string; id: string};
 
@@ -47,22 +47,22 @@ type DatedInMonth<Year extends string> = {readonly year: Year; readonly month: M
 const idOf = (title: string): string => title.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').join('-');
 
 const inYear = <const Year extends string>(year: Year, title: string): YearHeading<Year> =>
-  ({date: {kind: 'year', year}, title, id: idOf(title)});
+  ({date: {type: 'year', year}, title, id: idOf(title)});
 
 const inMonth = <const Year extends string>(
   {year, month, day}: DatedInMonth<Year>,
   title: string
 ): MonthHeading<Year> => ({
   date: maybe(day).either(
-    (onDay): DateWithMonth<Year> => ({kind: 'day', year, month, day: onDay}),
-    (): DateWithMonth<Year> => ({kind: 'month', year, month})),
+    (onDay): DateWithMonth<Year> => ({type: 'day', year, month, day: onDay}),
+    (): DateWithMonth<Year> => ({type: 'month', year, month})),
   title,
   id: idOf(title)
 });
 
 const twoDigits = (part: number): string => String(part).padStart(2, '0');
 
-const isoDateOf = (date: DateWithMonth): string => unions.caseOf(date, 'kind', {
+const isoDateOf = (date: DateWithMonth): string => unions.caseOf(date, {
   month: ({year, month}): string => `${year}-${twoDigits(month)}`,
   day: ({year, month, day}): string => `${year}-${twoDigits(month)}-${twoDigits(day)}`
 });

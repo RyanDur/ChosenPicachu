@@ -2,11 +2,11 @@ import {is, maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {Carry, ColumnWidths, Drag, survey, TableState, tableReports} from '@components/DragSortableTable/model';
 import {unions} from '@components/unions';
 
-export type Axis = Carry['axis'];
+export type Axis = Carry['type'];
 
-type ColumnsMeasure = {readonly axis: 'column'; readonly left: number; readonly widths: readonly number[]};
+type ColumnsMeasure = {readonly type: 'column'; readonly left: number; readonly widths: readonly number[]};
 
-type RowsMeasure = {readonly axis: 'row'; readonly top: number; readonly heights: readonly number[]};
+type RowsMeasure = {readonly type: 'row'; readonly top: number; readonly heights: readonly number[]};
 
 export type GrabMeasure = ColumnsMeasure | RowsMeasure;
 
@@ -21,10 +21,10 @@ export type TableTold = {
 
 type Told = {readonly type: 'tableTold'; readonly told: TableTold};
 
-const measureOf = (drag: Drag): GrabMeasure => unions.caseOf(drag, 'axis', {
-  column: ({axis, survey: {left, columnWidths}}): GrabMeasure => ({axis, left, widths: Object.values(columnWidths)}),
-  row: ({axis, survey: surveyed}): GrabMeasure =>
-    ({axis, top: survey.rowsTop(surveyed), heights: Object.values(surveyed.rowHeights)})
+const measureOf = (drag: Drag): GrabMeasure => unions.caseOf(drag, {
+  column: ({type, survey: {left, columnWidths}}): GrabMeasure => ({type, left, widths: Object.values(columnWidths)}),
+  row: ({type, survey: surveyed}): GrabMeasure =>
+    ({type, top: survey.rowsTop(surveyed), heights: Object.values(surveyed.rowHeights)})
 });
 
 const sharesOf = (arrangement: readonly string[], widths: ColumnWidths): readonly ColumnShare[] =>
@@ -39,7 +39,7 @@ const of = (arrangement: readonly string[], {drag, report, widths}: TableState):
 
 const inWholePixels = (sizes: readonly number[]): string => sizes.map(size => Math.round(size)).join(', ');
 
-const measured = (measure: GrabMeasure): string => unions.caseOf(measure, 'axis', {
+const measured = (measure: GrabMeasure): string => unions.caseOf(measure, {
   column: ({left, widths}): string => `the table starts ${Math.round(left)}px from the left, and its columns are ${
     inWholePixels(widths)}px wide. Nothing has been measured since.`,
   row: ({top, heights}): string => `the rows start ${Math.round(top)}px from the top, and they are ${
@@ -55,7 +55,7 @@ const sharesWorded = (shares: readonly ColumnShare[]): string =>
 const said = (told: TableTold) => ({
   sharesOr: (nothingYet: string): string => maybe(told.shares).map(sharesWorded).orElse(nothingYet),
   measuredOr: (nothingYet: string, axes: readonly Axis[]): string =>
-    maybe(told.measured).mBind(measure => axes.includes(measure.axis) ? some(measure) : nothing())
+    maybe(told.measured).mBind(measure => axes.includes(measure.type) ? some(measure) : nothing())
       .map(measured).orElse(nothingYet),
   reportOr: (nothingYet: string): string => maybe(told.report).orElse(nothingYet)
 });
@@ -67,16 +67,16 @@ const isObject = (value: unknown): value is object => typeof value === 'object' 
 const areNumbers = (value: unknown): value is readonly number[] => Array.isArray(value) && value.every(isNumber);
 
 const isColumnsMeasure = (value: object): value is ColumnsMeasure =>
-  'axis' in value && value.axis === 'column' && 'left' in value && isNumber(value.left)
+  'type' in value && value.type === 'column' && 'left' in value && isNumber(value.left)
   && 'widths' in value && areNumbers(value.widths);
 
 const isRowsMeasure = (value: object): value is RowsMeasure =>
-  'axis' in value && value.axis === 'row' && 'top' in value && isNumber(value.top)
+  'type' in value && value.type === 'row' && 'top' in value && isNumber(value.top)
   && 'heights' in value && areNumbers(value.heights);
 
-const onlyItsOwn = (measure: GrabMeasure): GrabMeasure => unions.caseOf(measure, 'axis', {
-  column: ({axis, left, widths}): GrabMeasure => ({axis, left, widths}),
-  row: ({axis, top, heights}): GrabMeasure => ({axis, top, heights})
+const onlyItsOwn = (measure: GrabMeasure): GrabMeasure => unions.caseOf(measure, {
+  column: ({type, left, widths}): GrabMeasure => ({type, left, widths}),
+  row: ({type, top, heights}): GrabMeasure => ({type, top, heights})
 });
 
 const measureIn = (value: unknown): Maybe<GrabMeasure> =>

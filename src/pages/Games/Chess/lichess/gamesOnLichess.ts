@@ -111,7 +111,7 @@ const hiddenIn = (written: unknown): Maybe<string> => maybe(goingNow.decode(writ
 const endedAt = (lastFen: string, moves: string): Maybe<Position> => fen.readFrom(lastFen)
   .map((position): Position => ({...position, movesPlayed: moves.split(' ').filter(move => has(move)).length}));
 
-const staysListed = (opponent: Opponent, source: string | null): boolean => unions.caseOf(opponent, 'type', {
+const staysListed = (opponent: Opponent, source: string | null): boolean => unions.caseOf(opponent, {
   computer: (): boolean => true,
   person: (): boolean => source === 'friend'
 });

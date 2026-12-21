@@ -17,7 +17,7 @@ export type CopyingChange =
 
 const initial: Copying = {type: 'notCopied'};
 
-const times = (copying: Copying): number => unions.caseOf(copying, 'type', {
+const times = (copying: Copying): number => unions.caseOf(copying, {
   notCopied: (): number => 0,
   copied: (answered): number => answered.times,
   refused: (answered): number => answered.times,
@@ -37,14 +37,14 @@ const gone = (): CopyingChange => ({type: 'gone'});
 const cleared = (): CopyingChange => ({type: 'cleared'});
 
 const wasRefused = (copying: Copying, id: string): boolean =>
-  unions.someCaseOf(copying, 'type', {refused: (answered): boolean => answered.id === id}).orElse(false);
+  unions.someCaseOf(copying, {refused: (answered): boolean => answered.id === id}).orElse(false);
 
-const saidOn = (copying: Copying, id: string): string => unions.someCaseOf(copying, 'type', {
+const saidOn = (copying: Copying, id: string): string => unions.someCaseOf(copying, {
   copied: (answered): string => answered.id === id ? 'Copied to your boards.' : '',
   refused: (answered): string => answered.id === id ? 'This browser did not let this site copy the game.' : ''
 }).orElse('');
 
 const foundNoGame = (copying: Copying): boolean =>
-  unions.someCaseOf(copying, 'type', {gone: (): boolean => true}).orElse(false);
+  unions.someCaseOf(copying, {gone: (): boolean => true}).orElse(false);
 
 export const copyings = {initial, reduce, copied, refused, gone, cleared, times, wasRefused, saidOn, foundNoGame};

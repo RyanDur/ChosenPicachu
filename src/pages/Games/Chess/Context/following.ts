@@ -62,7 +62,7 @@ const awaited = (chat: Chat): Chat => ({...chat, isAwaited: true});
 
 const afterNews = (held: Following, {asked, news}: Told): Following => {
   const following = heardAbout(held, asked);
-  return unions.caseOf(news, 'type', {
+  return unions.caseOf(news, {
     position: (position): Following => ({...following, position, behind: undefined}),
     chatAskedFor: (): Following =>
       ({...following, chat: awaited(maybe(following.chat).orElse({lines: [], isNotReadYet: true}))}),

@@ -35,7 +35,7 @@ const asIn = (
 export const useOnlineGames = (): Online => {
   const online = useContext(TheOnlineGames);
   const {yours, isYours} = useKeptGames();
-  const {games, askedAt} = unions.someCaseOf(online, 'type', {
+  const {games, askedAt} = unions.someCaseOf(online, {
     listed: (answer): Listed => answer
   }).orElse({games: noneListed, askedAt: Infinity});
   const isListed = (id: string): boolean => [...games.going, ...games.finished].some(game => game.id === id);
@@ -46,7 +46,7 @@ export const useOnlineGames = (): Online => {
   const gameOn = (id: string): Maybe<OnlineGame> => maybe(going.find(game => game.id === id))
     .map((game): OnlineGame => ({...asIn(game, nothing()), playersTimeLeft: game.playersTimeLeft}))
     .or(() => maybe(finished.find(game => game.id === id)).map(game => asIn(game, some(game.ending))));
-  const areAllHere = online.type === 'listed' && unions.caseOf(games, 'type', {
+  const areAllHere = online.type === 'listed' && unions.caseOf(games, {
     all: ({hidden}): boolean => hidden.every(isYours),
     onlyGoing: (): boolean => false
   });
@@ -54,9 +54,9 @@ export const useOnlineGames = (): Online => {
   return {
     going,
     finished,
-    said: unions.caseOf(online, 'type', {
+    said: unions.caseOf(online, {
       asking: (): string => 'Asking Lichess for your games.',
-      listed: (): string => unions.caseOf(games, 'type', {
+      listed: (): string => unions.caseOf(games, {
         all: (): string => areAllHere ? '' : hiddenSaid,
         onlyGoing: ({why}): string => missingSaid[why]
       }),

@@ -60,9 +60,9 @@ const momentComponents: Record<MomentKey, FC> = {
   elementsArrive: ElementsArrive
 };
 
-type Entry = {readonly kind: 'moment'; readonly key: MomentKey}
+type Entry = {readonly type: 'moment'; readonly key: MomentKey}
   | {
-    readonly kind: 'shared year';
+    readonly type: 'shared year';
     readonly year: string;
     readonly momentsInTheYear: readonly MomentKey[];
     readonly sharedYear: SharedYear;
@@ -70,12 +70,12 @@ type Entry = {readonly kind: 'moment'; readonly key: MomentKey}
 
 const entries = moments.inOrder.reduce<readonly Entry[]>((entriesSoFar, key) => {
   const {date} = moments.headings[key];
-  if (date.kind === 'year') return [...entriesSoFar, {kind: 'moment', key}];
+  if (date.type === 'year') return [...entriesSoFar, {type: 'moment', key}];
   const {year} = date;
-  return entriesSoFar.some(entry => entry.kind === 'shared year' && entry.year === year)
+  return entriesSoFar.some(entry => entry.type === 'shared year' && entry.year === year)
     ? entriesSoFar
     : [...entriesSoFar, {
-      kind: 'shared year',
+      type: 'shared year',
       year,
       momentsInTheYear: moments.inOrder.filter(other => moments.headings[other].date.year === year),
       sharedYear: moments.sharedYears[year]
@@ -120,7 +120,7 @@ export const Timeline: FC = () =>
   <section className="record trim-rule-above" aria-labelledby="the-record">
     <h2 className="record-title title" id="the-record">How the web got its languages</h2>
     <ol className="timeline" aria-label="the timeline">
-      {entries.map(entry => entry.kind === 'moment'
+      {entries.map(entry => entry.type === 'moment'
         ? <TimelineMoment key={entry.key} moment={entry.key}/>
         : <SharedYearFold key={entry.year} year={entry.year}
           momentsInTheYear={entry.momentsInTheYear} sharedYear={entry.sharedYear}/>)}

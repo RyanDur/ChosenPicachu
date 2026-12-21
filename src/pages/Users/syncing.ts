@@ -7,7 +7,7 @@ import {usersActions} from './usersActions';
 import {usersSelectors} from './usersSelectors';
 
 export const syncing = (usersApi: UsersAPI, refused: (error: HTTPError) => void): UsersListener =>
-  (previous, current, dispatch, action) => unions.someCaseOf(action, 'type', {
+  (previous, current, dispatch, action) => unions.someCaseOf(action, {
     opened: (): void => {
       usersApi.getAll()
         .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))

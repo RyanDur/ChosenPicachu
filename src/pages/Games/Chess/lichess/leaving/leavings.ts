@@ -24,6 +24,6 @@ const closed = (): LeavingChange => ({type: 'closed'});
 const isRefused = ({type}: Leaving): boolean => type === 'refused';
 
 const said = (leaving: Leaving, reasons: Record<WhyNotLeft, string>): string =>
-  unions.someCaseOf(leaving, 'type', {refused: ({why}): string => reasons[why]}).orElse('');
+  unions.someCaseOf(leaving, {refused: ({why}): string => reasons[why]}).orElse('');
 
 export const leavings = {initial, reduce, tried, refused, closed, isRefused, said};

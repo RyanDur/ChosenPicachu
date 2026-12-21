@@ -57,8 +57,8 @@ describe('the feedback reducer', () => {
     const draft = feedbackDraft.reduce(typed, feedbackChange.noteSent('https://github.test/github.discussions/9'));
 
     expect(draft.words).toBe('');
-    expect(draft.sending).toEqual({state: 'writing'});
-    expect(draft.sentNote).toEqual({state: 'unread', url: 'https://github.test/github.discussions/9'});
+    expect(draft.sending).toEqual({type: 'writing'});
+    expect(draft.sentNote).toEqual({type: 'unread', url: 'https://github.test/github.discussions/9'});
   });
 
   test('should keep words typed while the note was sending, once GitHub answers', () => {
@@ -84,7 +84,7 @@ describe('the feedback reducer', () => {
 
     const draft = inTurn(sending, feedbackChange.noteSent(noteAt), feedbackChange.opened(tables));
 
-    expect(draft.sentNote).toEqual({state: 'read', url: noteAt});
+    expect(draft.sentNote).toEqual({type: 'read', url: noteAt});
   });
 
   test('should drop the link to a sent note on the opening after that', () => {
@@ -93,7 +93,7 @@ describe('the feedback reducer', () => {
 
     const draft = inTurn(reopened, feedbackChange.opened(tables));
 
-    expect(draft.sentNote).toEqual({state: 'none'});
+    expect(draft.sentNote).toEqual({type: 'none'});
   });
 
   test('should drop the link to a sent note once the next note is sent', () => {
@@ -102,7 +102,7 @@ describe('the feedback reducer', () => {
 
     const draft = inTurn(typedAgain, feedbackChange.noteSubmitted());
 
-    expect(draft.sentNote).toEqual({state: 'none'});
+    expect(draft.sentNote).toEqual({type: 'none'});
   });
 
   test('should say why GitHub refused the note on screen', () => {
@@ -110,7 +110,7 @@ describe('the feedback reducer', () => {
 
     const draft = feedbackDraft.reduce(sending, feedbackChange.noteRefused(HTTPError.FORBIDDEN));
 
-    expect(draft.sending).toEqual({state: 'refused', why: HTTPError.FORBIDDEN});
+    expect(draft.sending).toEqual({type: 'refused', why: HTTPError.FORBIDDEN});
   });
 
   test('should say why GitHub refused a note even after the dialog was reopened', () => {
@@ -119,7 +119,7 @@ describe('the feedback reducer', () => {
 
     const draft = feedbackDraft.reduce(reopened, feedbackChange.noteRefused(HTTPError.FORBIDDEN));
 
-    expect(draft.sending).toEqual({state: 'refused', why: HTTPError.FORBIDDEN});
+    expect(draft.sending).toEqual({type: 'refused', why: HTTPError.FORBIDDEN});
   });
 
   test('should drop a refusal on the second opening after it arrived', () => {
@@ -127,6 +127,6 @@ describe('the feedback reducer', () => {
 
     const draft = inTurn(refused, feedbackChange.opened(tables), feedbackChange.opened(tables));
 
-    expect(draft.sending).toEqual({state: 'writing'});
+    expect(draft.sending).toEqual({type: 'writing'});
   });
 });
