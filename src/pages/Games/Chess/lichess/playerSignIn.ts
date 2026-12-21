@@ -120,7 +120,7 @@ type Followed<News> = {
   readonly noMoreComes: () => void;
 };
 
-type Waiting = Pick<Followed<GameNews>, 'tell'> & {readonly following: GameNamed; readonly waiting: AbortSignal};
+type Waiting = Pick<Followed<GameNews>, 'tell'> & {readonly following: GameNamed; readonly leaving: AbortSignal};
 
 type FollowedInTurn<News> = Pick<Followed<News>, 'listens' | 'isTheLast' | 'tell'> & {
   readonly turnOf: (who: KeptSignIn) => string;
@@ -319,18 +319,18 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   // Lichess leaves chat out of a child's game stream; its /chat answer does not check
   const readsChat = (
-    {following: {id, lichess}, tell, waiting}: Waiting
+    {following: {id, lichess}, tell, leaving}: Waiting
   ): Result.Async<readonly Said[], WhyNotWhole | 'withheld'> => isAChilds(lichess)
     .onSuccess(isTheChilds => {
-      if (not(isTheChilds || waiting.aborted)) tell({type: 'chatAskedFor'});
+      if (not(isTheChilds || leaving.aborted)) tell({type: 'chatAskedFor'});
     })
     .mBind(isTheChilds => isTheChilds
       ? asyncFailure<WhyNotWhole | 'withheld', readonly Said[]>('withheld')
       : readsAsThePlayer<readonly Said[], WhyNotKnown>(({token}) =>
-        gameChat.read({lichessRequests, lichess, token, id, waiting})));
+        gameChat.read({lichessRequests, lichess, token, id, leaving})));
 
-  const readsTheChatOnce = ({following, tell, waiting: leaving}: Waiting, names: Names): void => followedChat({
-    reads: waiting => readsChat({following, tell, waiting}),
+  const readsTheChatOnce = ({following, tell, leaving}: Waiting, names: Names): void => followedChat({
+    reads: () => readsChat({following, tell, leaving}),
     tell: ({lines, ...heard}) => tell({type: 'chat', lines: gameChat.between(names, lines), ...heard}),
     withheld: () => tell({type: 'chatWithheld'}),
     leaving
@@ -472,16 +472,16 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       inTab: tab => tell({type: 'followedBy', tab}),
       listens: ({token, name}, hears) => followedGame.listen({
         ...following, token, player: name, rest,
-        readsChat: waiting => readsChat({following, tell: hears, waiting})
+        readsChat: leaving => readsChat({following, tell: hears, leaving})
       }, hears),
       isTheLast,
       tell
     }),
     readsChatWhileWaiting: ({opponent, ...following}, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who}): () => void => {
-        const waiting = new AbortController();
-        readsTheChatOnce({following, tell, waiting: waiting.signal}, {player: who.name, opponent});
-        return () => waiting.abort();
+        const leaving = new AbortController();
+        readsTheChatOnce({following, tell, leaving: leaving.signal}, {player: who.name, opponent});
+        return () => leaving.abort();
       }
     }).orElse(() => undefined),
     hearsChallenges: (asked, tell) => followsInTurn<ChallengesNews>({

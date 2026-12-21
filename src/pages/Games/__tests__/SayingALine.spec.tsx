@@ -302,8 +302,42 @@ describe('how long Lichess is given to answer for the earlier lines', () => {
     return opened;
   };
 
+  const aMoveStopsTheAsking = async ({chat, moves}: Awaited<ReturnType<typeof opensOnAHeldClock>>): Promise<void> => {
+    await chessBoard.whitePlays();
+    await moves.sentInAll(1);
+    await moves.takes();
+    await waitFor(() => expect(chat.tokens).toHaveLength(2));
+  };
+
   test('should be ten seconds', async () => {
     await opensOnAHeldClock();
+    await heldClock.moves(8 * aSecond);
+    expect(await gameChat.saysIfAny(noAnswer)).toBeNull();
+
+    await heldClock.moves(2 * aSecond);
+
+    expect(await gameChat.says(noAnswer)).toBeVisible();
+  });
+
+  test('should be ten seconds more when a move stops the asking', async () => {
+    const opened = await opensOnAHeldClock();
+    await heldClock.moves(6 * aSecond);
+    await aMoveStopsTheAsking(opened);
+    await heldClock.moves(8 * aSecond);
+    expect(await gameChat.saysIfAny(noAnswer)).toBeNull();
+
+    await heldClock.moves(2 * aSecond);
+
+    expect(await gameChat.says(noAnswer)).toBeVisible();
+  });
+
+  test('should be ten seconds more when a line has Lichess asked again', async () => {
+    const {chat, stream} = await opensOnAHeldClock();
+    await heldClock.moves(6 * aSecond);
+    stream.sends(lichessChat.said('iris_mori', 'your move'));
+    await gameChat.says('your move');
+    await chat.answers(1, []);
+    await waitFor(() => expect(chat.tokens).toHaveLength(2));
     await heldClock.moves(8 * aSecond);
     expect(await gameChat.saysIfAny(noAnswer)).toBeNull();
 
