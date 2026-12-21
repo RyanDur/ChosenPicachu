@@ -72,12 +72,14 @@ const sharedPieces = <>
       ...carve.elidedFrom(carve.unit(arrangementSource, 'export type ArrangementAction ='),
         '| {readonly type: \'rowMoved\'', '// … the other actions'),
       lines.blank,
+      ...carve.between(arrangementSource, 'const action = ', 'const action = '),
       ...carve.unit(arrangementSource, 'const columnMoved = ')
     ]}/></PieceCode>
     <PieceNote when="The types never run. columnMoved runs each time a column changes places.">The arrangement, and
       the action that changes it. The arrangement is the names of the columns and of the rows, each in the trader’s
       order. It holds no numbers. Its sort comes in part {sortMenuPart}. The action says which column moved and the
-      place it moved to.</PieceNote>
+      place it moved to, and <code className="monospaced">action</code> makes the function that builds it, as in
+      part {livePart}.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[

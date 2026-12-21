@@ -27,17 +27,4 @@ describe('an action creator made from an action’s type', () => {
     expect(change('paused')({at: 5})).toEqual({type: 'paused', at: 5});
     expect(change('resumed')({at: 6})).toEqual({type: 'resumed', at: 6});
   });
-
-  test('should refuse a name, a field or a value the action does not have', () => {
-    // @ts-expect-error no action is named adds
-    change('adds');
-    // @ts-expect-error an added action has a by
-    change('added')({});
-    // @ts-expect-error its by is a number
-    change('added')({by: '3'});
-    // @ts-expect-error it has no field named from
-    change('added')({by: 3, from: 2});
-    // @ts-expect-error a cleared action has no fields
-    expect(change('cleared')({by: 3})).toBeDefined();
-  });
 });

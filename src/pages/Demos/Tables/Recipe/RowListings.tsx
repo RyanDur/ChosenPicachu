@@ -57,11 +57,13 @@ const sharedPieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.between(arrangementSource, "| {readonly type: 'rowMoved'", "| {readonly type: 'rowMoved'"), lines.blank,
+      ...carve.between(arrangementSource, 'const action = ', 'const action = '),
       ...carve.unit(arrangementSource, 'const rowMoved = ')
     ]}/></PieceCode>
     <PieceNote when="The type never runs. rowMoved runs each time a row changes places.">The action for a row. It says
       which row moved, the place it moved to, and <code className="monospaced">standing</code>: the order the rows were
-      in on the page when it moved.</PieceNote>
+      in on the page when it moved. <code className="monospaced">action</code> makes the function that builds it, as in
+      part {livePart}.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.between(arrangementSource, 'rowMoved: (arrangement, {row, to, standing})',

@@ -18,7 +18,8 @@ const reseeded = actions.creatorsOf<Reseeded>()('reseeded');
 
 const cardDealt = actions.creatorsOf<CardDealt>()('cardDealt');
 
-const deckShuffled = <Card>(cards: readonly Card[]): DeckShuffled<Card> => ({type: 'deckShuffled', cards});
+const deckShuffled = <Card>(cards: readonly Card[]) =>
+  actions.creatorsOf<DeckShuffled<Card>>()('deckShuffled')({cards});
 
 const hashOf = (phrase: string): number =>
   Array.from({length: phrase.length}, (_, at) => phrase.charCodeAt(at))

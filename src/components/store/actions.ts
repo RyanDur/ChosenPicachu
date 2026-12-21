@@ -19,6 +19,6 @@ type Actions = {
 };
 
 const creator = <Type extends PropertyKey>(type: Type) =>
-  <Fields extends object>(fields?: Fields): {readonly type: Type} & Fields => Object.assign({type}, fields);
+  <Fields extends object>(fields?: Fields): {readonly type: Type} & Fields => Object.assign({}, fields, {type});
 
 export const actions: Actions = {creatorsOf: () => creator};

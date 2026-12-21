@@ -8,19 +8,19 @@ import {DrawAsked, DrawHeard} from './draws';
 export type KeepingTold = {readonly type: 'keepingTold'; readonly notKept?: NotKept};
 export type Followed = {readonly type: 'followed'; readonly soFar: SoFar; readonly offered?: DrawHeard['offered']};
 export type OutMove = {readonly move: Move; readonly after: readonly Move[]};
-export type NotPlayed = {readonly type: 'notPlayed'; readonly out: OutMove; readonly why: WhyNotTaken};
-export type Resigning = {readonly type: 'resigning'};
-export type NotResigned = {readonly type: 'notResigned'; readonly why: WhyNotTaken};
-export type AskedAboutADraw = {readonly type: 'askedAboutADraw'; readonly asked: DrawAsked};
-export type DrawTaken = {readonly type: 'drawTaken'; readonly asked: DrawAsked};
+type NotPlayed = {readonly type: 'notPlayed'; readonly out: OutMove; readonly why: WhyNotTaken};
+type Resigning = {readonly type: 'resigning'};
+type NotResigned = {readonly type: 'notResigned'; readonly why: WhyNotTaken};
+type AskedAboutADraw = {readonly type: 'askedAboutADraw'; readonly asked: DrawAsked};
+type DrawTaken = {readonly type: 'drawTaken'; readonly asked: DrawAsked};
 export type DrawNotTaken = {readonly type: 'drawNotTaken'; readonly asked: DrawAsked; readonly why: WhyNotTaken};
-export type DrawUnheard = {readonly type: 'drawUnheard'};
+type DrawUnheard = {readonly type: 'drawUnheard'};
 
-export type TimePassed = {readonly type: 'timePassed'; readonly at: number};
-export type PageLeft = {readonly type: 'pageLeft'; readonly at: number};
-export type PageHidden = {readonly type: 'pageHidden'; readonly at: number};
-export type ClockResumed = {readonly type: 'clockResumed'; readonly at: number};
-export type TimeTold = {readonly type: 'timeTold'; readonly left: TimeLeft; readonly at: number};
+type TimePassed = {readonly type: 'timePassed'; readonly at: number};
+type PageLeft = {readonly type: 'pageLeft'; readonly at: number};
+type PageHidden = {readonly type: 'pageHidden'; readonly at: number};
+type ClockResumed = {readonly type: 'clockResumed'; readonly at: number};
+type TimeTold = {readonly type: 'timeTold'; readonly left: TimeLeft; readonly at: number};
 
 export type OpenGameChange =
   | KeepingTold | Followed | NotPlayed | Resigning | NotResigned
