@@ -107,10 +107,10 @@ const detailsBuilds: Build[] = ['the inclusive details build', 'the details buil
 const closeBarsBeforeTheParts = (build: Build): number => build === 'the radio build' || build === 'the measured radio build' ? 1 : 0;
 
 const tab = (page: Page) => {
-  const htmlAlone = page.getByRole('region', {name: 'An accordion in HTML alone', exact: true}).first();
+  const htmlAlone = page.getByRole('region', {name: 'An accordion in HTML alone', exact: true});
   const howItIsBuilt = page.getByText('How this page builds it', {exact: true});
   const built = (build: Build): Locator =>
-    page.getByRole('region', {name: headings[build], exact: true}).first();
+    page.getByRole('region', {name: headings[build], exact: true});
   const folds = (build: Build): Locator =>
     detailsBuilds.includes(build) ? built(build).getByRole('group') : built(build).getByRole('listitem');
   const partOf = (build: Build, index: number): Part => {
@@ -124,7 +124,7 @@ const tab = (page: Page) => {
   const partsOf = async (build: Build): Promise<Part[]> =>
     (await folds(build).all()).slice(closeBarsBeforeTheParts(build)).map((_fold, index) => partOf(build, index));
   return {
-    partLink: (name: string): Locator => page.getByRole('region', {name: 'Accordions'}).getByRole('link', {name, exact: true}),
+    partLink: (name: string): Locator => page.getByRole('region', {name: 'Accordions', exact: true}).getByRole('link', {name, exact: true}),
     partTitle: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
     goTo: async (build: Build): Promise<void> => {
       await page.goto(showing(build));
@@ -135,7 +135,6 @@ const tab = (page: Page) => {
     },
     partOf,
     htmlAloneFold,
-    htmlAloneFolds: (): Part[] => ['basalt', 'cinder', 'meadow'].map(htmlAloneFold),
     dial: (name: 'fold type' | 'fold motion'): Locator =>
       page.getByRole('group', {name, exact: true, includeHidden: true}),
     exhibitsSource: page.getByRole('heading', {name: 'The exhibit’s source'}),

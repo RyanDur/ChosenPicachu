@@ -3,7 +3,7 @@ import type {Locator, Page} from '@playwright/test';
 import {siteFrame} from './site';
 
 export const pillSwitch = (page: Page, name: string) => {
-  const group = page.getByRole('group', {name, exact: true}).first();
+  const group = page.getByRole('group', {name, exact: true});
   return {
     choose: async (pill: string): Promise<void> => {
       await siteFrame(page).hydrated();

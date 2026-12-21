@@ -4,8 +4,8 @@ import {pileCards, type Card} from './pileCards';
 import {siteFrame} from './site';
 
 export const stackingPile = (page: Page) => {
-  const pile = page.getByRole('region', {name: 'The pile'});
-  const raisedGroup = pile.getByRole('group', {name: 'card raised'});
+  const pile = page.getByRole('region', {name: 'The pile', exact: true});
+  const raisedGroup = pile.getByRole('group', {name: 'card raised', exact: true});
   const expander = pile.getByRole('button', {name: 'Expand'});
   const drawn = (card: Card): Locator => pile.getByRole('listitem').filter({hasText: card});
   return {
