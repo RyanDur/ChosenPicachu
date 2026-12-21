@@ -146,8 +146,7 @@ describe('the z-index tab’s introduction', () => {
     expect(await demoTabs.assumedLinks('Z-index')).toEqual([
       ['accordions tab', `${Paths.demos}accordions/`],
       ['a class', demosAt('accordions/a-box-remembers-the-fold')],
-      ['a custom property', demosAt('accordions/the-measured-height')],
-      ['unions.caseOf', demosAt('accordions/the-measured-height')]
+      ['a custom property', demosAt('accordions/the-measured-height')]
     ]);
   });
 });
