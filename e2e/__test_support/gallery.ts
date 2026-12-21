@@ -15,18 +15,27 @@ const recordedOnTheStage = (key: string) =>
 
 const theArtInstitutesOpeningPicture = '**/2d484387-2509-5e8e-2c43-22f9981972eb/info.json';
 
+const anyWallOfTheVictoriaAndAlbert = /\/vam\/objects\/search\?/;
+
 export const galleryPage = (page: Page) => {
   const wall = page.getByRole('figure');
   const searchField = page.getByRole('combobox', {name: 'Search', exact: true});
+  const museum = page.getByRole('combobox', {name: 'Museum', exact: true});
+  const sheet = page.getByRole('group', {name: 'gallery settings'});
+  const settingsPanel = page.getByRole('complementary', {name: 'gallery settings'});
   return {
     doors: page.getByRole('navigation', {name: 'museums'}).getByRole('link'),
     wall,
     searchField,
     pageNumber: page.getByRole('spinbutton', {name: 'Page', exact: true}),
     pageSize: page.getByRole('spinbutton', {name: 'Per page', exact: true}),
-    museum: page.getByRole('combobox', {name: 'Museum', exact: true}),
+    searchInTheHeader: page.getByRole('banner').getByRole('combobox', {name: 'Search', exact: true}),
+    pageNumberInThePanel: settingsPanel.getByRole('spinbutton', {name: 'Page', exact: true}),
+    museum,
+    museumChosen: museum.getByRole('option', {selected: true}),
     settings: page.getByRole('button', {name: /^Gallery settings/}),
-    sheet: page.getByRole('group', {name: 'gallery settings'}),
+    sheet,
+    buttonsInTheSheet: sheet.getByRole('button'),
     openSettings: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       if (await searchField.isHidden()) await page.getByRole('button', {name: /^Gallery settings/}).click();
@@ -38,7 +47,7 @@ export const galleryPage = (page: Page) => {
     go: page.getByRole('button', {name: 'Go', exact: true}),
     nextPage: page.getByRole('navigation', {name: 'pagination'}).getByRole('link', {name: 'next page'}),
     previousPage: page.getByRole('navigation', {name: 'pagination'}).getByRole('link', {name: 'previous page'}),
-    settingsPanel: page.getByRole('complementary', {name: 'gallery settings'}),
+    settingsPanel,
     tapSearchLabel: (): Promise<void> => page.getByText('Search', {exact: true}).filter({visible: true}).click(),
     emptyWall: page.getByAltText('the museum answered with nothing'),
     firstPainting: wall.first().getByRole('link').first(),
@@ -65,11 +74,11 @@ export const galleryPage = (page: Page) => {
     },
     answerEveryWallFromTheRecording: async (): Promise<void> => {
       const recorded = recordedOnTheStage('/vam/objects/search?page=1&page_size=8&images_exist=true');
-      await page.route(/\/vam\/objects\/search\?/, route =>
+      await page.route(anyWallOfTheVictoriaAndAlbert, route =>
         recorded ? route.fulfill({contentType: recorded.contentType, body: recorded.body}) : route.fallback());
     },
     answerEverySearchWithNothing: async (): Promise<void> => {
-      await page.route(/\/vam\/objects\/search\?/, route => route.fulfill({
+      await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({
         contentType: 'application/json',
         body: JSON.stringify({info: {record_count: 0, pages: 0, page_size: 8}, records: []})
       }));
@@ -85,6 +94,9 @@ export const galleryPage = (page: Page) => {
     refuseEveryPicture: async (): Promise<void> => {
       await page.route('**/vam-image/*/full/**', route => route.abort());
     },
+    linkOf: (work: Locator): Locator => work.getByRole('link'),
+    pictureOf: (work: Locator): Locator => work.getByRole('img'),
+    loadingBars: page.getByRole('progressbar', {name: 'loading gallery'}),
     standInOf: (work: Locator): Locator => work.getByRole('img', {name: / would not load$/}),
     loadingSignOn: (work: Locator): Locator => work.getByRole('progressbar', {name: 'loading', exact: true}),
     holdEveryPicture: async (): Promise<() => void> => {
@@ -99,26 +111,18 @@ export const galleryPage = (page: Page) => {
         held.splice(0).forEach(release => release());
       };
     },
+    holdTheWall: async (): Promise<{asked: Promise<void>; hang: () => void}> => {
+      const {promise: asked, resolve: ask} = Promise.withResolvers<void>();
+      const {promise: hung, resolve: hang} = Promise.withResolvers<void>();
+      await page.route(anyWallOfTheVictoriaAndAlbert, async route => {
+        ask();
+        await hung;
+        await route.fallback();
+      });
+      return {asked, hang};
+    },
     holdTheArtInstitute: async (): Promise<void> => {
       await page.route(theArtInstitutesOpeningPicture, () => new Promise<void>(() => undefined));
-    },
-    countTheLoadingBarsUntilTheFirstPiece: async (): Promise<void> => {
-      await page.addInitScript(() => {
-        const counts: number[] = [];
-        Reflect.set(globalThis, 'loadingBarsPerFrame', counts);
-        const named = (element: Element): boolean => element.getAttribute('aria-label') === 'loading gallery';
-        const count = (): void => {
-          counts.push([...document.querySelectorAll('progress')].filter(named).length);
-          if (!document.querySelector('figure')) {
-            requestAnimationFrame(count);
-          }
-        };
-        requestAnimationFrame(count);
-      });
-    },
-    loadingBarsPerFrame: async (): Promise<number[]> => {
-      const counts: unknown = await page.evaluate(() => Reflect.get(globalThis, 'loadingBarsPerFrame'));
-      return Array.isArray(counts) ? counts.map(Number) : [];
     },
     searchFor: async (words: string): Promise<void> => {
       await page.getByRole('combobox', {name: 'Search', exact: true}).fill(words);

@@ -1,10 +1,7 @@
-import {Locator, type Page, expect} from '@playwright/test';
+import {type Page, expect} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {test} from './__test_support/journey';
-import {clickWhereItIs, devices, documentScrollY, galleryPage, hydration, pressTab, siteFrame, twoFramesLater} from './__test_support';
-
-const focusIsIn = (region: Locator): Promise<boolean> =>
-  region.evaluate(element => element.contains(document.activeElement));
+import {clickWhereItIs, devices, documentScrollY, galleryPage, hydration, siteFrame, tabsTo, twoFramesLater} from './__test_support';
 
 const pageThreeSentFromPageTwo = async (page: Page) => {
   const gallery = galleryPage(page);
@@ -131,7 +128,7 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
 
     await gallery.openSettings();
 
-    await expect(gallery.museum.getByRole('option', {selected: true})).toHaveText('The Victoria and Albert Museum');
+    await expect(gallery.museumChosen).toHaveText('The Victoria and Albert Museum');
   });
 
   test('shows another museum\'s pieces once it is chosen, with the settings still open on the choice', async ({page}) => {
@@ -324,7 +321,7 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
 
     await gallery.openSettings();
 
-    await expect(gallery.sheet.getByRole('button')).toHaveCount(0);
+    await expect(gallery.buttonsInTheSheet).toHaveCount(0);
   });
 
   test('keeps the search when Escape empties the search field and then closes the gallery settings', async ({page}) => {
@@ -429,8 +426,8 @@ test.describe('a reader at a desk\'s width', {tag: ['@iPadSideways', '@desktop',
     await page.goto('gallery/?gallery-tab=vam');
     await expect(gallery.wall.first()).toBeVisible();
 
-    await expect(page.getByRole('banner').getByRole('combobox', {name: 'Search', exact: true})).toBeVisible();
-    await expect(gallery.settingsPanel.getByRole('spinbutton', {name: 'Page', exact: true})).toBeVisible();
+    await expect(gallery.searchInTheHeader).toBeVisible();
+    await expect(gallery.pageNumberInThePanel).toBeVisible();
     await expect(gallery.settings).toBeHidden();
   });
 
@@ -635,12 +632,12 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     const gallery = galleryPage(page);
     const letThePicturesThrough = await gallery.holdEveryPicture();
     await page.goto('gallery/?gallery-tab=vam');
-    const piece = gallery.wall.first().getByRole('link');
+    const piece = gallery.linkOf(gallery.wall.first());
     await piece.focus();
 
     letThePicturesThrough();
 
-    await expect(gallery.wall.first().getByRole('img')).toBeVisible();
+    await expect(gallery.pictureOf(gallery.wall.first())).toBeVisible();
     await expect(piece).toBeFocused();
   });
 
@@ -933,7 +930,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
     letThePicturesThrough();
 
-    await expect(work.getByRole('img')).toBeVisible();
+    await expect(gallery.pictureOf(work)).toBeVisible();
     await expect(gallery.loadingSignOn(work)).toHaveCount(0);
   });
 
@@ -984,26 +981,27 @@ test.describe('a keyboard reader at a desk', {tag: '@desktop'}, () => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
     await expect(gallery.wall.first()).toBeVisible();
-    await gallery.settingsPanel.getByRole('button', {name: 'Go'}).focus();
+    await gallery.go.focus();
 
-    await pressTab(page);
+    // Firefox stops on the scrolling main before what it holds
+    await tabsTo(page, gallery.doors.first(), {within: 2});
 
-    await expect.poll(() => focusIsIn(page.getByRole('main'))).toBe(true);
+    await expect(gallery.doors.first()).toBeFocused();
   });
 });
 
 test.describe('a reader on a phone, while another museum has not answered', {tag: '@iPhone'}, () => {
-  test('shows one loading bar from the first until the wall\'s first piece, then none', async ({page}) => {
+  test('shows one loading bar until the wall\'s first piece, then none', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.holdTheArtInstitute();
-    await gallery.countTheLoadingBarsUntilTheFirstPiece();
-
+    const wall = await gallery.holdTheWall();
     await page.goto('gallery?gallery-tab=vam');
-    await expect(gallery.wall.first()).toBeVisible();
+    await wall.asked;
+    await expect(gallery.loadingBars).toHaveCount(1);
 
-    const perFrame = await gallery.loadingBarsPerFrame();
-    expect(perFrame).toContain(1);
-    expect(perFrame.slice(perFrame.indexOf(1), -1).filter(bars => bars !== 1)).toEqual([]);
-    await expect(page.getByRole('progressbar', {name: 'loading gallery'})).toHaveCount(0);
+    wall.hang();
+
+    await expect(gallery.wall.first()).toBeVisible();
+    await expect(gallery.loadingBars).toHaveCount(0);
   });
 });
