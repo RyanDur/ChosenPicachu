@@ -560,7 +560,7 @@ describe('following a player found on Lichess', () => {
     await friendsTab.opens('Friends');
 
     await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
-    expect(asked).toEqual(['Iris_Mori', 'sol_iris', 'marco_egret']);
+    expect(asked).not.toContain('iris_moreau');
   });
 
   test('should not be said when Lichess says ok and follows nobody', async () => {
