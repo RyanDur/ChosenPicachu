@@ -143,7 +143,8 @@ const tab = (page: Page) => {
     opensHowItIsBuilt: (): Promise<void> => howItIsBuilt.click(),
     followsInThePanel: (part: string): Promise<void> =>
       page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name: part}).click(),
-    nextAfterTheRadioBuild: page.getByRole('link', {name: 'radio', exact: true}).first(),
+    nextAfterTheRadioBuild: page.getByRole('region', {name: 'A box remembers the fold, and a rule reads it', exact: true})
+      .getByRole('link', {name: 'radio', exact: true}),
     firstPartOf: (build: Build): Part => partOf(build, 0),
     shutsTheFirstPartFromItsBar: async (build: Build): Promise<void> => {
       const fold = folds(build).nth(closeBarsBeforeTheParts(build));
