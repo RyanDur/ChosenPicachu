@@ -4,6 +4,7 @@ import {useHydrated} from '@components';
 import {has, maybe, not, notEmpty} from '@ryandur/sand';
 import {Tabs} from '@navigation/Tabs';
 import {loadingLook} from '@components/Loading';
+import {unions} from '@components/unions';
 import {ArtGallery} from '@pages/Gallery/Art';
 import {Source} from '@pages/Gallery/source';
 import {museums} from '@pages/Gallery/museums';
@@ -31,10 +32,6 @@ const shownFor = (known: Doors, museum?: Source): Shown => {
     .orElse<Shown>({type: 'noMuseumOpen'});
 };
 
-const theWall = ({type}: Shown) => ({
-  drawn: (cases: Record<Shown['type'], () => ReactElement>): ReactElement => cases[type]()
-});
-
 export const ArtGalleryPage: FC = () => {
   const known = useKnownDoors();
   const {'gallery-tab': museum, keep, addressWith} = useGallery();
@@ -55,7 +52,7 @@ export const ArtGalleryPage: FC = () => {
         'gallery-tab': door.param,
         'gallery-page': door.param === museum ? undefined : opening.page
       }, pathname)}))}/>}
-    {theWall(shown).drawn({
+    {unions.caseOf(shown, {
       wall: (): ReactElement => <ArtGallery/>,
       noMuseumOpen: (): ReactElement => <img className={standInLook} src={missingWall} alt="no museum is open"/>,
       movingToAnOpenMuseum: (): ReactElement => <progress className={loadingLook} aria-label="loading gallery"/>,
