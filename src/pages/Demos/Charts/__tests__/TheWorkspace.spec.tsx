@@ -118,15 +118,6 @@ describe('the workspace part', () => {
       .toContainEqual(['state', whyThePopoverWins]);
   });
 
-  test('should link unions.caseOf to the accordions part that defines it', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
-
-    const theMeasuredHeight = demosAt('accordions/the-measured-height');
-
-    expect(demoPage.linksToPageIn(await theWorkspacePart.find(), theMeasuredHeight))
-      .toContainEqual(['unions.caseOf', theMeasuredHeight]);
-  });
-
   test('should send the reader from the period menu’s piece to the z-index part that teaches the popover', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 

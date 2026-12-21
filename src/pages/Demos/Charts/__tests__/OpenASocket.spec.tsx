@@ -353,7 +353,7 @@ describe('the open a socket part', () => {
         'Runs on every action.'],
       ['This case names the batch arrived', 'Runs each time a batch reaches the store.'],
       ['The last three cases are for the recent past',
-        'Runs when the recent past arrives, is refused or is never asked for. The last line runs on every action.']
+        'Runs when the recent past arrives, is refused or is never asked for.']
     ]);
   });
 

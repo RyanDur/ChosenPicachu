@@ -64,7 +64,7 @@ const sharedPieces = <>
       in on the page when it moved.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(arrangementSource, 'rowMoved: ({row, to, standing})',
+    <PieceCode><InkedLines label="TS" lines={carve.between(arrangementSource, 'rowMoved: (arrangement, {row, to, standing})',
       'rows: movedTo(standing, row, to)')}/></PieceCode>
     <PieceNote when="Runs each time a row changes places.">The reducer’s answer. It takes the order the rows stood in
       and puts the row at its new place with <code className="monospaced">movedTo</code>, the function that moved a

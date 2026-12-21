@@ -37,10 +37,10 @@ describe('let’s build this feature, on its own page', () => {
     expect(explanation.linkNamed(opener, 'Why the popover wins')).toHaveAttribute('href', demosAt('z-index/why-the-popover-wins', '?demos-raised=second'));
   });
 
-  test('should link unions.caseOf to the accordions part that defines it, with the raised card carried', async () => {
+  test('should link reducers.from to the accordions part that defines it, with the raised card carried', async () => {
     render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second')}/>);
 
-    expect(explanation.linkNamed(await explanation.part(title), 'unions.caseOf'))
+    expect(explanation.linkNamed(await explanation.part(title), 'reducers.from'))
       .toHaveAttribute('href', demosAt('accordions/the-measured-height', '?demos-raised=second'));
   });
 

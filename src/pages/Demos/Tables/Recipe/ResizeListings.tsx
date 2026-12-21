@@ -77,7 +77,7 @@ const SharedPieces: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
-        ...carve.unit(reducerSource, 'const widths = (state'), lines.blank,
+        ...carve.unit(reducerSource, 'const widths = reducers'), lines.blank,
         ...carve.unit(reducerSource, 'const answering:'), lines.blank,
         ...carve.unit(reducersSource, 'const combined = ')
       ]}/></PieceCode>

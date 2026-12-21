@@ -686,7 +686,6 @@ describe('the charts tab’s introduction', () => {
 
     expect(await demoTabs.assumedLinks('Charts')).toEqual([
       ['accordions tab', `${Paths.demos}accordions/`],
-      ['unions.caseOf', `${Paths.demos}accordions/the-measured-height/`],
       ['z-index tab', `${Paths.demos}z-index/`],
       ['drag sort tab', `${Paths.demos}drag-and-drop/the-same-moves-from-the-keyboard/`]
     ]);
