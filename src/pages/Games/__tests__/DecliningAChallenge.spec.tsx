@@ -67,7 +67,7 @@ describe('declining a challenge', () => {
   test('should stay on the dashboard when the game starts somewhere else meanwhile', async () => {
     const {stream} = await declines();
 
-    await challengesWaiting.startsThenAnotherArrives(stream);
+    await challengesWaiting.startsAndIsHeardByTheNextArrival(stream);
 
     expect(signIn.address()).not.toContain('games-board=Xe0KZgVJ');
   });

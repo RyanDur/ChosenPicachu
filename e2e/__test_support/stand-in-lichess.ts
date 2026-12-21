@@ -4,6 +4,8 @@ import {maybe} from '@ryandur/sand';
 const html = (body: string) =>
   ({contentType: 'text/html', body: `<!doctype html><html lang="en"><title>Lichess</title>${body}</html>`});
 
+const leavesTheStreamWithNothingYet = (): void => undefined;
+
 const asksThePlayer = (request: Request): string => {
   const asked = new URL(request.url()).searchParams;
   const back = (answer: Record<string, string>): string => {
@@ -22,8 +24,7 @@ export const standInLichess = {
     await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: []}}));
     await context.route('**/lichess/api/games/user/*', route =>
       route.fulfill({contentType: 'application/x-ndjson', body: ''}));
-    // left unanswered, like a stream on which nothing has come yet
-    await context.route('**/lichess/api/stream/event', () => undefined);
+    await context.route('**/lichess/api/stream/event', leavesTheStreamWithNothingYet);
     await context.route('**/lichess/api/token', route => route.fulfill(route.request().method() === 'DELETE'
       ? {status: 204}
       : {json: {token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 31536000}}));
