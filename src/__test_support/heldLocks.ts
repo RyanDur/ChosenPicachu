@@ -6,7 +6,7 @@ type Granted = (lock: Lock | null) => unknown;
 
 const isGranted = (asked: unknown): asked is Granted => typeof asked === 'function';
 
-// another tab holds every lock until `letGo`, and jsdom has no locks of its own; a browser grants one a moment later
+// jsdom has no locks of its own, and a browser grants one a moment later
 export const heldLocks = () => {
   const waiting: (() => void)[] = [];
   const locks: Locks = {

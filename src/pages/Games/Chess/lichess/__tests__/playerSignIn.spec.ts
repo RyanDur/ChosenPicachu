@@ -277,7 +277,6 @@ describe('the chat of a game against a person', () => {
     return {asked, chat, stream, news};
   };
 
-  // a second position is told after the line before it was heard, so by then the chat would have been asked for
   const hearsALineAndAMove = async ({stream, news}: Awaited<ReturnType<typeof opens>>): Promise<void> => {
     stream.sends(lichessChat.said('iris_mori', 'hi'));
     stream.sends(lichessGame.state('e2e4'));
@@ -355,11 +354,14 @@ describe('the chat of a game another tab follows', () => {
     await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
     stops();
 
+    const aRequestAfterTheChatIsAnswered = async (): Promise<void> => {
+      server.use(http.get(`${lichess}/api/rel/following`, () => followedPlayers.linesOf([])));
+      await signIn.listsFriends({lichess, leaving: new AbortController().signal}).value;
+    };
+
     await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
 
-    // requests go out one at a time, so an answer to the next one comes after the chat's
-    server.use(http.get(`${lichess}/api/rel/following`, () => followedPlayers.linesOf([])));
-    await signIn.listsFriends({lichess, leaving: new AbortController().signal}).value;
+    await aRequestAfterTheChatIsAnswered();
     expect(news).toEqual([{type: 'followedBy', tab: 'another'}]);
   });
 });
