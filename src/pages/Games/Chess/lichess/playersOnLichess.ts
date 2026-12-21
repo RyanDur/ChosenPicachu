@@ -23,6 +23,7 @@ const matches = schema.object({
 // Lichess answers three letters with an exact name only, and no name there starts with a dash or an underscore
 const lettersToSearch = 4;
 
+// no name on Lichess is longer
 const longestName = 30;
 
 const startOfAName = new RegExp(`^[a-z\\d][\\w-]{${lettersToSearch - 1},${longestName - 1}}$`, 'i');
@@ -53,4 +54,4 @@ const rate = (
     .map((players): RatedByName => new Map(players.map(writtenPlayer.read).map(player => [player.name, player])))
     .or(whyNot<RatedByName>);
 
-export const playersOnLichess = {lettersToSearch, canBeSearchedFor, find, rate};
+export const playersOnLichess = {lettersToSearch, longestName, canBeSearchedFor, find, rate};
