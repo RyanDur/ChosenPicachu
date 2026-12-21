@@ -21,8 +21,8 @@ export const usePlaceInTheChat = (hasAField: boolean): PlaceInTheChat => {
   }, [hasAField]);
 
   return {
-    onFocus: ({currentTarget: card, target}) =>
-      setCardTypedIn(maybe(target.closest('.say-to-opponent')).map(() => card).orElse(undefined)),
+    onFocus: ({currentTarget: card, target}) => setCardTypedIn(maybe(card.querySelector('.say-to-opponent'))
+      .mBind(form => maybe(form.contains(target) ? card : undefined)).orElse(undefined)),
     // a tab the player leaves blurs what holds focus, and still holds it for when they are back
     onBlur: ({target}) => setCardTypedIn(held => page.document.activeElement === target ? held : undefined)
   };
