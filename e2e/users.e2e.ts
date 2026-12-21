@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {arrivalPatience, assertionPatience, dragSortTable, Person, usersPage} from './__test_support';
+import {arrivalPatience, assertionPatience, Person, usersPage} from './__test_support';
 import {usersServer} from '../src/pages/Users/usersServer';
 
 const ada: Person = {
@@ -20,7 +20,7 @@ test('a new person cannot be added without a first name', async ({page}) => {
 
   await users.add({...ada, firstName: ''});
 
-  await expect.poll(() => users.firstName.evaluate(field => field.matches(':invalid'))).toBe(true);
+  await expect(users.firstName).toBeFocused();
   await expect(users.names.filter({hasText: ada.lastName})).toHaveCount(0);
 });
 
@@ -64,7 +64,7 @@ test('a person in the roster drags to a new seat once the roster has arrived, an
   const users = usersPage(page);
   await page.goto('users');
   await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
-  const roster = dragSortTable(page, page.getByRole('region', {name: 'User Candidates'}));
+  const {roster} = users;
   const [first, second, third, ...rest] = await roster.rowOrder();
   await roster.listenToTheMoveReport();
 
@@ -78,7 +78,7 @@ test('an arrow on age\'s resize handle in the roster widens age', {tag: '@deskto
   const users = usersPage(page);
   await page.goto('users');
   await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
-  const roster = dragSortTable(page, page.getByRole('region', {name: 'User Candidates'}));
+  const {roster} = users;
   await roster.focusHandle('age');
   const before = await roster.announcedShare('age');
 
@@ -150,7 +150,7 @@ test.describe('when the browser allows no service workers', () => {
   test('the users page still says the users server could not be reached', async ({page}) => {
     await page.goto('users');
 
-    await expect(page.getByRole('alert')).toContainText('the users server could not be reached', {timeout: arrivalPatience});
+    await expect(usersPage(page).alert).toContainText('the users server could not be reached', {timeout: arrivalPatience});
   });
 });
 
@@ -171,5 +171,5 @@ test('the users page gives up on a worker script that never answers and says the
 
   await page.goto('users', {waitUntil: 'commit'});
 
-  await expect(page.getByRole('alert')).toContainText('the users server could not be reached', {timeout: arrivalPatience});
+  await expect(usersPage(page).alert).toContainText('the users server could not be reached', {timeout: arrivalPatience});
 });
