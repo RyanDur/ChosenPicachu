@@ -25,6 +25,8 @@ export const WaitingContext: FC<PropsWithChildren> = ({children}) => {
 
   useEffect(() => has(player) ? hears() : undefined, [player]);
 
+  useEffect(() => () => dispatch(waiting.leaves(player)), [player]);
+
   useEffect(() => {
     if (has(held.opened)) goesToTheGame(held.opened);
   }, [held.opened]);
