@@ -80,7 +80,7 @@ const tellsTheGame = (
     .or(error => asyncFailure(maybe(reasonsNotTaken[error]).orElse('silent')));
 
 const cutsIn = ({lichessRequests, ...game}: OfTheGame, what: string): Result.Async<void, WhyNotTaken> =>
-  tellsTheGame({...game, ask: lichessRequests.cutIn}, what);
+  tellsTheGame({...game, ask: request => lichessRequests.cutIn(request)}, what);
 
 const play = ({move, ...asked}: Moving): Result.Async<void, WhyNotTaken> =>
   cutsIn(asked, `move/${uciMoves.written(move)}`);
@@ -92,7 +92,7 @@ const agreesToADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => cut
 const declinesADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => cutsIn(asked, 'draw/no');
 
 const say = ({words, lichessRequests, ...game}: Talking): Result.Async<void, WhyNotTaken> => tellsTheGame(
-  {...game, ask: lichessRequests.ask}, 'chat',
+  {...game, ask: request => lichessRequests.ask(request)}, 'chat',
   {fields: {room: 'player', text: words}, waits: patience.whenAMoveMayWait}
 );
 
