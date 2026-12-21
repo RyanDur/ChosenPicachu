@@ -37,7 +37,7 @@ test.describe('a finished game of chess on a phone held upright', () => {
 
     await pressTab(page);
 
-    await expect(chessGame.menuButton(page)).toBeFocused();
+    await expect(chessGame.menuOnTheMovesCard(page)).toBeFocused();
   });
 
   test('players watch the moves play from under the board, and the focus stays on the button', async ({page}) => {

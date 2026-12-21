@@ -60,6 +60,7 @@ export const chessGame = {
   scored: (page: Page, turn: number, move: string): Locator => region(page).getByRole('row')
     .filter({has: page.getByRole('rowheader', {name: `${turn}.`, exact: true})}).getByText(move, {exact: true}),
   movesCard,
+  menuOnTheMovesCard: (page: Page): Locator => movesCard(page).getByRole('button', {name: 'Game', exact: true}),
   movesHeading: (page: Page): Locator => region(page).getByRole('heading', {name: 'Moves'}),
   asksToSignIn: (page: Page): Locator => page.getByText('Sign in to open that game.'),
   saysOnTheMovesCard: (page: Page, words: string | RegExp): Locator => movesCard(page).getByText(words),
