@@ -21,12 +21,18 @@ const finds = (ratings: Ratings): string[] => {
   const asked: string[] = [];
   server.use(
     http.get(search, ({request}) => {
-      const term = maybe(new URL(request.url).searchParams.get('term')).orElse('');
+      const term = maybe(new URL(request.url).searchParams.get('term')).orElse('').toLowerCase();
       asked.push(term);
-      return HttpResponse.json({result: Object.keys(ratings)
-        .filter(name => name.toLowerCase().startsWith(term.toLowerCase()))
+      // lila refuses fewer than three letters, and answers three with an exact name (userId.scala:94, Cached.scala:83)
+      if (term.length < 3) return new HttpResponse('No search term provided', {status: 400});
+      const matches = (name: string): boolean =>
+        term.length === 3 ? name.toLowerCase() === term : name.toLowerCase().startsWith(term);
+      return HttpResponse.json({result: Object.keys(ratings).filter(matches)
         .map(name => ({id: name.toLowerCase(), name}))});
     }),
+    http.get(theirPage, ({params}) => maybe(Object.keys(ratings).find(name => name.toLowerCase() === params.name))
+      .map(name => HttpResponse.json({id: name.toLowerCase(), username: name}))
+      .orElse(new HttpResponse(null, {status: 404}))),
     http.post(players, async ({request}) => HttpResponse.json((await request.text()).split(',')
       .filter(name => name in ratings)
       .map(name => ({id: name.toLowerCase(), username: name, perfs: {rapid: {games: 3, rating: ratings[name]}}}))))
