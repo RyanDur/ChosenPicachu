@@ -28,8 +28,9 @@ export const pileSteps = (page: Page) => {
   return {
     isOnTop: (card: Card) => (): Promise<boolean> =>
       drawingReads.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
-    howTheCardsSit: async (): Promise<HowTheCardsSit> =>
-      howTheySit(await Promise.all(pileCards.map(card => boxOf(drawn(card))))),
+    // expect.poll asks no more once a read throws, so cards that aren't all drawn yet answer neither
+    howTheCardsSit: (): Promise<HowTheCardsSit> =>
+      Promise.all(pileCards.map(card => boxOf(drawn(card)))).then(howTheySit, () => 'neither'),
     stepsTo: (step: Step): Promise<void> => pillSwitch(page, 'Step').choose(step),
     step: (step: Step): Locator => pillSwitch(page, 'Step').pill(step),
     arrow: (card: Card, way: 'up' | 'down'): Locator => exhibit.getByRole('button', {name: `Move the ${card} line ${way}`}),
