@@ -59,11 +59,14 @@ const holdsTheClock = (): void => {
   onTestFinished(() => void vi.useRealTimers());
 };
 
-// the page asks Lichess one thing at a time, so a move goes out only once it has heard the answer to the line
-const isSaidOkTo = async (words: string) => {
-  const opened = await says(words);
+const makesTheMoveThatWaitsForTheAnswer = async (): Promise<void> => {
   await chessBoard.press('e2');
   await chessBoard.press('e4');
+};
+
+const isSaidOkTo = async (words: string) => {
+  const opened = await says(words);
+  await makesTheMoveThatWaitsForTheAnswer();
   await opened.lines.takes();
   await opened.moves.sentInAll(1);
   return opened;
