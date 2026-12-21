@@ -27,7 +27,7 @@
     justify-content: space-between;
     gap: var(--base) var(--base-x-2);
 
-    @media (--phone-upright) { grid-template-columns: minmax(0, 42rem); }
+    @container games-room (width < 48rem) { grid-template-columns: minmax(0, 42rem); }
   }
 
   .friend-search-field {
