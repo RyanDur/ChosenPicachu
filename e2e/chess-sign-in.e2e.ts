@@ -71,7 +71,7 @@ test('a player is left where they were when their other tab signs in and out', a
   await signIn(page);
   await playerSeat.signsOut(page);
   await expect(playerSeat.opener(page)).toBeFocused();
-  await chessDashboard.startLink(page).focus();
+  await chessDashboard.offerToStartAGame(page).focus();
   const other = await anotherTab(context);
 
   await playerSeat.signsIn(other, {keep: true});
@@ -79,7 +79,7 @@ test('a player is left where they were when their other tab signs in and out', a
   await playerSeat.signsOut(other);
 
   await expect(playerSeat.opener(page)).toBeVisible();
-  await expect(chessDashboard.startLink(page)).toBeFocused();
+  await expect(chessDashboard.offerToStartAGame(page)).toBeFocused();
 });
 
 test('a player with the sign-in dialog open keeps their place when their other tab signs in', async ({page, context}) => {

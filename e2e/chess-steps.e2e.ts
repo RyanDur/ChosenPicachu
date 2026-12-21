@@ -8,8 +8,8 @@ test.describe('a finished game of chess on a phone held upright', () => {
   test('players find one set of steps and one play button, in the group under the board', async ({page}) => {
     await finishedChessGame.opens(page, 6);
 
-    await expect(chessGame.backButtons(page)).toHaveCount(1);
-    await expect(chessGame.playButtons(page)).toHaveCount(1);
+    await expect(chessGame.waysBackOneMove(page)).toHaveCount(1);
+    await expect(chessGame.waysToPlayItThrough(page)).toHaveCount(1);
     await expect(chessGame.everyStepUnderTheBoard(page)).toHaveCount(5);
   });
 
@@ -57,7 +57,7 @@ test.describe('a finished game of chess on a tablet held upright', () => {
     await finishedChessGame.opens(page, 6);
 
     await expect(chessGame.stepsUnderTheBoard(page)).toBeVisible();
-    await expect(chessGame.backButtons(page)).toHaveCount(1);
+    await expect(chessGame.waysBackOneMove(page)).toHaveCount(1);
   });
 
   test('players hide the steps with the details, and show them again', async ({page}) => {
@@ -65,9 +65,9 @@ test.describe('a finished game of chess on a tablet held upright', () => {
     const back = chessGame.stepUnderTheBoard(page, 'Back one move');
     await expect(back).toBeVisible();
 
-    await chessGame.hideDetailsButton(page).click();
+    await chessGame.hidesTheDetails(page);
     await expect(back).toBeHidden();
-    await chessGame.showDetailsButton(page).click();
+    await chessGame.showsTheDetails(page);
 
     await expect(back).toBeVisible();
   });
@@ -75,7 +75,7 @@ test.describe('a finished game of chess on a tablet held upright', () => {
 
 test('players who hide the details and turn to an upright phone still have the steps', async ({page}) => {
   await finishedChessGame.opens(page, 6);
-  await chessGame.hideDetailsButton(page).click();
+  await chessGame.hidesTheDetails(page);
   await expect(chessGame.movesCard(page)).toBeHidden();
 
   await page.setViewportSize(devices.iPhone.viewport);

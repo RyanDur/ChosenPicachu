@@ -5,19 +5,19 @@ import {chessGame, openAChessGame, pressTab} from './__test_support';
 test('a player who hides the details leaves the board by Tab without meeting the Game menu', async ({page}) => {
   await openAChessGame(page);
 
-  await chessGame.hideDetailsButton(page).click();
+  await chessGame.hidesTheDetails(page);
   await expect(chessGame.movesCard(page)).toBeHidden();
   await chessGame.square(page, 'e2').focus();
   await expect(chessGame.square(page, 'e2')).toBeFocused();
   await pressTab(page);
 
-  await expect(chessGame.hiddenMenuButton(page)).not.toBeFocused();
-  await expect(chessGame.hiddenMenuButton(page)).toBeHidden();
+  await expect(chessGame.menuPutAway(page)).not.toBeFocused();
+  await expect(chessGame.menuPutAway(page)).toBeHidden();
 });
 
 test('a player who can’t see the board still hears a move while the details are hidden', async ({page}) => {
   await openAChessGame(page);
-  await chessGame.hideDetailsButton(page).click();
+  await chessGame.hidesTheDetails(page);
   await expect(chessGame.movesCard(page)).toBeHidden();
 
   await chessGame.whiteOpens(page);
@@ -27,25 +27,25 @@ test('a player who can’t see the board still hears a move while the details ar
 
 test('a player who shows the details again has the Game menu back, one Tab from the board', async ({page}) => {
   await openAChessGame(page);
-  await chessGame.hideDetailsButton(page).click();
+  await chessGame.hidesTheDetails(page);
   await expect(chessGame.movesCard(page)).toBeHidden();
 
-  await chessGame.showDetailsButton(page).click();
+  await chessGame.showsTheDetails(page);
   await expect(chessGame.movesCard(page)).toBeVisible();
   await chessGame.square(page, 'e2').focus();
   await pressTab(page);
 
-  await expect(chessGame.menuButton(page)).toBeFocused();
+  await expect(chessGame.offerOfTheMenu(page)).toBeFocused();
 });
 
 test('hiding the details from the keyboard closes an open Game menu', async ({page}) => {
   await openAChessGame(page);
-  await chessGame.menuButton(page).press('Enter');
+  await chessGame.offerOfTheMenu(page).press('Enter');
   await expect(chessGame.menuItem(page, 'Agree a draw')).toBeVisible();
 
-  await chessGame.hideDetailsButton(page).press('Enter');
+  await chessGame.offerToHideDetails(page).press('Enter');
   await expect(chessGame.movesCard(page)).toBeHidden();
-  await chessGame.showDetailsButton(page).press('Enter');
+  await chessGame.offerToShowDetails(page).press('Enter');
   await expect(chessGame.movesCard(page)).toBeVisible();
 
   await expect(chessGame.menuItem(page, 'Agree a draw')).toBeHidden();
@@ -54,10 +54,10 @@ test('hiding the details from the keyboard closes an open Game menu', async ({pa
 test('the button says the details are expanded while they show, and collapsed while they are hidden', async ({page}) => {
   await openAChessGame(page);
   await expect(chessGame.movesCard(page)).toBeVisible();
-  await expect(chessGame.hideDetailsButton(page, {expanded: true})).toBeVisible();
+  await expect(chessGame.offerToHideDetails(page, {expanded: true})).toBeVisible();
 
-  await chessGame.hideDetailsButton(page).click();
+  await chessGame.hidesTheDetails(page);
   await expect(chessGame.movesCard(page)).toBeHidden();
 
-  await expect(chessGame.showDetailsButton(page, {expanded: false})).toBeVisible();
+  await expect(chessGame.offerToShowDetails(page, {expanded: false})).toBeVisible();
 });
