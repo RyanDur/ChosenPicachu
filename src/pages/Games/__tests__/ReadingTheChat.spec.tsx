@@ -275,6 +275,19 @@ describe('reading the chat in a second tab', () => {
     await gameChat.says('good luck');
     expect(await gameChat.saysIfAny(elsewhere)).toBeNull();
   });
+
+  test('should keep what it showed when Lichess does not answer once the other tab is closed', async () => {
+    const {chat, streams, letGo} = await opensASecondTab();
+    await chat.answers(1, [line('iris_mori', 'hi')]);
+    await gameChat.says('hi');
+    letGo();
+    (await streams.live()).sends(lichessGame.full('', {opponent: lichessGame.person}));
+
+    await chat.goesSilent(2);
+
+    expect(await gameChat.says('Lichess did not answer, so earlier lines may be missing.')).toBeVisible();
+    expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
+  });
 });
 
 describe('a game with no chat to read', () => {

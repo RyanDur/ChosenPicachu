@@ -18,7 +18,7 @@ const withheld: ReadsChat = () => asyncFailure('withheld');
 
 const follows = (rest = minuteOfRest(), readsChat = withheld) => {
   const news: GameNews[] = [];
-  const asked = {lichess, token: 'lio_madeUp', player: 'Ryan_D', id: 'Xe0KZgVJ', rest, readsChat};
+  const asked = {lichess, token: 'lio_madeUp', player: 'Ryan_D', id: 'Xe0KZgVJ', rest, readsChat, shown: () => []};
   const stops = followedGame.listen(asked, told => void news.push(told));
   onTestFinished(stops);
   return {news, stops};

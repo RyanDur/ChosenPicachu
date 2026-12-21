@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer} from 'react';
-import {has, not} from '@ryandur/sand';
+import {has, maybe, not} from '@ryandur/sand';
 import {gameSetUp} from '../gameSetUp';
 import {useKeptGames} from '../kept';
 import {GameNews, lichessGameId, usePlayer} from '../lichess';
@@ -19,13 +19,15 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const [held, dispatch] = useReducer(following.reduce, following.initial);
   const hears = (news: GameNews): void => dispatch(following.told({id, player}, news));
 
-  const startsFollowing = useEffectEvent(() => followsGame({id}, hears));
-
-  useEffect(() => follows ? startsFollowing() : undefined, [id, player, follows]);
-
   const {
     position, chat, unanswered, refused, behind, isFollowedInAnotherTab
   } = following.heardAbout(held, {id, player});
+
+  const shown = useEffectEvent(() => maybe(chat).map(({lines}) => lines).orElse([]));
+
+  const startsFollowing = useEffectEvent(() => followsGame({id, shown}, hears));
+
+  useEffect(() => follows ? startsFollowing() : undefined, [id, player, follows]);
 
   const opponentWhileWaiting = isFollowedInAnotherTab ? opponent.orElse('') : '';
 

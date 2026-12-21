@@ -36,6 +36,7 @@ type Asked = {
   readonly id: string;
   readonly rest: Rest;
   readonly readsChat: () => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
+  readonly shown: () => readonly ChatLine[];
 };
 
 type Following = {readonly opponents: Maybe<Opponents>; readonly lastHeard: Maybe<Standing>};
@@ -54,7 +55,9 @@ const goneFor: Partial<Record<HTTPError, GameGone>> = {
   [HTTPError.BAD_REQUEST]: {type: 'tooFast'}
 };
 
-const listen = ({lichess, token, player, id, rest, readsChat}: Asked, tell: (news: GameNews) => void): () => void => {
+const listen = (
+  {lichess, token, player, id, rest, readsChat, shown}: Asked, tell: (news: GameNews) => void
+): () => void => {
   const following = store<Following, FollowingChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
 
@@ -101,7 +104,7 @@ const listen = ({lichess, token, player, id, rest, readsChat}: Asked, tell: (new
     if (gameLines.isFirst(line)) return gameLines.firstIn(line, player).either(
       ({side, opponent, clock, ...standing}): Heard => {
         following.dispatch(followingChange.opened({side, opponent, clock}));
-        personAcross().map(chat.opened);
+        personAcross().map(opponent => chat.opened(gameChat.saidBy({player, opponent}, shown())));
         return stands({side, opponent, clock}, standing) === 'ends' ? 'ends' : 'settles';
       },
       (): Heard => {
