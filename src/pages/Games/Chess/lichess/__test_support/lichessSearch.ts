@@ -79,5 +79,7 @@ export const lichessSearch = {
   ratingsAreRefusedOnce: (status: number): void => server.use(http.post(players, refusing(status), {once: true})),
   letsAPlayerFollow: () => lets(true),
   saysOkAndFollowsNobody: () => lets(false),
-  followIsRefused: (status: number): void => server.use(http.post(follow, refusing(status)))
+  followIsRefused: (status: number): void => server.use(http.post(follow, refusing(status))),
+  followIsLimited: (error: string): void =>
+    server.use(http.post(follow, () => HttpResponse.json({error}, {status: 429})))
 };

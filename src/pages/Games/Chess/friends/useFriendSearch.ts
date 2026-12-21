@@ -19,7 +19,8 @@ type FriendSearch = {
 const notAddedSaid: Record<WhyNotAdded, (name: string) => string> = {
   notAdded: name => `Lichess did not add ${name} to the players you follow. They may not accept followers.`,
   busy: () => 'Lichess is busy. Try again in a minute.',
-  notNow: () => 'Lichess is not adding anyone to the players you follow right now. Try again later.',
+  tooManyLately: () => 'Lichess has had too many follows from you lately, so try again later.',
+  listFull: () => 'You follow as many players as Lichess allows, so unfollow someone to follow another.',
   silent: name => `Lichess did not answer, so ${name} may not have been added. Reload the page to see.`
 };
 
