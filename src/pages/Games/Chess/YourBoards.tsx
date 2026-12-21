@@ -20,7 +20,7 @@ export const YourBoards: FC = () => {
     <output className={has(said) ? 'caption' : 'off-screen'}>{said}</output>
     {areAllHere && empty(boards) && <p className="caption">None yet. Start a game while you are signed in, and it is
       listed here.</p>}
-    {has(boards) && <ul className="kept-boards" aria-labelledby={headingId}>
+    {has(boards) && <ul className="board-cards" aria-labelledby={headingId}>
       {boards.map(id => <StillGame key={id} id={id}><KeptBoard/></StillGame>)}
     </ul>}
   </section>);

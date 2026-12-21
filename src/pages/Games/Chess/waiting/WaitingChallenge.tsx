@@ -27,14 +27,14 @@ export const WaitingChallenge: FC = () => {
     {color === 'either'
       ? <BoardDiagram className={turnedBoard.withAtTheBottom('white')}/>
       : <BoardDiagram className={turnedBoard.withAtTheBottom(color)} aria-label={yourColorBelow}/>}
-    <h4 className="paragraph bold" id={whoId}>{waiting.sentBy(challenge)}</h4>
+    <h4 className="board-title paragraph bold" id={whoId}>{waiting.sentBy(challenge)}</h4>
     <ul className="board-tags" aria-label="The game they propose">
       <li className={boardTagLook}>online</li>
       <li className={boardTagLook}><span className="off-screen">you play </span>{color}</li>
       <li className={boardTagLook}>{clocks.said(clock)}</li>
       {isRated && <li className={boardTagLook}>rated</li>}
     </ul>
-    {has(whyNotPlayed) && <p className="paragraph">{notPlayedSaid[whyNotPlayed]}</p>}
+    {has(whyNotPlayed) && <p className="not-played-here paragraph">{notPlayedSaid[whyNotPlayed]}</p>}
     <section className="waiting-answers">
       {not(has(whyNotPlayed)) && <button type="button" aria-describedby={whoId} aria-disabled={isAcceptHeld}
         onClick={accepts} className={acceptLook}>Accept</button>}

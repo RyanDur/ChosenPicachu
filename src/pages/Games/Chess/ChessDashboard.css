@@ -21,7 +21,7 @@
     gap: var(--base-x-0_75);
   }
 
-  .kept-boards {
+  .board-cards {
     --per-row: 1;
 
     display: grid;
@@ -33,15 +33,15 @@
      n * (w + 2 * (--card-padding + --card-border)) + (n - 1) * --between-cards */
 
   @container dashboard-part (width >= 61.2rem) {
-    .kept-boards { --per-row: 2; }
+    .board-cards { --per-row: 2; }
   }
 
   @container dashboard-part (width >= 92.4rem) {
-    .kept-boards { --per-row: 3; }
+    .board-cards { --per-row: 3; }
   }
 
   @container dashboard-part (width >= 123.6rem) {
-    .kept-boards { --per-row: 4; }
+    .board-cards { --per-row: 4; }
   }
 
   .board-card {
@@ -72,8 +72,6 @@
 
     grid-area: board;
   }
-
-  .board-card > :last-child { grid-area: ways; }
 
   @media not (--phone-sideways) {
     @container dashboard-part (35.8rem <= width < 61.2rem) or (72.8rem <= width < 92.4rem)
@@ -106,10 +104,10 @@
   }
 
   @media (--phone-sideways) {
-    .kept-boards { --per-row: 1; }
+    .board-cards { --per-row: 1; }
 
     @container dashboard-part (width >= 72.8rem) {
-      .kept-boards { --per-row: 2; }
+      .board-cards { --per-row: 2; }
     }
 
     .board-card {
@@ -168,6 +166,7 @@
   .board-time { padding: var(--hairline) var(--base-x-0_75); }
 
   .board-ways {
+    grid-area: ways;
     display: flex;
     flex-wrap: wrap;
     gap: var(--base-x-0_75) var(--base-x-1_5);

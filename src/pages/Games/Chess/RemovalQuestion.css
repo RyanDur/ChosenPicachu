@@ -1,3 +1,5 @@
+.removal-asking { grid-area: ways; }
+
 .removal-question {
   display: grid;
   grid-template-columns: max-content 1fr;

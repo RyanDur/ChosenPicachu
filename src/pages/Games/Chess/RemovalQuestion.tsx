@@ -14,7 +14,7 @@ export const RemovalQuestion: FC = () => {
     dispatch(removals.kept());
   };
   const refusals = removals.refusals(removal);
-  return <form>
+  return <form className="removal-asking">
     <fieldset className="removal-question borderless">
       <legend className="removal-asked paragraph bold">{gameSetUp.removalAsked(kind)}</legend>
       <button type="button" autoFocus onClick={keepsIt}
