@@ -93,7 +93,7 @@ test('a player copies an anonymous board to their own, and the anonymous one sta
 
   await expect(chessDashboard.boards(page, 'Your boards')).toHaveCount(1);
   await expect(chessDashboard.boards(page, 'Anonymous boards on this browser')).toHaveCount(1);
-  await expect(chessDashboard.copyButton(page)).toBeFocused();
+  await expect(chessDashboard.offerToCopyIt(page)).toBeFocused();
 });
 
 test('the next player at the browser does not see the boards of the one who signed out', async ({page, context}) => {

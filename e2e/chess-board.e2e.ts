@@ -10,7 +10,7 @@ const whiteMovesAPawn = async (page: Page): Promise<void> => {
 test('two players on the Games page see a board of sixty-four squares between them', async ({page}) => {
   await openAChessGame(page);
 
-  await expect(chessGame.squares(page)).toHaveCount(64);
+  await expect(chessGame.everySquare(page)).toHaveCount(64);
   await expect(chessGame.squareSaying(page, 'e4, empty')).toBeVisible();
 });
 
@@ -58,7 +58,7 @@ test('a player who picked a pawn up lets go of it with Escape', async ({page}) =
 
 test('a player moves a pawn with the keyboard alone', async ({page}) => {
   await openAChessGame(page);
-  await chessGame.hideDetailsButton(page).focus();
+  await chessGame.offerToHideDetails(page).focus();
   await page.keyboard.press('Tab');
   await expect(chessGame.squareSaying(page, 'e2, white pawn')).toBeFocused();
 
@@ -131,7 +131,7 @@ test('a player resigns on their move, and the page says who won and takes no mor
   await openAChessGame(page);
   await whiteMovesAPawn(page);
 
-  await chessGame.menuButton(page).click();
+  await chessGame.opensTheMenu(page);
   await chessGame.menuItem(page, 'Black resigns').click();
 
   await expect(chessGame.saysInTheGame(page, /^Black resigned. White wins.$/)).toBeVisible();
@@ -144,7 +144,7 @@ test('two players agree a draw, and the page says so and takes no more moves', a
   await openAChessGame(page);
   await whiteMovesAPawn(page);
 
-  await chessGame.menuButton(page).click();
+  await chessGame.opensTheMenu(page);
   await chessGame.menuItem(page, 'Agree a draw').click();
 
   await expect(chessGame.saysInTheGame(page, /^The players agreed a draw.$/)).toBeVisible();
@@ -156,7 +156,7 @@ test('two players agree a draw, and the page says so and takes no more moves', a
 test('the Game menu closes once a player resigns from it', async ({page}) => {
   await openAChessGame(page);
   const menu = chessGame.menu(page);
-  await chessGame.menuButton(page).click();
+  await chessGame.opensTheMenu(page);
   await expect(menu).toBeVisible();
 
   await chessGame.menuItem(page, 'White resigns').click();
@@ -167,7 +167,7 @@ test('the Game menu closes once a player resigns from it', async ({page}) => {
 
 test('a player at the keyboard is back on the Game button after agreeing a draw', async ({page}) => {
   await openAChessGame(page);
-  const opener = chessGame.menuButton(page);
+  const opener = chessGame.offerOfTheMenu(page);
   await opener.press('Enter');
 
   await chessGame.menuItem(page, 'Agree a draw').press('Enter');
@@ -191,7 +191,7 @@ test('a player who presses the other side’s piece reads why it was turned away
 
 test('a player who presses a piece after the game has ended reads that no piece can move', async ({page}) => {
   await openAChessGame(page);
-  await chessGame.menuButton(page).click();
+  await chessGame.opensTheMenu(page);
   await chessGame.menuItem(page, 'Agree a draw').click();
 
   await chessGame.squareSaying(page, 'e2, white pawn').press('Enter');
@@ -295,7 +295,7 @@ test.describe('a move in words', () => {
 
   test('a player who reaches a move with the keyboard reads it in words, and Escape puts them away', async ({page}) => {
     await afterAKnightMove(page);
-    await chessGame.menuButton(page).focus();
+    await chessGame.offerOfTheMenu(page).focus();
     await pressTab(page);
     await expect(chessGame.readsInTheGame(page, inWords)).toBeVisible();
 
@@ -318,7 +318,7 @@ test.describe('a move in words', () => {
   test('the Game menu stays open while the mouse crosses a move', async ({page}) => {
     await page.clock.install();
     await afterAKnightMove(page);
-    await chessGame.menuButton(page).click();
+    await chessGame.opensTheMenu(page);
     const {x, y, width, height} = await boxOf(chessGame.moveScored(page, 'knight to f3'));
 
     await page.mouse.move(x + width / 2, y + height / 2);

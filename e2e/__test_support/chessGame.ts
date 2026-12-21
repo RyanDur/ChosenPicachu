@@ -16,9 +16,9 @@ const promotion = (page: Page): Locator => page.getByRole('dialog', {name: 'The 
 
 const movesCard = (page: Page): Locator => page.getByRole('region', {name: 'Moves', exact: true});
 
-const menuButton = (page: Page): Locator => page.getByRole('button', {name: 'Game', exact: true});
+const offerOfTheMenu = (page: Page): Locator => page.getByRole('button', {name: 'Game', exact: true});
 
-const opensTheMenu = (page: Page): Promise<void> => menuButton(page).click();
+const opensTheMenu = (page: Page): Promise<void> => offerOfTheMenu(page).click();
 
 const menu = (page: Page): Locator => page.getByRole('list', {name: 'Game', exact: true});
 
@@ -31,6 +31,14 @@ const stepsUnderTheBoard = (page: Page): Locator => page.getByRole('group', {nam
 const region = (page: Page): Locator =>
   page.getByRole('region', {name: 'A game of chess for two players at this screen'});
 
+type Told = {readonly expanded?: boolean};
+
+const offerToHideDetails = (page: Page, told: Told = {}): Locator =>
+  page.getByRole('button', {name: 'Hide details', ...told});
+
+const offerToShowDetails = (page: Page, told: Told = {}): Locator =>
+  page.getByRole('button', {name: 'Show details', ...told});
+
 export const chessGame = {
   region,
   saysInTheGame: (page: Page, words: string | RegExp): Locator => region(page).getByRole('paragraph').filter({hasText: words}),
@@ -39,13 +47,13 @@ export const chessGame = {
   saysOfAMissingGame: (page: Page): Locator => page.getByText('That game is not kept in this browser.'),
   announced: (page: Page): Locator => region(page).getByRole('status'),
   sides: (page: Page): Locator => page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'),
-  hideDetailsButton: (page: Page, state: {expanded?: boolean} = {}): Locator =>
-    page.getByRole('button', {name: 'Hide details', ...state}),
-  showDetailsButton: (page: Page, state: {expanded?: boolean} = {}): Locator =>
-    page.getByRole('button', {name: 'Show details', ...state}),
+  offerToHideDetails,
+  offerToShowDetails,
+  hidesTheDetails: (page: Page): Promise<void> => offerToHideDetails(page).click(),
+  showsTheDetails: (page: Page): Promise<void> => offerToShowDetails(page).click(),
   piece,
   board,
-  squares: (page: Page): Locator => board(page).getByRole('button'),
+  everySquare: (page: Page): Locator => board(page).getByRole('button'),
   squareSaying,
   square,
   presses,
@@ -56,8 +64,8 @@ export const chessGame = {
   stepUnderTheBoard: (page: Page, name: string): Locator => stepsUnderTheBoard(page).getByRole('button', {name}),
   step: (page: Page, name: string): Locator =>
     page.getByRole('group', {name: 'Go back through the game', exact: true}).getByRole('button', {name, exact: true}),
-  backButtons: (page: Page): Locator => page.getByRole('button', {name: 'Back one move', exact: true}),
-  playButtons: (page: Page): Locator => page.getByRole('button', {name: /^Play it through/}),
+  waysBackOneMove: (page: Page): Locator => page.getByRole('button', {name: 'Back one move', exact: true}),
+  waysToPlayItThrough: (page: Page): Locator => page.getByRole('button', {name: /^Play it through/}),
   moveShown: (page: Page): Locator => movesCard(page).getByRole('heading', {level: 3}),
   moveLine: (page: Page): Locator => page.getByRole('slider', {name: 'Move shown'}),
   sideToMove: (page: Page, words: string): Locator => page.getByText(words, {exact: true}),
@@ -104,9 +112,9 @@ export const chessGame = {
   promotionChoice: (page: Page, name: string): Locator => promotion(page).getByRole('button', {name}),
   becomes: (page: Page, piece: string): Promise<void> => promotion(page).getByRole('button', {name: piece}).click(),
   menu,
-  menuButton,
+  offerOfTheMenu,
   menuItem,
-  hiddenMenuButton: (page: Page): Locator => page.getByRole('button', {includeHidden: true}).filter({hasText: /^Game/}),
+  menuPutAway: (page: Page): Locator => page.getByRole('button', {includeHidden: true}).filter({hasText: /^Game/}),
   resigns: async (page: Page): Promise<void> => {
     await opensTheMenu(page);
     await page.getByRole('button', {name: 'Resign'}).click();

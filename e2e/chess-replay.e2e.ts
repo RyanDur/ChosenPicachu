@@ -108,7 +108,7 @@ test('the moves stop when another tab changes the game', async ({page, context})
 test('players at a desk find one set of steps and one play button, in the Moves card', async ({page}) => {
   await finishedChessGame.opens(page, 6);
 
-  await expect(chessGame.backButtons(page)).toHaveCount(1);
-  await expect(chessGame.playButtons(page)).toHaveCount(1);
+  await expect(chessGame.waysBackOneMove(page)).toHaveCount(1);
+  await expect(chessGame.waysToPlayItThrough(page)).toHaveCount(1);
   await expect(chessGame.step(page, 'Play it through from here')).toBeVisible();
 });

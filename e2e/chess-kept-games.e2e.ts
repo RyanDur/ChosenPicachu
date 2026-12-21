@@ -83,7 +83,7 @@ test('a player who continues a game from the keyboard is one Tab from its board'
   await chessGame.whiteOpens(page);
   await chessDashboard.opens(page);
 
-  await chessDashboard.continueLink(page).press('Enter');
+  await chessDashboard.goesOnWithTheKeptGame(page);
   await expect(chessGame.region(page)).toBeFocused();
   await pressTab(page);
 
@@ -225,10 +225,10 @@ test('a player who keeps a game after all is back on the button that asked', asy
   await chessDashboard.opens(page);
 
   await chessDashboard.asksToRemoveIt(page);
-  await expect(chessDashboard.keepItButton(page)).toBeFocused();
+  await expect(chessDashboard.offerToKeepIt(page)).toBeFocused();
   await page.keyboard.press('Enter');
 
-  await expect(chessDashboard.removeButton(page)).toBeFocused();
+  await expect(chessDashboard.offerToRemoveIt(page)).toBeFocused();
 });
 
 test('a player who removes the last game lands on the Boards heading', async ({page}) => {
