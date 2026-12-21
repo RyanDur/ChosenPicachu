@@ -146,7 +146,11 @@ const tab = (page: Page) => {
     nextAfterTheRadioBuild: page.getByRole('link', {name: 'radio', exact: true}).first(),
     firstPartOf: (build: Build): Part => partOf(build, 0),
     fromItsBarClosesThenOpensTheFirstPart: async (build: Build): Promise<void> => {
-      const [shuts, opens] = exclusiveBuilds.includes(build) ? ['ArrowUp', 'ArrowDown'] : ['Space', 'Space'];
+      const fold = folds(build).nth(closeBarsBeforeTheParts(build));
+      const {bar, shuts, opens} = exclusiveBuilds.includes(build)
+        ? {bar: fold.getByRole('radio'), shuts: 'ArrowUp', opens: 'ArrowDown'}
+        : {bar: fold.getByRole('checkbox'), shuts: 'Space', opens: 'Space'};
+      await bar.focus();
       await page.keyboard.press(shuts);
       await page.keyboard.press(opens);
     },
