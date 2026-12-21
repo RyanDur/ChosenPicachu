@@ -25,7 +25,7 @@
   }
 
   /* WebKit sizes the card's rows before the card's own container queries apply, so the bands are read from the part */
-  @media (pointer: fine) {
+  @media not (pointer: coarse) {
     @container dashboard-part (width >= 71rem) {
       > .board-diagram { --board-side: var(--board-side-middling); }
     }
