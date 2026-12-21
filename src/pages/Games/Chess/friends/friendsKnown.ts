@@ -70,7 +70,7 @@ export type Change =
   | {readonly type: 'following'; readonly following: Following}
   | {readonly type: 'followed'; readonly name: string}
   | {readonly type: 'typed'; readonly text: string}
-  | {readonly type: 'addressChanged'; readonly visit: string}
+  | {readonly type: 'addressChanged'; readonly visit: string; readonly written: string}
   | {readonly type: 'tabLeft'};
 
 export type FriendsChange = {readonly player: string; readonly change: Change};
@@ -120,6 +120,10 @@ const followed = (known: FriendsKnown, name: string): FriendsKnown => ({
   }).orElse({})
 });
 
+// the address holds the search trimmed, and the field keeps a space typed around it
+const stillTyped = ({unwritten}: SearchField, written: string): Pick<SearchField, 'unwritten'> =>
+  maybe(unwritten).map(text => text.trim() === written ? {unwritten: text} : {}).orElse({});
+
 const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>(['following', 'followed']);
 
 const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKnown => {
@@ -149,7 +153,8 @@ const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKno
         asking: (asking): Following => ({...asking, isTypedOver: true})
       }).orElse(nobodyFollowed)
     }),
-    addressChanged: ({visit}): FriendsKnown => ({...known, searchField: {visit}}),
+    addressChanged: ({visit, written}): FriendsKnown =>
+      ({...known, searchField: {visit, ...stillTyped(known.searchField, written)}}),
     tabLeft: (): FriendsKnown => ({...known, ...nobodySeen(), ...nothingSearched()})
   });
 };
@@ -234,6 +239,6 @@ export const friendsKnown = {
   following: (following: Following): Change => ({type: 'following', following}),
   followed: (name: string): Change => ({type: 'followed', name}),
   typed: (text: string): Change => ({type: 'typed', text}),
-  addressChanged: (visit: string): Change => ({type: 'addressChanged', visit}),
+  addressChanged: (visit: string, written: string): Change => ({type: 'addressChanged', visit, written}),
   tabLeft: (): Change => ({type: 'tabLeft'})
 };

@@ -123,6 +123,17 @@ describe('searching the players someone follows', () => {
     expect(await friendsTab.field()).toHaveValue('');
   });
 
+  test('should keep a space typed before a pause', async () => {
+    lichessSearch.finds({});
+    opensAs(all);
+    await friendsTab.searchesFor('iris ');
+    await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('iris')));
+
+    await friendsTab.keepsTyping('m');
+
+    expect(await friendsTab.field()).toHaveValue('iris m');
+  });
+
   test('should keep the caret where the player edits, across the write', async () => {
     lichessSearch.finds({});
     opensAs(all);
