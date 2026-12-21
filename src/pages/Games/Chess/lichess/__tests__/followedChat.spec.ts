@@ -135,6 +135,18 @@ describe('following what is said in a game', () => {
     await vi.waitFor(() => expect(told[1]).toEqual({lines: [hi, goodLuck]}));
   });
 
+  test('should tell a line once when the stream opens again while Lichess is still asked', async () => {
+    const {chat, told, followed} = follows();
+    followed.opened([]);
+    await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
+    followed.hears(goodLuck);
+    followed.opened([{...goodLuck, learned: 0}]);
+
+    followed.hears(hi);
+
+    expect(told[told.length - 1]).toEqual({lines: [goodLuck, hi]});
+  });
+
   test('should keep the lines it has, and say earlier ones may be missing, when Lichess does not answer', async () => {
     const {chat, told, followed} = follows();
     followed.opened([]);

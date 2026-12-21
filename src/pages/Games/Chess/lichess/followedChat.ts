@@ -85,7 +85,7 @@ const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, '
     missing,
     isWithheld: not(has(missing))
   }),
-  keptWhileWaiting: ({lines}): Chat => is(chat.lines.length)
+  keptWhileWaiting: ({lines}): Chat => is(chat.lines.length || chat.heardWhileAsking.length)
     ? chat
     : {...chat, lines, nextLearned: afterTheLast(lines, chat.nextLearned)}
 });
