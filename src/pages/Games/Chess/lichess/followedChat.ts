@@ -117,9 +117,9 @@ export const followedChat = ({reads, tell, withheld, leaving}: Asked): FollowedC
 
   const answered = (lines: readonly Said[], waiting: AbortSignal): void => {
     chat.dispatch(chatChange.answered(lines));
-    // a line that came while Lichess was asked may be in its answer or not, and nothing tells the two apart
-    if (chat.state.isOutdated) return asksWithin(waiting);
     tell({lines: chat.state.lines});
+    // a line that came while Lichess was asked may be in its answer or not, and nothing tells the two apart
+    if (chat.state.isOutdated) asksWithin(waiting);
   };
 
   const asks = (): void => {

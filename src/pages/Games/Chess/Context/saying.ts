@@ -1,4 +1,4 @@
-import {has, maybe, Maybe, not} from '@ryandur/sand';
+import {has, is, maybe, Maybe, not} from '@ryandur/sand';
 import {Chat, WhyNotTaken} from '../lichess';
 
 type Lines = Chat['lines'];
@@ -26,8 +26,10 @@ const typing = (held: Saying, typed: string): Saying => ({...held, typed});
 const timesSaid = (lines: Lines, words: string): number => lines
   .filter(({by, text}) => by === 'player' && text.toLowerCase() === words.toLowerCase()).length;
 
-const countedIn = ({lines, missing}: Chat, words: string): Counted =>
-  ({alreadySaid: timesSaid(lines, words), isInPart: has(missing)});
+const isInPart = ({missing, isAwaited}: Chat): boolean => has(missing) || is(isAwaited);
+
+const countedIn = (chat: Chat, words: string): Counted =>
+  ({alreadySaid: timesSaid(chat.lines, words), isInPart: isInPart(chat)});
 
 const lineAfter = (chat: Chat, words: string): LineSent => ({words, counted: countedIn(chat, words)});
 
@@ -54,7 +56,7 @@ const isArrivedIn = ({lines}: Chat, {line, counted}: Sent): boolean =>
   timesSaid(lines, line.words) > counted.alreadySaid;
 
 // Lichess's whole answer can hold lines the player said before the page knew of them, so the count starts again there
-const isTheFirstWhole = ({missing}: Chat, {counted}: Sent): boolean => counted.isInPart && not(has(missing));
+const isTheFirstWhole = (chat: Chat, {counted}: Sent): boolean => counted.isInPart && not(isInPart(chat));
 
 const mayStillArrive: Readonly<Record<WhyNotSaid, boolean>> = {
   silent: true, unheard: true, busy: false, refused: false, signedOut: false, signInEnded: false

@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer} from 'react';
-import {has, is, maybe, not} from '@ryandur/sand';
+import {has, maybe, not} from '@ryandur/sand';
 import {gameSetUp} from '../gameSetUp';
 import {useKeptGames} from '../kept';
 import {GameNews, lichessGameId, usePlayer} from '../lichess';
@@ -47,9 +47,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   useWaitForLichess(saying.isWaitedFor(line) && not(has(behind)), () =>
     dispatch(following.lineUnheard({id, player})));
 
-  const isAwaited = maybe(chat).map(said => is(said.isAwaited)).orElse(false);
-
-  const sendWaits = isAwaited || saying.isOut(line);
+  const sendWaits = saying.isOut(line);
 
   const words = line.typed.trim();
 

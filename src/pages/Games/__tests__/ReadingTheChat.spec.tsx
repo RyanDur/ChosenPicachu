@@ -393,33 +393,6 @@ describe('reading the chat in a second tab', () => {
     return opened;
   };
 
-  test('should have Send wait as soon as the other tab is closed, since what was said there is not read yet', async () => {
-    const {chat, letGo} = await opensASecondTab();
-    await chat.answers(1, [line('iris_mori', 'hi')]);
-    await gameChat.says('hi');
-
-    letGo();
-
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true'));
-  });
-
-  test('should have Send wait while the chat is read again once the other tab is closed', async () => {
-    const opened = await takesOverAChat();
-
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true'));
-    await opened.chat.answers(2, [line('iris_mori', 'hi')]);
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'false'));
-  });
-
-  test('should have Send back when Lichess does not answer once the other tab is closed', async () => {
-    const opened = await takesOverAChat();
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true'));
-
-    await opened.chat.goesSilent(2);
-
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'false'));
-  });
-
   test('should say the sign-in has ended when Lichess refuses it once the other tab is closed', async () => {
     const opened = await takesOverAChat();
 
@@ -429,19 +402,17 @@ describe('reading the chat in a second tab', () => {
     expect(gameChat.cardIfAny()).toBeNull();
   });
 
-  test('should keep the words typed when the chat read again holds a line the player said in the other tab', async () => {
-    const saying = lichessGame.linesAt(lichess);
+  test('should keep the words typed when the player had said the same in the other tab', async () => {
+    lichessGame.linesAt(lichess);
     const opened = await takesOverAChat();
-    await gameChat.types('good luck');
+    await gameChat.types('gg');
     await gameChat.pressesEnter();
 
-    await opened.chat.answers(2, [line('iris_mori', 'hi'), line('Ryan_D', 'said in the other tab')]);
+    await opened.chat.answers(2, [line('iris_mori', 'hi'), line('ryan_d', 'gg')]);
 
-    await gameChat.says('said in the other tab');
-    expect(await gameChat.field()).toHaveValue('good luck');
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'false'));
-    await gameChat.pressesEnter();
-    expect(await saying.sentInAll(1)).toEqual(['good luck']);
+    await gameChat.says('gg');
+    expect(await gameChat.field()).toHaveValue('gg');
+    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
   });
 
   test('should go on saying nothing was said while the chat is read again, so it is not read out again', async () => {
@@ -451,7 +422,6 @@ describe('reading the chat in a second tab', () => {
 
     await takesOver(opened);
 
-    await waitFor(async () => expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true'));
     expect(await gameChat.saysIfAny('Nothing said yet.')).toBe(shown);
   });
 
@@ -515,24 +485,24 @@ describe('a game with no chat to read', () => {
     expect(chat.tokens).toEqual([]);
   });
 
-  test('should have no chat once Lichess says the account is a child’s, however late', async () => {
+  test('should have no chat on a child’s account when a move has Lichess asked again whose it is', async () => {
     heldClock.hold();
     onTestFinished(() => void vi.useRealTimers());
     const sending = lichessGame.movesAt(lichess);
     const {asked, answers} = heldAccount();
-    const {chat} = await opensTheGame({}, '', asked);
+    const {chat, stream} = await opensTheGame({}, '', asked);
     await waitFor(() => expect(answers).toHaveLength(1));
     await heldClock.moves(6000);
     await chessBoard.whitePlays();
     await sending.sentInAll(1);
     await sending.takes();
     await waitFor(() => expect(answers).toHaveLength(2));
-    await heldClock.moves(4000);
-    await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
-
+    await heldClock.moves(8000);
     answers.forEach(answer => answer(HttpResponse.json({username: 'Ryan_D', kid: true})));
 
-    await waitFor(() => expect(gameChat.cardIfAny()).toBeNull());
+    await hearsALineAndAMove({stream});
+
+    expect(gameChat.cardIfAny()).toBeNull();
     expect(chat.tokens).toEqual([]);
   });
 
