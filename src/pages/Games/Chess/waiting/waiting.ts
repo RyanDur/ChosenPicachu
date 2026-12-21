@@ -24,6 +24,7 @@ type About = {readonly player: string; readonly challenge: IncomingChallenge};
 
 export type WaitingChange =
   | {readonly type: 'told'; readonly player: string; readonly news: ChallengesHeard}
+  | {readonly type: 'leaves'; readonly player: string}
   | About & {readonly type: 'asked'; readonly answer: Answer}
   | About & {readonly type: 'accepted'}
   | About & {readonly type: 'declined'; readonly reason?: DeclineReason}
@@ -104,6 +105,7 @@ const reduce = (held: Waiting, change: WaitingChange): Waiting => {
   const waiting = about(held, change.player);
   return unions.caseOf(change, 'type', {
     told: ({news}): Waiting => hears(waiting, news),
+    leaves: (): Waiting => initial(''),
     asked: ({challenge: {id}, answer}): Waiting => ({...asks(waiting, {id, answer, standing: 'asking'}), said: ''}),
     accepted: ({challenge}): Waiting => opens(waiting, challenge.id),
     declined: ({challenge, reason}): Waiting =>
@@ -136,6 +138,7 @@ export const waiting = {
   about,
   reduce,
   told: (player: string, news: ChallengesHeard): WaitingChange => ({type: 'told', player, news}),
+  leaves: (player: string): WaitingChange => ({type: 'leaves', player}),
   asked: (player: string, challenge: IncomingChallenge, answer: Answer): WaitingChange =>
     ({type: 'asked', player, challenge, answer}),
   accepted: (player: string, challenge: IncomingChallenge): WaitingChange => ({type: 'accepted', player, challenge}),

@@ -25,7 +25,7 @@ const isChallenged = async (sent: Parameters<typeof sentChallenges.waiting>[0] =
   const stream = await streams.live();
   stream.sends(sentChallenges.waiting(sent));
   await challengesWaiting.card();
-  return {stream, accepting, games};
+  return {streams, stream, accepting, games, browser};
 };
 
 const accepts = async () => {
@@ -91,6 +91,23 @@ describe('accepting a challenge', () => {
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
 
     expect(await challengesWaiting.names()).toEqual(['iris_mori challenges you']);
+    expect(signIn.address()).not.toContain(marcosGame);
+  });
+
+  test('should not open the game again when the player signs out and back in', async () => {
+    const {streams, accepting, games, browser} = await accepts();
+    await accepting.takes();
+    await isInTheGame();
+    (await games.live()).sends(lichessGame.full('', {side: 'black'}));
+    await goesBack();
+
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    await signIn.player('Ryan_D');
+
+    (await streams.opens(2)).sends(sentChallenges.waiting({id: 'f1sT2aVr', from: 'iris_mori'}));
+    expect(await challengesWaiting.card('iris_mori')).toBeVisible();
     expect(signIn.address()).not.toContain(marcosGame);
   });
 
