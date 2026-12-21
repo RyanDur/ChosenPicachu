@@ -5,11 +5,13 @@ import {bannerAtTheEdge, pressTab} from './__test_support';
 const address = 'demos/z-index/why-a-fixed-banner-still-loses/';
 
 const tabsFromTheLittlePageThrough = async (page: Page, stops: Locator[]): Promise<void> => {
-  await bannerAtTheEdge(page).startsAtTheLittlePage();
+  const banner = bannerAtTheEdge(page);
+  await banner.startsAtTheLittlePage();
   for (const stop of stops) {
     await pressTab(page);
     await expect(stop).toBeFocused();
   }
+  await expect(banner.buttons).toHaveCount(stops.length);
 };
 
 test('moving the banner to the page’s level keeps the step in the address', async ({page}) => {

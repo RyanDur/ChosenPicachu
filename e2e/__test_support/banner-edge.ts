@@ -18,6 +18,7 @@ export const bannerAtTheEdge = (page: Page) => {
   return {
     stepsTo: (step: BannerStep): Promise<void> => steps.choose(step),
     verdict: exhibit.getByRole('status', {name: 'what the browser drew'}),
+    buttons: littlePage.getByRole('button'),
     raise: littlePage.getByRole('button', {name: 'Raise a banner'}),
     open: littlePage.getByRole('button', {name: 'Open', exact: true}),
     dismiss,
