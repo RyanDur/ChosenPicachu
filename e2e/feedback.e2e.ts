@@ -88,7 +88,7 @@ test('Tab never lands on the page behind the open dialog', async ({page}) => {
   await expect(nextOnThePageBehind).not.toBeFocused();
 });
 
-test('an empty note is not sent, and the reader is put on the field it needs', async ({page}) => {
+test('an empty note is not sent, and the reader is put on the field it needs, where a note they write is the only one sent', async ({page}) => {
   const posted = await github(page);
   const feedback = feedbackOn(page);
   await page.goto('demos/accordions/');
@@ -98,7 +98,10 @@ test('an empty note is not sent, and the reader is put on the field it needs', a
 
   await expect(feedback.words).toBeFocused();
   await expect(feedback.dialog).toBeVisible();
-  expect(posted).toHaveLength(0);
+  await feedback.words.pressSequentially('The sort menu hides behind the header.');
+  await feedback.reach.press('Enter');
+  await expect(feedback.status).toContainText('Sent.');
+  expect(posted).toHaveLength(1);
 });
 
 const enterSendsOntoSent = async (page: Page, field: 'words' | 'reach'): Promise<void> => {
