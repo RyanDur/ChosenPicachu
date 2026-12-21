@@ -16,54 +16,124 @@
   }
 
   .kept-boards {
+    --per-row: 1;
+
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+    grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
     gap: var(--base-x-1_5);
   }
 
+  @container dashboard-part (width >= 61.2rem) {
+    .kept-boards { --per-row: 2; }
+  }
+
+  @container dashboard-part (width >= 92.4rem) {
+    .kept-boards { --per-row: 3; }
+  }
+
+  @container dashboard-part (width >= 123.6rem) {
+    .kept-boards { --per-row: 4; }
+  }
+
   .board-card {
-    --board-side-narrow: calc(var(--base) * 12);
+    --board-side-beside: calc(var(--base) * 18.625);
     --board-side-middling: calc(var(--base) * 21.375);
     --board-side-wide: calc(var(--base) * 18.25);
     --board-side-widest: calc(var(--base) * 12.5);
 
-    container: board-card / inline-size;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: repeat(4, max-content) 1fr max-content;
-    grid-template-areas:
-      "board title"
-      "board tags"
-      "board standing"
-      "board moves"
-      "board ."
-      "ways ways";
+    grid-template-rows: repeat(4, max-content) 1fr;
     align-content: start;
     justify-items: start;
     column-gap: var(--base-x-1_5);
     padding: var(--base-x-1_5);
   }
 
-  .board-card > * { grid-column: 2; }
+  .board-card > * { grid-column: 1 / -1; }
 
-  .board-card > :nth-child(n + 3) { margin-block-start: var(--base-x-0_75); }
+  .board-card > :nth-child(n + 2) { margin-block-start: var(--base-x-0_75); }
 
+  /* WebKit sizes a grid's rows before a grid item's own container queries apply, so the card's bands are read from the part's width and the cards in a row */
   .board-card > .board-diagram {
-    --board-side: var(--board-side-narrow);
-
-    grid-area: board;
+    --board-side: calc((100cqw - (var(--per-row) - 1) * var(--base-x-1_5)) / var(--per-row)
+      - 2 * (var(--base-x-1_5) + var(--hairline)));
   }
 
-  @container board-card (width >= 35.4rem) {
-    .board-card > .board-diagram { --board-side: var(--board-side-middling); }
+  .board-card > .board-diagram + * { margin-block-start: var(--base-x-1_5); }
+
+  @media not (--phone-sideways) {
+    @container dashboard-part (35.8rem <= width < 61.2rem) or (72.8rem <= width < 92.4rem)
+      or (109.8rem <= width < 123.6rem) or (width >= 146.8rem) {
+      .board-card > * { grid-column: 2; }
+
+      .board-card > .board-diagram {
+        grid-column: 1;
+        grid-row: 1 / 6;
+      }
+
+      .board-card > .board-diagram + * { margin-block-start: 0; }
+
+      .board-card > :last-child { grid-column: 1 / -1; }
+    }
+
+    @container dashboard-part (35.8rem <= width < 38rem) or (72.8rem <= width < 77.2rem)
+      or (109.8rem <= width < 116.4rem) or (146.8rem <= width < 155.6rem) {
+      .board-card > .board-diagram { --board-side: var(--board-side-beside); }
+
+      .board-card > .board-moves {
+        grid-column: 1 / -1;
+        grid-row: 6;
+      }
+    }
+
+    @container dashboard-part (38rem <= width < 41.2rem) or (77.2rem <= width < 83.6rem)
+      or (116.4rem <= width < 123.6rem) or (155.6rem <= width < 168.4rem) {
+      .board-card > .board-diagram { --board-side: var(--board-side-middling); }
+    }
+
+    @container dashboard-part (41.2rem <= width < 55.2rem) or (83.6rem <= width < 92.4rem)
+      or (168.4rem <= width < 224.4rem) {
+      .board-card > .board-diagram { --board-side: var(--board-side-wide); }
+    }
+
+    @container dashboard-part (55.2rem <= width < 61.2rem) or (width >= 224.4rem) {
+      .board-card > .board-diagram { --board-side: var(--board-side-widest); }
+    }
   }
 
-  @container board-card (width >= 38.6rem) {
-    .board-card > .board-diagram { --board-side: var(--board-side-wide); }
-  }
+  @media (--phone-sideways) {
+    .kept-boards { --per-row: 2; }
 
-  @container board-card (width >= 52.6rem) {
-    .board-card > .board-diagram { --board-side: var(--board-side-widest); }
+    @container dashboard-part (width >= 72.8rem) {
+      .board-card > * { grid-column: 2; }
+
+      .board-card > .board-diagram {
+        grid-column: 1;
+        grid-row: 1 / 6;
+      }
+
+      .board-card > .board-diagram + * { margin-block-start: 0; }
+
+      .board-card > :last-child { grid-column: 1 / -1; }
+    }
+
+    @container dashboard-part (72.8rem <= width < 77.2rem) {
+      .board-card > .board-diagram { --board-side: var(--board-side-beside); }
+
+      .board-card > .board-moves {
+        grid-column: 1 / -1;
+        grid-row: 6;
+      }
+    }
+
+    @container dashboard-part (77.2rem <= width < 83.6rem) {
+      .board-card > .board-diagram { --board-side: var(--board-side-middling); }
+    }
+
+    @container dashboard-part (width >= 83.6rem) {
+      .board-card > .board-diagram { --board-side: var(--board-side-wide); }
+    }
   }
 
   .board-tags {
@@ -83,14 +153,11 @@
   .board-time { padding: var(--hairline) var(--base-x-0_75); }
 
   .board-ways {
-    grid-area: ways;
     display: flex;
     flex-wrap: wrap;
     gap: var(--base-x-0_75) var(--base-x-1_5);
     inline-size: 100%;
   }
-
-  .board-card > .removal-question { grid-area: ways; }
 
   .board-copy { display: contents; }
 
@@ -109,9 +176,5 @@
     padding-inline: var(--base-x-2);
 
     .board-link { padding-inline: var(--base-x-1_25); }
-  }
-
-  @media (--phone-sideways) {
-    .kept-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 }
