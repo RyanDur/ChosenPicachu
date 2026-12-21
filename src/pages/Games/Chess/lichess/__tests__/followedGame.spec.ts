@@ -538,6 +538,19 @@ describe('following a game on Lichess', () => {
       return {news, stops, stream, streams};
     };
 
+    test('should not be told again when Lichess writes a line of its own', async () => {
+      const {asked, readsChat} = saysBefore(hi);
+      const {news, stream} = await opensAgainstAPerson(readsChat);
+      await vi.waitFor(() => expect(chatIn(news)).toHaveLength(1));
+
+      stream.sends(lichessChat.said('lichess', 'White offers draw'));
+      stream.sends(lichessGame.state('e2e4'));
+
+      await vi.waitFor(() => expect(news.filter(({type}) => type === 'position')).toHaveLength(2));
+      expect(chatIn(news)).toHaveLength(1);
+      expect(asked).toHaveLength(1);
+    });
+
     test('should be told from before the game was opened here', async () => {
       const {news} = await opensAgainstAPerson(saysBefore(hi, {name: 'ryan_d', text: 'hello'}).readsChat);
 

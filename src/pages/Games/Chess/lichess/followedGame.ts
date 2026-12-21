@@ -112,7 +112,9 @@ const listen = (
         return 'goes on';
       }
     );
-    personAcross().and(gameChat.saidIn(line)).map(([, said]) => chat.hears(said));
+    personAcross().and(gameChat.saidIn(line))
+      .mBind(([opponent, said]) => maybe(gameChat.isSaidBy({player, opponent}, said) ? said : undefined))
+      .map(said => chat.hears(said));
     const heard = following.state.opponents.and(gameLines.nextIn(line))
       .map(([opponents, standing]) => stands(opponents, standing));
     following.state.opponents.and(gameLines.whoDeclinedIn(line)).map(([opponents, by]) => declined(opponents, by));
