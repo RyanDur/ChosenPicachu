@@ -1,12 +1,15 @@
 import {expect, type Page} from '@playwright/test';
 import {accordions, assertionPatience, boxOf, type Build, type Part, pillSwitch, siteFrame} from './__test_support';
-import {everyBuildJourneys, layoutRounding, showsItsText, test} from './__test_support/fold-journeys';
+import {test} from './__test_support/accordionsJourney';
+import {foldJourneys} from './__test_support/fold-journeys';
 
 // WebKit stopped starting page.goto after about 90 navigations of these journeys mixed with the tab's others in one
 // worker
 test.use({workerOfItsOwn: 'the measured folds'});
 
-everyBuildJourneys(accordions.measuredBuilds);
+const layoutRounding = 1;
+
+foldJourneys.everyBuild(accordions.measuredBuilds);
 const textBelowItsFold = (part: Part): Promise<number> => accordions.textBelow(part.fold, part.words);
 
 const settlesWithinRounding = async (measure: () => Promise<number>): Promise<void> =>
@@ -37,7 +40,7 @@ const opensAndClosesTheFirstPartOf = async (page: Page, build: Build): Promise<v
   await expect(part.fold).toBeVisible();
 
   await part.open();
-  await showsItsText(part);
+  await foldJourneys.showsItsText(part);
   await part.close();
 
   await expect(part.words).toBeHidden();
