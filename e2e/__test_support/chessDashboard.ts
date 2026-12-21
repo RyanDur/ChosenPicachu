@@ -25,8 +25,9 @@ const keptGames = (page: Page): Locator => boards(page, 'Anonymous boards on thi
 
 const removeButton = (page: Page): Locator => keptGames(page).getByRole('button', {name: 'Remove'});
 
-const copyButton = (page: Page): Locator =>
-  boards(page, 'Anonymous boards on this browser').getByRole('button', {name: 'Copy to my boards'});
+const asksToRemoveIt = (page: Page): Promise<void> => removeButton(page).press('Enter');
+
+const copyButton = (page: Page): Locator => keptGames(page).getByRole('button', {name: 'Copy to my boards'});
 
 const newGame = (page: Page): Locator => page.getByRole('region', {name: 'New game'});
 
@@ -49,9 +50,9 @@ export const chessDashboard = {
   continueLink: (page: Page): Locator => keptGames(page).getByRole('link', {name: 'Continue'}),
   replaysTheKeptGame: (page: Page): Promise<void> => keptGames(page).getByRole('link', {name: 'Replay'}).click(),
   removeButton,
-  asksToRemoveIt: (page: Page): Promise<void> => removeButton(page).press('Enter'),
+  asksToRemoveIt,
   removesIt: async (page: Page): Promise<void> => {
-    await removeButton(page).press('Enter');
+    await asksToRemoveIt(page);
     await page.getByRole('group', {name: 'Remove this game?'}).getByRole('button', {name: 'Remove'}).press('Enter');
   },
   keepItButton: (page: Page): Locator => page.getByRole('button', {name: 'Keep it'}),
