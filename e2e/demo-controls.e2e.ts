@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chartsPage, fingerTap, galleryPage, siteFrame, sortableList, usersPage} from './__test_support';
+import {chartsPage, finger, galleryPage, siteFrame, sortableList, usersPage} from './__test_support';
 
 test.describe('a reader on a phone or an upright tablet', {tag: ['@iPhone', '@iPadUpright']}, () => {
   test('lifts a list item from a press just beside its grip and moves it to a new seat', async ({page}) => {
@@ -19,7 +19,7 @@ test.describe('a reader on a phone or an upright tablet', {tag: ['@iPhone', '@iP
     await page.goto('users');
     await expect(users.firstRowActions).toBeVisible({timeout: 30_000});
 
-    await fingerTap(page, users.firstRowActions);
+    await finger.tap(page, users.firstRowActions);
 
     await expect(await users.actionsOf()).toBeVisible();
   });
@@ -29,7 +29,7 @@ test.describe('a reader on a phone or an upright tablet', {tag: ['@iPhone', '@iP
     await page.goto('demos/charts/the-workspace/');
     await expect(charts.periodToggle).toBeVisible({timeout: 30_000});
 
-    await fingerTap(page, charts.periodToggle);
+    await finger.tap(page, charts.periodToggle);
     await charts.period('week').tap();
 
     await expect(charts.periodToggle).toContainText('week');
@@ -44,7 +44,7 @@ test.describe('a reader on a phone held sideways', {tag: '@phoneSideways'}, () =
     await siteFrame(page).hydrated();
     await gallery.searchField.fill('flowers');
 
-    await fingerTap(page, gallery.submitSearch);
+    await finger.tap(page, gallery.submitSearch);
 
     await expect(page).toHaveURL(/gallery-search=flowers/);
   });
@@ -54,7 +54,7 @@ test.describe('a reader on a phone held sideways', {tag: '@phoneSideways'}, () =
     await page.goto('gallery/O9138?gallery-tab=vam&gallery-search=lilies');
     await siteFrame(page).hydrated();
 
-    await fingerTap(page, gallery.resetSearch);
+    await finger.tap(page, gallery.resetSearch);
 
     await expect(page).not.toHaveURL(/gallery-search=/);
   });

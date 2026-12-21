@@ -7,29 +7,34 @@ import {twoFramesLater} from './scrolling';
 
 const fingerReach = 44;
 
-export const fingertipMiss = fingerReach / 2 - 2;
+const miss = fingerReach / 2 - 2;
 
-export const fingerTap = async (page: Page, aimedAt: Locator): Promise<void> => {
+const tap = async (page: Page, aimedAt: Locator): Promise<void> => {
   await aimedAt.click({trial: true});
   await dragReads.centeredInView(aimedAt);
   // Chromium moves an anchored box to its scrolled place only when it next renders a frame.
   await twoFramesLater(page);
   const box = await boxOf(aimedAt, 'nothing on screen to tap');
-  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2 + fingertipMiss);
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2 + miss);
 };
+
+const wordsOf = (control: Locator): Locator => control.getByText(/\S/).first();
+
+const tapTheWordsOf = (page: Page, control: Locator): Promise<void> => tap(page, wordsOf(control));
 
 const showsAParagraphOrAList = (fold: Locator): Promise<boolean> =>
   fold.getByRole('paragraph').or(fold.getByRole('list')).first().waitFor({timeout: assertionPatience})
     .then(() => true, () => false);
 
-export const foldsAFingerLeavesShut = async (page: Page, folds: Locator[]): Promise<string[]> => {
+const foldsLeftShut = async (page: Page, folds: Locator[]): Promise<string[]> => {
   const shut: string[] = [];
   for (const fold of folds) {
-    const bar = fold.getByText(/\S/).first();
-    await fingerTap(page, bar);
+    await tapTheWordsOf(page, fold);
     if (not(await showsAParagraphOrAList(fold))) {
-      shut.push(maybe(await bar.textContent()).orElse(''));
+      shut.push(maybe(await wordsOf(fold).textContent()).orElse(''));
     }
   }
   return shut;
 };
+
+export const finger = {miss, tap, tapTheWordsOf, foldsLeftShut};

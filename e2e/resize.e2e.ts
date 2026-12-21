@@ -1,6 +1,6 @@
 import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {arrivalPatience, columnHeaders, fingertipMiss, Stage, tableWorlds} from './__test_support';
+import {arrivalPatience, columnHeaders, finger, Stage, tableWorlds} from './__test_support';
 
 const namingAShare = /, \d+%$/;
 
@@ -35,10 +35,10 @@ for (const stage of tableWorlds.stages) {
   test.describe(`a finger, in ${stage.name}`, {tag: ['@iPhone', '@iPadUpright']}, () => {
     test('widens a column from a press under a coarse pointer just off its edge', async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
-      await table.pressBesideEdgeAndDrag('vwap', {besideBy: fingertipMiss, by: 30});
+      await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.miss, by: 30});
       const before = await table.announcedShare('vwap');
 
-      await table.pressBesideEdgeAndDrag('vwap', {besideBy: fingertipMiss, by: 60});
+      await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.miss, by: 60});
 
       await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(before);
     });

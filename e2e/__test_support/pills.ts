@@ -1,7 +1,7 @@
 import {maybe, not} from '@ryandur/sand';
 import type {Locator, Page} from '@playwright/test';
 import {assertionPatience} from './patience';
-import {fingerTap} from './finger';
+import {finger} from './finger';
 import {siteFrame} from './site';
 
 export const pillSwitch = (page: Page, name: string) => {
@@ -43,7 +43,7 @@ export const pillsAFingerCannotChoose = async (page: Page, group: string): Promi
   const eachTapMovesTheChoice = [...names.filter(name => name !== startedOn), startedOn];
 
   for (const name of eachTapMovesTheChoice) {
-    await fingerTap(page, pills.wordsOf(name));
+    await finger.tap(page, pills.wordsOf(name));
     if (not(await chosenWithinAMoment(page, group, name))) unchosen.push(name);
   }
   return unchosen;

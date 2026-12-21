@@ -6,7 +6,8 @@ export const zIndexTab = (page: Page) => {
   const partsNavigation = page.getByRole('navigation', {name: 'Parts', exact: true});
   const raiser = page.getByRole('region', {name: 'build the banners yourself', exact: true})
     .getByRole('button', {name: 'Raise a banner', exact: true});
-  const banners = page.getByRole('alert').getByRole('listitem');
+  const alert = page.getByRole('alert');
+  const banners = alert.getByRole('listitem');
   return {
     partLink: (name: string): Locator => partsNavigation.getByRole('link', {name, exact: true}),
     partTitle: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
@@ -21,6 +22,7 @@ export const zIndexTab = (page: Page) => {
       return group;
     },
     banners,
+    dismissals: alert.getByRole('button', {name: /^dismiss/}),
     newestBanner: (): Locator => banners.last()
   };
 };
