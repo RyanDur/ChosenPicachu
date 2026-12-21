@@ -565,7 +565,7 @@ describe('following a game on Lichess', () => {
       const {news, stream} = await opensAgainstAPerson(readsChat);
       await vi.waitFor(() => expect(chatIn(news)).toHaveLength(1));
 
-      stream.sends(lichessChat.said('lichess', 'White offers draw'));
+      stream.sends(lichessGame.declinesTheDraw('white'));
       stream.sends(lichessGame.state('e2e4'));
 
       await vi.waitFor(() => expect(news.filter(({type}) => type === 'position')).toHaveLength(2));
