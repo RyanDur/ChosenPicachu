@@ -118,7 +118,8 @@ const storePieces = <>
       one action.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(marketSliceSource, 'const tradesReducer =')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={carve.between(marketSliceSource,
+      'const tradesReducer =', "feedFailed: (): TradesState => ({...trades, status: 'failed'}),")}/></PieceCode>
     <PieceNote when="Runs on every action.">The <Term word="reducer">reducer</Term> takes the trades as they were
       and an action, and returns the trades as they now are. <DemoLink
       to={chartsBook.address(opensTheSocket)}><code className="monospaced">unions.someCaseOf</code></DemoLink> runs the
@@ -133,10 +134,14 @@ const storePieces = <>
       one tally.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(marketSliceSource, 'const historyArrived =')}/></PieceCode>
-    <PieceNote when="Runs once, when the recent past arrives.">The recent past arrives, is refused or is never asked
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.between(marketSliceSource, '  historyArrived: ({trades: history})', '}).orElse(trades);'), lines.blank,
+      ...carve.unit(marketSliceSource, 'const historyArrived =')
+    ]}/></PieceCode>
+    <PieceNote when="Runs when the recent past arrives, is refused or is never asked for. The line with orElse runs on every action.">The recent past arrives, is refused or is never asked
       for. Each of the three also records that the recent past has settled since the last delivery, and the next
-      delivery clears it.</PieceNote>
+      delivery clears it. When the action has no case, <code className="monospaced">orElse</code> keeps the trades as
+      they were.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
