@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {has} from '@ryandur/sand';
 import {Paths} from '@navigation';
 
 const tabs = (): Promise<HTMLElement> => screen.findByRole('navigation', {name: 'Chess club'});
@@ -88,6 +89,8 @@ export const friendsTab = {
   list,
   listIfAny: (): HTMLElement | null => screen.queryByRole('table', {name: 'Who you follow'}),
   landing: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Who you follow'}),
+  heard: (): (string | null)[] =>
+    screen.getAllByRole('status', {name: ''}).map(({textContent}) => textContent).filter(words => has(words)),
   parts: (): HTMLElement[] => screen.getAllByRole('region', {name: 'Who you follow'}),
   names,
   row,

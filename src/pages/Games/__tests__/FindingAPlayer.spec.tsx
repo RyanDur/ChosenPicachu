@@ -91,14 +91,25 @@ describe('searching the players someone follows', () => {
   });
 
   test('should show the list alone, with no word of Lichess, for a search Lichess cannot be asked for', async () => {
-    const asked = lichessSearch.finds({iris_moreau: 1552});
     opensAs(all);
 
     await friendsTab.searchesFor('_iris');
 
+    await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('_iris')));
     expect(await signIn.says('Showing your list.')).toBeVisible();
     expect(await friendsTab.names()).toEqual(['sol_iris']);
-    expect(asked).toEqual([]);
+  });
+
+  test('should ask Lichess only for a search it can be asked for', async () => {
+    const asked = lichessSearch.finds({iris_moreau: 1552});
+    opensAs(all);
+    await friendsTab.searchesFor('_iris');
+    await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('_iris')));
+
+    await friendsTab.searchesFor('iris');
+
+    expect(await friendsTab.followButton('iris_moreau')).toBeVisible();
+    expect(asked).toEqual(['iris']);
   });
 
   test('should say nobody matches, with no word of Lichess, for a search Lichess cannot be asked for', async () => {
@@ -106,6 +117,7 @@ describe('searching the players someone follows', () => {
 
     await friendsTab.searchesFor('iris m');
 
+    await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('iris+m')));
     expect(await signIn.says('Nobody in your list matches.')).toBeVisible();
   });
 
@@ -249,6 +261,9 @@ describe('searching the players someone follows', () => {
 });
 
 describe('searching Lichess', () => {
+  const listIsMissing =
+    'Lichess is busy, so the players you follow are missing here. Reload the page in a minute to ask again.';
+
   test('should show the players not yet followed, apart from the list', async () => {
     followedPlayers.areAround({iris_moreau: 'playing'});
     lichessSearch.finds({Iris_Mori: 1498, iris_moreau: 1552, irisviel: 1310});
@@ -302,10 +317,8 @@ describe('searching Lichess', () => {
 
     opensAs(all, searchedFor('iris'));
 
-    expect(await signIn.says(
-      'Lichess is busy, so the players you follow are missing here. Reload the page in a minute to ask again.'
-    )).toBeVisible();
-    expect(signIn.saysIfAny('Searching Lichess.')).toBeNull();
+    expect(await signIn.says(listIsMissing)).toBeVisible();
+    expect(friendsTab.heard()).toEqual([listIsMissing]);
   });
 
   test('should say nothing of the search while the list is missing, however short', async () => {
@@ -313,11 +326,8 @@ describe('searching Lichess', () => {
 
     opensAs(all, searchedFor('iri'));
 
-    expect(await signIn.says(
-      'Lichess is busy, so the players you follow are missing here. Reload the page in a minute to ask again.'
-    )).toBeVisible();
-    expect(signIn.saysIfAny('Nobody on Lichess is named “iri”. Type 4 letters or more to search by how a name starts.'))
-      .toBeNull();
+    expect(await signIn.says(listIsMissing)).toBeVisible();
+    expect(friendsTab.heard()).toEqual([listIsMissing]);
   });
 
   test('should say so when everyone found is followed', async () => {
@@ -532,15 +542,25 @@ describe('following a player found on Lichess', () => {
   });
 
   test('should ask when the two last played once they are followed', async () => {
-    const asked = followedPlayers.playedAt({iris_moreau: Date.now()});
+    followedPlayers.playedAt({iris_moreau: Date.now()});
     lichessSearch.letsAPlayerFollow();
     opensOnIris();
-    await friendsTab.followButton('iris_moreau');
-    expect(asked).not.toContain('iris_moreau');
 
     await friendsTab.follows('iris_moreau');
 
     await waitFor(async () => expect(await friendsTab.lastPlayed('iris_moreau')).toBe('today'));
+  });
+
+  test('should not ask when the two last played before they are followed', async () => {
+    const asked = followedPlayers.playedAt({sol_iris: Date.now(), marco_egret: Date.now()});
+    opensOnIris();
+    await friendsTab.followButton('iris_moreau');
+    await waitFor(async () => expect(await friendsTab.lastPlayed('sol_iris')).toBe('today'));
+
+    await friendsTab.opens('Friends');
+
+    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
+    expect(asked).toEqual(['Iris_Mori', 'sol_iris', 'marco_egret']);
   });
 
   test('should not be said when Lichess says ok and follows nobody', async () => {
