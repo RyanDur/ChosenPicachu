@@ -39,7 +39,7 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
   const lastPlayed = (played: PlayedGame): number => keptOn(played.id)
     .mBind((kept): Maybe<number> => isPlayedOn(kept, played) ? nothing() : some(kept.lastPlayed))
     .orElse(played.lastPlayed);
-  const readAgain = (): void => shelf.dispatch(shelfChange.found(read()));
+  const readAgain = (): void => shelf.dispatch(shelfChange.found({shelf: read()}));
   return {
     subscribe: changed => {
       const stopHearing = shelf.subscribe(() => changed());

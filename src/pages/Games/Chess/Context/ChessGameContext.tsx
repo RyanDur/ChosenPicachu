@@ -58,16 +58,16 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   useEffect(() => store.onKept(() => nameTheGame()), [store]);
 
   useEffect(() => onPlayedElsewhere(id, kept => {
-    maybe(kept.timeLeft).map(left => store.dispatch(openGameChange.timeTold(left, Date.now())));
-    store.dispatch(game.playedElsewhere(kept));
+    maybe(kept.timeLeft).map(left => store.dispatch(openGameChange.timeTold({left, at: Date.now()})));
+    store.dispatch(game.playedElsewhere({soFar: kept}));
   }),
   [id, onPlayedElsewhere, store]);
 
   useEffect(() => {
     maybe(position).map(({moves, ending, timeLeft, side, drawOfferedBy}) => {
-      maybe(timeLeft).map(left => store.dispatch(openGameChange.timeTold(left, Date.now())));
-      store.dispatch(openGameChange.followed({moves, ending}, maybe(drawOfferedBy)
-        .map(by => ({by, isPlayers: by === side})).orElse(undefined)));
+      maybe(timeLeft).map(left => store.dispatch(openGameChange.timeTold({left, at: Date.now()})));
+      store.dispatch(openGameChange.followed({soFar: {moves, ending}, offered: maybe(drawOfferedBy)
+        .map(by => ({by, isPlayers: by === side})).orElse(undefined)}));
     });
   }, [position, store]);
 
@@ -107,9 +107,9 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
       mayOffer: gameSetUp.isAgainstAPerson(kind) && open.hasHeardFromLichess && not(ended)
         && draws.mayOffer(open.draws, played.moves),
       said: drawSaid,
-      offers: () => store.dispatch(openGameChange.askedAboutADraw('offering')),
-      accepts: () => store.dispatch(openGameChange.askedAboutADraw('accepting')),
-      declines: () => store.dispatch(openGameChange.askedAboutADraw('declining'))
+      offers: () => store.dispatch(openGameChange.askedAboutADraw({asked: 'offering'})),
+      accepts: () => store.dispatch(openGameChange.askedAboutADraw({asked: 'accepting'})),
+      declines: () => store.dispatch(openGameChange.askedAboutADraw({asked: 'declining'}))
     },
     dispatch: store.dispatch
   };

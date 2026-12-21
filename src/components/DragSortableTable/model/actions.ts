@@ -1,3 +1,4 @@
+import {actions} from '@components/store';
 import {Maybe} from '@ryandur/sand';
 import {Direction} from './sorting';
 import {ColumnWidths, Grip} from './shares';
@@ -65,51 +66,31 @@ const actionTypes: Record<Action['type'], true> = {
 
 const recognizes = (action: Foreign): action is TableAction => action.type in actionTypes;
 
-const measured = (widths: ColumnWidths, floors: ColumnWidths): Action => ({type: 'measured', widths, floors});
-const awoken = (widths: ColumnWidths, floors: ColumnWidths): Action => ({type: 'awoken', widths, floors});
-const widthsGiven = (widths: ColumnWidths, floors: ColumnWidths): Action => ({type: 'widthsGiven', widths, floors});
-const widthsForgotten = (): Action => ({type: 'widthsForgotten'});
-const tradedBy = (column: string, neighbor: string, delta: number): Action => ({type: 'tradedBy', column, neighbor, delta});
-const gripped = (column: string, grip: Grip, pointerId: number): Action => ({type: 'gripped', column, grip, pointerId});
-const handleDragged = (column: string, neighbor: string, clientX: number, pointerId: number): Action =>
-  ({type: 'handleDragged', column, neighbor, pointerAt: {clientX, pointerId}});
-const lifted = (carry: Carry, grab: Grab): Action => ({type: 'lifted', carry, grab});
-const drifted = (moving: Moving): Action => ({type: 'drifted', moving: {clientX: moving.clientX, clientY: moving.clientY}});
-const released = (): Action => ({type: 'released'});
-const arrowLifted = (column: string): Action => ({type: 'arrowLifted', column});
-const handleLeft = (column: string): Action => ({type: 'handleLeft', column});
-const handleReleased = (column: string, pointerId: number): Action => ({type: 'handleReleased', column, pointerId});
-const dropped = (carry: Carry, from: Settling, landing: Landing): Action => ({type: 'dropped', carry, from, landing});
-const unsettled = (carry: Carry, from: Settling): Action => ({type: 'unsettled', carry, from});
-const settled = (carry: Carry): Action => ({type: 'settled', carry});
-const shovedColumns = (names: readonly string[], shove: ColumnShove): Action => ({type: 'shovedColumns', names, shove});
-const shovedRows = (keys: readonly string[], shove: RowShove): Action => ({type: 'shovedRows', keys, shove});
-const columnMovedBeside = (
-  name: string,
-  neighbor: string,
-  widths: PixelSizes,
-  order: readonly string[]
-): Action =>
-  ({type: 'columnMovedBeside', name, neighbor, widths, order});
-const columnWalkedTo = (name: string, to: number, widths: PixelSizes, order: readonly string[]): Action =>
-  ({type: 'columnWalkedTo', name, to, widths, order});
-type LabeledRow = {readonly row: string; readonly label: string};
+const action = actions.creatorsOf<TableAction>();
 
-const rowMovedBeside = (
-  {row, label}: LabeledRow,
-  neighbor: string,
-  heights: PixelSizes,
-  standing: readonly string[]
-): Action =>
-  ({type: 'rowMovedBeside', row, label, neighbor, heights, standing});
-const rowWalkedTo = (
-  {row, label}: LabeledRow,
-  to: number,
-  heights: PixelSizes,
-  standing: readonly string[]
-): Action =>
-  ({type: 'rowWalkedTo', row, label, to, heights, standing});
-const sortChosen = (column: string, direction: Maybe<Direction>): Action => ({type: 'sortChosen', column, direction});
+const measured = action('measured');
+const awoken = action('awoken');
+const widthsGiven = action('widthsGiven');
+const widthsForgotten = action('widthsForgotten');
+const tradedBy = action('tradedBy');
+const gripped = action('gripped');
+const handleDragged = action('handleDragged');
+const lifted = action('lifted');
+const drifted = ({clientX, clientY}: Moving) => action('drifted')({moving: {clientX, clientY}});
+const released = action('released');
+const arrowLifted = action('arrowLifted');
+const handleLeft = action('handleLeft');
+const handleReleased = action('handleReleased');
+const dropped = action('dropped');
+const unsettled = action('unsettled');
+const settled = action('settled');
+const shovedColumns = action('shovedColumns');
+const shovedRows = action('shovedRows');
+const columnMovedBeside = action('columnMovedBeside');
+const columnWalkedTo = action('columnWalkedTo');
+const rowMovedBeside = action('rowMovedBeside');
+const rowWalkedTo = action('rowWalkedTo');
+const sortChosen = action('sortChosen');
 
 export const tableActions = {
   recognizes,

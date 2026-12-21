@@ -19,14 +19,17 @@ describe('the table store', () => {
     const heard: (readonly number[])[] = [];
     store.subscribe(() => heard.push(widths(store.state)));
 
-    store.dispatch(tableActions.measured(columnShares(40, 30), noFloors));
+    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
 
     expect(widths(store.state)).toEqual([40, 30, 30]);
     expect(heard).toEqual([[40, 30, 30]]);
   });
 
   test('the reducer applies its own actions', () => {
-    const measuredState = tableReducer(tableState.resting, tableActions.measured(columnShares(40, 30), noFloors));
+    const measuredState = tableReducer(
+      tableState.resting,
+      tableActions.measured({widths: columnShares(40, 30), floors: noFloors})
+    );
 
     expect(widths(measuredState)).toEqual([40, 30, 30]);
   });
@@ -42,9 +45,9 @@ describe('the table store', () => {
     let heard = 0;
     const leave = store.subscribe(() => heard++);
 
-    store.dispatch(tableActions.measured(columnShares(40, 30), noFloors));
+    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
     leave();
-    store.dispatch(tableActions.measured(columnShares(50, 20), noFloors));
+    store.dispatch(tableActions.measured({widths: columnShares(50, 20), floors: noFloors}));
 
     expect(heard).toBe(1);
   });
@@ -53,7 +56,7 @@ describe('the table store', () => {
     const store = tableStore();
 
     expect(store.state).toBe(store.state);
-    store.dispatch(tableActions.measured(columnShares(40, 30), noFloors));
+    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
     expect(store.state).toBe(store.state);
   });
 
@@ -65,7 +68,7 @@ describe('the table store', () => {
     };
     const store = tableStore(watching);
 
-    store.dispatch(tableActions.measured(columnShares(40, 30), noFloors));
+    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
 
     expect(seen).toEqual([[]]);
     expect(widths(store.state)).toEqual([40, 30, 30]);
@@ -88,12 +91,12 @@ describe('the table store', () => {
       passed.push('inner');
       next(action);
       if (passed.length === 2) {
-        api.dispatch(tableActions.measured(columnShares(50, 20), noFloors));
+        api.dispatch(tableActions.measured({widths: columnShares(50, 20), floors: noFloors}));
       }
     };
     const store = tableStore(outer, inner);
 
-    store.dispatch(tableActions.measured(columnShares(40, 30), noFloors));
+    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
 
     expect(passed).toEqual(['outer', 'inner', 'outer', 'inner']);
     expect(widths(store.state)).toEqual([50, 20, 30]);
@@ -105,11 +108,11 @@ describe('the table store', () => {
     store.subscribe((previous, current, dispatch) => {
       heard.push([widths(previous), widths(current())]);
       if (heard.length === 1) {
-        dispatch(tableActions.measured(columnShares(50, 20), noFloors));
+        dispatch(tableActions.measured({widths: columnShares(50, 20), floors: noFloors}));
       }
     });
 
-    store.dispatch(tableActions.measured(columnShares(40, 30), noFloors));
+    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
 
     expect(heard).toEqual([
       [[], [40, 30, 30]],
@@ -127,7 +130,7 @@ describe('the table store', () => {
     const store = tableStore(recording);
     store.subscribe(previous => order.push(`listener saw ${widths(previous).join()} become ${widths(store.state).join()}`));
 
-    store.dispatch(tableActions.measured(columnShares(40, 30), noFloors));
+    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
 
     expect(order).toEqual(['middleware', 'listener saw  become 40,30,30', 'middleware after']);
   });
@@ -139,26 +142,26 @@ describe('the arrangement', () => {
   const arranged = arrangements.of(['lookback', 'trades', 'buys'], ['this minute', 'this hour']);
 
   test('keys that arrive later sit after the ones still seated, and the sort ranks them all', () => {
-    const byTrades = arrangements.reducer(arranged, arrangements.sorted('trades', some<Direction>('descending')));
+    const byTrades = arrangements.reducer(arranged, arrangements.sorted({column: 'trades', direction: some<Direction>('descending')}));
 
-    const more = arrangements.reducer(byTrades, arrangements.arrived(['this minute', 'this hour', 'session']));
+    const more = arrangements.reducer(byTrades, arrangements.arrived({keys: ['this minute', 'this hour', 'session']}));
 
     expect(more.rows).toEqual(['this minute', 'this hour', 'session']);
     expect(arrangements.standingOf(more, sortKeyOf)).toEqual(['this hour', 'session', 'this minute']);
   });
 
   test('an order given whole replaces the columns and leaves the rows and the sort as they were', () => {
-    const byTrades = arrangements.reducer(arranged, arrangements.sorted('trades', some<Direction>('descending')));
+    const byTrades = arrangements.reducer(arranged, arrangements.sorted({column: 'trades', direction: some<Direction>('descending')}));
 
-    const rearranged = arrangements.reducer(byTrades, arrangements.columnsGiven(['lookback', 'buys', 'trades']));
+    const rearranged = arrangements.reducer(byTrades, arrangements.columnsGiven({columns: ['lookback', 'buys', 'trades']}));
 
     expect(rearranged).toEqual({...byTrades, columns: ['lookback', 'buys', 'trades']});
   });
 
   test('an order of rows given whole replaces the rows and leaves the columns and the sort as they were', () => {
-    const byTrades = arrangements.reducer(arranged, arrangements.sorted('trades', some<Direction>('descending')));
+    const byTrades = arrangements.reducer(arranged, arrangements.sorted({column: 'trades', direction: some<Direction>('descending')}));
 
-    const rearranged = arrangements.reducer(byTrades, arrangements.rowsGiven(['this hour', 'this minute']));
+    const rearranged = arrangements.reducer(byTrades, arrangements.rowsGiven({rows: ['this hour', 'this minute']}));
 
     expect(rearranged).toEqual({...byTrades, rows: ['this hour', 'this minute']});
   });
@@ -174,14 +177,14 @@ describe('a lift', () => {
   test('clears the report the last move left', () => {
     const order = ['trades', 'volume', 'price', 'lookback'];
     const widths = {trades: 100, volume: 80, price: 80, lookback: 60};
-    const walked = tableReducer(tableState.resting, tableActions.columnWalkedTo('volume', 2, widths, order));
+    const walked = tableReducer(tableState.resting, tableActions.columnWalkedTo({name: 'volume', to: 2, widths, order}));
     const grab = {
       survey: {left: 0, top: 0, width: 320, height: 200, columnWidths: widths, rowHeights: {}},
       box: {x: 100, y: 0, width: 80},
       at: {x: 140, y: 10}
     };
 
-    const lifted = tableReducer(walked, tableActions.lifted({type: 'column', held: 'price'}, grab));
+    const lifted = tableReducer(walked, tableActions.lifted({carry: {type: 'column', held: 'price'}, grab}));
 
     expect(walked.report).toBeDefined();
     expect(lifted.report).toBeUndefined();
@@ -191,11 +194,11 @@ describe('a lift', () => {
 describe('a held row', () => {
   const standing = ['minute', 'hour', 'session'];
   const rowHeights = {minute: 40, hour: 40, session: 40};
-  const lifted = tableReducer(tableState.resting, tableActions.lifted({type: 'row', held: 'session'}, {
+  const lifted = tableReducer(tableState.resting, tableActions.lifted({carry: {type: 'row', held: 'session'}, grab: {
     survey: {left: 0, top: 0, width: 360, height: 120, columnWidths: {}, rowHeights},
     box: {x: 0, y: 80, width: 360},
     at: {x: 10, y: 100}
-  }));
+  }}));
   const landingOf = (shown: readonly string[]): readonly string[] =>
     tableReads.rowDrag('session')({state: lifted, columns: [], rows: []})
       .mBind(held => tableState.rowLanding(held, shown)).orElse([]);
@@ -217,14 +220,14 @@ describe('a held column', () => {
     box: {x: 60, y: 0, width: 80},
     at: {x: 100, y: 10}
   };
-  const heldTrades = tableReducer(tableState.resting, tableActions.lifted({type: 'column', held: 'trades'}, grab));
+  const heldTrades = tableReducer(tableState.resting, tableActions.lifted({carry: {type: 'column', held: 'trades'}, grab}));
   const landingOf = (state: typeof tableState.resting): readonly string[] =>
     tableState.dragOfColumn(state, 'trades').mBind(tableState.landing).orElse([]);
 
   test('lands on the order its crossings made, though each crossing told the order the page last showed', () => {
     const crossed = [
-      tableActions.columnMovedBeside('trades', 'buys', widths, order),
-      tableActions.columnMovedBeside('trades', 'sells', widths, order)
+      tableActions.columnMovedBeside({name: 'trades', neighbor: 'buys', widths, order}),
+      tableActions.columnMovedBeside({name: 'trades', neighbor: 'sells', widths, order})
     ].reduce(tableReducer, heldTrades);
 
     expect(landingOf(crossed)).toEqual(['lookback', 'buys', 'sells', 'trades', 'change']);
@@ -232,22 +235,22 @@ describe('a held column', () => {
 
   test('lands nowhere when its crossings bring it back to where it was grabbed', () => {
     const crossed = [
-      tableActions.columnMovedBeside('trades', 'buys', widths, order),
-      tableActions.columnMovedBeside('trades', 'lookback', widths, order)
+      tableActions.columnMovedBeside({name: 'trades', neighbor: 'buys', widths, order}),
+      tableActions.columnMovedBeside({name: 'trades', neighbor: 'lookback', widths, order})
     ].reduce(tableReducer, heldTrades);
 
     expect(landingOf(crossed)).toEqual([]);
   });
 
   test('moves its order in hand once when a crossing is told twice against the order the page last showed', () => {
-    const crossingBuys = tableActions.columnMovedBeside('trades', 'buys', widths, order);
+    const crossingBuys = tableActions.columnMovedBeside({name: 'trades', neighbor: 'buys', widths, order});
     const twice = [crossingBuys, crossingBuys].reduce(tableReducer, heldTrades);
 
     expect(landingOf(twice)).toEqual(['lookback', 'buys', 'trades', 'sells', 'change']);
   });
 
   test('tells the page each crossing at its place in hand, so the page shows the order it would land on', () => {
-    const crossed = tableReducer(heldTrades, tableActions.columnMovedBeside('trades', 'buys', widths, order));
+    const crossed = tableReducer(heldTrades, tableActions.columnMovedBeside({name: 'trades', neighbor: 'buys', widths, order}));
     const page = tableState.placeInHand(crossed, 'trades').map(to => arrangements.movedTo(order, 'trades', to)).orElse(order);
 
     expect(page).toEqual(tableState.dragOfColumn(crossed, 'trades').map(drag => drag.orderInHand).orElse([]));
@@ -263,10 +266,13 @@ describe('a sizing', () => {
 
   test('says nothing when it ends on the whole percent it began at, however far the fractions drifted', () => {
     const ended = after(
-      tableActions.measured({lookback: 12.999544950163525, trades: 40, buys: 47.000455049836475}, noFloors),
-      tableActions.tradedBy('lookback', 'trades', 1),
-      tableActions.tradedBy('lookback', 'trades', -1.000012166),
-      tableActions.arrowLifted('lookback'));
+      tableActions.measured({
+        widths: {lookback: 12.999544950163525, trades: 40, buys: 47.000455049836475},
+        floors: noFloors
+      }),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 1}),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: -1.000012166}),
+      tableActions.arrowLifted({column: 'lookback'}));
 
     expect(ended.report).toBeUndefined();
   });
@@ -274,58 +280,61 @@ describe('a sizing', () => {
   test('says nothing when a handle dragged away from a half percent comes home', () => {
     const home = 729.90625;
     const ended = after(
-      tableActions.measured({lookback: 26, vwap: 12.5, change: 61.5}, noFloors),
-      tableActions.gripped('vwap', {fromX: home, pxPerShare: 6.2400001}, 1),
+      tableActions.measured({widths: {lookback: 26, vwap: 12.5, change: 61.5}, floors: noFloors}),
+      tableActions.gripped({column: 'vwap', grip: {fromX: home, pxPerShare: 6.2400001}, pointerId: 1}),
       ...[1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0]
-        .map(step => tableActions.handleDragged('vwap', 'change', home + 5 * step, 1)),
-      tableActions.handleReleased('vwap', 1));
+        .map(step => tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointerAt: {clientX: home + 5 * step, pointerId: 1}})),
+      tableActions.handleReleased({column: 'vwap', pointerId: 1}));
 
     expect(ended.report).toBeUndefined();
   });
 
   test('a handle dragged until its neighbor meets its floor, and back, ends where it began', () => {
     const dragged = after(
-      tableActions.measured({lookback: 40, vwap: 12, change: 48}, {change: 44}),
-      tableActions.gripped('vwap', {fromX: 500, pxPerShare: 10}, 1),
-      tableActions.handleDragged('vwap', 'change', 560, 1),
-      tableActions.handleDragged('vwap', 'change', 500, 1));
+      tableActions.measured({widths: {lookback: 40, vwap: 12, change: 48}, floors: {change: 44}}),
+      tableActions.gripped({column: 'vwap', grip: {fromX: 500, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointerAt: {clientX: 560, pointerId: 1}}),
+      tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointerAt: {clientX: 500, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).orNull()).toEqual({lookback: 40, vwap: 12, change: 48});
   });
 
   test('says the new share when it ends on another whole percent', () => {
     const ended = after(
-      tableActions.measured({lookback: 12.999544950163525, trades: 40, buys: 47.000455049836475}, noFloors),
-      tableActions.tradedBy('lookback', 'trades', 2),
-      tableActions.arrowLifted('lookback'));
+      tableActions.measured({
+        widths: {lookback: 12.999544950163525, trades: 40, buys: 47.000455049836475},
+        floors: noFloors
+      }),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 2}),
+      tableActions.arrowLifted({column: 'lookback'}));
 
     expect(ended.report).toEqual({type: 'share', name: 'lookback', share: 14.999544950163525});
   });
 
   test('an arrow on another handle ends a keyboard resize and says its new share', () => {
     const ended = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.tradedBy('lookback', 'trades', 2),
-      tableActions.tradedBy('trades', 'buys', 1));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 2}),
+      tableActions.tradedBy({column: 'trades', neighbor: 'buys', delta: 1}));
 
     expect(ended.report).toEqual({type: 'share', name: 'lookback', share: 15});
   });
 
   test('a press on another handle ends a keyboard resize and says its new share', () => {
     const ended = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.tradedBy('lookback', 'trades', 2),
-      tableActions.gripped('trades', {fromX: 100, pxPerShare: 10}, 1));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 2}),
+      tableActions.gripped({column: 'trades', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}));
 
     expect(ended.report).toEqual({type: 'share', name: 'lookback', share: 15});
   });
 
   test('hands over every share once it ends on another whole percent', () => {
     const traded = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.tradedBy('lookback', 'trades', 2));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 2}));
 
-    const ended = tableReducer(traded, tableActions.arrowLifted('lookback'));
+    const ended = tableReducer(traded, tableActions.arrowLifted({column: 'lookback'}));
 
     expect(tableState.resized(traded, ended).orNull())
       .toEqual({column: 'lookback', shares: {lookback: 15, trades: 38, buys: 47}});
@@ -333,81 +342,81 @@ describe('a sizing', () => {
 
   test('hands over nothing when it ends on the whole percent it began at', () => {
     const traded = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.tradedBy('lookback', 'trades', 0.4));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 0.4}));
 
-    const ended = tableReducer(traded, tableActions.arrowLifted('lookback'));
+    const ended = tableReducer(traded, tableActions.arrowLifted({column: 'lookback'}));
 
     expect(tableState.resized(traded, ended).isNothing).toBe(true);
   });
 
   test('hands over nothing while it is still under way', () => {
     const traded = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.tradedBy('lookback', 'trades', 2));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 2}));
 
-    const tradedAgain = tableReducer(traded, tableActions.tradedBy('lookback', 'trades', 2));
+    const tradedAgain = tableReducer(traded, tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 2}));
 
     expect(tableState.resized(traded, tradedAgain).isNothing).toBe(true);
   });
 
   test('hands over nothing for a step after the one that ended it', () => {
     const ended = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.tradedBy('lookback', 'trades', 2),
-      tableActions.arrowLifted('lookback'));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 2}),
+      tableActions.arrowLifted({column: 'lookback'}));
 
-    const leftAfter = tableReducer(ended, tableActions.handleLeft('lookback'));
+    const leftAfter = tableReducer(ended, tableActions.handleLeft({column: 'lookback'}));
 
     expect(tableState.resized(ended, leftAfter).isNothing).toBe(true);
   });
 
   test('a lifted arrow leaves a pointer drag of the same column under way', () => {
     const dragged = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
-      tableActions.tradedBy('lookback', 'trades', 1),
-      tableActions.arrowLifted('lookback'),
-      tableActions.handleDragged('lookback', 'trades', 120, 1));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 1}),
+      tableActions.arrowLifted({column: 'lookback'}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
 
   test('a pointer moving while an arrow holds the resize trades nothing', () => {
     const keyed = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.tradedBy('lookback', 'trades', 1),
-      tableActions.handleDragged('lookback', 'trades', 200, 1));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 1}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 200, pointerId: 1}}));
 
     expect(tableState.widthsOf(keyed).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(14);
   });
 
   test('a pointer move on a handle that holds no grip trades nothing', () => {
     const elsewhere = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
-      tableActions.handleDragged('trades', 'buys', 120, 1));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointerAt: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(elsewhere).orNull()).toEqual({lookback: 13, trades: 40, buys: 47});
   });
 
   test('a release on another handle leaves the grip under way', () => {
     const dragged = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
-      tableActions.handleReleased('trades', 1),
-      tableActions.handleDragged('lookback', 'trades', 120, 1));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleReleased({column: 'trades', pointerId: 1}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
 
   test('a release on the gripped handle ends the grip and says its new share', () => {
     const released = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
-      tableActions.handleDragged('lookback', 'trades', 120, 1),
-      tableActions.handleReleased('lookback', 1),
-      tableActions.handleDragged('lookback', 'trades', 200, 1));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}),
+      tableActions.handleReleased({column: 'lookback', pointerId: 1}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 200, pointerId: 1}}));
 
     expect(tableState.widthsOf(released).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
     expect(released.report).toEqual({type: 'share', name: 'lookback', share: 15});
@@ -415,21 +424,21 @@ describe('a sizing', () => {
 
   test("a second pointer's press on another handle leaves the first pointer's drag under way", () => {
     const dragged = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
-      tableActions.gripped('trades', {fromX: 300, pxPerShare: 10}, 2),
-      tableActions.handleDragged('lookback', 'trades', 120, 1));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
+      tableActions.gripped({column: 'trades', grip: {fromX: 300, pxPerShare: 10}, pointerId: 2}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
 
   test('a press from the pointer whose release was lost ends its old resize and grips the new handle', () => {
     const regripped = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
-      tableActions.handleDragged('lookback', 'trades', 120, 1),
-      tableActions.gripped('trades', {fromX: 300, pxPerShare: 10}, 1),
-      tableActions.handleDragged('trades', 'buys', 320, 1));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}),
+      tableActions.gripped({column: 'trades', grip: {fromX: 300, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointerAt: {clientX: 320, pointerId: 1}}));
 
     expect(regripped.report).toEqual({type: 'share', name: 'lookback', share: 15});
     expect(tableState.widthsOf(regripped).orNull()).toEqual({lookback: 15, trades: 40, buys: 45});
@@ -437,41 +446,41 @@ describe('a sizing', () => {
 
   test('a release replayed for a pointer whose capture was lost hands the resize to the next pointer', () => {
     const takenOver = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
-      tableActions.handleReleased('lookback', 1),
-      tableActions.gripped('trades', {fromX: 300, pxPerShare: 10}, 2),
-      tableActions.handleDragged('trades', 'buys', 320, 2));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleReleased({column: 'lookback', pointerId: 1}),
+      tableActions.gripped({column: 'trades', grip: {fromX: 300, pxPerShare: 10}, pointerId: 2}),
+      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointerAt: {clientX: 320, pointerId: 2}}));
 
     expect(tableState.widthsOf(takenOver).orNull()).toEqual({lookback: 13, trades: 42, buys: 45});
   });
 
   test("a second pointer's drag trades nothing while the first pointer holds a handle", () => {
     const held = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
-      tableActions.gripped('trades', {fromX: 300, pxPerShare: 10}, 2),
-      tableActions.handleDragged('trades', 'buys', 350, 2));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
+      tableActions.gripped({column: 'trades', grip: {fromX: 300, pxPerShare: 10}, pointerId: 2}),
+      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointerAt: {clientX: 350, pointerId: 2}}));
 
     expect(tableState.widthsOf(held).orNull()).toEqual({lookback: 13, trades: 40, buys: 47});
   });
 
   test("a blur of the gripped handle leaves the pointer's drag under way", () => {
     const dragged = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
-      tableActions.handleLeft('lookback'),
-      tableActions.handleDragged('lookback', 'trades', 120, 1));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleLeft({column: 'lookback'}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
 
   test("a second pointer lifting from the gripped handle leaves the first pointer's drag under way", () => {
     const dragged = after(
-      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
-      tableActions.handleReleased('lookback', 2),
-      tableActions.handleDragged('lookback', 'trades', 120, 1));
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleReleased({column: 'lookback', pointerId: 2}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
@@ -481,46 +490,49 @@ describe('widths a link gives', () => {
   const after = (...actions: Parameters<typeof tableReducer>[1][]) => actions.reduce(tableReducer, tableState.resting);
 
   test('become the table’s shares', () => {
-    const given = after(tableActions.widthsGiven({lookback: 13, trades: 40, buys: 47}, noFloors));
+    const given = after(tableActions.widthsGiven({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}));
 
     expect(tableState.widthsOf(given).orNull()).toEqual({lookback: 13, trades: 40, buys: 47});
   });
 
   test('raise a share under its floor to the floor, taken from the column with the most room above its own', () => {
     const given = after(tableActions.widthsGiven(
-      {lookback: 8, trades: 40, buys: 52},
-      {lookback: 10, trades: 30, buys: 5}));
+      {widths: {lookback: 8, trades: 40, buys: 52},
+        floors: {lookback: 10, trades: 30, buys: 5}}));
 
     expect(tableState.widthsOf(given).orNull()).toEqual({lookback: 10, trades: 40, buys: 50});
   });
 
   test('raise a share under the slimmest a column may be, where no floor was measured', () => {
-    const given = after(tableActions.widthsGiven({lookback: 3, trades: 40, buys: 57}, noFloors));
+    const given = after(tableActions.widthsGiven({widths: {lookback: 3, trades: 40, buys: 57}, floors: noFloors}));
 
     expect(tableState.widthsOf(given).orNull()).toEqual({lookback: 5, trades: 40, buys: 55});
   });
 
   test('keep a share under its floor where no column has room above its own to give', () => {
-    const given = after(tableActions.widthsGiven({a: 3, b: 3, c: 94}, {a: 10, b: 10, c: 99}));
+    const given = after(tableActions.widthsGiven({widths: {a: 3, b: 3, c: 94}, floors: {a: 10, b: 10, c: 99}}));
 
     expect(tableState.widthsOf(given).orNull()).toEqual({a: 3, b: 3, c: 94});
   });
 
   test('raise a share under its floor with room taken from as many columns as it needs', () => {
-    const given = after(tableActions.widthsGiven({a: 2, b: 8, c: 8, d: 82}, {a: 10, b: 5, c: 5, d: 80}));
+    const given = after(tableActions.widthsGiven({
+      widths: {a: 2, b: 8, c: 8, d: 82},
+      floors: {a: 10, b: 5, c: 5, d: 80}
+    }));
 
     expect(tableState.widthsOf(given).orNull()).toEqual({a: 10, b: 5, c: 5, d: 80});
   });
 
   test('become a lone column’s share', () => {
-    const given = after(tableActions.widthsGiven({a: 100}, noFloors));
+    const given = after(tableActions.widthsGiven({widths: {a: 100}, floors: noFloors}));
 
     expect(tableState.widthsOf(given).orNull()).toEqual({a: 100});
   });
 
   test('are forgotten when the link that gave them is left', () => {
     const forgotten = after(
-      tableActions.widthsGiven({lookback: 13, trades: 40, buys: 47}, noFloors),
+      tableActions.widthsGiven({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.widthsForgotten());
 
     expect(tableState.widthsOf(forgotten).isNothing).toBe(true);

@@ -15,12 +15,12 @@ const fed = (table: HTMLTableElement): void => {
     columns: () => marketReads.columns(market.state),
     rows: () => marketReads.rows(market.state)
   });
-  table.addEventListener('column-moved', ({detail: {column, to}}) => market.dispatch(arrangements.columnMoved(column, to)));
+  table.addEventListener('column-moved', ({detail: {column, to}}) => market.dispatch(arrangements.columnMoved({column, to})));
   table.addEventListener('row-moved', ({detail: {row, to, standing}}) => {
     const keyOf = keyOfLookbackNamed(marketReads.rows(market.state));
-    market.dispatch(arrangements.rowMoved(keyOf(row), to, standing.map(keyOf)));
+    market.dispatch(arrangements.rowMoved({row: keyOf(row), to, standing: standing.map(keyOf)}));
   });
-  table.addEventListener('sorted', ({detail: {column, direction}}) => market.dispatch(arrangements.sorted(column, direction)));
+  table.addEventListener('sorted', ({detail: {column, direction}}) => market.dispatch(arrangements.sorted({column, direction})));
   market.subscribe(previous => reconcile(marketReads.columns(previous)));
   reconcile([]);
   market.dispatch(marketActions.feedRequested());

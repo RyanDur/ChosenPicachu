@@ -40,7 +40,7 @@ export const ThreeItemsWindow: FC = () => {
       }} onDragEnter={letInWhileMakingRoom} onDragOver={letInWhileMakingRoom} onDrop={event => {
         if (whatTheListDoes[behavior].makesRoom && event.target === event.currentTarget) {
           event.preventDefault();
-          dispatch(threeItems.dropped('the list', nothing()));
+          dispatch(threeItems.dropped({on: 'the list', carried: nothing()}));
         }
       }}>
         {order.map((letter, drawnAt) => {
@@ -50,12 +50,12 @@ export const ThreeItemsWindow: FC = () => {
             whatTheListDoes[behavior].fadesTheLifted && isLeftBehind(letter) && 'left-behind',
             slide.className())}
           style={slide.startingPlace()}
-          onAnimationEnd={() => dispatch(threeItems.slid(letter))}
+          onAnimationEnd={() => dispatch(threeItems.slid({on: letter}))}
           key={letter} draggable
           onDragStart={event => {
             event.dataTransfer.effectAllowed = 'move';
             event.dataTransfer.setData('text/plain', letter);
-            dispatch(threeItems.started(letter));
+            dispatch(threeItems.started({on: letter}));
             paints.requestAnimationFrame(() => dispatch(threeItems.pictureTaken));
           }}
           onDragOver={event => {
@@ -74,8 +74,8 @@ export const ThreeItemsWindow: FC = () => {
           }}
           onDrop={event => {
             event.preventDefault();
-            dispatch(threeItems.dropped(letter,
-              atTheDrop.carried(behavior, {readPayload: () => event.dataTransfer.getData('text/plain'), sent})));
+            dispatch(threeItems.dropped({on: letter,
+              carried: atTheDrop.carried(behavior, {readPayload: () => event.dataTransfer.getData('text/plain'), sent})}));
           }}
           onDragEnd={() => dispatch(threeItems.ended)}>{letter}</li>;
         })}

@@ -1,3 +1,4 @@
+import {actions} from '@components/store';
 import type {EdgeBanner, Travel} from './edgeBanners';
 
 type OpenedNext = {readonly type: 'openedNext'; readonly travel: Travel};
@@ -7,9 +8,11 @@ type Emptied = {readonly type: 'emptied'};
 
 export type EdgeBannerChange = OpenedNext | Closed | Carried | Emptied;
 
+const change = actions.creatorsOf<EdgeBannerChange>();
+
 export const edgeBannerChange = {
-  openedNext: (travel: Travel): OpenedNext => ({type: 'openedNext', travel}),
-  closed: (banner: EdgeBanner): Closed => ({type: 'closed', banner}),
-  carried: (): Carried => ({type: 'carried'}),
-  emptied: (): Emptied => ({type: 'emptied'})
+  openedNext: change('openedNext'),
+  closed: change('closed'),
+  carried: change('carried'),
+  emptied: change('emptied')
 };

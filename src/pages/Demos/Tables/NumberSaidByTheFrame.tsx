@@ -17,7 +17,7 @@ export const NumberSaidByTheFrame: FC<PropsWithChildren> = ({children}) => {
   const {load} = heard;
 
   const pressedInTheFrame = useEffectEvent((number: PressedNumber): void => {
-    dispatch(frameHeardChange.numberHeld(number));
+    dispatch(frameHeardChange.numberHeld({held: number}));
     press(number);
   });
 
@@ -25,7 +25,8 @@ export const NumberSaidByTheFrame: FC<PropsWithChildren> = ({children}) => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
         numberPressedMessage.heard(data).map(told => told.map(pressedInTheFrame));
-        numberSaidMessage.heard(data).map(said => dispatch(frameHeardChange.numberSaid(said.orElse(undefined))));
+        numberSaidMessage.heard(data)
+          .map(said => dispatch(frameHeardChange.numberSaid({said: said.orElse(undefined)})));
       }
     };
     page.addEventListener('message', hearing);
@@ -37,7 +38,7 @@ export const NumberSaidByTheFrame: FC<PropsWithChildren> = ({children}) => {
     const drawnBehind = not(pressedNumber.alike(pressed, number));
     if (drawnBehind || pressedNumber.alike(number, frameHeard.numberHeldIn(heard))) return;
     framed.postMessage(numberPressedMessage.telling(number), page.origin);
-    dispatch(frameHeardChange.numberHeld(number.orElse(undefined)));
+    dispatch(frameHeardChange.numberHeld({held: number.orElse(undefined)}));
   });
 
   useEffect(() => {

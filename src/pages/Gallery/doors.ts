@@ -1,3 +1,4 @@
+import {actions} from '@components/store';
 import {Source} from '@pages/Gallery/source';
 import {Door, museums} from '@pages/Gallery/museums';
 
@@ -12,9 +13,11 @@ const noneAnswered: Doors = {
   [Source.CLEVELAND]: 'unknown'
 };
 
+const change = actions.creatorsOf<DoorAnswered>();
+
 export const doors = {
   initial: noneAnswered,
-  answered: (museum: Source, door: Door): DoorAnswered => ({type: 'answered', museum, door}),
+  answered: change('answered'),
   reduce: (known: Doors, {museum, door}: DoorAnswered): Doors => ({...known, [museum]: door}),
   openIn: (known: Doors) => museums.all.filter(({param}) => known[param] === 'open')
 };

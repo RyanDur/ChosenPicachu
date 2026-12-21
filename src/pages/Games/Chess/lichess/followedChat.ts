@@ -96,7 +96,7 @@ export const followedChat = ({reads, tell, withheld, leaving}: Asked): FollowedC
 
   const answered = (lines: readonly Said[]): void => {
     const {isOutdated} = chat.state;
-    chat.dispatch(chatChange.answered(lines));
+    chat.dispatch(chatChange.answered({lines}));
     tell({lines: chat.state.lines});
     // a line that came while Lichess was asked may be in its answer or not, and nothing tells the two apart
     if (isOutdated) asks();
@@ -104,7 +104,7 @@ export const followedChat = ({reads, tell, withheld, leaving}: Asked): FollowedC
 
   const refused = (why: WhyNotWhole | 'withheld'): void => {
     if (whyLinesMissing.isOne(why)) {
-      chat.dispatch(chatChange.refused(why));
+      chat.dispatch(chatChange.refused({missing: why}));
       return tell({lines: chat.state.lines, missing: why});
     }
     chat.dispatch(chatChange.refused());
@@ -119,11 +119,11 @@ export const followedChat = ({reads, tell, withheld, leaving}: Asked): FollowedC
 
   return {
     opened: shown => {
-      chat.dispatch(chatChange.keptWhileWaiting(shown));
+      chat.dispatch(chatChange.keptWhileWaiting({lines: shown}));
       asks();
     },
     hears: said => {
-      chat.dispatch(chatChange.heard(said));
+      chat.dispatch(chatChange.heard({said}));
       if (chat.state.isAsking || not(chat.state.isWhole)) asks();
       const {lines, heardWhileAsking, missing, isWithheld, isAsking} = chat.state;
       if (not(isWithheld)) tell({lines: [...lines, ...heardWhileAsking], missing, isAwaited: isAsking});

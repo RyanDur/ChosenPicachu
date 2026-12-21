@@ -89,7 +89,7 @@ const listen = (
 
   const stands = (opponents: Opponents, standing: Standing): Heard => {
     const {moves, ending, timeLeft, drawOfferedBy} = standing;
-    following.dispatch(followingChange.stood(standing));
+    following.dispatch(followingChange.stood({standing}));
     // a game without a clock, or with days for a move, comes with times that say nothing
     const onTheClock = maybe(opponents.clock).and(maybe(timeLeft))
       .mBind(([clock, left]) => unions.someCaseOf(clock, {wholeGame: (): TimeLeft => left}));
@@ -106,7 +106,7 @@ const listen = (
   const hears = (line: string): Heard => {
     if (gameLines.isFirst(line)) return gameLines.firstIn(line, player).either(
       ({side, opponent, clock, ...standing}): Heard => {
-        following.dispatch(followingChange.opened({side, opponent, clock}));
+        following.dispatch(followingChange.opened({opponents: {side, opponent, clock}}));
         personAcross().map(opponent => chat.opened(gameChat.saidBy({player, opponent}, shown())));
         return stands({side, opponent, clock}, standing) === 'ends' ? 'ends' : 'settles';
       },

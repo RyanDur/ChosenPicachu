@@ -10,21 +10,21 @@ describe('a draft and the adds it sends', () => {
   });
 
   test('a draft that sent an add stays while that add is in flight', () => {
-    const sent = drafts.reduce(typing, draftActions.addSent(3));
+    const sent = drafts.reduce(typing, draftActions.addSent({confirmedAdds: 3}));
 
     expect(drafts.sentAddConfirmed(sent, 3)).toBe(false);
   });
 
   test('a draft that sent an add clears once the count of confirmed adds moves on', () => {
-    const sent = drafts.reduce(typing, draftActions.addSent(3));
+    const sent = drafts.reduce(typing, draftActions.addSent({confirmedAdds: 3}));
 
     expect(drafts.sentAddConfirmed(sent, 4)).toBe(true);
   });
 
   test('a reset draft has sent nothing', () => {
-    const sent = drafts.reduce(typing, draftActions.addSent(3));
+    const sent = drafts.reduce(typing, draftActions.addSent({confirmedAdds: 3}));
 
-    const fresh = drafts.reduce(sent, draftActions.formReset(aUser()));
+    const fresh = drafts.reduce(sent, draftActions.formReset({user: aUser()}));
 
     expect(drafts.sentAddConfirmed(fresh, 4)).toBe(false);
   });

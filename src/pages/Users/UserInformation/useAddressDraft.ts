@@ -15,6 +15,6 @@ export const useAddressDraft = (name: AddressName): AddressDraft => {
   return {
     address: drafts.addressFor(draft, name),
     followsHome: drafts.followsHome(draft, name),
-    edit: address => dispatch(draftActions.addressEdited(name, address))
+    edit: address => dispatch(draftActions.addressEdited({name, address}))
   };
 };

@@ -1,3 +1,4 @@
+import {actions} from '@components/store';
 import {Maybe} from '@ryandur/sand';
 import {KeptSignIn} from './keptSignIn';
 
@@ -11,13 +12,14 @@ type SignInEnded = {readonly type: 'signInEnded'; readonly signedIn: Maybe<KeptS
 
 export type SeatChange = Answered | Asking | Approving | Settled | SignedOut | Reread | SignInEnded;
 
+const change = actions.creatorsOf<SeatChange>();
+
 export const seatChange = {
-  answered: (search: string): Answered => ({type: 'answered', search}),
-  asking: (): Asking => ({type: 'asking'}),
-  approving: (): Approving => ({type: 'approving'}),
-  settled: (signedIn: Maybe<KeptSignIn>): Settled => ({type: 'settled', signedIn}),
-  signedOut: (): SignedOut => ({type: 'signedOut'}),
-  reread: (signedIn: Maybe<KeptSignIn>): Reread => ({type: 'reread', signedIn}),
-  signInEnded: (signedIn: Maybe<KeptSignIn>, refusedToken: string): SignInEnded =>
-    ({type: 'signInEnded', signedIn, refusedToken})
+  answered: change('answered'),
+  asking: change('asking'),
+  approving: change('approving'),
+  settled: change('settled'),
+  signedOut: change('signedOut'),
+  reread: change('reread'),
+  signInEnded: change('signInEnded')
 };

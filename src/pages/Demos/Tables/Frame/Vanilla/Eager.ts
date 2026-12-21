@@ -31,7 +31,7 @@ const columnTo = (context: MountedTable, name: string, to: number, widths: Pixel
     const from = current.indexOf(name);
     const over = survey.distanceCrossed(current, widths, from, to);
     columnShoving(context, name, to, widths);
-    context.store.dispatch(tableActions.columnWalkedTo(name, to, widths, current));
+    context.store.dispatch(tableActions.columnWalkedTo({name, to, widths, order: current}));
     settle.column(context, name, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
     const landing = arrangements.movedTo(current, name, to);
     if (arrangements.reordered(current, landing)) {
@@ -43,7 +43,7 @@ const columnTo = (context: MountedTable, name: string, to: number, widths: Pixel
 const columnBeside = (context: MountedTable, name: string, neighbor: string): void => {
   const current = context.order();
   const widths = maybe(context.store.state.drag).map(drag => drag.survey.columnWidths).orElse({});
-  context.store.dispatch(tableActions.columnMovedBeside(name, neighbor, widths, current));
+  context.store.dispatch(tableActions.columnMovedBeside({name, neighbor, widths, order: current}));
   columnShoving(context, name, survey.interior(current.indexOf(neighbor), current.length), widths);
 };
 
@@ -62,7 +62,7 @@ const rowNudged = (context: MountedTable, row: string, {from, to, heights}: RowN
 const rowTo = (context: MountedTable, row: string, {to, heights}: RowNudge): void => {
   const before = context.standing();
   tableEvents.tell(context.table, 'row-moved', {row, to, standing: before});
-  context.store.dispatch(tableActions.rowWalkedTo({row, label: row}, to, heights, before));
+  context.store.dispatch(tableActions.rowWalkedTo({row, label: row, to, heights, standing: before}));
   tableEvents.tell(context.table, 'row-landed', {row, standing: arrangements.movedTo(before, row, to)});
 };
 
@@ -79,7 +79,7 @@ const drop = (context: MountedTable): void => {
   const {drag} = hand.state;
   if (has(drag)) {
     const from = tableState.settlingAt(hand.state, order(), standing());
-    hand.dispatch(tableActions.dropped(drag, from, {name: drag.held, order: drag.type === 'column' ? order() : standing()}));
+    hand.dispatch(tableActions.dropped({carry: drag, from, landing: {name: drag.held, order: drag.type === 'column' ? order() : standing()}}));
     if (drag.type === 'column') {
       settle.column(context, drag.held, from);
       if (arrangements.reordered(tableState.orderAtLift(drag), order())) {
@@ -116,7 +116,7 @@ const moved = (context: MountedTable, moving: Moving): void => {
 
 const lift = (context: MountedTable, carry: Carry, grab: Grab): void => {
   settle.untraced(context);
-  context.store.dispatch(tableActions.lifted(carry, grab));
+  context.store.dispatch(tableActions.lifted({carry, grab}));
 };
 
 const tellThePage = ({order, store, table}: MountedTable): void => {
@@ -176,7 +176,7 @@ const wired = (context: TableContext): void => {
   hand.subscribe((previous, current) =>
     tableState.resized(previous, current()).map(resized => tableEvents.tell(table, 'column-resized', resized)));
   table.addEventListener('shares-given', ({detail}) =>
-    hand.dispatch(tableActions.widthsGiven(detail, shares.measuredFloors(order(), table))));
+    hand.dispatch(tableActions.widthsGiven({widths: detail, floors: shares.measuredFloors(order(), table)})));
   table.addEventListener('shares-forgotten', () => hand.dispatch(tableActions.widthsForgotten()));
   frameColumns.makeMovableHeadersGrabbable(table);
   wireParts(context);

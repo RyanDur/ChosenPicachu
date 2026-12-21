@@ -28,8 +28,8 @@ export const UsersTable: FC = () => {
       <caption className="off-screen">User candidates</caption>
       <thead>
         <Headers
-          onColumnMoved={({column, to}) => dispatch(arrangements.columnMoved(column, to))}
-          onSorted={({column, direction}) => dispatch(arrangements.sorted(column, direction))}>
+          onColumnMoved={({column, to}) => dispatch(arrangements.columnMoved({column, to}))}
+          onSorted={({column, direction}) => dispatch(arrangements.sorted({column, direction}))}>
           <Column column="full-name" className="full-name">
             <ResizeHandle column="full-name"/>
           </Column>
@@ -50,7 +50,7 @@ export const UsersTable: FC = () => {
         </Headers>
       </thead>
       <Body
-        onRowMoved={({row, to, standing}) => dispatch(arrangements.rowMoved(row, to, standing))}>
+        onRowMoved={({row, to, standing}) => dispatch(arrangements.rowMoved({row, to, standing}))}>
         {users.map(user => {
           const name = profile.fullName(user);
           return <Row key={user.id}>
@@ -62,7 +62,7 @@ export const UsersTable: FC = () => {
             </Cell>
             <Cell column="works-from-home" row={user.id} className="last-column">
               {userColumns.worksFromHome(user)}
-              <UserMenu user={user} name={name} onRemoved={() => dispatch(usersActions.userRemoved(user))}/>
+              <UserMenu user={user} name={name} onRemoved={() => dispatch(usersActions.userRemoved({user}))}/>
             </Cell>
           </Row>;
         })}

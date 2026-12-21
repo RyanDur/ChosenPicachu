@@ -25,7 +25,7 @@ export const SortMenu: FC<{column: string}> = ({column}) => {
             onClick={() => {
               const direction = sorting.directionOf(choice);
               maybe(onSorted).map(sorted => sorted({column, direction}));
-              dispatch(tableActions.sortChosen(column, direction));
+              dispatch(tableActions.sortChosen({column, direction}));
             }}>{choice}</Item>
         </Entry>)}
     </Menu>

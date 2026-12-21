@@ -25,7 +25,7 @@ export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
     onDragStart={event => {
       if (event.target === event.currentTarget) {
         event.dataTransfer.effectAllowed = 'move';
-        dispatch(dragSortChange.lifted(item));
+        dispatch(dragSortChange.lifted({item}));
         paints.requestAnimationFrame(() => dispatch(dragSortChange.pictureTaken()));
       }
     }}

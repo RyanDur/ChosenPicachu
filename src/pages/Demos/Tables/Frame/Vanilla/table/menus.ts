@@ -24,7 +24,7 @@ const announceChanged = ({table, columns}: Pick<MountedTable, 'table' | 'columns
 
 const choose = ({table, store}: Pick<MountedTable, 'table' | 'store'>, column: string, chosen: Maybe<Direction>): void => {
   tableEvents.tell(table, 'sorted', {column, direction: chosen});
-  store.dispatch(tableActions.sortChosen(column, chosen));
+  store.dispatch(tableActions.sortChosen({column, direction: chosen}));
 };
 
 const choosing = (context: Pick<MountedTable, 'table' | 'store'>, column: string, item: HTMLButtonElement): void => {

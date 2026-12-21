@@ -15,12 +15,12 @@ export const Grip: FC<{item: string}> = ({item}) => {
     disabled={not(useHydrated())}
     className="grip handle borderless unfilled smoked-while-disabled focus-ringed reachable"
     aria-label={`grip for ${item}`}
-    onPointerDown={() => dispatch(dragSortChange.gripped(item))}
+    onPointerDown={() => dispatch(dragSortChange.gripped({item}))}
     onPointerUp={() => dispatch(dragSortChange.letGo())}
     onPointerCancel={() => dispatch(dragSortChange.letGo())}
     onKeyDown={event => maybe(steps[event.key]).map(step => {
       event.preventDefault();
-      dispatch(dragSortChange.stepped(item, step));
+      dispatch(dragSortChange.stepped({item, step}));
     })}>
     <Handle/>
   </DemoButton>;

@@ -90,7 +90,8 @@ describe('the history, with TypeScript alone', () => {
     const {dispatched} = aRequestForTheHour();
 
     await vi.waitFor(() =>
-      expect(dispatched).toEqual([marketActions.candlesArrived(Period.hour, [aCandle(1700000000000)])]));
+      expect(dispatched)
+        .toEqual([marketActions.candlesArrived({period: Period.hour, candles: [aCandle(1700000000000)]})]));
   });
 
   test('records refused candles in the store, and tells the reason', async () => {
@@ -98,7 +99,7 @@ describe('the history, with TypeScript alone', () => {
     const {dispatched, told} = aRequestForTheHour();
 
     await vi.waitFor(() => expect(told).toEqual([{type: 'candlesRefused', cause: HTTPError.SERVER_ERROR}]));
-    expect(dispatched).toEqual([marketActions.candlesRefused(Period.hour)]);
+    expect(dispatched).toEqual([marketActions.candlesRefused({period: Period.hour})]);
   });
 
   test('a request we stop hands nothing to the store and tells no trouble', async () => {

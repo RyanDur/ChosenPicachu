@@ -26,10 +26,10 @@ export const useComputerGame = (): ComputerGame => {
             id, lastPlayed: Date.now(), moves: []
           });
         }
-        dispatch(starts.opened(id));
+        dispatch(starts.opened({id}));
       })
       .onFailure(why => {
-        dispatch(starts.failed(why));
+        dispatch(starts.failed({why}));
         starts.reasonFor(why).map(because => explains?.(because));
       });
   };

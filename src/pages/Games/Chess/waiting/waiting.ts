@@ -1,5 +1,5 @@
 import {Maybe, maybe, not} from '@ryandur/sand';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import type {ChallengesHeard, DeclineReason, IncomingChallenge, WhyNotAnswered} from '../lichess';
 
 type Standing = 'asking' | 'busy' | 'silent';
@@ -138,20 +138,19 @@ const standingSaid: Readonly<Record<Standing, string>> = {
   silent: 'Lichess did not answer. Try again.'
 };
 
+const change = actions.creatorsOf<WaitingChange>();
+
 export const waiting = {
   noChallenge,
   initial,
   about,
   reduce,
-  told: (player: string, news: ChallengesHeard): WaitingChange => ({type: 'told', player, news}),
-  leaves: (player: string): WaitingChange => ({type: 'leaves', player}),
-  asked: (player: string, challenge: IncomingChallenge, answer: Answer): WaitingChange =>
-    ({type: 'asked', player, challenge, answer}),
-  accepted: (player: string, challenge: IncomingChallenge): WaitingChange => ({type: 'accepted', player, challenge}),
-  declined: (player: string, challenge: IncomingChallenge, reason?: DeclineReason): WaitingChange =>
-    ({type: 'declined', player, challenge, reason}),
-  notAnswered: (player: string, challenge: IncomingChallenge, why: WhyNotAnswered): WaitingChange =>
-    ({type: 'notAnswered', player, challenge, why}),
+  told: change('told'),
+  leaves: change('leaves'),
+  asked: change('asked'),
+  accepted: change('accepted'),
+  declined: change('declined'),
+  notAnswered: change('notAnswered'),
   sentBy,
   counted,
   isBehind,

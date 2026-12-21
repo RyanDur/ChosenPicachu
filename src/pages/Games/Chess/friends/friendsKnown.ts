@@ -1,5 +1,5 @@
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {
   type Friend, type FriendsListed, lichessIds, type Now, type NowByName, type RatedByName, type WhyNoFriends,
@@ -211,6 +211,8 @@ const yetToSee = ({seen, whyNotSeen}: FriendsKnown, shown: readonly Friend[]): r
   () => shown.map(({name}) => name).filter(name => not(seen.has(name)))
 );
 
+const change = actions.creatorsOf<Change>();
+
 export const friendsKnown = {
   atFirst,
   about,
@@ -227,21 +229,21 @@ export const friendsKnown = {
   nextToAskAbout,
   yetToSee,
   told: (player: string, change: Change): FriendsChange => ({player, change}),
-  asked: (): Change => ({type: 'asked'}),
-  listed: (listed: FriendsListed): Change => ({type: 'listed', listed}),
-  notListed: (why: WhyMissing): Change => ({type: 'notListed', why}),
-  heard: (friend: string, lastPlayed: LastPlayed): Change => ({type: 'heard', friend, lastPlayed}),
-  stoppedAsking: (why: WhyStopped): Change => ({type: 'stoppedAsking', why}),
-  seen: (names: readonly string[], now: NowByName): Change => ({type: 'seen', names, now}),
-  notSeen: (why: WhyNotSeen): Change => ({type: 'notSeen', why}),
-  searching: (): Change => ({type: 'searching'}),
-  searched: (finding: Finding): Change => ({type: 'searched', finding}),
-  rated: (rated: RatedByName): Change => ({type: 'rated', rated}),
-  notRated: (why: WhyNotFound): Change => ({type: 'notRated', why}),
-  following: (following: Following): Change => ({type: 'following', following}),
-  followed: (name: string): Change => ({type: 'followed', name}),
-  typed: (text: string): Change => ({type: 'typed', text}),
-  addressChanged: (visit: string, written: string): Change => ({type: 'addressChanged', visit, written}),
-  searchWritten: (search: string): Change => ({type: 'searchWritten', search}),
-  tabLeft: (): Change => ({type: 'tabLeft'})
+  asked: change('asked'),
+  listed: change('listed'),
+  notListed: change('notListed'),
+  heard: change('heard'),
+  stoppedAsking: change('stoppedAsking'),
+  seen: change('seen'),
+  notSeen: change('notSeen'),
+  searching: change('searching'),
+  searched: change('searched'),
+  rated: change('rated'),
+  notRated: change('notRated'),
+  following: change('following'),
+  followed: change('followed'),
+  typed: change('typed'),
+  addressChanged: change('addressChanged'),
+  searchWritten: change('searchWritten'),
+  tabLeft: change('tabLeft')
 };

@@ -8,7 +8,7 @@ const nextBody = document.createElement('body');
 describe('the wait for a frame to apply the reader’s choices', () => {
   test('ends when the page gives up on the body it waited for', () => {
     const {waitingForTheFrame} = [
-      tableFrameChange.loaded(frame, firstBody), tableFrameChange.gaveUpWaiting(firstBody)
+      tableFrameChange.loaded({frame, body: firstBody}), tableFrameChange.gaveUpWaiting({body: firstBody})
     ].reduce(tableFrame.reduce, tableFrame.initial);
 
     expect(waitingForTheFrame).toBe(false);
@@ -16,9 +16,9 @@ describe('the wait for a frame to apply the reader’s choices', () => {
 
   test('goes on for a frame that loaded again, when the page gives up on the body before', () => {
     const {waitingForTheFrame} = [
-      tableFrameChange.loaded(frame, firstBody),
-      tableFrameChange.loaded(frame, nextBody),
-      tableFrameChange.gaveUpWaiting(firstBody)
+      tableFrameChange.loaded({frame, body: firstBody}),
+      tableFrameChange.loaded({frame, body: nextBody}),
+      tableFrameChange.gaveUpWaiting({body: firstBody})
     ].reduce(tableFrame.reduce, tableFrame.initial);
 
     expect(waitingForTheFrame).toBe(true);

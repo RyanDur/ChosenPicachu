@@ -35,7 +35,7 @@ export const KeptBoards: FC = () => {
   const {removal, dispatch} = useRemoval();
   const {copying, dispatch: dispatchCopying} = useCopying();
   const copiesTheGame = (boards: HTMLElement, id: string): void => {
-    const browserRefused = (): void => dispatchCopying(copyings.refused(id));
+    const browserRefused = (): void => dispatchCopying(copyings.refused({id}));
     const answersNotKept: Record<NotKept, () => void> = {
       blocked: browserRefused,
       full: browserRefused,
@@ -44,7 +44,7 @@ export const KeptBoards: FC = () => {
         dispatchCopying(copyings.gone());
       }
     };
-    copy(id).either(() => dispatchCopying(copyings.copied(id)), reason => answersNotKept[reason]());
+    copy(id).either(() => dispatchCopying(copyings.copied({id})), reason => answersNotKept[reason]());
   };
   const removesTheGame = (boards: HTMLElement): void => {
     dispatchCopying(copyings.cleared());

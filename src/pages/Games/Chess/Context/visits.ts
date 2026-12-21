@@ -1,5 +1,5 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {Game, GoneBack} from '../model';
 
 type Moves = Game['moves'];
@@ -70,13 +70,14 @@ const reduce = reducers.from<Visit, VisitChange>({
   stopped: (visit, {moves, during}): Visit => stoppedAt(visit, moveShown(visit, moves), during)
 });
 
-const visited = (visit: Visit): VisitChange => ({type: 'visited', visit});
-const readdressed = (key: string, asked?: number): VisitChange => ({type: 'readdressed', key, asked});
-const wentTo = (upTo: number, saidByTheSlider: boolean, moves: Moves, during: Happening): VisitChange =>
-  ({type: 'wentTo', upTo, saidByTheSlider, moves, during});
-const started = (moves: Moves, during: Happening): VisitChange => ({type: 'started', moves, during});
-const playedOn = (moves: Moves, during: Happening): VisitChange => ({type: 'playedOn', moves, during});
-const stopped = (moves: Moves, during: Happening): VisitChange => ({type: 'stopped', moves, during});
+const change = actions.creatorsOf<VisitChange>();
+
+const visited = change('visited');
+const readdressed = change('readdressed');
+const wentTo = change('wentTo');
+const started = change('started');
+const playedOn = change('playedOn');
+const stopped = change('stopped');
 
 export const visits = {
   reduce, visited, readdressed, wentTo, started, playedOn, stopped, moveShown, millisecondsUntilTheNextMove

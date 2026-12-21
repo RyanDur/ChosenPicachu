@@ -11,10 +11,10 @@ export const FeedProvider: FC<PropsWithChildren> = ({children}) => {
   const hydrated = useHydrated();
   const arriving = useReducer(feed.reduce, {count: useMessagesAtTheStart(), checksWritten}, feed.startingWith);
   const [, dispatch] = arriving;
-  const arrived = useEffectEvent(() => dispatch(feed.messageArrived(checksWritten)));
+  const arrived = useEffectEvent(() => dispatch(feed.messageArrived({checksWritten})));
   useEffect(() => {
     if (not(hydrated)) return undefined;
-    dispatch(feed.connectionChanged(connection));
+    dispatch(feed.connectionChanged({connection}));
     if (connection === 'closed') return undefined;
     const ticking = setInterval(arrived, feed.arrivesEveryMilliseconds);
     return () => clearInterval(ticking);

@@ -58,9 +58,9 @@ const candlesFor = ({base, product}: History, period: Period, dispatch: Dispatch
       return;
     }
     if (fetched.type === 'succeeded') {
-      dispatch(marketActions.candlesArrived(period, fetched.value));
+      dispatch(marketActions.candlesArrived({period, candles: fetched.value}));
     } else {
-      dispatch(marketActions.candlesRefused(period));
+      dispatch(marketActions.candlesRefused({period}));
       onTrouble({type: 'candlesRefused', cause: fetched.error});
     }
   });

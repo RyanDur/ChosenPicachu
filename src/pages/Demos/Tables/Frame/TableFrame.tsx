@@ -44,7 +44,7 @@ const bodyOf = (frame: HTMLIFrameElement): Maybe<HTMLElement> =>
 const measured = (body: HTMLElement, dispatch: (change: TableFrameChange) => void): void => {
   const bodyHeight = Math.ceil(body.getBoundingClientRect().height);
   if (bodyHeight > 0) {
-    dispatch(tableFrameChange.grown(bodyHeight));
+    dispatch(tableFrameChange.grown({height: bodyHeight}));
   }
 };
 
@@ -58,7 +58,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     useReducer(tableFrame.reduce, tableFrame.initial);
 
   useEffect(() => assembled({tradeFeed, tradeHistory, tradeProduct})
-    .onSuccess(frameMarkup => dispatch(tableFrameChange.assembled(frameMarkup)))
+    .onSuccess(frameMarkup => dispatch(tableFrameChange.assembled({frameMarkup})))
     .onFailure(() => dispatchBanner(bannerChange.raised('the table could not be assembled')))
     .cancel, [assembled, tradeFeed, tradeHistory, tradeProduct, dispatchBanner]);
 
@@ -70,7 +70,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   })).orElse(() => undefined), [frame, body]);
 
   useEffect(() => maybe(body).map(waitedOn => {
-    const giveUp = setTimeout(() => dispatch(tableFrameChange.gaveUpWaiting(waitedOn)),
+    const giveUp = setTimeout(() => dispatch(tableFrameChange.gaveUpWaiting({body: waitedOn})),
       millisecondsTheFrameHasToApplyTheChoices);
     return () => clearTimeout(giveUp);
   }).orElse(() => undefined), [body]);
@@ -83,8 +83,8 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
-        tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
-        rowsToldMessage.heard(data).map(told => dispatchHeard(frameHeardChange.rowsTold(told)));
+        tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told({told})));
+        rowsToldMessage.heard(data).map(told => dispatchHeard(frameHeardChange.rowsTold({told})));
         columnsMovedMessage.heard(data).map(columns => keepFramedLanding(columnOrder.readKnown(columns)));
         rowsMovedMessage.heard(data).map(rows => keepFramedRows(rowOrder.readKnown(rows)));
         orderedByMessage.heard(data).map(keepFramedChosen);
@@ -145,8 +145,8 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       title={title}
       style={has(height) ? {'--stage-block-size': `${height}px`} : undefined}
       onLoad={({currentTarget}) => bodyOf(currentTarget).map(frameBody => {
-        dispatch(tableFrameChange.loaded(currentTarget, frameBody));
-        maybe(currentTarget.contentWindow).map(framed => dispatchHeard(frameHeardChange.loaded(framed)));
+        dispatch(tableFrameChange.loaded({frame: currentTarget, body: frameBody}));
+        maybe(currentTarget.contentWindow).map(framed => dispatchHeard(frameHeardChange.loaded({framed})));
         measured(frameBody, dispatch);
       })}
       srcDoc={frameMarkup}/>}

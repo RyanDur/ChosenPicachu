@@ -1,3 +1,4 @@
+import {actions} from '@components/store';
 import {Standing} from './gameLines';
 import {Opponents} from './opponents';
 
@@ -6,7 +7,9 @@ type Stood = {readonly type: 'stood'; readonly standing: Standing};
 
 export type FollowingChange = Opened | Stood;
 
+const change = actions.creatorsOf<FollowingChange>();
+
 export const followingChange = {
-  opened: (opponents: Opponents): Opened => ({type: 'opened', opponents}),
-  stood: (standing: Standing): Stood => ({type: 'stood', standing})
+  opened: change('opened'),
+  stood: change('stood')
 };

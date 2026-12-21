@@ -25,9 +25,9 @@ const whyMissing: Record<WhyNoFriends | 'signedOut', WhyMissing> = {
 };
 
 const whenNotKnown: Record<WhyNotKnown | 'signedOut', (friend: string) => Maybe<Change>> = {
-  unreadable: friend => some(friendsKnown.heard(friend, {type: 'unreadable'})),
-  busy: () => some(friendsKnown.stoppedAsking('busy')),
-  silent: () => some(friendsKnown.stoppedAsking('silent')),
+  unreadable: friend => some(friendsKnown.heard({friend, lastPlayed: {type: 'unreadable'}})),
+  busy: () => some(friendsKnown.stoppedAsking({why: 'busy'})),
+  silent: () => some(friendsKnown.stoppedAsking({why: 'silent'})),
   signInEnded: nothing,
   signedOut: nothing
 };
@@ -62,7 +62,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const {key: visit} = location;
   const settledAt = useSettledAt();
   const {searchField} = known;
-  if (searchField.visit !== visit) dispatch(friendsKnown.told(player, friendsKnown.addressChanged(visit, written)));
+  if (searchField.visit !== visit) dispatch(friendsKnown.told(player, friendsKnown.addressChanged({visit, written})));
   const {unwritten} = searchField;
   const typed = maybe(unwritten).orElse(written);
   const search = typed.trim();
@@ -88,22 +88,22 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
     const hears = heardBefore(leaving);
     hears(friendsKnown.asked());
     listsFriends(leaving)
-      .onSuccess(friends => hears(friendsKnown.listed(friends)))
-      .onFailure(why => hears(friendsKnown.notListed(whyMissing[why])));
+      .onSuccess(friends => hears(friendsKnown.listed({listed: friends})))
+      .onFailure(why => hears(friendsKnown.notListed({why: whyMissing[why]})));
   });
 
   const asksWhoIsAround = useEffectEvent((leaving: AbortSignal): void => {
     const hears = heardBefore(leaving);
     seesFriends(yetToSee, leaving)
-      .onSuccess(now => hears(friendsKnown.seen(yetToSee, now)))
-      .onFailure(why => hears(friendsKnown.notSeen(why)));
+      .onSuccess(now => hears(friendsKnown.seen({names: yetToSee, now})))
+      .onFailure(why => hears(friendsKnown.notSeen({why})));
   });
 
   const asksWhenTheyPlayed = useEffectEvent((leaving: AbortSignal): void => {
     const hears = heardBefore(leaving);
     lastPlayedWith(next, leaving)
-      .onSuccess(played => hears(friendsKnown.heard(next, played
-        .map((at): LastPlayed => ({type: 'played', at})).orElse({type: 'never'}))))
+      .onSuccess(played => hears(friendsKnown.heard({friend: next, lastPlayed: played
+        .map((at): LastPlayed => ({type: 'played', at})).orElse({type: 'never'})})))
       .onFailure(why => whenNotKnown[why](next).map(hears));
   });
 
@@ -111,15 +111,15 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
     const hears = heardBefore(leaving);
     hears(friendsKnown.searching());
     findsPlayers(term, leaving)
-      .onSuccess(names => hears(friendsKnown.searched({type: 'found', term, names})))
-      .onFailure(why => hears(friendsKnown.searched({type: 'notFound', term, why})));
+      .onSuccess(names => hears(friendsKnown.searched({finding: {type: 'found', term, names}})))
+      .onFailure(why => hears(friendsKnown.searched({finding: {type: 'notFound', term, why}})));
   });
 
   const asksForRatings = useEffectEvent((leaving: AbortSignal): void => {
     const hears = heardBefore(leaving);
     ratesPlayers(yetToRate, leaving)
-      .onSuccess(rated => hears(friendsKnown.rated(rated)))
-      .onFailure(why => hears(friendsKnown.notRated(why)));
+      .onSuccess(rated => hears(friendsKnown.rated({rated})))
+      .onFailure(why => hears(friendsKnown.notRated({why})));
   });
 
   const tells = (change: Change): void => dispatch(friendsKnown.told(player, change));
@@ -127,18 +127,18 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const follow = (name: string): void => {
     if (known.following.type === 'asking') return;
     if (friendsPermission('follow:write') !== 'given') {
-      return tells(friendsKnown.following({type: 'needsApproval'}));
+      return tells(friendsKnown.following({following: {type: 'needsApproval'}}));
     }
-    tells(friendsKnown.following({type: 'asking', name, isTypedOver: false}));
+    tells(friendsKnown.following({following: {type: 'asking', name, isTypedOver: false}}));
     followsPlayer(name)
-      .onSuccess(() => tells(friendsKnown.followed(name)))
-      .onFailure(why => tells(friendsKnown.following(afterARefusal[why](name))));
+      .onSuccess(() => tells(friendsKnown.followed({name})))
+      .onFailure(why => tells(friendsKnown.following({following: afterARefusal[why](name)})));
   };
 
   // React cannot redraw at once from inside an effect, where the search is written once still
   const writesTheAddress = (words: string): void => {
     if (words === written) return;
-    tells(friendsKnown.searchWritten(words));
+    tells(friendsKnown.searchWritten({search: words}));
     if (has(words)) return keep(
       {'games-friends-search': words}, {without: chessPlaces.friendsPageNames, replace: true, flushSync: false}
     );
@@ -164,7 +164,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
     if (known.timesFollowed > 0) clearsTheSearch();
   }, [known.timesFollowed]);
 
-  const types = (text: string): void => tells(friendsKnown.typed(text));
+  const types = (text: string): void => tells(friendsKnown.typed({text}));
 
   return <TheFriends.Provider value={{
     known, typed, search, isWritten, page, follow, types, leavesTheSearch: writes

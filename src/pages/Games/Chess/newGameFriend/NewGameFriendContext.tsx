@@ -13,11 +13,11 @@ export const NewGameFriendContext: FC<PropsWithChildren> = ({children}) => {
   const {key: visit} = location;
   const settledAt = useSettledAt();
   const [typed, dispatch] = useReducer(friendTyped.reduce, visit, friendTyped.initial);
-  if (typed.visit !== visit) dispatch(friendTyped.addressChanged(visit, written));
+  if (typed.visit !== visit) dispatch(friendTyped.addressChanged({visit, written}));
   const {unwritten} = typed;
 
   const writesTheAddress = (name: string): void => {
-    dispatch(friendTyped.written(name));
+    dispatch(friendTyped.written({name}));
     forFriend(name);
   };
   const writes = (): void => {
@@ -27,7 +27,7 @@ export const NewGameFriendContext: FC<PropsWithChildren> = ({children}) => {
 
   return <NewGameFriend.Provider value={{
     friend: maybe(unwritten).orElse(written),
-    types: name => dispatch(friendTyped.changedTo(name)),
+    types: name => dispatch(friendTyped.changedTo({name})),
     leavesTheField: writes
   }}>{children}</NewGameFriend.Provider>;
 };

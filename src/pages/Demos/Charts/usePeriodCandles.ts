@@ -6,7 +6,7 @@ export const usePeriodCandles = (period: Period): PeriodHistory => {
   const dispatch = useMarketDispatch();
 
   useEffect(() => {
-    dispatch(marketActions.candlesAsked(period));
+    dispatch(marketActions.candlesAsked({period}));
   }, [dispatch, period]);
 
   return useMarketRead(marketReads.periodHistoryOf(period));

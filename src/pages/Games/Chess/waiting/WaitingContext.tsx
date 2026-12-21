@@ -17,7 +17,7 @@ export const WaitingContext: FC<PropsWithChildren> = ({children}) => {
   const carried = useCarriedAddress().without(chessPlaces.leftAtTheBoard);
   const navigate = useNavigate();
 
-  const hears = useEffectEvent(() => hearsChallenges(news => dispatch(waiting.told(player, news))));
+  const hears = useEffectEvent(() => hearsChallenges(news => dispatch(waiting.told({player, news}))));
 
   const goesToTheGame = useEffectEvent((id: string): void => {
     void navigate(carried.toward(chessPlaces.toGame(id)).address);
@@ -25,7 +25,7 @@ export const WaitingContext: FC<PropsWithChildren> = ({children}) => {
 
   useEffect(() => has(player) ? hears() : undefined, [player]);
 
-  useEffect(() => () => dispatch(waiting.leaves(player)), [player]);
+  useEffect(() => () => dispatch(waiting.leaves({player})), [player]);
 
   useEffect(() => {
     if (has(held.opened)) goesToTheGame(held.opened);
@@ -33,19 +33,19 @@ export const WaitingContext: FC<PropsWithChildren> = ({children}) => {
 
   const asks = (challenge: IncomingChallenge, answer: Answer, sends: Sends, whenTaken: WaitingChange): void => {
     if (waiting.isAsking(held, challenge.id)) return;
-    dispatch(waiting.asked(player, challenge, answer));
+    dispatch(waiting.asked({player, challenge, answer}));
     sends()
       .onSuccess(() => dispatch(whenTaken))
-      .onFailure(why => dispatch(waiting.notAnswered(player, challenge, why)));
+      .onFailure(why => dispatch(waiting.notAnswered({player, challenge, why})));
   };
 
   const accepts = (challenge: IncomingChallenge): void => waiting.waitsOnAnAccept(held)
     ? undefined
-    : asks(challenge, 'accept', () => acceptsChallenge(challenge.id), waiting.accepted(player, challenge));
+    : asks(challenge, 'accept', () => acceptsChallenge(challenge.id), waiting.accepted({player, challenge}));
 
   const declines = (challenge: IncomingChallenge, reason?: DeclineReason): void =>
     asks(challenge, 'decline', () => declinesChallenge(challenge.id, reason),
-      waiting.declined(player, challenge, reason));
+      waiting.declined({player, challenge, reason}));
 
   return <TheWaiting.Provider value={{held, accepts, declines}}>{children}</TheWaiting.Provider>;
 };

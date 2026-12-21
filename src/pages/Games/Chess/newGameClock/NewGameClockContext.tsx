@@ -13,7 +13,7 @@ export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
   const {key: visit} = location;
   const settledAt = useSettledAt();
   const [amounts, dispatch] = useReducer(amountsTyped.reduce, visit, amountsTyped.initial);
-  if (amounts.visit !== visit) dispatch(amountsTyped.addressChanged(visit, written));
+  if (amounts.visit !== visit) dispatch(amountsTyped.addressChanged({visit, shown: written}));
   const {unwritten} = amounts;
   const chosen: ClockChoices = {...written, ...unwritten};
 
@@ -30,8 +30,8 @@ export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
       dispatch(amountsTyped.limitsCleared());
       chooses(changed);
     },
-    typesTheTime: typed => dispatch(amountsTyped.timeTyped(chosen['games-unit'], typed)),
-    typesWhatIsAdded: typed => dispatch(amountsTyped.addedTyped(typed)),
+    typesTheTime: typed => dispatch(amountsTyped.timeTyped({unit: chosen['games-unit'], typed})),
+    typesWhatIsAdded: typed => dispatch(amountsTyped.addedTyped({typed})),
     leavesTheField: writes
   };
   return <NewGameClock.Provider value={newGameClock}>{children}</NewGameClock.Provider>;

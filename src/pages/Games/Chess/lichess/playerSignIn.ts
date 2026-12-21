@@ -226,11 +226,11 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   }});
   const rest = minuteOfRest();
   const lichessRequests = requests(rest);
-  const readAgain = (): void => player.dispatch(seatChange.reread(read()));
+  const readAgain = (): void => player.dispatch(seatChange.reread({signedIn: read()}));
 
   const tokenRefused = (token: string): void => {
     keptSignIn.forgetTokenIn(page, token);
-    player.dispatch(seatChange.signInEnded(read(), token));
+    player.dispatch(seatChange.signInEnded({signedIn: read(), refusedToken: token}));
   };
 
   const signedInAgain = ({name, token}: KeptSignIn): Maybe<KeptSignIn> =>
@@ -398,7 +398,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
           .mBind((signedIn): Result.Async<SignedIn, Why | WhyNotSignedIn> => seated(lichess, signedIn))
           .mBind((signedIn): Result.Async<SignedIn, Why | WhyNotSignedIn> => keeps(lichess, signedIn, keep))
           .onComplete(() => {
-            player.dispatch(seatChange.settled(read()));
+            player.dispatch(seatChange.settled({signedIn: read()}));
             page.dispatchEvent(new Event(lichessAnswered));
           });
       },
@@ -444,7 +444,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     comesBack: (search, lichess) => maybe(search === player.state.answered ? undefined : search)
       .mBind(answer => roundTrip.backTo(page, answer))
       .map(back => {
-        player.dispatch(seatChange.answered(search));
+        player.dispatch(seatChange.answered({search}));
         const fromThisTab = maybe(back.from).map((): boolean => true).orElse(false);
         const signedIn = back.wasSignedIn
           ? answered(back, lichess, forTheSeat).or(why => asyncFailure<TripFailed, SignedIn>(

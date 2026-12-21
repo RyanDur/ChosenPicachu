@@ -2,7 +2,7 @@ import {Dispatch, useEffect, useReducer} from 'react';
 import {maybe} from '@ryandur/sand';
 import {art, SearchOptions} from '@pages/Gallery/museums';
 import {Source} from '@pages/Gallery/source';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 
 const suggestionPause = 300;
 
@@ -13,10 +13,12 @@ type Suggested = {readonly type: 'suggested'; readonly suggestions: SearchOption
 type Cleared = {readonly type: 'cleared'};
 type DraftChange = Typed | Suggested | Cleared;
 
+const change = actions.creatorsOf<DraftChange>();
+
 const draftChange = {
-  typed: (words: string): Typed => ({type: 'typed', words}),
-  suggested: (suggestions: SearchOptions): Suggested => ({type: 'suggested', suggestions: [...new Set(suggestions)]}),
-  cleared: (): Cleared => ({type: 'cleared'})
+  typed: change('typed'),
+  suggested: (suggestions: SearchOptions) => change('suggested')({suggestions: [...new Set(suggestions)]}),
+  cleared: change('cleared')
 };
 
 const suggestionsFor = (typed: string, source: Source, dispatch: Dispatch<DraftChange>) =>
@@ -56,7 +58,7 @@ export const useSuggestions = (tab?: Source) => {
 
   return {
     suggestions,
-    typed: (words: string): void => dispatch(draftChange.typed(words)),
+    typed: (words: string): void => dispatch(draftChange.typed({words})),
     cleared: (): void => dispatch(draftChange.cleared())
   };
 };

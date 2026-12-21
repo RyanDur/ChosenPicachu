@@ -7,25 +7,25 @@ const played: Game = {
 
 const {moves, lastHappening} = played;
 
-const atTheFirstMove = visits.reduce({key: 'first'}, visits.wentTo(1, false, moves, lastHappening));
+const atTheFirstMove = visits.reduce({key: 'first'}, visits.wentTo({upTo: 1, saidByTheSlider: false, moves, during: lastHappening}));
 
 const shownIn = (visit: Visit): number => visits.moveShown(visit, moves);
 
 describe('a visit to a finished game', () => {
   test('should keep the move shown when only the address is new', () => {
-    expect(shownIn(visits.reduce(atTheFirstMove, visits.readdressed('second', 1)))).toBe(1);
+    expect(shownIn(visits.reduce(atTheFirstMove, visits.readdressed({key: 'second', asked: 1})))).toBe(1);
   });
 
   test('should let go of the move shown when the visit is new', () => {
-    expect(shownIn(visits.reduce(atTheFirstMove, visits.visited({key: 'second'})))).toBe(2);
+    expect(shownIn(visits.reduce(atTheFirstMove, visits.visited({visit: {key: 'second'}})))).toBe(2);
   });
 
   test('should stay at the last move when it is told to play on from there', () => {
-    expect(shownIn(visits.reduce({key: 'first'}, visits.playedOn(moves, lastHappening)))).toBe(2);
+    expect(shownIn(visits.reduce({key: 'first'}, visits.playedOn({moves, during: lastHappening})))).toBe(2);
   });
 
   test('should not play on in a game whose moves have changed', () => {
-    const playing = visits.reduce(atTheFirstMove, visits.started(moves, lastHappening));
+    const playing = visits.reduce(atTheFirstMove, visits.started({moves, during: lastHappening}));
 
     expect(visits.millisecondsUntilTheNextMove(playing, [...moves]).orNull()).toBeNull();
   });

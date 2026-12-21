@@ -27,7 +27,7 @@ export const ExclusiveMeasuredAccordion: FC<AccordionProps> = ({
               htmlFor="measured-close-radio">Close</label>
           </li>
           {folds.map(({heading, story}, id) =>
-            <li className="fold" key={heading} onChange={() => dispatch(foldChange.opened(barOf(id)))}>
+            <li className="fold" key={heading} onChange={() => dispatch(foldChange.opened({bar: barOf(id)}))}>
               <input id={`measured-fold-${id}-radio`} className="info-toggle off-screen" type="radio"
                 name="measured-group"/>
               <label id={barOf(id)}

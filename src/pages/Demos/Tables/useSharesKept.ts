@@ -12,7 +12,7 @@ export const useSharesKept = (dispatch: Dispatch<TableAction>, floorsNow: () => 
 
   const giveShares = (shares: Maybe<ColumnWidths>): void =>
     shares.either(
-      widths => dispatch(tableActions.widthsGiven(widths, floorsNow())),
+      widths => dispatch(tableActions.widthsGiven({widths, floors: floorsNow()})),
       () => dispatch(tableActions.widthsForgotten()));
   const giveArrived = useEffectEvent((shares: Maybe<ColumnWidths>): void => {
     if (arrived) {

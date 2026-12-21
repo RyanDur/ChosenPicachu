@@ -1,3 +1,4 @@
+import {actions} from '@components/store';
 import {IncomingChallenge} from './challengeLines';
 
 type Sent = {readonly type: 'sent'; readonly challenge: IncomingChallenge};
@@ -7,9 +8,11 @@ type Dropped = {readonly type: 'dropped'};
 
 export type WaitingChange = Sent | Gone | ListWhole | Dropped;
 
+const change = actions.creatorsOf<WaitingChange>();
+
 export const waitingChange = {
-  sent: (challenge: IncomingChallenge): Sent => ({type: 'sent', challenge}),
-  gone: (id: string): Gone => ({type: 'gone', id}),
-  listWhole: (): ListWhole => ({type: 'listWhole'}),
-  dropped: (): Dropped => ({type: 'dropped'})
+  sent: change('sent'),
+  gone: change('gone'),
+  listWhole: change('listWhole'),
+  dropped: change('dropped')
 };

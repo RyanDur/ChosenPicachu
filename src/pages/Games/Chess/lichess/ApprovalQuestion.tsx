@@ -10,7 +10,7 @@ const Question: FC<PropsWithChildren> = ({children}) => {
   const {leaving, dispatch} = useLeaving();
   const goesOn = (keep: boolean): void => {
     dispatch(leavings.tried());
-    leavesForLichess(keep).onFailure(why => dispatch(leavings.refused(why)));
+    leavesForLichess(keep).onFailure(why => dispatch(leavings.refused({why})));
   };
   return whenSignedIn(({kept}) => <>
     {is(children) && <p className="paragraph">{children}</p>}

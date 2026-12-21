@@ -182,7 +182,7 @@ describe('the exchange as middleware', () => {
     const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, () => undefined));
     expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'unasked'});
 
-    store.dispatch(marketActions.candlesAsked(Period.hour));
+    store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
     await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({
       type: 'arrived',
@@ -202,7 +202,7 @@ describe('the exchange as middleware', () => {
     }));
     const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, () => undefined));
 
-    store.dispatch(marketActions.candlesAsked(Period.hour));
+    store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
     await vi.waitFor(() => expect(asked).toEqual([
       '?granularity=60&start=2026-11-08T11%3A00%3A00.000Z&end=2026-11-08T12%3A00%3A00.000Z'
@@ -235,7 +235,7 @@ describe('the exchange as middleware', () => {
     const told: FeedTrouble[] = [];
     const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, trouble => told.push(trouble)));
 
-    store.dispatch(marketActions.candlesAsked(Period.day));
+    store.dispatch(marketActions.candlesAsked({period: Period.day}));
 
     await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.day)(store.state)).toEqual({type: 'unavailable'}));
     expect(told.map(({type}) => type)).toEqual(['candlesRefused']);
@@ -244,7 +244,7 @@ describe('the exchange as middleware', () => {
   it('a row short of six numbers is left out and the rest draw', async () => {
     const {store, told} = aStoreOverAHistoryAnswering([readableRow, [1700000000, 1, 3, 2, 2.5]]);
 
-    store.dispatch(marketActions.candlesAsked(Period.hour));
+    store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
     await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual(theReadableRowDrawn));
     expect(told).toEqual([]);
@@ -253,7 +253,7 @@ describe('the exchange as middleware', () => {
   it('a row of more than six numbers is left out and the rest draw', async () => {
     const {store, told} = aStoreOverAHistoryAnswering([readableRow, [1700000000, 1, 3, 2, 2.5, 1, 7]]);
 
-    store.dispatch(marketActions.candlesAsked(Period.hour));
+    store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
     await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual(theReadableRowDrawn));
     expect(told).toEqual([]);
@@ -262,7 +262,7 @@ describe('the exchange as middleware', () => {
   it('a row whose fields are not all numbers is left out and the rest draw', async () => {
     const {store, told} = aStoreOverAHistoryAnswering([readableRow, [1700000000, 1, null, 2, 2.5, 1]]);
 
-    store.dispatch(marketActions.candlesAsked(Period.hour));
+    store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
     await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual(theReadableRowDrawn));
     expect(told).toEqual([]);
@@ -271,7 +271,7 @@ describe('the exchange as middleware', () => {
   it('a history whose every row is unreadable is unavailable, and the trouble is told', async () => {
     const {store, told} = aStoreOverAHistoryAnswering([['1700000000', '1', '3', '2', '2.5', '1'], [1700000000, 1, 3]]);
 
-    store.dispatch(marketActions.candlesAsked(Period.hour));
+    store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
     await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'unavailable'}));
     expect(told.map(({type}) => type)).toEqual(['candlesRefused']);
@@ -280,7 +280,7 @@ describe('the exchange as middleware', () => {
   it('a period whose history is empty has arrived with no candles, and no trouble is told', async () => {
     const {store, told} = aStoreOverAHistoryAnswering([]);
 
-    store.dispatch(marketActions.candlesAsked(Period.hour));
+    store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
     await vi.waitFor(() => expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'arrived', candles: []}));
     expect(told).toEqual([]);
@@ -290,7 +290,7 @@ describe('the exchange as middleware', () => {
     const told: FeedTrouble[] = [];
     const store = marketStore(exchange({tradeFeed: '', tradeHistory: '', tradeProduct: 'BTC-USD'}, paintsAtOnce, trouble => told.push(trouble)));
 
-    store.dispatch(marketActions.candlesAsked(Period.hour));
+    store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
     expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'unavailable'});
     expect(told).toEqual([]);
@@ -312,7 +312,7 @@ describe('the exchange as middleware', () => {
     }));
     const told: FeedTrouble[] = [];
     const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, trouble => told.push(trouble)));
-    store.dispatch(marketActions.candlesAsked(Period.hour));
+    store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
     store.dispatch(marketActions.feedReleased());
     await aborted.opened;
@@ -336,8 +336,8 @@ describe('the exchange as middleware', () => {
     }));
     const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, () => undefined));
 
-    store.dispatch(marketActions.candlesAsked(Period.hour));
-    store.dispatch(marketActions.candlesAsked(Period.hour));
+    store.dispatch(marketActions.candlesAsked({period: Period.hour}));
+    store.dispatch(marketActions.candlesAsked({period: Period.hour}));
     answers[1].open();
     await vi.waitFor(() => expect(answered).toEqual([2]));
     answers[0].open();

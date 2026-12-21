@@ -28,7 +28,7 @@ const Friends: FC<{user: User}> = ({user}) => {
     .filter(candidate => not(user.friends.includes(candidate.id)));
 
   const add = (event: ChangeEvent<HTMLSelectElement>) =>
-    dispatch(usersActions.friendAdded(user.id, event.currentTarget.value));
+    dispatch(usersActions.friendAdded({userId: user.id, friendId: event.currentTarget.value}));
 
   return <fieldset className="friends-list shrinkable">
     <legend className="off-screen">friends of {profile.fullName(user)}</legend>
@@ -36,7 +36,7 @@ const Friends: FC<{user: User}> = ({user}) => {
       <li className="friend warmed" key={friend.id}>
         <span className="ellipsis">{profile.fullName(friend)}</span>
         <button className="remove borderless unfilled" type="button"
-          onClick={() => dispatch(usersActions.friendRemoved(user.id, friend.id))}>
+          onClick={() => dispatch(usersActions.friendRemoved({userId: user.id, friendId: friend.id}))}>
           <img className="icon" src={cancelIcon} width="24" height="24"
             alt={`remove ${profile.fullName(friend)}`}/>
         </button>

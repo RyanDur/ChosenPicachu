@@ -77,12 +77,12 @@ export const Feedback: FC = () => {
   const opening = (event: MouseEvent<HTMLButtonElement>) => {
     event.currentTarget.focus();
     const here = {key: pageThread, name: pageName};
-    dispatch(feedbackChange.opened(pageThread));
+    dispatch(feedbackChange.opened({key: pageThread}));
     github.threadFor({endpoint: feedbackEndpoint, token: feedbackToken}, here)
       .onSuccess(found => dispatch(found.either(
-        ({url}) => feedbackChange.threadFound(here.key, url),
-        () => feedbackChange.threadUnknown(here.key))))
-      .onFailure(() => dispatch(feedbackChange.threadUnknown(here.key)));
+        ({url}) => feedbackChange.threadFound({key: here.key, url}),
+        () => feedbackChange.threadUnknown({key: here.key}))))
+      .onFailure(() => dispatch(feedbackChange.threadUnknown({key: here.key})));
   };
 
   const send = (event: SubmitEvent<HTMLFormElement>) => {
@@ -96,8 +96,8 @@ export const Feedback: FC = () => {
       {endpoint: feedbackEndpoint, token: feedbackToken},
       {page: {key: draft.key, name: pageName}, words, from: sentFrom, ...(empty(reach) ? {} : {reach})}
     )
-      .onSuccess(url => dispatch(feedbackChange.noteSent(url)))
-      .onFailure(why => dispatch(feedbackChange.noteRefused(why)));
+      .onSuccess(url => dispatch(feedbackChange.noteSent({url})))
+      .onFailure(why => dispatch(feedbackChange.noteRefused({why})));
   };
 
   return <>
@@ -117,13 +117,13 @@ export const Feedback: FC = () => {
         <label className="feedback-field">
           <span className="feedback-label field bold approached">What did you find?</span>
           <textarea className="feedback-words bare card borderless paragraph ink" name="words" required enterKeyHint="send" value={draft.words}
-            onChange={event => dispatch(feedbackChange.wordsEdited(event.currentTarget.value))}
+            onChange={event => dispatch(feedbackChange.wordsEdited({words: event.currentTarget.value}))}
             onKeyDown={sendsOnEnter}/>
         </label>
         <label className="feedback-field">
           <span className="feedback-label field bold approached">A way to reach you, if you like</span>
           <input className="feedback-reach bare card borderless paragraph ink" type="text" name="reach" autoComplete="email" enterKeyHint="send" value={draft.reach}
-            onChange={event => dispatch(feedbackChange.reachEdited(event.currentTarget.value))}/>
+            onChange={event => dispatch(feedbackChange.reachEdited({reach: event.currentTarget.value}))}/>
         </label>
         <fieldset className="feedback-actions field">
           <legend className="feedback-actions-name off-screen">Send or cancel</legend>

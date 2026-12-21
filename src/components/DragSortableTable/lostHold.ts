@@ -14,7 +14,7 @@ const released = (
 ) => (table: HTMLTableElement): void => {
   lostHolder(tableState.pointerHolder(tableNow()), captured.stillIn(table))
     .map(lost => resizeDispatch.reporting(dispatchToTable, tableNow, onColumnResized)(
-      tableActions.handleReleased(lost.column, lost.pointerId)));
+      tableActions.handleReleased({column: lost.column, pointerId: lost.pointerId})));
 };
 
 const takeOver = (

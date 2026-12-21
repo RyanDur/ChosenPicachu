@@ -16,7 +16,7 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
 
   const isArmed = (at: number) => armed.map(gripped => gripped === at).orElse(false);
 
-  const arm = (at: number) => dispatch(chartTravelChange.armed(at));
+  const arm = (at: number) => dispatch(chartTravelChange.armed({at}));
 
   const disarm = () => dispatch(chartTravelChange.disarmed());
 
@@ -28,13 +28,13 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
 
   const lift = (at: number) => (event: DragEvent<HTMLElement>) => {
     event.dataTransfer.effectAllowed = 'move';
-    dispatch(chartTravelChange.lifted(at, event.pageY));
+    dispatch(chartTravelChange.lifted({at, pointer: event.pageY}));
   };
 
   const resting = (place: Element) => not(place.getAnimations().length);
 
   const swap = (held: number, to: number, pointer: number) => {
-    dispatch(chartTravelChange.swapped(held, to, pointer));
+    dispatch(chartTravelChange.swapped({held, to, pointer}));
     onSeated(held, to, {replace: true});
   };
 
