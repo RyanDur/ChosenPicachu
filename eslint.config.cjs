@@ -31,7 +31,6 @@ const readsWithAReason = [
 ];
 const owedReadsByScript = [
   'e2e/__test_support/accordions.ts',
-  'e2e/__test_support/banner-edge.ts',
   'e2e/__test_support/banner-windows-edge.ts',
   'e2e/__test_support/dialog-exhibit.ts',
   'e2e/__test_support/in-the-window.ts',
@@ -39,7 +38,6 @@ const owedReadsByScript = [
   'e2e/__test_support/motion.ts',
   'e2e/__test_support/popover-exhibit.ts',
   'e2e/__test_support/position.ts',
-  'e2e/__test_support/stacking.ts',
   'e2e/__test_support/terms.ts'
 ];
 

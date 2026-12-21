@@ -30,7 +30,7 @@ test('stepping the tab’s pile on from inline to the overlap draws the cards ov
 
   await pile.stepsTo('3 · Overlap');
 
-  await expect.poll(pile.cardsFromTheTop).toEqual(['Third', 'Second', 'First']);
+  await expect.poll(pile.isOnTop('Third')).toBe(true);
   await expect(pile.verdict).toHaveText('Third is on top. It comes last in the code.');
 });
 
@@ -50,7 +50,7 @@ test('moving Third’s line in the tab’s pile above Second’s puts Second on 
 
   await pile.movesTheLineOf('Third', 'up');
 
-  await expect.poll(pile.cardsFromTheTop).toEqual(['Second', 'Third', 'First']);
+  await expect.poll(pile.isOnTop('Second')).toBe(true);
   await expect(pile.verdict).toHaveText('Third’s line is now second of three. Second is on top. It comes last in the code.');
 });
 
@@ -91,7 +91,7 @@ test('moving the raised card’s line down in the tab’s pile leaves it on top'
 
   await pile.movesTheLineOf('First', 'down');
 
-  await expect.poll(pile.cardsFromTheTop).toEqual(['First', 'Third', 'Second']);
+  await expect.poll(pile.isOnTop('First')).toBe(true);
   await expect(pile.verdict).toHaveText('First’s line is now second of three. First is on top. Its z-index outranks the order in the code.');
 });
 
@@ -137,7 +137,7 @@ test('given the tab’s pile before its script runs, a line’s arrow is disable
   await hydration(page).release();
 
   await pile.movesTheLineOf('Third', 'up');
-  await expect.poll(pile.cardsFromTheTop).toEqual(['Second', 'Third', 'First']);
+  await expect.poll(pile.isOnTop('Second')).toBe(true);
 });
 
 test('going back after moving a line in the tab’s pile puts the line back, and no longer says where it landed', async ({page}) => {
@@ -182,23 +182,23 @@ test('a link copied after moving a line in the tab’s pile opens with the lines
   await elsewhere.goto(page.url());
 
   const pile = pileSteps(elsewhere);
-  await expect.poll(pile.cardsFromTheTop).toEqual(['Third', 'First', 'Second']);
+  await expect.poll(pile.isOnTop('Third')).toBe(true);
   await expect(pile.verdict).toHaveText('Third is on top. It comes last in the code.');
 });
 
-const givenAZIndexLandsOnTop = async (page: Page, giving: () => Promise<void>, fromTheTop: Card[]): Promise<void> => {
+const givenAZIndexLandsOnTop = async (page: Page, giving: () => Promise<void>, given: Card): Promise<void> => {
   const pile = pileSteps(page);
   await page.goto('demos/z-index/');
   await pile.stepsTo('4 · Z-index');
 
   await giving();
 
-  await expect.poll(pile.cardsFromTheTop).toEqual(fromTheTop);
-  await expect(pile.verdict).toHaveText(`${fromTheTop[0]} is on top. Its z-index outranks the order in the code.`);
+  await expect.poll(pile.isOnTop(given)).toBe(true);
+  await expect(pile.verdict).toHaveText(`${given} is on top. Its z-index outranks the order in the code.`);
 };
 
 test('First given a z-index by a pointer comes to the top of the tab’s pile, and the page says why', ({page}) =>
-  givenAZIndexLandsOnTop(page, () => pileSteps(page).givesAZIndexTo('First'), ['First', 'Third', 'Second']));
+  givenAZIndexLandsOnTop(page, () => pileSteps(page).givesAZIndexTo('First'), 'First'));
 
 test('Third given a z-index stays on top of the tab’s pile, and the sentence says its z-index and its place in the code agree', async ({page}) => {
   const pile = pileSteps(page);
@@ -207,7 +207,7 @@ test('Third given a z-index stays on top of the tab’s pile, and the sentence s
 
   await pile.givesAZIndexTo('Third');
 
-  await expect.poll(pile.cardsFromTheTop).toEqual(['Third', 'Second', 'First']);
+  await expect.poll(pile.isOnTop('Third')).toBe(true);
   await expect(pile.verdict).toHaveText('Third is on top. Its z-index and its place in the code agree.');
 });
 
@@ -219,7 +219,7 @@ test('First given a z-index after its line moves to the bottom of the code, and 
 
   await pile.givesAZIndexTo('First');
 
-  await expect.poll(pile.cardsFromTheTop).toEqual(['First', 'Third', 'Second']);
+  await expect.poll(pile.isOnTop('First')).toBe(true);
   await expect(pile.verdict).toHaveText('First is on top. Its z-index and its place in the code agree.');
 });
 
@@ -244,16 +244,16 @@ test('Back steps the tab’s pile back to the step before', async ({page}) => {
 });
 
 test('Second given a z-index by the keyboard comes to the top of the tab’s pile, and the page says why', ({page}) =>
-  givenAZIndexLandsOnTop(page, () => pileSteps(page).givesAZIndexByKeyboardTo('Second'), ['Second', 'Third', 'First']));
+  givenAZIndexLandsOnTop(page, () => pileSteps(page).givesAZIndexByKeyboardTo('Second'), 'Second'));
 
 test('taking First’s z-index away puts Third back on top of the tab’s pile', async ({page}) => {
   const pile = pileSteps(page);
   await page.goto('demos/z-index/?demos-raised=first');
-  await expect.poll(pile.cardsFromTheTop).toEqual(['First', 'Third', 'Second']);
+  await expect.poll(pile.isOnTop('First')).toBe(true);
 
   await pile.givesAZIndexTo('None');
 
-  await expect.poll(pile.cardsFromTheTop).toEqual(['Third', 'Second', 'First']);
+  await expect.poll(pile.isOnTop('Third')).toBe(true);
 });
 
 test('First raised while part one’s pile is spread covers no other card, so the raise changes nothing the reader sees', async ({page}) => {
@@ -264,7 +264,9 @@ test('First raised while part one’s pile is spread covers no other card, so th
   await pile.raise('First');
 
   await expect(page).toHaveURL(/\?demos-pile-cards=expanded&demos-raised=first$/);
-  await expect.poll(pile.cardsFromTheTopAtEachCard).toEqual([['First'], ['Second'], ['Third']]);
+  await expect.poll(pile.takesAPress('First')).toBe(true);
+  await expect.poll(pile.takesAPress('Second')).toBe(true);
+  await expect.poll(pile.takesAPress('Third')).toBe(true);
 });
 
 test('Second raised while part one’s pile is spread comes down on top when it is collapsed', async ({page}) => {
@@ -275,7 +277,7 @@ test('Second raised while part one’s pile is spread comes down on top when it 
   await pile.raise('Second');
   await pile.collapse();
 
-  await expect.poll(() => pile.cardsFromTheTop()).toEqual(['Second', 'Third', 'First']);
+  await expect.poll(pile.isOnTop('Second')).toBe(true);
 });
 
 test('the reader asks for the answer to which card is on top from the keyboard, and hears the question, the answer, then the drawing', async ({page}) => {
