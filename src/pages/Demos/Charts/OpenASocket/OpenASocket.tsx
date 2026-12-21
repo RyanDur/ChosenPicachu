@@ -40,7 +40,7 @@ const TheFeed: FC = () =>
       second track, which passes by every later step.</p>
     <p className="paragraph">The choice “The three checks, written” below shows two ways to write in that style, both
       in TypeScript. One uses Maybe, a type that holds a value or holds nothing. The other uses a union type, a type
-      whose value is one of a few named kinds, and one function. Both use the same decoder, the same three checks and
+      whose value is one of a few named cases, and one function. Both use the same decoder, the same three checks and
       the same handling when the feed fails.</p>
     <ConnectionChoice/>
     <ChecksWrittenChoice/>

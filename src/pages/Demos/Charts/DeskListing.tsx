@@ -56,7 +56,7 @@ export const DeskListing: FC = () =>
         period. It chooses with <code
         className="monospaced">unions.caseOf</code>, which takes a value that is one of several cases and a function for
         each case. Here <code className="monospaced">unions.caseOf</code> reads the first omission’s <code
-        className="monospaced">type</code>, runs the case named for it with that omission, and hands back what the case
+        className="monospaced">type</code>, runs the function for that case with the omission, and hands back what it
         answers. TypeScript refuses <code
         className="monospaced">unions.caseOf</code> when a case has no
         function. <code className="monospaced">toldOnce</code> adds an omission only when the list doesn’t already hold

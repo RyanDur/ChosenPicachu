@@ -409,7 +409,7 @@ describe('the words around the two ways', () => {
 
     expect(await openASocket.saying('The choice “The three checks, written” below shows two ways to write in that ' +
       'style, both in TypeScript. One uses Maybe, a type that holds a value or holds nothing. The other uses a union ' +
-      'type, a type whose value is one of a few named kinds, and one function. Both use the same decoder, the same ' +
+      'type, a type whose value is one of a few named cases, and one function. Both use the same decoder, the same ' +
       'three checks and the same handling when the feed fails.')).toBeVisible();
   });
 
