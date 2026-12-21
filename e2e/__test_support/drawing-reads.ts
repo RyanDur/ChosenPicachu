@@ -3,6 +3,7 @@ import {maybe, not} from '@ryandur/sand';
 import type {Box} from './box';
 import {inTime} from './inTime';
 import {twoFramesLater} from './scrolling';
+import {siteFrame} from './site';
 
 export type Pressed = 'the list' | 'card B';
 
@@ -20,9 +21,14 @@ const overlapOf = (boxes: Box[]): Box => {
   };
 };
 
+const meet = (boxes: Box[]): boolean => {
+  const {width, height} = overlapOf(boxes);
+  return width > 0 && height > 0;
+};
+
 const middleOfTheOverlap = (boxes: Box[]): Point => {
   const {x, y, width, height} = overlapOf(boxes);
-  if (width <= 0 || height <= 0) throw new Error('the boxes never meet');
+  if (not(meet(boxes))) throw new Error('the boxes never meet');
   return {x: x + width / 2, y: y + height / 2};
 };
 
@@ -37,8 +43,7 @@ const readings = 60;
 const whereTheyMeetOn = async (pressed: Locator, meeting: Locator[], reading = 1): Promise<Point | 'not drawn yet'> => {
   const [on, ...boxes] = await boxesOnceAllDrawn([pressed, ...meeting]);
   if (boxes.length === 0) return 'not drawn yet';
-  const {width, height} = overlapOf(boxes);
-  if (reading < readings && (width <= 0 || height <= 0)) {
+  if (reading < readings && not(meet(boxes))) {
     await twoFramesLater(pressed.page());
     return whereTheyMeetOn(pressed, meeting, reading + 1);
   }
@@ -51,6 +56,7 @@ const landsOn = (pressed: Locator, position: Point): Promise<boolean> =>
 
 // a trial click that something covers scrolls and tries again, which can slide the target out from under it
 const takesAPressWhereAllMeet = async (pressed: Locator, meeting: Locator[]): Promise<boolean> => {
+  await siteFrame(pressed.page()).hydrated();
   const position = await whereTheyMeetOn(pressed, meeting);
   if (position === 'not drawn yet' || not(await landsOn(pressed, position))) return false;
   const after = await whereTheyMeetOn(pressed, meeting);
@@ -65,4 +71,6 @@ const takesAPressWhereTheyMeet = (drawing: Locator, pressed: Pressed): Promise<b
   return takesAPressWhereAllMeet(drawn[pressed], Object.values(drawn));
 };
 
-export const drawingReads = {boxesOnceAllDrawn, middleOfTheOverlap, takesAPressWhereAllMeet, takesAPressWhereTheyMeet};
+export const drawingReads = {
+  boxesOnceAllDrawn, meet, middleOfTheOverlap, takesAPressWhereAllMeet, takesAPressWhereTheyMeet
+};
