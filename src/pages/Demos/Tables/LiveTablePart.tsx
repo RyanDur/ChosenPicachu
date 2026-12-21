@@ -120,9 +120,9 @@ const storePieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(marketSliceSource, 'const tradesReducer =')}/></PieceCode>
     <PieceNote when="Runs on every action.">The <Term word="reducer">reducer</Term> takes the trades as they were
-      and an action, and returns the trades as they now are. <code className="monospaced">unions.someCaseOf</code> reads
-      the action’s <code className="monospaced">type</code> and runs the case named for it. It answers nothing when the
-      action has no case, and <code className="monospaced">orElse</code> then keeps the trades as they were.</PieceNote>
+      and an action, and returns the trades as they now are. <DemoLink
+      to={chartsBook.address(opensTheSocket)}><code className="monospaced">unions.someCaseOf</code></DemoLink> runs the
+      case for the action, when it has one.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.between(marketSliceSource,
