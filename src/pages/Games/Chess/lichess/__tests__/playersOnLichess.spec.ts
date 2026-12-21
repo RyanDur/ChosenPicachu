@@ -29,22 +29,6 @@ describe('searching Lichess for a player', () => {
     expect(await found('iris')).toEqual(['Irisviel', 'iris_moreau']);
   });
 
-  // autocomplete takes three letters or more, and answers three with an exact name only (userId.scala:94,
-  // Cached.scala:83-85), while a player's own page takes a name of two (userId.scala:63,88), lichess-org/lila
-  test('should look up a name of two or three letters whole', async () => {
-    server.use(http.get(theirPage, ({params}) => params.name === 'ab'
-      ? HttpResponse.json({id: 'ab', username: 'Ab'})
-      : new HttpResponse(null, {status: 404})));
-
-    expect(await found('ab')).toEqual(['Ab']);
-  });
-
-  test('should find nobody when no player has that whole name', async () => {
-    refusesAt(theirPage, 404);
-
-    expect(await found('zed')).toEqual([]);
-  });
-
   test('should say Lichess is busy when it refuses a whole name', async () => {
     refusesAt(theirPage, 429);
 

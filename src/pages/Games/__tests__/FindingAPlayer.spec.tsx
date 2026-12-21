@@ -575,6 +575,34 @@ describe('following a player found on Lichess', () => {
     expect(await signIn.says('Lichess is busy. Try again in a minute.')).toBeVisible();
   });
 
+  test('should follow one player at a time while Lichess answers', async () => {
+    const follow = lichessSearch.holdsTheFollow();
+    opensOnIris();
+    await friendsTab.follows('iris_moreau');
+
+    await friendsTab.follows('irisviel');
+
+    follow.lets();
+    expect(await signIn.says('You now follow iris_moreau.')).toBeVisible();
+    expect(follow.asked).toEqual(['iris_moreau']);
+  });
+
+  test('should no longer say Lichess’s limit after the player signs out and back in', async () => {
+    const limit = 'You follow as many players as Lichess allows, so unfollow someone to follow another.';
+    const browser = browserOf(all);
+    lichessSearch.followIsLimited('Follow limit reached!');
+    signIn.gamesAt(searchedFor('iris'), signIn.asItIs, browser);
+    await friendsTab.follows('iris_moreau');
+    await signIn.says(limit);
+
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp', all);
+
+    expect(await friendsTab.followButton('iris_moreau')).toBeVisible();
+    expect(signIn.saysIfAny(limit)).toBeNull();
+  });
+
   test('should go on searching Lichess after its follow limit', async () => {
     lichessSearch.followIsLimited('Too many requests. Try again later.');
     opensOnIris();
