@@ -5,26 +5,61 @@ const board = (page: Page): Locator => page.getByRole('group', {name: 'The board
 
 const piece = (page: Page, name: string): Locator => board(page).getByRole('button', {name, exact: true});
 
+const squareSaying = (page: Page, words: string | RegExp): Locator => board(page).getByRole('button', {name: words});
+
 const promotion = (page: Page): Locator => page.getByRole('dialog', {name: 'The pawn becomes a'});
 
 const movesCard = (page: Page): Locator => page.getByRole('region', {name: 'Moves', exact: true});
 
-const opensTheMenu = (page: Page): Promise<void> => page.getByRole('button', {name: 'Game', exact: true}).click();
+const menuButton = (page: Page): Locator => page.getByRole('button', {name: 'Game', exact: true});
+
+const opensTheMenu = (page: Page): Promise<void> => menuButton(page).click();
+
+const menu = (page: Page): Locator => page.getByRole('list', {name: 'Game', exact: true});
+
+const menuItem = (page: Page, name: string): Locator => menu(page).getByRole('button', {name});
+
+const movesListed = (page: Page): Locator => page.getByRole('region', {name: 'Moves so far', exact: true});
+
+const stepsUnderTheBoard = (page: Page): Locator => page.getByRole('group', {name: 'Step through the game', exact: true});
 
 const region = (page: Page): Locator =>
   page.getByRole('region', {name: 'A game of chess for two players at this screen'});
 
 export const chessGame = {
   region,
-  saysInTheGame: (page: Page, words: string): Locator => region(page).getByRole('paragraph').filter({hasText: words}),
+  saysInTheGame: (page: Page, words: string | RegExp): Locator => region(page).getByRole('paragraph').filter({hasText: words}),
+  readsInTheGame: (page: Page, words: string): Locator => region(page).getByText(words),
+  saysOnThePage: (page: Page, words: string): Locator => page.getByRole('paragraph').filter({hasText: words}),
+  saysOfAMissingGame: (page: Page): Locator => page.getByText('That game is not kept in this browser.'),
   announced: (page: Page): Locator => region(page).getByRole('status'),
   sides: (page: Page): Locator => page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'),
-  showDetailsButton: (page: Page): Locator => page.getByRole('button', {name: 'Show details'}),
+  hideDetailsButton: (page: Page, state: {expanded?: boolean} = {}): Locator =>
+    page.getByRole('button', {name: 'Hide details', ...state}),
+  showDetailsButton: (page: Page, state: {expanded?: boolean} = {}): Locator =>
+    page.getByRole('button', {name: 'Show details', ...state}),
   piece,
   board,
+  squares: (page: Page): Locator => board(page).getByRole('button'),
+  squareSaying,
   square: (page: Page, name: string): Locator => board(page).getByRole('button', {name: new RegExp(`^${name},`)}),
-  stepsUnderTheBoard: (page: Page): Locator => page.getByRole('group', {name: 'Step through the game', exact: true}),
+  stepsUnderTheBoard,
+  everyStepUnderTheBoard: (page: Page): Locator => stepsUnderTheBoard(page).getByRole('button'),
+  stepUnderTheBoard: (page: Page, name: string): Locator => stepsUnderTheBoard(page).getByRole('button', {name}),
+  step: (page: Page, name: string): Locator =>
+    page.getByRole('group', {name: 'Go back through the game', exact: true}).getByRole('button', {name, exact: true}),
+  backButtons: (page: Page): Locator => page.getByRole('button', {name: 'Back one move', exact: true}),
+  playButtons: (page: Page): Locator => page.getByRole('button', {name: /^Play it through/}),
+  moveShown: (page: Page): Locator => movesCard(page).getByRole('heading', {level: 3}),
+  moveLine: (page: Page): Locator => page.getByRole('slider', {name: 'Move shown'}),
+  sideToMove: (page: Page, words: string): Locator => page.getByText(words, {exact: true}),
+  movesListed: (page: Page): Locator => movesListed(page).getByRole('button'),
+  moveListed: (page: Page, name: string): Locator => movesListed(page).getByRole('button', {name, exact: true}),
+  moveScored: (page: Page, name: string): Locator => region(page).getByRole('button', {name}),
+  scored: (page: Page, turn: number, move: string): Locator => region(page).getByRole('row')
+    .filter({has: page.getByRole('rowheader', {name: `${turn}.`, exact: true})}).getByText(move, {exact: true}),
   movesCard,
+  movesHeading: (page: Page): Locator => region(page).getByRole('heading', {name: 'Moves'}),
   asksToSignIn: (page: Page): Locator => page.getByText('Sign in to open that game.'),
   saysOnTheMovesCard: (page: Page, words: string | RegExp): Locator => movesCard(page).getByText(words),
   drawOffered: (page: Page): Locator => movesCard(page).getByRole('alert'),
@@ -56,7 +91,24 @@ export const chessGame = {
     await page.waitForURL(address => address.searchParams.get('games-board') !== 'new');
   },
   promotion,
+  promotionChoice: (page: Page, name: string): Locator => promotion(page).getByRole('button', {name}),
   becomes: (page: Page, piece: string): Promise<void> => promotion(page).getByRole('button', {name: piece}).click(),
+  menu,
+  menuButton,
+  menuItem,
+  hiddenMenuButton: (page: Page): Locator => page.getByRole('button', {includeHidden: true}).filter({hasText: /^Game/}),
+  resigns: async (page: Page): Promise<void> => {
+    await opensTheMenu(page);
+    await page.getByRole('button', {name: 'Resign'}).click();
+  },
+  playsTheComputerAgain: async (page: Page): Promise<void> => {
+    await opensTheMenu(page);
+    await page.getByRole('button', {name: 'Play again'}).click();
+  },
+  playsAgain: async (page: Page): Promise<void> => {
+    await opensTheMenu(page);
+    await page.getByRole('link', {name: 'Play again'}).click();
+  },
   opensTheMenu,
   returnsToTheDashboard: async (page: Page): Promise<void> => {
     await opensTheMenu(page);
