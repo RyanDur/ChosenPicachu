@@ -4,12 +4,18 @@ import {boxOf} from './box';
 
 const aPixelOffTheMiddle = 2;
 
-const nearer = <Edge extends string>(first: Edge, last: Edge, toTheFirst: number, toTheLast: number): Edge | 'middle' => {
+const besideAnEdge = 24;
+
+type Sits<Edge> = Edge | 'middle' | 'neither';
+
+const sits = <Edge extends string>(first: Edge, last: Edge, toTheFirst: number, toTheLast: number): Sits<Edge> => {
+  if (Math.round(Math.min(toTheFirst, toTheLast)) < 0) return 'neither';
   if (Math.abs(toTheFirst - toTheLast) <= aPixelOffTheMiddle) return 'middle';
-  return toTheFirst < toTheLast ? first : last;
+  if (toTheFirst <= besideAnEdge) return first;
+  return toTheLast <= besideAnEdge ? last : 'neither';
 };
 
-type Place = {down: 'top' | 'middle' | 'bottom'; across: 'left' | 'middle' | 'right'};
+type Place = {down: Sits<'top' | 'bottom'>; across: Sits<'left' | 'right'>};
 
 const heightOf = (page: Page): number => maybe(page.viewportSize()).map(({height}) => height).orElse(0);
 
@@ -18,8 +24,8 @@ const placeOf = async (page: Page, shown: Locator): Promise<Place> => {
   const {x, y, width, height} = await boxOf(shown);
   const laidOut = await boxOf(page.getByRole('document'));
   return {
-    down: nearer('top', 'bottom', y, heightOf(page) - (y + height)),
-    across: nearer('left', 'right', x - laidOut.x, laidOut.x + laidOut.width - (x + width))
+    down: sits('top', 'bottom', y, heightOf(page) - (y + height)),
+    across: sits('left', 'right', x - laidOut.x, laidOut.x + laidOut.width - (x + width))
   };
 };
 
