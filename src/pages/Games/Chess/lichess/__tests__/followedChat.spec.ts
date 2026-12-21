@@ -29,7 +29,7 @@ const written = ({name, text}: typeof hi) => lichessChat.line(name, text);
 describe('following what is said in a game', () => {
   test('should tell what was said before', async () => {
     const {chat, told, followed} = follows();
-    followed.opened();
+    followed.opened([]);
 
     await chat.answers(1, [written(hi)]);
 
@@ -38,7 +38,7 @@ describe('following what is said in a game', () => {
 
   test('should tell that nothing was said yet', async () => {
     const {chat, told, followed} = follows();
-    followed.opened();
+    followed.opened([]);
 
     await chat.answers(1, []);
 
@@ -47,7 +47,7 @@ describe('following what is said in a game', () => {
 
   test('should add a line as it arrives', async () => {
     const {chat, told, followed} = follows();
-    followed.opened();
+    followed.opened([]);
     await chat.answers(1, [written(hi)]);
     await vi.waitFor(() => expect(told).toHaveLength(1));
 
@@ -59,7 +59,7 @@ describe('following what is said in a game', () => {
 
   test('should tell the same words twice when they were said twice', async () => {
     const {chat, told, followed} = follows();
-    followed.opened();
+    followed.opened([]);
     await chat.answers(1, [written(hi)]);
     await vi.waitFor(() => expect(told).toHaveLength(1));
 
@@ -70,7 +70,7 @@ describe('following what is said in a game', () => {
 
   test('should tell a line once when it arrives while Lichess is asked', async () => {
     const {chat, told, followed} = follows();
-    followed.opened();
+    followed.opened([]);
     await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
     followed.hears(goodLuck);
     await chat.answers(1, [written(hi)]);
@@ -82,10 +82,10 @@ describe('following what is said in a game', () => {
 
   test('should tell what was said while the stream was down once it opens again', async () => {
     const {chat, told, followed} = follows();
-    followed.opened();
+    followed.opened([]);
     await chat.answers(1, [written(hi)]);
     await vi.waitFor(() => expect(told).toHaveLength(1));
-    followed.opened();
+    followed.opened([]);
 
     await chat.answers(2, [written(hi), written(goodLuck)]);
 
@@ -94,7 +94,7 @@ describe('following what is said in a game', () => {
 
   test('should keep the lines it has, and say earlier ones may be missing, when Lichess does not answer', async () => {
     const {chat, told, followed} = follows();
-    followed.opened();
+    followed.opened([]);
     await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
     followed.hears(goodLuck);
 
@@ -105,7 +105,7 @@ describe('following what is said in a game', () => {
 
   test('should keep a line that arrived while Lichess was asked when it does not answer again', async () => {
     const {chat, told, followed} = follows();
-    followed.opened();
+    followed.opened([]);
     await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
     followed.hears(goodLuck);
     await chat.answers(1, [written(hi)]);
@@ -117,7 +117,7 @@ describe('following what is said in a game', () => {
 
   test('should say Lichess is busy when that is why earlier lines may be missing', async () => {
     const {chat, told, followed} = follows();
-    followed.opened();
+    followed.opened([]);
 
     await chat.refuses(1, 429);
 
@@ -126,7 +126,7 @@ describe('following what is said in a game', () => {
 
   test('should ask again at the next line after earlier ones could not be read', async () => {
     const {chat, told, followed} = follows();
-    followed.opened();
+    followed.opened([]);
     await chat.goesSilent(1);
     await vi.waitFor(() => expect(told).toHaveLength(1));
     followed.hears(goodLuck);
@@ -146,7 +146,7 @@ describe('following what is said in a game', () => {
       },
       tell: heard => void told.push(heard)
     });
-    followed.opened();
+    followed.opened([]);
 
     await vi.waitFor(() => {
       followed.hears(goodLuck);
@@ -166,7 +166,7 @@ describe('following what is said in a game', () => {
       },
       tell: heard => void told.push(heard)
     });
-    followed.opened();
+    followed.opened([]);
 
     await vi.waitFor(() => {
       followed.hears(goodLuck);
@@ -186,7 +186,7 @@ describe('following what is said in a game', () => {
       },
       tell: heard => void told.push(heard)
     });
-    followed.opened();
+    followed.opened([]);
 
     await vi.waitFor(() => {
       followed.hears(goodLuck);

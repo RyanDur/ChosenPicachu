@@ -1,4 +1,4 @@
-import {not, Result} from '@ryandur/sand';
+import {is, not, Result} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {ChatChange, chatChange} from './chatChange';
@@ -15,7 +15,7 @@ type Asked = {
   readonly tell: (heard: ChatHeard) => void;
 };
 
-type FollowedChat = {readonly opened: () => void; readonly hears: (said: Said) => void};
+type FollowedChat = {readonly opened: (shown: readonly Said[]) => void; readonly hears: (said: Said) => void};
 
 type Chat = {
   readonly lines: readonly Said[];
@@ -39,7 +39,9 @@ const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, '
     isOutdated: chat.isOutdated,
     lines: [...lines, ...chat.heardWhileAsking.filter(said => not(lines.some(line => gameChat.isSame(line, said))))]
   }),
-  refused: (): Chat => ({...initial, lines: [...chat.lines, ...chat.heardWhileAsking]})
+  refused: (): Chat => ({...initial, lines: [...chat.lines, ...chat.heardWhileAsking]}),
+  // a tab that takes over a game already shows what it read while it waited
+  shown: ({lines}): Chat => is(chat.lines.length) ? chat : {...chat, lines}
 });
 
 export const followedChat = ({reads, tell}: Asked): FollowedChat => {
@@ -64,7 +66,10 @@ export const followedChat = ({reads, tell}: Asked): FollowedChat => {
   };
 
   return {
-    opened: asks,
+    opened: shown => {
+      chat.dispatch(chatChange.shown(shown));
+      asks();
+    },
     hears: said => {
       chat.dispatch(chatChange.heard(said));
       if (chat.state.isAsking || not(chat.state.isWhole)) return asks();

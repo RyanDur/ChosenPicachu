@@ -270,7 +270,7 @@ describe('the chat of a game against a person', () => {
     seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     const news: GameNews[] = [];
     const told = (heard: GameNews): void => void news.push(heard);
-    onTestFinished(playerSignIn(browser.tab()).followsGame({lichess, id: 'Xe0KZgVJ'}, told));
+    onTestFinished(playerSignIn(browser.tab()).followsGame({lichess, id: 'Xe0KZgVJ', shown: () => []}, told));
     const stream = await streams.opens(1);
     stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
     await vi.waitFor(() => expect(asked).toHaveLength(1));
@@ -322,7 +322,7 @@ describe('the chat of a game another tab follows', () => {
     const news: GameNews[] = [];
     const signIn = playerSignIn({...browser.tab(), navigator: {locks: heldLocks().locks}});
     const tell = (heard: GameNews): void => void news.push(heard);
-    const stopsFollowing = signIn.followsGame({lichess, id: 'Xe0KZgVJ'}, tell);
+    const stopsFollowing = signIn.followsGame({lichess, id: 'Xe0KZgVJ', shown: () => []}, tell);
     const stopsReading = signIn.readsChatWhileWaiting({lichess, id: 'Xe0KZgVJ', opponent: 'iris_mori'}, tell);
     const stops = (): void => {
       stopsReading();

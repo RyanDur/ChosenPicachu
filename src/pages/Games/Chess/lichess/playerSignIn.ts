@@ -11,7 +11,7 @@ import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame'
 import {WhyNotWhole} from './followedChat';
 import {Chat, followedGame, GameNews} from './followedGame';
 import {FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotSeen} from './friendsOnLichess';
-import {gameChat, Names, Said} from './gameChat';
+import {ChatLine, gameChat, Names, Said} from './gameChat';
 import {WhyNotListed} from './gamesMissingFor';
 import {gamesOnLichess, GamesListed} from './gamesOnLichess';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
@@ -96,20 +96,20 @@ type GameNamed = {readonly id: string; readonly lichess: string};
 
 export type PlayersGame = StartedGame & {readonly player: string};
 
-export type GameFollowed = {readonly id: string};
+export type GameFollowed = {readonly id: string; readonly shown: () => readonly ChatLine[]};
 
 export type ChatAsked = {readonly id: string; readonly opponent: string};
 
 type NotAsked = 'signedOut' | 'signInEnded';
 
 type Followed = {
-  readonly following: GameNamed;
+  readonly following: GameFollowed & {readonly lichess: string};
   readonly tell: (news: GameNews) => void;
   readonly stopping: AbortSignal;
   readonly noMoreComes: () => void;
 };
 
-type Waiting = Pick<Followed, 'following' | 'tell'> & {readonly waiting: AbortSignal};
+type Waiting = Pick<Followed, 'tell'> & {readonly following: GameNamed; readonly waiting: AbortSignal};
 
 const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
   position: ({ending}): boolean => has(ending),
@@ -274,7 +274,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   // Lichess keeps chat from a child's account on the stream, and its answer for earlier lines does not check
   const readsChat = (
-    {id, lichess}: Followed['following'], leaving: AbortSignal
+    {id, lichess}: GameNamed, leaving: AbortSignal
   ): Result.Async<readonly Said[], WhyNotWhole | 'withheld'> => isAChilds(lichess)
     .or(() => asyncSuccess<boolean, WhyNotWhole | 'withheld'>(true))
     .mBind(mayBeAChilds => mayBeAChilds
