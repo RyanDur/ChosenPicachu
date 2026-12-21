@@ -157,7 +157,8 @@ export const PresentationPractice: FC = () =>
       <li className="paragraph">the corner radii: a pixel value for the small one, multiples of the root’s font size
         for the soft one and the pill;</li>
       <li className="paragraph">a text measure, in ch, since it follows a line of text;</li>
-      <li className="paragraph">the breakpoints, in pixels, since they follow the window.</li>
+      <li className="paragraph">the breakpoints: widths in ems, since they follow the reader’s text size, and heights in
+        pixels, since they follow the window.</li>
     </ul>
     <p className="paragraph">The third token file, <a className="signpost" href={sheet('timing')}>timing.css</a>,
       names the site’s easing curves and how long its motions take. A transition is a change of style over time, and
@@ -168,8 +169,8 @@ export const PresentationPractice: FC = () =>
       0.3.</p>
     <p className="paragraph">A few sizes belong to one component and sit in its own style sheet:</p>
     <ul className="practice-list">
-      <li className="paragraph">its own breakpoints, in pixels, and its container queries, in rems, in pixels and one
-        measure in ch, since they follow the window, a container or a line of text;</li>
+      <li className="paragraph">its own breakpoints, in ems, and its container queries, in rems, in pixels and one
+        measure in ch, since they follow the reader’s text size, the window, a container or a line of text;</li>
       <li className="paragraph">a table’s or a page’s width, in rems, measured to what it holds: a table’s columns at
         their widest values, a touch header’s two 44px controls, a box that scrolls itself so the page does not;</li>
       <li className="paragraph">a drawing’s width, in pixels, to match its view box.</li>
