@@ -351,7 +351,9 @@ describe('the open a socket part', () => {
       ['What is thrown away', 'Runs when the reader leaves the demos.'],
       ['The store changes only when it’s sent an action, a record of what happened, here tradesArrived with the batch',
         'Runs on every action.'],
-      ['This case names the batch arrived', 'Runs each time a batch reaches the store.']
+      ['This case names the batch arrived', 'Runs each time a batch reaches the store.'],
+      ['The last three cases are for the recent past',
+        'Runs when the recent past arrives, is refused or is never asked for. The last line runs on every action.']
     ]);
   });
 
