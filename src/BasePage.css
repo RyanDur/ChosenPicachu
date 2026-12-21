@@ -60,12 +60,8 @@
       inset: auto;
       width: auto;
       height: auto;
-      overflow: visible;
+      overflow: auto;
       min-height: 0;
-
-      @media (height <= 600px) {
-        overflow: auto;
-      }
 
       display: flex;
       flex-direction: column;
