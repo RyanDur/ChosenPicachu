@@ -11,12 +11,11 @@ const postedShape = schema.object({required: {query: schema.unknown, variables: 
 export const github = async (page: Page, {refuse, answersOnce}: GitHub = {}): Promise<Posted[]> => {
   const posted: Posted[] = [];
   await page.route('**/feedback-graphql', async (route: Route) => {
-    const question: Posted = maybe(postedShape.decode(route.request().postDataJSON()))
-      .map(({query, variables}) => ({
-        query: String(query),
-        variables: Object.fromEntries(Object.entries(variables).map(([key, value]) => [key, String(value)]))
-      }))
-      .orElse({query: '', variables: {}});
+    const {query, variables} = postedShape.forceDecode(route.request().postDataJSON());
+    const question: Posted = {
+      query: String(query),
+      variables: Object.fromEntries(Object.entries(variables).map(([key, value]) => [key, String(value)]))
+    };
     if (question.query.includes('search')) {
       await route.fallback();
       return;
