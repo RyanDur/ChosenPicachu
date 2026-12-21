@@ -147,7 +147,9 @@ test('a dialog opened with show() stays open when only the address’s fragment 
   await exhibit.openWith('show()');
   await exhibit.openTheDialog();
 
-  await page.goto(`${page.url()}#the-question`);
+  const atTheQuestion = new URL(page.url());
+  atTheQuestion.hash = 'the-question';
+  await page.goto(atTheQuestion.href);
 
   await expect(exhibit.dialog).toBeVisible();
 });
