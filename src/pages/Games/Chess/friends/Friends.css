@@ -21,14 +21,14 @@
 
   .friends-top {
     align-self: stretch;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 42rem);
     align-items: center;
     justify-content: space-between;
     gap: var(--base) var(--base-x-2);
-  }
 
-  .friend-search { flex: 0 1 42rem; }
+    @media (--phone-upright) { grid-template-columns: minmax(0, 42rem); }
+  }
 
   .friend-search-field {
     inline-size: 100%;
