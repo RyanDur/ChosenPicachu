@@ -1,5 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {partFoot} from './part-foot';
+import {assertionPatience} from './patience';
 import {siteFrame} from './site';
 
 export const zIndexTab = (page: Page) => {
@@ -19,6 +20,7 @@ export const zIndexTab = (page: Page) => {
       await siteFrame(page).hydrated();
       const group = page.getByRole('group', {name: story, exact: true});
       await group.getByText(story, {exact: true}).first().click();
+      await group.getByRole('list', {name: 'the steps', exact: true}).first().waitFor({timeout: assertionPatience});
       return group;
     },
     banners,
