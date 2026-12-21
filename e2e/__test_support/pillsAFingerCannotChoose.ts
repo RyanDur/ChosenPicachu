@@ -6,11 +6,11 @@ import {pillSwitch} from './pills';
 import {siteFrame} from './site';
 
 const groupAttached = (page: Page, group: string): Promise<void> =>
-  page.getByRole('group', {name: group, exact: true, includeHidden: true}).first()
-    .getByRole('radio', {includeHidden: true}).first().waitFor({state: 'attached'});
+  page.getByRole('group', {name: group, exact: true}).first()
+    .getByRole('radio').first().waitFor({state: 'attached'});
 
 const chosenWithinAMoment = (page: Page, group: string, name: string): Promise<boolean> => page.getByRole('group', {name: group, exact: true}).first()
-  .getByRole('radio', {name, exact: true, checked: true, includeHidden: true})
+  .getByRole('radio', {name, exact: true, checked: true})
   .waitFor({state: 'attached', timeout: assertionPatience})
   .then(() => true, () => false);
 

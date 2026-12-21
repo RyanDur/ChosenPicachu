@@ -45,7 +45,7 @@ export const popoverExhibit = (page: Page) => {
     placeInTheWindow: () => inTheWindow.placeOf(page, list),
     placeTheList: async (place: Place): Promise<void> => {
       await places.choose(place);
-      await places.pill(place).and(page.getByRole('radio', {checked: true, includeHidden: true}))
+      await places.pill(place).and(page.getByRole('radio', {checked: true}))
         .waitFor({state: 'attached'});
     },
     placePill: (place: Place) => places.pill(place)
