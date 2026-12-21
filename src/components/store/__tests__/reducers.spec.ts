@@ -21,4 +21,10 @@ describe('a reducer made from its cases', () => {
     expect(counting(count, {type: 'added', by: 3})).toEqual({total: 5});
     expect(counting(count, {type: 'cleared'})).toBe(count);
   });
+
+  test('should take what a case answers as the new state, even when it answers nothing', () => {
+    const chosen = reducers.fromSome<string | undefined, {readonly type: 'dropped'}>({dropped: (): undefined => undefined});
+
+    expect(chosen('first', {type: 'dropped'})).toBeUndefined();
+  });
 });
