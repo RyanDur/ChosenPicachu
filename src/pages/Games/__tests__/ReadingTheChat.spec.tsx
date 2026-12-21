@@ -184,12 +184,13 @@ describe('reading what is said in a game', () => {
     expect(known).toContain(await gameChat.says('Lichess is busy, so earlier lines may be missing.'));
   });
 
-  test('should say the sign-in has ended when Lichess refuses it for the chat', async () => {
+  test('should go when Lichess refuses the sign-in for the chat, and say the sign-in has ended', async () => {
     const {chat} = await opensTheGame();
 
     await chat.refuses(1, 401);
 
     expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(gameChat.cardIfAny()).toBeNull();
   });
 
   test('should say the sign-in has ended when Lichess refuses it for the account', async () => {
@@ -296,12 +297,13 @@ describe('reading the chat in a second tab', () => {
     expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
   });
 
-  test('should say the sign-in has ended when Lichess refuses it for the chat', async () => {
+  test('should go when Lichess refuses the sign-in for the chat, and say the sign-in has ended', async () => {
     const {chat} = await opensASecondTab();
 
     await chat.refuses(1, 401);
 
     expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(gameChat.cardIfAny()).toBeNull();
   });
 
   test('should say where new lines arrive', async () => {
