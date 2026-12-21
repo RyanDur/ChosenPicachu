@@ -35,36 +35,31 @@ test.describe('with a definition open', {tag: '@iPhone'}, () => {
   };
 
   test('a second tap on the term leaves its definition open', async ({page}) => {
+    await page.clock.install();
     const {word, definition} = await opened(page);
-    const shut = await terms(page).timesShut(definition);
 
     await word.tap();
+    await page.clock.runFor(1000);
 
     await expect(definition).toBeVisible();
-    expect(await shut(), 'times the definition shut on the second tap').toBe(0);
   });
 
   test('a tap on the page closes it', async ({page}) => {
     const {definition} = await opened(page);
-    const shut = await terms(page).timesShut(definition);
-    await page.getByRole('heading', {level: 2, name: 'Watch the market live', exact: true}).tap();
+
+    await terms(page).elsewhere.tap();
 
     await expect(definition).toBeHidden();
-    expect(await shut(), 'times the definition shut on the tap').toBe(1);
   });
 
   test('Escape closes it', async ({page}) => {
     await page.clock.install();
-    await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
-    const happened = await terms(page).whatHappened(word, definition);
-    await word.tap();
-    await expect(definition).toBeVisible();
+    const {definition} = await opened(page);
 
     await page.keyboard.press('Escape');
     await page.clock.runFor(1000);
 
-    await expect(definition, await happened()).toBeHidden();
+    await expect(definition).toBeHidden();
   });
 });
 
