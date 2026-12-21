@@ -38,7 +38,6 @@ const around = schema.array(schema.object({
   optional: {online: schema.boolean, playing: schema.boolean}
 }));
 
-// who is online is asked without a sign-in, so none can have ended
 const whyNotSeen = (error: HTTPError): WhyNotSeen => {
   const why = whyNotKnown.from(error);
   return why === 'signInEnded' ? 'silent' : why;
