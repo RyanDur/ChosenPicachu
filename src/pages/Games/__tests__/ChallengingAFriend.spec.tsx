@@ -10,6 +10,7 @@ import {newGame} from '../Chess/__test_support/newGame';
 import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {lichessChallenge} from '../Chess/lichess/__test_support/lichessChallenge';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
+import {lichessSearch} from '../Chess/lichess/__test_support/lichessSearch';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {keptGames} from '../Chess/kept';
 
@@ -418,6 +419,7 @@ describe('the names in the player’s list, on the New game card', () => {
 
 describe('challenging a friend from the Friends tab', () => {
   beforeEach(() => {
+    lichessSearch.finds({});
     followedPlayers.areAt([followedPlayers.someone('iris_mori'), followedPlayers.someone('tom_vale')]);
     followedPlayers.areAround({});
     followedPlayers.playedAt({});

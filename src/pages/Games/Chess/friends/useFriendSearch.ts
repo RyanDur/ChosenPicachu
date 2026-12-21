@@ -38,6 +38,8 @@ const followingSaid = (following: Following): string => unions.caseOf(following,
   notAdded: ({name, why}): string => notAddedSaid[why](name)
 });
 
+const typeLetters = `Type ${playersOnLichess.lettersToSearch} letters or more`;
+
 const foundSaid = (known: FriendsKnown, search: string): string => {
   const found = friendsKnown.notFollowedYet(known, search);
   const players = found.length === 1 ? 'player' : 'players';
@@ -46,12 +48,13 @@ const foundSaid = (known: FriendsKnown, search: string): string => {
   if (has(friendsKnown.namesFound(known, search))) return friendsKnown.foundThePlayer(known, search)
     ? 'Everyone else found is already in your list.'
     : 'Everyone found is already in your list.';
+  if (search.length < playersOnLichess.lettersToSearch) {
+    return `Nobody on Lichess is named “${search}”. ${typeLetters} to search by how a name starts.`;
+  }
   return has(friendsKnown.matching(known, search).friends)
     ? `Showing your list. Nobody else on Lichess has a name starting with “${search}”.`
     : `Nobody in your list or on Lichess has a name starting with “${search}”.`;
 };
-
-const typeLetters = `Type ${playersOnLichess.lettersToSearch} letters or more`;
 
 type ListSaid = {readonly list: string; readonly typeMore: string};
 
@@ -62,7 +65,7 @@ const listSaid = (known: FriendsKnown, search: string): ListSaid => has(friendsK
 const searchSaid = (known: FriendsKnown, search: string, isWritten: boolean): string => {
   if (not(has(search)) || known.listing.type !== 'listed') return '';
   const {list, typeMore} = listSaid(known, search);
-  if (search.length < playersOnLichess.lettersToSearch) return `${list} ${typeMore}`;
+  if (search.length < playersOnLichess.shortestName) return `${list} ${typeMore}`;
   if (not(playersOnLichess.canBeSearchedFor(search))) return list;
   return friendsKnown.foundFor(known, search).map(answer => unions.caseOf(answer, 'type', {
     found: (): string => foundSaid(known, search),

@@ -32,6 +32,7 @@ const searchedFor = (words: string): string => `${friendsTab.address}&games-frie
 afterEach(() => vi.useRealTimers());
 
 beforeEach(() => {
+  lichessSearch.finds({});
   listedGames.areAt(environment.lichessDomain, {});
   followedPlayers.areAround({});
   followedPlayers.areAt([
@@ -49,14 +50,32 @@ describe('searching the players someone follows', () => {
 
     expect(await friendsTab.names()).toEqual(['Iris_Mori', 'sol_iris']);
     expect(await signIn.says('Showing 1 to 2 of 2 in your list that match.')).toBeVisible();
-    expect(await signIn.says('Showing your list. Type 4 letters or more to search all of Lichess too.')).toBeVisible();
     expect(asked).toEqual([]);
   });
 
-  test('should say so when nobody matches', async () => {
+  test('should say so when nobody on Lichess has a name of those three letters', async () => {
     opensAs(all);
 
     await friendsTab.searchesFor('zed');
+
+    expect(await signIn.says(
+      'Nobody on Lichess is named “zed”. Type 4 letters or more to search by how a name starts.'
+    )).toBeVisible();
+  });
+
+  test('should find a player whose whole name is two letters', async () => {
+    lichessSearch.finds({ab: 1500});
+    opensAs(all);
+
+    await friendsTab.searchesFor('ab');
+
+    expect(await friendsTab.followButton('ab')).toBeVisible();
+  });
+
+  test('should ask for four letters after one', async () => {
+    opensAs(all);
+
+    await friendsTab.searchesFor('z');
 
     expect(await signIn.says('Nobody in your list matches. Type 4 letters or more to search all of Lichess.'))
       .toBeVisible();
@@ -288,7 +307,7 @@ describe('searching Lichess', () => {
     expect(await signIn.says(
       'Lichess is busy, so the players you follow are missing here. Reload the page in a minute to ask again.'
     )).toBeVisible();
-    expect(signIn.saysIfAny('Nobody in your list matches. Type 4 letters or more to search all of Lichess.'))
+    expect(signIn.saysIfAny('Nobody on Lichess is named “iri”. Type 4 letters or more to search by how a name starts.'))
       .toBeNull();
   });
 

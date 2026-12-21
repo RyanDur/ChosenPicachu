@@ -1,4 +1,4 @@
-import {asyncFailure, maybe, Result} from '@ryandur/sand';
+import {asyncFailure, asyncSuccess, maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
 import {patience} from './patience';
@@ -20,27 +20,40 @@ const matches = schema.object({
   required: {result: schema.array(schema.object({required: {name: schema.string}}))}
 });
 
-// Lichess answers three letters with an exact name only, and no name there starts with a dash or an underscore
+const player = schema.object({required: {username: schema.string}});
+
+// Lichess's autocomplete answers three letters with an exact name only (Cached.scala:83-85, lichess-org/lila)
 const lettersToSearch = 4;
 
-// no name on Lichess is longer
+// the shortest and longest names on Lichess (historicalRegex, userId.scala:63), and none starts with a dash or an
+// underscore
+const shortestName = 2;
 const longestName = 30;
 
-const startOfAName = new RegExp(`^[a-z\\d][\\w-]{${lettersToSearch - 1},${longestName - 1}}$`, 'i');
+const startOfAName = new RegExp(`^[a-z\\d][\\w-]{${shortestName - 1},${longestName - 1}}$`, 'i');
 
 const canBeSearchedFor = (term: string): boolean => startOfAName.test(term);
+
+const startingWith = (answer: unknown): Result.Async<readonly string[], HTTPError> =>
+  decoded.by(matches)(answer).map(({result}): readonly string[] => result.map(({name}) => name));
+
+const namedWholly = (answer: unknown): Result.Async<readonly string[], HTTPError> =>
+  decoded.by(player)(answer).map(({username}): readonly string[] => [username]);
 
 const find = (
   {lichessRequests, lichess, term, leaving}: Asked & {readonly term: string}
 ): Result.Async<readonly string[], WhyNotFound> => {
-  const asked = new URLSearchParams({object: 'true', term}).toString();
+  const isWhole = term.length < lettersToSearch;
+  const address = isWhole
+    ? `${lichess}/api/user/${term}?profile=false`
+    : `${lichess}/api/player/autocomplete?${new URLSearchParams({object: 'true', term}).toString()}`;
   return lichessRequests.ask(() => http.get<unknown>(
-    `${lichess}/api/player/autocomplete?${asked}`,
-    {signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)}
+    address, {signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)}
   ))
-    .mBind(decoded.by(matches))
-    .map(({result}): readonly string[] => result.map(({name}) => name))
-    .or(whyNot<readonly string[]>);
+    .mBind(isWhole ? namedWholly : startingWith)
+    .or(error => isWhole && error === HTTPError.NOT_FOUND
+      ? asyncSuccess<readonly string[], WhyNotFound>([])
+      : whyNot<readonly string[]>(error));
 };
 
 const rate = (
@@ -54,4 +67,4 @@ const rate = (
     .map((players): RatedByName => new Map(players.map(writtenPlayer.read).map(player => [player.name, player])))
     .or(whyNot<RatedByName>);
 
-export const playersOnLichess = {lettersToSearch, longestName, canBeSearchedFor, find, rate};
+export const playersOnLichess = {lettersToSearch, shortestName, longestName, canBeSearchedFor, find, rate};
