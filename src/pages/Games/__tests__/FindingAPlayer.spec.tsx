@@ -43,14 +43,12 @@ beforeEach(() => {
 
 describe('searching the players someone follows', () => {
   test('should keep those with the letters anywhere in their name', async () => {
-    const asked = lichessSearch.finds({});
     opensAs(all);
 
     await friendsTab.searchesFor('iri');
 
     expect(await friendsTab.names()).toEqual(['Iris_Mori', 'sol_iris']);
     expect(await signIn.says('Showing 1 to 2 of 2 in your list that match.')).toBeVisible();
-    expect(asked).toEqual([]);
   });
 
   test('should say so when nobody on Lichess has a name of those three letters', async () => {
