@@ -7,7 +7,13 @@
     gap: var(--base-x-1_25);
   }
 
-  .dashboard-part { container: dashboard-part / inline-size; }
+  .dashboard-part {
+    --between-cards: var(--base-x-1_5);
+    --card-padding: var(--base-x-1_5);
+    --card-border: var(--hairline);
+
+    container: dashboard-part / inline-size;
+  }
 
   .boards-listed {
     display: flex;
@@ -20,8 +26,11 @@
 
     display: grid;
     grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
-    gap: var(--base-x-1_5);
+    gap: var(--between-cards);
   }
+
+  /* A query reads no var(), so each width below is worked out by hand: with n cards in a row, and w the room inside one,
+     n * (w + 2 * (--card-padding + --card-border)) + (n - 1) * --between-cards */
 
   @container dashboard-part (width >= 61.2rem) {
     .kept-boards { --per-row: 2; }
@@ -47,15 +56,16 @@
     --beside-moves-below: "board title" max-content "board tags" max-content "board standing" max-content
       "board ." auto "moves moves" 1fr "ways ways" max-content / auto minmax(0, 1fr);
     /* WebKit sizes a grid's rows before a grid item's own container queries apply, so the card's bands are read from the part's width and the cards in a row */
-    --board-side-in-card: calc((100cqw - (var(--per-row) - 1) * var(--base-x-1_5)) / var(--per-row)
-      - 2 * (var(--base-x-1_5) + var(--hairline)));
+    --board-side-in-card: calc((100cqw - (var(--per-row) - 1) * var(--between-cards)) / var(--per-row)
+      - 2 * (var(--card-padding) + var(--card-border)));
 
     display: grid;
     grid-template: var(--stacked);
     align-content: start;
     justify-items: start;
     gap: var(--base-x-0_75) var(--base-x-1_5);
-    padding: var(--base-x-1_5);
+    padding: var(--card-padding);
+    border-width: var(--card-border);
   }
 
   .board-card > .board-diagram {
