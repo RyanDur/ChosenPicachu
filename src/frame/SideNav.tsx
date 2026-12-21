@@ -2,7 +2,7 @@ import {FC, MouseEvent, PropsWithChildren, useContext} from 'react';
 import {is, Maybe, not} from '@ryandur/sand';
 import {useMatch} from 'react-router';
 import {Paths} from '@navigation';
-import {CarriedLink, CarriedNavLink} from '@navigation/carried-link';
+import {CarriedLink, CarriedNavLink, linkClick} from '@navigation/carried-link';
 import {addressQuery, usePlaceLeftIn} from '@navigation/search-params';
 import {demoPages, DemoTopics, demoTab} from '@pages/Demos';
 import {practiceAddress} from '@pages/Practice';
@@ -45,12 +45,9 @@ const TabbedPageLink: FC<TabbedPageLinkProps> = ({id, page, to, children}) => {
     aria-current={onThePage ? 'page' : undefined}>{children}</CarriedLink>;
 };
 
-const opensElsewhere = ({ctrlKey, metaKey, shiftKey}: MouseEvent<HTMLElement>): boolean =>
-  ctrlKey || metaKey || shiftKey;
-
 const closedOnAPageChosen = (event: MouseEvent<HTMLElement>) => {
   const {target, currentTarget} = event;
-  if (not(opensElsewhere(event)) && target instanceof Element && target.closest('a')) currentTarget.hidePopover();
+  if (not(linkClick.opensElsewhere(event)) && target instanceof Element && target.closest('a')) currentTarget.hidePopover();
 };
 
 export const SideNav: FC = () =>

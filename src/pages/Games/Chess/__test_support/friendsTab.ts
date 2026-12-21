@@ -64,6 +64,12 @@ export const friendsTab = {
     within(await row(name)).getByRole('link', {name: `Challenge ${name}`}),
   challenges: async (name: string): Promise<void> =>
     userEvent.click(within(await row(name)).getByRole('link', {name: `Challenge ${name}`})),
+  challengesInANewTab: async (name: string): Promise<void> => {
+    const user = userEvent.setup();
+    await user.keyboard('{Control>}');
+    await user.click(within(await row(name)).getByRole('link', {name: `Challenge ${name}`}));
+    await user.keyboard('{/Control}');
+  },
   field,
   searchesFor,
   keepsTyping,

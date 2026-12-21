@@ -449,6 +449,20 @@ describe('challenging a friend from the Friends tab', () => {
     expect(await newGame.said()).toBe('');
   });
 
+  test('should leave the news on this card when the friend opens in a new tab', async () => {
+    lichessChallenge.refusedAt(lichess, 400);
+    await signedInWhileFollowing('tom_vale', 'iris_mori');
+    await newGame.forFriend('tom_vale');
+    await newGame.challenges();
+    await newGame.says('tom_vale is not accepting challenges.');
+    await friendsTab.opens('Friends');
+
+    await friendsTab.challengesInANewTab('iris_mori');
+    await friendsTab.opens('Games');
+
+    expect(await newGame.says('tom_vale is not accepting challenges.')).toBeVisible();
+  });
+
   test('should leave a challenge to someone else waiting, and say so', async () => {
     const {body} = await isWaitingFor('tom_vale');
     await friendsTab.opens('Friends');
