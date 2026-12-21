@@ -1,9 +1,11 @@
 .board-diagram {
+  --board-side: calc(var(--base) * 12);
+
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   align-self: start;
-  inline-size: calc(var(--base) * 12);
-  block-size: calc(var(--base) * 12);
+  inline-size: var(--board-side);
+  block-size: var(--board-side);
 
   .diagrammed-square {
     writing-mode: horizontal-tb;

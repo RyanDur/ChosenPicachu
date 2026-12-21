@@ -1,5 +1,11 @@
 .new-game {
   --room-for-a-caption: var(--base-x-2_25);
+  --board-side-narrow: calc(var(--base) * 45.5);
+  --board-side-middling: calc(var(--base) * 37.5);
+  --board-side-wide: calc(var(--base) * 32);
+  --board-side-widest: calc(var(--base) * 26.5);
+
+  container: new-game / inline-size;
 
   display: grid;
   grid-template-columns:
@@ -15,10 +21,23 @@
   padding: var(--base-x-1_5);
 
   > .board-diagram {
+    --board-side: var(--board-side-narrow);
+
     grid-area: diagram;
-    align-self: start;
-    inline-size: calc(var(--base) * 23);
-    block-size: calc(var(--base) * 23);
+  }
+
+  @media (pointer: fine) {
+    @container new-game (width >= 71rem) {
+      > .board-diagram { --board-side: var(--board-side-middling); }
+    }
+
+    @container new-game (width >= 76.8rem) {
+      > .board-diagram { --board-side: var(--board-side-wide); }
+    }
+
+    @container new-game (width >= 115.9rem) {
+      > .board-diagram { --board-side: var(--board-side-widest); }
+    }
   }
 
   .new-game-choice {
@@ -77,6 +96,23 @@
   }
 
   @media (pointer: coarse) {
+    --board-side-narrow: calc(var(--base) * 55.75);
+    --board-side-middling: calc(var(--base) * 47.75);
+    --board-side-wide: calc(var(--base) * 42.25);
+    --board-side-widest: calc(var(--base) * 37.75);
+
+    @container new-game (width >= 72.9rem) {
+      > .board-diagram { --board-side: var(--board-side-middling); }
+    }
+
+    @container new-game (width >= 79.9rem) {
+      > .board-diagram { --board-side: var(--board-side-wide); }
+    }
+
+    @container new-game (width >= 120.1rem) {
+      > .board-diagram { --board-side: var(--board-side-widest); }
+    }
+
     grid-template-columns:
       auto minmax(0, 15fr) minmax(0, 1fr) minmax(0, 4fr) [as-many-gaps-as-players-start] 0 [as-many-gaps-as-players-end]
       minmax(0, 10fr) minmax(0, 10fr);
@@ -87,7 +123,7 @@
       "diagram friend said said said said go";
   }
 
-  @container dashboard-part (width <= 690px) {
+  @container dashboard-part (width <= 706px) {
     display: flex;
     flex-direction: column;
     align-items: stretch;

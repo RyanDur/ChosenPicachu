@@ -22,9 +22,22 @@
   }
 
   .board-card {
+    --board-side-narrow: calc(var(--base) * 12);
+    --board-side-middling: calc(var(--base) * 21.375);
+    --board-side-wide: calc(var(--base) * 18.25);
+    --board-side-widest: calc(var(--base) * 12.5);
+
+    container: board-card / inline-size;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: repeat(5, max-content) 1fr;
+    grid-template-rows: repeat(4, max-content) 1fr max-content;
+    grid-template-areas:
+      "board title"
+      "board tags"
+      "board standing"
+      "board moves"
+      "board ."
+      "ways ways";
     align-content: start;
     justify-items: start;
     column-gap: var(--base-x-1_5);
@@ -35,7 +48,23 @@
 
   .board-card > :nth-child(n + 3) { margin-block-start: var(--base-x-0_75); }
 
-  .board-card > .board-diagram { grid-area: 1 / 1 / span 6; }
+  .board-card > .board-diagram {
+    --board-side: var(--board-side-narrow);
+
+    grid-area: board;
+  }
+
+  @container board-card (width >= 35.4rem) {
+    .board-card > .board-diagram { --board-side: var(--board-side-middling); }
+  }
+
+  @container board-card (width >= 38.6rem) {
+    .board-card > .board-diagram { --board-side: var(--board-side-wide); }
+  }
+
+  @container board-card (width >= 52.6rem) {
+    .board-card > .board-diagram { --board-side: var(--board-side-widest); }
+  }
 
   .board-tags {
     display: flex;
@@ -54,11 +83,14 @@
   .board-time { padding: var(--hairline) var(--base-x-0_75); }
 
   .board-ways {
+    grid-area: ways;
     display: flex;
     flex-wrap: wrap;
     gap: var(--base-x-0_75) var(--base-x-1_5);
     inline-size: 100%;
   }
+
+  .board-card > .removal-question { grid-area: ways; }
 
   .board-copy { display: contents; }
 
