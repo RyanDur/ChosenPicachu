@@ -107,7 +107,8 @@ const declinedSaid = (challenge: IncomingChallenge, reason?: DeclineReason): str
 const changed = reducers.from<Waiting, WaitingChange>({
   told: (waiting, {news}): Waiting => hears(waiting, news),
   leaves: (): Waiting => initial(''),
-  asked: (waiting, {challenge: {id}, answer}): Waiting => ({...asks(waiting, {id, answer, standing: 'asking'}), said: ''}),
+  asked: (waiting, {challenge: {id}, answer}): Waiting =>
+    ({...asks(waiting, {id, answer, standing: 'asking'}), said: ''}),
   accepted: (waiting, {challenge}): Waiting => opens(waiting, challenge.id),
   declined: (waiting, {challenge, reason}): Waiting =>
     ({...without(waiting, challenge.id), said: declinedSaid(challenge, reason)}),

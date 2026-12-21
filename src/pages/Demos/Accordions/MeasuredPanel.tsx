@@ -43,7 +43,8 @@ const nextPanel = reducers.from<Panel, PanelChange>({
       .map(({text, stands}) => motionOnPress(panel.motion, open, text, stands))
       .orElse(panel.motion)
   }),
-  pinned: (panel, {end}): Panel => panel.motion.kind === 'pinned' ? {...panel, motion: movingTo(panel.motion.height, end)} : panel,
+  pinned: (panel, {end}): Panel =>
+    panel.motion.kind === 'pinned' ? {...panel, motion: movingTo(panel.motion.height, end)} : panel,
   settled: (panel): Panel => ({...panel, motion: resting})
 });
 

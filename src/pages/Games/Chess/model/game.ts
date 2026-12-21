@@ -126,7 +126,8 @@ const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappen
 
 const changed = reducers.from<Game, Change>({
   placeMoved: (played, {to}): Game => ({...played, place: to}),
-  picked: (played, {square}): Game => ({...played, place: square, picked: square, lastHappening: {type: 'pickedUp', square}}),
+  picked: (played, {square}): Game =>
+    ({...played, place: square, picked: square, lastHappening: {type: 'pickedUp', square}}),
   put: (played, {move}): Game => ({
     place: move.to,
     moves: [...played.moves, move],

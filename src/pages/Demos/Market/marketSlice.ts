@@ -87,8 +87,10 @@ const tradesReducer = reducers.fromSome<TradesState, MarketAction>({
     trades.history,
     [...trades.streamed, ...arrived]),
   historyArrived: (trades, {trades: history}): TradesState => withHistory(trades, history),
-  historyRefused: (trades): TradesState => ({...trades, historyStatus: 'refused', historySettledSinceLastDelivery: true}),
-  historyUnasked: (trades): TradesState => ({...trades, historyStatus: 'unasked', historySettledSinceLastDelivery: true})
+  historyRefused: (trades): TradesState =>
+    ({...trades, historyStatus: 'refused', historySettledSinceLastDelivery: true}),
+  historyUnasked: (trades): TradesState =>
+    ({...trades, historyStatus: 'unasked', historySettledSinceLastDelivery: true})
 });
 
 const unaskedCandles: CandlesState = {
