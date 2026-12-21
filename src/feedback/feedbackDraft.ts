@@ -1,4 +1,5 @@
 import {HTTPError} from '@transport';
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {FeedbackChange} from './feedbackChange';
 import {github} from './github';
@@ -33,23 +34,23 @@ const sendingOnOpening = ({sending}: Draft): Sending => unions.someCaseOf(sendin
 }).orElse({state: 'writing'});
 const readOnOpening = ({sentNote}: Draft): SentNote => sentNote.state === 'unread' ? {state: 'read', url: sentNote.url} : {state: 'none'};
 
-const reduce = (draft: Draft, action: FeedbackChange): Draft => unions.caseOf(action, 'type', {
-  opened: ({key}): Draft => ({
+const reduce = reducers.from<Draft, FeedbackChange>({
+  opened: (draft, {key}): Draft => ({
     ...draft,
     key,
     thread: github.discussions,
     sending: sendingOnOpening(draft),
     sentNote: readOnOpening(draft)
   }),
-  threadFound: ({key, url}): Draft => aboutPage(draft, key) ? {...draft, thread: url} : draft,
-  threadUnknown: ({key}): Draft => aboutPage(draft, key) ? {...draft, thread: github.discussions} : draft,
-  wordsEdited: ({words}): Draft => ({...draft, words}),
-  reachEdited: ({reach}): Draft => ({...draft, reach}),
-  noteSubmitted: (): Draft =>
+  threadFound: (draft, {key, url}): Draft => aboutPage(draft, key) ? {...draft, thread: url} : draft,
+  threadUnknown: (draft, {key}): Draft => aboutPage(draft, key) ? {...draft, thread: github.discussions} : draft,
+  wordsEdited: (draft, {words}): Draft => ({...draft, words}),
+  reachEdited: (draft, {reach}): Draft => ({...draft, reach}),
+  noteSubmitted: (draft): Draft =>
     ({...draft, sentNote: {state: 'none'}, sending: {state: 'sending', words: draft.words, reach: draft.reach}}),
-  noteSent: ({url}): Draft =>
+  noteSent: (draft, {url}): Draft =>
     ({...draft, ...unsentWords(draft), sentNote: {state: 'unread', url}, sending: {state: 'writing'}}),
-  noteRefused: ({why}): Draft => ({...draft, sending: {state: 'refused', why}})
+  noteRefused: (draft, {why}): Draft => ({...draft, sending: {state: 'refused', why}})
 });
 
 export const feedbackDraft = {initial: draftAt, reduce};

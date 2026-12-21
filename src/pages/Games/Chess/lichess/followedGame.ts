@@ -1,5 +1,5 @@
 import {has, maybe, Maybe, nothing, Result, some} from '@ryandur/sand';
-import {store} from '@components/store';
+import {reducers, store} from '@components/store';
 import {unions} from '@components/unions';
 import {HTTPError} from '@transport';
 import {TimeLeft} from '../clock';
@@ -52,9 +52,9 @@ type Following = {readonly opponents: Maybe<Opponents>; readonly lastHeard: Mayb
 
 const initial: Following = {opponents: nothing(), lastHeard: nothing()};
 
-const reduce = (following: Following, change: FollowingChange): Following => unions.caseOf(change, 'type', {
-  opened: ({opponents}): Following => ({...following, opponents: some(opponents)}),
-  stood: ({standing}): Following => ({...following, lastHeard: some(standing)})
+const reduce = reducers.from<Following, FollowingChange>({
+  opened: (following, {opponents}): Following => ({...following, opponents: some(opponents)}),
+  stood: (following, {standing}): Following => ({...following, lastHeard: some(standing)})
 });
 
 const goneFor: Partial<Record<HTTPError, GameGone>> = {

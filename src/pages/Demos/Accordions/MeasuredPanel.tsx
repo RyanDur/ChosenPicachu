@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, TransitionEvent, useLayoutEffect, useReducer, use
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {useOpenFolds} from './useOpenFolds';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 
 type Motion = {kind: 'resting'} | {kind: 'pinned'; height: number} | {kind: 'moving'; height: number};
 
@@ -36,15 +36,15 @@ const panelChange = {
   settled: (): Settled => ({type: 'settled'})
 };
 
-const nextPanel = (panel: Panel, change: PanelChange): Panel => unions.caseOf(change, 'type', {
-  pressed: ({open, heights}): Panel => ({
+const nextPanel = reducers.from<Panel, PanelChange>({
+  pressed: (panel, {open, heights}): Panel => ({
     shown: open,
     motion: maybe(heights)
       .map(({text, stands}) => motionOnPress(panel.motion, open, text, stands))
       .orElse(panel.motion)
   }),
-  pinned: ({end}): Panel => panel.motion.kind === 'pinned' ? {...panel, motion: movingTo(panel.motion.height, end)} : panel,
-  settled: (): Panel => ({...panel, motion: resting})
+  pinned: (panel, {end}): Panel => panel.motion.kind === 'pinned' ? {...panel, motion: movingTo(panel.motion.height, end)} : panel,
+  settled: (panel): Panel => ({...panel, motion: resting})
 });
 
 export const MeasuredPanel: FC<PropsWithChildren<{namedBy: string}>> = ({namedBy, children}) => {

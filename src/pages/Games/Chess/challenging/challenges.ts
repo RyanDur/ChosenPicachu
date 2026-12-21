@@ -1,4 +1,5 @@
 import {Maybe, not, nothing, some} from '@ryandur/sand';
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 import type {ChallengeNews, WhyNotSent} from '../lichess';
 
@@ -64,17 +65,20 @@ const unlessOver = (sent: Sent): Sent => unions.someCaseOf(sent, 'type', {
   }).orElse({type: 'ready'})
 }).orElse({type: 'ready'});
 
-const reduce = (challenge: Challenge, change: ChallengeChange): Challenge => unions.caseOf(change, 'type', {
-  asked: ({friend}): Challenge => ({...challenge, turnedBack: nothing(), sent: askedOf(challenge.sent, friend)}),
-  heard: ({news}): Challenge => ({...challenge, turnedBack: nothing(), sent: heardOf(challenge.sent, news)}),
-  friendNotChosen: (): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'noFriend'})}),
-  ownNameChosen: (): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'ownName'})}),
-  notAPlayersName: ({friend}): Challenge =>
+const reduce = reducers.from<Challenge, ChallengeChange>({
+  asked: (challenge, {friend}): Challenge =>
+    ({...challenge, turnedBack: nothing(), sent: askedOf(challenge.sent, friend)}),
+  heard: (challenge, {news}): Challenge => ({...challenge, turnedBack: nothing(), sent: heardOf(challenge.sent, news)}),
+  friendNotChosen: (challenge): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'noFriend'})}),
+  ownNameChosen: (challenge): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'ownName'})}),
+  notAPlayersName: (challenge, {friend}): Challenge =>
     ({...challenge, turnedBack: some<TurnedBack>({type: 'notAPlayersName', friend})}),
-  notInTheList: ({friend}): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'notInTheList', friend})}),
-  otherGameChosen: (): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent)}),
-  friendChosen: (): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessOver(challenge.sent)}),
-  playerChanged: ({player}): Challenge => initial(player)
+  notInTheList: (challenge, {friend}): Challenge =>
+    ({...challenge, turnedBack: some<TurnedBack>({type: 'notInTheList', friend})}),
+  otherGameChosen: (challenge): Challenge =>
+    ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent)}),
+  friendChosen: (challenge): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessOver(challenge.sent)}),
+  playerChanged: (_, {player}): Challenge => initial(player)
 });
 
 const isAsking = ({sent}: Challenge): boolean => sent.type === 'asking';

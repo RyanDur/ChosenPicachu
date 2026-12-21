@@ -1,3 +1,4 @@
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {WhyNotLeft} from '../roundTrip';
 
@@ -10,9 +11,9 @@ export type LeavingChange =
 
 const initial: Leaving = {type: 'notRefused'};
 
-const reduce = (_: Leaving, change: LeavingChange): Leaving => unions.caseOf(change, 'type', {
+const reduce = reducers.from<Leaving, LeavingChange>({
   tried: (): Leaving => initial,
-  refused: ({why}): Leaving => ({type: 'refused', why}),
+  refused: (_, {why}): Leaving => ({type: 'refused', why}),
   closed: (): Leaving => initial
 });
 

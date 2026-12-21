@@ -1,3 +1,4 @@
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 
 type Asking = {readonly type: 'asking'; readonly id: string; readonly refusals: number};
@@ -19,10 +20,11 @@ const initial: Removal = {type: 'notAsked'};
 const whileAsking = (removal: Removal, next: (asking: Asking) => Removal): Removal =>
   unions.someCaseOf(removal, 'type', {asking: (asking): Removal => next(asking)}).orElse(removal);
 
-const reduce = (removal: Removal, change: RemovalChange): Removal => unions.caseOf(change, 'type', {
-  asked: ({id}): Removal => ({type: 'asking', id, refusals: 0}),
-  kept: (): Removal => whileAsking(removal, ({id}): Removal => ({type: 'kept', id})),
-  refused: (): Removal => whileAsking(removal, (asking): Removal => ({...asking, refusals: asking.refusals + 1})),
+const reduce = reducers.from<Removal, RemovalChange>({
+  asked: (_, {id}): Removal => ({type: 'asking', id, refusals: 0}),
+  kept: (removal): Removal => whileAsking(removal, ({id}): Removal => ({type: 'kept', id})),
+  refused: (removal): Removal =>
+    whileAsking(removal, (asking): Removal => ({...asking, refusals: asking.refusals + 1})),
   removed: (): Removal => ({type: 'removed'})
 });
 

@@ -1,5 +1,5 @@
 import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import {Line, lines} from '@pages/Demos/Recipe';
 import {EventsSent, eventsSent} from './events-sent';
 import {crossing, PointerInBox} from '../crossing';
@@ -104,8 +104,8 @@ const overNeighbor = (items: ThreeItems, neighbor: string, learned: PointerAndRe
   };
 };
 
-const next = (items: ThreeItems, happened: Happened): ThreeItems => unions.caseOf(happened, 'type', {
-  started: ({on}): ThreeItems => ({
+const next = reducers.from<ThreeItems, Happened>({
+  started: (items, {on}): ThreeItems => ({
     order: items.order,
     orderAtStart: items.order,
     sent: eventsSent.startedOn(on),
@@ -113,10 +113,10 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => unions.caseO
     slidesThisDragStarted: [],
     slidesTheMoved: items.slidesTheMoved
   }),
-  pictureTaken: (): ThreeItems => ({...items, sent: eventsSent.pictureTaken(items.sent)}),
-  over: ({on, learned}): ThreeItems => overNeighbor(items, on, learned),
-  leftTheList: (): ThreeItems => ({...items, sent: eventsSent.leftTheList(items.sent)}),
-  dropped: ({on, carried}): ThreeItems => {
+  pictureTaken: (items): ThreeItems => ({...items, sent: eventsSent.pictureTaken(items.sent)}),
+  over: (items, {on, learned}): ThreeItems => overNeighbor(items, on, learned),
+  leftTheList: (items): ThreeItems => ({...items, sent: eventsSent.leftTheList(items.sent)}),
+  dropped: (items, {on, carried}): ThreeItems => {
     const order = orderAfter(items, on, carried);
     return {
       ...items,
@@ -127,7 +127,7 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => unions.caseO
         : items.slideStarts
     };
   },
-  ended: (): ThreeItems => ({
+  ended: (items): ThreeItems => ({
     order: orderAtTheEnd(items),
     readDuringTheDrag: items.readDuringTheDrag,
     sent: eventsSent.ended(items.sent),
@@ -135,7 +135,7 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => unions.caseO
     slidesThisDragStarted: [],
     slidesTheMoved: items.slidesTheMoved
   }),
-  slid: ({on}): ThreeItems => ({...items, slideStarts: slideStarts.ended(items.slideStarts, on)})
+  slid: (items, {on}): ThreeItems => ({...items, slideStarts: slideStarts.ended(items.slideStarts, on)})
 });
 
 export const threeItems = {

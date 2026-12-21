@@ -51,6 +51,11 @@ tester.run('declared-answers', unions.rules['declared-answers'], {
       code: 'const at = matchOn(sides)(side, {left: (): number => 1});'
     },
     {
+      name: 'should accept a reducer\'s cases that each declare their answer',
+      code: 'const reduce = reducers.from({up: (state, {by}): number => state + by});\n' +
+        'const some = reducers.fromSome({up: (state, {by}): number => state + by});'
+    },
+    {
       name: 'should leave a call of something else alone',
       code: 'const at = choose(side, {left: () => 1});'
     }
@@ -65,6 +70,12 @@ tester.run('declared-answers', unions.rules['declared-answers'], {
       name: 'should refuse a someCaseOf case whose answer is inferred',
       code: 'const at = unions.someCaseOf(move, \'type\', {up: ({by}) => by});',
       errors: [{messageId: 'undeclared'}]
+    },
+    {
+      name: 'should refuse a reducer\'s case whose answer is inferred',
+      code: 'const reduce = reducers.from({up: (state, {by}) => state + by});\n' +
+        'const some = reducers.fromSome({up: (state, {by}) => state + by});',
+      errors: [{messageId: 'undeclared'}, {messageId: 'undeclared'}]
     },
     {
       name: 'should refuse a case named by a const whose answer is inferred',

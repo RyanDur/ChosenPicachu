@@ -1,5 +1,5 @@
 import {empty, has, maybe, not, Result} from '@ryandur/sand';
-import {Middleware, store, Store} from '@components/store';
+import {reducers, Middleware, store, Store} from '@components/store';
 import {unions} from '@components/unions';
 import {game, Game, GameAction, Move, SoFar} from '../model';
 import {TimeLeft} from '../clock';
@@ -199,40 +199,37 @@ type Reduced<Action> = (open: OpenGame, action: Action) => OpenGame;
 
 const reducedWith = (
   played: Reduced<GameAction>, caughtUp: Reduced<PlayedElsewhere>
-): Reduced<OpenGameAction> => (open, action) => {
-  const playing = (playedHere: GameAction): OpenGame => played(open, playedHere);
-  return unions.caseOf(action, 'type', {
-    keepingTold: (telling): OpenGame => told(open, telling),
-    placeMoved: playing,
-    pressed: playing,
-    became: playing,
-    letGo: playing,
-    ended: playing,
-    playedOn: (further): OpenGame => playedOn(open, further),
-    sentBack: (back): OpenGame => playedOn(open, back),
-    explained: (explaining): OpenGame => playedOn(open, explaining),
-    standingTold: (telling): OpenGame => playedOn(open, telling),
-    playedElsewhere: (elsewhere): OpenGame => caughtUp(open, elsewhere),
-    followed: (following): OpenGame => followed(open, following),
-    notPlayed: ({out, why}): OpenGame => open.out === out
-      ? {...playedOn(open, game.sentBack(out.after, notPlayed.said(why))), out: undefined}
-      : open,
-    askedAboutADraw: ({asked}): OpenGame => ({...open, draws: draws.asking(open.draws, asked)}),
-    drawTaken: ({asked}): OpenGame => withDraws(open, open, draws.taken(open.draws, asked, open.played.moves)),
-    drawNotTaken: (refused): OpenGame => drawNotTaken(open, refused),
-    drawUnheard: (): OpenGame => drawUnheard(open),
-    timePassed: ({at}): OpenGame => readAt(open, at),
-    pageHidden: ({at}): OpenGame => readAt(open, at),
-    pageLeft: ({at}): OpenGame => withClock(readAt(open, at), {readAt: undefined}),
-    clockResumed: ({at}): OpenGame =>
-      withClock(open, {readAt: maybe(open.clock).mBind(({readAt}) => maybe(readAt)).orElse(at)}),
-    timeTold: ({left, at}): OpenGame => withClock(open, {left, readAt: at}),
-    resigning: (): OpenGame => ({...open, isResigning: true}),
-    notResigned: ({why}): OpenGame => has(open.played.ending)
-      ? open
-      : {...playedOn(open, game.explained(notResigned.said(why))), isResigning: false}
-  });
-};
+): Reduced<OpenGameAction> => reducers.from<OpenGame, OpenGameAction>({
+  keepingTold: (open, telling): OpenGame => told(open, telling),
+  placeMoved: (open, playing): OpenGame => played(open, playing),
+  pressed: (open, playing): OpenGame => played(open, playing),
+  became: (open, playing): OpenGame => played(open, playing),
+  letGo: (open, playing): OpenGame => played(open, playing),
+  ended: (open, playing): OpenGame => played(open, playing),
+  playedOn: (open, further): OpenGame => playedOn(open, further),
+  sentBack: (open, back): OpenGame => playedOn(open, back),
+  explained: (open, explaining): OpenGame => playedOn(open, explaining),
+  standingTold: (open, telling): OpenGame => playedOn(open, telling),
+  playedElsewhere: (open, elsewhere): OpenGame => caughtUp(open, elsewhere),
+  followed: (open, following): OpenGame => followed(open, following),
+  notPlayed: (open, {out, why}): OpenGame => open.out === out
+    ? {...playedOn(open, game.sentBack(out.after, notPlayed.said(why))), out: undefined}
+    : open,
+  askedAboutADraw: (open, {asked}): OpenGame => ({...open, draws: draws.asking(open.draws, asked)}),
+  drawTaken: (open, {asked}): OpenGame => withDraws(open, open, draws.taken(open.draws, asked, open.played.moves)),
+  drawNotTaken: (open, refused): OpenGame => drawNotTaken(open, refused),
+  drawUnheard: (open): OpenGame => drawUnheard(open),
+  timePassed: (open, {at}): OpenGame => readAt(open, at),
+  pageHidden: (open, {at}): OpenGame => readAt(open, at),
+  pageLeft: (open, {at}): OpenGame => withClock(readAt(open, at), {readAt: undefined}),
+  clockResumed: (open, {at}): OpenGame =>
+    withClock(open, {readAt: maybe(open.clock).mBind(({readAt}) => maybe(readAt)).orElse(at)}),
+  timeTold: (open, {left, at}): OpenGame => withClock(open, {left, readAt: at}),
+  resigning: (open): OpenGame => ({...open, isResigning: true}),
+  notResigned: (open, {why}): OpenGame => has(open.played.ending)
+    ? open
+    : {...playedOn(open, game.explained(notResigned.said(why))), isResigning: false}
+});
 
 const reducedHere = reducedWith(playedOnTheClock, playedInAnotherTab);
 

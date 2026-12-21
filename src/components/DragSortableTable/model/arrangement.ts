@@ -1,6 +1,6 @@
 import {has, Maybe, not} from '@ryandur/sand';
 import {array} from '@components/arrays';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import {Direction, Sort, SortKey, sorting} from './sorting';
 
 export type Arrangement = {
@@ -58,16 +58,17 @@ const arrangementActions: Record<ArrangementAction['type'], true> = {
 const isArrangementAction = (action: {readonly type: string}): action is ArrangementAction =>
   action.type in arrangementActions;
 
-const answering = (arrangement: Arrangement, action: ArrangementAction): Arrangement => unions.caseOf(action, 'type', {
-  columnMoved: ({column, to}): Arrangement => ({...arrangement, columns: movedTo(arrangement.columns, column, to)}),
-  rowMoved: ({row, to, standing}): Arrangement =>
+const answering = reducers.from<Arrangement, ArrangementAction>({
+  columnMoved: (arrangement, {column, to}): Arrangement =>
+    ({...arrangement, columns: movedTo(arrangement.columns, column, to)}),
+  rowMoved: (arrangement, {row, to, standing}): Arrangement =>
     ({...sortEnded(arrangement, standing), rows: movedTo(standing, row, to)}),
-  sorted: ({column, direction}): Arrangement => direction
+  sorted: (arrangement, {column, direction}): Arrangement => direction
     .map((chosen): Arrangement => ({...arrangement, sort: {column, direction: chosen}}))
     .orElse(unsorted(arrangement)),
-  columnsGiven: ({columns}): Arrangement => ({...arrangement, columns}),
-  rowsGiven: ({rows}): Arrangement => ({...arrangement, rows}),
-  arrived: ({keys}): Arrangement => ({...arrangement, rows: seatingOf(arrangement.rows, keys)})
+  columnsGiven: (arrangement, {columns}): Arrangement => ({...arrangement, columns}),
+  rowsGiven: (arrangement, {rows}): Arrangement => ({...arrangement, rows}),
+  arrived: (arrangement, {keys}): Arrangement => ({...arrangement, rows: seatingOf(arrangement.rows, keys)})
 });
 
 const reducer = (arrangement: Arrangement, action: {readonly type: string}): Arrangement =>

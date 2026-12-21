@@ -1,4 +1,5 @@
 import {has, maybe, Maybe, not, nothing} from '@ryandur/sand';
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {Square} from './squares';
 import {Piece, pieces, Promoted, Side} from './pieces';
@@ -123,38 +124,38 @@ const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappen
   explained: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}})
 }).orElse(played);
 
-const changed = (played: Game, change: Change): Game => unions.caseOf(change, 'type', {
-  placeMoved: ({to}): Game => ({...played, place: to}),
-  picked: ({square}): Game => ({...played, place: square, picked: square, lastHappening: {type: 'pickedUp', square}}),
-  put: ({move}): Game => ({
+const changed = reducers.from<Game, Change>({
+  placeMoved: (played, {to}): Game => ({...played, place: to}),
+  picked: (played, {square}): Game => ({...played, place: square, picked: square, lastHappening: {type: 'pickedUp', square}}),
+  put: (played, {move}): Game => ({
     place: move.to,
     moves: [...played.moves, move],
     movedHere: move,
     judge: played.judge,
     lastHappening: {type: 'moved'}
   }),
-  promoting: ({move}): Game => ({...played, place: move.to, promoting: move}),
-  letGo: (): Game => maybe(played.picked)
+  promoting: (played, {move}): Game => ({...played, place: move.to, promoting: move}),
+  letGo: (played): Game => maybe(played.picked)
     .map((square): Game =>
       ({...played, picked: undefined, promoting: undefined, lastHappening: {type: 'letGo', square}}))
     .orElse(withNoReason(played)),
-  turnedAway: ({square, refusal}): Game =>
+  turnedAway: (played, {square, refusal}): Game =>
     ({...played, place: square, lastHappening: {type: 'turnedAway', square, refusal}}),
-  ended: ({ending}): Game =>
+  ended: (played, {ending}): Game =>
     ({...played, picked: undefined, promoting: undefined, ending, lastHappening: {type: 'ended'}}),
-  playedElsewhere: ({soFar}): Game => ({
+  playedElsewhere: (played, {soFar}): Game => ({
     ...broughtTo(played, soFar),
     lastHappening: {type: has(soFar.ending) ? 'ended' : 'moved'}
   }),
-  playedOn: ({soFar}): Game => ({
+  playedOn: (played, {soFar}): Game => ({
     ...broughtTo(played, soFar),
     movedHere: soFar.moves.length > played.moves.length ? soFar.moves[soFar.moves.length - 1] : undefined,
     lastHappening: {type: 'moved'}
   }),
-  sentBack: ({moves, because}): Game =>
+  sentBack: (played, {moves, because}): Game =>
     ({...broughtTo(played, {moves}), lastHappening: {type: 'sentBack', because}}),
-  explained: ({because}): Game => ({...played, lastHappening: {type: 'explained', because}}),
-  standingTold: (): Game => ({...played, lastHappening: {type: 'standingTold'}})
+  explained: (played, {because}): Game => ({...played, lastHappening: {type: 'explained', because}}),
+  standingTold: (played): Game => ({...played, lastHappening: {type: 'standingTold'}})
 });
 
 const placementAfter = (moves: readonly Move[]): Placement => moves.reduce(placement.moved, placement.starting);

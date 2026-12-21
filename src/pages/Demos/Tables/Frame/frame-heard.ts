@@ -1,4 +1,5 @@
 import {maybe, Maybe} from '@ryandur/sand';
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {TableTold} from '../table-told';
 import {RowsTold} from '../rows-told';
@@ -24,18 +25,18 @@ export type FrameHeard = {
 
 const initial: FrameHeard = {table: {kind: 'standingIn'}};
 
-const reduce = (heard: FrameHeard, change: FrameHeardChange): FrameHeard => unions.caseOf(change, 'type', {
-  stood: (): FrameHeard => unions.caseOf(heard.table, 'kind', {
+const reduce = reducers.from<FrameHeard, FrameHeardChange>({
+  stood: (heard): FrameHeard => unions.caseOf(heard.table, 'kind', {
     standingIn: (): FrameHeard => ({...heard, table: {kind: 'stood'}}),
     stood: (): FrameHeard => heard,
     told: (): FrameHeard => heard
   }),
-  told: ({told}): FrameHeard => ({...heard, table: {kind: 'told', told}}),
-  rowsTold: ({told}): FrameHeard => ({...heard, rows: told}),
-  tradesHeld: ({told}): FrameHeard => ({...heard, trades: told}),
-  numberSaid: ({said}): FrameHeard => ({...heard, said}),
-  numberHeld: ({held}): FrameHeard => ({...heard, held}),
-  loaded: ({framed}): FrameHeard => ({table: heard.table, load: {framed}})
+  told: (heard, {told}): FrameHeard => ({...heard, table: {kind: 'told', told}}),
+  rowsTold: (heard, {told}): FrameHeard => ({...heard, rows: told}),
+  tradesHeld: (heard, {told}): FrameHeard => ({...heard, trades: told}),
+  numberSaid: (heard, {said}): FrameHeard => ({...heard, said}),
+  numberHeld: (heard, {held}): FrameHeard => ({...heard, held}),
+  loaded: (heard, {framed}): FrameHeard => ({table: heard.table, load: {framed}})
 });
 
 const hasStood = ({table}: FrameHeard): boolean => unions.caseOf(table, 'kind', {

@@ -1,5 +1,5 @@
 import {Maybe, maybe, not} from '@ryandur/sand';
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import type {EdgeBannerChange} from './edgeBannerChange';
 
 const travels = ['down', 'up', 'left', 'right'] as const;
@@ -41,13 +41,12 @@ const closing = (banners: readonly EdgeBanner[], closed: EdgeBanner): readonly E
 
 const initial: readonly EdgeBanner[] = [];
 
-const reduce = (banners: readonly EdgeBanner[], change: EdgeBannerChange): readonly EdgeBanner[] =>
-  unions.caseOf(change, 'type', {
-    openedNext: ({travel}): readonly EdgeBanner[] => withTheNext(banners, travel),
-    closed: ({banner}): readonly EdgeBanner[] => closing(banners, banner),
-    carried: (): readonly EdgeBanner[] => [...banners, {arrival: nextArrival(banners), news: news[0], open: true}],
-    emptied: (): readonly EdgeBanner[] => []
-  });
+const reduce = reducers.from<readonly EdgeBanner[], EdgeBannerChange>({
+  openedNext: (banners, {travel}): readonly EdgeBanner[] => withTheNext(banners, travel),
+  closed: (banners, {banner}): readonly EdgeBanner[] => closing(banners, banner),
+  carried: (banners): readonly EdgeBanner[] => [...banners, {arrival: nextArrival(banners), news: news[0], open: true}],
+  emptied: (): readonly EdgeBanner[] => []
+});
 
 const nextOpen = (banners: readonly EdgeBanner[], closed: EdgeBanner): Maybe<number> => {
   const at = banners.indexOf(closed);

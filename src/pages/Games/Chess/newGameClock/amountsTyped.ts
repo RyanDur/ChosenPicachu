@@ -1,4 +1,5 @@
 import {has} from '@ryandur/sand';
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {ClockChoices, clockLimits, ClockUnit} from '../clock';
 
@@ -43,20 +44,20 @@ const limitsStillShown = ({time, added}: LimitsMet, shown: ClockChoices): Limits
   added: shown['games-added'] === clockLimits.mostSecondsAdded ? added : noLimits.added
 });
 
-const reduce = (amounts: AmountsTyped, change: AmountsTypedChange): AmountsTyped => unions.caseOf(change, 'type', {
-  timeTyped: ({unit, typed}): AmountsTyped => ({
+const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
+  timeTyped: (amounts, {unit, typed}): AmountsTyped => ({
     ...amounts,
     unwritten: {...amounts.unwritten, 'games-time': clockLimits.amountTaken(unit, typed)},
     limitsMet: {...amounts.limitsMet, time: limitOnTime(unit, typed)}
   }),
-  addedTyped: ({typed}): AmountsTyped => ({
+  addedTyped: (amounts, {typed}): AmountsTyped => ({
     ...amounts,
     unwritten: {...amounts.unwritten, 'games-added': clockLimits.secondsAddedTaken(typed)},
     limitsMet: {...amounts.limitsMet, added: typed > clockLimits.mostSecondsAdded ? 'most' : 'none'}
   }),
-  addressChanged: ({visit, shown}): AmountsTyped =>
+  addressChanged: (amounts, {visit, shown}): AmountsTyped =>
     ({visit, limitsMet: limitsStillShown(amounts.limitsMet, shown)}),
-  limitsCleared: (): AmountsTyped => ({...amounts, limitsMet: noLimits})
+  limitsCleared: (amounts): AmountsTyped => ({...amounts, limitsMet: noLimits})
 });
 
 const timeTyped = (unit: ClockUnit, typed: number): AmountsTypedChange => ({type: 'timeTyped', unit, typed});

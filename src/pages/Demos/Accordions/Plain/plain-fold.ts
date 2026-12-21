@@ -1,4 +1,4 @@
-import {unions} from '@components/unions';
+import {reducers} from '@components/store';
 import {PlainFoldChange} from './plain-fold-change';
 
 export type PlainFoldState = {
@@ -9,10 +9,10 @@ export type PlainFoldState = {
 
 const initial: PlainFoldState = {};
 
-const reduce = (state: PlainFoldState, change: PlainFoldChange): PlainFoldState => unions.caseOf(change, 'type', {
-  assembled: ({foldMarkup}): PlainFoldState => ({...state, foldMarkup}),
-  loaded: ({body}): PlainFoldState => ({...state, body}),
-  grown: ({height}): PlainFoldState => ({...state, height})
+const reduce = reducers.from<PlainFoldState, PlainFoldChange>({
+  assembled: (state, {foldMarkup}): PlainFoldState => ({...state, foldMarkup}),
+  loaded: (state, {body}): PlainFoldState => ({...state, body}),
+  grown: (state, {height}): PlainFoldState => ({...state, height})
 });
 
 type PlainFoldModule = {
