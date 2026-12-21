@@ -7,7 +7,7 @@ const mine = (text: string): Line => ({by: 'player', text, learned: 0});
 
 const theirs = (text: string): Line => ({by: 'opponent', text, learned: 0});
 
-const line = saying.lineAfter([mine('hi')], 'good luck');
+const line = saying.lineAfter({lines: [mine('hi')]}, 'good luck');
 
 const typed = saying.typing(saying.nothingSaid, 'good luck');
 
@@ -27,30 +27,63 @@ describe('a line on its way to Lichess', () => {
   });
 
   test('should be back once one more line of the player’s is in the chat', () => {
-    const heard = saying.heard(taken, [mine('hi'), mine('good luck')]);
+    const heard = saying.heard(taken, {lines: [mine('hi'), mine('good luck')]});
 
     expect(saying.isOut(heard)).toBe(false);
     expect(heard.typed).toBe('');
   });
 
   test('should be back even when Lichess has changed its words', () => {
-    const loud = saying.lineAfter([], 'GOOD LUCK');
+    const loud = saying.lineAfter({lines: []}, 'GOOD LUCK');
 
-    expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, loud), [mine('good luck')]))).toBe(false);
+    expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, loud), {lines: [mine('good luck')]}))).toBe(false);
   });
 
   test('should still be out when the opponent says something meanwhile', () => {
-    const heard = saying.heard(taken, [mine('hi'), theirs('hello')]);
+    const heard = saying.heard(taken, {lines: [mine('hi'), theirs('hello')]});
 
     expect(saying.isOut(heard)).toBe(true);
     expect(heard.typed).toBe('good luck');
   });
 
   test('should hold back no other line once it is back', () => {
-    const back = saying.heard(taken, [mine('hi'), mine('good luck')]);
-    const next = saying.lineAfter([mine('hi'), mine('good luck')], 'have fun');
+    const back = saying.heard(taken, {lines: [mine('hi'), mine('good luck')]});
+    const next = saying.lineAfter({lines: [mine('hi'), mine('good luck')]}, 'have fun');
 
     expect(saying.isOut(saying.sending(back, next))).toBe(true);
+  });
+});
+
+describe('a line sent while earlier lines may be missing', () => {
+  const inPart = saying.lineAfter({lines: [], missing: 'silent'}, 'good luck');
+
+  const out = saying.taken(saying.sending(typed, inPart), inPart);
+
+  const answered = saying.heard(out, {lines: [mine('hello')]});
+
+  test('should still be out when Lichess answers for the earlier lines', () => {
+    expect(saying.isOut(answered)).toBe(true);
+    expect(answered.typed).toBe('good luck');
+  });
+
+  test('should be back once one more line of the player’s is in the chat after that', () => {
+    expect(saying.isOut(saying.heard(answered, {lines: [mine('hello'), mine('good luck')]}))).toBe(false);
+  });
+
+  test('should be back when it arrives before Lichess has answered for the earlier lines', () => {
+    expect(saying.isOut(saying.heard(out, {lines: [mine('good luck')], missing: 'silent'}))).toBe(false);
+  });
+
+  test('should come back late, counted from the answer for the earlier lines', () => {
+    const late = saying.heard(saying.unheard(answered), {lines: [mine('hello'), mine('good luck')]});
+
+    expect(saying.whyNot(late).orNull()).toBeNull();
+  });
+
+  test('should not be back when Lichess says ok after it answered for the earlier lines', () => {
+    const okAfter = saying.taken(saying.heard(saying.sending(typed, inPart), {lines: [mine('hello')]}), inPart);
+
+    expect(saying.isOut(saying.heard(okAfter, {lines: [mine('hello'), theirs('hi')]}))).toBe(true);
   });
 });
 
@@ -89,7 +122,7 @@ describe('a line Lichess said ok to and never showed', () => {
   });
 
   test('should come back after all when it is late', () => {
-    const late = saying.heard(unheard, [mine('hi'), mine('good luck')]);
+    const late = saying.heard(unheard, {lines: [mine('hi'), mine('good luck')]});
 
     expect(saying.whyNot(late).orNull()).toBeNull();
     expect(late.typed).toBe('');
@@ -98,14 +131,14 @@ describe('a line Lichess said ok to and never showed', () => {
   test('should leave what the player has typed since when it is late', () => {
     const typedSince = saying.typing(unheard, 'are you there?');
 
-    expect(saying.heard(typedSince, [mine('hi'), mine('good luck')]).typed).toBe('are you there?');
+    expect(saying.heard(typedSince, {lines: [mine('hi'), mine('good luck')]}).typed).toBe('are you there?');
   });
 });
 
 describe('an answer that comes after its line did', () => {
-  const back = saying.heard(sent, [mine('hi'), mine('good luck')]);
+  const back = saying.heard(sent, {lines: [mine('hi'), mine('good luck')]});
 
-  const next = saying.lineAfter([mine('hi'), mine('good luck')], 'have fun');
+  const next = saying.lineAfter({lines: [mine('hi'), mine('good luck')]}, 'have fun');
 
   test('should change nothing when no other line is out', () => {
     expect(saying.whyNot(saying.notTaken(back, line, 'silent')).orNull()).toBeNull();

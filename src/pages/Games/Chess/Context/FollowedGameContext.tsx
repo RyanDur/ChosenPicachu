@@ -54,7 +54,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const says = (): void => {
     const words = line.typed.trim();
     if (sendWaits || words === '') return;
-    const sent = saying.lineAfter(maybe(chat).map(({lines}) => lines).orElse([]), words);
+    const sent = saying.lineAfter(maybe(chat).orElse({lines: []}), words);
     dispatch(following.lineSent({id, player}, sent));
     saysInTheGame({id, words})
       .onSuccess(() => dispatch(following.lineTaken({id, player}, sent)))

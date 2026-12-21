@@ -1,14 +1,17 @@
-import {maybe, Maybe} from '@ryandur/sand';
+import {has, maybe, Maybe, not} from '@ryandur/sand';
 import {Chat, WhyNotTaken} from '../lichess';
 
 type Lines = Chat['lines'];
 
-export type LineSent = {readonly words: string; readonly playersBefore: number};
+type Counted = {readonly playersBefore: number; readonly isInPart: boolean};
+
+export type LineSent = {readonly words: string; readonly counted: Counted};
 
 export type WhyNotSaid = WhyNotTaken | 'unheard';
 
 type Sent = {
   readonly line: LineSent;
+  readonly counted: Counted;
   readonly stands: 'out' | 'taken' | 'notSaid';
   readonly whyNot?: WhyNotSaid;
 };
@@ -21,14 +24,17 @@ const typing = (held: Saying, typed: string): Saying => ({...held, typed});
 
 const playersIn = (lines: Lines): number => lines.filter(({by}) => by === 'player').length;
 
-const lineAfter = (lines: Lines, words: string): LineSent => ({words, playersBefore: playersIn(lines)});
+const countedIn = ({lines, missing}: Chat): Counted => ({playersBefore: playersIn(lines), isInPart: has(missing)});
 
-const sending = (held: Saying, line: LineSent): Saying => ({...held, sent: {line, stands: 'out'}});
+const lineAfter = (chat: Chat, words: string): LineSent => ({words, counted: countedIn(chat)});
+
+const sending = (held: Saying, line: LineSent): Saying =>
+  ({...held, sent: {line, counted: line.counted, stands: 'out'}});
 
 // Lichess's answer to one line can come after that line did, when the next is already out
-const answered = (held: Saying, {line, ...told}: Sent): Saying => maybe(held.sent)
+const answered = (held: Saying, {line, ...told}: Omit<Sent, 'counted'>): Saying => maybe(held.sent)
   .mBind(sent => maybe(sent.line === line ? sent : undefined))
-  .map((): Saying => ({...held, sent: {line, ...told}})).orElse(held);
+  .map(({counted}): Saying => ({...held, sent: {line, counted, ...told}})).orElse(held);
 
 const taken = (held: Saying, line: LineSent): Saying => answered(held, {line, stands: 'taken'});
 
@@ -38,13 +44,19 @@ const notTaken = (held: Saying, line: LineSent, whyNot: WhyNotTaken): Saying =>
 const isWaitedFor = ({sent}: Saying): boolean => maybe(sent).map(({stands}) => stands === 'taken').orElse(false);
 
 const unheard = (held: Saying): Saying => maybe(isWaitedFor(held) ? held.sent : undefined)
-  .map(({line}): Saying => ({...held, sent: {line, stands: 'notSaid', whyNot: 'unheard'}})).orElse(held);
+  .map((sent): Saying => ({...held, sent: {...sent, stands: 'notSaid', whyNot: 'unheard'}})).orElse(held);
 
 // Lichess says ok to a line it drops, and may change the words of one it keeps (ChatApi.scala, lichess-org/lila),
 // so a line has arrived only once the chat holds one more of the player's
-const heard = (held: Saying, lines: Lines): Saying => maybe(held.sent)
-  .mBind(({line}) => maybe(playersIn(lines) > line.playersBefore ? line : undefined))
-  .map(({words}): Saying => ({typed: held.typed.trim() === words ? '' : held.typed})).orElse(held);
+const isArrivedIn = ({lines}: Chat, {counted}: Sent): boolean => playersIn(lines) > counted.playersBefore;
+
+// Lichess's whole answer can hold lines the player said before the page knew of them, so the count starts again there
+const isTheFirstWhole = ({missing}: Chat, {counted}: Sent): boolean => counted.isInPart && not(has(missing));
+
+const heard = (held: Saying, chat: Chat): Saying => maybe(held.sent).map((sent): Saying => {
+  if (isTheFirstWhole(chat, sent)) return {...held, sent: {...sent, counted: countedIn(chat)}};
+  return isArrivedIn(chat, sent) ? {typed: held.typed.trim() === sent.line.words ? '' : held.typed} : held;
+}).orElse(held);
 
 const isOut = ({sent}: Saying): boolean => maybe(sent).map(({stands}) => stands !== 'notSaid').orElse(false);
 
