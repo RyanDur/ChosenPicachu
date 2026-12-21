@@ -59,7 +59,8 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const typed = maybe(unwritten).orElse(written);
   const search = typed.trim();
   const page = search === written ? pageAsked : 1;
-  const mayAskForThese = mayAsk && search === written;
+  const isWritten = search === written;
+  const mayAskForThese = mayAsk && isWritten;
   const shown = mayAskForThese ? friendPages.opened(friendsKnown.matching(known, search), page).shown : [];
   const found = mayAskForThese ? friendsKnown.notFollowedYet(known, search) : [];
   const mayFind = mayAskForThese && known.listing.type === 'listed' && playersOnLichess.canBeSearchedFor(written);
@@ -155,7 +156,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const types = (text: string): void => tells(friendsKnown.typed(text));
 
   return <TheFriends.Provider value={{
-    known, typed, search, page, follow, types, leavesTheSearch: writes
+    known, typed, search, isWritten, page, follow, types, leavesTheSearch: writes
   }}>
     {children}
   </TheFriends.Provider>;
