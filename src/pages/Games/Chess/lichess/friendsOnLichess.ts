@@ -101,6 +101,7 @@ const theirs = schema.object({required: {following: schema.boolean}});
 const whyNotFollowed: Partial<Record<HTTPError, WhyNotFollowed>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
   [HTTPError.FORBIDDEN]: 'notPermitted',
+  [HTTPError.NOT_FOUND]: 'notAdded',
   [HTTPError.TOO_MANY_REQUESTS]: 'notNow'
 };
 
