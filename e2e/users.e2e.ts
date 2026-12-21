@@ -16,18 +16,18 @@ const ada: Person = {
 test('a new person cannot be added without a first name', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
-  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
 
   await users.add({...ada, firstName: ''});
 
   await expect(users.firstName).toBeFocused();
-  await expect(users.names.filter({hasText: ada.lastName})).toHaveCount(0);
+  await expect(users.rowsNamed(ada.lastName)).toHaveCount(0);
 });
 
 test('a person added on the users page still stands in the roster after leaving and coming back', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
-  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
 
   await users.add(ada);
   await expect(users.rowOf(ada)).toBeVisible();
@@ -39,7 +39,7 @@ test('a person added on the users page still stands in the roster after leaving 
 test('focus stays on Add after a confirmed add', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
-  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
 
   await users.addByKey(ada);
 
@@ -51,19 +51,19 @@ test('focus stays on Add after a confirmed add', async ({page}) => {
 test('a refresh brings new people to the users page', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
-  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
   const before = await users.names.allTextContents();
 
   await page.reload();
 
-  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
   await expect(users.names).not.toHaveText(before);
 });
 
 test('a person in the roster drags to a new seat once the roster has arrived, and the move is said by name', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
-  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
   const {roster} = users;
   const [first, second, third, ...rest] = await roster.rowOrder();
   await roster.listenToTheMoveReport();
@@ -77,7 +77,7 @@ test('a person in the roster drags to a new seat once the roster has arrived, an
 test('an arrow on age\'s resize handle in the roster widens age', {tag: '@desktop'}, async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
-  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
   const {roster} = users;
   await roster.focusHandle('age');
   const before = await roster.announcedShare('age');
@@ -90,8 +90,8 @@ test('an arrow on age\'s resize handle in the roster widens age', {tag: '@deskto
 test('following View in a row\'s actions closes the actions and shows that person in the form', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
-  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
-  const viewed = await users.names.first().textContent();
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  const viewed = await users.firstInTheRoster.textContent();
 
   await users.viewTheFirstRow();
 
@@ -102,8 +102,8 @@ test('following View in a row\'s actions closes the actions and shows that perso
 test('editing a person and going Back shows that person as stored', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
-  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
-  const stored = await users.names.first().textContent();
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  const stored = await users.firstInTheRoster.textContent();
   await users.viewTheFirstRow();
   await users.editTheShownPerson();
   await users.firstName.fill('Unsaved');
@@ -127,7 +127,7 @@ test.describe('a reader on an iPhone or an iPad in split view', {tag: ['@iPhone'
   test('scrolling the roster sideways reaches its last column', async ({page}) => {
     const users = usersPage(page);
     await page.goto('users');
-    await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
+    await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
 
     await users.pointAtTheRoster();
 
@@ -135,7 +135,7 @@ test.describe('a reader on an iPhone or an iPad in split view', {tag: ['@iPhone'
     await expect(async () => {
       await users.scrollSideways();
 
-      await expect(users.columns.last()).toBeInViewport({ratio: 0.5, timeout: 500});
+      await expect(users.lastColumn).toBeInViewport({ratio: 0.5, timeout: 500});
     }).toPass({timeout: assertionPatience});
   });
 
@@ -158,11 +158,11 @@ test('a users page reloaded past its worker is taken back by it', async ({page, 
   test.skip(browserName !== 'chromium', 'only Chromium offers a reload that leaves the page uncontrolled while its worker stays active, so Firefox and WebKit hold no pin for the reclaim');
   const users = usersPage(page);
   await page.goto('users');
-  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
 
   await users.reloadPastItsWorker();
 
-  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
 });
 
 test('the users page gives up on a worker script that never answers and says the users server could not be reached', async ({page, browserName}) => {

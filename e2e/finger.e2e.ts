@@ -70,7 +70,7 @@ const raisesABanner = async (page: Page): Promise<void> => {
 const opensEveryFoldOnTheRecord = async (page: Page): Promise<void> => {
   await page.goto('record/');
   const record = recordPage(page);
-  await expect(record.timelineStories.first()).toBeVisible();
+  await expect(record.timelineStory(1)).toBeVisible();
   await expect(record.researchFold).toBeVisible();
 
   expect(await finger.foldsLeftShut(page, [...await record.timelineStories.all(), record.researchFold]))

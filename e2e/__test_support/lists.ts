@@ -66,6 +66,7 @@ export const sortableList = (page: Page) => {
   };
   return {
     items,
+    firstItem: items.first(),
     seats: (): Promise<string[]> => items.allInnerTexts(),
     item: seatOf,
     grip: gripNamed,

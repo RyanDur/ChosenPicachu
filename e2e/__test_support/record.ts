@@ -5,6 +5,8 @@ const researchFoldOn = (page: Page): Locator => page.getByRole('region', {name: 
 export const recordPage = (page: Page) => ({
   title: page.getByRole('heading', {name: 'The record', level: 1}),
   linkToTheDemos: page.getByRole('link', {name: 'the accordions', exact: true}),
+  timelineStory: (place: number): Locator => page.getByRole('list', {name: 'the timeline'}).getByRole('group')
+    .filter({has: page.getByText('the fuller story')}).nth(place - 1),
   timelineStories: page.getByRole('list', {name: 'the timeline'}).getByRole('group').filter({has: page.getByText('the fuller story')}),
   moment: (title: string): Locator => page.getByRole('list', {name: 'the timeline'}).getByRole('listitem').filter({has: page.getByRole('heading', {name: title, exact: true}), hasNot: page.getByRole('list')}),
   year: (year: string): Locator => page.getByRole('list', {name: 'the timeline'}).getByRole('listitem').filter({has: page.getByRole('list', {name: year})}),
