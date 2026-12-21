@@ -13,10 +13,12 @@ export const menuBeside = (page: Page) => {
   const list = exhibit.getByRole('list', {name: 'Sort by', exact: true});
   const littlePage = exhibit.getByRole('region', {name: 'The little page', exact: true});
   const bringSortByTo = async (aboveTheBottom: number): Promise<void> => {
-    await exhibit.getByRole('heading').hover();
-    await wheelsAway(page, async () => {
-      const {y, height} = await boxOf(sortBy);
-      return y + height - (inTheWindow.heightOf(page) - aboveTheBottom);
+    await wheelsAway(page, {
+      points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
+      stillToScroll: async () => {
+        const {y, height} = await boxOf(sortBy);
+        return y + height - (inTheWindow.heightOf(page) - aboveTheBottom);
+      }
     });
   };
   return {
@@ -37,8 +39,10 @@ export const menuBeside = (page: Page) => {
     },
     wheelsDownTheLittlePage: async (by: number): Promise<void> => {
       const from = (await boxOf(sortBy)).y;
-      await littlePage.hover({position: {x: 4, y: 4}});
-      await wheelsAway(page, async () => (await boxOf(sortBy)).y - (from - by));
+      await wheelsAway(page, {
+        points: () => littlePage.hover({position: {x: 4, y: 4}}),
+        stillToScroll: async () => (await boxOf(sortBy)).y - (from - by)
+      });
     },
     listTopOffItsButton: async (): Promise<number> => {
       const [button, shown] = [await boxOf(sortBy), await boxOf(list)];

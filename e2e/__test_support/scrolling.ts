@@ -17,21 +17,24 @@ export const clickWhereItIs = async (page: Page, target: Locator): Promise<void>
 export const twoFramesLater = (page: Page): Promise<unknown> =>
   page.evaluate(() => new Promise(drawn => requestAnimationFrame(() => requestAnimationFrame(drawn))));
 
-const onceItStops = async (page: Page, left: () => Promise<number>): Promise<number> => {
-  const before = await left();
+const onceItStops = async (page: Page, stillToScroll: () => Promise<number>): Promise<number> => {
+  const before = await stillToScroll();
   await twoFramesLater(page);
-  const now = await left();
-  return now === before ? now : onceItStops(page, left);
+  const now = await stillToScroll();
+  return now === before ? now : onceItStops(page, stillToScroll);
 };
 
+// Firefox scrolls no more than about a page for one turn of the wheel
 const turns = 5;
 
-// Firefox scrolls no more than about a page for one turn of the wheel
-export const wheelsAway = async (page: Page, left: () => Promise<number>): Promise<void> => {
-  for (let turn = 0; turn < turns && Math.abs(await left()) > 1; turn++) {
-    await page.mouse.wheel(0, Math.round(await left()));
-    await onceItStops(page, left);
+type Wheel = {points: () => Promise<void>; stillToScroll: () => Promise<number>};
+
+export const wheelsAway = async (page: Page, {points, stillToScroll}: Wheel): Promise<void> => {
+  for (let turn = 0; turn < turns && Math.abs(await stillToScroll()) > 1; turn++) {
+    await points();
+    await page.mouse.wheel(0, Math.round(await stillToScroll()));
+    await onceItStops(page, stillToScroll);
   }
-  const short = await left();
+  const short = await stillToScroll();
   if (Math.abs(short) > 1) throw new Error(`the wheel stops ${short}px short`);
 };
