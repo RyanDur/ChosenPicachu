@@ -168,6 +168,15 @@ describe('the tables tab’s parts, each on its own page', () => {
       .toEqual([['Let’s build this feature', demosAt('z-index/lets-build-this-feature')]]);
   });
 
+  test('the need’s page should link unions.caseOf to the accordions part that defines it', async () => {
+    render(<TestApp at={theNeedsPage}/>);
+
+    await tablesTab.place();
+
+    expect(demoPage.linksToPageIn(tablesTab.buildsOn(), demosAt('accordions/the-measured-height')))
+      .toEqual([['unions.caseOf', demosAt('accordions/the-measured-height')]]);
+  });
+
   test('the build chosen on the tables tab should carry into the part it opens', async () => {
     render(<TestApp at={demosAt('tables', '?demos-world=vanilla')}/>);
 
