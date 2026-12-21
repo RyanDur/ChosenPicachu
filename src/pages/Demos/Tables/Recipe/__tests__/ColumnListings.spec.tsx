@@ -34,6 +34,15 @@ describe('the code of the part Move a column', () => {
     expect(await appAddress.movedOnFrom(demosAt('tables/column', '?demos-world=vanilla'))).toBe(`${chartPageAt('open-a-socket')}?demos-world=vanilla`);
   });
 
+  test('takes the React reader from unions.caseOf to the accordions part that defines it', async () => {
+    const thePage = demosAt('tables/column');
+    render(<TestApp at={thePage}/>);
+
+    await tablesTab.follow('unions.caseOf');
+
+    expect(await appAddress.movedOnFrom(thePage)).toBe(demosAt('accordions/the-measured-height'));
+  });
+
   test('takes the vanilla reader from has to the z-index part that teaches it', async () => {
     render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
 
