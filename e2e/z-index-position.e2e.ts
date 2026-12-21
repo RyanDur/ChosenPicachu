@@ -62,12 +62,13 @@ test('an absolute Second whose parent has no position is measured from the littl
   await expect.poll(() => exhibit.spotOf('Second')).toEqual({x: 24, y: 16});
 });
 
-test('an absolute Second whose parent is positioned is drawn over First, and scrolls with the page', async ({page}) => {
+test('an absolute Second whose parent is positioned is not measured from the little page’s corner, is drawn over First, and scrolls with the page', async ({page}) => {
   const exhibit = positionExhibit(page);
   await page.goto(address);
   await exhibit.chooses('absolute');
   await expect.poll(exhibit.secondIsOnTopWhereItMeetsFirst).toBe(true);
   const second = await exhibit.spotOf('Second');
+  expect(second).not.toEqual({x: 24, y: 16});
 
   await exhibit.wheelsTheLittlePage(120);
 
