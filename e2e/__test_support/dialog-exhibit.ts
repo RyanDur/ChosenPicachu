@@ -12,7 +12,7 @@ export const dialogExhibit = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The question that holds the page', exact: true});
   const openedWith = pillSwitch(page, 'Open the dialog with');
   const chosenPill = (way: OpenedWith) => page.getByRole('group', {name: 'Open the dialog with', exact: true})
-    .getByRole('radio', {name: way, exact: true, checked: true, includeHidden: true});
+    .getByRole('radio', {name: way, exact: true, checked: true});
   const showsTheWay = (way: OpenedWith): Promise<void> => chosenPill(way).waitFor({state: 'attached'});
   const deleteCard = exhibit.getByRole('button', {name: 'Delete card', exact: true});
   const littlePage = exhibit.getByRole('region', {name: 'The little page', exact: true});

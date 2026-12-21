@@ -3,7 +3,7 @@ import type {Locator, Page} from '@playwright/test';
 export const siteFrame = (page: Page) => {
   const nav = page.getByRole('navigation', {name: 'site', includeHidden: true});
   const title = page.getByRole('heading', {level: 1});
-  const railLink = (name: string) => nav.getByRole('link', {name, exact: true, includeHidden: true});
+  const railLink = (name: string) => nav.getByRole('link', {name, exact: true});
   return {
     nav,
     pageWords: page.getByRole('main'),
