@@ -186,8 +186,9 @@ const plainFold = (page: Page) => {
       await twoFramesLater(page);
     },
     goTo: async (): Promise<void> => {
+      const filled = page.waitForEvent('framenavigated', moved => moved.url() === 'about:srcdoc');
       await page.goto(measuredHeightPage);
-      await panel.waitFor({state: 'attached'});
+      await (await filled).waitForLoadState();
     },
     textBelowItsPanel: (): Promise<number> => textBelow(panel, text),
     textBelowTheFrame: (): Promise<number> => textBelow(frame, text)
