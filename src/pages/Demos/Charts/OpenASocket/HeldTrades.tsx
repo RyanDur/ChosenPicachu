@@ -63,8 +63,9 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
         state from the old state and the action, and this one names the
         batch <code className="monospaced">arrived</code>. <code
         className="monospaced">unions.someCaseOf</code> reads the action’s <code
-        className="monospaced">type</code> and runs the case named for it, and leaves the state as it was when the
-        action has no case. <code className="monospaced">cap</code> keeps the
+        className="monospaced">type</code> and runs the case named for it. It answers nothing when the action has no
+        case, and <code className="monospaced">orElse</code> then keeps the trades as they
+        were. <code className="monospaced">cap</code> keeps the
         newest {capWritten} trades for the charts to draw, the number the result above keeps. The same store also
         holds every trade of the last hour, and the last delivery, how many trades it held and the newest of them,
         for the Tables tab’s live table.</PieceNote>

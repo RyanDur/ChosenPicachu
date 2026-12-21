@@ -124,12 +124,13 @@ const storePieces = <>
     ]}/></PieceCode>
     <PieceNote when="Runs on every action.">The <Term word="reducer">reducer</Term> takes the trades as they were
       and an action, and returns the trades as they now are. <code className="monospaced">unions.someCaseOf</code> reads
-      the action’s <code className="monospaced">type</code> and runs the case named for it, and leaves the trades as
-      they were when the action has no case. New trades join the stream, and the store keeps the last
-      delivery, how many trades came and the newest, for the path above the table. The recent past arrives, is
-      refused or is never asked for. Each of the three also records that the recent past has settled since the last
-      delivery, and the next delivery clears it. <code className="monospaced">settled</code> keeps the last hour, and
-      counts the session’s older trades as one tally.</PieceNote>
+      the action’s <code className="monospaced">type</code> and runs the case named for it. It answers nothing when the
+      action has no case, and <code className="monospaced">orElse</code> then keeps the trades as they were. New trades
+      join the stream, and the store keeps the last delivery, how many trades came and the newest, for the path above
+      the table. The recent past arrives, is refused or is never asked for. Each of the three also records that the
+      recent past has settled since the last delivery, and the next delivery clears
+      it. <code className="monospaced">settled</code> keeps the last hour, and counts the session’s older trades as one
+      tally.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
