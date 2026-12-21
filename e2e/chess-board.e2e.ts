@@ -1,6 +1,6 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, boxOf, chessMoves, openAChessGame, pressTab, withoutHttps} from './__test_support';
+import {chessGame, boxOf, openAChessGame, pressTab, withoutHttps} from './__test_support';
 
 const whiteMovesAPawn = async (page: Page): Promise<void> => {
   await chessGame.squareSaying(page, 'e2, white pawn').click();
@@ -236,7 +236,7 @@ test('a player who picks up a rook sees where it can go, and takes a piece it ca
 test('two players read their first two moves as one row of the score sheet', async ({page}) => {
   await openAChessGame(page);
 
-  await chessMoves.pressed(chessGame.board(page), /^g1,/, /^f3,/, /^e7,/, /^e5,/);
+  await chessGame.presses(page, 'g1', 'f3', 'e7', 'e5');
 
   await expect(chessGame.scored(page, 1, 'Nf3')).toBeVisible();
   await expect(chessGame.scored(page, 1, 'e5')).toBeVisible();
@@ -244,16 +244,16 @@ test('two players read their first two moves as one row of the score sheet', asy
 
 test('a player who takes a pawn reads the capture on the score sheet', async ({page}) => {
   await openAChessGame(page);
-  await chessMoves.pressed(chessGame.board(page), /^g1,/, /^f3,/, /^e7,/, /^e5,/);
+  await chessGame.presses(page, 'g1', 'f3', 'e7', 'e5');
 
-  await chessMoves.pressed(chessGame.board(page), /^f3,/, /^e5,/);
+  await chessGame.presses(page, 'f3', 'e5');
 
   await expect(chessGame.scored(page, 2, 'Nxe5')).toBeVisible();
 });
 
 test('a player whose pawn reaches the last row chooses what it becomes', async ({page}) => {
   await openAChessGame(page);
-  await chessMoves.whiteReachesTheLastRow(chessGame.board(page));
+  await chessGame.whiteReachesTheLastRow(page);
 
   await chessGame.becomes(page, 'Queen');
 
@@ -264,7 +264,7 @@ test('a player whose pawn reaches the last row chooses what it becomes', async (
 test('a player takes back a pawn’s move to the last row, and is back on the pawn each way', async ({page}) => {
   await openAChessGame(page);
   const pawn = chessGame.piece(page, 'b7, white pawn');
-  await chessMoves.whiteReachesTheLastRow(chessGame.board(page));
+  await chessGame.whiteReachesTheLastRow(page);
 
   await chessGame.promotionChoice(page, 'Take the move back').click();
   await expect(pawn).toBeFocused();
@@ -282,7 +282,7 @@ test.describe('a move in words', () => {
 
   const afterAKnightMove = async (page: Page): Promise<void> => {
     await openAChessGame(page);
-    await chessMoves.pressed(chessGame.board(page), /^g1,/, /^f3,/);
+    await chessGame.presses(page, 'g1', 'f3');
   };
 
   test('a player who points at a move reads it in words', async ({page}) => {

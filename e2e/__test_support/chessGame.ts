@@ -1,11 +1,16 @@
 import type {Locator, Page} from '@playwright/test';
-import {chessMoves} from './chess-moves';
 
 const board = (page: Page): Locator => page.getByRole('group', {name: 'The board'});
 
 const piece = (page: Page, name: string): Locator => board(page).getByRole('button', {name, exact: true});
 
 const squareSaying = (page: Page, words: string | RegExp): Locator => board(page).getByRole('button', {name: words});
+
+const square = (page: Page, name: string): Locator => board(page).getByRole('button', {name: new RegExp(`^${name},`)});
+
+const presses = async (page: Page, ...squares: readonly string[]): Promise<void> => {
+  for (const name of squares) await square(page, name).click();
+};
 
 const promotion = (page: Page): Locator => page.getByRole('dialog', {name: 'The pawn becomes a'});
 
@@ -42,7 +47,10 @@ export const chessGame = {
   board,
   squares: (page: Page): Locator => board(page).getByRole('button'),
   squareSaying,
-  square: (page: Page, name: string): Locator => board(page).getByRole('button', {name: new RegExp(`^${name},`)}),
+  square,
+  presses,
+  whiteReachesTheLastRow: (page: Page): Promise<void> => presses(page,
+    'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6', 'b7', 'b8'),
   stepsUnderTheBoard,
   everyStepUnderTheBoard: (page: Page): Locator => stepsUnderTheBoard(page).getByRole('button'),
   stepUnderTheBoard: (page: Page, name: string): Locator => stepsUnderTheBoard(page).getByRole('button', {name}),
@@ -84,11 +92,11 @@ export const chessGame = {
   acceptsTheDraw: (page: Page): Promise<void> => movesCard(page).getByRole('button', {name: 'Accept'}).click(),
   clock: (page: Page, name: string): Locator => page.getByRole('timer', {name}),
   blackAnswers: async (page: Page): Promise<void> => {
-    await chessMoves.pressed(board(page), /^e7,/, /^e5,/);
+    await presses(page, 'e7', 'e5');
     await piece(page, 'e5, black pawn').waitFor();
   },
   whiteOpens: async (page: Page): Promise<void> => {
-    await chessMoves.pressed(board(page), /^e2,/, /^e4,/);
+    await presses(page, 'e2', 'e4');
     await piece(page, 'e4, white pawn').waitFor();
     await page.waitForURL(address => address.searchParams.get('games-board') !== 'new');
   },
