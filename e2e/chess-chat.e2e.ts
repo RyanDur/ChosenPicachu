@@ -34,3 +34,21 @@ test('a player answers their opponent and goes on typing', async ({page, context
   await expect(gameChat.message(page)).toHaveValue('');
   await expect(gameChat.message(page)).toBeFocused();
 });
+
+test('a player reading earlier lines stays there until they send one of their own', async ({page, context}) => {
+  const {game, lines} = await opensAGameWhereTheOpponentSaidHi(page, context);
+  const said = Array.from({length: 30}, (_, at) => `line ${at + 1}`);
+  said.forEach(words => game.says(words));
+  await expect(lines).toHaveCount(31);
+  await lines.first().scrollIntoViewIfNeeded();
+  await expect(lines.last()).not.toBeInViewport();
+  await gameChat.types(page, '   ');
+
+  await gameChat.pressesEnter(page);
+
+  await expect(lines.first()).toBeInViewport();
+  await gameChat.types(page, 'good luck');
+  await gameChat.pressesEnter(page);
+  await expect(lines.last()).toHaveText(/you\s*good luck/);
+  await expect(lines.last()).toBeInViewport();
+});

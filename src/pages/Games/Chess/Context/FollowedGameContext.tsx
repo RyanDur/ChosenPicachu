@@ -51,9 +51,12 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
 
   const sendWaits = isAwaited || saying.isOut(line);
 
+  const words = line.typed.trim();
+
+  const canBeSent = not(sendWaits || words === '');
+
   const says = (): void => {
-    const words = line.typed.trim();
-    if (sendWaits || words === '') return;
+    if (not(canBeSent)) return;
     const sent = saying.lineAfter(maybe(chat).orElse({lines: []}), words);
     dispatch(following.lineSent({id, player}, sent));
     saysInTheGame({id, words})
@@ -64,6 +67,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const theLine = {
     typed: line.typed,
     sendWaits,
+    canBeSent,
     notSaid: saying.whyNot(line).map(notSaid.said).orElse(''),
     types: (words: string) => dispatch(following.lineTyped({id, player}, words)),
     says
