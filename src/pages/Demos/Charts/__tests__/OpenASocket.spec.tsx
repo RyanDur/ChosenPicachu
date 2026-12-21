@@ -350,7 +350,8 @@ describe('the open a socket part', () => {
       ['How the last batch goes', 'Runs when 1,500 trades are held, and when the feed closes on its own.'],
       ['What is thrown away', 'Runs when the reader leaves the demos.'],
       ['The store changes only when it’s sent an action, a record of what happened, here tradesArrived with the batch',
-        'Runs on every action.']
+        'Runs on every action.'],
+      ['This case names the batch arrived', 'Runs each time a batch reaches the store.']
     ]);
   });
 
