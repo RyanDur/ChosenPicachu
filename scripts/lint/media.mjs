@@ -127,7 +127,7 @@ const isASizeFeature = group => {
 const namedBreakpointsName = 'chosen/named-breakpoints';
 const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsName, {
   /** @param {string} breakpoint */
-  stray: breakpoint => `${breakpoint} is not a named breakpoint in spacing.css; name it there and add the name to breakpointNames in scripts/lint/media.mjs, or list it as this sheet's own breakpoint`,
+  stray: breakpoint => `${breakpoint} is not a named breakpoint in spacing.css; name it there and add the name to widthNames or heightNames in scripts/lint/media.mjs, or list it as this sheet's own breakpoint`,
   /** @param {string} breakpoint */
   unused: breakpoint => `${breakpoint} is listed as this sheet's own breakpoint, and the sheet no longer breaks at it; take it off the list`,
   /** @param {string} sheet */
