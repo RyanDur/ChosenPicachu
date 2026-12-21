@@ -128,6 +128,26 @@ describe('reading what is said in a game', () => {
     expect(await gameChat.says('Lichess sent something unreadable, so earlier lines may be missing.')).toBeVisible();
   });
 
+  test('should say the sign-in has ended when Lichess refuses it for the chat', async () => {
+    const {chat} = await opensTheGame();
+
+    await chat.refuses(1, 401);
+
+    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+  });
+
+  test('should say the sign-in has ended when Lichess refuses it for the account', async () => {
+    const browser = signIn.siteBrowser();
+    server.use(http.get(`${lichess}/api/account`, () => new HttpResponse(null, {status: 401})));
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    const streams = lichessGame.streamsAt(lichess);
+    signIn.gamesAt(board, signIn.asItIs, browser);
+
+    (await streams.live()).sends(lichessGame.full('', {opponent: lichessGame.person}));
+
+    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+  });
+
   test('should be what hiding the details hides, with the moves', async () => {
     const {chat} = await opensTheGame();
 
@@ -183,6 +203,14 @@ describe('reading the chat in a second tab', () => {
 
     await chat.answers(1, [line('iris_mori', 'hi')]);
     expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
+  });
+
+  test('should say the sign-in has ended when Lichess refuses it for the chat', async () => {
+    const {chat} = await opensASecondTab();
+
+    await chat.refuses(1, 401);
+
+    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
   });
 
   test('should say where new lines arrive', async () => {
