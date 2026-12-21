@@ -2,7 +2,8 @@
 # Exit 2 refuses the write and hands Claude the reason. A command can still write anywhere: its text doesn't say where, and only Claude Code's sandbox holds that.
 [ -n "$CI" ] && exit 0
 command -v jq >/dev/null || exit 0
-file=$(jq -r '.tool_input.file_path // .tool_input.notebook_path // empty')
+input=$(cat)
+file=$(jq -r '.tool_input.file_path // .tool_input.notebook_path // empty' <<<"$input")
 [ -n "$file" ] || exit 0
 cd "$CLAUDE_PROJECT_DIR" 2>/dev/null || exit 0
 folder=$(dirname "$file")
@@ -11,7 +12,8 @@ top=$(git -C "$folder" rev-parse --show-toplevel 2>/dev/null) || exit 0
 shared() { (cd "$1" && cd "$(git rev-parse --git-common-dir)" && pwd -P); }
 # a session's own worktrees share its git folder, and another checkout has one of its own
 [ "$(shared "$top")" = "$(shared .)" ] && exit 0
-for scratch in "${TMPDIR:-/tmp}" /tmp; do
+for scratch in "${TMPDIR:-/tmp}" "$(jq -r '.scratchpad_dir // empty' <<<"$input")"; do
+  [ -n "$scratch" ] || continue
   scratch=$(cd "$scratch" 2>/dev/null && pwd -P) || continue
   case "$top/" in "$scratch"/*) exit 0 ;; esac
 done
