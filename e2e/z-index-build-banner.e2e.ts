@@ -26,7 +26,7 @@ test('with nothing set, Save opens the banner in the middle of the window', asyn
   await exhibit.saves();
 
   await expect(exhibit.banner).toBeVisible();
-  await expect.poll(exhibit.centeredInTheWindow).toBe(true);
+  await expect.poll(exhibit.placeInTheWindow).toEqual({down: 'middle', across: 'middle'});
 });
 
 test('with a side set, Save opens the banner in the middle of the window', async ({page}) => {
@@ -38,7 +38,7 @@ test('with a side set, Save opens the banner in the middle of the window', async
   await exhibit.saves();
 
   await expect(exhibit.banner).toBeVisible();
-  await expect.poll(exhibit.centeredInTheWindow).toBe(true);
+  await expect.poll(exhibit.placeInTheWindow).toEqual({down: 'middle', across: 'middle'});
 });
 
 test('with the bottom right place chosen, Save lands the banner at the window’s bottom right corner', async ({page}) => {
@@ -50,7 +50,7 @@ test('with the bottom right place chosen, Save lands the banner at the window’
   await exhibit.saves();
 
   await expect(exhibit.banner).toBeVisible();
-  await expect.poll(exhibit.atTheBottomRight).toBe(true);
+  await expect.poll(exhibit.placeInTheWindow).toEqual({down: 'bottom', across: 'right'});
 });
 
 test('with a place chosen, picking the middle opens the banner in the middle of the window again', async ({page}) => {
@@ -62,7 +62,7 @@ test('with a place chosen, picking the middle opens the banner in the middle of 
   await exhibit.saves();
 
   await expect(exhibit.banner).toBeVisible();
-  await expect.poll(exhibit.centeredInTheWindow).toBe(true);
+  await expect.poll(exhibit.placeInTheWindow).toEqual({down: 'middle', across: 'middle'});
 });
 
 test('pressing the middle while the banner already lands there adds no step for Back to undo', async ({page}) => {
@@ -344,12 +344,14 @@ test('with one banner up, choosing “below” and pressing Save adds a second b
   await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
 });
 
-test('with two banners up, a press in the gap between them lands on the window’s bar beneath', async ({page}) => {
+test('with two banners up, a press in the gap between them reaches the button beneath', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   await exhibit.saves();
   await exhibit.saves();
 
-  await expect.poll(exhibit.aPressBetweenTheFirstTwoBannersLandsOnTheWindowsBar).toBe(true);
+  await exhibit.pressesToTheRightThroughTheGapBetweenTheFirstTwoBanners();
+
+  await expect(exhibit.toTheRight).toHaveAttribute('aria-pressed', 'true');
 });

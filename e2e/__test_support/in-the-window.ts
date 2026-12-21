@@ -1,18 +1,28 @@
-import type {Locator} from '@playwright/test';
+import type {Locator, Page} from '@playwright/test';
+import {maybe} from '@ryandur/sand';
+import {boxOf} from './box';
 
-const centered = (shown: Locator): Promise<boolean> => shown.evaluate(element => {
-  const {left, right, top, bottom} = element.getBoundingClientRect();
-  const {clientWidth, clientHeight} = document.documentElement;
-  const offCenter = (low: number, high: number, length: number): number => Math.abs((low + high) / 2 - length / 2);
-  return offCenter(left, right, clientWidth) <= 1 && offCenter(top, bottom, clientHeight) <= 1;
-});
+const aScrollbar = 16;
 
-const atTheBottomRight = (shown: Locator): Promise<boolean> => shown.evaluate(element => {
-  const {left, right, top, bottom} = element.getBoundingClientRect();
-  const {clientWidth, clientHeight} = document.documentElement;
-  return clientWidth - right < left && clientHeight - bottom < top;
-});
+const nearer = <Edge extends string>(first: Edge, last: Edge, toTheFirst: number, toTheLast: number): Edge | 'middle' => {
+  if (Math.abs(toTheFirst - toTheLast) <= aScrollbar) return 'middle';
+  return toTheFirst < toTheLast ? first : last;
+};
 
-type InTheWindow = {centered: typeof centered; atTheBottomRight: typeof atTheBottomRight};
+type Place = {down: 'top' | 'middle' | 'bottom'; across: 'left' | 'middle' | 'right'};
 
-export const inTheWindow: InTheWindow = {centered, atTheBottomRight};
+const heightOf = (page: Page): number => maybe(page.viewportSize()).map(({height}) => height).orElse(0);
+
+const placeOf = async (page: Page, shown: Locator): Promise<Place> => {
+  await shown.waitFor();
+  const {x, y, width, height} = await boxOf(shown);
+  const wide = maybe(page.viewportSize()).map(size => size.width).orElse(0);
+  return {
+    down: nearer('top', 'bottom', y, heightOf(page) - (y + height)),
+    across: nearer('left', 'right', x, wide - (x + width))
+  };
+};
+
+type InTheWindow = {placeOf: typeof placeOf; heightOf: typeof heightOf};
+
+export const inTheWindow: InTheWindow = {placeOf, heightOf};
