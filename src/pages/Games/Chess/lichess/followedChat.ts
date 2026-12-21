@@ -3,6 +3,7 @@ import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {ChatChange, chatChange} from './chatChange';
 import {gameChat, Learned, Said} from './gameChat';
+import {patience} from './patience';
 import {whyLinesMissing, WhyLinesMissing} from './whyLinesMissing';
 import {WhyNotKnown} from './whyNotKnown';
 
@@ -15,7 +16,7 @@ export type ChatHeard = {
 };
 
 type Asked = {
-  readonly reads: () => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
+  readonly reads: (waiting: AbortSignal) => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
   readonly tell: (heard: ChatHeard) => void;
   readonly leaving: AbortSignal;
 };
@@ -26,7 +27,7 @@ type Chat = {
   readonly lines: readonly Learned[];
   readonly heardWhileAsking: readonly Learned[];
   readonly nextLearned: number;
-  readonly isAsking: boolean;
+  readonly waiting?: AbortSignal;
   readonly isOutdated: boolean;
   readonly isWhole: boolean;
   readonly isWithheld: boolean;
@@ -34,7 +35,7 @@ type Chat = {
 };
 
 const initial: Chat = {
-  lines: [], heardWhileAsking: [], nextLearned: 0, isAsking: false, isOutdated: false, isWhole: false, isWithheld: false
+  lines: [], heardWhileAsking: [], nextLearned: 0, isOutdated: false, isWhole: false, isWithheld: false
 };
 
 type Matching = {
@@ -58,12 +59,12 @@ const afterTheLast = (lines: readonly Learned[], nextLearned: number): number =>
   Math.max(nextLearned, ...lines.map(({learned}) => learned + 1));
 
 const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, 'type', {
-  asked: (): Chat => ({...chat, isAsking: true, isOutdated: false}),
+  asked: ({waiting}): Chat => ({...chat, waiting, isOutdated: false}),
   outdated: (): Chat => ({...chat, isOutdated: true}),
   heard: ({said}): Chat => {
     const heard: Learned = {...said, learned: chat.nextLearned};
     const nextLearned = chat.nextLearned + 1;
-    return chat.isAsking
+    return is(chat.waiting)
       ? {...chat, heardWhileAsking: [...chat.heardWhileAsking, heard], nextLearned}
       : {...chat, lines: [...chat.lines, heard], nextLearned};
   },
@@ -92,16 +93,7 @@ const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, '
 export const followedChat = ({reads, tell, leaving}: Asked): FollowedChat => {
   const chat = store<Chat, ChatChange>({slice: {initial, reduce}});
 
-  const unlessLeft = <T>(goesOn: (heard: T) => void) => (heard: T): void => {
-    if (not(leaving.aborted)) goesOn(heard);
-  };
-
-  const answered = (lines: readonly Said[]): void => {
-    chat.dispatch(chatChange.answered(lines));
-    // a line that came while Lichess was asked may be in its answer or not, and nothing tells the two apart
-    if (chat.state.isOutdated) return asks();
-    tell({lines: chat.state.lines});
-  };
+  const isStillWaiting = (waiting: AbortSignal): boolean => not(leaving.aborted) && chat.state.waiting === waiting;
 
   const refused = (why: WhyNotWhole | 'withheld'): void => {
     if (whyLinesMissing.isOne(why)) {
@@ -111,10 +103,31 @@ export const followedChat = ({reads, tell, leaving}: Asked): FollowedChat => {
     chat.dispatch(chatChange.refused());
   };
 
+  const asksWithin = (waiting: AbortSignal): void => {
+    chat.dispatch(chatChange.asked(waiting));
+    reads(waiting)
+      .onSuccess(lines => {
+        if (isStillWaiting(waiting)) answered(lines, waiting);
+      })
+      .onFailure(why => {
+        if (isStillWaiting(waiting)) refused(why);
+      });
+  };
+
+  const answered = (lines: readonly Said[], waiting: AbortSignal): void => {
+    chat.dispatch(chatChange.answered(lines));
+    // a line that came while Lichess was asked may be in its answer or not, and nothing tells the two apart
+    if (chat.state.isOutdated) return asksWithin(waiting);
+    tell({lines: chat.state.lines});
+  };
+
   const asks = (): void => {
-    if (chat.state.isAsking) return chat.dispatch(chatChange.outdated());
-    chat.dispatch(chatChange.asked());
-    reads().onSuccess(unlessLeft(answered)).onFailure(unlessLeft(refused));
+    if (is(chat.state.waiting)) return chat.dispatch(chatChange.outdated());
+    const waiting = patience.runsOutOnLeaving(patience.whenStaying, leaving);
+    waiting.addEventListener('abort', () => {
+      if (isStillWaiting(waiting)) refused('silent');
+    });
+    asksWithin(waiting);
   };
 
   return {
@@ -124,11 +137,9 @@ export const followedChat = ({reads, tell, leaving}: Asked): FollowedChat => {
     },
     hears: said => {
       chat.dispatch(chatChange.heard(said));
-      const {lines, heardWhileAsking, missing, isWithheld, isWhole} = chat.state;
-      if (not(isWithheld)) tell({
-        lines: [...lines, ...heardWhileAsking], missing, isAwaited: not(isWhole)
-      });
-      if (chat.state.isAsking || not(chat.state.isWhole)) asks();
+      if (is(chat.state.waiting) || not(chat.state.isWhole)) asks();
+      const {lines, heardWhileAsking, missing, isWithheld, waiting} = chat.state;
+      if (not(isWithheld)) tell({lines: [...lines, ...heardWhileAsking], missing, isAwaited: is(waiting)});
     }
   };
 };
