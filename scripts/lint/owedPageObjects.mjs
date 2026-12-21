@@ -9,7 +9,6 @@ export const owedPageObjects = {
     'e2e/charts.e2e.ts',
     'e2e/column-told.e2e.ts',
     'e2e/demo-tabs.e2e.ts',
-    'e2e/feedback.e2e.ts',
     'e2e/fits-the-view.e2e.ts',
     'e2e/focus.e2e.ts',
     'e2e/gallery.e2e.ts',

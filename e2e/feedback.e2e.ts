@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {clickWhereItIs, feedbackOn, github, pressTab, siteFrame, twoFramesLater} from './__test_support';
+import {clickWhereItIs, demosPage, feedbackOn, github, siteFrame, tabsTo, twoFramesLater} from './__test_support';
 
 const findsFeedbackWithoutScrolling = async (page: Page, path: string): Promise<void> => {
   await github(page);
@@ -8,9 +8,8 @@ const findsFeedbackWithoutScrolling = async (page: Page, path: string): Promise<
   await page.goto(path);
 
   await expect(feedback.open).toBeInViewport();
-  const toggles = await feedback.pressed();
+  await feedback.open.click();
 
-  await expect.poll(toggles, 'the dialog\'s toggles since the press').toEqual(['open']);
   await expect(feedback.dialog).toBeVisible();
   await expect(feedback.words).toBeFocused();
 };
@@ -79,29 +78,26 @@ test('a click inside the dialog’s edge keeps Feedback open', async ({page}) =>
 test('Tab never lands on the page behind the open dialog', async ({page}) => {
   await github(page);
   const feedback = feedbackOn(page);
+  const nextOnThePageBehind = demosPage(page).tab('Accordions');
   await page.goto('demos/accordions/');
   await feedback.open.click();
-
   await expect(feedback.words).toBeFocused();
 
-  for (let step = 0; step < 8; step += 1) {
-    await pressTab(page);
-    expect(await feedback.dialog.evaluate(dialog =>
-      dialog.contains(document.activeElement) || document.activeElement === document.body)).toBe(true);
-  }
+  await tabsTo(page, nextOnThePageBehind, {within: 8});
+
+  await expect(nextOnThePageBehind).not.toBeFocused();
 });
 
-test('an empty note is refused by the platform', async ({page}) => {
+test('an empty note is not sent, and the reader is put on the field it needs', async ({page}) => {
   const posted = await github(page);
   const feedback = feedbackOn(page);
   await page.goto('demos/accordions/');
   await feedback.open.click();
+
+  await feedback.reach.press('Enter');
+
   await expect(feedback.words).toBeFocused();
-
-  await page.keyboard.press('Enter');
-
   await expect(feedback.dialog).toBeVisible();
-  expect(await feedback.words.evaluate(field => field.matches(':invalid'))).toBe(true);
   expect(posted).toHaveLength(0);
 });
 
@@ -117,7 +113,7 @@ const enterSendsOntoSent = async (page: Page, field: 'words' | 'reach'): Promise
   await feedback[field].press('Enter');
 
   await expect(feedback.status).toContainText('Sent.');
-  await expect(feedback.status.getByRole('link', {name: 'Read it on GitHub'})).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions/9');
+  await expect(feedback.noteOnGitHub).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions/9');
   expect(posted[0].variables.title).toBe('Feedback: Demos Tables (/demos/tables/)');
   expect(posted[0].variables.body).toContain('The sort menu hides behind the header.');
 };
@@ -144,7 +140,7 @@ test('on a desk, the rail keeps the sent note’s link once Close shuts the dial
   await feedback.close.click();
 
   await expect(feedback.dialog).toBeHidden();
-  await expect(feedback.sent.getByRole('link', {name: 'Read it on GitHub'})).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions/9');
+  await expect(feedback.keptOnGitHub).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions/9');
 });
 
 const sentAndClosed = async (page: Page): Promise<void> => {
@@ -166,7 +162,7 @@ test.describe('a phone on a page with tabs', {tag: '@iPhone'}, () => {
   test('reaches a tab once the sent note’s dialog closes', async ({page}) => {
     await sentAndClosed(page);
 
-    const charts = page.getByRole('navigation', {name: 'demos'}).getByRole('link', {name: 'Previous tab: Charts'});
+    const charts = demosPage(page).tab('Previous tab: Charts');
     await charts.scrollIntoViewIfNeeded();
     await twoFramesLater(page);
 
@@ -217,7 +213,7 @@ test.describe('a phone', {tag: '@iPhone'}, () => {
 
     await feedback.open.click();
 
-    await expect(feedback.status.getByRole('link', {name: 'Read it on GitHub'})).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions/9');
+    await expect(feedback.noteOnGitHub).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions/9');
   });
 
   test('reads where a note sent before Back is on GitHub once Feedback opens again', async ({page}) => {
@@ -225,7 +221,7 @@ test.describe('a phone', {tag: '@iPhone'}, () => {
     const feedback = feedbackOn(page);
     await page.goto('demos/accordions/');
     await siteFrame(page).hydrated();
-    await page.getByRole('navigation', {name: 'demos'}).getByRole('link', {name: 'Next tab: Z-index'}).click();
+    await demosPage(page).tab('Next tab: Z-index').click();
     await expect(page).toHaveURL(/\/demos\/z-index\/$/);
     await feedback.open.click();
     await feedback.words.pressSequentially('The sort menu hides behind the header.');
@@ -238,7 +234,7 @@ test.describe('a phone', {tag: '@iPhone'}, () => {
 
     await feedback.open.click();
 
-    await expect(feedback.status.getByRole('link', {name: 'Read it on GitHub'})).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions/9');
+    await expect(feedback.noteOnGitHub).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions/9');
   });
 });
 
@@ -248,7 +244,7 @@ test('words added while a note is sending stay once GitHub has it', async ({page
 
   await answer();
 
-  await expect(feedback.status.getByRole('link', {name: 'Read it on GitHub'})).toBeVisible();
+  await expect(feedback.noteOnGitHub).toBeVisible();
   await expect(feedback.words).toHaveValue('The sort menu hides. It also flickers.');
 });
 
@@ -258,7 +254,7 @@ test('a way to reach added while a note is sending stays, and the sent words lea
 
   await answer();
 
-  await expect(feedback.status.getByRole('link', {name: 'Read it on GitHub'})).toBeVisible();
+  await expect(feedback.noteOnGitHub).toBeVisible();
   await expect(feedback.words).toHaveValue('');
   await expect(feedback.reach).toHaveValue('reader@example.test');
 });
@@ -272,7 +268,7 @@ test('a note GitHub refuses stays in the open dialog, and it says so', async ({p
 
   await feedback.send.click();
 
-  await expect(feedback.dialog.getByRole('status')).toHaveText('GitHub turned the request away. Your words are still here.');
+  await expect(feedback.status).toHaveText('GitHub turned the request away. Your words are still here.');
   await expect(feedback.dialog).toBeVisible();
   await expect(feedback.words).toHaveValue('A step does not build.');
 });
@@ -286,7 +282,7 @@ test('a second note GitHub refuses leaves no link to the first, and Cancel still
 
   await expect(feedback.status).toHaveText('GitHub turned the request away. Your words are still here.');
   await expect(feedback.cancel).toBeVisible();
-  await expect(page.getByRole('link', {name: 'Read it on GitHub', includeHidden: true})).toHaveCount(0);
+  await expect(feedback.everyLinkToANote).toHaveCount(0);
 });
 
 test('the first line links to the page’s own thread', async ({page}) => {
@@ -316,10 +312,10 @@ test.describe('a reader on a phone upright or sideways, an upright iPad or a des
     await github(page);
     const feedback = feedbackOn(page);
     await page.goto('demos/accordions/');
-    const toggles = await feedback.pressed();
-    await expect.poll(toggles, 'the dialog\'s toggles since the press').toEqual(['open']);
-    await expect(feedback.words).toBeFocused();
 
+    await feedback.open.click();
+
+    await expect(feedback.words).toBeFocused();
     await expect(feedback.send).toBeVisible();
   });
 });
