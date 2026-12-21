@@ -2,6 +2,7 @@ import {http, HttpResponse} from 'msw';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
+import {chatLines} from '../__test_support/chatLines';
 import {lichessChat} from '../__test_support/lichessChat';
 import {lichessGame} from '../__test_support/lichessGame';
 import {followedPlayers} from '../__test_support/followedPlayers';
@@ -311,7 +312,7 @@ describe('the chat of a game against a person', () => {
 
     await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
 
-    await vi.waitFor(() => expect(news).toContainEqual({type: 'chat', lines: [{by: 'opponent', text: 'hi'}]}));
+    await vi.waitFor(() => expect(news).toContainEqual({type: 'chat', lines: [chatLines.said('opponent', 'hi')]}));
     expect(chat.tokens).toEqual(['Bearer lio_old']);
   });
 
@@ -339,7 +340,7 @@ describe('the chat of a game against a person', () => {
     await hearsALineAndAMove(opened);
 
     await vi.waitFor(() => expect(opened.news)
-      .toContainEqual({type: 'chat', lines: [{by: 'opponent', text: 'hi'}], missing: 'silent'}));
+      .toContainEqual({type: 'chat', lines: [chatLines.said('opponent', 'hi')], missing: 'silent'}));
   });
 });
 
@@ -368,7 +369,7 @@ describe('the chat of a game another tab follows', () => {
     await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
 
     await vi.waitFor(() => expect(news).toEqual([
-      {type: 'followedBy', tab: 'another'}, {type: 'chat', lines: [{by: 'opponent', text: 'hi'}]}
+      {type: 'followedBy', tab: 'another'}, {type: 'chat', lines: [chatLines.said('opponent', 'hi')]}
     ]));
   });
 

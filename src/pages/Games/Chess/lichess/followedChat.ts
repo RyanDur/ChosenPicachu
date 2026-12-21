@@ -1,25 +1,26 @@
-import {has, is, not, Result} from '@ryandur/sand';
+import {has, is, maybe, not, Result} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {ChatChange, chatChange} from './chatChange';
-import {gameChat, Said} from './gameChat';
+import {gameChat, Learned, Said} from './gameChat';
 import {whyLinesMissing, WhyLinesMissing} from './whyLinesMissing';
 import {WhyNotKnown} from './whyNotKnown';
 
 export type WhyNotWhole = WhyNotKnown | 'signedOut';
 
-export type ChatHeard = {readonly lines: readonly Said[]; readonly missing?: WhyLinesMissing};
+export type ChatHeard = {readonly lines: readonly Learned[]; readonly missing?: WhyLinesMissing};
 
 type Asked = {
   readonly reads: () => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
   readonly tell: (heard: ChatHeard) => void;
 };
 
-type FollowedChat = {readonly opened: (shown: readonly Said[]) => void; readonly hears: (said: Said) => void};
+type FollowedChat = {readonly opened: (shown: readonly Learned[]) => void; readonly hears: (said: Said) => void};
 
 type Chat = {
-  readonly lines: readonly Said[];
-  readonly heardWhileAsking: readonly Said[];
+  readonly lines: readonly Learned[];
+  readonly heardWhileAsking: readonly Learned[];
+  readonly nextLearned: number;
   readonly isAsking: boolean;
   readonly isOutdated: boolean;
   readonly isWhole: boolean;
@@ -28,24 +29,59 @@ type Chat = {
 };
 
 const initial: Chat = {
-  lines: [], heardWhileAsking: [], isAsking: false, isOutdated: false, isWhole: false, isWithheld: false
+  lines: [], heardWhileAsking: [], nextLearned: 0, isAsking: false, isOutdated: false, isWhole: false, isWithheld: false
 };
+
+type Matching = {
+  readonly lines: readonly Learned[];
+  readonly unmatched: readonly Learned[];
+  readonly nextLearned: number;
+};
+
+// a line already shown keeps its number when Lichess's answer holds it, so the log does not build it again
+const learnedFrom = (chat: Chat, answer: readonly Said[]): Matching => answer.reduce(
+  ({lines, unmatched, nextLearned}: Matching, said): Matching =>
+    maybe(unmatched.find(shown => gameChat.isSame(shown, said))).either(
+      (shown): Matching =>
+        ({lines: [...lines, shown], unmatched: unmatched.filter(line => line !== shown), nextLearned}),
+      (): Matching => ({lines: [...lines, {...said, learned: nextLearned}], unmatched, nextLearned: nextLearned + 1})
+    ),
+  {lines: [], unmatched: [...chat.lines, ...chat.heardWhileAsking], nextLearned: chat.nextLearned}
+);
+
+const afterTheLast = (lines: readonly Learned[], nextLearned: number): number =>
+  Math.max(nextLearned, ...lines.map(({learned}) => learned + 1));
 
 const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, 'type', {
   asked: (): Chat => ({...chat, isAsking: true, isOutdated: false}),
   outdated: (): Chat => ({...chat, isOutdated: true}),
-  heard: ({said}): Chat => chat.isAsking
-    ? {...chat, heardWhileAsking: [...chat.heardWhileAsking, said]}
-    : {...chat, lines: [...chat.lines, said]},
-  answered: ({lines}): Chat => ({
+  heard: ({said}): Chat => {
+    const heard: Learned = {...said, learned: chat.nextLearned};
+    const nextLearned = chat.nextLearned + 1;
+    return chat.isAsking
+      ? {...chat, heardWhileAsking: [...chat.heardWhileAsking, heard], nextLearned}
+      : {...chat, lines: [...chat.lines, heard], nextLearned};
+  },
+  answered: ({lines}): Chat => {
+    const {lines: answered, unmatched, nextLearned} = learnedFrom(chat, lines);
+    return {
+      ...initial,
+      isWhole: true,
+      isOutdated: chat.isOutdated,
+      nextLearned,
+      lines: [...answered, ...unmatched.filter(line => chat.heardWhileAsking.includes(line))]
+    };
+  },
+  refused: ({missing}): Chat => ({
     ...initial,
-    isWhole: true,
-    isOutdated: chat.isOutdated,
-    lines: [...lines, ...chat.heardWhileAsking.filter(said => not(lines.some(line => gameChat.isSame(line, said))))]
+    lines: [...chat.lines, ...chat.heardWhileAsking],
+    nextLearned: chat.nextLearned,
+    missing,
+    isWithheld: not(has(missing))
   }),
-  refused: ({missing}): Chat =>
-    ({...initial, lines: [...chat.lines, ...chat.heardWhileAsking], missing, isWithheld: not(has(missing))}),
-  keptWhileWaiting: ({lines}): Chat => is(chat.lines.length) ? chat : {...chat, lines}
+  keptWhileWaiting: ({lines}): Chat => is(chat.lines.length)
+    ? chat
+    : {...chat, lines, nextLearned: afterTheLast(lines, chat.nextLearned)}
 });
 
 export const followedChat = ({reads, tell}: Asked): FollowedChat => {

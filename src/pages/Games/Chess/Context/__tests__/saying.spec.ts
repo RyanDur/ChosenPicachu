@@ -3,9 +3,9 @@ import {saying} from '../saying';
 
 type Line = Chat['lines'][number];
 
-const mine = (text: string): Line => ({by: 'player', text});
+const mine = (text: string): Line => ({by: 'player', text, learned: 0});
 
-const theirs = (text: string): Line => ({by: 'opponent', text});
+const theirs = (text: string): Line => ({by: 'opponent', text, learned: 0});
 
 const line = saying.lineAfter([mine('hi')], 'good luck');
 

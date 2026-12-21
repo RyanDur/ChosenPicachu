@@ -9,8 +9,8 @@ import {account, NotSignedIn, SignedIn} from './account';
 import {challenge, ChallengeNews} from './challenge';
 import {challengeAnswers, DeclineReason, WhyNotAnswered} from './challengeAnswers';
 import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
-import {WhyNotWhole} from './followedChat';
-import {Chat, followedGame, GameNews} from './followedGame';
+import {followedChat, WhyNotWhole} from './followedChat';
+import {followedGame, GameNews} from './followedGame';
 import {
   FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen
 } from './friendsOnLichess';
@@ -27,7 +27,6 @@ import {requests} from './requests';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 import {ColorAsked, sideToPlay} from './sideToPlay';
-import {whyLinesMissing} from './whyLinesMissing';
 import {WhyNotKnown} from './whyNotKnown';
 
 type SignedInSeat = {readonly type: 'signedIn'; readonly who: KeptSignIn; readonly isApproving: boolean};
@@ -326,16 +325,12 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       : readsAsThePlayer<readonly Said[], WhyNotKnown>(({token}) =>
         gameChat.read({lichessRequests, lichess, token, id, leaving})));
 
-  const readsTheChatOnce = ({following, tell, waiting}: Waiting, names: Names): void => {
-    const tells = (chat: Chat): void => {
-      if (not(waiting.aborted)) tell({type: 'chat', ...chat});
-    };
-    readsChat(following, waiting)
-      .onSuccess(said => tells({lines: gameChat.between(names, said)}))
-      .onFailure(why => {
-        if (whyLinesMissing.isOne(why)) tells({lines: [], missing: why});
-      });
-  };
+  const readsTheChatOnce = ({following, tell, waiting}: Waiting, names: Names): void => followedChat({
+    reads: () => readsChat(following, waiting),
+    tell: ({lines, missing}) => {
+      if (not(waiting.aborted)) tell({type: 'chat', lines: gameChat.between(names, lines), missing});
+    }
+  }).opened([]);
 
   const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhyNotSignedIn> => {
     const replaced = keptSignIn.tokensIn(page);
