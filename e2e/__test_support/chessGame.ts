@@ -54,6 +54,7 @@ export const chessGame = {
   moveLine: (page: Page): Locator => page.getByRole('slider', {name: 'Move shown'}),
   sideToMove: (page: Page, words: string): Locator => page.getByText(words, {exact: true}),
   movesListed: (page: Page): Locator => movesListed(page).getByRole('button'),
+  moveListedAt: (page: Page, place: number): Locator => movesListed(page).getByRole('button').nth(place - 1),
   moveListed: (page: Page, name: string): Locator => movesListed(page).getByRole('button', {name, exact: true}),
   moveScored: (page: Page, name: string): Locator => region(page).getByRole('button', {name}),
   scored: (page: Page, turn: number, move: string): Locator => region(page).getByRole('row')

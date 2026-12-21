@@ -126,15 +126,14 @@ test('a player on a move in the list stays on it when another tab plays', async 
   const otherTab = await context.newPage();
   await otherTab.goto(page.url());
   await siteFrame(otherTab).hydrated();
-  const listed = chessGame.movesListed(page);
-  await listed.first().focus();
+  await chessGame.moveListedAt(page, 1).focus();
 
   await chessMoves.pressed(chessGame.board(otherTab), /^g1,/, /^f3,/);
 
-  await expect(listed).toHaveCount(3);
-  await expect(listed.first()).toBeFocused();
+  await expect(chessGame.movesListed(page)).toHaveCount(3);
+  await expect(chessGame.moveListedAt(page, 1)).toBeFocused();
   await page.keyboard.press('ArrowRight');
-  await expect(listed.nth(1)).toBeFocused();
+  await expect(chessGame.moveListedAt(page, 2)).toBeFocused();
 });
 
 const askedWhatThePawnBecomes = async (page: Page, context: BrowserContext): Promise<Page> => {
