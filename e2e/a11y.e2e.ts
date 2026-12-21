@@ -66,9 +66,12 @@ test('a player’s own boards and the anonymous ones have no accessibility viola
   await chessDashboard.signsInWithAnAnonymousBoard(page);
   await chessDashboard.copiesToTheirBoards(page);
   await expect(chessDashboard.boards(page, 'Your boards')).toHaveCount(1);
-  // axe's target-size rule counts a control the press's scroll leaves part-way under the sticky tab bar as too small
-  await page.mouse.wheel(0, -3000);
-  await expect.poll(() => documentScrollY(page)).toBe(0);
+  // axe's target-size rule counts a control the press's scroll leaves part-way under the sticky tab bar as too small,
+  // and Firefox moves the page only so far for one turn of the wheel
+  await expect.poll(async () => {
+    await page.mouse.wheel(0, -3000);
+    return documentScrollY(page);
+  }).toBe(0);
 
   const results = await new AxeBuilder({page}).withTags(standards).analyze();
 
