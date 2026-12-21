@@ -1,8 +1,5 @@
 export const owedPageObjects = {
   journeys: [
-    'e2e/accordion-parts.e2e.ts',
-    'e2e/accordions-measured.e2e.ts',
-    'e2e/accordions.e2e.ts',
     'e2e/arrival.e2e.ts',
     'e2e/chart-chooser.e2e.ts',
     'e2e/chart-parts.e2e.ts',
@@ -12,7 +9,6 @@ export const owedPageObjects = {
     'e2e/fits-the-view.e2e.ts',
     'e2e/focus.e2e.ts',
     'e2e/group-trades-into-buckets.e2e.ts',
-    'e2e/hydration.e2e.ts',
     'e2e/live-table.e2e.ts',
     'e2e/menus.e2e.ts',
     'e2e/moved-pages.e2e.ts',

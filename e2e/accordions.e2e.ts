@@ -1,28 +1,28 @@
 import {expect, type Page} from '@playwright/test';
 import {accordions, dialRow, pillSwitch, pressTab, type Part, siteFrame} from './__test_support';
-import {everyBuildJourneys, openAndCloseJourneys, test} from './__test_support/fold-journeys';
+import {everyBuildJourneys, openAndCloseJourneys, showsItsText, test} from './__test_support/fold-journeys';
 
 test('opening a second details fold closes the first, from the keyboard too', async ({page}) => {
   await page.goto(accordions.showing('the details build'));
   const [first, second] = [accordions.tab(page).partOf('the details build', 0), accordions.tab(page).partOf('the details build', 1)];
   await first.open();
-  await expect.poll(first.showsText).toBe(true);
+  await showsItsText(first);
 
   await second.openByKeyboard();
 
-  await expect.poll(second.showsText).toBe(true);
-  await expect.poll(first.showsText).toBe(false);
+  await showsItsText(second);
+  await expect(first.words).toBeHidden();
 });
 
 test('a second press on the open fold of the details build closes it', async ({page}) => {
   await page.goto(accordions.showing('the details build'));
   const fold = accordions.tab(page).partOf('the details build', 1);
   await fold.open();
-  await expect.poll(fold.showsText).toBe(true);
+  await showsItsText(fold);
 
   await fold.close();
 
-  await expect.poll(fold.showsText).toBe(false);
+  await expect(fold.words).toBeHidden();
 });
 
 for (const build of ['the checkbox build', 'the inclusive details build'] as const) {
@@ -30,12 +30,12 @@ for (const build of ['the checkbox build', 'the inclusive details build'] as con
     await page.goto(accordions.showing(build));
     const [first, second] = [accordions.tab(page).partOf(build, 0), accordions.tab(page).partOf(build, 1)];
     await first.open();
-    await expect.poll(first.showsText).toBe(true);
+    await showsItsText(first);
 
     await second.open();
 
-    await expect.poll(second.showsText).toBe(true);
-    await expect.poll(first.showsText).toBe(true);
+    await showsItsText(second);
+    await showsItsText(first);
   });
 }
 
@@ -44,17 +44,17 @@ test('a keyboard reader moves through the radio build from its first fold to its
   const [first, second] = [accordions.tab(page).partOf('the radio build', 0), accordions.tab(page).partOf('the radio build', 1)];
   await expect(second.fold).toBeVisible();
   await first.openByKeyboard();
-  await expect.poll(first.showsText).toBe(true);
+  await showsItsText(first);
 
   await second.openByKeyboard();
 
-  await expect.poll(second.showsText).toBe(true);
-  await expect.poll(first.showsText).toBe(false);
+  await showsItsText(second);
+  await expect(first.words).toBeHidden();
 });
 
 test('a link to the inclusive type opens the tab on it, and it stays after a reload', async ({page}) => {
   await page.goto('demos/accordions/?demos-fold-type=inclusive');
-  const inclusive = page.getByRole('group', {name: 'fold type'}).getByRole('radio', {name: 'Inclusive'});
+  const inclusive = pillSwitch(page, 'fold type').pill('Inclusive');
   await expect(inclusive).toBeChecked();
 
   await page.reload();
@@ -63,12 +63,11 @@ test('a link to the inclusive type opens the tab on it, and it stays after a rel
 });
 
 const tabsIntoItsText = async (page: Page, open: Part): Promise<void> => {
-  const openName = await accordions.nameOn(open.fold).textContent() ?? '';
   await open.openByKeyboard();
-  await expect.poll(open.showsText).toBe(true);
+  await showsItsText(open);
 
   await pressTab(page);
-  await expect(open.fold.getByRole('region', {name: openName, exact: true})).toBeFocused();
+  await expect(accordions.textOf(open.fold)).toBeFocused();
 };
 
 test('a keyboard reader tabs from an open part\'s bar into its text and past a closed part', async ({page}) => {
@@ -78,9 +77,9 @@ test('a keyboard reader tabs from an open part\'s bar into its text and past a c
   await tabsIntoItsText(page, open);
 
   await pressTab(page);
-  await expect(closed.fold.getByRole('checkbox')).toBeFocused();
+  await expect(accordions.boxOn(closed.fold)).toBeFocused();
   await pressTab(page);
-  await expect(next.fold.getByRole('checkbox')).toBeFocused();
+  await expect(accordions.boxOn(next.fold)).toBeFocused();
 });
 
 test('a keyboard reader tabs from an open radio part into its text and past the closed parts\' text', async ({page}) => {
@@ -90,7 +89,7 @@ test('a keyboard reader tabs from an open radio part into its text and past the 
 
   await pressTab(page);
 
-  await expect.poll(() => accordions.tab(page).holdsFocus('the radio build')).toBe(false);
+  await expect(accordions.tab(page).nextAfterTheRadioBuild).toBeFocused();
 });
 
 everyBuildJourneys(accordions.builds);
@@ -123,29 +122,31 @@ test('with inclusive chosen, the accordion in HTML alone keeps two folds open', 
 test('a fold of the accordion in HTML alone opens by pointer and closes by keyboard', async ({page}) => {
   await page.goto('demos/accordions/');
   const fold = accordions.tab(page).htmlAloneFold('cinder');
-  await expect.poll(fold.showsText).toBe(false);
+  await expect(fold.words).toBeHidden();
 
   await fold.open();
-  await expect.poll(fold.showsText).toBe(true);
+  await showsItsText(fold);
   await fold.closeByKeyboard();
 
-  await expect.poll(fold.showsText).toBe(false);
+  await expect(fold.words).toBeHidden();
 });
 
 test('the accordion in HTML alone opens on its first fold', async ({page}) => {
   await page.goto('demos/accordions/');
   const [basalt, cinder] = [accordions.tab(page).htmlAloneFold('basalt'), accordions.tab(page).htmlAloneFold('cinder')];
 
-  await expect.poll(basalt.showsText).toBe(true);
-  await expect.poll(cinder.showsText).toBe(false);
+  await showsItsText(basalt);
+  await expect(cinder.words).toBeHidden();
 });
 
 test('a reader picks Inclusive in the exhibit’s foot, and two folds of the accordion in HTML alone stay open', async ({page}) => {
   await page.goto('demos/accordions/');
   const tab = accordions.tab(page);
+  const foldType = pillSwitch(page, 'fold type');
   const [cinder, meadow] = [tab.htmlAloneFold('cinder'), tab.htmlAloneFold('meadow')];
 
-  await tab.choosesTheFoldTypeInTheExhibit('Inclusive');
+  await foldType.choose('Inclusive');
+  await expect(foldType.pill('Inclusive')).toBeChecked();
   await cinder.open();
   await meadow.open();
 
@@ -157,7 +158,7 @@ test('the Accordions tab’s own page offers no fold motion, which its accordion
   await page.goto('demos/accordions/');
   await siteFrame(page).hydrated();
 
-  await expect(page.getByRole('group', {name: 'fold motion', exact: true, includeHidden: true})).toHaveCount(0);
+  await expect(accordions.tab(page).dial('fold motion')).toHaveCount(0);
 });
 
 const lessMotion = 'If your system asks for less motion, every fold here opens at once, whichever you choose.';
@@ -218,7 +219,7 @@ test.describe('a reader with script turned off', () => {
 test('a reader follows part one from the tab\'s list of parts to its exhibit on the tab', async ({page}) => {
   await page.goto('demos/accordions/');
 
-  await page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name: 'An accordion in HTML alone'}).click();
+  await accordions.tab(page).followsInThePanel('An accordion in HTML alone');
 
   await expect(page).toHaveURL(/#html-alone-heading$/);
 });
@@ -227,7 +228,7 @@ test('a reader sets the fold type in the exhibit’s foot to inclusive, follows 
   await page.goto('demos/accordions/');
 
   await pillSwitch(page, 'fold type').choose('Inclusive');
-  await page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name: 'The measured height'}).click();
+  await accordions.tab(page).followsInThePanel('The measured height');
 
   await expect(accordions.tab(page).partTitle('The measured height')).toBeVisible();
   await expect.poll(pillSwitch(page, 'fold type').chosen).toBe('Inclusive');

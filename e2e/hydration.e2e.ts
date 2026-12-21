@@ -25,11 +25,11 @@ test('a reader whose room fails to load keeps the built page, its words, its fol
   await roomRefused;
   const fold = accordions.tab(page).htmlAloneFold('cinder');
 
-  await expect(page.getByRole('heading', {name: 'The exhibit’s source'})).toBeVisible();
+  await expect(accordions.tab(page).exhibitsSource).toBeVisible();
   await fold.open();
-  await expect.poll(fold.showsText).toBe(true);
+  await expect(fold.words).toBeVisible();
   await expect(siteFrame(page).feedback).toHaveAttribute('inert');
-  await siteFrame(page).nav.getByRole('link', {name: 'Record'}).click();
+  await siteFrame(page).railLink('Record').click();
   await expect(siteFrame(page).title).toHaveText('The record');
 });
 
@@ -38,14 +38,14 @@ const theSiteNameBeforeTheScript = async (page: Page, path: string): Promise<voi
   await page.goto(path);
 
   await expect(siteFrame(page).title).toHaveText('Chosen Picachu');
-  await expect(page.getByRole('main')).toHaveText('');
+  await expect(siteFrame(page).main).toHaveText('');
 };
 
 const theScriptDrawsItsRoom = async (page: Page, path: string, title: string, current: string): Promise<void> => {
   await page.goto(path);
 
   await expect(siteFrame(page).title).toHaveText(title);
-  await expect(siteFrame(page).nav.getByRole('link', {name: current})).toHaveAttribute('aria-current', 'page');
+  await expect(siteFrame(page).railLink(current)).toHaveAttribute('aria-current', 'page');
 };
 
 test('a reader whose script has yet to arrive at an address with no page sees the site under its own name, and not the words kept for a reader without it', ({page}) =>

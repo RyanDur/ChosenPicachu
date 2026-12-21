@@ -1,10 +1,16 @@
 import {expect} from '@playwright/test';
 import {test as base} from './journey';
-import {accordions, type Build} from './accordions';
+import {accordions, type Build, type Part} from './accordions';
+import {assertionPatience} from './patience';
 
 export const test = base.extend<object, {workerOfItsOwn: string}>({workerOfItsOwn: ['the accordions tab', {scope: 'worker', option: true}]});
 
 export const layoutRounding = 1;
+
+export const showsItsText = (part: Part): Promise<void> => expect(async () => {
+  await part.comesIntoView();
+  await expect(part.words).toBeInViewport({timeout: 500});
+}).toPass({timeout: assertionPatience});
 
 export const everyBuildJourneys = (builds: readonly Build[]): void => {
   for (const build of builds.filter(build => build !== 'the details build')) {
@@ -16,7 +22,7 @@ export const everyBuildJourneys = (builds: readonly Build[]): void => {
       await part.openByKeyboard();
 
       await expect.poll(part.isOpen).toBe(true);
-      await expect.poll(part.showsText).toBe(true);
+      await showsItsText(part);
     });
   }
 };
@@ -27,11 +33,11 @@ export const openAndCloseJourneys = (builds: readonly Build[]): void => {
       await accordions.tab(page).goTo(build);
       const part = accordions.tab(page).firstPartOf(build);
       await part.open();
-      await expect.poll(part.showsText).toBe(true);
+      await showsItsText(part);
 
       await part.close();
 
-      await expect.poll(part.showsText).toBe(false);
+      await expect(part.words).toBeHidden();
     });
   }
 };

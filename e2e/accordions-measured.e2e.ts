@@ -1,7 +1,6 @@
 import {expect, type Page} from '@playwright/test';
-import {accordions, boxOf, type Build, heightOnceSettled, type Part, siteFrame} from './__test_support';
-import {everyBuildJourneys, layoutRounding, test} from './__test_support/fold-journeys';
-import {assertionPatience} from './__test_support/patience';
+import {accordions, assertionPatience, boxOf, type Build, type Part, pillSwitch, siteFrame} from './__test_support';
+import {everyBuildJourneys, layoutRounding, showsItsText, test} from './__test_support/fold-journeys';
 
 // WebKit stopped starting page.goto after about 90 navigations of these journeys mixed with the tab's others in one
 // worker
@@ -24,7 +23,7 @@ for (const build of accordions.measuredBuilds) {
     await expect(accordions.tab(page).firstPartOf(build).fold).toBeVisible();
     const part = await tallestOf(await accordions.tab(page).partsOf(build));
     await part.open();
-    await heightOnceSettled(part.fold);
+    await settlesWithinRounding(() => textBelowItsFold(part));
 
     await page.setViewportSize({width: 390, height: 900});
 
@@ -38,10 +37,10 @@ const opensAndClosesTheFirstPartOf = async (page: Page, build: Build): Promise<v
   await expect(part.fold).toBeVisible();
 
   await part.open();
-  await expect.poll(part.showsText).toBe(true);
+  await showsItsText(part);
   await part.close();
 
-  await expect.poll(part.showsText).toBe(false);
+  await expect(part.words).toBeHidden();
 };
 
 for (const build of accordions.measuredBuilds) {
@@ -68,21 +67,22 @@ for (const build of accordions.measuredBuilds) {
     const part = accordions.tab(page).firstPartOf(build);
     await expect(part.fold).toBeVisible();
 
-    await accordions.tab(page).opensTheFirstPartThenChoosesOnceItStartsMoving(build, 'Static');
+    await part.openByKeyboard();
+    await pillSwitch(page, 'fold motion').choose('Static');
     await page.setViewportSize({width: 390, height: 900});
 
     await settlesWithinRounding(() => textBelowItsFold(part));
   });
 
-  test(`an open part of ${build} closed and opened again in one frame still shows all its text after the window narrows`, {tag: '@desktop'}, async ({page}) => {
+  test(`an open part of ${build} closed and at once opened again still shows all its text after the window narrows`, {tag: '@desktop'}, async ({page}) => {
     await page.emulateMedia({reducedMotion: 'no-preference'});
     await accordions.tab(page).goTo(build);
     const part = accordions.tab(page).firstPartOf(build);
-    await part.open();
-    await heightOnceSettled(part.fold);
+    await part.openByKeyboard();
+    await settlesWithinRounding(() => textBelowItsFold(part));
 
-    await accordions.tab(page).closesThenOpensTheFirstPartInOneFrame(build);
-    await heightOnceSettled(part.fold);
+    await accordions.tab(page).fromItsBarClosesThenOpensTheFirstPart(build);
+    await settlesWithinRounding(() => textBelowItsFold(part));
     await page.setViewportSize({width: 390, height: 900});
 
     await settlesWithinRounding(() => textBelowItsFold(part));
@@ -134,11 +134,9 @@ test.describe('the fold measured by plain script', () => {
       await route.continue();
     });
     const fold = accordions.plainFold(page);
-    await fold.countsFrameLoads();
     await page.goto('demos/accordions/');
     await siteFrame(page).hydrated();
-    await accordions.tab(page).partLink('The measured height').click();
-    await expect.poll(fold.frameLoaded).toBe(true);
+    await fold.comesByItsLink();
     assembly.resolve();
 
     await fold.bar.click();
@@ -152,5 +150,5 @@ test('the measured height’s page says the plain fold could not be assembled wh
 
   await page.goto(accordions.measuredHeightPage);
 
-  await expect(page.getByRole('alert')).toContainText('the plain fold could not be assembled');
+  await expect(accordions.plainFold(page).couldNotBeAssembled).toContainText('the plain fold could not be assembled');
 });

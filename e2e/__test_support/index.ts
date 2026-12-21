@@ -28,7 +28,6 @@ export {finger} from './finger';
 export {dialRow, pillSwitch, pillsAFingerCannotChoose} from './pills';
 export {sortableList} from './lists';
 export {landingList} from './landing-list';
-export {heightOnceSettled} from './motion';
 export {accordions, type Build, type Part} from './accordions';
 export {pileSteps, stackingPile, type Card, type Step} from './stacking';
 export {nestingExhibit, type NestingStep} from './nesting';

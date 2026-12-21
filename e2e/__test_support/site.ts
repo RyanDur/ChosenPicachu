@@ -6,6 +6,7 @@ export const siteFrame = (page: Page) => {
   const railLink = (name: string) => nav.getByRole('link', {name, exact: true, includeHidden: true});
   return {
     nav,
+    main: page.getByRole('main'),
     title,
     railLink,
     opensInANewTab: async (name: string): Promise<Page> => {

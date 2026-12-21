@@ -29,10 +29,6 @@ const readsWithAReason = [
   'e2e/__test_support/whole-on-top.ts',
   'e2e/arrival.e2e.ts'
 ];
-const owedReadsByScript = [
-  'e2e/__test_support/accordions.ts',
-  'e2e/__test_support/motion.ts',
-];
 
 const shape = {
   '@stylistic/indent': ['error', 2, {SwitchCase: 1}],
@@ -428,7 +424,7 @@ module.exports = [
   },
   {
     files: ['e2e/**/*.ts'],
-    ignores: ['e2e/looks/**', 'e2e/media/**', ...readsWithAReason, ...owedReadsByScript],
+    ignores: ['e2e/looks/**', 'e2e/media/**', ...readsWithAReason],
     rules: {
       'no-restricted-properties': ['error', ...looksRefused,
         ...['evaluate', 'evaluateAll', 'evaluateHandle', 'waitForFunction', '$eval', '$$eval']
