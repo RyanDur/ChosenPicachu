@@ -35,7 +35,8 @@ const whenNotKnown: Record<WhyNotKnown | 'signedOut', (friend: string) => Maybe<
 const afterARefusal: Record<WhyNotFollowed | 'signedOut', (name: string) => Following> = {
   notPermitted: () => ({type: 'needsApproval'}),
   busy: name => ({type: 'notAdded', name, why: 'busy'}),
-  notNow: name => ({type: 'notAdded', name, why: 'notNow'}),
+  tooManyLately: name => ({type: 'notAdded', name, why: 'tooManyLately'}),
+  listFull: name => ({type: 'notAdded', name, why: 'listFull'}),
   notAdded: name => ({type: 'notAdded', name, why: 'notAdded'}),
   silent: name => ({type: 'notAdded', name, why: 'silent'}),
   signInEnded: () => ({type: 'nobody'}),

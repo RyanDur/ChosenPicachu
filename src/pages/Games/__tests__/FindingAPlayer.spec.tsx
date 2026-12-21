@@ -526,21 +526,41 @@ describe('following a player found on Lichess', () => {
     expect(friendsTab.offered()).toContain('Follow iris_moreau');
   });
 
-  test('should say Lichess is adding nobody right now', async () => {
-    lichessSearch.followIsRefused(429);
+  // rateLimitedMsg, modules/web/src/main/ResponseBuilder.scala:26, for limit.follow, app/controllers/Relation.scala:45
+  test('should say Lichess has had too many follows from the player lately', async () => {
+    lichessSearch.followIsLimited('Too many requests. Try again later.');
     opensOnIris();
 
     await friendsTab.follows('iris_moreau');
 
-    expect(await signIn.says('Lichess is not adding anyone to the players you follow right now. Try again later.'))
+    expect(await signIn.says('Lichess has had too many follows from you lately, so try again later.')).toBeVisible();
+  });
+
+  // MsgPreset.maxFollow, modules/msg/src/main/MsgPreset.scala:15, sent at app/controllers/Relation.scala:53-57
+  test('should say the player follows as many players as Lichess allows', async () => {
+    lichessSearch.followIsLimited('Follow limit reached!');
+    opensOnIris();
+
+    await friendsTab.follows('iris_moreau');
+
+    expect(await signIn.says('You follow as many players as Lichess allows, so unfollow someone to follow another.'))
       .toBeVisible();
   });
 
-  test('should go on searching Lichess after it adds nobody right now', async () => {
+  test('should say Lichess is busy when it refuses a follow for any other reason', async () => {
     lichessSearch.followIsRefused(429);
     opensOnIris();
+
     await friendsTab.follows('iris_moreau');
-    await signIn.says('Lichess is not adding anyone to the players you follow right now. Try again later.');
+
+    expect(await signIn.says('Lichess is busy. Try again in a minute.')).toBeVisible();
+  });
+
+  test('should go on searching Lichess after its follow limit', async () => {
+    lichessSearch.followIsLimited('Too many requests. Try again later.');
+    opensOnIris();
+    await friendsTab.follows('iris_moreau');
+    await signIn.says('Lichess has had too many follows from you lately, so try again later.');
 
     await friendsTab.keepsTyping('v');
 

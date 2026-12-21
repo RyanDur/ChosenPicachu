@@ -51,6 +51,12 @@ export const http = {
   ): Result.Async<T, HTTPError> =>
     sendForm(endpoint, fields, options).mBind(postAnswer),
 
+  postFormForAnswer: (
+    endpoint: string,
+    fields: Record<string, string>,
+    options: FormOptions = {}
+  ): Result.Async<Response, HTTPError> => sendForm(endpoint, fields, options),
+
   postFormForLines: (
     endpoint: string,
     fields: Record<string, string>,
