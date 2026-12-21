@@ -128,6 +128,16 @@ describe('reading what is said in a game', () => {
     expect(await gameChat.says('Lichess sent something unreadable, so earlier lines may be missing.')).toBeVisible();
   });
 
+  test('should tell a screen reader when earlier lines may be missing', async () => {
+    const {chat} = await opensTheGame();
+
+    await chat.refuses(1, 429);
+
+    await gameChat.says('Lichess is busy, so earlier lines may be missing.');
+    const notices = await gameChat.notices();
+    expect(notices.map(notice => notice.textContent)).toContain('Lichess is busy, so earlier lines may be missing.');
+  });
+
   test('should say the sign-in has ended when Lichess refuses it for the chat', async () => {
     const {chat} = await opensTheGame();
 
@@ -219,6 +229,16 @@ describe('reading the chat in a second tab', () => {
     await chat.answers(1, []);
 
     expect(await gameChat.says(elsewhere)).toBeVisible();
+  });
+
+  test('should tell a screen reader where new lines arrive', async () => {
+    const {chat} = await opensASecondTab();
+
+    await chat.answers(1, []);
+
+    const notices = await gameChat.notices();
+
+    expect(notices.map(notice => notice.textContent)).toContain(elsewhere);
   });
 
   test('should say earlier lines may be missing when Lichess did not answer', async () => {
