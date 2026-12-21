@@ -1,4 +1,4 @@
-import {is, not, Result} from '@ryandur/sand';
+import {has, is, not, Result} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {ChatChange, chatChange} from './chatChange';
@@ -23,9 +23,13 @@ type Chat = {
   readonly isAsking: boolean;
   readonly isOutdated: boolean;
   readonly isWhole: boolean;
+  readonly isWithheld: boolean;
+  readonly missing?: WhyLinesMissing;
 };
 
-const initial: Chat = {lines: [], heardWhileAsking: [], isAsking: false, isOutdated: false, isWhole: false};
+const initial: Chat = {
+  lines: [], heardWhileAsking: [], isAsking: false, isOutdated: false, isWhole: false, isWithheld: false
+};
 
 const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, 'type', {
   asked: (): Chat => ({...chat, isAsking: true, isOutdated: false}),
@@ -39,7 +43,8 @@ const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, '
     isOutdated: chat.isOutdated,
     lines: [...lines, ...chat.heardWhileAsking.filter(said => not(lines.some(line => gameChat.isSame(line, said))))]
   }),
-  refused: (): Chat => ({...initial, lines: [...chat.lines, ...chat.heardWhileAsking]}),
+  refused: ({missing}): Chat =>
+    ({...initial, lines: [...chat.lines, ...chat.heardWhileAsking], missing, isWithheld: not(has(missing))}),
   keptWhileWaiting: ({lines}): Chat => is(chat.lines.length) ? chat : {...chat, lines}
 });
 
@@ -54,8 +59,11 @@ export const followedChat = ({reads, tell}: Asked): FollowedChat => {
   };
 
   const refused = (why: WhyNotWhole | 'withheld'): void => {
+    if (whyLinesMissing.isOne(why)) {
+      chat.dispatch(chatChange.refused(why));
+      return tell({lines: chat.state.lines, missing: why});
+    }
     chat.dispatch(chatChange.refused());
-    if (whyLinesMissing.isOne(why)) tell({lines: chat.state.lines, missing: why});
   };
 
   const asks = (): void => {
@@ -71,8 +79,9 @@ export const followedChat = ({reads, tell}: Asked): FollowedChat => {
     },
     hears: said => {
       chat.dispatch(chatChange.heard(said));
-      if (chat.state.isAsking || not(chat.state.isWhole)) return asks();
-      tell({lines: chat.state.lines});
+      const {lines, heardWhileAsking, missing, isWithheld} = chat.state;
+      if (not(isWithheld)) tell({lines: [...lines, ...heardWhileAsking], missing});
+      if (chat.state.isAsking || not(chat.state.isWhole)) asks();
     }
   };
 };
