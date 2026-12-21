@@ -2,6 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
+import {scrolling} from '@components/__test_support/scrolling';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
@@ -137,6 +138,40 @@ describe('saying a line to the opponent', () => {
     await lines.sentInAll(1);
 
     expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
+  });
+});
+
+describe('the chat a player has scrolled back to read', () => {
+  const theNewestLine = scrolling.atTheTop('elsewhere');
+
+  test('should go to its newest line when they send one', async () => {
+    await opensTheChat();
+    const landings = scrolling.recordLandings();
+    await gameChat.types('good luck');
+
+    await gameChat.pressesEnter();
+
+    expect(landings).toEqual([theNewestLine]);
+  });
+
+  test('should stay where it is when they typed only spaces', async () => {
+    await opensTheChat();
+    const landings = scrolling.recordLandings();
+    await gameChat.types('   ');
+
+    await gameChat.pressesEnter();
+
+    expect(landings).toEqual([]);
+  });
+
+  test('should stay where it is while Send waits', async () => {
+    await opensBeforeTheChatIsRead();
+    const landings = scrolling.recordLandings();
+    await gameChat.types('good luck');
+
+    await gameChat.pressesEnter();
+
+    expect(landings).toEqual([]);
   });
 });
 

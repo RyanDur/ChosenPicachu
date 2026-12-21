@@ -4,12 +4,12 @@ import {onTestFinished, vi} from 'vitest';
 
 export type Landing = {where: 'page' | 'elsewhere'; x: number; y: number};
 
-const options = schema.object({required: {left: schema.number, top: schema.number}});
+const options = schema.object({required: {top: schema.number}, optional: {left: schema.number}});
 
 const placeOf = ([first, second]: unknown[]): Maybe<[number, number]> =>
   typeof first === 'number' && typeof second === 'number'
     ? some<[number, number]>([first, second])
-    : maybe(options.decode(first)).map(({left, top}): [number, number] => [left, top]);
+    : maybe(options.decode(first)).map(({left = 0, top}): [number, number] => [left, top]);
 
 const whereIs = (scrolled: unknown): Landing['where'] => scrolled === window ? 'page' : 'elsewhere';
 
