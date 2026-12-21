@@ -187,6 +187,48 @@ describe('the focus after declining', () => {
     await waitFor(async () => expect(await challengesWaiting.button('Decline', 'iris_mori')).toHaveFocus());
   });
 
+  const threeWait = async () => {
+    const challenged = await isChallenged();
+    challenged.stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+    challenged.stream.sends(sentChallenges.waiting({id: 'cccccccc', from: 'tom_vale'}));
+    await challengesWaiting.card('tom_vale');
+    return challenged;
+  };
+
+  test('should go on to the third challenge from the second', async () => {
+    const {declining} = await threeWait();
+    await challengesWaiting.presses('Decline', 'iris_mori');
+    await declining.sentInAll(1);
+
+    await declining.takes();
+
+    await waitFor(async () => expect(await challengesWaiting.button('Accept', 'tom_vale')).toHaveFocus());
+  });
+
+  test('should go back to the second challenge from the third', async () => {
+    const {declining} = await threeWait();
+    await challengesWaiting.presses('Decline', 'tom_vale');
+    await declining.sentInAll(1);
+
+    await declining.takes();
+
+    await waitFor(async () => expect(await challengesWaiting.button('Accept', 'iris_mori')).toHaveFocus());
+  });
+
+  test('should go on to the next challenge after an earlier one is canceled', async () => {
+    const {stream, declining} = await threeWait();
+    stream.sends(sentChallenges.waiting({id: 'dddddddd', from: 'ana_lima'}));
+    await challengesWaiting.card('ana_lima');
+    await challengesWaiting.presses('Decline', 'iris_mori');
+    await declining.sentInAll(1);
+    stream.sends(sentChallenges.canceled());
+    await waitFor(async () => expect(await challengesWaiting.names()).toHaveLength(3));
+
+    await declining.takes();
+
+    await waitFor(async () => expect(await challengesWaiting.button('Accept', 'tom_vale')).toHaveFocus());
+  });
+
   test('should go to the Play heading when there is no other', async () => {
     const {declining} = await declines();
 
