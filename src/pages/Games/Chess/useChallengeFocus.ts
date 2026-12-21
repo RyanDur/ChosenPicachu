@@ -1,5 +1,5 @@
 import {DOMAttributes, useEffect, useEffectEvent, useState} from 'react';
-import {maybe, not} from '@ryandur/sand';
+import {maybe, Maybe, not} from '@ryandur/sand';
 import {usePage} from '@page';
 import {useWaiting} from './waiting';
 
@@ -9,9 +9,11 @@ type Focused = {readonly games: HTMLElement; readonly answer: HTMLElement};
 
 type ChallengeFocus = Required<Pick<DOMAttributes<HTMLElement>, 'onFocus' | 'onBlur'>>;
 
-// the challenges come before the Play heading, so the heading is the first match once none is left
+const nextAnswerOrPlay = (games: HTMLElement): Maybe<HTMLElement> =>
+  maybe(games.querySelector<HTMLElement>(answers)).or(() => maybe(games.querySelector<HTMLElement>('h3[tabindex]')));
+
 const movesOn = (games: HTMLElement): void => {
-  maybe(games.querySelector<HTMLElement>(`${answers}, h3[tabindex]`)).map(next => next.focus());
+  nextAnswerOrPlay(games).map(next => next.focus());
 };
 
 export const useChallengeFocus = (): ChallengeFocus => {

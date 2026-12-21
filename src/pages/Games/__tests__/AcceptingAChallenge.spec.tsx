@@ -126,7 +126,7 @@ describe('accepting a challenge', () => {
   test('should stay on the dashboard when the player accepts it somewhere else', async () => {
     const {stream} = await isChallenged();
 
-    await challengesWaiting.startsThenAnotherArrives(stream);
+    await challengesWaiting.startsAndIsHeardByTheNextArrival(stream);
 
     expect(signIn.address()).not.toContain(marcosGame);
   });
