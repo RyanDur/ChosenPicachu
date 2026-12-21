@@ -68,3 +68,26 @@ describe('the requests made of Lichess', () => {
     expect(await outcomeOf(lichessRequests.ask(() => asyncSuccess('answered')))).toBe('answered');
   });
 });
+
+describe('a request made of Lichess without resting', () => {
+  test('should leave the others to be sent when Lichess says there are too many', async () => {
+    const lichessRequests = requests(minuteOfRest());
+    await lichessRequests.askWithoutResting(refusedForBeingTooMany).value;
+
+    expect(await outcomeOf(lichessRequests.ask(() => asyncSuccess('answered')))).toBe('answered');
+  });
+
+  test('should not be sent while the others rest', async () => {
+    const lichessRequests = requests(minuteOfRest());
+    const sent: string[] = [];
+    await lichessRequests.ask(refusedForBeingTooMany).value;
+
+    const answer = await outcomeOf(lichessRequests.askWithoutResting(() => {
+      sent.push('sent');
+      return asyncSuccess('answered');
+    }));
+
+    expect(answer).toBe(HTTPError.TOO_MANY_REQUESTS);
+    expect(sent).toEqual([]);
+  });
+});

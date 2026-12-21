@@ -475,6 +475,17 @@ describe('following a player found on Lichess', () => {
       .toBeVisible();
   });
 
+  test('should go on searching Lichess after it adds nobody right now', async () => {
+    lichessSearch.followIsRefused(429);
+    opensOnIris();
+    await friendsTab.follows('iris_moreau');
+    await signIn.says('Lichess is not adding anyone to the players you follow right now. Try again later.');
+
+    await friendsTab.keepsTyping('v');
+
+    expect(await friendsTab.followButton('irisviel')).toBeVisible();
+  });
+
   test('should say the player may not have been added when Lichess does not answer', async () => {
     lichessSearch.followIsRefused(500);
     opensOnIris();

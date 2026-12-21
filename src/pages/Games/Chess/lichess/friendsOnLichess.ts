@@ -108,7 +108,7 @@ const follow = (
   {lichessRequests, lichess, token, name}: Omit<Asked, 'leaving'> & {readonly name: string}
 ): Result.Async<void, WhyNotFollowed> => {
   const asThePlayer = () => ({...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)});
-  return lichessRequests.ask(() => http.postForm<unknown>(`${lichess}/api/rel/follow/${name}`, {}, asThePlayer()))
+  return lichessRequests.askWithoutResting(() => http.postForm<unknown>(`${lichess}/api/rel/follow/${name}`, {}, asThePlayer()))
     .or(error => asyncFailure<WhyNotFollowed, unknown>(maybe(whyNotFollowed[error]).orElse('silent')))
     // Lichess answers ok when the other player has blocked this one or takes no followers, and follows nobody
     .mBind(() => lichessRequests
