@@ -1,4 +1,4 @@
-import {expect} from '@playwright/test';
+import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {hydration, popoverExhibit, siteFrame, wholeOnTop} from './__test_support';
 
@@ -33,13 +33,18 @@ test.describe('the menu in the top layer', {tag: ['@iPhone', '@desktop']}, () =>
   });
 });
 
-test('Escape closes the list and gives focus back to Sort by', async ({page}) => {
+const tabsToNewest = async (page: Page) => {
   await page.goto(address);
   await siteFrame(page).hydrated();
   const menu = popoverExhibit(page);
   await menu.sortBy.press('Enter');
   await page.keyboard.press('Tab');
   await expect(menu.newest).toBeFocused();
+  return menu;
+};
+
+test('Escape closes the list and gives focus back to Sort by', async ({page}) => {
+  const menu = await tabsToNewest(page);
 
   await page.keyboard.press('Escape');
 
@@ -48,12 +53,7 @@ test('Escape closes the list and gives focus back to Sort by', async ({page}) =>
 });
 
 test('a keyboard reader picks Newest, and the list closes with focus back on Sort by', async ({page}) => {
-  await page.goto(address);
-  await siteFrame(page).hydrated();
-  const menu = popoverExhibit(page);
-  await menu.sortBy.press('Enter');
-  await page.keyboard.press('Tab');
-  await expect(menu.newest).toBeFocused();
+  const menu = await tabsToNewest(page);
 
   await page.keyboard.press('Enter');
 
@@ -68,8 +68,7 @@ test('a click outside the list closes it', async ({page}) => {
   await menu.sortBy.click();
   await expect(menu.list).toBeVisible();
 
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.getByRole('heading', {level: 1}).click();
+  await siteFrame(page).title.click();
 
   await expect(menu.list).toBeHidden();
 });
