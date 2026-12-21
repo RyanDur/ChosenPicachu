@@ -265,6 +265,7 @@ test('First raised while part one’s pile is spread covers no other card, so th
   await pile.raise('First');
 
   await expect(page).toHaveURL(/\?demos-pile-cards=expanded&demos-raised=first$/);
+  await expect.poll(pile.noTwoCardsMeet).toBe(true);
   await expect.poll(pile.takesAPress('First')).toBe(true);
   await expect.poll(pile.takesAPress('Second')).toBe(true);
   await expect.poll(pile.takesAPress('Third')).toBe(true);
