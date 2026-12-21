@@ -1,5 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
+import {foldJourneys} from './__test_support/fold-journeys';
 import {pages} from './pages';
 import {accordions, siteFrame, twoFramesLater} from './__test_support';
 
@@ -27,7 +28,7 @@ test('a reader whose room fails to load keeps the built page, its words, its fol
 
   await expect(accordions.tab(page).exhibitsSource).toBeVisible();
   await fold.open();
-  await expect(fold.words).toBeVisible();
+  await foldJourneys.showsItsText(fold);
   await expect(siteFrame(page).feedback).toHaveAttribute('inert');
   await siteFrame(page).railLink('Record').click();
   await expect(siteFrame(page).title).toHaveText('The record');
