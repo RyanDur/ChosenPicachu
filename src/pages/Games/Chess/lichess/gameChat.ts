@@ -51,7 +51,10 @@ const between = ({player, opponent}: Names, said: readonly Said[]): readonly Cha
     return isSameName(name, opponent) ? [{by: 'opponent', text}] : [];
   });
 
+const isSaidBy = ({player, opponent}: Names, {name}: Said): boolean =>
+  [player, opponent].some(either => isSameName(either, name));
+
 const saidBy = (names: Names, lines: readonly ChatLine[]): readonly Said[] =>
   lines.map(({by, text}): Said => ({name: names[by], text}));
 
-export const gameChat = {read, saidIn, isSame, between, saidBy};
+export const gameChat = {read, saidIn, isSame, between, isSaidBy, saidBy};
