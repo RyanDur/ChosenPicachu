@@ -17,7 +17,8 @@ export const dialogExhibit = (page: Page) => {
   const deleteCard = exhibit.getByRole('button', {name: 'Delete card', exact: true});
   const littlePage = exhibit.getByRole('region', {name: 'The little page', exact: true});
   const dialog = page.getByRole('dialog', {name: 'Delete this card?', exact: true});
-  const cardTwo = exhibit.getByText('Card two', {exact: true});
+  const cardTwosWords = exhibit.getByText('Card two', {exact: true});
+  const open = littlePage.getByRole('button', {name: 'Open', exact: true});
   const openTheDialogFromTheHTML = async (): Promise<void> => {
     await deleteCard.focus();
     await page.keyboard.press('Enter');
@@ -28,7 +29,7 @@ export const dialogExhibit = (page: Page) => {
     dialog,
     cancel: dialog.getByRole('button', {name: 'Cancel', exact: true}),
     confirm: dialog.getByRole('button', {name: 'Delete', exact: true}),
-    open: littlePage.getByRole('button', {name: 'Open', exact: true}),
+    open,
     openWith: async (way: OpenedWith): Promise<void> => {
       await openedWith.choose(way);
       await showsTheWay(way);
@@ -49,9 +50,12 @@ export const dialogExhibit = (page: Page) => {
       : dialog.getByRole('button', {name: way, exact: true}).press('Enter'),
     placeInTheWindow: () => inTheWindow.placeOf(page, dialog),
     underItsButtonOverCardTwo: async (): Promise<boolean> => {
-      const [button, shown, two] = [await boxOf(deleteCard), await boxOf(dialog), await boxOf(cardTwo)];
-      const overlapsCardTwo = shown.y + shown.height > two.y && shown.y < two.y + two.height;
-      return shown.y >= button.y + button.height && overlapsCardTwo;
+      const [button, shown, words, cardTwosEnd] = [
+        await boxOf(deleteCard), await boxOf(dialog), await boxOf(cardTwosWords), await boxOf(open)
+      ];
+      const overlapsDown = shown.y + shown.height > words.y && shown.y < words.y + words.height;
+      const overlapsAcross = shown.x + shown.width > words.x && shown.x < cardTwosEnd.x + cardTwosEnd.width;
+      return shown.y >= button.y + button.height && overlapsDown && overlapsAcross;
     }
   };
 };
