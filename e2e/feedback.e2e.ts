@@ -75,7 +75,7 @@ test('a click inside the dialog’s edge keeps Feedback open', async ({page}) =>
   await expect(feedback.dialog).toBeVisible();
 });
 
-test('Tab never lands on the page behind the open dialog', async ({page}) => {
+test('Tab from the open dialog never reaches the Accordions tab on the page behind it', async ({page}) => {
   await github(page);
   const feedback = feedbackOn(page);
   const nextOnThePageBehind = demosPage(page).tab('Accordions');

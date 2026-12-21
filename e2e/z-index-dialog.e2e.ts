@@ -5,7 +5,7 @@ import {dialogExhibit, tabsTo} from './__test_support';
 const address = 'demos/z-index/a-modal-with-the-dialog-element/';
 const middleOfTheWindow = {down: 'middle', across: 'middle'};
 
-const tabsThroughTheModalAlone = async (page: Page): Promise<void> => {
+const tabsWithoutReachingOpen = async (page: Page): Promise<void> => {
   const exhibit = dialogExhibit(page);
   await expect(exhibit.cancel).toBeFocused();
   await page.keyboard.press('Tab');
@@ -28,12 +28,12 @@ test.describe('with script turned off', () => {
     await expect.poll(exhibit.placeInTheWindow).toEqual(middleOfTheWindow);
   });
 
-  test('a modal opened from the HTML alone gives the buttons on the page no Tab stop', async ({page}) => {
+  test('a modal opened from the HTML alone keeps Tab from Open, on the page behind it', async ({page}) => {
     const exhibit = dialogExhibit(page);
     await page.goto(address);
     await exhibit.openTheDialogFromTheHTML();
 
-    await tabsThroughTheModalAlone(page);
+    await tabsWithoutReachingOpen(page);
   });
 });
 
@@ -59,12 +59,12 @@ test('a dialog opened with show() lets the Tab key go on past its buttons to Ope
   await expect(exhibit.open).toBeFocused();
 });
 
-test('a dialog opened with command="show-modal" gives the buttons on the page no Tab stop while it is open', async ({page}) => {
+test('a dialog opened with command="show-modal" keeps Tab from Open, on the page behind it', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
   await exhibit.openTheDialog();
 
-  await tabsThroughTheModalAlone(page);
+  await tabsWithoutReachingOpen(page);
 });
 
 test('a dialog opened with command="show-modal" closes on Escape', async ({page}) => {
