@@ -7,7 +7,7 @@ import {usePageName} from '@page-name';
 import {useHydrated} from '@components';
 import {Paths} from '@navigation';
 import {useDecodedSearchParams} from '@navigation/search-params';
-import {HTTPError, trouble} from '@transport';
+import {trouble} from '@transport';
 import {unions} from '@components/unions';
 import {github} from './github';
 import {feedbackChange} from './feedbackChange';
@@ -35,6 +35,9 @@ const fieldFirst = (event: SyntheticEvent<HTMLDialogElement>) => {
 
 const refusal = ({state}: Sending): boolean => state === 'refused' || state === 'refusedBefore';
 
+const refusalSaid = ({why}: Extract<Sending, {state: 'refused' | 'refusedBefore'}>): ReactNode =>
+  `${trouble.with('GitHub')(why)}. Your words are still here.`;
+
 const SentNoteLink: FC = () => {
   const [{sentNote}] = useContext(drafting);
   return sentNote.state !== 'none' && <>Sent. <a className="signpost" href={sentNote.url}>Read it on GitHub</a></>;
@@ -42,11 +45,10 @@ const SentNoteLink: FC = () => {
 
 const NoteStatus: FC = () => {
   const [{sending}] = useContext(drafting);
-  const refused = ({why}: {why: HTTPError}): ReactNode => `${trouble.with('GitHub')(why)}. Your words are still here.`;
   return unions.someCaseOf(sending, 'state', {
     sending: (): ReactNode => 'Sending the note to GitHub.',
-    refused,
-    refusedBefore: refused
+    refused: refusalSaid,
+    refusedBefore: refusalSaid
   }).orElse(<SentNoteLink/>);
 };
 
