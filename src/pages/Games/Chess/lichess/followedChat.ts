@@ -40,8 +40,7 @@ const reduce = (chat: Chat, change: ChatChange): Chat => unions.caseOf(change, '
     lines: [...lines, ...chat.heardWhileAsking.filter(said => not(lines.some(line => gameChat.isSame(line, said))))]
   }),
   refused: (): Chat => ({...initial, lines: [...chat.lines, ...chat.heardWhileAsking]}),
-  // a tab that takes over a game already shows what it read while it waited
-  shown: ({lines}): Chat => is(chat.lines.length) ? chat : {...chat, lines}
+  keptWhileWaiting: ({lines}): Chat => is(chat.lines.length) ? chat : {...chat, lines}
 });
 
 export const followedChat = ({reads, tell}: Asked): FollowedChat => {
@@ -67,7 +66,7 @@ export const followedChat = ({reads, tell}: Asked): FollowedChat => {
 
   return {
     opened: shown => {
-      chat.dispatch(chatChange.shown(shown));
+      chat.dispatch(chatChange.keptWhileWaiting(shown));
       asks();
     },
     hears: said => {
