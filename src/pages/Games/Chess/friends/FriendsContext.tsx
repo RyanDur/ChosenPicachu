@@ -54,7 +54,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const {key: visit} = location;
   const settledAt = useSettledAt();
   const {searchField} = known;
-  if (searchField.visit !== visit) dispatch(friendsKnown.told(player, friendsKnown.addressChanged(visit)));
+  if (searchField.visit !== visit) dispatch(friendsKnown.told(player, friendsKnown.addressChanged(visit, written)));
   const {unwritten} = searchField;
   const typed = maybe(unwritten).orElse(written);
   const search = typed.trim();
