@@ -11,7 +11,7 @@ export const heldLocks = () => {
   const waiting: (() => void)[] = [];
   const locks: Locks = {
     request: (name: string, options: object, granted?: unknown) => {
-      if (isGranted(granted) && 'ifAvailable' in options) granted(null);
+      if (isGranted(granted) && 'ifAvailable' in options) setTimeout(() => void granted(null));
       else if (isGranted(granted)) waiting.push(() => void granted({name, mode: 'exclusive'}));
       return new Promise<never>(() => undefined);
     }
