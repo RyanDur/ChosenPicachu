@@ -38,10 +38,10 @@ const around = schema.array(schema.object({
   optional: {online: schema.boolean, playing: schema.boolean}
 }));
 
-const whyNotSeen: Partial<Record<HTTPError, WhyNotSeen>> = {
-  [HTTPError.TOO_MANY_REQUESTS]: 'busy',
-  [HTTPError.CANNOT_DECODE]: 'unreadable',
-  [HTTPError.JSON_BODY_ERROR]: 'unreadable'
+// who is online is asked without a sign-in, so none can have ended
+const whyNotSeen = (error: HTTPError): WhyNotSeen => {
+  const why = whyNotKnown.from(error);
+  return why === 'signInEnded' ? 'silent' : why;
 };
 
 const whyNoFriends: Partial<Record<HTTPError, WhyNoFriends>> = {
@@ -162,7 +162,7 @@ const see = (
     .map((answered): NowByName => new Map(names.flatMap(name =>
       maybe(answered.find(({id}) => id === lichessIds.of(name)))
         .map((friend): readonly (readonly [string, Now])[] => [[name, nowIn(friend)]]).orElse([]))))
-    .or(error => asyncFailure<WhyNotSeen, NowByName>(maybe(whyNotSeen[error]).orElse('silent')));
+    .or(error => asyncFailure<WhyNotSeen, NowByName>(whyNotSeen(error)));
 };
 
 export const friendsOnLichess = {list, lastPlayedWith, see, follow};
