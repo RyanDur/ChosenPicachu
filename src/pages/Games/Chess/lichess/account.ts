@@ -68,7 +68,8 @@ const accountOf = (lichess: string, token: string, signal: AbortSignal): Result.
   http.get<unknown>(`${lichess}/api/account`, {...bearing(token), signal});
 
 const isAChilds = ({lichessRequests, lichess, token}: Asked): Result.Async<boolean, WhyNotKnown> =>
-  lichessRequests.ask(() => accountOf(lichess, token, patience.runsOutAfter(patience.whenStaying)))
+  lichessRequests
+    .askGivingWay(cutInto => accountOf(lichess, token, patience.runsOutOnLeaving(patience.whenStaying, cutInto)))
     .mBind(decoded.by(childs))
     .or(error => asyncFailure(whyNotKnown.from(error)));
 

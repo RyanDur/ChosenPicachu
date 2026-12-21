@@ -6,7 +6,7 @@ import {Clock} from '../clock';
 import {bearing} from './bearing';
 import {lichessClock} from './lichessClock';
 import {patience} from './patience';
-import {Requests} from './requests';
+import {Ask, Requests} from './requests';
 import {uciMoves} from './uciMoves';
 
 type AsThePlayer = {
@@ -26,6 +26,8 @@ type OfTheGame = AsThePlayer & {readonly id: string};
 type Moving = OfTheGame & {readonly move: Move};
 
 type Talking = OfTheGame & {readonly words: string};
+
+type Telling = Omit<OfTheGame, 'lichessRequests'> & {readonly ask: Ask};
 
 type ToldWith = {readonly fields?: Record<string, string>; readonly waits?: number};
 
@@ -66,10 +68,10 @@ const reasonsNotTaken: Partial<Record<HTTPError, WhyNotTaken>> = {
 };
 
 const tellsTheGame = (
-  {lichessRequests, lichess, token, id}: OfTheGame, what: string,
+  {ask, lichess, token, id}: Telling, what: string,
   {fields = {}, waits = patience.whenStaying}: ToldWith = {}
 ): Result.Async<void, WhyNotTaken> =>
-  lichessRequests.ask(() => http.postForm<unknown>(
+  ask(() => http.postForm<unknown>(
     `${lichess}/api/board/game/${id}/${what}`,
     fields,
     {...bearing(token), signal: patience.runsOutAfter(waits)}
@@ -77,17 +79,22 @@ const tellsTheGame = (
     .map((): void => undefined)
     .or(error => asyncFailure(maybe(reasonsNotTaken[error]).orElse('silent')));
 
+const cutsIn = ({lichessRequests, ...game}: OfTheGame, what: string): Result.Async<void, WhyNotTaken> =>
+  tellsTheGame({...game, ask: lichessRequests.cutIn}, what);
+
 const play = ({move, ...asked}: Moving): Result.Async<void, WhyNotTaken> =>
-  tellsTheGame(asked, `move/${uciMoves.written(move)}`);
+  cutsIn(asked, `move/${uciMoves.written(move)}`);
 
-const resign = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => tellsTheGame(asked, 'resign');
+const resign = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => cutsIn(asked, 'resign');
 
-const agreesToADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => tellsTheGame(asked, 'draw/yes');
+const agreesToADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => cutsIn(asked, 'draw/yes');
 
-const declinesADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => tellsTheGame(asked, 'draw/no');
+const declinesADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => cutsIn(asked, 'draw/no');
 
 // a move waits for a line's answer, and the player's clock may be running
-const say = ({words, ...asked}: Talking): Result.Async<void, WhyNotTaken> =>
-  tellsTheGame(asked, 'chat', {fields: {room: 'player', text: words}, waits: patience.whenTalking});
+const say = ({words, lichessRequests, ...game}: Talking): Result.Async<void, WhyNotTaken> => tellsTheGame(
+  {...game, ask: lichessRequests.ask}, 'chat',
+  {fields: {room: 'player', text: words}, waits: patience.whenTalking}
+);
 
 export const onlineGame = {startAgainstTheComputer, play, resign, agreesToADraw, declinesADraw, say};
