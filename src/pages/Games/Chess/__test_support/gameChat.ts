@@ -24,6 +24,11 @@ const fieldIfAny = async (): Promise<HTMLElement | null> =>
 
 const types = async (words: string): Promise<void> => userEvent.type(await field(), words);
 
+const typesInstead = async (words: string): Promise<void> => {
+  await userEvent.clear(await field());
+  await types(words);
+};
+
 const send = async (): Promise<HTMLElement> => within(await card()).findByRole('button', {name: 'Send'});
 
 export const gameChat = {
@@ -34,6 +39,7 @@ export const gameChat = {
   heading: async (): Promise<HTMLElement> => within(await card()).findByRole('heading', {name: 'Chat'}),
   send,
   types,
+  typesInstead,
   pressesEnter: (): Promise<void> => types('{Enter}'),
   pressesSend: async (): Promise<void> => userEvent.click(await send()),
   card, cardIfAny, linesSaid, notices, says, saysIfAny,

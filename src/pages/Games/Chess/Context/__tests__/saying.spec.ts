@@ -26,14 +26,14 @@ describe('a line on its way to Lichess', () => {
     expect(saying.isOut(taken)).toBe(true);
   });
 
-  test('should be back once one more line of the player’s is in the chat', () => {
+  test('should be back once the chat holds it', () => {
     const heard = saying.heard(taken, {lines: [mine('hi'), mine('good luck')]});
 
     expect(saying.isOut(heard)).toBe(false);
     expect(heard.typed).toBe('');
   });
 
-  test('should be back even when Lichess has changed its words', () => {
+  test('should be back even when Lichess has lowered its capitals', () => {
     const loud = saying.lineAfter({lines: []}, 'GOOD LUCK');
 
     expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, loud), {lines: [mine('good luck')]}))).toBe(false);
@@ -44,6 +44,26 @@ describe('a line on its way to Lichess', () => {
 
     expect(saying.isOut(heard)).toBe(true);
     expect(heard.typed).toBe('good luck');
+  });
+
+  test('should still be out when the player says something else meanwhile', () => {
+    const heard = saying.heard(taken, {lines: [mine('hi'), mine('hello')]});
+
+    expect(saying.isOut(heard)).toBe(true);
+    expect(heard.typed).toBe('good luck');
+  });
+
+  test('should still be out when only an earlier line says the same', () => {
+    const again = saying.lineAfter({lines: [mine('gg')]}, 'gg');
+
+    expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, again), {lines: [mine('gg')]}))).toBe(true);
+  });
+
+  test('should be back once a second line says the same as an earlier one', () => {
+    const again = saying.lineAfter({lines: [mine('gg')]}, 'gg');
+
+    expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, again), {lines: [mine('gg'), mine('gg')]})))
+      .toBe(false);
   });
 
   test('should hold back no other line once it is back', () => {
@@ -59,15 +79,15 @@ describe('a line sent while earlier lines may be missing', () => {
 
   const out = saying.taken(saying.sending(typed, inPart), inPart);
 
-  const answered = saying.heard(out, {lines: [mine('hello')]});
+  const answered = saying.heard(out, {lines: [mine('good luck')]});
 
-  test('should still be out when Lichess answers for the earlier lines', () => {
+  test('should still be out when an earlier line said the same', () => {
     expect(saying.isOut(answered)).toBe(true);
     expect(answered.typed).toBe('good luck');
   });
 
-  test('should be back once one more line of the player’s is in the chat after that', () => {
-    expect(saying.isOut(saying.heard(answered, {lines: [mine('hello'), mine('good luck')]}))).toBe(false);
+  test('should be back once one more line says the same after that', () => {
+    expect(saying.isOut(saying.heard(answered, {lines: [mine('good luck'), mine('good luck')]}))).toBe(false);
   });
 
   test('should be back when it arrives before Lichess has answered for the earlier lines', () => {
@@ -75,15 +95,15 @@ describe('a line sent while earlier lines may be missing', () => {
   });
 
   test('should come back late, counted from the answer for the earlier lines', () => {
-    const late = saying.heard(saying.unheard(answered), {lines: [mine('hello'), mine('good luck')]});
+    const late = saying.heard(saying.unheard(answered), {lines: [mine('good luck'), mine('good luck')]});
 
     expect(saying.whyNot(late).orNull()).toBeNull();
   });
 
   test('should not be back when Lichess says ok after it answered for the earlier lines', () => {
-    const okAfter = saying.taken(saying.heard(saying.sending(typed, inPart), {lines: [mine('hello')]}), inPart);
+    const okAfter = saying.taken(saying.heard(saying.sending(typed, inPart), {lines: [mine('good luck')]}), inPart);
 
-    expect(saying.isOut(saying.heard(okAfter, {lines: [mine('hello'), theirs('hi')]}))).toBe(true);
+    expect(saying.isOut(saying.heard(okAfter, {lines: [mine('good luck'), theirs('hi')]}))).toBe(true);
   });
 });
 

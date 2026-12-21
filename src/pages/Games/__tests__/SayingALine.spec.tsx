@@ -95,6 +95,14 @@ describe('saying a line to the opponent', () => {
     expect(await gameChat.field()).toHaveValue('');
   });
 
+  test('should empty the field when Lichess has lowered its capitals', async () => {
+    const {stream} = await says('GOOD LUCK');
+
+    stream.sends(lichessChat.said('Ryan_D', 'good luck'));
+
+    await waitFor(async () => expect(await gameChat.field()).toHaveValue(''));
+  });
+
   test('should leave the player in the field, ready for the next', async () => {
     const {stream} = await says('good luck');
 
@@ -251,9 +259,9 @@ describe('a line sent while earlier lines may be missing', () => {
     await lines.takes();
     stream.sends(lichessChat.said('iris_mori', 'your move'));
 
-    await chat.answers(2, [lichessChat.line('ryan_d', 'hello'), lichessChat.line('iris_mori', 'your move')]);
+    await chat.answers(2, [lichessChat.line('ryan_d', 'good luck'), lichessChat.line('iris_mori', 'your move')]);
 
-    await gameChat.says('hello');
+    await gameChat.says('good luck');
     expect(await gameChat.field()).toHaveValue('good luck');
     expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
   });
@@ -470,6 +478,45 @@ describe('a line that does not arrive', () => {
 
     await waitFor(async () => expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi'], ['you', 'good luck']]));
     expect(await gameChat.says(busy)).toBeVisible();
+    expect(await gameChat.field()).toHaveValue('good luck');
+  });
+});
+
+describe('a line that is out when another line of the player’s arrives', () => {
+  test('should still be out when the other is an earlier one, come late', async () => {
+    holdsTheClock();
+    const {stream} = await isSaidOkTo('good luck');
+    await heldClock.moves(5 * aSecond);
+    await gameChat.says(notPassedOn);
+    await gameChat.typesInstead('have fun');
+    await gameChat.pressesEnter();
+
+    stream.sends(lichessChat.said('Ryan_D', 'good luck'));
+
+    await gameChat.says('good luck');
+    expect(await gameChat.field()).toHaveValue('have fun');
+    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should still be out when the player said the other on lichess.org', async () => {
+    const {stream} = await says('good luck');
+
+    stream.sends(lichessChat.said('Ryan_D', 'hello from my phone'));
+
+    await gameChat.says('hello from my phone');
+    expect(await gameChat.field()).toHaveValue('good luck');
+    expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should be said to be missing when Lichess never shows it', async () => {
+    holdsTheClock();
+    const {stream} = await isSaidOkTo('good luck');
+    stream.sends(lichessChat.said('Ryan_D', 'hello from my phone'));
+    await gameChat.says('hello from my phone');
+
+    await heldClock.moves(5 * aSecond);
+
+    expect(await gameChat.says(notPassedOn)).toBeVisible();
     expect(await gameChat.field()).toHaveValue('good luck');
   });
 });
