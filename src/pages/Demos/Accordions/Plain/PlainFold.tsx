@@ -8,7 +8,7 @@ import './PlainFold.css';
 const measured = (body: HTMLElement, dispatch: (change: PlainFoldChange) => void): void => {
   const height = Math.ceil(body.getBoundingClientRect().height);
   if (height > 0) {
-    dispatch(plainFoldChange.grown(height));
+    dispatch(plainFoldChange.grown({height}));
   }
 };
 
@@ -17,7 +17,7 @@ export const PlainFold: FC = () => {
   const [{foldMarkup, body, height}, dispatch] = useReducer(plainFold.reduce, plainFold.initial);
 
   useEffect(() => asyncResult(import('./assemble'))
-    .onSuccess(({foldAssembly}) => dispatch(plainFoldChange.assembled(foldAssembly.markup())))
+    .onSuccess(({foldAssembly}) => dispatch(plainFoldChange.assembled({foldMarkup: foldAssembly.markup()})))
     .onFailure(() => dispatchBanner(bannerChange.raised('the plain fold could not be assembled')))
     .cancel, [dispatchBanner]);
 
@@ -30,7 +30,7 @@ export const PlainFold: FC = () => {
   return <iframe className="plain-fold" title="The fold’s own page"
     style={has(height) ? {'--stage-block-size': `${height}px`} : undefined}
     onLoad={event => maybe(event.currentTarget.contentDocument).mBind(({body}) => maybe(body)).map(loaded => {
-      dispatch(plainFoldChange.loaded(loaded));
+      dispatch(plainFoldChange.loaded({body: loaded}));
       measured(loaded, dispatch);
     })}
     srcDoc={foldMarkup}/>;

@@ -31,9 +31,9 @@ export const HidingList: FC<PropsWithChildren<Props>> = ({list, children}) => {
           return <HideItem key={item} item={item}
             className={classes.of('item', slide.className())}
             style={slide.startingPlace()}
-            onAnimationEnd={() => dispatch(dragSortChange.slid(item))}
+            onAnimationEnd={() => dispatch(dragSortChange.slid({item}))}
             onDragOver={crossing.over(sort.held, sort.order)(item, index, () =>
-              dispatch(dragSortChange.crossed(index)))}/>;
+              dispatch(dragSortChange.crossed({at: index})))}/>;
         })
       }</ol>
     {children}

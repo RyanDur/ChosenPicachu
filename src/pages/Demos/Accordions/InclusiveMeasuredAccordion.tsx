@@ -9,7 +9,7 @@ import './Accordions.css';
 import './OldWayMotion.css';
 
 const toggled = ({target}: ChangeEvent<HTMLLIElement>, bar: string): Opened | Closed =>
-  target instanceof HTMLInputElement && target.checked ? foldChange.opened(bar) : foldChange.closed(bar);
+  target instanceof HTMLInputElement && target.checked ? foldChange.opened({bar}) : foldChange.closed({bar});
 
 const barOf = (id: number): string => `measured-fold-${id}-checkbox-label`;
 

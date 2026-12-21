@@ -14,31 +14,31 @@ describe('whom to ask Lichess about next', () => {
   });
 
   test('should be the next once Lichess has answered about the first', () => {
-    expect(next(after(friendsKnown.heard('marco_egret', {type: 'never'})))).toBe('iris_mori');
+    expect(next(after(friendsKnown.heard({friend: 'marco_egret', lastPlayed: {type: 'never'}})))).toBe('iris_mori');
   });
 
   test('should pass over one whose answer could not be read', () => {
-    expect(next(after(friendsKnown.heard('marco_egret', {type: 'unreadable'})))).toBe('iris_mori');
+    expect(next(after(friendsKnown.heard({friend: 'marco_egret', lastPlayed: {type: 'unreadable'}})))).toBe('iris_mori');
   });
 
   test('should be nobody once every answer on show is in', () => {
     expect(next(after(
-      friendsKnown.heard('marco_egret', {type: 'never'}), friendsKnown.heard('iris_mori', {type: 'played', at: 1})
+      friendsKnown.heard({friend: 'marco_egret', lastPlayed: {type: 'never'}}), friendsKnown.heard({friend: 'iris_mori', lastPlayed: {type: 'played', at: 1}})
     ))).toBe('nobody');
   });
 
   test('should be nobody after Lichess was busy or silent', () => {
-    expect(next(after(friendsKnown.stoppedAsking('busy')))).toBe('nobody');
+    expect(next(after(friendsKnown.stoppedAsking({why: 'busy'})))).toBe('nobody');
   });
 
   test('should be the first on show again once the list is asked for again', () => {
-    expect(next(after(friendsKnown.stoppedAsking('busy'), friendsKnown.asked()))).toBe('marco_egret');
+    expect(next(after(friendsKnown.stoppedAsking({why: 'busy'}), friendsKnown.asked()))).toBe('marco_egret');
   });
 });
 
 describe('what is known of the players someone follows', () => {
   test('should be forgotten for the next player', () => {
-    const known = friendsKnown.about(after(friendsKnown.heard('marco_egret', {type: 'never'})), 'Grace');
+    const known = friendsKnown.about(after(friendsKnown.heard({friend: 'marco_egret', lastPlayed: {type: 'never'}})), 'Grace');
 
     expect(next(known)).toBe('marco_egret');
   });
@@ -46,24 +46,24 @@ describe('what is known of the players someone follows', () => {
 
 describe('an answer to a follow', () => {
   test('should change nothing once someone else is signed in', () => {
-    const theirs = after(friendsKnown.listed({friends: shown, isWhole: true}));
+    const theirs = after(friendsKnown.listed({listed: {friends: shown, isWhole: true}}));
 
-    expect(friendsKnown.reduce(theirs, friendsKnown.told('Grace', friendsKnown.followed('sol_reyes')))).toBe(theirs);
+    expect(friendsKnown.reduce(theirs, friendsKnown.told('Grace', friendsKnown.followed({name: 'sol_reyes'})))).toBe(theirs);
   });
 });
 
 describe('what the player types in the search', () => {
   const typedOver = after(
-    friendsKnown.typed('iris'), friendsKnown.searchWritten('iris'), friendsKnown.typed('iris_')
+    friendsKnown.typed({text: 'iris'}), friendsKnown.searchWritten({search: 'iris'}), friendsKnown.typed({text: 'iris_'})
   );
 
   test('should be kept when the address brings the search written from it', () => {
-    expect(friendsKnown.reduce(typedOver, friendsKnown.told('Ryan_D', friendsKnown.addressChanged('next', 'iris')))
+    expect(friendsKnown.reduce(typedOver, friendsKnown.told('Ryan_D', friendsKnown.addressChanged({visit: 'next', written: 'iris'})))
       .searchField.unwritten).toBe('iris_');
   });
 
   test('should go when the address brings another search', () => {
-    expect(friendsKnown.reduce(typedOver, friendsKnown.told('Ryan_D', friendsKnown.addressChanged('back', '')))
+    expect(friendsKnown.reduce(typedOver, friendsKnown.told('Ryan_D', friendsKnown.addressChanged({visit: 'back', written: ''})))
       .searchField.unwritten).toBeUndefined();
   });
 });

@@ -1,3 +1,4 @@
+import {actions} from '@components/store';
 import {TimeLeft} from '../clock';
 import {Move, SoFar} from '../model';
 import {NotKept} from '../kept';
@@ -21,19 +22,26 @@ export type PageHidden = {readonly type: 'pageHidden'; readonly at: number};
 export type ClockResumed = {readonly type: 'clockResumed'; readonly at: number};
 export type TimeTold = {readonly type: 'timeTold'; readonly left: TimeLeft; readonly at: number};
 
+export type OpenGameChange =
+  | KeepingTold | Followed | NotPlayed | Resigning | NotResigned
+  | AskedAboutADraw | DrawTaken | DrawNotTaken | DrawUnheard
+  | TimePassed | PageLeft | PageHidden | ClockResumed | TimeTold;
+
+const change = actions.creatorsOf<OpenGameChange>();
+
 export const openGameChange = {
-  keepingTold: (notKept?: NotKept): KeepingTold => ({type: 'keepingTold', notKept}),
-  followed: (soFar: SoFar, offered?: DrawHeard['offered']): Followed => ({type: 'followed', soFar, offered}),
-  notPlayed: (out: OutMove, why: WhyNotTaken): NotPlayed => ({type: 'notPlayed', out, why}),
-  resigning: (): Resigning => ({type: 'resigning'}),
-  notResigned: (why: WhyNotTaken): NotResigned => ({type: 'notResigned', why}),
-  askedAboutADraw: (asked: DrawAsked): AskedAboutADraw => ({type: 'askedAboutADraw', asked}),
-  drawTaken: (asked: DrawAsked): DrawTaken => ({type: 'drawTaken', asked}),
-  drawNotTaken: (asked: DrawAsked, why: WhyNotTaken): DrawNotTaken => ({type: 'drawNotTaken', asked, why}),
-  drawUnheard: (): DrawUnheard => ({type: 'drawUnheard'}),
-  timePassed: (at: number): TimePassed => ({type: 'timePassed', at}),
-  pageLeft: (at: number): PageLeft => ({type: 'pageLeft', at}),
-  pageHidden: (at: number): PageHidden => ({type: 'pageHidden', at}),
-  clockResumed: (at: number): ClockResumed => ({type: 'clockResumed', at}),
-  timeTold: (left: TimeLeft, at: number): TimeTold => ({type: 'timeTold', left, at})
+  keepingTold: change('keepingTold'),
+  followed: change('followed'),
+  notPlayed: change('notPlayed'),
+  resigning: change('resigning'),
+  notResigned: change('notResigned'),
+  askedAboutADraw: change('askedAboutADraw'),
+  drawTaken: change('drawTaken'),
+  drawNotTaken: change('drawNotTaken'),
+  drawUnheard: change('drawUnheard'),
+  timePassed: change('timePassed'),
+  pageLeft: change('pageLeft'),
+  pageHidden: change('pageHidden'),
+  clockResumed: change('clockResumed'),
+  timeTold: change('timeTold')
 };

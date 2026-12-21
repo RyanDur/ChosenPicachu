@@ -1,4 +1,4 @@
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 
 type Asking = {readonly type: 'asking'; readonly id: string; readonly refusals: number};
@@ -28,10 +28,12 @@ const reduce = reducers.from<Removal, RemovalChange>({
   removed: (): Removal => ({type: 'removed'})
 });
 
-const asked = (id: string): RemovalChange => ({type: 'asked', id});
-const kept = (): RemovalChange => ({type: 'kept'});
-const refused = (): RemovalChange => ({type: 'refused'});
-const removed = (): RemovalChange => ({type: 'removed'});
+const change = actions.creatorsOf<RemovalChange>();
+
+const asked = change('asked');
+const kept = change('kept');
+const refused = change('refused');
+const removed = change('removed');
 
 const asksAbout = (removal: Removal, id: string): boolean =>
   unions.someCaseOf(removal, {asking: (asking): boolean => asking.id === id}).orElse(false);

@@ -2,11 +2,11 @@ import {edgeBannerChange} from '../edgeBannerChange';
 import {EdgeBanner, edgeBanners} from '../edgeBanners';
 
 const saved = (banners: readonly EdgeBanner[]): readonly EdgeBanner[] =>
-  edgeBanners.reduce(banners, edgeBannerChange.openedNext('down'));
+  edgeBanners.reduce(banners, edgeBannerChange.openedNext({travel: 'down'}));
 
 const closed = (words: string) => (banners: readonly EdgeBanner[]): readonly EdgeBanner[] =>
   banners.filter(banner => banner.open && banner.news === words)
-    .reduce((left, banner) => edgeBanners.reduce(left, edgeBannerChange.closed(banner)), banners);
+    .reduce((left, banner) => edgeBanners.reduce(left, edgeBannerChange.closed({banner})), banners);
 
 const openNews = (banners: readonly EdgeBanner[]): readonly string[] =>
   banners.filter(banner => banner.open).map(banner => banner.news);

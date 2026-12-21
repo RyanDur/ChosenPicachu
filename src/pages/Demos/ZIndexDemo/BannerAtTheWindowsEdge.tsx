@@ -301,7 +301,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
                 onClick={event => maybe(goes).map(travel => {
                   if (singleBannerOpen(event, banners)) dispatch(edgeBannerChange.carried());
-                  dispatch(edgeBannerChange.openedNext(travel));
+                  dispatch(edgeBannerChange.openedNext({travel}));
                 })}
                 className={badgedLittleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
@@ -315,7 +315,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                       <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={badgedLittleButtonLook}
                         onClick={event => {
                           focusAfterClosing(event, banners, banner);
-                          dispatch(edgeBannerChange.closed(banner));
+                          dispatch(edgeBannerChange.closed({banner}));
                         }}>×</DemoButton>
                     </span>
                   </p>

@@ -26,8 +26,8 @@ describe('an open game', () => {
   test('should keep a move made here', () => {
     const {open, written} = opened();
 
-    open.dispatch(game.pressed('e2'));
-    open.dispatch(game.pressed('e4'));
+    open.dispatch(game.pressed({square: 'e2'}));
+    open.dispatch(game.pressed({square: 'e4'}));
 
     expect(written()).toEqual([[{from: 'e2', to: 'e4'}]]);
   });
@@ -35,7 +35,7 @@ describe('an open game', () => {
   test('should not write back a move made in another tab', () => {
     const {open, written} = opened();
 
-    open.dispatch(game.playedElsewhere({moves: [{from: 'e2', to: 'e4'}]}));
+    open.dispatch(game.playedElsewhere({soFar: {moves: [{from: 'e2', to: 'e4'}]}}));
 
     expect(written()).toEqual([]);
   });
@@ -43,28 +43,28 @@ describe('an open game', () => {
   test('should count a move made here', () => {
     const {open} = opened();
 
-    open.dispatch(game.pressed('e2'));
-    open.dispatch(game.pressed('e4'));
+    open.dispatch(game.pressed({square: 'e2'}));
+    open.dispatch(game.pressed({square: 'e4'}));
 
     expect(open.state.movesMadeHere).toBe(1);
   });
 
   test('should not count a move made in another tab', () => {
     const {open} = opened();
-    open.dispatch(game.pressed('e2'));
-    open.dispatch(game.pressed('e4'));
+    open.dispatch(game.pressed({square: 'e2'}));
+    open.dispatch(game.pressed({square: 'e4'}));
 
-    open.dispatch(game.playedElsewhere({moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]}));
+    open.dispatch(game.playedElsewhere({soFar: {moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]}}));
 
     expect(open.state.movesMadeHere).toBe(1);
   });
 
   test('should keep the next move made here after one made in another tab', () => {
     const {open, written} = opened();
-    open.dispatch(game.playedElsewhere({moves: [{from: 'e2', to: 'e4'}]}));
+    open.dispatch(game.playedElsewhere({soFar: {moves: [{from: 'e2', to: 'e4'}]}}));
 
-    open.dispatch(game.pressed('e7'));
-    open.dispatch(game.pressed('e5'));
+    open.dispatch(game.pressed({square: 'e7'}));
+    open.dispatch(game.pressed({square: 'e5'}));
 
     expect(written()).toEqual([[{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]]);
   });
@@ -85,16 +85,16 @@ describe('an open game on Lichess', () => {
       },
       plays
     });
-    open.dispatch(openGameChange.followed({moves: []}));
-    open.dispatch(game.pressed('e2'));
-    open.dispatch(game.pressed('e4'));
+    open.dispatch(openGameChange.followed({soFar: {moves: []}}));
+    open.dispatch(game.pressed({square: 'e2'}));
+    open.dispatch(game.pressed({square: 'e4'}));
     return {open, written: () => written.state};
   };
 
   test('should show the move that is out when Lichess sends the moves before it again', () => {
     const {open} = opened();
 
-    open.dispatch(openGameChange.followed({moves: []}));
+    open.dispatch(openGameChange.followed({soFar: {moves: []}}));
 
     expect(open.state.played.moves).toEqual([kingsPawn]);
   });
@@ -102,7 +102,7 @@ describe('an open game on Lichess', () => {
   test('should show the move Lichess has in place of the one that is out', () => {
     const {open} = opened();
 
-    open.dispatch(openGameChange.followed({moves: [{from: 'd2', to: 'd4'}]}));
+    open.dispatch(openGameChange.followed({soFar: {moves: [{from: 'd2', to: 'd4'}]}}));
 
     expect(open.state.played.moves).toEqual([{from: 'd2', to: 'd4'}]);
   });
@@ -110,7 +110,7 @@ describe('an open game on Lichess', () => {
   test('should not keep a move that is out when another tab has nothing new', () => {
     const {open, written} = opened();
 
-    open.dispatch(game.playedElsewhere({moves: []}));
+    open.dispatch(game.playedElsewhere({soFar: {moves: []}}));
 
     expect(written()).toEqual([]);
     expect(open.state.played.moves).toEqual([kingsPawn]);
@@ -119,7 +119,7 @@ describe('an open game on Lichess', () => {
   test('should show the answer another tab followed', () => {
     const {open} = opened();
 
-    open.dispatch(game.playedElsewhere({moves: [kingsPawn, knight]}));
+    open.dispatch(game.playedElsewhere({soFar: {moves: [kingsPawn, knight]}}));
 
     expect(open.state.played.moves).toEqual([kingsPawn, knight]);
   });
@@ -129,8 +129,8 @@ describe('an open game on Lichess', () => {
     await vi.waitFor(() => expect(open.state.played.moves).toEqual([]));
     const whenSentBack = open.state.movesMadeHere;
 
-    open.dispatch(game.pressed('d2'));
-    open.dispatch(game.pressed('d4'));
+    open.dispatch(game.pressed({square: 'd2'}));
+    open.dispatch(game.pressed({square: 'd4'}));
 
     expect([whenSentBack, open.state.movesMadeHere]).toEqual([1, 2]);
   });
@@ -138,7 +138,7 @@ describe('an open game on Lichess', () => {
   test('should slide the computer’s move into place', () => {
     const {open} = opened();
 
-    open.dispatch(openGameChange.followed({moves: [kingsPawn, knight]}));
+    open.dispatch(openGameChange.followed({soFar: {moves: [kingsPawn, knight]}}));
 
     expect(game.read(open.state.played).on('f6').cameFrom().orNull()).toBe('g8');
   });
@@ -157,11 +157,11 @@ describe('a pawn on the last row of an open game on Lichess', () => {
       keep: () => success(undefined),
       plays: () => asyncSuccess(undefined)
     });
-    open.dispatch(openGameChange.followed({moves: before}));
-    open.dispatch(game.pressed('b7'));
-    open.dispatch(game.pressed('a8'));
+    open.dispatch(openGameChange.followed({soFar: {moves: before}}));
+    open.dispatch(game.pressed({square: 'b7'}));
+    open.dispatch(game.pressed({square: 'a8'}));
 
-    open.dispatch(openGameChange.followed({moves: before}));
+    open.dispatch(openGameChange.followed({soFar: {moves: before}}));
 
     expect(open.state.played.promoting).toEqual({from: 'b7', to: 'a8'});
   });
@@ -179,9 +179,9 @@ describe('a decline Lichess did not answer', () => {
       keep: () => success(undefined),
       plays: () => asyncSuccess(undefined)
     });
-    open.dispatch(openGameChange.followed({moves: [kingsPawn]}, offered));
-    open.dispatch(openGameChange.askedAboutADraw('declining'));
-    open.dispatch(openGameChange.drawNotTaken('declining', 'silent'));
+    open.dispatch(openGameChange.followed({soFar: {moves: [kingsPawn]}, offered}));
+    open.dispatch(openGameChange.askedAboutADraw({asked: 'declining'}));
+    open.dispatch(openGameChange.drawNotTaken({asked: 'declining', why: 'silent'}));
     return open;
   };
 
@@ -190,7 +190,7 @@ describe('a decline Lichess did not answer', () => {
   test('should be the player’s when Lichess sends the game without the offer', () => {
     const open = declinedInSilence();
 
-    open.dispatch(openGameChange.followed({moves: [kingsPawn]}));
+    open.dispatch(openGameChange.followed({soFar: {moves: [kingsPawn]}}));
 
     expect(saidOf(open)).toBe('You declined the draw.');
   });
@@ -198,7 +198,7 @@ describe('a decline Lichess did not answer', () => {
   test('should not be said of an offer the player’s move turned down', () => {
     const open = declinedInSilence();
 
-    open.dispatch(openGameChange.followed({moves: [kingsPawn, knight]}, offered));
+    open.dispatch(openGameChange.followed({soFar: {moves: [kingsPawn, knight]}, offered}));
 
     expect(saidOf(open)).toBe('');
   });
@@ -206,19 +206,19 @@ describe('a decline Lichess did not answer', () => {
   test('should not be said when their move and the offer’s end arrive together', () => {
     const open = declinedInSilence();
 
-    open.dispatch(openGameChange.followed({moves: [kingsPawn, knight]}));
+    open.dispatch(openGameChange.followed({soFar: {moves: [kingsPawn, knight]}}));
 
     expect(saidOf(open)).toBe('');
   });
 
   test('should not be said beside their next offer when a move is taken back', () => {
     const open = declinedInSilence();
-    open.dispatch(openGameChange.askedAboutADraw('declining'));
-    open.dispatch(openGameChange.drawTaken('declining'));
-    open.dispatch(openGameChange.followed({moves: [kingsPawn, knight]}));
-    open.dispatch(openGameChange.followed({moves: [kingsPawn, knight]}, offered));
+    open.dispatch(openGameChange.askedAboutADraw({asked: 'declining'}));
+    open.dispatch(openGameChange.drawTaken({asked: 'declining'}));
+    open.dispatch(openGameChange.followed({soFar: {moves: [kingsPawn, knight]}}));
+    open.dispatch(openGameChange.followed({soFar: {moves: [kingsPawn, knight]}, offered}));
 
-    open.dispatch(openGameChange.followed({moves: [kingsPawn]}, offered));
+    open.dispatch(openGameChange.followed({soFar: {moves: [kingsPawn]}, offered}));
 
     expect(saidOf(open)).toBe('');
     expect(draws.isOffered(open.state.draws, open.state.played.moves)).toBe(true);
@@ -226,10 +226,10 @@ describe('a decline Lichess did not answer', () => {
 
   test('should still be said when Lichess sends the offer once more after taking the decline', () => {
     const open = declinedInSilence();
-    open.dispatch(openGameChange.askedAboutADraw('declining'));
-    open.dispatch(openGameChange.drawTaken('declining'));
+    open.dispatch(openGameChange.askedAboutADraw({asked: 'declining'}));
+    open.dispatch(openGameChange.drawTaken({asked: 'declining'}));
 
-    open.dispatch(openGameChange.followed({moves: [kingsPawn]}, offered));
+    open.dispatch(openGameChange.followed({soFar: {moves: [kingsPawn]}, offered}));
 
     expect(saidOf(open)).toBe('You declined the draw.');
   });

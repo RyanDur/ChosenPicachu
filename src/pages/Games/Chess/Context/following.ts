@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {Chat, GameNews, WhyNotTaken} from '../lichess';
 import {LineSent, Saying, saying} from './saying';
@@ -45,18 +45,19 @@ const isAbout = (held: Following, asked: Asked): boolean =>
 
 const heardAbout = (held: Following, asked: Asked): Following => isAbout(held, asked) ? held : askingFor(asked);
 
-const told = (asked: Asked, news: GameNews): Told => ({type: 'told', asked, news});
+const change = actions.creatorsOf<Told | AboutALine>();
 
-const lineTyped = (asked: Asked, typed: string): AboutALine => ({type: 'lineTyped', asked, typed});
+const told = change('told');
 
-const lineSent = (asked: Asked, line: LineSent): AboutALine => ({type: 'lineSent', asked, line});
+const lineTyped = change('lineTyped');
 
-const lineTaken = (asked: Asked, line: LineSent): AboutALine => ({type: 'lineTaken', asked, line});
+const lineSent = change('lineSent');
 
-const lineNotTaken = (asked: Asked, line: LineSent, why: WhyNotTaken): AboutALine =>
-  ({type: 'lineNotTaken', asked, line, why});
+const lineTaken = change('lineTaken');
 
-const lineUnheard = (asked: Asked): AboutALine => ({type: 'lineUnheard', asked});
+const lineNotTaken = change('lineNotTaken');
+
+const lineUnheard = change('lineUnheard');
 
 const awaited = (chat: Chat): Chat => ({...chat, isAwaited: true});
 

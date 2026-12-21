@@ -4,7 +4,7 @@ import {placement} from '../placement';
 import {Square, squares} from '../squares';
 
 const pressedIn = (played: Game, ...pressed: readonly Square[]): Game =>
-  pressed.reduce((now, square) => game.reduce(now, game.pressed(square)), played);
+  pressed.reduce((now, square) => game.reduce(now, game.pressed({square})), played);
 
 const readyToCastle = pressedIn(game.start, 'e2', 'e4', 'e7', 'e5', 'g1', 'f3', 'b8', 'c6', 'f1', 'c4', 'f8', 'c5');
 
@@ -20,7 +20,7 @@ describe('a game of chess', () => {
   });
 
   test('should move the reader’s place to the square it is moved to', () => {
-    expect(game.reduce(game.start, game.placeMoved('f2')).place).toBe('f2');
+    expect(game.reduce(game.start, game.placeMoved({to: 'f2'})).place).toBe('f2');
   });
 
   test('should stand the pieces in their starting places before any move', () => {
@@ -352,7 +352,7 @@ describe('a press that is turned away', () => {
   });
 
   test('should keep its reason while the reader moves about', () => {
-    expect(game.reason(game.reduce(turnedAway, game.placeMoved('e6')))).toBe(reason);
+    expect(game.reason(game.reduce(turnedAway, game.placeMoved({to: 'e6'})))).toBe(reason);
   });
 
   test('should keep its reason when an empty square is pressed with nothing picked', () => {
@@ -748,11 +748,11 @@ describe('a pawn that reaches the last row', () => {
   });
 
   test('should become the piece chosen', () => {
-    expect(standingOn(game.reduce(reached, game.became('queen')), 'b8')).toBe('b8, white queen');
+    expect(standingOn(game.reduce(reached, game.became({kind: 'queen'})), 'b8')).toBe('b8, white queen');
   });
 
   test('should pass the turn once a piece is chosen', () => {
-    expect(game.turn(game.reduce(reached, game.became('queen')))).toBe('black');
+    expect(game.turn(game.reduce(reached, game.became({kind: 'queen'})))).toBe('black');
   });
 
   test('should become a piece of its own side on Black’s last row', () => {
@@ -760,16 +760,16 @@ describe('a pawn that reaches the last row', () => {
       'a2', 'a3', 'b7', 'b5', 'h2', 'h3', 'b5', 'b4', 'b1', 'c3', 'b4', 'a3', 'h3', 'h4', 'a3', 'b2', 'h4', 'h5',
       'b2', 'b1');
 
-    expect(standingOn(game.reduce(blackReached, game.became('rook')), 'b1')).toBe('b1, black rook');
+    expect(standingOn(game.reduce(blackReached, game.became({kind: 'rook'})), 'b1')).toBe('b1, black rook');
   });
 
   test('should be heard as the pawn that moved and what it became', () => {
-    expect(game.read(game.reduce(reached, game.became('knight'))).heard())
+    expect(game.read(game.reduce(reached, game.became({kind: 'knight'}))).heard())
       .toBe('White pawn, b7 to b8, becoming a knight. Black to move');
   });
 
   test('should be heard with what it took and then what it became', () => {
-    expect(game.read(game.reduce(pressedIn(oneStepAway, 'b7', 'a8'), game.became('queen'))).heard())
+    expect(game.read(game.reduce(pressedIn(oneStepAway, 'b7', 'a8'), game.became({kind: 'queen'}))).heard())
       .toBe('White pawn, b7 to a8, taking a rook, becoming a queen. Black to move');
   });
 
@@ -784,7 +784,7 @@ describe('a pawn that reaches the last row', () => {
   test('should become nothing once the move is taken back', () => {
     const takenBack = game.reduce(reached, game.letGo());
 
-    expect(game.reduce(takenBack, game.became('queen'))).toBe(takenBack);
+    expect(game.reduce(takenBack, game.became({kind: 'queen'}))).toBe(takenBack);
   });
 
   test('should find its choice on each square of the last row it can move to', () => {
@@ -802,13 +802,13 @@ describe('a pawn that reaches the last row', () => {
   test('should stop asking what the pawn becomes when another tab moves', () => {
     const chosenElsewhere: readonly Move[] = [...reached.moves, {from: 'b7', to: 'b8', becomes: 'rook'}];
 
-    expect(game.reduce(reached, game.playedElsewhere({moves: chosenElsewhere})).promoting).toBeUndefined();
+    expect(game.reduce(reached, game.playedElsewhere({soFar: {moves: chosenElsewhere}})).promoting).toBeUndefined();
   });
 });
 
 describe('a game whose moves come from elsewhere', () => {
   const kingsPawns: readonly Move[] = [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}];
-  const elsewhere = (played: Game): Game => game.reduce(played, game.playedElsewhere({moves: kingsPawns}));
+  const elsewhere = (played: Game): Game => game.reduce(played, game.playedElsewhere({soFar: {moves: kingsPawns}}));
 
   test('should stand as it was left when it is come back to', () => {
     expect(game.read(game.comeBackTo({moves: kingsPawns})).on('e5').named()).toBe('e5, black pawn');
@@ -836,7 +836,7 @@ describe('a game whose moves come from elsewhere', () => {
   });
 
   test('should say how the players ended it in another tab', () => {
-    const resigned = game.playedElsewhere({moves: kingsPawns, ending: {type: 'resigned', side: 'white'}});
+    const resigned = game.playedElsewhere({soFar: {moves: kingsPawns, ending: {type: 'resigned', side: 'white'}}});
 
     expect(game.read(game.reduce(game.start, resigned)).heard()).toBe('White resigned. Black wins.');
   });

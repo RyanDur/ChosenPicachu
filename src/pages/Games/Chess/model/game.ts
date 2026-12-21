@@ -1,5 +1,5 @@
 import {has, maybe, Maybe, not, nothing} from '@ryandur/sand';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {Square} from './squares';
 import {Piece, pieces, Promoted, Side} from './pieces';
@@ -96,20 +96,22 @@ type Change = Exclude<GameAction, Pressed | Became> | Picked | Put | Promoting |
 
 const start: Game = {place: 'e2', moves: [], lastHappening: {type: 'started'}};
 
-const placeMoved = (to: Square): PlaceMoved => ({type: 'placeMoved', to});
-const pressed = (square: Square): Pressed => ({type: 'pressed', square});
-const picked = (square: Square): Picked => ({type: 'picked', square});
-const put = (move: Move): Put => ({type: 'put', move});
-const promoting = (move: Move): Promoting => ({type: 'promoting', move});
-const became = (kind: Promoted): Became => ({type: 'became', kind});
-const letGo = (): LetGo => ({type: 'letGo'});
-const turnedAway = (square: Square, refusal: Refusal): TurnedAway => ({type: 'turnedAway', square, refusal});
-const playedElsewhere = (soFar: SoFar): PlayedElsewhere => ({type: 'playedElsewhere', soFar});
-const playedOn = (soFar: SoFar): PlayedOn => ({type: 'playedOn', soFar});
-const ended = (ending: ToldEnding): Ended => ({type: 'ended', ending});
-const explained = (because: string): Explained => ({type: 'explained', because});
-const standingTold = (): StandingTold => ({type: 'standingTold'});
-const sentBack = (moves: readonly Move[], because: string): SentBack => ({type: 'sentBack', moves, because});
+const change = actions.creatorsOf<GameAction | Change>();
+
+const placeMoved = change('placeMoved');
+const pressed = change('pressed');
+const picked = change('picked');
+const put = change('put');
+const promoting = change('promoting');
+const became = change('became');
+const letGo = change('letGo');
+const turnedAway = change('turnedAway');
+const playedElsewhere = change('playedElsewhere');
+const playedOn = change('playedOn');
+const ended = change('ended');
+const explained = change('explained');
+const standingTold = change('standingTold');
+const sentBack = change('sentBack');
 
 const comeBackTo = ({moves, ending, judge}: Opened): Game => {
   const place = maybe(moves[moves.length - 1]).map(({to}) => to).orElse(start.place);
@@ -187,14 +189,14 @@ const still = (played: Game): StillBoard => ({
   ended: endingOf(played)
 });
 
-const resigned = (played: Game): Ended => ended({type: 'resigned', side: turn(played)});
+const resigned = (played: Game): Ended => ended({ending: {type: 'resigned', side: turn(played)}});
 const ranOutOfTime = (played: Game): Ended => {
   const side = turn(played);
   const isDrawn = not(material.canGiveCheckmate(placementOf(played), pieces.otherSide(side)));
-  return ended({type: 'ranOutOfTime', side, isDrawn});
+  return ended({ending: {type: 'ranOutOfTime', side, isDrawn}});
 };
-const drawAgreed = (): Ended => ended({type: 'drawn'});
-const drawClaimed = (): Ended => ended({type: 'drawClaimed'});
+const drawAgreed = (): Ended => ended({ending: {type: 'drawn'}});
+const drawClaimed = (): Ended => ended({ending: {type: 'drawClaimed'}});
 
 const sideOn = (placed: Placement, square: Square): Maybe<Side> =>
   placement.pieceOn(placed, square).map(piece => piece.side);
@@ -206,20 +208,20 @@ const gameStandingOf = (played: Game): GameStanding => ({...standingOf(played), 
 
 const pressedHolding = (standing: GameStanding, from: Square, square: Square): Change => {
   if (square === from) return letGo();
-  if (sameSide(standing.placed, from, square)) return picked(square);
+  if (sameSide(standing.placed, from, square)) return picked({square});
   return arbiter.judge(standing, {from, to: square})
     .either(
-      (move): Change => arbiter.promotes(standing.placed, move) ? promoting(move) : put(move),
-      refusal => turnedAway(square, refusal)
+      (move): Change => arbiter.promotes(standing.placed, move) ? promoting({move}) : put({move}),
+      refusal => turnedAway({square, refusal})
     );
 };
 
 const pressedEmptyHanded = (standing: GameStanding, square: Square): Change =>
   arbiter.pickUp(standing, square).either(
     (allowed): Change => sideOn(standing.placed, allowed)
-      .map((): Change => picked(allowed))
-      .orElse(placeMoved(allowed)),
-    refusal => turnedAway(square, refusal)
+      .map((): Change => picked({square: allowed}))
+      .orElse(placeMoved({to: allowed})),
+    refusal => turnedAway({square, refusal})
   );
 
 const whatAPressDoes = (played: Game, square: Square): Change => {
@@ -231,7 +233,7 @@ const whatAPressDoes = (played: Game, square: Square): Change => {
 };
 
 const whatAChoiceDoes = (played: Game, becomes: Promoted): Change =>
-  maybe(played.promoting).map((move): Change => put({...move, becomes})).orElse(letGo());
+  maybe(played.promoting).map((move): Change => put({move: {...move, becomes}})).orElse(letGo());
 
 const claimIsOpen = (played: Game): boolean => not(hasEnded(played)) && positions.timesSeen(played.moves) >= 3;
 

@@ -1,4 +1,4 @@
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {GamesListed, WhyMissing} from '../lichess';
 
 export type OnlineGames = {readonly player: string} & (
@@ -21,10 +21,11 @@ const reduce = reducers.from<OnlineGames, OnlineGamesChange>({
   notListed: (_, {player, why}): OnlineGames => ({type: 'notListed', player, why})
 });
 
-const asked = (player: string): OnlineGamesChange => ({type: 'asked', player});
-const listed = (player: string, games: GamesListed, askedAt: number): OnlineGamesChange =>
-  ({type: 'listed', player, games, askedAt});
-const notListed = (player: string, why: WhyMissing): OnlineGamesChange => ({type: 'notListed', player, why});
+const change = actions.creatorsOf<OnlineGamesChange>();
+
+const asked = change('asked');
+const listed = change('listed');
+const notListed = change('notListed');
 
 const about = (online: OnlineGames, player: string): OnlineGames =>
   online.player === player ? online : asking(player);

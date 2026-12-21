@@ -1,5 +1,5 @@
 import {has} from '@ryandur/sand';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {ClockChoices, clockLimits, ClockUnit} from '../clock';
 
@@ -60,11 +60,12 @@ const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
   limitsCleared: (amounts): AmountsTyped => ({...amounts, limitsMet: noLimits})
 });
 
-const timeTyped = (unit: ClockUnit, typed: number): AmountsTypedChange => ({type: 'timeTyped', unit, typed});
-const addedTyped = (typed: number): AmountsTypedChange => ({type: 'addedTyped', typed});
-const addressChanged = (visit: string, shown: ClockChoices): AmountsTypedChange =>
-  ({type: 'addressChanged', visit, shown});
-const limitsCleared = (): AmountsTypedChange => ({type: 'limitsCleared'});
+const change = actions.creatorsOf<AmountsTypedChange>();
+
+const timeTyped = change('timeTyped');
+const addedTyped = change('addedTyped');
+const addressChanged = change('addressChanged');
+const limitsCleared = change('limitsCleared');
 
 const timeSaid = (limit: LimitOnTime): string => unions.caseOf(limit, {
   none: (): string => '',

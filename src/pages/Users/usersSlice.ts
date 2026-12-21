@@ -48,7 +48,7 @@ const requesting = reducers.fromSome<RosterRequest, UsersAction>({
 });
 
 const seating = (arrangement: Arrangement, action: UsersAction): Arrangement =>
-  arrangements.reducer(arrangement, action.type === 'usersArrived' ? arrangements.arrived(ids(action.users)) : action);
+  arrangements.reducer(arrangement, action.type === 'usersArrived' ? arrangements.arrived({keys: ids(action.users)}) : action);
 
 export const usersSlice: Slice<UsersState, UsersAction> = {
   initial: {

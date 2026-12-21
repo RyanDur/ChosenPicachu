@@ -1,4 +1,4 @@
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 
 type Answer = 'copied' | 'refused';
 
@@ -15,9 +15,11 @@ const reduce = reducers.from<DeskCopy, DeskCopyChange>({
   answered: (copy, {press, answer}): DeskCopy => press === copy.press ? {...copy, outcome: answer} : copy
 });
 
+const change = actions.creatorsOf<DeskCopyChange>();
+
 export const deskCopy = {
   unasked,
   reduce,
-  asked: (press: number): Asked => ({type: 'asked', press}),
-  answered: (press: number, answer: Answer): Answered => ({type: 'answered', press, answer})
+  asked: change('asked'),
+  answered: change('answered')
 };

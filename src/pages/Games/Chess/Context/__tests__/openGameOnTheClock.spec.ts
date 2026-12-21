@@ -25,10 +25,10 @@ const opened = ({secondsAdded = 0, left = {white: oneMinute, black: oneMinute}} 
     }
   });
   const plays = (from: Square, to: Square): void => {
-    open.dispatch(game.pressed(from));
-    open.dispatch(game.pressed(to));
+    open.dispatch(game.pressed({square: from}));
+    open.dispatch(game.pressed({square: to}));
   };
-  open.dispatch(openGameChange.clockResumed(time.state));
+  open.dispatch(openGameChange.clockResumed({at: time.state}));
   return {
     open,
     plays,
@@ -59,7 +59,7 @@ describe('an open game on the clock', () => {
     bothMoveOnce();
 
     passes(4000);
-    open.dispatch(openGameChange.timePassed(4000));
+    open.dispatch(openGameChange.timePassed({at: 4000}));
 
     expect(left()).toEqual({white: 56_000, black: oneMinute});
   });
@@ -86,7 +86,7 @@ describe('an open game on the clock', () => {
     const {open, bothMoveOnce} = opened();
     bothMoveOnce();
 
-    open.dispatch(openGameChange.timePassed(oneMinute));
+    open.dispatch(openGameChange.timePassed({at: oneMinute}));
 
     expect(game.read(open.state.played).said()).toBe('White ran out of time. Black wins.');
   });
@@ -106,7 +106,7 @@ describe('an open game on the clock', () => {
     bothMoveOnce();
     open.dispatch(game.drawAgreed());
 
-    open.dispatch(openGameChange.timePassed(9000));
+    open.dispatch(openGameChange.timePassed({at: 9000}));
 
     expect(left()).toEqual({white: oneMinute, black: oneMinute});
   });
@@ -125,7 +125,7 @@ describe('an open game on the clock', () => {
     const {open, bothMoveOnce, lastKept} = opened();
     bothMoveOnce();
 
-    open.dispatch(openGameChange.pageLeft(7000));
+    open.dispatch(openGameChange.pageLeft({at: 7000}));
 
     expect(lastKept()).toEqual({moves: 2, timeLeft: {white: 53_000, black: oneMinute}});
   });
@@ -133,7 +133,7 @@ describe('an open game on the clock', () => {
   test('should keep nothing when the page is left before a move', () => {
     const {open, lastKept} = opened();
 
-    open.dispatch(openGameChange.pageLeft(7000));
+    open.dispatch(openGameChange.pageLeft({at: 7000}));
 
     expect(has(lastKept())).toBe(false);
   });
@@ -142,7 +142,7 @@ describe('an open game on the clock', () => {
     const {open, bothMoveOnce, lastKept} = opened();
     bothMoveOnce();
 
-    open.dispatch(openGameChange.pageHidden(7000));
+    open.dispatch(openGameChange.pageHidden({at: 7000}));
 
     expect(lastKept()).toEqual({moves: 2, timeLeft: {white: 53_000, black: oneMinute}});
   });
@@ -151,9 +151,9 @@ describe('an open game on the clock', () => {
     const {open, bothMoveOnce, passes, left} = opened();
     bothMoveOnce();
     passes(1000);
-    open.dispatch(openGameChange.pageHidden(1000));
+    open.dispatch(openGameChange.pageHidden({at: 1000}));
 
-    open.dispatch(openGameChange.timePassed(5000));
+    open.dispatch(openGameChange.timePassed({at: 5000}));
 
     expect(left()).toEqual({white: 55_000, black: oneMinute});
   });
@@ -162,9 +162,9 @@ describe('an open game on the clock', () => {
     const {open, bothMoveOnce, passes, lastKept} = opened();
     bothMoveOnce();
     passes(4000);
-    open.dispatch(openGameChange.pageHidden(4000));
+    open.dispatch(openGameChange.pageHidden({at: 4000}));
 
-    open.dispatch(openGameChange.pageLeft(7000));
+    open.dispatch(openGameChange.pageLeft({at: 7000}));
 
     expect(lastKept()).toEqual({moves: 2, timeLeft: {white: 53_000, black: oneMinute}});
   });
@@ -172,7 +172,7 @@ describe('an open game on the clock', () => {
   test('should keep nothing when the page is hidden before a move', () => {
     const {open, lastKept} = opened();
 
-    open.dispatch(openGameChange.pageHidden(7000));
+    open.dispatch(openGameChange.pageHidden({at: 7000}));
 
     expect(has(lastKept())).toBe(false);
   });
@@ -180,10 +180,10 @@ describe('an open game on the clock', () => {
   test('should not spend the time the page was away', () => {
     const {open, bothMoveOnce, left} = opened();
     bothMoveOnce();
-    open.dispatch(openGameChange.pageLeft(1000));
+    open.dispatch(openGameChange.pageLeft({at: 1000}));
 
-    open.dispatch(openGameChange.clockResumed(50_000));
-    open.dispatch(openGameChange.timePassed(52_000));
+    open.dispatch(openGameChange.clockResumed({at: 50_000}));
+    open.dispatch(openGameChange.timePassed({at: 52_000}));
 
     expect(left()).toEqual({white: 57_000, black: oneMinute});
   });
@@ -192,8 +192,8 @@ describe('an open game on the clock', () => {
     const {open, bothMoveOnce, left} = opened();
     bothMoveOnce();
 
-    open.dispatch(openGameChange.clockResumed(800));
-    open.dispatch(openGameChange.timePassed(1000));
+    open.dispatch(openGameChange.clockResumed({at: 800}));
+    open.dispatch(openGameChange.timePassed({at: 1000}));
 
     expect(left()).toEqual({white: 59_000, black: oneMinute});
   });
@@ -203,7 +203,7 @@ describe('an open game on the clock', () => {
     bothMoveOnce();
     const {lastHappening, moves} = open.state.played;
 
-    open.dispatch(game.playedElsewhere({moves: [...moves]}));
+    open.dispatch(game.playedElsewhere({soFar: {moves: [...moves]}}));
 
     expect(open.state.played.lastHappening).toBe(lastHappening);
   });
@@ -212,7 +212,7 @@ describe('an open game on the clock', () => {
     const {open, bothMoveOnce, left} = opened();
     bothMoveOnce();
 
-    open.dispatch(openGameChange.timeTold({white: 30_000, black: 40_000}, 0));
+    open.dispatch(openGameChange.timeTold({left: {white: 30_000, black: 40_000}, at: 0}));
 
     expect(left()).toEqual({white: 30_000, black: 40_000});
   });
@@ -228,9 +228,9 @@ describe('an open game on Lichess’s clock', () => {
       keep: () => success(undefined),
       clock: {secondsAdded: 0, left: {white: 1000, black: 1000}}
     });
-    open.dispatch(openGameChange.clockResumed(0));
+    open.dispatch(openGameChange.clockResumed({at: 0}));
 
-    open.dispatch(openGameChange.timePassed(5000));
+    open.dispatch(openGameChange.timePassed({at: 5000}));
 
     expect(game.read(open.state.played).hasEnded()).toBe(false);
   });
@@ -248,9 +248,9 @@ describe('an open game on Lichess’s clock', () => {
       },
       clock: {secondsAdded: 0, left: {white: 10_000, black: 10_000}}
     });
-    open.dispatch(openGameChange.clockResumed(0));
+    open.dispatch(openGameChange.clockResumed({at: 0}));
 
-    open.dispatch(openGameChange.pageHidden(5000));
+    open.dispatch(openGameChange.pageHidden({at: 5000}));
 
     expect(written.state).toEqual([]);
   });

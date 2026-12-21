@@ -53,7 +53,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   };
   const walkedTo = (to: number, widths: PixelSizes): void => {
     if (maybe(tableNow().drag).isNothing) {
-      dispatch(tableActions.columnWalkedTo(column, to, widths, order));
+      dispatch(tableActions.columnWalkedTo({name: column, to, widths, order}));
       maybe(onColumnMoved).map(tellMoved => tellMoved({column, to}));
       const landing = arrangements.movedTo(order, column, to);
       if (arrangements.reordered(order, landing)) {
@@ -62,19 +62,19 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     }
   };
   const beside = (neighbor: string, bounds: Survey): void => {
-    dispatch(tableActions.columnMovedBeside(column, neighbor, bounds.columnWidths, order));
+    dispatch(tableActions.columnMovedBeside({name: column, neighbor, widths: bounds.columnWidths, order}));
     tableState.placeInHand(tableNow(), column)
       .map(to => maybe(onColumnMoved).map(tellMoved => tellMoved({column, to})));
   };
 
-  const lift = (grab: Grab): void => dispatch(tableActions.lifted({type: 'column', held: column}, grab));
+  const lift = (grab: Grab): void => dispatch(tableActions.lifted({carry: {type: 'column', held: column}, grab}));
   const moved = (held: ColumnDrag) => (moving: Moving): void => {
     dispatch(tableActions.drifted(moving));
     travel.eager(survey.columnUnder(order, held.survey), column, neighbor => beside(neighbor, held.survey))(moving);
   };
   const release = (): void => {
     tableState.dragOfColumn(tableNow(), column).mBind(tableState.landing).map(landed);
-    settling.map(settled => dispatch(tableActions.dropped({type: 'column', held: column}, settled, {name: column, order})));
+    settling.map(settled => dispatch(tableActions.dropped({carry: {type: 'column', held: column}, from: settled, landing: {name: column, order}})));
   };
 
   return <th {...th}
@@ -92,7 +92,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
       to,
       widths
     }) => walkedTo(to, widths)) : undefined}
-    onAnimationEnd={() => dispatch(tableActions.settled({type: 'column', held: column}))}
+    onAnimationEnd={() => dispatch(tableActions.settled({carry: {type: 'column', held: column}}))}
     style={{
       '--share': width.map(shares.width).orElse(undefined),
       ...looks.placement({seat, drift, settlingFrom, shove: shoved})

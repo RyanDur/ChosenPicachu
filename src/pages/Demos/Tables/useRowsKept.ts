@@ -18,14 +18,14 @@ export const useRowsKept = () => {
 
   useEffect(() => {
     if (arrived) {
-      dispatch(arrangements.rowsGiven(order));
+      dispatch(arrangements.rowsGiven({rows: order}));
     }
   }, [dispatch, order, arrived, key]);
 
-  useRowsTraversed(useCallback(traversed => dispatch(arrangements.rowsGiven(traversed)), [dispatch]));
+  useRowsTraversed(useCallback(traversed => dispatch(arrangements.rowsGiven({rows: traversed})), [dispatch]));
 
   return {
-    moved: ({row, to, standing}: RowMoved) => dispatch(arrangements.rowMoved(row, to, standing)),
+    moved: ({row, to, standing}: RowMoved) => dispatch(arrangements.rowMoved({row, to, standing})),
     landed: ({standing: landing}: RowLanded) => keepLanding(landing),
     carriedHome: ({standing}: RowCarriedHome) => {
       if (not(sort)) {

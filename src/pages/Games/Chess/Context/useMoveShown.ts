@@ -42,7 +42,9 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
   const [visit, dispatch] = useReducer(visits.reduce, undefined, visitFrom);
   const keepsTheMove = cameBy === NavigationType.Replace
     || (cameBy === NavigationType.Push && asked === visit.asked);
-  if (visit.key !== key) dispatch(keepsTheMove ? visits.readdressed(key, asked) : visits.visited(visitFrom()));
+  if (visit.key !== key) {
+    dispatch(keepsTheMove ? visits.readdressed({key, asked}) : visits.visited({visit: visitFrom()}));
+  }
   const {goneTo} = visit;
   const at = visits.moveShown(visit, moves);
   const addressed = at === last ? undefined : at;
@@ -50,7 +52,7 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
   const millisecondsUntilTheNextMove = visits.millisecondsUntilTheNextMove(visit, moves).orElse(undefined);
   const playing = maybe(millisecondsUntilTheNextMove).map(() => true).orElse(false);
 
-  const playOn = useEffectEvent(() => dispatch(visits.playedOn(moves, lastHappening)));
+  const playOn = useEffectEvent(() => dispatch(visits.playedOn({moves, during: lastHappening})));
 
   useEffect(() => {
     const next = maybe(idle ? millisecondsUntilTheNextMove : undefined)
@@ -74,8 +76,8 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
 
   const playersGoTo = (move: number, saidByTheSlider: boolean): void => {
     if (not(ended && isAMove(move))) return;
-    if (move !== at) dispatch(visits.wentTo(move, saidByTheSlider, moves, lastHappening));
-    else if (playing) dispatch(visits.stopped(moves, lastHappening));
+    if (move !== at) dispatch(visits.wentTo({upTo: move, saidByTheSlider, moves, during: lastHappening}));
+    else if (playing) dispatch(visits.stopped({moves, during: lastHappening}));
   };
 
   return {
@@ -86,6 +88,6 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
     goTo: move => playersGoTo(move, false),
     slideTo: move => playersGoTo(move, true),
     playing,
-    playOrStop: () => dispatch(playing ? visits.stopped(moves, lastHappening) : visits.started(moves, lastHappening))
+    playOrStop: () => dispatch((playing ? visits.stopped : visits.started)({moves, during: lastHappening}))
   };
 };

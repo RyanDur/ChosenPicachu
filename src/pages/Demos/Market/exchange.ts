@@ -1,5 +1,5 @@
 import {Maybe, has, maybe, streaming} from '@ryandur/sand';
-import {reducers, store} from '@components/store';
+import {actions, reducers, store} from '@components/store';
 import {unions} from '@components/unions';
 import type {Paints} from '@page';
 import {HTTPError} from '@transport';
@@ -39,7 +39,7 @@ type Trouble = (trouble: FeedTrouble) => void;
 
 const historyOf = (base: string, product: string, dispatch: Dispatch, onTrouble: Trouble): Closer => {
   const fetching = recentTrades.load(base, product)
-    .onSuccess(trades => dispatch(marketActions.historyArrived(trades)))
+    .onSuccess(trades => dispatch(marketActions.historyArrived({trades})))
     .onFailure(cause => {
       dispatch(marketActions.historyRefused());
       onTrouble({type: 'historyRefused', cause});
@@ -55,15 +55,15 @@ const candlesFor = (
 ): Closer => history.either(
   base => {
     const fetching = coinbaseHistory.periodCandles(base, product, coinbaseHistory.periodQuery(period, new Date()))
-      .onSuccess(candles => dispatch(marketActions.candlesArrived(period, candles)))
+      .onSuccess(candles => dispatch(marketActions.candlesArrived({period, candles})))
       .onFailure(cause => {
-        dispatch(marketActions.candlesRefused(period));
+        dispatch(marketActions.candlesRefused({period}));
         onTrouble({type: 'candlesRefused', cause});
       });
     return () => fetching.cancel();
   },
   () => {
-    dispatch(marketActions.candlesRefused(period));
+    dispatch(marketActions.candlesRefused({period}));
     return () => undefined;
   });
 
@@ -116,9 +116,11 @@ type Opening =
   | {readonly type: 'candlesAskedFor'; readonly period: Period; readonly close: Closer}
   | {readonly type: 'released'};
 
-const feedsOpened = (closers: readonly Closer[]): Opening => ({type: 'feedsOpened', closers});
-const candlesAskedFor = (period: Period, close: Closer): Opening => ({type: 'candlesAskedFor', period, close});
-const released = (): Opening => ({type: 'released'});
+const change = actions.creatorsOf<Opening>();
+
+const feedsOpened = change('feedsOpened');
+const candlesAskedFor = change('candlesAskedFor');
+const released = change('released');
 
 const noFeeds: OpenFeeds = {closers: [], asked: new Map()};
 
@@ -135,14 +137,15 @@ export const exchange = (environment: Exchange, paints: Paints, onTrouble: Troub
   return next => action => {
     next(action);
     unions.someCaseOf(action, {
-      feedRequested: (): void => feeds.dispatch(feedsOpened(opened(market, paints, api.dispatch, onTrouble))),
+      feedRequested: (): void =>
+        feeds.dispatch(feedsOpened({closers: opened(market, paints, api.dispatch, onTrouble)})),
       feedReleased: (): void => {
         [...feeds.state.closers, ...feeds.state.asked.values()].forEach(close => close());
         feeds.dispatch(released());
       },
       candlesAsked: ({period}): void => {
         maybe(feeds.state.asked.get(period)).map(close => close());
-        feeds.dispatch(candlesAskedFor(period, candlesFor(market, period, api.dispatch, onTrouble)));
+        feeds.dispatch(candlesAskedFor({period, close: candlesFor(market, period, api.dispatch, onTrouble)}));
       }
     });
   };

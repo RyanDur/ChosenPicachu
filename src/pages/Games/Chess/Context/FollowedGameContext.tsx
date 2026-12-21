@@ -21,7 +21,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const follows = isOnLichess && has(player);
   const opponent = gameOn(id).mBind(gameSetUp.personAcross);
   const [held, dispatch] = useReducer(following.reduce, following.initial);
-  const hears = (news: GameNews): void => dispatch(following.told({id, player}, news));
+  const hears = (news: GameNews): void => dispatch(following.told({asked: {id, player}, news}));
 
   const {
     position, chat, saying: line, unanswered, refused, behind, isFollowedInAnotherTab
@@ -45,7 +45,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   [isOnLichess, position, chat, unanswered, refused, behind, isFollowedInAnotherTab]);
 
   useWaitForLichess(saying.isWaitedFor(line) && not(has(behind)), () =>
-    dispatch(following.lineUnheard({id, player})));
+    dispatch(following.lineUnheard({asked: {id, player}})));
 
   const sendWaits = saying.isOut(line);
 
@@ -56,10 +56,10 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const says = (): void => {
     if (not(canBeSent)) return;
     const sent = saying.lineAfter(maybe(chat).orElse({lines: []}), words);
-    dispatch(following.lineSent({id, player}, sent));
+    dispatch(following.lineSent({asked: {id, player}, line: sent}));
     saysInTheGame({id, words})
-      .onSuccess(() => dispatch(following.lineTaken({id, player}, sent)))
-      .onFailure(why => dispatch(following.lineNotTaken({id, player}, sent, why)));
+      .onSuccess(() => dispatch(following.lineTaken({asked: {id, player}, line: sent})))
+      .onFailure(why => dispatch(following.lineNotTaken({asked: {id, player}, line: sent, why})));
   };
 
   const theLine = {
@@ -67,7 +67,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
     sendWaits,
     canBeSent,
     notSaid: saying.whyNot(line).map(notSaid.said).orElse(''),
-    types: (words: string) => dispatch(following.lineTyped({id, player}, words)),
+    types: (words: string) => dispatch(following.lineTyped({asked: {id, player}, typed: words})),
     says
   };
   return <TheFollowedGame.Provider value={theFollowedGame}>

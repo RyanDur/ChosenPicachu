@@ -1,5 +1,5 @@
 import {Maybe, not, nothing, some} from '@ryandur/sand';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import type {ChallengeNews, WhyNotSent} from '../lichess';
 
@@ -142,18 +142,20 @@ const turnedBackSaid = (turnedBack: TurnedBack): string => unions.caseOf(turnedB
 
 const said = ({turnedBack, sent}: Challenge): string => turnedBack.map(turnedBackSaid).orElse(sentSaid(sent));
 
+const change = actions.creatorsOf<ChallengeChange>();
+
 export const challenges = {
   initial,
   reduce,
-  asked: (friend: string): ChallengeChange => ({type: 'asked', friend}),
-  heard: (news: ChallengeNews): ChallengeChange => ({type: 'heard', news}),
-  friendNotChosen: (): ChallengeChange => ({type: 'friendNotChosen'}),
-  ownNameChosen: (): ChallengeChange => ({type: 'ownNameChosen'}),
-  notAPlayersName: (friend: string): ChallengeChange => ({type: 'notAPlayersName', friend}),
-  notInTheList: (friend: string): ChallengeChange => ({type: 'notInTheList', friend}),
-  otherGameChosen: (): ChallengeChange => ({type: 'otherGameChosen'}),
-  friendChosen: (): ChallengeChange => ({type: 'friendChosen'}),
-  playerChanged: (player: string): ChallengeChange => ({type: 'playerChanged', player}),
+  asked: change('asked'),
+  heard: change('heard'),
+  friendNotChosen: change('friendNotChosen'),
+  ownNameChosen: change('ownNameChosen'),
+  notAPlayersName: change('notAPlayersName'),
+  notInTheList: change('notInTheList'),
+  otherGameChosen: change('otherGameChosen'),
+  friendChosen: change('friendChosen'),
+  playerChanged: change('playerChanged'),
   isAsking,
   isOwnName,
   isAPlayersName,

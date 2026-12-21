@@ -28,7 +28,7 @@ const tellTheWords = ({framed}: Framed, shown: ShownNumbers): void =>
 const pressing = ({framed}: Framed, shown: Shown) => (): Pressing => ({
   pressed: shownNumbers.pressedIn(shown.state),
   press: number => {
-    shown.dispatch(shownNumbers.numberPressed(number));
+    shown.dispatch(shownNumbers.numberPressed({pressed: number}));
     framed.parent.postMessage(numberPressedMessage.telling(some(number)), framed.origin);
   }
 });
@@ -38,7 +38,7 @@ const fromItsPage = ({framed}: Framed, {source, origin}: MessageEvent): boolean 
 
 const obey = ({framed, table}: Framed, shown: Shown, {widths, numbers}: ReaderChoices): void => {
   table.classList.toggle('columns-sized-by-content', widths === 'sized');
-  shown.dispatch(shownNumbers.readerChose(numbers));
+  shown.dispatch(shownNumbers.readerChose({numbers}));
   framed.parent.postMessage(choicesAppliedMessage.telling(), framed.origin);
 };
 
@@ -46,7 +46,7 @@ const hearing = (framing: Framed, shown: Shown) => (heard: MessageEvent): void =
   if (fromItsPage(framing, heard)) {
     choicesMessage.heard(heard.data).map(choices => obey(framing, shown, choices));
     numberPressedMessage.heard(heard.data).map(pressed =>
-      shown.dispatch(shownNumbers.numberPressed(pressed.orElse(undefined))));
+      shown.dispatch(shownNumbers.numberPressed({pressed: pressed.orElse(undefined)})));
   }
 };
 
@@ -60,7 +60,7 @@ const stand = (framing: Framed, exchange: Exchange): void => {
   pressedCells.listen(framing.table, pressing(framing, shown));
   framing.framed.addEventListener('message', hearing(framing, shown));
   marketFill.ask(exchange, {
-    arrived: rows => shown.dispatch(shownNumbers.marketAnswered(rows)),
+    arrived: rows => shown.dispatch(shownNumbers.marketAnswered({rows})),
     refused: () => shown.dispatch(shownNumbers.marketRefused()),
     unasked: () => shown.dispatch(shownNumbers.noMarketToAsk())
   });

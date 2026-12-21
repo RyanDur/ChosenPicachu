@@ -9,7 +9,7 @@ const fed = (table: HTMLTableElement): void => {
     columns: () => marketReads.columnsAsMoved(market.state),
     rows: () => marketReads.rowsInLookbackOrder(market.state)
   });
-  table.addEventListener('column-moved', ({detail: {column, to}}) => market.dispatch(arrangements.columnMoved(column, to)));
+  table.addEventListener('column-moved', ({detail: {column, to}}) => market.dispatch(arrangements.columnMoved({column, to})));
   market.subscribe(previous => reconcile(marketReads.columnsAsMoved(previous)));
   reconcile([]);
   market.dispatch(marketActions.feedRequested());

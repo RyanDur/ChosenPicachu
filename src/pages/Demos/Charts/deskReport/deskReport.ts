@@ -1,4 +1,4 @@
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 
 export type DeskReport = {readonly said: string; readonly onDesk: string; readonly seenOn: string};
 
@@ -13,10 +13,12 @@ const reduce = reducers.from<DeskReport, DeskReportChange>({
   seen: (report, {desk}): DeskReport => desk === report.onDesk ? {...report, seenOn: desk} : quiet(desk)
 });
 
+const change = actions.creatorsOf<DeskReportChange>();
+
 export const deskReport = {
   quiet,
   reduce,
-  reported: (words: string, onDesk: string): Reported => ({type: 'reported', words, onDesk}),
-  seen: (desk: string): Seen => ({type: 'seen', desk}),
+  reported: change('reported'),
+  seen: change('seen'),
   behind: ({seenOn}: DeskReport, desk: string): boolean => seenOn !== desk
 };

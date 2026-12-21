@@ -1,5 +1,5 @@
 import {Maybe, maybe, nothing} from '@ryandur/sand';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {ChecksWritten, Connection} from '../../ReaderSettings';
 import {MadeUpMessage, madeUpFeed} from './made-up-feed';
 
@@ -44,10 +44,11 @@ const nothingArrived: Feed = {arrived: 0, kept: 0, newestFirst: [], announced: n
 const startingWith = ({count, checksWritten}: Starting): Feed =>
   [...Array(count).keys()].reduce(feed => arrival(feed, checksWritten), nothingArrived);
 
-const messageArrived = (checksWritten: ChecksWritten): FeedAction => ({type: 'messageArrived', checksWritten});
-const messageBrought = (connection: Connection, checksWritten: ChecksWritten): FeedAction =>
-  ({type: 'messageBrought', connection, checksWritten});
-const connectionChanged = (connection: Connection): FeedAction => ({type: 'connectionChanged', connection});
+const action = actions.creatorsOf<FeedAction>();
+
+const messageArrived = action('messageArrived');
+const messageBrought = action('messageBrought');
+const connectionChanged = action('connectionChanged');
 
 const reduce = reducers.from<Feed, FeedAction>({
   messageArrived: (feed, {checksWritten}): Feed => arrival(feed, checksWritten),

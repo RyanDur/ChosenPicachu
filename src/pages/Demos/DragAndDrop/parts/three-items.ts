@@ -1,5 +1,5 @@
 import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {Line, lines} from '@pages/Demos/Recipe';
 import {EventsSent, eventsSent} from './events-sent';
 import {crossing, PointerInBox} from '../crossing';
@@ -38,19 +38,21 @@ const markupOpenedBy = (opening: string): Line[] => [
 
 const markup: Line[] = markupOpenedBy('<ol>');
 
-const started = (on: string): Happened => ({type: 'started', on});
+const change = actions.creatorsOf<Happened>();
+
+const started = change('started');
 
 const pictureTaken: Happened = {type: 'pictureTaken'};
 
-const over = (on: string, learned: PointerAndRead = {}): Happened => ({type: 'over', on, learned});
+const over = (on: string, learned: PointerAndRead = {}) => change('over')({on, learned});
 
 const leftTheList: Happened = {type: 'leftTheList'};
 
-const dropped = (on: string, carried: Maybe<string>): Happened => ({type: 'dropped', on, carried});
+const dropped = change('dropped');
 
 const ended: Happened = {type: 'ended'};
 
-const slid = (on: string): Happened => ({type: 'slid', on});
+const slid = change('slid');
 
 const untouched = ({slidesTheMoved}: {readonly slidesTheMoved: boolean}): ThreeItems =>
   ({order: letters, sent: eventsSent.none, slideStarts: {}, slidesThisDragStarted: [], slidesTheMoved});

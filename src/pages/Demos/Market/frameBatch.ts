@@ -1,5 +1,5 @@
 import {Maybe, has, nothing, some} from '@ryandur/sand';
-import {reducers, store} from '@components/store';
+import {actions, reducers, store} from '@components/store';
 import type {Paints} from '@page';
 import {Trade} from './coinbase';
 import {liveTrades} from './live-trades';
@@ -20,9 +20,11 @@ type Holding =
   | {readonly type: 'paintAsked'; readonly frame: number}
   | {readonly type: 'cleared'};
 
-const tradeHeld = (trade: Trade): Holding => ({type: 'tradeHeld', trade});
-const paintAsked = (frame: number): Holding => ({type: 'paintAsked', frame});
-const cleared = (): Holding => ({type: 'cleared'});
+const change = actions.creatorsOf<Holding>();
+
+const tradeHeld = change('tradeHeld');
+const paintAsked = change('paintAsked');
+const cleared = change('cleared');
 
 const nothingHeld: Held = {trades: [], frame: nothing()};
 
@@ -38,11 +40,11 @@ export const batchedPerFrame = (paints: Paints, dispatch: Dispatch): FrameBatch 
   const deliver = (): void => {
     const {trades} = batch.state;
     batch.dispatch(cleared());
-    dispatch(marketActions.tradesArrived(trades));
+    dispatch(marketActions.tradesArrived({trades}));
   };
   const askForAPaint = (): void => {
     const frame = paints.requestAnimationFrame(deliver);
-    if (has(batch.state.trades)) batch.dispatch(paintAsked(frame));
+    if (has(batch.state.trades)) batch.dispatch(paintAsked({frame}));
   };
   const handOver = (): void => {
     batch.state.frame.map(frame => {
@@ -52,7 +54,7 @@ export const batchedPerFrame = (paints: Paints, dispatch: Dispatch): FrameBatch 
   };
   return {
     hold: trade => {
-      batch.dispatch(tradeHeld(trade));
+      batch.dispatch(tradeHeld({trade}));
       if (batch.state.trades.length < liveTrades.cap) {
         batch.state.frame.either(() => undefined, askForAPaint);
       } else {

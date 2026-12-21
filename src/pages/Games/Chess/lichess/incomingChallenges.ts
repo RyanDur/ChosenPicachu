@@ -63,13 +63,13 @@ const listen = ({lichess, token, player, rest}: Asked, tell: (news: ChallengesNe
 
   const isSent = ({challenge, isNew}: Sent): void => {
     const arrives = not(holds(waiting.state, challenge.id)) && (isNew || waiting.state.listing !== 'first');
-    waiting.dispatch(waitingChange.sent(challenge));
+    waiting.dispatch(waitingChange.sent({challenge}));
     tells(arrives ? {arrived: challenge} : {});
   };
 
   const isGone = (id: string, news?: Pick<Waiting, 'started'>): void => {
     if (not(holds(waiting.state, id))) return;
-    waiting.dispatch(waitingChange.gone(id));
+    waiting.dispatch(waitingChange.gone({id}));
     tells(news);
   };
 

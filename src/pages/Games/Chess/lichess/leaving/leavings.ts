@@ -1,4 +1,4 @@
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {WhyNotLeft} from '../roundTrip';
 
@@ -17,9 +17,11 @@ const reduce = reducers.from<Leaving, LeavingChange>({
   closed: (): Leaving => initial
 });
 
-const tried = (): LeavingChange => ({type: 'tried'});
-const refused = (why: WhyNotLeft): LeavingChange => ({type: 'refused', why});
-const closed = (): LeavingChange => ({type: 'closed'});
+const change = actions.creatorsOf<LeavingChange>();
+
+const tried = change('tried');
+const refused = change('refused');
+const closed = change('closed');
 
 const isRefused = ({type}: Leaving): boolean => type === 'refused';
 

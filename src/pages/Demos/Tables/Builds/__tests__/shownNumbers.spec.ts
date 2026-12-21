@@ -5,9 +5,9 @@ const {initial, reduce} = shownNumbers.slice;
 
 describe('the numbers the still frame shows', () => {
   test('stay on the set the reader chose when the market answers after it', () => {
-    const chose = reduce(initial, shownNumbers.readerChose('set-1'));
+    const chose = reduce(initial, shownNumbers.readerChose({numbers: 'set-1'}));
 
-    const answered = reduce(chose, shownNumbers.marketAnswered(marketSnapshot.waitingRows));
+    const answered = reduce(chose, shownNumbers.marketAnswered({rows: marketSnapshot.waitingRows}));
 
     expect(shownNumbers.snapshotOf(answered)).toEqual(shownNumbers.snapshotOf(chose));
   });

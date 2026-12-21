@@ -25,8 +25,8 @@ const readFrom = (search: string): Maybe<Sort> => maybe(new URLSearchParams(sear
 const writtenFrom = ({column, direction}: Sort): string => `${column},${direction}`;
 
 const given = (ordering: Maybe<Sort>, showing?: Sort): Maybe<ArrangementAction> => ordering.either(
-  ({column, direction}) => some(arrangements.sorted(column, some(direction))),
-  () => maybe(showing).map(({column}) => arrangements.sorted(column, nothing()))
+  ({column, direction}) => some(arrangements.sorted({column, direction: some(direction)})),
+  () => maybe(showing).map(({column}) => arrangements.sorted({column, direction: nothing()}))
 );
 
 export const orderedBy = {name, decoder, sortIn, readFrom, writtenFrom, given};

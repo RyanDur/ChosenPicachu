@@ -11,16 +11,16 @@ export const useRunningClock = (store: OpenGameStore, {clock, played}: OpenGame)
   useEffect(() => {
     const next = maybe(clock)
       .mBind(running => gameClock.millisecondsToTheNextSecond(running, played))
-      .map(milliseconds => setTimeout(() => store.dispatch(openGameChange.timePassed(Date.now())), milliseconds))
+      .map(milliseconds => setTimeout(() => store.dispatch(openGameChange.timePassed({at: Date.now()})), milliseconds))
       .orElse(undefined);
     return () => clearTimeout(next);
   }, [clock, played, store]);
 
   useEffect(() => {
-    const resumes = (): void => store.dispatch(openGameChange.clockResumed(Date.now()));
-    const leaves = (): void => store.dispatch(openGameChange.pageLeft(Date.now()));
+    const resumes = (): void => store.dispatch(openGameChange.clockResumed({at: Date.now()}));
+    const leaves = (): void => store.dispatch(openGameChange.pageLeft({at: Date.now()}));
     const hides = (): void => {
-      if (page.document.visibilityState === 'hidden') store.dispatch(openGameChange.pageHidden(Date.now()));
+      if (page.document.visibilityState === 'hidden') store.dispatch(openGameChange.pageHidden({at: Date.now()}));
     };
     resumes();
     page.addEventListener('pageshow', resumes);

@@ -1,3 +1,4 @@
+import {actions} from '@components/store';
 import {TableTold} from '../table-told';
 import {RowsTold} from '../rows-told';
 import {TradesHeld} from '../tradesHeld';
@@ -14,12 +15,14 @@ type Loaded = {readonly type: 'loaded'; readonly framed: Window};
 export type FrameHeardChange =
   Stood | Told | RowsToldChange | TradesHeldChange | NumberSaid | NumberHeld | Loaded;
 
+const change = actions.creatorsOf<FrameHeardChange>();
+
 export const frameHeardChange = {
-  stood: (): Stood => ({type: 'stood'}),
-  told: (told: TableTold): Told => ({type: 'told', told}),
-  rowsTold: (told: RowsTold): RowsToldChange => ({type: 'rowsTold', told}),
-  tradesHeld: (told: TradesHeld): TradesHeldChange => ({type: 'tradesHeld', told}),
-  numberSaid: (said?: string): NumberSaid => ({type: 'numberSaid', said}),
-  numberHeld: (held?: PressedNumber): NumberHeld => ({type: 'numberHeld', held}),
-  loaded: (framed: Window): Loaded => ({type: 'loaded', framed})
+  stood: change('stood'),
+  told: change('told'),
+  rowsTold: change('rowsTold'),
+  tradesHeld: change('tradesHeld'),
+  numberSaid: change('numberSaid'),
+  numberHeld: change('numberHeld'),
+  loaded: change('loaded')
 };

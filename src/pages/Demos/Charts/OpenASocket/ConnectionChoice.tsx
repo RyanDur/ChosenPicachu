@@ -28,7 +28,7 @@ export const ConnectionChoice: FC = () => {
         chosen={connection}
         onChosen={next => change({connection: next})}/>
     </LegendLook.Provider>
-    <DemoButton type="button" onClick={() => dispatch(feed.messageBrought(connection, checksWritten))} disabled={waiting}
+    <DemoButton type="button" onClick={() => dispatch(feed.messageBrought({connection, checksWritten}))} disabled={waiting}
       className={littleButtonLook}>bring the next
       message</DemoButton>
   </fieldset>;

@@ -60,7 +60,7 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
   const required = not(readOnly);
 
   const reset = () =>
-    dispatch(draftActions.formReset(shown(open).either(user => user, () => drafts.newUser(avatars.drawn()))));
+    dispatch(draftActions.formReset({user: shown(open).either(user => user, () => drafts.newUser(avatars.drawn()))}));
 
   if (drafts.sentAddConfirmed(draft, confirmedAdds)) reset();
 
@@ -75,31 +75,31 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
       }
 
       if (addWaits) return;
-      dispatch(draftActions.addSent(confirmedAdds));
-      usersDispatch(usersActions.userAdded(user));
+      dispatch(draftActions.addSent({confirmedAdds}));
+      usersDispatch(usersActions.userAdded({user}));
     }}
     onReset={() => reset()}>
     <h2 id="form-title" className="form-title title bold">User Information</h2>
     <FancyInput className="first-name" required={required}
       value={user.person.firstName} readOnly={readOnly}
-      onChange={event => dispatch(draftActions.firstNameEdited(event.currentTarget.value))}>
+      onChange={event => dispatch(draftActions.firstNameEdited({firstName: event.currentTarget.value}))}>
       First Name
     </FancyInput>
     <FancyInput className="last-name" required={required}
       value={user.person.lastName} readOnly={readOnly}
-      onChange={event => dispatch(draftActions.lastNameEdited(event.currentTarget.value))}>
+      onChange={event => dispatch(draftActions.lastNameEdited({lastName: event.currentTarget.value}))}>
       Last Name
     </FancyInput>
     <FancyInput className="email" value={user.person.email}
       type="email" readOnly={readOnly}
-      onChange={event => dispatch(draftActions.emailEdited(event.currentTarget.value))}>
+      onChange={event => dispatch(draftActions.emailEdited({email: event.currentTarget.value}))}>
       Email
     </FancyInput>
     <FancyDateInput className="date-of-birth" value={user.person.dateOfBirth}
       readOnly={readOnly} required={required}
       onChange={event => {
         const born = parse(event.currentTarget.value, 'yyyy-MM-dd', new Date());
-        dispatch(draftActions.dateOfBirthEdited(isValid(born) ? born : undefined));
+        dispatch(draftActions.dateOfBirthEdited({dateOfBirth: isValid(born) ? born : undefined}));
       }}>
       Date Of Birth
     </FancyDateInput>
@@ -108,7 +108,7 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
       aria-label="Draw a new avatar"
       className="avatar borderless rounded-corners accent raisable"
       disabled={readOnly || not(hydrated)}
-      onClick={() => dispatch(draftActions.avatarDrawn(avatars.drawn()))}>
+      onClick={() => dispatch(draftActions.avatarDrawn({avatar: avatars.drawn()}))}>
       <img className="portrait" src={user.avatar} width="264" height="280" fetchPriority="high" alt="avatar"/>
     </button>
     <output className="off-screen"
@@ -120,12 +120,12 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
       {not(readOnly) && <label className="same-as-home paragraph pill-cornered attentive">
         <span>Same as Home</span>
         <input className="fancy-check raisable" type="checkbox" checked={draft.sameAsHome}
-          onChange={event => dispatch(draftActions.sameAsHomeChosen(event.currentTarget.checked))}/>
+          onChange={event => dispatch(draftActions.sameAsHomeChosen({sameAsHome: event.currentTarget.checked}))}/>
       </label>}
     </AddressFields>
 
     <FancyTextarea className="details-cell" value={user.details} readOnly={readOnly}
-      onChange={event => dispatch(draftActions.detailsEdited(event.currentTarget.value))}/>
+      onChange={event => dispatch(draftActions.detailsEdited({details: event.currentTarget.value}))}/>
 
     <FormButtons/>
 

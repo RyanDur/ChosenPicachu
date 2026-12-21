@@ -13,7 +13,7 @@ export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
   const {areAllKnown} = useListedFriends();
   const [challenge, dispatch] = useReducer(challenges.reduce, player, challenges.initial);
   const [connection, setConnection] = useState<Connection>({letsGo: () => undefined});
-  if (challenge.player !== player) dispatch(challenges.playerChanged(player));
+  if (challenge.player !== player) dispatch(challenges.playerChanged({player}));
 
   useEffect(() => connection.letsGo, [connection]);
 
@@ -22,11 +22,11 @@ export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
     if (challenges.isAsking(challenge)) return;
     if (not(has(friend))) return dispatch(challenges.friendNotChosen());
     if (challenges.isOwnName(challenge, friend)) return dispatch(challenges.ownNameChosen());
-    if (not(challenges.isAPlayersName(friend))) return dispatch(challenges.notAPlayersName(friend));
-    if (areAllKnown && not(asked.isListed)) return dispatch(challenges.notInTheList(friend));
-    dispatch(challenges.asked(friend));
+    if (not(challenges.isAPlayersName(friend))) return dispatch(challenges.notAPlayersName({friend}));
+    if (areAllKnown && not(asked.isListed)) return dispatch(challenges.notInTheList({friend}));
+    dispatch(challenges.asked({friend}));
     if (not(challenges.sends(challenge, friend))) return;
-    setConnection({letsGo: challengesAFriend({...asked, friend}, news => dispatch(challenges.heard(news)))});
+    setConnection({letsGo: challengesAFriend({...asked, friend}, news => dispatch(challenges.heard({news})))});
   };
 
   const choosesAnotherGame = (): void => {

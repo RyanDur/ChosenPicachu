@@ -1,3 +1,4 @@
+import {actions} from '@components/store';
 import {HTTPError} from '@transport';
 
 export type Opened = {readonly type: 'opened'; readonly key: string};
@@ -19,13 +20,15 @@ export type FeedbackChange =
   | NoteSent
   | NoteRefused;
 
+const change = actions.creatorsOf<FeedbackChange>();
+
 export const feedbackChange = {
-  opened: (key: string): Opened => ({type: 'opened', key}),
-  threadFound: (key: string, url: string): ThreadFound => ({type: 'threadFound', key, url}),
-  threadUnknown: (key: string): ThreadUnknown => ({type: 'threadUnknown', key}),
-  wordsEdited: (words: string): WordsEdited => ({type: 'wordsEdited', words}),
-  reachEdited: (reach: string): ReachEdited => ({type: 'reachEdited', reach}),
-  noteSubmitted: (): NoteSubmitted => ({type: 'noteSubmitted'}),
-  noteSent: (url: string): NoteSent => ({type: 'noteSent', url}),
-  noteRefused: (why: HTTPError): NoteRefused => ({type: 'noteRefused', why})
+  opened: change('opened'),
+  threadFound: change('threadFound'),
+  threadUnknown: change('threadUnknown'),
+  wordsEdited: change('wordsEdited'),
+  reachEdited: change('reachEdited'),
+  noteSubmitted: change('noteSubmitted'),
+  noteSent: change('noteSent'),
+  noteRefused: change('noteRefused')
 };

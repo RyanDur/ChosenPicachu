@@ -16,14 +16,14 @@ export const useColumnsKept = () => {
 
   useEffect(() => {
     if (arrived) {
-      dispatch(arrangements.columnsGiven(order));
+      dispatch(arrangements.columnsGiven({columns: order}));
     }
   }, [dispatch, order, arrived, key]);
 
-  useOrderTraversed(useCallback(traversed => dispatch(arrangements.columnsGiven(traversed)), [dispatch]));
+  useOrderTraversed(useCallback(traversed => dispatch(arrangements.columnsGiven({columns: traversed})), [dispatch]));
 
   return {
-    moved: ({column, to}: ColumnMoved) => dispatch(arrangements.columnMoved(column, to)),
+    moved: ({column, to}: ColumnMoved) => dispatch(arrangements.columnMoved({column, to})),
     landed: ({order: landing}: ColumnLanded) => keepLanding(landing)
   };
 };

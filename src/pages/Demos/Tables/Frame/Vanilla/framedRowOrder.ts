@@ -12,7 +12,8 @@ const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: Mark
   });
   framed.addEventListener('message', heard => {
     if (framesPage.sent(framed, heard)) {
-      chosenRows.heard(heard.data).map(rows => market.dispatch(arrangements.rowsGiven(rowOrder.readKnown(rows))));
+      chosenRows.heard(heard.data)
+        .map(rows => market.dispatch(arrangements.rowsGiven({rows: rowOrder.readKnown(rows)})));
     }
   });
 };

@@ -1,3 +1,4 @@
+import {actions} from '@components/store';
 type Lifted = {readonly type: 'lifted'; readonly item: string};
 type PictureTaken = {readonly type: 'pictureTaken'};
 type Dropped = {readonly type: 'dropped'};
@@ -10,14 +11,16 @@ type LetGo = {readonly type: 'letGo'};
 
 export type DragSortChange = Lifted | PictureTaken | Dropped | Released | Crossed | Stepped | Slid | Gripped | LetGo;
 
+const change = actions.creatorsOf<DragSortChange>();
+
 export const dragSortChange = {
-  lifted: (item: string): Lifted => ({type: 'lifted', item}),
-  pictureTaken: (): PictureTaken => ({type: 'pictureTaken'}),
-  dropped: (): Dropped => ({type: 'dropped'}),
-  released: (): Released => ({type: 'released'}),
-  crossed: (at: number): Crossed => ({type: 'crossed', at}),
-  stepped: (item: string, step: 1 | -1): Stepped => ({type: 'stepped', item, step}),
-  slid: (item: string): Slid => ({type: 'slid', item}),
-  gripped: (item: string): Gripped => ({type: 'gripped', item}),
-  letGo: (): LetGo => ({type: 'letGo'})
+  lifted: change('lifted'),
+  pictureTaken: change('pictureTaken'),
+  dropped: change('dropped'),
+  released: change('released'),
+  crossed: change('crossed'),
+  stepped: change('stepped'),
+  slid: change('slid'),
+  gripped: change('gripped'),
+  letGo: change('letGo')
 };

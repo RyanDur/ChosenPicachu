@@ -1,4 +1,4 @@
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 
 type Answered = {readonly id: string; readonly times: number};
@@ -31,10 +31,12 @@ const reduce = reducers.from<Copying, CopyingChange>({
   cleared: (): Copying => initial
 });
 
-const copied = (id: string): CopyingChange => ({type: 'copied', id});
-const refused = (id: string): CopyingChange => ({type: 'refused', id});
-const gone = (): CopyingChange => ({type: 'gone'});
-const cleared = (): CopyingChange => ({type: 'cleared'});
+const change = actions.creatorsOf<CopyingChange>();
+
+const copied = change('copied');
+const refused = change('refused');
+const gone = change('gone');
+const cleared = change('cleared');
 
 const wasRefused = (copying: Copying, id: string): boolean =>
   unions.someCaseOf(copying, {refused: (answered): boolean => answered.id === id}).orElse(false);

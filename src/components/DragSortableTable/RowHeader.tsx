@@ -33,29 +33,29 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
     maybe(onRowCarriedHome).map(tellCarriedHome => tellCarriedHome({row, standing}));
   };
   const nudged = (to: number, heights: PixelSizes): void =>
-    dispatch(tableActions.rowWalkedTo({row, label}, to, heights, standing));
+    dispatch(tableActions.rowWalkedTo({row, label, to, heights, standing}));
   const arrived = (to: number): void => {
     maybe(onRowMoved).map(tellMoved => tellMoved({row, to, standing}));
     landed(arrangements.movedTo(standing, row, to));
   };
   const beside = (neighbor: string, bounds: Survey): void => {
     const to = standing.indexOf(neighbor);
-    dispatch(tableActions.rowMovedBeside({row, label}, neighbor, bounds.rowHeights, standing));
+    dispatch(tableActions.rowMovedBeside({row, label, neighbor, heights: bounds.rowHeights, standing}));
     maybe(onRowMoved).map(tellMoved => tellMoved({row, to, standing}));
   };
 
-  const lift = (grab: Grab): void => dispatch(tableActions.lifted({type: 'row', held: row}, grab));
+  const lift = (grab: Grab): void => dispatch(tableActions.lifted({carry: {type: 'row', held: row}, grab}));
   const moved = (held: RowDrag) => (moving: Moving): void => {
     dispatch(tableActions.drifted(moving));
     travel.eager(survey.rowUnder(standing, held.survey), row, neighbor => beside(neighbor, held.survey))(moving);
   };
   const release = (): void => {
     drag.map(held => tableState.rowLanding(held, standing).either(landed, carriedHome));
-    settling.map(settled => dispatch(tableActions.dropped({type: 'row', held: row}, settled, {name: label, order: standing})));
+    settling.map(settled => dispatch(tableActions.dropped({carry: {type: 'row', held: row}, from: settled, landing: {name: label, order: standing}})));
   };
 
   return <th {...th} scope="row" aria-label={label}
-    onAnimationEnd={() => dispatch(tableActions.settled({type: 'row', held: row}))}
+    onAnimationEnd={() => dispatch(tableActions.settled({carry: {type: 'row', held: row}}))}
     className={classes.of(
       className, ...looks.rowHeaderCell, ...looks.cellNeeds,
       ...looks.motionStates(columnCarried || carried, settlingFrom, shoved))}

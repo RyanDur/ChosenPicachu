@@ -9,10 +9,10 @@ const fed = (table: HTMLTableElement): void => {
     columns: () => marketReads.columnsAsMoved(market.state),
     rows: () => marketReads.rowsAsMoved(market.state)
   });
-  table.addEventListener('column-moved', ({detail: {column, to}}) => market.dispatch(arrangements.columnMoved(column, to)));
+  table.addEventListener('column-moved', ({detail: {column, to}}) => market.dispatch(arrangements.columnMoved({column, to})));
   table.addEventListener('row-moved', ({detail: {row, to, standing}}) => {
     const keyOf = keyOfLookbackNamed(marketReads.rowsAsMoved(market.state));
-    market.dispatch(arrangements.rowMoved(keyOf(row), to, standing.map(keyOf)));
+    market.dispatch(arrangements.rowMoved({row: keyOf(row), to, standing: standing.map(keyOf)}));
   });
   market.subscribe(previous => reconcile(marketReads.columnsAsMoved(previous)));
   reconcile([]);

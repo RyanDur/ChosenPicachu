@@ -1,5 +1,5 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {Measures} from '../../../../Market';
 import {NumbersShown} from '../../../../ReaderSettings';
 import {pressedNumber, PressedNumber} from '../../../pressedNumber';
@@ -39,14 +39,16 @@ const pressedIn = ({pressed}: ShownNumbers): Maybe<PressedNumber> => maybe(press
 const saidOf = (shown: ShownNumbers): Maybe<string> =>
   pressedIn(shown).mBind(number => pressedNumber.saidOf(number, snapshotOf(shown).rows));
 
+const action = actions.creatorsOf<ShownNumbersAction>();
+
 export const shownNumbers = {
   slice: {initial, reduce},
   snapshotOf,
   pressedIn,
   saidOf,
-  marketAnswered: (rows: readonly Measures[]): ShownNumbersAction => ({type: 'marketAnswered', rows}),
-  marketRefused: (): ShownNumbersAction => ({type: 'marketRefused'}),
-  noMarketToAsk: (): ShownNumbersAction => ({type: 'noMarketToAsk'}),
-  readerChose: (numbers: NumbersShown): ShownNumbersAction => ({type: 'readerChose', numbers}),
-  numberPressed: (pressed?: PressedNumber): ShownNumbersAction => ({type: 'numberPressed', pressed})
+  marketAnswered: action('marketAnswered'),
+  marketRefused: action('marketRefused'),
+  noMarketToAsk: action('noMarketToAsk'),
+  readerChose: action('readerChose'),
+  numberPressed: action('numberPressed')
 };

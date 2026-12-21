@@ -1,5 +1,5 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {WhyNotStarted} from '../lichess';
 
@@ -22,9 +22,11 @@ const reduce = reducers.from<Start, StartChange>({
   failed: (_, {why}): Start => ({type: 'failed', why})
 });
 
-const asked = (): StartChange => ({type: 'asked'});
-const opened = (id: string): StartChange => ({type: 'opened', id});
-const failed = (why: WhyNotStarted): StartChange => ({type: 'failed', why});
+const change = actions.creatorsOf<StartChange>();
+
+const asked = change('asked');
+const opened = change('opened');
+const failed = change('failed');
 
 const isAsking = ({type}: Start): boolean => type === 'asking';
 

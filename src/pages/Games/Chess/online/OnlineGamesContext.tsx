@@ -15,13 +15,13 @@ export const OnlineGamesContext: FC<PropsWithChildren> = ({children}) => {
     const hears = (change: OnlineGamesChange): void => {
       if (not(leaving.aborted)) dispatch(change);
     };
-    hears(onlineGames.asked(player));
+    hears(onlineGames.asked({player}));
     if (not(has(player) && hydrated)) return;
     const askedAt = Date.now();
     listsGames(leaving)
-      .onSuccess(games => hears(onlineGames.listed(player, games, askedAt)))
+      .onSuccess(games => hears(onlineGames.listed({player, games, askedAt})))
       .onFailure(reason => {
-        gamesMissingFor[reason].map(why => hears(onlineGames.notListed(player, why)));
+        gamesMissingFor[reason].map(why => hears(onlineGames.notListed({player, why})));
       });
   });
   useEffect(() => asked.untilLeaving(asks), [player, hydrated]);

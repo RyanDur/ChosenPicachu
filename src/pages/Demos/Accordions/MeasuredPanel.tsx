@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, TransitionEvent, useLayoutEffect, useReducer, use
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {useOpenFolds} from './useOpenFolds';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 
 type Motion = {type: 'resting'} | {type: 'pinned'; height: number} | {type: 'moving'; height: number};
 
@@ -30,10 +30,12 @@ const motionOnPress = (now: Motion, open: boolean, text: number, stands: number)
   ? {type: 'pinned', height: open ? 0 : text}
   : movingTo(stands, open ? text : 0);
 
+const change = actions.creatorsOf<PanelChange>();
+
 const panelChange = {
-  pressed: (open: boolean, heights?: Heights): Pressed => ({type: 'pressed', open, heights}),
-  pinned: (end: number): Pinned => ({type: 'pinned', end}),
-  settled: (): Settled => ({type: 'settled'})
+  pressed: change('pressed'),
+  pinned: change('pinned'),
+  settled: change('settled')
 };
 
 const nextPanel = reducers.from<Panel, PanelChange>({
@@ -57,8 +59,8 @@ export const MeasuredPanel: FC<PropsWithChildren<{namedBy: string}>> = ({namedBy
     const measured = panel.current;
     if (open !== shown && measured) {
       dispatch(moves(measured)
-        ? panelChange.pressed(open, {text: textHeight(measured), stands: standing(measured)})
-        : panelChange.pressed(open));
+        ? panelChange.pressed({open, heights: {text: textHeight(measured), stands: standing(measured)}})
+        : panelChange.pressed({open}));
     }
   }, [open, shown]);
 
@@ -66,7 +68,7 @@ export const MeasuredPanel: FC<PropsWithChildren<{namedBy: string}>> = ({namedBy
     const measured = panel.current;
     if (motion.type === 'pinned' && measured) {
       void measured.offsetHeight;
-      dispatch(panelChange.pinned(open ? textHeight(measured) : 0));
+      dispatch(panelChange.pinned({end: open ? textHeight(measured) : 0}));
     }
   }, [motion, open]);
 

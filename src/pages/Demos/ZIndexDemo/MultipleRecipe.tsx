@@ -83,7 +83,9 @@ export const MultipleRecipe: FC = () => {
           <Want>The same message twice tells me nothing new.</Want>
           <Says>A page raises a banner by
             dispatching <code className="monospaced">bannerChange.raised(message)</code>. <code className="monospaced">bannerChange.raised</code> is
-            an action creator, a function that builds the action, and it gives the new banner its id. The site’s news is
+            an action creator, a function that builds the action, and it gives the new banner its
+            id. <code className="monospaced">actions.creatorsOf</code> makes one for each action’s name, and a call
+            gives it the action’s fields. The site’s news is
             the banners that are up and where they sit. The reducer is the function that takes the news and an action
             and returns the news that follows. <DemoLink to={accordionParts.addressOf('the-measured-height')}><code
             className="monospaced">reducers.from</code></DemoLink> makes it from its cases, and it runs the one for this
@@ -95,6 +97,7 @@ export const MultipleRecipe: FC = () => {
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
+            ...carve.between(changeSource, 'const change = ', 'const change = '), lines.blank,
             ...carve.unit(changeSource, 'export const bannerChange = {'), lines.blank,
             ...carve.between(newsSource, 'const reduce = ', ': {...news, banners: [...news.banners, banner]},')
           ]}/>

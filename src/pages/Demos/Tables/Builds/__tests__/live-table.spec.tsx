@@ -88,7 +88,7 @@ describe('the live table', () => {
     tradeHistoryAnswers([]);
     const MovesTheSession: FC = () => {
       const dispatch = useMarketDispatch();
-      useEffect(() => dispatch(arrangements.rowMoved('session', 0, ['minute', 'five-minutes', 'fifteen-minutes', 'hour', 'session'])), [dispatch]);
+      useEffect(() => dispatch(arrangements.rowMoved({row: 'session', to: 0, standing: ['minute', 'five-minutes', 'fifteen-minutes', 'hour', 'session']})), [dispatch]);
       return null;
     };
     render(<TestApp at="/"><Trading><MovesTheSession/><LiveTableInItsWorld/></Trading></TestApp>);

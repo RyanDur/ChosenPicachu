@@ -1,3 +1,4 @@
+import {actions} from '@components/store';
 import {Learned, Said} from './gameChat';
 import {WhyLinesMissing} from './whyLinesMissing';
 
@@ -10,11 +11,13 @@ type KeptWhileWaiting = {readonly type: 'keptWhileWaiting'; readonly lines: read
 
 export type ChatChange = Asked | Outdated | Heard | Answered | Refused | KeptWhileWaiting;
 
+const change = actions.creatorsOf<ChatChange>();
+
 export const chatChange = {
-  asked: (): Asked => ({type: 'asked'}),
-  outdated: (): Outdated => ({type: 'outdated'}),
-  heard: (said: Said): Heard => ({type: 'heard', said}),
-  answered: (lines: readonly Said[]): Answered => ({type: 'answered', lines}),
-  refused: (missing?: WhyLinesMissing): Refused => ({type: 'refused', missing}),
-  keptWhileWaiting: (lines: readonly Learned[]): KeptWhileWaiting => ({type: 'keptWhileWaiting', lines})
+  asked: change('asked'),
+  outdated: change('outdated'),
+  heard: change('heard'),
+  answered: change('answered'),
+  refused: change('refused'),
+  keptWhileWaiting: change('keptWhileWaiting')
 };

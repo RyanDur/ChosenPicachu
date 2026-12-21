@@ -96,7 +96,7 @@ const send = (
   const hears = (line: string): void => {
     if (challenged.state.isOver) return;
     keptJson.readBy(sent)(line).map(({id}) => {
-      challenged.dispatch(challengedChange.sent(id));
+      challenged.dispatch(challengedChange.sent({id}));
       tell({type: 'waiting', id});
     });
     challenged.state.id.and(keptJson.readBy(answered)(line))

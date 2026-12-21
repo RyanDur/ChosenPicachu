@@ -26,7 +26,7 @@ export const SignInDialog: FC<SignInDialogProps> = ({id, ...watched}) => {
     event.preventDefault();
     dispatch(leavings.tried());
     leavesForLichess(new FormData(event.currentTarget).has('keep'))
-      .onFailure(why => dispatch(leavings.refused(why)));
+      .onFailure(why => dispatch(leavings.refused({why})));
   };
   return <Modal id={id} aria-labelledby={headingId}
     className="sign-in-dialog card field-inverse-outlined rounded-corners veiled ink"

@@ -8,7 +8,7 @@ export const MuseumDoors: FC<PropsWithChildren> = ({children}) => {
 
   useEffect(() => {
     const asked = museums.all.map(({param}) => art.open(param)
-      .onComplete(answer => dispatch(doors.answered(param, answer.orElse('closed')))));
+      .onComplete(answer => dispatch(doors.answered({museum: param, door: answer.orElse('closed')}))));
     return () => asked.forEach(asked => asked.cancel());
   }, []);
 

@@ -6,14 +6,14 @@ import {columnShares, handleHeld} from '../__test_support';
 
 const measuredTable = () => {
   const store = tableStore();
-  store.dispatch(tableActions.measured(columnShares(40, 30), {}));
+  store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: {}}));
   return store;
 };
 
 const heldTable = (pointerId: number) => {
   const store = measuredTable();
   const told: Resized[] = [];
-  store.dispatch(tableActions.gripped('trades', {fromX: 0, pxPerShare: 1}, pointerId));
+  store.dispatch(tableActions.gripped({column: 'trades', grip: {fromX: 0, pxPerShare: 1}, pointerId}));
   const now = () => store.state;
   const tell = (resized: Resized) => told.push(resized);
   return {dispatch: store.dispatch, now, tell, reporting: resizeDispatch.reporting(store.dispatch, now, tell), told};
@@ -26,8 +26,8 @@ describe('a pointer hold whose handle lost its pointer', () => {
     lose();
 
     table.map(lostHold.released(held.dispatch, held.now, held.tell));
-    held.reporting(tableActions.tradedBy('trades', 'buys', 2));
-    held.reporting(tableActions.arrowLifted('trades'));
+    held.reporting(tableActions.tradedBy({column: 'trades', neighbor: 'buys', delta: 2}));
+    held.reporting(tableActions.arrowLifted({column: 'trades'}));
 
     expect(held.told).toEqual([{column: 'trades', shares: {lookback: 40, trades: 32, buys: 28}}]);
   });

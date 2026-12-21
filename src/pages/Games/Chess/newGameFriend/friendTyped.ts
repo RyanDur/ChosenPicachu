@@ -1,4 +1,4 @@
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 
 type FriendTyped = {readonly visit: string; readonly unwritten?: string; readonly writing?: string};
 
@@ -18,10 +18,12 @@ const reduce = reducers.from<FriendTyped, FriendTypedChange>({
   addressChanged: (typed, {visit, written}): FriendTyped => ({visit, ...keptThroughItsOwnWrite(typed, written)})
 });
 
+const change = actions.creatorsOf<FriendTypedChange>();
+
 export const friendTyped = {
   initial,
   reduce,
-  changedTo: (name: string): FriendTypedChange => ({type: 'changedTo', name}),
-  written: (name: string): FriendTypedChange => ({type: 'written', name}),
-  addressChanged: (visit: string, written: string): FriendTypedChange => ({type: 'addressChanged', visit, written})
+  changedTo: change('changedTo'),
+  written: change('written'),
+  addressChanged: change('addressChanged')
 };

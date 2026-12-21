@@ -1,4 +1,4 @@
-import {reducers, store} from '@components/store';
+import {actions, reducers, store} from '@components/store';
 
 type Roll = () => number;
 
@@ -12,11 +12,11 @@ type DeckShuffled<Card> = {readonly type: 'deckShuffled'; readonly cards: readon
 
 type DeckChange<Card> = CardDealt | DeckShuffled<Card>;
 
-const rolled = (): Rolled => ({type: 'rolled'});
+const rolled = actions.creatorsOf<Rolled>()('rolled');
 
-const reseeded = (roll: Roll): Reseeded => ({type: 'reseeded', roll});
+const reseeded = actions.creatorsOf<Reseeded>()('reseeded');
 
-const cardDealt = (): CardDealt => ({type: 'cardDealt'});
+const cardDealt = actions.creatorsOf<CardDealt>()('cardDealt');
 
 const deckShuffled = <Card>(cards: readonly Card[]): DeckShuffled<Card> => ({type: 'deckShuffled', cards});
 
@@ -131,6 +131,6 @@ const drawsWith = (roll: Roll): Draws => {
 export const fibs = {
   seeded: (phrase: string): Draws => drawsWith(rollFrom(hashOf(phrase))),
   shared: drawsWith(() => rollInUse.state()),
-  seed: (phrase: string): void => rollInUse.dispatch(reseeded(rollFrom(hashOf(phrase)))),
+  seed: (phrase: string): void => rollInUse.dispatch(reseeded({roll: rollFrom(hashOf(phrase))})),
   news
 };

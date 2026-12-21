@@ -3,9 +3,9 @@ import {Challenge, challenges} from '../challenges';
 
 const none = challenges.initial('Ryan_D');
 
-const asked = challenges.reduce(none, challenges.asked('iris_mori'));
+const asked = challenges.reduce(none, challenges.asked({friend: 'iris_mori'}));
 
-const after = (news: ChallengeNews) => challenges.reduce(asked, challenges.heard(news));
+const after = (news: ChallengeNews) => challenges.reduce(asked, challenges.heard({news}));
 
 const waiting = after({type: 'waiting', id: 'game0001'});
 
@@ -64,21 +64,21 @@ describe('a challenge to a friend', () => {
 
 describe('challenging a friend while a challenge waits', () => {
   test('should say the challenge to the same friend is still waiting', () => {
-    const again = challenges.reduce(waiting, challenges.asked('iris_mori'));
+    const again = challenges.reduce(waiting, challenges.asked({friend: 'iris_mori'}));
 
     expect(challenges.said(again)).toBe('Your challenge to iris_mori is still waiting.');
   });
 
   test('should take the same name in other capitals for the same friend', () => {
-    const again = challenges.reduce(waiting, challenges.asked('Iris_Mori'));
+    const again = challenges.reduce(waiting, challenges.asked({friend: 'Iris_Mori'}));
 
     expect(challenges.said(again)).toBe('Your challenge to iris_mori is still waiting.');
   });
 
   test('should still hear the same friend accept', () => {
-    const again = challenges.reduce(waiting, challenges.asked('iris_mori'));
+    const again = challenges.reduce(waiting, challenges.asked({friend: 'iris_mori'}));
 
-    const accepted = challenges.reduce(again, challenges.heard({type: 'accepted', id: 'game0001'}));
+    const accepted = challenges.reduce(again, challenges.heard({news: {type: 'accepted', id: 'game0001'}}));
 
     expect(challenges.gameAccepted(accepted).orElse('none')).toBe('game0001');
   });
@@ -92,9 +92,9 @@ describe('challenging a friend while a challenge waits', () => {
   });
 
   test('should follow the challenge to the other friend', () => {
-    const toTom = challenges.reduce(waiting, challenges.asked('tom_vale'));
+    const toTom = challenges.reduce(waiting, challenges.asked({friend: 'tom_vale'}));
 
-    expect(challenges.said(challenges.reduce(toTom, challenges.heard({type: 'waiting', id: 'game0002'}))))
+    expect(challenges.said(challenges.reduce(toTom, challenges.heard({news: {type: 'waiting', id: 'game0002'}}))))
       .toBe('Sent to tom_vale. Waiting for them.');
   });
 });
@@ -131,7 +131,7 @@ describe('a challenge when the player chooses a friend from their list', () => {
   });
 
   test('should still hear Lichess answer', () => {
-    expect(challenges.said(challenges.reduce(chosen(asked), challenges.heard({type: 'waiting', id: 'game0001'}))))
+    expect(challenges.said(challenges.reduce(chosen(asked), challenges.heard({news: {type: 'waiting', id: 'game0001'}}))))
       .toBe('Sent to iris_mori. Waiting for them.');
   });
 
@@ -161,12 +161,12 @@ describe('a challenge with no friend chosen', () => {
   });
 
   test('should still follow the one that waits', () => {
-    expect(challenges.said(challenges.reduce(unnamed, challenges.heard({type: 'declined'}))))
+    expect(challenges.said(challenges.reduce(unnamed, challenges.heard({news: {type: 'declined'}}))))
       .toBe('Sent to iris_mori. They declined.');
   });
 
   test('should go once a friend is chosen', () => {
-    expect(challenges.said(challenges.reduce(unnamed, challenges.asked('tom_vale'))))
+    expect(challenges.said(challenges.reduce(unnamed, challenges.asked({friend: 'tom_vale'}))))
       .toBe('Asking Lichess to send your challenge.');
   });
 });
@@ -179,7 +179,7 @@ describe('a challenge to the player’s own name', () => {
   });
 
   test('should go once a friend is chosen', () => {
-    expect(challenges.said(challenges.reduce(ownName, challenges.asked('tom_vale'))))
+    expect(challenges.said(challenges.reduce(ownName, challenges.asked({friend: 'tom_vale'}))))
       .toBe('Asking Lichess to send your challenge.');
   });
 });
@@ -190,14 +190,14 @@ describe('a challenge to a name no player can have', () => {
   });
 
   test('should say Lichess has no player by that name', () => {
-    expect(challenges.said(challenges.reduce(none, challenges.notAPlayersName('open'))))
+    expect(challenges.said(challenges.reduce(none, challenges.notAPlayersName({friend: 'open'}))))
       .toBe('Lichess has no player named open.');
   });
 });
 
 describe('a challenge whose player has left', () => {
   test('should say nothing to the next player', () => {
-    expect(challenges.said(challenges.reduce(waiting, challenges.playerChanged('Grace')))).toBe('');
+    expect(challenges.said(challenges.reduce(waiting, challenges.playerChanged({player: 'Grace'})))).toBe('');
   });
 });
 

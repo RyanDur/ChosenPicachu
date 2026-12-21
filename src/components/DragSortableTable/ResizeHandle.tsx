@@ -24,20 +24,25 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const table = useTableElement();
 
   const awaken = (measured: HTMLTableElement): void =>
-    dispatch(tableActions.awoken(shares.measuredWidths(order, measured), shares.measuredFloors(order, measured)));
+    dispatch(tableActions.awoken({
+      widths: shares.measuredWidths(order, measured),
+      floors: shares.measuredFloors(order, measured)
+    }));
   const awakened = (): void => {
     maybe(table.current).map(awaken);
   };
   const traded = (delta: number): void => {
     maybe(table.current).map(lostHold.released(dispatchToTable, now, onColumnResized));
     awakened();
-    dispatch(tableActions.tradedBy(column, neighbor, delta));
+    dispatch(tableActions.tradedBy({column, neighbor, delta}));
   };
   const release = (event: PointerEvent<HTMLElement>): void =>
-    dispatch(tableActions.handleReleased(column, event.pointerId));
+    dispatch(tableActions.handleReleased({column, pointerId: event.pointerId}));
   const followed = (event: PointerEvent<HTMLElement>): void => event.buttons === 0
     ? release(event)
-    : dispatch(tableActions.handleDragged(column, neighbor, event.clientX, event.pointerId));
+    : dispatch(tableActions.handleDragged({
+      column, neighbor, pointerAt: {clientX: event.clientX, pointerId: event.pointerId}
+    }));
 
   return <button type="button"
     tabIndex={0}
@@ -47,8 +52,8 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
     aria-label={shares.resizeLabel(column, namedShare)}
     onFocus={() => awakened()}
     onKeyDown={shares.resizeArrows(traded)}
-    onKeyUp={shares.resizeArrowLifted(() => dispatch(tableActions.arrowLifted(column)))}
-    onBlur={() => dispatch(tableActions.handleLeft(column))}
+    onKeyUp={shares.resizeArrowLifted(() => dispatch(tableActions.arrowLifted({column})))}
+    onBlur={() => dispatch(tableActions.handleLeft({column}))}
     onMouseDown={event => event.stopPropagation()}
     onPointerDown={(event: PointerEvent<HTMLElement>) => {
       event.stopPropagation();
@@ -56,7 +61,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
       maybe(table.current).map(measured => {
         awaken(measured);
         shares.grippedAt(measured.getBoundingClientRect().width, event.clientX)
-          .map(grip => dispatch(tableActions.gripped(column, grip, event.pointerId)));
+          .map(grip => dispatch(tableActions.gripped({column, grip, pointerId: event.pointerId})));
       });
     }}
     onPointerMove={held ? followed : undefined}

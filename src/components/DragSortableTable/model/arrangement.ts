@@ -1,6 +1,6 @@
 import {has, Maybe, not} from '@ryandur/sand';
 import {array} from '@components/arrays';
-import {reducers} from '@components/store';
+import {actions, reducers} from '@components/store';
 import {Direction, Sort, SortKey, sorting} from './sorting';
 
 export type Arrangement = {
@@ -17,12 +17,14 @@ export type ArrangementAction =
   | {readonly type: 'rowsGiven'; readonly rows: readonly string[]}
   | {readonly type: 'arrived'; readonly keys: readonly string[]};
 
-const columnMoved = (column: string, to: number): ArrangementAction => ({type: 'columnMoved', column, to});
-const rowMoved = (row: string, to: number, standing: readonly string[]): ArrangementAction => ({type: 'rowMoved', row, to, standing});
-const sorted = (column: string, direction: Maybe<Direction>): ArrangementAction => ({type: 'sorted', column, direction});
-const columnsGiven = (columns: readonly string[]): ArrangementAction => ({type: 'columnsGiven', columns});
-const rowsGiven = (rows: readonly string[]): ArrangementAction => ({type: 'rowsGiven', rows});
-const arrived = (keys: readonly string[]): ArrangementAction => ({type: 'arrived', keys});
+const action = actions.creatorsOf<ArrangementAction>();
+
+const columnMoved = action('columnMoved');
+const rowMoved = action('rowMoved');
+const sorted = action('sorted');
+const columnsGiven = action('columnsGiven');
+const rowsGiven = action('rowsGiven');
+const arrived = action('arrived');
 
 const of = (columns: readonly string[], rows: readonly string[] = []): Arrangement =>
   ({columns, rows});

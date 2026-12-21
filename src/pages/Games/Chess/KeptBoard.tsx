@@ -22,7 +22,7 @@ export const KeptBoard: FC = () => {
   const {dispatch: dispatchCopying} = useCopying();
   const asksToRemove = (): void => {
     dispatchCopying(copyings.cleared());
-    dispatch(removals.asked(id));
+    dispatch(removals.asked({id}));
   };
   const standingId = useId();
   const movesPlayedId = useId();
