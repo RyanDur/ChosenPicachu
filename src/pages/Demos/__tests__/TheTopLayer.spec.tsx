@@ -147,7 +147,7 @@ describe('the z-index tab’s introduction', () => {
       ['accordions tab', `${Paths.demos}accordions/`],
       ['a class', demosAt('accordions/a-box-remembers-the-fold')],
       ['a custom property', demosAt('accordions/the-measured-height')],
-      ['unions.caseOf', demosAt('accordions/the-measured-height')]
+      ['reducers.from', demosAt('accordions/the-measured-height')]
     ]);
   });
 });

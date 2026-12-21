@@ -15,8 +15,7 @@ import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
-import {maybeTaughtAt} from '@pages/Demos/Charts';
+import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts';
 import {tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
@@ -83,7 +82,7 @@ const sharedPieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'const movedTo = '), lines.blank,
-      ...carve.between(arrangementSource, 'columnMoved: ({column', 'columnMoved: ({column')
+      ...carve.between(arrangementSource, 'columnMoved: (arrangement, {column', 'columns: movedTo(arrangement.columns, column, to)')
     ]}/></PieceCode>
     <PieceNote when="Runs each time a column changes places.">The reducer’s answer to that action. It hands back a new
       arrangement with the column at its new place, and leaves the rows and the trades as they were. This is the same
@@ -140,7 +139,7 @@ const reportPiece =
     <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (',
       'moved to column ${landedAt')}/></PieceCode>
     <PieceNote when="Runs when a move ends in a new place.">The move report. <DemoLink
-      to={accordionParts.addressOf('the-measured-height')}><code
+      to={chartsBook.address(chartsBook.theWorkspace)}><code
         className="monospaced">unions.caseOf</code></DemoLink> reads what the report is <code
       className="monospaced">about</code> and runs the case named for it. When a column lands somewhere new, the
       sentence in <code className="monospaced">column</code> goes into the output element after the table, and a screen

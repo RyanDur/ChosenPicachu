@@ -69,7 +69,7 @@ const sharedPieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'const unsorted = '), lines.blank,
-      ...carve.between(arrangementSource, 'sorted: ({column, direction})', '.orElse(unsorted(arrangement)),')
+      ...carve.between(arrangementSource, 'sorted: (arrangement, {column, direction})', '.orElse(unsorted(arrangement)),')
     ]}/></PieceCode>
     <PieceNote when={'Runs each time the trader chooses from a menu, and when the address brings an ordering.'}>The
       reducer’s answer. With a direction it writes the ordering into the arrangement as <code
@@ -111,7 +111,7 @@ const sharedPieces = <>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'const seatingOf = ('), lines.blank,
       ...carve.unit(arrangementSource, 'const sortEnded = ('), lines.blank,
-      ...carve.between(arrangementSource, 'rowMoved: ({row, to, standing})', 'rows: movedTo(standing, row, to)')
+      ...carve.between(arrangementSource, 'rowMoved: (arrangement, {row, to, standing})', 'rows: movedTo(standing, row, to)')
     ]}/></PieceCode>
     <PieceNote when="Runs each time a row changes places.">Part {rowPart}’s row move, with the half we left for
       now. <code className="monospaced">standing</code> is the order on the page, which is the order by the measure when

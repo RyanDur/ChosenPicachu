@@ -4,8 +4,7 @@ import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
-import {maybeTaughtAt} from '@pages/Demos/Charts';
+import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import './StartWithTheNeed.css';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
@@ -53,7 +52,7 @@ export const StartWithTheNeed: FC = () => {
       <h3 id={buildsOnId} className={headingLook}>What this tab builds on</h3>
       <p className="paragraph">Most of what this table needs is already built, so this tab points to it and does not go
         through it again. The live feed and the trades are from the <TabLink to={DemoTopics.charts}>charts
-          tab</TabLink>, and Maybe and <code className="monospaced">unions.someCaseOf</code> from
+          tab</TabLink>, and Maybe and <code className="monospaced">reducers.fromSome</code> from
         its <DemoLink to={maybeTaughtAt}>Open a socket part</DemoLink>.
         The grip and its arrow keys are from the <DemoLink to={keyboardPart}>drag sort tab</DemoLink>. The
         popover, the top layer, and React with its component, state and event are from
@@ -61,9 +60,10 @@ export const StartWithTheNeed: FC = () => {
         asks, from the z-index part <ZIndexPartLink part="lets-build-this-feature"/>, where each phrase becomes a clue
         that commits the build to an element. Here each phrase becomes a need, which names no element yet. A class
         and a dial are from the <TabLink to={DemoTopics.accordions}>accordions tab</TabLink>,
-        and <DemoLink to={accordionParts.addressOf('the-measured-height')}><code
-        className="monospaced">unions.caseOf</code></DemoLink> from its measured height part. What is new here is the
-        table element, the store that keeps the table current, a drag inside a table, and a column that resizes.</p>
+        and <DemoLink to={chartsBook.address(chartsBook.theWorkspace)}><code
+        className="monospaced">unions.caseOf</code></DemoLink> is from the charts tab’s workspace part. What is new here
+        is the table element, the store that keeps the table current, a drag inside a table, and a column that
+        resizes.</p>
     </section>
   </>;
 };

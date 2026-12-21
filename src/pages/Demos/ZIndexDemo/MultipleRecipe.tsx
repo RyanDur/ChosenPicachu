@@ -86,7 +86,7 @@ export const MultipleRecipe: FC = () => {
             an action creator, a function that builds the action, and it gives the new banner its id. The site’s news is
             the banners that are up and where they sit. The reducer is the function that takes the news and an action
             and returns the news that follows. <DemoLink to={accordionParts.addressOf('the-measured-height')}><code
-            className="monospaced">unions.caseOf</code></DemoLink> runs the case for this action, here <code
+            className="monospaced">reducers.from</code></DemoLink> runs the case for this action, here <code
             className="monospaced">raised</code>, which takes the action’s <code
             className="monospaced">banner</code>. The reducer looks for the message among the banners and returns the
             news unchanged when it finds one. Otherwise it adds the new banner. Once a banner has been dismissed and has

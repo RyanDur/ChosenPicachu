@@ -22,7 +22,7 @@ export const WhatTheTabGives: FC = () =>
       attribute, <DemoLink to={accordionParts.addressOf('a-box-remembers-the-fold')}>a class</DemoLink>, a
       dial, <DemoLink to={accordionParts.addressOf('the-measured-height')}>a custom
         property</DemoLink> and <DemoLink to={accordionParts.addressOf('the-measured-height')}><code
-      className="monospaced">unions.caseOf</code></DemoLink>.</p>
+      className="monospaced">reducers.from</code></DemoLink>.</p>
     <p className="paragraph">Later tabs build on part {popoverPart}, <PartLink part="why-the-popover-wins"/>: React, a
       component, its state, an event, a popover, and this site’s Menu component. The charts and tables tabs use all
       of these, and the drag sort tab uses all but the popover and the menu.</p>
