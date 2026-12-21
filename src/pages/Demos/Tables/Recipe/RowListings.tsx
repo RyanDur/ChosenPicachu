@@ -126,10 +126,11 @@ const sharedPieces = <>
 
 const reportPiece =
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'moved to ${landedAt',
+    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (',
       'moved to ${landedAt')}/></PieceCode>
     <PieceNote when="Runs when a move ends in a new place.">The move report for a row, such as “session moved to 1 of
-      5”. It goes into the same output element as a column’s report, and a screen reader announces it.</PieceNote>
+      5”, is the case <code className="monospaced">unions.caseOf</code> runs when the report is about a row. It goes
+      into the same output element as a column’s report, and a screen reader announces it.</PieceNote>
   </Piece>;
 
 const scriptPieces: Record<World, ReactNode> = {

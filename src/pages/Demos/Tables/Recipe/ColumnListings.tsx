@@ -15,6 +15,7 @@ import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
+import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {maybeTaughtAt} from '@pages/Demos/Charts';
 import {tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
@@ -136,10 +137,14 @@ const sharedPieces = <>
 
 const reportPiece =
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'moved to column ${landedAt',
+    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (',
       'moved to column ${landedAt')}/></PieceCode>
-    <PieceNote when="Runs when a move ends in a new place.">The move report. When a column lands somewhere new, this
-      sentence goes into the output element after the table, and a screen reader announces it.</PieceNote>
+    <PieceNote when="Runs when a move ends in a new place.">The move report. <DemoLink
+      to={accordionParts.addressOf('the-measured-height')}><code
+        className="monospaced">unions.caseOf</code></DemoLink> reads what the report is <code
+      className="monospaced">about</code> and runs the case named for it. When a column lands somewhere new, the
+      sentence in <code className="monospaced">column</code> goes into the output element after the table, and a screen
+      reader announces it.</PieceNote>
   </Piece>;
 
 const scriptPieces: Record<World, ReactNode> = {

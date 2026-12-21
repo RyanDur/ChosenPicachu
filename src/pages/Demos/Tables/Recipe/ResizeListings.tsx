@@ -161,7 +161,7 @@ const SharedPieces: FC = () => {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(stateSource, 'const endSizing = '), lines.blank,
-        ...carve.between(reportSource, 'share: ({name, share})', 'shares.wholePercent(share)}%`,'), lines.blank,
+        ...carve.between(reportSource, 'const move = (', 'shares.wholePercent(share)}%`,'), lines.blank,
         ...carve.unit(sharesSource, 'const withoutFloatNoise = '), lines.blank,
         ...carve.unit(sharesSource, 'const wholePercent = '), lines.blank,
         ...carve.unit(stateSource, 'const startedAt = '), lines.blank,
@@ -172,7 +172,8 @@ const SharedPieces: FC = () => {
         'runs each time the handle’s name is written.'}>When a resize ends. <code
           className="monospaced">endSizing</code> compares the share the column has now with the one it started from, as
         whole percents. If they differ it writes a report, such as “vwap resized to 19%”, into the same output element
-        as the other reports. <code className="monospaced">resizeLabel</code> is the handle’s name, which gives the
+        as the other reports. That sentence is the case <code className="monospaced">unions.caseOf</code> runs when the
+        report is about a share. <code className="monospaced">resizeLabel</code> is the handle’s name, which gives the
         column and its share once it has one: “resize vwap, 19%”. While a resize is under way <code
           className="monospaced">namedShare</code> answers with the share it started from, so the name of the button in
         focus does not change at every step.</PieceNote>

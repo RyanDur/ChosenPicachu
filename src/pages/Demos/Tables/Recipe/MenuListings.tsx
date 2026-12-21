@@ -123,8 +123,9 @@ const sharedPieces = <>
 
 const reportPiece =
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'sort: ({name, direction})', 'sort reset`)')}/></PieceCode>
-    <PieceNote when="Runs each time the trader chooses from a menu.">The move report for an ordering: “volume sorted
+    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (', 'sort reset`)')}/></PieceCode>
+    <PieceNote when="Runs each time the trader chooses from a menu.">The move report for an ordering is the
+      case <code className="monospaced">unions.caseOf</code> runs when the report is about a sort: “volume sorted
       descending”, or “volume sort reset”. It goes into the same output element as the other reports.</PieceNote>
   </Piece>;
 
