@@ -53,7 +53,16 @@ const isArrivedIn = ({lines}: Chat, {counted}: Sent): boolean => playersIn(lines
 // Lichess's whole answer can hold lines the player said before the page knew of them, so the count starts again there
 const isTheFirstWhole = ({missing}: Chat, {counted}: Sent): boolean => counted.isInPart && not(has(missing));
 
-const heard = (held: Saying, chat: Chat): Saying => maybe(held.sent).map((sent): Saying => {
+const mayStillArrive: Readonly<Record<WhyNotSaid, boolean>> = {
+  silent: true, unheard: true, busy: false, refused: false, signedOut: false, signInEnded: false
+};
+
+const isLookedFor = ({whyNot}: Sent): boolean => maybe(whyNot).map(why => mayStillArrive[why]).orElse(true);
+
+const lookedFor = ({sent}: Saying): Maybe<Sent> => maybe(sent)
+  .mBind(line => maybe(isLookedFor(line) ? line : undefined));
+
+const heard = (held: Saying, chat: Chat): Saying => lookedFor(held).map((sent): Saying => {
   if (isTheFirstWhole(chat, sent)) return {...held, sent: {...sent, counted: countedIn(chat)}};
   return isArrivedIn(chat, sent) ? {typed: held.typed.trim() === sent.line.words ? '' : held.typed} : held;
 }).orElse(held);

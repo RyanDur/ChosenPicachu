@@ -21,6 +21,8 @@ const notPassedOn = 'Lichess may not have passed on your message. It leaves out 
 
 const busy = 'Lichess is busy. Try again in a minute.';
 
+const noAnswerToTheLine = 'Lichess did not answer, so your message may not have been sent.';
+
 const behind = 'Lichess stopped answering, so this board may be behind. Trying again.';
 
 const opensBeforeTheChatIsRead = async () => {
@@ -449,14 +451,26 @@ describe('a line that does not arrive', () => {
 
   test('should leave what the player has typed since when it arrives late', async () => {
     const {lines, stream} = await says('good luck');
-    await lines.refuses(429);
-    await gameChat.says(busy);
+    await lines.goesSilent();
+    await gameChat.says(noAnswerToTheLine);
     await gameChat.types(', have fun');
 
     stream.sends(lichessChat.said('Ryan_D', 'good luck'));
 
-    await waitFor(async () => expect(await gameChat.saysIfAny(busy)).toBeNull());
+    await waitFor(async () => expect(await gameChat.saysIfAny(noAnswerToTheLine)).toBeNull());
     expect(await gameChat.field()).toHaveValue('good luck, have fun');
+  });
+
+  test('should still be said to be refused when the player says the same on lichess.org', async () => {
+    const {lines, stream} = await says('good luck');
+    await lines.refuses(429);
+    await gameChat.says(busy);
+
+    stream.sends(lichessChat.said('Ryan_D', 'good luck'));
+
+    await waitFor(async () => expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi'], ['you', 'good luck']]));
+    expect(await gameChat.says(busy)).toBeVisible();
+    expect(await gameChat.field()).toHaveValue('good luck');
   });
 });
 

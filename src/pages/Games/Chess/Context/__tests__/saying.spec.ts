@@ -107,6 +107,43 @@ describe('a line Lichess did not take', () => {
   });
 });
 
+describe('a line that never went, when the player says the same elsewhere', () => {
+  const shown = {lines: [mine('hi'), mine('good luck')]};
+
+  test('should still be refused when Lichess was busy', () => {
+    const refused = saying.notTaken(sent, line, 'busy');
+
+    expect(saying.heard(refused, shown)).toBe(refused);
+  });
+
+  test('should still be refused when Lichess refused it', () => {
+    const refused = saying.notTaken(sent, line, 'refused');
+
+    expect(saying.heard(refused, shown)).toBe(refused);
+  });
+
+  test('should still be refused when the player had signed out', () => {
+    const refused = saying.notTaken(sent, line, 'signedOut');
+
+    expect(saying.heard(refused, shown)).toBe(refused);
+  });
+
+  test('should still be refused when the sign-in had ended', () => {
+    const refused = saying.notTaken(sent, line, 'signInEnded');
+
+    expect(saying.heard(refused, shown)).toBe(refused);
+  });
+});
+
+describe('a line Lichess did not answer for', () => {
+  test('should come back after all when it is late', () => {
+    const late = saying.heard(saying.notTaken(sent, line, 'silent'), {lines: [mine('hi'), mine('good luck')]});
+
+    expect(saying.whyNot(late).orNull()).toBeNull();
+    expect(late.typed).toBe('');
+  });
+});
+
 describe('a line Lichess said ok to and never showed', () => {
   test('should be waited for once Lichess has said ok', () => {
     expect(saying.isWaitedFor(taken)).toBe(true);
