@@ -126,7 +126,11 @@ describe('the game a challenge opens', () => {
 describe('a challenge when the player chooses a friend from their list', () => {
   const chosen = (challenge: Challenge) => challenges.reduce(challenge, challenges.friendChosen());
 
-  test('should still say Lichess is being asked, and hear its answer', () => {
+  test('should still say Lichess is being asked', () => {
+    expect(challenges.said(chosen(asked))).toBe('Asking Lichess to send your challenge.');
+  });
+
+  test('should still hear Lichess answer', () => {
     expect(challenges.said(challenges.reduce(chosen(asked), challenges.heard({type: 'waiting', id: 'game0001'}))))
       .toBe('Sent to iris_mori. Waiting for them.');
   });
