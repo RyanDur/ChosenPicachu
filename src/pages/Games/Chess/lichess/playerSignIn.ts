@@ -130,6 +130,7 @@ type FollowedInTurn<News> = Pick<Followed<News>, 'listens' | 'isTheLast' | 'tell
 const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
   position: ({ending}): boolean => has(ending),
   chat: (): boolean => false,
+  chatAskedFor: (): boolean => false,
   behind: (): boolean => false,
   followedBy: (): boolean => false,
   notFound: (): boolean => true,
@@ -318,16 +319,19 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   // Lichess leaves chat out of a child's game stream; its /chat answer does not check
   const readsChat = (
-    {id, lichess}: GameNamed, leaving: AbortSignal
+    {following: {id, lichess}, tell, waiting: leaving}: Waiting
   ): Result.Async<readonly Said[], WhyNotWhole | 'withheld'> => isAChilds(lichess)
+    .onSuccess(isTheChilds => {
+      if (not(isTheChilds || leaving.aborted)) tell({type: 'chatAskedFor'});
+    })
     .mBind(isTheChilds => isTheChilds
       ? asyncFailure<WhyNotWhole | 'withheld', readonly Said[]>('withheld')
       : readsAsThePlayer<readonly Said[], WhyNotKnown>(({token}) =>
         gameChat.read({lichessRequests, lichess, token, id, leaving})));
 
   const readsTheChatOnce = ({following, tell, waiting}: Waiting, names: Names): void => followedChat({
-    reads: () => readsChat(following, waiting),
-    tell: ({lines, missing}) => tell({type: 'chat', lines: gameChat.between(names, lines), missing}),
+    reads: () => readsChat({following, tell, waiting}),
+    tell: ({lines, ...heard}) => tell({type: 'chat', lines: gameChat.between(names, lines), ...heard}),
     leaving: waiting
   }).opened([]);
 
@@ -466,7 +470,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       turnOf: () => `chess-game:${following.id}`,
       inTab: tab => tell({type: 'followedBy', tab}),
       listens: ({token, name}, hears, stopping) => followedGame.listen({
-        ...following, token, player: name, rest, readsChat: () => readsChat(following, stopping)
+        ...following, token, player: name, rest,
+        readsChat: () => readsChat({following, tell: hears, waiting: stopping})
       }, hears),
       isTheLast,
       tell

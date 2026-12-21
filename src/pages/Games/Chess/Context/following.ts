@@ -1,3 +1,4 @@
+import {maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Chat, GameNews, WhyNotTaken} from '../lichess';
 import {LineSent, Saying, saying} from './saying';
@@ -60,8 +61,10 @@ const afterNews = (held: Following, {asked, news}: Told): Following => {
   const following = heardAbout(held, asked);
   return unions.caseOf(news, 'type', {
     position: (position): Following => ({...following, position, behind: undefined}),
-    chat: ({lines, missing}): Following =>
-      ({...following, chat: {lines, missing}, saying: saying.heard(following.saying, lines)}),
+    chatAskedFor: (): Following =>
+      ({...following, chat: maybe(following.chat).orElse({lines: [], isAwaited: true})}),
+    chat: ({lines, missing, isAwaited}): Following =>
+      ({...following, chat: {lines, missing, isAwaited}, saying: saying.heard(following.saying, lines)}),
     behind: ({why}): Following => ({...following, unanswered: why, behind: why}),
     followedBy: ({tab}): Following => ({...following, isFollowedInAnotherTab: tab === 'another'}),
     notFound: (): Following => refusedFor(asked, 'notFound'),

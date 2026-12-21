@@ -589,7 +589,7 @@ describe('following a game on Lichess', () => {
       stream.sends(lichessChat.said('iris_mori', 'hi'));
 
       await vi.waitFor(() =>
-        expect(newest(news)).toEqual({type: 'chat', lines: [chatLines.said('opponent', 'hi')]}));
+        expect(newest(news)).toMatchObject({type: 'chat', lines: [chatLines.said('opponent', 'hi')]}));
     });
 
     test('should leave out the line that says a draw was declined, which still ends the offer', async () => {
@@ -600,7 +600,7 @@ describe('following a game on Lichess', () => {
       stream.sends(lichessChat.said('iris_mori', 'not yet'));
 
       await vi.waitFor(() =>
-        expect(newest(news)).toEqual({type: 'chat', lines: [chatLines.said('opponent', 'not yet')]}));
+        expect(newest(news)).toMatchObject({type: 'chat', lines: [chatLines.said('opponent', 'not yet')]}));
       expect(whoOffers(news)).toEqual([undefined, 'white', undefined]);
     });
 

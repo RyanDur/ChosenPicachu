@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer} from 'react';
-import {has, maybe, not} from '@ryandur/sand';
+import {has, is, maybe, not} from '@ryandur/sand';
 import {gameSetUp} from '../gameSetUp';
 import {useKeptGames} from '../kept';
 import {GameNews, lichessGameId, usePlayer} from '../lichess';
@@ -47,9 +47,14 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   useWaitForLichess(saying.isWaitedFor(line) && not(has(behind)), () =>
     dispatch(following.lineUnheard({id, player})));
 
+  // the answer for the earlier lines can hold the player's, which would count as the one just sent
+  const isAwaited = maybe(chat).map(said => is(said.isAwaited)).orElse(false);
+
+  const sendWaits = isAwaited || saying.isOut(line);
+
   const says = (): void => {
     const words = line.typed.trim();
-    if (saying.isOut(line) || words === '') return;
+    if (sendWaits || words === '') return;
     const sent = saying.lineAfter(maybe(chat).map(({lines}) => lines).orElse([]), words);
     dispatch(following.lineSent({id, player}, sent));
     saysInTheGame({id, words})
@@ -59,7 +64,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
 
   const theLine = {
     typed: line.typed,
-    isOut: saying.isOut(line),
+    sendWaits,
     notSaid: saying.whyNot(line).map(notSaid.said).orElse(''),
     types: (words: string) => dispatch(following.lineTyped({id, player}, words)),
     says

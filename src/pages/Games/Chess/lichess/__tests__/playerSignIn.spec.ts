@@ -323,6 +323,7 @@ describe('the chat of a game against a person', () => {
 
     expect(opened.chat.tokens).toEqual([]);
     expect(opened.news.map(({type}) => type)).not.toContain('chat');
+    expect(opened.news.map(({type}) => type)).not.toContain('chatAskedFor');
   });
 
   test('should not be asked for while Lichess has not said whether the account is a child’s', async () => {
@@ -345,8 +346,8 @@ describe('the chat of a game against a person', () => {
 });
 
 describe('the chat of a game another tab follows', () => {
-  const waitsItsTurn = () => {
-    server.use(http.get(`${lichess}/api/account`, () => HttpResponse.json({username: 'Ryan_D'})));
+  const waitsItsTurn = (account: () => Response | Promise<Response> = () => HttpResponse.json({username: 'Ryan_D'})) => {
+    server.use(http.get(`${lichess}/api/account`, account));
     const chat = lichessChat.askedAt(lichess);
     const browser = freshBrowser();
     seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
@@ -368,9 +369,23 @@ describe('the chat of a game another tab follows', () => {
 
     await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
 
-    await vi.waitFor(() => expect(news).toEqual([
-      {type: 'followedBy', tab: 'another'}, {type: 'chat', lines: [chatLines.said('opponent', 'hi')]}
-    ]));
+    await vi.waitFor(() => expect(news.filter(({type}) => type === 'chat'))
+      .toEqual([{type: 'chat', lines: [chatLines.said('opponent', 'hi')]}]));
+  });
+
+  test('should not be said to be asked for once the player has left the game', async () => {
+    const answers: ((answer: Response) => void)[] = [];
+    const account = () => HttpResponse.json({username: 'Ryan_D'});
+    const {chat, news, stops, signIn} = waitsItsTurn(() =>
+      answers.length ? account() : new Promise<Response>(resolve => answers.push(resolve)));
+    await vi.waitFor(() => expect(answers).toHaveLength(1));
+    stops();
+
+    answers.forEach(answer => answer(account()));
+
+    await signIn.isAChilds(lichess).value;
+    expect(news.map(({type}) => type)).not.toContain('chatAskedFor');
+    expect(chat.tokens).toEqual([]);
   });
 
   test('should not be told once the player has left the game', async () => {
@@ -386,7 +401,7 @@ describe('the chat of a game another tab follows', () => {
     await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
 
     await aRequestAfterTheChatIsAnswered();
-    expect(news).toEqual([{type: 'followedBy', tab: 'another'}]);
+    expect(news.map(({type}) => type)).not.toContain('chat');
   });
 });
 

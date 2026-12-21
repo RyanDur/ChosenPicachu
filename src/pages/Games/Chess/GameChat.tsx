@@ -31,7 +31,7 @@ const elsewhere = 'New lines arrive in the other tab where this game is open.';
 export const GameChat: FC = () => {
   const {hasAField, isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
   const place = usePlaceInTheChat(hasAField);
-  return whenItCanBeRead(({opponent, lines, missing}) =>
+  return whenItCanBeRead(({opponent, lines, missing, isAwaited}) =>
     <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name"
       onSubmit={({currentTarget: card}) => newestLine.bringsIntoView(card)} {...place}>
       <h3 id="chess-chat-name" className="serif sub-title bold" tabIndex={-1}>Chat</h3>
@@ -43,7 +43,7 @@ export const GameChat: FC = () => {
       </output>
       <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
         className="chat-log club-outlined focus-ringed">
-        {not(lines.length) && not(has(missing)) && <p className="paragraph muted-ink">Nothing said yet.</p>}
+        {not(lines.length || has(missing) || isAwaited) && <p className="paragraph muted-ink">Nothing said yet.</p>}
         {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text, learned}) =>
           <li key={learned} className={classes.of('chat-line', looksOf[by])}>
             <p className="caption bold ink">{nameOf[by](opponent)}</p>

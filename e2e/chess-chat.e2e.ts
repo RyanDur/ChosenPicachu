@@ -26,11 +26,13 @@ test('a player answers their opponent and goes on typing', async ({page, context
   await chessDashboard.opens(page);
   await playerSeat.signsIn(page);
   await chessDashboard.goesOnWithTheirGame(page);
+  const lines = gameChat.linesWith(page, 'iris_mori');
+  await expect(lines).toHaveText([/iris_mori\s*hi/]);
   await gameChat.types(page, 'good luck');
 
   await gameChat.pressesEnter(page);
 
-  await expect(gameChat.linesWith(page, 'iris_mori')).toHaveText([/iris_mori\s*hi/, /you\s*good luck/]);
+  await expect(lines).toHaveText([/iris_mori\s*hi/, /you\s*good luck/]);
   await expect(gameChat.message(page)).toHaveValue('');
   await expect(gameChat.message(page)).toBeFocused();
 });

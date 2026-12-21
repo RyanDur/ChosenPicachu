@@ -23,11 +23,17 @@ type Behind = {readonly type: 'behind'; readonly why: WhyBehind};
 
 type FollowedBy = {readonly type: 'followedBy'; readonly tab: 'this' | 'another'};
 
-export type Chat = {readonly lines: readonly ChatLine[]; readonly missing?: WhyLinesMissing};
+export type Chat = {
+  readonly lines: readonly ChatLine[];
+  readonly missing?: WhyLinesMissing;
+  readonly isAwaited?: boolean;
+};
 
 type ChatTold = {readonly type: 'chat'} & Chat;
 
-export type GameNews = Position | ChatTold | Behind | GameGone | FollowedBy;
+type ChatAskedFor = {readonly type: 'chatAskedFor'};
+
+export type GameNews = Position | ChatTold | ChatAskedFor | Behind | GameGone | FollowedBy;
 
 type Asked = {
   readonly lichess: string;
@@ -67,8 +73,8 @@ const listen = (
 
   const chat = followedChat({
     reads: readsChat,
-    tell: ({lines, missing}) => void personAcross().map(opponent =>
-      tell({type: 'chat', lines: gameChat.between({player, opponent}, lines), missing})),
+    tell: ({lines, ...heard}) => void personAcross().map(opponent =>
+      tell({type: 'chat', lines: gameChat.between({player, opponent}, lines), ...heard})),
     leaving: lettingGo.signal
   });
 
