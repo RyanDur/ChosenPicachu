@@ -64,7 +64,7 @@ for (const build of accordions.measuredBuilds) {
 }
 
 for (const build of accordions.measuredBuilds) {
-  test(`an opening part of ${build} switched to Static mid-motion still shows all its text after the window narrows`, {tag: '@desktop'}, async ({page}) => {
+  test(`a part of ${build} opened and at once switched to Static still shows all its text after the window narrows`, {tag: '@desktop'}, async ({page}) => {
     await page.emulateMedia({reducedMotion: 'no-preference'});
     await accordions.tab(page).goTo(build);
     const part = accordions.tab(page).firstPartOf(build);
