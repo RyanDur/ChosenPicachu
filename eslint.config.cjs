@@ -264,10 +264,7 @@ const stateWithAReason = [
   // the element reports whether its image loaded or failed
   'src/pages/Gallery/Image/Image.tsx',
   // the element reports whether its dials fit side by side
-  'src/pages/Demos/Controls/DialGroup.tsx',
-  // the Tables tab shows this hook as the React world's sample, one component asking and showing its answer the way
-  // a reader would write it in their own app
-  'src/pages/Demos/Tables/useMarketSnapshot.ts'
+  'src/pages/Demos/Controls/DialGroup.tsx'
 ];
 
 const theRunnersStorage = ['localStorage', 'sessionStorage'].map(name => ({
