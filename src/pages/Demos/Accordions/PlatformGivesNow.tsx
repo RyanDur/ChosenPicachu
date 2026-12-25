@@ -8,8 +8,8 @@ import {looks} from './looks';
 import {PlatformExhibit} from './PlatformExhibit';
 import {platformBuilds} from './platform-builds';
 import {RemembersTheFoldLink} from './RemembersTheFoldLink';
+import {customPropertiesTaughtAt} from './part-pages';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 
 import accordionsCss from './Accordions.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
@@ -97,9 +97,10 @@ export const PlatformGivesNow: FC = () => {
                 drawer: ' With the drawer, the row moves on the same 300 milliseconds and sets the text at its bottom, so the text’s bottom edge stays on the fold’s edge as it slides down from under the bar. Content-visibility hides the closed content and has no values between on and off; allow-discrete lets it switch at the end of a close and at the start of an open, which keeps the text visible for the whole slide.',
                 static: ' With static, the part a details hides has no transition, so the fold opens at once, in every browser.'
               }[foldMotion]}{foldMotion !== 'static' && <> The time is
-                a <DemoLink to={accordionParts.addressOf('the-measured-height')}>custom property</DemoLink>, <code
-                className="monospaced">--fold-duration</code>, named once in the site’s timing.css and read with <code
-                className="monospaced">var()</code>.</>}</p>
+                a <DemoLink to={customPropertiesTaughtAt}>custom property</DemoLink>, a value named once and read back
+                by name: <code className="monospaced">--fold-duration</code> is named in the site’s timing.css,
+                and <code
+                className="monospaced">var()</code> reads it here.</>}</p>
               <Snippet label="CSS" lines={[
                 ...foldMotion === 'static' ? [] : [...carve.between(timingCss, '--fold-duration:', '--fold-duration:'), lines.blank],
                 ...carve.unit(accordionsCss, '&::details-content {'), lines.blank,

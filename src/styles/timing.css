@@ -3,8 +3,8 @@
   --lift-duration: 0.5s;
   --slide-curve: cubic-bezier(0.45, 0, 0.15, 1);
   --slide-duration: 0.6s;
-  --swap-slide-duration: 0.15s;
   --fold-duration: 0.3s;
+  --swap-slide-duration: 0.15s;
   --panel-push-duration: 0.3s;
   --piece-slide-duration: 0.3s;
   --label-float-duration: 0.3s;
@@ -17,7 +17,7 @@
   --veil-duration: 0.3s;
   --recipe-marker-turn-duration: 0.2s;
   --accordion-arrow-turn-duration: 0.5s;
-  --card-slide-duration: 0.5s;
+  --card-fan-duration: 0.5s;
   --chart-move-duration: 300ms;
   --chart-push-duration: 150ms;
   --spin-duration: 1.7s;

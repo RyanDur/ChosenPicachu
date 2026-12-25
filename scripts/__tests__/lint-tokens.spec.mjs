@@ -68,6 +68,24 @@ const durationsIn = async (code, codeFilename = 'src/a.css') => {
 };
 
 describe('chosen/duration-token', () => {
+  it('should point at each written time where it stands', async () => {
+    const {results: [{warnings}]} = await stylelint.lint({
+      code: '.a { transition: opacity 0.3s, color 0.3s; }',
+      codeFilename: 'src/a.css',
+      config: {plugins: [durationToken], rules: {'chosen/duration-token': [true, {timing: 'src/styles/timing.css', reset: 'src/styles/reset.css'}]}}
+    });
+    expect(warnings.map(({column, endColumn}) => [column, endColumn])).toEqual([[26, 30], [38, 42]]);
+  });
+
+  it('should refuse an option it does not know', async () => {
+    const {results: [{invalidOptionWarnings}]} = await stylelint.lint({
+      code: '.a { transition: opacity var(--fade-duration); }',
+      codeFilename: 'src/a.css',
+      config: {plugins: [durationToken], rules: {'chosen/duration-token': [true, {timming: 'src/styles/timing.css'}]}}
+    });
+    expect(invalidOptionWarnings).toHaveLength(1);
+  });
+
   it('should refuse a duration in seconds', async () => {
     expect(await durationsIn('.a { transition: opacity 0.3s; }')).toEqual([expect.stringContaining('0.3s is a duration written out')]);
   });
