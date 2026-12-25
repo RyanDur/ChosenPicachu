@@ -1,6 +1,9 @@
 import {ClassGloss} from '@pages/Demos/Accordions';
 import {FC} from 'react';
 import {Snippet, lines, carve} from '../Recipe';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {accordionParts} from '@pages/Demos/Accordions/part-pages';
+
 import {NaturalZIndex} from './NaturalZIndex';
 import {OneNumberLiftsOneCard} from './OneNumberLiftsOneCard';
 import {PileFromTheSide} from './PileFromTheSide';
@@ -22,7 +25,10 @@ export const WhyThirdIsOnTop: FC = () => <>
         another, and the one painted last covers the rest. That order is the stacking order. The z-index
         property changes it, and its starting value, auto, keeps a positioned card in the order the code lists
         it. No card here sets a z-index, so First is painted first, Third is painted last, and Third lands on
-        top.</p>
+        top. The time is a <DemoLink to={accordionParts.addressOf('the-measured-height')}>custom
+          property</DemoLink>, <code
+        className="monospaced">--card-slide-duration</code>, named once in the site’s timing.css and read with <code
+        className="monospaced">var()</code>.</p>
       <Snippet label="HTML" lines={carve.between(naturalSource, '<ol id="z-index-pile"', '</ol>')}/>
       <Snippet label="CSS" lines={[
         ...carve.between(timingCss, '--card-slide-duration:', '--card-slide-duration:'), lines.blank,

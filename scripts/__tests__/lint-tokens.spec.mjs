@@ -147,4 +147,12 @@ describe('chosen/duration-token', () => {
   it('should not read a number in a name as a time', async () => {
     expect(await durationsIn('.a { animation-name: turn2s; grid-area: s1; }')).toEqual([]);
   });
+
+  it('should not read a dashed number in a name as a time', async () => {
+    expect(await durationsIn('.a { animation-name: turn-2s; grid-area: row-1s; transition: opacity var(--step-2s); }')).toEqual([]);
+  });
+
+  it('should refuse a time in scientific notation', async () => {
+    expect(await durationsIn('.a { transition: opacity 3e2ms; }')).toEqual([expect.stringContaining('3e2ms')]);
+  });
 });

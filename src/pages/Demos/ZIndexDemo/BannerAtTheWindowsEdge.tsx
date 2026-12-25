@@ -229,12 +229,14 @@ const theRoom = (travel: Travel, from?: Side) => (room: Timing): Line[] => [
   ...lines.marked(carve.unit(surfaceSheet, '.clipped-at-its-shadow {'))
 ];
 
-const theTimes = (moves: boolean): Line[] => moves
-  ? [...carve.between(timingCss, '--slide-duration:', '--slide-duration:'), ...carve.between(timingCss, '--fold-duration:', '--fold-duration:'), lines.blank]
-  : [];
+const theTimes = ({from, goes}: Settings): Line[] => [
+  ...has(from) || has(goes) ? carve.between(timingCss, '--slide-duration:', '--slide-duration:') : [],
+  ...has(goes) ? carve.between(timingCss, '--fold-duration:', '--fold-duration:') : [],
+  ...has(from) || has(goes) ? [lines.blank] : []
+];
 
 const theRules = ({lands, from, goes, room}: Settings): Line[] => [
-  ...theTimes(has(from) || has(goes) && has(room)),
+  ...theTimes({lands, from, goes, room}),
   ...theCentering,
   ...maybe(lands).map(theLanding).orElse([]),
   ...maybe(goes).map(theListsRules(lands)).orElse([]),

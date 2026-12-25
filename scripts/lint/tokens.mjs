@@ -63,9 +63,7 @@ const durationMessages = stylelint.utils.ruleMessages(durationName, {
     + 'so one change of pace is one line'
 });
 
-// a number with a unit of time, in any case and with any sign, such as 0.3s, -200MS or .15s
-const aWrittenTime = /(?<![\w.])[+-]?(?:\d*\.)?\d+m?s\b/gi;
-// a quoted string or a url(), whose words are not times
+const aWrittenTime = /(?<![\w.-])[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?m?s\b/gi;
 const wordsNotTimes = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|url\([^)]*\)/gi;
 const resetSheet = join(theSite, 'styles', 'reset.css');
 
