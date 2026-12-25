@@ -261,7 +261,8 @@ export const BehaviorPractice: FC = () =>
         where a tutorial’s sample calls it, so the page runs what the sample shows.”</a> The list itself
       names the files that hold a <code className="monospaced">useRef</code> today, each with its reason. A callback
       ref, such as <code className="monospaced">Modal</code>’s or the banner’s, is a function the lint does not read, so
-      it needs no place on the list. The feedback dialog needs no ref of its own: its buttons open and close it with
-      invoker commands, the fallback above finds it from the click that closes it, and <code
+      it needs no place on the list, and the review holds it to the same four reasons. The feedback dialog needs no ref
+      of its own: its buttons open and close it with invoker commands, the fallback above finds it from the click that
+      closes it, and <code
       className="monospaced">Modal</code>’s ref closes it when the page removes it.</p>
   </>;
