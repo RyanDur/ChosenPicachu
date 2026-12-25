@@ -11,7 +11,7 @@ const change = actions.creatorsOf<Asked | Refused | Abandoned>();
 
 export const replyChange = {
   asked: change('asked'),
-  answered: <Answer>(fields: Omit<Answered<Answer>, 'type'>) => actions.creatorsOf<Answered<Answer>>()('answered')(fields),
+  answered: <Answer>({answer}: {readonly answer: Answer}) => actions.creatorsOf<Answered<Answer>>()('answered')({answer}),
   refused: change('refused'),
   abandoned: change('abandoned')
 };
