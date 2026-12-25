@@ -5,7 +5,7 @@ paths:
 ---
 # Where code lives
 
-`docs/contexts.md` maps the contexts, and `scripts/review/design.md` says where a thing lives. Read both before you add or move a file. The ESLint rules in `scripts/lint/structure.mjs` hold the files and indexes. Tests and their support are exempt from all of them, and the framework's route modules from `one-export` and `has-index`.
+`docs/contexts.md` maps the contexts, and `scripts/review/design.md` says where a thing lives. Read both before you add or move a file. The ESLint rules in `scripts/lint/structure.mjs` hold the files and indexes. Tests and their support are exempt from all of them, and the route modules that `routeModules` in `structure.mjs` finds from `one-export` and `has-index`.
 
 ## Files and directories
 
