@@ -73,7 +73,6 @@
     min-inline-size: 0;
     block-size: var(--base-x-5);
     padding-inline: var(--base-x-1_5);
-    text-overflow: ellipsis;
 
     @media (pointer: coarse) { block-size: var(--finger-reach); }
   }
