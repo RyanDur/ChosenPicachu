@@ -16,23 +16,37 @@ const Asks: FC = () => {
   </>;
 };
 
-type SignedIn = {readonly name: string; readonly letsGo: () => void};
+type Connection = {open: boolean};
 
-const SignedInAs: FC<SignedIn> = ({name, letsGo}) => {
-  const player = {...useContext(ThePlayer), signedInAs: () => some(name), challengesAFriend: () => letsGo};
+type SignedIn = {readonly name: string; readonly connection: Connection};
+
+const SignedInAs: FC<SignedIn> = ({name, connection}) => {
+  const player = {
+    ...useContext(ThePlayer),
+    signedInAs: () => some(name),
+    challengesAFriend: () => {
+      connection.open = true;
+      return () => {
+        connection.open = false;
+      };
+    }
+  };
   return <ThePlayer.Provider value={player}><ChallengeContext><Asks/></ChallengeContext></ThePlayer.Provider>;
 };
 
 type Asked = {
   readonly signsIn: (name: string) => void;
   readonly choosesAnotherGame: () => Promise<void>;
+  readonly isConnected: () => boolean;
 };
 
-const by = async (name: string, letsGo: () => void): Promise<Asked> => {
-  const {rerender} = render(<SignedInAs name={name} letsGo={letsGo}/>);
+const by = async (name: string): Promise<Asked> => {
+  const connection: Connection = {open: false};
+  const {rerender} = render(<SignedInAs name={name} connection={connection}/>);
   await userEvent.click(screen.getByRole('button', {name: 'Challenge'}));
   return {
-    signsIn: other => rerender(<SignedInAs name={other} letsGo={letsGo}/>),
+    isConnected: () => connection.open,
+    signsIn: other => rerender(<SignedInAs name={other} connection={connection}/>),
     choosesAnotherGame: () => userEvent.click(screen.getByRole('button', {name: 'Another game'}))
   };
 };
