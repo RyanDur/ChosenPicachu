@@ -2,13 +2,13 @@ import type {Page, Route} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
 
-type GitHub = {refuse?: string; answersOnce?: Promise<unknown>};
+type HowItAnswers = {refuse?: string; answersOnce?: Promise<unknown>};
 
 export type Posted = {query: string; variables: Record<string, string>};
 
 const postedShape = schema.object({required: {query: schema.unknown, variables: schema.record(schema.unknown)}});
 
-export const github = async (page: Page, {refuse, answersOnce}: GitHub = {}): Promise<Posted[]> => {
+const answers = async (page: Page, {refuse, answersOnce}: HowItAnswers = {}): Promise<Posted[]> => {
   const posted: Posted[] = [];
   await page.route('**/feedback-graphql', async (route: Route) => {
     const {query, variables} = postedShape.forceDecode(route.request().postDataJSON());
@@ -28,3 +28,5 @@ export const github = async (page: Page, {refuse, answersOnce}: GitHub = {}): Pr
   });
   return posted;
 };
+
+export const github = {answers};

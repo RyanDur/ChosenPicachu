@@ -3,7 +3,7 @@ import {test} from './__test_support/journey';
 import {clickWhereItIs, demosPage, feedbackOn, github, siteFrame, tabsTo, twoFramesLater} from './__test_support';
 
 const findsFeedbackWithoutScrolling = async (page: Page, path: string): Promise<void> => {
-  await github(page);
+  await github.answers(page);
   const feedback = feedbackOn(page);
   await page.goto(path);
 
@@ -26,7 +26,7 @@ test.describe('a reader on a desk or an upright phone', {tag: ['@desktop', '@iPh
 });
 
 const closesFeedbackGivingFocusBack = async (page: Page, closing: () => Promise<void>): Promise<void> => {
-  await github(page);
+  await github.answers(page);
   const feedback = feedbackOn(page);
   await page.goto('demos/accordions/');
   await feedback.open.click();
@@ -45,7 +45,7 @@ test('Cancel closes Feedback and gives focus back to it', ({page}) => closesFeed
 test('a click on the veil closes Feedback and gives focus back to it', ({page}) => closesFeedbackGivingFocusBack(page, () => page.mouse.click(5, 5)));
 
 test('Back closes Feedback and gives focus back to it', async ({page}) => {
-  await github(page);
+  await github.answers(page);
   const feedback = feedbackOn(page);
   const site = siteFrame(page);
   await page.goto('demos/accordions/');
@@ -63,7 +63,7 @@ test('Back closes Feedback and gives focus back to it', async ({page}) => {
 });
 
 test('a click inside the dialog’s edge keeps Feedback open', async ({page}) => {
-  await github(page);
+  await github.answers(page);
   const feedback = feedbackOn(page);
   await page.goto('demos/accordions/');
   await feedback.open.click();
@@ -76,7 +76,7 @@ test('a click inside the dialog’s edge keeps Feedback open', async ({page}) =>
 });
 
 test('Tab from the open dialog never reaches the Accordions tab on the page behind it', async ({page}) => {
-  await github(page);
+  await github.answers(page);
   const feedback = feedbackOn(page);
   const nextOnThePageBehind = demosPage(page).tab('Accordions');
   await page.goto('demos/accordions/');
@@ -89,7 +89,7 @@ test('Tab from the open dialog never reaches the Accordions tab on the page behi
 });
 
 test('an empty note is not sent, and the reader is put on the field it needs, where a note they write is the only one sent', async ({page}) => {
-  const posted = await github(page);
+  const posted = await github.answers(page);
   const feedback = feedbackOn(page);
   await page.goto('demos/accordions/');
   await feedback.open.click();
@@ -107,7 +107,7 @@ test('an empty note is not sent, and the reader is put on the field it needs, wh
 });
 
 const enterSendsOntoSent = async (page: Page, field: 'words' | 'reach'): Promise<void> => {
-  const posted = await github(page);
+  const posted = await github.answers(page);
   const feedback = feedbackOn(page);
   await page.goto('demos/tables/');
   await expect(siteFrame(page).title).toHaveText('Demos Tables');
@@ -128,7 +128,7 @@ test('Enter in the note field sends, and the dialog says where the note is on Gi
 test('Enter in the reach field sends, and the dialog says where the note is on GitHub', ({page}) => enterSendsOntoSent(page, 'reach'));
 
 const aNoteGitHubHas = async (page: Page) => {
-  await github(page);
+  await github.answers(page);
   const feedback = feedbackOn(page);
   await page.goto('demos/tables/');
   await siteFrame(page).hydrated();
@@ -187,7 +187,7 @@ test.describe('a phone on a page with tabs', {tag: '@iPhone'}, () => {
 
 const githubHoldingItsAnswer = async (page: Page): Promise<() => Promise<void>> => {
   let release = (): void => undefined;
-  await github(page, {answersOnce: new Promise<void>(answered => {
+  await github.answers(page, {answersOnce: new Promise<void>(answered => {
     release = answered;
   })});
   return async () => {
@@ -265,7 +265,7 @@ test('a way to reach added while a note is sending stays, and the sent words lea
 });
 
 test('a note GitHub refuses stays in the open dialog, and it says so', async ({page}) => {
-  await github(page, {refuse: 'Bad credentials'});
+  await github.answers(page, {refuse: 'Bad credentials'});
   const feedback = feedbackOn(page);
   await page.goto('demos/accordions/');
   await feedback.open.click();
@@ -280,7 +280,7 @@ test('a note GitHub refuses stays in the open dialog, and it says so', async ({p
 
 test('a second note GitHub refuses leaves no link to the first, and Cancel still reads Cancel', async ({page}) => {
   const feedback = await aNoteGitHubHas(page);
-  await github(page, {refuse: 'Bad credentials'});
+  await github.answers(page, {refuse: 'Bad credentials'});
   await feedback.words.pressSequentially('It also flickers.');
 
   await feedback.send.click();
@@ -314,7 +314,7 @@ test.describe('a reader on a phone upright or sideways, an upright iPad or a des
   tag: ['@iPhone', '@phoneSideways', '@iPadUpright', '@desktop']
 }, () => {
   test('opens Feedback onto its field, with Send shown', async ({page}) => {
-    await github(page);
+    await github.answers(page);
     const feedback = feedbackOn(page);
     await page.goto('demos/accordions/');
 
