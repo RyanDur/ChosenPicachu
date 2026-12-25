@@ -4,5 +4,5 @@ import {PartPage} from './PartPage';
 import {useShownPart} from './useShownPart';
 
 export const Room: FC = () => useShownPart().either(
-  part => <PartPage part={part}/>,
+  () => <PartPage/>,
   () => <AccordionsExplained/>);

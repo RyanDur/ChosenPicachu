@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {Tabs} from '@navigation/Tabs';
 import {Concern, concerns} from '@pages/Record/concerns';
 import {practiceAddress} from './practiceAddress';
+import {useAddressedConcern} from './useAddressedConcern';
 import {StructurePractice} from './structure';
 import {PresentationPractice} from './presentation';
 import {BehaviorPractice} from './behavior';
@@ -16,7 +17,7 @@ const practices: Record<Concern, FC> = {
   'Behavior': BehaviorPractice
 };
 
-export const PracticePage: FC<{concern: Concern}> = ({concern}) => {
+export const PracticePage: FC = () => useAddressedConcern().whenShown(concern => {
   const Practice = practices[concern];
 
   return <>
@@ -49,4 +50,4 @@ export const PracticePage: FC<{concern: Concern}> = ({concern}) => {
       <Practice/>
     </section>
   </>;
-};
+});

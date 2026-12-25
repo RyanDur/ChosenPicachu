@@ -1,3 +1,4 @@
+import {useShownPart} from './useShownPart';
 import {FC, ReactNode} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
@@ -54,7 +55,7 @@ const partContents: Record<AccordionPart, PartContents> = {
   }
 };
 
-export const PartPage: FC<{readonly part: AccordionPart}> = ({part}) => {
+export const PartPage: FC = () => useShownPart().whenShown(part => {
   const besidePart = (beside: BookPart): Beside =>
     ({type: 'part', title: accordionParts.numbered(beside), address: places.address(accordionParts.whereIs(beside))});
   const {name, ordinal} = accordionParts.told(part);
@@ -72,4 +73,4 @@ export const PartPage: FC<{readonly part: AccordionPart}> = ({part}) => {
       </PartItself>
     </PartSection>
   </ThePart>;
-};
+});

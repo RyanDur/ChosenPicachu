@@ -21,7 +21,7 @@ export const Room: FC = () => {
   usePlacingTheBanners();
 
   return useShownPart().either(
-    part => <PartPage part={part}/>,
+    () => <PartPage/>,
     () => <PageWithParts>
       <ZIndexIntroduction/>
       <ThePile/>

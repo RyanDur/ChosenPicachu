@@ -1,3 +1,4 @@
+import {useShownPart} from './useShownPart';
 import {FC, ReactNode} from 'react';
 import {classes} from '@components';
 import {PartSection} from '@pages/Demos/PartSection';
@@ -67,7 +68,7 @@ const partWritings: Record<ZIndexPart, PartWriting> = {
 
 const partWears: Partial<Record<ZIndexPart, string>> = {'lets-build-this-feature': 'tutorials'};
 
-export const PartPage: FC<{readonly part: ZIndexPart}> = ({part}) => {
+export const PartPage: FC = () => useShownPart().whenShown(part => {
   const besidePart = (beside: ZIndexPart): Beside =>
     ({type: 'part', title: zIndexParts.numbered(beside), address: zIndexParts.addressOf(beside)});
   const behind = bookEnds.behind(DemoTopics.zIndex, zIndexParts.previousOf(part).map(besidePart));
@@ -83,4 +84,4 @@ export const PartPage: FC<{readonly part: ZIndexPart}> = ({part}) => {
       </PartItself>
     </PartSection>
   </ThePart>;
-};
+});
