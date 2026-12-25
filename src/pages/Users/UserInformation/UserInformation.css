@@ -54,6 +54,8 @@
     .portrait {
       height: auto;
       width: var(--base-x-19);
+      max-inline-size: 100%;
+      min-inline-size: 0;
     }
   }
 
