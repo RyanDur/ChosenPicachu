@@ -111,7 +111,8 @@ const storePieces = <>
     <PieceNote when={`The function these lines make runs once for each delivery: before a paint, when ${capWritten} trades are held between paints, or when the feed closes with trades still held.`}>An action says
       what happened: these trades arrived. <DemoLink
       to={accordionParts.addressOf('the-measured-height')}><code
-        className="monospaced">actions.creatorsOf</code></DemoLink> makes the function that builds it from its fields.
+        className="monospaced">actions.creatorsOf</code></DemoLink> gives a function that takes the action’s name and
+        makes the function that builds the action from its fields.
       The socket can bring several trades between two paints, so they travel together, in one action.</PieceNote>
   </Piece>
   <Piece>
