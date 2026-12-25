@@ -149,9 +149,9 @@ export const MeasuredHeight: FC = () => {
                 actions, records of what happened: <code className="monospaced">pressed</code>, <code className="monospaced">pinned</code> and <code className="monospaced">settled</code>.
                 The reducer, <code className="monospaced">nextPanel</code>, makes the panel’s next state from
                 each. So the script measures the panel and pins its start with no frame showing in
-                between. <code className="monospaced">actions.creatorsOf</code> makes a function for each action’s
-                name, and a call gives it the action’s
-                fields. <code className="monospaced">reducers.from</code> makes the reducer
+                between. <code className="monospaced">actions.creatorsOf</code> gives a function that takes an
+                action’s name and makes the function that builds that action. Called with the action’s fields, that
+                function returns the action. <code className="monospaced">reducers.from</code> makes the reducer
                 from its cases. The reducer reads the action’s <code className="monospaced">type</code> and runs the
                 case named for it with the panel and the action, and TypeScript
                 refuses <code className="monospaced">reducers.from</code> when an action has no case.</p>
