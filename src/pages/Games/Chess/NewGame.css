@@ -73,6 +73,7 @@
     min-inline-size: 0;
     block-size: var(--base-x-5);
     padding-inline: var(--base-x-1_5);
+    text-overflow: ellipsis;
 
     @media (pointer: coarse) { block-size: var(--finger-reach); }
   }
@@ -122,6 +123,24 @@
     @container dashboard-part (width >= 120.1rem) {
       > .board-diagram { --board-side: var(--board-side-smallest); }
     }
+  }
+
+  @container dashboard-part (706px < width < 56rem) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "players players players where where where"
+      "level level level level level level"
+      "color color color clock clock clock"
+      "friend friend friend friend friend friend"
+      "said said said said go go";
+
+    > .board-diagram { display: none; }
+  }
+
+  @container dashboard-part (width < 20rem) {
+    padding: var(--base);
+
+    .clock-opener { padding-inline: var(--base); }
   }
 
   @container dashboard-part (width <= 706px) {
