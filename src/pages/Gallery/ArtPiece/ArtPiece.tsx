@@ -3,7 +3,7 @@ import {useEffect} from 'react';
 import {maybe} from '@ryandur/sand';
 import {loadingLook} from '@components/Loading';
 import {useArtPiece} from '@pages/Gallery/ArtPiece/Context';
-import {Image} from '@pages/Gallery/Image';
+import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/Context';
 import {opening} from '@pages/Gallery/opening';
 import {bannerChange, useBannerDispatch} from '@banners';
@@ -32,7 +32,7 @@ export const ArtPiece = () => {
   return <>
     {museumReply.awaited(easel) && <progress className={loadingLook} aria-label="loading piece"/>}
     {easel.type === 'answered' && <figure className="art-work">
-      <Image piece={easel.answer} linkEnabled={false} className="piece hung"/>
+      <Image piece={easel.answer} sizes={pictureSizes.onItsOwnPage} linkEnabled={false} className="piece hung"/>
       <figcaption className="artist-display trim hairline-outline italic caption ink">{theArtist(easel.answer).namedOr('Unknown')}</figcaption>
     </figure>}
     {easel.type === 'refused' && <img className={standInLook} src={noImage} alt="the museum refused to answer"/>}

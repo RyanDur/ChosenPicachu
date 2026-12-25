@@ -1,6 +1,6 @@
 import {FC, useEffect} from 'react';
 import {loadingLook} from '@components/Loading';
-import {Image} from '@pages/Gallery/Image';
+import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/Context';
 import {empty, maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
@@ -26,7 +26,7 @@ export const ArtGallery: FC = () => {
     <ul id="art-gallery">
       {wall.type === 'answered' && wall.answer.pieces.map((piece, index) => <li className="frame" key={piece.id}>
         <figure className="hanging">
-          <Image className="piece hung" piece={piece} priority={index === 0} lazy={index >= 6}/>
+          <Image className="piece hung" piece={piece} sizes={pictureSizes.inTheGallery} priority={index === 0} lazy={index >= 6}/>
           <figcaption className="placard trim hairline-outline italic caption ink">{piece.title}</figcaption>
         </figure>
       </li>)}

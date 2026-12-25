@@ -13,6 +13,7 @@ type Arrival = 'arriving' | 'shown' | 'missing';
 
 type ImageProps = PropsWithClassName<{
   piece: Art;
+  sizes: string;
   linkEnabled?: boolean;
   priority?: boolean;
   lazy?: boolean;
@@ -26,6 +27,7 @@ const thePiece = ({picture}: Art) => ({
 export const Image: FC<ImageProps> = (
   {
     piece,
+    sizes,
     className,
     linkEnabled = true,
     priority = false,
@@ -45,7 +47,7 @@ export const Image: FC<ImageProps> = (
         fetchPriority={priority ? 'high' : 'auto'}
         loading={lazy ? 'lazy' : undefined}
         srcSet={srcSet}
-        sizes="(max-width: 68.75em) and (max-height: 600px) 50vw, (max-width: 68.75em) 100vw, (max-width: 96.6875em) 50vw, 25vw"
+        sizes={sizes}
         alt={piece.altText} title={piece.title}
         src={src}/>;
       return <>
