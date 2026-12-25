@@ -64,7 +64,7 @@ const actionTypes: Record<Action['type'], true> = {
   sortChosen: true
 };
 
-const recognizes = (action: Foreign): action is TableAction => action.type in actionTypes;
+const recognizes = (given: Foreign): given is TableAction => given.type in actionTypes;
 
 const action = actions.creatorsOf<TableAction>();
 

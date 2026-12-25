@@ -57,8 +57,8 @@ const arrangementActions: Record<ArrangementAction['type'], true> = {
   arrived: true
 };
 
-const isArrangementAction = (action: {readonly type: string}): action is ArrangementAction =>
-  action.type in arrangementActions;
+const isArrangementAction = (given: {readonly type: string}): given is ArrangementAction =>
+  given.type in arrangementActions;
 
 const answering = reducers.from<Arrangement, ArrangementAction>({
   columnMoved: (arrangement, {column, to}): Arrangement =>
@@ -73,8 +73,8 @@ const answering = reducers.from<Arrangement, ArrangementAction>({
   arrived: (arrangement, {keys}): Arrangement => ({...arrangement, rows: seatingOf(arrangement.rows, keys)})
 });
 
-const reducer = (arrangement: Arrangement, action: {readonly type: string}): Arrangement =>
-  isArrangementAction(action) ? answering(arrangement, action) : arrangement;
+const reducer = (arrangement: Arrangement, given: {readonly type: string}): Arrangement =>
+  isArrangementAction(given) ? answering(arrangement, given) : arrangement;
 
 export const arrangements = {
   columnMoved,

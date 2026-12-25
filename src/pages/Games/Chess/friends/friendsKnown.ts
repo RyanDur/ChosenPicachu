@@ -158,8 +158,8 @@ const changed = reducers.from<FriendsKnown, Change>({
   tabLeft: (known): FriendsKnown => ({...known, ...nobodySeen(), ...nothingSearched()})
 });
 
-const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKnown =>
-  held.player !== player && answersAFollow.has(change.type) ? held : changed(about(held, player), change);
+const reduce = (held: FriendsKnown, {player, change: given}: FriendsChange): FriendsKnown =>
+  held.player !== player && answersAFollow.has(given.type) ? held : changed(about(held, player), given);
 
 const listedIn = ({listing}: FriendsKnown): FriendsListed =>
   unions.someCaseOf(listing, {listed: ({listed}): FriendsListed => listed}).orElse(nobody);
@@ -228,7 +228,7 @@ export const friendsKnown = {
   yetToRate,
   nextToAskAbout,
   yetToSee,
-  told: (player: string, change: Change): FriendsChange => ({player, change}),
+  told: (player: string, given: Change): FriendsChange => ({player, change: given}),
   asked: change('asked'),
   listed: change('listed'),
   notListed: change('notListed'),
