@@ -45,8 +45,9 @@ const ownBreakpoints = {
 const motionWithAReason = ['src/pages/Demos/Accordions/OldWayMotion.css'];
 
 const supportedBrowsers = ['last 2 Chrome versions', 'last 2 Edge versions', 'last 2 Firefox versions',
-  'last 2 Safari versions',
-  'last 2 iOS versions', 'last 2 ChromeAndroid versions', 'last 2 FirefoxAndroid versions', 'last 2 Samsung versions'];
+  'last 2 Safari versions', 'last 2 iOS versions', 'last 2 Samsung versions',
+  // caniuse tracks only the latest Chrome and Firefox on Android, so each of these reads one version
+  'last 2 ChromeAndroid versions', 'last 2 FirefoxAndroid versions'];
 const unneededWhereUnsupported = [
   'css3-cursors', 'css3-cursors-grab', // a phone has no pointer to draw a cursor for
   'css-resize', // iOS gives no resize handle; the field still scrolls
