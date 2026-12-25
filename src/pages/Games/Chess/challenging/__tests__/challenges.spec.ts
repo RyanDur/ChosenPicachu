@@ -243,4 +243,3 @@ describe('choosing another kind of game', () => {
     expect(saidAfter(challenges.reduce(waiting, challenges.friendNotChosen()))).toBe('');
   });
 });
-
