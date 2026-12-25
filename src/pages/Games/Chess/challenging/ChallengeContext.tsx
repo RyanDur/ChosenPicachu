@@ -1,37 +1,18 @@
 import {FC, PropsWithChildren, ReactNode, useEffect, useReducer} from 'react';
 import {has, not} from '@ryandur/sand';
-import {actions, reducers} from '@components/store';
 import {useListedFriends} from '../friends';
 import {FriendAsked, usePlayer} from '../lichess';
 import {challenges} from './challenges';
 import {TheChallenge} from './theChallenge';
-
-type Connection = {readonly letsGo: () => void};
-
-type Connected = {readonly type: 'connected'; readonly letsGo: () => void};
-type Disconnected = {readonly type: 'disconnected'};
-type ConnectionChange = Connected | Disconnected;
-
-const change = actions.creatorsOf<ConnectionChange>();
-const connected = change('connected');
-const disconnected = change('disconnected');
-
-const unconnected: Connection = {letsGo: () => undefined};
-
-const reduce = reducers.from<Connection, ConnectionChange>({
-  connected: (_, {letsGo}): Connection => ({letsGo}),
-  disconnected: (): Connection => unconnected
-});
 
 export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, challengesAFriend} = usePlayer();
   const player = signedInAs().orElse('');
   const {areAllKnown} = useListedFriends();
   const [challenge, dispatch] = useReducer(challenges.reduce, player, challenges.initial);
-  const [connection, dispatchConnection] = useReducer(reduce, unconnected);
   if (challenge.player !== player) dispatch(challenges.playerChanged({player}));
 
-  useEffect(() => connection.letsGo, [connection]);
+  useEffect(() => challenge.letsGo, [challenge.letsGo]);
 
   const sends = (asked: FriendAsked): void => {
     const friend = asked.friend.trim();
@@ -43,13 +24,10 @@ export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
     dispatch(challenges.asked({friend}));
     if (not(challenges.sends(challenge, friend))) return;
     const letsGo = challengesAFriend({...asked, friend}, news => dispatch(challenges.heard({news})));
-    dispatchConnection(connected({letsGo}));
+    dispatch(challenges.connected({letsGo}));
   };
 
-  const choosesAnotherGame = (): void => {
-    dispatch(challenges.otherGameChosen());
-    dispatchConnection(disconnected());
-  };
+  const choosesAnotherGame = (): void => dispatch(challenges.otherGameChosen());
 
   const choosesAFriend = (): void => dispatch(challenges.friendChosen());
 

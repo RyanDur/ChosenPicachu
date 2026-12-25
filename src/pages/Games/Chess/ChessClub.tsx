@@ -12,6 +12,7 @@ import {ChessGame} from './ChessGame';
 import {MovesCardFold} from './MovesCardFold';
 import {chessPlaces} from './chessPlaces';
 import {StartContext} from './starting';
+import {SittingContext} from './sitting';
 import {useBoardAsked} from './useBoardAsked';
 import {useMovesCard} from './useMovesCard';
 import {ChallengeArrival, WaitingContext} from './waiting';
@@ -46,8 +47,8 @@ const ChessRoom: FC = () => {
   </article>;
 };
 
-export const ChessClub: FC = () => <KeptGamesContext>
+export const ChessClub: FC = () => <SittingContext><KeptGamesContext>
   <FollowedGameContext>
     <WaitingContext><ChessRoom/></WaitingContext>
   </FollowedGameContext>
-</KeptGamesContext>;
+</KeptGamesContext></SittingContext>;
