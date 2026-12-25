@@ -53,6 +53,14 @@ describe('chosen/named-breakpoints', () => {
       .toEqual([expect.stringContaining('854px is not a named breakpoint')]);
   });
 
+  it('should read a container query\'s calc() on height', async () => {
+    expect(await lineWarnings('@container (height <= calc(480px + 12rem)) {}')).toEqual([]);
+  });
+
+  it('should read a container query\'s calc() on the less-than side', async () => {
+    expect(await lineWarnings('@container (width < calc(480px + 12rem)) {}')).toEqual([]);
+  });
+
   it('should refuse a calc() in a media query, which reads rem at 16px', async () => {
     expect(await lineWarnings('@media (width >= calc(480px + 12rem)) {}'))
       .toEqual([expect.stringContaining('a way this rule can\'t read')]);
