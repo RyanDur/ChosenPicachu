@@ -47,7 +47,7 @@
     margin-inline-start: var(--base-x-1_5);
   }
 
-  @media (width <= 37.5em), (height <= 500px) {
+  @media (--phone-width-or-height) {
     .story-plate {
       float: none;
       margin-block: 0 var(--base-x-1_5);

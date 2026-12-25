@@ -68,7 +68,7 @@
     --page-control-block: calc(var(--page-control-row) * 2 + var(--base));
   }
 
-  @media (width > 68.75em), (width > 37.5em) and (height > 600px) {
+  @media not (--phone) {
     :root:has(.filter .page-control) {
       --filter-block: var(--page-control-block);
     }

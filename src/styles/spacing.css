@@ -89,3 +89,4 @@
 @custom-media --upright-past-a-phone (width > 37.5em) and (--upright-window);
 @custom-media --phone-sideways (--narrow-window) and (height <= 600px) and (--sideways-window);
 @custom-media --short-landscape (--phone-sideways), (--sideways-window) and (height <= 500px);
+@custom-media --phone-width-or-height (width <= 37.5em), (height <= 500px);
