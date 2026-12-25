@@ -5,9 +5,10 @@ command -v jq >/dev/null || { echo 'The own-checkout hook needs jq; install it t
 file=$(jq -r '.tool_input.file_path // .tool_input.notebook_path // empty')
 [ -n "$file" ] || exit 0
 cd "$CLAUDE_PROJECT_DIR" 2>/dev/null || exit 0
+case "/$file/" in */../*) echo "$file climbs with ..; give the path without it." >&2; exit 2 ;; esac
 folder=$(dirname "$file")
 while [ ! -d "$folder" ]; do folder=$(dirname "$folder"); done
-gitFolder() { (cd "$1" && cd "$(git rev-parse --git-common-dir)" && pwd -P); }
+gitFolder() { (cd -P "$1" && cd -P "$(git rev-parse --git-common-dir)" && pwd -P); }
 theirs=$(gitFolder "$folder" 2>/dev/null) || exit 0
 isOwnWorktree() { [ "$theirs" = "$(gitFolder .)" ]; }
 isOwnWorktree && exit 0

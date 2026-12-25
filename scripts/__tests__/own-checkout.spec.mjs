@@ -1,5 +1,5 @@
 import {execFileSync, spawnSync} from 'node:child_process';
-import {mkdirSync, mkdtempSync, realpathSync, rmSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {afterAll, beforeAll, describe, expect, test} from 'vitest';
@@ -34,6 +34,7 @@ describe('the hook that keeps a session to its own checkout', () => {
     clones('theirs-in-capitals', 'https://github.com/Someone/Site/');
     clones('no-remote', site);
     git(join(home, 'no-remote'), 'remote', 'remove', 'origin');
+    symlinkSync(join(home, 'theirs', 'src'), join(home, 'mine', 'link'));
     mkdirSync(join(home, 'notes'));
     git(join(home, 'mine'), '-c', 'user.name=a', '-c', 'user.email=a@b.c', 'commit', '-q', '--allow-empty', '-m', 'one');
     git(join(home, 'mine'), 'worktree', 'add', '-q', join(home, 'my-worktree'));
@@ -55,6 +56,14 @@ describe('the hook that keeps a session to its own checkout', () => {
 
   test('should refuse a way there that starts in its own', () => {
     expect(writes('mine/../theirs/src/a.ts').isRefused).toBe(true);
+  });
+
+  test('should refuse a way there through a folder still to be made', () => {
+    expect(writes('mine/new/../../theirs/src/a.ts').isRefused).toBe(true);
+  });
+
+  test('should refuse a way there through a link in its own', () => {
+    expect(writes('mine/link/a.ts').isRefused).toBe(true);
   });
 
   test('should let its own checkout through', () => {
