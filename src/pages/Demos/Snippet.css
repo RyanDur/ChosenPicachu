@@ -2,11 +2,11 @@
   --padding-block: var(--base-x-1_5);
   --padding-inline: var(--base-x-2);
 
+  container: snippet / inline-size;
   margin: 0;
   padding: var(--padding-block) var(--padding-inline);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  overflow-x: auto;
 
   .lang {
     float: inline-end;
@@ -25,6 +25,14 @@
 
   .indent {
     white-space: pre;
+
+    @container snippet (width < 20rem) {
+      display: inline-block;
+      max-inline-size: 50%;
+      overflow: clip;
+      vertical-align: top;
+      text-indent: 0;
+    }
   }
 }
 
