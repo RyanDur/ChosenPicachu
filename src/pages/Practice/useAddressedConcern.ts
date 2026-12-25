@@ -6,12 +6,12 @@ import {practiceAddress} from './practiceAddress';
 
 type AddressedConcern = {
   whenShown: (show: (concern: Concern) => ReactElement) => ReactElement | null;
-  shownOr: (show: (concern: Concern) => ReactElement, notShown: () => ReactElement) => ReactElement;
+  shownOr: (shown: () => ReactElement, notShown: () => ReactElement) => ReactElement;
 };
 
 const addressed = (concern: Maybe<Concern>): AddressedConcern => ({
   whenShown: show => concern.map(show).orNull(),
-  shownOr: (show, notShown) => concern.either(show, notShown)
+  shownOr: (shown, notShown) => concern.either(shown, notShown)
 });
 
 export const useAddressedConcern = (): AddressedConcern =>
