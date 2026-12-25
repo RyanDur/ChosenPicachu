@@ -1,7 +1,9 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
+import {usePage} from '@page';
 import {DemoButton} from '@pages/Demos/DemoButton';
+import {sortList} from './sortList';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '../Exhibit';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
@@ -57,7 +59,7 @@ const told: Record<Step, Told> = {
       ...lines.marked(theAnchor)
     ],
     verdict: 'The list opens below its button and follows it. Near the bottom of the window, the list runs past the edge.',
-    whyItLandsThere: 'anchor-name gives the button a name. position-anchor tells the list which name to place itself against, and position-area: block-end puts the list on the side below that anchor. Scroll the little page up and down: while the button is in view, the list goes wherever the button goes, past the bottom edge of the window too. These rules work because the list is a popover, which the browser’s own rule already positions; a list that isn’t one needs position: absolute or fixed of its own.'
+    whyItLandsThere: 'anchor-name gives the button a name. position-anchor tells the list which name to place itself against, and position-area: block-end puts the list on the side below that anchor. Scroll the little page up and down: while the button is in view, the list goes wherever the button goes, past the bottom edge of the window too. In Chromium, position-visibility: anchors-visible hides the list once its button is wholly out of view, but not while the button is under the site’s bars, and other browsers don’t hide it yet. So the site closes the list itself once its button scrolls out of view. These rules work because the list is a popover, which the browser’s own rule already positions; a list that isn’t one needs position: absolute or fixed of its own.'
   },
   'second-placement': {
     windowCaption: 'The window · scroll your own page to flip the list',
@@ -79,6 +81,7 @@ const textsBelow = ['fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'];
 export const MenuBesideItsButton: FC = () => {
   const {step, numberedSteps, choose} = useExhibitStep('demos-menu', steps, 'popover');
   const {windowCaption, anchored, flips, rules, verdict, whyItLandsThere} = told[step];
+  const page = usePage();
   const sortById = useId();
   const listId = useId();
 
@@ -96,11 +99,14 @@ export const MenuBesideItsButton: FC = () => {
           <section className={classes.of('little-page tab-stops focus-ringed', anchored && 'anchored', flips && 'flips')}
             aria-label="The little page" tabIndex={0}>
             {textsAbove.map(text => <TextOnThePage key={text}/>)}
-            <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
+            <section key={step} className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" id={sortById} popoverTarget={listId}
                 className={classes.of('sort-by', badgedLittleButtonLook)}>Sort by</DemoButton>
               <p className="paragraph">Card one</p>
               <ul id={listId} popover="auto" aria-labelledby={sortById}
+                onToggle={event => {
+                  if (anchored) sortList(page).closesOnceItsButtonLeaves(event);
+                }}
                 className="sort-list plan-mint hairline-outline rounded-corners lifted">
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <DemoButton type="button" popoverTarget={listId} popoverTargetAction="hide"

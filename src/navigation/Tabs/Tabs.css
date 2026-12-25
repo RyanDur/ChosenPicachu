@@ -65,7 +65,7 @@
 }
 
 :root:has(.tabs) {
-  scroll-padding-block-start: calc(var(--frame-reach, 0px) + var(--tab-bar-stuck-reach) + var(--base-x-2));
+  --bars-reach-start: calc(var(--frame-reach, 0px) + var(--tab-bar-stuck-reach));
 }
 
 @media (--phone) {
@@ -75,7 +75,7 @@
   }
 
   :root:has(.tabs) {
-    scroll-padding-block-start: var(--base-x-2);
+    --bars-reach-start: 0px;
   }
 
   .tabs {

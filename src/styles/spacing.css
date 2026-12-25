@@ -1,41 +1,51 @@
+/* on the root, WebKit reads rem in every property against its default 16px, not the root's own font size, while em
+   reads the root's own size in every engine */
+@property --root-font-size {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 :root {
-  --base-x-0_25: 0.2rem;
-  --base-x-0_5: 0.4rem;
-  --base-x-0_75: 0.6rem;
-  --base-x-0_875: 0.7rem;
-  --base: 0.8rem;
-  --base-x-1_25: 1rem;
-  --base-x-1_5: 1.2rem;
-  --base-x-1_75: 1.4rem;
-  --base-x-2: 1.6rem;
-  --base-x-2_25: 1.8rem;
-  --base-x-2_5: 2rem;
-  --base-x-3: 2.4rem;
-  --base-x-4: 3.2rem;
-  --base-x-4_25: 3.4rem;
-  --base-x-5: 4rem;
-  --base-x-5_5: 4.4rem;
-  --base-x-6: 4.8rem;
-  --base-x-7: 5.6rem;
-  --base-x-7_5: 6rem;
-  --base-x-8: 6.4rem;
-  --base-x-9: 7.2rem;
-  --base-x-10: 8rem;
-  --base-x-11: 8.8rem;
-  --base-x-12: 9.6rem;
-  --base-x-13: 10.4rem;
-  --base-x-14: 11.2rem;
-  --base-x-15: 12rem;
-  --base-x-15_5: 12.4rem;
-  --base-x-16_5: 13.2rem;
-  --base-x-16_75: 13.4rem;
-  --base-x-18: 14.4rem;
-  --base-x-19: 15.2rem;
-  --base-x-25: 20rem;
-  --base-x-30: 24rem;
-  --base-x-32_5: 26rem;
-  --base-x-40: 32rem;
-  --base-x-60: 48rem;
+  --root-font-size: 1em;
+
+  --base-x-0_25: calc(0.2 * var(--root-font-size));
+  --base-x-0_5: calc(0.4 * var(--root-font-size));
+  --base-x-0_75: calc(0.6 * var(--root-font-size));
+  --base-x-0_875: calc(0.7 * var(--root-font-size));
+  --base: calc(0.8 * var(--root-font-size));
+  --base-x-1_25: var(--root-font-size);
+  --base-x-1_5: calc(1.2 * var(--root-font-size));
+  --base-x-1_75: calc(1.4 * var(--root-font-size));
+  --base-x-2: calc(1.6 * var(--root-font-size));
+  --base-x-2_25: calc(1.8 * var(--root-font-size));
+  --base-x-2_5: calc(2 * var(--root-font-size));
+  --base-x-3: calc(2.4 * var(--root-font-size));
+  --base-x-4: calc(3.2 * var(--root-font-size));
+  --base-x-4_25: calc(3.4 * var(--root-font-size));
+  --base-x-5: calc(4 * var(--root-font-size));
+  --base-x-5_5: calc(4.4 * var(--root-font-size));
+  --base-x-6: calc(4.8 * var(--root-font-size));
+  --base-x-7: calc(5.6 * var(--root-font-size));
+  --base-x-7_5: calc(6 * var(--root-font-size));
+  --base-x-8: calc(6.4 * var(--root-font-size));
+  --base-x-9: calc(7.2 * var(--root-font-size));
+  --base-x-10: calc(8 * var(--root-font-size));
+  --base-x-11: calc(8.8 * var(--root-font-size));
+  --base-x-12: calc(9.6 * var(--root-font-size));
+  --base-x-13: calc(10.4 * var(--root-font-size));
+  --base-x-14: calc(11.2 * var(--root-font-size));
+  --base-x-15: calc(12 * var(--root-font-size));
+  --base-x-15_5: calc(12.4 * var(--root-font-size));
+  --base-x-16_5: calc(13.2 * var(--root-font-size));
+  --base-x-16_75: calc(13.4 * var(--root-font-size));
+  --base-x-18: calc(14.4 * var(--root-font-size));
+  --base-x-19: calc(15.2 * var(--root-font-size));
+  --base-x-25: calc(20 * var(--root-font-size));
+  --base-x-30: calc(24 * var(--root-font-size));
+  --base-x-32_5: calc(26 * var(--root-font-size));
+  --base-x-40: calc(32 * var(--root-font-size));
+  --base-x-60: calc(48 * var(--root-font-size));
 
   --edge-room: var(--base-x-2) var(--base-x-3);
 
@@ -44,8 +54,8 @@
   --hairline-x-3: 3px;
   --hairline-x-4: 4px;
   --radius: 8px;
-  --radius-soft: 2rem;
-  --radius-pill: 8rem;
+  --radius-soft: calc(2 * var(--root-font-size));
+  --radius-pill: calc(8 * var(--root-font-size));
 
   --filled-gap: 0 0;
 

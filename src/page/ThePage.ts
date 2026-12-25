@@ -17,6 +17,8 @@ export type Page = Pick<Window, 'dispatchEvent' | 'origin'> & {
   readonly removeEventListener: Listening;
   readonly matchMedia: (query: string) => LayoutQuery;
   readonly document: Pick<Document, 'activeElement' | 'visibilityState'>;
+  readonly getComputedStyle: (element: Element) => Pick<CSSStyleDeclaration, 'getPropertyValue'>;
+  readonly IntersectionObserver?: typeof IntersectionObserver;
   readonly location: Pick<Location, 'search' | 'assign'>;
   readonly localStorage: Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem' | 'removeItem'>;
   readonly sessionStorage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;

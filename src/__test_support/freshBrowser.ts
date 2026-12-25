@@ -123,6 +123,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         origin,
         document: window.document,
         crypto: window.crypto,
+        getComputedStyle: element => window.getComputedStyle(element),
         navigator: {},
         location: {
           get search() {

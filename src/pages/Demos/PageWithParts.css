@@ -173,8 +173,7 @@
 }
 
 :root:has(.parts-head.parts-away) {
-  scroll-padding-block-start:
-    calc(var(--frame-reach, 0px) + var(--tab-bar-stuck-reach) + var(--parts-head-reach) + var(--base-x-2));
+  --bars-reach-start: calc(var(--frame-reach, 0px) + var(--tab-bar-stuck-reach) + var(--parts-head-reach));
 }
 
 @media (width > 1547px) and (height > 600px) {
