@@ -239,4 +239,41 @@ const noForwardedProps = {
   }
 };
 
-export const components = {rules: {'rendered-as-jsx': renderedAsJsx, 'no-forwarded-props': noForwardedProps}};
+/** @type {import('eslint').Rule.RuleModule} */
+const stateInAReducer = {
+  meta: {
+    type: 'problem',
+    schema: [],
+    messages: {
+      changed: 'state that changes is held in a reducer through useReducer, with named actions; '
+        + 'useState keeps only a value made once, as const [made] = useState(() => make()). '
+        + 'State an element reports about itself (loaded, focused, pointed at) lists its file in stateWithAReason'
+    }
+  },
+  create(context) {
+    const names = new Set(['useState']);
+    /**
+     * @param {any} call
+     */
+    const read = call => {
+      const {parent} = call;
+      const [only] = parent.type === 'VariableDeclarator' && parent.id.type === 'ArrayPattern' ? parent.id.elements : [];
+      const madeOnce = has(only) && parent.id.elements.length === 1 && only.type !== 'RestElement';
+      if (not(madeOnce)) context.report({node: call, messageId: 'changed'});
+    };
+    return {
+      'ImportDeclaration[source.value="react"] > ImportSpecifier[imported.name="useState"]': specifier =>
+        names.add(specifier.local.name),
+      CallExpression: call => {
+        const {callee} = call;
+        const named = callee.type === 'Identifier' && names.has(callee.name);
+        const reached = callee.type === 'MemberExpression' && callee.property.name === 'useState';
+        if (named || reached) read(call);
+      }
+    };
+  }
+};
+
+export const components = {
+  rules: {'rendered-as-jsx': renderedAsJsx, 'no-forwarded-props': noForwardedProps, 'state-in-a-reducer': stateInAReducer}
+};

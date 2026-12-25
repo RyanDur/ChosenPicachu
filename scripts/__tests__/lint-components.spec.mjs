@@ -152,3 +152,24 @@ tester.run('no-forwarded-props', components.rules['no-forwarded-props'], {
     }
   ]
 });
+
+tester.run('state-in-a-reducer', components.rules['state-in-a-reducer'], {
+  valid: [
+    {name: 'should accept a value made once', code: 'const [hand] = useState(() => tableStore());'},
+    {name: 'should accept a reducer', code: 'const [name, dispatch] = useReducer(reduce, unnamed);'},
+    {name: 'should accept React.useState made once', code: 'const [hand] = React.useState(() => tableStore());'}
+  ],
+  invalid: [
+    {name: 'should refuse state with its setter', code: 'const [name, setName] = useState(unnamed);', errors: [{messageId: 'changed'}]},
+    {name: 'should refuse a setter reached by a hole', code: 'const [, setName] = useState(unnamed);', errors: [{messageId: 'changed'}]},
+    {name: 'should refuse state kept whole', code: 'const named = useState(unnamed);', errors: [{messageId: 'changed'}]},
+    {name: 'should refuse state read in place', code: 'const name = useState(unnamed)[0];', errors: [{messageId: 'changed'}]},
+    {name: 'should refuse a setter reached by a rest', code: 'const [...pair] = useState(0);', errors: [{messageId: 'changed'}]},
+    {
+      name: 'should refuse useState under another name',
+      code: "import {useState as useKept} from 'react';\nconst [n, setN] = useKept(0);",
+      errors: [{messageId: 'changed'}]
+    },
+    {name: 'should refuse useState reached through React', code: 'const [n, setN] = React.useState(0);', errors: [{messageId: 'changed'}]}
+  ]
+});
