@@ -10,6 +10,7 @@ import {platformBuilds} from './platform-builds';
 import {RemembersTheFoldLink} from './RemembersTheFoldLink';
 import accordionsCss from './Accordions.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
+import timingCss from '../../../styles/timing.css?sample';
 import '../Runs.css';
 import './PartDepth.css';
 
@@ -94,6 +95,7 @@ export const PlatformGivesNow: FC = () => {
                 static: ' With static, the part a details hides has no transition, so the fold opens at once, in every browser.'
               }[foldMotion]}</p>
               <Snippet label="CSS" lines={[
+                ...foldMotion === 'static' ? [] : [...carve.between(timingCss, '--fold-duration:', '--fold-duration:'), lines.blank],
                 ...carve.unit(accordionsCss, '&::details-content {'), lines.blank,
                 ...carve.unit(accordionsCss, '&[open]::details-content {'),
                 ...{

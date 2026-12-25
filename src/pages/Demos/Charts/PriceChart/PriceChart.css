@@ -23,7 +23,7 @@
       }
 
       .marker {
-        transition: translate 300ms ease-out;
+        transition: translate var(--chart-move-duration) ease-out;
       }
     }
 

@@ -19,7 +19,7 @@
 
     &::before {
       content: "▸" / "";
-      transition: rotate 0.2s;
+      transition: rotate var(--recipe-marker-turn-duration);
     }
   }
 

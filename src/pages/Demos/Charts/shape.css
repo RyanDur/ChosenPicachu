@@ -26,5 +26,5 @@
   transform-box: fill-box;
   transform-origin: 0 100%;
   transform: translate(var(--shape-x), var(--shape-foot)) scale(var(--shape-width), var(--shape-height));
-  transition: transform 300ms ease-out;
+  transition: transform var(--chart-move-duration) ease-out;
 }

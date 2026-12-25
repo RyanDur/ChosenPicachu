@@ -24,8 +24,8 @@
 
     :is(.reveal, .drawer) &::details-content {
       transition:
-        grid-template-rows .3s ease-in-out,
-        content-visibility .3s allow-discrete;
+        grid-template-rows var(--fold-duration) ease-in-out,
+        content-visibility var(--fold-duration) allow-discrete;
     }
 
     .static &::details-content {
@@ -54,7 +54,7 @@
     }
 
     :is(.reveal, .drawer) & > .info-label::after {
-      transition: transform 500ms ease;
+      transition: transform var(--accordion-arrow-turn-duration) ease;
     }
 
     .info {
@@ -136,7 +136,7 @@
     }
 
     :is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {
-      transition: transform 500ms ease;
+      transition: transform var(--accordion-arrow-turn-duration) ease;
     }
 
     .info-toggle:not(:checked) ~ .info {

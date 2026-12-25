@@ -37,4 +37,4 @@
   }
 }
 
-#root.pushed-last .games-room:has(.chess-game) { transition: grid-template-columns 0.3s ease; }
+#root.pushed-last .games-room:has(.chess-game) { transition: grid-template-columns var(--fold-duration) ease; }

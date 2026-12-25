@@ -2,7 +2,7 @@ const {join} = require('node:path');
 const {namedBreakpointsPlugin} = require('./scripts/lint/media.mjs');
 const {motion} = require('./scripts/lint/motion.mjs');
 const {reducedMotionOnce} = require('./scripts/lint/reduced-motion.mjs');
-const {tokenRead} = require('./scripts/lint/tokens.mjs');
+const {durationToken, tokenRead} = require('./scripts/lint/tokens.mjs');
 
 const structure = [
   'display', '/^grid/', '/^flex/', 'gap', 'row-gap', 'column-gap', 'order',
@@ -81,7 +81,7 @@ module.exports = {
     {files: ['src/styles/**/*.css', 'src/index.css'], rules: {'property-allowed-list': null}},
     {files: ['src/styles/surface.css'], rules: {'property-disallowed-list': null}},
     {files: ['src/styles/reset.css'], rules: {'selector-max-type': null}},
-    {files: motionWithAReason, rules: {'chosen/compositor-motion': null}}
+    {files: motionWithAReason, rules: {'chosen/compositor-motion': null, 'chosen/duration-token': null}}
   ],
   extends: ['stylelint-config-recommended'],
   plugins: [
@@ -89,6 +89,7 @@ module.exports = {
     namedBreakpointsPlugin,
     reducedMotionOnce,
     tokenRead,
+    durationToken,
     'stylelint-declaration-strict-value',
     'stylelint-value-no-unknown-custom-properties',
     'stylelint-no-unsupported-browser-features'
@@ -102,6 +103,7 @@ module.exports = {
     }],
     'chosen/reduced-motion-once': true,
     'chosen/token-read': true,
+    'chosen/duration-token': true,
     'selector-disallowed-list': [
       ['/(^|[\\s>+~,])(applet|acronym|big|blink|center|font|marquee|strike|tt)(?![\\w-])/'],
       {message: 'obsolete element — this is a strict html5 site'}

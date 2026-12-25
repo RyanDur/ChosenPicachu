@@ -8,7 +8,7 @@
 }
 
 ::view-transition-group(*) {
-  animation-duration: 200ms;
+  animation-duration: var(--page-glide-duration);
   animation-timing-function: ease-out;
 }
 

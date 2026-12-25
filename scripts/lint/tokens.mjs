@@ -1,4 +1,4 @@
-import {not} from '@ryandur/sand';
+import {empty, not} from '@ryandur/sand';
 import {readdirSync, readFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 
@@ -53,3 +53,57 @@ rule.ruleName = name;
 rule.messages = messages;
 
 export const tokenRead = stylelint.createPlugin(name, rule);
+
+const durationName = 'chosen/duration-token';
+const timingSheet = join(theSite, 'styles', 'timing.css');
+
+const durationMessages = stylelint.utils.ruleMessages(durationName, {
+  /** @param {string} time */
+  written: time => `${time} is a duration written out; name it once in src/styles/timing.css and read it by var(), `
+    + 'so one change of pace is one line'
+});
+
+// a number with a unit of time, in any case and with any sign, such as 0.3s, -200MS or .15s
+const aWrittenTime = /(?<![\w.])[+-]?(?:\d*\.)?\d+m?s\b/gi;
+// a quoted string or a url(), whose words are not times
+const wordsNotTimes = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|url\([^)]*\)/gi;
+const resetSheet = join(theSite, 'styles', 'reset.css');
+
+/**
+ * @param {string} time
+ * @returns {boolean}
+ */
+const isNoTime = time => parseFloat(time) === 0;
+
+/**
+ * @param {import('postcss').Node} node
+ * @returns {boolean}
+ */
+const asksForLessMotion = node => {
+  const {parent} = node;
+  if (empty(parent) || parent.type === 'root') return false;
+  return (parent.type === 'atrule' && /^\(\s*prefers-reduced-motion:\s*reduce\s*\)$/i.test(parent.params.trim()))
+    || asksForLessMotion(parent);
+};
+
+/** @type {import('stylelint').Rule} */
+const durationRule = (primary, {timing = timingSheet, reset = resetSheet} = {}) => (root, result) => {
+  if (primary !== true) return;
+  const sheet = resolve(root.source?.input.file ?? '');
+  if (sheet === resolve(timing)) return;
+  const isTheReset = sheet === resolve(reset);
+  root.walkDecls(declaration => {
+    if (isTheReset && asksForLessMotion(declaration)) return;
+    [...declaration.value.replace(wordsNotTimes, '').matchAll(aWrittenTime)]
+      .map(([time]) => time)
+      .filter(time => not(isNoTime(time)))
+      .forEach(time => stylelint.utils.report({
+        ruleName: durationName, result, node: declaration, word: time, message: durationMessages.written(time)
+      }));
+  });
+};
+
+durationRule.ruleName = durationName;
+durationRule.messages = durationMessages;
+
+export const durationToken = stylelint.createPlugin(durationName, durationRule);

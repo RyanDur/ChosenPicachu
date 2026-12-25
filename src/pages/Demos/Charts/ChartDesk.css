@@ -58,7 +58,7 @@
   display: inline-grid;
   place-items: center;
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--chart-tool-fade-duration);
 }
 
 .chart-place {
@@ -82,11 +82,11 @@
   &.hide {
     opacity: 0.1%;
     /* the browser draws the copy under the pointer from the chart as it is when the drag begins */
-    transition: opacity 0s 50ms;
+    transition: opacity 0s var(--drag-copy-delay);
   }
 
   &.chart-pushed {
-    animation: chart-pushed 150ms ease-out;
+    animation: chart-pushed var(--chart-push-duration) ease-out;
   }
 
   &.chart-pushed.upward {
@@ -116,7 +116,7 @@
   left: 50%;
   translate: -50% 0;
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--chart-tool-fade-duration);
 
   &:active {
     cursor: grabbing;

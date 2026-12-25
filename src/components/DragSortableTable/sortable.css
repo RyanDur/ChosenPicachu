@@ -14,7 +14,7 @@
 
 .grabbable {
   touch-action: none;
-  transition: opacity 50ms;
+  transition: opacity var(--grab-fade-duration);
 
   &:not(:disabled) {
     cursor: grab;
