@@ -249,7 +249,7 @@ export const BehaviorPractice: FC = () =>
     </ul>
     <p className="paragraph">ESLint
       refuses <code className="monospaced">useRef</code>, <code className="monospaced">createRef</code> and <code className="monospaced">forwardRef</code> in
-      any file but a spec or its support and the files
+      any file in <code className="monospaced">src</code> but a spec or its support and the files
       on <a className="signpost" href={repository.file('eslint.config.cjs')}>a list in its configuration</a>. A ref
       keeps a value outside the state, where no reducer sees it and no test reads it. A file joins the list for one of
       the four reasons the rules for components give: <a className="signpost" href={repository.file('.claude/rules/components.md')}>“A <code className="monospaced">useRef</code> is
