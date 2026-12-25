@@ -189,9 +189,9 @@ export const BehaviorPractice: FC = () =>
     <p className="paragraph">Where the platform is new, I write a small fallback and run it only where a browser lacks
       the feature. The site has one in script, in <code className="monospaced">Modal</code>, which the site’s own modal
       dialogs use: its <code className="monospaced">closedby</code> attribute closes the dialog on a click outside, and
-      where a browser lacks that, a click handler closes it too. Invoker commands, which open and close the feedback
-      dialog, every major browser has shipped since December 2025. I write for the browsers that have them, so they get
-      no fallback.</p>
+      where a browser lacks that, a click handler closes it too. Every major browser has shipped invoker commands,
+      which open and close the site’s modal dialogs, since December 2025. I write for the browsers that have them, so
+      they get no fallback.</p>
     <p className="paragraph">Any other behavior the platform lacks, I attach with script. The plain-script build finds
       the element that needs it by a data attribute, like the tables
       demo’s <code className="monospaced">data-drag-sortable</code>, and React uses a component.</p>
@@ -259,8 +259,9 @@ export const BehaviorPractice: FC = () =>
         popover the site raises with no invoker, by <code className="monospaced">showPopover()</code>, or (4) to show
         a <code className="monospaced">dialog</code> that is not modal, by <code className="monospaced">show()</code>,
         where a tutorial’s sample calls it, so the page runs what the sample shows.”</a> The list itself
-      names the files that hold a <code className="monospaced">useRef</code> today, each with its reason. The feedback
-      dialog needs no ref of its own: its buttons open and close it with invoker commands, the fallback above finds it
-      from the click that closes it, and <code className="monospaced">Modal</code>’s ref closes it when the page removes
-      it.</p>
+      names the files that hold a <code className="monospaced">useRef</code> today, each with its reason. A callback
+      ref, such as <code className="monospaced">Modal</code>’s or the banner’s, is a function the lint does not read, so
+      it needs no place on the list. The feedback dialog needs no ref of its own: its buttons open and close it with
+      invoker commands, the fallback above finds it from the click that closes it, and <code
+      className="monospaced">Modal</code>’s ref closes it when the page removes it.</p>
   </>;
