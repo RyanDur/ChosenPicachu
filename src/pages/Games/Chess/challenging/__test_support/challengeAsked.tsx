@@ -9,7 +9,7 @@ import {useChallenge} from '../useChallenge';
 const Asks: FC = () => {
   const {sends, choosesAnotherGame} = useChallenge();
   return <>
-    <button type="button" onClick={() => sends({friend: 'iris_mori', isListed: true, color: 'random'})}>
+    <button type="button" onClick={() => sends({friend: 'iris_mori', isListed: true, color: 'either'})}>
       Challenge
     </button>
     <button type="button" onClick={choosesAnotherGame}>Another game</button>
