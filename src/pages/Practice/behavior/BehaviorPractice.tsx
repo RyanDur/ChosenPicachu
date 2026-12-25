@@ -249,7 +249,7 @@ export const BehaviorPractice: FC = () =>
     </ul>
     <p className="paragraph">ESLint
       refuses <code className="monospaced">useRef</code>, <code className="monospaced">createRef</code> and <code className="monospaced">forwardRef</code> in
-      any file but a spec, where the review holds it, and the files
+      any file but a spec or its support and the files
       on <a className="signpost" href={repository.file('eslint.config.cjs')}>a list in its configuration</a>. A ref
       keeps a value outside the state, where no reducer sees it and no test reads it. A file joins the list for one of
       the four reasons the rules for components give: <a className="signpost" href={repository.file('.claude/rules/components.md')}>“A <code className="monospaced">useRef</code> is
@@ -259,7 +259,8 @@ export const BehaviorPractice: FC = () =>
         popover the site raises with no invoker, by <code className="monospaced">showPopover()</code>, or (4) to show
         a <code className="monospaced">dialog</code> that is not modal, by <code className="monospaced">show()</code>,
         where a tutorial’s sample calls it, so the page runs what the sample shows.”</a> The list itself
-      names the files that hold one today, each with its reason. The feedback dialog needs no ref of its own: its
-      buttons open and close it with invoker commands, the fallback above finds it from the click that closes it,
-      and <code className="monospaced">Modal</code>’s ref closes it when the page removes it.</p>
+      names the files that hold a <code className="monospaced">useRef</code> today, each with its reason. The feedback
+      dialog needs no ref of its own: its buttons open and close it with invoker commands, the fallback above finds it
+      from the click that closes it, and <code className="monospaced">Modal</code>’s ref closes it when the page removes
+      it.</p>
   </>;

@@ -231,10 +231,6 @@ const vanilla = ['src/pages/Demos/Tables/Frame/Vanilla/**', 'src/pages/Demos/Acc
   'src/pages/Demos/Tables/Builds/WidenedColumnsTable/Vanilla/**'];
 
 const refsWithAReason = [
-  // reason (3): shows the site's banner in the top layer by showPopover(), since no attribute opens a popover
-  'src/banners/Banners.tsx',
-  // reason (1): closes the modal dialog when the page removes it, so focus goes back to the button that opened it
-  'src/components/Modal/Modal.tsx',
   // reason (2): reads the height its panel stands at, which no event gives
   'src/pages/Demos/Accordions/MeasuredPanel.tsx',
   // reason (2): reads whether each dial's name and pills fit side by side
