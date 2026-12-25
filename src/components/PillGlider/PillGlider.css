@@ -45,7 +45,7 @@
   }
 
   .pill {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     align-content: center;
     text-align: center;
     min-block-size: var(--base-x-5);
