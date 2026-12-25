@@ -100,7 +100,7 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should refuse a height that spacing.css names only as a width', async () => {
-    expect(await lineWarnings('@media (height <= 1100px) {}')).toEqual([expect.stringContaining('1100px is not a named breakpoint')]);
+    expect(await lineWarnings('@container (height <= 1100px) {}')).toEqual([expect.stringContaining('1100px is not a named breakpoint')]);
   });
 
   it('should refuse px in an import\'s media list', async () => {
