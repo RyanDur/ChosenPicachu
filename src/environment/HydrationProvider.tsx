@@ -5,6 +5,6 @@ import {hydration} from '@components';
 // hydration may not yield
 export const HydrationProvider: FC<PropsWithChildren> = ({children}) => {
   const [taken, dispatch] = useReducer(hydration.reduce, false);
-  useEffect(() => startTransition(() => dispatch(hydration.taken())), []);
+  useEffect(() => startTransition(() => dispatch(hydration.tookOver())), []);
   return <hydration.Taken.Provider value={taken}>{children}</hydration.Taken.Provider>;
 };

@@ -251,7 +251,8 @@ const stateInAReducer = {
     }
   },
   create(context) {
-    const names = new Set(['useState']);
+    const names = new Set();
+    const namespaces = new Set();
     /**
      * @param {any} call
      */
@@ -264,10 +265,14 @@ const stateInAReducer = {
     return {
       'ImportDeclaration[source.value="react"] > ImportSpecifier[imported.name="useState"]': specifier =>
         names.add(specifier.local.name),
+      'ImportDeclaration[source.value="react"] > :matches(ImportDefaultSpecifier, ImportNamespaceSpecifier)': specifier =>
+        namespaces.add(specifier.local.name),
       CallExpression: call => {
         const {callee} = call;
         const named = callee.type === 'Identifier' && names.has(callee.name);
-        const reached = callee.type === 'MemberExpression' && callee.property.name === 'useState';
+        const reached = callee.type === 'MemberExpression' && callee.object.type === 'Identifier'
+          && namespaces.has(callee.object.name)
+          && (callee.computed ? callee.property.value : callee.property.name) === 'useState';
         if (named || reached) read(call);
       }
     };

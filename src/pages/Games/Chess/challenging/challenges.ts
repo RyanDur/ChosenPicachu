@@ -87,7 +87,7 @@ const reduce = reducers.from<Challenge, ChallengeChange>({
   otherGameChosen: (challenge): Challenge =>
     ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent), letsGo: unconnected}),
   friendChosen: (challenge): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessOver(challenge.sent)}),
-  playerChanged: (challenge, {player}): Challenge => ({...initial(player), letsGo: challenge.letsGo})
+  playerChanged: (_, {player}): Challenge => initial(player)
 });
 
 const isAsking = ({sent}: Challenge): boolean => sent.type === 'asking';

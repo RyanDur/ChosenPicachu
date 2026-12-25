@@ -256,7 +256,7 @@ describe('the connection a challenge keeps', () => {
     expect(challenges.reduce(connected, challenges.otherGameChosen()).letsGo).not.toBe(letsGo);
   });
 
-  test('should keep the connection when another player signs in', () => {
-    expect(challenges.reduce(connected, challenges.playerChanged({player: 'iris_mori'})).letsGo).toBe(letsGo);
+  test('should let the connection go when another player signs in', () => {
+    expect(challenges.reduce(connected, challenges.playerChanged({player: 'iris_mori'})).letsGo).not.toBe(letsGo);
   });
 });
