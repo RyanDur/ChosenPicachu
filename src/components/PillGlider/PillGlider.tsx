@@ -28,7 +28,7 @@ export const PillGlider = <T extends string>(
     className={classes.of('pill-glider rounded-corners ringed hover-veiled choice-filled-before', className)}>
     <legend className={classes.of('pill-glider-legend', legendLook)}>{label}</legend>
     {choices.map(({words, value}) =>
-      <label className="pill rounded-corners reachable unfilled focus-haloed hover-inverse-ink choice-inverse-ink choice-filled-without-anchors"
+      <label className="pill rounded-corners reachable hyphenated unfilled focus-haloed hover-inverse-ink choice-inverse-ink choice-filled-without-anchors"
         key={value}>
         {words}
         <input type="radio"
