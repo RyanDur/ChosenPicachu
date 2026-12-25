@@ -108,7 +108,7 @@ const storePieces = <>
       lines.blank,
       ...carve.between(marketActionsSource, '  tradesArrived: action(', '  tradesArrived: action(')
     ]}/></PieceCode>
-    <PieceNote when={`The creator these lines make runs once for each delivery: before a paint, when ${capWritten} trades are held between paints, or when the feed closes with trades still held.`}>An action says
+    <PieceNote when={`The function these lines make runs once for each delivery: before a paint, when ${capWritten} trades are held between paints, or when the feed closes with trades still held.`}>An action says
       what happened: these trades arrived. <DemoLink
       to={accordionParts.addressOf('the-measured-height')}><code
         className="monospaced">actions.creatorsOf</code></DemoLink> makes the function that builds it from its fields.
