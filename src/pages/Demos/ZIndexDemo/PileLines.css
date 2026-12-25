@@ -1,5 +1,4 @@
 .pile-lines {
-    container-type: inline-size;
     display: grid;
 
     .lang {
