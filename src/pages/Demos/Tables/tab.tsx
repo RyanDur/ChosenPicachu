@@ -5,4 +5,4 @@ import {useShownTablePage} from './useShownTablePage';
 
 export const Room: FC = () => useShownTablePage().tutorialOrPart(
   () => <TutorialPage/>,
-  part => <PartPage part={part}/>);
+  () => <PartPage/>);

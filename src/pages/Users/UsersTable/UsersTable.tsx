@@ -9,7 +9,6 @@ import {
 } from '@components/DragSortableTable';
 import {useUsersDispatch} from '../useUsersDispatch';
 import {useUsersSelector} from '../useUsersSelector';
-import {usersActions} from '../usersActions';
 import {usersSelectors} from '../usersSelectors';
 import {userColumns} from '../columns';
 import {arrangements, tableReports, tableReads} from '@components/DragSortableTable/model';
@@ -62,7 +61,7 @@ export const UsersTable: FC = () => {
             </Cell>
             <Cell column="works-from-home" row={user.id} className="last-column">
               {userColumns.worksFromHome(user)}
-              <UserMenu user={user} name={name} onRemoved={() => dispatch(usersActions.userRemoved({user}))}/>
+              <UserMenu userId={user.id}/>
             </Cell>
           </Row>;
         })}

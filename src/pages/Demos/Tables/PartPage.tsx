@@ -1,3 +1,4 @@
+import {useShownTablePart} from './useShownTablePart';
 import {FC, ReactNode} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
@@ -33,7 +34,8 @@ const introductions: Record<TablePart, ReactNode> = {
 
 const opensTheTab = (part: TablePart): boolean => part === tableParts.inOrder[0];
 
-export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
+export const PartPage: FC = () => {
+  const part = useShownTablePart();
   const {name, ordinal} = tableParts.told(part);
   const Part = parts[part];
   const {previous, next} = tablesBookNeighbors.of(part);
