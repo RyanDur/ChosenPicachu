@@ -170,7 +170,7 @@ export const PresentationPractice: FC = () =>
     <p className="paragraph">A few sizes belong to one component and sit in its own style sheet:</p>
     <ul className="practice-list">
       <li className="paragraph">its own breakpoints, in ems, and its container queries, in rems, in pixels and one
-        measure in ch, since they follow the reader’s text size, the window, a container or a line of text;</li>
+        measure in ch, since they follow the reader’s text size, a container or a line of text;</li>
       <li className="paragraph">a table’s or a page’s width, in rems, measured to what it holds: a table’s columns at
         their widest values, a touch header’s two 44px controls, a box that scrolls itself so the page does not;</li>
       <li className="paragraph">a drawing’s width, in pixels, to match its view box.</li>
