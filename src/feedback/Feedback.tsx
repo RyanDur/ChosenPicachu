@@ -14,7 +14,7 @@ import {feedbackChange} from './feedbackChange';
 import type {Sending} from './feedbackDraft';
 import {drafting} from './drafting';
 import {classes} from '@components';
-import {Modal, ModalOpener} from '@components/Modal';
+import {Modal} from '@components/Modal';
 import './Feedback.css';
 
 const feedbackDialogId = 'feedback';
@@ -102,8 +102,9 @@ export const Feedback: FC = () => {
 
   return <>
     <p className={classes.of('feedback-item', 'field', not(hydrated) && 'gap-filled')}>
-      <ModalOpener className="feedback-open path rail-aside bold attentive field borderless reachable"
-        inert={not(hydrated)} modal={hydrated ? feedbackDialogId : undefined} onClick={opening}>Feedback</ModalOpener>
+      <button type="button" command="show-modal" commandfor={hydrated ? feedbackDialogId : undefined}
+        className="feedback-open path rail-aside bold attentive field borderless reachable"
+        inert={not(hydrated)} onClick={opening}>Feedback</button>
       <output className="feedback-sent caption"><SentNoteLink/></output>
     </p>
     {hydrated && <Modal key={pageThread} id={feedbackDialogId} aria-labelledby="feedback-title" className="feedback-dialog backdrop veiled ink" onToggle={fieldFirst}>

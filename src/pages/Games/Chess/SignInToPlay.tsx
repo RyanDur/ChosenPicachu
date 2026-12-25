@@ -1,13 +1,13 @@
 import {FC} from 'react';
-import {ModalOpener} from '@components/Modal';
 import {HeldFocus, signInDialogId, usePlayer} from './lichess';
 import {newGameGoLook} from './newGameGoLook';
 
 export const SignInToPlay: FC<HeldFocus> = ({held, watched}) => {
   const {whenSigningIn, whenSignedOut} = usePlayer();
   return <>
-    {whenSigningIn(() => <ModalOpener className={newGameGoLook} inert>Sign in to play</ModalOpener>)}
-    {whenSignedOut(() => <ModalOpener className={newGameGoLook} modal={signInDialogId} autoFocus={held} {...watched}>
-      Sign in to play</ModalOpener>)}
+    {whenSigningIn(() => <button type="button" className={newGameGoLook} inert>
+      Sign in to play</button>)}
+    {whenSignedOut(() => <button type="button" command="show-modal" commandfor={signInDialogId}
+      className={newGameGoLook} autoFocus={held} {...watched}>Sign in to play</button>)}
   </>;
 };
