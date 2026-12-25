@@ -7,7 +7,7 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {dragSortBook} from '../drag-sort-book';
 import {useShownPart} from './useShownPart';
 
-export const PartPage: FC<PropsWithChildren> = ({children}) => useShownPart().either(page => {
+export const PartPage: FC<PropsWithChildren> = ({children}) => useShownPart().whenShown(page => {
   const part = dragSortBook.pages[page];
   return <ThePart value={{
     heading: part.name,
@@ -24,4 +24,4 @@ export const PartPage: FC<PropsWithChildren> = ({children}) => useShownPart().ei
       </PartItself>
     </PartSection>
   </ThePart>;
-}, () => null);
+});

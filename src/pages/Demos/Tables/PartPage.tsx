@@ -1,4 +1,3 @@
-import {useShownTablePart} from './useShownTablePart';
 import {FC, ReactNode} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
@@ -14,6 +13,7 @@ import {StillTablePart} from './StillTablePart';
 import {LiveTablePart} from './LiveTablePart';
 import {DesignAsk, StartWithTheNeed, TablesStories} from './Recipe';
 import '../Tutorials.css';
+import {useShownTablePart} from './useShownTablePart';
 
 const parts: Record<TablePart, FC> = {
   'the-need-and-its-clues': StartWithTheNeed,
