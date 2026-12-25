@@ -85,8 +85,8 @@ export const MultipleRecipe: FC = () => {
             dispatching <code className="monospaced">bannerChange.raised(message)</code>. <code className="monospaced">bannerChange.raised</code> is
             an action creator, a function that builds the action, and it gives the new banner its
             id. <DemoLink to={accordionParts.addressOf('the-measured-height')}><code
-            className="monospaced">actions.creatorsOf</code></DemoLink> makes the ones that take the action’s fields as
-            they are. The site’s news is
+            className="monospaced">actions.creatorsOf</code></DemoLink> gives a function that takes an action’s name
+            and makes its creator, for the actions whose fields go in as they are. The site’s news is
             the banners that are up and where they sit. The reducer is the function that takes the news and an action
             and returns the news that follows. <DemoLink to={accordionParts.addressOf('the-measured-height')}><code
             className="monospaced">reducers.from</code></DemoLink> makes it from its cases, and it runs the one for this
