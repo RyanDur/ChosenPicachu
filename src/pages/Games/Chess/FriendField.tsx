@@ -24,7 +24,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const field = <>
     <label className="caption" htmlFor={id}>Friend</label>
     <input type="search" id={id} list={namesId} autoComplete="off" spellCheck={false}
-      placeholder="Type a friend’s name" className={classes.of('friend-named', clockFieldLook)}
+      placeholder="Type a friend’s name" className={classes.of('friend-named', clockFieldLook, 'ellipsis')}
       maxLength={playersOnLichess.longestName}
       required enterKeyHint="send" disabled={not(mayChoose)}
       value={friend} onChange={event => types(event.currentTarget.value)} onBlur={leavesTheField}/>
