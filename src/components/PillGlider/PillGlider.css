@@ -56,6 +56,19 @@
     cursor: pointer;
   }
 
+  &.even {
+    --longest-words: 1;
+    --pill-count: 1;
+    --least-pill: calc(var(--longest-words) * 1ch + var(--base-x-2));
+    --one-row: calc(var(--pill-count) * var(--least-pill));
+
+    @media (pointer: coarse) { --least-pill: max(calc(var(--longest-words) * 1ch + var(--base-x-2)), var(--finger-reach)); }
+
+    width: auto;
+
+    .pill { flex: 1 1 calc((var(--one-row) - 100%) * 999); }
+  }
+
   .pill:has(:checked) { anchor-name: --chosen-pill; }
 
   &:disabled .pill { cursor: default; }
