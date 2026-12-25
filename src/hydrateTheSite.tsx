@@ -3,7 +3,6 @@ import {createRoot, hydrateRoot} from 'react-dom/client';
 import {DataRouter, NavigationType, RouterProvider} from 'react-router';
 import {Arrival, arrival, ArrivalDrawn} from '@navigation/arrival';
 import {SettledAt, settledIn} from '@navigation/settled';
-import {redraw} from '@navigation';
 import {PageFocus, PagePaints, popovers, PushedLast, ThePage} from '@page';
 import {galleryForms} from '@pages/Gallery';
 import {Site} from './Site';
@@ -24,10 +23,6 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
   const settledAt = useMemo(() => settledIn(router), [router]);
   useEffect(() => arrived.follow(router), [arrived, router]);
   const noteTheMove = useCallback(() => notePush(pushedLastAfter[router.state.historyAction]), [router]);
-  const drawAtOnce = useCallback((drawTheMove: () => unknown) => redraw.atOnce(() => {
-    noteTheMove();
-    drawTheMove();
-  }), [noteTheMove]);
   useEffect(() => router.subscribe(noteTheMove), [router, noteTheMove]);
   return <PushedLast.Provider value={pushedLast}><Site><ArrivalDrawn.Provider value={arrived.drawn}>
     <PageFocus.Provider value={pageHasFocus}>
@@ -36,7 +31,7 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
           <SettledAt.Provider value={settledAt}>
             {/* every update a live feed sends throws away a move drawn in a transition,
               so a busy page could hold the old one for seconds */}
-            <RouterProvider router={router} flushSync={drawAtOnce} useTransitions={false} onError={logError}/>
+            <RouterProvider router={router} useTransitions={false} onError={logError}/>
           </SettledAt.Provider>
         </ThePage.Provider>
       </PagePaints.Provider>
