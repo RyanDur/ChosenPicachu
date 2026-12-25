@@ -32,11 +32,11 @@
       content: '';
       position-anchor: --chosen-pill;
       inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
-      transition: inset 0.15s ease-in-out;
+      transition: inset var(--pill-glide-duration) ease-in-out;
     }
 
     .pill {
-      transition: color 0s 0.075s;
+      transition: color 0s calc(var(--pill-glide-duration) / 2);
 
       @media (prefers-reduced-motion: reduce) {
         transition-delay: 0s;

@@ -105,7 +105,7 @@
 
         .closed {
             position: absolute;
-            transition: transform 0.5s ease-in-out;
+            transition: transform var(--card-slide-duration) ease-in-out;
         }
 
         .raised {

@@ -32,18 +32,18 @@
 
   .wedge {
     transform: translate(var(--explode-x), var(--explode-y));
-    transition: transform 300ms ease-out;
+    transition: transform var(--chart-move-duration) ease-out;
 
     .spin {
       transform: rotate(var(--turn));
-      transition: transform 300ms ease-out;
+      transition: transform var(--chart-move-duration) ease-out;
     }
 
     .half {
       transform-box: fill-box;
       transform-origin: left center;
       transform: rotate(var(--swing));
-      transition: transform 300ms ease-out;
+      transition: transform var(--chart-move-duration) ease-out;
     }
   }
 }

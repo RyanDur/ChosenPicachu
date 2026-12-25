@@ -62,23 +62,23 @@
 }
 
 .sortable.animated .settling {
-  animation: settle-from-pointer 200ms ease-out;
+  animation: settle-from-pointer var(--settle-duration) ease-out;
 }
 
 .sortable.animated .shoved-start {
-  animation: shoved-start 200ms ease-out;
+  animation: shoved-start var(--settle-duration) ease-out;
 }
 
 .sortable.animated .shoved-end {
-  animation: shoved-end 200ms ease-out;
+  animation: shoved-end var(--settle-duration) ease-out;
 }
 
 .sortable.animated .shoved-up {
-  animation: shoved-up 200ms ease-out;
+  animation: shoved-up var(--settle-duration) ease-out;
 }
 
 .sortable.animated .shoved-down {
-  animation: shoved-down 200ms ease-out;
+  animation: shoved-down var(--settle-duration) ease-out;
 }
 
 @keyframes settle-from-pointer {

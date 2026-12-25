@@ -43,9 +43,9 @@ export const PresentationPractice: FC = () =>
         first half comes from.</dd>
       <dt className="paragraph bold">Value</dt>
       <dd className="paragraph">Every value written once, as a token.
-        The <a className="signpost" href={stylelintConfig}>value lint</a> holds it with two rules: it refuses a number
-        where a token belongs, and a token nothing declares. Custom properties are the platform’s
-        token.</dd>
+        The <a className="signpost" href={stylelintConfig}>value lint</a> holds it: it refuses a number where a
+        token belongs, a time written outside timing.css, and a token nothing declares. Custom properties are the
+        platform’s token.</dd>
       <dt className="paragraph bold">Name</dt>
       <dd className="paragraph">A look is one word any element can wear, named for the need.
         The <a className="signpost" href={classLint}>class lint</a> holds what a lint can, refusing a class no style

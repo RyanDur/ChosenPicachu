@@ -13,6 +13,7 @@ import {EdgeBanner, edgeBanners, Travel} from './edgeBanners';
 import {edgeBannerChange} from './edgeBannerChange';
 import sheet from './BannerAtTheWindowsEdge.css?sample';
 import surfaceSheet from '../../../styles/surface.css?sample';
+import timingCss from '../../../styles/timing.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './BannerAtTheWindowsEdge.css';
@@ -228,7 +229,12 @@ const theRoom = (travel: Travel, from?: Side) => (room: Timing): Line[] => [
   ...lines.marked(carve.unit(surfaceSheet, '.clipped-at-its-shadow {'))
 ];
 
+const theTimes = (moves: boolean): Line[] => moves
+  ? [...carve.between(timingCss, '--slide-duration:', '--slide-duration:'), ...carve.between(timingCss, '--fold-duration:', '--fold-duration:'), lines.blank]
+  : [];
+
 const theRules = ({lands, from, goes, room}: Settings): Line[] => [
+  ...theTimes(has(from) || has(goes) && has(room)),
   ...theCentering,
   ...maybe(lands).map(theLanding).orElse([]),
   ...maybe(goes).map(theListsRules(lands)).orElse([]),

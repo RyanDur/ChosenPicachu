@@ -19,6 +19,7 @@ import accordionsCss from './Accordions.css?sample';
 import oldWayMotionCss from './OldWayMotion.css?sample';
 import placementCss from '../../../styles/placement.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
+import timingCss from '../../../styles/timing.css?sample';
 import {Build} from './build';
 import '../Runs.css';
 import './PartDepth.css';
@@ -173,8 +174,8 @@ export const RemembersTheFold: FC = () => {
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '.opening-arrow::after {')), lines.blank,
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle:checked ~ .info-label::after {')),
                 ...{
-                  reveal: [lines.blank, ...lines.fromTheExhibit(carve.unit(accordionsCss, ':is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {'))],
-                  drawer: [lines.blank, ...lines.fromTheExhibit(carve.unit(accordionsCss, ':is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {'))],
+                  reveal: [lines.blank, ...carve.between(timingCss, '--accordion-arrow-turn-duration:', '--accordion-arrow-turn-duration:'), ...lines.fromTheExhibit(carve.unit(accordionsCss, ':is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {'))],
+                  drawer: [lines.blank, ...carve.between(timingCss, '--accordion-arrow-turn-duration:', '--accordion-arrow-turn-duration:'), ...lines.fromTheExhibit(carve.unit(accordionsCss, ':is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {'))],
                   static: []
                 }[foldMotion]
               ]}/>

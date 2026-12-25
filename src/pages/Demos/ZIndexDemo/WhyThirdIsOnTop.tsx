@@ -6,6 +6,7 @@ import {OneNumberLiftsOneCard} from './OneNumberLiftsOneCard';
 import {PileFromTheSide} from './PileFromTheSide';
 import naturalSource from './NaturalZIndex.tsx?sample';
 import zIndexCss from './ZIndexDemo.css?sample';
+import timingCss from '../../../styles/timing.css?sample';
 import '../Runs.css';
 import './ZIndexDemo.css';
 
@@ -24,6 +25,7 @@ export const WhyThirdIsOnTop: FC = () => <>
         top.</p>
       <Snippet label="HTML" lines={carve.between(naturalSource, '<ol id="z-index-pile"', '</ol>')}/>
       <Snippet label="CSS" lines={[
+        ...carve.between(timingCss, '--card-slide-duration:', '--card-slide-duration:'), lines.blank,
         ...carve.unit(zIndexCss, '.pile-card {'), lines.blank,
         ...carve.unit(zIndexCss, '.closed {')
       ]}/>

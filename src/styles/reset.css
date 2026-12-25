@@ -131,8 +131,8 @@ details::details-content {
   details::details-content {
     interpolate-size: allow-keywords;
     transition:
-      block-size .3s ease-in-out,
-      content-visibility .3s allow-discrete;
+      block-size var(--fold-duration) ease-in-out,
+      content-visibility var(--fold-duration) allow-discrete;
   }
 }
 

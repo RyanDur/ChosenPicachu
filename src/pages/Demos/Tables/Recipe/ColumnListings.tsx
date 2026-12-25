@@ -33,6 +33,7 @@ import rowSource from '@components/DragSortableTable/Row.tsx?sample';
 import headersSource from '@components/DragSortableTable/Headers.tsx?sample';
 import placingSource from '@components/DragSortableTable/placing.ts?sample';
 import sortableCss from '@components/DragSortableTable/sortable.css?sample';
+import timingCss from '../../../../styles/timing.css?sample';
 import marketReadsSource from '../../Market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../Builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
 import columnsKeptSource from '../useColumnsKept.ts?sample';
@@ -313,6 +314,7 @@ const scriptPieces: Record<World, ReactNode> = {
 const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
+      ...carve.between(timingCss, '--grab-fade-duration:', '--grab-fade-duration:'), lines.blank,
       ...carve.between(sortableCss, '.sortable {', '}'), lines.blank,
       ...carve.between(sortableCss, '.grabbable {', 'cursor: grabbing;'), lines.plain('}')
     ]}/></PieceCode>
