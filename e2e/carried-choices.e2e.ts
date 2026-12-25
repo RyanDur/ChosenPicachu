@@ -39,11 +39,23 @@ test('a gallery link saved with the old name for its museum opens as it was save
 
 test('a reader who opens a link saved with an old name and follows the rail to the users carries the new name', async ({page}) => {
   await page.goto('demos/tables/?world=vanilla');
-  await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
+  const site = siteFrame(page);
+  await site.hydrated();
 
-  await siteFrame(page).railLink('Users').click();
+  await site.railLink('Users').click();
 
   await expect(page).toHaveURL(/\/users\/\?demos-world=vanilla&demos-place=tables$/);
+});
+
+test('a reader who opens a link saved with an old name and follows the rail to the gallery carries the new name', async ({page}) => {
+  await galleryPage(page).answerEveryWallFromTheRecording();
+  await page.goto('demos/tables/?world=vanilla');
+  const site = siteFrame(page);
+  await site.hydrated();
+
+  await site.railLink('Gallery').click();
+
+  await expect(page).toHaveURL(/\/gallery\/\?demos-world=vanilla&demos-place=tables&gallery-page=1&gallery-size=8&gallery-tab=aic$/);
 });
 
 test('a reader who chose the vanilla build and opens a door on the home page finds the demos holding that build', async ({page}) => {
