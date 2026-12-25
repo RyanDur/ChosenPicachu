@@ -1,4 +1,3 @@
-import {useShownPart} from './useShownPart';
 import {FC, ReactNode} from 'react';
 import {classes} from '@components';
 import {PartSection} from '@pages/Demos/PartSection';
@@ -8,6 +7,7 @@ import {PartOpening} from '@pages/Demos/PartOpening';
 import {Beside, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
 import {demoTab, DemoTopics} from '@pages/Demos';
+import {useShownPart} from './useShownPart';
 import {ZIndexPart, zIndexParts} from './part-pages';
 import {WhyThirdIsOnTop} from './WhyThirdIsOnTop';
 import {WhereSecondGoes} from './WhereSecondGoes';

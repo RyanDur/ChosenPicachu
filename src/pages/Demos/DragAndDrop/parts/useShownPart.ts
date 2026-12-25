@@ -1,5 +1,5 @@
 import {useLocation} from 'react-router';
-import {Maybe} from '@ryandur/sand';
+import {ShownPart, shownPart} from '@pages/Demos/shownPart';
 import {DragSortPage, dragSortBook} from '../drag-sort-book';
 
-export const useShownPart = (): Maybe<DragSortPage> => dragSortBook.shownAt(useLocation().pathname);
+export const useShownPart = (): ShownPart<DragSortPage> => shownPart(dragSortBook.shownAt(useLocation().pathname));

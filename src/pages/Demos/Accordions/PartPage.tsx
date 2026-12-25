@@ -1,4 +1,3 @@
-import {useShownPart} from './useShownPart';
 import {FC, ReactNode} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
@@ -8,6 +7,7 @@ import {Beside, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
 import {places} from '@navigation/search-params';
 import {demoTab, DemoTopics} from '@pages/Demos';
+import {useShownPart} from './useShownPart';
 import {AccordionPart, accordionParts, BookPart} from './part-pages';
 import {MaxHeightGuess} from './MaxHeightGuess';
 import {MeasuredHeight} from './MeasuredHeight';
