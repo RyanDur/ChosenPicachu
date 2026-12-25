@@ -57,6 +57,17 @@ const typedAmounts: readonly TypedAmount[] = ['games-time', 'games-added'];
 const isOwnWrite = ({unwritten}: AmountsTyped, shown: ClockChoices): boolean => has(unwritten)
   && typedAmounts.every(amount => maybe(unwritten[amount]).map(value => value === shown[amount]).orElse(true));
 
+const nothingAdded = (amounts: AmountsTyped): AmountsTyped => ({
+  ...amounts,
+  unwritten: {...amounts.unwritten, 'games-added': 0},
+  limitsMet: {...amounts.limitsMet, added: 'none'}
+});
+
+const emptiedCountsAs: Record<TypedAmount, (amounts: AmountsTyped) => AmountsTyped> = {
+  'games-time': amounts => amounts,
+  'games-added': nothingAdded
+};
+
 const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
   timeTyped: (amounts, {unit, typed}): AmountsTyped => ({
     ...amounts,
@@ -71,7 +82,7 @@ const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
     limitsMet: {...amounts.limitsMet, added: typed > clockLimits.mostSecondsAdded ? 'most' : 'none'}
   }),
   amountEmptied: (amounts, {amount}): AmountsTyped =>
-    ({...amounts, emptied: [...filledIn(amounts.emptied, amount), amount]}),
+    emptiedCountsAs[amount]({...amounts, emptied: [...filledIn(amounts.emptied, amount), amount]}),
   fieldLeft: (amounts): AmountsTyped => ({...amounts, emptied: []}),
   addressChanged: (amounts, {visit, shown}): AmountsTyped =>
     ({

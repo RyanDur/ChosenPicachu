@@ -19,6 +19,17 @@ describe('an amount the player empties', () => {
     expect(amountsTyped.reduce(timeEmptied, amountsTyped.fieldLeft()).emptied).toEqual([]);
   });
 
+  test('should count an emptied added amount as nothing added', () => {
+    const added = amountsTyped.reduce(first, amountsTyped.addedTyped({typed: 99}));
+    const emptied = amountsTyped.reduce(added, amountsTyped.amountEmptied({amount: 'games-added'}));
+    expect(emptied.unwritten?.['games-added']).toBe(0);
+  });
+
+  test('should take away the limit an emptied added amount had met', () => {
+    const added = amountsTyped.reduce(first, amountsTyped.addedTyped({typed: 99}));
+    expect(amountsTyped.reduce(added, amountsTyped.amountEmptied({amount: 'games-added'})).limitsMet.added).toBe('none');
+  });
+
   test('should leave the other amount as it was', () => {
     expect(amountsTyped.reduce(timeEmptied, amountsTyped.addedTyped({typed: 3})).emptied).toEqual(['games-time']);
   });

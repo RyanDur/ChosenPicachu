@@ -28,12 +28,8 @@ export const WholeGameClock: FC = () => {
   const startsWith = ({currentTarget}: ChangeEvent<HTMLInputElement>): void => {
     typedIn(currentTarget).either(typesTheTime, () => empties('games-time'));
   };
-  const adds = ({currentTarget}: ChangeEvent<HTMLInputElement>): void => typedIn(currentTarget).either(
-    typesWhatIsAdded,
-    () => {
-      typesWhatIsAdded(0);
-      empties('games-added');
-    });
+  const adds = ({currentTarget}: ChangeEvent<HTMLInputElement>): void =>
+    typedIn(currentTarget).either(typesWhatIsAdded, () => empties('games-added'));
   const shown = (amount: TypedAmount, value: number): number | '' => emptied.includes(amount) ? '' : value;
   const picksSeconds = ({currentTarget}: ChangeEvent<HTMLSelectElement>): void =>
     chooses({'games-time': Number(currentTarget.value)});
