@@ -15,6 +15,7 @@ import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
+import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts';
 import {tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
@@ -322,7 +323,10 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       className="monospaced">user-select: none</code> stops the drag from selecting text, before any script runs. The
       script gives each header that can move the class <code className="monospaced">grabbable</code>, which
       brings <code className="monospaced">touch-action: none</code>, so a finger’s drag doesn’t scroll or zoom, and
-      the cursors: an open hand over the header and a closed one while it is pressed.</PieceNote>
+      the cursors: an open hand over the header and a closed one while it is pressed. The time is
+      a <DemoLink to={accordionParts.addressOf('the-measured-height')}>custom property</DemoLink>, <code
+      className="monospaced">--grab-fade-duration</code>, named once in the site’s timing.css and read with <code
+      className="monospaced">var()</code>.</PieceNote>
   </Piece>
 </AnnotatedListing>;
 
