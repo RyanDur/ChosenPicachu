@@ -1,5 +1,4 @@
 import type {Locator, Page} from '@playwright/test';
-import {maybe, not} from '@ryandur/sand';
 import {partFoot} from './part-foot';
 import {assertionPatience} from './patience';
 import {siteFrame} from './site';
@@ -23,8 +22,7 @@ export const zIndexTab = (page: Page) => {
       await siteFrame(page).hydrated();
       const group = page.getByRole('group', {name: story, exact: true});
       const steps = group.getByRole('list', {name: 'the steps', exact: true}).first();
-      const standsOpen = maybe(await group.getAttribute('open')).map(() => true).orElse(false);
-      if (not(standsOpen)) await group.getByText(story, {exact: true}).first().click();
+      await group.getByText(story, {exact: true}).first().click();
       await steps.waitFor({timeout: assertionPatience});
       return group;
     },
