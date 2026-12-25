@@ -1,7 +1,6 @@
 import {FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {useListedParts} from './useListedParts';
-import {PartsIndexEntry} from './PartsIndexEntry';
 import {PartsIndexGroup} from './PartsIndexGroup';
 import {PartsIndexLink} from './PartsIndexLink';
 import {PartLanguages} from './PartLanguages';
@@ -15,11 +14,11 @@ export const PartsList: FC = () => {
   return <>{groups.map(({label, entries}, at) => {
     const start = partsListed.startOf(groups, at);
     const items = entries.map(entry => <ListedEntry key={entryKey(entry)} value={entry}>
-      <PartsIndexEntry>
+      <li className="parts-index-entry muted-rule-below">
         <PartsIndexLink to={entry.to}>{entry.name}</PartsIndexLink>
         <PartLanguages/>
         <p className="says paragraph">{entry.says}</p>
-      </PartsIndexEntry>
+      </li>
     </ListedEntry>);
     return maybe(label).either(
       labeled => <PartsIndexGroup key={labeled} label={labeled} start={start}>{items}</PartsIndexGroup>,

@@ -5,8 +5,8 @@ import {LegendLook} from '@components/PillGlider';
 import {ChartDial, useControls} from './Controls';
 import {OffersAChart} from './OffersAChart';
 import {PartsCount} from './PartsCount';
-import {PartsIndex} from './PartsIndex';
 import {PartsList} from './PartsList';
+import './PartsIndex.css';
 import './PageWithParts.css';
 
 export const PageWithParts: FC<PropsWithChildren> = ({children}) => {
@@ -31,7 +31,7 @@ export const PageWithParts: FC<PropsWithChildren> = ({children}) => {
     </header>
     <section className="parts-panel">
       {offersAChart && shown && <LegendLook.Provider value="caption uppercase"><ChartDial/></LegendLook.Provider>}
-      <nav aria-label="Parts"><PartsIndex id={listId}><PartsList/></PartsIndex></nav>
+      <nav aria-label="Parts"><section id={listId} className="parts-index"><PartsList/></section></nav>
     </section>
     <section className="beside-the-parts">{children}</section>
   </>;
