@@ -6,6 +6,7 @@ file=$(jq -r '.tool_input.file_path // .tool_input.notebook_path // empty')
 [ -n "$file" ] || exit 0
 cd "$CLAUDE_PROJECT_DIR" 2>/dev/null || exit 0
 case "/$file/" in */../*) echo "$file climbs with ..; give the path without it." >&2; exit 2 ;; esac
+if [ -L "$file" ]; then file=$(readlink -f "$file"); fi
 folder=$(dirname "$file")
 while [ ! -d "$folder" ]; do folder=$(dirname "$folder"); done
 gitFolder() { (cd -P "$1" && cd -P "$(git rev-parse --git-common-dir)" && pwd -P); }
