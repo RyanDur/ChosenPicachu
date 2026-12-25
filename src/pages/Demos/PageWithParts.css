@@ -252,14 +252,14 @@
   }
 
   #root.pushed-last :is(.about, .part-page):has(> .parts-head) {
-    transition: grid-template-columns var(--fold-duration) ease, grid-template-rows var(--fold-duration) ease;
+    transition: grid-template-columns var(--panel-push-duration) ease, grid-template-rows var(--panel-push-duration) ease;
 
     & > .parts-head {
-      transition: grid-template-columns var(--fold-duration) ease;
+      transition: grid-template-columns var(--panel-push-duration) ease;
     }
 
     & > .parts-panel {
-      transition: grid-template-columns var(--fold-duration) ease, visibility var(--fold-duration);
+      transition: grid-template-columns var(--panel-push-duration) ease, visibility var(--panel-push-duration);
     }
   }
 }
