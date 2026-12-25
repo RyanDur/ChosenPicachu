@@ -14,9 +14,9 @@ const change = actions.creatorsOf<ItemsChange>();
 
 const switched = change('switched');
 
-const next = (kept: ItemsUnder, given: ItemsChange): ItemsUnder =>
-  given.type === 'switched'
-    ? fresh(given.to)
-    : {...kept, items: threeItems.next(kept.items, given)};
+const next = (kept: ItemsUnder, itemsChange: ItemsChange): ItemsUnder =>
+  itemsChange.type === 'switched'
+    ? fresh(itemsChange.to)
+    : {...kept, items: threeItems.next(kept.items, itemsChange)};
 
 export const itemsUnder = {fresh, switched, next};
