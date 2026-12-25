@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {accordions, partFoot, pillSwitch, siteFrame} from './__test_support';
+import {accordions, partFoot, pillSwitch, siteBars, siteFrame} from './__test_support';
 
 test('a reader follows a box remembers the fold from the accordions tab to its page, with the known-height fold at its top', async ({page}) => {
   await page.goto('demos/accordions/');
@@ -108,4 +108,19 @@ test('a reader who chooses Exclusive and Static on a box remembers the fold keep
   await expect(page).toHaveURL(/demos\/accordions\/the-measured-height\/\?demos-fold-type=exclusive&demos-fold-motion=static$/);
   await expect.poll(pillSwitch(page, 'fold type').chosen).toBe('Exclusive');
   await expect.poll(pillSwitch(page, 'fold motion').chosen).toBe('Static');
+});
+
+test('a reader who follows a part’s heading from the parts index finds the heading in view, clear of the site’s bars', {tag: [
+  '@phone', '@phoneSideways', '@shortPhoneSideways', '@iPhone', '@iPadSplitView', '@iPadUpright', '@iPadSideways',
+  '@iPadUprightWindow', '@iPadSidewaysWindow', '@desktop', '@shortDesktopWindow', '@iPad13Upright', '@iPad11Upright',
+  '@splitViewWide', '@justPastAPhone'
+]}, async ({page}) => {
+  const heading = accordions.tab(page).partTitle('An accordion in HTML alone');
+  await page.goto('demos/accordions/');
+  await siteFrame(page).hydrated();
+
+  await accordions.tab(page).partLink('An accordion in HTML alone').click();
+
+  await expect(heading).toBeInViewport();
+  await expect.poll(() => siteBars(page).cover(heading)).toBe(false);
 });

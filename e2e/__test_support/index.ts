@@ -47,6 +47,7 @@ export {seedRandom} from './random';
 export {terms} from './terms';
 export {arrivalPatience, assertionPatience} from './patience';
 export {menuBeside, type MenuStep} from './menu-beside';
+export {siteBars} from './siteBars';
 export {bannerWindowsEdge} from './banner-windows-edge';
 export {dialogExhibit, type OpenedWith, type ClosedBy} from './dialog-exhibit';
 export {market} from './market';

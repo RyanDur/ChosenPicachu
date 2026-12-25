@@ -54,3 +54,96 @@ test('with a second placement and room below its button, the menu opens below th
 
   await expect.poll(menu.listTopOffItsButton).toBeLessThanOrEqual(1);
 });
+
+test('a menu open at the anchor step closes when the arrow keys step back to the popover', async ({page}) => {
+  const menu = menuBeside(page);
+  await page.goto(`${address}?demos-menu=anchor`);
+  await menu.open();
+
+  await menu.stepsByKeyFrom('2 · Anchor it', 'ArrowLeft');
+
+  await expect(menu.list).toBeHidden();
+});
+
+test('a menu open at the popover step closes when the arrow keys step on to the anchor', async ({page}) => {
+  const menu = menuBeside(page);
+  await page.goto(address);
+  await menu.open();
+
+  await menu.stepsByKeyFrom('1 · A popover', 'ArrowRight');
+
+  await expect(menu.list).toBeHidden();
+});
+
+test.describe('the anchored menu leaves with its button', {tag: [
+  '@phone', '@phoneSideways', '@shortPhoneSideways', '@iPhone', '@iPadSplitView',
+  '@iPadUpright', '@iPadSideways', '@iPadUprightWindow', '@iPadSidewaysWindow', '@desktop',
+  '@shortDesktopWindow', '@iPad13Upright', '@iPad11Upright', '@splitViewWide', '@justPastAPhone'
+]}, () => {
+  test('the menu anchored to its button closes once its button scrolls up out of the little page, and stays closed when it scrolls back', async ({page}) => {
+    const menu = menuBeside(page);
+    await page.goto(`${address}?demos-menu=anchor`);
+    await menu.open();
+
+    await menu.wheelsSortByOutOfTheLittlePage();
+    await expect(menu.list).toBeHidden();
+    await menu.wheelsSortByBackIntoTheLittlePage();
+
+    await expect(menu.list).toBeHidden();
+  });
+
+  test('with a second placement, the menu closes once its button scrolls up out of the little page, and stays closed when it scrolls back', async ({page}) => {
+    const menu = menuBeside(page);
+    await page.goto(`${address}?demos-menu=second-placement`);
+    await menu.open();
+
+    await menu.wheelsSortByOutOfTheLittlePage();
+    await expect(menu.list).toBeHidden();
+    await menu.wheelsSortByBackIntoTheLittlePage();
+
+    await expect(menu.list).toBeHidden();
+  });
+
+  test('the menu anchored to its button is gone once the page scrolls its button under the site’s bars', async ({page}) => {
+    const menu = menuBeside(page);
+    await page.goto(`${address}?demos-menu=anchor`);
+    await menu.open();
+
+    await menu.wheelsSortByUnderTheSiteBars();
+
+    await expect(menu.list).toBeHidden();
+  });
+
+  test('with a second placement, the menu is gone once the page scrolls its button under the site’s bars', async ({page}) => {
+    const menu = menuBeside(page);
+    await page.goto(`${address}?demos-menu=second-placement`);
+    await menu.open();
+
+    await menu.wheelsSortByUnderTheSiteBars();
+
+    await expect(menu.list).toBeHidden();
+  });
+
+  test('a press on the strip of Sort by still in view beside the site’s bars opens the menu, and it stays open', async ({page}) => {
+    const menu = menuBeside(page);
+    await page.goto(`${address}?demos-menu=anchor`);
+
+    await menu.opensWithAStripOfSortByBesideTheBars();
+
+    await expect(menu.list).toBeVisible();
+  });
+});
+
+test('a menu opened near the bottom of the window, so above its button, is gone once its button goes under the site’s bars', {tag: [
+  '@phone', '@phoneSideways', '@shortPhoneSideways', '@iPhone', '@iPadSplitView',
+  '@iPadUpright', '@iPadSideways', '@iPadUprightWindow', '@iPadSidewaysWindow', '@desktop',
+  '@shortDesktopWindow', '@iPad11Upright', '@splitViewWide', '@justPastAPhone'
+]}, async ({page}) => {
+  const menu = menuBeside(page);
+  await page.goto(`${address}?demos-menu=second-placement`);
+  await menu.openNearTheBottomOfTheWindow();
+
+  await menu.wheelsSortByUnderTheSiteBars();
+
+  await expect(menu.list).toBeHidden();
+});

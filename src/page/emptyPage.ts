@@ -7,6 +7,7 @@ export const emptyPage: Page = {
   origin: '',
   matchMedia: () => ({matches: false, addEventListener: () => undefined, removeEventListener: () => undefined}),
   document: {activeElement: null, visibilityState: 'visible'},
+  getComputedStyle: () => ({getPropertyValue: () => ''}),
   location: {search: '', assign: () => undefined},
   localStorage: {
     length: 0,
