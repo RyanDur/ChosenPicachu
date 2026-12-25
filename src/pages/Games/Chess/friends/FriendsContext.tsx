@@ -135,7 +135,6 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
       .onFailure(why => tells(friendsKnown.following({following: afterARefusal[why](name)})));
   };
 
-  // React cannot redraw at once from inside an effect, where the search is written once still
   const writesTheAddress = (words: string): void => {
     if (words === written) return;
     tells(friendsKnown.searchWritten({search: words}));
