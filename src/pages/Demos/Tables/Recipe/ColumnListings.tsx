@@ -15,7 +15,6 @@ import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts';
 import {tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
@@ -34,7 +33,6 @@ import rowSource from '@components/DragSortableTable/Row.tsx?sample';
 import headersSource from '@components/DragSortableTable/Headers.tsx?sample';
 import placingSource from '@components/DragSortableTable/placing.ts?sample';
 import sortableCss from '@components/DragSortableTable/sortable.css?sample';
-import timingCss from '../../../../styles/timing.css?sample';
 import marketReadsSource from '../../Market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../Builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
 import columnsKeptSource from '../useColumnsKept.ts?sample';
@@ -315,7 +313,6 @@ const scriptPieces: Record<World, ReactNode> = {
 const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
-      ...carve.between(timingCss, '--grab-fade-duration:', '--grab-fade-duration:'), lines.blank,
       ...carve.between(sortableCss, '.sortable {', '}'), lines.blank,
       ...carve.between(sortableCss, '.grabbable {', 'cursor: grabbing;'), lines.plain('}')
     ]}/></PieceCode>
@@ -323,10 +320,7 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       className="monospaced">user-select: none</code> stops the drag from selecting text, before any script runs. The
       script gives each header that can move the class <code className="monospaced">grabbable</code>, which
       brings <code className="monospaced">touch-action: none</code>, so a finger’s drag doesn’t scroll or zoom, and
-      the cursors: an open hand over the header and a closed one while it is pressed. The time is
-      a <DemoLink to={accordionParts.addressOf('the-measured-height')}>custom property</DemoLink>, <code
-      className="monospaced">--grab-fade-duration</code>, named once in the site’s timing.css and read with <code
-      className="monospaced">var()</code>.</PieceNote>
+      the cursors: an open hand over the header and a closed one while it is pressed.</PieceNote>
   </Piece>
 </AnnotatedListing>;
 
