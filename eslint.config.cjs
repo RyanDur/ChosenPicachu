@@ -233,8 +233,6 @@ const vanilla = ['src/pages/Demos/Tables/Frame/Vanilla/**', 'src/pages/Demos/Acc
 const refsWithAReason = [
   // reason (2): reads the height its panel stands at, which no event gives
   'src/pages/Demos/Accordions/MeasuredPanel.tsx',
-  // reason (2): reads whether each dial's name and pills fit side by side
-  'src/pages/Demos/Controls/DialGroup.tsx',
   // reasons (1) and (4): its sample calls show(), so its page does too, and it closes the dialog when the page
   // removes it
   'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx',

@@ -3,19 +3,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--base-x-1_5) var(--base-x-2_5);
-  padding: var(--base-x-1_5) 0;
-
-  .axis {
-    flex: 0 0 var(--base-x-12);
-  }
+  padding: calc(var(--base-x-1_5) + var(--room-for-a-drawn-legend)) 0 var(--base-x-1_5);
 
   .reading {
     flex: 1 1 var(--base-x-40);
     min-width: 0;
     text-wrap: pretty;
   }
-}
-
-.dial-group.stacked > .dial-row > .axis {
-  margin-inline-end: 100%;
 }

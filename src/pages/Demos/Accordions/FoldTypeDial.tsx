@@ -12,7 +12,7 @@ const readings: Record<FoldType, string> = {
 
 export const FoldTypeDial: FC = () => {
   const {foldType, change} = useControls();
-  return <DialRow label="fold type">
+  return <DialRow>
     <PillGlider label="fold type"
       name="fold-type"
       choices={foldTypes}
