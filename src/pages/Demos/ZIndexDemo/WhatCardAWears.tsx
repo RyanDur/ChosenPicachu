@@ -79,7 +79,7 @@ export const WhatCardAWears: FC = () => {
       <p className="caption uppercase" aria-hidden="true">Card A wears</p>
       <section className="card-a-wears">
         <PillGlider label="Card A wears" name="wears" choices={choices} chosen={worn}
-          onChosen={wears => change({wears})} wraps/>
+          onChosen={wears => change({wears})}/>
       </section>
       <p className="paragraph">{story}</p>
       <dl className="where-we-meet-it">

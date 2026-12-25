@@ -88,7 +88,7 @@ export const ClearfixTray: FC = () => {
         <p className="caption uppercase" aria-hidden="true">The parent that lost its height</p>
         <section className="lost-height-steps">
           <PillGlider label="The parent that lost its height" name="clearfix" choices={steps} chosen={step}
-            onChosen={next => keep({'demos-clearfix': next})} wraps/>
+            onChosen={next => keep({'demos-clearfix': next})}/>
         </section>
         <p className="paragraph">{story}</p>
         <section className="side-by-side">

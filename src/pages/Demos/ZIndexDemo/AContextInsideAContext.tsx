@@ -75,7 +75,7 @@ export const AContextInsideAContext: FC = () => {
     <figure className="context-inside code-beside-drawing field">
       <p className="caption uppercase" aria-hidden="true">Step</p>
       <section className="nesting-steps">
-        <PillGlider label="Step" name="nesting" choices={numberedSteps} chosen={step} onChosen={chooseStep} wraps/>
+        <PillGlider label="Step" name="nesting" choices={numberedSteps} chosen={step} onChosen={chooseStep}/>
       </section>
       <p className="paragraph">{story}</p>
       <section className="beside">
