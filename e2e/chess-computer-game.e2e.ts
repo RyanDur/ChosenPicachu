@@ -8,7 +8,7 @@ const opens = async (page: Page, address: string): Promise<void> => {
 };
 
 const startsAGame = async (page: Page, color: 'white' | 'black' = 'white'): Promise<void> => {
-  await pillSwitch(page, 'Players').choose('1 player');
+  await pillSwitch(page, 'Players').choose('1');
   await pillSwitch(page, 'Computer level').choose('3');
   await pillSwitch(page, 'You play').choose(color);
   await chessDashboard.startsAgainstTheComputer(page);
@@ -62,7 +62,7 @@ test('a player who goes Back from a game against the computer finds it among the
 
 test('a signed-out player can choose a level, and is asked to sign in to play', async ({page}) => {
   await opens(page, 'games/');
-  await pillSwitch(page, 'Players').choose('1 player');
+  await pillSwitch(page, 'Players').choose('1');
 
   await pillSwitch(page, 'Computer level').choose('5');
 

@@ -72,8 +72,8 @@ const color = 'You play';
 export const newGame = {
   level: (chosen: string): Promise<HTMLElement> => choice(level, chosen),
   color: (chosen: string): Promise<HTMLElement> => choice(color, chosen),
-  forOnePlayer: (): Promise<void> => chooses(players, '1 player'),
-  forTwoPlayers: (): Promise<void> => chooses(players, '2 players'),
+  forOnePlayer: (): Promise<void> => chooses(players, '1'),
+  forTwoPlayers: (): Promise<void> => chooses(players, '2'),
   atLevel: (chosen: string): Promise<void> => chooses(level, chosen),
   playing: (chosen: string): Promise<void> => chooses(color, chosen),
   friendField,
