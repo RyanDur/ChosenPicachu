@@ -11,7 +11,6 @@
 
 .pill-glider {
   width: fit-content;
-  min-inline-size: 0;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -52,8 +51,8 @@
     flex: 0 1 auto;
     align-content: center;
     text-align: center;
-    padding: var(--base-x-0_5) var(--base-x-2);
-    overflow-wrap: break-word;
+    padding: var(--base-x-0_5) var(--base);
+    white-space: nowrap;
     cursor: pointer;
   }
 
