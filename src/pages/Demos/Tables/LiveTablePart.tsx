@@ -112,7 +112,7 @@ const storePieces = <>
       what happened: these trades arrived. <DemoLink
       to={accordionParts.addressOf('the-measured-height')}><code
         className="monospaced">actions.creatorsOf</code></DemoLink> gives a function that takes the action’s name and
-        makes the function that builds the action from its fields.
+      makes the function that builds the action from its fields.
       The socket can bring several trades between two paints, so they travel together, in one action.</PieceNote>
   </Piece>
   <Piece>
