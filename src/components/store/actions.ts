@@ -4,11 +4,9 @@ type Member<Action extends Named, Type> = Action extends Named
   ? Type extends Action['type'] ? Action : never
   : never;
 
-type Both<Union> = (Union extends unknown ? (member: Union) => void : never) extends (both: infer Each) => void
-  ? Each
-  : never;
+type KeysOfEach<Union> = Union extends unknown ? keyof Union : never;
 
-type One<Union> = [Union] extends [Both<Union>] ? true : false;
+type KeepsEveryField<Union> = [Exclude<KeysOfEach<Union>, keyof Union>] extends [never] ? true : false;
 
 type FieldsOf<Action extends Named, Type extends Action['type']> = Omit<Member<Action, Type>, 'type'>;
 
@@ -22,13 +20,13 @@ type Creator<Action extends Named, Type extends Action['type']> = keyof FieldsOf
     ? <Given extends FieldsOf<Action, Type>>(fields?: Only<Given, FieldsOf<Action, Type>>) => Created<Action, Type>
     : <Given extends FieldsOf<Action, Type>>(fields: Only<Given, FieldsOf<Action, Type>>) => Created<Action, Type>;
 
-type OneAction<Action extends Named, Type> = One<Member<Action, Type>> extends true
+type Refused<Action extends Named, Type> = KeepsEveryField<Member<Action, Type>> extends true
   ? []
-  : [namesMoreThanOneAction: never];
+  : [losesAField: never];
 
 type Actions = {
   creatorsOf: <Action extends Named>() =>
-  <Type extends Action['type']>(type: Type, ...refused: OneAction<Action, Type>) => Creator<Action, Type>;
+  <Type extends Action['type']>(type: Type, ...refused: Refused<Action, Type>) => Creator<Action, Type>;
 };
 
 const creator = <Type extends PropertyKey>(type: Type, ..._refused: never[]) =>
