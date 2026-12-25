@@ -153,6 +153,7 @@ const length = String.raw`([\d.]+(?:px|rem|ch|em))`;
 const breakpointSource = String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`;
 const queriedBreakpoint = new RegExp(breakpointSource, 'g');
 const aReadableBreakpoint = new RegExp(String.raw`^(?:${breakpointSource})$`);
+const summedBreakpoint = /^\((?:width|height) [<>]=? calc\(([\d.]+)px \+ ([\d.]+)rem\)\)$/;
 const customMediaDefinition = /@custom-media\s+(--[\w-]+)\s+([^;]+);/gi;
 const customMediaRead = /\(\s*(--[\w-]+)\s*\)/g;
 
@@ -164,11 +165,28 @@ const asBreakpoint = measure => measure.endsWith('rem') ? `${Math.round(parseFlo
 
 /**
  * A media query, an import's included, reads rem at the initial 16px, not the root's 10px, so its rem can't be read.
+ * A container query reads it at the root's, so there a calc() of one px and one rem length is read as their sum.
  * @param {import('postcss').AtRule} query
  * @returns {(feature: string) => boolean}
  */
-const readableIn = ({name}) => feature => aReadableBreakpoint.test(feature) && not(/\.\d{2,}rem\b/.test(feature))
-  && (/^container$/i.test(name) || not(/\drem\b/.test(feature)));
+const readableIn = ({name}) => feature => not(/\.\d{2,}rem\b/.test(feature)) && (/^container$/i.test(name)
+  ? aReadableBreakpoint.test(feature) || summedBreakpoint.test(feature)
+  : aReadableBreakpoint.test(feature) && not(/\drem\b/.test(feature)));
+
+/**
+ * @param {string} feature
+ * @returns {string[]}
+ */
+const writtenLengthsIn = feature => [...feature.matchAll(queriedBreakpoint)]
+  .flatMap(([, ...lengths]) => lengths.filter(found => is(found)).map(asBreakpoint));
+
+/**
+ * @param {string} feature
+ * @returns {string[]}
+ */
+const lengthsIn = feature => maybe(feature.match(summedBreakpoint))
+  .map(([, px, rem]) => [`${Math.round(parseFloat(px) + parseFloat(rem) * 10)}px`])
+  .orElse(writtenLengthsIn(feature));
 
 const importedSheet = /^\s*(?:url\([^)]*\)|"[^"]*"|'[^']*')/i;
 const importConditions = /(?:layer|supports)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\blayer\b/gi;
@@ -191,9 +209,7 @@ const sizeFeaturesIn = query => parenthesizedGroupsIn(spelledOut(mediaListOf(que
  * @param {import('postcss').AtRule} query
  * @returns {string[]}
  */
-const breakpointsIn = query => sizeFeaturesIn(query).filter(readableIn(query))
-  .flatMap(feature => [...feature.matchAll(queriedBreakpoint)])
-  .flatMap(([, ...lengths]) => lengths.filter(found => is(found)).map(asBreakpoint));
+const breakpointsIn = query => sizeFeaturesIn(query).filter(readableIn(query)).flatMap(lengthsIn);
 
 /** @type {import('stylelint').Rule} */
 const namedBreakpointsRule = (primary, {
