@@ -137,8 +137,6 @@
 
   @container dashboard-part (width < 20rem) {
     padding: var(--base);
-
-    .clock-opener { padding-inline: var(--base); }
   }
 
   @container dashboard-part (width <= 706px) {
