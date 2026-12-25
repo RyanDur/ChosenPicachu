@@ -149,5 +149,6 @@
     inset: 0;
     margin: auto;
     block-size: fit-content;
+    max-block-size: calc(100dvh - var(--base-x-2));
   }
 }
