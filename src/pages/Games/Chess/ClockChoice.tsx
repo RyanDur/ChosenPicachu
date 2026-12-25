@@ -33,7 +33,7 @@ export const ClockChoice: FC = () => {
       <h4 className="clock-title serif sub-title bold" id={titleId}>Clock</h4>
       <LegendLook.Provider value="off-screen">
         <PillGlider className="clock-kinds" label="The kind of clock" name="clock" choices={kinds} chosen={kind}
-          onChosen={chosen => chooses({'games-clock': chosen})} wraps/>
+          onChosen={chosen => chooses({'games-clock': chosen})}/>
       </LegendLook.Provider>
       <section className="clock-body">
         {kind === 'none' && <p className="clock-lone paragraph muted-ink">Nobody runs out of time.</p>}

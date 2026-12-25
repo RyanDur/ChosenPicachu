@@ -15,6 +15,6 @@ export const RequestWrittenChoice: FC = () => {
         {words: 'with TypeScript alone', value: 'typescript-alone'}
       ]}
       chosen={requestWritten}
-      onChosen={next => change({requestWritten: next})} wraps/>
+      onChosen={next => change({requestWritten: next})}/>
   </LegendLook.Provider>;
 };

@@ -146,11 +146,11 @@ export const WhereSecondGoes: FC = () => {
     <figure className="where-second-goes code-beside-window field">
       <p className="caption uppercase" aria-hidden="true">Second’s position is</p>
       <PillGlider label="Second’s position is" name="second-position" choices={positionChoices}
-        chosen={chosenPosition} onChosen={next => change({chosenPosition: next})} wraps/>
+        chosen={chosenPosition} onChosen={next => change({chosenPosition: next})}/>
       {chosenPosition === 'absolute' && <>
         <p className="caption uppercase" aria-hidden="true">And its parent is</p>
         <PillGlider label="And its parent is" name="parent-position" choices={parentPositionChoices}
-          chosen={chosenParentPosition} onChosen={next => change({chosenParentPosition: next})} wraps/>
+          chosen={chosenParentPosition} onChosen={next => change({chosenParentPosition: next})}/>
       </>}
       <p className="paragraph">{words.story}</p>
       <dl className="where-we-meet-it">

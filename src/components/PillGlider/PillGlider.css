@@ -7,11 +7,11 @@
 
 .pill-glider {
   width: fit-content;
+  min-inline-size: 0;
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  display: flex;
+  flex-wrap: wrap;
   anchor-scope: --chosen-pill;
 
   &::before,
@@ -45,43 +45,18 @@
   }
 
   .pill {
+    flex: 1 1 auto;
     align-content: center;
     text-align: center;
-    height: var(--base-x-5);
+    min-block-size: var(--base-x-5);
     padding: 0 var(--base-x-2);
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     cursor: pointer;
 
-    @media (width < 24.375em) {
-      padding: 0 var(--base-x-0_75);
-    }
+    @media (pointer: coarse) { min-block-size: var(--finger-reach); }
   }
 
   .pill:has(:checked) { anchor-name: --chosen-pill; }
-
-  &.wraps {
-    display: flex;
-    flex-wrap: wrap;
-    min-inline-size: 0;
-
-    .pill {
-      flex: 1 1 auto;
-      height: auto;
-      min-block-size: var(--base-x-5);
-      white-space: normal;
-      overflow-wrap: anywhere;
-
-      @media (pointer: coarse) { min-block-size: var(--finger-reach); }
-    }
-  }
-
-  &:has(.pill:nth-of-type(5)):not(:has(.pill:nth-of-type(6))) {
-    .pill {
-      @media (width < 26.875em) {
-        padding: 0 var(--base-x-0_5);
-      }
-    }
-  }
 
   @media (forced-colors: active) {
     &::before,

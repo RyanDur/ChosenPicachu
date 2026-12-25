@@ -6,7 +6,6 @@ export const StackDial: FC<{name: string}> = ({name}) => {
   const {stack, change} = useControls();
   return <PillGlider label="stack"
     name={name}
-    wraps
     choices={[
       {words: 'Down', value: 'down'},
       {words: 'Up', value: 'up'},
