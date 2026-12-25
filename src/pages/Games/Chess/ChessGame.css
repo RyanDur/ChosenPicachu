@@ -32,10 +32,10 @@
   .moves-card-away & :is(.game-details, .step-through-the-game) { visibility: hidden; }
 
   .pushed-last & {
-    transition: grid-template-columns var(--fold-duration) ease, grid-template-rows var(--fold-duration) ease;
+    transition: grid-template-columns var(--panel-push-duration) ease, grid-template-rows var(--panel-push-duration) ease;
 
     .game-details,
-    .step-through-the-game { transition: visibility var(--fold-duration); }
+    .step-through-the-game { transition: visibility var(--panel-push-duration); }
   }
 
   @media (--phone-upright) {

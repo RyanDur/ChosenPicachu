@@ -166,7 +166,7 @@
 
 @media (width > 1547px) and (height > 600px) {
   #root.pushed-last {
-    transition: grid-template-columns var(--fold-duration) ease;
+    transition: grid-template-columns var(--panel-push-duration) ease;
   }
 }
 

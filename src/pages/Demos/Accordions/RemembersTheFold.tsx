@@ -52,6 +52,12 @@ const exhibitNames: Record<FoldType, string> = {
   exclusive: 'Accordion using a radio group and a known height'
 };
 
+const theArrowsTurn = [
+  lines.blank,
+  ...carve.between(timingCss, '--accordion-arrow-turn-duration:', '--accordion-arrow-turn-duration:'), lines.blank,
+  ...lines.fromTheExhibit(carve.unit(accordionsCss, ':is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {'))
+];
+
 export const RemembersTheFold: FC = () => {
   const {foldType, foldMotion} = useControls();
   const input = foldInput.of(foldType);
@@ -176,11 +182,7 @@ export const RemembersTheFold: FC = () => {
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '&:not(.close) .info-label {')), lines.blank,
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '.opening-arrow::after {')), lines.blank,
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle:checked ~ .info-label::after {')),
-                ...{
-                  reveal: [lines.blank, ...carve.between(timingCss, '--accordion-arrow-turn-duration:', '--accordion-arrow-turn-duration:'), ...lines.fromTheExhibit(carve.unit(accordionsCss, ':is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {'))],
-                  drawer: [lines.blank, ...carve.between(timingCss, '--accordion-arrow-turn-duration:', '--accordion-arrow-turn-duration:'), ...lines.fromTheExhibit(carve.unit(accordionsCss, ':is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {'))],
-                  static: []
-                }[foldMotion]
+                ...foldMotion === 'static' ? [] : theArrowsTurn
               ]}/>
               <Snippet label="CSS" lines={carve.unit(surfaceCss, '.corner-after::after {')}/>
               <TwoBordersTurned/>
