@@ -58,7 +58,8 @@ const sharedPieces = <>
       ...carve.between(sortingSource, 'export type Choice', 'export type Choice'), lines.blank,
       ...carve.unit(sortingSource, 'const directionOf = '), lines.blank,
       ...carve.between(arrangementSource, "| {readonly type: 'sorted'", "| {readonly type: 'sorted'"), lines.blank,
-      ...carve.between(arrangementSource, 'const action = ', 'const action = '),
+      ...carve.unit(arrangementSource, 'const action = '),
+      lines.blank,
       ...carve.unit(arrangementSource, 'const sorted = ')
     ]}/></PieceCode>
     <PieceNote when={'The types never run. sorted runs each time the trader chooses from a menu, and when the address ' +

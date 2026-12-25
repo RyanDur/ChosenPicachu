@@ -72,7 +72,8 @@ const sharedPieces = <>
       ...carve.elidedFrom(carve.unit(arrangementSource, 'export type ArrangementAction ='),
         '| {readonly type: \'rowMoved\'', '// … the other actions'),
       lines.blank,
-      ...carve.between(arrangementSource, 'const action = ', 'const action = '),
+      ...carve.unit(arrangementSource, 'const action = '),
+      lines.blank,
       ...carve.unit(arrangementSource, 'const columnMoved = ')
     ]}/></PieceCode>
     <PieceNote when="The types never run. columnMoved runs each time a column changes places.">The arrangement, and

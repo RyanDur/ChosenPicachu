@@ -57,7 +57,8 @@ const sharedPieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.between(arrangementSource, "| {readonly type: 'rowMoved'", "| {readonly type: 'rowMoved'"), lines.blank,
-      ...carve.between(arrangementSource, 'const action = ', 'const action = '),
+      ...carve.unit(arrangementSource, 'const action = '),
+      lines.blank,
       ...carve.unit(arrangementSource, 'const rowMoved = ')
     ]}/></PieceCode>
     <PieceNote when="The type never runs. rowMoved runs each time a row changes places.">The action for a row. It says

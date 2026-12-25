@@ -157,7 +157,7 @@ export const MeasuredHeight: FC = () => {
                 refuses <code className="monospaced">reducers.from</code> when an action has no case.</p>
               <Snippet label="TS" lines={lines.fromTheExhibit([
                 ...carve.unit(panelSource, 'const motionOnPress'), lines.blank,
-                ...carve.between(panelSource, 'const change = ', 'const change = '), lines.blank,
+                ...carve.unit(panelSource, 'const change = '), lines.blank,
                 ...carve.unit(panelSource, 'const panelChange = {'), lines.blank,
                 ...carve.unit(panelSource, 'const nextPanel'), lines.blank,
                 ...carve.between(panelSource, 'useLayoutEffect(() => {\n    const measured', '}, [motion, open]);'), lines.blank,
