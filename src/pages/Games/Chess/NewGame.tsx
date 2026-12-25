@@ -21,7 +21,7 @@ import {useNewGame} from './useNewGame';
 import {useTooFastOnline} from './useTooFastOnline';
 import './NewGame.css';
 
-const playersOffered: readonly Choice<'1' | '2'>[] = [{words: '1 player', value: '1'}, {words: '2 players', value: '2'}];
+const playersOffered: readonly Choice<'1' | '2'>[] = [{words: '1', value: '1'}, {words: '2', value: '2'}];
 
 const levels = (['1', '2', '3', '4', '5', '6', '7', '8'] as const).map(level => ({words: level, value: level}));
 
