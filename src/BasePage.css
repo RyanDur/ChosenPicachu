@@ -462,7 +462,7 @@
     }
   }
 
-  @media (width > 68.75em), (37.5em < width <= 68.75em) and (height > 600px) {
+  @media not (--phone) {
     :root {
       --bars-reach-start: var(--frame-reach);
     }
