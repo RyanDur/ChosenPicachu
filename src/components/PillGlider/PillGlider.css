@@ -59,6 +59,8 @@
 
   .pill:has(:checked) { anchor-name: --chosen-pill; }
 
+  &:disabled .pill { cursor: default; }
+
   @media (forced-colors: active) {
     &::before,
     .pill { transition: none; }
