@@ -23,9 +23,9 @@ What the types allow, how failure travels and what names say are in `scripts/rev
 - A function takes one shape of input, never a union it branches on. Why: Ryan, 2026-12-03, "no swiss army functions".
 - A file whose shape the framework fixes keeps it: `routes.ts` and the promise a route's `lazy` returns, and `entry.server.tsx`. ESLint names them in `shapedByTheFramework`.
 - No default exports, in source, scripts, specs or tool configs. ESLint's `no-restricted-exports` refuses them. A tool's config is a `.cjs` file that sets `module.exports`. Importing a default we don't write, such as Vite's `?url` and `?raw`, is fine. Why: Ryan, 2026-11-07, "NO DEFAULT EXPORTS. this should be a linting rule."
-- The site's own data is a `.ts` module, never JSON. ESLint's `modules/no-json-import` refuses the import. `e2e/__test_support/devices.json` and `patience.json` stay JSON, read only by `devices.ts` and `patience.ts`, because `playwright.config.cjs` requires them too.
+- The site's own data is a `.ts` module, never JSON. ESLint's `modules/no-json-import` refuses the import. `e2e/__test_support/devices.json` and `patience.json` stay JSON, because `playwright.config.cjs` requires them too; the lint's exemption in `eslint.config.cjs` names who may import them.
 - A page's title and description live beside the page, in its folder's `*-listing.ts`, or `*-listings.ts` where one folder holds several pages' listings. A listing imports nothing, because the journeys read it without the site's path aliases.
-- A file on one of `eslint.config.cjs`'s `owed` lists gains no more of what its list excuses, though no lint sees it. The list's rule is in `.claude/rules/lints.md`.
+- A file on an owed list (`scripts/lint/owed*.mjs`) gains no more of what its list excuses, though no lint sees it. The list's rule is in `.claude/rules/lints.md`.
 
 ## Results and promises
 
@@ -41,7 +41,7 @@ What the types allow, how failure travels and what names say are in `scripts/rev
 
 ## Choices and state
 
-- A union is tagged by a field called `type`, and a choice among its cases, other than a reducer's on its action, is `unions.caseOf` from `@components/unions`, or `unions.someCaseOf` where only some cases answer and the rest take a fallback. A choice among plain values, such as a string union, is sand's `matchOn`, or a `Record` keyed by the union where every value answers. ESLint's `unions/no-switch` refuses a `switch`.
+- A union is tagged by a field called `type`, and a choice among its cases, other than a reducer's on its action, is `unions.caseOf` from `@components/unions`, or `unions.someCaseOf` where only some cases answer and the rest take a fallback. A choice among plain values, such as a string union, is sand's `matchOn`, or a `Record` keyed by the union where every value answers. In `src`, ESLint's `unions/no-switch` refuses a `switch`; the scripts and journeys don't import `@components`, so the rule is `src`'s.
 - Each case declares its answer's type, `({by}): State => …`, since TypeScript lets a misspelled field through in an answer it inferred. ESLint's `unions/declared-answers` refuses one that doesn't. It can't see the cases of a matcher imported from another module, so the reviewer reads those.
 - The TypeScript-alone files in Market show the language without sand, so each may use what its own part is there to show, and no more. All four branch on a union's case with `if` or a ternary.
   - Join the past's `historyWithTypeScriptAlone.ts` may also use promises, compare to `null` and `undefined`, and use `??` (#644).
