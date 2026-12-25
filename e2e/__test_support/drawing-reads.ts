@@ -3,6 +3,7 @@ import {maybe, not} from '@ryandur/sand';
 import type {Box} from './box';
 import {inTime} from './inTime';
 import {middleOf} from './middleOf';
+import {assertionPatience} from './patience';
 import type {Point} from './point';
 import {twoFramesLater} from './scrolling';
 import {siteFrame} from './site';
@@ -37,14 +38,16 @@ const boxesOnceAllDrawn = async (drawn: Locator[]): Promise<Box[]> => {
   return found.length === drawn.length ? found : [];
 };
 
-const readings = 60;
+const beforeThePollGivesUp = (): number => Date.now() + assertionPatience - aPressLandsWithin;
 
-const whereTheyMeetOn = async (pressed: Locator, meeting: Locator[], reading = 1): Promise<Point | 'not drawn yet'> => {
+const whereTheyMeetOn = async (
+  pressed: Locator, meeting: Locator[], giveUpAt = beforeThePollGivesUp()
+): Promise<Point | 'not drawn yet'> => {
   const [on, ...boxes] = await boxesOnceAllDrawn([pressed, ...meeting]);
   if (boxes.length === 0) return 'not drawn yet';
-  if (reading < readings && not(meet(boxes))) {
+  if (Date.now() < giveUpAt && not(meet(boxes))) {
     await twoFramesLater(pressed.page());
-    return whereTheyMeetOn(pressed, meeting, reading + 1);
+    return whereTheyMeetOn(pressed, meeting, giveUpAt);
   }
   const middle = middleOfTheOverlap(boxes);
   return {x: middle.x - on.x, y: middle.y - on.y};
