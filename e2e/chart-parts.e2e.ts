@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chartsPage, demosPage, partFoot, pillSwitch, siteFrame} from './__test_support';
+import {busyMachine, chartsPage, demosPage, partFoot, pillSwitch, siteFrame} from './__test_support';
 
 test('a desk reader follows Open a socket from the panel beside the first part to the Open a socket part', {tag: '@desktop'}, async ({page}) => {
   await page.goto('demos/charts/');
@@ -41,6 +41,17 @@ test('a reader at the end of the buckets part follows its foot on to the workspa
   await expect(chartsPage(page).region('The workspace')).toContainText('Charts · part 5 of 5');
   await expect(partFoot(page).link('Previous: 4. Group trades into buckets, and let the script set the numbers')).toBeVisible();
   await expect(chartsPage(page).region('A desk of charts, kept in the address')).toBeVisible();
+});
+
+test('a reader on a busy machine follows the buckets part’s foot on to the workspace while trades still arrive, and the workspace is drawn as the address changes', async ({page}) => {
+  await busyMachine(page);
+  await page.goto('demos/charts/group-trades-into-buckets/');
+  await siteFrame(page).hydrated();
+
+  await partFoot(page).link('Next: 5. The workspace').click();
+
+  await expect(page).toHaveURL(/demos\/charts\/the-workspace\/$/);
+  await expect(chartsPage(page).region('The workspace')).toContainText('Charts · part 5 of 5', {timeout: 2000});
 });
 
 test('a reader opens the candles doorway on the workspace onto the first part building candles, and comes back to the desk they left', async ({page}) => {
