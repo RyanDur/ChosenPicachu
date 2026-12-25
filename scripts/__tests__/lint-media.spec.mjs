@@ -44,6 +44,30 @@ describe('chosen/named-breakpoints', () => {
     expect(await lineWarnings('@container (width <= 61rem) {}')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
   });
 
+  it('should read a container query\'s calc() of a px and a rem length as their sum at the root\'s 10px', async () => {
+    expect(await lineWarnings('@container (width >= calc(480px + 12rem)) {}')).toEqual([]);
+  });
+
+  it('should hold a container query\'s calc() to the named breakpoints by its sum', async () => {
+    expect(await lineWarnings('@container (width >= calc(480px + 37.4rem)) {}'))
+      .toEqual([expect.stringContaining('854px is not a named breakpoint')]);
+  });
+
+  it('should refuse a calc() in a media query, which reads rem at 16px', async () => {
+    expect(await lineWarnings('@media (width >= calc(480px + 12rem)) {}'))
+      .toEqual([expect.stringContaining('a way this rule can\'t read')]);
+  });
+
+  it('should refuse a calc() of three lengths', async () => {
+    expect(await lineWarnings('@container (width >= calc(400px + 8rem + 12rem)) {}'))
+      .toEqual([expect.stringContaining('a way this rule can\'t read')]);
+  });
+
+  it('should refuse a calc() with a length in em', async () => {
+    expect(await lineWarnings('@container (width >= calc(480px + 12em)) {}'))
+      .toEqual([expect.stringContaining('a way this rule can\'t read')]);
+  });
+
   it('should read a breakpoint in em', async () => {
     expect(await lineWarnings('@container (width < 14em) {}', ['14em'])).toEqual([]);
   });
