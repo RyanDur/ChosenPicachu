@@ -50,7 +50,7 @@
     text-align: center;
     min-block-size: var(--base-x-5);
     padding: 0 var(--base-x-2);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     cursor: pointer;
 
     @media (pointer: coarse) { min-block-size: var(--finger-reach); }
