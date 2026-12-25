@@ -30,6 +30,7 @@
 .sample {
   margin: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--base);
 
   .sources {
