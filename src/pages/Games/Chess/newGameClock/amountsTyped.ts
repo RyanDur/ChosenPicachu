@@ -12,21 +12,29 @@ type LimitOnAdded = 'none' | 'most';
 
 type LimitsMet = {readonly time: LimitOnTime; readonly added: LimitOnAdded};
 
+export type TypedAmount = 'games-time' | 'games-added';
+
 type AmountsTyped = {
   readonly visit: string;
-  readonly unwritten?: Partial<Pick<ClockChoices, 'games-time' | 'games-added'>>;
+  readonly unwritten?: Partial<Pick<ClockChoices, TypedAmount>>;
+  readonly emptied: readonly TypedAmount[];
   readonly limitsMet: LimitsMet;
 };
 
 type AmountsTypedChange =
   | {readonly type: 'timeTyped'; readonly unit: ClockUnit; readonly typed: number}
   | {readonly type: 'addedTyped'; readonly typed: number}
+  | {readonly type: 'amountEmptied'; readonly amount: TypedAmount}
+  | {readonly type: 'fieldLeft'}
   | {readonly type: 'addressChanged'; readonly visit: string; readonly shown: ClockChoices}
   | {readonly type: 'limitsCleared'};
 
 const noLimits: LimitsMet = {time: {type: 'none'}, added: 'none'};
 
-const initial = (visit: string): AmountsTyped => ({visit, limitsMet: noLimits});
+const initial = (visit: string): AmountsTyped => ({visit, emptied: [], limitsMet: noLimits});
+
+const filledIn = (emptied: readonly TypedAmount[], amount: TypedAmount): readonly TypedAmount[] =>
+  emptied.filter(left => left !== amount);
 
 const limitOnTime = (unit: ClockUnit, typed: number): LimitOnTime => {
   if (typed > clockLimits.most[unit]) return {type: 'most', unit};
@@ -48,15 +56,20 @@ const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
   timeTyped: (amounts, {unit, typed}): AmountsTyped => ({
     ...amounts,
     unwritten: {...amounts.unwritten, 'games-time': clockLimits.amountTaken(unit, typed)},
+    emptied: filledIn(amounts.emptied, 'games-time'),
     limitsMet: {...amounts.limitsMet, time: limitOnTime(unit, typed)}
   }),
   addedTyped: (amounts, {typed}): AmountsTyped => ({
     ...amounts,
     unwritten: {...amounts.unwritten, 'games-added': clockLimits.secondsAddedTaken(typed)},
+    emptied: filledIn(amounts.emptied, 'games-added'),
     limitsMet: {...amounts.limitsMet, added: typed > clockLimits.mostSecondsAdded ? 'most' : 'none'}
   }),
+  amountEmptied: (amounts, {amount}): AmountsTyped =>
+    ({...amounts, emptied: [...filledIn(amounts.emptied, amount), amount]}),
+  fieldLeft: (amounts): AmountsTyped => ({...amounts, emptied: []}),
   addressChanged: (amounts, {visit, shown}): AmountsTyped =>
-    ({visit, limitsMet: limitsStillShown(amounts.limitsMet, shown)}),
+    ({visit, emptied: amounts.emptied, limitsMet: limitsStillShown(amounts.limitsMet, shown)}),
   limitsCleared: (amounts): AmountsTyped => ({...amounts, limitsMet: noLimits})
 });
 
@@ -66,6 +79,8 @@ const timeTyped = change('timeTyped');
 const addedTyped = change('addedTyped');
 const addressChanged = change('addressChanged');
 const limitsCleared = change('limitsCleared');
+const amountEmptied = change('amountEmptied');
+const fieldLeft = change('fieldLeft');
 
 const timeSaid = (limit: LimitOnTime): string => unions.caseOf(limit, {
   none: (): string => '',
@@ -82,4 +97,6 @@ const addedSaid: Readonly<Record<LimitOnAdded, string>> = {
 const limitsSaid = ({limitsMet: {time, added}}: AmountsTyped): string =>
   [timeSaid(time), addedSaid[added]].filter(said => has(said)).join(' ');
 
-export const amountsTyped = {initial, reduce, timeTyped, addedTyped, addressChanged, limitsCleared, limitsSaid};
+export const amountsTyped = {
+  initial, reduce, timeTyped, addedTyped, amountEmptied, fieldLeft, addressChanged, limitsCleared, limitsSaid
+};

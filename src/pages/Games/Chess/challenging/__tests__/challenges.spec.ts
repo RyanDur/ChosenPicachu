@@ -243,3 +243,20 @@ describe('choosing another kind of game', () => {
     expect(saidAfter(challenges.reduce(waiting, challenges.friendNotChosen()))).toBe('');
   });
 });
+
+describe('the connection a challenge keeps', () => {
+  const letsGo = (): void => undefined;
+  const connected = challenges.reduce(asked, challenges.connected({letsGo}));
+
+  test('should keep the connection it was given', () => {
+    expect(connected.letsGo).toBe(letsGo);
+  });
+
+  test('should let the connection go when the player chooses another game', () => {
+    expect(challenges.reduce(connected, challenges.otherGameChosen()).letsGo).not.toBe(letsGo);
+  });
+
+  test('should keep the connection when another player signs in', () => {
+    expect(challenges.reduce(connected, challenges.playerChanged({player: 'iris_mori'})).letsGo).toBe(letsGo);
+  });
+});

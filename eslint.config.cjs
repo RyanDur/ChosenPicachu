@@ -259,8 +259,6 @@ const stateWithAReason = [
   'src/pages/Games/Chess/lichess/useHeldFocus.ts',
   // the element reports which move last held the focus
   'src/pages/Games/Chess/MovesSoFar.tsx',
-  // the input reports that its own value is empty while the reader types, which the clock's amount can't hold
-  'src/pages/Games/Chess/AmountField.tsx',
   // the element reports whether its image loaded or failed
   'src/pages/Gallery/Image/Image.tsx',
   // the element reports whether its dials fit side by side
