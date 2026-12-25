@@ -587,6 +587,15 @@ describe('a challenge that waits for a friend', () => {
     expect(await newGame.said()).toBe('');
   });
 
+  test('should let the challenge go when another player takes the seat', async () => {
+    const {visit, body} = await isWaitingFor();
+
+    signIn.keptByAnotherTab(visit, 'Grace', 'lio_gracesOwn');
+
+    expect(await signIn.player('Grace')).toBeVisible();
+    await waitFor(() => expect(body.isLetGo()).toBe(true));
+  });
+
   test('should leave nothing on the card when the player signs out', async () => {
     const {body} = await isWaitingFor();
     signIn.accessTaken();
