@@ -16,7 +16,6 @@ import {
 import {Outlet, Route, RouteObject, RouterProvider, createMemoryRouter, createRoutesFromElements, matchRoutes, useLocation, useNavigate} from 'react-router';
 import {arrival, ArrivalDrawn} from '@navigation/arrival';
 import {SettledAt, settledIn} from '@navigation/settled';
-import {redraw} from '@navigation';
 import {PageFocus, PagePaints, ThePage} from '@page';
 import {SiteProviders} from '../SiteProviders';
 import {Opener, RoomModule, roomsOpenedBy, siteHolding} from '../routes';
@@ -113,7 +112,7 @@ export const TestApp: FC<Props> = ({
             <PagePaints.Provider value={window}>
               <ThePage.Provider value={page}>
                 <SettledAt.Provider value={settledAt}>
-                  <RouterProvider router={memory} flushSync={redraw.atOnce} useTransitions={false} onError={report}/>
+                  <RouterProvider router={memory} useTransitions={false} onError={report}/>
                 </SettledAt.Provider>
               </ThePage.Provider>
             </PagePaints.Provider>
