@@ -11,9 +11,9 @@ export type Flight = {
 const grounded: Flight = {x: 0, y: 0, width: 0};
 
 export type Grab = {
-  survey: Survey;
-  box: Flight;
-  at: Drift;
+  readonly survey: Survey;
+  readonly box: Flight;
+  readonly at: Drift;
 };
 
 type GrabEvent = {
