@@ -116,8 +116,10 @@ const changed = reducers.from<Waiting, WaitingChange>({
     .map(asked => isNotAnswered(waiting, asked, challenge, why)).orElse(waiting)
 });
 
-const reduce = (held: Waiting, given: WaitingChange): Waiting =>
-  given.type === 'told' || given.player === held.player ? changed(about(held, given.player), given) : held;
+const reduce = (held: Waiting, waitingChange: WaitingChange): Waiting =>
+  waitingChange.type === 'told' || waitingChange.player === held.player
+    ? changed(about(held, waitingChange.player), waitingChange)
+    : held;
 
 const sentBy = (challenge: IncomingChallenge): string => `${nameOf(challenge, 'Another player')} challenges you`;
 
