@@ -230,8 +230,9 @@ export const StructurePractice: FC = () =>
       game’s moves. <code className="monospaced">aria-busy</code> says a table’s numbers are still on their way,
       and <code className="monospaced">aria-pressed</code> says a toggle button is on. A chess game’s move slider reads
       its move in words by <code className="monospaced">aria-valuetext</code>. One state I write by hand where the
-      platform has its own: <code className="monospaced">aria-disabled</code> marks a button that can’t act yet and
-      keeps it in reach of the keyboard, where <code className="monospaced">disabled</code> would take it away. <code
+      platform has its own: <code className="monospaced">aria-disabled</code> marks a control that can’t act yet. On
+      a button it keeps the button in reach of the keyboard, where <code className="monospaced">disabled</code> would
+      take it away. <code
       className="monospaced">aria-hidden</code> hides what a screen reader should not read as prose. An
       image’s <code className="monospaced">alt</code> is its text for a screen reader. I hide each drawing whole, since
       its caption says what it shows: a drawing in the page’s markup by <code className="monospaced">aria-hidden</code>,
