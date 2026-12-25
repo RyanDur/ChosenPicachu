@@ -60,7 +60,7 @@
   }
 }
 
-@media (width > 68.75em), (width > 37.5em) and (height > 600px) {
+@media not (--phone) {
   .home {
     grid-template-columns: minmax(0, 1fr) fit-content(max(var(--figure-column), var(--drawn-least)));
     grid-template-rows: repeat(5, auto) 1fr auto;

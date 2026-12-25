@@ -27,7 +27,7 @@
   }
 }
 
-@media (width > 68.75em), (width > 37.5em) and (height > 600px) {
+@media not (--phone) {
   .demo-tabs .tab-pager {
     display: none;
   }
