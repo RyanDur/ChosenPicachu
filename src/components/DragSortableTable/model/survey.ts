@@ -3,15 +3,15 @@ import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 export type PixelSizes = Readonly<Record<string, number>>;
 
 type Bounds = {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-  columnWidths: PixelSizes;
+  readonly left: number;
+  readonly top: number;
+  readonly width: number;
+  readonly height: number;
+  readonly columnWidths: PixelSizes;
 };
 
 export type Survey = Bounds & {
-  rowHeights: PixelSizes;
+  readonly rowHeights: PixelSizes;
 };
 
 const bounded = (surface: HTMLTableElement, order: readonly string[]): Bounds => {
