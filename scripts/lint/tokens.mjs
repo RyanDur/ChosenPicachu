@@ -84,19 +84,30 @@ const asksForLessMotion = node => {
     || asksForLessMotion(parent);
 };
 
+/**
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+const isAPath = value => typeof value === 'string';
+
 /** @type {import('stylelint').Rule} */
-const durationRule = (primary, {timing = timingSheet, reset = resetSheet} = {}) => (root, result) => {
-  if (primary !== true) return;
+const durationRule = (primary, secondary = {}) => (root, result) => {
+  const valid = stylelint.utils.validateOptions(result, durationName, {actual: primary, possible: [true]}, {
+    actual: secondary, possible: {timing: [isAPath], reset: [isAPath]}, optional: true
+  });
+  if (not(valid)) return;
+  const {timing = timingSheet, reset = resetSheet} = secondary;
   const sheet = resolve(root.source?.input.file ?? '');
   if (sheet === resolve(timing)) return;
   const isTheReset = sheet === resolve(reset);
   root.walkDecls(declaration => {
     if (isTheReset && asksForLessMotion(declaration)) return;
-    [...declaration.value.replace(wordsNotTimes, '').matchAll(aWrittenTime)]
-      .map(([time]) => time)
-      .filter(time => not(isNoTime(time)))
-      .forEach(time => stylelint.utils.report({
-        ruleName: durationName, result, node: declaration, word: time, message: durationMessages.written(time)
+    const valueStart = declaration.prop.length + (declaration.raws.between ?? ':').length;
+    [...declaration.value.replace(wordsNotTimes, words => ' '.repeat(words.length)).matchAll(aWrittenTime)]
+      .filter(([time]) => not(isNoTime(time)))
+      .forEach(({0: time, index}) => stylelint.utils.report({
+        ruleName: durationName, result, node: declaration, message: durationMessages.written(time),
+        index: valueStart + index, endIndex: valueStart + index + time.length
       }));
   });
 };

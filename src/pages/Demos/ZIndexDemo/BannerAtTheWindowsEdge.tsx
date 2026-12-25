@@ -229,20 +229,25 @@ const theRoom = (travel: Travel, from?: Side) => (room: Timing): Line[] => [
   ...lines.marked(carve.unit(surfaceSheet, '.clipped-at-its-shadow {'))
 ];
 
-const theTimes = ({from, goes}: Settings): Line[] => [
-  ...has(from) || has(goes) ? carve.between(timingCss, '--slide-duration:', '--slide-duration:') : [],
-  ...has(goes) ? carve.between(timingCss, '--fold-duration:', '--fold-duration:') : [],
-  ...has(from) || has(goes) ? [lines.blank] : []
-];
+const theTimes = ({from, goes}: Settings): Line[] => has(from) || has(goes) ? [
+  ...lines.marked([
+    ...carve.between(timingCss, '--slide-duration:', '--slide-duration:'),
+    ...has(goes) ? carve.between(timingCss, '--fold-duration:', '--fold-duration:') : []
+  ]),
+  lines.blank
+] : [];
 
-const theRules = ({lands, from, goes, room}: Settings): Line[] => [
-  ...theTimes({lands, from, goes, room}),
-  ...theCentering,
-  ...maybe(lands).map(theLanding).orElse([]),
-  ...maybe(goes).map(theListsRules(lands)).orElse([]),
-  ...maybe(from).map(theSlide(has(goes) ? '.sliding-item' : '.slides')).orElse([]),
-  ...maybe(goes).mBind(travel => maybe(room).map(theRoom(travel, from))).orElse([])
-];
+const theRules = (settings: Settings): Line[] => {
+  const {lands, from, goes, room} = settings;
+  return [
+    ...theTimes(settings),
+    ...theCentering,
+    ...maybe(lands).map(theLanding).orElse([]),
+    ...maybe(goes).map(theListsRules(lands)).orElse([]),
+    ...maybe(from).map(theSlide(has(goes) ? '.sliding-item' : '.slides')).orElse([]),
+    ...maybe(goes).mBind(travel => maybe(room).map(theRoom(travel, from))).orElse([])
+  ];
+};
 
 const theBannerChosen = ({lands, from, goes, room}: Settings, banners: readonly EdgeBanner[]) => ({
   landingOr: (unchosen: string): string => maybe(lands).map(landing => landingNames[landing]).orElse(unchosen),
@@ -352,6 +357,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
         ` Each Save adds a banner ${placedBeside(travel)} the ones already up, until all four are.`)}
       {chosen.whenSlidingIntoItsRoom(timing =>
         <span className="when-motion-allowed"> {roomOpens[timing]}</span>)}</Verdict>
+      {(has(from) || has(goes)) && <p className="paragraph">The times the motion reads, at the top of the style
+        sheet, are custom properties named once in the site’s timing.css.</p>}
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
         until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
         has to wait for its reader.</p>

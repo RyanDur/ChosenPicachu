@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
+import {DemoLink} from '@pages/Demos/DemoLink';
 
 import {tabHeadings} from './tab-headings';
 import {useControls} from '../Controls';
@@ -9,6 +10,7 @@ import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {FoldType} from '../ReaderSettings';
 import {carve, Line, lines, Mdn, Snippet} from '../Recipe';
 import {dealtFolds} from './dealt-folds';
+import {customPropertiesTaughtAt} from './part-pages';
 import {ExclusiveAccordion} from './ExclusiveAccordion';
 import {InclusiveAccordion} from './InclusiveAccordion';
 import {FocusOnTheBar, OffScreenNotGone, OneNameOneChoice, TheKnownHeight, TheRuleMatchesTheBox, TwoBordersTurned} from './Diagrams';
@@ -175,9 +177,10 @@ export const RemembersTheFold: FC = () => {
                 laying the page out again, so it is cheap.
               {foldMotion === 'static'
                 ? ' With static the turn has no transition, so the corner turns at once.'
-                : ' With reveal and the drawer, a transition sits on every bar, not on one state, so opening and closing both turn the arrow over 500 milliseconds with ease, a timing that starts slowly, speeds up, and slows again at the end.'}{foldMotion !== 'static' && <> The time is a custom property, a value named once and read back by name wherever
-                  it is needed: <code className="monospaced">--accordion-arrow-turn-duration</code> is named in the
-                  site’s timing.css, and <code className="monospaced">var()</code> reads it here.</>}</p>
+                : ' With reveal and the drawer, a transition sits on every bar, not on one state, so opening and closing both turn the arrow over 500 milliseconds with ease, a timing that starts slowly, speeds up, and slows again at the end.'}{foldMotion !== 'static' && <> The time is a <DemoLink to={customPropertiesTaughtAt}>custom property</DemoLink>, a value
+                  named once and read back by
+                  name: <code className="monospaced">--accordion-arrow-turn-duration</code> is named in the site’s
+                  timing.css, and <code className="monospaced">var()</code> reads it here.</>}</p>
               <Snippet label="CSS" lines={[
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '&:not(.close) .info-label {')), lines.blank,
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '.opening-arrow::after {')), lines.blank,
