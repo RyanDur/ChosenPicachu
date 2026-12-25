@@ -5,6 +5,10 @@
   white-space: nowrap;
 }
 
+:where(.pill-glider .pill) {
+  min-block-size: var(--base-x-5);
+}
+
 .pill-glider {
   width: fit-content;
   min-inline-size: 0;
@@ -48,12 +52,9 @@
     flex: 0 1 auto;
     align-content: center;
     text-align: center;
-    min-block-size: var(--base-x-5);
     padding: 0 var(--base-x-2);
     overflow-wrap: break-word;
     cursor: pointer;
-
-    @media (pointer: coarse) { min-block-size: var(--finger-reach); }
   }
 
   .pill:has(:checked) { anchor-name: --chosen-pill; }
