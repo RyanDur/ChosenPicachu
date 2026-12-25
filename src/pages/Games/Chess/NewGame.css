@@ -125,7 +125,7 @@
     }
   }
 
-  @container dashboard-part (706px < width < 56rem) {
+  @container dashboard-part (706px < width < 70.6rem) {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-areas:
       "players players players where where where"
