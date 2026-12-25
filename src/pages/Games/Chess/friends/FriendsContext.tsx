@@ -140,9 +140,9 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
     if (words === written) return;
     tells(friendsKnown.searchWritten({search: words}));
     if (has(words)) return keep(
-      {'games-friends-search': words}, {without: chessPlaces.friendsPageNames, replace: true, flushSync: false}
+      {'games-friends-search': words}, {without: chessPlaces.friendsPageNames, replace: true}
     );
-    without(searchNames, {replace: true, flushSync: false});
+    without(searchNames, {replace: true});
   };
   const writes = (): void => {
     if (settledAt(location)) maybe(unwritten).map(text => writesTheAddress(text.trim()));

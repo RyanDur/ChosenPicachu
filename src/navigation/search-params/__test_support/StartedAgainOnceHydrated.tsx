@@ -11,7 +11,7 @@ export const StartedAgainOnceHydrated: FC = () => {
   useEffect(() => {
     if (hydrated && not(startedAgain)) {
       startAgain(true);
-      without(['demos-buckets'], {flushSync: false});
+      without(['demos-buckets']);
     }
   }, [hydrated, startedAgain, without]);
   return null;
