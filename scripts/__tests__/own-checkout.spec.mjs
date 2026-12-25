@@ -19,8 +19,8 @@ describe('the hook that keeps a session to its own checkout', () => {
   };
   const writes = file => {
     const {status, stderr} = spawnSync(hook, {
-      input: JSON.stringify({tool_name: 'Write', tool_input: {file_path: `${home}/${file}`}, scratchpad_dir: join(home, 'scratchpad')}),
-      env: {...process.env, CI: '', CLAUDE_PROJECT_DIR: join(home, 'mine'), TMPDIR: join(home, 'temporary')},
+      input: JSON.stringify({tool_name: 'Write', tool_input: {file_path: `${home}/${file}`}}),
+      env: {...process.env, CI: '', CLAUDE_PROJECT_DIR: join(home, 'mine')},
       encoding: 'utf8'
     });
     return {isRefused: status === 2, said: stderr};
@@ -30,8 +30,10 @@ describe('the hook that keeps a session to its own checkout', () => {
     clones('mine', site);
     clones('theirs', 'https://github.com/someone/site');
     clones('other-project', 'git@github.com:someone/other.git');
-    clones('temporary/mine-too', site);
-    clones('scratchpad/mine-as-well', site);
+    clones('temporary/another-clone', site);
+    clones('theirs-in-capitals', 'https://github.com/Someone/Site/');
+    clones('no-remote', site);
+    git(join(home, 'no-remote'), 'remote', 'remove', 'origin');
     mkdirSync(join(home, 'notes'));
     git(join(home, 'mine'), '-c', 'user.name=a', '-c', 'user.email=a@b.c', 'commit', '-q', '--allow-empty', '-m', 'one');
     git(join(home, 'mine'), 'worktree', 'add', '-q', join(home, 'my-worktree'));
@@ -63,12 +65,20 @@ describe('the hook that keeps a session to its own checkout', () => {
     expect(writes('my-worktree/a.ts').isRefused).toBe(false);
   });
 
-  test('should let a clone in the temporary folder through', () => {
-    expect(writes('temporary/mine-too/src/a.ts').isRefused).toBe(false);
+  test('should refuse a clone of the project in the temporary folder', () => {
+    expect(writes('temporary/another-clone/src/a.ts').isRefused).toBe(true);
   });
 
-  test('should let a clone in the session’s scratchpad through', () => {
-    expect(writes('scratchpad/mine-as-well/src/a.ts').isRefused).toBe(false);
+  test('should refuse a file in another checkout’s git folder', () => {
+    expect(writes('theirs/.git/hooks/pre-push').isRefused).toBe(true);
+  });
+
+  test('should refuse the project written in other capitals and with a closing slash', () => {
+    expect(writes('theirs-in-capitals/src/a.ts').isRefused).toBe(true);
+  });
+
+  test('should let a checkout with no remote through', () => {
+    expect(writes('no-remote/src/a.ts').isRefused).toBe(false);
   });
 
   test('should let another project through', () => {
