@@ -297,9 +297,8 @@ const namedBreakpointsRule = (primary, {
   const heights = heightsNamedIn(spacing);
   const customMedia = [...spacing.matchAll(customMediaDefinition)]
     .map(([, name, query]) => ({name, query: query.trim()}));
-  const namedFor = (query, feature) => asksAContainer(query)
-    ? [...widths, ...heights].map(({measure}) => emAsPx(measure))
-    : (asksTheHeight(feature) ? heights : widths).map(({measure}) => measure);
+  const namedFor = (query, feature) => (asksTheHeight(feature) ? heights : widths)
+    .map(({measure}) => asksAContainer(query) ? emAsPx(measure) : measure);
   const sheet = relative(theRepo, root.source?.input.file ?? '');
   const ownBreakpoints = own[sheet] ?? [];
   const queries = queriesIn(root);
