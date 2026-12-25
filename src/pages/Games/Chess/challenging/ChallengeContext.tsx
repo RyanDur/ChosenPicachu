@@ -34,7 +34,16 @@ export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
   const whenAccepted = (show: (id: string) => ReactNode): ReactNode =>
     challenges.gameAccepted(challenge).map(show).orElse(null);
 
-  return <TheChallenge.Provider value={{challenge, sends, choosesAnotherGame, choosesAFriend, whenAccepted}}>
+  const theChallenge = {
+    isAsking: challenges.isAsking(challenge),
+    said: challenges.said(challenge),
+    sends,
+    choosesAnotherGame,
+    choosesAFriend,
+    whenAccepted
+  };
+
+  return <TheChallenge.Provider value={theChallenge}>
     {children}
   </TheChallenge.Provider>;
 };

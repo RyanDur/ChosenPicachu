@@ -1,4 +1,4 @@
-import {has} from '@ryandur/sand';
+import {has, maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {ClockChoices, clockLimits, ClockUnit} from '../clock';
@@ -52,6 +52,11 @@ const limitsStillShown = ({time, added}: LimitsMet, shown: ClockChoices): Limits
   added: shown['games-added'] === clockLimits.mostSecondsAdded ? added : noLimits.added
 });
 
+const typedAmounts: readonly TypedAmount[] = ['games-time', 'games-added'];
+
+const isOwnWrite = ({unwritten}: AmountsTyped, shown: ClockChoices): boolean => has(unwritten)
+  && typedAmounts.every(amount => maybe(unwritten[amount]).map(value => value === shown[amount]).orElse(true));
+
 const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
   timeTyped: (amounts, {unit, typed}): AmountsTyped => ({
     ...amounts,
@@ -69,7 +74,11 @@ const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
     ({...amounts, emptied: [...filledIn(amounts.emptied, amount), amount]}),
   fieldLeft: (amounts): AmountsTyped => ({...amounts, emptied: []}),
   addressChanged: (amounts, {visit, shown}): AmountsTyped =>
-    ({visit, emptied: amounts.emptied, limitsMet: limitsStillShown(amounts.limitsMet, shown)}),
+    ({
+      visit,
+      emptied: isOwnWrite(amounts, shown) ? amounts.emptied : [],
+      limitsMet: limitsStillShown(amounts.limitsMet, shown)
+    }),
   limitsCleared: (amounts): AmountsTyped => ({...amounts, limitsMet: noLimits})
 });
 

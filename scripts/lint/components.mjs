@@ -247,10 +247,21 @@ const stateInAReducer = {
     messages: {
       changed: 'state that changes is held in a reducer through useReducer, with named actions; '
         + 'useState keeps only a value made once, as const [made] = useState(() => make()). '
-        + 'State an element reports about itself (loaded, focused, pointed at) lists its file in stateWithAReason'
+        + 'State an element reports about itself (loaded, focused, pointed at), or a tutorial\'s sample that keeps its '
+        + 'state where the reader would, lists its file in stateWithAReason'
     }
   },
   create(context) {
+    /**
+     * @param {any} key
+     * @param {boolean} computed
+     * @returns {string | undefined}
+     */
+    const nameOf = (key, computed) => {
+      if (not(computed)) return key.name;
+      if (key.type === 'TemplateLiteral' && key.expressions.length === 0) return key.quasis[0].value.cooked;
+      return key.value;
+    };
     const names = new Set();
     const namespaces = new Set();
     /**
@@ -267,12 +278,21 @@ const stateInAReducer = {
         names.add(specifier.local.name),
       'ImportDeclaration[source.value="react"] > :matches(ImportDefaultSpecifier, ImportNamespaceSpecifier)': specifier =>
         namespaces.add(specifier.local.name),
+      'ImportDeclaration[source.value="react"] > ImportSpecifier[imported.name="default"]': specifier =>
+        namespaces.add(specifier.local.name),
+      'VariableDeclarator[id.type="ObjectPattern"][init.type="Identifier"]': declarator => {
+        if (not(namespaces.has(declarator.init.name))) return;
+        declarator.id.properties
+          .filter(property => property.type === 'Property' && nameOf(property.key, property.computed) === 'useState'
+            && property.value.type === 'Identifier')
+          .forEach(property => names.add(property.value.name));
+      },
       CallExpression: call => {
         const {callee} = call;
         const named = callee.type === 'Identifier' && names.has(callee.name);
         const reached = callee.type === 'MemberExpression' && callee.object.type === 'Identifier'
           && namespaces.has(callee.object.name)
-          && (callee.computed ? callee.property.value : callee.property.name) === 'useState';
+          && nameOf(callee.property, callee.computed) === 'useState';
         if (named || reached) read(call);
       }
     };

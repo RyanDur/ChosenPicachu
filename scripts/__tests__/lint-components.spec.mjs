@@ -178,6 +178,21 @@ tester.run('state-in-a-reducer', components.rules['state-in-a-reducer'], {
     {name: 'should refuse useState reached through React', code: `${reactItself}\nconst [n, setN] = React.useState(0);`, errors: [{messageId: 'changed'}]},
     {name: 'should refuse useState reached through React by its name in brackets', code: `${reactItself}\nconst [n, setN] = React['useState'](0);`, errors: [{messageId: 'changed'}]},
     {
+      name: 'should refuse useState reached through React by its name in a template',
+      code: "import React from 'react';\nconst [n, setN] = React[`useState`](0);",
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState taken out of React',
+      code: `${reactItself}\nconst {useState} = React;\nconst [n, setN] = useState(0);`,
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState reached through React imported as its default',
+      code: "import {default as Kit} from 'react';\nconst [n, setN] = Kit.useState(0);",
+      errors: [{messageId: 'changed'}]
+    },
+    {
       name: 'should refuse useState reached through React imported whole',
       code: "import * as Kit from 'react';\nconst [n, setN] = Kit.useState(0);",
       errors: [{messageId: 'changed'}]
