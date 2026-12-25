@@ -32,7 +32,7 @@ export const ClockChoice: FC = () => {
       aria-labelledby={titleId}>
       <h4 className="clock-title serif sub-title bold" id={titleId}>Clock</h4>
       <LegendLook.Provider value="off-screen">
-        <PillGlider className="clock-kinds" label="The kind of clock" name="clock" choices={kinds} chosen={kind}
+        <PillGlider pills="even" className="clock-kinds" label="The kind of clock" name="clock" choices={kinds} chosen={kind}
           onChosen={chosen => chooses({'games-clock': chosen})}/>
       </LegendLook.Provider>
       <section className="clock-body">

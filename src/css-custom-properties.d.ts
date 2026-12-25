@@ -5,6 +5,8 @@ declare module 'csstype' {
   // oxlint-disable-next-line typescript/consistent-type-definitions
   interface Properties {
     '--along'?: string;
+    '--longest-words'?: number;
+    '--pill-count'?: number;
     '--stage-block-size'?: string;
     '--starts-places-right'?: number;
     '--share'?: string;
