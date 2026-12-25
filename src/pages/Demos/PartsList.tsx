@@ -6,6 +6,7 @@ import {PartsIndexLink} from './PartsIndexLink';
 import {PartLanguages} from './PartLanguages';
 import {ListedEntry} from './listedEntry';
 import {PartsEntry, partsListed} from './parts-listed';
+import './PartsIndex.css';
 
 const entryKey = ({to, heading}: Pick<PartsEntry, 'to' | 'heading'>): string => `${to}${maybe(heading).orElse('')}`;
 
