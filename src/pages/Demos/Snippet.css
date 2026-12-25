@@ -6,6 +6,7 @@
   padding: var(--padding-block) var(--padding-inline);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  overflow-x: auto;
 
   .lang {
     float: inline-end;
