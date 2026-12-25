@@ -15,7 +15,7 @@ type Created<Action extends Named, Type extends Action['type']> = {readonly type
 type Only<Given, Fields> = Given & Record<Exclude<keyof Given, keyof Fields>, never>;
 
 type Creator<Action extends Named, Type extends Action['type']> = keyof FieldsOf<Action, Type> extends never
-  ? () => Created<Action, Type>
+  ? (nothing?: undefined) => Created<Action, Type>
   : Partial<FieldsOf<Action, Type>> extends FieldsOf<Action, Type>
     ? <Given extends FieldsOf<Action, Type>>(fields?: Only<Given, FieldsOf<Action, Type>>) => Created<Action, Type>
     : <Given extends FieldsOf<Action, Type>>(fields: Only<Given, FieldsOf<Action, Type>>) => Created<Action, Type>;
@@ -30,6 +30,7 @@ type Actions = {
 };
 
 const creator = <Type extends PropertyKey>(type: Type, ..._refused: never[]) =>
-  <Fields extends object>(fields?: Fields): {readonly type: Type} & Fields => Object.assign({}, fields, {type});
+  <Fields extends object | undefined>(fields?: Fields): {readonly type: Type} & Fields =>
+    Object.assign({}, fields, {type});
 
 export const actions: Actions = {creatorsOf: () => creator};
