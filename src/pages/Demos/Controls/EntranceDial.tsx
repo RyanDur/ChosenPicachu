@@ -6,6 +6,7 @@ export const EntranceDial: FC<{name: string}> = ({name}) => {
   const {enter, change} = useControls();
   return <PillGlider label="entrance"
     name={name}
+    wraps
     choices={[
       {words: 'Above', value: 'above'},
       {words: 'Below', value: 'below'},

@@ -127,7 +127,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
       <p className="paragraph">The other way is a script call, <code className="monospaced">show()</code>, which
         opens the dialog as one more box on the page.</p>
       <p className="caption uppercase" aria-hidden="true">Open the dialog with</p>
-      <PillGlider label="Open the dialog with" name="opens-with" choices={ways} chosen={way} onChosen={choose}/>
+      <PillGlider label="Open the dialog with" name="opens-with" choices={ways} chosen={way} onChosen={choose} wraps/>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
         <section className="little-view">
