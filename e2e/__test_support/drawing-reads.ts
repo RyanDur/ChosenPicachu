@@ -2,14 +2,14 @@ import type {Locator} from '@playwright/test';
 import {maybe, not} from '@ryandur/sand';
 import type {Box} from './box';
 import {inTime} from './inTime';
+import {middleOf} from './middleOf';
+import type {Point} from './point';
 import {twoFramesLater} from './scrolling';
 import {siteFrame} from './site';
 
 export type Pressed = 'the list' | 'card B';
 
 const aPressLandsWithin = 1_000;
-
-type Point = {x: number; y: number};
 
 const overlapOf = (boxes: Box[]): Box => {
   const x = Math.max(...boxes.map(box => box.x));
@@ -27,9 +27,8 @@ const meet = (boxes: Box[]): boolean => {
 };
 
 const middleOfTheOverlap = (boxes: Box[]): Point => {
-  const {x, y, width, height} = overlapOf(boxes);
   if (not(meet(boxes))) throw new Error('the boxes never meet');
-  return {x: x + width / 2, y: y + height / 2};
+  return middleOf(overlapOf(boxes));
 };
 
 const boxesOnceAllDrawn = async (drawn: Locator[]): Promise<Box[]> => {
