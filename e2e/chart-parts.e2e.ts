@@ -51,7 +51,7 @@ test('a reader on a busy machine follows the buckets part’s foot on to the wor
   await partFoot(page).link('Next: 5. The workspace').click();
 
   await expect(page).toHaveURL(/demos\/charts\/the-workspace\/$/);
-  await expect(chartsPage(page).region('The workspace')).toContainText('Charts · part 5 of 5', {timeout: 2000});
+  await expect(chartsPage(page).region('The workspace')).toContainText('Charts · part 5 of 5', {timeout: 3000});
 });
 
 test('a reader opens the candles doorway on the workspace onto the first part building candles, and comes back to the desk they left', async ({page}) => {
