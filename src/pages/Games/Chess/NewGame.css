@@ -40,13 +40,8 @@
   }
 
   .new-game-choice {
-    inline-size: auto;
     margin-block-start: var(--room-for-a-caption);
   }
-
-  .new-game-choice .pill { padding-inline: 0; }
-
-  .new-game-level .pill { min-inline-size: 0; }
 
   .new-game-players { grid-area: players; }
 
@@ -88,8 +83,6 @@
 
   .new-game-choice:disabled {
     opacity: 0.45;
-
-    .pill { cursor: default; }
   }
 
   @media (pointer: coarse) {
