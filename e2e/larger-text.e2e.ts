@@ -1,12 +1,12 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {readersText, siteFrame} from './__test_support';
+import {readersText, siteFrame, webKitSetsNoTextSize} from './__test_support';
 
 test.use({
-  launchOptions: [({browserName}, use) => use(readersText.setTo(24, browserName)), {scope: 'worker'}]
+  launchOptions: [({browserName}, use) => use(readersText.setTo(24, browserName).orElse({})), {scope: 'worker'}]
 });
 
-test.skip(({browserName}) => browserName === 'webkit', 'Playwright\'s WebKit has no way to set the browser\'s own text size');
+test.skip(({browserName}) => browserName === 'webkit', webKitSetsNoTextSize);
 
 const pages = ['Record', 'Practice', 'Demos', 'Users', 'Gallery', 'Games'];
 
