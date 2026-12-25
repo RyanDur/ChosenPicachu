@@ -231,8 +231,17 @@ const vanilla = ['src/pages/Demos/Tables/Frame/Vanilla/**', 'src/pages/Demos/Acc
   'src/pages/Demos/Tables/Builds/WidenedColumnsTable/Vanilla/**'];
 
 const refsWithAReason = [
-  'src/banners/Banners.tsx', 'src/components/Modal/Modal.tsx', 'src/pages/Demos/Accordions/MeasuredPanel.tsx',
-  'src/pages/Demos/Controls/DialGroup.tsx', 'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx',
+  // reason (3): shows the site's banner in the top layer by showPopover(), since no attribute opens a popover
+  'src/banners/Banners.tsx',
+  // reason (1): closes the modal dialog when the page removes it, so focus goes back to the button that opened it
+  'src/components/Modal/Modal.tsx',
+  // reason (2): reads the height its panel stands at, which no event gives
+  'src/pages/Demos/Accordions/MeasuredPanel.tsx',
+  // reason (2): reads whether each dial's name and pills fit side by side
+  'src/pages/Demos/Controls/DialGroup.tsx',
+  // reasons (1) and (4): its sample calls show(), so its page does too, and it closes the dialog when the page
+  // removes it
+  'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx',
   // reason (2): a handle reads its table's measured width and floors, and asks the table's handles whether a pointer
   // is still held; no event hands the handle its table
   'src/components/DragSortableTable/useDragSortable.ts',
