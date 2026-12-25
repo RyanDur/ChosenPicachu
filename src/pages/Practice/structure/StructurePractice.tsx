@@ -20,8 +20,7 @@ export const StructurePractice: FC = () =>
       for the one behavior it adds. A data attribute attaches behavior, a class dresses, and an id locates. Those are
       the rules I hold the markup to, and the rest of this tab says what keeps each. I don’t keep them everywhere yet:
       in the tables, the dials, the chess pages and the frame’s phone popovers a script still finds an element by
-      its class. The plain
-      accordion’s script does too, on purpose, since it shows the old way.</p>
+      its class. The plain accordion’s script does too, on purpose, since it shows the old way.</p>
     <p className="paragraph">The rules come from the readers: the markup is read by more than the browser, and I write
       it for all of its readers at once. A screen reader reads it for roles, names and states, and for a way to move. On
       a long page most of its users go to the headings first: 71.6%
@@ -69,10 +68,9 @@ export const StructurePractice: FC = () =>
         page, provide each instance of that landmark with a unique label.”</a> A heading inside a section doesn’t name
       it; the section points to its heading with aria-labelledby or, where it has none, takes a label. A section with no
       name is no landmark, so a screen reader passes over it; on this site such a section groups what its parent lays
-      out together, carries a look or a sticky panel, or has a role no element has, as the banners do
-      below. The landmark elements, header, main, footer and
-      nav, come from the standard the browser makers began writing themselves in
-      the <MomentLink to="browsersTakePen">2004 moment</MomentLink>.</p>
+      out together, carries a look or a sticky panel, or has a role no element has, as the banners do below. The
+      landmark elements, header, main, footer and nav, come from the standard the browser makers began writing
+      themselves in the <MomentLink to="browsersTakePen">2004 moment</MomentLink>.</p>
     <LandmarkMap/>
     <p className="paragraph">One region on every page is a role and not an element, and that is the element rule from
       its other side: I write a role only where no element does the job. The banners are a section with
@@ -151,12 +149,10 @@ export const StructurePractice: FC = () =>
       A component in any of them writes a real element with its role and its keys, and attaches the behavior that is
       new. A component is not for wrapping an element the platform already has: that is the
       default. I keep a few wrappers that trade against it, where the trade is worth it: the menu’s Menu, Entry and
-      Item, the parts index’s PartsIndex and PartsIndexEntry, and ModalOpener, the button that opens a modal
-      dialog. Each writes one element and carries the site’s classes or attributes for it, and each
-      saves a line every time it is used,
-      and each costs the reader the doubt of whether it is a new element, which is why I say here that they are not. The
-      test for a component is to name the behavior the platform lacks. If there is none, it is a wrapper, and I use the
-      element bare.</p>
+      Item, which write one element each and carry the site’s classes for it. Each saves a line every time it is
+      used, and each costs the reader the doubt of whether it is a new element, which is why I say here that they are
+      not. The test for a component is to name the behavior the platform lacks. If there is none, it is a wrapper, and I
+      use the element bare.</p>
     <p className="paragraph">And one behavior each. When no element exists for what I need, I make one, for one
       behavior. I never make an element that does everything, what I call a swiss army element. A component that takes
       twenty
@@ -223,13 +219,12 @@ export const StructurePractice: FC = () =>
       box, <code className="monospaced">disabled</code> on a button. I write the rest by hand, where the platform has
       none. <code className="monospaced">aria-sort</code> marks which way a th’s column is sorted, because a th has no
       sort state of its own. <code className="monospaced">aria-current</code> marks the one of several that is current,
-      such as the rail’s page, a tab or a menu’s chosen
-      item. <code className="monospaced">aria-expanded</code> says that a button
-      has opened something the platform does not know is open: the Expand button on the pile of cards in the z-index
-      part <PartLink part="why-third-is-on-top"/>, the Hide parts button beside each part, and the fold on a chess
-      game’s moves. <code className="monospaced">aria-busy</code> says a table’s numbers are still on their way,
-      and <code className="monospaced">aria-pressed</code> says a toggle button is on. A chess game’s move slider reads
-      its move in words by <code className="monospaced">aria-valuetext</code>. One state I write by hand where the
+      such as the rail’s page, a tab or a menu’s chosen item. <code className="monospaced">aria-expanded</code> says
+      that a button has opened something the platform does not know is open: the Expand button on the pile of cards
+      in the z-index part <PartLink part="why-third-is-on-top"/>, the Hide parts button beside each part, and the fold
+      on a chess game’s moves. <code className="monospaced">aria-busy</code> says a table’s numbers are still on their
+      way, and <code className="monospaced">aria-pressed</code> says a toggle button is on. A chess game’s move slider
+      reads its move in words by <code className="monospaced">aria-valuetext</code>. One state I write by hand where the
       platform has its own: <code className="monospaced">aria-disabled</code> marks a control that can’t act yet. On
       a button it keeps the button in reach of the keyboard, where <code className="monospaced">disabled</code> would
       take it away. <code
@@ -240,8 +235,7 @@ export const StructurePractice: FC = () =>
       hide the lettering of a glyph, a dial’s axis label and a code sample’s language label, since the button’s, the
       dial’s or the sample’s name already says it.</p>
     <p className="paragraph">So the rule, in one line: a name, always; a role, only where no element carries the
-      meaning; a state, only where the platform has none, or where its own takes the element from the
-      keyboard.</p>
+      meaning; a state, only where the platform has none, or where its own takes the element from the keyboard.</p>
     <h3 className="paragraph bold">The styles-off test</h3>
     <p className="paragraph">The test is to read the page with the styles turned off. It should still say
       everything it means, in order, because that is what search engines, reader modes and assistive technology
@@ -257,13 +251,11 @@ export const StructurePractice: FC = () =>
         the Record a second time with every fold open, since a fold’s story is not on the page until it opens.
       </li>
       <li className="paragraph"><code className="monospaced">html-validate</code> checks every page as the browser has
-        rendered it, against its
-        recommended rules. I switch four style rules off, change two and switch one on, on
-        purpose. A group of checkboxes may
-        share a name, as radios already may, and buttons may not. An id may hold what React’s server render writes,
-        since <a className="signpost" href={repository.file('e2e/a11y.e2e.ts')}>“React's server render names its own
-          script _R_, and HTML asks only that an id hold no space”</a>. And a reference to an id, such as a
-        label’s <code className="monospaced">for</code>, must name an element that exists.
+        rendered it, against its recommended rules. I switch four style rules off, change two and switch one on, on
+        purpose. A group of checkboxes may share a name, as radios already may, and buttons may not. An id may hold what
+        React’s server render writes, since <a className="signpost" href={repository.file('e2e/a11y.e2e.ts')}>“React's
+          server render names its own script _R_, and HTML asks only that an id hold no space”</a>. And a reference to
+        an id, such as a label’s <code className="monospaced">for</code>, must name an element that exists.
       </li>
       <li className="paragraph"><a className="signpost"
         href={repository.file('src/__test_support/reading-order.ts')}><code
