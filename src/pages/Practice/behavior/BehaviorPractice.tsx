@@ -187,11 +187,11 @@ export const BehaviorPractice: FC = () =>
       getting them right a second time, and the <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink> lists
       what that cost when pages rebuilt the back button and scroll restoration by hand.</p>
     <p className="paragraph">Where the platform is new, I write a small fallback and run it only where a browser lacks
-      the feature. The site has one, in <code className="monospaced">Modal</code>, which every modal dialog uses:
-      its <code className="monospaced">closedby</code> attribute closes the dialog on a click outside, and where a
-      browser lacks that, a click handler closes it too. The feedback dialog’s buttons open and close it with invoker
-      commands, which every major browser has shipped since December 2025. I
-      write for the browsers that have them, so they get no fallback.</p>
+      the feature. The site has one, in <code className="monospaced">Modal</code>, which the site’s own modal dialogs
+      use: its <code className="monospaced">closedby</code> attribute closes the dialog on a click outside, and where a
+      browser lacks that, a click handler closes it too. Invoker commands, which open and close the feedback dialog,
+      every major browser has shipped since December 2025. I write for the browsers that have them, so they get no
+      fallback.</p>
     <p className="paragraph">Any other behavior the platform lacks, I attach with script. The plain-script build finds
       the element that needs it by a data attribute, like the tables
       demo’s <code className="monospaced">data-drag-sortable</code>, and React uses a component.</p>
@@ -259,8 +259,7 @@ export const BehaviorPractice: FC = () =>
         popover the site raises with no invoker, by <code className="monospaced">showPopover()</code>, or (4) to show
         a <code className="monospaced">dialog</code> that is not modal, by <code className="monospaced">show()</code>,
         where a tutorial’s sample calls it, so the page runs what the sample shows.”</a> The list itself
-      names the files that hold one today, each with its reason. The feedback dialog needs no ref but the
-      one <code className="monospaced">Modal</code> keeps to close it when the page removes it: its buttons open and
-      close it with invoker commands, and the one script that closes it, a click on the veil in a browser
-      without <code className="monospaced">closedby</code>, finds it from its own event.</p>
+      names the files that hold one today, each with its reason. The feedback dialog needs no ref of its own: its
+      buttons open and close it with invoker commands, the fallback above finds it from the click that closes it,
+      and <code className="monospaced">Modal</code>’s ref closes it when the page removes it.</p>
   </>;

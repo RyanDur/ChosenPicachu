@@ -68,8 +68,8 @@ export const StructurePractice: FC = () =>
       plainly: <a className="signpost" href={landmarkRegions}>“If a specific landmark role is used more than once on a
         page, provide each instance of that landmark with a unique label.”</a> A heading inside a section doesn’t name
       it; the section points to its heading with aria-labelledby or, where it has none, takes a label. A section with no
-      name is no landmark, so a screen reader passes over it; on this site such a section carries a part’s look or a
-      sticky panel, holds a row that wraps as one, or has a role no element has, as the banners do
+      name is no landmark, so a screen reader passes over it; on this site such a section groups what its parent lays
+      out together, carries a look or a sticky panel, or has a role no element has, as the banners do
       below. The landmark elements, header, main, footer and
       nav, come from the standard the browser makers began writing themselves in
       the <MomentLink to="browsersTakePen">2004 moment</MomentLink>.</p>
@@ -151,8 +151,8 @@ export const StructurePractice: FC = () =>
       A component in any of them writes a real element with its role and its keys, and attaches the behavior that is
       new. A component is not for wrapping an element the platform already has: that is the
       default. I keep a few wrappers that trade against it, where the trade is worth it: the menu’s Menu, Entry and
-      Item, which write one element each and carry the site’s classes for it, the demos’ DemoButton, which a button
-      wears so Safari lets the keyboard reach it, and ModalOpener, the button that opens a modal dialog. Each
+      Item, the parts index’s PartsIndex and PartsIndexEntry, and ModalOpener, the button that opens a modal
+      dialog. Each writes one element and carries the site’s classes or attributes for it, and each
       saves a line every time it is used,
       and each costs the reader the doubt of whether it is a new element, which is why I say here that they are not. The
       test for a component is to name the behavior the platform lacks. If there is none, it is a wrapper, and I use the
@@ -204,16 +204,16 @@ export const StructurePractice: FC = () =>
       like a link. The standard that calls a div a last resort is the one the browser makers wrote themselves, from
       the <MomentLink to="browsersTakePen">2004 moment</MomentLink> on.</p>
     <p className="paragraph">Here is what ARIA last looks like on this site. Every role it writes can be read in a
-      minute. The banners are a section with role <code className="monospaced">alert</code>, because there is no
-      alert element, and a chess game’s offer of a draw carries it too. The popover menu in the z-index
+      minute. The banners are a section with role <code className="monospaced">alert</code>, and a chess game’s
+      offer of a draw carries it too. The popover menu in the z-index
       part <PartLink part="why-the-popover-wins"/> carries no role at all. A term’s definition, the small card
       that opens from a word in a tutorial, has role <code className="monospaced">definition</code>. The Record’s period
       samples are a pre with
       role <code className="monospaced">group</code> and a name, so a screen reader can land on a sample as one thing.
       The chess pages write four more: the board drawing is an <code className="monospaced">img</code>, a side’s clock
-      a <code className="monospaced">timer</code>, the chat a <code className="monospaced">log</code>, and a link to a
-      friend’s page that can’t be followed yet keeps its <code className="monospaced">link</code> role though it has
-      no address.
+      a <code className="monospaced">timer</code>, the chat a <code className="monospaced">log</code>, and a Previous or
+      Next link on the friends list, where there is no page that way, keeps
+      its <code className="monospaced">link</code> role though it has no address.
       That is the whole list. Each role is there because no element carries that meaning.</p>
     <p className="paragraph">Names are on the places that need them: every landmark that appears more than once, the
       feedback dialog, the rail, and every button whose text is a glyph, the dismiss on a banner, the grip on a row,
@@ -222,15 +222,16 @@ export const StructurePractice: FC = () =>
       className="monospaced">open</code> on a details, <code className="monospaced">checked</code> on a
       box, <code className="monospaced">disabled</code> on a button. I write the rest by hand, where the platform has
       none. <code className="monospaced">aria-sort</code> marks which way a th’s column is sorted, because a th has no
-      sort state of its own. <code className="monospaced">aria-current</code> marks the one of several that is current:
-      the rail’s page, a tab, a menu’s chosen item. <code className="monospaced">aria-expanded</code> says that a button
+      sort state of its own. <code className="monospaced">aria-current</code> marks the one of several that is current,
+      such as the rail’s page, a tab or a menu’s chosen
+      item. <code className="monospaced">aria-expanded</code> says that a button
       has opened something the platform does not know is open: the Expand button on the pile of cards in the z-index
       part <PartLink part="why-third-is-on-top"/>, the Hide parts button beside each part, and the fold on a chess
-      game’s moves. <code className="monospaced">aria-disabled</code> marks a button that can’t act yet but keeps it in
-      reach of the keyboard, where <code className="monospaced">disabled</code> would take it
-      away. <code className="monospaced">aria-busy</code> says a table’s numbers are still on their
-      way, <code className="monospaced">aria-pressed</code> that a toggle button is on, and a chess game’s move slider
-      reads its move in words by <code className="monospaced">aria-valuetext</code>. <code
+      game’s moves. <code className="monospaced">aria-busy</code> says a table’s numbers are still on their way,
+      and <code className="monospaced">aria-pressed</code> says a toggle button is on. A chess game’s move slider reads
+      its move in words by <code className="monospaced">aria-valuetext</code>. One state I write by hand where the
+      platform has its own: <code className="monospaced">aria-disabled</code> marks a button that can’t act yet and
+      keeps it in reach of the keyboard, where <code className="monospaced">disabled</code> would take it away. <code
       className="monospaced">aria-hidden</code> hides what a screen reader should not read as prose. An
       image’s <code className="monospaced">alt</code> is its text for a screen reader. I hide each drawing whole, since
       its caption says what it shows: a drawing in the page’s markup by <code className="monospaced">aria-hidden</code>,
@@ -238,7 +239,8 @@ export const StructurePractice: FC = () =>
       hide the lettering of a glyph, a dial’s axis label and a code sample’s language label, since the button’s, the
       dial’s or the sample’s name already says it.</p>
     <p className="paragraph">So the rule, in one line: a name, always; a role, only where no element carries the
-      meaning; a state, only where the platform has none.</p>
+      meaning; a state, only where the platform has none, or where its own takes the element from the
+      keyboard.</p>
     <h3 className="paragraph bold">The styles-off test</h3>
     <p className="paragraph">The test is to read the page with the styles turned off. It should still say
       everything it means, in order, because that is what search engines, reader modes and assistive technology
@@ -255,7 +257,8 @@ export const StructurePractice: FC = () =>
       </li>
       <li className="paragraph"><code className="monospaced">html-validate</code> checks every page as the browser has
         rendered it, against its
-        recommended rules. I switch four style rules off and change three on purpose. A group of checkboxes may
+        recommended rules. I switch four style rules off, change two and switch one on, on
+        purpose. A group of checkboxes may
         share a name, as radios already may, and buttons may not. An id may hold what React’s server render writes,
         since <a className="signpost" href={repository.file('e2e/a11y.e2e.ts')}>“React's server render names its own
           script _R_, and HTML asks only that an id hold no space”</a>. And a reference to an id, such as a
