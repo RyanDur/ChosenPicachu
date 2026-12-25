@@ -62,6 +62,7 @@ export {chessGame} from './chessGame';
 export {gameChat} from './gameChat';
 export {chessDashboard} from './chessDashboard';
 export {blockStorage} from './blockStorage';
+export {busyMachine} from './busyMachine';
 export {finishedChessGame} from './finished-chess-game';
 export {withoutHttps} from './withoutHttps';
 export {friendsTab} from './friendsTab';
