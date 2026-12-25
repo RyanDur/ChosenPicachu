@@ -19,7 +19,7 @@ const lessMotion = 'If your system asks for less motion, every fold here opens a
 
 export const FoldMotionDial: FC = () => {
   const {foldMotion, change} = useControls();
-  return <DialRow label="fold motion">
+  return <DialRow>
     <PillGlider label="fold motion"
       name="fold-motion"
       choices={foldMotions}
