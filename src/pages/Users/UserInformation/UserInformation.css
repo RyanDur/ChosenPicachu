@@ -52,6 +52,7 @@
     justify-content: center;
     padding: var(--base-x-1_25);
     width: var(--base-x-25);
+    max-inline-size: 100%;
 
     .portrait {
       height: auto;
@@ -125,7 +126,7 @@
 
 @media (--narrow-window) {
   .user-information {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'title'
       'avatar'
