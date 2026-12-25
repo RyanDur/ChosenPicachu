@@ -52,7 +52,7 @@
     flex: 0 1 auto;
     align-content: center;
     text-align: center;
-    padding: 0 var(--base-x-2);
+    padding: var(--base-x-0_5) var(--base-x-2);
     overflow-wrap: break-word;
     cursor: pointer;
   }
