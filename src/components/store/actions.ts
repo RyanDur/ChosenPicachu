@@ -22,12 +22,18 @@ type Creator<Action extends Named, Type extends Action['type']> = keyof FieldsOf
     ? <Given extends AnObjectOf<Action, Type>>(fields?: Only<Given, FieldsOf<Action, Type>>) => Created<Action, Type>
     : <Given extends AnObjectOf<Action, Type>>(fields: Only<Given, FieldsOf<Action, Type>>) => Created<Action, Type>;
 
-type Refused<Action extends Named, Type> = KeepsEveryField<Member<Action, Type>> extends true
+type BuildsAnAction<Action extends Named, Type> = [Type] extends [Action['type']]
+  ? [{readonly type: Type} & FieldsOf<Action, Type>] extends [Action] ? true : false
+  : false;
+
+type Sound<Action extends Named, Type> = [KeepsEveryField<Member<Action, Type>>, BuildsAnAction<Action, Type>];
+
+type Refused<Action extends Named, Type> = Sound<Action, Type> extends [true, true]
   ? []
-  : [losesAField: never];
+  : [losesAFieldOrBuildsNoAction: never];
 
 type Actions = {
-  creatorsOf: <Action extends Named>() =>
+  creatorsOf: <Action extends Named = never>() =>
   <Type extends Action['type']>(type: Type, ...refused: Refused<Action, Type>) => Creator<Action, Type>;
 };
 
