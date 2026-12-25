@@ -1,5 +1,5 @@
 import {execFileSync, spawnSync} from 'node:child_process';
-import {mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {afterAll, beforeAll, describe, expect, test} from 'vitest';
@@ -20,7 +20,7 @@ describe('the hook that keeps a session to its own checkout', () => {
   const writes = file => {
     const {status, stderr} = spawnSync(hook, {
       input: JSON.stringify({tool_name: 'Write', tool_input: {file_path: `${home}/${file}`}}),
-      env: {...process.env, CI: '', CLAUDE_PROJECT_DIR: join(home, 'mine')},
+      env: {...process.env, CLAUDE_PROJECT_DIR: join(home, 'mine')},
       encoding: 'utf8'
     });
     return {isRefused: status === 2, said: stderr};
@@ -37,6 +37,9 @@ describe('the hook that keeps a session to its own checkout', () => {
     symlinkSync(join(home, 'theirs', 'src'), join(home, 'mine', 'link'));
     writeFileSync(join(home, 'theirs', 'src', 'a.ts'), '');
     symlinkSync(join(home, 'theirs', 'src', 'a.ts'), join(home, 'mine', 'file-link.ts'));
+    symlinkSync(join(home, 'theirs', 'src', 'gone', 'x.ts'), join(home, 'mine', 'dangling.ts'));
+    symlinkSync(join(home, 'mine', 'loop-b'), join(home, 'mine', 'loop-a'));
+    symlinkSync(join(home, 'mine', 'loop-a'), join(home, 'mine', 'loop-b'));
     mkdirSync(join(home, 'notes'));
     git(join(home, 'mine'), '-c', 'user.name=a', '-c', 'user.email=a@b.c', 'commit', '-q', '--allow-empty', '-m', 'one');
     git(join(home, 'mine'), 'worktree', 'add', '-q', join(home, 'my-worktree'));
@@ -68,8 +71,35 @@ describe('the hook that keeps a session to its own checkout', () => {
     expect(writes('mine/link/a.ts').isRefused).toBe(true);
   });
 
-  test('should refuse a file in its own that links to a file in theirs', () => {
-    expect(writes('mine/file-link.ts').isRefused).toBe(true);
+  test('should refuse a file in its own that links to a file in theirs, and say it links there', () => {
+    const {isRefused, said} = writes('mine/file-link.ts');
+
+    expect(isRefused).toBe(true);
+    expect(said).toContain(`${join(home, 'mine', 'file-link.ts')} links to ${join(home, 'theirs', 'src', 'a.ts')}`);
+  });
+
+  test('should refuse a link into a folder that is not there', () => {
+    expect(writes('mine/dangling.ts').isRefused).toBe(true);
+  });
+
+  test('should refuse a link that loops', () => {
+    expect(writes('mine/loop-a').isRefused).toBe(true);
+  });
+
+  test.runIf(existsSync(home.toUpperCase()))('should refuse another checkout written in other capitals on a disk that ignores them', () => {
+    expect(spawnSync(hook, {
+      input: JSON.stringify({tool_name: 'Write', tool_input: {file_path: `${home}/theirs/src/a.ts`.toUpperCase()}}),
+      env: {...process.env, CLAUDE_PROJECT_DIR: join(home, 'mine')},
+      encoding: 'utf8'
+    }).status).toBe(2);
+  });
+
+  test.runIf(existsSync(home.toUpperCase()))('should let its own checkout through written in other capitals on a disk that ignores them', () => {
+    expect(spawnSync(hook, {
+      input: JSON.stringify({tool_name: 'Write', tool_input: {file_path: `${home}/mine/src/a.ts`.toUpperCase()}}),
+      env: {...process.env, CLAUDE_PROJECT_DIR: join(home, 'mine')},
+      encoding: 'utf8'
+    }).status).toBe(0);
   });
 
   test('should let its own checkout through', () => {
