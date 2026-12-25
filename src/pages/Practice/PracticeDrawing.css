@@ -14,6 +14,7 @@
     block-size: auto;
   }
 
+  /* A container query reads no var(), so 480px is --drawn-width written out */
   @container (width >= calc(480px + 37.5rem)) {
     float: inline-end;
     inline-size: var(--drawn-width);
