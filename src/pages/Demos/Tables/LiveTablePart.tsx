@@ -104,7 +104,7 @@ const storePieces = <>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.between(marketActionsSource, "| {readonly type: 'tradesArrived'", 'readonly trades: readonly Trade[]}'),
       lines.blank,
-      ...carve.between(marketActionsSource, 'const action = ', 'const action = '),
+      ...carve.unit(marketActionsSource, 'const action = '),
       lines.blank,
       ...carve.between(marketActionsSource, '  tradesArrived: action(', '  tradesArrived: action(')
     ]}/></PieceCode>
