@@ -3,8 +3,8 @@ import {Maybe} from '@ryandur/sand';
 import {survey} from './survey';
 
 export type Drift = {
-  x: number;
-  y: number;
+  readonly x: number;
+  readonly y: number;
 };
 
 export type Moving = {

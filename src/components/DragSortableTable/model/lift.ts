@@ -3,9 +3,9 @@ import {Survey, survey} from './survey';
 import {Drift} from './travel';
 
 export type Flight = {
-  x: number;
-  y: number;
-  width: number;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
 };
 
 const grounded: Flight = {x: 0, y: 0, width: 0};
