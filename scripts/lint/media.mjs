@@ -274,12 +274,6 @@ const measuresIn = feature => maybe(feature.match(summedBreakpoint))
 const breakpointFeaturesIn = query => sizeFeaturesIn(query).filter(readableIn(query))
   .filter(feature => not(isAWidthInPx(query)(feature) || isAHeightInEm(query)(feature)));
 
-/**
- * @param {import('postcss').AtRule} query
- * @returns {string[]}
- */
-const breakpointsIn = query => breakpointFeaturesIn(query).flatMap(measuresIn);
-
 /** @type {import('stylelint').Rule} */
 const namedBreakpointsRule = (primary, {
   breakpointsFrom = join(theSite, 'styles', 'spacing.css'),
@@ -330,7 +324,7 @@ const namedBreakpointsRule = (primary, {
   mediaQueries.forEach(query => namesWrittenOut(mediaListOf(query), customMedia)
     .map(namedBreakpointsMessages.writtenOut)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
-  const broken = queries.flatMap(breakpointsIn);
+  const broken = queries.flatMap(query => sizeFeaturesIn(query).filter(readableIn(query)).flatMap(measuresIn));
   ownBreakpoints.filter(listed => not(broken.includes(listed))).forEach(listed =>
     stylelint.utils.report({
       ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.unused(listed)

@@ -286,6 +286,10 @@ describe('chosen/named-breakpoints', () => {
     ]);
   });
 
+  it('should ask only for the unit of an own breakpoint a media query writes in px', async () => {
+    expect(await lineWarnings('@media (width < 870px) {}', ['870px'])).toEqual([expect.stringContaining('870px) is in px')]);
+  });
+
   it('should refuse an own breakpoint the sheet no longer breaks at', async () => {
     expect(await lineWarnings('@media (width <= 37.5em) {}', ['92ch'])).toHaveLength(1);
   });
