@@ -14,7 +14,7 @@
     block-size: auto;
   }
 
-  @container (width >= 855px) {
+  @container (width >= calc(480px + 37.5rem)) {
     float: inline-end;
     inline-size: var(--drawn-width);
     margin-inline-start: var(--base-x-3);
