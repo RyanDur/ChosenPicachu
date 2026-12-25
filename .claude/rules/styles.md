@@ -56,7 +56,7 @@ How things show is the Presentation concern, `src/pages/Practice/presentation/Pr
 
 ## Browsers
 
-- A sheet uses only what the current browsers support, desktop and phone: the list `supportedBrowsers` in `stylelint.config.cjs` names. stylelint's `plugin/no-unsupported-browser-features` checks every sheet against caniuse's data through doiuse. Why: Ryan, 2026-11-27, "add the stylelint browser support check".
+- A sheet uses only what the current browsers support, desktop and phone: the list `supportedBrowsers` in `stylelint.config.cjs` names, with the reason for its Android entries beside them. stylelint's `plugin/no-unsupported-browser-features` checks every sheet against caniuse's data through doiuse. Why: Ryan, 2026-11-27, "add the stylelint browser support check".
 - The versions are read from the `caniuse-lite` locked in `package-lock.json`, so bumping the lock can turn the lint red on a pull request that touched no CSS.
 - Partial support is reported too, since passing it can hide a missing feature in the same rule.
 - A feature goes in `unneededWhereUnsupported` only when the browser that lacks it has no use for it, such as a cursor on a phone, and in `missingOnlyInPartsUnused` only when the part a browser lacks is one the site never uses. Each list says why beside each entry. An entry in the second list is read again whenever a sheet first writes another part of its feature, since the lint stays quiet about that part, and a version named in a reason is read again when the lock moves.
