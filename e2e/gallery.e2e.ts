@@ -991,17 +991,18 @@ test.describe('a keyboard reader at a desk', {tag: '@desktop'}, () => {
 });
 
 test.describe('a reader on a phone, while another museum has not answered', {tag: '@iPhone'}, () => {
-  test('shows one loading bar until the wall\'s first piece, then none', async ({page}) => {
+  test('shows one loading bar until the wall\'s first piece, then none while the piece waits for its picture', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.holdTheArtInstitute();
     const wall = await gallery.holdTheWall();
+    await gallery.holdEveryPicture();
     await page.goto('gallery?gallery-tab=vam');
     await wall.asked;
     await expect(gallery.loadingBars).toHaveCount(1);
 
     wall.hang();
 
-    await expect(gallery.firstPiece).toBeVisible();
+    await expect(gallery.loadingSignOn(gallery.firstPiece)).toBeVisible();
     await expect(gallery.loadingBars).toHaveCount(0);
   });
 });
