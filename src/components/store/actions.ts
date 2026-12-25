@@ -14,11 +14,13 @@ type FieldsOf<Action extends Named, Type extends Action['type']> = Omit<Member<A
 
 type Created<Action extends Named, Type extends Action['type']> = {readonly type: Type} & FieldsOf<Action, Type>;
 
+type Only<Given, Fields> = Given & Record<Exclude<keyof Given, keyof Fields>, never>;
+
 type Creator<Action extends Named, Type extends Action['type']> = keyof FieldsOf<Action, Type> extends never
   ? () => Created<Action, Type>
   : Partial<FieldsOf<Action, Type>> extends FieldsOf<Action, Type>
-    ? (fields?: FieldsOf<Action, Type>) => Created<Action, Type>
-    : (fields: FieldsOf<Action, Type>) => Created<Action, Type>;
+    ? <Given extends FieldsOf<Action, Type>>(fields?: Only<Given, FieldsOf<Action, Type>>) => Created<Action, Type>
+    : <Given extends FieldsOf<Action, Type>>(fields: Only<Given, FieldsOf<Action, Type>>) => Created<Action, Type>;
 
 type OneAction<Action extends Named, Type> = One<Member<Action, Type>> extends true
   ? []
