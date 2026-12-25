@@ -113,7 +113,7 @@ export const TestApp: FC<Props> = ({
             <PagePaints.Provider value={window}>
               <ThePage.Provider value={page}>
                 <SettledAt.Provider value={settledAt}>
-                  <RouterProvider router={memory} flushSync={redraw.atOnce} onError={report}/>
+                  <RouterProvider router={memory} flushSync={redraw.atOnce} useTransitions={false} onError={report}/>
                 </SettledAt.Provider>
               </ThePage.Provider>
             </PagePaints.Provider>

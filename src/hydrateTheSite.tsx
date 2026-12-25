@@ -34,7 +34,9 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
       <PagePaints.Provider value={window}>
         <ThePage.Provider value={window}>
           <SettledAt.Provider value={settledAt}>
-            <RouterProvider router={router} flushSync={drawAtOnce} onError={logError}/>
+            {/* every update a live feed sends throws away a move drawn in a transition,
+              so a busy page could hold the old one for seconds */}
+            <RouterProvider router={router} flushSync={drawAtOnce} useTransitions={false} onError={logError}/>
           </SettledAt.Provider>
         </ThePage.Provider>
       </PagePaints.Provider>
