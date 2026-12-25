@@ -21,7 +21,6 @@ const structure = [
   'stroke-width', 'vector-effect', 'stroke-dasharray', 'stroke-linejoin', 'stroke-linecap'
 ];
 
-// A container query in rem is listed here in px at the root's 10px, the way chosen/named-breakpoints reads the sheet.
 const ownBreakpoints = {
   'src/components/PillGlider/PillGlider.css': ['24.375em', '26.875em', '630px'],
   'src/pages/Demos/Charts/ChartDesk.css': ['870px'],
