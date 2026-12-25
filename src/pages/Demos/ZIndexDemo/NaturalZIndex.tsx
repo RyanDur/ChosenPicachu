@@ -21,7 +21,7 @@ export const NaturalZIndex: FC = () => {
     <figure className="natural-z-index field">
       <button type="button" className="button primary" aria-expanded={not(isCollapsed)} aria-controls="z-index-pile"
         disabled={not(hydrated)} onClick={isCollapsed ? expand : collapse}>{isCollapsed ? 'Expand' : 'Collapse'}</button>
-      <PillGlider label="card raised" name="card-raised" choices={cardsToRaise} chosen={raised} onChosen={raise}/>
+      <PillGlider label="card raised" name="card-raised" choices={cardsToRaise} chosen={raised} onChosen={raise} wraps/>
       <ol id="z-index-pile" className="demo-container">
         <li className={pileCardClasses('first')}>First</li>
         <li className={pileCardClasses('second')}>Second</li>

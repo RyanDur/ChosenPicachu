@@ -22,7 +22,7 @@ const structure = [
 ];
 
 const ownBreakpoints = {
-  'src/components/PillGlider/PillGlider.css': ['24.375em', '26.875em', '630px'],
+  'src/components/PillGlider/PillGlider.css': ['24.375em', '26.875em'],
   'src/pages/Demos/Charts/ChartDesk.css': ['870px'],
   'src/pages/Demos/DemoTabs.css': ['47.5em'],
   'src/pages/Demos/PageWithParts.css': ['16em', '44em', '22em'],
