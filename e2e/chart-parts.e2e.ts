@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chartsPage, partFoot, pillSwitch, siteFrame} from './__test_support';
+import {chartsPage, demosPage, partFoot, pillSwitch, siteFrame} from './__test_support';
 
 test('a desk reader follows Open a socket from the panel beside the first part to the Open a socket part', {tag: '@desktop'}, async ({page}) => {
   await page.goto('demos/charts/');
@@ -9,17 +9,17 @@ test('a desk reader follows Open a socket from the panel beside the first part t
   await chartsPage(page).partLink('Open a socket').click();
 
   await expect(page).toHaveURL(/demos\/charts\/open-a-socket\/$/);
-  await expect(page.getByRole('region', {name: 'Open a socket'})).toBeVisible();
+  await expect(chartsPage(page).region('Open a socket')).toBeVisible();
 });
 
 test('a desk reader goes from the first part to the Tables tab by its tab', {tag: '@desktop'}, async ({page}) => {
   await page.goto('demos/charts/');
   await siteFrame(page).hydrated();
 
-  await page.getByRole('navigation', {name: 'demos'}).getByRole('link', {name: 'Tables', exact: true}).click();
+  await demosPage(page).tab('Tables').click();
 
   await expect(page).toHaveURL(/demos\/tables\/$/);
-  await expect(page.getByRole('heading', {name: 'Demos Tables', level: 1})).toBeVisible();
+  await expect(siteFrame(page).title).toHaveAccessibleName('Demos Tables');
 });
 
 test('a reader on the first chart part’s page follows its foot back to the drag sort tab', async ({page}) => {
@@ -38,9 +38,9 @@ test('a reader at the end of the buckets part follows its foot on to the workspa
   await partFoot(page).link('Next: 5. The workspace').click();
 
   await expect(page).toHaveURL(/demos\/charts\/the-workspace\/$/);
-  await expect(page.getByRole('region', {name: 'The workspace'})).toContainText('Charts · part 5 of 5');
+  await expect(chartsPage(page).region('The workspace')).toContainText('Charts · part 5 of 5');
   await expect(partFoot(page).link('Previous: 4. Group trades into buckets, and let the script set the numbers')).toBeVisible();
-  await expect(page.getByRole('region', {name: 'A desk of charts, kept in the address'})).toBeVisible();
+  await expect(chartsPage(page).region('A desk of charts, kept in the address')).toBeVisible();
 });
 
 test('a reader opens the candles doorway on the workspace onto the first part building candles, and comes back to the desk they left', async ({page}) => {
