@@ -187,9 +187,10 @@ export const BehaviorPractice: FC = () =>
       getting them right a second time, and the <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink> lists
       what that cost when pages rebuilt the back button and scroll restoration by hand.</p>
     <p className="paragraph">Where the platform is new, I write a small fallback and run it only where a browser lacks
-      the feature. The site has one, in the feedback dialog: its <code className="monospaced">closedby</code> attribute
-      closes it on a click outside, and where a browser lacks that, a click handler closes it too. Its
-      buttons open and close it with invoker commands, which every major browser has shipped since December 2025. I
+      the feature. The site has one, in <code className="monospaced">Modal</code>, which every modal dialog uses:
+      its <code className="monospaced">closedby</code> attribute closes the dialog on a click outside, and where a
+      browser lacks that, a click handler closes it too. The feedback dialog’s buttons open and close it with invoker
+      commands, which every major browser has shipped since December 2025. I
       write for the browsers that have them, so they get no fallback.</p>
     <p className="paragraph">Any other behavior the platform lacks, I attach with script. The plain-script build finds
       the element that needs it by a data attribute, like the tables
@@ -257,16 +258,9 @@ export const BehaviorPractice: FC = () =>
         element’s own details, such as its measured size, when nothing else gives them, such as an event, (3) to show a
         popover the site raises with no invoker, by <code className="monospaced">showPopover()</code>, or (4) to show
         a <code className="monospaced">dialog</code> that is not modal, by <code className="monospaced">show()</code>,
-        where a tutorial’s sample calls it, so the page runs what the sample shows.”</a> Five files are on the list
-      today. <code className="monospaced">MeasuredPanel</code> reads the height its panel stands at,
-      and <code className="monospaced">DialGroup</code> reads whether each dial’s name and pills fit side by side, both
-      for the second reason. <code className="monospaced">Banners</code>, for the third, shows the site’s banner in the
-      top layer when a trouble arrives. <code className="monospaced">Modal</code> holds the feedback dialog, which opens
-      as a modal, for the first: it closes the dialog when the page removes
-      it. <code className="monospaced">TheQuestionThatHoldsThePage</code>, the Z-index tab’s dialog exhibit, holds the
-      dialog it opens, for the first and the fourth: its sample calls <code className="monospaced">show()</code>, so its
-      page does too, and it closes the dialog when the page removes it. The feedback dialog needs no other ref: its
-      buttons open and close it with invoker commands, and the two scripts that close it each find it from their own
-      event, a click on the veil in a browser without <code className="monospaced">closedby</code> and the form’s submit
-      after a note is sent.</p>
+        where a tutorial’s sample calls it, so the page runs what the sample shows.”</a> The list itself
+      names the files that hold one today, each with its reason. The feedback dialog needs no ref but the
+      one <code className="monospaced">Modal</code> keeps to close it when the page removes it: its buttons open and
+      close it with invoker commands, and the one script that closes it, a click on the veil in a browser
+      without <code className="monospaced">closedby</code>, finds it from its own event.</p>
   </>;

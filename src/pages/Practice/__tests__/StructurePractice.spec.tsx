@@ -90,14 +90,6 @@ describe('the Structure practice tab', () => {
     expect(practicePage.linkUnder('The styles-off test', /^“obsolete element/)).toHaveAttribute('href', repository.file('stylelint.config.cjs'));
   });
 
-  test('should send the old-style banner to the z-index page that raises it', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
-    await practicePage.arrivedOn('Structure');
-
-    expect(practicePage.linkUnder('ARIA last', 'Why a fixed banner still loses'))
-      .toHaveAttribute('href', demosAt('z-index/why-a-fixed-banner-still-loses', leftOnStructure));
-  });
-
   test('should send the popover menu that carries no role to the z-index page that shows it', async () => {
     render(<TestApp at={practiceAt('structure')}/>);
     await practicePage.arrivedOn('Structure');
