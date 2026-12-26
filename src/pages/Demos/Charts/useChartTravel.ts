@@ -1,4 +1,4 @@
-import {DragEvent, KeyboardEvent, useReducer} from 'react';
+import {DragEvent, KeyboardEvent, useEffect, useEffectEvent, useReducer} from 'react';
 import {classes} from '@components';
 import {crossing} from '../DragAndDrop';
 import {chartTravel} from './chart-travel';
@@ -12,7 +12,13 @@ type Travel = {
 
 export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
   const [carry, dispatch] = useReducer(chartTravel.reduce, chartTravel.initial);
-  const {armed, aloft, pointerYAtLastSeat, heldHeight, pushed} = carry;
+  const {armed, aloft, pointerYAtLastSeat, heldHeight, pushed, seated} = carry;
+  const seatings = seated.map(({count}) => count).orElse(0);
+  const seatsTheCarriedChart = useEffectEvent(() =>
+    seated.map(({held, to}) => onSeated(held, to, {replace: true})));
+  useEffect(() => {
+    seatsTheCarriedChart();
+  }, [seatings]);
 
   const isArmed = (at: number) => armed.map(gripped => gripped === at).orElse(false);
 
@@ -32,15 +38,6 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
     dispatch(chartTravelChange.lifted({at, pointer: event.pageY, height}));
   };
 
-  const swap = (held: number, to: number, pointer: number) => {
-    const swapped = chartTravelChange.swapped({held, to, pointer});
-    const moved = chartTravel.reduce(carry, swapped).aloft.map(at => at !== held).orElse(false);
-    if (moved) {
-      dispatch(swapped);
-      onSeated(held, to, {replace: true});
-    }
-  };
-
   const travel = (event: DragEvent<HTMLElement>) => {
     event.preventDefault();
     event.dataTransfer.dropEffect = 'move';
@@ -50,7 +47,7 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
       if (to === held || to < 0 || to >= seats) {
         return;
       }
-      swap(held, to, pointer);
+      dispatch(chartTravelChange.swapped({held, to, pointer}));
     });
   };
 

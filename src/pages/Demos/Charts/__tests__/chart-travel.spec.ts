@@ -20,3 +20,25 @@ describe('a chart carried past its neighbor', () => {
     expect(back.aloft.orElse(-1)).toBe(0);
   });
 });
+
+describe('the seats a carried chart takes', () => {
+  test('each seat is recorded with the chart it moved, where it went, and how many seats came before', () => {
+    const twice = chartTravel.reduce(chartTravel.reduce(carriedDown, chartTravelChange.settled()),
+      chartTravelChange.swapped({held: 1, to: 2, pointer: 160}));
+
+    expect(twice.seated.orElse({held: -1, to: -1, count: 0})).toEqual({held: 1, to: 2, count: 2});
+  });
+
+  test('a second swap from the seat the chart already left is refused', () => {
+    const stale = chartTravel.reduce(chartTravel.reduce(carriedDown, chartTravelChange.settled()),
+      chartTravelChange.swapped({held: 0, to: 1, pointer: 130}));
+
+    expect(stale.seated.map(({count}) => count).orElse(0)).toBe(1);
+  });
+
+  test('a swap refused while the neighbor is on its way records no seat', () => {
+    const refused = chartTravel.reduce(carriedDown, chartTravelChange.swapped({held: 1, to: 0, pointer: 100}));
+
+    expect(refused.seated).toBe(carriedDown.seated);
+  });
+});
