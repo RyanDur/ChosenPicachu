@@ -12,8 +12,6 @@ export type WhyStopped = Exclude<WhyNotKnown, 'unreadable' | 'signInEnded'>;
 export type WhyUnanswered = WhyStopped | WhyNotSeen;
 
 type Listing =
-  | {readonly type: 'unasked'}
-  | {readonly type: 'wanted'}
   | {readonly type: 'asking'}
   | {readonly type: 'listed'; readonly listed: FriendsListed}
   | {readonly type: 'notListed'; readonly why: WhyMissing};
@@ -45,7 +43,6 @@ type SearchField = {readonly visit: string; readonly unwritten?: string; readonl
 export type FriendsKnown = {
   readonly player: string;
   readonly listing: Listing;
-  readonly timesWanted: number;
   readonly lastPlayed: ReadonlyMap<string, LastPlayed>;
   readonly whyStopped: Maybe<WhyStopped>;
   readonly seen: ReadonlyMap<string, Seen>;
@@ -60,7 +57,6 @@ export type FriendsKnown = {
 };
 
 export type Change =
-  | {readonly type: 'wanted'}
   | {readonly type: 'asked'}
   | {readonly type: 'listed'; readonly listed: FriendsListed}
   | {readonly type: 'notListed'; readonly why: WhyMissing}
@@ -95,7 +91,7 @@ const nothingSearched = (): Pick<
 > => ({finding: nothing(), rated: new Map(), whyNotRated: nothing(), following: nobodyFollowed, timesFollowed: 0});
 
 const atFirst = (player: string): FriendsKnown => ({
-  player, listing: {type: 'unasked'}, timesWanted: 0, lastPlayed: new Map(), whyStopped: nothing(), unanswered: [],
+  player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing(), unanswered: [],
   searchField: {visit: ''},
   ...nobodySeen(), ...nothingSearched()
 });
@@ -131,15 +127,9 @@ const followed = (known: FriendsKnown, name: string): FriendsKnown => ({
 const keptThroughItsOwnWrite = ({unwritten, writing}: SearchField, written: string): Pick<SearchField, 'unwritten'> =>
   writing === written ? {unwritten} : {};
 
-const noAskForTheField = ({listing, timesWanted}: FriendsKnown): boolean =>
-  listing.type === 'unasked' || (listing.type === 'notListed' && listing.why === 'silent')
-  || (listing.type === 'asking' && timesWanted === 0);
-
 const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>(['following', 'followed']);
 
 const changed = reducers.from<FriendsKnown, Change>({
-  wanted: (known): FriendsKnown =>
-    noAskForTheField(known) ? {...known, listing: {type: 'wanted'}, timesWanted: known.timesWanted + 1} : known,
   asked: (known): FriendsKnown => ({...known, listing: {type: 'asking'}, whyStopped: nothing()}),
   listed: (known, {listed}): FriendsKnown => ({...known, listing: {type: 'listed', listed}}),
   notListed: (known, {why}): FriendsKnown => ({...known, listing: {type: 'notListed', why}}),
@@ -241,7 +231,6 @@ export const friendsKnown = {
   nextToAskAbout,
   yetToSee,
   told: (player: string, friendChange: Change): FriendsChange => ({player, change: friendChange}),
-  wanted: change('wanted'),
   asked: change('asked'),
   listed: change('listed'),
   notListed: change('notListed'),

@@ -4,6 +4,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {newGame} from '../Chess/__test_support/newGame';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {keptGames} from '../Chess/kept';
+import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 
 const onePlayer = `${Paths.games}?games-players=1`;
@@ -15,6 +16,8 @@ const signedIn = async () => {
 };
 
 const keptIn = (browser: FreshBrowser) => keptGames.readFrom(browser.tab()).map(({games}) => games).orElse([]);
+
+beforeEach(() => followedPlayers.areAt([]));
 
 describe('choosing a new game', () => {
   test('should be for two players, at level 3 with either color, until the player chooses', async () => {

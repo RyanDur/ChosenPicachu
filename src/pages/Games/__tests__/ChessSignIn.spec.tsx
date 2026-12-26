@@ -1,11 +1,14 @@
 import {waitFor} from '@testing-library/react';
 import {heldClock} from '@__test_support/heldClock';
 import {Paths} from '@navigation';
+import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 
 const openGame = `${Paths.games}?games-board=kept#chess-game`;
 
 const fullSaid = 'This browser has no more room to keep your sign-in. Remove a game, or sign in without keeping it.';
+
+beforeEach(() => followedPlayers.areAt([]));
 
 describe('signing in with Lichess', () => {
   test('should send the player to Lichess', async () => {

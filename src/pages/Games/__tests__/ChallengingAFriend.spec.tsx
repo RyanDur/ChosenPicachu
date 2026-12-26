@@ -430,60 +430,45 @@ describe('challenging a friend from the New game card', () => {
 });
 
 describe('the names in the player’s list, on the New game card', () => {
-  test('should be asked for when the player goes to the field after leaving the Friends tab mid-request', async () => {
-    const {next} = followedPlayers.areHeld();
+  test('should be asked for while a game for two players is chosen', async () => {
     await signIn.signsIn(true);
-    await friendsTab.opens('Friends');
-    const dropped = await next();
-    await friendsTab.opens('Games');
 
-    await newGame.goesToTheFriendField();
-
-    expect(dropped.isDropped()).toBe(true);
-    (await next(2)).lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori', 1498)]));
-    await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori']));
+    await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori', 'tom_vale']));
   });
 
-  test('should be asked for again at the field after Lichess did not send them', async () => {
-    const {next} = followedPlayers.areHeld();
-    await signIn.signsIn(true);
-    await newGame.goesToTheFriendField();
-    (await next()).lets(new Response(null, {status: 500}));
-    await newGame.leavesTheFriendField();
+  test('should not be asked for in a game against the computer, though the address names a friend', async () => {
+    const {asked} = followedPlayers.areHeld();
+    const browser = signIn.siteBrowser();
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp', ['board:play', 'follow:read']);
+    signIn.gamesAt(`${Paths.games}?games-players=1&games-friend=iris_mori`, signIn.asItIs, browser);
 
-    await newGame.goesToTheFriendField();
-
-    (await next(2)).lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori', 1498)]));
-    await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori']));
+    expect(await newGame.startButton()).toBeVisible();
+    expect(asked()).toEqual([]);
   });
 
-  test('should not be asked for again at the field after Lichess refused to show them', async () => {
+  test('should be asked for once a visit', async () => {
     const {asked, next} = followedPlayers.areHeld();
     await signIn.signsIn(true);
-    await newGame.goesToTheFriendField();
-    (await next()).lets(new Response(null, {status: 403}));
-    await newGame.leavesTheFriendField();
+    (await next()).lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori', 1498)]));
+    await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori']));
+    await newGame.forOnePlayer();
 
-    await newGame.goesToTheFriendField();
+    await newGame.forTwoPlayers();
 
     expect(asked()).toHaveLength(1);
   });
 
-  test('should not be asked for when the player goes to the closed field of a game against the computer', async () => {
-    const {asked} = followedPlayers.areHeld();
+  test('should be asked for again when the player leaves the Friends tab mid-request', async () => {
+    const {next} = followedPlayers.areHeld();
     await signIn.signsIn(true);
-    await newGame.forOnePlayer();
+    await friendsTab.opens('Friends');
+    const dropped = await next(2);
 
-    await newGame.goesToTheFriendField();
+    await friendsTab.opens('Games');
 
-    expect(asked()).toHaveLength(0);
-  });
-
-  test('should be suggested once the player goes to the friend’s field', async () => {
-    await signIn.signsIn(true);
-    await newGame.goesToTheFriendField();
-
-    await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori', 'tom_vale']));
+    expect(dropped.isDropped()).toBe(true);
+    (await next(3)).lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori', 1498)]));
+    await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori']));
   });
 
   test('should be asked for again when the Friends tab opens after Lichess did not send them', async () => {
@@ -491,39 +476,12 @@ describe('the names in the player’s list, on the New game card', () => {
     followedPlayers.areAround({});
     followedPlayers.playedAt({});
     await signIn.signsIn(true);
-    await newGame.goesToTheFriendField();
     (await next()).lets(new Response(null, {status: 500}));
 
     await friendsTab.opens('Friends');
     (await next(2)).lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori', 1498)]));
 
     expect(await friendsTab.row('iris_mori')).toBeVisible();
-  });
-
-  test('should not be asked for until the player goes to the friend’s field', async () => {
-    const {asked} = followedPlayers.areHeld();
-    const browser = signIn.siteBrowser();
-    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp', ['board:play', 'follow:read']);
-    signIn.gamesAt(Paths.games, signIn.asItIs, browser);
-
-    expect(await newGame.startHere()).toBeVisible();
-    expect(asked()).toEqual([]);
-  });
-
-  test('should be asked for once when the player goes to the friend’s field', async () => {
-    const {asked, next} = followedPlayers.areHeld();
-    const browser = signIn.siteBrowser();
-    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp', ['board:play', 'follow:read']);
-    signIn.gamesAt(Paths.games, signIn.asItIs, browser);
-
-    await newGame.goesToTheFriendField();
-    (await next()).lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori', 1498)]));
-    await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori']));
-    await newGame.leavesTheFriendField();
-
-    await newGame.goesToTheFriendField();
-
-    expect(asked()).toHaveLength(1);
   });
 
   test('should not hold back a player who has not let the site read them', async () => {

@@ -56,8 +56,8 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const listed = friendsKnown.listedIn(known);
   const mayRead = friendsPermission('follow:read') === 'given';
   const mayAsk = isShown && mayRead;
-  const {friend: named} = useNewGame();
-  const mayAskForTheList = mayRead && (isShown || known.timesWanted > 0 || has(named.trim()));
+  const {players} = useNewGame();
+  const mayAskForTheList = mayRead && (isShown || players === '2');
   const location = useLocation();
   const {key: visit} = location;
   const settledAt = useSettledAt();
@@ -150,8 +150,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const clearsTheSearch = useEffectEvent(writes);
 
   useEffect(
-    () => mayAskForTheList ? asked.untilLeaving(asksForTheList) : undefined,
-    [player, mayAskForTheList, isShown, known.timesWanted]
+    () => mayAskForTheList ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAskForTheList, isShown]
   );
   useEffect(() => mayAsk
     ? () => dispatch(friendsKnown.told(player, friendsKnown.tabLeft()))
@@ -167,8 +166,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const types = (text: string): void => tells(friendsKnown.typed({text}));
 
   return <TheFriends.Provider value={{
-    known, typed, search, isWritten, page, follow, types, leavesTheSearch: writes,
-    wantsTheList: () => tells(friendsKnown.wanted())
+    known, typed, search, isWritten, page, follow, types, leavesTheSearch: writes
   }}>
     {children}
   </TheFriends.Provider>;

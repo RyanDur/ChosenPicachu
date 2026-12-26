@@ -14,7 +14,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const id = useId();
   const namesId = useId();
   const signInFirstId = useId();
-  const {names, wantsTheList} = useListedFriends();
+  const {names} = useListedFriends();
   const {players} = useNewGame();
   const {friend, types, leavesTheField} = useNewGameFriend();
   const {choosesAnotherGame} = useChallenge();
@@ -45,7 +45,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
       form={isSendable ? form : undefined}
       aria-describedby={needsSigningIn ? signInFirstId : undefined}
       value={friend} onChange={event => typesOver(event.currentTarget.value)}
-      onFocus={isOpen ? wantsTheList : undefined} onBlur={leavesTheField}/>
+      onBlur={leavesTheField}/>
     <datalist id={namesId}>{names.map(name => <option key={name} value={name}/>)}</datalist>
   </>;
   return <>
