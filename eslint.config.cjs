@@ -236,9 +236,6 @@ const refsWithAReason = [
   // reasons (1) and (4): its sample calls show(), so its page does too, and it closes the dialog when the page
   // removes it
   'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx',
-  // reason (2): a handle reads its table's measured width and floors, and asks the table's handles whether a pointer
-  // is still held; no event hands the handle its table
-  'src/components/DragSortableTable/useDragSortable.ts',
   // reason (2): while the moves play, the card measures where its list, the list's head and the move shown are;
   // no event hands it over as each move is played
   'src/pages/Games/Chess/MovesCard.tsx'
@@ -310,10 +307,8 @@ const owedClassLookups = [
   'src/pages/Games/Chess/usePlaceInTheChat.ts'
 ];
 const owedReactLookups = [
-  'src/components/DragSortableTable/captured.ts',
   'src/components/DragSortableTable/model/arrows.ts',
   'src/components/DragSortableTable/model/lift.ts',
-  'src/components/DragSortableTable/model/shares.ts',
   'src/components/DragSortableTable/model/survey.ts',
   'src/components/useShownOnApproach.ts',
   'src/feedback/Feedback.tsx',
