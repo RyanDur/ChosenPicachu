@@ -65,8 +65,8 @@
     @media (pointer: coarse) { --least-pill: max(calc(var(--longest-words) * 1ch + var(--base-x-2)), var(--finger-reach)); }
 
     width: auto;
-
-    .pill { flex: 1 1 calc((var(--one-row) - 100%) * 999); }
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(var(--least-pill), (var(--one-row) - 100%) * 999, 100%), 1fr));
   }
 
   .pill:has(:checked) { anchor-name: --chosen-pill; }
