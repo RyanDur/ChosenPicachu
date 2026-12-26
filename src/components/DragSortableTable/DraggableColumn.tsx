@@ -5,6 +5,8 @@ import {useHeaderEvents} from './useHeaderEvents';
 import {useTableDispatch} from './useTableDispatch';
 import {useTableNow} from './useTableNow';
 import {useTableRead} from './useTableRead';
+import {useSelfMeasured} from './useSelfMeasured';
+import {selfMeasures} from './selfMeasures';
 import {
   arrangements,
   arrows,
@@ -47,6 +49,8 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const settling = useTableRead(tableReads.settlingOfColumnIn(column, order));
   const travels = useTableRead(tableReads.columnTravels(column));
   const movable = useHydrated() && travels;
+  const measuredHeader = useSelfMeasured(selfMeasures.header, column);
+  const measuredName = useSelfMeasured(selfMeasures.name, column);
 
   const landed = (landing: readonly string[]): void => {
     maybe(onColumnLanded).map(tellLanded => tellLanded({column, order: landing}));
@@ -77,7 +81,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     settling.map(settled => dispatch(tableActions.dropped({carry: {type: 'column', held: column}, from: settled, landing: {name: column, order}})));
   };
 
-  return <th {...th}
+  return <th {...th} ref={measuredHeader}
     data-column={column}
     className={classes.of(
       className, ...looks.headerCell, ...looks.headerNeeds(movable, width),
@@ -97,7 +101,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
       '--share': width.map(shares.width).orElse(undefined),
       ...looks.placement({seat, drift, settlingFrom, shove: shoved})
     }}>
-    <span className="ellipsis">{data.label}</span>
+    <span ref={measuredName} className="ellipsis">{data.label}</span>
     {children}
   </th>;
 };

@@ -4,51 +4,13 @@ const SLIMMEST = 5;
 
 export type ColumnWidths = Readonly<Record<string, number>>;
 
-const measuredWidths = (keys: readonly string[], table: HTMLTableElement): ColumnWidths => {
-  const widths = [...table.querySelectorAll('thead th')].map(header => header.getBoundingClientRect().width);
-  const total = widths.reduce((sum, width) => sum + width, 0);
-  return keys.reduce<ColumnWidths>((measured, key, at) =>
-    ({...measured, [key]: maybe(widths[at]).orElse(0) / (total || 1) * 100}), {});
-};
-
-const pixels = (length: string): number => parseFloat(length) || 0;
-
-const controlsWidth = (header: Element): number => {
-  const {borderInlineStartWidth, borderInlineEndWidth} = getComputedStyle(header);
-  return [...header.querySelectorAll(':scope > button')].reduce((sum, control) => sum + control.getBoundingClientRect().width, 0) +
-    pixels(borderInlineStartWidth) + pixels(borderInlineEndWidth);
-};
-
-const paddedWidth = (header: Element): number => {
-  const {paddingInlineStart, paddingInlineEnd, borderInlineStartWidth, borderInlineEndWidth} = getComputedStyle(header);
-  return pixels(paddingInlineStart) + pixels(paddingInlineEnd) + pixels(borderInlineStartWidth) +
-    pixels(borderInlineEndWidth);
-};
-
 // scrollWidth rounds to the nearest pixel, so a laid-out name can need up to half a pixel more than it reports.
 const withRoundingRoom = (width: number): number => width && width + 1;
-
-const nameWidth = (header: Element): number =>
-  Math.max(0, ...[...header.querySelectorAll(':scope > :not(button, menu)')]
-    .map(name => withRoundingRoom(name.scrollWidth)));
 
 type HeaderRoom = {readonly controlsWidth: number; readonly paddedWidth: number; readonly nameWidth: number};
 
 const floorShare = (room: HeaderRoom, total: number): number =>
-  Math.max(room.controlsWidth, room.paddedWidth + room.nameWidth) / (total || 1) * 100;
-
-const measuredFloors = (keys: readonly string[], table: HTMLTableElement): ColumnWidths => {
-  const headers = [...table.querySelectorAll('thead th')];
-  const total = headers.reduce((sum, header) => sum + header.getBoundingClientRect().width, 0);
-  return keys.reduce<ColumnWidths>((floors, key, at) => ({
-    ...floors,
-    [key]: maybe(headers[at])
-      .map(header => floorShare({
-        controlsWidth: controlsWidth(header), paddedWidth: paddedWidth(header), nameWidth: nameWidth(header)
-      }, total))
-      .orElse(0)
-  }), {});
-};
+  Math.max(room.controlsWidth, room.paddedWidth + withRoundingRoom(room.nameWidth)) / (total || 1) * 100;
 
 const floorOf = (floors: ColumnWidths, column: string): number => Math.max(SLIMMEST, maybe(floors[column]).orElse(0));
 
@@ -132,8 +94,6 @@ const resizeArrowLifted = (ended: () => void) =>
   };
 
 export const shares = {
-  measuredWidths,
-  measuredFloors,
   floorShare,
   traded,
   raisedToFloors,

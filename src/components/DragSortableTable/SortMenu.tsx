@@ -5,14 +5,17 @@ import {useHeaderEvents} from './useHeaderEvents';
 import {useTableDispatch} from './useTableDispatch';
 import {maybe, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
+import {useSelfMeasured} from './useSelfMeasured';
+import {selfMeasures} from './selfMeasures';
 
 export const SortMenu: FC<{column: string}> = ({column}) => {
   const {onSorted} = useHeaderEvents();
   const dispatch = useTableDispatch();
   const hydrated = useHydrated();
+  const measuredToggle = useSelfMeasured(selfMeasures.sortControl, column);
 
   return <>
-    <button type="button" tabIndex={0} disabled={not(hydrated)} className="menu-toggle rounded-corners borderless unfilled muted-ink attentive"
+    <button ref={measuredToggle} type="button" tabIndex={0} disabled={not(hydrated)} className="menu-toggle rounded-corners borderless unfilled muted-ink attentive"
       popoverTarget={`sort-${column}`}
       onPointerDown={event => event.stopPropagation()}
       aria-label={`sort ${column}`}/>

@@ -1,7 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
-import {maybe} from '@ryandur/sand';
 import {Body, Cell, Column, DraggableColumn, DragSortable, Headers, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
-import {shares, tableReports, tableReads} from '@components/DragSortableTable/model';
+import {measures, tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '../../../Market';
 import {useMarketRead} from '../../../Market/Trading';
 import {DirectionWord} from '../../DirectionWord';
@@ -20,8 +19,7 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const rows = useMarketRead(marketReads.rows);
   const sortable = useDragSortable(useMarketRead(marketReads.columns), cells.seated(rows));
   const order = tableReads.order(sortable);
-  const sharesKept = useSharesKept(sortable.dispatch, () =>
-    maybe(sortable.table.current).map(table => shares.measuredFloors(order, table)).orElse({}));
+  const sharesKept = useSharesKept(sortable.dispatch, () => measures.floors(sortable.measured(), order));
   return <DragSortable value={sortable}>
     <section aria-label="live aggregations" className="still-table widened-columns ticking contained focus-ringed" tabIndex={0}>
       <table ref={sortable.table} id="live-aggregations" className={sortable.className}>
