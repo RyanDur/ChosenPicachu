@@ -7,15 +7,16 @@ import {chartTravelChange} from './chart-travel-change';
 
 type Travel = {
   seats: number;
-  onSeated: (from: number, to: number) => void;
+  desk: string;
+  onMovedByKey: (from: number, to: number) => void;
   onCarried: (from: number, to: number) => void;
   onPlaced: (from: number, to: number) => void;
   onRemoved: (at: number, pressed: Element) => void;
 };
 
-export const useChartTravel = ({seats, onSeated, onCarried, onPlaced, onRemoved}: Travel) => {
+export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, onRemoved}: Travel) => {
   const [carry, dispatch] = useReducer(chartTravel.reduce, chartTravel.initial);
-  const {armed, aloft, liftedFrom, pointerYAtLastSeat, heldHeight, pushed, seated, placed} = carry;
+  const {armed, aloft, liftedFrom, pointerYAtLastSeat, heldHeight, pushed, seated, placed, landing} = carry;
   const seatings = seated.map(({count}) => count).orElse(0);
   const tellsTheSeat = useEffectEvent(() =>
     seated.map(({to}) => liftedFrom.map(from => onCarried(from, to))));
@@ -28,7 +29,14 @@ export const useChartTravel = ({seats, onSeated, onCarried, onPlaced, onRemoved}
     placesTheCarriedChart();
   }, [placings]);
 
-  const arranged = <Item>(items: readonly Item[]): readonly Item[] => chartTravel.arranged(items, carry);
+  const landsTheMove = useEffectEvent(() => {
+    if (landing.map(({before}) => before !== desk).orElse(false)) dispatch(chartTravelChange.landed());
+  });
+  useLayoutEffect(() => {
+    landsTheMove();
+  }, [desk]);
+
+  const arranged = <Item>(items: readonly Item[]): readonly Item[] => chartTravel.arranged(items, carry, desk);
 
   const isArmed = (at: number) => armed.map(gripped => gripped === at).orElse(false);
 
@@ -61,14 +69,14 @@ export const useChartTravel = ({seats, onSeated, onCarried, onPlaced, onRemoved}
     });
   };
 
-  const release = () => dispatch(chartTravelChange.released());
+  const release = () => dispatch(chartTravelChange.released({desk}));
 
   const keys = (at: number) => (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
       event.preventDefault();
       const to = Math.min(Math.max(at + (event.key === 'ArrowDown' ? 1 : -1), 0), seats - 1);
       if (to !== at) {
-        onSeated(at, to);
+        onMovedByKey(at, to);
       }
     }
     if ((event.key === 'Delete' || event.key === 'Backspace') && seats > 1) {

@@ -5,6 +5,13 @@ const carriedDown = chartTravel.reduce(
   chartTravel.reduce(chartTravel.initial, chartTravelChange.lifted({at: 0, pointer: 100, height: 90})),
   chartTravelChange.swapped({held: 0, to: 1, pointer: 130}));
 
+const carriedTwoDown = chartTravel.reduce(chartTravel.reduce(carriedDown, chartTravelChange.settled({at: 0})),
+  chartTravelChange.swapped({held: 1, to: 2, pointer: 160}));
+
+const deskBeforeTheDrop = 'price,pie,candles';
+
+const dropped = chartTravel.reduce(carriedTwoDown, chartTravelChange.released({desk: deskBeforeTheDrop}));
+
 describe('a chart carried past its neighbor', () => {
   test('stays in its new seat while the neighbor it pushed is still on its way into the old one', () => {
     const back = chartTravel.reduce(carriedDown, chartTravelChange.swapped({held: 1, to: 0, pointer: 100}));
@@ -32,10 +39,7 @@ describe('a chart carried past its neighbor', () => {
 
 describe('the seats a carried chart takes', () => {
   test('each seat is recorded with where the chart went, and how many seats it makes in all', () => {
-    const twice = chartTravel.reduce(chartTravel.reduce(carriedDown, chartTravelChange.settled({at: 0})),
-      chartTravelChange.swapped({held: 1, to: 2, pointer: 160}));
-
-    expect(twice.seated.orElse({to: -1, count: 0})).toEqual({to: 2, count: 2});
+    expect(carriedTwoDown.seated.orElse({to: -1, count: 0})).toEqual({to: 2, count: 2});
   });
 
   test('a second swap from the seat the chart already left is refused', () => {
@@ -52,33 +56,40 @@ describe('the seats a carried chart takes', () => {
   });
 });
 
-const carriedTwoDown = chartTravel.reduce(chartTravel.reduce(carriedDown, chartTravelChange.settled({at: 0})),
-  chartTravelChange.swapped({held: 1, to: 2, pointer: 160}));
-
 describe('the order a carry draws', () => {
   test('moves only the carried chart, from where it was lifted to where it is held', () => {
-    expect(chartTravel.arranged(['price', 'pie', 'candles'], carriedTwoDown)).toEqual(['pie', 'candles', 'price']);
+    expect(chartTravel.arranged(['price', 'pie', 'candles'], carriedTwoDown, deskBeforeTheDrop))
+      .toEqual(['pie', 'candles', 'price']);
   });
 
-  test('is the order as it was once the chart is dropped', () => {
-    const dropped = chartTravel.reduce(carriedTwoDown, chartTravelChange.released());
+  test('stays where the chart was dropped until the address takes the move', () => {
+    expect(chartTravel.arranged(['price', 'pie', 'candles'], dropped, deskBeforeTheDrop))
+      .toEqual(['pie', 'candles', 'price']);
+  });
 
-    expect(chartTravel.arranged(['pie', 'candles', 'price'], dropped)).toEqual(['pie', 'candles', 'price']);
+  test('is the address\'s order once the address has taken the move', () => {
+    expect(chartTravel.arranged(['pie', 'candles', 'price'], dropped, 'pie,candles,price'))
+      .toEqual(['pie', 'candles', 'price']);
+  });
+
+  test('is the address\'s order once the move has landed, whatever the address says next', () => {
+    const landed = chartTravel.reduce(dropped, chartTravelChange.landed());
+
+    expect(chartTravel.arranged(['price', 'pie', 'candles'], landed, deskBeforeTheDrop))
+      .toEqual(['price', 'pie', 'candles']);
   });
 });
 
 describe('where a carry places its chart', () => {
   test('is one move, from the seat it was lifted from to the seat it was dropped in', () => {
-    const dropped = chartTravel.reduce(carriedTwoDown, chartTravelChange.released());
-
     expect(dropped.placed.orElse({from: -1, to: -1, count: 0})).toEqual({from: 0, to: 2, count: 1});
   });
 
   test('is nothing when the chart is dropped back where it was lifted', () => {
     const lifted = chartTravel.reduce(chartTravel.initial, chartTravelChange.lifted({at: 1, pointer: 100, height: 90}));
 
-    const dropped = chartTravel.reduce(lifted, chartTravelChange.released());
+    const droppedWhereLifted = chartTravel.reduce(lifted, chartTravelChange.released({desk: deskBeforeTheDrop}));
 
-    expect(dropped.placed.map(({count}) => count).orElse(0)).toBe(0);
+    expect(droppedWhereLifted.placed.map(({count}) => count).orElse(0)).toBe(0);
   });
 });
