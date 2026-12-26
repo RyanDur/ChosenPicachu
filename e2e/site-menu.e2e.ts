@@ -1,4 +1,4 @@
-import {expect} from '@playwright/test';
+import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {clickWhereItIs, devices, feedbackOn, siteFrame, tabsTo, twoFramesLater} from './__test_support';
 
@@ -123,6 +123,13 @@ test.describe('a keyboard reader', {tag: '@iPhone'}, () => {
   });
 });
 
+const widensPastAPhone = async (page: Page): Promise<void> => {
+  await page.setViewportSize(devices.iPadUpright.viewport);
+  await expect(siteFrame(page).menu).toBeHidden();
+  // the browser tells a media query's change in its next rendering step, which a style read doesn't wait for
+  await twoFramesLater(page);
+};
+
 test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () => {
   test('finds the site nav in the rail', async ({page}) => {
     const site = siteFrame(page);
@@ -163,10 +170,7 @@ test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () =
     await expect(site.nav).toBeVisible();
     script.resolve();
     await site.hydrated();
-    await page.setViewportSize(devices.iPadUpright.viewport);
-    await expect(site.menu).toBeHidden();
-    // the browser tells a media query's change in its next rendering step, which a style read doesn't wait for
-    await twoFramesLater(page);
+    await widensPastAPhone(page);
 
     await page.setViewportSize(devices.iPadSplitView.viewport);
 
@@ -180,7 +184,7 @@ test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () =
     await site.hydrated();
     await site.menu.click();
     await expect(site.nav).toBeVisible();
-    await page.setViewportSize(devices.iPadUpright.viewport);
+    await widensPastAPhone(page);
 
     await page.setViewportSize(devices.iPadSplitView.viewport);
 
