@@ -147,7 +147,7 @@
   grid-row: 1 / -1;
 }
 
-@media (width > 96.6875em) {
+@media not (--window-without-gutters) {
   #root {
     --side-room: minmax(0, 1fr);
 
