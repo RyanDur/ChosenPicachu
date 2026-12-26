@@ -1,63 +1,62 @@
-import {CSSProperties, HTMLAttributes, RefCallback, useEffect, useId, useState} from 'react';
-import {Maybe, maybe, not} from '@ryandur/sand';
+import {CSSProperties, HTMLAttributes, RefCallback, useCallback, useEffect, useId, useState} from 'react';
+import {maybe} from '@ryandur/sand';
 import {usePopoverClosing} from '@page/popoverClosing';
 
 type Opener = Required<Pick<HTMLAttributes<HTMLElement>,
   'onPointerEnter' | 'onPointerLeave' | 'onFocus' | 'onBlur' | 'onClick'>> & {readonly style: CSSProperties};
 
-type ShownRightAfterItsOpener = Required<Pick<HTMLAttributes<HTMLElement>, 'id' | 'popover' | 'onBeforeToggle' | 'onToggle'>>
+type Shown = Required<Pick<HTMLAttributes<HTMLElement>, 'id' | 'popover' | 'onBeforeToggle' | 'onToggle'>>
   & {readonly style: CSSProperties; readonly ref: RefCallback<HTMLElement>};
 
-type ShownOnApproach = {readonly opener: Opener; readonly shown: ShownRightAfterItsOpener};
+type ShownOnApproach = {readonly opener: Opener; readonly shown: Shown};
 
 const millisecondsTheMouseRests = 120;
 
-const popoverBeside = ({nextElementSibling: beside}: HTMLElement): Maybe<HTMLElement> =>
-  maybe(beside instanceof HTMLElement && beside.matches('[popover]') ? beside : undefined);
-
-const showBeside = (opener: HTMLElement): void => {
-  popoverBeside(opener).map(popover => not(popover.matches(':popover-open')) && popover.showPopover());
-};
-
-const hideBeside = (opener: HTMLElement): void => {
-  popoverBeside(opener).map(popover => popover.matches(':popover-open') && popover.hidePopover());
-};
-
 export const useShownOnApproach = (): ShownOnApproach => {
   const anchor = `--approached-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
-  const [pointedAt, setPointedAt] = useState<HTMLElement>();
-  const closing = usePopoverClosing();
-  useEffect(() => maybe(pointedAt).map(opener => {
-    const intent = setTimeout(() => showBeside(opener), millisecondsTheMouseRests);
-    return () => clearTimeout(intent);
-  }).orElse(() => undefined), [pointedAt]);
+  const [popover, setPopover] = useState<HTMLElement | null>(null);
+  const [isPointedAt, setIsPointedAt] = useState(false);
+  const {onBeforeToggle, ref: foundOpen} = usePopoverClosing();
+  const keepPopover = useCallback((element: HTMLElement | null): void => {
+    foundOpen(element);
+    setPopover(element);
+  }, [foundOpen]);
+  useEffect(() => {
+    if (popover && isPointedAt) {
+      const intent = setTimeout(() => popover.togglePopover(true), millisecondsTheMouseRests);
+      return () => clearTimeout(intent);
+    }
+  }, [popover, isPointedAt]);
   const anchoredTogether = {'--approach-anchor': anchor};
-  const showAtOnce = (opener: HTMLElement): void => {
-    setPointedAt(undefined);
-    showBeside(opener);
+  const hide = (): void => {
+    maybe(popover).map(shown => shown.togglePopover(false));
+  };
+  const showAtOnce = (): void => {
+    setIsPointedAt(false);
+    maybe(popover).map(shown => shown.togglePopover(true));
   };
   return {
     opener: {
       style: anchoredTogether,
-      onPointerEnter: ({pointerType, currentTarget}) => {
-        if (pointerType === 'mouse') setPointedAt(currentTarget);
+      onPointerEnter: ({pointerType}) => {
+        if (pointerType === 'mouse') setIsPointedAt(true);
       },
-      onPointerLeave: ({pointerType, currentTarget}) => {
+      onPointerLeave: ({pointerType}) => {
         if (pointerType !== 'mouse') return;
-        setPointedAt(undefined);
-        hideBeside(currentTarget);
+        setIsPointedAt(false);
+        hide();
       },
-      onFocus: ({currentTarget}) => showAtOnce(currentTarget),
-      onBlur: ({currentTarget}) => hideBeside(currentTarget),
-      onClick: ({currentTarget}) => showAtOnce(currentTarget)
+      onFocus: showAtOnce,
+      onBlur: hide,
+      onClick: showAtOnce
     },
     shown: {
       id: `shown${anchor}`,
       popover: 'auto',
       style: anchoredTogether,
-      onBeforeToggle: closing.onBeforeToggle,
-      ref: closing.ref,
-      onToggle: () => setPointedAt(undefined)
+      onBeforeToggle,
+      ref: keepPopover,
+      onToggle: () => setIsPointedAt(false)
     }
   };
 };

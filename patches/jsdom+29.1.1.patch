@@ -86,10 +86,10 @@ index e54f043..991605e 100644
      [Symbol.toStringTag]: { value: "HTMLDialogElement", configurable: true }
    });
 diff --git a/node_modules/jsdom/lib/generated/idl/HTMLElement.js b/node_modules/jsdom/lib/generated/idl/HTMLElement.js
-index 10cf4fb..2a952f3 100644
+index 10cf4fb..09ea3cf 100644
 --- a/node_modules/jsdom/lib/generated/idl/HTMLElement.js
 +++ b/node_modules/jsdom/lib/generated/idl/HTMLElement.js
-@@ -111,6 +111,24 @@ exports.install = (globalObject, globalNames) => {
+@@ -111,6 +111,33 @@ exports.install = (globalObject, globalNames) => {
        return esValue[implSymbol].click();
      }
  
@@ -111,15 +111,25 @@ index 10cf4fb..2a952f3 100644
 +      return esValue[implSymbol].hidePopover();
 +    }
 +
++    togglePopover(force) {
++      const esValue = this !== null && this !== undefined ? this : globalObject;
++      if (!exports.is(esValue)) {
++        throw new globalObject.TypeError("'togglePopover' called on an object that is not a valid instance of HTMLElement.");
++      }
++
++      return esValue[implSymbol].togglePopover(force);
++    }
++
      attachInternals() {
        const esValue = this !== null && this !== undefined ? this : globalObject;
        if (!exports.is(esValue)) {
-@@ -3370,6 +3388,8 @@ exports.install = (globalObject, globalNames) => {
+@@ -3370,6 +3397,9 @@ exports.install = (globalObject, globalNames) => {
    Object.defineProperties(HTMLElement.prototype, {
      click: { enumerable: true },
      attachInternals: { enumerable: true },
 +    showPopover: { enumerable: true },
 +    hidePopover: { enumerable: true },
++    togglePopover: { enumerable: true },
      focus: { enumerable: true },
      blur: { enumerable: true },
      title: { enumerable: true },
@@ -496,7 +506,7 @@ index d020e3c..a1b38fa 100644
  module.exports = {
    implementation: HTMLDialogElementImpl
 diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
-index aa91a74..1f11939 100644
+index aa91a74..07c8343 100644
 --- a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
 +++ b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
 @@ -1,8 +1,10 @@
@@ -510,24 +520,13 @@ index aa91a74..1f11939 100644
  const ElementInternals = require("../../../generated/idl/ElementInternals");
  const ElementCSSInlineStyleImpl = require("../css/ElementCSSInlineStyle-impl").implementation;
  const GlobalEventHandlersImpl = require("./GlobalEventHandlers-impl").implementation;
-@@ -66,6 +68,69 @@ class HTMLElementImpl extends ElementImpl {
+@@ -66,6 +68,84 @@ class HTMLElementImpl extends ElementImpl {
      }
    }
  
 +  // dom-selector cannot reach this impl, so the wrapper carries the state for :popover-open (jsdom#3721)
 +  showPopover() {
-+    if (!this.hasAttributeNS(null, "popover")) {
-+      throw DOMException.create(this._globalObject, [
-+        "Failed to execute 'showPopover': the element is not a popover.",
-+        "NotSupportedError"
-+      ]);
-+    }
-+    if (!this.isConnected) {
-+      throw DOMException.create(this._globalObject, [
-+        "Failed to execute 'showPopover': the popover is not in the document.",
-+        "InvalidStateError"
-+      ]);
-+    }
++    this._checkPopoverValidity("showPopover");
 +    this._setPopoverShowing(true);
 +  }
 +
@@ -539,6 +538,32 @@ index aa91a74..1f11939 100644
 +      ]);
 +    }
 +    this._setPopoverShowing(false);
++  }
++
++  // the site always says which way, so the specs have only the forced toggle
++  togglePopover(force) {
++    if (typeof force !== "boolean") {
++      throw new TypeError("togglePopover is patched in for a forced toggle only");
++    }
++    this._checkPopoverValidity("togglePopover");
++    this._setPopoverShowing(force);
++    return this._popoverShowing();
++  }
++
++  // https://html.spec.whatwg.org/multipage/popover.html#check-popover-validity
++  _checkPopoverValidity(method) {
++    if (!this.hasAttributeNS(null, "popover")) {
++      throw DOMException.create(this._globalObject, [
++        `Failed to execute '${method}': the element is not a popover.`,
++        "NotSupportedError"
++      ]);
++    }
++    if (!this.isConnected) {
++      throw DOMException.create(this._globalObject, [
++        `Failed to execute '${method}': the popover is not in the document.`,
++        "InvalidStateError"
++      ]);
++    }
 +  }
 +
 +  _popoverShowing() {

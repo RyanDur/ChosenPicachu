@@ -6,10 +6,10 @@ import {moveToHear} from '../__test_support/moveToHear';
 
 const Explained: FC = () => {
   const {opener, shown} = useShownOnApproach();
-  return <p>
-    <button {...opener} type="button">Nf3</button>
-    <span {...shown}>{moveToHear.inWords}</span>
-  </p>;
+  return <>
+    <p><button {...opener} type="button">Nf3</button></p>
+    <p {...shown}>{moveToHear.inWords}</p>
+  </>;
 };
 
 describe('words shown on approach', () => {
@@ -21,6 +21,36 @@ describe('words shown on approach', () => {
     await moveToHear.untilItWouldHaveShown();
 
     expect(moveToHear.words()).toBeVisible();
+  });
+
+  test('should hide once the mouse leaves their button', async () => {
+    heldClock.hold();
+    render(<Explained/>);
+    await moveToHear.mouseRests();
+    await moveToHear.untilItWouldHaveShown();
+    expect(moveToHear.words()).toBeVisible();
+
+    await moveToHear.mouseLeaves();
+
+    expect(moveToHear.words()).not.toBeVisible();
+  });
+
+  test('should show at once when the keyboard reaches their button', async () => {
+    render(<Explained/>);
+
+    await moveToHear.pressesTab();
+
+    expect(moveToHear.words()).toBeVisible();
+  });
+
+  test('should hide once the keyboard moves on from their button', async () => {
+    render(<Explained/>);
+    await moveToHear.pressesTab();
+    expect(moveToHear.words()).toBeVisible();
+
+    await moveToHear.pressesTab();
+
+    expect(moveToHear.words()).not.toBeVisible();
   });
 
   test('should stay hidden when the mouse leaves before it has rested', async () => {

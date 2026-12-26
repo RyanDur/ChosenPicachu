@@ -15,6 +15,8 @@ export const moveToHear = {
   inWords: 'Knight to King’s Bishop three',
   words: (): HTMLElement | null => screen.queryByText(moveToHear.inWords),
   mouseRests: async (): Promise<void> => userEvent.hover(move()),
+  mouseLeaves: async (): Promise<void> => userEvent.unhover(move()),
   mouseCrosses,
+  pressesTab: async (): Promise<void> => userEvent.tab(),
   untilItWouldHaveShown: (): Promise<void> => heldClock.moves(longerThanTheMouseMustRest)
 };
