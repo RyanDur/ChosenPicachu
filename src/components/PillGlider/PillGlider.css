@@ -66,7 +66,7 @@
 
     width: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(clamp(var(--least-pill), (var(--one-row) - 100%) * 999, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(var(--least-pill), round(up, clamp(0px, var(--one-row) - 100%, 100%), 100%)), 1fr));
   }
 
   .pill:has(:checked) { anchor-name: --chosen-pill; }
