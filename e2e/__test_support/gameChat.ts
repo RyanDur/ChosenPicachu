@@ -1,19 +1,40 @@
 import type {Locator, Page} from '@playwright/test';
+import {boxOf} from './box';
+
+const log = (page: Page, opponent: string): Locator => page.getByRole('log', {name: `Chat with ${opponent}`});
 
 const message = (page: Page): Locator => page.getByRole('textbox', {name: 'Your message'});
 
 export const gameChat = {
-  linesWith: (page: Page, opponent: string): Locator =>
-    page.getByRole('log', {name: `Chat with ${opponent}`}).getByRole('listitem'),
+  linesWith: (page: Page, opponent: string): Locator => log(page, opponent).getByRole('listitem'),
   message,
   types: async (page: Page, words: string): Promise<void> => {
     await message(page).click();
     await message(page).fill(words);
   },
   pressesEnter: (page: Page): Promise<void> => message(page).press('Enter'),
+  turnsTheWheelBack: async (page: Page, opponent: string, turns: number): Promise<void> => {
+    await log(page, opponent).hover();
+    for (let turn = 0; turn < turns; turn++) await page.mouse.wheel(0, -3000);
+  },
+  fingerSkipReason: 'only Chromium\'s DevTools protocol drags a finger',
+  dragsBackWithAFinger: async (page: Page, opponent: string): Promise<void> => {
+    const devtools = await page.context().newCDPSession(page);
+    const {x, y, height} = await boxOf(log(page, opponent), 'no chat log on screen to drag');
+    const touch = (type: 'touchStart' | 'touchMove', down: number): Promise<unknown> =>
+      devtools.send('Input.dispatchTouchEvent', {type, touchPoints: [{x: x + 20, y: y + 10 + down}]});
+    const firstLineShowsItsTop = async (): Promise<boolean> =>
+      (await boxOf(log(page, opponent).getByRole('listitem').first())).y >= y;
+    for (let drag = 0; drag < 30 && !await firstLineShowsItsTop(); drag++) {
+      await touch('touchStart', 0);
+      for (let step = 1; step <= 8; step++) await touch('touchMove', (height - 20) * step / 8);
+      await devtools.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+    }
+    // a drag that meets the log's first line goes on to scroll the page, which can carry the log off the screen
+    await log(page, opponent).scrollIntoViewIfNeeded();
+  },
   scrollsBack: async (page: Page, opponent: string): Promise<void> => {
-    const log = page.getByRole('log', {name: `Chat with ${opponent}`});
-    await log.focus();
-    await log.press('Home');
+    await log(page, opponent).focus();
+    await log(page, opponent).press('Home');
   }
 };

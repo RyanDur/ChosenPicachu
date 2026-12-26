@@ -28,10 +28,10 @@ const reduce = reducers.from<MovesList, MovesListChange>({
     sentTo: {at, arrived: false},
     timesTo: {...list.timesTo, [at]: timesSentTo(list, at).orElse(0) + 1}
   }),
-  focusCameIn: (list): MovesList => ({
-    ...list,
-    sentTo: maybe(list.sentTo).map((sent): SentFocus => ({...sent, arrived: true})).orElse(undefined)
-  })
+  focusCameIn: (list): MovesList => maybe(list.sentTo)
+    .mBind(sent => maybe(sent.arrived ? undefined : sent))
+    .map((sent): MovesList => ({...list, sentTo: {...sent, arrived: true}}))
+    .orElse(list)
 });
 
 const change = actions.creatorsOf<MovesListChange>();

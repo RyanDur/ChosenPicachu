@@ -2,6 +2,7 @@ import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {is, maybe, not} from '@ryandur/sand';
+import {onTestFinished} from 'vitest';
 
 const pressesBeforeGivingUp = 100;
 const squaresAlongAnEdge = 8;
@@ -65,7 +66,15 @@ const step = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): 
   await userEvent.keyboard(`{${key}}`);
 };
 
-const withTheFocus = (): Element | null => document.activeElement;
+const focusesHeard = (): string[] => {
+  const heard: string[] = [];
+  const focused = ({target}: FocusEvent): void => {
+    if (target instanceof Element) heard.push(computeAccessibleName(target));
+  };
+  document.addEventListener('focusin', focused);
+  onTestFinished(() => document.removeEventListener('focusin', focused));
+  return heard;
+};
 
 const stepToTheEdge = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): Promise<void> => {
   await userEvent.keyboard(`{${key}}`.repeat(squaresAlongAnEdge));
@@ -226,6 +235,6 @@ export const chessBoard = {
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
   bringThePositionUpThreeTimes, claimIfAny, saidUnderTheBoard, movesCard, playedMove, focusIsInTheMoves,
   tabIntoTheMoves, moveKey, pointAtMove, pointAwayFromMove, pressMove, wordsOfTheMove,
-  tabInto, withTheFocus, step, stepToTheEdge, stepHolding, enter, escape, press, pressInTurn, pressAndSlideOff,
-  tabOut, tabBack
+  tabInto, focusesHeard, step, stepToTheEdge, stepHolding, enter, escape, press, pressInTurn,
+  pressAndSlideOff, tabOut, tabBack
 };
