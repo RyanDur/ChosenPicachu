@@ -133,7 +133,10 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         },
         document: {
           get activeElement() {
-            return maybe(heldWhileAway.state).orElse(window.document.activeElement);
+            const focused = window.document.activeElement;
+            return focused === window.document.body
+              ? maybe(heldWhileAway.state).mBind(held => maybe(held.isConnected ? held : undefined)).orElse(focused)
+              : focused;
           },
           get visibilityState() {
             return window.document.visibilityState;

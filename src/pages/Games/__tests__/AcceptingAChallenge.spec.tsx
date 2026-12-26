@@ -229,25 +229,19 @@ describe('the focus when a challenge leaves', () => {
     await waitFor(async () => expect(await challengesWaiting.button('Accept', 'iris_mori')).toHaveFocus());
   });
 
-  test('should go to Decline on a next challenge this site can’t play', async () => {
+  test('should stay where the player took it when the next challenge leaves too', async () => {
     const {stream, accepting} = await accepts();
-    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori', speed: 'bullet'}));
-    await challengesWaiting.card('iris_mori');
-
-    await accepting.refuses(404);
-
-    await waitFor(async () => expect(await challengesWaiting.button('Decline', 'iris_mori')).toHaveFocus());
-  });
-
-  test('should stay on the Play heading when a new challenge arrives', async () => {
-    const {stream} = await accepts();
-    stream.sends(sentChallenges.canceled());
-    await waitFor(() => expect(chessDashboard.playHeading()).toHaveFocus());
-
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+    stream.sends(sentChallenges.waiting({id: 'cccccccc', from: 'tom_vale'}));
+    await challengesWaiting.card('tom_vale');
+    await accepting.refuses(404);
+    await waitFor(async () => expect(await challengesWaiting.button('Accept', 'iris_mori')).toHaveFocus());
+    await signIn.opensTheAccount();
 
-    await challengesWaiting.card('iris_mori');
-    expect(chessDashboard.playHeading()).toHaveFocus();
+    stream.sends(sentChallenges.canceled({id: 'bbbbbbbb'}));
+
+    await waitFor(async () => expect(await challengesWaiting.names()).toEqual(['tom_vale challenges you']));
+    expect(await signIn.player('Ryan_D')).toHaveFocus();
   });
 
   test('should not be taken while nothing on the page has it', async () => {

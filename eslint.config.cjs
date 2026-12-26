@@ -307,9 +307,7 @@ const lookupsWithAReason = [
 // "we should not have to use dom methods in react elements")
 const owedClassLookups = [
   'src/pages/Games/Chess/movesInTheList.ts',
-  'src/pages/Games/Chess/useChallengeFocus.ts',
-  'src/pages/Games/Chess/useListFollowingSteps.ts',
-  'src/pages/Games/Chess/usePlaceInTheChat.ts'
+  'src/pages/Games/Chess/useListFollowingSteps.ts'
 ];
 const owedReactLookups = [
   'src/components/DragSortableTable/model/arrows.ts',
@@ -319,9 +317,7 @@ const owedReactLookups = [
   'src/pages/Demos/Charts/ChartDesk.tsx',
   'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
   'src/pages/Games/Chess/movesInTheList.ts',
-  'src/pages/Games/Chess/useChallengeFocus.ts',
   'src/pages/Games/Chess/useListFollowingSteps.ts',
-  'src/pages/Games/Chess/usePlaceInTheChat.ts',
   'src/pages/Users/UsersTable/UserMenu.tsx'
 ];
 

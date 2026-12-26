@@ -1,10 +1,10 @@
 import {FC} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
+import {useChessGame} from './Context';
 import {Chat, WhyLinesMissing} from './lichess';
 import {SayToOpponent} from './SayToOpponent';
 import {useGameChat} from './useGameChat';
-import {usePlaceInTheChat} from './usePlaceInTheChat';
 import './GameChat.css';
 
 const missingSaid: Record<WhyLinesMissing, string> = {
@@ -29,10 +29,10 @@ const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
 export const GameChat: FC = () => {
   const {hasAField, isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
-  const place = usePlaceInTheChat(hasAField);
+  const {chatHeading} = useChessGame();
   return whenItCanBeRead(({opponent, lines, missing, isNotReadYet}) =>
-    <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name" {...place}>
-      <h3 id="chess-chat-name" className="serif sub-title bold" tabIndex={-1}>Chat</h3>
+    <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name">
+      <h3 ref={chatHeading.keeps} id="chess-chat-name" className="serif sub-title bold" tabIndex={-1}>Chat</h3>
       <output className={isFollowedInAnotherTab ? 'paragraph muted-ink' : 'off-screen'}>
         {isFollowedInAnotherTab ? elsewhere : ''}
       </output>

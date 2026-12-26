@@ -1,13 +1,16 @@
-import {FC, useId} from 'react';
+import {FC, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {BoardDiagram} from '../BoardDiagram';
 import {boardTagLook} from '../boardTagLook';
 import {clocks} from '../clock';
 import type {WhyNotPlayed} from '../lichess';
 import {turnedBoard} from '../turnedBoard';
+import {useFocusHandedOn} from '../useFocusHandedOn';
+import {usePlaceForTheFocus} from '../usePlaceForTheFocus';
 import {declineLook} from './declineLook';
 import {DeclineReasons} from './DeclineReasons';
 import {useChallengeWaiting} from './useChallengeWaiting';
+import {useNextAnswer} from './useNextAnswer';
 import {waiting} from './waiting';
 
 const acceptLook = 'waiting-answer club-dimmable club-pressable borderless rounded-corners paragraph bold reachable';
@@ -20,8 +23,19 @@ const notPlayedSaid: Readonly<Record<WhyNotPlayed, string>> = {
 };
 
 export const WaitingChallenge: FC = () => {
-  const {challenge, isAsking, isAcceptHeld, said, accepts, declines} = useChallengeWaiting();
+  const {challenge, at, isAsking, isAcceptHeld, said, accepts, declines} = useChallengeWaiting();
   const {color, clock, isRated, whyNotPlayed} = challenge;
+  const {isOn, goesOnFrom} = useNextAnswer();
+  const firstAnswer = usePlaceForTheFocus();
+  const watched = useFocusHandedOn(() => goesOnFrom(at));
+  const canBePlayedHere = not(has(whyNotPlayed));
+  const isNext = isOn(challenge.id);
+  const takesTheFocus = useEffectEvent(firstAnswer.takesTheFocus);
+
+  useEffect(() => {
+    if (isNext) takesTheFocus();
+  }, [isNext]);
+
   const whoId = useId();
   return <li className="board-card club-called-out rounded-corners card">
     {color === 'either'
@@ -35,11 +49,11 @@ export const WaitingChallenge: FC = () => {
       {isRated && <li className={boardTagLook}>rated</li>}
     </ul>
     {has(whyNotPlayed) && <p className="not-played-here paragraph">{notPlayedSaid[whyNotPlayed]}</p>}
-    <section className="waiting-answers">
-      {not(has(whyNotPlayed)) && <button type="button" aria-describedby={whoId} aria-disabled={isAcceptHeld}
-        onClick={accepts} className={acceptLook}>Accept</button>}
-      <button type="button" aria-describedby={whoId} aria-disabled={isAsking}
-        onClick={() => declines()} className={declineLook}>Decline</button>
+    <section className="waiting-answers" {...watched}>
+      {canBePlayedHere && <button ref={firstAnswer.keeps} type="button" aria-describedby={whoId}
+        aria-disabled={isAcceptHeld} onClick={accepts} className={acceptLook}>Accept</button>}
+      <button ref={canBePlayedHere ? undefined : firstAnswer.keeps} type="button" aria-describedby={whoId}
+        aria-disabled={isAsking} onClick={() => declines()} className={declineLook}>Decline</button>
       <DeclineReasons describedBy={whoId}/>
     </section>
     <output className="waiting-said paragraph muted-ink">{said}</output>

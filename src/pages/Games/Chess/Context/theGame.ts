@@ -1,7 +1,8 @@
-import {createContext, Dispatch, RefCallback} from 'react';
+import {createContext, Dispatch} from 'react';
 import {TimeLeft} from '../clock';
 import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet, Square} from '../model';
 import {GameKind} from '../kept';
+import {PlaceForTheFocus} from '../usePlaceForTheFocus';
 import {FocusOnAnItem} from './keyedFocus';
 import {GoTo} from './useMoveShown';
 
@@ -27,11 +28,6 @@ type FocusOnTheBoard = {
   readonly focusCameIn: () => void;
 };
 
-type TheRegion = {
-  readonly keeps: RefCallback<HTMLElement>;
-  readonly takesTheFocus: () => void;
-};
-
 type TheGame = {
   id: string;
   kind: GameKind;
@@ -50,7 +46,8 @@ type TheGame = {
   pieceSlid: () => void;
   listOfMoves: ListOfMoves;
   focusOnTheBoard: FocusOnTheBoard;
-  region: TheRegion;
+  region: PlaceForTheFocus;
+  chatHeading: PlaceForTheFocus;
   warned: string;
   isResigning: boolean;
   resigns: () => void;
@@ -72,6 +69,7 @@ export const TheGame = createContext<TheGame>({
     stepped: () => undefined, sends: () => undefined, focusCameIn: () => undefined
   },
   region: {keeps: () => undefined, takesTheFocus: () => undefined},
+  chatHeading: {keeps: () => undefined, takesTheFocus: () => undefined},
   warned: '', isResigning: false, resigns: () => undefined,
   draw: {
     isOffered: false, mayOffer: false, said: '',
