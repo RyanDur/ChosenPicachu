@@ -1,6 +1,6 @@
 import {expect, type Locator, type Page} from '@playwright/test';
 import {boxOf} from './box';
-import {assertionPatience} from './patience';
+import {arrivalPatience} from './patience';
 
 export type ReadsWhereItIs = () => Promise<number>;
 
@@ -22,14 +22,15 @@ const twoFramesLater = (page: Page): Promise<unknown> =>
 
 const readingsOfAStop = 5;
 
-// a page on its way can pause for a frame, so one reading like the last is not yet a stop
+// a page on its way can pause for a frame, so one reading like the last is not yet a stop; WebKit on Linux draws the
+// menu's page so slowly that the readings alone can take longer than an assertion waits (160801459407)
 const comesToRest = (page: Page, whereItIs: ReadsWhereItIs): Promise<void> => expect(async () => {
   const resting = await whereItIs();
   for (let reading = 1; reading < readingsOfAStop; reading++) {
     await twoFramesLater(page);
     expect(await whereItIs(), 'the page is still moving').toBe(resting);
   }
-}).toPass({timeout: assertionPatience, intervals: [50]});
+}).toPass({timeout: arrivalPatience, intervals: [50]});
 
 const documentAtRest = async (page: Page): Promise<number> => {
   await comesToRest(page, () => documentY(page));
