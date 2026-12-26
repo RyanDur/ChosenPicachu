@@ -51,6 +51,11 @@ export const galleryPage = (page: Page) => {
       if (await searchField.isHidden()) await page.getByRole('button', {name: /^Gallery settings/}).click();
       await searchField.waitFor();
     },
+    openSettingsByKeyboard: async (): Promise<void> => {
+      await siteFrame(page).hydrated();
+      await page.getByRole('button', {name: /^Gallery settings/}).press('Enter');
+      await searchField.waitFor();
+    },
     count: page.getByRole('navigation', {name: 'pagination'}).getByRole('status'),
     submitSearch: page.getByRole('button', {name: 'submit search'}),
     resetSearch: page.getByRole('button', {name: 'reset search'}),

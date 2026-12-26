@@ -14,14 +14,18 @@ const pageThreeSentFromPageTwo = async (page: Page) => {
   return gallery;
 };
 
+const searchesForLilies = async (page: Page) => {
+  await galleryPage(page).searchField.fill('lilies');
+  await galleryPage(page).searchField.press('Enter');
+  await expect(page).toHaveURL(/gallery-search=lilies/);
+};
+
 const searchedForLiliesInTheSettings = async (page: Page) => {
   const gallery = galleryPage(page);
   await gallery.answerEveryWallFromTheRecording();
   await page.goto('gallery/?gallery-tab=vam');
   await gallery.openSettings();
-  await gallery.searchField.fill('lilies');
-  await gallery.searchField.press('Enter');
-  await expect(page).toHaveURL(/gallery-search=lilies/);
+  await searchesForLilies(page);
   return gallery;
 };
 
@@ -202,8 +206,12 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
     await expect(gallery.searchField).toHaveValue('');
   });
 
-  test('gives the focus back to the Gallery settings button on Back from a field in the settings', async ({page}) => {
-    const gallery = await searchedForLiliesInTheSettings(page);
+  test('gives the focus back to the Gallery settings button on Back, for a reader who opened them by keyboard', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('gallery/?gallery-tab=vam');
+    await gallery.openSettingsByKeyboard();
+    await searchesForLilies(page);
     await gallery.pageSize.focus();
 
     await page.goBack();
