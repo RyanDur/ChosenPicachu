@@ -20,7 +20,7 @@ export const zIndexTab = (page: Page) => {
     followsThePartLinkByKeyboard: (name: string): Promise<void> => partLink(name).press('Enter'),
     partTitle: demosPage(page).partTitle,
     saysPart: (part: number): Locator => page.getByText(`Z-index · part ${part} of 8`, {exact: true}),
-    exhibit: (name: string): Locator => page.getByRole('region', {name, exact: true}),
+    exhibit: demosPage(page).section,
     followsTheFoot: (name: string): Promise<void> =>
       partFoot(page).link(name).click(),
     raiser,
