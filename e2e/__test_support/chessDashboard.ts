@@ -89,7 +89,7 @@ export const chessDashboard = {
   gamesTab: (page: Page, name: string): Locator =>
     page.getByRole('navigation', {name: 'Chess club'}).getByRole('link', {name}),
   boards,
-  where: (page: Page, chosen: 'local' | 'online'): Locator => newGame(page).getByRole('radio', {name: chosen}),
+  challengeButton: (page: Page): Locator => newGame(page).getByRole('button', {name: 'Challenge'}),
   friend: (page: Page): Locator => newGame(page).getByRole('combobox', {name: 'Friend'}),
   challenges: (page: Page): Promise<void> => newGame(page).getByRole('button', {name: 'Challenge'}).click(),
   saidOfTheChallenge: (page: Page): Locator => newGame(page).getByRole('status'),

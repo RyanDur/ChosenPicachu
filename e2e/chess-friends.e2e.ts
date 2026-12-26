@@ -109,7 +109,7 @@ test('a player goes from a friend to a new game with them filled in', async ({pa
   await friendsTab.challenge(page, 'iris_mori').press('Enter');
 
   await expect(chessDashboard.playHeading(page)).toBeFocused();
-  await expect(chessDashboard.where(page, 'online')).toBeChecked();
+  await expect(chessDashboard.challengeButton(page)).toBeVisible();
   await expect(chessDashboard.friend(page)).toHaveValue('iris_mori');
 });
 

@@ -3,15 +3,14 @@
   --board-side-largest: calc(var(--base) * 32);
   --board-side-smallest: calc(var(--base) * 26.5);
   --choices-columns:
-    minmax(0, 12fr) [as-many-gaps-as-where-start] 0 0 [as-many-gaps-as-where-end]
-    minmax(0, 3fr) minmax(0, 1fr) minmax(0, 8fr) minmax(0, 6fr) minmax(0, 10fr);
+    minmax(0, 12fr) minmax(0, 3fr) minmax(0, 1fr) minmax(0, 8fr) minmax(0, 6fr) minmax(0, 10fr);
 
   display: grid;
   grid-template-columns: auto var(--choices-columns);
   grid-template-areas:
-    "diagram players players players where where where level level"
-    "diagram color color color color color clock clock clock"
-    "diagram friend friend friend friend said said said go";
+    "diagram players level level level level level"
+    "diagram color color color clock clock clock"
+    "diagram friend friend said said said go";
   align-content: space-between;
   align-items: end;
   gap: var(--base-x-1_5);
@@ -28,9 +27,9 @@
     @container dashboard-part (width < 81.2rem) {
       grid-template-columns: var(--choices-columns);
       grid-template-areas:
-        "players players players where where where level level"
-        "color color color color color clock clock clock"
-        "friend friend friend friend said said said go";
+        "players level level level level level"
+        "color color color clock clock clock"
+        "friend friend said said said go";
 
       > .board-diagram { display: none; }
     }
@@ -51,8 +50,6 @@
 
   .new-game-players { grid-area: players; }
 
-  .new-game-where { grid-area: where; }
-
   .new-game-level { grid-area: level; }
 
   .new-game-color { grid-area: color; }
@@ -65,7 +62,7 @@
     flex-direction: column;
     gap: var(--base);
 
-    &:has(:disabled) { opacity: 0.45; }
+    &:has(:disabled) > :is(.friend-label, .friend-named) { opacity: 0.45; }
   }
 
   .friend-named {
@@ -99,22 +96,21 @@
     --board-side-largest: calc(var(--base) * 42.25);
     --board-side-smallest: calc(var(--base) * 37.75);
     --choices-columns:
-      minmax(0, 15fr) minmax(0, 1fr) minmax(0, 4fr) [as-many-gaps-as-players-start] 0 [as-many-gaps-as-players-end]
-      minmax(0, 10fr) minmax(0, 10fr);
+      minmax(0, 15fr) minmax(0, 1fr) minmax(0, 4fr) minmax(0, 10fr) minmax(0, 10fr);
 
     grid-template-areas:
-      "diagram players players players where where where"
-      "diagram level level level level level level"
-      "diagram color color clock clock clock clock"
-      "diagram friend said said said said go";
+      "diagram players players players players players"
+      "diagram level level level level level"
+      "diagram color color clock clock clock"
+      "diagram friend said said said go";
 
     @container dashboard-part (width < 87.2rem) {
       grid-template-columns: var(--choices-columns);
       grid-template-areas:
-        "players players players where where where"
-        "level level level level level level"
-        "color color clock clock clock clock"
-        "friend said said said said go";
+        "players players players players players"
+        "level level level level level"
+        "color color clock clock clock"
+        "friend said said said go";
 
       > .board-diagram { display: none; }
     }
@@ -127,7 +123,7 @@
   @container dashboard-part (706px < width < 70.6rem) {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-areas:
-      "players players players where where where"
+      "players players players players players players"
       "level level level level level level"
       "color color color clock clock clock"
       "friend friend friend friend friend friend"
