@@ -95,7 +95,7 @@ describe('The page controls', () => {
     await waitFor(() => expect(pageControl.pageField()).toHaveValue(4));
   });
 
-  test('a page sent with Enter takes the focus back once, and Back leaves the page field unfocused', async () => {
+  test('a page sent with Enter keeps the focus in the page field, and Back leaves it unfocused', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp cameFrom={`${Paths.artGallery}?gallery-page=2`} at={`${Paths.artGallery}?gallery-page=3`}/>);
     await galleryWall.framesAppear();
@@ -110,7 +110,7 @@ describe('The page controls', () => {
     expect(pageControl.pageField()).not.toHaveFocus();
   });
 
-  test('a page sent from Go by the keyboard gives Go the focus back', async () => {
+  test('a page sent from Go by the keyboard keeps the focus on Go', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
     await galleryWall.framesAppear();
