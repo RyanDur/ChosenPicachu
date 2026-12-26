@@ -1,6 +1,6 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, playerSeat, standInGames, standInLichess} from './__test_support';
+import {chessDashboard, chessGame, documentScrollY, playerSeat, scrollsTowardTheTop, standInGames, standInLichess} from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
@@ -74,6 +74,21 @@ test('a player accepts a draw they are offered, and no piece can be picked up', 
   await expect(chessGame.saysOnTheMovesCard(page, 'Draw agreed.')).toBeVisible();
   await chessGame.square(page, 'g1').press('Enter');
   await expect(chessGame.square(page, 'g1')).toHaveAccessibleName('g1, white knight');
+});
+
+test('a player on a phone declines a draw by keyboard, and is on the game with the page where it was', async ({page, context}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  const game = await goesOnAgainstAPerson(page, context);
+  game.offersADraw();
+  await expect(chessGame.offerToDeclineTheDraw(page)).toBeVisible();
+  await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
+  await scrollsTowardTheTop(page);
+  await expect.poll(() => documentScrollY(page)).toBe(0);
+
+  await chessGame.offerToDeclineTheDraw(page).press('Enter');
+
+  await expect(chessGame.against(page, 'iris_mori')).toBeFocused();
+  expect(await documentScrollY(page)).toBe(0);
 });
 
 test('a player finds how a game they finished in another browser ended', async ({page, context}) => {

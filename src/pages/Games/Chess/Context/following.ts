@@ -72,8 +72,7 @@ const afterNews = (held: Following, {asked, news}: Told): Following => {
       const chat = {lines, missing, isAwaited};
       return {...following, chat, saying: saying.heard(following.saying, chat)};
     },
-    behind: ({why}): Following =>
-      ({...following, unanswered: why, behind: why}),
+    behind: ({why}): Following => ({...following, unanswered: why, behind: why}),
     followedBy: ({tab}): Following => tab === 'another'
       ? {...following, isFollowedInAnotherTab: true}
       : {...following, isFollowedInAnotherTab: false, chat: maybe(following.chat).map(awaited).orElse(undefined)},
@@ -85,10 +84,8 @@ const afterNews = (held: Following, {asked, news}: Told): Following => {
   });
 };
 
-const saidWith = (held: Following, asked: AboutALine['asked'], after: (said: Saying) => Saying): Following => {
-  const said = isAbout(held, asked) ? after(held.saying) : held.saying;
-  return said === held.saying ? held : {...held, saying: said};
-};
+const saidWith = (held: Following, asked: AboutALine['asked'], after: (said: Saying) => Saying): Following =>
+  isAbout(held, asked) ? {...held, saying: after(held.saying)} : held;
 
 const reduce = reducers.from<Following, Told | AboutALine>({
   told: (held, heard): Following => afterNews(held, heard),
