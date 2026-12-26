@@ -307,8 +307,7 @@ const lookupsWithAReason = [
 const owedReactLookups = [
   'src/feedback/Feedback.tsx',
   'src/pages/Demos/Charts/ChartDesk.tsx',
-  'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
-  'src/pages/Users/UsersTable/UserMenu.tsx'
+  'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx'
 ];
 
 const oldWayExhibits = [

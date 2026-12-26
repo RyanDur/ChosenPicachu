@@ -168,6 +168,16 @@ test('a keyboard reader who follows View in a row\'s actions is back on that row
   await expect(users.firstRowActions).toBeFocused();
 });
 
+test('a Command-click on View in a row\'s actions opens that person in a new tab and leaves the actions open', async ({page, context}) => {
+  const users = await opensTheFirstRowsActions(page);
+  const newTab = context.waitForEvent('page');
+
+  await (await users.inTheFirstRowsActions('View')).click({modifiers: ['ControlOrMeta']});
+
+  await expect(await newTab).toHaveURL(/users-mode=view/);
+  await expect(await users.actionsOf()).toBeVisible();
+});
+
 test('editing a person and going Back shows that person as stored', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');

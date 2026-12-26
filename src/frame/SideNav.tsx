@@ -1,4 +1,4 @@
-import {FC, MouseEvent, PropsWithChildren, useContext} from 'react';
+import {FC, PropsWithChildren, useContext} from 'react';
 import {is, Maybe, not} from '@ryandur/sand';
 import {useMatch} from 'react-router';
 import {Paths} from '@navigation';
@@ -46,15 +46,10 @@ const TabbedPageLink: FC<TabbedPageLinkProps> = ({id, page, to, children}) => {
     aria-current={onThePage ? 'page' : undefined}>{children}</CarriedLink>;
 };
 
-const closedOnAPageChosen = (event: MouseEvent<HTMLElement>) => {
-  const {target, currentTarget} = event;
-  if (not(linkClick.opensElsewhere(event)) && target instanceof HTMLAnchorElement) currentTarget.hidePopover();
-};
-
 export const SideNav: FC = () => {
   const closing = usePopoverClosing({pastAPhone: true});
   return <nav id={siteNav.id} ref={closing.ref} popover="auto"
-    className="side-nav phone-popover field backdrop-separated veiled" aria-label="site" onClick={closedOnAPageChosen}
+    className="side-nav phone-popover field backdrop-separated veiled" aria-label="site" onClick={linkClick.closesItsPopover}
     onBeforeToggle={closing.onBeforeToggle}>
     <PathLink id="navigate-home" to={Paths.home}>Home</PathLink>
     <PathLink id="navigate-record" to={Paths.record}>Record</PathLink>
