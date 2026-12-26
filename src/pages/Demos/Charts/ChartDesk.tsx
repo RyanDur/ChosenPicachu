@@ -89,7 +89,7 @@ export const ChartDesk: FC = () => {
       const dismissal = plural && <Dismissal onRemoved={pressed => removed(at, pressed)}/>;
       return <li key={kind}
         className={classes.of('card rounded-corners lifted', dress(at))}
-        onAnimationEnd={settled}
+        onAnimationEnd={settled(at)}
         draggable={isArmed(at)}
         onDragStart={lift(at)}
         onDragOver={travel}

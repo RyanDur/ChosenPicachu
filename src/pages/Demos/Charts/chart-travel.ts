@@ -37,7 +37,7 @@ const reduce = reducers.from<ChartTravelState, ChartTravelChange>({
       seated: some({held, to, count: travel.seated.map(({count}) => count).orElse(0) + 1})
     } : travel,
   released: (travel): ChartTravelState => ({...travel, aloft: nothing(), armed: nothing()}),
-  settled: (travel): ChartTravelState => ({...travel, pushed: {}})
+  settled: (travel, {at}): ChartTravelState => atRest(travel.pushed, at) ? travel : {...travel, pushed: {}}
 });
 
 type ChartTravelModule = {
