@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {DialRow, Reading, useControls} from '../Controls';
+import {Reading, useControls} from '../Controls';
+import '../DialRow.css';
 import {FoldMotion} from '../ReaderSettings';
 
 const foldMotions = [
@@ -19,7 +20,7 @@ const lessMotion = 'If your system asks for less motion, every fold here opens a
 
 export const FoldMotionDial: FC = () => {
   const {foldMotion, change} = useControls();
-  return <DialRow>
+  return <li className="dial-row veiled-rule-below">
     <PillGlider label="fold motion"
       name="fold-motion"
       choices={foldMotions}
@@ -29,5 +30,5 @@ export const FoldMotionDial: FC = () => {
       <span className="when-motion-allowed">{motions[foldMotion]}</span> <span className="when-less-motion">
         {lessMotion}</span>
     </Reading>
-  </DialRow>;
+  </li>;
 };
