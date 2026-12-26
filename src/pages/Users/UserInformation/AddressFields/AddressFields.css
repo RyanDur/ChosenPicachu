@@ -3,11 +3,12 @@
   display: grid;
   align-content: start;
   gap: var(--base-x-2);
-  grid-template-columns: 1fr var(--base-x-13) 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--base-x-13)) minmax(0, 1fr);
 }
 
 .address-title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--base-x-2);
 }
@@ -31,6 +32,7 @@
 
 @container (width <= 45.6rem) {
   .address .city,
+  .address .state,
   .address .zip {
     grid-column: 1 / -1;
   }
