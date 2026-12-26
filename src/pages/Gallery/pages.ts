@@ -8,14 +8,19 @@ const reachable = ({total, limit, totalPages}: Pagination): number => Math.min(t
 const last = (pagination: Maybe<Pagination>): Maybe<number> =>
   pagination.mBind(({totalPages}) => totalPages > 0 ? some(totalPages) : nothing());
 
+const answeredFor = (size: number, pagination: Maybe<Pagination>): Maybe<Pagination> =>
+  pagination.mBind(answer => answer.limit === size ? some(answer) : nothing());
+
 export const pages = {
   last,
   counted: (pagination: Maybe<Pagination>) => ({
     when: <T>(drawn: (totalPages: number) => T): T | null => last(pagination).map(drawn).orNull()
   }),
+  lastFor: (size: number, pagination: Maybe<Pagination>): number =>
+    last(answeredFor(size, pagination)).orElse(limits.largestExactPage),
   shown: (page: number, size: number, pagination: Maybe<Pagination>): number =>
-    pagination.mBind(answer => answer.limit === size ? some(answer.totalPages) : nothing())
-      .map(totalPages => Math.min(page, Math.max(totalPages, limits.firstPage)))
+    answeredFor(size, pagination)
+      .map(({totalPages}) => Math.min(page, Math.max(totalPages, limits.firstPage)))
       .orElse(page),
   withinTheEnd: (page: number, size: number, pagination: Maybe<Pagination>): number =>
     pagination.map(reachable)
