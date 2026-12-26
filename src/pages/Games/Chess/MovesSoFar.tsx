@@ -1,8 +1,9 @@
 import {ComponentProps, FC, useState} from 'react';
 import {has, maybe, nothing} from '@ryandur/sand';
 import {modifiers} from '@components';
-import {useChessGame, useFollowedGame} from './Context';
+import {useChessGame} from './Context';
 import {PlayedMove} from './PlayedMove';
+import {useGameChat} from './useGameChat';
 import {useListAtTheMoveShown} from './useListAtTheMoveShown';
 import './MovesSoFar.css';
 
@@ -25,11 +26,10 @@ const nameOf = ({words, notation}: MoveSaid): string => `${words}, ${notation}`;
 
 export const MovesSoFar: FC = () => {
   const {played: {moves}, reading, sheet, moveShown, goTo, listOfMoves} = useChessGame();
-  const {chat} = useFollowedGame();
   const ended = reading.hasEnded();
   const newest = moves.length - 1;
   const stepsBack = moves.length - moveShown;
-  const {list, head, row: rowRef} = useListAtTheMoveShown(stepsBack, has(chat));
+  const {list, head, row: rowRef} = useListAtTheMoveShown(stepsBack, useGameChat().canBeRead);
   const moveShownsRow = Math.floor(Math.max(0, moveShown - 1) / 2);
   const [lastFocused, setLastFocused] = useState<{at: number; stepsBack: number}>();
   const stop = maybe(lastFocused)
