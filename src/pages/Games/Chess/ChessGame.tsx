@@ -28,10 +28,13 @@ const keepsTheFocus = ({currentTarget: chess, target}: SyntheticEvent<HTMLElemen
 };
 
 export const ChessGame: FC = () => {
-  const {kind, played, heard, dispatch} = useChessGame();
+  const {kind, played, heard, focusOnTheBoard, dispatch} = useChessGame();
   const followsTheStep = useListFollowingSteps();
   const takesTheMoveBack = (): void => {
-    maybe(played.promoting).map(() => dispatch(game.letGo()));
+    maybe(played.promoting).map(({from}) => {
+      dispatch(game.letGo());
+      focusOnTheBoard.sends(from);
+    });
   };
   return <section className={classes.of('chess-game', gameSetUp.namesAround(kind))}
     id={chessPlaces.gameRegion} tabIndex={-1} aria-label={gameSetUp.gameNamed(kind)}

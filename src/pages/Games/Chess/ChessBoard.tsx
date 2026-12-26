@@ -18,7 +18,7 @@ const offerLook: Readonly<Record<Offer, string>> = {
 };
 
 export const ChessBoard: FC = () => {
-  const {kind, played, reading, hasCaughtUp, pieceSlid, dispatch} = useChessGame();
+  const {kind, played, reading, hasCaughtUp, pieceSlid, focusOnTheBoard, dispatch} = useChessGame();
   const {place} = played;
   const playedHere = gameSetUp.isPlayedHere(kind);
   const mayMove = gameSetUp.mayMove(kind, reading, hasCaughtUp);
@@ -28,7 +28,9 @@ export const ChessBoard: FC = () => {
     if (event.key === 'Escape') dispatch(game.letGo());
     (modifiers.leftToTheBrowser(event) ? nothing() : arrowSteps.on(event.currentTarget, event.key)).map(step => {
       event.preventDefault();
-      dispatch(game.placeStepped({to: squares.stepped(place, step)}));
+      const to = squares.stepped(place, step);
+      dispatch(game.placeMoved({to}));
+      focusOnTheBoard.stepped(place, to);
     });
   };
   return <fieldset onKeyDown={keyPressed} aria-describedby="chess-board-keys"
@@ -43,7 +45,8 @@ export const ChessBoard: FC = () => {
       const onTheSquare = reading.on(square);
       const asksWhatItBecomes = takesAPress && onTheSquare.promotes();
       const slide = pieceSlide(onTheSquare.cameFrom(), square);
-      return <button type="button" key={onTheSquare.focusKey()} autoFocus={onTheSquare.takesTheFocus()}
+      const focus = focusOnTheBoard.on(square);
+      return <button type="button" key={focus.focusKey()} autoFocus={focus.takesTheFocus()}
         className={classes.of('chess-square borderless wood-focus-ringed', squareWood.on(square),
           square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
           onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}

@@ -17,6 +17,11 @@
     > * { margin-block-end: auto; }
   }
 
+  .chat-log.follows-the-newest {
+    scroll-padding-block-end: var(--base-x-1_5);
+    scroll-snap-type: block mandatory;
+  }
+
   .chat-lines {
     flex: none;
     display: grid;
@@ -31,6 +36,8 @@
 
     > * { overflow-wrap: anywhere; }
   }
+
+  .chat-line:last-child { scroll-snap-align: end; }
 
   .say-to-opponent {
     display: grid;

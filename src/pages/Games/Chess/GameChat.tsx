@@ -30,7 +30,7 @@ const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
 export const GameChat: FC = () => {
   const {hasAField, isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
-  const {linesSent} = useTheLine();
+  const {isFollowed, endsTheFollow} = useTheLine();
   const place = usePlaceInTheChat(hasAField);
   return whenItCanBeRead(({opponent, lines, missing, isNotReadYet}) =>
     <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name"
@@ -42,8 +42,10 @@ export const GameChat: FC = () => {
       <output className={has(missing) ? 'paragraph muted-ink' : 'off-screen'}>
         {maybe(missing).map(why => missingSaid[why]).orElse('')}
       </output>
-      <section key={linesSent} role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
-        className="chat-log club-outlined focus-ringed">
+      <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
+        className={classes.of('chat-log club-outlined focus-ringed', isFollowed ? 'follows-the-newest' : '')}
+        onPointerDown={endsTheFollow} onWheel={endsTheFollow} onTouchStart={endsTheFollow}
+        onFocus={endsTheFollow} onKeyDown={endsTheFollow}>
         {not(lines.length || has(missing) || isNotReadYet) && <p className="paragraph muted-ink">Nothing said yet.</p>}
         {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text, learned}) =>
           <li key={learned} className={classes.of('chat-line', looksOf[by])}>
