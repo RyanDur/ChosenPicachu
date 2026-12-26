@@ -63,7 +63,7 @@ describe('a game for two players', () => {
     await newGame.forFriend('iris_mori');
 
     expect(await newGame.challengeButton()).toBeVisible();
-    expect(await newGame.startHereIfAny()).toBeNull();
+    expect(await newGame.startHereIfAny()).not.toBeInTheDocument();
   });
 
   test('should start a game at this screen again once the friend’s name is cleared', async () => {
@@ -73,7 +73,7 @@ describe('a game for two players', () => {
     await newGame.clearsTheFriend();
 
     expect(await newGame.startHere()).toBeVisible();
-    expect(await newGame.challengeIfAny()).toBeNull();
+    expect(await newGame.challengeIfAny()).not.toBeInTheDocument();
   });
 
   test('should leave the friend’s field closed for a game against Lichess’s computer', async () => {
@@ -196,7 +196,6 @@ describe('a friend’s name still being typed', () => {
 
     expect(signIn.address()).toBe(Paths.games);
   });
-
 });
 
 describe('challenging a friend from the New game card', () => {
