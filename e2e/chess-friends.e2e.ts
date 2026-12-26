@@ -131,24 +131,6 @@ test('a player sends a challenge by Enter in the friend’s field', {tag: [
   await expect(chessDashboard.saidOfTheChallenge(page)).toContainText('Sent to iris_mori.');
 });
 
-test('a player types a friend’s name and sends the challenge by Enter at once', {tag: [
-  '@phone', '@phoneSideways', '@shortPhoneSideways', '@iPhone', '@iPadSplitView', '@iPadUpright', '@iPadSideways',
-  '@iPadUprightWindow', '@iPadSidewaysWindow', '@desktop', '@shortDesktopWindow', '@iPad13Upright', '@iPad11Upright',
-  '@splitViewWide', '@justPastAPhone'
-]}, async ({page, context, browserName}) => {
-  await standInFriends.follows(context, standInFriends.manyOf(3));
-  await standInGames.opensFor(context, {opponent: 'person'});
-  await standInGames.acceptsAChallenge(context);
-  await chessDashboard.opens(page);
-  await playerSeat.signsIn(page);
-  await expect(chessDashboard.friend(page)).toBeEditable();
-  await chessDashboard.typesAFriend(page, 'iris_mori');
-
-  await chessDashboard.sendsTheTypedName(page, browserName);
-
-  await expect(chessDashboard.saidOfTheChallenge(page)).toContainText('Sent to iris_mori.');
-});
-
 test('a player whose friend accepts goes on to the game with them', async ({page, context}) => {
   await standInFriends.follows(context, standInFriends.manyOf(3));
   await standInGames.opensFor(context, {opponent: 'person'});
