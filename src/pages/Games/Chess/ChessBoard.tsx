@@ -1,10 +1,9 @@
 import {FC, KeyboardEvent} from 'react';
-import {not, nothing} from '@ryandur/sand';
+import {maybe, not, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
 import {game, Offer, pieces, Square, squares} from './model';
 import {useChessGame} from './Context';
 import {arrowSteps} from './arrowSteps';
-import {boardButtons} from './boardButtons';
 import {gameSetUp} from './gameSetUp';
 import {pieceLook} from './pieceLook';
 import {pieceSlide} from './pieceSlide';
@@ -20,7 +19,7 @@ const offerLook: Readonly<Record<Offer, string>> = {
 
 export const ChessBoard: FC = () => {
   const {kind, played, reading, hasCaughtUp, dispatch} = useChessGame();
-  const {place} = played;
+  const {place, sentTo} = played;
   const playedHere = gameSetUp.isPlayedHere(kind);
   const mayMove = gameSetUp.mayMove(kind, reading, hasCaughtUp);
   const takesAPress = playedHere || mayMove;
@@ -29,9 +28,7 @@ export const ChessBoard: FC = () => {
     if (event.key === 'Escape') dispatch(game.letGo());
     (modifiers.leftToTheBrowser(event) ? nothing() : arrowSteps.on(event.currentTarget, event.key)).map(step => {
       event.preventDefault();
-      const to = squares.stepped(place, step);
-      placeMoved(to);
-      boardButtons.on(event.currentTarget, to).map(button => button.focus());
+      dispatch(game.placeStepped({to: squares.stepped(place, step)}));
     });
   };
   return <fieldset onKeyDown={keyPressed} aria-describedby="chess-board-keys"
@@ -46,7 +43,9 @@ export const ChessBoard: FC = () => {
       const onTheSquare = reading.on(square);
       const asksWhatItBecomes = takesAPress && onTheSquare.promotes();
       const slide = pieceSlide(onTheSquare.cameFrom(), square);
-      return <button type="button" key={square}
+      const sent = maybe(sentTo).mBind(focus => maybe(focus.square === square ? focus : undefined));
+      return <button type="button" key={sent.map(({times}) => `${square} sent ${times}`).orElse(square)}
+        autoFocus={sent.map(() => true).orElse(false)}
         className={classes.of('chess-square borderless wood-focus-ringed', squareWood.on(square),
           square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
           onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}

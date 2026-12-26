@@ -31,7 +31,7 @@ test('players press a move in the list, and reload to the same move', async ({pa
   await page.reload();
 
   await expect(chessGame.moveShown(page)).toHaveText('Moves 4 of 12');
-  await expect(chessGame.moveListed(page, 'Go to move 4, knight to c6, Nc6')).toHaveAttribute('aria-current', 'true');
+  await expect(chessGame.moveListed(page, 'Go to move 4, knight to c6, Nc6')).toHaveAttribute('aria-current', 'step');
 });
 
 test('players open a link to a move', async ({page}) => {

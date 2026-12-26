@@ -235,10 +235,7 @@ const refsWithAReason = [
   'src/pages/Demos/Accordions/MeasuredPanel.tsx',
   // reasons (1) and (4): its sample calls show(), so its page does too, and it closes the dialog when the page
   // removes it
-  'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx',
-  // reason (2): while the moves play, the card measures where its list, the list's head and the move shown are;
-  // no event hands it over as each move is played
-  'src/pages/Games/Chess/MovesCard.tsx'
+  'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx'
 ];
 
 const specsAndTheirSupport = ['**/__tests__/**', '**/__test_support/**'];

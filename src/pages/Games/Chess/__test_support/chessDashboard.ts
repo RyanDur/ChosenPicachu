@@ -44,6 +44,8 @@ const timeOfTheFirst = async (listed: BoardsListed = anonymous): Promise<string 
 
 const boardsHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {name: 'Boards'});
 
+const boardsPart = (): Promise<HTMLElement> => part('Boards');
+
 const heard = (): string[] => within(screen.getByRole('region', {name: 'Boards'})).getAllByRole('status')
   .map(({textContent}) => textContent).filter(has);
 
@@ -81,6 +83,6 @@ const continues = async (card: HTMLElement): Promise<void> => userEvent.click(co
 
 export const chessDashboard = {
   part, says, playHeading, showsOnThePage, saysIfAny, headings, starts, cards, diagrams, diagramSaid, continuesTheFirst,
-  replaysTheFirst, tagsOfTheFirst, timeOfTheFirst, linkOfTheFirst, hasNoBoards, boardsHeading, heard, firstOf, wordsOn,
-  headingOf, linkOf, continueOf, replayOf, removeOf, removeOffered, keepItOf, removes, continues
+  replaysTheFirst, tagsOfTheFirst, timeOfTheFirst, linkOfTheFirst, hasNoBoards, boardsHeading, boardsPart, heard,
+  firstOf, wordsOn, headingOf, linkOf, continueOf, replayOf, removeOf, removeOffered, keepItOf, removes, continues
 };

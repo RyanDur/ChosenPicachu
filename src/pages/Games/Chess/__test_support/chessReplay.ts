@@ -63,7 +63,7 @@ const playThroughIfAny = async (): Promise<HTMLElement | null> =>
 const pressesPlayThrough = async (name: PlayThrough): Promise<void> => userEvent.click(await playThrough(name));
 
 const marked = async (): Promise<(string | null)[]> =>
-  within(await card()).getAllByRole('button', {current: true}).map(move => move.textContent);
+  within(await card()).getAllByRole('button', {current: 'step'}).map(move => move.textContent);
 
 const says = async (words: string): Promise<HTMLElement> => within(await card()).findByText(words);
 

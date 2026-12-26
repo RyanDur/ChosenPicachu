@@ -133,6 +133,15 @@ describe('the moves of the game', () => {
 
     expect(await chessBoard.movesHeard()).toEqual([['1.', 'pawn to e4, e4']]);
   });
+
+  test('should tell a screen reader the move shown is the current step while the game goes on', async () => {
+    openAChessGame();
+    await chessBoard.press('e2');
+
+    await chessBoard.press('e4');
+
+    expect(await chessBoard.playedMove('pawn to e4, e4')).toHaveAttribute('aria-current', 'step');
+  });
 });
 
 describe('the moves from the keyboard', () => {
