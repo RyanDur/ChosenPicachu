@@ -14,29 +14,38 @@ describe('a popover that closes on Back and past a phone', () => {
     await waitFor(() => expect(closingPopovers.theOneKeptIsOpen()).toBe(false));
   });
 
-  test('should hear no Back once React takes it out while open', async () => {
+  test('should leave nothing listening for Back once React takes it out while open', async () => {
     const page = freshBrowser().tab();
     render(<TestApp page={page}><ClosingPopovers/></TestApp>);
-    await closingPopovers.bothOpen();
+    const listeningBefore = page.listenersFor('popstate');
+    await closingPopovers.oneToTakeOutOpens();
+
     await closingPopovers.oneTakenOut();
 
-    page.goesThroughHistoryTo('/');
-
-    await waitFor(() => expect(closingPopovers.theOneKeptIsOpen()).toBe(false));
-    expect(closingPopovers.closingsOfTheOneTakenOut()).toHaveTextContent('0');
+    expect(page.listenersFor('popstate')).toBe(listeningBefore);
   });
 
-  test('should hear no widening past a phone once React takes it out while open', async () => {
+  test('should leave nothing listening for a wider view once React takes it out while open', async () => {
     const page = freshBrowser().tab();
     page.turnsInto('phone');
     render(<TestApp page={page}><ClosingPopovers/></TestApp>);
-    await closingPopovers.bothOpen();
+    const listeningBefore = page.listenersFor('change');
+    await closingPopovers.oneToTakeOutOpens();
+
     await closingPopovers.oneTakenOut();
 
-    page.turnsInto('desktop');
+    expect(page.listenersFor('change')).toBe(listeningBefore);
+  });
 
-    await waitFor(() => expect(closingPopovers.theOneKeptIsOpen()).toBe(false));
-    expect(closingPopovers.closingsOfTheOneTakenOut()).toHaveTextContent('0');
+  test('should be done leaving on Back though its element had already gone from the page', async () => {
+    const page = freshBrowser().tab();
+    render(<TestApp page={page}><ClosingPopovers/></TestApp>);
+    await closingPopovers.opensThenLosesItsElement();
+
+    page.goesThroughHistoryTo('/');
+
+    await waitFor(() => expect(closingPopovers.closingsOfTheOneWithoutItsElement()).toHaveTextContent('1'));
+    expect(closingPopovers.theOneWithoutItsElement()).toHaveTextContent('settled');
   });
 
   test('should still close on Back once a popover inside it has closed', async () => {

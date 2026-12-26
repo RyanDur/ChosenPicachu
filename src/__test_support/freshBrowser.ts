@@ -10,6 +10,7 @@ export type Tab = Page & Readonly<Record<'sessionStorage', Page['localStorage']>
   readonly wentTo: () => readonly string[];
   readonly goesThroughHistoryTo: (at: string) => void;
   readonly turnsInto: (layout: Layout) => void;
+  readonly listenersFor: (type: string) => number;
 };
 
 export type FreshBrowser = {
@@ -114,6 +115,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
           addEventListener: (type, listener) => heard.dispatch(joins(heard.state, {tab, type, listener})),
           removeEventListener: (type, listener) => heard.dispatch(leaves(heard.state, {tab, type, listener}))
         }),
+        listenersFor: asked => heard.state.filter(hearing => hearing.tab === tab && hearing.type === asked).length,
         arrivesAt: address.dispatch,
         wentTo: () => left.state,
         goesThroughHistoryTo: at => {

@@ -23,16 +23,29 @@ const Popover: FC<Opening> = ({name, closes, refusesToOpen = false, holds}) => {
   </>;
 };
 
+const PopoverWhoseElementGoes: FC = () => {
+  const [closings, closed] = useReducer(counted, 0);
+  const [elementIsThere, takesTheElementOut] = useState(true);
+  const closing = usePopoverClosing({leavesBehind: closed});
+  return <>
+    <button type="button" popoverTarget="popover without its element">Open the popover without its element</button>
+    {elementIsThere && <section id="popover without its element" ref={closing.ref} popover="manual"
+      onBeforeToggle={closing.onBeforeToggle}>Said until its element goes</section>}
+    <button type="button" onClick={() => takesTheElementOut(false)}>Take the element out</button>
+    <output aria-label="closings of the popover without its element">{closings}</output>
+    <output aria-label="the popover without its element">{closing.isLeaving ? 'leaving' : 'settled'}</output>
+  </>;
+};
+
 export const ClosingPopovers: FC = () => {
-  const [takenOutClosings, takenOutClosed] = useReducer(counted, 0);
   const [refusedClosings, refusedClosed] = useReducer(counted, 0);
   const [isThere, takesOut] = useState(true);
   return <>
-    {isThere && <Popover name="popover taken out" closes={takenOutClosed}/>}
+    {isThere && <Popover name="popover taken out"/>}
     <Popover name="popover kept" holds={<Popover name="popover inside"/>}/>
     <Popover name="popover refused" closes={refusedClosed} refusesToOpen/>
+    <PopoverWhoseElementGoes/>
     <button type="button" onClick={() => takesOut(false)}>Take the popover out</button>
-    <output aria-label="closings of the popover taken out">{takenOutClosings}</output>
     <output aria-label="closings of the popover refused">{refusedClosings}</output>
   </>;
 };
@@ -42,6 +55,15 @@ export const closingPopovers = {
     await userEvent.click(screen.getByRole('button', {name: 'Open the popover taken out'}));
     await userEvent.click(screen.getByRole('button', {name: 'Open the popover kept'}));
   },
+  oneToTakeOutOpens: (): Promise<void> =>
+    userEvent.click(screen.getByRole('button', {name: 'Open the popover taken out'})),
+  opensThenLosesItsElement: async (): Promise<void> => {
+    await userEvent.click(screen.getByRole('button', {name: 'Open the popover without its element'}));
+    await userEvent.click(screen.getByRole('button', {name: 'Take the element out'}));
+  },
+  closingsOfTheOneWithoutItsElement: (): HTMLElement =>
+    screen.getByRole('status', {name: 'closings of the popover without its element'}),
+  theOneWithoutItsElement: (): HTMLElement => screen.getByRole('status', {name: 'the popover without its element'}),
   oneTakenOut: (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'Take the popover out'})),
   insideOpensAndCloses: async (): Promise<void> => {
     await userEvent.click(screen.getByRole('button', {name: 'Open the popover inside'}));
@@ -49,8 +71,6 @@ export const closingPopovers = {
   },
   refusedOpens: (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'Open the popover refused'})),
   closingsOfTheOneRefused: (): HTMLElement => screen.getByRole('status', {name: 'closings of the popover refused'}),
-  closingsOfTheOneTakenOut: (): HTMLElement =>
-    screen.getByRole('status', {name: 'closings of the popover taken out'}),
   theOneKeptIsOpen: (): boolean =>
     screen.getByText('Said in the popover kept').matches(':popover-open')
 };
