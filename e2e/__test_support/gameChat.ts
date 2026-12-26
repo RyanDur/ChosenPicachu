@@ -3,8 +3,12 @@ import {boxOf} from './box';
 
 const log = (page: Page, opponent: string): Locator => page.getByRole('log', {name: `Chat with ${opponent}`});
 
+const lines = (page: Page, opponent: string): Locator => log(page, opponent).getByRole('listitem');
+
+const firstLine = (page: Page, opponent: string): Locator => lines(page, opponent).first();
+
 const showsItsFirstLine = async (page: Page, opponent: string): Promise<boolean> =>
-  (await boxOf(log(page, opponent).getByRole('listitem').first())).y >= (await boxOf(log(page, opponent))).y;
+  (await boxOf(firstLine(page, opponent))).y >= (await boxOf(log(page, opponent))).y;
 
 // a wheel turn or a drag that meets the log's first line goes on to scroll the page, which can carry the log off the
 // screen; scrolling the log into view moves only the page
@@ -14,7 +18,9 @@ const bringsTheLogOnScreen = (page: Page, opponent: string): Promise<void> =>
 const message = (page: Page): Locator => page.getByRole('textbox', {name: 'Your message'});
 
 export const gameChat = {
-  linesWith: (page: Page, opponent: string): Locator => log(page, opponent).getByRole('listitem'),
+  linesWith: lines,
+  firstLine,
+  newestLine: (page: Page, opponent: string): Locator => lines(page, opponent).last(),
   message,
   types: async (page: Page, words: string): Promise<void> => {
     await message(page).click();
