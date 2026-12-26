@@ -1,13 +1,10 @@
-import {screen} from '@testing-library/react';
 import {choicesMessage} from '../choicesMessage';
 import {historyTraversedMessage} from '../historyTraversedMessage';
+import {vanillaFrame} from './vanillaFrame';
 
 type Heard = {readonly choices: () => number; readonly traversals: () => number};
 
-const found = async (): Promise<HTMLIFrameElement> => {
-  const frame = await screen.findByTitle('the table ordered by a measure, in vanilla');
-  return frame instanceof HTMLIFrameElement ? frame : document.createElement('iframe');
-};
+const found = (): Promise<HTMLIFrameElement> => vanillaFrame.found('the table ordered by a measure, in vanilla');
 
 const heardBy = (frame: HTMLIFrameElement): Heard => {
   const choices: boolean[] = [];
