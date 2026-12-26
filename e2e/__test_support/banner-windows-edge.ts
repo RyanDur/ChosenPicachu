@@ -48,10 +48,6 @@ export const bannerWindowsEdge = (page: Page) => {
       await inTheWindow.pointsBesideWhatItHolds(page, exhibit);
       await wheelsTheDocumentDown(page, 500);
     },
-    savesByKeyboard: async (): Promise<void> => {
-      await save.focus();
-      await page.keyboard.press('Enter');
-    },
     tabsOnFromSave: async (): Promise<void> => {
       await save.focus();
       await page.keyboard.press('Tab');

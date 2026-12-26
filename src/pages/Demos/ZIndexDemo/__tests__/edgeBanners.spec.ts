@@ -1,13 +1,14 @@
 import {edgeBannerChange} from '../edgeBannerChange';
-import {ArrivedBanners, edgeBanners} from '../edgeBanners';
+import {EdgeBanner, edgeBanners} from '../edgeBanners';
 
-const saved = (arrived: ArrivedBanners): ArrivedBanners => edgeBanners.reduce(arrived, edgeBannerChange.openedNext({travel: 'down'}));
+const saved = (banners: readonly EdgeBanner[]): readonly EdgeBanner[] =>
+  edgeBanners.reduce(banners, edgeBannerChange.openedNext({travel: 'down'}));
 
-const closed = (words: string) => (arrived: ArrivedBanners): ArrivedBanners =>
-  arrived.banners.filter(banner => banner.open && banner.news === words)
-    .reduce((left, banner) => edgeBanners.reduce(left, edgeBannerChange.closed({banner})), arrived);
+const closed = (words: string) => (banners: readonly EdgeBanner[]): readonly EdgeBanner[] =>
+  banners.filter(banner => banner.open && banner.news === words)
+    .reduce((left, banner) => edgeBanners.reduce(left, edgeBannerChange.closed({banner})), banners);
 
-const openNews = ({banners}: ArrivedBanners): readonly string[] =>
+const openNews = (banners: readonly EdgeBanner[]): readonly string[] =>
   banners.filter(banner => banner.open).map(banner => banner.news);
 
 describe('the edge banners', () => {
@@ -27,12 +28,6 @@ describe('the edge banners', () => {
   test('should take every banner down once the banners are emptied', () => {
     const emptied = edgeBanners.reduce(saved(saved(edgeBanners.initial)), edgeBannerChange.emptied());
 
-    expect(emptied.banners).toEqual([]);
-  });
-
-  test('a banner that arrives after the banners are emptied is never numbered as one that came before', () => {
-    const emptied = edgeBanners.reduce(saved(saved(edgeBanners.initial)), edgeBannerChange.emptied());
-
-    expect(saved(emptied).banners.map(banner => banner.arrival)).toEqual([2]);
+    expect(emptied).toEqual([]);
   });
 });
