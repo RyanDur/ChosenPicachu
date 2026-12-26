@@ -59,4 +59,11 @@ describe('the measures of a table', () => {
 
     expect(measures.floors(sizes.state, order).orNull()).toBeNull();
   });
+
+  it('gives no shares and floors while a header reports no width, as every header does when its table is hidden', () => {
+    const sizes = measuredHeaders();
+    sizes.dispatch(measures.ofHeader({column: 'trades', size: {width: 0, padded: 20, borders: 2}}));
+
+    expect(measures.sharesAndFloors(sizes.state, order).orNull()).toBeNull();
+  });
 });
