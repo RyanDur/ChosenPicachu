@@ -1,9 +1,9 @@
 import {SubmitEvent, useId, useReducer} from 'react';
-import {maybe} from '@ryandur/sand';
 import {useGallery} from '@pages/Gallery/Context';
 import {keptForm} from '@pages/Gallery/keptForm';
 import {pages} from '@pages/Gallery/pages';
 import {limits} from '@pages/Gallery/limits';
+import {formNumber} from './formNumber';
 import {pageSends} from './pageSends';
 import './PageControl.css';
 
@@ -22,8 +22,8 @@ export const PageControl = () => {
   const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const typed = new FormData(event.currentTarget);
-    const sizeChosen = pageSends.numberIn(maybe(typed.get('gallery-size'))).orElse(size);
-    const pageSent = pages.withinTheEnd(pageSends.numberIn(maybe(typed.get('gallery-page'))).orElse(page), sizeChosen, pagination);
+    const sizeChosen = formNumber.read(typed, 'gallery-size').orElse(size);
+    const pageSent = pages.withinTheEnd(formNumber.read(typed, 'gallery-page').orElse(page), sizeChosen, pagination);
     change(pageSends.sent({form: formKey, changesTheAddress: pageSent !== pageShown || sizeChosen !== size}));
     keep({'gallery-page': pageSent, 'gallery-size': sizeChosen},
       {preventScrollReset: false, state: keptForm.across('pages', formKey)});
