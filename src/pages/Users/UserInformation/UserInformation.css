@@ -3,7 +3,7 @@
   display: grid;
   column-gap: var(--base-x-2);
   row-gap: var(--base-x-2);
-  grid-template-columns: repeat(10, minmax(0, 1fr)) minmax(0, var(--base-x-25));
+  grid-template-columns: repeat(10, 1fr) minmax(0, var(--base-x-25));
   grid-template-areas:
     'title title title title title title title title title title avatar'
     'first_name first_name first_name first_name first_name last_name last_name last_name last_name last_name avatar'
@@ -110,7 +110,7 @@
 
 @media (width <= 1547px) {
   .user-information {
-    grid-template-columns: repeat(3, minmax(0, 1fr) minmax(0, var(--base-x-25)));
+    grid-template-columns: repeat(3, 1fr minmax(0, var(--base-x-25)));
     grid-template-areas:
       'title title title title . avatar'
       'first_name first_name first_name first_name first_name first_name'
@@ -126,7 +126,7 @@
 @media (--narrow-window) {
   .user-information {
     column-gap: 0;
-    grid-template-columns: minmax(0, 1fr) minmax(0, var(--base-x-25)) minmax(0, 1fr);
+    grid-template-columns: 1fr minmax(0, var(--base-x-25)) 1fr;
     grid-template-areas:
       'title title title'
       '. avatar .'
