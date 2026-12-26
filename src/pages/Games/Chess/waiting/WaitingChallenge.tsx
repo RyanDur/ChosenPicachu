@@ -27,10 +27,14 @@ export const WaitingChallenge: FC = () => {
   const {color, clock, isRated, whyNotPlayed} = challenge;
   const {isOn, goesOnFrom} = useNextAnswer();
   const firstAnswer = usePlaceForTheFocus();
-  const watched = useFocusHandedOn(() => goesOnFrom(at));
+  const {holds, watched} = useFocusHandedOn(() => goesOnFrom(at));
   const canBePlayedHere = not(has(whyNotPlayed));
   const isNext = isOn(challenge.id);
-  const takesTheFocus = useEffectEvent(firstAnswer.takesTheFocus);
+  // a browser fires no focus event while the player is in another window, so the card given the focus says it holds it
+  const takesTheFocus = useEffectEvent((): void => {
+    firstAnswer.takesTheFocus();
+    holds();
+  });
 
   useEffect(() => {
     if (isNext) takesTheFocus();
