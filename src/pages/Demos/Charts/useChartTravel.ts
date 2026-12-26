@@ -1,4 +1,5 @@
-import {DragEvent, KeyboardEvent, useEffect, useEffectEvent, useReducer} from 'react';
+import {AnimationEvent, DragEvent, KeyboardEvent, useEffect, useEffectEvent, useReducer} from 'react';
+import {flushSync} from 'react-dom';
 import {classes} from '@components';
 import {crossing} from '../DragAndDrop';
 import {chartTravel} from './chart-travel';
@@ -67,7 +68,10 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
     }
   };
 
-  const settled = () => dispatch(chartTravelChange.settled());
+  const settled = ({target, currentTarget}: AnimationEvent<HTMLElement>) => {
+    // the gate opens in the slide's own step, so a dragover at continuous priority can't outrun it
+    if (target === currentTarget) flushSync(() => dispatch(chartTravelChange.settled()));
+  };
 
   return {isArmed, arm, disarm, dress, lift, travel, release, keys, settled};
 };
