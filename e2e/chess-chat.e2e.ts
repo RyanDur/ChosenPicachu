@@ -1,6 +1,6 @@
 import {type BrowserContext, expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, gameChat, playerSeat, standInGames, standInLichess} from './__test_support';
+import {chessDashboard, gameChat, playerSeat, standInGames, standInLichess} from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
@@ -48,54 +48,14 @@ const scrollsBackToTheFirstLine = async (page: Page) => {
   await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
 };
 
-const sendsFromTheFirstLine = async (page: Page) => {
-  await scrollsBackToTheFirstLine(page);
-  await gameChat.types(page, 'good luck');
-  await gameChat.pressesEnter(page);
+test('a player at the chat\'s newest line sees the next line their opponent sends', async ({page, context}) => {
+  const {game} = await opensALongChat(page, context);
   await expect(gameChat.newestLine(page, 'iris_mori')).toBeInViewport();
-};
 
-const sendsALineFromEarlierInTheChat = async (page: Page, context: BrowserContext) => {
-  const opened = await opensALongChat(page, context);
-  await opened.game.dropsThePlayersLines();
-  await sendsFromTheFirstLine(page);
-  return opened;
-};
+  game.says('your move');
 
-const sendsALineLichessHasNotAnswered = async (page: Page, context: BrowserContext) => {
-  const opened = await opensALongChat(page, context);
-  await opened.game.holdsItsAnswerToThePlayersLines();
-  await sendsFromTheFirstLine(page);
-  return opened;
-};
-
-test('a player who scrolled back to read earlier lines sees their own line arrive once they send it', async ({page, context}) => {
-  await opensALongChat(page, context);
-  await scrollsBackToTheFirstLine(page);
-  await gameChat.types(page, 'good luck');
-
-  await gameChat.pressesEnter(page);
-
-  await expect(gameChat.newestLine(page, 'iris_mori')).toHaveText(/you\s*good luck/);
+  await expect(gameChat.newestLine(page, 'iris_mori')).toHaveText(/iris_mori\s*your move/);
   await expect(gameChat.newestLine(page, 'iris_mori')).toBeInViewport();
-});
-
-test('a player who scrolled back to read earlier lines stays there when Enter sends nothing but spaces', async ({page, context}) => {
-  await opensALongChat(page, context);
-  await scrollsBackToTheFirstLine(page);
-  await gameChat.types(page, '   ');
-
-  await gameChat.pressesEnter(page);
-
-  await expect(gameChat.firstLine(page, 'iris_mori')).toBeInViewport();
-});
-
-test('a player who sent a line from earlier in the chat, which Lichess has not answered, stays where they scroll back to while it waits', async ({page, context}) => {
-  await sendsALineLichessHasNotAnswered(page, context);
-
-  await gameChat.scrollsBack(page, 'iris_mori');
-
-  await expect(gameChat.firstLine(page, 'iris_mori')).toBeInViewport();
 });
 
 test('a player who scrolled back to read earlier lines stays there when their opponent says something new', async ({page, context}) => {
@@ -106,57 +66,5 @@ test('a player who scrolled back to read earlier lines stays there when their op
 
   await expect(gameChat.newestLine(page, 'iris_mori')).toHaveText(/iris_mori\s*your move/);
   await expect(gameChat.firstLine(page, 'iris_mori')).toBeInViewport();
-});
-
-test('a player who sent a line from earlier in the chat, which Lichess has not answered, stays where they wheel back to while it waits', async ({page, context}) => {
-  await sendsALineLichessHasNotAnswered(page, context);
-
-  await gameChat.wheelsBackToTheFirstLine(page, 'iris_mori');
-
-  await expect(gameChat.firstLine(page, 'iris_mori')).toBeInViewport();
-});
-
-test('a player who sent a line from earlier in the chat moves back with their first turn of the wheel', async ({page, context}) => {
-  const {game} = await sendsALineFromEarlierInTheChat(page, context);
-
-  await gameChat.turnsTheWheelBackOnce(page, 'iris_mori');
-  game.says('your move');
-
-  await expect(gameChat.newestLine(page, 'iris_mori')).toHaveText(/iris_mori\s*your move/);
   await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
-});
-
-test('a player who sent a line from the chat\'s end moves back with their first turn of the wheel', async ({page, context}) => {
-  const {game} = await opensALongChat(page, context);
-  await game.dropsThePlayersLines();
-  await gameChat.types(page, 'good luck');
-  await gameChat.pressesEnter(page);
-
-  await gameChat.turnsTheWheelBackOnce(page, 'iris_mori');
-
-  await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
-});
-
-test('a player who scrolled back, left the game and came back to it moves back with their first turn of the wheel after sending from the chat\'s end', async ({page, context}) => {
-  const {game} = await opensALongChat(page, context);
-  await scrollsBackToTheFirstLine(page);
-  await chessGame.returnsToTheDashboard(page);
-  await chessDashboard.goesOnWithTheirGame(page);
-  await expect(gameChat.newestLine(page, 'iris_mori')).toBeInViewport();
-  await game.dropsThePlayersLines();
-  await gameChat.types(page, 'good luck');
-  await gameChat.pressesEnter(page);
-
-  await gameChat.turnsTheWheelBackOnce(page, 'iris_mori');
-
-  await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
-});
-
-test('a player who scrolled back to read earlier lines sees their own line arrive after the chat has come to its end', async ({page, context}) => {
-  const {game} = await sendsALineFromEarlierInTheChat(page, context);
-
-  game.showsThePlayersLineLate('good luck');
-
-  await expect(gameChat.newestLine(page, 'iris_mori')).toHaveText(/you\s*good luck/);
-  await expect(gameChat.newestLine(page, 'iris_mori')).toBeInViewport();
 });

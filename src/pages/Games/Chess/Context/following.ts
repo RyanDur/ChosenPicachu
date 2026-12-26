@@ -2,7 +2,7 @@ import {maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {Chat, GameNews, WhyNotTaken} from '../lichess';
-import {LineSent, Saying, saying, WhereTheLogIs} from './saying';
+import {LineSent, Saying, saying} from './saying';
 
 type Asked = {readonly id: string; readonly player: string};
 
@@ -29,11 +29,10 @@ type Told = {readonly type: 'told'; readonly asked: Asked; readonly news: GameNe
 
 type AboutALine =
   | {readonly type: 'lineTyped'; readonly asked: Asked; readonly typed: string}
-  | {readonly type: 'lineSent'; readonly asked: Asked; readonly line: LineSent} & WhereTheLogIs
+  | {readonly type: 'lineSent'; readonly asked: Asked; readonly line: LineSent}
   | {readonly type: 'lineTaken'; readonly asked: Asked; readonly line: LineSent}
   | {readonly type: 'lineNotTaken'; readonly asked: Asked; readonly line: LineSent; readonly why: WhyNotTaken}
-  | {readonly type: 'lineUnheard'; readonly asked: Asked}
-  | {readonly type: 'logStoppedFollowing'; readonly asked: Asked};
+  | {readonly type: 'lineUnheard'; readonly asked: Asked};
 
 const askingFor = (asked: Asked): Following => ({
   asked, saying: saying.nothingSaid, unanswered: 'asking', isFollowedInAnotherTab: false
@@ -60,8 +59,6 @@ const lineNotTaken = change('lineNotTaken');
 
 const lineUnheard = change('lineUnheard');
 
-const logStoppedFollowing = change('logStoppedFollowing');
-
 const awaited = (chat: Chat): Chat => ({...chat, isAwaited: true});
 
 const afterNews = (held: Following, {asked, news}: Told): Following => {
@@ -76,7 +73,7 @@ const afterNews = (held: Following, {asked, news}: Told): Following => {
       return {...following, chat, saying: saying.heard(following.saying, chat)};
     },
     behind: ({why}): Following =>
-      ({...following, unanswered: why, behind: why, saying: saying.logStopsFollowing(following.saying)}),
+      ({...following, unanswered: why, behind: why}),
     followedBy: ({tab}): Following => tab === 'another'
       ? {...following, isFollowedInAnotherTab: true}
       : {...following, isFollowedInAnotherTab: false, chat: maybe(following.chat).map(awaited).orElse(undefined)},
@@ -96,13 +93,11 @@ const saidWith = (held: Following, asked: AboutALine['asked'], after: (said: Say
 const reduce = reducers.from<Following, Told | AboutALine>({
   told: (held, heard): Following => afterNews(held, heard),
   lineTyped: (held, {asked, typed}): Following => saidWith(held, asked, said => saying.typing(said, typed)),
-  lineSent: (held, {asked, line, atItsEnd}): Following =>
-    saidWith(held, asked, said => saying.sending(said, line, {atItsEnd})),
+  lineSent: (held, {asked, line}): Following => saidWith(held, asked, said => saying.sending(said, line)),
   lineTaken: (held, {asked, line}): Following => saidWith(held, asked, said => saying.taken(said, line)),
   lineNotTaken: (held, {asked, line, why}): Following =>
     saidWith(held, asked, said => saying.notTaken(said, line, why)),
-  lineUnheard: (held, {asked}): Following => saidWith(held, asked, saying.unheard),
-  logStoppedFollowing: (held, {asked}): Following => saidWith(held, asked, saying.logStopsFollowing)
+  lineUnheard: (held, {asked}): Following => saidWith(held, asked, saying.unheard)
 });
 
 export const following = {
@@ -114,6 +109,5 @@ export const following = {
   lineTaken,
   lineNotTaken,
   lineUnheard,
-  logStoppedFollowing,
   heardAbout
 };
