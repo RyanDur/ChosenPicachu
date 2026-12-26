@@ -232,8 +232,8 @@ export const StructurePractice: FC = () =>
       image’s <code className="monospaced">alt</code> is its text for a screen reader. I hide each drawing whole, since
       its caption says what it shows: a drawing in the page’s markup by <code className="monospaced">aria-hidden</code>,
       and a drawing served as an image, like the landmark map, by an empty <code className="monospaced">alt</code>. I
-      hide the lettering of a glyph, a dial’s axis label and a code sample’s language label, since the button’s, the
-      dial’s or the sample’s name already says it.</p>
+      hide the lettering of a glyph and a code sample’s language label, since the button’s or the sample’s name
+      already says it.</p>
     <p className="paragraph">So the rule, in one line: a name, always; a role, only where no element carries the
       meaning; a state, only where the platform has none, or where its own takes the element from the keyboard.</p>
     <h3 className="paragraph bold">The styles-off test</h3>
