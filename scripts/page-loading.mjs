@@ -34,7 +34,10 @@ export const pageLoading = (client, base) => {
     const preloads = [...chunks].map(chunk => `<link rel="modulepreload" href="${base}${manifest[chunk].file}"/>`);
     const sheet = `<link rel="stylesheet" href="${base}${manifest['style.css'].file}"/>`;
     return html
-      .replace('</head>', `${preloads.join('')}${sheet}</head>`)
+      // WebKit runs a module script while a style sheet still loads, and the router then turns off the browser's scroll
+      // restoration before a reload has used it; a classic script below the sheet holds the page until the sheet is in
+      .replace('<script ', `${sheet}<script `)
+      .replace('</head>', `${preloads.join('')}</head>`)
       .replace('</body>', `<script type="module" src="${base}${manifest[entry].file}"></script></body>`);
   };
 
