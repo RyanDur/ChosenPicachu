@@ -11,13 +11,15 @@ import {DemoButton} from '@pages/Demos/DemoButton';
 import '../Snippet.css';
 import './PileLines.css';
 
+type Arrow = `${Card} ${Way}`;
+
 export const PileLines: FC = () => {
   const {step, raised, cardLines, moveLine} = usePile();
   const hydrated = useHydrated();
-  const arrows = useFocusHandOff();
+  const arrows = useFocusHandOff<Arrow>();
   const last = cardLines.length - 1;
   const reachesAnEnd = (at: number, way: Way): boolean => way === 'up' ? at === 1 : at === last - 1;
-  const arrowOf = (card: Card, way: Way): string => `${card} ${way}`;
+  const arrowOf = (card: Card, way: Way): Arrow => `${card} ${way}`;
   const moves = (card: Card, at: number, way: Way) => (): void => {
     if (reachesAnEnd(at, way)) arrows.handTo(arrowOf(card, way === 'up' ? 'down' : 'up'));
     moveLine(card, way);
