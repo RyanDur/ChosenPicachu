@@ -37,7 +37,7 @@
     }
 
     @media (pointer: coarse) {
-        @container (width < 27rem) {
+        @container snippet (width < 27rem) {
             .lines {
                 grid-template-columns: auto 1fr;
                 row-gap: var(--base-x-2);
