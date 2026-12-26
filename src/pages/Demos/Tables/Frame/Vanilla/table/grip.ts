@@ -3,12 +3,15 @@ import {arrows, lifting} from '@components/DragSortableTable/model';
 import {TableContext} from './context';
 import {carry} from './carry';
 import {frameRows} from './rows';
+import {surveyedTable} from './surveyedTable';
 
 const gripping = (context: TableContext, grip: HTMLElement, held: string): void => {
-  const {order, standing, lifted, rowNudged, rowMoved} = context;
+  const {table, order, standing, lifted, rowNudged, rowMoved} = context;
   grip.addEventListener('pointerdown', lifting.row(order, standing, grab => lifted({type: 'row', held}, grab)));
   carry.follow(grip, context);
-  grip.addEventListener('keydown', arrows.row(held, standing, {nudged: nudge => rowNudged(held, nudge), moved: nudge => rowMoved(held, nudge)}));
+  grip.addEventListener('keydown', arrows.row(held, standing, () => surveyedTable.rowHeights(table, standing()), {
+    nudged: nudge => rowNudged(held, nudge), moved: nudge => rowMoved(held, nudge)
+  }));
 };
 
 export const rowGrip = (context: TableContext, grip: HTMLElement): void => {

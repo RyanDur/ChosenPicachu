@@ -1,12 +1,12 @@
 import {Dispatch, createContext} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {Direction, MeasureAction, Measures, measures, Resized, TableAction, TableState, TableView, tableState} from './model';
+import {Direction, MeasureAction, measures, ReportedMeasures, Resized, TableAction, TableState, TableView, tableState} from './model';
 
 export type TableContext = TableView & {
   readonly dispatch: Dispatch<TableAction>;
   readonly now: () => TableState;
   readonly measure: Dispatch<MeasureAction>;
-  readonly measured: () => Measures;
+  readonly measured: () => ReportedMeasures;
 };
 
 export type ColumnMoved = {readonly column: string; readonly to: number};

@@ -17,8 +17,8 @@ const sortControl = (column: string, toggle: Element): MeasureAction =>
 const resizeControl = (column: string, button: Element): MeasureAction =>
   measures.ofControl({column, control: 'resize', width: ownSizes.width(button)});
 
-const rowHeader = (column: string, cell: Element): MeasureAction =>
-  measures.ofRowHeader({column, paddingBefore: ownSizes.paddingBefore(cell)});
+const rowHeader = ({column, row}: {column: string; row: string}, cell: Element): MeasureAction =>
+  measures.ofRowHeader({column, row, paddingBefore: ownSizes.paddingBefore(cell), height: ownSizes.height(cell)});
 
 const rowGrip = (column: string, grip: Element): MeasureAction =>
   measures.ofRowGrip({column, width: ownSizes.width(grip)});

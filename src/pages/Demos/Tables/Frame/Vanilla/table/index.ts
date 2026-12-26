@@ -10,5 +10,6 @@ export {columnWidths} from './resize';
 export {numberCell} from './number-cell';
 export {frameRows} from './rows';
 export {settle} from './settle';
+export {surveyedTable} from './surveyedTable';
 export type {Given, MountedTable, Reconcile} from './table-state';
 export {mountedTable} from './table-state';

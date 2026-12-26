@@ -8,7 +8,7 @@ export {grip} from './grip';
 export type {Grab} from './lift';
 export {lifting} from './lift';
 export {looks} from './looks';
-export type {HeaderSize, Measures, MeasureAction} from './measures';
+export type {HeaderSize, Measures, MeasureAction, ReportedMeasures} from './measures';
 export {measures} from './measures';
 export type {Report} from './report';
 export {tableReports} from './report';

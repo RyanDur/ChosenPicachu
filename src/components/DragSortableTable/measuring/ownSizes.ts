@@ -14,6 +14,8 @@ const header = (cell: Element): HeaderSize => {
 
 const width = (control: Element): number => control.getBoundingClientRect().width;
 
+const height = (part: Element): number => part.getBoundingClientRect().height;
+
 const paddingBefore = (cell: Element): number => pixels(getComputedStyle(cell).paddingInlineStart);
 
-export const ownSizes = {header, width, paddingBefore};
+export const ownSizes = {header, width, height, paddingBefore};
