@@ -52,7 +52,7 @@ export const ChartDesk: FC = () => {
   };
   const toldMoved = (from: number, to: number): void =>
     reported(`${nameAt(from)} moved to ${to + 1} of ${seats.length}`, desk.seated(from, to, seats));
-  const {arranged, unlessLanding, isArmed, arm, disarm, dress, lift, travel, release, keys, settled} =
+  const {arranged, unlessInMotion, isArmed, arm, disarm, dress, lift, travel, release, keys, settled} =
     useChartTravel({
       seats: seats.length,
       desk: charts,
@@ -64,8 +64,8 @@ export const ChartDesk: FC = () => {
       onPlaced: (from, to) => reorder(from, to, {replace: true}),
       onRemoved: removed
     });
-  const removedByPress = unlessLanding(removed);
-  const added = unlessLanding((kind: ChartKind): void => {
+  const removedByPress = unlessInMotion(removed);
+  const added = unlessInMotion((kind: ChartKind): void => {
     add(kind);
     reported(`${chartKinds.names[kind]} added`, desk.added(kind, seats));
   });

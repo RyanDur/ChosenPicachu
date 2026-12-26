@@ -47,6 +47,9 @@ const stillLanding = ({landing}: ChartTravelState, desk: string): Maybe<Move> =>
 const isLanding = (travel: ChartTravelState, desk: string): boolean =>
   stillLanding(travel, desk).map(() => true).orElse(false);
 
+const inMotion = (travel: ChartTravelState, desk: string): boolean =>
+  travel.aloft.map(() => true).orElse(false) || isLanding(travel, desk);
+
 const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, desk: string): readonly Item[] =>
   moveOf(travel, desk).or(() => stillLanding(travel, desk)).map(({from, to}) => {
     const others = items.filter((_, at) => at !== from);
@@ -85,6 +88,7 @@ type ChartTravelModule = {
   arranged: <Item>(items: readonly Item[], travel: ChartTravelState, desk: string) => readonly Item[];
   liftedFrom: (travel: ChartTravelState, desk: string) => Maybe<number>;
   isLanding: (travel: ChartTravelState, desk: string) => boolean;
+  inMotion: (travel: ChartTravelState, desk: string) => boolean;
 };
 
-export const chartTravel: ChartTravelModule = {initial, reduce, arranged, liftedFrom, isLanding};
+export const chartTravel: ChartTravelModule = {initial, reduce, arranged, liftedFrom, isLanding, inMotion};

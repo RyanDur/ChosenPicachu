@@ -39,11 +39,11 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
 
   const arranged = <Item>(items: readonly Item[]): readonly Item[] => chartTravel.arranged(items, carry, desk);
 
-  const unlessLanding = <Args extends readonly unknown[]>(write: (...args: Args) => void) => (...args: Args): void => {
-    if (not(chartTravel.isLanding(carry, desk))) write(...args);
+  const unlessInMotion = <Args extends readonly unknown[]>(write: (...args: Args) => void) => (...args: Args): void => {
+    if (not(chartTravel.inMotion(carry, desk))) write(...args);
   };
-  const movedByKey = unlessLanding(onMovedByKey);
-  const removedByKey = unlessLanding(onRemoved);
+  const movedByKey = unlessInMotion(onMovedByKey);
+  const removedByKey = unlessInMotion(onRemoved);
 
   const isArmed = (at: number) => armed.map(gripped => gripped === at).orElse(false);
 
@@ -98,5 +98,5 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
     if (target === currentTarget) flushSync(() => dispatch(chartTravelChange.settled({at})));
   };
 
-  return {arranged, unlessLanding, isArmed, arm, disarm, dress, lift, travel, release, keys, settled};
+  return {arranged, unlessInMotion, isArmed, arm, disarm, dress, lift, travel, release, keys, settled};
 };
