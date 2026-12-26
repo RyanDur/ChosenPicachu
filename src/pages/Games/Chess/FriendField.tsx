@@ -20,8 +20,10 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const {choosesAnotherGame} = useChallenge();
   const {signedInAs} = usePlayer();
   const against = useAgainst();
-  const isSignedIn = useHydrated() && signedInAs().map(() => true).orElse(false);
-  const needsSigningIn = not(isSignedIn) && against === 'someoneHere';
+  const isHydrated = useHydrated();
+  const isSignedIn = isHydrated && signedInAs().map(() => true).orElse(false);
+  const isSignedOut = isHydrated && not(isSignedIn);
+  const needsSigningIn = isSignedOut && against === 'someoneHere';
   const isOpen = players === '2' && (isSignedIn || has(friend));
   const entered = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
