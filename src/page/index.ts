@@ -12,7 +12,6 @@ export {PushedLast} from './PushedLast';
 export {TabAddresses} from './TabAddresses';
 export {ThePage, type Page} from './ThePage';
 export {ToSavedTab} from './ToSavedTab';
-export {typedValues} from './typedValues';
 export {useIsPhone} from './useIsPhone';
 export {usePage} from './usePage';
 export {usePageFocus} from './usePageFocus';

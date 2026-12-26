@@ -1,6 +1,6 @@
-import {ChangeEvent, FC, FocusEvent, KeyboardEvent, ToggleEvent, useId} from 'react';
+import {ChangeEvent, FC, FocusEvent, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
-import {typedValues, usePageFocus} from '@page';
+import {usePageFocus} from '@page';
 import {useGallery, useKnownDoors} from '@pages/Gallery/Context';
 import {museums, sourceParam} from '@pages/Gallery/museums';
 import {useSuggestions} from '@pages/Gallery/Search';
@@ -149,16 +149,21 @@ const PageRow: FC = () => {
   </>;
 };
 
-const showingTheAddress = ({newState, currentTarget}: ToggleEvent<HTMLElement>) => {
-  if (newState === 'open') typedValues.droppedIn(currentTarget);
-};
+const oneMore = (openings: number): number => openings + 1;
 
-export const GallerySettingsPopover: FC<{readonly id: string}> = ({id}) =>
-  <fieldset id={id} popover="auto" className="gallery-settings-popover phone-popover backdrop veiled"
+export const GallerySettingsPopover: FC<{readonly id: string}> = ({id}) => {
+  const [openings, opened] = useReducer(oneMore, 0);
+  const showingTheAddress = ({newState}: ToggleEvent<HTMLElement>) => {
+    if (newState === 'open') opened();
+  };
+  return <fieldset id={id} popover="auto" className="gallery-settings-popover phone-popover backdrop veiled"
     onBeforeToggle={showingTheAddress}>
     <legend className="off-screen">gallery settings</legend>
-    <MuseumRow/>
-    <SearchRow/>
-    <SizeRow/>
-    <PageRow/>
+    <Fragment key={openings}>
+      <MuseumRow/>
+      <SearchRow/>
+      <SizeRow/>
+      <PageRow/>
+    </Fragment>
   </fieldset>;
+};

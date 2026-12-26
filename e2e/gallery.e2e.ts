@@ -373,6 +373,23 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
     await expect(page).toHaveURL(/gallery-page=2/);
   });
 
+  test('shows the page the pager moved to in the gallery settings, after a page sent there with Enter', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('gallery/?gallery-tab=vam');
+    await gallery.openSettings();
+    await gallery.pageNumber.fill('2');
+    await gallery.pageNumber.press('Enter');
+    await expect(page).toHaveURL(/gallery-page=2/);
+    await page.keyboard.press('Escape');
+    await gallery.nextPage.click();
+    await expect(page).toHaveURL(/gallery-page=3/);
+
+    await gallery.openSettings();
+
+    await expect(gallery.pageNumber).toHaveValue('3');
+  });
+
   test('goes to a page typed in the gallery settings once a tap outside closes them', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
