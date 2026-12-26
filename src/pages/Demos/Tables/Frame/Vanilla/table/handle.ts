@@ -16,7 +16,8 @@ const resizing = (context: Resizing, column: string, handle: HTMLElement): void 
   handle.addEventListener('pointerdown', event => {
     event.stopPropagation();
     awaken(context);
-    shares.grippedAt(context.table.getBoundingClientRect().width, event.clientX)
+    measures.tableWidth(measuredTable.of(context.table, context.order()), context.order())
+      .mBind(width => shares.grippedAt(width, event.clientX))
       .map(grip => context.store.dispatch(tableActions.gripped({column, grip, pointerId: event.pointerId})));
     handle.setPointerCapture(event.pointerId);
   });
