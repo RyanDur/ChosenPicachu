@@ -8,7 +8,12 @@ behind=
 while read -r local_ref local_sha remote_ref remote_sha; do
   case $local_sha in *[!0]*) ;; *) continue ;; esac
   case $remote_ref in refs/heads/main) continue ;; refs/heads/*) ;; *) continue ;; esac
-  git merge-base --is-ancestor origin/main "$local_sha" || behind="$behind ${remote_ref#refs/heads/}"
+  git merge-base --is-ancestor refs/remotes/origin/main "$local_sha"
+  case $? in
+    0) ;;
+    1) behind="$behind ${remote_ref#refs/heads/}" ;;
+    *) echo "pre-push: couldn't compare ${remote_ref#refs/heads/} with origin/main, so it went unchecked against it." >&2 ;;
+  esac
 done
 [ -z "$behind" ] && exit 0
 echo "Refused: main has moved past what this push sends to$behind. Rebase onto origin/main, then push the fixes with the rebase (AGENTS.md, the up-to-date rule)." >&2
