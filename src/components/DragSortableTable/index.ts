@@ -9,6 +9,5 @@ export {DragSortable} from './DragSortable';
 export {useDragSortable} from './useDragSortable';
 export type {ColumnLanded, ColumnMoved, RowCarriedHome, RowLanded, RowMoved, Sorted} from './tableContexts';
 export {ResizeHandle} from './ResizeHandle';
-export {lostHold} from './lostHold';
 export {SortMenu} from './SortMenu';
 export {useTableRead} from './useTableRead';

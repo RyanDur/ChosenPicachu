@@ -20,11 +20,9 @@ import reducerSource from '@components/DragSortableTable/model/reducer.ts?sample
 import reducersSource from '@components/store/reducers.ts?sample';
 import looksSource from '@components/DragSortableTable/model/looks.ts?sample';
 import handleSource from '@components/DragSortableTable/ResizeHandle.tsx?sample';
-import lostHoldSource from '@components/DragSortableTable/lostHold.ts?sample';
 import resizeDispatchSource from '@components/DragSortableTable/resizeDispatch.ts?sample';
 import columnSource from '@components/DragSortableTable/Column.tsx?sample';
 import tableCss from '@components/DragSortableTable/Table.css?sample';
-import capturedPath from '@components/DragSortableTable/captured.ts?path';
 import useResizeDispatchPath from '@components/DragSortableTable/useResizeDispatch.ts?path';
 import draggableColumnPath from '@components/DragSortableTable/DraggableColumn.tsx?path';
 import sharesKeptSource from '../useSharesKept.ts?sample';
@@ -186,9 +184,7 @@ const scriptPieces: Record<World, ReactNode> = {
     <SharedPieces/>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
-        ...carve.between(handleSource, 'export const ResizeHandle', 'onLostPointerCapture={release}/>;\n};'),
-        lines.blank,
-        ...carve.unit(lostHoldSource, 'const released = ')
+        ...carve.between(handleSource, 'export const ResizeHandle', 'onLostPointerCapture={release}/>;\n};')
       ]}/></PieceCode>
       <PieceNote when="Drawn once for each header. The listeners run on focus, press, move, release and key.">The
         handle, <code
@@ -199,9 +195,10 @@ const scriptPieces: Record<World, ReactNode> = {
         className="monospaced">setPointerCapture</code>, measures, and records the grip. While it is held, each move
         dispatches <code className="monospaced">handleDragged</code>. Letting go, a cancelled pointer and a lost capture
         all end the resize the same way, and so does a move with no button down, which means the button came up where
-        the handle could not hear it. If the held header leaves the page for a moment, as when its column moves, the
-        handle may hear none of these. Then <code className="monospaced">lostHold</code> ends the resize at the next
-        press on the table or the next arrow key on a handle. Every dispatch goes to the table’s own store.</PieceNote>
+        the handle could not hear it. When a column moves while its handle is held, React moves the header, and the
+        browser may never tell the handle that the move took its pointer. So once the move is drawn, the held handle
+        asks whether it still has the pointer, and ends the resize if it does not. Every dispatch goes to the table’s
+        own store.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -325,7 +322,7 @@ const sharedCode = [sharesSource, stateSource, reducerSource, reducersSource, mo
   .map(({path}) => path);
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, handleSource.path, lostHoldSource.path, capturedPath, resizeDispatchSource.path,
+  react: [...sharedCode, handleSource.path, resizeDispatchSource.path,
     useResizeDispatchPath, sharesKeptSource.path, columnSharesHookPath, sharesTraversedPath, columnSharesPath,
     widenedColumnsTablePath, inItsWorldPath, draggableColumnPath, columnSource.path, looksSource.path, tableCss.path,
     stillCssPath],

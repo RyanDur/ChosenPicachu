@@ -35,18 +35,7 @@ globalThis.AnimationEvent ??= class extends Event {
   readonly pseudoElement = '';
 };
 /* eslint-disable tests/no-double-of-ours -- jsdom lacks these; the stand-ins are inert, not doubles */
-const capturedPointers = new WeakMap<Element, Set<number>>();
-const pointersCapturedBy = (element: Element): Set<number> =>
-  capturedPointers.get(element) ?? capturedPointers.set(element, new Set()).get(element) ?? new Set();
-HTMLElement.prototype.setPointerCapture = function (this: Element, pointerId: number): void {
-  pointersCapturedBy(this).add(pointerId);
-};
-HTMLElement.prototype.releasePointerCapture = function (this: Element, pointerId: number): void {
-  pointersCapturedBy(this).delete(pointerId);
-};
-HTMLElement.prototype.hasPointerCapture = function (this: Element, pointerId: number): boolean {
-  return pointersCapturedBy(this).has(pointerId);
-};
+HTMLElement.prototype.setPointerCapture = () => undefined;
 Element.prototype.getAnimations = () => [];
 Document.prototype.getAnimations = () => [];
 Element.prototype.scrollIntoView = () => undefined;
