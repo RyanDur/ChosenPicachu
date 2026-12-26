@@ -6,7 +6,7 @@ import {Card, Way} from './pile-lines';
 import {pileCode} from './pile-code';
 import {usePile} from './usePile';
 import {pileSteps} from './pile-steps';
-import {useFocusHandOff} from '../useFocusHandOff';
+import {useFocusHandOff} from './useFocusHandOff';
 import '../Snippet.css';
 import './PileLines.css';
 
