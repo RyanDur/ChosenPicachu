@@ -146,6 +146,7 @@ export const standInGames = {
         await route.fulfill({json: {ok: true}});
         game.ends('resign', theirs);
       }),
+      theirResignation: () => game.ends('resign', side),
       offersADraw: () => game.offersADraw(theirs),
       declinesTheDraw: () => game.declinesTheDraw(theirs),
       takesADrawOffer: () => context.route(`**/lichess/api/board/game/${id}/draw/yes`, async route => {

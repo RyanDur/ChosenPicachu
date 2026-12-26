@@ -21,11 +21,11 @@ const isChallenged = async (sent: Parameters<typeof sentChallenges.waiting>[0] =
   const games = lichessGame.streamsAt(lichess);
   const browser = signIn.siteBrowser();
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
-  signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+  const {page} = signIn.gamesAt(Paths.games, signIn.asItIs, browser);
   const stream = await streams.live();
   stream.sends(sentChallenges.waiting(sent));
   await challengesWaiting.card();
-  return {streams, stream, accepting, games, browser};
+  return {streams, stream, accepting, games, browser, page};
 };
 
 const accepts = async () => {
@@ -215,6 +215,39 @@ describe('the focus when a challenge leaves', () => {
 
     await waitFor(async () => expect(await challengesWaiting.button('Accept', 'iris_mori')).toHaveFocus());
     expect(await challengesWaiting.names()).toEqual(['iris_mori challenges you']);
+  });
+
+  test('should go to the next challenge for a player who has gone to another window', async () => {
+    const {stream, page} = await isChallenged();
+    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+    await challengesWaiting.card('iris_mori');
+    await tabbing.to(await challengesWaiting.button('Accept'));
+    page.losesTheReaderToAnotherWindow();
+
+    stream.sends(sentChallenges.canceled());
+
+    await waitFor(async () => expect(await challengesWaiting.button('Accept', 'iris_mori')).toHaveFocus());
+  });
+
+  test('should go to Decline on a next challenge this site can’t play', async () => {
+    const {stream, accepting} = await accepts();
+    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori', speed: 'bullet'}));
+    await challengesWaiting.card('iris_mori');
+
+    await accepting.refuses(404);
+
+    await waitFor(async () => expect(await challengesWaiting.button('Decline', 'iris_mori')).toHaveFocus());
+  });
+
+  test('should stay on the Play heading when a new challenge arrives', async () => {
+    const {stream} = await accepts();
+    stream.sends(sentChallenges.canceled());
+    await waitFor(() => expect(chessDashboard.playHeading()).toHaveFocus());
+
+    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+
+    await challengesWaiting.card('iris_mori');
+    expect(chessDashboard.playHeading()).toHaveFocus();
   });
 
   test('should not be taken while nothing on the page has it', async () => {

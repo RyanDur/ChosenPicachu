@@ -1,6 +1,6 @@
 import {type BrowserContext, expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, gameChat, playerSeat, standInGames, standInLichess} from './__test_support';
+import {chessDashboard, gameChat, playerSeat, scrolling, standInGames, standInLichess, wheel} from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
@@ -67,4 +67,20 @@ test('a player who scrolled back to read earlier lines stays there when their op
   await expect(gameChat.newestLine(page, 'iris_mori')).toHaveText(/iris_mori\s*your move/);
   await expect(gameChat.firstLine(page, 'iris_mori')).toBeInViewport();
   await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
+});
+
+const phoneWithItsKeyboardUp = {width: 390, height: 400};
+
+test('a player typing on a phone when the game ends is at the Chat heading, with the page where it was', async ({page, context}) => {
+  await page.setViewportSize(phoneWithItsKeyboardUp);
+  const {game} = await opensAGameWhereTheOpponentSaidHi(page, context);
+  await gameChat.types(page, 'good g');
+  await expect.poll(() => wheel.towardTheTop(page)).toBe(0);
+  await expect(gameChat.heading(page)).not.toBeInViewport();
+
+  game.theirResignation();
+
+  await expect(gameChat.message(page)).toBeHidden();
+  await expect(gameChat.heading(page)).toBeFocused();
+  expect(await scrolling.documentY(page)).toBe(0);
 });
