@@ -18,7 +18,7 @@ const offerLook: Readonly<Record<Offer, string>> = {
 };
 
 export const ChessBoard: FC = () => {
-  const {kind, played, reading, hasCaughtUp, dispatch} = useChessGame();
+  const {kind, played, reading, hasCaughtUp, pieceSlid, dispatch} = useChessGame();
   const {place, sentTo} = played;
   const playedHere = gameSetUp.isPlayedHere(kind);
   const mayMove = gameSetUp.mayMove(kind, reading, hasCaughtUp);
@@ -59,7 +59,7 @@ export const ChessBoard: FC = () => {
         {onTheSquare.whenOccupied(piece =>
           // CSS starts an animation when an element arrives
           <span key={piece.side} className={classes.of(pieceLook.of(piece.side), slide.className())}
-            style={slide.startingPlace()} aria-hidden="true">
+            style={slide.startingPlace()} onAnimationEnd={pieceSlid} aria-hidden="true">
             {pieces.glyphOf(piece.kind)}
           </span>)}
       </button>;

@@ -15,6 +15,7 @@ type MoveShown = {
   readonly slideTo: GoTo;
   readonly playing: boolean;
   readonly playOrStop: () => void;
+  readonly slid: () => void;
 };
 
 export type GoTo = (move: number) => void;
@@ -88,6 +89,7 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
     goTo: move => playersGoTo(move, false),
     slideTo: move => playersGoTo(move, true),
     playing,
-    playOrStop: () => dispatch((playing ? visits.stopped : visits.started)({moves, during: lastHappening}))
+    playOrStop: () => dispatch((playing ? visits.stopped : visits.started)({moves, during: lastHappening})),
+    slid: () => dispatch(visits.slid())
   };
 };
