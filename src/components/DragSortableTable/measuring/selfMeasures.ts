@@ -1,8 +1,9 @@
 import {MeasureAction, measures} from '../model';
 import {ownSizes} from './ownSizes';
 
-const watched = (part: Element, resized: () => void): (() => void) => {
-  const watcher = new ResizeObserver(resized);
+const watched = (part: Element, measured: () => void): (() => void) => {
+  measured();
+  const watcher = new ResizeObserver(measured);
   watcher.observe(part, {box: 'border-box'});
   return () => watcher.disconnect();
 };

@@ -1,12 +1,14 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {Stage, tableWorlds} from './__test_support';
+import {dragSortTable, pillSwitch, Stage, tableWorlds} from './__test_support';
 import {partsPanel} from './__test_support/parts-panel';
 
 const narrowVwap = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:8,change:18.3';
 const sharesAboveTheDeskFloors = 'demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:12,change:17';
 const vwapAboveItsFloor = 'demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:13,change:16';
 const vwapBelowItsFloor = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:5,change:21.3';
+
+const lookbackBelowItsGrip = 'demos-shares=lookback:5,trades:33.8,buys:11,sells:10,volume:13,vwap:12.2,change:15';
 
 const widenedByAnArrow = async (page: Page, stage: Stage) => {
   const table = await tableWorlds.opened(page, stage);
@@ -36,6 +38,19 @@ test.describe('the part Widen a column in react, its parts hidden', {tag: '@desk
     await partsPanel(page).hideTheParts();
 
     await expect(held).toHaveText(String(resized));
+  });
+});
+
+test.describe('a desk link opened on a phone, with the table then drawn by a press on React', {tag: '@iPhone'}, () => {
+  test('moves a row by the far side of its grip', async ({page}) => {
+    await tableWorlds.opened(page, {...tableWorlds.resizePartInVanilla, at: `${tableWorlds.resizePartInVanilla.at}&${lookbackBelowItsGrip}`});
+    await pillSwitch(page, 'world').choose('React');
+    const table = dragSortTable(page, tableWorlds.resizePartInReact.holder(page));
+    await expect(table.resizeHandle('lookback')).toHaveAccessibleName(/^resize lookback, \d+%$/);
+
+    await table.dragRowPastByTheGripsFarSide(1, /^last 5 minutes/);
+
+    await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
   });
 });
 
