@@ -23,7 +23,7 @@ export const frameOf = (frame: Locator) => ({
           applied();
         }
       };
-      window.addEventListener('message', hearing);
+      element.addEventListener('load', () => window.addEventListener('message', hearing), {once: true});
       framed.location.reload();
     }))
 });
