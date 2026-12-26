@@ -250,6 +250,23 @@ test('closing a banner by keyboard moves the focus to the next banner’s ×', a
   await expect(exhibit.dismissOf('Copied.')).toBeFocused();
 });
 
+test('after a banner closed by keyboard and the list emptied, Save keeps the focus as new banners open', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+  await exhibit.saves();
+  await exhibit.dismissesByKeyboardThe('Saved.');
+  await exhibit.goes('below');
+  await exhibit.goes('below');
+
+  await exhibit.savesByKeyboard();
+  await exhibit.savesByKeyboard();
+
+  await expect(exhibit.news).toHaveText([/^Saved\./, /^Copied\./]);
+  await expect(exhibit.save).toBeFocused();
+});
+
 test('with “above” chosen, Tab from Save meets the newest banner first, the one the eye meets first', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await page.goto(`${address}?demos-banner-goes=up`);
