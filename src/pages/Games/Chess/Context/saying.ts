@@ -39,10 +39,13 @@ const countedIn = (chat: Chat, words: string): Counted =>
 
 const lineAfter = (chat: Chat, words: string): LineSent => ({words, counted: countedIn(chat, words)});
 
+const isOut = ({sent}: Saying): boolean => maybe(sent).map(({stands}) => stands !== 'notSaid').orElse(false);
+
 // the log's end keeps its newest line in view, so a line sent from there needs no snap: Firefox scrolls a wheel turn by
 // the snap it had before the turn, and a snap that never lands would take the reader's first turn
-const sending = (held: Saying, line: LineSent, {atItsEnd}: WhereTheLogIs): Saying =>
-  ({...held, logFollowsTheLine: not(atItsEnd), sent: {line, counted: line.counted, stands: 'out'}});
+const sending = (held: Saying, line: LineSent, {atItsEnd}: WhereTheLogIs): Saying => isOut(held)
+  ? held
+  : {...held, logFollowsTheLine: not(atItsEnd), sent: {line, counted: line.counted, stands: 'out'}};
 
 // Lichess's answer to one line can come after that line did, when the next is already out
 const answered = (held: Saying, {line, ...told}: Omit<Sent, 'counted'>): Saying => maybe(held.sent)
@@ -81,8 +84,6 @@ const heard = (held: Saying, chat: Chat): Saying => lookedFor(held).map((sent): 
     ? {typed: held.typed.trim() === sent.line.words ? '' : held.typed, logFollowsTheLine: false}
     : held;
 }).orElse(held);
-
-const isOut = ({sent}: Saying): boolean => maybe(sent).map(({stands}) => stands !== 'notSaid').orElse(false);
 
 const logFollowsTheLine = (held: Saying): boolean => held.logFollowsTheLine && isOut(held);
 
