@@ -7,5 +7,5 @@ const keptKeys = schema.object({optional: {search: schema.string}});
 
 export const keptForm = {
   across: (form: Form, key: string): Partial<Record<Form, string>> => ({[form]: key}),
-  keptIn: (state: unknown, form: Form): Maybe<string> => maybe(keptKeys.decode(state)).mBind(kept => maybe(kept[form]))
+  in: (state: unknown, form: Form): Maybe<string> => maybe(keptKeys.decode(state)).mBind(kept => maybe(kept[form]))
 };
