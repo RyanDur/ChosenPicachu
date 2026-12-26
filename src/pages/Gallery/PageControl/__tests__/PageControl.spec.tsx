@@ -81,6 +81,20 @@ describe('The page controls', () => {
     });
   });
 
+  test('a page rubbed out and sent a second time shows the address\'s page again', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=4`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.rubOutPage();
+    await pageControl.go();
+    await waitFor(() => expect(pageControl.pageField()).toHaveValue(4));
+    await pageControl.rubOutPage();
+
+    await pageControl.go();
+
+    await waitFor(() => expect(pageControl.pageField()).toHaveValue(4));
+  });
+
   describe('changing the number of elements', () => {
     it('should allow the user to change the elements per page', async () => {
       setupAICEveryPage(aicArtResponse);

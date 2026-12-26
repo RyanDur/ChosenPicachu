@@ -15,7 +15,8 @@ export const PageControl = () => {
 
   const [sends, change] = useReducer(pageSends.reduce, pageSends.initial);
   const sentHere = pageSends.sendsFrom(sends.last, formKey);
-  const shown = sentHere.map(({numbers}) => numbers).orElse({page: pages.shown(page, pagination), size});
+  const pageShown = pages.shown(page, pagination);
+  const drawnFor = sentHere.map(({unchanged}) => `${formKey} ${pageShown} ${size} ${unchanged}`).orElse(formKey);
   const sentFrom = sentHere.map(({from}) => from).orElse('elsewhere');
 
   const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
@@ -23,16 +24,16 @@ export const PageControl = () => {
     const typed = new FormData(event.currentTarget);
     const sizeChosen = pageSends.numberIn(maybe(typed.get('gallery-size'))).orElse(size);
     const pageSent = pages.withinTheEnd(pageSends.numberIn(maybe(typed.get('gallery-page'))).orElse(page), sizeChosen, pagination);
-    change(pageSends.sent({form: formKey, numbers: {page: pageSent, size: sizeChosen}}));
+    change(pageSends.sent({form: formKey, changesTheAddress: pageSent !== pageShown || sizeChosen !== size}));
     keep({'gallery-page': pageSent, 'gallery-size': sizeChosen},
       {preventScrollReset: false, state: keptForm.across('pages', formKey)});
   };
 
-  return <form key={`${formKey} ${sentHere.map(({count}) => count).orElse(0)}`} onSubmit={onSubmit} className="page-control backdrop">
+  return <form key={drawnFor} onSubmit={onSubmit} className="page-control backdrop">
     <label className="go-to-label control-label field next-approached bold" htmlFor={goTo}>Page</label>
     <input type="number"
       id={goTo}
-      defaultValue={shown.page}
+      defaultValue={pageShown}
       autoFocus={sentFrom === 'page'}
       onFocus={() => change(pageSends.focused({control: 'page'}))}
       onBlur={() => change(pageSends.left())}
@@ -42,7 +43,7 @@ export const PageControl = () => {
       className="go-to control borderless focus-ringed"/>
     <label className="per-page-label control-label field next-approached bold" htmlFor={perPage}>Per page</label>
     <input type="number"
-      defaultValue={shown.size}
+      defaultValue={size}
       autoFocus={sentFrom === 'size'}
       onFocus={() => change(pageSends.focused({control: 'size'}))}
       onBlur={() => change(pageSends.left())}
