@@ -237,6 +237,10 @@ describe('chosen/named-breakpoints', () => {
     expect(await lineWarnings('@media (width <= 38.125EM) {}')).toEqual([expect.stringContaining('38.125em is not a named breakpoint')]);
   });
 
+  it('should name the em for a width written in capital px', async () => {
+    expect(await lineWarnings('@media (width <= 600PX) {}')).toEqual([expect.stringContaining('write (width <= 37.5em)')]);
+  });
+
   it('should refuse a breakpoint in rem in a media query, which reads rem at 16px', async () => {
     expect(await lineWarnings('@media (width <= 60rem) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
