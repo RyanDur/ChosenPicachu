@@ -3,6 +3,6 @@ import {AccordionsExplained} from './Explained';
 import {PartPage} from './PartPage';
 import {useShownPart} from './useShownPart';
 
-export const Room: FC = () => useShownPart().either(
-  part => <PartPage part={part}/>,
+export const Room: FC = () => useShownPart().partOrTab(
+  () => <PartPage/>,
   () => <AccordionsExplained/>);

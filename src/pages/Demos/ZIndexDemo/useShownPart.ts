@@ -1,5 +1,5 @@
 import {useLocation} from 'react-router';
-import {Maybe} from '@ryandur/sand';
+import {ShownPart, shownPart} from '@pages/Demos/shownPart';
 import {ZIndexPart, zIndexParts} from './part-pages';
 
-export const useShownPart = (): Maybe<ZIndexPart> => zIndexParts.shownAt(useLocation().pathname);
+export const useShownPart = (): ShownPart<ZIndexPart> => shownPart(zIndexParts.shownAt(useLocation().pathname));

@@ -3,12 +3,12 @@ import {useLocation} from 'react-router';
 import {Maybe} from '@ryandur/sand';
 import {ChartPage, chartsBook} from './charts-book';
 
-type ShownPart = {
-  whenShown: (pages: Record<ChartPage, ReactElement>, firstPart: ReactElement) => ReactElement;
+type ShownChartPart = {
+  partOrFirst: (pages: Record<ChartPage, ReactElement>, firstPart: ReactElement) => ReactElement;
 };
 
-const shown = (page: Maybe<ChartPage>): ShownPart => ({
-  whenShown: (pages, firstPart) => page.map(shownPage => pages[shownPage]).orElse(firstPart)
+const shown = (page: Maybe<ChartPage>): ShownChartPart => ({
+  partOrFirst: (pages, firstPart) => page.map(shownPage => pages[shownPage]).orElse(firstPart)
 });
 
-export const useShownPart = (): ShownPart => shown(chartsBook.shownAt(useLocation().pathname));
+export const useShownPart = (): ShownChartPart => shown(chartsBook.shownAt(useLocation().pathname));

@@ -20,8 +20,8 @@ const usePlacingTheBanners = (): void => {
 export const Room: FC = () => {
   usePlacingTheBanners();
 
-  return useShownPart().either(
-    part => <PartPage part={part}/>,
+  return useShownPart().partOrTab(
+    () => <PartPage/>,
     () => <PageWithParts>
       <ZIndexIntroduction/>
       <ThePile/>

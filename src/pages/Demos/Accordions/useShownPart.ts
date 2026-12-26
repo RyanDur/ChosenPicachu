@@ -1,5 +1,5 @@
 import {useLocation} from 'react-router';
-import {Maybe} from '@ryandur/sand';
+import {ShownPart, shownPart} from '@pages/Demos/shownPart';
 import {AccordionPart, accordionParts} from './part-pages';
 
-export const useShownPart = (): Maybe<AccordionPart> => accordionParts.shownAt(useLocation().pathname);
+export const useShownPart = (): ShownPart<AccordionPart> => shownPart(accordionParts.shownAt(useLocation().pathname));

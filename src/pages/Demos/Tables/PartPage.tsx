@@ -13,6 +13,7 @@ import {StillTablePart} from './StillTablePart';
 import {LiveTablePart} from './LiveTablePart';
 import {DesignAsk, StartWithTheNeed, TablesStories} from './Recipe';
 import '../Tutorials.css';
+import {useShownTablePart} from './useShownTablePart';
 
 const parts: Record<TablePart, FC> = {
   'the-need-and-its-clues': StartWithTheNeed,
@@ -33,7 +34,8 @@ const introductions: Record<TablePart, ReactNode> = {
 
 const opensTheTab = (part: TablePart): boolean => part === tableParts.inOrder[0];
 
-export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
+export const PartPage: FC = () => {
+  const part = useShownTablePart();
   const {name, ordinal} = tableParts.told(part);
   const Part = parts[part];
   const {previous, next} = tablesBookNeighbors.of(part);

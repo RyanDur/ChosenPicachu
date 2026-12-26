@@ -7,6 +7,7 @@ import {Beside, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
 import {places} from '@navigation/search-params';
 import {demoTab, DemoTopics} from '@pages/Demos';
+import {useShownPart} from './useShownPart';
 import {AccordionPart, accordionParts, BookPart} from './part-pages';
 import {MaxHeightGuess} from './MaxHeightGuess';
 import {MeasuredHeight} from './MeasuredHeight';
@@ -54,7 +55,7 @@ const partContents: Record<AccordionPart, PartContents> = {
   }
 };
 
-export const PartPage: FC<{readonly part: AccordionPart}> = ({part}) => {
+export const PartPage: FC = () => useShownPart().whenShown(part => {
   const besidePart = (beside: BookPart): Beside =>
     ({type: 'part', title: accordionParts.numbered(beside), address: places.address(accordionParts.whereIs(beside))});
   const {name, ordinal} = accordionParts.told(part);
@@ -72,4 +73,4 @@ export const PartPage: FC<{readonly part: AccordionPart}> = ({part}) => {
       </PartItself>
     </PartSection>
   </ThePart>;
-};
+});
