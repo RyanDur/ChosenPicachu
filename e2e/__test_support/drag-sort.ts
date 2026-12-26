@@ -7,6 +7,8 @@ type Point = {x: number; y: number};
 
 const centerOf = ({x, y, width, height}: Box): Point => ({x: x + width / 2, y: y + height / 2});
 
+const farSideOf = ({x, y, width, height}: Box): Point => ({x: x + width - 2, y: y + height / 2});
+
 const carry = async (page: Page, start: Point, to: Point): Promise<void> => {
   await page.mouse.move(start.x, start.y);
   await page.mouse.down();
@@ -73,6 +75,12 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     await siteFrame(page).hydrated();
     await resizeHandle(name).scrollIntoViewIfNeeded();
     return centerOf(await boxOf(resizeHandle(name)));
+  };
+
+  const rowCarriedPast = async (row: number, past: RegExp, pressedAt: (grip: Box) => Point): Promise<void> => {
+    const pressed = pressedAt(await boxOf(grip(row)));
+    const pastRow = await boxOf(holder.getByRole('row', {name: past}));
+    await dragTo(page, pressed, pressed.x, pastRow.y + pastRow.height * 0.8);
   };
 
   const arrowed = async (name: string, arrow: 'ArrowLeft' | 'ArrowRight', presses: number): Promise<void> => {
@@ -233,9 +241,12 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     dragRowPast: async (row: number, past: RegExp): Promise<void> => {
       await holder.getByRole('row', {name: past}).scrollIntoViewIfNeeded();
       await grip(row).scrollIntoViewIfNeeded();
-      const from = await boxOf(grip(row));
-      const pastRow = await boxOf(holder.getByRole('row', {name: past}));
-      await dragTo(page, centerOf(from), from.x + from.width / 2, pastRow.y + pastRow.height * 0.8);
+      await rowCarriedPast(row, past, centerOf);
+    },
+    // scrolling the grip itself into view would scroll the cell that clips it, and uncover the side pressed here
+    dragRowPastByTheGripsFarSide: async (row: number, past: RegExp): Promise<void> => {
+      await holder.getByRole('rowheader').nth(row - 1).scrollIntoViewIfNeeded();
+      await rowCarriedPast(row, past, farSideOf);
     },
     moveReport: (): Locator => holder.getByRole('status', {name: 'move report'}),
     listenToTheMoveReport: async (): Promise<void> => {

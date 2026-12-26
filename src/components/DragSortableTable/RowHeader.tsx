@@ -6,6 +6,8 @@ import {useTableDispatch} from './useTableDispatch';
 import {useTableRead} from './useTableRead';
 import {Grab, Moving, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState, survey, looks, travel, lifting} from './model';
 import {RowGrip} from './RowGrip';
+import {useSelfMeasured} from './useSelfMeasured';
+import {selfMeasures} from './measuring';
 import './motion.css';
 
 export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; label: string}> = ({column, row, label, className, ...th}) => {
@@ -23,6 +25,8 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   const columnDrift = useTableRead(tableReads.driftOfColumn(column));
   const rowDrift = useTableRead(tableReads.driftOfRow(row));
   const settling = useTableRead(tableReads.settlingOfRowIn(row, standing));
+  const measuredCell = useSelfMeasured(selfMeasures.rowHeader, column);
+  const measuredGrip = useSelfMeasured(selfMeasures.rowGrip, column);
   const seat = columnSeat.or(() => rowSeat);
   const drift = columnDrift.or(() => rowDrift);
 
@@ -54,13 +58,13 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
     settling.map(settled => dispatch(tableActions.dropped({carry: {type: 'row', held: row}, from: settled, landing: {name: label, order: standing}})));
   };
 
-  return <th {...th} scope="row" aria-label={label}
+  return <th {...th} ref={measuredCell} scope="row" aria-label={label}
     onAnimationEnd={() => dispatch(tableActions.settled({carry: {type: 'row', held: row}}))}
     className={classes.of(
       className, ...looks.rowHeaderCell, ...looks.cellNeeds,
       ...looks.motionStates(columnCarried || carried, settlingFrom, shoved))}
     style={looks.placement({seat, drift, settlingFrom, shove: shoved})}>
-    <RowGrip position={position}
+    <RowGrip position={position} ref={measuredGrip}
       onPointerDown={lifting.row(() => order, () => standing, lift)}
       {...travel.whileHeld(drag, moved, release)}
       onKeyDown={arrows.row(row, () => standing, {

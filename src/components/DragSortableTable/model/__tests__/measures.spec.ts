@@ -30,6 +30,23 @@ describe('the measures of a table', () => {
     expect(measures.floors(sizes.state, order).map(floors => floors.trades).orNull()).toBe(5);
   });
 
+  it('floors a column at its row grip, the padding before it and the borders when they are wider than the buttons in the header', () => {
+    const sizes = measuredHeaders();
+    sizes.dispatch(measures.ofControl({column: 'trades', control: 'resize', width: 16}));
+    sizes.dispatch(measures.ofRowHeader({column: 'trades', paddingBefore: 14}));
+    sizes.dispatch(measures.ofRowGrip({column: 'trades', width: 44}));
+
+    expect(measures.floors(sizes.state, order).map(floors => floors.trades).orNull()).toBe(15);
+  });
+
+  it('floors a column at its buttons when they need more room than its row grip, and never at the two together', () => {
+    const sizes = measuredHeaders();
+    sizes.dispatch(measures.ofControl({column: 'trades', control: 'resize', width: 46}));
+    sizes.dispatch(measures.ofRowGrip({column: 'trades', width: 30}));
+
+    expect(measures.floors(sizes.state, order).map(floors => floors.trades).orNull()).toBe(12);
+  });
+
   it('takes a button measured again in place of its old width', () => {
     const sizes = measuredHeaders();
     sizes.dispatch(measures.ofControl({column: 'trades', control: 'sort', width: 30}));

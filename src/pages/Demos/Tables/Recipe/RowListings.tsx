@@ -12,6 +12,7 @@ import {
 } from '../../Recipe';
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
+import {DemoLink} from '@pages/Demos/DemoLink';
 import {tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
@@ -23,6 +24,8 @@ import travelPath from '@components/DragSortableTable/model/travel.ts?path';
 import arrowsPath from '@components/DragSortableTable/model/arrows.ts?path';
 import rowGripSource from '@components/DragSortableTable/RowGrip.tsx?sample';
 import rowGripCss from '@components/DragSortableTable/RowGrip.css?sample';
+import selfMeasuresPath from '@components/DragSortableTable/measuring/selfMeasures.ts?path';
+import selfMeasuredPath from '@components/DragSortableTable/useSelfMeasured.ts?path';
 import rowHeaderSource from '@components/DragSortableTable/RowHeader.tsx?sample';
 import bodyPath from '@components/DragSortableTable/Body.tsx?path';
 import sortableCssPath from '@components/DragSortableTable/sortable.css?path';
@@ -49,6 +52,7 @@ import framedRowOrderSource from '../Frame/Vanilla/framedRowOrder.ts?sample';
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 const columnPart = tableTutorials.ordinalOf('column');
 const sortMenuPart = tableTutorials.ordinalOf('menu');
+const resizePart = tableTutorials.ordinalOf('resize');
 
 const whyTheGripCarries = 'The button that lifts the row also carries it. If another element took the pointer ' +
   'partway, Safari would take it from the grip at once, and the row would drop.';
@@ -173,7 +177,8 @@ const scriptPieces: Record<World, ReactNode> = {
         the grip walks the row one place. When a move ends in a new place, <code
         className="monospaced">landed</code> hands the page the new order
         through <code className="monospaced">onRowLanded</code>. When the row is let go where it began, <code
-        className="monospaced">carriedHome</code> tells the page that instead. {whyTheGripCarries}</PieceNote>
+        className="monospaced">carriedHome</code> tells the page that instead. {whyTheGripCarries} The grip’s ref is a
+        function React calls with the button. It measures the button, so that in <DemoLink to={tableTutorials.addressOf('resize')}>part {resizePart}</DemoLink>, {tableTutorials.nameOf('resize')}, the trader can’t narrow the column past it.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -280,7 +285,8 @@ const sharedCode = [
 ];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, rowGripSource.path, rowHeaderSource.path, bodyPath, arrangedRowsTableSource.path,
+  react: [...sharedCode, rowGripSource.path, rowHeaderSource.path, selfMeasuredPath, selfMeasuresPath, bodyPath,
+    arrangedRowsTableSource.path,
     inItsWorldPath, rowsKeptSource.path, rowOrderHookPath, rowOrderPath, rowsTraversedPath, reportSource.path,
     rowGripCss.path, sortableCssPath],
   vanilla: [...sharedCode, frameGripSource.path, carryPath, eagerSource.path, bootSource.path, keyOfLookbackPath,
