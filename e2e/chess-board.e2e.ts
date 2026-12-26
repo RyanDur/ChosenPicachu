@@ -293,6 +293,16 @@ test.describe('a move in words', () => {
     await expect(chessGame.readsInTheGame(page, inWords)).toBeVisible();
   });
 
+  test('a player who presses a move they are already reading in words goes on reading it', async ({page}) => {
+    await afterAKnightMove(page);
+    await chessGame.moveScored(page, 'knight to f3').hover();
+    await expect(chessGame.readsInTheGame(page, inWords)).toBeVisible();
+
+    await chessGame.moveScored(page, 'knight to f3').click();
+
+    await expect(chessGame.readsInTheGame(page, inWords)).toBeVisible();
+  });
+
   test('a player who reaches a move with the keyboard reads it in words, and Escape puts them away', async ({page}) => {
     await afterAKnightMove(page);
     await chessGame.offerOfTheMenu(page).focus();
@@ -303,6 +313,18 @@ test.describe('a move in words', () => {
 
     await expect(chessGame.readsInTheGame(page, inWords)).toBeHidden();
     await expect(chessGame.moveScored(page, 'knight to f3')).toBeFocused();
+  });
+
+  test('a player who goes from move to move with the arrow keys reads each one in words', async ({page}) => {
+    await openAChessGame(page);
+    await chessGame.presses(page, 'e2', 'e4', 'c7', 'c5', 'g1', 'f3');
+    await chessGame.moveScored(page, 'pawn to e4').focus();
+
+    await page.keyboard.press('ArrowRight');
+    await expect(chessGame.readsInTheGame(page, 'Pawn to Queen’s Bishop four')).toBeVisible();
+
+    await page.keyboard.press('ArrowRight');
+    await expect(chessGame.readsInTheGame(page, inWords)).toBeVisible();
   });
 
   test('a player who taps a move on a phone reads it in words until they tap elsewhere', {tag: '@iPhone'}, async ({page}) => {

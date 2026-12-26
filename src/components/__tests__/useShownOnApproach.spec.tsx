@@ -4,10 +4,10 @@ import {useShownOnApproach} from '@components';
 import {heldClock} from '@__test_support/heldClock';
 import {moveToHear} from '../__test_support/moveToHear';
 
-const Explained: FC = () => {
+const Explained: FC<{autoFocus?: boolean}> = ({autoFocus}) => {
   const {opener, shown} = useShownOnApproach();
   return <>
-    <p><button {...opener} type="button">Nf3</button></p>
+    <p><button {...opener} type="button" autoFocus={autoFocus}>Nf3</button></p>
     <p {...shown}>{moveToHear.inWords}</p>
   </>;
 };
@@ -39,6 +39,23 @@ describe('words shown on approach', () => {
     render(<Explained/>);
 
     await moveToHear.pressesTab();
+
+    expect(moveToHear.words()).toBeVisible();
+  });
+
+  test('should show at once when their button arrives with the focus', () => {
+    render(<Explained autoFocus/>);
+
+    expect(moveToHear.words()).toBeVisible();
+  });
+
+  test('should show again at once when their button, still focused, is pressed after the mouse has left it', async () => {
+    heldClock.hold();
+    render(<Explained autoFocus/>);
+    await moveToHear.mouseCrosses();
+    expect(moveToHear.words()).not.toBeVisible();
+
+    await moveToHear.presses();
 
     expect(moveToHear.words()).toBeVisible();
   });

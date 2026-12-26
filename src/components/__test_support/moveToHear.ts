@@ -17,6 +17,7 @@ export const moveToHear = {
   mouseRests: async (): Promise<void> => userEvent.hover(move()),
   mouseLeaves: async (): Promise<void> => userEvent.unhover(move()),
   mouseCrosses,
+  presses: async (): Promise<void> => userEvent.click(move()),
   pressesTab: async (): Promise<void> => userEvent.tab(),
   untilItWouldHaveShown: (): Promise<void> => heldClock.moves(longerThanTheMouseMustRest)
 };
