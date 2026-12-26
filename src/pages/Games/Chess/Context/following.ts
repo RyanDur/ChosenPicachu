@@ -29,12 +29,11 @@ type Told = {readonly type: 'told'; readonly asked: Asked; readonly news: GameNe
 
 type AboutALine =
   | {readonly type: 'lineTyped'; readonly asked: Asked; readonly typed: string}
-  | {readonly type: 'lineSent'; readonly asked: Asked; readonly line: LineSent}
+  | {readonly type: 'lineSent'; readonly asked: Asked; readonly line: LineSent} & WhereTheLogIs
   | {readonly type: 'lineTaken'; readonly asked: Asked; readonly line: LineSent}
   | {readonly type: 'lineNotTaken'; readonly asked: Asked; readonly line: LineSent; readonly why: WhyNotTaken}
   | {readonly type: 'lineUnheard'; readonly asked: Asked}
-  | {readonly type: 'logStoppedFollowing'; readonly asked: Asked}
-  | {readonly type: 'logMoved'; readonly asked: Asked} & WhereTheLogIs;
+  | {readonly type: 'logStoppedFollowing'; readonly asked: Asked};
 
 const askingFor = (asked: Asked): Following => ({
   asked, saying: saying.nothingSaid, unanswered: 'asking', isFollowedInAnotherTab: false
@@ -62,7 +61,6 @@ const lineNotTaken = change('lineNotTaken');
 const lineUnheard = change('lineUnheard');
 
 const logStoppedFollowing = change('logStoppedFollowing');
-const logMoved = change('logMoved');
 
 const awaited = (chat: Chat): Chat => ({...chat, isAwaited: true});
 
@@ -98,13 +96,13 @@ const saidWith = (held: Following, asked: AboutALine['asked'], after: (said: Say
 const reduce = reducers.from<Following, Told | AboutALine>({
   told: (held, heard): Following => afterNews(held, heard),
   lineTyped: (held, {asked, typed}): Following => saidWith(held, asked, said => saying.typing(said, typed)),
-  lineSent: (held, {asked, line}): Following => saidWith(held, asked, said => saying.sending(said, line)),
+  lineSent: (held, {asked, line, atItsEnd}): Following =>
+    saidWith(held, asked, said => saying.sending(said, line, {atItsEnd})),
   lineTaken: (held, {asked, line}): Following => saidWith(held, asked, said => saying.taken(said, line)),
   lineNotTaken: (held, {asked, line, why}): Following =>
     saidWith(held, asked, said => saying.notTaken(said, line, why)),
   lineUnheard: (held, {asked}): Following => saidWith(held, asked, saying.unheard),
-  logStoppedFollowing: (held, {asked}): Following => saidWith(held, asked, saying.logStopsFollowing),
-  logMoved: (held, {asked, atItsEnd}): Following => saidWith(held, asked, said => saying.logMoves(said, {atItsEnd}))
+  logStoppedFollowing: (held, {asked}): Following => saidWith(held, asked, saying.logStopsFollowing)
 });
 
 export const following = {
@@ -117,6 +115,5 @@ export const following = {
   lineNotTaken,
   lineUnheard,
   logStoppedFollowing,
-  logMoved,
   heardAbout
 };

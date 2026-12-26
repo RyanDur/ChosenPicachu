@@ -6,12 +6,12 @@ import {useTheLine} from './Context';
 // Lichess turns a longer line away (Line.textMaxSize, lichess-org/lila)
 const longestLine = 140;
 
-export const SayToOpponent: FC = () => {
+export const SayToOpponent: FC<{readonly logIsAtItsEnd: boolean}> = ({logIsAtItsEnd}) => {
   const id = useId();
   const {typed, sendWaits, notSaid, types, says} = useTheLine();
   const sends = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    says();
+    says({atItsEnd: logIsAtItsEnd});
   };
   return <form className="say-to-opponent" onSubmit={sends}>
     <label className="off-screen" htmlFor={id}>Your message</label>

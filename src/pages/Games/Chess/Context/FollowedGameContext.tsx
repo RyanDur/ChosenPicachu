@@ -53,10 +53,10 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
 
   const canBeSent = not(sendWaits || words === '');
 
-  const says = (): void => {
+  const says = ({atItsEnd}: WhereTheLogIs): void => {
     if (not(canBeSent)) return;
     const sent = saying.lineAfter(maybe(chat).orElse({lines: []}), words);
-    dispatch(following.lineSent({asked: {id, player}, line: sent}));
+    dispatch(following.lineSent({asked: {id, player}, line: sent, atItsEnd}));
     saysInTheGame({id, words})
       .onSuccess(() => dispatch(following.lineTaken({asked: {id, player}, line: sent})))
       .onFailure(why => dispatch(following.lineNotTaken({asked: {id, player}, line: sent, why})));
@@ -70,8 +70,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
     notSaid: saying.whyNot(line).map(notSaid.said).orElse(''),
     types: (words: string) => dispatch(following.lineTyped({asked: {id, player}, typed: words})),
     says,
-    logStopsFollowing: () => dispatch(following.logStoppedFollowing({asked: {id, player}})),
-    logMoves: (where: WhereTheLogIs) => dispatch(following.logMoved({asked: {id, player}, ...where}))
+    logStopsFollowing: () => dispatch(following.logStoppedFollowing({asked: {id, player}}))
   };
   return <TheFollowedGame.Provider value={theFollowedGame}>
     <TheLine.Provider value={theLine}>{children}</TheLine.Provider>

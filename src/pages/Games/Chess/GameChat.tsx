@@ -1,4 +1,4 @@
-import {FC, UIEvent} from 'react';
+import {FC, UIEvent, useState} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useTheLine} from './Context';
@@ -31,34 +31,46 @@ const isAtItsEnd = ({currentTarget}: UIEvent<HTMLElement>): boolean => currentTa
 
 const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
+type ChatRead = Chat & {
+  readonly opponent: string;
+  readonly hasAField: boolean;
+  readonly isFollowedInAnotherTab: boolean;
+};
+
+// each log the chat draws opens at its end, so where the reader has scrolled it is the mounted log's own
+const ReadableChat: FC<ChatRead> = ({opponent, lines, missing, isNotReadYet, hasAField, isFollowedInAnotherTab}) => {
+  const {logFollowsTheLine, logStopsFollowing} = useTheLine();
+  const [logIsAtItsEnd, logMoves] = useState(true);
+  const place = usePlaceInTheChat(hasAField);
+  return <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name"
+    {...place}>
+    <h3 id="chess-chat-name" className="serif sub-title bold" tabIndex={-1}>Chat</h3>
+    <output className={isFollowedInAnotherTab ? 'paragraph muted-ink' : 'off-screen'}>
+      {isFollowedInAnotherTab ? elsewhere : ''}
+    </output>
+    <output className={has(missing) ? 'paragraph muted-ink' : 'off-screen'}>
+      {maybe(missing).map(why => missingSaid[why]).orElse('')}
+    </output>
+    <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
+      className={classes.of('chat-log club-outlined focus-ringed', logFollowsTheLine ? 'follows-the-newest' : '')}
+      /* Firefox scrolls a wheel turn by the snap it had before the turn, so the log stops following once its snap
+        lands */
+      onScroll={event => logMoves(isAtItsEnd(event))} onScrollEnd={logStopsFollowing}
+      onPointerDown={logStopsFollowing} onWheel={logStopsFollowing}
+      onFocus={logStopsFollowing}>
+      {not(lines.length || has(missing) || isNotReadYet) && <p className="paragraph muted-ink">Nothing said yet.</p>}
+      {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text, learned}) =>
+        <li key={learned} className={classes.of('chat-line', looksOf[by])}>
+          <p className="caption bold ink">{nameOf[by](opponent)}</p>
+          <p className="paragraph">{text}</p>
+        </li>)}</ol>}
+    </section>
+    {hasAField && <SayToOpponent logIsAtItsEnd={logIsAtItsEnd}/>}
+  </section>;
+};
+
 export const GameChat: FC = () => {
   const {hasAField, isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
-  const {logFollowsTheLine, logStopsFollowing, logMoves} = useTheLine();
-  const place = usePlaceInTheChat(hasAField);
-  return whenItCanBeRead(({opponent, lines, missing, isNotReadYet}) =>
-    <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name"
-      {...place}>
-      <h3 id="chess-chat-name" className="serif sub-title bold" tabIndex={-1}>Chat</h3>
-      <output className={isFollowedInAnotherTab ? 'paragraph muted-ink' : 'off-screen'}>
-        {isFollowedInAnotherTab ? elsewhere : ''}
-      </output>
-      <output className={has(missing) ? 'paragraph muted-ink' : 'off-screen'}>
-        {maybe(missing).map(why => missingSaid[why]).orElse('')}
-      </output>
-      <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
-        className={classes.of('chat-log club-outlined focus-ringed', logFollowsTheLine ? 'follows-the-newest' : '')}
-        /* Firefox scrolls a wheel turn by the snap it had before the turn, so the log stops following once its snap
-        lands */
-        onScroll={event => logMoves({atItsEnd: isAtItsEnd(event)})} onScrollEnd={logStopsFollowing}
-        onPointerDown={logStopsFollowing} onWheel={logStopsFollowing}
-        onFocus={logStopsFollowing}>
-        {not(lines.length || has(missing) || isNotReadYet) && <p className="paragraph muted-ink">Nothing said yet.</p>}
-        {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text, learned}) =>
-          <li key={learned} className={classes.of('chat-line', looksOf[by])}>
-            <p className="caption bold ink">{nameOf[by](opponent)}</p>
-            <p className="paragraph">{text}</p>
-          </li>)}</ol>}
-      </section>
-      {hasAField && <SayToOpponent/>}
-    </section>);
+  return whenItCanBeRead(chat =>
+    <ReadableChat {...chat} hasAField={hasAField} isFollowedInAnotherTab={isFollowedInAnotherTab}/>);
 };
