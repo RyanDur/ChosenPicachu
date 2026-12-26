@@ -8,6 +8,7 @@ import {usePlayer} from '../lichess';
 import {chessPlaces} from '../chessPlaces';
 import {gameSetUp} from '../gameSetUp';
 import {openedGame} from '../openedGame';
+import {usePlaceForTheFocus} from '../usePlaceForTheFocus';
 import {draws} from './draws';
 import {WhyBehind} from './following';
 import {gameClock} from './gameClock';
@@ -83,7 +84,8 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
   const [list, dispatchList] = useReducer(movesList.reduce, movesList.initial);
   const [focus, dispatchFocus] = useReducer(boardFocus.reduce, boardFocus.initial);
-  const [region, keepsTheRegion] = useState<HTMLElement | null>(null);
+  const region = usePlaceForTheFocus({preventScroll: true});
+  const chatHeading = usePlaceForTheFocus({preventScroll: true});
   const mayBeBehind = maybe(ended ? undefined : behind).map(why => behindSaid[why]).orElse('');
   const drawSaid = draws.said(open.draws, played.moves, gameSetUp.opponentNamed(kind));
   const theGame = {
@@ -119,12 +121,8 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
       sends: (square: Square) => dispatchFocus(boardFocus.sent({square})),
       focusCameIn: () => dispatchFocus(boardFocus.focusCameIn())
     },
-    region: {
-      keeps: keepsTheRegion,
-      takesTheFocus: () => {
-        maybe(region).map(drawn => drawn.focus({preventScroll: true}));
-      }
-    },
+    region,
+    chatHeading,
     warned: sentences.joined(notKept.said(open, keptSoFar), mayBeBehind),
     isResigning: open.isResigning,
     resigns: () => store.dispatch(openGameChange.resigning()),

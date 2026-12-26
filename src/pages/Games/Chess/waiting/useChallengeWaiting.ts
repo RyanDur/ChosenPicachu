@@ -6,6 +6,7 @@ import {waiting} from './waiting';
 
 type ChallengeWaiting = {
   readonly challenge: IncomingChallenge;
+  readonly at: number;
   readonly isAsking: boolean;
   readonly isAcceptHeld: boolean;
   readonly said: string;
@@ -19,6 +20,7 @@ export const useChallengeWaiting = (): ChallengeWaiting => {
   const isAsking = waiting.isAsking(held, challenge.id);
   return {
     challenge,
+    at: held.challenges.findIndex(({id}) => id === challenge.id),
     isAsking,
     isAcceptHeld: isAsking || waiting.waitsOnAnAccept(held),
     said: waiting.saidOf(held, challenge.id),
