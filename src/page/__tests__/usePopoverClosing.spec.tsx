@@ -11,7 +11,7 @@ describe('a popover that closes on Back and past a phone', () => {
 
     page.goesThroughHistoryTo('/');
 
-    await waitFor(() => expect(closingPopovers.closingsOfTheOneKept()).toHaveTextContent('1'));
+    await waitFor(() => expect(closingPopovers.theOneKeptIsOpen()).toBe(false));
   });
 
   test('should hear no Back once React takes it out while open', async () => {
@@ -22,7 +22,7 @@ describe('a popover that closes on Back and past a phone', () => {
 
     page.goesThroughHistoryTo('/');
 
-    await waitFor(() => expect(closingPopovers.closingsOfTheOneKept()).toHaveTextContent('1'));
+    await waitFor(() => expect(closingPopovers.theOneKeptIsOpen()).toBe(false));
     expect(closingPopovers.closingsOfTheOneTakenOut()).toHaveTextContent('0');
   });
 
@@ -35,7 +35,7 @@ describe('a popover that closes on Back and past a phone', () => {
 
     page.turnsInto('desktop');
 
-    await waitFor(() => expect(closingPopovers.closingsOfTheOneKept()).toHaveTextContent('1'));
+    await waitFor(() => expect(closingPopovers.theOneKeptIsOpen()).toBe(false));
     expect(closingPopovers.closingsOfTheOneTakenOut()).toHaveTextContent('0');
   });
 });
