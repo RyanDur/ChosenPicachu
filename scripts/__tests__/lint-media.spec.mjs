@@ -111,6 +111,14 @@ describe('chosen/named-breakpoints', () => {
     expect(await lineWarnings('@container (width <= 600px) {}')).toEqual([]);
   });
 
+  it('should accept a container query\'s height at a breakpoint only a height names', async () => {
+    expect(await lineWarnings('@container (height <= 500px) {}')).toEqual([]);
+  });
+
+  it('should read a height written after its breakpoint', async () => {
+    expect(await lineWarnings('@media (500px >= height) {}')).toEqual([]);
+  });
+
   it('should refuse a container query\'s width at a breakpoint only a height names', async () => {
     expect(await lineWarnings('@container (width <= 500px) {}')).toEqual([expect.stringContaining('500px is not a named breakpoint')]);
   });
