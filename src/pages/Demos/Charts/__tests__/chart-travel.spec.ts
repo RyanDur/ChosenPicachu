@@ -156,3 +156,17 @@ describe('a drag let go after a lift refused during the landing', () => {
       .toEqual(['pie', 'candles', 'price']);
   });
 });
+
+describe('the desk', () => {
+  test('is in motion while a chart is carried', () => {
+    expect(chartTravel.inMotion(carriedTwoDown, deskBeforeTheDrop)).toBe(true);
+  });
+
+  test('is in motion while a dropped move is landing', () => {
+    expect(chartTravel.inMotion(dropped, deskBeforeTheDrop)).toBe(true);
+  });
+
+  test('is at rest once the address has taken the move', () => {
+    expect(chartTravel.inMotion(dropped, 'pie,candles,price')).toBe(false);
+  });
+});
