@@ -141,7 +141,14 @@ describe('choosing a game against a friend', () => {
 
     expect(await newGame.says('Playing online needs you signed in.')).toBeVisible();
     expect(await newGame.signInToPlay()).toBeVisible();
-    expect(await newGame.friendField()).toBeDisabled();
+  });
+
+  test('should let a signed-out player clear the friend a link names, and start a game here', async () => {
+    signIn.gamesAt(`${Paths.games}?games-friend=iris_mori`);
+
+    await newGame.clearsTheFriend();
+
+    expect(await newGame.startHere()).toBeVisible();
   });
 });
 
