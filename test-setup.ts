@@ -27,14 +27,15 @@ beforeEach(() => {
 
 expect.extend(matchers);
 
-// jsdom lacks these platform pieces; the suite supplies inert ones
+// jsdom lacks these platform pieces; the suite supplies stand-ins
 // React picks the unprefixed animationend only when AnimationEvent exists at load
 globalThis.AnimationEvent ??= class extends Event {
   readonly animationName = '';
   readonly elapsedTime = 0;
   readonly pseudoElement = '';
 };
-/* eslint-disable tests/no-double-of-ours -- jsdom lacks these; the stand-ins do what the platform does */
+/* eslint-disable tests/no-double-of-ours -- jsdom lacks these; pointer capture is kept as the platform keeps it,
+   the rest are inert */
 const capturedPointers = new WeakMap<Element, Set<number>>();
 const pointersCapturedBy = (element: Element): Set<number> =>
   capturedPointers.get(element) ?? capturedPointers.set(element, new Set()).get(element) ?? new Set();

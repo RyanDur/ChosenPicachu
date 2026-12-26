@@ -107,7 +107,7 @@ const sizesReported: Record<World, ReactNode> = {
     every header and its name have reported, and <code className="monospaced">tableWidth</code> adds up the headers’
     widths from there.</>,
   vanilla: <>The script measures every header and name at once, so <code className="monospaced">complete</code> answers
-    the first time it measures every header with a width, and <code className="monospaced">tableWidth</code> adds up the
+    the first time it measures the table shown, and <code className="monospaced">tableWidth</code> adds up the
     headers’ widths from there.</>
 };
 
