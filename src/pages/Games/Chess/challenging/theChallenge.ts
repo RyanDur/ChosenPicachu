@@ -1,9 +1,9 @@
 import {createContext, ReactNode} from 'react';
 import type {FriendAsked} from '../lichess';
-import {Challenge, challenges} from './challenges';
 
 type TheChallenge = {
-  readonly challenge: Challenge;
+  readonly isAsking: boolean;
+  readonly said: string;
   readonly sends: (asked: FriendAsked) => void;
   readonly choosesAnotherGame: () => void;
   readonly choosesAFriend: () => void;
@@ -11,6 +11,6 @@ type TheChallenge = {
 };
 
 export const TheChallenge = createContext<TheChallenge>({
-  challenge: challenges.initial(''), sends: () => undefined, choosesAnotherGame: () => undefined,
+  isAsking: false, said: '', sends: () => undefined, choosesAnotherGame: () => undefined,
   choosesAFriend: () => undefined, whenAccepted: () => null
 });

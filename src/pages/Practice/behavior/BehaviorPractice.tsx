@@ -45,7 +45,12 @@ export const BehaviorPractice: FC = () =>
       true: the order the rows are in, the choice the reader made, the thing being dragged. It holds only what
       the code cannot work out from something else. Events are what happened, so I name them in the past tense:
       lifted, dropped, chosen. Each event goes to a pure function that takes the current state and returns the next.
-      I keep the state in one place, and replacing it is the only way anything on screen changes.</p>
+      I keep the state in one place, and replacing it is the only way anything on screen changes. ESLint refuses
+      a <code className="monospaced">useState</code> that hands back a setter, so state that changes goes through a
+      reducer. The files that keep one, for what an element reports about itself such as the focus, or for a
+      tutorial’s sample that keeps its state where the reader would, are
+      on <a className="signpost" href={repository.file('eslint.config.cjs')}>a list in its configuration</a>, each
+      with its reason.</p>
     <p className="paragraph">Without that, state kept in two places drifts apart, and a change on screen has no event to
       explain it. The parts below show the split in this site’s code, then the rules that sit beside it.</p>
     <h3 className="paragraph bold">One reducer, one direction</h3>

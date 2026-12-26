@@ -18,7 +18,10 @@ export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
   const chosen: ClockChoices = {...written, ...unwritten};
 
   const writes = (): void => {
-    if (settledAt(location)) maybe(unwritten).map(replaces);
+    if (settledAt(location)) maybe(unwritten).map(choices => {
+      dispatch(amountsTyped.written());
+      replaces(choices);
+    });
   };
   useWrittenOnceStill(writes, unwritten);
 
@@ -26,13 +29,18 @@ export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
     ...chosen,
     clock: clockInTheAddress.clockFrom(chosen).orElse(undefined),
     limitsSaid: amountsTyped.limitsSaid(amounts),
+    emptied: amounts.emptied,
     chooses: changed => {
       dispatch(amountsTyped.limitsCleared());
       chooses(changed);
     },
     typesTheTime: typed => dispatch(amountsTyped.timeTyped({unit: chosen['games-unit'], typed})),
     typesWhatIsAdded: typed => dispatch(amountsTyped.addedTyped({typed})),
-    leavesTheField: writes
+    empties: amount => dispatch(amountsTyped.amountEmptied({amount})),
+    leavesTheField: () => {
+      dispatch(amountsTyped.fieldLeft());
+      writes();
+    }
   };
   return <NewGameClock.Provider value={newGameClock}>{children}</NewGameClock.Provider>;
 };

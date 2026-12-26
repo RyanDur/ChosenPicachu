@@ -239,4 +239,77 @@ const noForwardedProps = {
   }
 };
 
-export const components = {rules: {'rendered-as-jsx': renderedAsJsx, 'no-forwarded-props': noForwardedProps}};
+/** @type {import('eslint').Rule.RuleModule} */
+const stateInAReducer = {
+  meta: {
+    type: 'problem',
+    schema: [],
+    messages: {
+      changed: 'state that changes is held in a reducer through useReducer, with named actions; '
+        + 'useState keeps only a value made once, as const [made] = useState(() => make()). '
+        + 'State an element reports about itself (loaded, focused, pointed at), or a tutorial\'s sample that keeps its '
+        + 'state where the reader would, lists its file in stateWithAReason'
+    }
+  },
+  create(context) {
+    /**
+     * @param {any} key
+     * @param {boolean} computed
+     * @returns {string | undefined}
+     */
+    const nameOf = (key, computed) => {
+      if (not(computed)) return key.type === 'Literal' ? key.value : key.name;
+      if (key.type === 'TemplateLiteral' && key.expressions.length === 0) return key.quasis[0].value.cooked;
+      return key.value;
+    };
+    const names = new Set();
+    const namespaces = new Set();
+    /**
+     * @param {any} call
+     */
+    const read = call => {
+      const {parent} = call;
+      const [only] = parent.type === 'VariableDeclarator' && parent.id.type === 'ArrayPattern' ? parent.id.elements : [];
+      const madeOnce = has(only) && parent.id.elements.length === 1 && only.type !== 'RestElement';
+      if (not(madeOnce)) context.report({node: call, messageId: 'changed'});
+    };
+    return {
+      'ImportDeclaration[source.value="react"] > ImportSpecifier[imported.name="useState"]': specifier =>
+        names.add(specifier.local.name),
+      'ImportDeclaration[source.value="react"] > :matches(ImportDefaultSpecifier, ImportNamespaceSpecifier)': specifier =>
+        namespaces.add(specifier.local.name),
+      'ImportDeclaration[source.value="react"] > ImportSpecifier[imported.name="default"]': specifier =>
+        namespaces.add(specifier.local.name),
+      'VariableDeclarator[id.type="ObjectPattern"][init.type="Identifier"]': declarator => {
+        if (not(namespaces.has(declarator.init.name))) return;
+        declarator.id.properties
+          .filter(property => property.type === 'Property' && nameOf(property.key, property.computed) === 'useState')
+          .map(property => property.value.type === 'AssignmentPattern' ? property.value.left : property.value)
+          .filter(bound => bound.type === 'Identifier')
+          .forEach(bound => names.add(bound.name));
+      },
+      'VariableDeclarator[id.type="Identifier"][init.type="Identifier"]': declarator => {
+        if (namespaces.has(declarator.init.name)) namespaces.add(declarator.id.name);
+        if (names.has(declarator.init.name)) names.add(declarator.id.name);
+      },
+      'VariableDeclarator[id.type="Identifier"][init.type="MemberExpression"][init.object.type="Identifier"]': declarator => {
+        const {init} = declarator;
+        if (namespaces.has(init.object.name) && nameOf(init.property, init.computed) === 'useState') {
+          names.add(declarator.id.name);
+        }
+      },
+      CallExpression: call => {
+        const {callee} = call;
+        const named = callee.type === 'Identifier' && names.has(callee.name);
+        const reached = callee.type === 'MemberExpression' && callee.object.type === 'Identifier'
+          && namespaces.has(callee.object.name)
+          && nameOf(callee.property, callee.computed) === 'useState';
+        if (named || reached) read(call);
+      }
+    };
+  }
+};
+
+export const components = {
+  rules: {'rendered-as-jsx': renderedAsJsx, 'no-forwarded-props': noForwardedProps, 'state-in-a-reducer': stateInAReducer}
+};

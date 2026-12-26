@@ -152,3 +152,75 @@ tester.run('no-forwarded-props', components.rules['no-forwarded-props'], {
     }
   ]
 });
+
+const fromReact = "import {useState} from 'react';";
+const reactItself = "import React from 'react';";
+
+tester.run('state-in-a-reducer', components.rules['state-in-a-reducer'], {
+  valid: [
+    {name: 'should accept a value made once', code: `${fromReact}\nconst [hand] = useState(() => tableStore());`},
+    {name: 'should accept a reducer', code: 'const [name, dispatch] = useReducer(reduce, unnamed);'},
+    {name: 'should accept React.useState made once', code: `${reactItself}\nconst [hand] = React.useState(() => tableStore());`},
+    {name: 'should accept a useState that is not React\'s', code: 'const [n, setN] = useState(0);'},
+    {name: 'should accept useState on something that is not React', code: `${reactItself}\nconst [n, setN] = store.useState(0);`}
+  ],
+  invalid: [
+    {name: 'should refuse state with its setter', code: `${fromReact}\nconst [name, setName] = useState(unnamed);`, errors: [{messageId: 'changed'}]},
+    {name: 'should refuse a setter reached by a hole', code: `${fromReact}\nconst [, setName] = useState(unnamed);`, errors: [{messageId: 'changed'}]},
+    {name: 'should refuse state kept whole', code: `${fromReact}\nconst named = useState(unnamed);`, errors: [{messageId: 'changed'}]},
+    {name: 'should refuse state read in place', code: `${fromReact}\nconst name = useState(unnamed)[0];`, errors: [{messageId: 'changed'}]},
+    {name: 'should refuse a setter reached by a rest', code: `${fromReact}\nconst [...pair] = useState(0);`, errors: [{messageId: 'changed'}]},
+    {
+      name: 'should refuse useState under another name',
+      code: "import {useState as useKept} from 'react';\nconst [n, setN] = useKept(0);",
+      errors: [{messageId: 'changed'}]
+    },
+    {name: 'should refuse useState reached through React', code: `${reactItself}\nconst [n, setN] = React.useState(0);`, errors: [{messageId: 'changed'}]},
+    {name: 'should refuse useState reached through React by its name in brackets', code: `${reactItself}\nconst [n, setN] = React['useState'](0);`, errors: [{messageId: 'changed'}]},
+    {
+      name: 'should refuse useState reached through React by its name in a template',
+      code: "import React from 'react';\nconst [n, setN] = React[`useState`](0);",
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState taken out of React',
+      code: `${reactItself}\nconst {useState} = React;\nconst [n, setN] = useState(0);`,
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState reached through React imported as its default',
+      code: "import {default as Kit} from 'react';\nconst [n, setN] = Kit.useState(0);",
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState reached through React imported whole',
+      code: "import * as Kit from 'react';\nconst [n, setN] = Kit.useState(0);",
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState reached through another name for React',
+      code: `${reactItself}\nconst kit = React;\nconst [n, setN] = kit.useState(0);`,
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState taken out of React with a default',
+      code: `${reactItself}\nconst {useState: use = fallback} = React;\nconst [n, setN] = use(0);`,
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState given another name after its import',
+      code: "import {useState} from 'react';\nconst keep = useState;\nconst [n, setN] = keep(0);",
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState read off React into another name',
+      code: `${reactItself}\nconst keep = React.useState;\nconst [n, setN] = keep(0);`,
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState taken out of React by a quoted key',
+      code: `${reactItself}\nconst {'useState': use} = React;\nconst [n, setN] = use(0);`,
+      errors: [{messageId: 'changed'}]
+    }
+  ]
+});

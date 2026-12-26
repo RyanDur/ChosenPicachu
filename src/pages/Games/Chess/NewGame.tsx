@@ -2,7 +2,7 @@ import {FC, useId} from 'react';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
-import {challenges, useChallenge} from './challenging';
+import {useChallenge} from './challenging';
 import {chessPlaces} from './chessPlaces';
 import {ChallengeButton} from './ChallengeButton';
 import {ClockChoice} from './ClockChoice';
@@ -41,7 +41,7 @@ export const NewGame: FC = () => {
   } = useNewGame();
   const {friend} = useNewGameFriend();
   const {start} = useStart();
-  const {challenge, sends, choosesAnotherGame, whenAccepted} = useChallenge();
+  const {said, sends, choosesAnotherGame, whenAccepted} = useChallenge();
   const {clock} = useNewGameClock();
   const {listedAs} = useListedFriends();
   const {isTooFast} = useTooFastOnline();
@@ -81,7 +81,7 @@ export const NewGame: FC = () => {
           {isTooFast ? tooFastSaid : starts.said(start)}
         </SaidOnceSignedIn>}
         {against === 'friend' && <SaidOnceSignedIn signInFirst="Playing online needs you signed in.">
-          {isTooFast ? tooFastSaid : challenges.said(challenge)}
+          {isTooFast ? tooFastSaid : said}
         </SaidOnceSignedIn>}
         {against === 'friend' && whenAccepted(id => <> <CarriedLink className="club-linked reachable"
           to={chessPlaces.toGame(id)} leaving={chessPlaces.leftAtTheBoard}>Go to the game.</CarriedLink></>)}

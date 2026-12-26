@@ -248,6 +248,26 @@ const refsWithAReason = [
 
 const specsAndTheirSupport = ['**/__tests__/**', '**/__test_support/**'];
 
+const stateWithAReason = [
+  // the element reports where a mouse pointer rests on it
+  'src/components/useShownOnApproach.ts',
+  // the element reports which card holds the focus
+  'src/pages/Games/Chess/usePlaceInTheChat.ts',
+  // the element reports which answer holds the focus
+  'src/pages/Games/Chess/useChallengeFocus.ts',
+  // the element reports whether it holds the focus
+  'src/pages/Games/Chess/lichess/useHeldFocus.ts',
+  // the element reports which move last held the focus
+  'src/pages/Games/Chess/MovesSoFar.tsx',
+  // the element reports whether its image loaded or failed
+  'src/pages/Gallery/Image/Image.tsx',
+  // the element reports whether its dials fit side by side
+  'src/pages/Demos/Controls/DialGroup.tsx',
+  // the Tables tab shows this hook as the React world's sample before it teaches a reducer, so it sets its answer
+  // the way a reader would
+  'src/pages/Demos/Tables/useMarketSnapshot.ts'
+];
+
 const theRunnersStorage = ['localStorage', 'sessionStorage'].map(name => ({
   name,
   message: `No ${name} of the runner's window in a spec: every spec would share it. Build a page with freshBrowser from ` +
@@ -487,6 +507,12 @@ module.exports = [
     files: ['src/**/*.{ts,tsx}'],
     ignores: [...specsAndTheirSupport, ...refsWithAReason, ...carriedLinks],
     rules: {'no-restricted-imports': ['error', {paths: [refsRestricted, linksRestricted]}]}
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: [...specsAndTheirSupport, ...stateWithAReason],
+    plugins: {components},
+    rules: {'components/state-in-a-reducer': 'error'}
   },
   {
     files: refsWithAReason,
