@@ -1,4 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
+import {demosPage} from './demos';
 import {partFoot} from './part-foot';
 import {assertionPatience} from './patience';
 import {siteFrame} from './site';
@@ -17,7 +18,7 @@ export const zIndexTab = (page: Page) => {
     // hit-test, so the page moves under a press and the click goes to the list around the link; a key press is not
     // hit-tested
     followsThePartLinkByKeyboard: (name: string): Promise<void> => partLink(name).press('Enter'),
-    partTitle: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
+    partTitle: demosPage(page).partTitle,
     saysPart: (part: number): Locator => page.getByText(`Z-index · part ${part} of 8`, {exact: true}),
     exhibit: (name: string): Locator => page.getByRole('region', {name, exact: true}),
     followsTheFoot: (name: string): Promise<void> =>

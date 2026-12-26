@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {bannerWindowsEdge, documentScrollY, hydration, siteFrame, twoFramesLater} from './__test_support';
+import {bannerWindowsEdge, hydration, scrolling, siteFrame} from './__test_support';
 
 const address = 'demos/z-index/lets-build-this-feature/';
 
@@ -256,14 +256,14 @@ test('closing the last banner with the mouse leaves the page where the reader sc
   await siteFrame(page).hydrated();
   await exhibit.saves();
   await exhibit.wheelsThePageDown();
-  const scrolled = await documentScrollY(page);
+  const scrolled = await scrolling.documentY(page);
   expect(scrolled).toBeGreaterThan(0);
 
   await exhibit.dismissesThe('Saved.');
 
   await expect(exhibit.news).toHaveCount(0);
-  await twoFramesLater(page);
-  expect(await documentScrollY(page)).toBe(scrolled);
+  await scrolling.twoFramesLater(page);
+  expect(await scrolling.documentY(page)).toBe(scrolled);
 });
 
 test('with “above” chosen, Tab from Save meets the newest banner first, the one the eye meets first', async ({page}) => {

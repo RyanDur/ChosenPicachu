@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {clickWhereItIs, devices, feedbackOn, siteFrame, tabsTo, twoFramesLater} from './__test_support';
+import {devices, feedbackOn, scrolling, siteFrame, tabsTo} from './__test_support';
 
 const pages = ['Home', 'Record', 'Practice', 'Demos', 'Users', 'Gallery', 'Games', 'Repo'];
 
@@ -127,7 +127,7 @@ const widensPastAPhone = async (page: Page): Promise<void> => {
   await page.setViewportSize(devices.iPadUpright.viewport);
   await expect(siteFrame(page).menu).toBeHidden();
   // the browser tells a media query's change in its next rendering step, which a style read doesn't wait for
-  await twoFramesLater(page);
+  await scrolling.twoFramesLater(page);
 };
 
 const opensTheMenuBeforeTheScript = async (page: Page): Promise<{takesOver: () => void}> => {
@@ -230,9 +230,9 @@ test('the site menu keeps Home in reach on a screen too short to show it whole',
   await siteFrame(page).hydrated();
   await siteFrame(page).menu.tap();
 
-  await twoFramesLater(page);
+  await scrolling.twoFramesLater(page);
 
-  await clickWhereItIs(page, siteFrame(page).home);
+  await scrolling.clickWhereItIs(page, siteFrame(page).home);
 
   await expect(page).toHaveURL(/\/ChosenPicachu\/$/);
 });

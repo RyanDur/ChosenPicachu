@@ -5,7 +5,8 @@ import {pillSwitch} from './pills';
 import {siteFrame} from './site';
 import type {BarsEdge} from './siteBars';
 import {siteBars} from './siteBars';
-import {twoFramesLater, wheelsAway} from './scrolling';
+import {scrolling} from './scrolling';
+import {wheel} from './wheel';
 
 const aFewPixels = 8;
 const aStripOfTheButton = 10;
@@ -21,7 +22,7 @@ export const menuBeside = (page: Page) => {
   const littlePage = exhibit.getByRole('region', {name: 'The little page', exact: true});
   const bars = siteBars(page);
   const wheelsSortByBeside = async (barsEdge: () => Promise<BarsEdge>, past: number): Promise<BarsEdge> => {
-    await wheelsAway(page, {
+    await wheel.away(page, {
       points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
       stillToScroll: async () => {
         const [button, edge] = await Promise.all([boxOf(sortBy), barsEdge()]);
@@ -36,7 +37,7 @@ export const menuBeside = (page: Page) => {
   };
   const bringSortByTo = async (aboveTheBottom: number, bottom: () => Promise<number>): Promise<void> => {
     await sortBy.scrollIntoViewIfNeeded();
-    await wheelsAway(page, {
+    await wheel.away(page, {
       points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
       stillToScroll: async () => {
         const [{y, height}, at] = await Promise.all([boxOf(sortBy), bottom()]);
@@ -82,13 +83,13 @@ export const menuBeside = (page: Page) => {
     },
     wheelsSortByOutOfTheLittlePage: async (): Promise<void> => {
       const {height} = await boxOf(sortBy);
-      await wheelsAway(page, {
+      await wheel.away(page, {
         points: () => littlePage.hover({position: {x: 4, y: 4}}),
         stillToScroll: async () => await sortByDownTheLittlePage() + height + aFewPixels
       });
     },
     wheelsSortByBackIntoTheLittlePage: async (): Promise<void> => {
-      await wheelsAway(page, {
+      await wheel.away(page, {
         points: () => littlePage.hover({position: {x: 4, y: 4}}),
         stillToScroll: async () => await sortByDownTheLittlePage() - aFewPixels
       });
@@ -102,7 +103,7 @@ export const menuBeside = (page: Page) => {
     },
     resizesTheWindowTo: async (size: {readonly width: number; readonly height: number}): Promise<void> => {
       await page.setViewportSize(size);
-      await twoFramesLater(page);
+      await scrolling.twoFramesLater(page);
     },
     opensWithAStripOfSortByBesideTheBars: async (): Promise<void> => {
       await siteFrame(page).hydrated();
@@ -111,12 +112,12 @@ export const menuBeside = (page: Page) => {
       const {x, y, width, height} = await boxOf(sortBy);
       await page.mouse.click(x + width / 2, side === 'top' ? y + height - aPressInsideTheStrip : y + aPressInsideTheStrip);
       await list.waitFor();
-      await twoFramesLater(page);
+      await scrolling.twoFramesLater(page);
     },
     list,
     wheelsDownTheLittlePage: async (by: number): Promise<void> => {
       const from = await sortByDownTheLittlePage();
-      await wheelsAway(page, {
+      await wheel.away(page, {
         points: () => littlePage.hover({position: {x: 4, y: 4}}),
         stillToScroll: async () => await sortByDownTheLittlePage() - (from - by)
       });

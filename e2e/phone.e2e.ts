@@ -1,15 +1,15 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {documentScrollY, recordPage} from './__test_support';
+import {demosPage, recordPage, scrolling} from './__test_support';
 
 test('following a link lands at the top of the next page', {tag: '@phone'}, async ({page}) => {
   await page.goto('record/');
   const away = recordPage(page).linkToTheDemos;
   await away.scrollIntoViewIfNeeded();
-  expect(await documentScrollY(page)).toBeGreaterThan(0);
+  expect(await scrolling.documentY(page)).toBeGreaterThan(0);
 
   await away.click();
-  await expect(page.getByRole('navigation', {name: 'demos'})).toBeVisible();
+  await expect(demosPage(page).tabs).toBeVisible();
 
-  await expect.poll(() => documentScrollY(page)).toBe(0);
+  await expect.poll(() => scrolling.documentY(page)).toBe(0);
 });

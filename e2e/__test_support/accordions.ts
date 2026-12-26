@@ -1,7 +1,7 @@
 import {boxOf} from './box';
 import type {Locator, Page} from '@playwright/test';
 import {pillSwitch} from './pills';
-import {twoFramesLater} from './scrolling';
+import {scrolling} from './scrolling';
 import {siteFrame} from './site';
 
 export type Build = 'the measured checkbox build' | 'the measured radio build' | 'the checkbox build' | 'the radio build' | 'the inclusive details build' | 'the details build';
@@ -182,7 +182,7 @@ const plainFold = (page: Page) => {
       const attached = page.waitForEvent('frameattached');
       await tab(page).partLink('The measured height').click();
       await (await attached).waitForLoadState();
-      await twoFramesLater(page);
+      await scrolling.twoFramesLater(page);
     },
     goTo: async (): Promise<void> => {
       const filled = page.waitForEvent('framenavigated', moved => moved.url() === 'about:srcdoc');

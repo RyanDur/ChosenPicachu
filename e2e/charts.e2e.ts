@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, chartsPage, documentScrollY, hydration, siteFrame, twoFramesLater} from './__test_support';
+import {boxOf, chartsPage, hydration, scrolling, siteFrame} from './__test_support';
 
 test('the price period menu stays hidden until the reader asks for it', async ({page}) => {
   const charts = chartsPage(page);
@@ -28,16 +28,16 @@ test('a link saved with an old name keeps the reader’s place on the page while
   const {charts, release} = await theWorkspaceWithItsScriptHeldBack(page, 'demos/charts/the-workspace/?charts=price');
   await charts.doorway('Price line').focus();
   await page.mouse.wheel(0, 400);
-  await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
-  const scrolledTo = await documentScrollY(page);
+  await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
+  const scrolledTo = await scrolling.documentY(page);
 
   await release();
 
   await expect(page).toHaveURL(/\/demos\/charts\/the-workspace\/\?demos-charts=price$/);
   await expect(charts.doorway('Price line')).toBeFocused();
   await siteFrame(page).hydrated();
-  await twoFramesLater(page);
-  expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
+  await scrolling.twoFramesLater(page);
+  expect(await scrolling.documentY(page)).toBeGreaterThanOrEqual(scrolledTo);
 });
 
 test('removing a chart leaves focus on the next chart\'s link', async ({page}) => {

@@ -1,8 +1,9 @@
 import type {Locator, Page} from '@playwright/test';
+import {demosPage} from './demos';
 
 export const tablesDemo = (page: Page) => ({
   tutorials: {
-    title: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
+    title: demosPage(page).partTitle,
     script: page.getByRole('figure', {name: /^Script/})
   },
   partLink: (name: string): Locator =>
