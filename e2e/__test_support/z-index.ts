@@ -10,6 +10,7 @@ export const zIndexTab = (page: Page) => {
   const alert = page.getByRole('alert');
   const banners = alert.getByRole('listitem');
   const partLink = (name: string): Locator => partsNavigation.getByRole('link', {name, exact: true});
+  const storyNamed = (name: string): Locator => page.getByRole('group', {name, exact: true});
   return {
     partLink,
     // after content above the view changes size, WebKit can hold its scroll-anchoring correction until the next mouse
@@ -23,9 +24,12 @@ export const zIndexTab = (page: Page) => {
       partFoot(page).link(name).click(),
     raiser,
     raisesABanner: (): Promise<void> => raiser.click(),
+    storyNamed,
+    stepIn: (story: string, step: string): Locator => storyNamed(story).getByRole('listitem')
+      .filter({has: page.getByRole('heading', {name: step, exact: true})}).first(),
     opensTheStory: async (story: string): Promise<Locator> => {
       await siteFrame(page).hydrated();
-      const group = page.getByRole('group', {name: story, exact: true});
+      const group = storyNamed(story);
       const steps = group.getByRole('list', {name: 'the steps', exact: true}).first();
       await group.getByText(story, {exact: true}).first().click();
       await steps.waitFor({timeout: assertionPatience});

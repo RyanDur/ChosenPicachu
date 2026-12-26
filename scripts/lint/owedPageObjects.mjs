@@ -1,6 +1,5 @@
 export const owedPageObjects = {
   journeys: [
-    'e2e/arrival.e2e.ts',
     'e2e/chart-chooser.e2e.ts',
     'e2e/column-told.e2e.ts',
     'e2e/demo-tabs.e2e.ts',

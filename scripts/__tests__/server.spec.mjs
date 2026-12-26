@@ -328,6 +328,7 @@ describe('the stub stage rendering on request', () => {
     stage.kill();
 
     expect(answer).toMatch(/^HTTP\/1\.1 500/);
+    expect(answer).toContain('no script in its head');
   });
 
   test('should answer an address the build does not know with the drawn fallback', async () => {
