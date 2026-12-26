@@ -89,6 +89,22 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
   });
 });
 
+test('Back closes the site menu, and the reader is on the page before', {tag: '@iPhone'}, async ({page}) => {
+  const site = siteFrame(page);
+  await page.goto('');
+  await site.hydrated();
+  await site.menu.tap();
+  await site.nav.getByRole('link', {name: 'Demos'}).tap();
+  await expect(page).toHaveURL(/\/demos\//);
+  await site.menu.tap();
+  await expect(site.nav).toBeVisible();
+
+  await page.goBack();
+
+  await expect(page).not.toHaveURL(/\/demos\//);
+  await expect(site.nav).toBeHidden();
+});
+
 test.describe('a keyboard reader', {tag: '@iPhone'}, () => {
   test('opens the site menu, chooses Record, and lands back on Menu', async ({page}) => {
     const site = siteFrame(page);
@@ -135,6 +151,20 @@ test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () =
 
     await expect(record).toBeFocused();
     await expect(record).toBeVisible();
+  });
+
+  test('finds the site menu closed once the view is a phone’s width again', async ({page}) => {
+    const site = siteFrame(page);
+    await page.goto('');
+    await site.hydrated();
+    await site.menu.click();
+    await expect(site.nav).toBeVisible();
+    await page.setViewportSize(devices.iPadUpright.viewport);
+
+    await page.setViewportSize(devices.iPadSplitView.viewport);
+
+    await expect(site.menu).toBeVisible();
+    await expect(site.nav).toBeHidden();
   });
 });
 
