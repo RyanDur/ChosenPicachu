@@ -87,6 +87,33 @@ test('an arrow on age\'s resize handle in the roster widens age', {tag: '@deskto
   await expect.poll(() => roster.announcedShare('age')).toBeGreaterThan(before);
 });
 
+const rosterDrawn = async (page: Page) => {
+  const {roster, firstInTheRoster} = usersPage(page);
+  await page.goto('users');
+  await expect(firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  return {roster, homeCity: await roster.drawnWidth('Home City'), age: await roster.drawnWidth('Age')};
+};
+
+test('the arrow keys on home city\'s resize handle in the roster draw it narrower, and age wider', {tag: '@desktop'}, async ({page}) => {
+  const {roster, homeCity, age} = await rosterDrawn(page);
+
+  await roster.narrowByKeys('home-city', 2);
+
+  await expect.poll(() => roster.drawnWidth('Home City')).toBeLessThan(homeCity);
+  await expect.poll(() => roster.drawnWidth('Age')).toBeGreaterThan(age);
+});
+
+test('dragging home city\'s resize handle in the roster draws it narrower, and age wider', {tag: '@desktop'}, async ({page}) => {
+  const {roster, homeCity, age} = await rosterDrawn(page);
+  const held = await roster.holdHandle('home-city');
+
+  await held.carryTo(-40);
+  await held.letGo();
+
+  await expect.poll(() => roster.drawnWidth('Home City')).toBeLessThan(homeCity);
+  await expect.poll(() => roster.drawnWidth('Age')).toBeGreaterThan(age);
+});
+
 test('following View in a row\'s actions closes the actions and shows that person in the form', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
