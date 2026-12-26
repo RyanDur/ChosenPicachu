@@ -52,8 +52,9 @@
     align-content: center;
     text-align: center;
     padding: var(--base-x-0_5) var(--base);
-    white-space: nowrap;
     cursor: pointer;
+
+    &.one-word { white-space: nowrap; }
   }
 
   &.equal-pills {
@@ -68,6 +69,8 @@
     width: auto;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(max(var(--least-pill), round(up, clamp(0px, var(--one-row) - 100%, var(--cramped-column)), var(--cramped-column))), 1fr));
+
+    .pill { white-space: nowrap; }
   }
 
   .pill:has(:checked) { anchor-name: --chosen-pill; }
