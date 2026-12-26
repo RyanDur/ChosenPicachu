@@ -1,15 +1,9 @@
 import {useEffect, useState, useSyncExternalStore} from 'react';
 import {classes} from '@components';
 import {TableContext} from './tableContexts';
-import {Maybe} from '@ryandur/sand';
-import {Labeled, Measures, measures, Seated, TableAction, TableColumn, tableActions, tableState, tableStore} from './model';
+import {Labeled, measures, Seated, TableColumn, tableActions, tableState, tableStore} from './model';
 import './Table.css';
 import './sortable.css';
-
-const measuresNews = (sharesAsked: boolean, measured: Measures, order: readonly string[]): Maybe<TableAction> =>
-  measures.sharesAndFloors(measured, order).map(({widths, floors}): TableAction => sharesAsked
-    ? tableActions.awoken({widths, floors})
-    : tableActions.floorsMeasured({floors}));
 
 export type Sortable = TableContext & {
   readonly className: string;
@@ -30,7 +24,8 @@ export const useDragSortable = <C extends Labeled>(
   }, [hand, state, columns]);
   useEffect(() => {
     const takeTheSizesIn = () => {
-      measuresNews(tableState.asksForShares(hand.state), sizes.state, columns.map(({name}) => name)).map(hand.dispatch);
+      measures.floors(sizes.state, columns.map(({name}) => name))
+        .map(floors => hand.dispatch(tableActions.floorsMeasured({floors})));
     };
     takeTheSizesIn();
     return sizes.subscribe(takeTheSizesIn);

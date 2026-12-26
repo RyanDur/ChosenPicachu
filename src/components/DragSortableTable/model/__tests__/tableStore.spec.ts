@@ -34,35 +34,13 @@ describe('the table store', () => {
     expect(widths(measuredState)).toEqual([40, 30, 30]);
   });
 
-  test('shares a link gave before the floors were measured are raised to the floors once they are', () => {
-    const store = tableStore();
-    store.dispatch(tableActions.widthsGiven({widths: columnShares(40, 30), floors: noFloors}));
-
-    store.dispatch(tableActions.floorsMeasured({floors: {trades: 35}}));
-
-    expect(widths(store.state)).toEqual([35, 35, 30]);
-  });
-
   test('floors measured again, as when the window narrows, leave the shares a link was raised to', () => {
     const store = tableStore();
-    store.dispatch(tableActions.widthsGiven({widths: columnShares(40, 30), floors: noFloors}));
-    store.dispatch(tableActions.floorsMeasured({floors: {trades: 35}}));
+    store.dispatch(tableActions.widthsGiven({widths: columnShares(40, 30), floors: {trades: 35}}));
 
     store.dispatch(tableActions.floorsMeasured({floors: {trades: 45}}));
 
     expect(widths(store.state)).toEqual([35, 35, 30]);
-  });
-
-  test('a link the address forgot before the floors came leaves the reader\'s own shares to later floors', () => {
-    const store = tableStore();
-    store.dispatch(tableActions.widthsGiven({widths: columnShares(40, 30), floors: noFloors}));
-    store.dispatch(tableActions.widthsForgotten());
-    store.dispatch(tableActions.awoken({widths: columnShares(40, 30), floors: {trades: 20}}));
-    store.dispatch(tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 2}));
-
-    store.dispatch(tableActions.floorsMeasured({floors: {trades: 45}}));
-
-    expect(widths(store.state)).toEqual([42, 28, 30]);
   });
 
   test('floors measured again unchanged leave the table as it was, so nothing redraws', () => {

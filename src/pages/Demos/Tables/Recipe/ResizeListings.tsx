@@ -55,15 +55,11 @@ const awakenSource = {react: stateSource, vanilla: frameHandleSource};
 
 const awakenCalled: Record<World, ReactNode> = {
   react: <>A handle dispatches <code className="monospaced">awoken</code>, and the store answers
-    with <code className="monospaced">awaken</code>, which also drops a handle’s ask for shares.</>,
+    with <code className="monospaced">awaken</code>.</>,
   vanilla: <><code className="monospaced">awaken</code> is what a handle calls.</>
 };
 
-const awakenWhen: Record<World, string> = {
-  react: 'Runs each time the trader focuses or presses a handle, on every arrow key, and when the last size arrives '
-    + 'after a handle has asked for shares.',
-  vanilla: 'Runs each time the trader focuses or presses a handle, and on every arrow key.'
-};
+const awakenWhen = 'Runs each time the trader focuses or presses a handle, and on every arrow key.';
 
 const sizesTaken: Record<World, ReactNode> = {
   react: <Piece>
@@ -100,11 +96,8 @@ const sizesTaken: Record<World, ReactNode> = {
   </Piece>
 };
 
-const widthsWhen: Record<World, string> = {
-  react: 'The answer is kept the first time the trader focuses or presses a handle while the store has no shares, or '
-    + 'when the last size arrives after a handle has asked for them.',
-  vanilla: 'The answer is kept the first time the trader focuses or presses a handle while the store has no shares.'
-};
+const widthsWhen =
+  'The answer is kept the first time the trader focuses or presses a handle while the store has no shares.';
 
 const sizesReported: Record<World, ReactNode> = {
   react: <>Each part reports its size on its own, so <code className="monospaced">complete</code> answers only once
@@ -151,7 +144,7 @@ const SharedPieces: FC = () => {
         ...carve.unit(measuresSource, 'const tableWidth = '), lines.blank,
         ...carve.unit(measuresSource, 'const widths = ')
       ]}/></PieceCode>
-      <PieceNote when={widthsWhen[world]}>The first measurement as
+      <PieceNote when={widthsWhen}>The first measurement as
         shares. <code className="monospaced">widths</code> turns each header’s width into a share: a percentage of all
         of them together. Until the store has shares, from here or from a link that carries them, the widths are the
         style sheet’s, and the script knows none of them. A share still fits when the window changes size. Widths in
@@ -162,7 +155,7 @@ const SharedPieces: FC = () => {
         ...carve.unit(stateSource, 'const measure = '), lines.blank,
         ...carve.unit(awakenSource[world], 'const awaken = ')
       ]}/></PieceCode>
-      <PieceNote when={awakenWhen[world]}>Keeps the
+      <PieceNote when={awakenWhen}>Keeps the
         measurement. <code className="monospaced">measure</code> puts the shares and the floors, how narrow each
         column may go, into the table’s own small store, the one that holds a drag. {awakenCalled[world]} When the store
         already has shares it keeps them and takes only the new floors, so a second press does not measure over the
@@ -295,10 +288,8 @@ const scriptPieces: Record<World, ReactNode> = {
         Tab key passes over a button that has no tabindex, so the handle writes one. On focus it turns the sizes in the
         measures store into shares, so the arrow keys have shares to trade. <code
           className="monospaced">complete</code> holds the sizes until every header has reported its
-        own, so a handle used before then makes no shares from part of the table. A handle reached before then asks for
-        shares, and the table gives them when the last size arrives.
-        On <code className="monospaced">pointerdown</code> it stops the press from reaching the header, which would lift
-        the column, then keeps the pointer with <code
+        own, so no shares are made from part of a table. On <code className="monospaced">pointerdown</code> it stops the
+        press from reaching the header, which would lift the column, then keeps the pointer with <code
           className="monospaced">setPointerCapture</code>, takes the shares, and records the grip. While it is held,
         each move dispatches <code className="monospaced">handleDragged</code>. Letting go, a cancelled pointer and a
         lost capture all end the resize the same way, and so does a move with no button down, which means the button
@@ -337,11 +328,9 @@ const scriptPieces: Record<World, ReactNode> = {
         new report it hands the page the shares. The page writes them into the address, so a copied link opens with the
         same widths. Going the other way, <code className="monospaced">giveShares</code> takes the shares in the address
         to the table’s store. The link may come from a wider window, so <code className="monospaced">give</code> first
-        raises any column that is under its floor here. A link that arrives while a handle is asking for shares answers
-        the ask, so <code className="monospaced">give</code> drops it. A link that comes before the floors are measured
-        is marked <code className="monospaced">linkAwaitsFloors</code>, so the first complete measures raise it once,
-        and later sizes change only the floors. When the address has no shares the store forgets
-        its own, and the style sheet’s widths come back.</PieceNote>
+        raises any column that is under its floor here. If the window narrows later,
+        the shares stay as they are. When the address has no shares the store forgets its own, and the style sheet’s
+        widths come back.</PieceNote>
     </Piece>
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
@@ -393,10 +382,9 @@ const scriptPieces: Record<World, ReactNode> = {
         page the shares, and the page writes them into the address, so a copied link opens with the same widths. When
         the page sends shares, the frame gives them to the table’s store. The link may come from a wider window,
         so <code
-          className="monospaced">give</code> first raises any column that is under its floor here. A link that comes
-        before the floors are measured is marked <code className="monospaced">linkAwaitsFloors</code>, so the first
-        complete measures raise it once, and later sizes change only the floors. When the page says
-        the address has none, the store forgets its own, and the style sheet’s widths come back.</PieceNote>
+          className="monospaced">give</code> first raises any column that is under its floor here. If the window narrows
+        later, the shares stay as they are. When the page says the address has none, the store forgets its own, and
+        the style sheet’s widths come back.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
