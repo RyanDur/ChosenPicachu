@@ -31,7 +31,7 @@
         }
     }
 
-    @media (width < 37.5em) {
+    @media (--phone-width) {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto auto;
         row-gap: var(--base-x-1_5);
