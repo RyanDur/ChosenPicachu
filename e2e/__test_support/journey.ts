@@ -14,7 +14,10 @@ export const test = base.extend<{noUncaughtErrors: void; noStubOutlivesTheJourne
   // a stub still fetching for the page when the journey ends fails with "Test ended", reported outside any test
   noStubOutlivesTheJourney: [async ({context}, use) => {
     await use();
-    await Promise.all(context.pages().map(page => page.unrouteAll({behavior: 'ignoreErrors'})));
+    await Promise.all([
+      context.unrouteAll({behavior: 'ignoreErrors'}),
+      ...context.pages().map(page => page.unrouteAll({behavior: 'ignoreErrors'}))
+    ]);
   }, {auto: true}],
   noUncaughtErrors: [async ({context, browserName}, use) => {
     const errors: string[] = [];
