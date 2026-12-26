@@ -101,13 +101,6 @@
   margin-block: var(--base);
 }
 
-:is(.parts-head, .parts-panel) > .pill-glider {
-  @media (width < 44em) {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 .parts-panel > .pill-glider {
   margin-block: var(--room-for-a-drawn-legend) var(--base-x-3);
 }
@@ -203,11 +196,6 @@
       pointer-events: auto;
       grid-column: 3;
       inline-size: calc(100cqi * 7 / 21);
-    }
-
-    & > .pill-glider {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(2, 1fr);
     }
   }
 
