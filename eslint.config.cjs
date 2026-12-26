@@ -287,7 +287,7 @@ const lookupsWithAReason = [
   'src/navigation/arrival/arrival.ts',
   // a popover opened before hydration fired its toggle before React could hear it, and the platform marks an open
   // popover with no attribute, so whoever holds one asks it whether it is open
-  'src/page/popovers/popovers.ts',
+  'src/page/popoverClosing/popovers.ts',
   // the measured fold is an old way the Accordions tab shows, measuring the text its panel holds, and the page shows
   // the file whole
   'src/pages/Demos/Accordions/MeasuredPanel.tsx',
