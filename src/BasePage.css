@@ -462,7 +462,7 @@
     }
   }
 
-  @media not (--phone) {
+  @media (--past-a-phone) {
     :root {
       --bars-reach-start: var(--frame-reach);
     }
