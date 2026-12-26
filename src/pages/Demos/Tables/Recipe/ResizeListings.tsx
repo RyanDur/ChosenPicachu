@@ -96,6 +96,21 @@ const sizesTaken: Record<World, ReactNode> = {
   </Piece>
 };
 
+const widthsWhen: Record<World, string> = {
+  react: 'The answer is kept the first time the trader focuses or presses a handle while the store has no shares, or '
+    + 'when the last size arrives after a handle has asked for them.',
+  vanilla: 'The answer is kept the first time the trader focuses or presses a handle while the store has no shares.'
+};
+
+const sizesReported: Record<World, ReactNode> = {
+  react: <>Each part reports its size on its own, so <code className="monospaced">complete</code> answers only once
+    every header and its name have reported, and <code className="monospaced">tableWidth</code> adds up the headers’
+    widths from there.</>,
+  vanilla: <>The script measures every header and name at once, so <code className="monospaced">complete</code> answers
+    the first time it measures, and <code className="monospaced">tableWidth</code> adds up the headers’ widths from
+    there.</>
+};
+
 const floorsWhen: Record<World, string> = {
   react: 'floors runs each time a header, its name or one of its buttons changes size, and answers once every header '
     + 'and its name have reported. It runs again each time the trader focuses or presses a handle, on every arrow key, '
@@ -132,14 +147,11 @@ const SharedPieces: FC = () => {
         ...carve.unit(measuresSource, 'const tableWidth = '), lines.blank,
         ...carve.unit(measuresSource, 'const widths = ')
       ]}/></PieceCode>
-      <PieceNote when={'The answer is kept the first time the trader focuses or presses a handle while the store has ' +
-        'no shares.'}>The first measurement as shares. <code className="monospaced">widths</code> turns each header’s
-        width into a share: a percentage of all of them together. Until the store has shares, from here or from a link
-        that carries them, the widths are the style sheet’s, and the script knows none of them. A share still fits when
-        the window changes size. Widths in pixels would no longer add up to the table. Each part reports its size on
-        its own, so <code className="monospaced">complete</code> answers only once every header and its name have
-        reported, and <code className="monospaced">tableWidth</code> adds up the headers’ widths from
-        there.</PieceNote>
+      <PieceNote when={widthsWhen[world]}>The first measurement as
+        shares. <code className="monospaced">widths</code> turns each header’s width into a share: a percentage of all
+        of them together. Until the store has shares, from here or from a link that carries them, the widths are the
+        style sheet’s, and the script knows none of them. A share still fits when the window changes size. Widths in
+        pixels would no longer add up to the table. {sizesReported[world]}</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
