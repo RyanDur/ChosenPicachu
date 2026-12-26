@@ -19,10 +19,11 @@ import './Feedback.css';
 
 const feedbackDialogId = 'feedback';
 
-const sendsOnEnter = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+const sendsOnEnterInTheNote = (event: KeyboardEvent<HTMLFormElement>) => {
+  if (not(event.target instanceof HTMLTextAreaElement)) return;
   if (event.key === 'Enter' && not(event.shiftKey) && not(event.nativeEvent.isComposing)) {
     event.preventDefault();
-    event.currentTarget.form?.requestSubmit();
+    event.currentTarget.requestSubmit();
   }
 };
 
@@ -105,7 +106,7 @@ export const Feedback: FC = () => {
       <output className="feedback-sent caption"><SentNoteLink/></output>
     </p>
     {hydrated && <Modal key={pageThread} id={feedbackDialogId} aria-labelledby="feedback-title" className="feedback-dialog backdrop veiled ink">
-      <form className="feedback-form" onSubmit={send}>
+      <form className="feedback-form" onSubmit={send} onKeyDown={sendsOnEnterInTheNote}>
         <hgroup className="feedback-heading field">
           <h2 id="feedback-title" className="sub-title bold">Feedback</h2>
           <p className="paragraph">About: {pageName}</p>
@@ -115,8 +116,7 @@ export const Feedback: FC = () => {
         <label className="feedback-field">
           <span className="feedback-label field bold approached">What did you find?</span>
           <textarea ref={focusedOnOpening} className="feedback-words bare card borderless paragraph ink" name="words" required enterKeyHint="send" value={draft.words}
-            onChange={event => dispatch(feedbackChange.wordsEdited({words: event.currentTarget.value}))}
-            onKeyDown={sendsOnEnter}/>
+            onChange={event => dispatch(feedbackChange.wordsEdited({words: event.currentTarget.value}))}/>
         </label>
         <label className="feedback-field">
           <span className="feedback-label field bold approached">A way to reach you, if you like</span>

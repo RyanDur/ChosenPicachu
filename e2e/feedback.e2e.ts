@@ -133,6 +133,7 @@ const enterSendsOntoSent = async (page: Page, field: 'words' | 'reach'): Promise
   await feedback[field].press('Enter');
 
   await expect(feedback.status).toContainText('Sent.');
+  expect(posted).toHaveLength(1);
   await expect(feedback.noteOnGitHub).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions/9');
   expect(posted[0].variables.title).toBe('Feedback: Demos Tables (/demos/tables/)');
   expect(posted[0].variables.body).toContain('The sort menu hides behind the header.');
@@ -141,6 +142,36 @@ const enterSendsOntoSent = async (page: Page, field: 'words' | 'reach'): Promise
 test('Enter in the note field sends, and the dialog says where the note is on GitHub', ({page}) => enterSendsOntoSent(page, 'words'));
 
 test('Enter in the reach field sends, and the dialog says where the note is on GitHub', ({page}) => enterSendsOntoSent(page, 'reach'));
+
+const writesANoteToGitHub = async (page: Page) => {
+  const posted = await github.answers(page);
+  const feedback = feedbackOn(page);
+  await page.goto('demos/tables/');
+  await feedback.open.click();
+  await feedback.words.pressSequentially('The sort menu hides behind the header.');
+  return {posted, feedback};
+};
+
+test('Enter on Send sends the note once', async ({page}) => {
+  const {posted, feedback} = await writesANoteToGitHub(page);
+
+  await feedback.send.press('Enter');
+
+  await expect(feedback.status).toContainText('Sent.');
+  expect(posted).toHaveLength(1);
+});
+
+test('Enter on Cancel closes Feedback, and the note stays unsent', async ({page}) => {
+  const {posted, feedback} = await writesANoteToGitHub(page);
+
+  await feedback.cancel.press('Enter');
+
+  await expect(feedback.dialog).toBeHidden();
+  await feedback.open.click();
+  await expect(feedback.words).toHaveValue('The sort menu hides behind the header.');
+  await expect(feedback.cancel).toBeVisible();
+  expect(posted).toHaveLength(0);
+});
 
 const aNoteGitHubHas = async (page: Page) => {
   await github.answers(page);
