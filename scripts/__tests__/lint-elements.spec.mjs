@@ -7,6 +7,10 @@ const typed = new RuleTester({languageOptions: {
   parser,
   parserOptions: {requireConfigFile: false, babelOptions: {parserOpts: {plugins: ['typescript']}}}
 }});
+const typedMarkup = new RuleTester({languageOptions: {
+  parser,
+  parserOptions: {requireConfigFile: false, babelOptions: {parserOpts: {plugins: ['typescript', 'jsx']}}}
+}});
 
 tester.run('no-div', elements.rules['no-div'], {
   valid: [
@@ -188,7 +192,9 @@ tester.run('popover-closes-with-history', elements.rules['popover-closes-with-hi
     {name: 'should accept props that open a manual popover with no toggle handler', code: "export const shown = {popover: 'manual'};"},
     {name: 'should leave alone a key named popover that holds no popover state', code: "export const told = {popover: {caption: 'The window'}};"},
     {name: 'should leave alone a key named popover that holds a list', code: "export const steps = {popover: ['opens', 'closes']};"},
-    {name: 'should accept props that name the popover key as a string and open a manual popover', code: "export const shown = {'popover': 'manual'};"}
+    {name: 'should accept props that name the popover key as a string and open a manual popover', code: "export const shown = {'popover': 'manual'};"},
+    {name: 'should accept a manual popover written as a template with nothing in it', code: 'export const b = <section popover={`manual`}/>;'},
+    {name: 'should accept props that open a manual popover written as a template with nothing in it', code: 'export const shown = {popover: `manual`};'}
   ],
   invalid: [
     {name: 'should refuse an auto popover with no toggle handler', code: 'export const m = <menu popover="auto"/>;', errors: [{messageId: 'unclosed'}]},
@@ -201,5 +207,18 @@ tester.run('popover-closes-with-history', elements.rules['popover-closes-with-hi
     {name: 'should refuse an auto popover on a component other than Menu, which closes no popover of its own', code: 'export const p = <Panel popover="auto"/>;', errors: [{messageId: 'unclosed'}]},
     {name: 'should refuse an auto popover that closes on its toggle but has no ref to find it open before hydration', code: 'export const m = <menu popover="auto" onBeforeToggle={closing.onBeforeToggle}/>;', errors: [{messageId: 'unfound'}]},
     {name: 'should refuse props that open an auto popover and close it on its toggle but hold no ref to find it open before hydration', code: "export const shown = {popover: 'auto', onBeforeToggle: closing.onBeforeToggle};", errors: [{messageId: 'unfound'}]}
+  ]
+});
+
+typedMarkup.run('popover-closes-with-history, written in TypeScript', elements.rules['popover-closes-with-history'], {
+  valid: [
+    {name: 'should accept a manual popover cast as a constant', code: "export const b = <section popover={'manual' as const}/>;"},
+    {name: 'should accept a manual popover checked against a type', code: "export const b = <section popover={'manual' satisfies Kind}/>;"},
+    {name: 'should accept props that open a manual popover cast as a constant', code: "export const shown = {popover: 'manual' as const};"},
+    {name: 'should accept props that open a manual popover checked against a type', code: "export const shown = {popover: 'manual' satisfies Kind};"}
+  ],
+  invalid: [
+    {name: 'should refuse an auto popover cast as a constant, with no toggle handler', code: "export const m = <menu popover={'auto' as const}/>;", errors: [{messageId: 'unclosed'}]},
+    {name: 'should refuse props that open a popover from a template it cannot read, with no toggle handler', code: 'export const shown = {popover: `${kind}`};', errors: [{messageId: 'unclosed'}]}
   ]
 });
