@@ -39,6 +39,17 @@ describe('a popover that closes on Back and past a phone', () => {
     expect(closingPopovers.closingsOfTheOneTakenOut()).toHaveTextContent('0');
   });
 
+  test('should still close on Back once a popover inside it has closed', async () => {
+    const page = freshBrowser().tab();
+    render(<TestApp page={page}><ClosingPopovers/></TestApp>);
+    await closingPopovers.bothOpen();
+    await closingPopovers.insideOpensAndCloses();
+
+    page.goesThroughHistoryTo('/');
+
+    await waitFor(() => expect(closingPopovers.theOneKeptIsOpen()).toBe(false));
+  });
+
   test('should hear no Back for a popover whose opening was refused', async () => {
     const page = freshBrowser().tab();
     render(<TestApp page={page}><ClosingPopovers/></TestApp>);
