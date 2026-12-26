@@ -33,7 +33,7 @@ export const ChessBoard: FC = () => {
       focusOnTheBoard.stepped(place, to);
     });
   };
-  return <fieldset onKeyDown={keyPressed} aria-describedby="chess-board-keys"
+  return <fieldset onKeyDown={keyPressed} onFocus={focusOnTheBoard.focusCameIn} aria-describedby="chess-board-keys"
     className={classes.of('chess-board wood-framed rounded-corners borderless', gameSetUp.boardTurned(kind))}>
     <legend className="off-screen">The board</legend>
     <p className="off-screen" id="chess-board-keys">

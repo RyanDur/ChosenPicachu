@@ -115,7 +115,8 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     focusOnTheBoard: {
       on: (square: Square) => boardFocus.on(focus, square),
       stepped: (from: Square, to: Square) => dispatchFocus(boardFocus.stepped({from, to})),
-      sends: (square: Square) => dispatchFocus(boardFocus.sent({square}))
+      sends: (square: Square) => dispatchFocus(boardFocus.sent({square})),
+      focusCameIn: () => dispatchFocus(boardFocus.focusCameIn())
     },
     warned: sentences.joined(notKept.said(open, keptSoFar), mayBeBehind),
     isResigning: open.isResigning,

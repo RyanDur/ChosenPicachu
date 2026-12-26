@@ -2,8 +2,7 @@ import {createContext, Dispatch} from 'react';
 import {TimeLeft} from '../clock';
 import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet, Square} from '../model';
 import {GameKind} from '../kept';
-import {SquareFocus} from './boardFocus';
-import {MoveInTheList} from './movesList';
+import {FocusOnAnItem} from './keyedFocus';
 import {GoTo} from './useMoveShown';
 
 type TheDraw = {
@@ -16,15 +15,16 @@ type TheDraw = {
 };
 
 type ListOfMoves = {
-  readonly on: (at: number) => MoveInTheList;
+  readonly on: (at: number) => FocusOnAnItem;
   readonly sends: (at: number) => void;
   readonly focusCameIn: () => void;
 };
 
 type FocusOnTheBoard = {
-  readonly on: (square: Square) => SquareFocus;
+  readonly on: (square: Square) => FocusOnAnItem;
   readonly stepped: (from: Square, to: Square) => void;
   readonly sends: (square: Square) => void;
+  readonly focusCameIn: () => void;
 };
 
 type TheGame = {
@@ -63,7 +63,7 @@ export const TheGame = createContext<TheGame>({
   },
   focusOnTheBoard: {
     on: square => ({focusKey: () => square, takesTheFocus: () => false}),
-    stepped: () => undefined, sends: () => undefined
+    stepped: () => undefined, sends: () => undefined, focusCameIn: () => undefined
   },
   warned: '', isResigning: false, resigns: () => undefined,
   draw: {
