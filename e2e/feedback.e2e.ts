@@ -38,6 +38,21 @@ const closesFeedbackGivingFocusBack = async (page: Page, closing: () => Promise<
   await expect(feedback.open).toBeFocused();
 };
 
+test('Feedback opened a second time is on its field again, with the words left in it', async ({page}) => {
+  await github.answers(page);
+  const feedback = feedbackOn(page);
+  await page.goto('demos/accordions/');
+  await feedback.open.click();
+  await feedback.words.pressSequentially('The sort menu hides');
+  await page.keyboard.press('Escape');
+  await expect(feedback.dialog).toBeHidden();
+
+  await feedback.open.click();
+
+  await expect(feedback.words).toBeFocused();
+  await expect(feedback.words).toHaveValue('The sort menu hides');
+});
+
 test('Escape closes Feedback and gives focus back to it', ({page}) => closesFeedbackGivingFocusBack(page, () => page.keyboard.press('Escape')));
 
 test('Cancel closes Feedback and gives focus back to it', ({page}) => closesFeedbackGivingFocusBack(page, () => feedbackOn(page).cancel.click()));
