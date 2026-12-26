@@ -104,7 +104,7 @@ describe('a fresh browser', () => {
     expect(heard).toEqual(['theme']);
   });
 
-  test('should tell only the tab that moves through its history', () => {
+  test('should tell only the tab that moves through its history', async () => {
     const browser = freshBrowser();
     const page = browser.tab();
     const moved: string[] = [];
@@ -113,17 +113,17 @@ describe('a fresh browser', () => {
 
     page.goesThroughHistoryTo('/games/');
 
-    expect(moved).toEqual(['this tab']);
+    await expect.poll(() => moved).toEqual(['this tab']);
   });
 
-  test('should show the address a tab went back to before it tells of the move', () => {
+  test('should show the address a tab went back to before it tells of the move', async () => {
     const page = freshBrowser().tab();
     const shown: string[] = [];
     page.addEventListener('popstate', () => shown.push(page.location.search));
 
     page.goesThroughHistoryTo('/gallery/?gallery-page=2');
 
-    expect(shown).toEqual(['?gallery-page=2']);
+    await expect.poll(() => shown).toEqual(['?gallery-page=2']);
   });
 
   test('should share what is stored between its tabs', () => {
