@@ -1,6 +1,7 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
+import {appAddress} from '@__test_support/address';
 import {heldClock} from '@__test_support/heldClock';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
@@ -616,6 +617,22 @@ describe('a challenge that waits for a friend', () => {
     const {body} = await isWaitingFor();
 
     await newGame.clearsTheFriend();
+
+    expect(await newGame.startHere()).toBeVisible();
+    expect(body.isLetGo()).toBe(true);
+  });
+
+  test('should let the challenge go when the address goes back to no friend', async () => {
+    const answer = lichessChallenge.answersAt(lichess);
+    const {browser, closes} = await signIn.signsIn(true);
+    closes();
+    signIn.gamesAfter(Paths.games, `${Paths.games}?games-friend=iris_mori`, browser);
+    await newGame.challenges();
+    const body = await answer();
+    body.sends(lichessChallenge.sent);
+    await newGame.says('Sent to iris_mori. Waiting for them.');
+
+    await appAddress.back();
 
     expect(await newGame.startHere()).toBeVisible();
     expect(body.isLetGo()).toBe(true);
