@@ -1,7 +1,7 @@
-import {FC, KeyboardEvent, ReactNode, MouseEvent, SubmitEvent, SyntheticEvent, useContext} from 'react';
+import {FC, KeyboardEvent, ReactNode, MouseEvent, SubmitEvent, useContext} from 'react';
 import {useHref, useLocation, useMatch} from 'react-router';
 import * as schema from 'schemawax';
-import {empty, has, is, maybe, not} from '@ryandur/sand';
+import {empty, is, maybe, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {usePageName} from '@page-name';
 import {useHydrated} from '@components';
@@ -26,11 +26,9 @@ const sendsOnEnter = (event: KeyboardEvent<HTMLTextAreaElement>) => {
   }
 };
 
-const fieldFirst = (event: SyntheticEvent<HTMLDialogElement>) => {
-  const words = event.currentTarget.querySelector('textarea');
-  if (event.currentTarget.open && has(words)) {
-    words.focus();
-  }
+// React leaves `autofocus` out of the page and calls focus() as the field is drawn, while the dialog is still closed
+const focusedOnOpening = (field: HTMLTextAreaElement | null): void => {
+  maybe(field).map(drawn => drawn.setAttribute('autofocus', ''));
 };
 
 const refusal = ({type}: Sending): boolean => type === 'refused' || type === 'refusedBefore';
@@ -106,7 +104,7 @@ export const Feedback: FC = () => {
         inert={not(hydrated)} modal={hydrated ? feedbackDialogId : undefined} onClick={opening}>Feedback</ModalOpener>
       <output className="feedback-sent caption"><SentNoteLink/></output>
     </p>
-    {hydrated && <Modal key={pageThread} id={feedbackDialogId} aria-labelledby="feedback-title" className="feedback-dialog backdrop veiled ink" onToggle={fieldFirst}>
+    {hydrated && <Modal key={pageThread} id={feedbackDialogId} aria-labelledby="feedback-title" className="feedback-dialog backdrop veiled ink">
       <form className="feedback-form" onSubmit={send}>
         <hgroup className="feedback-heading field">
           <h2 id="feedback-title" className="sub-title bold">Feedback</h2>
@@ -116,7 +114,7 @@ export const Feedback: FC = () => {
           page’s thread on GitHub</a>, where you can read what others said.</p>
         <label className="feedback-field">
           <span className="feedback-label field bold approached">What did you find?</span>
-          <textarea className="feedback-words bare card borderless paragraph ink" name="words" required enterKeyHint="send" value={draft.words}
+          <textarea ref={focusedOnOpening} className="feedback-words bare card borderless paragraph ink" name="words" required enterKeyHint="send" value={draft.words}
             onChange={event => dispatch(feedbackChange.wordsEdited({words: event.currentTarget.value}))}
             onKeyDown={sendsOnEnter}/>
         </label>
