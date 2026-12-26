@@ -66,11 +66,11 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
     typed: line.typed,
     sendWaits,
     canBeSent,
-    isFollowed: saying.isFollowed(line),
+    logFollowsTheLine: saying.logFollowsTheLine(line),
     notSaid: saying.whyNot(line).map(notSaid.said).orElse(''),
     types: (words: string) => dispatch(following.lineTyped({asked: {id, player}, typed: words})),
     says,
-    endsTheFollow: () => dispatch(following.lineLetGo({asked: {id, player}}))
+    logStopsFollowing: () => dispatch(following.logStoppedFollowing({asked: {id, player}}))
   };
   return <TheFollowedGame.Provider value={theFollowedGame}>
     <TheLine.Provider value={theLine}>{children}</TheLine.Provider>
