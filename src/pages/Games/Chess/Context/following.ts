@@ -33,7 +33,7 @@ type AboutALine =
   | {readonly type: 'lineTaken'; readonly asked: Asked; readonly line: LineSent}
   | {readonly type: 'lineNotTaken'; readonly asked: Asked; readonly line: LineSent; readonly why: WhyNotTaken}
   | {readonly type: 'lineUnheard'; readonly asked: Asked}
-  | {readonly type: 'lineLetGo'; readonly asked: Asked};
+  | {readonly type: 'logStoppedFollowing'; readonly asked: Asked};
 
 const askingFor = (asked: Asked): Following => ({
   asked, saying: saying.nothingSaid, unanswered: 'asking', isFollowedInAnotherTab: false
@@ -60,7 +60,7 @@ const lineNotTaken = change('lineNotTaken');
 
 const lineUnheard = change('lineUnheard');
 
-const lineLetGo = change('lineLetGo');
+const logStoppedFollowing = change('logStoppedFollowing');
 
 const awaited = (chat: Chat): Chat => ({...chat, isAwaited: true});
 
@@ -100,7 +100,7 @@ const reduce = reducers.from<Following, Told | AboutALine>({
   lineNotTaken: (held, {asked, line, why}): Following =>
     saidWith(held, asked, said => saying.notTaken(said, line, why)),
   lineUnheard: (held, {asked}): Following => saidWith(held, asked, saying.unheard),
-  lineLetGo: (held, {asked}): Following => saidWith(held, asked, saying.letGo)
+  logStoppedFollowing: (held, {asked}): Following => saidWith(held, asked, saying.logStopsFollowing)
 });
 
 export const following = {
@@ -112,6 +112,6 @@ export const following = {
   lineTaken,
   lineNotTaken,
   lineUnheard,
-  lineLetGo,
+  logStoppedFollowing,
   heardAbout
 };

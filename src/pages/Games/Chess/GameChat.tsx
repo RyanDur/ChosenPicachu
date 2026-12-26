@@ -30,7 +30,7 @@ const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
 export const GameChat: FC = () => {
   const {hasAField, isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
-  const {isFollowed, endsTheFollow} = useTheLine();
+  const {logFollowsTheLine, logStopsFollowing} = useTheLine();
   const place = usePlaceInTheChat(hasAField);
   return whenItCanBeRead(({opponent, lines, missing, isNotReadYet}) =>
     <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name"
@@ -43,10 +43,11 @@ export const GameChat: FC = () => {
         {maybe(missing).map(why => missingSaid[why]).orElse('')}
       </output>
       <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
-        className={classes.of('chat-log club-outlined focus-ringed', isFollowed ? 'follows-the-newest' : '')}
-        /* Firefox scrolls a wheel turn by the snap it had before the turn, so the follow ends once its snap lands.
-        A send from the log's end moves nothing and lands nowhere: there Firefox loses the reader's first turn */
-        onScrollEnd={endsTheFollow} onPointerDown={endsTheFollow} onWheel={endsTheFollow} onFocus={endsTheFollow}>
+        className={classes.of('chat-log club-outlined focus-ringed', logFollowsTheLine ? 'follows-the-newest' : '')}
+        /* Firefox scrolls a wheel turn by the snap it had before the turn, so the log stops following once its snap
+        lands. A send from the log's end moves nothing and lands nowhere: there Firefox loses the reader's first turn */
+        onScrollEnd={logStopsFollowing} onPointerDown={logStopsFollowing} onWheel={logStopsFollowing}
+        onFocus={logStopsFollowing}>
         {not(lines.length || has(missing) || isNotReadYet) && <p className="paragraph muted-ink">Nothing said yet.</p>}
         {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text, learned}) =>
           <li key={learned} className={classes.of('chat-line', looksOf[by])}>
