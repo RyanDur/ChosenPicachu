@@ -55,7 +55,8 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
     const held = demosPage(page).partTitle('Watch the market live');
     await held.scrollIntoViewIfNeeded();
     await held.hover();
-    await wheel.documentDown(page, 200);
+    const before = await scrolling.documentY(page);
+    expect(await wheel.documentDown(page, 200)).toBeGreaterThan(before);
     await scrolling.clickWhereItIs(page, feedbackOn(page).open);
     await expect(feedbackOn(page).dialog).toBeVisible();
     const where = await scrolling.documentY(page);

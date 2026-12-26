@@ -82,8 +82,7 @@ test('a player on a phone declines a draw by keyboard, and is on the game with t
   game.offersADraw();
   await expect(chessGame.offerToDeclineTheDraw(page)).toBeVisible();
   await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
-  await wheel.towardTheTop(page);
-  await expect.poll(() => scrolling.documentY(page)).toBe(0);
+  await expect.poll(() => wheel.towardTheTop(page)).toBe(0);
 
   await chessGame.offerToDeclineTheDraw(page).press('Enter');
 
