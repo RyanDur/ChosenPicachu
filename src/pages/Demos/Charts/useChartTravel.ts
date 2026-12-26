@@ -17,7 +17,7 @@ type Travel = {
 
 export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, onRemoved}: Travel) => {
   const [carry, dispatch] = useReducer(chartTravel.reduce, chartTravel.initial);
-  const {armed, aloft, pointerYAtLastSeat, heldHeight, pushed, seated, placed, landing} = carry;
+  const {armed, pointerYAtLastSeat, heldHeight, pushed, seated, placed, landing} = carry;
   const seatings = seated.map(({count}) => count).orElse(0);
   const tellsTheSeat = useEffectEvent(() =>
     seated.map(({to}) => chartTravel.liftedFrom(carry, desk).map(from => onCarried(from, to))));
@@ -52,7 +52,7 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
   const disarm = () => dispatch(chartTravelChange.disarmed());
 
   const dress = (at: number) => classes.of('chart-place', 'focal-ringed',
-    aloft.map(held => held === at).orElse(false) && 'hide',
+    chartTravel.heldAt(carry, desk).map(held => held === at).orElse(false) && 'hide',
     pushed[at] && 'chart-pushed',
     pushed[at] === 'up' && 'upward',
     pushed[at] === 'down' && 'downward');
@@ -66,7 +66,7 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
   const travel = (event: DragEvent<HTMLElement>) => {
     event.preventDefault();
     event.dataTransfer.dropEffect = 'move';
-    aloft.map(held => {
+    chartTravel.heldAt(carry, desk).map(held => {
       const pointer = event.pageY;
       const to = crossing.strayedTo(pointer, pointerYAtLastSeat, heldHeight / 3, held);
       if (to === held || to < 0 || to >= seats) {
