@@ -11,11 +11,6 @@ type Drawing<Frame extends string> = {
   readonly frames: (siteStyle: string) => Record<Frame, string>;
 };
 
-// a media attribute cannot read a custom property or a custom media, so these repeat --phone's upright query and
-// --narrow-window
-const phoneHeldUpright = '(width <= 37.5em)';
-const railAboveTheHeader = '(width <= 68.75em)';
-
 type Box = {
   readonly label: string;
   readonly look: string;
@@ -191,4 +186,4 @@ const landmarkMap = ((): Drawing<'wide' | 'stacked' | 'phone'> => {
 
 const byName = {'where-a-rule-lives': whereARuleLives, 'landmark-map': landmarkMap} as const;
 
-export const practiceDrawings = {byName, minifiedCss, phoneHeldUpright, railAboveTheHeader};
+export const practiceDrawings = {byName, minifiedCss};

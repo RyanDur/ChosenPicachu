@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import wideFrame from '../drawings/where-a-rule-lives-wide.svg?url&no-inline';
 import stackedFrame from '../drawings/where-a-rule-lives-stacked.svg?url&no-inline';
+import {windowQueries} from '@page';
 import {practiceDrawings} from '../drawings';
 import '../PracticeDrawing.css';
 
@@ -9,7 +10,7 @@ const {wide, stacked} = practiceDrawings.byName['where-a-rule-lives'].sizes;
 export const WhereARuleLives: FC = () =>
   <figure className="practice-drawing">
     <picture className="center">
-      <source media={practiceDrawings.phoneHeldUpright} srcSet={stackedFrame}
+      <source media={windowQueries.phoneHeldUpright} srcSet={stackedFrame}
         width={stacked.width} height={stacked.height}/>
       <img className="drawing" src={wideFrame} width={wide.width} height={wide.height} alt=""/>
     </picture>

@@ -1,2 +1,4 @@
-// a script can't read a style sheet's @custom-media, so this repeats spacing.css's --phone
-export const phoneQuery = '(width <= 37.5em), (width <= 68.75em) and (height <= 600px)';
+import {windowQueries} from './windowQueries';
+
+export const phoneQuery =
+  `${windowQueries.phoneHeldUpright}, ${windowQueries.narrowWindow} and ${windowQueries.shortWindow}`;
