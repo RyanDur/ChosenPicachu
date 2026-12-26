@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {FC} from 'react';
-import {useShownOnApproach} from '@components';
+import {useShownOnApproach} from '../useShownOnApproach';
 import {heldClock} from '@__test_support/heldClock';
 import {moveToHear} from '../__test_support/moveToHear';
 

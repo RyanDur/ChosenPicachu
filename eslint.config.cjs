@@ -312,7 +312,7 @@ const owedReactLookups = [
   'src/components/DragSortableTable/model/lift.ts',
   'src/components/DragSortableTable/model/shares.ts',
   'src/components/DragSortableTable/model/survey.ts',
-  'src/components/useShownOnApproach.ts',
+  'src/components/shownOnApproach/useShownOnApproach.ts',
   'src/feedback/Feedback.tsx',
   'src/pages/Demos/Charts/ChartDesk.tsx',
   'src/pages/Demos/Charts/useChartTravel.ts',
@@ -567,9 +567,13 @@ module.exports = [
     plugins: {elements},
     rules: {
       'elements/fieldset-opens-with-its-legend': 'error',
-      'elements/no-footer-in-a-dialog': 'error',
-      'elements/popover-closes-with-history': 'error'
+      'elements/no-footer-in-a-dialog': 'error'
     }
+  },
+  {
+    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    plugins: {elements},
+    rules: {'elements/popover-closes-with-history': 'error'}
   },
   {
     files: ['src/**/*.{ts,tsx}'],

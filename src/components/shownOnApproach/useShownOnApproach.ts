@@ -1,10 +1,12 @@
 import {CSSProperties, HTMLAttributes, useEffect, useId, useState} from 'react';
 import {Maybe, maybe, not} from '@ryandur/sand';
+import {usePopoverClosing} from '@page';
 
 type Opener = Required<Pick<HTMLAttributes<HTMLElement>,
   'onPointerEnter' | 'onPointerLeave' | 'onFocus' | 'onBlur' | 'onClick'>> & {readonly style: CSSProperties};
 
-type ShownRightAfterItsOpener = Required<Pick<HTMLAttributes<HTMLElement>, 'id' | 'popover' | 'onToggle'>> & {readonly style: CSSProperties};
+type ShownRightAfterItsOpener = Required<Pick<HTMLAttributes<HTMLElement>, 'id' | 'popover' | 'onBeforeToggle' | 'onToggle'>>
+  & {readonly style: CSSProperties};
 
 type ShownOnApproach = {readonly opener: Opener; readonly shown: ShownRightAfterItsOpener};
 
@@ -24,6 +26,7 @@ const hideBeside = (opener: HTMLElement): void => {
 export const useShownOnApproach = (): ShownOnApproach => {
   const anchor = `--approached-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
   const [pointedAt, setPointedAt] = useState<HTMLElement>();
+  const closesOnBackAndForward = usePopoverClosing();
   useEffect(() => maybe(pointedAt).map(opener => {
     const intent = setTimeout(() => showBeside(opener), millisecondsTheMouseRests);
     return () => clearTimeout(intent);
@@ -48,6 +51,12 @@ export const useShownOnApproach = (): ShownOnApproach => {
       onBlur: ({currentTarget}) => hideBeside(currentTarget),
       onClick: ({currentTarget}) => showAtOnce(currentTarget)
     },
-    shown: {id: `shown${anchor}`, popover: 'auto', style: anchoredTogether, onToggle: () => setPointedAt(undefined)}
+    shown: {
+      id: `shown${anchor}`,
+      popover: 'auto',
+      style: anchoredTogether,
+      onBeforeToggle: closesOnBackAndForward,
+      onToggle: () => setPointedAt(undefined)
+    }
   };
 };
