@@ -42,5 +42,7 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
     maybe(popover).mBind(shown => unions.someCaseOf(shown, {leaving: ({element}): HTMLElement => element}))
       .map(element => element.hidePopover());
   }, [popover]);
-  return ({newState, currentTarget}) => becomes(newState === 'open' ? {type: 'open', element: currentTarget} : undefined);
+  return ({newState, currentTarget, defaultPrevented}) => {
+    if (not(defaultPrevented)) becomes(newState === 'open' ? {type: 'open', element: currentTarget} : undefined);
+  };
 };

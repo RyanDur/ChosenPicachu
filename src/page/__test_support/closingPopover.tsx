@@ -7,11 +7,16 @@ type Named = {readonly name: string};
 
 const counted = (times: number): number => times + 1;
 
-const Popover: FC<Named & {readonly closes?: () => void}> = ({name, closes}) => {
+type Opening = Named & {readonly closes?: () => void; readonly refusesToOpen?: boolean};
+
+const Popover: FC<Opening> = ({name, closes, refusesToOpen = false}) => {
   const closesOnBackAndForwardAndPastAPhone = usePopoverClosing({pastAPhone: true, leavesBehind: closes});
   return <>
     <button type="button" popoverTarget={name}>Open the {name}</button>
-    <section id={name} popover="manual" aria-label={name} onBeforeToggle={closesOnBackAndForwardAndPastAPhone}>
+    <section id={name} popover="manual" aria-label={name} onBeforeToggle={event => {
+      if (refusesToOpen && event.newState === 'open') event.preventDefault();
+      closesOnBackAndForwardAndPastAPhone(event);
+    }}>
       Said in the {name}
     </section>
   </>;
@@ -19,12 +24,15 @@ const Popover: FC<Named & {readonly closes?: () => void}> = ({name, closes}) => 
 
 export const ClosingPopovers: FC = () => {
   const [takenOutClosings, takenOutClosed] = useReducer(counted, 0);
+  const [refusedClosings, refusedClosed] = useReducer(counted, 0);
   const [isThere, takesOut] = useState(true);
   return <>
     {isThere && <Popover name="popover taken out" closes={takenOutClosed}/>}
     <Popover name="popover kept"/>
+    <Popover name="popover refused" closes={refusedClosed} refusesToOpen/>
     <button type="button" onClick={() => takesOut(false)}>Take the popover out</button>
     <output aria-label="closings of the popover taken out">{takenOutClosings}</output>
+    <output aria-label="closings of the popover refused">{refusedClosings}</output>
   </>;
 };
 
@@ -34,6 +42,8 @@ export const closingPopovers = {
     await userEvent.click(screen.getByRole('button', {name: 'Open the popover kept'}));
   },
   oneTakenOut: (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'Take the popover out'})),
+  refusedOpens: (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'Open the popover refused'})),
+  closingsOfTheOneRefused: (): HTMLElement => screen.getByRole('status', {name: 'closings of the popover refused'}),
   closingsOfTheOneTakenOut: (): HTMLElement =>
     screen.getByRole('status', {name: 'closings of the popover taken out'}),
   theOneKeptIsOpen: (): boolean =>
