@@ -83,6 +83,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
   const [list, dispatchList] = useReducer(movesList.reduce, movesList.initial);
   const [focus, dispatchFocus] = useReducer(boardFocus.reduce, boardFocus.initial);
+  const [region, keepsTheRegion] = useState<HTMLElement | null>(null);
   const mayBeBehind = maybe(ended ? undefined : behind).map(why => behindSaid[why]).orElse('');
   const drawSaid = draws.said(open.draws, played.moves, gameSetUp.opponentNamed(kind));
   const theGame = {
@@ -117,6 +118,12 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
       stepped: (from: Square, to: Square) => dispatchFocus(boardFocus.stepped({from, to})),
       sends: (square: Square) => dispatchFocus(boardFocus.sent({square})),
       focusCameIn: () => dispatchFocus(boardFocus.focusCameIn())
+    },
+    region: {
+      keeps: keepsTheRegion,
+      takesTheFocus: () => {
+        maybe(region).map(drawn => drawn.focus({preventScroll: true}));
+      }
     },
     warned: sentences.joined(notKept.said(open, keptSoFar), mayBeBehind),
     isResigning: open.isResigning,

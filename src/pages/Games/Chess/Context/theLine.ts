@@ -10,6 +10,5 @@ export type TheLine = {
 };
 
 export const TheLine = createContext<TheLine>({
-  typed: '', sendWaits: false, canBeSent: false, notSaid: '', types: () => undefined,
-  says: () => undefined
+  typed: '', sendWaits: false, canBeSent: false, notSaid: '', types: () => undefined, says: () => undefined
 });

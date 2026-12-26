@@ -1,4 +1,4 @@
-import {createContext, Dispatch} from 'react';
+import {createContext, Dispatch, RefCallback} from 'react';
 import {TimeLeft} from '../clock';
 import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet, Square} from '../model';
 import {GameKind} from '../kept';
@@ -27,6 +27,11 @@ type FocusOnTheBoard = {
   readonly focusCameIn: () => void;
 };
 
+type TheRegion = {
+  readonly keeps: RefCallback<HTMLElement>;
+  readonly takesTheFocus: () => void;
+};
+
 type TheGame = {
   id: string;
   kind: GameKind;
@@ -45,6 +50,7 @@ type TheGame = {
   pieceSlid: () => void;
   listOfMoves: ListOfMoves;
   focusOnTheBoard: FocusOnTheBoard;
+  region: TheRegion;
   warned: string;
   isResigning: boolean;
   resigns: () => void;
@@ -65,6 +71,7 @@ export const TheGame = createContext<TheGame>({
     on: square => ({focusKey: () => square, takesTheFocus: () => false}),
     stepped: () => undefined, sends: () => undefined, focusCameIn: () => undefined
   },
+  region: {keeps: () => undefined, takesTheFocus: () => undefined},
   warned: '', isResigning: false, resigns: () => undefined,
   draw: {
     isOffered: false, mayOffer: false, said: '',

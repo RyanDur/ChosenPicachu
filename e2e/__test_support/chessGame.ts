@@ -98,6 +98,9 @@ export const chessGame = {
     await page.getByRole('button', {name: 'Offer a draw'}).click();
   },
   acceptsTheDraw: (page: Page): Promise<void> => movesCard(page).getByRole('button', {name: 'Accept'}).click(),
+  offerToDeclineTheDraw: (page: Page): Locator => movesCard(page).getByRole('button', {name: 'Decline'}),
+  against: (page: Page, opponent: string): Locator =>
+    page.getByRole('region', {name: `A game of chess against ${opponent}`, exact: true}),
   clock: (page: Page, name: string): Locator => page.getByRole('timer', {name}),
   blackAnswers: async (page: Page): Promise<void> => {
     await presses(page, 'e7', 'e5');

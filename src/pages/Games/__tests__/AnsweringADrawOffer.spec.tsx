@@ -296,6 +296,14 @@ describe('declining a draw', () => {
     await waitFor(() => expect(answering.sent).toEqual(['no']));
   });
 
+  test('should leave the focus in the game', async () => {
+    await isOfferedADraw();
+
+    await drawOffer.declines();
+
+    expect(await chessBoard.gameFound()).toHaveFocus();
+  });
+
   test('should say the player declined, and that the game goes on', async () => {
     const {answering} = await isOfferedADraw();
     await drawOffer.declines();

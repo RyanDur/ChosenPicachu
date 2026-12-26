@@ -1,4 +1,5 @@
 import {expect} from '@playwright/test';
+import {not} from '@ryandur/sand';
 import {test} from './__test_support/journey';
 import {chessDashboard, chessGame, cssSupport, finishedChessGame} from './__test_support';
 
@@ -36,7 +37,7 @@ test('players press a move in the list, and reload to the same move', async ({pa
 
 test('players reload on an early move of a long game, and the list opens at it', async ({page}) => {
   await finishedChessGame.opensALongOne(page, 3);
-  test.skip(!await cssSupport.has(page, 'scroll-initial-target', 'nearest'),
+  test.skip(not(await cssSupport.has(page, 'scroll-initial-target', 'nearest')),
     'the list opens at the move shown by scroll-initial-target, an enhancement this engine lacks');
 
   await page.reload();
