@@ -92,10 +92,11 @@ type PlayedOn = {readonly type: 'playedOn'; readonly soFar: SoFar};
 type SentBack = {readonly type: 'sentBack'; readonly moves: readonly Move[]; readonly because: string};
 type Explained = {readonly type: 'explained'; readonly because: string};
 type StandingTold = {readonly type: 'standingTold'};
+type Slid = {readonly type: 'slid'};
 
 export type GameAction =
   PlaceMoved | PlaceStepped | Pressed | Became | LetGo | Ended | PlayedElsewhere | PlayedOn | SentBack | Explained
-  | StandingTold;
+  | StandingTold | Slid;
 
 type Change = Exclude<GameAction, Pressed | Became> | Picked | Put | Promoting | TurnedAway;
 
@@ -117,6 +118,7 @@ const playedOn = change('playedOn');
 const ended = change('ended');
 const explained = change('explained');
 const standingTold = change('standingTold');
+const slid = change('slid');
 const sentBack = change('sentBack');
 
 const comeBackTo = ({moves, ending, judge}: Opened): Game => {
@@ -143,6 +145,7 @@ const takesThePawnBack = (played: Game): Pick<Game, 'place' | 'sentTo'> => maybe
 const changed = reducers.from<Game, Change>({
   placeMoved: (played, {to}): Game => ({...played, place: to}),
   placeStepped: (played, {to}): Game => ({...played, place: to, sentTo: sendsFocus(played, to)}),
+  slid: (played): Game => ({...played, movedHere: undefined}),
   picked: (played, {square}): Game =>
     ({...played, place: square, picked: square, lastHappening: {type: 'pickedUp', square}}),
   put: (played, {move}): Game => ({
@@ -261,6 +264,7 @@ const isClaim = (action: GameAction): boolean => unions.someCaseOf(action, {
 const whatAnActionDoes = (played: Game, action: GameAction): Change => unions.caseOf(action, {
   placeMoved: (moved): Change => moved,
   placeStepped: (stepped): Change => stepped,
+  slid: (sliding): Change => sliding,
   pressed: ({square}): Change => whatAPressDoes(played, square),
   became: ({kind}): Change => whatAChoiceDoes(played, kind),
   letGo: (escaped): Change => escaped,
@@ -404,5 +408,5 @@ export const game = {
   areSameMoves,
   start, reduce, placement: placementOf, read, still, hasEnded, pressed, turn, reason,
   placeMoved, placeStepped, became, letGo, resigned, ranOutOfTime, drawAgreed, drawClaimed, playedElsewhere, playedOn,
-  sentBack, ended, explained, standingTold, comeBackTo, hasAMoveLeft
+  sentBack, ended, explained, standingTold, slid, comeBackTo, hasAMoveLeft
 };

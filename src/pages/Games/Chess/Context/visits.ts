@@ -22,7 +22,8 @@ type VisitChange =
   | {readonly type: 'visited'; readonly visit: Visit}
   | {readonly type: 'readdressed'; readonly key: string; readonly asked?: number}
   | Played & {readonly type: 'wentTo'; readonly upTo: number; readonly saidByTheSlider: boolean}
-  | Played & {readonly type: 'started' | 'playedOn' | 'stopped'};
+  | Played & {readonly type: 'started' | 'playedOn' | 'stopped'}
+  | {readonly type: 'slid'};
 
 const millisecondsUntilTheFirstMove = 500;
 
@@ -67,7 +68,9 @@ const reduce = reducers.from<Visit, VisitChange>({
       playingThrough: {moves, millisecondsUntilTheNextMove: millisecondsBetweenMoves}
     }};
   },
-  stopped: (visit, {moves, during}): Visit => stoppedAt(visit, moveShown(visit, moves), during)
+  stopped: (visit, {moves, during}): Visit => stoppedAt(visit, moveShown(visit, moves), during),
+  slid: (visit): Visit => maybe(visit.goneTo)
+    .map((goneTo): Visit => ({...visit, goneTo: {...goneTo, steppedForward: false}})).orElse(visit)
 });
 
 const change = actions.creatorsOf<VisitChange>();
@@ -78,7 +81,8 @@ const wentTo = change('wentTo');
 const started = change('started');
 const playedOn = change('playedOn');
 const stopped = change('stopped');
+const slid = change('slid');
 
 export const visits = {
-  reduce, visited, readdressed, wentTo, started, playedOn, stopped, moveShown, millisecondsUntilTheNextMove
+  reduce, visited, readdressed, wentTo, started, playedOn, stopped, slid, moveShown, millisecondsUntilTheNextMove
 };
