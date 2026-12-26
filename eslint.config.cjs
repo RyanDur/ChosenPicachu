@@ -268,7 +268,7 @@ const aBrowserForEachSpec = {
 const refsRestricted = {
   name: 'react',
   importNames: ['useRef', 'createRef', 'forwardRef'],
-  message: 'a ref holds a dialog shown as a modal, reads an element\'s details nothing else gives, shows a popover the site raises with no invoker, or shows a dialog that is not modal by show() where a tutorial\'s sample calls it; list the file in refsWithAReason. An element an event hands over, and what a walk from it reaches among the component\'s own parts, need no ref'
+  message: 'a ref holds a dialog shown as a modal, reads an element\'s details nothing else gives, shows a popover the site raises with no invoker, or shows a dialog that is not modal by show() where a tutorial\'s sample calls it; list the file in refsWithAReason. An element an event hands over, its currentTarget, needs no ref'
 };
 
 const carriedLinks = ['src/navigation/carried-link/CarriedLink.tsx', 'src/navigation/carried-link/CarriedNavLink.tsx'];
@@ -278,6 +278,62 @@ const linksRestricted = {
   importNames: ['Link', 'NavLink'],
   message: 'a link keeps the reader\'s address: use CarriedLink or CarriedNavLink from @navigation/carried-link'
 };
+
+const classLookupsWithAReason = [
+  // the plain fold's script is the old way the Accordions tab shows, and the old way finds by class
+  'src/pages/Demos/Accordions/Plain/fold.main.ts'
+];
+
+const lookupsWithAReason = [
+  // a link's #fragment names an element of any page, which no handler, state or ref of ours holds
+  'src/navigation/arrival/arrival.ts',
+  // the measured fold is an old way the Accordions tab shows, measuring the text its panel holds, and the page shows
+  // the file whole
+  'src/pages/Demos/Accordions/MeasuredPanel.tsx'
+];
+
+// the 2026-12-25 React-behavior pass: the site's code that still finds an element by a lookup or a walk through the
+// page, which the pass rebuilds with the element's own handler, state or context, or an allowed ref (Ryan, 2026-12-25,
+// "we should not have to use dom methods in react elements")
+const owedClassLookups = [
+  'src/pages/Gallery/galleryForms.ts',
+  'src/pages/Games/Chess/ChessGame.tsx',
+  'src/pages/Games/Chess/movesInTheList.ts',
+  'src/pages/Games/Chess/newestLine.ts',
+  'src/pages/Games/Chess/useChallengeFocus.ts',
+  'src/pages/Games/Chess/useListFollowingSteps.ts',
+  'src/pages/Games/Chess/usePlaceInTheChat.ts'
+];
+const owedReactLookups = [
+  'src/components/DragSortableTable/captured.ts',
+  'src/components/DragSortableTable/model/arrows.ts',
+  'src/components/DragSortableTable/model/lift.ts',
+  'src/components/DragSortableTable/model/shares.ts',
+  'src/components/DragSortableTable/model/survey.ts',
+  'src/components/useShownOnApproach.ts',
+  'src/feedback/Feedback.tsx',
+  'src/frame/SideNav.tsx',
+  'src/page/popovers.ts',
+  'src/page/typedValues.ts',
+  'src/pages/Demos/Charts/ChartDesk.tsx',
+  'src/pages/Demos/Charts/useChartTravel.ts',
+  'src/pages/Demos/Tables/numberCells.ts',
+  'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
+  'src/pages/Demos/ZIndexDemo/PileLines.tsx',
+  'src/pages/Gallery/PageControl/PageControl.tsx',
+  'src/pages/Gallery/Settings/GallerySettingsPopover.tsx',
+  'src/pages/Gallery/galleryForms.ts',
+  'src/pages/Games/Chess/ChessGame.tsx',
+  'src/pages/Games/Chess/GameMenu.tsx',
+  'src/pages/Games/Chess/KeptBoards.tsx',
+  'src/pages/Games/Chess/MovesSoFar.tsx',
+  'src/pages/Games/Chess/movesInTheList.ts',
+  'src/pages/Games/Chess/newestLine.ts',
+  'src/pages/Games/Chess/useChallengeFocus.ts',
+  'src/pages/Games/Chess/useListFollowingSteps.ts',
+  'src/pages/Games/Chess/usePlaceInTheChat.ts',
+  'src/pages/Users/UsersTable/UserMenu.tsx'
+];
 
 const oldWayExhibits = [
   'src/pages/Demos/Accordions/ExclusiveAccordion.tsx', 'src/pages/Demos/Accordions/InclusiveAccordion.tsx'
@@ -514,6 +570,18 @@ module.exports = [
     files: ['src/**/*.tsx'],
     plugins: {elements},
     rules: {'elements/fieldset-opens-with-its-legend': 'error', 'elements/no-footer-in-a-dialog': 'error'}
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: [...specsAndTheirSupport, ...classLookupsWithAReason, ...owedClassLookups],
+    plugins: {elements},
+    rules: {'elements/no-class-lookups': 'error'}
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: [...specsAndTheirSupport, ...vanilla, ...lookupsWithAReason, ...owedReactLookups],
+    plugins: {elements},
+    rules: {'elements/no-lookups-in-react': 'error'}
   },
   {
     files: ['src/**/*.tsx'],

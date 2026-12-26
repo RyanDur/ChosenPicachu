@@ -86,9 +86,6 @@ export type TableState = {
 
 const resting: TableState = {columnTraces: {}, rowTraces: {}, floors: {}};
 
-const columnOf = (order: readonly string[], cell: Element): string =>
-  maybe(order.find(name => cell.classList.contains(name))).orElse('');
-
 const measure = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
   ({...state, widths, floors});
 
@@ -285,7 +282,6 @@ export type TableView = {
 
 export const tableState = {
   resting,
-  columnOf,
   measure,
   awaken,
   widthsOf,

@@ -16,15 +16,19 @@ const shoves = Object.values(shoveOf);
 const traces: readonly Motion[] = ['settling', ...shoves];
 const motions: readonly Motion[] = ['carried', ...traces];
 
+const isWearing = (cell: Element, motion: Motion): boolean => cell.matches(`[data-motions~="${motion}"]`);
+
 const changeMotion = (
   cell: Element,
   {on = [], off = []}: {on?: readonly Motion[]; off?: readonly Motion[]}
 ): void => {
   const wearing = motions.filter(motion =>
-    on.includes(motion) || (cell.classList.contains(motion) && not(off.includes(motion))));
+    on.includes(motion) || (isWearing(cell, motion) && not(off.includes(motion))));
   cell.classList.remove('paper-in-motion', ...motions);
+  cell.removeAttribute('data-motions');
   if (has(wearing)) {
     cell.classList.add('paper-in-motion', ...wearing);
+    cell.setAttribute('data-motions', wearing.join(' '));
   }
 };
 
@@ -37,7 +41,7 @@ const undressed = (cells: readonly HTMLTableCellElement[]): void =>
 
 const untraced = ({table}: MountedTable): void =>
   undressed([...table.rows].flatMap(row => [...row.cells])
-    .filter(cell => traces.some(trace => cell.classList.contains(trace))));
+    .filter(cell => traces.some(trace => isWearing(cell, trace))));
 
 const untilSettled = (cells: readonly HTMLTableCellElement[]): void =>
   cells[0]?.addEventListener('animationend', () => undressed(cells), {once: true});
@@ -76,6 +80,7 @@ const shoveRows = ({lanes}: MountedTable, rows: readonly string[], shove: RowSho
 export const settle = {
   columnCells,
   changeMotion,
+  isWearing,
   untraced,
   column,
   row,

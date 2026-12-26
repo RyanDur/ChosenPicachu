@@ -18,9 +18,16 @@ export const StructurePractice: FC = () =>
     <h3 className="paragraph bold">What organizing markup has to solve</h3>
     <p className="paragraph">I choose the element for what the thing is, and when no element does the job I make one,
       for the one behavior it adds. A data attribute attaches behavior, a class dresses, and an id locates. Those are
-      the rules I hold the markup to, and the rest of this tab says what keeps each. I don’t keep them everywhere yet:
-      in the tables, the chess pages, the gallery’s forms and the phone popovers a script still finds an
-      element by its class. The plain accordion’s script does too, on purpose, since it shows the old way.</p>
+      the rules I hold the markup to, and the rest of this tab says what keeps each.</p>
+    <p className="paragraph">ESLint refuses a class written into a script’s lookup, except in tests and in the files
+      on <a className="signpost" href={repository.file('eslint.config.cjs')}>two lists in its configuration</a>: one
+      for scripts that keep it for a reason written beside each, and one for files a running pass still owes. The
+      review catches a class the lint can’t read, such as one kept in a constant.</p>
+    <p className="paragraph">I don’t keep them everywhere yet. That pass owes files on its own lists and a few that only
+      the review sees, and each still finds an element by looking it up or walking to it through the page. Each is
+      moving to React’s own way: code takes the element from its own handler, its state or context, or an allowed
+      ref, and needs no data attribute. The plain accordion’s script finds by class on purpose, since it shows the old
+      way.</p>
     <p className="paragraph">The rules come from the readers: the markup is read by more than the browser, and I write
       it for all of its readers at once. A screen reader reads it for roles, names and states, and for a way to move. On
       a long page most of its users go to the headings first: 71.6%
