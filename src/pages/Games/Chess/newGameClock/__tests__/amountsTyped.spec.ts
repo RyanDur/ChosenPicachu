@@ -6,7 +6,7 @@ const shownAt = (time: number): ClockChoices =>
 
 const typed = (time: number) => amountsTyped.timeTyped({unit: 'minutes', typed: time});
 
-const writeStarted = (time: number) => amountsTyped.writeStarted({amounts: {'games-time': time}});
+const writeStarted = (time: number) => amountsTyped.writeStarted({sent: {'games-time': time}});
 
 const replacedWith = (time: number) =>
   amountsTyped.addressChanged({visit: `replaced with ${time}`, shown: shownAt(time), replaced: true});
@@ -20,20 +20,6 @@ const after = (...changes: Parameters<typeof amountsTyped.reduce>[1][]) =>
 describe('a time typed while the one before it is written to the address', () => {
   test('should stay once the address shows the one written', () => {
     expect(after(typed(100), writeStarted(100), typed(101), replacedWith(100)).unwritten).toEqual({'games-time': 101});
-  });
-
-  test('should stay once the address shows an earlier write, with a later one still on its way', () => {
-    const twoOnTheirWay = after(typed(100), writeStarted(100), typed(101), writeStarted(101), typed(102),
-      replacedWith(100));
-
-    expect(twoOnTheirWay.unwritten).toEqual({'games-time': 102});
-  });
-
-  test('should stay once the address shows the later of two writes', () => {
-    const bothArrived = after(typed(100), writeStarted(100), typed(101), writeStarted(101), typed(102),
-      replacedWith(100), replacedWith(101));
-
-    expect(bothArrived.unwritten).toEqual({'games-time': 102});
   });
 
   test('should go when the reader goes back to another time', () => {

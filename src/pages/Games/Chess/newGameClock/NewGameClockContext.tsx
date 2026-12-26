@@ -20,7 +20,7 @@ export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
 
   const writes = (): void => {
     if (settledAt(location)) maybe(unwritten).map(sent => {
-      dispatch(amountsTyped.writeStarted({amounts: sent}));
+      dispatch(amountsTyped.writeStarted({sent}));
       replaces(sent);
     });
   };
