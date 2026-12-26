@@ -19,8 +19,8 @@ describe('the shares vocabulary', () => {
     expect(shares.floorShare({controlsWidth: 88, paddedWidth: 15, nameWidth: 0}, 800)).toBe(11);
   });
 
-  it('floors a column where its header\'s name stays whole beside the padding', () => {
-    expect(shares.floorShare({controlsWidth: 48, paddedWidth: 66, nameWidth: 54}, 800)).toBe(15);
+  it('floors a column where its header\'s name stays whole beside the padding, with a pixel for the name\'s rounding', () => {
+    expect(shares.floorShare({controlsWidth: 48, paddedWidth: 66, nameWidth: 53}, 800)).toBe(15);
   });
 
   it('speaks the resize announcement, with the share once the ledger exists', () => {

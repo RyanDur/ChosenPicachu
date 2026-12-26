@@ -1,13 +1,14 @@
 import {maybe, not} from '@ryandur/sand';
-import {shares, tableActions, tableState} from '@components/DragSortableTable/model';
+import {measures, shares, tableActions, tableState} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './table-state';
+import {measuredTable} from './measuredTable';
 
 type Resizing = Pick<MountedTable, 'table' | 'store' | 'order'>;
 
 const awaken = ({table, store, order}: Resizing): void => {
-  const widths = tableState.widthsOf(store.state)
-    .either(measured => measured, () => shares.measuredWidths(order(), table));
-  store.dispatch(tableActions.measured({widths, floors: shares.measuredFloors(order(), table)}));
+  const measured = measuredTable.of(table, order());
+  const widths = tableState.widthsOf(store.state).either(kept => kept, () => measures.widths(measured, order()));
+  store.dispatch(tableActions.measured({widths, floors: measures.floors(measured, order())}));
 };
 
 const resizing = (context: Resizing, column: string, handle: HTMLElement): void => {

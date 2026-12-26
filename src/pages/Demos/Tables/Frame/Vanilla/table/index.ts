@@ -4,6 +4,7 @@ export type {TableContext} from './context';
 export {tableEvents} from './events';
 export {sortMenus} from './menus';
 export {wireParts} from './parts';
+export {measuredTable} from './measuredTable';
 export {moveReport} from './report';
 export {columnWidths} from './resize';
 export {numberCell} from './number-cell';
