@@ -9,7 +9,7 @@ export const ArrangedTable: FC<{rows: readonly string[]}> = ({rows}) => {
   const standing = arrangements.reducer(arrangement, arrangements.arrived({keys: rows})).rows;
   const sortable = useDragSortable(columns, standing.map(key => ({key, values: {}})));
   return <DragSortable value={sortable}>
-    <table ref={sortable.table}>
+    <table>
       <thead>
         <Headers><Column column="name"/></Headers>
       </thead>

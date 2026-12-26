@@ -44,6 +44,9 @@ const headerWidth = ({headers}: Measures, column: string): number =>
 const totalWidth = (measures: Measures, order: readonly string[]): number =>
   order.reduce((sum, column) => sum + headerWidth(measures, column), 0);
 
+const tableWidth = (measures: Measures, order: readonly string[]): Maybe<number> =>
+  complete(measures, order).map(whole => totalWidth(whole, order));
+
 const widths = (measures: Measures, order: readonly string[]): Maybe<ColumnWidths> =>
   complete(measures, order).map(whole => order.reduce<ColumnWidths>((measured, column) =>
     ({...measured, [column]: headerWidth(whole, column) / (totalWidth(whole, order) || 1) * 100}), {}));
@@ -70,6 +73,7 @@ export const measures = {
   ofHeader: action('headerMeasured'),
   ofControl: action('controlMeasured'),
   ofName: action('nameMeasured'),
+  tableWidth,
   widths,
   floors
 };

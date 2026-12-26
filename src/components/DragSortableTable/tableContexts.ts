@@ -1,11 +1,10 @@
-import {Dispatch, RefObject, createContext} from 'react';
+import {Dispatch, createContext} from 'react';
 import {Maybe} from '@ryandur/sand';
 import {Direction, MeasureAction, Measures, measures, Resized, TableAction, TableState, TableView, tableState} from './model';
 
 export type TableContext = TableView & {
   readonly dispatch: Dispatch<TableAction>;
   readonly now: () => TableState;
-  readonly table: RefObject<HTMLTableElement | null>;
   readonly measure: Dispatch<MeasureAction>;
   readonly measured: () => Measures;
 };
@@ -33,7 +32,7 @@ export type BodyEvents = {
 export const tableContexts = {
   State: createContext<TableContext>({
     state: tableState.resting, columns: [], rows: [], dispatch: () => undefined, now: () => tableState.resting,
-    table: {current: null}, measure: () => undefined, measured: () => measures.none
+    measure: () => undefined, measured: () => measures.none
   }),
   Header: createContext<HeaderEvents>({}),
   Body: createContext<BodyEvents>({})
