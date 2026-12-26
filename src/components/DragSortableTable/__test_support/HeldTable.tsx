@@ -1,18 +1,23 @@
 import {FC, useEffect, useState} from 'react';
 import {maybe} from '@ryandur/sand';
 import {Column, DraggableColumn, DragSortable, Headers, ResizeHandle, useDragSortable} from '@components/DragSortableTable';
-import {measures, tableActions} from '@components/DragSortableTable/model';
-import {columnShares} from './shares';
+import {ColumnWidths, measures, tableActions} from '@components/DragSortableTable/model';
 
 const nameWidths: Readonly<Record<string, number>> = {trades: 80};
 
-type HeldTableProps = {readonly order: readonly string[]; readonly reporting: readonly string[]};
+type HeldTableProps = {
+  readonly order: readonly string[];
+  readonly reporting: readonly string[];
+  readonly linked?: ColumnWidths;
+};
 
-export const HeldTable: FC<HeldTableProps> = ({order, reporting}) => {
+export const HeldTable: FC<HeldTableProps> = ({order, reporting, linked}) => {
   const sortable = useDragSortable(order.map(name => ({name, data: {label: name}})), []);
   const {dispatch, measure} = sortable;
   const [told, setTold] = useState('');
-  useEffect(() => dispatch(tableActions.widthsGiven({widths: columnShares(40, 10), floors: {}})), [dispatch]);
+  useEffect(() => {
+    maybe(linked).map(widths => dispatch(tableActions.widthsGiven({widths, floors: {}})));
+  }, [linked, dispatch]);
   useEffect(() => reporting.forEach(column => {
     measure(measures.ofHeader({column, size: {width: 100, padded: 20, borders: 0}}));
     measure(measures.ofName({column, width: maybe(nameWidths[column]).orElse(0)}));
