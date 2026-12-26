@@ -21,6 +21,8 @@ import sortingSource from '@components/DragSortableTable/model/sorting.ts?sample
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import sortMenuSource from '@components/DragSortableTable/SortMenu.tsx?sample';
+import selfMeasuresPath from '@components/DragSortableTable/measuring/selfMeasures.ts?path';
+import selfMeasuredPath from '@components/DragSortableTable/useSelfMeasured.ts?path';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import headerCss from '@components/DragSortableTable/Header.css?sample';
 import menuCss from '@components/Menu/Menu.css?sample';
@@ -143,7 +145,9 @@ const scriptPieces: Record<World, ReactNode> = {
         className="monospaced">SortMenu</code>. <code className="monospaced">Menu</code>, <code
         className="monospaced">Entry</code> and <code className="monospaced">Item</code> are the shared menu
         from <DemoLink to={chartsBook.address(chartsBook.theWorkspace)}>Charts part {sharedMenuPart}</DemoLink>, so what
-        is written here is only what the sort menu adds. The button names the menu with <code
+        is written here is only what the sort menu adds. The button’s ref measures how wide the button is, so that
+        in <DemoLink to={tableTutorials.addressOf('resize')}>part {resizePart}</DemoLink>, {tableTutorials.nameOf('resize')},
+        a column never narrows past it. The button names the menu with <code
         className="monospaced">popoverTarget</code> and the menu has <code
         className="monospaced">popover="auto"</code>, so the browser opens it and closes it. The z-index
         part <PartLink part="why-the-popover-wins"/> teaches popovers. The header is also what the trader drags, so both
@@ -275,7 +279,8 @@ const sharedCode = [sortingSource.path, arrangementSource.path, cellsSource.path
   marketReadsPath];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, sortMenuSource.path, menuPath, entryPath, itemPath, orderedRowsTableSource.path,
+  react: [...sharedCode, sortMenuSource.path, selfMeasuredPath, selfMeasuresPath, menuPath, entryPath, itemPath,
+    orderedRowsTableSource.path,
     inItsWorldPath, orderingKeptSource.path, orderedByHookPath, orderedByPath, orderingTraversedPath,
     draggableColumnSource.path, reportSource.path, headerCss.path, menuCss.path],
   vanilla: [...sharedCode, frameMenusSource.path, orderingBootSource.path, eagerPath, frameRowsPath,
