@@ -13,10 +13,10 @@ const backAndForwardReturnTheReader = async (
   await page.goto('demos/tables/#station-6');
   await expect(page).toHaveURL(/\/demos\/tables\/the-slices\/#the-slices-heading$/);
   await expect(theSlices).toBeInViewport();
-  const atTheTutorial = await wheel.documentAtRest(page);
+  const atTheTutorial = await scrolling.documentAtRest(page);
   await scrolling.clickWhereItIs(page, demosPage(page).tab(otherTab));
   await expect(arrivedOnTheOtherTab).toBeAttached();
-  const onTheOtherTab = await wheel.documentAtRest(page);
+  const onTheOtherTab = await scrolling.documentAtRest(page);
 
   await page.goBack();
 
