@@ -39,7 +39,7 @@ const tableWithAHoldAColumnMoveTook = async (page: Page, stage: Stage) => {
 
 for (const stage of tableWorlds.stages) {
   test.describe(`a finger, in ${stage.name}`, {tag: ['@iPhone', '@iPadUpright']}, () => {
-    test('widens a column from a press under a coarse pointer just off its edge', async ({page}) => {
+    test('widens a column, and narrows its neighbor, from a press under a coarse pointer just off its edge', async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
       await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.miss, by: 30});
       const before = await table.announcedShare('vwap');
