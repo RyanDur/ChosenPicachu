@@ -8,8 +8,8 @@ import {OpenFolds} from './OpenFolds';
 import './Accordions.css';
 import './OldWayMotion.css';
 
-const toggled = ({target}: ChangeEvent<HTMLLIElement>, bar: string): Opened | Closed =>
-  target instanceof HTMLInputElement && target.checked ? foldChange.opened({bar}) : foldChange.closed({bar});
+const toggled = ({currentTarget}: ChangeEvent<HTMLInputElement>, bar: string): Opened | Closed =>
+  currentTarget.checked ? foldChange.opened({bar}) : foldChange.closed({bar});
 
 const barOf = (id: number): string => `measured-fold-${id}-checkbox-label`;
 
@@ -24,9 +24,9 @@ export const InclusiveMeasuredAccordion: FC<AccordionProps> = ({
         <legend className="off-screen">folds</legend>
         <ul className="accordion">
           {folds.map(({heading, story}, id) =>
-            <li key={heading} className="fold"
-              onChange={event => dispatch(toggled(event, barOf(id)))}>
-              <input id={`measured-fold-${id}-checkbox`} className="info-toggle off-screen" type="checkbox"/>
+            <li key={heading} className="fold">
+              <input id={`measured-fold-${id}-checkbox`} className="info-toggle off-screen" type="checkbox"
+                onChange={event => dispatch(toggled(event, barOf(id)))}/>
               <label id={barOf(id)}
                 className="info-label opening-arrow inverse-filled field-outlined attentive prior-approached corner-after"
                 htmlFor={`measured-fold-${id}-checkbox`}>{heading}</label>
