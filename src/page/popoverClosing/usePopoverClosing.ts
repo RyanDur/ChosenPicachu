@@ -53,6 +53,7 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
       .map(element => {
         element.hidePopover();
         leftBehind();
+        becomes(undefined);
       });
   }, [popover]);
   // a popover opened before hydration fired its toggle before React could hear it, and the view may have left a phone's
