@@ -12,6 +12,8 @@ export type Person = {
   readonly zip: string;
 };
 
+type RowChoice = 'View' | 'Edit' | 'Clone';
+
 export const usersPage = (page: Page) => {
   const form = page.getByRole('form', {name: 'User Information'});
   const home = form.getByRole('group', {name: /^home address$/i});
@@ -22,8 +24,10 @@ export const usersPage = (page: Page) => {
   const firstRowActions = page.getByRole('button', {name: /^Actions for /}).first();
   const theFirstRowsActions = async (): Promise<Locator> =>
     page.getByLabel(`${await firstRowActions.getAttribute('aria-label')}, chosen`);
-  const inTheFirstRowsActions = async (choice: 'View' | 'Edit' | 'Clone'): Promise<Locator> =>
+  const inTheFirstRowsActions = async (choice: RowChoice): Promise<Locator> =>
     (await theFirstRowsActions()).getByRole('link', {name: choice});
+  const opensTheFirstRowsActions = (): Promise<void> => firstRowActions.click();
+  const follows = async (choice: RowChoice): Promise<void> => (await inTheFirstRowsActions(choice)).click();
   const homeState = home.getByLabel(/^State/);
   const addButton = form.getByRole('button', {name: 'Add'});
   const fillOut = async ({firstName, lastName, born, street, city, state, zip}: Person): Promise<void> => {
@@ -45,10 +49,15 @@ export const usersPage = (page: Page) => {
     alert: page.getByRole('alert'),
     firstRowActions,
     theFirstRowsActions,
-    inTheFirstRowsActions,
+    opensTheFirstRowsActions,
+    opensTheFirstRowsActionsByKeyboard: (): Promise<void> => firstRowActions.press('Enter'),
+    follows,
+    followsByKeyboard: async (choice: RowChoice): Promise<void> => (await inTheFirstRowsActions(choice)).press('Enter'),
+    followsInANewTab: async (choice: RowChoice): Promise<void> =>
+      (await inTheFirstRowsActions(choice)).click({modifiers: ['ControlOrMeta']}),
     viewTheFirstRow: async (): Promise<void> => {
-      await firstRowActions.click();
-      await (await inTheFirstRowsActions('View')).click();
+      await opensTheFirstRowsActions();
+      await follows('View');
     },
     editTheShownPerson: async (): Promise<void> => form.getByRole('link', {name: 'Edit'}).click(),
     shownName: async (): Promise<string> =>

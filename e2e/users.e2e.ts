@@ -129,50 +129,52 @@ test('following View in a row\'s actions closes the actions and shows that perso
   await expect.poll(() => users.shownName()).toBe(viewed);
 });
 
-const opensTheFirstRowsActions = async (page: Page) => {
+const readsTheFirstRowsActions = async (page: Page) => {
   const users = usersPage(page);
   await page.goto('users');
   await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
-  await users.firstRowActions.click();
+  await users.opensTheFirstRowsActions();
   await expect(await users.theFirstRowsActions()).toBeVisible();
   return users;
 };
 
 test('following Edit in a row\'s actions closes the actions', async ({page}) => {
-  const users = await opensTheFirstRowsActions(page);
+  const users = await readsTheFirstRowsActions(page);
 
-  await (await users.inTheFirstRowsActions('Edit')).click();
+  await users.follows('Edit');
 
   await expect(page).toHaveURL(/users-mode=edit/);
   await expect(await users.theFirstRowsActions()).toBeHidden();
 });
 
-test('following Clone in a row\'s actions closes the actions', async ({page}) => {
-  const users = await opensTheFirstRowsActions(page);
+test('following Clone in a row\'s actions closes the actions and opens the form to add a copy of that person', async ({page}) => {
+  const users = await readsTheFirstRowsActions(page);
+  const cloned = await users.firstInTheRoster.textContent();
 
-  await (await users.inTheFirstRowsActions('Clone')).click();
+  await users.follows('Clone');
 
-  await expect(page).toHaveURL(/users-id=/);
   await expect(await users.theFirstRowsActions()).toBeHidden();
+  await expect.poll(() => users.shownName()).toBe(cloned);
+  await expect(users.addButton).toBeVisible();
 });
 
 test('a keyboard reader who follows View in a row\'s actions is back on that row\'s actions button', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
   await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
-  await users.firstRowActions.press('Enter');
+  await users.opensTheFirstRowsActionsByKeyboard();
 
-  await (await users.inTheFirstRowsActions('View')).press('Enter');
+  await users.followsByKeyboard('View');
 
   await expect(await users.theFirstRowsActions()).toBeHidden();
   await expect(users.firstRowActions).toBeFocused();
 });
 
 test('a Command-click on View in a row\'s actions opens that person in a new tab and leaves the actions open', async ({page, context}) => {
-  const users = await opensTheFirstRowsActions(page);
+  const users = await readsTheFirstRowsActions(page);
   const newTab = context.waitForEvent('page');
 
-  await (await users.inTheFirstRowsActions('View')).click({modifiers: ['ControlOrMeta']});
+  await users.followsInANewTab('View');
 
   await expect(await newTab).toHaveURL(/users-mode=view/);
   await expect(await users.theFirstRowsActions()).toBeVisible();
