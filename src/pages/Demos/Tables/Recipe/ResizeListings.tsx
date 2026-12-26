@@ -108,13 +108,8 @@ const sizesReported: Record<World, ReactNode> = {
     headers’ widths from there.</>
 };
 
-const floorsWhen: Record<World, string> = {
-  react: 'floors runs each time a header, one of its buttons, a row’s grip or the grip’s cell changes size, and answers '
-    + 'once every header has reported. It runs again each time the trader focuses or presses a handle, on every arrow key, '
-    + 'and when a link brings shares. floorOf runs on every trade.',
-  vanilla: 'floors runs each time the trader focuses or presses a handle, on every arrow key, and when a link brings '
-    + 'shares. floorOf runs on every trade.'
-};
+const floorsWhen = 'floors runs each time the trader focuses or presses a handle, on every arrow key, and when a link '
+  + 'brings shares. floorOf runs on every trade.';
 
 const SharedPieces: FC = () => {
   const {world} = useControls();
@@ -185,7 +180,7 @@ const SharedPieces: FC = () => {
         ...carve.unit(measuresSource, 'const sharesAndFloors = '), lines.blank,
         ...carve.unit(sharesSource, 'const floorOf = ')
       ]}/></PieceCode>
-      <PieceNote when={floorsWhen[world]}>How narrow a column may go. <code
+      <PieceNote when={floorsWhen}>How narrow a column may go. <code
         className="monospaced">controlsWidth</code> adds up the widths of a header’s buttons. The grip that moves a row
         is a button of its column too, and <code className="monospaced">roomForRowGrip</code> adds its width to the
         padding before it. The grip sits below the header, never beside its buttons,
