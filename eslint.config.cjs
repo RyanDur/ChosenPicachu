@@ -322,6 +322,7 @@ const owedReactLookups = [
   'src/page/typedValues.ts',
   'src/pages/Demos/Charts/ChartDesk.tsx',
   'src/pages/Demos/Tables/numberCells.ts',
+  'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
   'src/pages/Gallery/Settings/GallerySettingsPopover.tsx',
   'src/pages/Games/Chess/ChessGame.tsx',
   'src/pages/Games/Chess/GameMenu.tsx',

@@ -15,7 +15,6 @@ import sheet from './BannerAtTheWindowsEdge.css?sample';
 import surfaceSheet from '../../../styles/surface.css?sample';
 import timingCss from '../../../styles/timing.css?sample';
 import './ZIndexDemo.css';
-import {useFocusHandOff} from './useFocusHandOff';
 import '../LittleWindow.css';
 import './BannerAtTheWindowsEdge.css';
 import '@pages/Demos/LittleButton.css';
@@ -39,6 +38,16 @@ const placedBeside = (travel: Travel): string =>
 const singleBannerOpen = ({currentTarget}: MouseEvent<HTMLButtonElement>, banners: readonly EdgeBanner[]): boolean =>
   not(has(banners)) && maybe(currentTarget.popoverTargetElement).either(
     banner => banner.matches(':popover-open'), () => false);
+
+const focusAfterClosing = (
+  {currentTarget}: MouseEvent<HTMLButtonElement>, banners: readonly EdgeBanner[], closed: EdgeBanner
+): void => {
+  maybe(currentTarget.closest('ul')).mBind(list => edgeBanners.nextOpen(banners, closed)
+    .mBind(at => maybe(list.children[at]).mBind(listItem => maybe(listItem.querySelector('button'))))
+    .or(() => maybe(list.parentElement)
+      .mBind(card => maybe(card.querySelector<HTMLButtonElement>('[popovertarget]')))))
+    .map(next => next.focus({preventScroll: true}));
+};
 
 const bannerLook = 'wrapping-row plan-mint hairline-outline rounded-corners lifted caption';
 
@@ -262,10 +271,6 @@ export const BannerAtTheWindowsEdge: FC = () => {
   const chosen = theBannerChosen({lands, from, goes, room}, banners);
   const bannerId = useId();
   const hydrated = useHydrated();
-  const closings = useFocusHandOff();
-  const dismissOf = (banner: EdgeBanner): string => `dismiss ${banner.arrival}`;
-  const focusAfterClosing = (closed: EdgeBanner): void => closings.handTo(edgeBanners.nextOpen(banners, closed)
-    .mBind(at => maybe(banners[at])).map(dismissOf).orElse('save'));
 
   return <Exhibit name="The banner, at the window’s edge">
     <figure className="banner-at-the-windows-edge field">
@@ -306,8 +311,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
           <section className="little-page tab-stops focus-ringed" aria-label="The banner’s little page" tabIndex={0}>
             <TextOnThePage/>
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
-              <DemoButton key={closings.keyOf('save')} autoFocus={closings.takes('save')} type="button"
-                popoverTarget={bannerId} popoverTargetAction="show"
+              <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
                 onClick={event => maybe(goes).map(travel => {
                   if (singleBannerOpen(event, banners)) dispatch(edgeBannerChange.carried());
                   dispatch(edgeBannerChange.openedNext({travel}));
@@ -321,10 +325,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
                   <p className={foldClasses(room)}>
                     <span className={bannerLook}>
                       <span>{banner.news}</span>
-                      <DemoButton key={closings.keyOf(dismissOf(banner))} autoFocus={closings.takes(dismissOf(banner))}
-                        type="button" aria-label={`dismiss ${banner.news}`} className={badgedLittleButtonLook}
-                        onClick={() => {
-                          focusAfterClosing(banner);
+                      <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={badgedLittleButtonLook}
+                        onClick={event => {
+                          focusAfterClosing(event, banners, banner);
                           dispatch(edgeBannerChange.closed({banner}));
                         }}>×</DemoButton>
                     </span>
