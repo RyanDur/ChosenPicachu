@@ -37,19 +37,19 @@ const tableWithAHoldAColumnMoveTook = async (page: Page, stage: Stage) => {
   return table;
 };
 
-const widthsDrawn = async (table: ReturnType<typeof dragSortTable>) =>
-  ({tradesWidth: await table.drawnWidth('trades'), buysWidth: await table.drawnWidth('buys')});
-
 for (const stage of tableWorlds.stages) {
   test.describe(`a finger, in ${stage.name}`, {tag: ['@iPhone', '@iPadUpright']}, () => {
     test('widens a column from a press under a coarse pointer just off its edge', async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
       await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.miss, by: 30});
       const before = await table.announcedShare('vwap');
+      const {width, neighborWidth} = await table.drawnWidths('vwap', 'change');
 
       await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.miss, by: 60});
 
       await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(before);
+      await expect.poll(() => table.drawnWidth('vwap')).toBeGreaterThan(width);
+      await expect.poll(() => table.drawnWidth('change')).toBeLessThan(neighborWidth);
     });
 
     test('moves a row by the far side of its grip while the column of grips is as narrow as it goes', async ({page}) => {
@@ -126,25 +126,13 @@ for (const stage of tableWorlds.stages) {
     test('dragging the edge of trades toward its start draws it narrower, and buys wider', async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
       const held = await table.holdHandle('trades');
-      const {tradesWidth, buysWidth} = await widthsDrawn(table);
+      const {width, neighborWidth} = await table.drawnWidths('trades', 'buys');
 
       await held.carryTo(-30);
       await held.letGo();
 
-      await expect.poll(() => table.drawnWidth('trades')).toBeLessThan(tradesWidth);
-      await expect.poll(() => table.drawnWidth('buys')).toBeGreaterThan(buysWidth);
-    });
-
-    test('dragging the edge of trades toward its end draws it wider, and buys narrower', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
-      const held = await table.holdHandle('trades');
-      const {tradesWidth, buysWidth} = await widthsDrawn(table);
-
-      await held.carryTo(30);
-      await held.letGo();
-
-      await expect.poll(() => table.drawnWidth('trades')).toBeGreaterThan(tradesWidth);
-      await expect.poll(() => table.drawnWidth('buys')).toBeLessThan(buysWidth);
+      await expect.poll(() => table.drawnWidth('trades')).toBeLessThan(width);
+      await expect.poll(() => table.drawnWidth('buys')).toBeGreaterThan(neighborWidth);
     });
 
     test('a flick that leaves the edge in one move widens a column as far as a slow drag does', async ({page, context}) => {
@@ -181,26 +169,15 @@ for (const stage of tableWorlds.stages) {
   });
 
   test.describe(`a keyboard, in ${stage.name}`, {tag: '@desktop'}, () => {
-    test('the left arrow draws trades narrower, and buys wider', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
-      await table.focusHandle('trades');
-      const {tradesWidth, buysWidth} = await widthsDrawn(table);
-
-      await page.keyboard.press('ArrowLeft');
-
-      await expect.poll(() => table.drawnWidth('trades')).toBeLessThan(tradesWidth);
-      await expect.poll(() => table.drawnWidth('buys')).toBeGreaterThan(buysWidth);
-    });
-
     test('the right arrow draws trades wider, and buys narrower', async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
       await table.focusHandle('trades');
-      const {tradesWidth, buysWidth} = await widthsDrawn(table);
+      const {width, neighborWidth} = await table.drawnWidths('trades', 'buys');
 
       await page.keyboard.press('ArrowRight');
 
-      await expect.poll(() => table.drawnWidth('trades')).toBeGreaterThan(tradesWidth);
-      await expect.poll(() => table.drawnWidth('buys')).toBeLessThan(buysWidth);
+      await expect.poll(() => table.drawnWidth('trades')).toBeGreaterThan(width);
+      await expect.poll(() => table.drawnWidth('buys')).toBeLessThan(neighborWidth);
     });
 
     test('widens trades with the right arrow as far as a mouse does', async ({page, context}) => {

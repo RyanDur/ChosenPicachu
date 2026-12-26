@@ -71,6 +71,10 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
   const holdRow = (row: number): Promise<Hold> =>
     held(page, grip(row), 'y', async rowGrip => centerOf(await boxOf(rowGrip)));
   const resizeHandle = (name: string): Locator => holder.getByRole('button', {name: new RegExp(`^resize ${name}`)});
+  const drawnWidth = async (column: string): Promise<number> => {
+    await siteFrame(page).hydrated();
+    return (await boxOf(columnHeader(column))).width;
+  };
   const centerOfHandle = async (name: string): Promise<Point> => {
     await siteFrame(page).hydrated();
     await resizeHandle(name).scrollIntoViewIfNeeded();
@@ -188,10 +192,9 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     },
     narrowByKeys: (name: string, presses: number): Promise<void> => arrowed(name, 'ArrowLeft', presses),
     widenByKeys: (name: string, presses: number): Promise<void> => arrowed(name, 'ArrowRight', presses),
-    drawnWidth: async (column: string): Promise<number> => {
-      await siteFrame(page).hydrated();
-      return (await boxOf(columnHeader(column))).width;
-    },
+    drawnWidth,
+    drawnWidths: async (column: string, neighbor: string): Promise<{width: number; neighborWidth: number}> =>
+      ({width: await drawnWidth(column), neighborWidth: await drawnWidth(neighbor)}),
     announcedShare: async (name: string): Promise<number> => {
       await siteFrame(page).hydrated();
       await resizeHandle(name).and(holder.getByRole('button', {name: /, \d+%$/})).waitFor({state: 'attached'});

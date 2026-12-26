@@ -87,31 +87,34 @@ test('an arrow on age\'s resize handle in the roster widens age', {tag: '@deskto
   await expect.poll(() => roster.announcedShare('age')).toBeGreaterThan(before);
 });
 
-const rosterDrawn = async (page: Page) => {
+const rosterOf = async (page: Page) => {
   const {roster, firstInTheRoster} = usersPage(page);
   await page.goto('users');
   await expect(firstInTheRoster).toBeVisible({timeout: arrivalPatience});
-  return {roster, homeCityWidth: await roster.drawnWidth('Home City'), ageWidth: await roster.drawnWidth('Age')};
+  return roster;
 };
 
 test('the arrow keys on home city\'s resize handle in the roster draw it narrower, and age wider', {tag: '@desktop'}, async ({page}) => {
-  const {roster, homeCityWidth, ageWidth} = await rosterDrawn(page);
+  const roster = await rosterOf(page);
+  await roster.focusHandle('home-city');
+  const {width, neighborWidth} = await roster.drawnWidths('Home City', 'Age');
 
   await roster.narrowByKeys('home-city', 2);
 
-  await expect.poll(() => roster.drawnWidth('Home City')).toBeLessThan(homeCityWidth);
-  await expect.poll(() => roster.drawnWidth('Age')).toBeGreaterThan(ageWidth);
+  await expect.poll(() => roster.drawnWidth('Home City')).toBeLessThan(width);
+  await expect.poll(() => roster.drawnWidth('Age')).toBeGreaterThan(neighborWidth);
 });
 
 test('dragging home city\'s resize handle in the roster draws it narrower, and age wider', {tag: '@desktop'}, async ({page}) => {
-  const {roster, homeCityWidth, ageWidth} = await rosterDrawn(page);
+  const roster = await rosterOf(page);
   const held = await roster.holdHandle('home-city');
+  const {width, neighborWidth} = await roster.drawnWidths('Home City', 'Age');
 
   await held.carryTo(-40);
   await held.letGo();
 
-  await expect.poll(() => roster.drawnWidth('Home City')).toBeLessThan(homeCityWidth);
-  await expect.poll(() => roster.drawnWidth('Age')).toBeGreaterThan(ageWidth);
+  await expect.poll(() => roster.drawnWidth('Home City')).toBeLessThan(width);
+  await expect.poll(() => roster.drawnWidth('Age')).toBeGreaterThan(neighborWidth);
 });
 
 test('following View in a row\'s actions closes the actions and shows that person in the form', async ({page}) => {
