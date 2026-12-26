@@ -98,7 +98,7 @@ test('a player who scrolled back to read earlier lines stays there when their op
 test('a player who sent a line Lichess never shows stays where they wheel back to while it waits', async ({page, context}) => {
   const {lines} = await sendsALineLichessNeverShows(page, context);
 
-  await gameChat.turnsTheWheelBack(page, 'iris_mori', 15);
+  await gameChat.wheelsBackToTheFirstLine(page, 'iris_mori');
 
   await expect(lines.first()).toBeInViewport();
 });
@@ -125,7 +125,7 @@ const sendsALineFromEarlierInTheChat = async (page: Page, context: BrowserContex
 test('a player who sent a line from earlier in the chat moves back with their first turn of the wheel', async ({page, context}) => {
   const {game, lines} = await sendsALineFromEarlierInTheChat(page, context);
 
-  await gameChat.turnsTheWheelBack(page, 'iris_mori', 1);
+  await gameChat.turnsTheWheelBackOnce(page, 'iris_mori');
   game.says('your move');
 
   await expect(lines.last()).toHaveText(/iris_mori\s*your move/);
