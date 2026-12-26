@@ -32,11 +32,11 @@ const opensBeforeTheChatIsRead = async () => {
   const lines = lichessGame.linesAt(lichess);
   const moves = lichessGame.movesAt(lichess);
   const streams = lichessGame.streamsAt(lichess);
-  signIn.gamesAt(board, signIn.asItIs, browser);
+  const {page} = signIn.gamesAt(board, signIn.asItIs, browser);
   const stream = await streams.live();
   stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
   await chessBoard.gameFound();
-  return {browser, chat, lines, moves, stream, streams};
+  return {browser, chat, lines, moves, page, stream, streams};
 };
 
 const opensTheChat = async () => {
@@ -529,6 +529,17 @@ describe('the field when the game ends', () => {
   test('should leave a player whose line is out at the Chat heading', async () => {
     const {lines, stream} = await says('good game');
     await lines.sentInAll(1);
+
+    ends(stream);
+
+    await fieldGoes();
+    expect(await gameChat.heading()).toHaveFocus();
+  });
+
+  test('should leave a player who was typing at the Chat heading, though they have gone to another window', async () => {
+    const {page, stream} = await opensTheChat();
+    await gameChat.types('good g');
+    page.losesTheReaderToAnotherWindow();
 
     ends(stream);
 

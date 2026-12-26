@@ -11,6 +11,7 @@ export type Tab = Page & Readonly<Record<'sessionStorage', Page['localStorage']>
   readonly goesThroughHistoryTo: (at: string) => void;
   readonly turnsInto: (layout: Layout) => void;
   readonly listenersFor: (type: string) => number;
+  readonly losesTheReaderToAnotherWindow: () => void;
 };
 
 export type FreshBrowser = {
@@ -103,6 +104,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
       const address = store<string, string>({slice: {initial: '/', reduce: (_, next) => next}});
       const left = store<readonly string[], string>({slice: {initial: [], reduce: (gone, next) => [...gone, next]}});
       const layout = store<Layout, Layout>({slice: {initial: 'desktop', reduce: (_, next) => next}});
+      const heldWhileAway = store<Element | null, Element | null>({slice: {initial: null, reduce: (_, next) => next}});
       return {
         turnsInto: next => {
           layout.dispatch(next);
@@ -123,7 +125,20 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
           queueMicrotask(() => tellsTheTabs(itself => itself === tab, new PopStateEvent('popstate')));
         },
         origin,
-        document: window.document,
+        // a browser blurs what holds focus when the reader goes to another window, and its document still names it
+        losesTheReaderToAnotherWindow: () => {
+          const focused = window.document.activeElement;
+          heldWhileAway.dispatch(focused);
+          if (focused instanceof HTMLElement) queueMicrotask(() => focused.blur());
+        },
+        document: {
+          get activeElement() {
+            return maybe(heldWhileAway.state).orElse(window.document.activeElement);
+          },
+          get visibilityState() {
+            return window.document.visibilityState;
+          }
+        },
         crypto: window.crypto,
         getComputedStyle: element => window.getComputedStyle(element),
         navigator: {},
