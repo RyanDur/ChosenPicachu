@@ -158,7 +158,7 @@ describe('the Behavior practice tab', () => {
     render(<TestApp at={practiceAt('behavior')}/>);
     await practicePage.arrivedOn('Behavior');
 
-    expect(practicePage.linkUnder('The test the state has to pass', 'Four specs'))
+    expect(practicePage.linkUnder('The test the state has to pass', 'Five specs'))
       .toHaveAttribute('href', repository.directory('src/components/DragSortableTable/model/__tests__'));
   });
 

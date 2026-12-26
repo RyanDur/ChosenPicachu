@@ -23,4 +23,6 @@ const rowHeader = ({column, row}: {column: string; row: string}, cell: Element):
 const rowGrip = (column: string, grip: Element): MeasureAction =>
   measures.ofRowGrip({column, width: ownSizes.width(grip)});
 
-export const selfMeasures = {watched, header, sortControl, resizeControl, rowHeader, rowGrip};
+const table = (pressed: Element): MeasureAction => measures.ofTable({box: ownSizes.box(pressed)});
+
+export const selfMeasures = {watched, header, sortControl, resizeControl, rowHeader, rowGrip, table};

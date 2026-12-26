@@ -4,7 +4,7 @@ import {age} from '../age';
 import {FriendsList} from '../FriendsList';
 import {UserMenu} from './UserMenu';
 import {
-  Body, Cell, Column, DraggableColumn, DragSortable, Headers, ResizeHandle, Row, RowHeader, SortMenu,
+  Body, Cell, Column, DraggableColumn, DragSortable, Headers, ResizeHandle, Row, RowHeader, SortMenu, Table,
   useDragSortable
 } from '@components/DragSortableTable';
 import {useUsersDispatch} from '../useUsersDispatch';
@@ -22,7 +22,7 @@ export const UsersTable: FC = () => {
   const sortable = useDragSortable(columns, userColumns.seated(users));
 
   return <DragSortable value={sortable}>
-    <table id="users-table" className={sortable.className}>
+    <Table id="users-table">
       <caption className="off-screen">User candidates</caption>
       <thead>
         <Headers
@@ -65,7 +65,7 @@ export const UsersTable: FC = () => {
           </Row>;
         })}
       </Body>
-    </table>
+    </Table>
     <output className="off-screen" htmlFor="users-table" aria-label="move report">{tableReports.spoken(tableReads.report(sortable))}</output>
   </DragSortable>;
 };

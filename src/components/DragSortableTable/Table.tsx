@@ -1,0 +1,16 @@
+import {ComponentProps, FC} from 'react';
+import {classes} from '@components';
+import {selfMeasures} from './measuring';
+import {useTableMeasures} from './useTableMeasures';
+import './Table.css';
+import './sortable.css';
+
+export const Table: FC<ComponentProps<'table'>> = ({className, children, ...table}) => {
+  const {measure} = useTableMeasures();
+
+  return <table {...table}
+    className={classes.of('sortable', 'fancy-table', 'apportioned', 'hide', 'animated', className)}
+    onPointerDownCapture={({currentTarget}) => measure(selfMeasures.table(currentTarget))}>
+    {children}
+  </table>;
+};

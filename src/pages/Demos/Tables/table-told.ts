@@ -41,9 +41,9 @@ const inWholePixels = (sizes: readonly number[]): string => sizes.map(size => Ma
 
 const measured = (measure: GrabMeasure): string => unions.caseOf(measure, {
   column: ({left, widths}): string => `the table starts ${Math.round(left)}px from the left, and its columns are ${
-    inWholePixels(widths)}px wide. Nothing has been measured since.`,
+    inWholePixels(widths)}px wide. The drag takes no more measurements.`,
   row: ({top, heights}): string => `the rows start ${Math.round(top)}px from the top, and they are ${
-    inWholePixels(heights)}px tall. Nothing has been measured since.`
+    inWholePixels(heights)}px tall. The drag takes no more measurements.`
 });
 
 const percent = (share: number): string => `${Math.round(share * 100) / 100}%`;

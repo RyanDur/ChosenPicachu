@@ -186,7 +186,8 @@ const wired = (context: TableContext): void => {
   wireParts(context);
   mountedTable.columnHeaders(table).forEach(th => {
     const held = mountedTable.columnOfHeader(th);
-    th.addEventListener('pointerdown', lifting.column(held, order, standing, grab => context.lifted({type: 'column', held}, grab)));
+    th.addEventListener('pointerdown', lifting.column(held, order,
+      () => surveyedTable.of(table, order(), standing()), grab => context.lifted({type: 'column', held}, grab)));
     carry.follow(th, context);
     th.addEventListener('keydown', arrows.column(held, order, () => surveyedTable.columnWidths(table, order()),
       ({to, widths}) => columnTo(context, held, to, widths)));

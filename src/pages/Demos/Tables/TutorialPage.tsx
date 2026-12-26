@@ -58,8 +58,8 @@ const MovedTable: FC = () =>
     <TableWindow instruction="Drag a header between the first and the last, or focus one and press an arrow key">
       <ArrangedColumnsTableInItsWorld><TableTold/></ArrangedColumnsTableInItsWorld>
     </TableWindow>
-    <ExhibitFoot><strong className="bold">{`${movedName}.`}</strong> The order lives in the store, and the drag is
-      measured once.</ExhibitFoot>
+    <ExhibitFoot><strong className="bold">{`${movedName}.`}</strong> The order lives in the store, and the drag works
+      from one set of measurements.</ExhibitFoot>
   </Exhibit>;
 
 const rowsMovedName = 'A row the trader can put on top';

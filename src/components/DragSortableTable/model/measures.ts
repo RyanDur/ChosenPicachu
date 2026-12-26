@@ -1,7 +1,7 @@
 import {Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {actions, reducers, store, Store} from '@components/store';
 import {ColumnWidths, shares} from './shares';
-import {PixelSizes} from './survey';
+import {PixelSizes, Survey, TableBox} from './survey';
 
 export type HeaderSize = {readonly width: number; readonly padded: number; readonly borders: number};
 
@@ -14,7 +14,7 @@ export type Measures = {
   readonly rowGrips: Readonly<Record<string, number>>;
 };
 
-export type ReportedMeasures = Measures & {readonly rowHeights: PixelSizes};
+export type ReportedMeasures = Measures & {readonly rowHeights: PixelSizes; readonly table: TableBox};
 
 export type MeasureAction =
   | {readonly type: 'headerMeasured'; readonly column: string; readonly size: HeaderSize}
@@ -23,11 +23,14 @@ export type MeasureAction =
     readonly type: 'rowHeaderMeasured'; readonly column: string; readonly row: string;
     readonly paddingBefore: number; readonly height: number;
   }
-  | {readonly type: 'rowGripMeasured'; readonly column: string; readonly width: number};
+  | {readonly type: 'rowGripMeasured'; readonly column: string; readonly width: number}
+  | {readonly type: 'tableMeasured'; readonly box: TableBox};
 
 export type MeasuresStore = Store<ReportedMeasures, MeasureAction>;
 
-const none: ReportedMeasures = {headers: {}, controls: {}, rowHeaders: {}, rowGrips: {}, rowHeights: {}};
+const none: ReportedMeasures = {
+  headers: {}, controls: {}, rowHeaders: {}, rowGrips: {}, rowHeights: {}, table: {left: 0, top: 0, width: 0, height: 0}
+};
 
 const action = actions.creatorsOf<MeasureAction>();
 
@@ -42,7 +45,8 @@ const reduce = reducers.from<ReportedMeasures, MeasureAction>({
     rowHeights: {...measures.rowHeights, [row]: height}
   }),
   rowGripMeasured: (measures, {column, width}): ReportedMeasures =>
-    ({...measures, rowGrips: {...measures.rowGrips, [column]: width}})
+    ({...measures, rowGrips: {...measures.rowGrips, [column]: width}}),
+  tableMeasured: (measures, {box}): ReportedMeasures => ({...measures, table: box})
 });
 
 const reportedBy = ({headers}: Measures) => (column: string): boolean =>
@@ -59,6 +63,12 @@ const columnWidths = (measures: Measures, order: readonly string[]): PixelSizes 
 
 const rowHeights = ({rowHeights: reported}: ReportedMeasures, standing: readonly string[]): PixelSizes =>
   Object.fromEntries(standing.map(row => [row, maybe(reported[row]).orElse(0)]));
+
+const surveyed = (measures: ReportedMeasures, order: readonly string[], standing: readonly string[]): Survey => ({
+  ...measures.table,
+  columnWidths: columnWidths(measures, order),
+  rowHeights: rowHeights(measures, standing)
+});
 
 const totalWidth = (measures: Measures, order: readonly string[]): number =>
   order.reduce((sum, column) => sum + headerWidth(measures, column), 0);
@@ -104,8 +114,10 @@ export const measures = {
   ofControl: action('controlMeasured'),
   ofRowHeader: action('rowHeaderMeasured'),
   ofRowGrip: action('rowGripMeasured'),
+  ofTable: action('tableMeasured'),
   columnWidths,
   rowHeights,
+  surveyed,
   tableWidth,
   widths,
   sharesAndFloors,

@@ -8,7 +8,7 @@ const heldSince = (columnWidths: Record<string, number>) => ({
   drag: {
     type: 'column' as const, held: 'trades',
     survey: {left: 31.6, top: 0, width: 600, height: 200, columnWidths, rowHeights: {}},
-    box: {x: 0, y: 0, width: 80}, origin: {x: 0, y: 0}, drift: {x: 0, y: 0}, orderInHand: arrangement
+    stoodAt: 0, origin: {x: 0, y: 0}, drift: {x: 0, y: 0}, orderInHand: arrangement
   }
 });
 
@@ -17,7 +17,7 @@ const rowHeldSince = (rowHeights: Record<string, number>) => ({
   drag: {
     type: 'row' as const, held: 'session',
     survey: {left: 31.6, top: 10.5, width: 600, height: 200, columnWidths: {lookback: 120.4}, rowHeights},
-    box: {x: 0, y: 0, width: 80}, origin: {x: 0, y: 0}, drift: {x: 0, y: 0}
+    stoodAt: 0, origin: {x: 0, y: 0}, drift: {x: 0, y: 0}
   }
 });
 
@@ -58,12 +58,12 @@ describe('what the table tells the page', () => {
 
   test('words what a row grab measured in whole pixels', () => {
     expect(tableTold.measured({type: 'row', top: 90.2, heights: [40, 39.4, 40.6]})).toBe(
-      'the rows start 90px from the top, and they are 40, 39, 41px tall. Nothing has been measured since.');
+      'the rows start 90px from the top, and they are 40, 39, 41px tall. The drag takes no more measurements.');
   });
 
   test('words what a column grab measured in whole pixels', () => {
     expect(tableTold.measured({type: 'column', left: 31.6, widths: [120.4, 79.5, 80.2]})).toBe(
-      'the table starts 32px from the left, and its columns are 120, 80, 80px wide. Nothing has been measured since.');
+      'the table starts 32px from the left, and its columns are 120, 80, 80px wide. The drag takes no more measurements.');
   });
 
   test('hears what it told, carried as a message', () => {

@@ -1,4 +1,4 @@
-import {HeaderSize} from '../model';
+import {HeaderSize, TableBox} from '../model';
 
 const pixels = (length: string): number => parseFloat(length) || 0;
 
@@ -16,6 +16,11 @@ const width = (control: Element): number => control.getBoundingClientRect().widt
 
 const height = (part: Element): number => part.getBoundingClientRect().height;
 
+const box = (part: Element): TableBox => {
+  const bounds = part.getBoundingClientRect();
+  return {left: bounds.left, top: bounds.top, width: bounds.width, height: bounds.height};
+};
+
 const paddingBefore = (cell: Element): number => pixels(getComputedStyle(cell).paddingInlineStart);
 
-export const ownSizes = {header, width, height, paddingBefore};
+export const ownSizes = {header, width, height, box, paddingBefore};

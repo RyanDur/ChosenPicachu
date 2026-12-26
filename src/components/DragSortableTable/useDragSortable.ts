@@ -1,18 +1,11 @@
 import {useEffect, useState, useSyncExternalStore} from 'react';
-import {classes} from '@components';
 import {TableContext} from './tableContexts';
 import {Labeled, measures, Seated, TableColumn, tableActions, tableState, tableStore} from './model';
-import './Table.css';
-import './sortable.css';
-
-export type Sortable = TableContext & {
-  readonly className: string;
-};
 
 export const useDragSortable = <C extends Labeled>(
   columns: readonly TableColumn<C>[],
   rows: readonly Seated[]
-): Sortable => {
+): TableContext => {
   const [hand] = useState(() => tableStore());
   const [sizes] = useState(() => measures.store());
   const now = () => hand.state;
@@ -22,5 +15,5 @@ export const useDragSortable = <C extends Labeled>(
       hand.dispatch(tableActions.released());
     }
   }, [hand, state, columns]);
-  return {state, columns, rows, dispatch: hand.dispatch, now, measure: sizes.dispatch, measured: () => sizes.state, className: classes.of('fancy-table', 'sortable', 'apportioned', 'hide', 'animated')};
+  return {state, columns, rows, dispatch: hand.dispatch, now, measure: sizes.dispatch, measured: () => sizes.state};
 };

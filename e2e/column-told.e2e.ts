@@ -22,7 +22,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
     await table.holdColumn('trades');
 
     await expect(tableWorlds.toldLine(page, 'Measured at the grab:')).toHaveText(
-      `Measured at the grab: the table starts ${Math.round(shown.x - frameStart.x)}px from the left, and its columns are ${widths.join(', ')}px wide. Nothing has been measured since.`);
+      `Measured at the grab: the table starts ${Math.round(shown.x - frameStart.x)}px from the left, and its columns are ${widths.join(', ')}px wide. The drag takes no more measurements.`);
   });
 
   test('tells the arrangement the store holds and the move report once a header is carried past its neighbor', async ({page}) => {

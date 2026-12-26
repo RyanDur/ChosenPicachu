@@ -29,4 +29,12 @@ describe('the pointer vocabulary', () => {
 
     expect(under(200, 90, 'day').orNull()).toBe('month');
   });
+
+  it('places a row below the header and the rows that stand above it', () => {
+    const topOf = survey.rowTop(['minute', 'hour', 'session'], {
+      left: 0, top: 100, width: 400, height: 200, columnWidths: {}, rowHeights: {minute: 40, hour: 50, session: 60}
+    });
+
+    expect(topOf('hour')).toBe(190);
+  });
 });
