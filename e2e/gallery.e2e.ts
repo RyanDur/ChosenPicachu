@@ -907,6 +907,19 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toBeFocused();
   });
 
+  test('keeps the focus on the number per page after sending it with Enter', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('gallery/?gallery-tab=vam');
+    await siteFrame(page).hydrated();
+    await gallery.pageSize.fill('16');
+
+    await gallery.pageSize.press('Enter');
+
+    await expect(page).toHaveURL(/gallery-size=16/);
+    await expect(gallery.pageSize).toBeFocused();
+  });
+
   test('shows the page it went to in the page field after Enter', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
