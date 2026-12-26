@@ -54,16 +54,15 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
     await siteFrame(page).hydrated();
     const held = demosPage(page).partTitle('Watch the market live');
     await held.scrollIntoViewIfNeeded();
-    const shut = await topOf(held);
+    await held.hover();
     await wheel.documentDown(page, 200);
-    expect(await topOf(held)).toBeLessThan(shut);
     await scrolling.clickWhereItIs(page, feedbackOn(page).open);
     await expect(feedbackOn(page).dialog).toBeVisible();
-    const open = await topOf(held);
+    const where = await scrolling.documentY(page);
 
     await page.mouse.wheel(0, 1000);
 
     await scrolling.twoFramesLater(page);
-    expect(await topOf(held)).toBe(open);
+    expect(await scrolling.documentY(page)).toBe(where);
   });
 });
