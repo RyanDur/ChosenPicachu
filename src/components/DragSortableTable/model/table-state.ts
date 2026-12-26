@@ -77,6 +77,7 @@ export type Traces<Shove> = {
 export type TableState = {
   readonly widths?: ColumnWidths;
   readonly sharesAsked?: boolean;
+  readonly linkAwaitsFloors?: boolean;
   readonly floors: ColumnWidths;
   readonly columnTraces: Readonly<Record<string, Traces<ColumnShove>>>;
   readonly rowTraces: Readonly<Record<string, Traces<RowShove>>>;
@@ -100,9 +101,18 @@ const askForShares = (state: TableState): TableState => has(state.widths) ? stat
 const asksForShares = ({sharesAsked}: TableState): boolean => maybe(sharesAsked).orElse(false);
 
 const give = (
-  {sharesAsked: _answered, ...state}: TableState, widths: ColumnWidths, floors: ColumnWidths
-): TableState =>
-  measure(state, shares.raisedToFloors(floors)(widths), floors);
+  {sharesAsked: _answered, linkAwaitsFloors: _floored, ...state}: TableState, widths: ColumnWidths,
+  floors: ColumnWidths
+): TableState => {
+  const raised = measure(state, shares.raisedToFloors(floors)(widths), floors);
+  return has(floors) ? raised : {...raised, linkAwaitsFloors: true};
+};
+
+const linkAwaitsFloors = (state: TableState): boolean => maybe(state.linkAwaitsFloors).orElse(false);
+
+const takeFloors = (state: TableState, floors: ColumnWidths): TableState =>
+  widthsOf(state).mBind(held => linkAwaitsFloors(state) ? some(give(state, held, floors)) : nothing())
+    .orElse({...state, floors});
 
 const forget = ({widths: _forgotten, ...state}: TableState): TableState => state;
 
@@ -297,6 +307,7 @@ export const tableState = {
   asksForShares,
   widthsOf,
   give,
+  takeFloors,
   forget,
   resized,
   tradeBy,
