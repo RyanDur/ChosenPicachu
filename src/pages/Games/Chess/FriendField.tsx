@@ -1,4 +1,4 @@
-import {FC, SubmitEvent, useId} from 'react';
+import {FC, SubmitEvent, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {useChallenge} from './challenging';
@@ -30,10 +30,11 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
     event.preventDefault();
     onEntered();
   };
-  const typesOver = (name: string): void => {
-    if (against === 'friend' && not(has(name.trim()))) choosesAnotherGame();
-    types(name);
-  };
+  const isNamed = has(friend.trim());
+  const letsTheChallengeGo = useEffectEvent(choosesAnotherGame);
+  useEffect(() => {
+    if (not(isNamed)) letsTheChallengeGo();
+  }, [isNamed]);
   const field = <>
     <label className="friend-label caption" htmlFor={id}>Friend</label>
     {needsSigningIn && <span className="caption muted-ink" id={signInFirstId}>Playing online needs you signed
@@ -45,7 +46,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
       readOnly={not(isOpen)} aria-disabled={not(isOpen)}
       form={isSendable ? form : undefined}
       aria-describedby={needsSigningIn ? signInFirstId : undefined}
-      value={friend} onChange={event => typesOver(event.currentTarget.value)}
+      value={friend} onChange={event => types(event.currentTarget.value)}
       onBlur={leavesTheField}/>
     <datalist id={namesId}>{names.map(name => <option key={name} value={name}/>)}</datalist>
   </>;
