@@ -477,6 +477,20 @@ test.describe('a desktop window made narrow', {tag: '@desktop'}, () => {
 });
 
 test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
+  test('finds the address\'s words in the search after Back from a search sent there', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('gallery/?gallery-tab=vam&gallery-search=roses');
+    await siteFrame(page).hydrated();
+    await gallery.searchField.fill('roses and lilies');
+    await gallery.searchField.press('Enter');
+
+    await page.goBack();
+
+    await expect(page).toHaveURL(/gallery-search=roses$/);
+    await expect(gallery.searchField).toHaveValue('roses');
+  });
+
   test('leaves the gallery with one Back after a reset over words never sent', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
