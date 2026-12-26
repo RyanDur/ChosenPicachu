@@ -30,8 +30,8 @@
   .fancy-table {
     grid-area: table;
     table-layout: fixed;
-    width: 100%;
-    min-width: 76.8rem;
+    /* WebKit doesn't lay out a table again after a column changes when it is a grid item with a min-width */
+    width: max(100%, 76.8rem);
   }
 
   .last-column {

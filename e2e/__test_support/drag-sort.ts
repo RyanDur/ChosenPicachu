@@ -177,6 +177,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
         await page.keyboard.press('ArrowLeft');
       }
     },
+    drawnWidth: async (column: string): Promise<number> => (await boxOf(columnHeader(column))).width,
     announcedShare: async (name: string): Promise<number> => {
       await siteFrame(page).hydrated();
       await resizeHandle(name).and(holder.getByRole('button', {name: /, \d+%$/})).waitFor({state: 'attached'});
