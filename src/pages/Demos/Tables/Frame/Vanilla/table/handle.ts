@@ -7,8 +7,8 @@ type Resizing = Pick<MountedTable, 'table' | 'store' | 'order'>;
 
 const awaken = ({table, store, order}: Resizing): void => {
   const measured = measuredTable.of(table, order());
-  const widths = tableState.widthsOf(store.state).either(kept => kept, () => measures.widths(measured, order()));
-  store.dispatch(tableActions.measured({widths, floors: measures.floors(measured, order())}));
+  measures.widths(measured, order()).mBind(fresh => measures.floors(measured, order()).map(floors =>
+    store.dispatch(tableActions.measured({widths: tableState.widthsOf(store.state).orElse(fresh), floors}))));
 };
 
 const resizing = (context: Resizing, column: string, handle: HTMLElement): void => {

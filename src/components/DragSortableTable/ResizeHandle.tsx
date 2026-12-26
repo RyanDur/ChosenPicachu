@@ -38,10 +38,10 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
       .map(lost => dispatch(tableActions.handleReleased({column, pointerId: lost.pointerId})));
   }, [order, handle, now, column, dispatch]);
 
-  const awakened = (): void =>
-    dispatch(tableActions.awoken({
-      widths: measures.widths(measured(), order), floors: measures.floors(measured(), order)
-    }));
+  const awakened = (): void => {
+    measures.widths(measured(), order).mBind(widths => measures.floors(measured(), order)
+      .map(floors => dispatch(tableActions.awoken({widths, floors}))));
+  };
   const traded = (delta: number): void => {
     awakened();
     dispatch(tableActions.tradedBy({column, neighbor, delta}));

@@ -23,8 +23,9 @@ export const useDragSortable = <C extends Labeled>(
       hand.dispatch(tableActions.released());
     }
   }, [hand, state, columns]);
-  useEffect(() => sizes.subscribe((_previous, measured) => hand.dispatch(tableActions.floorsMeasured({
-    floors: measures.floors(measured(), columns.map(({name}) => name))
-  }))), [sizes, hand, columns]);
+  useEffect(() => sizes.subscribe((_previous, measured) => {
+    measures.floors(measured(), columns.map(({name}) => name))
+      .map(floors => hand.dispatch(tableActions.floorsMeasured({floors})));
+  }), [sizes, hand, columns]);
   return {state, columns, rows, dispatch: hand.dispatch, now, table, measure: sizes.dispatch, measured: () => sizes.state, className: classes.of('fancy-table', 'sortable', 'apportioned', 'hide', 'animated')};
 };

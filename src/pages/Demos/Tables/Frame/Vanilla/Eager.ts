@@ -178,7 +178,7 @@ const wired = (context: TableContext): void => {
     tableState.resized(previous, current()).map(resized => tableEvents.tell(table, 'column-resized', resized)));
   table.addEventListener('shares-given', ({detail}) =>
     hand.dispatch(tableActions.widthsGiven({
-      widths: detail, floors: measures.floors(measuredTable.of(table, order()), order())
+      widths: detail, floors: measures.floors(measuredTable.of(table, order()), order()).orElse({})
     })));
   table.addEventListener('shares-forgotten', () => hand.dispatch(tableActions.widthsForgotten()));
   frameColumns.makeMovableHeadersGrabbable(table);
