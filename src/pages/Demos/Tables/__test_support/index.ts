@@ -6,3 +6,4 @@ export {storyBuilt} from './story-built';
 export {widthsChoice} from './widthsChoice';
 export {numbersChoice} from './numbersChoice';
 export {stillFrame} from './stillFrame';
+export {menuFrame} from './menuFrame';

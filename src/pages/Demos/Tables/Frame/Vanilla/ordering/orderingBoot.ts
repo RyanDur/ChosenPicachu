@@ -3,6 +3,7 @@ import {arrangements} from '@components/DragSortableTable/model';
 import {exchange, marketActions, marketReads, marketStore} from '@pages/Demos/Market';
 import {dragSortable} from '../Eager';
 import {framedColumns} from '../framedColumns';
+import {framedMenus} from '../framedMenus';
 import {framedRowOrder} from '../framedRowOrder';
 import {framedRows} from '../framedRows';
 import {framedShares} from '../framedShares';
@@ -29,6 +30,7 @@ const fed = (table: HTMLTableElement): void => {
   framedRows.sharedWithThePage(window, market);
   framedOrdering.sharedWithThePage(window, table, market);
   framedShares.sharedWithThePage(window, table);
+  framedMenus.sharedWithThePage(window, table);
 };
 
 export const orderingBoot = {
