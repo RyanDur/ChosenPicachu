@@ -41,8 +41,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
   }, [columnsInPlace, resizeButton]);
 
   const awakened = (): void => {
-    measures.widths(measured(), order).mBind(widths => measures.floors(measured(), order)
-      .map(floors => tableActions.awoken({widths, floors})))
+    measures.sharesAndFloors(measured(), order).map(({widths, floors}) => tableActions.awoken({widths, floors}))
       .either(dispatch, () => dispatch(tableActions.sharesAsked()));
   };
   const traded = (delta: number): void => {

@@ -172,6 +172,7 @@ const SharedPieces: FC = () => {
         ...carve.unit(sharesSource, 'const withRoundingRoom = '), lines.blank,
         ...carve.unit(sharesSource, 'const floorShare = '), lines.blank,
         ...carve.unit(measuresSource, 'const floors = '), lines.blank,
+        ...carve.unit(measuresSource, 'const sharesAndFloors = '), lines.blank,
         ...carve.unit(sharesSource, 'const floorOf = ')
       ]}/></PieceCode>
       <PieceNote when={floorsWhen[world]}>How narrow a column may go. <code
@@ -182,7 +183,8 @@ const SharedPieces: FC = () => {
         so <code className="monospaced">withRoundingRoom</code> adds one
         more. <code className="monospaced">floorShare</code> takes the wider of the two, the buttons or the name with
         its padding, and turns it into a share. <code className="monospaced">floorOf</code> is the floor that is used:
-        that share, or 5% of the table when that is more.</PieceNote>
+        that share, or 5% of the table when that is more. <code className="monospaced">sharesAndFloors</code> gives a
+        handle the shares and the floors together, or nothing while a size is still missing.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[

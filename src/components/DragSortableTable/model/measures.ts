@@ -66,6 +66,12 @@ const floors = (measures: Measures, order: readonly string[]): Maybe<ColumnWidth
       .orElse(0)
   }), {}));
 
+type SharesAndFloors = {readonly widths: ColumnWidths; readonly floors: ColumnWidths};
+
+const sharesAndFloors = (measures: Measures, order: readonly string[]): Maybe<SharesAndFloors> =>
+  widths(measures, order).mBind(shareWidths =>
+    floors(measures, order).map(columnFloors => ({widths: shareWidths, floors: columnFloors})));
+
 export const measures = {
   none,
   reduce,
@@ -75,5 +81,6 @@ export const measures = {
   ofName: action('nameMeasured'),
   tableWidth,
   widths,
+  sharesAndFloors,
   floors
 };
