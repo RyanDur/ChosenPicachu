@@ -1,6 +1,7 @@
 import {FC, useId} from 'react';
 import {not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
+import {usePopoverClosing} from '@page';
 import {Choice, equalPillsLook, LegendLook, PillGlider} from '@components/PillGlider';
 import {ClockKind, clocks} from './clock';
 import {EachMoveClock} from './EachMoveClock';
@@ -19,6 +20,7 @@ export const ClockChoice: FC = () => {
   const menuId = useId();
   const titleId = useId();
   const inWords = clocks.said(clock);
+  const closesOnBackAndForward = usePopoverClosing();
   return <fieldset className="clock-choice">
     <legend className="clock-caption caption">Clock</legend>
     <button type="button" popoverTarget={menuId} disabled={not(useHydrated())}
@@ -29,7 +31,7 @@ export const ClockChoice: FC = () => {
       <span className="clock-arrow" aria-hidden="true">▾</span>
     </button>
     <section id={menuId} popover="auto" className="clock-menu card club-outlined rounded-corners lifted"
-      aria-labelledby={titleId}>
+      aria-labelledby={titleId} onBeforeToggle={closesOnBackAndForward}>
       <h4 className="clock-title serif sub-title bold" id={titleId}>Clock</h4>
       <LegendLook.Provider value="off-screen">
         <PillGlider className={classes.of(equalPillsLook, 'clock-kinds')} label="The kind of clock" name="clock"

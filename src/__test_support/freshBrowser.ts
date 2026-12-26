@@ -118,7 +118,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         wentTo: () => left.state,
         goesThroughHistoryTo: at => {
           address.dispatch(at);
-          tellsTheTabs(itself => itself === tab, new PopStateEvent('popstate'));
+          queueMicrotask(() => tellsTheTabs(itself => itself === tab, new PopStateEvent('popstate')));
         },
         origin,
         document: window.document,

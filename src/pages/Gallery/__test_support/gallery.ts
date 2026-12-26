@@ -50,10 +50,21 @@ export const galleryPage = {
     await userEvent.clear(field);
     await userEvent.type(field, `${size}{Enter}`);
   },
+  sizeInSettingsThenMoveToThePage: async (size: number): Promise<void> => {
+    const field = gallerySettingsPopover().getByRole('spinbutton', {name: 'Per page', hidden: true});
+    await userEvent.clear(field);
+    await userEvent.type(field, String(size));
+    await userEvent.click(pageInSettings());
+  },
+  opensSettings: (): Promise<void> => userEvent.click(screen.getByRole('button', {name: /^Gallery settings/})),
   pageInSettings,
   typePageInSettings: async (page: string): Promise<void> => {
     await userEvent.clear(pageInSettings());
     await userEvent.type(pageInSettings(), page);
+  },
+  sendPageInSettings: async (page: number): Promise<void> => {
+    await userEvent.clear(pageInSettings());
+    await userEvent.type(pageInSettings(), `${page}{Enter}`);
   },
   chooseMuseum: (name: string): Promise<void> =>
     userEvent.selectOptions(screen.getByRole('combobox', {name: 'Museum', hidden: true}), name),
