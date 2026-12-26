@@ -1,5 +1,5 @@
 import {ComponentProps, FC, KeyboardEvent, useState} from 'react';
-import {has, maybe, Maybe, nothing} from '@ryandur/sand';
+import {has, maybe, not, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
 import {useChessGame} from './Context';
 import {PlayedMove} from './PlayedMove';
@@ -28,36 +28,35 @@ export const MovesSoFar: FC = () => {
   const newest = moves.length - 1;
   const stepsBack = moves.length - moveShown;
   const [lastFocused, setLastFocused] = useState<{at: number; stepsBack: number}>();
-  const [sentTo, setSentTo] = useState<{at: number; times: number}>();
   const stop = maybe(lastFocused)
     .mBind(focused => maybe(focused.stepsBack === stepsBack && focused.at <= newest ? focused.at : undefined))
     .orElse(Math.max(0, moveShown - 1));
   const setStop = (at: number): void => setLastFocused({at, stepsBack});
-  const sentAt = (at: number): Maybe<number> =>
-    maybe(sentTo).mBind(sent => maybe(sent.at === at ? sent.times : undefined));
+  const sentAt = (at: number) =>
+    maybe(listOfMoves.sentTo).mBind(sent => maybe(sent.at === at ? sent : undefined));
   const moveAt = (at: number, move: MoveSaid): MoveAttributes => ({
     title: move.formal,
     tabIndex: stop === at ? 0 : -1,
-    autoFocus: sentAt(at).map(() => true).orElse(false),
+    autoFocus: sentAt(at).map(({arrived}) => not(arrived)).orElse(false),
     'aria-label': ended ? `Go to move ${at + 1}, ${nameOf(move)}` : nameOf(move),
     'aria-current': moveShown === at + 1 ? 'step' : undefined,
     marked: ended && moveShown === at + 1,
     onClick: () => goTo(at + 1)
   });
-  const keyOf = (at: number): string => sentAt(at).map(times => `move sent ${times}`).orElse('move');
+  const keyOf = (at: number): string => sentAt(at).map(({times}) => `move sent ${times}`).orElse('move');
   const keyPressed = (event: KeyboardEvent<HTMLTableSectionElement>): void => {
     (modifiers.leftToTheBrowser(event) ? nothing() : maybe(destinations[event.key])).map(destination => {
       event.preventDefault();
       const at = destination(stop, newest);
       if (at !== stop && at >= 0 && at <= newest) {
-        setSentTo({at, times: maybe(sentTo).map(({times}) => times).orElse(0) + 1});
+        listOfMoves.sends(at);
       }
     });
   };
   return <section className={classes.of('moves-so-far club-outlined focus-ringed', listOfMoves.isFollowing ? 'following' : '')}
     aria-label="Moves so far" tabIndex={has(moves) ? undefined : 0} onPointerOver={listOfMoves.endsTheFollow}
     onPointerDown={listOfMoves.endsTheFollow} onWheel={listOfMoves.endsTheFollow} onKeyDown={listOfMoves.endsTheFollow}
-    onFocus={listOfMoves.endsTheFollow}>
+    onFocus={listOfMoves.focusCameIn}>
     <table className="moves-written paragraph">
       <thead>
         <tr>
