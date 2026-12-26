@@ -18,12 +18,12 @@ if top=$(git rev-parse --show-toplevel 2>/dev/null) && cd "$top" && [ -f .githoo
   own=$(git config --get core.hooksPath)
   hooks=$(git rev-parse --git-common-dir)/hooks
   if [ -n "$own" ]; then
-    notice="core.hooksPath is $(git config --get core.hooksPath), so the pre-push check that refuses a branch behind origin/main is not installed. Before each push, run git fetch origin main && git merge-base --is-ancestor origin/main HEAD && echo current || echo behind."
+    notice="core.hooksPath is $(git config --get core.hooksPath), so the pre-push check that refuses a branch behind origin/main is not installed. Before each push, run git fetch origin main && git merge-base --is-ancestor origin/main HEAD && echo current || echo behind (before gh pr ready or gh pr create, test origin/<branch> in place of HEAD, as AGENTS.md's Testing bullet says)."
   elif [ ! -e "$hooks/pre-push" ] || grep -q 'up-to-date rule' "$hooks/pre-push"; then
     mkdir -p "$hooks" && cp .githooks/pre-push "$hooks/pre-push" && chmod +x "$hooks/pre-push" \
-      || notice="The pre-push check that refuses a branch behind origin/main could not be copied to $hooks/pre-push. Before each push, run git fetch origin main && git merge-base --is-ancestor origin/main HEAD && echo current || echo behind."
+      || notice="The pre-push check that refuses a branch behind origin/main could not be copied to $hooks/pre-push. Before each push, run git fetch origin main && git merge-base --is-ancestor origin/main HEAD && echo current || echo behind (before gh pr ready or gh pr create, test origin/<branch> in place of HEAD, as AGENTS.md's Testing bullet says)."
   else
-    notice="$hooks/pre-push is your own, so the pre-push check that refuses a branch behind origin/main is not installed. Before each push, run git fetch origin main && git merge-base --is-ancestor origin/main HEAD && echo current || echo behind."
+    notice="$hooks/pre-push is your own, so the pre-push check that refuses a branch behind origin/main is not installed. Before each push, run git fetch origin main && git merge-base --is-ancestor origin/main HEAD && echo current || echo behind (before gh pr ready or gh pr create, test origin/<branch> in place of HEAD, as AGENTS.md's Testing bullet says)."
   fi
 fi
 command -v direnv >/dev/null || tell "direnv not found, so Node is not pinned to .nvmrc. Install direnv, run direnv allow, and restart the session."
