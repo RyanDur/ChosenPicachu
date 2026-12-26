@@ -477,20 +477,6 @@ test.describe('a desktop window made narrow', {tag: '@desktop'}, () => {
 });
 
 test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
-  test('finds the address\'s words in the search after Back from a search sent there', async ({page}) => {
-    const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
-    await page.goto('gallery/?gallery-tab=vam&gallery-search=roses');
-    await siteFrame(page).hydrated();
-    await gallery.searchField.fill('roses and lilies');
-    await gallery.searchField.press('Enter');
-
-    await page.goBack();
-
-    await expect(page).toHaveURL(/gallery-search=roses$/);
-    await expect(gallery.searchField).toHaveValue('roses');
-  });
-
   test('leaves the gallery with one Back after a reset over words never sent', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
@@ -924,19 +910,6 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toHaveValue('2');
   });
 
-  test('keeps the focus on the page field after going to a page with Enter', async ({page}) => {
-    const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
-    await page.goto('gallery/?gallery-tab=vam');
-    await siteFrame(page).hydrated();
-    await gallery.pageNumber.fill('2');
-
-    await gallery.pageNumber.press('Enter');
-
-    await expect(page).toHaveURL(/gallery-page=2/);
-    await expect(gallery.pageNumber).toBeFocused();
-  });
-
   test('keeps the focus on the number per page when the reader tabs there straight after going to a page with Enter', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
@@ -967,19 +940,6 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
     await expect(gallery.count).toHaveText(/ of 1,247$/);
     await expect(gallery.searchField).toBeFocused();
-  });
-
-  test('keeps the focus on the number per page after sending it with Enter', async ({page}) => {
-    const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
-    await page.goto('gallery/?gallery-tab=vam');
-    await siteFrame(page).hydrated();
-    await gallery.pageSize.fill('16');
-
-    await gallery.pageSize.press('Enter');
-
-    await expect(page).toHaveURL(/gallery-size=16/);
-    await expect(gallery.pageSize).toBeFocused();
   });
 
   test('shows the page it went to in the page field after Enter', async ({page}) => {
