@@ -60,11 +60,12 @@
   &.equal-pills {
     --characters-in-the-longest-choice: 1;
     --pill-count: 1;
-    --least-pill: calc(var(--characters-in-the-longest-choice) * 1ch + var(--base));
+    --label-room: calc(var(--characters-in-the-longest-choice) * 1ch + var(--base));
+    --least-pill: var(--label-room);
     --one-row: calc(var(--pill-count) * var(--least-pill));
     --cramped-column: calc(50% * (1 + mod(var(--pill-count), 2)));
 
-    @media (pointer: coarse) { --least-pill: max(calc(var(--characters-in-the-longest-choice) * 1ch + var(--base)), var(--finger-reach)); }
+    @media (pointer: coarse) { --least-pill: max(var(--label-room), var(--finger-reach)); }
 
     width: auto;
     display: grid;
