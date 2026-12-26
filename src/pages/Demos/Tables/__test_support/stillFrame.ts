@@ -1,10 +1,7 @@
-import {screen} from '@testing-library/react';
 import {ReaderChoices, choicesMessage} from '../choicesMessage';
+import {vanillaFrame} from './vanillaFrame';
 
-const found = async (): Promise<HTMLIFrameElement> => {
-  const frame = await screen.findByTitle('the still table, in vanilla');
-  return frame instanceof HTMLIFrameElement ? frame : document.createElement('iframe');
-};
+const found = (): Promise<HTMLIFrameElement> => vanillaFrame.found('the still table, in vanilla');
 
 const choicesHeardBy = (frame: HTMLIFrameElement): ReaderChoices[] => {
   const heard: ReaderChoices[] = [];
