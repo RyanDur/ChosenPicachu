@@ -206,6 +206,17 @@ describe('challenging a friend from the New game card', () => {
     expect(await newGame.startHere()).toBeVisible();
   });
 
+  test('should send nothing on Enter for a name of only spaces, and say nothing once a friend is named', async () => {
+    const asked = lichessChallenge.refusedAt(lichess, 429);
+    await signIn.signsIn(true);
+    await newGame.forFriend('   {Enter}');
+
+    await newGame.forFriend('iris_mori');
+
+    expect(await newGame.said()).toBe('');
+    expect(asked).toEqual([]);
+  });
+
   test('should not send a challenge to the player’s own name', async () => {
     const asked = lichessChallenge.refusedAt(lichess, 429);
     await signIn.signsIn(true);

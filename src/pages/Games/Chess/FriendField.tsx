@@ -27,7 +27,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const isOpen = players === '2' && (isSignedIn || has(friend));
   const entered = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    if (isSignedIn) onEntered();
+    if (isSignedIn && against === 'friend') onEntered();
   };
   const typesOver = (name: string): void => {
     if (against === 'friend' && not(has(name.trim()))) choosesAnotherGame();
