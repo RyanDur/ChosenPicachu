@@ -1,31 +1,43 @@
-import type {ToggleEvent} from 'react';
-import {maybe, not} from '@ryandur/sand';
+import type {MouseEvent} from 'react';
+import {maybe, not, nothing, some} from '@ryandur/sand';
 import type {Page} from '@page';
 
-type PageParts = Pick<Page, 'getComputedStyle' | 'IntersectionObserver'>;
+type PageParts = Pick<Page, 'getComputedStyle' | 'IntersectionObserver' | 'addEventListener' | 'removeEventListener'>;
 
-const marginLeavingOutTheBars = (style: ReturnType<Page['getComputedStyle']>): string =>
-  `-${style.getPropertyValue('--bars-reach-start-length')} 0px -${style.getPropertyValue('--bars-reach-end-length')} 0px`;
+const marginLeavingOutTheBars = (reachAtTheButton: ReturnType<Page['getComputedStyle']>): string =>
+  `-${reachAtTheButton.getPropertyValue('--bars-reach-start-length')} 0px ` +
+  `-${reachAtTheButton.getPropertyValue('--bars-reach-end-length')} 0px`;
 
-const closes = (list: HTMLElement) => (entries: IntersectionObserverEntry[], watcher: IntersectionObserver): void => {
-  if (entries.slice(-1).some(latest => not(latest.isIntersecting))) {
-    list.hidePopover();
+const watches = (page: PageParts, Watcher: typeof IntersectionObserver, list: HTMLElement, button: Element): void => {
+  const watching = new AbortController();
+  const stops = (): void => {
+    watching.abort();
+    page.removeEventListener('resize', watchesTheNewReach);
     watcher.disconnect();
-  }
+  };
+  const watchesTheNewReach = (): void => {
+    stops();
+    watches(page, Watcher, list, button);
+  };
+  const watcher = new Watcher(entries => {
+    if (entries.slice(-1).some(latest => not(latest.isIntersecting))) {
+      list.hidePopover();
+      stops();
+    }
+  }, {rootMargin: marginLeavingOutTheBars(page.getComputedStyle(button))});
+  watcher.observe(button);
+  page.addEventListener('resize', watchesTheNewReach);
+  list.addEventListener('toggle', stops, {signal: watching.signal});
 };
 
-const closesOnceItsButtonLeaves = (
-  page: PageParts, {currentTarget: list, newState}: ToggleEvent<HTMLElement>
-): void => {
-  if (newState !== 'open') return;
-  const sortBy = maybe(list.closest('.words-and-button')).mBind(row => maybe(row.querySelector('.sort-by')));
-  maybe(page.IntersectionObserver).map(Watcher => sortBy.map(button => {
-    const watcher = new Watcher(closes(list), {rootMargin: marginLeavingOutTheBars(page.getComputedStyle(button))});
-    watcher.observe(button);
-    list.addEventListener('toggle', () => watcher.disconnect(), {once: true});
-  }));
+const closesOnceItsButtonLeaves = (page: PageParts, {currentTarget: button}: MouseEvent<HTMLButtonElement>): void => {
+  maybe(page.IntersectionObserver).map(Watcher => maybe(button.popoverTargetElement)
+    .mBind(list => list instanceof HTMLElement ? some(list) : nothing())
+    .map(list => list.addEventListener('toggle', ({newState}) => {
+      if (newState === 'open') watches(page, Watcher, list, button);
+    }, {once: true})));
 };
 
 export const sortList = (page: PageParts) => ({
-  closesOnceItsButtonLeaves: (event: ToggleEvent<HTMLElement>): void => closesOnceItsButtonLeaves(page, event)
+  closesOnceItsButtonLeaves: (event: MouseEvent<HTMLButtonElement>): void => closesOnceItsButtonLeaves(page, event)
 });

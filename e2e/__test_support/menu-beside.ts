@@ -20,26 +20,31 @@ export const menuBeside = (page: Page) => {
   const list = exhibit.getByRole('list', {name: 'Sort by', exact: true});
   const littlePage = exhibit.getByRole('region', {name: 'The little page', exact: true});
   const bars = siteBars(page);
-  const wheelsSortByBesideTheBars = async (past: number): Promise<BarsEdge> => {
+  const wheelsSortByBeside = async (barsEdge: () => Promise<BarsEdge>, past: number): Promise<BarsEdge> => {
     await wheelsAway(page, {
       points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
       stillToScroll: async () => {
-        const [button, edge] = await Promise.all([boxOf(sortBy), bars.edge()]);
+        const [button, edge] = await Promise.all([boxOf(sortBy), barsEdge()]);
         return edge.side === 'bottom' ? button.y - (edge.at + past) : button.y + button.height - (edge.at - past);
       }
     });
-    return bars.edge();
+    return barsEdge();
   };
-  const bringSortByTo = async (aboveTheBottom: number): Promise<void> => {
+  const bottomOfTheView = async (): Promise<number> => {
+    const edge = await bars.edge();
+    return edge.side === 'bottom' ? edge.at : inTheWindow.heightOf(page);
+  };
+  const bringSortByTo = async (aboveTheBottom: number, bottom: () => Promise<number>): Promise<void> => {
     await sortBy.scrollIntoViewIfNeeded();
     await wheelsAway(page, {
       points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
       stillToScroll: async () => {
-        const {y, height} = await boxOf(sortBy);
-        return y + height - (inTheWindow.heightOf(page) - aboveTheBottom);
+        const [{y, height}, at] = await Promise.all([boxOf(sortBy), bottom()]);
+        return y + height - (at - aboveTheBottom);
       }
     });
   };
+  const bottomOfTheWindow = async (): Promise<number> => inTheWindow.heightOf(page);
   const sortByDownTheLittlePage = async (): Promise<number> => {
     const [button, holder] = await Promise.all([boxOf(sortBy), boxOf(littlePage)]);
     return button.y - holder.y;
@@ -57,12 +62,21 @@ export const menuBeside = (page: Page) => {
     },
     openNearTheBottomOfTheWindow: async (): Promise<void> => {
       await siteFrame(page).hydrated();
-      await bringSortByTo(40);
+      await bringSortByTo(40, bottomOfTheWindow);
       await sortBy.click();
       await list.waitFor();
     },
+    openNearTheBottomOfTheView: async (): Promise<void> => {
+      await siteFrame(page).hydrated();
+      await bringSortByTo(aFewPixels, bottomOfTheView);
+      // Playwright's click in Firefox first scrolls a button that sits inside the root's scroll-padding
+      const {x, y, width, height} = await boxOf(sortBy);
+      await page.mouse.click(x + width / 2, y + height / 2);
+      await list.waitFor();
+    },
     openWithRoomBelow: async (): Promise<void> => {
-      await bringSortByTo(300);
+      await siteFrame(page).hydrated();
+      await bringSortByTo(300, bottomOfTheWindow);
       await sortBy.click();
       await list.waitFor();
     },
@@ -80,12 +94,20 @@ export const menuBeside = (page: Page) => {
       });
     },
     wheelsSortByUnderTheSiteBars: async (): Promise<void> => {
-      await wheelsSortByBesideTheBars(aFewPixels);
+      await wheelsSortByBeside(bars.edge, aFewPixels);
+    },
+    wheelsSortByUnderTheBarsAbove: async (): Promise<void> => {
+      await sortBy.scrollIntoViewIfNeeded();
+      await wheelsSortByBeside(bars.edgeAbove, aFewPixels);
+    },
+    resizesTheWindowTo: async (size: {readonly width: number; readonly height: number}): Promise<void> => {
+      await page.setViewportSize(size);
+      await twoFramesLater(page);
     },
     opensWithAStripOfSortByBesideTheBars: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       await sortBy.scrollIntoViewIfNeeded();
-      const {side} = await wheelsSortByBesideTheBars(-aStripOfTheButton);
+      const {side} = await wheelsSortByBeside(bars.edge, -aStripOfTheButton);
       const {x, y, width, height} = await boxOf(sortBy);
       await page.mouse.click(x + width / 2, side === 'top' ? y + height - aPressInsideTheStrip : y + aPressInsideTheStrip);
       await list.waitFor();

@@ -1,4 +1,5 @@
-/* the bars' reach worked out as a length on the root, so script can read it in px */
+/* getComputedStyle returns an unregistered custom property as text, its calc() and em still to work out, and
+   IntersectionObserver's rootMargin reads only px or % */
 @property --bars-reach-start-length {
   syntax: '<length>';
   inherits: true;
