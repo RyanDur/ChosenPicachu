@@ -15,7 +15,7 @@ import sheet from './BannerAtTheWindowsEdge.css?sample';
 import surfaceSheet from '../../../styles/surface.css?sample';
 import timingCss from '../../../styles/timing.css?sample';
 import './ZIndexDemo.css';
-import {useFocusHandOff} from '../useFocusHandOff';
+import {useFocusHandOff} from './useFocusHandOff';
 import '../LittleWindow.css';
 import './BannerAtTheWindowsEdge.css';
 import '@pages/Demos/LittleButton.css';
