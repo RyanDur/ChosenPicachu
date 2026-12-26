@@ -1,5 +1,4 @@
 .the-pile {
-    .pile-steps { container-type: inline-size; }
 
     .flow-drawing {
         > * {
