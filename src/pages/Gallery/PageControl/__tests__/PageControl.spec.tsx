@@ -7,6 +7,17 @@ import {setupAICEveryPage, galleryWall} from '@pages/Gallery/__test_support';
 import {pageControl} from '@pages/Gallery/PageControl/__test_support';
 
 describe('The page controls', () => {
+  test('a page typed and left unsent gives way to the address\'s page on Back', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp cameFrom={`${Paths.artGallery}?gallery-page=3`} at={`${Paths.artGallery}?gallery-page=2`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typePage('5');
+
+    await appAddress.back();
+
+    await waitFor(() => expect(pageControl.pageField()).toHaveValue(3));
+  });
+
   describe('going to a specific page', () => {
     test('after going to a page, the page field holds that page', async () => {
       setupAICEveryPage(aicArtResponse);

@@ -5,12 +5,23 @@ import {render, waitFor} from '@testing-library/react';
 import {Source} from '@pages/Gallery/source';
 import {faker} from '@faker-js/faker';
 import {Paths} from '@navigation';
-import {heldAICSuggestions, requestsAsked} from '@pages/Gallery/__test_support';
+import {galleryWall, heldAICSuggestions, requestsAsked, setupAICEveryPage} from '@pages/Gallery/__test_support';
 import {searchPage} from '@pages/Gallery/Search/__test_support';
-import {aicSuggestionsOf} from '@pages/Gallery/__test_support/fixtures';
+import {aicArtResponse, aicSuggestionsOf} from '@pages/Gallery/__test_support/fixtures';
 import {HTTPError} from '@transport';
 
 describe('search', () => {
+  test('words typed and left unsent give way to the address\'s words on Back', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp cameFrom={`${Paths.artGallery}?gallery-search=tulips`} at={`${Paths.artGallery}?gallery-search=roses`}/>);
+    await galleryWall.framesAppear();
+    await searchPage.bar.type(' and lilies');
+
+    await appAddress.back();
+
+    await waitFor(() => expect(searchPage.bar.query()).toHaveValue('tulips'));
+  });
+
   const searchWord = faker.lorem.word().toUpperCase();
   beforeEach(() => {
     anyRequestRespondsWith(JSON.stringify(aicSuggestionsOf([searchWord])));
