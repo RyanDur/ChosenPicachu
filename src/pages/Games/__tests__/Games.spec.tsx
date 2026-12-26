@@ -335,6 +335,29 @@ describe('the chess board', () => {
     expect(await chessBoard.holdsFocus()).toBe(false);
   });
 
+  test('should keep the square that has the focus when an arrow key presses against the board’s edge', async () => {
+    openAChessGame();
+    await chessBoard.tabInto();
+    await chessBoard.stepToTheEdge('ArrowLeft');
+    const atTheEdge = chessBoard.withTheFocus();
+
+    await chessBoard.step('ArrowLeft');
+
+    expect(chessBoard.withTheFocus()).toBe(atTheEdge);
+  });
+
+  test('should keep the square an arrow key leaves, after an arrow key brought the focus to it', async () => {
+    openAChessGame();
+    await chessBoard.tabInto();
+    await chessBoard.step('ArrowDown');
+    await chessBoard.step('ArrowUp');
+    const left = await chessBoard.square('e2');
+
+    await chessBoard.step('ArrowDown');
+
+    expect(await chessBoard.square('e2')).toBe(left);
+  });
+
   test('should move the reader’s place to the next square with an arrow key', async () => {
     openAChessGame();
     await chessBoard.tabInto();

@@ -1,17 +1,24 @@
-import {FC} from 'react';
-import {has} from '@ryandur/sand';
+import {FC, useEffect, useRef} from 'react';
+import {has, maybe} from '@ryandur/sand';
 import {BackThroughTheGame} from './BackThroughTheGame';
 import {useChessGame} from './Context';
 import {DrawOffer} from './DrawOffer';
 import {GameMenu} from './GameMenu';
 import {gameSetUp} from './gameSetUp';
 import {MenuChoiceContext} from './menuChoice';
+import {movesInTheList} from './movesInTheList';
 import {MovesSoFar} from './MovesSoFar';
 import './MovesCard.css';
 
 export const MovesCard: FC = () => {
-  const {kind, played, movesMadeHere, reading, moveShown, warned, draw} = useChessGame();
-  return <section className="moves-card card club-outlined rounded-corners"
+  const {kind, played, movesMadeHere, reading, moveShown, playing, warned, draw} = useChessGame();
+  const movesCard = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    maybe(playing ? movesCard.current : undefined).map(card => movesInTheList.bringsIntoView(card, moveShown));
+  }, [playing, moveShown]);
+
+  return <section ref={movesCard} className="moves-card card club-outlined rounded-corners"
     aria-labelledby="chess-moves-name">
     <header className="moves-card-head">
       <h3><span id="chess-moves-name" className="serif sub-title bold">Moves</span>{reading.hasEnded() &&

@@ -16,9 +16,9 @@ type Sent = {
   readonly whyNot?: WhyNotSaid;
 };
 
-export type Saying = {readonly typed: string; readonly sent?: Sent};
+export type Saying = {readonly typed: string; readonly linesSent: number; readonly sent?: Sent};
 
-const nothingSaid: Saying = {typed: ''};
+const nothingSaid: Saying = {typed: '', linesSent: 0};
 
 const typing = (held: Saying, typed: string): Saying => ({...held, typed});
 
@@ -34,7 +34,7 @@ const countedIn = (chat: Chat, words: string): Counted =>
 const lineAfter = (chat: Chat, words: string): LineSent => ({words, counted: countedIn(chat, words)});
 
 const sending = (held: Saying, line: LineSent): Saying =>
-  ({...held, sent: {line, counted: line.counted, stands: 'out'}});
+  ({...held, linesSent: held.linesSent + 1, sent: {line, counted: line.counted, stands: 'out'}});
 
 // Lichess's answer to one line can come after that line did, when the next is already out
 const answered = (held: Saying, {line, ...told}: Omit<Sent, 'counted'>): Saying => maybe(held.sent)
@@ -69,7 +69,9 @@ const lookedFor = ({sent}: Saying): Maybe<Sent> => maybe(sent)
 
 const heard = (held: Saying, chat: Chat): Saying => lookedFor(held).map((sent): Saying => {
   if (isTheFirstWhole(chat, sent)) return {...held, sent: {...sent, counted: countedIn(chat, sent.line.words)}};
-  return isArrivedIn(chat, sent) ? {typed: held.typed.trim() === sent.line.words ? '' : held.typed} : held;
+  return isArrivedIn(chat, sent)
+    ? {typed: held.typed.trim() === sent.line.words ? '' : held.typed, linesSent: held.linesSent}
+    : held;
 }).orElse(held);
 
 const isOut = ({sent}: Saying): boolean => maybe(sent).map(({stands}) => stands !== 'notSaid').orElse(false);

@@ -1,6 +1,6 @@
 import {ComponentProps, FC, KeyboardEvent, useState} from 'react';
-import {has, maybe, not, nothing} from '@ryandur/sand';
-import {classes, modifiers} from '@components';
+import {has, maybe, nothing} from '@ryandur/sand';
+import {modifiers} from '@components';
 import {useChessGame} from './Context';
 import {PlayedMove} from './PlayedMove';
 import './MovesSoFar.css';
@@ -32,18 +32,14 @@ export const MovesSoFar: FC = () => {
     .mBind(focused => maybe(focused.stepsBack === stepsBack && focused.at <= newest ? focused.at : undefined))
     .orElse(Math.max(0, moveShown - 1));
   const setStop = (at: number): void => setLastFocused({at, stepsBack});
-  const sentAt = (at: number) =>
-    maybe(listOfMoves.sentTo).mBind(sent => maybe(sent.at === at ? sent : undefined));
   const moveAt = (at: number, move: MoveSaid): MoveAttributes => ({
     title: move.formal,
     tabIndex: stop === at ? 0 : -1,
-    autoFocus: sentAt(at).map(({arrived}) => not(arrived)).orElse(false),
+    autoFocus: listOfMoves.on(at).takesTheFocus(),
     'aria-label': ended ? `Go to move ${at + 1}, ${nameOf(move)}` : nameOf(move),
     'aria-current': moveShown === at + 1 ? 'step' : undefined,
-    marked: ended && moveShown === at + 1,
     onClick: () => goTo(at + 1)
   });
-  const keyOf = (at: number): string => sentAt(at).map(({times}) => `move sent ${times}`).orElse('move');
   const keyPressed = (event: KeyboardEvent<HTMLTableSectionElement>): void => {
     (modifiers.leftToTheBrowser(event) ? nothing() : maybe(destinations[event.key])).map(destination => {
       event.preventDefault();
@@ -53,10 +49,8 @@ export const MovesSoFar: FC = () => {
       }
     });
   };
-  return <section className={classes.of('moves-so-far club-outlined focus-ringed', listOfMoves.isFollowing ? 'following' : '')}
-    aria-label="Moves so far" tabIndex={has(moves) ? undefined : 0} onPointerOver={listOfMoves.endsTheFollow}
-    onPointerDown={listOfMoves.endsTheFollow} onWheel={listOfMoves.endsTheFollow} onKeyDown={listOfMoves.endsTheFollow}
-    onFocus={listOfMoves.focusCameIn}>
+  return <section className="moves-so-far club-outlined focus-ringed" aria-label="Moves so far"
+    tabIndex={has(moves) ? undefined : 0} onFocus={listOfMoves.focusCameIn}>
     <table className="moves-written paragraph">
       <thead>
         <tr>
@@ -72,11 +66,15 @@ export const MovesSoFar: FC = () => {
           return <tr key={moveNumber}>
             <th scope="row" className="move-number muted-ink">{moveNumber}</th>
             <td className="move-written" onFocus={() => setStop(whiteAt)}>
-              <PlayedMove key={keyOf(whiteAt)} {...moveAt(whiteAt, white)}>{white.notation}</PlayedMove>
+              <PlayedMove key={listOfMoves.on(whiteAt).focusKey()} {...moveAt(whiteAt, white)}>
+                {white.notation}
+              </PlayedMove>
             </td>
             <td className="move-written" onFocus={() => setStop(blackAt)}>
               {whenBlackMoved(black =>
-                <PlayedMove key={keyOf(blackAt)} {...moveAt(blackAt, black)}>{black.notation}</PlayedMove>)}
+                <PlayedMove key={listOfMoves.on(blackAt).focusKey()} {...moveAt(blackAt, black)}>
+                  {black.notation}
+                </PlayedMove>)}
             </td>
           </tr>;
         })}

@@ -106,9 +106,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
       store.dispatch(game.slid());
     },
     listOfMoves: {
-      ...list,
-      follows: () => dispatchList(movesList.followed()),
-      endsTheFollow: () => dispatchList(movesList.followEnded()),
+      on: (at: number) => movesList.on(list, at),
       sends: (at: number) => dispatchList(movesList.sent({at})),
       focusCameIn: () => dispatchList(movesList.focusCameIn())
     },

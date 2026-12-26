@@ -16,6 +16,7 @@ import {MovesCard} from './MovesCard';
 import {GameChat} from './GameChat';
 import {gameDetailsId} from './gameDetailsId';
 import {chessPlaces} from './chessPlaces';
+import {useListFollowingSteps} from './useListFollowingSteps';
 import './GameDetails.css';
 import './ChessGame.css';
 
@@ -28,12 +29,16 @@ const keepsTheFocus = ({currentTarget: chess, target}: SyntheticEvent<HTMLElemen
 
 export const ChessGame: FC = () => {
   const {kind, played, heard, dispatch} = useChessGame();
+  const followsTheStep = useListFollowingSteps();
   const takesTheMoveBack = (): void => {
     maybe(played.promoting).map(() => dispatch(game.letGo()));
   };
   return <section className={classes.of('chess-game', gameSetUp.namesAround(kind))}
     id={chessPlaces.gameRegion} tabIndex={-1} aria-label={gameSetUp.gameNamed(kind)}
-    onClick={keepsTheFocus}>
+    onClick={event => {
+      followsTheStep(event);
+      keepsTheFocus(event);
+    }} onChange={followsTheStep}>
     <ChessSides/>
     <ChessBoard/>
     <StepThroughTheGame/>
