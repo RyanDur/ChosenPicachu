@@ -283,9 +283,13 @@ const stateInAReducer = {
       'VariableDeclarator[id.type="ObjectPattern"][init.type="Identifier"]': declarator => {
         if (not(namespaces.has(declarator.init.name))) return;
         declarator.id.properties
-          .filter(property => property.type === 'Property' && nameOf(property.key, property.computed) === 'useState'
-            && property.value.type === 'Identifier')
-          .forEach(property => names.add(property.value.name));
+          .filter(property => property.type === 'Property' && nameOf(property.key, property.computed) === 'useState')
+          .map(property => property.value.type === 'AssignmentPattern' ? property.value.left : property.value)
+          .filter(bound => bound.type === 'Identifier')
+          .forEach(bound => names.add(bound.name));
+      },
+      'VariableDeclarator[id.type="Identifier"][init.type="Identifier"]': declarator => {
+        if (namespaces.has(declarator.init.name)) namespaces.add(declarator.id.name);
       },
       CallExpression: call => {
         const {callee} = call;

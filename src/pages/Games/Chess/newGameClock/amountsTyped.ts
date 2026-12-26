@@ -14,9 +14,12 @@ type LimitsMet = {readonly time: LimitOnTime; readonly added: LimitOnAdded};
 
 export type TypedAmount = 'games-time' | 'games-added';
 
+type Unwritten = Partial<Pick<ClockChoices, TypedAmount>>;
+
 type AmountsTyped = {
   readonly visit: string;
-  readonly unwritten?: Partial<Pick<ClockChoices, TypedAmount>>;
+  readonly unwritten?: Unwritten;
+  readonly wrote?: Unwritten;
   readonly emptied: readonly TypedAmount[];
   readonly limitsMet: LimitsMet;
 };
@@ -26,6 +29,7 @@ type AmountsTypedChange =
   | {readonly type: 'addedTyped'; readonly typed: number}
   | {readonly type: 'amountEmptied'; readonly amount: TypedAmount}
   | {readonly type: 'fieldLeft'}
+  | {readonly type: 'written'}
   | {readonly type: 'addressChanged'; readonly visit: string; readonly shown: ClockChoices}
   | {readonly type: 'limitsCleared'};
 
@@ -54,8 +58,8 @@ const limitsStillShown = ({time, added}: LimitsMet, shown: ClockChoices): Limits
 
 const typedAmounts: readonly TypedAmount[] = ['games-time', 'games-added'];
 
-const isOwnWrite = ({unwritten}: AmountsTyped, shown: ClockChoices): boolean => has(unwritten)
-  && typedAmounts.every(amount => maybe(unwritten[amount]).map(value => value === shown[amount]).orElse(true));
+const isOwnWrite = ({wrote}: AmountsTyped, shown: ClockChoices): boolean => has(wrote)
+  && typedAmounts.every(amount => maybe(wrote[amount]).map(amountWritten => amountWritten === shown[amount]).orElse(true));
 
 const nothingAdded = (amounts: AmountsTyped): AmountsTyped => ({
   ...amounts,
@@ -63,8 +67,14 @@ const nothingAdded = (amounts: AmountsTyped): AmountsTyped => ({
   limitsMet: {...amounts.limitsMet, added: 'none'}
 });
 
+const theAddressesTime = (amounts: AmountsTyped): AmountsTyped => ({
+  ...amounts,
+  unwritten: maybe(amounts.unwritten?.['games-added']).map((added): Unwritten => ({'games-added': added})).orElse({}),
+  limitsMet: {...amounts.limitsMet, time: noLimits.time}
+});
+
 const emptiedCountsAs: Record<TypedAmount, (amounts: AmountsTyped) => AmountsTyped> = {
-  'games-time': amounts => amounts,
+  'games-time': theAddressesTime,
   'games-added': nothingAdded
 };
 
@@ -84,6 +94,7 @@ const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
   amountEmptied: (amounts, {amount}): AmountsTyped =>
     emptiedCountsAs[amount]({...amounts, emptied: [...filledIn(amounts.emptied, amount), amount]}),
   fieldLeft: (amounts): AmountsTyped => ({...amounts, emptied: []}),
+  written: (amounts): AmountsTyped => ({...amounts, wrote: amounts.unwritten}),
   addressChanged: (amounts, {visit, shown}): AmountsTyped =>
     ({
       visit,
@@ -101,6 +112,7 @@ const addressChanged = change('addressChanged');
 const limitsCleared = change('limitsCleared');
 const amountEmptied = change('amountEmptied');
 const fieldLeft = change('fieldLeft');
+const written = change('written');
 
 const timeSaid = (limit: LimitOnTime): string => unions.caseOf(limit, {
   none: (): string => '',
@@ -118,5 +130,5 @@ const limitsSaid = ({limitsMet: {time, added}}: AmountsTyped): string =>
   [timeSaid(time), addedSaid[added]].filter(said => has(said)).join(' ');
 
 export const amountsTyped = {
-  initial, reduce, timeTyped, addedTyped, amountEmptied, fieldLeft, addressChanged, limitsCleared, limitsSaid
+  initial, reduce, timeTyped, addedTyped, amountEmptied, fieldLeft, written, addressChanged, limitsCleared, limitsSaid
 };

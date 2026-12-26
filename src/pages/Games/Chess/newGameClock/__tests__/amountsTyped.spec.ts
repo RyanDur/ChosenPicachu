@@ -35,11 +35,30 @@ describe('an amount the player empties', () => {
   });
 
   test('should stay empty when its own write replaces the address', () => {
-    const addedEmptied = amountsTyped.reduce(amountsTyped.reduce(first, amountsTyped.addedTyped({typed: 0})),
-      amountsTyped.amountEmptied({amount: 'games-added'}));
+    const addedEmptied = amountsTyped.reduce(first, amountsTyped.amountEmptied({amount: 'games-added'}));
+    const wrote = amountsTyped.reduce(addedEmptied, amountsTyped.written());
     const written = {...shown, 'games-added': 0};
-    expect(amountsTyped.reduce(addedEmptied, amountsTyped.addressChanged({visit: 'visit-2', shown: written})).emptied)
+    expect(amountsTyped.reduce(wrote, amountsTyped.addressChanged({visit: 'visit-2', shown: written})).emptied)
       .toEqual(['games-added']);
+  });
+
+  test('should fill again when another address happens to hold what was typed', () => {
+    const addedEmptied = amountsTyped.reduce(first, amountsTyped.amountEmptied({amount: 'games-added'}));
+    const elsewhere = {...shown, 'games-added': 0};
+    expect(amountsTyped.reduce(addedEmptied, amountsTyped.addressChanged({visit: 'visit-2', shown: elsewhere})).emptied)
+      .toEqual([]);
+  });
+
+  test('should count an emptied time as the time the address holds', () => {
+    const typed = amountsTyped.reduce(first, amountsTyped.timeTyped({unit: 'minutes', typed: 1}));
+    expect(amountsTyped.reduce(typed, amountsTyped.amountEmptied({amount: 'games-time'})).unwritten?.['games-time'])
+      .toBeUndefined();
+  });
+
+  test('should take away the limit an emptied time had met', () => {
+    const typed = amountsTyped.reduce(first, amountsTyped.timeTyped({unit: 'minutes', typed: 999}));
+    expect(amountsTyped.reduce(typed, amountsTyped.amountEmptied({amount: 'games-time'})).limitsMet.time)
+      .toEqual({type: 'none'});
   });
 
   test('should fill again when the player goes to another address', () => {

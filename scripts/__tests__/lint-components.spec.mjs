@@ -197,5 +197,16 @@ tester.run('state-in-a-reducer', components.rules['state-in-a-reducer'], {
       code: "import * as Kit from 'react';\nconst [n, setN] = Kit.useState(0);",
       errors: [{messageId: 'changed'}]
     }
+ ,
+    {
+      name: 'should refuse useState reached through another name for React',
+      code: `${reactItself}\nconst kit = React;\nconst [n, setN] = kit.useState(0);`,
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState taken out of React with a default',
+      code: `${reactItself}\nconst {useState: use = fallback} = React;\nconst [n, setN] = use(0);`,
+      errors: [{messageId: 'changed'}]
+    }
   ]
 });

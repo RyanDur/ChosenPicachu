@@ -18,7 +18,10 @@ export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
   const chosen: ClockChoices = {...written, ...unwritten};
 
   const writes = (): void => {
-    if (settledAt(location)) maybe(unwritten).map(replaces);
+    if (settledAt(location)) maybe(unwritten).map(choices => {
+      dispatch(amountsTyped.written());
+      replaces(choices);
+    });
   };
   useWrittenOnceStill(writes, unwritten);
 
