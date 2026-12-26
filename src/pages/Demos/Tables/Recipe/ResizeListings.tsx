@@ -13,6 +13,13 @@ import {
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
 import sharesSource from '@components/DragSortableTable/model/shares.ts?sample';
+import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
+import ownSizesSource from '@components/DragSortableTable/model/ownSizes.ts?sample';
+import selfMeasuresSource from '@components/DragSortableTable/selfMeasures.ts?sample';
+import selfMeasuredSource from '@components/DragSortableTable/useSelfMeasured.ts?sample';
+import tableMeasuresPath from '@components/DragSortableTable/useTableMeasures.ts?path';
+import sortMenuPath from '@components/DragSortableTable/SortMenu.tsx?path';
+import measuredTableSource from '../Frame/Vanilla/table/measuredTable.ts?sample';
 import stateSource from '@components/DragSortableTable/model/table-state.ts?sample';
 import modifiersSource from '@components/modifiers.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
@@ -51,16 +58,68 @@ const awakenCalled: Record<World, ReactNode> = {
   vanilla: <><code className="monospaced">awaken</code> is what a handle calls.</>
 };
 
+const sizesTaken: Record<World, ReactNode> = {
+  react: <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(selfMeasuresSource, 'const watched = '), lines.blank,
+      ...carve.unit(selfMeasuresSource, 'const header = '), lines.blank,
+      ...carve.unit(selfMeasuredSource, 'export const useSelfMeasured')
+    ]}/></PieceCode>
+    <PieceNote when="Runs when the part is first drawn, and again each time its size changes.">Each part measures
+      itself. A callback ref is a function React calls with the element once it is on the page. <code
+      className="monospaced">useSelfMeasured</code> hands one back,
+      and <code className="monospaced">watched</code> gives the element
+      a <code className="monospaced">ResizeObserver</code>, which the browser calls whenever the element’s size changes.
+      Each call sends the new size to the table’s measures store, a second store beside the one that holds a drag. The
+      ref returns a function, and React calls it when the element leaves the page, so the observer stops. The header,
+      its name, its sort button and its handle each measure themselves this way.</PieceNote>
+  </Piece>,
+  vanilla: <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(measuredTableSource, 'const controls = '), lines.blank,
+      ...carve.unit(measuredTableSource, 'const nameWidth = '), lines.blank,
+      ...carve.unit(measuredTableSource, 'const of = ')
+    ]}/></PieceCode>
+    <PieceNote when={'Runs each time the trader focuses or presses a handle, on every arrow key, and when a link ' +
+      'brings shares.'}>The script measures the table when it needs the
+      sizes. <code className="monospaced">of</code> takes the headers in the order they stand and asks each for its
+      sizes: the header, the name beside its buttons, and the
+      buttons. <code className="monospaced">controls</code> tells the two buttons apart by the handle’s <code
+        className="monospaced">data-resize-handle</code> attribute. The answer has the same shape as the React world’s
+      measures store, so both worlds share the arithmetic that follows.</PieceNote>
+  </Piece>
+};
+
 const SharedPieces: FC = () => {
   const {world} = useControls();
   return <>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(sharesSource, 'const measuredWidths = ')}/></PieceCode>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(ownSizesSource, 'const pixels = '), lines.blank,
+        ...carve.unit(ownSizesSource, 'const header = '), lines.blank,
+        ...carve.unit(ownSizesSource, 'const width = '), lines.blank,
+        ...carve.unit(ownSizesSource, 'const nameWidth = ')
+      ]}/></PieceCode>
+      <PieceNote when="Runs each time a header, its name or one of its buttons is measured.">What a header reports
+        about itself. <code className="monospaced">getBoundingClientRect</code> asks the browser how big a box
+        is. <code className="monospaced">header</code> takes the header’s width, and reads its padding and borders
+        from <code className="monospaced">getComputedStyle</code>, the values in force once every rule
+        applies. <code className="monospaced">width</code> is the width of one button. <code
+        className="monospaced">nameWidth</code> is the name’s <code className="monospaced">scrollWidth</code>: how wide
+        the name is when none of it is cut off, even while the column shows less of it.</PieceNote>
+    </Piece>
+    {sizesTaken[world]}
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(measuresSource, 'const headerWidth = '), lines.blank,
+        ...carve.unit(measuresSource, 'const totalWidth = '), lines.blank,
+        ...carve.unit(measuresSource, 'const widths = ')
+      ]}/></PieceCode>
       <PieceNote when={'The answer is kept the first time the trader focuses or presses a handle while the store has ' +
-        'no shares.'}>The first measurement. It asks the browser how wide each header is and turns each width into a
-        share: a percentage of all of them together. Until the store has shares, from here or from a link that carries
-        them, the widths are the style sheet’s, and the script knows none of them. A share still fits when the window
-        changes size. Widths in pixels would no longer add up to the table.</PieceNote>
+        'no shares.'}>The first measurement as shares. <code className="monospaced">widths</code> turns each header’s
+        width into a share: a percentage of all of them together. Until the store has shares, from here or from a link
+        that carries them, the widths are the style sheet’s, and the script knows none of them. A share still fits when
+        the window changes size. Widths in pixels would no longer add up to the table.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -89,20 +148,19 @@ const SharedPieces: FC = () => {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(sharesSource, 'const SLIMMEST'), lines.blank,
-        ...carve.unit(sharesSource, 'const controlsWidth = '), lines.blank,
-        ...carve.unit(sharesSource, 'const paddedWidth = '), lines.blank,
+        ...carve.unit(measuresSource, 'const controlsWidth = '), lines.blank,
         ...carve.unit(sharesSource, 'const withRoundingRoom = '), lines.blank,
-        ...carve.unit(sharesSource, 'const nameWidth = '), lines.blank,
         ...carve.unit(sharesSource, 'const floorShare = '), lines.blank,
-        ...carve.unit(sharesSource, 'const measuredFloors = '), lines.blank,
+        ...carve.unit(measuresSource, 'const floors = '), lines.blank,
         ...carve.unit(sharesSource, 'const floorOf = ')
       ]}/></PieceCode>
-      <PieceNote when={'measuredFloors runs each time the trader focuses or presses a handle, on every arrow key, and ' +
+      <PieceNote when={'floors runs each time the trader focuses or presses a handle, on every arrow key, and ' +
         'when a link brings shares. floorOf runs on every trade.'}>How narrow a column may go. <code
-          className="monospaced">controlsWidth</code> adds up the buttons in a header and its two borders. <code
-          className="monospaced">paddedWidth</code> adds up the header’s padding and its borders, and <code
-          className="monospaced">nameWidth</code> is how wide the column’s name is when none of it is cut off. The
-        browser rounds that width to a whole pixel, so <code className="monospaced">withRoundingRoom</code> adds one
+          className="monospaced">controlsWidth</code> adds up the widths of a header’s buttons, and <code
+          className="monospaced">floors</code> adds the header’s borders. Those borders and the padding come from <code
+          className="monospaced">header</code> above, and the name’s width from <code
+          className="monospaced">nameWidth</code>. The browser rounds that width to a whole pixel,
+        so <code className="monospaced">withRoundingRoom</code> adds one
         more. <code className="monospaced">floorShare</code> takes the wider of the two, the buttons or the name with
         its padding, and turns it into a share. <code className="monospaced">floorOf</code> is the floor that is used:
         that share, or 5% of the table when that is more.</PieceNote>
@@ -186,19 +244,24 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.between(handleSource, 'export const ResizeHandle', 'onLostPointerCapture={release}/>;\n};')
       ]}/></PieceCode>
-      <PieceNote when="Drawn once for each header. The listeners run on focus, press, move, release and key.">The
+      <PieceNote when={'Drawn once for each header. The listeners run on focus, press, move, release and key, and the ' +
+        'check runs each time the columns change places.'}>The
         handle, <code
-        className="monospaced">ResizeHandle</code>. It is a button, so it takes the focus and has a name. Safari’s
-        Tab key passes over a button that has no tabindex, so the handle writes one. On focus it measures, so the arrow
-        keys have shares to trade. On <code className="monospaced">pointerdown</code> it
-        stops the press from reaching the header, which would lift the column, then keeps the pointer with <code
-        className="monospaced">setPointerCapture</code>, measures, and records the grip. While it is held, each move
-        dispatches <code className="monospaced">handleDragged</code>. Letting go, a cancelled pointer and a lost capture
-        all end the resize the same way, and so does a move with no button down, which means the button came up where
-        the handle could not hear it. When a column moves while its handle is held, React moves the header, and the
-        browser may never tell the handle that the move took its pointer. So once the move is drawn, the held handle
-        asks whether it still has the pointer, and ends the resize if it does not. Every dispatch goes to the table’s
-        own store.</PieceNote>
+          className="monospaced">ResizeHandle</code>. It is a button, so it takes the focus and has a name. Its callback
+        ref, <code
+          className="monospaced">ownHandle</code>, keeps the button for the check below and measures the handle’s width
+        the way the other parts do. Safari’s
+        Tab key passes over a button that has no tabindex, so the handle writes one. On focus it turns the sizes in the
+        measures store into shares, so the arrow keys have shares to trade.
+        On <code className="monospaced">pointerdown</code> it stops the press from reaching the header, which would lift
+        the column, then keeps the pointer with <code
+          className="monospaced">setPointerCapture</code>, takes the shares, and records the grip. While it is held,
+        each move dispatches <code className="monospaced">handleDragged</code>. Letting go, a cancelled pointer and a
+        lost capture all end the resize the same way, and so does a move with no button down, which means the button
+        came up where the handle could not hear it. When a column moves while its handle is held, React moves the
+        header, and the browser may never tell the handle that the move took its pointer. So once the move is drawn, the
+        held handle asks whether it still has the pointer, and ends the resize if it does not. Every dispatch goes to
+        the table’s own store.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -318,17 +381,19 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
   </Piece>
 </AnnotatedListing>;
 
-const sharedCode = [sharesSource, stateSource, reducerSource, reducersSource, modifiersSource, reportSource]
-  .map(({path}) => path);
+const sharedCode = [
+  sharesSource, measuresSource, ownSizesSource, stateSource, reducerSource, reducersSource, modifiersSource,
+  reportSource
+].map(({path}) => path);
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, handleSource.path, resizeDispatchSource.path,
-    useResizeDispatchPath, sharesKeptSource.path, columnSharesHookPath, sharesTraversedPath, columnSharesPath,
-    widenedColumnsTablePath, inItsWorldPath, draggableColumnPath, columnSource.path, looksSource.path, tableCss.path,
-    stillCssPath],
-  vanilla: [...sharedCode, frameHandleSource.path, frameResizeSource.path, framePartsPath, eagerSource.path,
-    framedSharesSource.path, chosenSharesPath, columnsResizedMessagePath, sharesForgottenMessagePath, columnSharesPath,
-    inItsWorldPath, tableFramePath, columnSharesHookPath, tableCss.path, stillCssPath,
+  react: [...sharedCode, handleSource.path, selfMeasuresSource.path, selfMeasuredSource.path, tableMeasuresPath,
+    sortMenuPath, resizeDispatchSource.path, useResizeDispatchPath, sharesKeptSource.path, columnSharesHookPath,
+    sharesTraversedPath, columnSharesPath, widenedColumnsTablePath, inItsWorldPath, draggableColumnPath,
+    columnSource.path, looksSource.path, tableCss.path, stillCssPath],
+  vanilla: [...sharedCode, frameHandleSource.path, measuredTableSource.path, frameResizeSource.path, framePartsPath,
+    eagerSource.path, framedSharesSource.path, chosenSharesPath, columnsResizedMessagePath, sharesForgottenMessagePath,
+    columnSharesPath, inItsWorldPath, tableFramePath, columnSharesHookPath, tableCss.path, stillCssPath,
     frameHtml.path]
 };
 
