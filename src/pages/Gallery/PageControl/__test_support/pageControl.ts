@@ -20,6 +20,7 @@ export const pageControl = {
   }),
   typePage: (page: string): Promise<void> => typedOver(pageField(), page),
   rubOutPage: (): Promise<void> => userEvent.clear(pageField()),
+  sendWithEnter: (): Promise<void> => userEvent.type(pageField(), '{Enter}'),
   typeSize: (size: string): Promise<void> => typedOver(sizeField(), size),
   go: (): Promise<void> => userEvent.click(galleryRegions.settings().getByRole('button', {name: 'Go'})),
   nextPage: (): Promise<void> => userEvent.click(screen.getByRole('link', {name: 'next page'}))

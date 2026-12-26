@@ -95,6 +95,21 @@ describe('The page controls', () => {
     await waitFor(() => expect(pageControl.pageField()).toHaveValue(4));
   });
 
+  test('a page sent with Enter takes the focus back once, and Back leaves the page field unfocused', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp cameFrom={`${Paths.artGallery}?gallery-page=2`} at={`${Paths.artGallery}?gallery-page=3`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typePage('5');
+    await pageControl.sendWithEnter();
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-page=5'));
+    await waitFor(() => expect(pageControl.pageField()).toHaveFocus());
+
+    await appAddress.back();
+
+    await pageControl.pageFieldHolds(3);
+    expect(pageControl.pageField()).not.toHaveFocus();
+  });
+
   describe('changing the number of elements', () => {
     it('should allow the user to change the elements per page', async () => {
       setupAICEveryPage(aicArtResponse);

@@ -3,11 +3,11 @@ import {NavigationType, useLocation, useNavigationType} from 'react-router';
 import {maybe, nothing} from '@ryandur/sand';
 import * as schema from 'schemawax';
 
-type Form = 'search' | 'pages';
+type Form = 'search';
 
 type Moves = {readonly locationKey: string; readonly moves: number};
 
-const keptKeys = schema.object({optional: {search: schema.string, pages: schema.string}});
+const keptKeys = schema.object({optional: {search: schema.string}});
 
 const useMoves = (): number => {
   const {key} = useLocation();
@@ -19,6 +19,7 @@ const useMoves = (): number => {
 };
 
 export const keptForm = {
+  useMoves,
   across: (form: Form, key: string): Partial<Record<Form, string>> => ({[form]: key}),
   useKey: (form: Form): string => {
     const {state} = useLocation();

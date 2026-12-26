@@ -762,6 +762,21 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toBeFocused();
   });
 
+  test('keeps the focus and the number of a reader who types a page before the script renames an old address', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await hydration(page).holdBack('gallery/?tab=vam&page=4&size=30');
+    await page.goto('gallery/?tab=vam&page=4&size=30');
+    await gallery.pageNumber.fill('7');
+
+    await hydration(page).release();
+    await siteFrame(page).hydrated();
+
+    await expect(page).toHaveURL(/gallery-page=4/);
+    await expect(gallery.pageNumber).toHaveValue('7');
+    await expect(gallery.pageNumber).toBeFocused();
+  });
+
   test('shows the address\'s words in the search after Back and then Forward from a search made with Enter', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
