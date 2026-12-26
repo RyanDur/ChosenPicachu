@@ -40,7 +40,7 @@ const doorwayNames: Record<ChartKind, string> = {
 export const ChartDesk: FC = () => {
   const {tradeProduct} = useEnvironment();
   const status = useMarketRead(marketReads.feedStatus);
-  const {seats, absentKinds, add, remove, reorder} = useDesk();
+  const {seats, charts, absentKinds, add, remove, reorder} = useDesk();
   const {said, reported} = useDeskReport();
   const reportLabel = useId();
   const hydrated = useHydrated();
@@ -55,7 +55,8 @@ export const ChartDesk: FC = () => {
   const {arranged, isArmed, arm, disarm, dress, lift, travel, release, keys, settled} =
     useChartTravel({
       seats: seats.length,
-      onSeated: (from, to) => {
+      desk: charts,
+      onMovedByKey: (from, to) => {
         reorder(from, to);
         toldMoved(from, to);
       },

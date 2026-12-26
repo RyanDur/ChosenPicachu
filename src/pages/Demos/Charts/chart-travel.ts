@@ -8,6 +8,10 @@ export type Seating = {readonly to: number; readonly count: number};
 
 export type Placing = {readonly from: number; readonly to: number; readonly count: number};
 
+type Move = {readonly from: number; readonly to: number};
+
+type Landing = Move & {readonly before: string};
+
 export type ChartTravelState = {
   readonly armed: Maybe<number>;
   readonly aloft: Maybe<number>;
@@ -17,22 +21,26 @@ export type ChartTravelState = {
   readonly pushed: Pushed;
   readonly seated: Maybe<Seating>;
   readonly placed: Maybe<Placing>;
+  readonly landing: Maybe<Landing>;
 };
 
 const initial: ChartTravelState = {
   armed: nothing(), aloft: nothing(), liftedFrom: nothing(), pointerYAtLastSeat: 0, heldHeight: 0, pushed: {},
-  seated: nothing(), placed: nothing()
+  seated: nothing(), placed: nothing(), landing: nothing()
 };
 
 const atRest = (pushed: Pushed, at: number): boolean => not(has(pushed[at]));
 
 const stillAt = (aloft: Maybe<number>, held: number): boolean => aloft.map(at => at === held).orElse(false);
 
-const moveOf = ({liftedFrom, aloft}: ChartTravelState): Maybe<{from: number; to: number}> =>
+const moveOf = ({liftedFrom, aloft}: ChartTravelState): Maybe<Move> =>
   liftedFrom.mBind(from => aloft.mBind(to => from === to ? nothing() : some({from, to})));
 
-const arranged = <Item>(items: readonly Item[], travel: ChartTravelState): readonly Item[] =>
-  moveOf(travel).map(({from, to}) => {
+const stillLanding = ({landing}: ChartTravelState, desk: string): Maybe<Move> =>
+  landing.mBind(({before, ...move}) => before === desk ? some(move) : nothing());
+
+const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, desk: string): readonly Item[] =>
+  moveOf(travel).or(() => stillLanding(travel, desk)).map(({from, to}) => {
     const others = items.filter((_, at) => at !== from);
     return [...others.slice(0, to), items[from], ...others.slice(to)];
   }).orElse(items);
@@ -50,21 +58,23 @@ const reduce = reducers.from<ChartTravelState, ChartTravelChange>({
       aloft: some(to),
       seated: some({to, count: travel.seated.map(({count}) => count).orElse(0) + 1})
     } : travel,
-  released: (travel): ChartTravelState => ({
+  released: (travel, {desk}): ChartTravelState => ({
     ...travel,
     aloft: nothing(),
     liftedFrom: nothing(),
     armed: nothing(),
     placed: moveOf(travel).map(({from, to}) =>
-      some({from, to, count: travel.placed.map(({count}) => count).orElse(0) + 1})).orElse(travel.placed)
+      some({from, to, count: travel.placed.map(({count}) => count).orElse(0) + 1})).orElse(travel.placed),
+    landing: moveOf(travel).map(move => ({...move, before: desk}))
   }),
+  landed: (travel): ChartTravelState => ({...travel, landing: nothing()}),
   settled: (travel, {at}): ChartTravelState => atRest(travel.pushed, at) ? travel : {...travel, pushed: {}}
 });
 
 type ChartTravelModule = {
   initial: ChartTravelState;
   reduce: (travel: ChartTravelState, change: ChartTravelChange) => ChartTravelState;
-  arranged: <Item>(items: readonly Item[], travel: ChartTravelState) => readonly Item[];
+  arranged: <Item>(items: readonly Item[], travel: ChartTravelState, desk: string) => readonly Item[];
 };
 
 export const chartTravel: ChartTravelModule = {initial, reduce, arranged};
