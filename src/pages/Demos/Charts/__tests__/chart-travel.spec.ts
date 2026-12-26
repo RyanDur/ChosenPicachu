@@ -22,7 +22,7 @@ describe('a chart carried past its neighbor', () => {
 });
 
 describe('the seats a carried chart takes', () => {
-  test('each seat is recorded with the chart it moved, where it went, and how many seats came before', () => {
+  test('each seat is recorded with the chart it moved, where it went, and how many seats it makes in all', () => {
     const twice = chartTravel.reduce(chartTravel.reduce(carriedDown, chartTravelChange.settled()),
       chartTravelChange.swapped({held: 1, to: 2, pointer: 160}));
 
