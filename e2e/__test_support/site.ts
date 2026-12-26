@@ -9,6 +9,10 @@ export const siteFrame = (page: Page) => {
     pageWords: page.getByRole('main'),
     title,
     railLink,
+    pageLinks: nav.getByRole('link'),
+    linkInTheClosedMenu: (name: string): Locator => nav.getByRole('link', {name, exact: true, includeHidden: true}),
+    navInTheRail: page.getByRole('region', {name: 'pages and feedback', exact: true})
+      .getByRole('navigation', {name: 'site', exact: true}),
     opensInANewTab: async (name: string): Promise<Page> => {
       const opened = page.context().waitForEvent('page');
       await railLink(name).click({modifiers: ['ControlOrMeta']});
