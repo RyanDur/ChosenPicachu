@@ -19,7 +19,7 @@ export const PageControl = () => {
     const typed = new FormData(event.currentTarget);
     const sizeChosen = formNumber.read(typed, 'gallery-size').orElse(size);
     const pageSent = pages.withinTheEnd(formNumber.read(typed, 'gallery-page').orElse(page), sizeChosen, pagination);
-    dispatch(pageSends.sent());
+    dispatch(pageSends.sent({move: moves}));
     keep({'gallery-page': pageSent, 'gallery-size': sizeChosen}, {preventScrollReset: false});
   };
 
@@ -28,7 +28,7 @@ export const PageControl = () => {
     <input type="number"
       id={goTo}
       defaultValue={pages.shown(page, size, pagination)}
-      autoFocus={pageSends.refocuses(sends, 'page')}
+      autoFocus={pageSends.refocuses(sends, 'page', moves)}
       onFocus={() => dispatch(pageSends.focused({control: 'page'}))}
       onBlur={() => dispatch(pageSends.left())}
       min={limits.firstPage}
@@ -38,7 +38,7 @@ export const PageControl = () => {
     <label className="per-page-label control-label field next-approached bold" htmlFor={perPage}>Per page</label>
     <input type="number"
       defaultValue={size}
-      autoFocus={pageSends.refocuses(sends, 'size')}
+      autoFocus={pageSends.refocuses(sends, 'size', moves)}
       onFocus={() => dispatch(pageSends.focused({control: 'size'}))}
       onBlur={() => dispatch(pageSends.left())}
       className="per-page control borderless focus-ringed"
@@ -46,7 +46,7 @@ export const PageControl = () => {
       max={limits.mostPerPage}
       id={perPage}
       name="gallery-size"/>
-    <button type="submit" autoFocus={pageSends.refocuses(sends, 'go')}
+    <button type="submit" autoFocus={pageSends.refocuses(sends, 'go', moves)}
       onFocus={() => dispatch(pageSends.focused({control: 'go'}))}
       onBlur={() => dispatch(pageSends.left())}
       className="submit-page control borderless field bold square-cornered attentive">Go
