@@ -1,17 +1,6 @@
 import {type Locator, type Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {clickWhereItIs, demosPage, documentScrollY, siteFrame, tablesDemo, zIndexTab} from './__test_support';
-
-const settledScrollY = async (page: Page): Promise<number> => {
-  let last = Number.NaN;
-  await expect.poll(async () => {
-    const now = await documentScrollY(page);
-    const still = now === last;
-    last = now;
-    return still;
-  }, {message: 'the page to stop scrolling'}).toBe(true);
-  return last;
-};
+import {clickWhereItIs, demosPage, documentScrollY, settledScrollY, siteFrame, tablesDemo, zIndexTab} from './__test_support';
 
 // Firefox restores a fractional scroll as much as a pixel and a fifth from where the reader left it, on a phone and on
 // a desk
