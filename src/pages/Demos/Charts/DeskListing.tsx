@@ -98,8 +98,8 @@ export const DeskListing: FC = () =>
         'desk.seated(from, to, seats)}, options)')}/></PieceCode>
       <PieceNote when={runsOnEveryChange}>Where a change goes. Each of the four writes the next address and does
         nothing else. The page then reads the address again, through <code className="monospaced">dealt</code>, and
-        draws what it says. A swap made while dragging passes replace, so it rewrites the newest address in
-        place, and a drag adds no step for Back.</PieceNote>
+        draws what it says. A drag writes the address once, when the chart is dropped. It passes replace, so it
+        rewrites the newest address in place, and a drag adds no step for Back.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(periodMenuSource, 'const spoken')}/></PieceCode>
