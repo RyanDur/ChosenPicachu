@@ -76,10 +76,8 @@ export const WhatCardAWears: FC = () => {
   return <Exhibit name="What card A wears">
     <figure className="code-beside-drawing field">
       <p className="caption uppercase" aria-hidden="true">Card A wears</p>
-      <section>
-        <PillGlider label="Card A wears" name="wears" choices={choices} chosen={worn}
-          onChosen={wears => change({wears})}/>
-      </section>
+      <PillGlider label="Card A wears" name="wears" choices={choices} chosen={worn}
+        onChosen={wears => change({wears})}/>
       <p className="paragraph">{story}</p>
       <dl className="where-we-meet-it">
         <dt className="caption uppercase">Where we meet it</dt>
