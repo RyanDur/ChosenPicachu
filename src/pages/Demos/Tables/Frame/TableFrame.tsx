@@ -32,6 +32,7 @@ import {columnShares} from '../columnShares';
 import {columnsResizedMessage} from '../columnsResizedMessage';
 import {chosenShares, SharesChosen} from '../chosenShares';
 import {sharesForgottenMessage, SharesForgotten} from '../sharesForgottenMessage';
+import {historyTraversedMessage, HistoryTraversed} from '../historyTraversedMessage';
 import {useColumnShares} from '../useColumnShares';
 import {useSharesTraversed} from '../useSharesTraversed';
 import './TableFrame.css';
@@ -100,11 +101,16 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   [frame, dispatchHeard, page, keepFramedLanding, keepFramedRows, keepFramedChosen, keepFramedResized]);
 
   const tellTheFrame = useCallback((
-    told: Chose | ColumnsChosen | RowsChosen | OrderedBy | SharesChosen | SharesForgotten
+    told: Chose | ColumnsChosen | RowsChosen | OrderedBy | SharesChosen | SharesForgotten | HistoryTraversed
   ): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
       framed.postMessage(told, page.origin));
   }, [frame, body, page]);
+  useEffect(() => {
+    const traversed = (): void => tellTheFrame(historyTraversedMessage.telling());
+    page.addEventListener('popstate', traversed);
+    return () => page.removeEventListener('popstate', traversed);
+  }, [page, tellTheFrame]);
   const owedTheOrder = useEffectEvent((): boolean => waitingForTheFrame);
   useEffect(() => {
     chosenForTheTable.whenChosen(chose =>
