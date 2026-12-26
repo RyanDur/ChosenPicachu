@@ -12,7 +12,7 @@ export const LandmarkMap: FC = () =>
   <figure className="practice-drawing">
     <picture className="center">
       <source media={phoneQuery} srcSet={phoneFrame} width={phone.width} height={phone.height}/>
-      <source media={windowQueries.narrowWindow} srcSet={stackedFrame}
+      <source media={windowQueries.narrow} srcSet={stackedFrame}
         width={stacked.width} height={stacked.height}/>
       <img className="drawing" src={wideFrame} width={wide.width} height={wide.height} alt=""/>
     </picture>

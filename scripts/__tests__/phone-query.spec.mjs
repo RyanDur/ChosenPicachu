@@ -20,11 +20,11 @@ describe('the window queries a script reads', () => {
   });
 
   it('should hold the narrow window to --narrow-window', () => {
-    expect(windowQueries.narrowWindow).toEqual(customMedia('--narrow-window'));
+    expect(windowQueries.narrow).toEqual(customMedia('--narrow-window'));
   });
 
   it('should hold the short window to the height of --narrow-short-window', () => {
-    expect(windowQueries.shortWindow).toEqual(`(height <= ${shortHeight})`);
+    expect(windowQueries.short).toEqual(`(height <= ${shortHeight})`);
   });
 
   it('should hold the window with no gutters to --window-without-gutters', () => {
