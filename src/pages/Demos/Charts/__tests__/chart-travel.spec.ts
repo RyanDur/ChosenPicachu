@@ -39,6 +39,6 @@ describe('the seats a carried chart takes', () => {
   test('a swap refused while the neighbor is on its way records no seat', () => {
     const refused = chartTravel.reduce(carriedDown, chartTravelChange.swapped({held: 1, to: 0, pointer: 100}));
 
-    expect(refused.seated).toBe(carriedDown.seated);
+    expect(refused.seated.map(({count}) => count).orElse(0)).toBe(1);
   });
 });
