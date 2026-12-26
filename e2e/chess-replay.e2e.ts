@@ -36,7 +36,7 @@ test('players press a move in the list, and reload to the same move', async ({pa
 
 const opensAtMoveThreeAndGoesToTheEndOfTheList = async (page: Page): Promise<void> => {
   await finishedChessGame.opensALongOne(page, 3);
-  await chessGame.goesToTheLastMoveListed(page);
+  await chessGame.focusesTheLastMoveListed(page);
   await expect(chessGame.moveListedAt(page, 3)).not.toBeInViewport();
 };
 
@@ -71,7 +71,7 @@ test('players step through a long game by its arrows and its slider, and the lis
 
 test('players who go up the list by keyboard stay there until they step', async ({page}) => {
   await finishedChessGame.opensALongOne(page);
-  await chessGame.goesToTheFirstMoveListed(page);
+  await chessGame.focusesTheFirstMoveListed(page);
   await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
   await expect(chessGame.moveListedAt(page, 149)).not.toBeInViewport();
 

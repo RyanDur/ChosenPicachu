@@ -122,7 +122,8 @@ export const standInGames = {
     await context.route('**/lichess/api/challenge/ai', route =>
       route.fulfill({status: 201, json: {id, player: 'white'}}));
     const theirs = side === 'white' ? 'black' : 'white';
-    await context.route(`**/lichess/api/board/game/${id}/chat`, async route => {
+    const chatsAddress = `**/lichess/api/board/game/${id}/chat`;
+    await context.route(chatsAddress, async route => {
       if (route.request().method() !== 'POST') return route.fulfill({json: game.chat()});
       await route.fulfill({json: {ok: true}});
       return game.hearsThePlayer(new URLSearchParams(route.request().postData() ?? '').get('text') ?? '');
@@ -131,6 +132,14 @@ export const standInGames = {
     return {
       plays: game.plays,
       says: game.says,
+      holdsTheChat: async () => {
+        const letIn = Promise.withResolvers<void>();
+        await context.route(chatsAddress, async route => {
+          await letIn.promise;
+          return route.fallback();
+        });
+        return letIn.resolve;
+      },
       answersAMoveWith: (reply: string) => context.route(playersMoves, async route => {
         await route.fulfill({json: {ok: true}});
         game.plays(route.request().url().split('/').pop() ?? '');

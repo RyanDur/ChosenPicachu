@@ -12,6 +12,7 @@ export const gameChat = {
   newestLine: (page: Page, opponent: string): Locator => lines(page, opponent).last(),
   message,
   heading: (page: Page): Locator => page.getByRole('heading', {name: 'Chat', exact: true}),
+  nothingSaidYet: (page: Page, opponent: string): Locator => log(page, opponent).getByText('Nothing said yet.', {exact: true}),
   types: async (page: Page, words: string): Promise<void> => {
     await message(page).click();
     await message(page).fill(words);

@@ -93,7 +93,7 @@ const goesOnAtMoveFortyFive = async (page: Page, context: BrowserContext) => {
 
 test('a player who reads the first moves of a game still going and reloads finds the list at the newest', async ({page, context}) => {
   await goesOnAtMoveFortyFive(page, context);
-  await chessGame.goesToTheFirstMoveListed(page);
+  await chessGame.focusesTheFirstMoveListed(page);
   await expect(chessGame.moveListedAt(page, 45)).not.toBeInViewport();
 
   await page.reload();
@@ -108,7 +108,7 @@ test('a player reloads on a move near the end of a finished game, and the list s
   await expect(chessGame.moveLine(page)).toBeVisible();
   await chessGame.moveListedAt(page, 40).click();
   await expect(page).toHaveURL(/games-move=40/);
-  await chessGame.goesToTheFirstMoveListed(page);
+  await chessGame.focusesTheFirstMoveListed(page);
 
   await page.reload();
 
@@ -116,12 +116,30 @@ test('a player reloads on a move near the end of a finished game, and the list s
   await expect(chessGame.moveListedAt(page, 40)).toBeInViewport();
 });
 
+test('a player who takes the list elsewhere before Lichess answers for the chat keeps their place in it', async ({page, context}) => {
+  const game = await goesOnAtMoveFortyFive(page, context);
+  game.theirResignation();
+  await expect(chessGame.moveLine(page)).toBeVisible();
+  await chessGame.moveListedAt(page, 3).click();
+  await expect(page).toHaveURL(/games-move=3(&|#|$)/);
+  const letsTheChatIn = await game.holdsTheChat();
+  await page.reload();
+  await expect(gameChat.heading(page)).toBeVisible();
+  await chessGame.focusesTheLastMoveListed(page);
+  await expect(chessGame.moveListedAt(page, 3)).not.toBeInViewport();
+
+  letsTheChatIn();
+
+  await expect(gameChat.nothingSaidYet(page, 'iris_mori')).toBeVisible();
+  await expect(chessGame.moveListedAt(page, 3)).not.toBeInViewport();
+});
+
 test('a player reading the first moves of a long game stays there as their opponent moves, and then resigns', async ({page, context}) => {
   const game = await goesOnAgainstAPerson(page, context);
   for (let round = 0; round < 4; round++) ['g1f3', 'g8f6', 'f3g1', 'f6g8'].forEach(move => game.plays(move));
   game.plays('g1f3');
   await expect(chessGame.movesListed(page)).toHaveCount(19);
-  await chessGame.goesToTheFirstMoveListed(page);
+  await chessGame.focusesTheFirstMoveListed(page);
   await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
   await expect(chessGame.moveListedAt(page, 19)).not.toBeInViewport();
 

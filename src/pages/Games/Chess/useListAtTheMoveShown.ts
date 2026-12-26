@@ -20,7 +20,7 @@ export const useListAtTheMoveShown = (stepsBack: number, chatIsIn: boolean): Lis
   const head = useRef<HTMLTableCellElement>(null);
   const row = useRef<HTMLTableRowElement>(null);
 
-  // the chat arrives after the list has opened and takes some of its height; a list at its end keeps its end
+  // the browser keeps a list at its end there as its height changes
   const chatCutsItShort = stepsBack > 0 && chatIsIn;
 
   useLayoutEffect(() => {
