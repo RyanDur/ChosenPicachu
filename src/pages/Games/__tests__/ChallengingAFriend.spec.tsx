@@ -85,6 +85,15 @@ describe('a game for two players', () => {
     expect(await newGame.friendField()).toHaveValue('');
   });
 
+  test('should leave the friend’s field closed to a signed-out player with no friend named', async () => {
+    signIn.gamesAt(Paths.games);
+
+    await newGame.forFriend('iris_mori');
+
+    expect(await newGame.friendField()).toHaveValue('');
+    expect(await newGame.startHere()).toBeVisible();
+  });
+
   test('should tell a signed-out player that playing online needs them signed in', async () => {
     signIn.gamesAt(Paths.games);
 
