@@ -61,3 +61,25 @@ describe('the floors the headers report', () => {
     expect(heldHandles.resizeButton('trades')).toHaveAccessibleName('resize trades, 10%');
   });
 });
+
+describe('a handle reached before every header has reported its size', () => {
+  it('gives its share once the last size arrives', async () => {
+    const {redrawn} = heldHandles.shownWithoutALink();
+    await heldHandles.reach('trades');
+
+    redrawn(heldHandles.arrived, everyHeader);
+
+    await waitFor(() => expect(heldHandles.resizeButton('trades')).toHaveAccessibleName('resize trades, 33%'));
+  });
+
+  it('raises a link that came while it asked to the floors the last size brings', async () => {
+    const {redrawn} = heldHandles.shownWithoutALink();
+    await heldHandles.reach('trades');
+    redrawn(heldHandles.arrived, [], heldHandles.aLink);
+    await waitFor(() => expect(heldHandles.resizeButton('trades')).toHaveAccessibleName('resize trades, 10%'));
+
+    redrawn(heldHandles.arrived, everyHeader, heldHandles.aLink);
+
+    await waitFor(() => expect(heldHandles.resizeButton('trades')).toHaveAccessibleName('resize trades, 34%'));
+  });
+});

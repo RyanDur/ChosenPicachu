@@ -76,6 +76,7 @@ export type Traces<Shove> = {
 
 export type TableState = {
   readonly widths?: ColumnWidths;
+  readonly sharesAsked?: boolean;
   readonly floors: ColumnWidths;
   readonly columnTraces: Readonly<Record<string, Traces<ColumnShove>>>;
   readonly rowTraces: Readonly<Record<string, Traces<RowShove>>>;
@@ -89,10 +90,18 @@ const resting: TableState = {columnTraces: {}, rowTraces: {}, floors: {}};
 const measure = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
   ({...state, widths, floors});
 
-const awaken = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
+const awaken = (
+  {sharesAsked: _answered, ...state}: TableState, widths: ColumnWidths, floors: ColumnWidths
+): TableState =>
   has(state.widths) ? {...state, floors} : measure(state, widths, floors);
 
-const give = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
+const askForShares = (state: TableState): TableState => has(state.widths) ? state : {...state, sharesAsked: true};
+
+const asksForShares = ({sharesAsked}: TableState): boolean => maybe(sharesAsked).orElse(false);
+
+const give = (
+  {sharesAsked: _answered, ...state}: TableState, widths: ColumnWidths, floors: ColumnWidths
+): TableState =>
   measure(state, shares.raisedToFloors(floors)(widths), floors);
 
 const forget = ({widths: _forgotten, ...state}: TableState): TableState => state;
@@ -284,6 +293,8 @@ export const tableState = {
   resting,
   measure,
   awaken,
+  askForShares,
+  asksForShares,
   widthsOf,
   give,
   forget,

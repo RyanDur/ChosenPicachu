@@ -1,9 +1,15 @@
 import {useEffect, useState, useSyncExternalStore} from 'react';
 import {classes} from '@components';
 import {TableContext} from './tableContexts';
-import {Labeled, measures, Seated, TableColumn, tableActions, tableState, tableStore} from './model';
+import {Maybe, some} from '@ryandur/sand';
+import {Labeled, Measures, measures, Seated, TableAction, TableColumn, tableActions, tableState, tableStore} from './model';
 import './Table.css';
 import './sortable.css';
+
+const measuresNews = (sharesAsked: boolean, measured: Measures, order: readonly string[]): Maybe<TableAction> =>
+  measures.floors(measured, order).mBind((floors): Maybe<TableAction> => sharesAsked
+    ? measures.widths(measured, order).map(widths => tableActions.awoken({widths, floors}))
+    : some(tableActions.floorsMeasured({floors})));
 
 export type Sortable = TableContext & {
   readonly className: string;
@@ -23,8 +29,7 @@ export const useDragSortable = <C extends Labeled>(
     }
   }, [hand, state, columns]);
   useEffect(() => sizes.subscribe((_previous, measured) => {
-    measures.floors(measured(), columns.map(({name}) => name))
-      .map(floors => hand.dispatch(tableActions.floorsMeasured({floors})));
+    measuresNews(tableState.asksForShares(hand.state), measured(), columns.map(({name}) => name)).map(hand.dispatch);
   }), [sizes, hand, columns]);
   return {state, columns, rows, dispatch: hand.dispatch, now, measure: sizes.dispatch, measured: () => sizes.state, className: classes.of('fancy-table', 'sortable', 'apportioned', 'hide', 'animated')};
 };
