@@ -1,7 +1,6 @@
 import {ButtonHTMLAttributes, FC, PropsWithChildren} from 'react';
 import {maybe} from '@ryandur/sand';
-import {classes} from '@components';
-import {useShownOnApproach} from '@components';
+import {classes, useShownOnApproach} from '@components';
 import './PlayedMove.css';
 
 type Props = Pick<ButtonHTMLAttributes<HTMLButtonElement>,
