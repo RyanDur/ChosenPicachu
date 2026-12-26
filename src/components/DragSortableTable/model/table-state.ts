@@ -3,7 +3,7 @@ import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {ColumnWidths, Grip, shares} from './shares';
 import {Direction, SortKey} from './sorting';
 import {Drift, Moving, travel} from './travel';
-import {Flight, Grab} from './lift';
+import {Grab} from './lift';
 import {Survey, survey} from './survey';
 import {arrangements} from './arrangement';
 import {unions} from '@components/unions';
@@ -39,7 +39,7 @@ export type Carry =
 
 type Flying = {
   readonly survey: Survey;
-  readonly box: Flight;
+  readonly stoodAt: number;
   readonly origin: Drift;
   readonly drift: Drift;
 };
@@ -216,7 +216,9 @@ const columnsSurveyed = ({columnWidths}: Survey): readonly string[] => Object.ke
 
 const rowsSurveyed = ({rowHeights}: Survey): readonly string[] => Object.keys(rowHeights);
 
-const flying = (grab: Grab): Flying => ({survey: grab.survey, box: grab.box, origin: grab.at, drift: travel.still});
+const flying = (grab: Grab): Flying => ({
+  survey: grab.survey, stoodAt: grab.stoodAt, origin: grab.at, drift: travel.still
+});
 
 const columnDragOf = (held: string, grab: Grab): ColumnDrag =>
   ({type: 'column', held, ...flying(grab), orderInHand: columnsSurveyed(grab.survey)});
@@ -272,8 +274,8 @@ const seatOffset = (
   standing: readonly string[]
 ): Maybe<Drift> =>
   maybe(state.drag).map(drag => drag.type === 'column'
-    ? {x: drag.box.x - survey.columnLeft(order, drag.survey)(drag.held), y: 0}
-    : {x: 0, y: drag.box.y - survey.rowTop(standing, drag.survey)(drag.held)});
+    ? {x: drag.stoodAt - survey.columnLeft(order, drag.survey)(drag.held), y: 0}
+    : {x: 0, y: drag.stoodAt - survey.rowTop(standing, drag.survey)(drag.held)});
 
 const settlingAt = (state: TableState, order: readonly string[], standing: readonly string[]): Settling =>
   ({

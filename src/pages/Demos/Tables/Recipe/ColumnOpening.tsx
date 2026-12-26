@@ -18,9 +18,9 @@ export const ColumnOpening: FC = () => <>
     alike. <TabLink to={DemoTopics.dragAndDrop}>The drag sort tab</TabLink> uses the browser’s own drag and drop, which
     carries a picture of the item. Here the column itself follows the pointer, and its neighbors give way as it passes,
     so the script reads the pointer’s place and works out the rest.</p>
-  <p className="paragraph">We measure the table once, when the trader presses the header: where the table starts and how
-    wide each column is. Every move after that is arithmetic against those numbers. A column gives up its place once
-    the pointer is a quarter of the way into it, or further in when it is much wider than the column being
+  <p className="paragraph">When the trader presses the header we keep one set of measurements: where the table starts
+    and how wide each column is. Every move after that is arithmetic against those numbers. A column gives up its place
+    once the pointer is a quarter of the way into it, or further in when it is much wider than the column being
     carried.</p>
   <DeadZoneFigure/>
 </>;

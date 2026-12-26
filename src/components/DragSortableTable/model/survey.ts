@@ -2,44 +2,18 @@ import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 
 export type PixelSizes = Readonly<Record<string, number>>;
 
-type Bounds = {
+export type TableBox = {
   readonly left: number;
   readonly top: number;
   readonly width: number;
   readonly height: number;
-  readonly columnWidths: PixelSizes;
 };
+
+type Bounds = TableBox & {readonly columnWidths: PixelSizes};
 
 export type Survey = Bounds & {
   readonly rowHeights: PixelSizes;
 };
-
-const bounded = (surface: HTMLTableElement, order: readonly string[]): Bounds => {
-  const bounds = surface.getBoundingClientRect();
-  const headers = maybe(surface.tHead).mBind(head => maybe(head.rows[0])).map(row => [...row.cells]).orElse([]);
-  return {
-    left: bounds.left, top: bounds.top, width: bounds.width, height: bounds.height,
-    columnWidths: order.reduce((widths, column, at) => ({
-      ...widths,
-      [column]: maybe(headers[at]).map(header => header.getBoundingClientRect().width).orElse(0)
-    }), {})
-  };
-};
-
-const rowHeights = (surface: HTMLTableElement, seats: readonly string[]): PixelSizes => {
-  const body = maybe(surface.tBodies[0]);
-  return seats.reduce((heights, row, position) => ({
-    ...heights,
-    [row]: body.mBind(section => maybe(section.rows[position]))
-      .map(lane => lane.getBoundingClientRect().height).orElse(0)
-  }), {});
-};
-
-const of = (
-  surface: HTMLTableElement,
-  order: readonly string[],
-  seats: readonly string[]
-): Survey => ({...bounded(surface, order), rowHeights: rowHeights(surface, seats)});
 
 const deadZone = (struckSize: number, aloftSize: number): number =>
   Math.max(struckSize / 4, (struckSize - aloftSize) / 2);
@@ -141,9 +115,6 @@ const interior = (at: number, count: number): number =>
   Math.min(Math.max(at, 1), count - 2);
 
 export const survey = {
-  bounded,
-  rowHeights,
-  of,
   columnUnder,
   columnLeft,
   rowsTop,

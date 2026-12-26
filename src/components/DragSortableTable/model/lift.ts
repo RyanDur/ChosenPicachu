@@ -1,18 +1,9 @@
-import {maybe} from '@ryandur/sand';
 import {Survey, survey} from './survey';
 import {Drift} from './travel';
 
-export type Flight = {
-  readonly x: number;
-  readonly y: number;
-  readonly width: number;
-};
-
-const grounded: Flight = {x: 0, y: 0, width: 0};
-
 export type Grab = {
   readonly survey: Survey;
-  readonly box: Flight;
+  readonly stoodAt: number;
   readonly at: Drift;
 };
 
@@ -30,10 +21,12 @@ const claim = (event: GrabEvent, pressed: HTMLElement): void => {
   pressed.setPointerCapture(event.pointerId);
 };
 
+const pointerIn = ({clientX, clientY}: GrabEvent): Drift => ({x: clientX, y: clientY});
+
 const column = (
   held: string,
   order: () => readonly string[],
-  standing: () => readonly string[],
+  surveyed: () => Survey,
   grabbed: (grab: Grab) => void
 ) => (event: GrabEvent): void => {
   const columns = order();
@@ -43,34 +36,21 @@ const column = (
   const th = event.currentTarget;
   if (th instanceof HTMLElement) {
     claim(event, th);
-    const box = th.getBoundingClientRect();
-    maybe(th.closest('table')).map(table =>
-      grabbed({
-        survey: survey.of(table, columns, standing()),
-        box: {x: box.x, y: box.y, width: box.width},
-        at: {x: event.clientX, y: event.clientY}
-      }));
+    grabbed({survey: surveyed(), stoodAt: th.getBoundingClientRect().left, at: pointerIn(event)});
   }
 };
 
 const row = (
-  order: () => readonly string[],
+  held: string,
   standing: () => readonly string[],
+  surveyed: () => Survey,
   grabbed: (grab: Grab) => void
 ) => (event: GrabEvent): void => {
   const grip = event.currentTarget;
   if (grip instanceof HTMLElement) {
     claim(event, grip);
-    const box = maybe(grip.closest('tr'))
-      .map(row => row.getBoundingClientRect())
-      .map(({x, y, width}) => ({x, y, width}))
-      .orElse(grounded);
-    maybe(grip.closest('table')).map(table =>
-      grabbed({
-        survey: survey.of(table, order(), standing()),
-        box,
-        at: {x: event.clientX, y: event.clientY}
-      }));
+    const atTheLift = surveyed();
+    grabbed({survey: atTheLift, stoodAt: survey.rowTop(standing(), atTheLift)(held), at: pointerIn(event)});
   }
 };
 

@@ -5,7 +5,10 @@ import {useBodyEvents} from './useBodyEvents';
 import {useTableDispatch} from './useTableDispatch';
 import {useTableMeasures} from './useTableMeasures';
 import {useTableRead} from './useTableRead';
-import {Grab, Moving, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState, survey, looks, travel, lifting, measures} from './model';
+import {
+  Grab, Moving, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState, survey, looks,
+  travel, lifting, measures
+} from './model';
 import {RowGrip} from './RowGrip';
 import {useSelfMeasured} from './useSelfMeasured';
 import {selfMeasures} from './measuring';
@@ -68,7 +71,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
       ...looks.motionStates(columnCarried || carried, settlingFrom, shoved))}
     style={looks.placement({seat, drift, settlingFrom, shove: shoved})}>
     <RowGrip position={position} ref={measuredGrip}
-      onPointerDown={lifting.row(() => order, () => standing, lift)}
+      onPointerDown={lifting.row(row, () => standing, () => measures.surveyed(measured(), order, standing), lift)}
       {...travel.whileHeld(drag, moved, release)}
       onKeyDown={arrows.row(row, () => standing, () => measures.rowHeights(measured(), standing), {
         nudged: ({to, heights}) => nudged(to, heights),

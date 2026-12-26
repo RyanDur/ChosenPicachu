@@ -111,4 +111,16 @@ test.describe('a reader on a phone', {tag: '@iPhone'}, () => {
     test(`a finger pressed on a column's middle carries it to a new seat, in ${stage.name}`, ({page, browserName}) =>
       aFingerCarriesTheColumn(page, browserName, stage, 'middle'));
   }
+
+  for (const stage of tableWorlds.stages) {
+    test(`a column the reader scrolled the table sideways to reach lands past its neighbor, in ${stage.name}`, async ({page}) => {
+      const trades = await tableWorlds.opened(page, stage);
+      const hold = await trades.holdColumn('volume');
+
+      await hold.carryTo(trades.columnHeader('vwap'));
+      await hold.drop();
+
+      await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'vwap', 'volume', 'change']);
+    });
+  }
 });

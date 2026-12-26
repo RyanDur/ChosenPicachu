@@ -1,5 +1,5 @@
 import {FC, useReducer} from 'react';
-import {Body, Column, DragSortable, Headers, Row, RowHeader, useDragSortable} from '@components/DragSortableTable';
+import {Body, Column, DragSortable, Headers, Row, RowHeader, Table, useDragSortable} from '@components/DragSortableTable';
 import {arrangements, tableReads, tableReports} from '@components/DragSortableTable/model';
 
 const columns = [{name: 'name', data: {label: 'name'}}];
@@ -9,14 +9,14 @@ export const ArrangedTable: FC<{rows: readonly string[]}> = ({rows}) => {
   const standing = arrangements.reducer(arrangement, arrangements.arrived({keys: rows})).rows;
   const sortable = useDragSortable(columns, standing.map(key => ({key, values: {}})));
   return <DragSortable value={sortable}>
-    <table>
+    <Table>
       <thead>
         <Headers><Column column="name"/></Headers>
       </thead>
       <Body onRowMoved={({row, to, standing: shown}) => dispatch(arrangements.rowMoved({row, to, standing: shown}))}>
         {standing.map(row => <Row key={row}><RowHeader column="name" row={row} label={row}/></Row>)}
       </Body>
-    </table>
+    </Table>
     <output aria-label="move report">{tableReports.spoken(tableReads.report(sortable))}</output>
   </DragSortable>;
 };

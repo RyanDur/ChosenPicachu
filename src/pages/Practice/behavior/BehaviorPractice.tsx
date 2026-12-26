@@ -231,9 +231,9 @@ export const BehaviorPractice: FC = () =>
       more rule.</p>
     <ul className="practice-list">
       <li className="paragraph">The specs test the core as functions, because it is
-        functions. <a className="signpost" href={repository.directory('src/components/DragSortableTable/model/__tests__')}>Four
+        functions. <a className="signpost" href={repository.directory('src/components/DragSortableTable/model/__tests__')}>Five
           specs</a> call the table’s code with no page at
-        all: <code className="monospaced">sorting</code>, <code className="monospaced">shares</code>, <code className="monospaced">survey</code> and <code className="monospaced">tableStore</code>.
+        all: <code className="monospaced">sorting</code>, <code className="monospaced">shares</code>, <code className="monospaced">measures</code>, <code className="monospaced">survey</code> and <code className="monospaced">tableStore</code>.
         They run on every pull request that changes code, before it can merge.
       </li>
       <li className="paragraph">The journeys test the shell, because it touches the world. They drive the tables by

@@ -21,6 +21,11 @@ import {tableTutorials} from '../tutorial-pages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
 import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
+import ownSizesSource from '@components/DragSortableTable/measuring/ownSizes.ts?sample';
+import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
+import selfMeasuresPath from '@components/DragSortableTable/measuring/selfMeasures.ts?path';
+import tableSource from '@components/DragSortableTable/Table.tsx?sample';
+import surveyedTableSource from '../Frame/Vanilla/table/surveyedTable.ts?sample';
 import travelSource from '@components/DragSortableTable/model/travel.ts?sample';
 import arrowsSource from '@components/DragSortableTable/model/arrows.ts?sample';
 import tableStatePath from '@components/DragSortableTable/model/table-state.ts?path';
@@ -102,25 +107,63 @@ const sharedPieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(liftSource, 'const claim = '), lines.blank,
+      ...carve.unit(liftSource, 'const pointerIn = '), lines.blank,
       ...carve.unit(liftSource, 'const column = (')
     ]}/></PieceCode>
-    <PieceNote when="Runs once for each drag, on pointerdown.">The lift. It runs when the pointer goes down on a header.
-      The first and the last column are anchored, so for those it leaves at once. <code
+    <PieceNote when="Runs once for each drag, on pointerdown.">The lift. It runs when the pointer goes down on a
+      header. The first and the last column are anchored, so for those it leaves at once. <code
       className="monospaced">setPointerCapture</code> tells the browser to keep sending this header the pointer’s
-      moves, wherever the pointer goes. <code className="monospaced">maybe</code> wraps the header’s table in
-      a <DemoLink
-      to={maybeTaughtAt}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
-      className="monospaced">map</code> runs only when it holds the table. Then it takes the survey, the one
-      measurement of the table, and notes where the pointer was.</PieceNote>
+      moves, wherever the pointer goes. Then it takes the survey, the one set of measurements the drag works
+      from, and notes where the header stood and where the pointer was.</PieceNote>
   </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(surveySource, 'const bounded = (')}/></PieceCode>
-    <PieceNote when="Runs once for each drag, inside the lift.">The survey. <code
+</>;
+
+const surveyTaken: Record<World, ReactNode> = {
+  react: <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.between(tableSource, 'onPointerDownCapture', 'onPointerDownCapture'), lines.blank,
+      ...carve.unit(ownSizesSource, 'const box = '), lines.blank,
+      ...carve.unit(measuresSource, 'const surveyed = ')
+    ]}/></PieceCode>
+    <PieceNote when="The table measures itself on every press. surveyed runs once for each drag, inside the lift.">The
+      survey. <code className="monospaced">onPointerDownCapture</code> runs on the way down to whatever was pressed, so
+      the table hears the press before the header does, and sends its own box to a store of sizes, which the lift
+      reads. <code
       className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which makes
-      the browser finish its layout first. We ask for the table, for each header and for each row’s height, once.
-      Part {rowPart} puts the heights to use. The answer is kept with the drag.</PieceNote>
+      the browser finish its layout first. The headers report their own widths, as part {widthPart} shows, so
+      the survey only gathers them. The rows’ heights come in part {rowPart}. The answer is kept with the
+      drag.</PieceNote>
+  </Piece>,
+  vanilla: <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(ownSizesSource, 'const box = '), lines.blank,
+      ...carve.unit(surveyedTableSource, 'const byName = '), lines.blank,
+      ...carve.unit(surveyedTableSource, 'const columnWidths = '), lines.blank,
+      ...carve.unit(surveyedTableSource, 'const of = ')
+    ]}/></PieceCode>
+    <PieceNote when={'of runs once for each drag, inside the lift. columnWidths also runs each time an arrow key moves '
+      + 'a column.'}>The survey. <code
+        className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which
+      makes the browser finish its layout first. We ask for the table, for each header and for each row’s height,
+      once. <code
+        className="monospaced">byName</code> files each size under the name of the column or row it belongs
+      to. <code className="monospaced">maybe</code> wraps each part in a <DemoLink to={maybeTaughtAt}>Maybe</DemoLink>,
+      a value that holds one thing or nothing, and <code className="monospaced">orElse</code> answers 0 when it holds
+      nothing. Part {rowPart} puts the heights to use. The answer is kept with the drag.</PieceNote>
   </Piece>
-  <Piece>
+};
+
+const seatRead: Record<World, ReactNode> = {
+  react: <><code className="monospaced">maybe</code> wraps that seat in a <DemoLink
+    to={maybeTaughtAt}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
+    className="monospaced">orElse</code> answers 0 when it holds nothing.</>,
+  vanilla: <><code className="monospaced">maybe</code> and <code className="monospaced">orElse</code> answer 0 when
+    there is no such seat, as they did in the survey.</>
+};
+
+const CrossingPiece: FC = () => {
+  const {world} = useControls();
+  return <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(surveySource, 'const deadZone = ('), lines.blank,
       ...carve.between(surveySource, 'const held = deadZone(', ': nothing();')
@@ -129,13 +172,14 @@ const sharedPieces = <>
       lines from <code className="monospaced">held</code> on are the end of <code
       className="monospaced">struckPast</code>, which answers with the column the pointer has gone far enough into, or
       with nothing. <code className="monospaced">struck</code> is the column the pointer is over, and <code
-      className="monospaced">home</code> is where the carried column sits. The pointer has to go a quarter of the way
+      className="monospaced">home</code> is where the carried column
+      sits. {seatRead[world]} The pointer has to go a quarter of the way
       into the struck column before the two change places, or half the difference in their widths when that is more,
       which is the case when a narrow column passes a much wider one. Without that margin, a narrow column that passed
       a wide one at first touch would leave the wide one under the resting pointer, ready to change places straight
       back.</PieceNote>
-  </Piece>
-</>;
+  </Piece>;
+};
 
 const reportPiece =
   <Piece>
@@ -152,6 +196,8 @@ const reportPiece =
 const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
+    {surveyTaken.react}
+    <CrossingPiece/>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.between(dragSortableSource, 'const [hand] = useState(', 'const [hand] = useState('), lines.blank,
@@ -230,6 +276,8 @@ const scriptPieces: Record<World, ReactNode> = {
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
+    {surveyTaken.vanilla}
+    <CrossingPiece/>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.between(eagerSource, 'mountedTable.columnHeaders(table).forEach(th => {', '});'), lines.blank,
@@ -363,12 +411,14 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
 const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource, travelSource, arrowsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...[...sharedCode, draggableColumnSource].map(({path}) => path), tableNowPath, dragSortableSource.path,
+  react: [...[...sharedCode, tableSource, ownSizesSource, measuresSource, draggableColumnSource].map(({path}) => path),
+    selfMeasuresPath, tableNowPath, dragSortableSource.path,
     tableStatePath, reducerPath, arrangedColumnsTableSource.path, inItsWorldPath, columnsKeptSource.path,
     columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath, orderTraversedSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
     stillCssPath, tableRoomCssPath, tickingCssPath],
-  vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
+  vanilla: [...[...sharedCode, ownSizesSource, surveyedTableSource].map(({path}) => path),
+    eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, inItsWorldPath, tableFramePath,
     columnOrderHookPath, landedEntryPath, orderTraversedSource.path, readersChoicesPath,
     columnOrderPath, frameColumnsSource.path,

@@ -208,7 +208,7 @@ describe('a lift', () => {
     const walked = tableReducer(tableState.resting, tableActions.columnWalkedTo({name: 'volume', to: 2, widths, order}));
     const grab = {
       survey: {left: 0, top: 0, width: 320, height: 200, columnWidths: widths, rowHeights: {}},
-      box: {x: 100, y: 0, width: 80},
+      stoodAt: 100,
       at: {x: 140, y: 10}
     };
 
@@ -224,7 +224,7 @@ describe('a held row', () => {
   const rowHeights = {minute: 40, hour: 40, session: 40};
   const lifted = tableReducer(tableState.resting, tableActions.lifted({carry: {type: 'row', held: 'session'}, grab: {
     survey: {left: 0, top: 0, width: 360, height: 120, columnWidths: {}, rowHeights},
-    box: {x: 0, y: 80, width: 360},
+    stoodAt: 80,
     at: {x: 10, y: 100}
   }}));
   const landingOf = (shown: readonly string[]): readonly string[] =>
@@ -238,6 +238,10 @@ describe('a held row', () => {
   test('lands nowhere when the page shows the order it was lifted from', () => {
     expect(landingOf(standing)).toEqual([]);
   });
+
+  test('stays under the pointer once the row above it gives way', () => {
+    expect(tableState.settlingAt(lifted, [], ['minute', 'session', 'hour']).seat).toEqual({x: 0, y: 40});
+  });
 });
 
 describe('a held column', () => {
@@ -245,7 +249,7 @@ describe('a held column', () => {
   const widths = {lookback: 60, trades: 80, buys: 80, sells: 80, change: 60};
   const grab = {
     survey: {left: 0, top: 0, width: 360, height: 200, columnWidths: widths, rowHeights: {}},
-    box: {x: 60, y: 0, width: 80},
+    stoodAt: 60,
     at: {x: 100, y: 10}
   };
   const heldTrades = tableReducer(tableState.resting, tableActions.lifted({carry: {type: 'column', held: 'trades'}, grab}));

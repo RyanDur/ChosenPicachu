@@ -36,7 +36,7 @@ for (const stage of tableWorlds.rowPart) {
       await table.holdRow(5);
 
       await expect(tableWorlds.movedRowsToldLine(page, 'Measured at the grab:'))
-        .toHaveText(`Measured at the grab: ${rowsBeforeTheGrab} Nothing has been measured since.`);
+        .toHaveText(`Measured at the grab: ${rowsBeforeTheGrab} The drag takes no more measurements.`);
     });
 
     test('reports where the moved row landed', async ({page}) => {

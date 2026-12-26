@@ -18,15 +18,19 @@ import {tableTutorials} from '../tutorial-pages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
 import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
+import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
+import surveyedTableSource from '../Frame/Vanilla/table/surveyedTable.ts?sample';
 import gripNameSource from '@components/DragSortableTable/model/grip.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import travelPath from '@components/DragSortableTable/model/travel.ts?path';
 import arrowsPath from '@components/DragSortableTable/model/arrows.ts?path';
 import rowGripSource from '@components/DragSortableTable/RowGrip.tsx?sample';
 import rowGripCss from '@components/DragSortableTable/RowGrip.css?sample';
-import selfMeasuresPath from '@components/DragSortableTable/measuring/selfMeasures.ts?path';
+import ownSizesPath from '@components/DragSortableTable/measuring/ownSizes.ts?path';
+import selfMeasuresSource from '@components/DragSortableTable/measuring/selfMeasures.ts?sample';
 import selfMeasuredPath from '@components/DragSortableTable/useSelfMeasured.ts?path';
 import rowHeaderSource from '@components/DragSortableTable/RowHeader.tsx?sample';
+import tablePath from '@components/DragSortableTable/Table.tsx?path';
 import bodyPath from '@components/DragSortableTable/Body.tsx?path';
 import sortableCssPath from '@components/DragSortableTable/sortable.css?path';
 import marketReadsSource from '../../Market/marketReads.ts?sample';
@@ -95,23 +99,41 @@ const sharedPieces = <>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(liftSource, 'const row = (')}/></PieceCode>
-    <PieceNote when="Runs once for each drag, on pointerdown.">The lift for a row. It runs when the pointer goes down on
-      a grip. <code className="monospaced">claim</code>, from part {columnPart}, keeps the pointer’s moves coming to the
-      grip wherever the pointer goes. <code className="monospaced">box</code> is where the whole row is, found from the
-      grip with <code className="monospaced">closest('tr')</code>, since the row is what gets carried.
-      Part {columnPart}’s lift left at once for the first and the last column. This one has no such test: every row can
-      move.</PieceNote>
+    <PieceNote when="Runs once for each drag, on pointerdown.">The lift for a row. It runs when the pointer goes down
+      on a grip. <code className="monospaced">claim</code>, from part {columnPart}, keeps the pointer’s moves coming
+      to the grip wherever the pointer goes. The row is what gets carried,
+      so <code className="monospaced">rowTop</code> works out where it stands, from the top of the rows and the
+      heights of the rows above it. Part {columnPart}’s lift left at once for the first and the last column. This one
+      has no such test: every row can move.</PieceNote>
   </Piece>
-  <Piece>
+</>;
+
+const heightsTaken: Record<World, ReactNode> = {
+  react: <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...carve.unit(surveySource, 'const rowHeights = ('), lines.blank,
-      ...carve.unit(surveySource, 'const of = (')
+      ...carve.unit(selfMeasuresSource, 'const rowHeader = '), lines.blank,
+      ...carve.unit(measuresSource, 'const rowHeights = ')
     ]}/></PieceCode>
-    <PieceNote when="Runs once for each drag, inside the lift.">The survey’s other half. Part {columnPart} used the
+    <PieceNote when={'A row’s header cell reports when it is drawn and each time its size changes. rowHeights runs once '
+      + 'for each drag, inside the lift, and on each up or down arrow pressed on a grip.'}>The survey’s other half.
+      Part {columnPart} used the table and the width of each column. A row’s header cell is as tall as its row, so it
+      reports the row’s height along with its own padding. <code className="monospaced">rowHeights</code> reads the
+      heights back in the order the rows stand.</PieceNote>
+  </Piece>,
+  vanilla: <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(surveyedTableSource, 'const rowHeights = '), lines.blank,
+      ...carve.unit(surveyedTableSource, 'const of = ')
+    ]}/></PieceCode>
+    <PieceNote when={'of runs once for each drag, inside the lift. rowHeights also runs on each up or down arrow '
+      + 'pressed on a grip.'}>The survey’s other half. Part {columnPart} used the
       table and the width of each column. <code className="monospaced">rowHeights</code> asks the browser how tall each
-      row of the body is, in the order the rows stand. <code className="monospaced">of</code> puts the two measurements
-      together, and both are taken once, at the lift.</PieceNote>
+      row of the body is, in the order the rows stand. <code className="monospaced">of</code> puts the measurements
+      together, all taken once, at the lift.</PieceNote>
   </Piece>
+};
+
+const crossingPiece =
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(surveySource, 'const laidFrom = <'), lines.blank,
@@ -120,16 +142,16 @@ const sharedPieces = <>
       ...carve.unit(surveySource, 'const rowsTop = ('), lines.blank,
       ...carve.unit(surveySource, 'const rowUnder = (')
     ]}/></PieceCode>
-    <PieceNote when="Runs on every move of the pointer during a drag.">Which row the pointer is over. The first test is
+    <PieceNote when={'Runs on every move of the pointer during a drag. rowsTop and stackedLength also run at the '
+      + 'lift.'}>Which row the pointer is over. The first test is
       sideways: when the pointer is left or right of the table, no row gives way. Then <code
-      className="monospaced">laidFrom</code> lays the rows out from the measurements. The body is the last thing in the
-      table, so <code className="monospaced">rowsTop</code> starts the rows at the table’s bottom edge less all their
-      heights, which leaves the header row out. <code className="monospaced">stackedLength</code> adds those heights up,
-      and <code className="monospaced">sizeOf</code> reads each one, or 0 for a row that was not
+        className="monospaced">laidFrom</code> lays the rows out from the measurements. The body is the last thing in
+      the table, so <code className="monospaced">rowsTop</code> starts the rows at the table’s bottom edge less all
+      their heights, which leaves the header row out. <code className="monospaced">stackedLength</code> adds those
+      heights up, and <code className="monospaced">sizeOf</code> reads each one, or 0 for a row that was not
       measured. <code className="monospaced">struckPast</code> is the test from
       part {columnPart} with the same margin, now run against the pointer’s y.</PieceNote>
-  </Piece>
-</>;
+  </Piece>;
 
 const reportPiece =
   <Piece>
@@ -143,6 +165,8 @@ const reportPiece =
 const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
+    {heightsTaken.react}
+    {crossingPiece}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(gripNameSource, 'const label = '), lines.blank,
@@ -198,6 +222,8 @@ const scriptPieces: Record<World, ReactNode> = {
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
+    {heightsTaken.vanilla}
+    {crossingPiece}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(frameGripSource, 'const gripping = ('), lines.blank,
@@ -285,11 +311,12 @@ const sharedCode = [
 ];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, rowGripSource.path, rowHeaderSource.path, selfMeasuredPath, selfMeasuresPath, bodyPath,
-    arrangedRowsTableSource.path,
+  react: [...sharedCode, rowGripSource.path, rowHeaderSource.path, selfMeasuredPath, selfMeasuresSource.path,
+    ownSizesPath, measuresSource.path, tablePath, bodyPath, arrangedRowsTableSource.path,
     inItsWorldPath, rowsKeptSource.path, rowOrderHookPath, rowOrderPath, rowsTraversedPath, reportSource.path,
     rowGripCss.path, sortableCssPath],
-  vanilla: [...sharedCode, frameGripSource.path, carryPath, eagerSource.path, bootSource.path, keyOfLookbackPath,
+  vanilla: [...sharedCode, ownSizesPath, surveyedTableSource.path, frameGripSource.path, carryPath, eagerSource.path,
+    bootSource.path, keyOfLookbackPath,
     frameRowsSource.path, focusPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, inItsWorldPath,
     rowOrderHookPath, rowOrderPath, reportSource.path, rowGripCss.path, sortableCssPath, frameHtml.path]
 };
