@@ -7,6 +7,7 @@ import {pileCode} from './pile-code';
 import {usePile} from './usePile';
 import {pileSteps} from './pile-steps';
 import {useFocusHandOff} from './useFocusHandOff';
+import {DemoButton} from '@pages/Demos/DemoButton';
 import '../Snippet.css';
 import './PileLines.css';
 
@@ -27,17 +28,16 @@ export const PileLines: FC = () => {
         HTML · Move a line up or down</span>
       <ol className="lines">
         {cardLines.map((card, at) => <li key={card} className="line-to-move">
-          {/* Safari's plain Tab skips a button with no tabindex written. */}
-          <button key={arrows.keyOf(arrowOf(card, 'up'))} autoFocus={arrows.takes(arrowOf(card, 'up'))} type="button"
-            tabIndex={0} disabled={not(hydrated)} aria-label={`Move the ${pileCode.names[card]} line up`}
+          <DemoButton key={arrows.keyOf(arrowOf(card, 'up'))} autoFocus={arrows.takes(arrowOf(card, 'up'))} type="button"
+            disabled={not(hydrated)} aria-label={`Move the ${pileCode.names[card]} line up`}
             className={classes.of('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled',
               at === 0 && 'at-an-end')}
-            onClick={moves(card, at, 'up')}>↑</button>
-          <button key={arrows.keyOf(arrowOf(card, 'down'))} autoFocus={arrows.takes(arrowOf(card, 'down'))} type="button"
-            tabIndex={0} disabled={not(hydrated)} aria-label={`Move the ${pileCode.names[card]} line down`}
+            onClick={moves(card, at, 'up')}>↑</DemoButton>
+          <DemoButton key={arrows.keyOf(arrowOf(card, 'down'))} autoFocus={arrows.takes(arrowOf(card, 'down'))} type="button"
+            disabled={not(hydrated)} aria-label={`Move the ${pileCode.names[card]} line down`}
             className={classes.of('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled',
               at === last && 'at-an-end')}
-            onClick={moves(card, at, 'down')}>↓</button>
+            onClick={moves(card, at, 'down')}>↓</DemoButton>
           <code className="code-beside-the-arrows monospaced"><InkedLines label="HTML" lines={[pileCode.lineOf(step, raised, card)]}/></code>
         </li>)}
         {pileCode.linesAfterTheCards(step).map((line, at) => <li key={at} className="line-to-move">
