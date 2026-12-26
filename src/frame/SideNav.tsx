@@ -52,9 +52,10 @@ const closedOnAPageChosen = (event: MouseEvent<HTMLElement>) => {
 };
 
 export const SideNav: FC = () => {
-  const closesOnBackAndForwardAndPastAPhone = usePopoverClosing({pastAPhone: true});
-  return <nav id={siteNav.id} popover="auto" className="side-nav phone-popover field backdrop-separated veiled"
-    aria-label="site" onClick={closedOnAPageChosen} onBeforeToggle={closesOnBackAndForwardAndPastAPhone}>
+  const closing = usePopoverClosing({pastAPhone: true});
+  return <nav id={siteNav.id} ref={closing.ref} popover="auto"
+    className="side-nav phone-popover field backdrop-separated veiled" aria-label="site" onClick={closedOnAPageChosen}
+    onBeforeToggle={closing.onBeforeToggle}>
     <PathLink id="navigate-home" to={Paths.home}>Home</PathLink>
     <PathLink id="navigate-record" to={Paths.record}>Record</PathLink>
     <TabbedPageLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}>Practice</TabbedPageLink>

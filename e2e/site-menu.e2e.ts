@@ -153,6 +153,29 @@ test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () =
     await expect(record).toBeVisible();
   });
 
+  test('finds the site menu closed once the view is a phone’s width again, though it was opened before the script took over', async ({page}) => {
+    const site = siteFrame(page);
+    const script = Promise.withResolvers<void>();
+    await page.route('**/assets/entry.client-*.js', async route => {
+      await script.promise;
+      await route.continue();
+    });
+    await page.goto('', {waitUntil: 'commit'});
+    await site.menu.click();
+    await expect(site.nav).toBeVisible();
+    script.resolve();
+    await site.hydrated();
+    await page.setViewportSize(devices.iPadUpright.viewport);
+    await expect(site.menu).toBeHidden();
+    // the browser tells a media query's change in its next rendering step, which a style read doesn't wait for
+    await twoFramesLater(page);
+
+    await page.setViewportSize(devices.iPadSplitView.viewport);
+
+    await expect(site.menu).toBeVisible();
+    await expect(site.nav).toBeHidden();
+  });
+
   test('finds the site menu closed once the view is a phone’s width again', async ({page}) => {
     const site = siteFrame(page);
     await page.goto('');

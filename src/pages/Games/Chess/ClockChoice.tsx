@@ -20,7 +20,7 @@ export const ClockChoice: FC = () => {
   const menuId = useId();
   const titleId = useId();
   const inWords = clocks.said(clock);
-  const closesOnBackAndForward = usePopoverClosing();
+  const closing = usePopoverClosing();
   return <fieldset className="clock-choice">
     <legend className="clock-caption caption">Clock</legend>
     <button type="button" popoverTarget={menuId} disabled={not(useHydrated())}
@@ -30,8 +30,8 @@ export const ClockChoice: FC = () => {
       <span className="capitalized ellipsis">{inWords}</span>
       <span className="clock-arrow" aria-hidden="true">▾</span>
     </button>
-    <section id={menuId} popover="auto" className="clock-menu card club-outlined rounded-corners lifted"
-      aria-labelledby={titleId} onBeforeToggle={closesOnBackAndForward}>
+    <section id={menuId} ref={closing.ref} popover="auto" className="clock-menu card club-outlined rounded-corners lifted"
+      aria-labelledby={titleId} onBeforeToggle={closing.onBeforeToggle}>
       <h4 className="clock-title serif sub-title bold" id={titleId}>Clock</h4>
       <LegendLook.Provider value="off-screen">
         <PillGlider className={classes.of(equalPillsLook, 'clock-kinds')} label="The kind of clock" name="clock"

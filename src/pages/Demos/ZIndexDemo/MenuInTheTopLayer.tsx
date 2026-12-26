@@ -107,7 +107,7 @@ export const MenuInTheTopLayer: FC = () => {
   const hydrated = useHydrated();
   const sortById = useId();
   const listId = useId();
-  const closesOnBackAndForward = usePopoverClosing();
+  const closing = usePopoverClosing();
 
   return <Exhibit name="The menu in the top layer">
     <figure className="menu-in-the-top-layer field">
@@ -134,8 +134,8 @@ export const MenuInTheTopLayer: FC = () => {
               <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
                 className={badgedLittleButtonLook}>Sort by</button>
               <p className="paragraph">Card one</p>
-              <ul id={listId} popover="auto" aria-labelledby={sortById} className={listLook}
-                onBeforeToggle={closesOnBackAndForward}>
+              <ul id={listId} ref={closing.ref} popover="auto" aria-labelledby={sortById} className={listLook}
+                onBeforeToggle={closing.onBeforeToggle}>
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <button type="button" tabIndex={0} popoverTarget={listId} popoverTargetAction="hide"
                     className={badgedLittleButtonLook}>{choice}</button>
