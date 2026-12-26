@@ -83,7 +83,7 @@
 
 @custom-media --narrow-window (width <= 68.75em);
 @custom-media --narrow-short-window (--narrow-window) and (height <= 600px);
-@custom-media --tall-window-with-gutters (width > 96.6875em) and (height > 600px);
+@custom-media --tall-window-with-gutters (not (--window-without-gutters)) and (height > 600px);
 @custom-media --nav-in-a-row-above-the-page (37.5em < width <= 68.75em) and (height > 600px);
 @custom-media --parts-stand-beside (width > 56.25em) and (height > 600px);
 @custom-media --upright-window (orientation: portrait);
