@@ -1,4 +1,5 @@
-import {MeasureAction, measures, ownSizes} from './model';
+import {MeasureAction, measures} from '../model';
+import {ownSizes} from './ownSizes';
 
 const watched = (own: Element, resized: () => void): (() => void) => {
   const watcher = new ResizeObserver(resized);
