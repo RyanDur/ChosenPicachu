@@ -217,6 +217,12 @@ describe('challenging a friend from the New game card', () => {
     expect(asked).toEqual([]);
   });
 
+  test('should not ask for a name in the friend’s field while it is empty', async () => {
+    await signIn.signsIn(true);
+
+    expect(await newGame.friendField()).not.toBeRequired();
+  });
+
   test('should not send a challenge to the player’s own name', async () => {
     const asked = lichessChallenge.refusedAt(lichess, 429);
     await signIn.signsIn(true);
