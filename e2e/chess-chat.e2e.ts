@@ -48,13 +48,24 @@ const scrollsBackToTheFirstLine = async (page: Page) => {
   await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
 };
 
-const sendsALineFromEarlierInTheChat = async (page: Page, context: BrowserContext) => {
-  const opened = await opensALongChat(page, context);
-  await opened.game.dropsThePlayersLines();
+const sendsFromTheFirstLine = async (page: Page) => {
   await scrollsBackToTheFirstLine(page);
   await gameChat.types(page, 'good luck');
   await gameChat.pressesEnter(page);
   await expect(gameChat.newestLine(page, 'iris_mori')).toBeInViewport();
+};
+
+const sendsALineFromEarlierInTheChat = async (page: Page, context: BrowserContext) => {
+  const opened = await opensALongChat(page, context);
+  await opened.game.dropsThePlayersLines();
+  await sendsFromTheFirstLine(page);
+  return opened;
+};
+
+const sendsALineLichessHasNotAnswered = async (page: Page, context: BrowserContext) => {
+  const opened = await opensALongChat(page, context);
+  await opened.game.holdsItsAnswerToThePlayersLines();
+  await sendsFromTheFirstLine(page);
   return opened;
 };
 
@@ -79,8 +90,8 @@ test('a player who scrolled back to read earlier lines stays there when Enter se
   await expect(gameChat.firstLine(page, 'iris_mori')).toBeInViewport();
 });
 
-test('a player who sent a line Lichess never shows from earlier in the chat stays where they scroll back to while it waits', async ({page, context}) => {
-  await sendsALineFromEarlierInTheChat(page, context);
+test('a player who sent a line from earlier in the chat, which Lichess has not answered, stays where they scroll back to while it waits', async ({page, context}) => {
+  await sendsALineLichessHasNotAnswered(page, context);
 
   await gameChat.scrollsBack(page, 'iris_mori');
 
@@ -97,21 +108,21 @@ test('a player who scrolled back to read earlier lines stays there when their op
   await expect(gameChat.firstLine(page, 'iris_mori')).toBeInViewport();
 });
 
-test('a player who sent a line Lichess never shows from earlier in the chat stays where they wheel back to while it waits', async ({page, context}) => {
-  await sendsALineFromEarlierInTheChat(page, context);
+test('a player who sent a line from earlier in the chat, which Lichess has not answered, stays where they wheel back to while it waits', async ({page, context}) => {
+  await sendsALineLichessHasNotAnswered(page, context);
 
   await gameChat.wheelsBackToTheFirstLine(page, 'iris_mori');
 
   await expect(gameChat.firstLine(page, 'iris_mori')).toBeInViewport();
 });
 
-test('a player who sent a line Lichess never shows from earlier in the chat stays where their finger drags back to while it waits', {tag: '@iPhone'}, async ({page, context, browserName}) => {
+test('a player who sent a line from earlier in the chat, which Lichess has not answered, moves back with their first drag of a finger', {tag: '@iPhone'}, async ({page, context, browserName}) => {
   test.skip(browserName !== 'chromium', gameChat.fingerSkipReason);
-  await sendsALineFromEarlierInTheChat(page, context);
+  await sendsALineLichessHasNotAnswered(page, context);
 
-  await gameChat.dragsBackWithAFinger(page, 'iris_mori');
+  await gameChat.dragsBackOnceWithAFinger(page, 'iris_mori');
 
-  await expect(gameChat.firstLine(page, 'iris_mori')).toBeInViewport();
+  await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
 });
 
 test('a player who sent a line from earlier in the chat moves back with their first turn of the wheel', async ({page, context}) => {
