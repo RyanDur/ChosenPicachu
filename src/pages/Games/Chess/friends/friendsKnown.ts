@@ -132,7 +132,8 @@ const keptThroughItsOwnWrite = ({unwritten, writing}: SearchField, written: stri
   writing === written ? {unwritten} : {};
 
 const noAskForTheField = ({listing, timesWanted}: FriendsKnown): boolean =>
-  listing.type === 'unasked' || listing.type === 'notListed' || (listing.type === 'asking' && timesWanted === 0);
+  listing.type === 'unasked' || (listing.type === 'notListed' && listing.why === 'silent')
+  || (listing.type === 'asking' && timesWanted === 0);
 
 const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>(['following', 'followed']);
 

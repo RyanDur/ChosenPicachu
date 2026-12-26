@@ -432,6 +432,18 @@ describe('the names in the player’s list, on the New game card', () => {
     await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori']));
   });
 
+  test('should not be asked for again at the field after Lichess refused to show them', async () => {
+    const {asked, next} = followedPlayers.areHeld();
+    await signIn.signsIn(true);
+    await newGame.goesToTheFriendField();
+    (await next()).lets(new Response(null, {status: 403}));
+    await newGame.leavesTheFriendField();
+
+    await newGame.goesToTheFriendField();
+
+    expect(asked()).toHaveLength(1);
+  });
+
   test('should be suggested once the player goes to the friend’s field', async () => {
     await signIn.signsIn(true);
     await newGame.goesToTheFriendField();
