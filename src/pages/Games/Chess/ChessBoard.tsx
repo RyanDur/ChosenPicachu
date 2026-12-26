@@ -29,7 +29,7 @@ export const ChessBoard: FC = () => {
     (modifiers.leftToTheBrowser(event) ? nothing() : arrowSteps.on(event.currentTarget, event.key)).map(step => {
       event.preventDefault();
       const to = squares.stepped(place, step);
-      dispatch(game.placeMoved({to}));
+      placeMoved(to);
       focusOnTheBoard.stepped(place, to);
     });
   };
