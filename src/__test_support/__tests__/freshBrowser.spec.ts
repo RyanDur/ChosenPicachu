@@ -1,5 +1,5 @@
 import {waitFor} from '@testing-library/react';
-import type {Page} from '@page';
+import type {Page} from '@page/thePage';
 import {freshBrowser} from '@__test_support/freshBrowser';
 
 const keysHeardBy = (page: Page): readonly (string | null)[] => {

@@ -1,6 +1,6 @@
 import {asyncFailure, asyncSuccess, attempt, has, maybe, Maybe, nothing, Result, some, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import type {Page} from '@page';
+import type {Page} from '@page/thePage';
 import {keptJson} from '../keptJson';
 import {StorageRefusal} from '../storageRefusal';
 import {clientId} from './clientId';

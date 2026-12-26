@@ -1,4 +1,4 @@
-import type {Page} from '@page';
+import type {Page} from '@page/thePage';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
 import {KeptGame, keptGames} from '..';

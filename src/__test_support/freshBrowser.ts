@@ -1,6 +1,6 @@
 import {maybe, not} from '@ryandur/sand';
 import {store} from '@components/store';
-import {type Page, phoneQuery} from '@page';
+import {type Page, phoneQuery} from '@page/thePage';
 import {environment} from '@transport';
 
 type Layout = 'phone' | 'desktop';

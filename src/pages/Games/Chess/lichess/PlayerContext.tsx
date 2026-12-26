@@ -8,7 +8,7 @@ import {useHydrated} from '@components';
 import {unions} from '@components/unions';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
-import {usePage} from '@page';
+import {usePage} from '@page/thePage';
 import {failedTrip} from './failedTrip';
 import {playerSignIn} from './playerSignIn';
 import {ThePlayer} from './thePlayer';

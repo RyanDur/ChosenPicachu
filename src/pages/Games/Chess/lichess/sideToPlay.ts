@@ -1,4 +1,4 @@
-import type {Page} from '@page';
+import type {Page} from '@page/thePage';
 import {Side} from '../model';
 
 export type ColorAsked = Side | 'either';

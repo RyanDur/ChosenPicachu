@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useMemo, useState, useSyncExternalStore} from 'react';
 import {nothing, some} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {usePage} from '@page';
+import {usePage} from '@page/thePage';
 import {usePlayer} from '../lichess';
 import {keptShelf} from './keptShelf';
 import {TheShelf} from './theShelf';

@@ -1,7 +1,7 @@
 import {failure, has, Maybe, maybe, not, nothing, Result, some} from '@ryandur/sand';
 import {ids} from '@components';
 import {store} from '@components/store';
-import type {Page} from '@page';
+import type {Page} from '@page/thePage';
 import {game} from '../model';
 import {StorageRefusal} from '../storageRefusal';
 import {KeptGame, keptGames, PlayedGame, Shelf} from './keptGames';

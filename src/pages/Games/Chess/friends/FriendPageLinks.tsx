@@ -3,7 +3,7 @@ import {useHref, useLinkClickHandler} from 'react-router';
 import {classes} from '@components';
 import {CarriedLink} from '@navigation/carried-link';
 import {useCarriedAddress} from '@navigation/search-params';
-import {useIsPhone} from '@page';
+import {useIsPhone} from '@page/thePage';
 import {chessPlaces} from '../chessPlaces';
 import {useFriends} from './useFriends';
 

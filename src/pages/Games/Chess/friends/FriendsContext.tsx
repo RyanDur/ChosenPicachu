@@ -3,7 +3,7 @@ import {useLocation} from 'react-router';
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {useSettledAt} from '@navigation/settled';
-import {useIsPhone} from '@page';
+import {useIsPhone} from '@page/thePage';
 import {asked} from '../asked';
 import {chessPlaces} from '../chessPlaces';
 import {useNewGame} from '../useNewGame';

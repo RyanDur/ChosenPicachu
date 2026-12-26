@@ -1,6 +1,6 @@
 import {DOMAttributes, useEffect, useEffectEvent, useState} from 'react';
 import {maybe, Maybe} from '@ryandur/sand';
-import {usePage} from '@page';
+import {usePage} from '@page/thePage';
 import {useWaiting} from './waiting';
 
 const answers = '.waiting-challenges button';
