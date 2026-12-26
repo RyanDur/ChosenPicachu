@@ -1,3 +1,4 @@
+import {setTimeout} from 'node:timers/promises';
 import type {Locator, Page} from '@playwright/test';
 
 export const siteFrame = (page: Page) => {
@@ -22,6 +23,13 @@ export const siteFrame = (page: Page) => {
     home: nav.getByRole('link', {name: 'Home', exact: true}),
     menu: page.getByRole('button', {name: 'Menu', exact: true}),
     feedback: page.getByRole('button', {name: 'Feedback', exact: true, includeHidden: true}),
+    // the page does nothing until its style sheet is in, so only time can say the sheet was late
+    styleSheetArrivesLate: async (): Promise<void> => {
+      await page.route('**/*.css', async route => {
+        await setTimeout(1000);
+        await route.continue();
+      });
+    },
     hydrated: (): Promise<void> => page.getByRole('dialog', {name: 'Feedback', includeHidden: true}).waitFor({state: 'attached'})
   };
 };
