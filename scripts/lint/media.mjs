@@ -126,6 +126,12 @@ const isASizeFeature = group => {
 
 const namedBreakpointsName = 'chosen/named-breakpoints';
 const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsName, {
+  /**
+   * @param {string} breakpoint
+   * @param {string} inPx
+   */
+  emInAContainer: (breakpoint, inPx) => `${breakpoint} is named for a media query, where em is the reader's text size; `
+    + `a container query reads em at the container's own text size, so write it in px or rem, as ${inPx}`,
   /** @param {string} breakpoint */
   stray: breakpoint => `${breakpoint} is not a named breakpoint in spacing.css; name it there and add the name to widthNames or heightNames in scripts/lint/media.mjs, or list it as this sheet's own breakpoint`,
   /** @param {string} breakpoint */
@@ -336,10 +342,20 @@ const namedBreakpointsRule = (primary, {
     .map(feature => namedBreakpointsMessages.heightInTextSize(feature, unitOf(feature),
       unitOf(feature) === 'em' ? emAsPx(feature) : 'it in px'))
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
+  /**
+   * @param {import('postcss').AtRule} query
+   * @param {string} feature
+   * @param {string} found
+   * @returns {boolean}
+   */
+  const namedForAMediaQuery = (query, feature, found) => asksAContainer(query) && found.endsWith('em')
+    && (asksTheHeight(feature) ? heights : widths).some(({measure}) => measure === found);
   queries.forEach(query => breakpointFeaturesIn(query)
     .flatMap(feature => measuresIn(feature).filter(found =>
-      not(namedFor(query, feature).includes(found)) && not(ownBreakpoints.includes(found))))
-    .map(namedBreakpointsMessages.stray)
+      not(namedFor(query, feature).includes(found)) && not(ownBreakpoints.includes(found)))
+      .map(found => namedForAMediaQuery(query, feature, found)
+        ? namedBreakpointsMessages.emInAContainer(found, emAsPx(found))
+        : namedBreakpointsMessages.stray(found)))
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   const mediaQueries = queries.filter(({name}) => /^(media|import)$/i.test(name));
   if (sheet !== relative(theRepo, breakpointsFrom)) {

@@ -132,8 +132,9 @@ describe('chosen/named-breakpoints', () => {
     expect(await lineWarnings('@container (width <= 500px) {}')).toEqual([expect.stringContaining('500px is not a named breakpoint')]);
   });
 
-  it('should refuse a container query in em that only a media query names', async () => {
-    expect(await lineWarnings('@container (width <= 37.5em) {}')).toEqual([expect.stringContaining('37.5em is not a named breakpoint')]);
+  it('should refuse a container query in em that only a media query names, and say it in px or rem', async () => {
+    expect(await lineWarnings('@container (width <= 37.5em) {}'))
+      .toEqual([expect.stringMatching(/^37\.5em is named for a media query.*container's own text.*write it in px or rem, as 600px\b/)]);
   });
 
   it('should read a breakpoint in em', async () => {
