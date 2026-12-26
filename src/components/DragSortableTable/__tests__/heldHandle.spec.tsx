@@ -28,6 +28,18 @@ describe('a resize handle held by a pointer', () => {
 
     expect(heldHandles.told()).toBeEmptyDOMElement();
   });
+
+  it('asks about its pointer only when the columns change places', async () => {
+    const {redrawn} = heldHandles.shown();
+    redrawn(heldHandles.arrived, everyHeader);
+    await heldHandles.hold('trades');
+    heldHandles.pointerLost('trades');
+
+    redrawn(heldHandles.arrived, everyHeader);
+    await heldHandles.widenByKey('trades');
+
+    expect(heldHandles.told()).toBeEmptyDOMElement();
+  });
 });
 
 describe('the floors the headers report', () => {
