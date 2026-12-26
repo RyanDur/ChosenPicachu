@@ -1,13 +1,13 @@
-import type {Locator, Page} from '@playwright/test';
+import {expect, type Locator, type Page} from '@playwright/test';
 import {boxOf} from './box';
+import {assertionPatience} from './patience';
+
+type Position = () => Promise<number>;
 
 const documentY = (page: Page): Promise<number> => page.evaluate(() => window.scrollY);
 
-// Firefox moves the page only so far for one turn of the wheel, so a caller asks again until it reads 0
-const towardTheTop = async (page: Page): Promise<number> => {
-  await page.mouse.wheel(0, -3000);
-  return documentY(page);
-};
+const leftBelow = (page: Page): Promise<number> =>
+  page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight - window.scrollY);
 
 const clickWhereItIs = async (page: Page, target: Locator): Promise<void> => {
   const box = await boxOf(target, 'nothing on screen to click');
@@ -17,4 +17,20 @@ const clickWhereItIs = async (page: Page, target: Locator): Promise<void> => {
 const twoFramesLater = (page: Page): Promise<unknown> =>
   page.evaluate(() => new Promise(drawn => requestAnimationFrame(() => requestAnimationFrame(drawn))));
 
-export const scrolling = {clickWhereItIs, documentY, towardTheTop, twoFramesLater};
+const readingsOfAStop = 5;
+
+// a page on its way can pause for a frame, so one reading like the last is not yet a stop
+const comesToRest = (page: Page, position: Position): Promise<void> => expect(async () => {
+  const resting = await position();
+  for (let reading = 1; reading < readingsOfAStop; reading++) {
+    await twoFramesLater(page);
+    expect(await position(), 'the page is still moving').toBe(resting);
+  }
+}).toPass({timeout: assertionPatience, intervals: [50]});
+
+const documentAtRest = async (page: Page): Promise<number> => {
+  await comesToRest(page, () => documentY(page));
+  return documentY(page);
+};
+
+export const scrolling = {clickWhereItIs, comesToRest, documentAtRest, documentY, leftBelow, twoFramesLater};

@@ -55,8 +55,6 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
     const held = demosPage(page).partTitle('Watch the market live');
     await held.scrollIntoViewIfNeeded();
     const shut = await topOf(held);
-    const {x, y, width, height} = await boxOf(held);
-    await page.mouse.move(x + width / 2, y + height / 2);
     await wheel.documentDown(page, 200);
     expect(await topOf(held)).toBeLessThan(shut);
     await scrolling.clickWhereItIs(page, feedbackOn(page).open);
