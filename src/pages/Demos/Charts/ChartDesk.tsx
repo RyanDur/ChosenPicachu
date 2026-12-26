@@ -50,13 +50,17 @@ export const ChartDesk: FC = () => {
     remove(at);
     reported(`${nameAt(at)} removed`, desk.without(at, seats));
   };
-  const {isArmed, arm, disarm, dress, lift, travel, release, keys, settled} =
+  const toldMoved = (from: number, to: number): void =>
+    reported(`${nameAt(from)} moved to ${to + 1} of ${seats.length}`, desk.seated(from, to, seats));
+  const {arranged, isArmed, arm, disarm, dress, lift, travel, release, keys, settled} =
     useChartTravel({
       seats: seats.length,
-      onSeated: (from, to, options) => {
-        reorder(from, to, options);
-        reported(`${nameAt(from)} moved to ${to + 1} of ${seats.length}`, desk.seated(from, to, seats));
+      onSeated: (from, to) => {
+        reorder(from, to);
+        toldMoved(from, to);
       },
+      onCarried: toldMoved,
+      onPlaced: (from, to) => reorder(from, to, {replace: true}),
       onRemoved: removed
     });
   const plural = seats.length > 1;
@@ -85,7 +89,7 @@ export const ChartDesk: FC = () => {
             </Menu>
           </>}
     </header>
-    <ol className="chart-list reorderable" aria-label="charts">{seats.map(({kind}, at) => {
+    <ol className="chart-list reorderable" aria-label="charts">{arranged(seats).map(({kind}, at) => {
       const dismissal = plural && <Dismissal onRemoved={pressed => removed(at, pressed)}/>;
       return <li key={kind}
         className={classes.of('card rounded-corners lifted', dress(at))}

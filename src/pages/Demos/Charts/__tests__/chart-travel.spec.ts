@@ -31,11 +31,11 @@ describe('a chart carried past its neighbor', () => {
 });
 
 describe('the seats a carried chart takes', () => {
-  test('each seat is recorded with the chart it moved, where it went, and how many seats it makes in all', () => {
+  test('each seat is recorded with where the chart went, and how many seats it makes in all', () => {
     const twice = chartTravel.reduce(chartTravel.reduce(carriedDown, chartTravelChange.settled({at: 0})),
       chartTravelChange.swapped({held: 1, to: 2, pointer: 160}));
 
-    expect(twice.seated.orElse({held: -1, to: -1, count: 0})).toEqual({held: 1, to: 2, count: 2});
+    expect(twice.seated.orElse({to: -1, count: 0})).toEqual({to: 2, count: 2});
   });
 
   test('a second swap from the seat the chart already left is refused', () => {
@@ -49,5 +49,36 @@ describe('the seats a carried chart takes', () => {
     const refused = chartTravel.reduce(carriedDown, chartTravelChange.swapped({held: 1, to: 0, pointer: 100}));
 
     expect(refused.seated.map(({count}) => count).orElse(0)).toBe(1);
+  });
+});
+
+const carriedTwoDown = chartTravel.reduce(chartTravel.reduce(carriedDown, chartTravelChange.settled({at: 0})),
+  chartTravelChange.swapped({held: 1, to: 2, pointer: 160}));
+
+describe('the order a carry draws', () => {
+  test('moves only the carried chart, from where it was lifted to where it is held', () => {
+    expect(chartTravel.arranged(['price', 'pie', 'candles'], carriedTwoDown)).toEqual(['pie', 'candles', 'price']);
+  });
+
+  test('is the order as it was once the chart is dropped', () => {
+    const dropped = chartTravel.reduce(carriedTwoDown, chartTravelChange.released());
+
+    expect(chartTravel.arranged(['pie', 'candles', 'price'], dropped)).toEqual(['pie', 'candles', 'price']);
+  });
+});
+
+describe('where a carry places its chart', () => {
+  test('is one move, from the seat it was lifted from to the seat it was dropped in', () => {
+    const dropped = chartTravel.reduce(carriedTwoDown, chartTravelChange.released());
+
+    expect(dropped.placed.orElse({from: -1, to: -1, count: 0})).toEqual({from: 0, to: 2, count: 1});
+  });
+
+  test('is nothing when the chart is dropped back where it was lifted', () => {
+    const lifted = chartTravel.reduce(chartTravel.initial, chartTravelChange.lifted({at: 1, pointer: 100, height: 90}));
+
+    const dropped = chartTravel.reduce(lifted, chartTravelChange.released());
+
+    expect(dropped.placed.map(({count}) => count).orElse(0)).toBe(0);
   });
 });

@@ -90,6 +90,16 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     expect(down - back).toBeGreaterThan(carried.height / 3 - 6);
     expect(down - back).toBeLessThan(carried.height / 3 + 6);
   });
+
+  test('the carried chart takes its neighbor\'s seat in the list before it is dropped', async ({page}) => {
+    await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
+    const charts = chartsPage(page);
+    const carried = await charts.carryByTheGrip('Price line');
+
+    await carried.pointerWhenTheyTrade(1);
+
+    await expect(charts.lastSeat.getByRole('region', {name: 'Price line', exact: true})).toBeVisible();
+  });
 });
 
 test('a finger pressed on a chart\'s grip and taken over by the browser leaves the chart at rest', {tag: '@iPhone'}, async ({page, browserName}) => {

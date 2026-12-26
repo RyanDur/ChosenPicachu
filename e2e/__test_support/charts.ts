@@ -39,6 +39,7 @@ export const chartsPage = (page: Page) => {
   const priceCard = page.getByRole('region', {name: 'Price line'});
   const periodMenu = page.getByLabel('price period by');
   const seat = (region: string): Locator => page.getByRole('listitem').filter({has: page.getByRole('region', {name: region, exact: true})});
+  const report = page.getByRole('status', {name: 'The desk report, which a screen reader announces:'});
   const carryByTheGrip = async (
     region: string
   ): Promise<{height: number; pointerWhenTheyTrade: (step: number) => Promise<number>}> => {
@@ -55,10 +56,10 @@ export const chartsPage = (page: Page) => {
     pointer += 10;
     await page.mouse.move(x, pointer, {steps: 5});
     const pointerWhenTheyTrade = async (step: number): Promise<number> => {
-      const order = page.url();
+      const told = await report.textContent();
       for (const start = pointer; Math.abs(pointer - start) < box.height; pointer += step) {
         await page.mouse.move(x, pointer);
-        if (page.url() !== order) return pointer;
+        if (await report.textContent() !== told) return pointer;
       }
       throw new Error(`the ${region} chart never traded places`);
     };
@@ -78,6 +79,7 @@ export const chartsPage = (page: Page) => {
     scriptedMarket: (prices: number[]): Promise<void> => scriptedMarket(page, prices),
     feedStillConnecting: (prices: number[]): Promise<{opens: () => void}> => feedStillConnecting(page, prices),
     seat,
+    lastSeat: page.getByRole('list', {name: 'charts', exact: true}).getByRole('listitem').last(),
     region: (name: string): Locator => page.getByRole('region', {name}),
     doorway: (chart: string): Locator => page.getByRole('link', {name: `Draw the ${chart.toLowerCase()} in part 1`, exact: true}),
     partLink: (name: string): Locator =>
@@ -95,7 +97,7 @@ export const chartsPage = (page: Page) => {
     period: (name: string): Locator => periodMenu.getByRole('button', {name}),
     adder: page.getByRole('button', {name: 'Add a chart', exact: true}),
     chartToAdd: (name: string): Locator => page.getByLabel('charts to add').getByRole('button', {name, exact: true}),
-    report: page.getByRole('status', {name: 'The desk report, which a screen reader announces:'}),
+    report,
     verdict: page.getByText(/^\d+ charts? on the desk: /),
     leftOut: page.getByRole('paragraph').filter({hasText: /^What the page left out:/}),
     backLine: page.getByRole('paragraph').filter({hasText: /^Back: /}),
