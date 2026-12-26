@@ -193,6 +193,7 @@ tester.run('popover-closes-with-history', elements.rules['popover-closes-with-hi
     {name: 'should leave alone a key named popover that holds no popover state', code: "export const told = {popover: {caption: 'The window'}};"},
     {name: 'should leave alone a key named popover that holds a list', code: "export const steps = {popover: ['opens', 'closes']};"},
     {name: 'should accept props that name the popover key as a string and open a manual popover', code: "export const shown = {'popover': 'manual'};"},
+    {name: 'should leave alone a key a variable named popover holds', code: 'export const names = {[popover]: named};'},
     {name: 'should accept a manual popover written as a template with nothing in it', code: 'export const b = <section popover={`manual`}/>;'},
     {name: 'should accept props that open a manual popover written as a template with nothing in it', code: 'export const shown = {popover: `manual`};'}
   ],
