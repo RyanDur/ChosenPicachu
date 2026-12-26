@@ -292,7 +292,10 @@ const lookupsWithAReason = [
   'src/pages/Demos/Accordions/MeasuredPanel.tsx',
   // a send writes the page and size it sent back into the fields the reader typed in (a page past the end clamped, an
   // empty size filled); the form keeps its key across its own send so the focus stays
-  'src/pages/Gallery/PageControl/PageControl.tsx'
+  'src/pages/Gallery/PageControl/PageControl.tsx',
+  // an arrow key moves the focus between number cells, and no attribute moves the focus to a cell; the walk stays
+  // inside the table the key was pressed in
+  'src/pages/Demos/Tables/numberCells.ts'
 ];
 
 // the 2026-12-25 React-behavior pass: the site's code that still finds an element by a lookup or a walk through the
@@ -314,11 +317,9 @@ const owedReactLookups = [
   'src/components/DragSortableTable/model/survey.ts',
   'src/components/useShownOnApproach.ts',
   'src/feedback/Feedback.tsx',
-  'src/frame/SideNav.tsx',
   'src/page/popovers.ts',
   'src/page/typedValues.ts',
   'src/pages/Demos/Charts/ChartDesk.tsx',
-  'src/pages/Demos/Tables/numberCells.ts',
   'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
   'src/pages/Gallery/Settings/GallerySettingsPopover.tsx',
   'src/pages/Games/Chess/ChessGame.tsx',
