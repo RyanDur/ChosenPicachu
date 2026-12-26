@@ -304,8 +304,8 @@ const measuresIn = feature => maybe(feature.match(summedBreakpoint))
  * @returns {string[]}
  */
 const breakpointFeaturesIn = query => sizeFeaturesIn(query).filter(readableIn(query))
-  .filter(feature => not(isAWidthInPx(query)(feature) || isAWidthInCh(query)(feature)
-    || isAHeightInTextSize(query)(feature)));
+  .filter(feature => not(isAWidthInCh(query)(feature) || isAHeightInTextSize(query)(feature)))
+  .map(feature => isAWidthInPx(query)(feature) ? pxAsEm(feature) : feature);
 
 /** @type {import('stylelint').Rule} */
 const namedBreakpointsRule = (primary, {
@@ -327,6 +327,7 @@ const namedBreakpointsRule = (primary, {
   const namedFor = (query, feature) => (asksTheHeight(feature) ? heights : widths)
     .map(({measure}) => asksAContainer(query) ? emAsPx(measure) : measure);
   const sheet = relative(theRepo, root.source?.input.file ?? '');
+  /** @type {string[]} */
   const ownBreakpoints = own[sheet] ?? [];
   const queries = queriesIn(root);
   queries.forEach(query => sizeFeaturesIn(query).filter(feature => not(readableIn(query)(feature)))
@@ -352,7 +353,8 @@ const namedBreakpointsRule = (primary, {
     && (asksTheHeight(feature) ? heights : widths).some(({measure}) => measure === found);
   queries.forEach(query => breakpointFeaturesIn(query)
     .flatMap(feature => measuresIn(feature).filter(found =>
-      not(namedFor(query, feature).includes(found)) && not(ownBreakpoints.includes(found)))
+      not(namedFor(query, feature).includes(found)) && not(ownBreakpoints.includes(found))
+      && not(ownBreakpoints.includes(emAsPx(found))))
       .map(found => namedForAMediaQuery(query, feature, found)
         ? namedBreakpointsMessages.emInAContainer(found, emAsPx(found))
         : namedBreakpointsMessages.stray(found)))
