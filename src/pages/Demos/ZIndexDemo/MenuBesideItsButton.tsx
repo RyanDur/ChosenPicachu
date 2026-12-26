@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {usePage} from '@page';
+import {usePage, usePopoverClosing} from '@page';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {useControls} from '../Controls';
 import {sortList} from './sortList';
@@ -83,6 +83,7 @@ export const MenuBesideItsButton: FC = () => {
   const {step, numberedSteps, choose} = useExhibitStep('demos-menu', steps, 'popover');
   const {windowCaption, anchored, flips, rules, verdict, whyItLandsThere} = told[step];
   const page = usePage();
+  const closesOnBackAndForward = usePopoverClosing();
   const {parts} = useControls();
   const sortById = useId();
   const listId = useId();
@@ -108,7 +109,7 @@ export const MenuBesideItsButton: FC = () => {
                 }}
                 className={classes.of('sort-by', badgedLittleButtonLook)}>Sort by</DemoButton>
               <p className="paragraph">Card one</p>
-              <ul id={listId} popover="auto" aria-labelledby={sortById}
+              <ul id={listId} popover="auto" aria-labelledby={sortById} onBeforeToggle={closesOnBackAndForward}
                 className="sort-list plan-mint hairline-outline rounded-corners lifted">
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <DemoButton type="button" popoverTarget={listId} popoverTargetAction="hide"

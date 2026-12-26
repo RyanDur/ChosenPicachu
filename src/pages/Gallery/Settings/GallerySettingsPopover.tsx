@@ -1,6 +1,6 @@
 import {ChangeEvent, FC, FocusEvent, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer} from 'react';
-import {has, maybe, not} from '@ryandur/sand';
-import {usePageFocus} from '@page';
+import {has, maybe, not, nothing, some} from '@ryandur/sand';
+import {usePageFocus, usePopoverClosing} from '@page';
 import {useGallery, useKnownDoors} from '@pages/Gallery/Context';
 import {museums, sourceParam} from '@pages/Gallery/museums';
 import {useSuggestions} from '@pages/Gallery/Search';
@@ -9,6 +9,7 @@ import {pages} from '@pages/Gallery/pages';
 import {numberField} from '@pages/Gallery/numberField';
 import {useOnTheGallery} from '@pages/Gallery/useOnTheGallery';
 import {limits} from '@pages/Gallery/limits';
+import {settingsFields} from './settingsFields';
 import {useGalleryAddress} from './useGalleryAddress';
 
 // WebKit ends a composition before the keydown of the Enter that confirms it,
@@ -26,21 +27,21 @@ const whenLeftForThePage = (pageHasFocus: () => boolean) =>
     if (pageHasFocus()) send(event.currentTarget);
   };
 
+// the rows share no form, so a send that moves the page writes the Page field through the popover's own list of fields:
+// react-dom leaves the default of a field the reader typed in as it was
+const showsThePage = (sentFrom: HTMLElement, page: number): void => {
+  maybe(sentFrom.closest('fieldset'))
+    .mBind(({elements}) => maybe(elements.namedItem('gallery-page')))
+    .mBind(field => field instanceof HTMLInputElement ? some(field) : nothing())
+    .map(field => numberField.shows(field, page));
+};
+
 const refusedSaysWhy = (field: HTMLInputElement): boolean => field.reportValidity();
 
 const refusedGoesBackTo = (shown: number) => (field: HTMLInputElement): boolean => {
   if (field.checkValidity()) return true;
   numberField.shows(field, shown);
   return false;
-};
-
-// react-dom leaves a focused number field's default as it was
-const pageFieldShows = (page: number) => (sentFrom: HTMLElement): void => {
-  maybe(sentFrom.closest('fieldset'))
-    .mBind(fieldset => maybe(fieldset.elements.namedItem('gallery-page')))
-    .map(pageField => {
-      if (pageField instanceof HTMLInputElement) numberField.shows(pageField, page);
-    });
 };
 
 const MuseumRow: FC = () => {
@@ -52,7 +53,7 @@ const MuseumRow: FC = () => {
   const chosen = ({currentTarget}: ChangeEvent<HTMLSelectElement>) =>
     maybe(sourceParam.decode(currentTarget.value)).map(picked => {
       address.choose({'gallery-tab': picked, 'gallery-page': opening.page});
-      pageFieldShows(opening.page)(currentTarget);
+      showsThePage(currentTarget, opening.page);
     });
   return <>
     <label className="settings-label field bold" htmlFor={choice}>Museum</label>
@@ -77,7 +78,7 @@ const SearchRow: FC = () => {
   const sent = (input: HTMLInputElement) => {
     if (input.value === '') address.leaveOut(['gallery-search', 'gallery-page']);
     else address.choose({'gallery-search': input.value, 'gallery-page': opening.page});
-    pageFieldShows(opening.page)(input);
+    showsThePage(input, opening.page);
   };
 
   const searchedFor = (input: HTMLInputElement) => {
@@ -104,10 +105,10 @@ const SearchRow: FC = () => {
 
 const scrolledToTheTop = {preventScrollReset: false};
 
-const sendingNumber = (current: number, send: (value: number, input: HTMLInputElement) => void) =>
+const sendingNumber = (current: number, send: (value: number) => void) =>
   (accepted: (field: HTMLInputElement) => boolean) => (input: HTMLInputElement): void => {
     if (input.valueAsNumber === current || not(accepted(input))) return;
-    send(input.valueAsNumber, input);
+    send(input.valueAsNumber);
     numberField.shows(input, input.valueAsNumber);
   };
 
@@ -116,11 +117,12 @@ const SizeRow: FC = () => {
   const leftForThePage = whenLeftForThePage(usePageFocus());
   const address = useGalleryAddress();
   const fieldId = useId();
-  const sending = sendingNumber(size, (perPage, input) => {
-    const pageSent = pages.withinTheEnd(page, perPage, pagination);
-    address.choose({'gallery-size': perPage, 'gallery-page': pageSent}, scrolledToTheTop);
-    pageFieldShows(pageSent)(input);
-  });
+  const sending = (accepted: (field: HTMLInputElement) => boolean) => (input: HTMLInputElement): void =>
+    sendingNumber(size, perPage => {
+      const pageSent = pages.withinTheEnd(page, perPage, pagination);
+      address.choose({'gallery-size': perPage, 'gallery-page': pageSent}, scrolledToTheTop);
+      showsThePage(input, pageSent);
+    })(accepted)(input);
 
   return <>
     <label className="settings-label field bold" htmlFor={fieldId}>Per page</label>
@@ -149,17 +151,20 @@ const PageRow: FC = () => {
   </>;
 };
 
-const oneMore = (openings: number): number => openings + 1;
-
 export const GallerySettingsPopover: FC<{readonly id: string}> = ({id}) => {
-  const [openings, opened] = useReducer(oneMore, 0);
-  const showingTheAddress = ({newState}: ToggleEvent<HTMLElement>) => {
-    if (newState === 'open') opened();
+  const [drawn, dispatch] = useReducer(settingsFields.reduce, settingsFields.initial);
+  const leftOnBackAndForwardAndPastAPhone = usePopoverClosing({
+    pastAPhone: true,
+    leavesBehind: () => dispatch(settingsFields.leftBehind())
+  });
+  const fillsFromTheAddress = (event: ToggleEvent<HTMLElement>): void => {
+    leftOnBackAndForwardAndPastAPhone(event);
+    if (event.newState === 'open') dispatch(settingsFields.opened());
   };
   return <fieldset id={id} popover="auto" className="gallery-settings-popover phone-popover backdrop veiled"
-    onBeforeToggle={showingTheAddress}>
+    onBeforeToggle={fillsFromTheAddress}>
     <legend className="off-screen">gallery settings</legend>
-    <Fragment key={openings}>
+    <Fragment key={drawn}>
       <MuseumRow/>
       <SearchRow/>
       <SizeRow/>

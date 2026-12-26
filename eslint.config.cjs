@@ -292,7 +292,10 @@ const lookupsWithAReason = [
   'src/pages/Demos/Accordions/MeasuredPanel.tsx',
   // a send writes the page and size it sent back into the fields the reader typed in (a page past the end clamped, an
   // empty size filled); the form keeps its key across its own send so the focus stays
-  'src/pages/Gallery/PageControl/PageControl.tsx'
+  'src/pages/Gallery/PageControl/PageControl.tsx',
+  // a send from the settings that moves the page writes it into the Page field the reader may have typed in, reached
+  // through the popover's fieldset, since the rows share no form
+  'src/pages/Gallery/Settings/GallerySettingsPopover.tsx'
 ];
 
 // the 2026-12-25 React-behavior pass: the site's code that still finds an element by a lookup or a walk through the
@@ -312,17 +315,13 @@ const owedReactLookups = [
   'src/components/DragSortableTable/model/lift.ts',
   'src/components/DragSortableTable/model/shares.ts',
   'src/components/DragSortableTable/model/survey.ts',
-  'src/components/useShownOnApproach.ts',
+  'src/components/shownOnApproach/useShownOnApproach.ts',
   'src/feedback/Feedback.tsx',
-  'src/frame/SideNav.tsx',
-  'src/page/popovers.ts',
-  'src/page/typedValues.ts',
   'src/pages/Demos/Charts/ChartDesk.tsx',
   'src/pages/Demos/Charts/useChartTravel.ts',
   'src/pages/Demos/Tables/numberCells.ts',
   'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
   'src/pages/Demos/ZIndexDemo/PileLines.tsx',
-  'src/pages/Gallery/Settings/GallerySettingsPopover.tsx',
   'src/pages/Games/Chess/ChessGame.tsx',
   'src/pages/Games/Chess/GameMenu.tsx',
   'src/pages/Games/Chess/KeptBoards.tsx',
@@ -569,7 +568,15 @@ module.exports = [
   {
     files: ['src/**/*.tsx'],
     plugins: {elements},
-    rules: {'elements/fieldset-opens-with-its-legend': 'error', 'elements/no-footer-in-a-dialog': 'error'}
+    rules: {
+      'elements/fieldset-opens-with-its-legend': 'error',
+      'elements/no-footer-in-a-dialog': 'error'
+    }
+  },
+  {
+    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    plugins: {elements},
+    rules: {'elements/popover-closes-with-history': 'error'}
   },
   {
     files: ['src/**/*.{ts,tsx}'],
