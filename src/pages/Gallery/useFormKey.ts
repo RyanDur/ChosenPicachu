@@ -1,13 +1,11 @@
 import {NavigationType, useLocation, useNavigationType} from 'react-router';
 import {nothing} from '@ryandur/sand';
 import {Form, keptForm} from './keptForm';
-import {useMoves} from './useMoves';
-import {useBackAndForward} from './BackAndForward';
+import {useFormRedraws} from './FormRedraws';
 
 export const useFormKey = (form: Form): string => {
   const {state} = useLocation();
-  const moves = useMoves();
-  const backOrForward = useBackAndForward();
+  const redraws = useFormRedraws();
   const sentFromTheForm = useNavigationType() === NavigationType.Pop ? nothing() : keptForm.in(state, form);
-  return sentFromTheForm.orElse(`${moves} moves, ${backOrForward} back or forward`);
+  return sentFromTheForm.orElse(redraws);
 };
