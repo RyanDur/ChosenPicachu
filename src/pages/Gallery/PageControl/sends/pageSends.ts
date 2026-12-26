@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 type Control = 'page' | 'size' | 'go';
 type Focus = Control | 'elsewhere';
 
-type LastSend = {readonly type: 'unsent'} | {readonly type: 'sent'; readonly from: Focus; readonly arrived: boolean};
+type LastSend = {readonly type: 'unsent'} | {readonly type: 'sent'; readonly from: Focus};
 
 export type PageSends = {readonly focus: Focus; readonly last: LastSend};
 
@@ -13,18 +13,17 @@ export type PageSendsChange =
   | {readonly type: 'left'}
   | {readonly type: 'sent'};
 
-const initial: PageSends = {focus: 'elsewhere', last: {type: 'unsent'}};
+const unsent: LastSend = {type: 'unsent'};
+
+const initial: PageSends = {focus: 'elsewhere', last: unsent};
 
 const refocuses = ({last}: PageSends, control: Control): boolean =>
-  unions.someCaseOf(last, {sent: ({from, arrived}): boolean => !arrived && from === control}).orElse(false);
+  unions.someCaseOf(last, {sent: ({from}): boolean => from === control}).orElse(false);
 
 const reduce = reducers.from<PageSends, PageSendsChange>({
-  focused: ({last}, {control}): PageSends => ({
-    focus: control,
-    last: unions.someCaseOf(last, {sent: (sent): LastSend => ({...sent, arrived: true})}).orElse(last)
-  }),
-  left: (sends): PageSends => ({...sends, focus: 'elsewhere'}),
-  sent: (sends): PageSends => ({...sends, last: {type: 'sent', from: sends.focus, arrived: false}})
+  focused: (_, {control}): PageSends => ({focus: control, last: unsent}),
+  left: (): PageSends => ({focus: 'elsewhere', last: unsent}),
+  sent: (sends): PageSends => ({...sends, last: {type: 'sent', from: sends.focus}})
 });
 
 const change = actions.creatorsOf<PageSendsChange>();
