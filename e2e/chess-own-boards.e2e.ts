@@ -76,6 +76,23 @@ test('a player accepts a draw they are offered, and no piece can be picked up', 
   await expect(chessGame.square(page, 'g1')).toHaveAccessibleName('g1, white knight');
 });
 
+test('a player reading the first moves of a long game stays there as their opponent moves, and then resigns', async ({page, context}) => {
+  const game = await goesOnAgainstAPerson(page, context);
+  for (let round = 0; round < 8; round++) ['g1f3', 'g8f6', 'f3g1', 'f6g8'].forEach(move => game.plays(move));
+  game.plays('g1f3');
+  await expect(chessGame.movesListed(page)).toHaveCount(35);
+  await chessGame.wheelsTheListToItsTop(page);
+  await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
+
+  game.plays('g8f6');
+  await expect(chessGame.movesListed(page)).toHaveCount(36);
+  await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
+
+  game.theirResignation();
+  await expect(chessGame.moveLine(page)).toBeVisible();
+  await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
+});
+
 test('a player on a phone declines a draw by keyboard, and is on the game with the page where it was', async ({page, context}) => {
   await page.setViewportSize({width: 390, height: 844});
   const game = await goesOnAgainstAPerson(page, context);

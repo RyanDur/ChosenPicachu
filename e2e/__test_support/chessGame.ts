@@ -70,6 +70,11 @@ export const chessGame = {
   moveLine: (page: Page): Locator => page.getByRole('slider', {name: 'Move shown'}),
   sideToMove: (page: Page, words: string): Locator => page.getByText(words, {exact: true}),
   movesListed: (page: Page): Locator => movesListed(page).getByRole('button'),
+  wheelsTheListToItsTop: async (page: Page): Promise<void> => {
+    await movesListed(page).hover();
+    // Firefox scrolls no more than about a page for one turn of the wheel
+    for (let turn = 0; turn < 20; turn++) await page.mouse.wheel(0, -5000);
+  },
   moveListedAt: (page: Page, place: number): Locator => movesListed(page).getByRole('button').nth(place - 1),
   moveListed: (page: Page, name: string): Locator => movesListed(page).getByRole('button', {name, exact: true}),
   moveScored: (page: Page, name: string): Locator => region(page).getByRole('button', {name}),

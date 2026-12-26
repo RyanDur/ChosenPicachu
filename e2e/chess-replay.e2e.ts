@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {not} from '@ryandur/sand';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, cssSupport, finishedChessGame} from './__test_support';
+import {chessDashboard, chessGame, cssSupport, devices, finishedChessGame, scrolling} from './__test_support';
 
 test('players go back one move, and the address names it', async ({page}) => {
   await finishedChessGame.opens(page);
@@ -43,6 +43,42 @@ test('players reload on an early move of a long game, and the list opens at it',
   await page.reload();
 
   await expect(chessGame.moveListedAt(page, 3)).toBeInViewport();
+});
+
+test('players step through a long game by its arrows and its slider, and the list follows', async ({page}) => {
+  await finishedChessGame.opensALongOne(page);
+  await expect(chessGame.moveListedAt(page, 150)).toBeInViewport();
+
+  await chessGame.step(page, 'To the start of the game').click();
+  await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
+
+  await chessGame.moveLine(page).press('End');
+  await expect(chessGame.moveListedAt(page, 150)).toBeInViewport();
+});
+
+test('players who scroll the list by hand stay there until they step', async ({page}) => {
+  await finishedChessGame.opensALongOne(page);
+  await chessGame.wheelsTheListToItsTop(page);
+  await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
+  await expect(chessGame.moveListedAt(page, 149)).not.toBeInViewport();
+
+  await chessGame.step(page, 'Back one move').click();
+
+  await expect(chessGame.moveListedAt(page, 149)).toBeInViewport();
+});
+
+test('players on a phone step under the board, and the list follows with the page where it was', async ({page}) => {
+  await page.setViewportSize(devices.iPhone.viewport);
+  await finishedChessGame.opensALongOne(page);
+  await chessGame.stepUnderTheBoard(page, 'Forward one move').scrollIntoViewIfNeeded();
+  const where = await scrolling.documentY(page);
+
+  await chessGame.stepUnderTheBoard(page, 'To the start of the game').click();
+
+  await expect(chessGame.moveShown(page)).toHaveText('Moves 0 of 150');
+  expect(await scrolling.documentY(page)).toBe(where);
+  await chessGame.moveLine(page).scrollIntoViewIfNeeded();
+  await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
 });
 
 test('players open a link to a move', async ({page}) => {
