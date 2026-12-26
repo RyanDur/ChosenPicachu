@@ -55,7 +55,7 @@ export const ChartDesk: FC = () => {
   const {arranged, unlessInMotion, isArmed, arm, disarm, dress, lift, travel, release, keys, settled} =
     useChartTravel({
       seats: seats.length,
-      desk: charts,
+      charts,
       onMovedByKey: (from, to) => {
         reorder(from, to);
         toldMoved(from, to);

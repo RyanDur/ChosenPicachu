@@ -2,10 +2,10 @@ import {actions} from '@components/store';
 type Armed = {readonly type: 'armed'; readonly at: number};
 type Disarmed = {readonly type: 'disarmed'};
 type Lifted = {
-  readonly type: 'lifted'; readonly at: number; readonly pointer: number; readonly height: number; readonly desk: string;
+  readonly type: 'lifted'; readonly at: number; readonly pointer: number; readonly height: number; readonly charts: string;
 };
 type Swapped = {readonly type: 'swapped'; readonly held: number; readonly to: number; readonly pointer: number};
-type Released = {readonly type: 'released'; readonly desk: string};
+type Released = {readonly type: 'released'; readonly charts: string};
 type Landed = {readonly type: 'landed'};
 type Settled = {readonly type: 'settled'; readonly at: number};
 

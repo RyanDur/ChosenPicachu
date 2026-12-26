@@ -7,13 +7,13 @@ const deskChangedUnderTheCarry = 'pie,candles';
 
 const carriedDown = chartTravel.reduce(
   chartTravel.reduce(chartTravel.initial,
-    chartTravelChange.lifted({at: 0, pointer: 100, height: 90, desk: deskBeforeTheDrop})),
+    chartTravelChange.lifted({at: 0, pointer: 100, height: 90, charts: deskBeforeTheDrop})),
   chartTravelChange.swapped({held: 0, to: 1, pointer: 130}));
 
 const carriedTwoDown = chartTravel.reduce(chartTravel.reduce(carriedDown, chartTravelChange.settled({at: 0})),
   chartTravelChange.swapped({held: 1, to: 2, pointer: 160}));
 
-const dropped = chartTravel.reduce(carriedTwoDown, chartTravelChange.released({desk: deskBeforeTheDrop}));
+const dropped = chartTravel.reduce(carriedTwoDown, chartTravelChange.released({charts: deskBeforeTheDrop}));
 
 describe('a chart carried past its neighbor', () => {
   test('stays in its new seat while the neighbor it pushed is still on its way into the old one', () => {
@@ -95,16 +95,16 @@ describe('where a carry places its chart', () => {
 
   test('is nothing when the chart is dropped back where it was lifted', () => {
     const lifted = chartTravel.reduce(chartTravel.initial,
-      chartTravelChange.lifted({at: 1, pointer: 100, height: 90, desk: deskBeforeTheDrop}));
+      chartTravelChange.lifted({at: 1, pointer: 100, height: 90, charts: deskBeforeTheDrop}));
 
-    const droppedWhereLifted = chartTravel.reduce(lifted, chartTravelChange.released({desk: deskBeforeTheDrop}));
+    const droppedWhereLifted = chartTravel.reduce(lifted, chartTravelChange.released({charts: deskBeforeTheDrop}));
 
     expect(droppedWhereLifted.placed.map(({count}) => count).orElse(0)).toBe(0);
   });
 
   test('is nothing when the desk changed under the carry', () => {
     const droppedOnAnotherDesk =
-      chartTravel.reduce(carriedTwoDown, chartTravelChange.released({desk: deskChangedUnderTheCarry}));
+      chartTravel.reduce(carriedTwoDown, chartTravelChange.released({charts: deskChangedUnderTheCarry}));
 
     expect(droppedOnAnotherDesk.placed.map(({count}) => count).orElse(0)).toBe(0);
   });
@@ -123,14 +123,15 @@ describe('the seat a carry was lifted from', () => {
 describe('a chart lifted just after a drop', () => {
   test('is not carried while the address has yet to take the move', () => {
     const liftedWhileLanding =
-      chartTravel.reduce(dropped, chartTravelChange.lifted({at: 0, pointer: 100, height: 90, desk: deskBeforeTheDrop}));
+      chartTravel.reduce(dropped,
+        chartTravelChange.lifted({at: 0, pointer: 100, height: 90, charts: deskBeforeTheDrop}));
 
     expect(liftedWhileLanding.aloft.orElse(-1)).toBe(-1);
   });
 
   test('is carried once the address has taken the move', () => {
     const liftedAfterTheLanding = chartTravel.reduce(dropped,
-      chartTravelChange.lifted({at: 0, pointer: 100, height: 90, desk: 'pie,candles,price'}));
+      chartTravelChange.lifted({at: 0, pointer: 100, height: 90, charts: 'pie,candles,price'}));
 
     expect(liftedAfterTheLanding.aloft.orElse(-1)).toBe(0);
   });
@@ -149,8 +150,9 @@ describe('a move', () => {
 describe('a drag let go after a lift refused during the landing', () => {
   test('keeps drawing the dropped move until the address takes it', () => {
     const refused =
-      chartTravel.reduce(dropped, chartTravelChange.lifted({at: 0, pointer: 100, height: 90, desk: deskBeforeTheDrop}));
-    const letGo = chartTravel.reduce(refused, chartTravelChange.released({desk: deskBeforeTheDrop}));
+      chartTravel.reduce(dropped,
+        chartTravelChange.lifted({at: 0, pointer: 100, height: 90, charts: deskBeforeTheDrop}));
+    const letGo = chartTravel.reduce(refused, chartTravelChange.released({charts: deskBeforeTheDrop}));
 
     expect(chartTravel.arranged(['price', 'pie', 'candles'], letGo, deskBeforeTheDrop))
       .toEqual(['pie', 'candles', 'price']);
