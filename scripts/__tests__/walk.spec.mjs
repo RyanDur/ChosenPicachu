@@ -73,7 +73,7 @@ describe('the walk a journeys job runs', () => {
   });
 
   test('should fail a draft whose tracer fails', () => {
-    tracerSays("process.exit(1);");
+    tracerSays('process.exit(1);');
     const base = commits('a.txt', 'first');
     commits('b.txt', 'second');
 
