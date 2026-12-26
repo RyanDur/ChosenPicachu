@@ -83,7 +83,7 @@ export const MenuBesideItsButton: FC = () => {
   const {step, numberedSteps, choose} = useExhibitStep('demos-menu', steps, 'popover');
   const {windowCaption, anchored, flips, rules, verdict, whyItLandsThere} = told[step];
   const page = usePage();
-  const closesOnBackAndForward = usePopoverClosing();
+  const closing = usePopoverClosing();
   const {parts} = useControls();
   const sortById = useId();
   const listId = useId();
@@ -109,7 +109,7 @@ export const MenuBesideItsButton: FC = () => {
                 }}
                 className={classes.of('sort-by', badgedLittleButtonLook)}>Sort by</DemoButton>
               <p className="paragraph">Card one</p>
-              <ul id={listId} popover="auto" aria-labelledby={sortById} onBeforeToggle={closesOnBackAndForward}
+              <ul id={listId} ref={closing.ref} popover="auto" aria-labelledby={sortById} onBeforeToggle={closing.onBeforeToggle}
                 className="sort-list plan-mint hairline-outline rounded-corners lifted">
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <DemoButton type="button" popoverTarget={listId} popoverTargetAction="hide"

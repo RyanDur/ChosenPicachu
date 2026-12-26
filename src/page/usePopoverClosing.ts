@@ -1,4 +1,4 @@
-import {ToggleEvent, useEffect, useEffectEvent, useState} from 'react';
+import {RefCallback, ToggleEvent, useCallback, useEffect, useEffectEvent, useState} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {phoneLayout} from './phoneLayout';
@@ -6,7 +6,10 @@ import {usePage} from './usePage';
 
 type Closing = {readonly pastAPhone?: boolean; readonly leavesBehind?: () => void};
 
-type HearsTheToggle = (event: ToggleEvent<HTMLElement>) => void;
+type ClosesWithHistory = {
+  readonly onBeforeToggle: (event: ToggleEvent<HTMLElement>) => void;
+  readonly ref: RefCallback<HTMLElement>;
+};
 
 type Popover =
   | {readonly type: 'open'; readonly element: HTMLElement}
@@ -17,7 +20,7 @@ const noLayoutHeard = (): void => undefined;
 // Back and Forward through history leave a popover open, and CSS can't close one when its query stops matching;
 // a close request, Escape or Android's back gesture, closes a popover without moving history.
 // The popover hides once what it leaves behind is drawn: hiding moves the focus, and a field's blur would send it
-export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = {}): HearsTheToggle => {
+export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = {}): ClosesWithHistory => {
   const page = usePage();
   const [popover, becomes] = useState<Popover>();
   const startsLeaving = useEffectEvent((element: HTMLElement): void => {
@@ -42,7 +45,16 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
     maybe(popover).mBind(shown => unions.someCaseOf(shown, {leaving: ({element}): HTMLElement => element}))
       .map(element => element.hidePopover());
   }, [popover]);
-  return ({newState, currentTarget, defaultPrevented}) => {
-    if (not(defaultPrevented)) becomes(newState === 'open' ? {type: 'open', element: currentTarget} : undefined);
+  // a popover opened before hydration fired its toggle before React could hear it
+  const ref = useCallback((element: HTMLElement | null): void => {
+    maybe(element).map(drawn => {
+      if (drawn.matches(':popover-open')) becomes({type: 'open', element: drawn});
+    });
+  }, []);
+  return {
+    onBeforeToggle: ({newState, currentTarget, defaultPrevented}) => {
+      if (not(defaultPrevented)) becomes(newState === 'open' ? {type: 'open', element: currentTarget} : undefined);
+    },
+    ref
   };
 };

@@ -10,12 +10,12 @@ const counted = (times: number): number => times + 1;
 type Opening = Named & {readonly closes?: () => void; readonly refusesToOpen?: boolean};
 
 const Popover: FC<Opening> = ({name, closes, refusesToOpen = false}) => {
-  const closesOnBackAndForwardAndPastAPhone = usePopoverClosing({pastAPhone: true, leavesBehind: closes});
+  const closing = usePopoverClosing({pastAPhone: true, leavesBehind: closes});
   return <>
     <button type="button" popoverTarget={name}>Open the {name}</button>
-    <section id={name} popover="manual" aria-label={name} onBeforeToggle={event => {
+    <section id={name} ref={closing.ref} popover="manual" aria-label={name} onBeforeToggle={event => {
       if (refusesToOpen && event.newState === 'open') event.preventDefault();
-      closesOnBackAndForwardAndPastAPhone(event);
+      closing.onBeforeToggle(event);
     }}>
       Said in the {name}
     </section>

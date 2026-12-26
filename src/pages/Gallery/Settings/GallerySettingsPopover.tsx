@@ -153,16 +153,16 @@ const PageRow: FC = () => {
 
 export const GallerySettingsPopover: FC<{readonly id: string}> = ({id}) => {
   const [drawn, dispatch] = useReducer(settingsFields.reduce, settingsFields.initial);
-  const leftOnBackAndForwardAndPastAPhone = usePopoverClosing({
+  const closing = usePopoverClosing({
     pastAPhone: true,
     leavesBehind: () => dispatch(settingsFields.leftBehind())
   });
   const fillsFromTheAddress = (event: ToggleEvent<HTMLElement>): void => {
-    leftOnBackAndForwardAndPastAPhone(event);
+    closing.onBeforeToggle(event);
     if (event.newState === 'open') dispatch(settingsFields.opened());
   };
-  return <fieldset id={id} popover="auto" className="gallery-settings-popover phone-popover backdrop veiled"
-    onBeforeToggle={fillsFromTheAddress}>
+  return <fieldset id={id} ref={closing.ref} popover="auto"
+    className="gallery-settings-popover phone-popover backdrop veiled" onBeforeToggle={fillsFromTheAddress}>
     <legend className="off-screen">gallery settings</legend>
     <Fragment key={drawn}>
       <MuseumRow/>
