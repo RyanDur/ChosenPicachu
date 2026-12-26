@@ -5,7 +5,7 @@ import {useChessGame} from './Context';
 import './PlayedMove.css';
 
 type Props = Pick<ButtonHTMLAttributes<HTMLButtonElement>,
-  'aria-current' | 'aria-label' | 'autoFocus' | 'onClick' | 'tabIndex' | 'title'>;
+  'aria-current' | 'aria-label' | 'autoFocus' | 'onClick' | 'onKeyDown' | 'tabIndex' | 'title'>;
 
 export const PlayedMove: FC<PropsWithChildren<Props>> = ({title, onClick, ...button}) => {
   const {opener, shown} = useShownOnApproach();
