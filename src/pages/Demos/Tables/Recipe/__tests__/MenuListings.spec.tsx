@@ -93,6 +93,8 @@ describe('the code of the part Order the rows by a measure', () => {
       ['Market/arrangedView.ts', `${onGitHub}/pages/Demos/Market/arrangedView.ts`],
       ['Market/marketReads.ts', `${onGitHub}/pages/Demos/Market/marketReads.ts`],
       ['DragSortableTable/SortMenu.tsx', `${onGitHub}/components/DragSortableTable/SortMenu.tsx`],
+      ['DragSortableTable/useSelfMeasured.ts', `${onGitHub}/components/DragSortableTable/useSelfMeasured.ts`],
+      ['DragSortableTable/measuring/selfMeasures.ts', `${onGitHub}/components/DragSortableTable/measuring/selfMeasures.ts`],
       ['Menu/Menu.tsx', `${onGitHub}/components/Menu/Menu.tsx`],
       ['Menu/Entry.tsx', `${onGitHub}/components/Menu/Entry.tsx`],
       ['Menu/Item.tsx', `${onGitHub}/components/Menu/Item.tsx`],
