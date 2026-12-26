@@ -15,11 +15,12 @@ const HeadersReported: FC<HeldTableProps> = ({order}) => {
 export const HeldTable: FC<HeldTableProps> = ({order}) => {
   const sortable = useDragSortable(order.map(name => ({name, data: {label: name}})), []);
   const [told, setTold] = useState('');
+  const [moved, setMoved] = useState('');
   return <DragSortable value={sortable}>
     <HeadersReported order={order}/>
     <table>
       <thead>
-        <Headers onColumnResized={({column}) => setTold(column)}>
+        <Headers onColumnResized={({column}) => setTold(column)} onColumnMoved={({column}) => setMoved(column)}>
           <Column column="lookback"><ResizeHandle column="lookback"/></Column>
           <DraggableColumn column="trades"><ResizeHandle column="trades"/></DraggableColumn>
           <DraggableColumn column="buys"><ResizeHandle column="buys"/></DraggableColumn>
@@ -27,5 +28,6 @@ export const HeldTable: FC<HeldTableProps> = ({order}) => {
       </thead>
     </table>
     <output aria-label="resize told">{told}</output>
+    <output aria-label="move told">{moved}</output>
   </DragSortable>;
 };

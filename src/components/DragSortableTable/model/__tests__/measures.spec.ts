@@ -30,13 +30,20 @@ describe('the measures of a table', () => {
     expect(measures.rowHeights(measures.none, ['minute'])).toEqual({minute: 0});
   });
 
-  it('surveys the table where it stood when it was last pressed', () => {
+  it('keeps where the table stood when it was last pressed', () => {
     const sizes = measuredHeaders();
-    sizes.dispatch(measures.ofRowHeader({column: 'trades', row: 'minute', paddingBefore: 14, height: 40}));
     sizes.dispatch(measures.ofTable({box: {left: 20, top: 300, width: 400, height: 80}}));
     sizes.dispatch(measures.ofTable({box: {left: -60, top: 100, width: 400, height: 80}}));
 
-    expect(measures.surveyed(sizes.state, order, ['minute'])).toEqual({
+    expect(sizes.state.table).toEqual({left: -60, top: 100, width: 400, height: 80});
+  });
+
+  it('surveys the table’s box together with the sizes its headers and rows reported', () => {
+    const sizes = measuredHeaders();
+    sizes.dispatch(measures.ofRowHeader({column: 'trades', row: 'minute', paddingBefore: 14, height: 40}));
+    const box = {left: -60, top: 100, width: 400, height: 80};
+
+    expect(measures.surveyed(box, sizes.state, order, ['minute'])).toEqual({
       left: -60, top: 100, width: 400, height: 80, columnWidths: {trades: 300, vwap: 100}, rowHeights: {minute: 40}
     });
   });

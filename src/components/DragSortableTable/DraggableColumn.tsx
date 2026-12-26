@@ -92,8 +92,8 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     aria-label={data.label}
     aria-sort={sorted}
     tabIndex={movable ? 0 : undefined}
-    onPointerDown={movable ? lifting.column(column, () => order,
-      () => measures.surveyed(measured(), order, standing), lift) : undefined}
+    onPointerDown={movable ? event => maybe(measured().table).map(box => lifting.column(column, () => order,
+      () => measures.surveyed(box, measured(), order, standing), lift)(event)) : undefined}
     {...travel.whileHeld(drag, moved, release)}
     onKeyDown={movable ? arrows.column(column, () => order, () => measures.columnWidths(measured(), order),
       ({to, widths}) => walkedTo(to, widths)) : undefined}
