@@ -1,5 +1,4 @@
 import {DragEvent, KeyboardEvent, useReducer} from 'react';
-import {has, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {crossing} from '../DragAndDrop';
 import {chartTravel} from './chart-travel';
@@ -33,8 +32,6 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
     dispatch(chartTravelChange.lifted({at, pointer: event.pageY, height}));
   };
 
-  const resting = (at: number): boolean => not(has(pushed[at]));
-
   const swap = (held: number, to: number, pointer: number) => {
     dispatch(chartTravelChange.swapped({held, to, pointer}));
     onSeated(held, to, {replace: true});
@@ -49,7 +46,7 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
       if (to === held || to < 0 || to >= seats) {
         return;
       }
-      if (resting(to)) {
+      if (chartTravel.atRest(pushed, to)) {
         swap(held, to, pointer);
       }
     });
