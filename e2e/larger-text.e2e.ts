@@ -9,16 +9,20 @@ test.use({
 
 test.skip(({browserName}) => browserName === 'webkit', readersText.webKitSkipReason);
 
+const homePage = {link: 'Home', address: /\/ChosenPicachu\/(\?|$)/};
+const recordPage = {link: 'Record', address: /\/ChosenPicachu\/record\/(\?|$)/};
+
 for (const {name, path} of pages) {
-  test(`a reader whose browser text is half again as large opens the menu on ${name} on an upright tablet and goes home`, {tag: '@iPadUpright'}, async ({page}) => {
+  const away = path === '' ? recordPage : homePage;
+  test(`a reader whose browser text is half again as large opens the menu on ${name} on an upright tablet and follows ${away.link}`, {tag: '@iPadUpright'}, async ({page}) => {
     const site = siteFrame(page);
     await page.goto(path);
     await site.hydrated();
 
     await expect(site.menu).toBeVisible();
     await site.menu.tap();
-    await site.home.tap();
+    await site.railLink(away.link).tap();
 
-    await expect(page).toHaveURL(/\/ChosenPicachu\/(\?|$)/);
+    await expect(page).toHaveURL(away.address);
   });
 }
