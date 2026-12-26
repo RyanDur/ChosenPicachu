@@ -261,8 +261,10 @@ export const BehaviorPractice: FC = () =>
         by <code className="monospaced">show()</code>, where a tutorial’s sample calls it, so the page runs what the
         sample shows.”</a> The list itself names the files that hold a <code className="monospaced">useRef</code> today,
       each with its reason. A callback ref, such as <code className="monospaced">Modal</code>’s or the banner’s, is a
-      function the lint does not read, so it needs no place on the list, and the review holds it to the same four
-      reasons. The feedback dialog needs no ref of its own: its buttons open and close it with invoker commands, the
-      fallback above finds it from the click that closes it, and <code
-      className="monospaced">Modal</code>’s ref closes it when the page removes it.</p>
+      function the lint does not read, so it needs no place on the list. The review holds it to the same four reasons,
+      or to putting the focus where the reader needs it next. The feedback dialog needs no ref of its own to open or
+      close: its buttons do both with invoker commands, the fallback above finds it from the click that closes it,
+      and <code className="monospaced">Modal</code>’s ref closes it when the page removes it. Its first field has one,
+      which writes the <code className="monospaced">autofocus</code> attribute that React leaves out, so the dialog
+      opens on that field.</p>
   </>;
