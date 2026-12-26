@@ -18,16 +18,15 @@ type ModalProps = PropsWithChildren<PropsWithClassName<{
   id: string;
   'aria-labelledby': string;
   'aria-describedby'?: string;
-  onToggle?: (event: SyntheticEvent<HTMLDialogElement>) => void;
   onClose?: (event: SyntheticEvent<HTMLDialogElement>) => void;
 }>>;
 
 const closesInPlaceWhenRemoved = (dialog: HTMLDialogElement) => () => dialog.close();
 
 export const Modal: FC<ModalProps> = ({
-  id, 'aria-labelledby': ariaLabelledBy, 'aria-describedby': ariaDescribedBy, className, onToggle, onClose, children
+  id, 'aria-labelledby': ariaLabelledBy, 'aria-describedby': ariaDescribedBy, className, onClose, children
 }) =>
   <dialog id={id} ref={closesInPlaceWhenRemoved} className={className} closedby="any" aria-labelledby={ariaLabelledBy}
-    aria-describedby={ariaDescribedBy} onClick={closesOnTheVeil} onToggle={onToggle} onClose={onClose}>
+    aria-describedby={ariaDescribedBy} onClick={closesOnTheVeil} onClose={onClose}>
     {children}
   </dialog>;

@@ -305,7 +305,6 @@ const lookupsWithAReason = [
 // page, which the pass rebuilds with the element's own handler, state or context, or an allowed ref (Ryan, 2026-12-25,
 // "we should not have to use dom methods in react elements")
 const owedReactLookups = [
-  'src/feedback/Feedback.tsx',
   'src/pages/Demos/Charts/ChartDesk.tsx',
   'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx'
 ];
