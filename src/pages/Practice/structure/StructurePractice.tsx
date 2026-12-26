@@ -23,11 +23,11 @@ export const StructurePractice: FC = () =>
       on <a className="signpost" href={repository.file('eslint.config.cjs')}>two lists in its configuration</a>: one
       for scripts that keep it for a reason written beside each, and one for files a running pass still owes. The
       review catches a class the lint can’t read, such as one kept in a constant.</p>
-    <p className="paragraph">I don’t keep them everywhere yet. That pass owes files on its own lists and a few that only
-      the review sees, and each still finds an element by looking it up or walking to it through the page. Each is
-      moving to React’s own way: code takes the element from its own handler, its state or context, or an allowed
-      ref, and needs no data attribute. The plain accordion’s script finds by class on purpose, since it shows the old
-      way.</p>
+    <p className="paragraph">I don’t keep these rules everywhere yet. The running pass owes the files on its list
+      and a few that only the review sees, and each still finds an element by looking it up or walking to it through
+      the page. Each is moving to React’s own way: code takes the element from its own handler, its state or context,
+      or an allowed ref, and needs no data attribute. The plain accordion’s script finds by class on purpose, since it
+      shows the old way.</p>
     <p className="paragraph">The rules come from the readers: the markup is read by more than the browser, and I write
       it for all of its readers at once. A screen reader reads it for roles, names and states, and for a way to move. On
       a long page most of its users go to the headings first: 71.6%
