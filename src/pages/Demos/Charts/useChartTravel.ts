@@ -60,6 +60,10 @@ export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced
     pushed[at] === 'down' && 'downward');
 
   const lift = (at: number) => (event: DragEvent<HTMLElement>) => {
+    if (chartTravel.inMotion(carry, charts)) {
+      event.preventDefault();
+      return;
+    }
     event.dataTransfer.effectAllowed = 'move';
     const {height} = event.currentTarget.getBoundingClientRect();
     dispatch(chartTravelChange.lifted({at, pointer: event.pageY, height, charts}));
