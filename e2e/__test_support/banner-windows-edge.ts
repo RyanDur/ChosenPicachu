@@ -40,6 +40,10 @@ export const bannerWindowsEdge = (page: Page) => {
       await dismissOf(words).focus();
       await page.keyboard.press('Enter');
     },
+    savesByKeyboard: async (): Promise<void> => {
+      await save.focus();
+      await page.keyboard.press('Enter');
+    },
     tabsOnFromSave: async (): Promise<void> => {
       await save.focus();
       await page.keyboard.press('Tab');
