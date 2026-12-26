@@ -296,7 +296,6 @@ const lookupsWithAReason = [
 // page, which the pass rebuilds with the element's own handler, state or context, or an allowed ref (Ryan, 2026-12-25,
 // "we should not have to use dom methods in react elements")
 const owedClassLookups = [
-  'src/pages/Gallery/galleryForms.ts',
   'src/pages/Games/Chess/ChessGame.tsx',
   'src/pages/Games/Chess/movesInTheList.ts',
   'src/pages/Games/Chess/newestLine.ts',
@@ -320,9 +319,7 @@ const owedReactLookups = [
   'src/pages/Demos/Tables/numberCells.ts',
   'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
   'src/pages/Demos/ZIndexDemo/PileLines.tsx',
-  'src/pages/Gallery/PageControl/PageControl.tsx',
   'src/pages/Gallery/Settings/GallerySettingsPopover.tsx',
-  'src/pages/Gallery/galleryForms.ts',
   'src/pages/Games/Chess/ChessGame.tsx',
   'src/pages/Games/Chess/GameMenu.tsx',
   'src/pages/Games/Chess/KeptBoards.tsx',
