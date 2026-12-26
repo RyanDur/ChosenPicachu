@@ -105,6 +105,13 @@
   margin-block: var(--room-for-a-drawn-legend) var(--base-x-3);
 }
 
+.parts-head.parts-away > .pill-glider {
+  @media (width < 44em) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .parts-head.parts-away {
   pointer-events: auto;
   position: sticky;
