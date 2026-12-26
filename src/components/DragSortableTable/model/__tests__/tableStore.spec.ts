@@ -65,6 +65,16 @@ describe('the table store', () => {
     expect(widths(store.state)).toEqual([42, 28, 30]);
   });
 
+  test('floors measured again unchanged leave the table as it was, so nothing redraws', () => {
+    const store = tableStore();
+    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: {trades: 20}}));
+    const before = store.state;
+
+    store.dispatch(tableActions.floorsMeasured({floors: {trades: 20}}));
+
+    expect(store.state).toBe(before);
+  });
+
   test('floors measured while the table holds no shares leave the style sheet\'s widths standing', () => {
     const store = tableStore();
 
