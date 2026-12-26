@@ -25,9 +25,10 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const isSignedOut = isHydrated && not(isSignedIn);
   const needsSigningIn = isSignedOut && against === 'someoneHere';
   const isOpen = players === '2' && (isSignedIn || has(friend));
+  const isSendable = isSignedIn && against === 'friend';
   const entered = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    if (isSignedIn && against === 'friend') onEntered();
+    onEntered();
   };
   const typesOver = (name: string): void => {
     if (against === 'friend' && not(has(name.trim()))) choosesAnotherGame();
@@ -40,11 +41,15 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
     <input type="search" id={id} list={namesId} autoComplete="off" spellCheck={false}
       placeholder="Type a friend’s name" className={classes.of('friend-named', clockFieldLook, 'ellipsis')}
       maxLength={playersOnLichess.longestName}
-      required={against === 'friend'} enterKeyHint="send" readOnly={not(isOpen)}
+      required={against === 'friend'} enterKeyHint="send" readOnly={not(isOpen)} aria-disabled={not(isOpen)}
+      form={isSendable ? form : undefined}
       aria-describedby={needsSigningIn ? signInFirstId : undefined}
       value={friend} onChange={event => typesOver(event.currentTarget.value)}
       onFocus={isOpen ? wantsTheList : undefined} onBlur={leavesTheField}/>
     <datalist id={namesId}>{names.map(name => <option key={name} value={name}/>)}</datalist>
   </>;
-  return <form className="new-game-friend" id={form} onSubmit={entered}>{field}</form>;
+  return <>
+    <p className="new-game-friend">{field}</p>
+    {isSendable && <form id={form} hidden onSubmit={entered}/>}
+  </>;
 };

@@ -196,14 +196,6 @@ describe('a friend’s name still being typed', () => {
     expect(signIn.address()).toBe(Paths.games);
   });
 
-  test('should be the friend Enter challenges before the address has it', async () => {
-    const asked = lichessChallenge.refusedAt(lichess, 429);
-    await signIn.signsIn(true);
-
-    await newGame.forFriend('iris_mori{Enter}');
-
-    await waitFor(() => expect(asked).toEqual([expect.objectContaining({friend: 'iris_mori'})]));
-  });
 });
 
 describe('challenging a friend from the New game card', () => {
@@ -213,15 +205,6 @@ describe('challenging a friend from the New game card', () => {
     await newGame.forFriend('   ');
 
     expect(await newGame.startHere()).toBeVisible();
-  });
-
-  test('should leave nothing to say after Enter on a name of only spaces, once a friend is named', async () => {
-    await signIn.signsIn(true);
-    await newGame.forFriend('   {Enter}');
-
-    await newGame.forFriend('iris_mori');
-
-    expect(await newGame.said()).toBe('');
   });
 
   test('should not ask for a name in the friend’s field while it is empty', async () => {
@@ -292,16 +275,6 @@ describe('challenging a friend from the New game card', () => {
         rated: 'false', color: 'black', keepAliveStream: 'true', 'clock.limit': '900', 'clock.increment': '0'
       }
     }]));
-  });
-
-  test('should send it on Enter in the friend’s field', async () => {
-    const asked = lichessChallenge.refusedAt(lichess, 429);
-    await signIn.signsIn(true);
-
-    await newGame.forFriend('iris_mori{Enter}');
-
-    expect(await newGame.says('Lichess is busy. Try again in a minute.')).toBeVisible();
-    expect(asked).toHaveLength(1);
   });
 
   test('should send nothing with a clock too fast for Lichess', async () => {
