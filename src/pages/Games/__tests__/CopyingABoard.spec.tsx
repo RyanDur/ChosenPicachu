@@ -129,10 +129,10 @@ describe('copying an anonymous board', () => {
     expect(chessDashboard.heard()).toEqual([notKept]);
   });
 
-  test('should move the focus to the Boards heading when another tab has just removed the board', async () => {
+  test('should move the focus to the Boards part when another tab has just removed the board', async () => {
     await copiesABoardJustRemoved();
 
-    expect(await chessDashboard.boardsHeading()).toHaveFocus();
+    expect(await chessDashboard.boardsPart()).toHaveFocus();
   });
 
   test('should say it aloud beside the same words for a game the address asks for', async () => {
