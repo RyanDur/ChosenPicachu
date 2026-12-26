@@ -1,4 +1,4 @@
-import {FC, SubmitEvent} from 'react';
+import {FC, SubmitEvent, useState} from 'react';
 import {has, Maybe, maybe, not, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {copyings, useCopying} from './copying';
@@ -30,25 +30,29 @@ export const KeptBoards: FC = () => {
   const {said: whyNotOpened} = useWhyNotOpened();
   const {removal, dispatch} = useRemoval();
   const {copying, dispatch: dispatchCopying} = useCopying();
-  const copiesTheGame = (boards: HTMLElement, id: string): void => {
+  const [heading, setHeading] = useState<HTMLElement | null>(null);
+  const movesToTheHeading = (): void => {
+    maybe(heading).map(drawn => drawn.focus());
+  };
+  const copiesTheGame = (id: string): void => {
     const browserRefused = (): void => dispatchCopying(copyings.refused({id}));
     const answersNotKept: Record<NotKept, () => void> = {
       blocked: browserRefused,
       full: browserRefused,
       removed: () => {
-        boards.focus();
+        movesToTheHeading();
         dispatchCopying(copyings.gone());
       }
     };
     copy(id).either(() => dispatchCopying(copyings.copied({id})), reason => answersNotKept[reason]());
   };
-  const removesTheGame = (boards: HTMLElement): void => {
+  const removesTheGame = (): void => {
     dispatchCopying(copyings.cleared());
     unions.someCaseOf(removal, {
       asking: ({id}): Result<void, StorageRefusal> => remove(id)
     }).map(result => result.either(
       () => {
-        boards.focus();
+        movesToTheHeading();
         dispatch(removals.removed());
       },
       () => dispatch(removals.refused())
@@ -56,14 +60,13 @@ export const KeptBoards: FC = () => {
   };
   const answers = (event: SubmitEvent<HTMLElement>): void => {
     event.preventDefault();
-    const boards = event.currentTarget;
-    gameToCopy(event).either(id => copiesTheGame(boards, id), () => removesTheGame(boards));
+    gameToCopy(event).either(copiesTheGame, removesTheGame);
   };
   const foundNoGame = copyings.foundNoGame(copying);
   const shownForTheAddress = has(asked) && whyNotOpened === notKeptSaid;
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
-    tabIndex={-1} onSubmit={answers}>
-    <h3 className="serif sub-title bold" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
+    onSubmit={answers}>
+    <h3 ref={setHeading} className="serif sub-title bold" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
     {has(asked) && <WhyNotOpened/>}
     <output className={foundNoGame && not(shownForTheAddress) ? 'paragraph bold' : 'off-screen'}>
       {foundNoGame && <span key={copyings.times(copying)}>{notKeptSaid}</span>}
