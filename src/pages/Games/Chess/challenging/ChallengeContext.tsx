@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, ReactNode, useEffect, useReducer, useState} from 'react';
-import {has, not} from '@ryandur/sand';
+import {not} from '@ryandur/sand';
 import {useListedFriends} from '../friends';
 import {FriendAsked, usePlayer} from '../lichess';
 import {challenges} from './challenges';
@@ -20,7 +20,6 @@ export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
   const sends = (asked: FriendAsked): void => {
     const friend = asked.friend.trim();
     if (challenges.isAsking(challenge)) return;
-    if (not(has(friend))) return dispatch(challenges.friendNotChosen());
     if (challenges.isOwnName(challenge, friend)) return dispatch(challenges.ownNameChosen());
     if (not(challenges.isAPlayersName(friend))) return dispatch(challenges.notAPlayersName({friend}));
     if (areAllKnown && not(asked.isListed)) return dispatch(challenges.notInTheList({friend}));

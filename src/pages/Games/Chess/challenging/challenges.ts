@@ -17,7 +17,6 @@ type Heard = {
 type Sent = Ready | Asking | Heard;
 
 type TurnedBack =
-  | {readonly type: 'noFriend'}
   | {readonly type: 'ownName'}
   | {readonly type: 'notAPlayersName'; readonly friend: string}
   | {readonly type: 'notInTheList'; readonly friend: string};
@@ -27,7 +26,6 @@ export type Challenge = {readonly player: string; readonly turnedBack: Maybe<Tur
 export type ChallengeChange =
   | {readonly type: 'asked'; readonly friend: string}
   | {readonly type: 'heard'; readonly news: ChallengeNews}
-  | {readonly type: 'friendNotChosen'}
   | {readonly type: 'ownNameChosen'}
   | {readonly type: 'notAPlayersName'; readonly friend: string}
   | {readonly type: 'notInTheList'; readonly friend: string}
@@ -69,7 +67,6 @@ const reduce = reducers.from<Challenge, ChallengeChange>({
   asked: (challenge, {friend}): Challenge =>
     ({...challenge, turnedBack: nothing(), sent: askedOf(challenge.sent, friend)}),
   heard: (challenge, {news}): Challenge => ({...challenge, turnedBack: nothing(), sent: heardOf(challenge.sent, news)}),
-  friendNotChosen: (challenge): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'noFriend'})}),
   ownNameChosen: (challenge): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'ownName'})}),
   notAPlayersName: (challenge, {friend}): Challenge =>
     ({...challenge, turnedBack: some<TurnedBack>({type: 'notAPlayersName', friend})}),
@@ -134,7 +131,6 @@ const sentSaid = (sent: Sent): string => unions.caseOf(sent, {
 });
 
 const turnedBackSaid = (turnedBack: TurnedBack): string => unions.caseOf(turnedBack, {
-  noFriend: (): string => 'Choose a friend first.',
   ownName: (): string => 'You can’t challenge yourself.',
   notAPlayersName: ({friend}): string => notSentSaid('noSuchPlayer', friend),
   notInTheList: ({friend}): string => `${friend} is not in your list. Follow them on the Friends tab first.`
@@ -149,7 +145,6 @@ export const challenges = {
   reduce,
   asked: change('asked'),
   heard: change('heard'),
-  friendNotChosen: change('friendNotChosen'),
   ownNameChosen: change('ownNameChosen'),
   notAPlayersName: change('notAPlayersName'),
   notInTheList: change('notInTheList'),

@@ -148,26 +148,8 @@ describe('a challenge when the player chooses a friend from their list', () => {
     expect(challenges.said(chosen(after({type: 'declined'})))).toBe('');
   });
 
-  test('should no longer say to choose one first', () => {
-    expect(challenges.said(chosen(challenges.reduce(none, challenges.friendNotChosen())))).toBe('');
-  });
-});
-
-describe('a challenge with no friend chosen', () => {
-  const unnamed = challenges.reduce(waiting, challenges.friendNotChosen());
-
-  test('should ask for a friend first', () => {
-    expect(challenges.said(unnamed)).toBe('Choose a friend first.');
-  });
-
-  test('should still follow the one that waits', () => {
-    expect(challenges.said(challenges.reduce(unnamed, challenges.heard({news: {type: 'declined'}}))))
-      .toBe('Sent to iris_mori. They declined.');
-  });
-
-  test('should go once a friend is chosen', () => {
-    expect(challenges.said(challenges.reduce(unnamed, challenges.asked({friend: 'tom_vale'}))))
-      .toBe('Asking Lichess to send your challenge.');
+  test('should no longer say the player can’t challenge themselves', () => {
+    expect(challenges.said(chosen(challenges.reduce(none, challenges.ownNameChosen())))).toBe('');
   });
 });
 
@@ -176,6 +158,11 @@ describe('a challenge to the player’s own name', () => {
 
   test('should say the player can’t challenge themselves', () => {
     expect(challenges.said(ownName)).toBe('You can’t challenge yourself.');
+  });
+
+  test('should still follow the one that waits', () => {
+    expect(challenges.said(challenges.reduce(ownName, challenges.heard({news: {type: 'declined'}}))))
+      .toBe('Sent to iris_mori. They declined.');
   });
 
   test('should go once a friend is chosen', () => {
@@ -223,8 +210,8 @@ describe('choosing another kind of game', () => {
     expect(afterNews({type: 'notSent', why: 'refused'})).toBe('');
   });
 
-  test('should clear the ask for a friend', () => {
-    expect(saidAfter(challenges.reduce(none, challenges.friendNotChosen()))).toBe('');
+  test('should clear the word that the player can’t challenge themselves', () => {
+    expect(saidAfter(challenges.reduce(none, challenges.ownNameChosen()))).toBe('');
   });
 
   test('should clear a challenge Lichess is being asked for', () => {
@@ -239,7 +226,7 @@ describe('choosing another kind of game', () => {
     expect(afterNews({type: 'accepted', id: 'Xe0KZgVJ'})).toBe('Sent to iris_mori. They accepted.');
   });
 
-  test('should clear a challenge that waits behind the ask for a friend', () => {
-    expect(saidAfter(challenges.reduce(waiting, challenges.friendNotChosen()))).toBe('');
+  test('should clear a challenge that waits behind the word that the player can’t challenge themselves', () => {
+    expect(saidAfter(challenges.reduce(waiting, challenges.ownNameChosen()))).toBe('');
   });
 });
