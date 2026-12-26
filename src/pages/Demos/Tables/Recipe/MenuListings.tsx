@@ -40,6 +40,8 @@ import orderedByHookPath from '../useOrderedBy.ts?path';
 import orderedByPath from '../orderedBy.ts?path';
 import orderingTraversedPath from '../useOrderingTraversed.ts?path';
 import orderedByMessagePath from '../orderedByMessage.ts?path';
+import framedMenusPath from '../Frame/Vanilla/framedMenus.ts?path';
+import historyTraversedMessagePath from '../historyTraversedMessage.ts?path';
 import frameMenusSource from '../Frame/Vanilla/table/menus.ts?sample';
 import frameRowsPath from '../Frame/Vanilla/table/rows.ts?path';
 import eagerPath from '../Frame/Vanilla/Eager.ts?path';
@@ -191,8 +193,10 @@ const scriptPieces: Record<World, ReactNode> = {
           className="monospaced">sorted</code> from the table element, a custom event like part {rowPart}’s <code
           className="monospaced">row-moved</code>, then records the choice in the table’s own store for the report. The
         header is also what the trader drags, so <code className="monospaced">keepingTheColumnStill</code> stops <code
-          className="monospaced">pointerdown</code> on the menu and its button from reaching it. Opening and closing the
-        menu needs no listener: the browser does both.</PieceNote>
+          className="monospaced">pointerdown</code> on the menu and its button from reaching it. The menu needs no
+        listener to open, or to close on a press elsewhere or the Escape key: the browser does that. A frame can’t hear
+        Back and Forward, since they move the page and not the frame. So the page tells the frame, and <code
+          className="monospaced">framedMenus</code> closes the open menu.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -266,8 +270,8 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       this story adds to the HTML: in each measure’s header, a button and a menu. <code
       className="monospaced">popovertarget</code> on the button holds the menu’s id, and <code
       className="monospaced">popover="auto"</code> on the menu makes it a popover, so the browser opens it on a press of
-      the button and closes it on a press elsewhere or the Escape key. The z-index
-      part <PartLink part="why-the-popover-wins"/> teaches popovers. The button has no text, so <code
+      the button and closes it on a press elsewhere or the Escape key. On Back and Forward, the script closes it. The
+      z-index part <PartLink part="why-the-popover-wins"/> teaches popovers. The button has no text, so <code
       className="monospaced">aria-label</code> names it, and the menu has a name of its own. Each choice is a button
       whose value is the choice. <code className="monospaced">popovertargetaction="hide"</code> closes the menu when one
       is pressed. <code className="monospaced">data-sort-toggle</code> and <code
@@ -284,8 +288,8 @@ const workingCode: Record<World, readonly string[]> = {
     inItsWorldPath, orderingKeptSource.path, orderedByHookPath, orderedByPath, orderingTraversedPath,
     draggableColumnSource.path, reportSource.path, headerCss.path, menuCss.path],
   vanilla: [...sharedCode, frameMenusSource.path, orderingBootSource.path, eagerPath, frameRowsPath,
-    framedOrderingSource.path, orderedByMessagePath, orderedByPath, inItsWorldPath, tableFramePath, orderedByHookPath,
-    reportSource.path, headerCss.path, menuCss.path, frameHtml.path]
+    framedOrderingSource.path, orderedByMessagePath, framedMenusPath, historyTraversedMessagePath, orderedByPath,
+    inItsWorldPath, tableFramePath, orderedByHookPath, reportSource.path, headerCss.path, menuCss.path, frameHtml.path]
 };
 
 export const MenuListings: FC = () => {
