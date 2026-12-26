@@ -9,15 +9,19 @@ export type Control = 'sort' | 'resize';
 export type Measures = {
   readonly headers: Readonly<Record<string, HeaderSize>>;
   readonly controls: Readonly<Record<string, Readonly<Partial<Record<Control, number>>>>>;
+  readonly rowHeaders: Readonly<Record<string, number>>;
+  readonly rowGrips: Readonly<Record<string, number>>;
 };
 
 export type MeasureAction =
   | {readonly type: 'headerMeasured'; readonly column: string; readonly size: HeaderSize}
-  | {readonly type: 'controlMeasured'; readonly column: string; readonly control: Control; readonly width: number};
+  | {readonly type: 'controlMeasured'; readonly column: string; readonly control: Control; readonly width: number}
+  | {readonly type: 'rowHeaderMeasured'; readonly column: string; readonly paddingBefore: number}
+  | {readonly type: 'rowGripMeasured'; readonly column: string; readonly width: number};
 
 export type MeasuresStore = Store<Measures, MeasureAction>;
 
-const none: Measures = {headers: {}, controls: {}};
+const none: Measures = {headers: {}, controls: {}, rowHeaders: {}, rowGrips: {}};
 
 const action = actions.creatorsOf<MeasureAction>();
 
@@ -25,7 +29,11 @@ const reduce = reducers.from<Measures, MeasureAction>({
   headerMeasured: (measures, {column, size}): Measures =>
     ({...measures, headers: {...measures.headers, [column]: size}}),
   controlMeasured: (measures, {column, control, width}): Measures =>
-    ({...measures, controls: {...measures.controls, [column]: {...measures.controls[column], [control]: width}}})
+    ({...measures, controls: {...measures.controls, [column]: {...measures.controls[column], [control]: width}}}),
+  rowHeaderMeasured: (measures, {column, paddingBefore}): Measures =>
+    ({...measures, rowHeaders: {...measures.rowHeaders, [column]: paddingBefore}}),
+  rowGripMeasured: (measures, {column, width}): Measures =>
+    ({...measures, rowGrips: {...measures.rowGrips, [column]: width}})
 });
 
 const reportedBy = ({headers}: Measures) => (column: string): boolean =>
@@ -50,12 +58,18 @@ const widths = (measures: Measures, order: readonly string[]): Maybe<ColumnWidth
 const controlsWidth = ({controls}: Measures, column: string): number =>
   Object.values(maybe(controls[column]).orElse({})).reduce((sum, width) => sum + width, 0);
 
+const roomForRowGrip = ({rowHeaders, rowGrips}: Measures, column: string): number =>
+  maybe(rowGrips[column]).map(width => width + maybe(rowHeaders[column]).orElse(0)).orElse(0);
+
+const roomForButtons = (measures: Measures, column: string): number =>
+  Math.max(controlsWidth(measures, column), roomForRowGrip(measures, column));
+
 const floors = (measures: Measures, order: readonly string[]): Maybe<ColumnWidths> =>
   complete(measures, order).map(whole => order.reduce<ColumnWidths>((measured, column) => ({
     ...measured,
     [column]: maybe(whole.headers[column])
       .map(({padded, borders}) => shares.floorShare({
-        controlsWidth: controlsWidth(whole, column) + borders,
+        buttonsWidth: roomForButtons(whole, column) + borders,
         paddedWidth: padded
       }, totalWidth(whole, order)))
       .orElse(0)
@@ -73,6 +87,8 @@ export const measures = {
   store: (): MeasuresStore => store({slice: {initial: none, reduce}}),
   ofHeader: action('headerMeasured'),
   ofControl: action('controlMeasured'),
+  ofRowHeader: action('rowHeaderMeasured'),
+  ofRowGrip: action('rowGripMeasured'),
   tableWidth,
   widths,
   sharesAndFloors,

@@ -12,11 +12,11 @@ describe('the shares vocabulary', () => {
   });
 
   it('floors a column at its header\'s padding, where its controls sit, when that is wider than the controls', () => {
-    expect(shares.floorShare({controlsWidth: 48, paddedWidth: 66}, 800)).toBe(8.25);
+    expect(shares.floorShare({buttonsWidth: 48, paddedWidth: 66}, 800)).toBe(8.25);
   });
 
   it('floors a column at its controls when a finger needs more than the padding', () => {
-    expect(shares.floorShare({controlsWidth: 88, paddedWidth: 15}, 800)).toBe(11);
+    expect(shares.floorShare({buttonsWidth: 88, paddedWidth: 15}, 800)).toBe(11);
   });
 
   it('speaks the resize announcement, with the share once the ledger exists', () => {

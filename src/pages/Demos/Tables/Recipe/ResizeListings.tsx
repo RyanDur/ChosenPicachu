@@ -76,14 +76,17 @@ const sizesTaken: Record<World, ReactNode> = {
       itself. A callback ref is a function React calls with the element once it is on the page. <code
       className="monospaced">useSelfMeasured</code> hands one back,
       and <code className="monospaced">watched</code> gives the element
-      a <code className="monospaced">ResizeObserver</code>, which the browser calls whenever the element’s size changes.
-      Each call sends the new size to the table’s measures store, a second store beside the one that holds a drag. The
-      ref returns a function, and React calls it when the element leaves the page, so the observer stops. The header,
-      its sort button and its handle each measure themselves this way.</PieceNote>
+      a <code className="monospaced">ResizeObserver</code>, which the browser calls
+      whenever the element’s size changes. Each call sends the new size to the table’s measures store, a second store
+      beside the one that holds a drag. The ref returns a function, and React calls it when the element leaves the page,
+      so the observer stops. The header, its sort button and its handle measure themselves this way, and so do the grip
+      that moves each row and the cell the grip sits in.</PieceNote>
   </Piece>,
   vanilla: <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(measuredTableSource, 'const controls = '), lines.blank,
+      ...carve.unit(measuredTableSource, 'const firstCellUnder = '), lines.blank,
+      ...carve.unit(measuredTableSource, 'const rowGrip = '), lines.blank,
       ...carve.unit(measuredTableSource, 'const of = ')
     ]}/></PieceCode>
     <PieceNote when={'Runs each time the trader focuses or presses a handle, on every arrow key, and when a link ' +
@@ -91,7 +94,7 @@ const sizesTaken: Record<World, ReactNode> = {
       sizes. <code className="monospaced">of</code> takes the headers in the order they stand and asks each for its
       sizes: the header and its buttons. <code className="monospaced">controls</code> tells the two buttons apart by the
       handle’s <code
-        className="monospaced">data-resize-handle</code> attribute. The answer has the same shape as the React world’s
+        className="monospaced">data-resize-handle</code> attribute. <code className="monospaced">firstCellUnder</code> finds the cell under a header in the first row of the body, and <code className="monospaced">rowGrip</code> looks in it for the grip that moves the row. A column without one counts 0. The answer has the same shape as the React world’s
       measures store, so both worlds share the arithmetic that follows.</PieceNote>
   </Piece>
 };
@@ -112,8 +115,8 @@ const sizesReported: Record<World, ReactNode> = {
 };
 
 const floorsWhen: Record<World, string> = {
-  react: 'floors runs each time a header or one of its buttons changes size, and answers once every header has '
-    + 'reported. It runs again each time the trader focuses or presses a handle, on every arrow key, '
+  react: 'floors runs each time a header, one of its buttons, a row’s grip or the grip’s cell changes size, and answers '
+    + 'once every header has reported. It runs again each time the trader focuses or presses a handle, on every arrow key, '
     + 'and when a link brings shares. floorOf runs on every trade.',
   vanilla: 'floors runs each time the trader focuses or presses a handle, on every arrow key, and when a link brings '
     + 'shares. floorOf runs on every trade.'
@@ -126,13 +129,16 @@ const SharedPieces: FC = () => {
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(ownSizesSource, 'const pixels = '), lines.blank,
         ...carve.unit(ownSizesSource, 'const header = '), lines.blank,
-        ...carve.unit(ownSizesSource, 'const width = ')
+        ...carve.unit(ownSizesSource, 'const width = '), lines.blank,
+        ...carve.unit(ownSizesSource, 'const paddingBefore = ')
       ]}/></PieceCode>
-      <PieceNote when="Runs each time a header or one of its buttons is measured.">What a header reports
-        about itself. <code className="monospaced">getBoundingClientRect</code> asks the browser how big a box
-        is. <code className="monospaced">header</code> takes the header’s width, and reads its padding and borders
-        from <code className="monospaced">getComputedStyle</code>, the values in force once every rule
-        applies. <code className="monospaced">width</code> is the width of one button.</PieceNote>
+      <PieceNote when="Runs each time a header, one of its buttons, a row’s grip or the grip’s cell is measured.">What
+        each part reports about itself. <code className="monospaced">getBoundingClientRect</code> asks the browser how
+        big a box is. <code className="monospaced">header</code> takes the header’s width, and reads its padding and
+        borders from <code className="monospaced">getComputedStyle</code>, the values in force once every rule
+        applies. <code className="monospaced">width</code> is the width of one button, a row’s grip
+        included. <code className="monospaced">paddingBefore</code> is the space a cell keeps before its
+        grip.</PieceNote>
     </Piece>
     {sizesTaken[world]}
     <Piece>
@@ -178,14 +184,20 @@ const SharedPieces: FC = () => {
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(sharesSource, 'const SLIMMEST'), lines.blank,
         ...carve.unit(measuresSource, 'const controlsWidth = '), lines.blank,
+        ...carve.unit(measuresSource, 'const roomForRowGrip = '), lines.blank,
+        ...carve.unit(measuresSource, 'const roomForButtons = '), lines.blank,
         ...carve.unit(sharesSource, 'const floorShare = '), lines.blank,
         ...carve.unit(measuresSource, 'const floors = '), lines.blank,
         ...carve.unit(measuresSource, 'const sharesAndFloors = '), lines.blank,
         ...carve.unit(sharesSource, 'const floorOf = ')
       ]}/></PieceCode>
       <PieceNote when={floorsWhen[world]}>How narrow a column may go. <code
-        className="monospaced">controlsWidth</code> adds up the widths of a header’s buttons, and <code
-        className="monospaced">floors</code> adds the header’s borders. Those borders and the padding come from <code
+        className="monospaced">controlsWidth</code> adds up the widths of a header’s buttons. The grip that moves a row
+        is a button of its column too, and <code className="monospaced">roomForRowGrip</code> adds its width to the
+        padding before it. The grip sits below the header, never beside its buttons,
+        so <code className="monospaced">roomForButtons</code> takes the wider of the two, not their
+        sum. <code className="monospaced">floors</code> adds the header’s borders. Those borders and the padding come
+        from <code
         className="monospaced">header</code> above. <code className="monospaced">floorShare</code> takes the wider of
         the two, the buttons or the padding, and turns it into a share. The name has no part in it, so a column can
         narrow past its name, which then ends in an ellipsis. <code className="monospaced">floorOf</code> is the floor

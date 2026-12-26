@@ -16,4 +16,10 @@ const sortControl = (column: string, toggle: Element): MeasureAction =>
 const resizeControl = (column: string, button: Element): MeasureAction =>
   measures.ofControl({column, control: 'resize', width: ownSizes.width(button)});
 
-export const selfMeasures = {watched, header, sortControl, resizeControl};
+const rowHeader = (column: string, cell: Element): MeasureAction =>
+  measures.ofRowHeader({column, paddingBefore: ownSizes.paddingBefore(cell)});
+
+const rowGrip = (column: string, grip: Element): MeasureAction =>
+  measures.ofRowGrip({column, width: ownSizes.width(grip)});
+
+export const selfMeasures = {watched, header, sortControl, resizeControl, rowHeader, rowGrip};

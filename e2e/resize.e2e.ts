@@ -1,6 +1,6 @@
 import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {arrivalPatience, columnHeaders, finger, Stage, tableWorlds} from './__test_support';
+import {arrivalPatience, columnHeaders, dragSortTable, finger, Stage, tableWorlds} from './__test_support';
 
 const namingAShare = /, \d+%$/;
 
@@ -19,6 +19,12 @@ const measuredName = async (handle: Locator): Promise<string> => {
   await handle.focus();
   await expect(handle).toHaveAccessibleName(namingAShare);
   return nameOf(handle);
+};
+
+const narrowedToItsGrips = async (table: ReturnType<typeof dragSortTable>): Promise<void> => {
+  const startingName = await measuredName(table.resizeHandle('lookback'));
+  await table.narrowByKeys('lookback', 40);
+  await nameOnceMoved(table.resizeHandle('lookback'), startingName);
 };
 
 const tableWithAHoldAColumnMoveTook = async (page: Page, stage: Stage) => {
@@ -41,6 +47,25 @@ for (const stage of tableWorlds.stages) {
       await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.miss, by: 60});
 
       await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(before);
+    });
+
+    test('moves a row by the far side of its grip while the column of grips is as narrow as it goes', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
+      await narrowedToItsGrips(table);
+
+      await table.dragRowPastByTheGripsFarSide(1, /^last 5 minutes/);
+
+      await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
+    });
+
+    test('moves a row by the far side of its grip once the phone is turned sideways and the column narrowed', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
+      await page.setViewportSize({width: 844, height: 390});
+      await narrowedToItsGrips(table);
+
+      await table.dragRowPastByTheGripsFarSide(1, /^last 5 minutes/);
+
+      await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
     });
 
     test('opens the sort menu from a finger on the toggle beside the edge, and resizes nothing', async ({page}) => {

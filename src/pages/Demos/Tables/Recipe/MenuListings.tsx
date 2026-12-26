@@ -147,7 +147,7 @@ const scriptPieces: Record<World, ReactNode> = {
         from <DemoLink to={chartsBook.address(chartsBook.theWorkspace)}>Charts part {sharedMenuPart}</DemoLink>, so what
         is written here is only what the sort menu adds. The button’s ref measures how wide the button is, so that
         in <DemoLink to={tableTutorials.addressOf('resize')}>part {resizePart}</DemoLink>, {tableTutorials.nameOf('resize')},
-        a column never narrows past it. The button names the menu with <code
+        the trader can’t narrow a column past it. The button names the menu with <code
         className="monospaced">popoverTarget</code> and the menu has <code
         className="monospaced">popover="auto"</code>, so the browser opens it and closes it. The z-index
         part <PartLink part="why-the-popover-wins"/> teaches popovers. The header is also what the trader drags, so both

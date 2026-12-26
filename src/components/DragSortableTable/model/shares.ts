@@ -4,10 +4,10 @@ const SLIMMEST = 5;
 
 export type ColumnWidths = Readonly<Record<string, number>>;
 
-type HeaderRoom = {readonly controlsWidth: number; readonly paddedWidth: number};
+type ColumnRoom = {readonly buttonsWidth: number; readonly paddedWidth: number};
 
-const floorShare = (room: HeaderRoom, total: number): number =>
-  Math.max(room.controlsWidth, room.paddedWidth) / (total || 1) * 100;
+const floorShare = (room: ColumnRoom, total: number): number =>
+  Math.max(room.buttonsWidth, room.paddedWidth) / (total || 1) * 100;
 
 const floorOf = (floors: ColumnWidths, column: string): number => Math.max(SLIMMEST, maybe(floors[column]).orElse(0));
 

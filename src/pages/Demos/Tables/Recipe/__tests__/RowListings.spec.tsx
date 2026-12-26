@@ -59,6 +59,8 @@ describe('the code of the part Move a row', () => {
       ['DragSortableTable/model/grip.ts', `${onGitHub}/components/DragSortableTable/model/grip.ts`],
       ['DragSortableTable/RowGrip.tsx', `${onGitHub}/components/DragSortableTable/RowGrip.tsx`],
       ['DragSortableTable/RowHeader.tsx', `${onGitHub}/components/DragSortableTable/RowHeader.tsx`],
+      ['DragSortableTable/useSelfMeasured.ts', `${onGitHub}/components/DragSortableTable/useSelfMeasured.ts`],
+      ['DragSortableTable/measuring/selfMeasures.ts', `${onGitHub}/components/DragSortableTable/measuring/selfMeasures.ts`],
       ['DragSortableTable/Body.tsx', `${onGitHub}/components/DragSortableTable/Body.tsx`],
       ['ArrangedRowsTable/ArrangedRowsTable.tsx', `${onGitHub}/pages/Demos/Tables/Builds/ArrangedRowsTable/ArrangedRowsTable.tsx`],
       ['Tables/ArrangedRowsTableInItsWorld.tsx', `${onGitHub}/pages/Demos/Tables/ArrangedRowsTableInItsWorld.tsx`],
