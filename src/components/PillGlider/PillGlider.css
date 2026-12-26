@@ -57,12 +57,12 @@
   }
 
   &.even {
-    --longest-words: 1;
+    --characters-in-the-longest-choice: 1;
     --pill-count: 1;
-    --least-pill: calc(var(--longest-words) * 1ch + var(--base-x-2));
+    --least-pill: calc(var(--characters-in-the-longest-choice) * 1ch + var(--base-x-2));
     --one-row: calc(var(--pill-count) * var(--least-pill));
 
-    @media (pointer: coarse) { --least-pill: max(calc(var(--longest-words) * 1ch + var(--base-x-2)), var(--finger-reach)); }
+    @media (pointer: coarse) { --least-pill: max(calc(var(--characters-in-the-longest-choice) * 1ch + var(--base-x-2)), var(--finger-reach)); }
 
     width: auto;
     display: grid;
