@@ -65,7 +65,8 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
       if (to === held || to < 0 || to >= seats) {
         return;
       }
-      dispatch(chartTravelChange.swapped({held, to, pointer}));
+      // a release in the same batch would place the move from before this swap
+      flushSync(() => dispatch(chartTravelChange.swapped({held, to, pointer})));
     });
   };
 
