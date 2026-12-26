@@ -66,8 +66,6 @@ describe('the code of the part Widen a column', () => {
       ['components/modifiers.ts', `${onGitHub}/components/modifiers.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/ResizeHandle.tsx', `${onGitHub}/components/DragSortableTable/ResizeHandle.tsx`],
-      ['DragSortableTable/lostHold.ts', `${onGitHub}/components/DragSortableTable/lostHold.ts`],
-      ['DragSortableTable/captured.ts', `${onGitHub}/components/DragSortableTable/captured.ts`],
       ['DragSortableTable/resizeDispatch.ts', `${onGitHub}/components/DragSortableTable/resizeDispatch.ts`],
       ['DragSortableTable/useResizeDispatch.ts', `${onGitHub}/components/DragSortableTable/useResizeDispatch.ts`],
       ['Tables/useSharesKept.ts', `${onGitHub}/pages/Demos/Tables/useSharesKept.ts`],

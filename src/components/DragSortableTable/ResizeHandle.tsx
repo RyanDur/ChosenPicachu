@@ -1,20 +1,17 @@
-import {FC, PointerEvent} from 'react';
-import {maybe, not} from '@ryandur/sand';
+import {FC, PointerEvent, useLayoutEffect, useState} from 'react';
+import {maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import './Table.css';
 import {useTableRead} from './useTableRead';
-import {shares, tableActions, tableReads} from './model';
+import {shares, tableActions, tableReads, tableState} from './model';
 import {useHeaderEvents} from './useHeaderEvents';
 import {useResizeDispatch} from './useResizeDispatch';
 import {useTableElement} from './useTableElement';
-import {lostHold} from './lostHold';
-import {useTableDispatch} from './useTableDispatch';
 import {useTableNow} from './useTableNow';
 
 export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const {onColumnResized} = useHeaderEvents();
   const dispatch = useResizeDispatch(onColumnResized);
-  const dispatchToTable = useTableDispatch();
   const now = useTableNow();
   const order = useTableRead(tableReads.order);
   const neighbor = useTableRead(tableReads.neighborOfColumn(column));
@@ -22,6 +19,13 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const held = useTableRead(tableReads.columnGripped(column));
   const hydrated = useHydrated();
   const table = useTableElement();
+  const [handle, setHandle] = useState<HTMLButtonElement | null>(null);
+
+  useLayoutEffect(() => {
+    maybe(handle).mBind(own => tableState.pointerHolder(now()).mBind(holder =>
+      holder.column === column && not(own.hasPointerCapture(holder.pointerId)) ? some(holder) : nothing()))
+      .map(lost => dispatch(tableActions.handleReleased({column, pointerId: lost.pointerId})));
+  }, [order, handle, now, column, dispatch]);
 
   const awaken = (measured: HTMLTableElement): void =>
     dispatch(tableActions.awoken({
@@ -32,7 +36,6 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
     maybe(table.current).map(awaken);
   };
   const traded = (delta: number): void => {
-    maybe(table.current).map(lostHold.released(dispatchToTable, now, onColumnResized));
     awakened();
     dispatch(tableActions.tradedBy({column, neighbor, delta}));
   };
@@ -44,7 +47,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
       column, neighbor, pointerAt: {clientX: event.clientX, pointerId: event.pointerId}
     }));
 
-  return <button type="button"
+  return <button ref={setHandle} type="button"
     tabIndex={0}
     data-resize-handle
     disabled={not(hydrated)}
