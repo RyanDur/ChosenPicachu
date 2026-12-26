@@ -11,10 +11,12 @@ export type WhyMissing = Exclude<WhyNoFriends, 'signInEnded'>;
 export type WhyStopped = Exclude<WhyNotKnown, 'unreadable' | 'signInEnded'>;
 export type WhyUnanswered = WhyStopped | WhyNotSeen;
 
-type Listing = {readonly type: 'unasked'} | {readonly type: 'wanted'} | {readonly type: 'asking'} | {readonly type: 'listed'; readonly listed: FriendsListed} | {
-  readonly type: 'notListed';
-  readonly why: WhyMissing;
-};
+type Listing =
+  | {readonly type: 'unasked'}
+  | {readonly type: 'wanted'}
+  | {readonly type: 'asking'}
+  | {readonly type: 'listed'; readonly listed: FriendsListed}
+  | {readonly type: 'notListed'; readonly why: WhyMissing};
 
 export type LastPlayed =
   | {readonly type: 'played'; readonly at: number}
@@ -119,7 +121,9 @@ const followed = (known: FriendsKnown, name: string): FriendsKnown => ({
   ...unions.someCaseOf(known.following, {
     asking: ({isTypedOver}): Partial<FriendsKnown> => ({
       following: {type: 'followed', name}, whyNotRated: nothing(),
-      ...not(isTypedOver) && {timesFollowed: known.timesFollowed + 1, searchField: {...known.searchField, unwritten: ''}}
+      ...not(isTypedOver) && {
+        timesFollowed: known.timesFollowed + 1, searchField: {...known.searchField, unwritten: ''}
+      }
     })
   }).orElse({})
 });
