@@ -1,4 +1,4 @@
-import {Maybe, maybe, not, nothing} from '@ryandur/sand';
+import {Maybe, maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 
@@ -32,8 +32,4 @@ const reduce = reducers.from<PageSends, PageSendsChange>({
 
 const change = actions.creatorsOf<PageSendsChange>();
 
-const numberIn = (entry: Maybe<FormDataEntryValue>): Maybe<number> =>
-  entry.mBind(typed => typeof typed === 'string' ? maybe(typed, text => text.trim() !== '') : nothing())
-    .map(Number).mBind(number => maybe(number, read => not(Number.isNaN(read))));
-
-export const pageSends = {initial, reduce, focused: change('focused'), left: change('left'), sent: change('sent'), sendsFrom, numberIn};
+export const pageSends = {initial, reduce, focused: change('focused'), left: change('left'), sent: change('sent'), sendsFrom};
