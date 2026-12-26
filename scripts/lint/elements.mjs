@@ -64,7 +64,7 @@ const noFooterInADialog = {
 
 const selectorCalls = new Set(['querySelector', 'querySelectorAll', 'closest', 'matches']);
 const quoted = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g;
-const bracketed = /\[[^\]]*\]/g;
+const bracketed = /\[[^\]]*]/g;
 
 /**
  * @param {string} selector
@@ -72,7 +72,7 @@ const bracketed = /\[[^\]]*\]/g;
  */
 const namesAClass = selector => {
   const unquoted = selector.replace(quoted, '""').replace(/\\\\/g, '_');
-  return /\[\s*class\s*(?:[~|^$*]?=|\])/i.test(unquoted)
+  return /\[\s*class\s*(?:[~|^$*]?=|])/i.test(unquoted)
     || /(?<!\\)\.(?:-?[A-Za-z_\u0080-\uFFFF]|--|\\)/.test(unquoted.replace(bracketed, ''));
 };
 
@@ -219,7 +219,8 @@ const staysOpen = popover =>
  * @returns {any}
  */
 const propertyOf = (node, name) => node.properties.find(property =>
-  property.type === 'Property' && (property.key.name === name || property.key.value === name));
+  property.type === 'Property' && not(property.computed) &&
+  (property.key.name === name || property.key.value === name));
 
 /**
  * @param {any} popover
