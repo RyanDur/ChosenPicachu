@@ -328,7 +328,7 @@
   }
 }
 
-@media (37.5em < width <= 68.75em) and (height > 600px) {
+@media (--nav-in-a-row-above-the-page) {
   #root .side-nav {
     width: 100%;
     flex-direction: row;
@@ -365,7 +365,7 @@
   }
 }
 
-@media (37.5em < width <= 68.75em) and (height > 600px) {
+@media (--nav-in-a-row-above-the-page) {
   #root .rail:has(.feedback-item) {
     --paths-and-feedback: 9;
 
@@ -452,7 +452,7 @@
     }
   }
 
-  @media (37.5em < width <= 68.75em) and (height > 600px) {
+  @media (--nav-in-a-row-above-the-page) {
     :root {
       --frame-reach: calc(var(--header-block) + var(--filter-block) + var(--base) * 2);
     }
@@ -526,7 +526,7 @@
 }
 
 @media not (pointer: coarse) {
-  @media (37.5em < width <= 68.75em) and (height > 600px) {
+  @media (--nav-in-a-row-above-the-page) {
     #root {
       .rail {
         z-index: 2;
