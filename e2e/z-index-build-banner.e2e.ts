@@ -255,7 +255,7 @@ test('closing the last banner with the mouse leaves the page where the reader sc
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   await exhibit.saves();
-  await exhibit.wheelsSaveOutOfView();
+  await exhibit.wheelsThePageDown();
   const scrolled = await documentScrollY(page);
   expect(scrolled).toBeGreaterThan(0);
 
