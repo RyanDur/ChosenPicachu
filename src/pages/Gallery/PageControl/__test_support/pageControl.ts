@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 
 const pageField = (): HTMLElement => galleryRegions.settings().getByRole('spinbutton', {name: 'Page'});
 const sizeField = (): HTMLElement => galleryRegions.settings().getByRole('spinbutton', {name: 'Per page'});
+const goButton = (): HTMLElement => galleryRegions.settings().getByRole('button', {name: 'Go'});
 
 const typedOver = async (field: HTMLElement, words: string): Promise<void> => {
   await userEvent.clear(field);
@@ -13,6 +14,7 @@ const typedOver = async (field: HTMLElement, words: string): Promise<void> => {
 export const pageControl = {
   pageField,
   sizeField,
+  goButton,
   pageFieldHolds: (page: number): Promise<void> => waitFor(() => {
     const field = pageField();
     if (field instanceof HTMLInputElement && field.valueAsNumber === page) return;
@@ -22,6 +24,13 @@ export const pageControl = {
   rubOutPage: (): Promise<void> => userEvent.clear(pageField()),
   sendWithEnter: (): Promise<void> => userEvent.type(pageField(), '{Enter}'),
   typeSize: (size: string): Promise<void> => typedOver(sizeField(), size),
-  go: (): Promise<void> => userEvent.click(galleryRegions.settings().getByRole('button', {name: 'Go'})),
+  go: (): Promise<void> => userEvent.click(goButton()),
+  tabToGo: async (): Promise<void> => {
+    await userEvent.tab();
+    await userEvent.tab();
+  },
+  sendFromGo: async (): Promise<void> => {
+    await userEvent.keyboard('{Enter}');
+  },
   nextPage: (): Promise<void> => userEvent.click(screen.getByRole('link', {name: 'next page'}))
 };
