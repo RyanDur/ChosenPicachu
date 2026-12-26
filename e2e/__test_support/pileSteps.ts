@@ -36,6 +36,11 @@ export const pileSteps = (page: Page) => {
       await siteFrame(page).hydrated();
       await exhibit.getByRole('button', {name: `Move the ${card} line ${way}`}).click();
     },
+    movesByKeyboard: async (card: Card, way: 'up' | 'down'): Promise<void> => {
+      await siteFrame(page).hydrated();
+      await exhibit.getByRole('button', {name: `Move the ${card} line ${way}`}).focus();
+      await page.keyboard.press('Enter');
+    },
     givesAZIndexTo: (card: 'None' | Card): Promise<void> => pillSwitch(page, 'Give a z-index to').choose(card),
     givesAZIndexByKeyboardTo: async (card: Card): Promise<void> => {
       await siteFrame(page).hydrated();

@@ -107,10 +107,8 @@ test('moving a line in the tab’s pile at the block step changes which card is 
 test('pressing a line’s arrow in the tab’s pile by keyboard moves the line one place, and the focus stays on that arrow', async ({page}) => {
   const pile = pileSteps(page);
   await page.goto('demos/z-index/?demos-pile=overlap');
-  await siteFrame(page).hydrated();
-  await pile.arrow('First', 'down').focus();
 
-  await page.keyboard.press('Enter');
+  await pile.movesByKeyboard('First', 'down');
 
   await expect(pile.verdict).toHaveText('First’s line is now second of three. Third is on top. It comes last in the code.');
   await expect(pile.arrow('First', 'down')).toBeFocused();
@@ -119,10 +117,8 @@ test('pressing a line’s arrow in the tab’s pile by keyboard moves the line o
 test('moving a line to the top of the tab’s pile by keyboard keeps the focus on that line, on its way back down', async ({page}) => {
   const pile = pileSteps(page);
   await page.goto('demos/z-index/?demos-pile=overlap');
-  await siteFrame(page).hydrated();
-  await pile.arrow('Second', 'up').focus();
 
-  await page.keyboard.press('Enter');
+  await pile.movesByKeyboard('Second', 'up');
 
   await expect(pile.arrow('Second', 'down')).toBeFocused();
 });
@@ -130,10 +126,8 @@ test('moving a line to the top of the tab’s pile by keyboard keeps the focus o
 test('moving a line to the bottom of the tab’s pile by keyboard keeps the focus on that line, on its way back up', async ({page}) => {
   const pile = pileSteps(page);
   await page.goto('demos/z-index/?demos-pile=overlap');
-  await siteFrame(page).hydrated();
-  await pile.arrow('Second', 'down').focus();
 
-  await page.keyboard.press('Enter');
+  await pile.movesByKeyboard('Second', 'down');
 
   await expect(pile.arrow('Second', 'up')).toBeFocused();
 });
