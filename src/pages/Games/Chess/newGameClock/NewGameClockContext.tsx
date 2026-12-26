@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useReducer} from 'react';
-import {useLocation} from 'react-router';
+import {NavigationType, useLocation, useNavigationType} from 'react-router';
 import {maybe} from '@ryandur/sand';
 import {useSettledAt} from '@navigation/settled';
 import {ClockChoices, clockInTheAddress, useClockChosen} from '../clock';
@@ -8,19 +8,20 @@ import {amountsTyped} from './amountsTyped';
 import {NewGameClock, TheNewGameClock} from './theNewGameClock';
 
 export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
-  const {chosen: written, chooses, replaces} = useClockChosen();
+  const {chosen: shown, chooses, replaces} = useClockChosen();
   const location = useLocation();
   const {key: visit} = location;
+  const replaced = useNavigationType() === NavigationType.Replace;
   const settledAt = useSettledAt();
   const [amounts, dispatch] = useReducer(amountsTyped.reduce, visit, amountsTyped.initial);
-  if (amounts.visit !== visit) dispatch(amountsTyped.addressChanged({visit, shown: written}));
+  if (amounts.visit !== visit) dispatch(amountsTyped.addressChanged({visit, shown, replaced}));
   const {unwritten} = amounts;
-  const chosen: ClockChoices = {...written, ...unwritten};
+  const chosen: ClockChoices = {...shown, ...unwritten};
 
   const writes = (): void => {
-    if (settledAt(location)) maybe(unwritten).map(amounts => {
-      dispatch(amountsTyped.written());
-      replaces(amounts);
+    if (settledAt(location)) maybe(unwritten).map(sent => {
+      dispatch(amountsTyped.writeStarted({amounts: sent}));
+      replaces(sent);
     });
   };
   useWrittenOnceStill(writes, unwritten);

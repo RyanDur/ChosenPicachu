@@ -1,4 +1,4 @@
-import {has, is, maybe, not} from '@ryandur/sand';
+import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {ClockChoices, clockLimits, ClockUnit} from '../clock';
@@ -17,20 +17,20 @@ type Amounts = Partial<Pick<ClockChoices, 'games-time' | 'games-added'>>;
 type AmountsTyped = {
   readonly visit: string;
   readonly unwritten?: Amounts;
-  readonly writing?: Amounts;
+  readonly writesInFlight: readonly Amounts[];
   readonly limitsMet: LimitsMet;
 };
 
 type AmountsTypedChange =
   | {readonly type: 'timeTyped'; readonly unit: ClockUnit; readonly typed: number}
   | {readonly type: 'addedTyped'; readonly typed: number}
-  | {readonly type: 'addressChanged'; readonly visit: string; readonly shown: ClockChoices}
-  | {readonly type: 'written'}
+  | {readonly type: 'addressChanged'; readonly visit: string; readonly shown: ClockChoices; readonly replaced: boolean}
+  | {readonly type: 'writeStarted'; readonly amounts: Amounts}
   | {readonly type: 'limitsCleared'};
 
 const noLimits: LimitsMet = {time: {type: 'none'}, added: 'none'};
 
-const initial = (visit: string): AmountsTyped => ({visit, limitsMet: noLimits});
+const initial = (visit: string): AmountsTyped => ({visit, writesInFlight: [], limitsMet: noLimits});
 
 const limitOnTime = (unit: ClockUnit, typed: number): LimitOnTime => {
   if (typed > clockLimits.most[unit]) return {type: 'most', unit};
@@ -55,15 +55,28 @@ const amountNames: readonly AmountName[] = ['games-time', 'games-added'];
 const isShownIn = (shown: ClockChoices, amounts: Amounts) => (name: AmountName): boolean =>
   maybe(amounts[name]).map(amount => amount === shown[name]).orElse(true);
 
-const typedAfter = (typed: Amounts, shown: ClockChoices): Amounts => amountNames
-  .filter(name => not(isShownIn(shown, typed)(name)))
-  .reduce((since: Amounts, name): Amounts => ({...since, [name]: typed[name]}), {});
+const typedSince = (shown: ClockChoices, typed: Amounts): Amounts | undefined => {
+  const since = amountNames.filter(name => not(isShownIn(shown, typed)(name)));
+  return is(since.length)
+    ? since.reduce((kept: Amounts, name): Amounts => ({...kept, [name]: typed[name]}), {})
+    : undefined;
+};
 
-const typedSince = ({unwritten, writing}: AmountsTyped, shown: ClockChoices): Amounts | undefined => maybe(writing)
-  .mBind(written => maybe(amountNames.every(isShownIn(shown, written)) ? unwritten : undefined))
-  .map(typed => typedAfter(typed, shown))
-  .mBind(since => maybe(is(Object.keys(since).length) ? since : undefined))
-  .orElse(undefined);
+const inFlightAfter = (writes: readonly Amounts[], shown: ClockChoices): Maybe<readonly Amounts[]> => {
+  const landed = writes.findIndex(write => amountNames.every(isShownIn(shown, write)));
+  return maybe(landed < 0 ? undefined : writes.slice(landed + 1));
+};
+
+const movedAway = ({limitsMet}: AmountsTyped, visit: string, shown: ClockChoices): AmountsTyped =>
+  ({visit, writesInFlight: [], limitsMet: limitsStillShown(limitsMet, shown)});
+
+const writeLanded = ({unwritten, writesInFlight, limitsMet}: AmountsTyped, visit: string, shown: ClockChoices) =>
+  inFlightAfter(writesInFlight, shown).map((stillInFlight): AmountsTyped => {
+    const kept = maybe(unwritten).mBind(typed => maybe(typedSince(shown, typed))).orElse(undefined);
+    return {
+      visit, unwritten: kept, writesInFlight: stillInFlight, limitsMet: limitsStillShown(limitsMet, {...shown, ...kept})
+    };
+  });
 
 const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
   timeTyped: (amounts, {unit, typed}): AmountsTyped => ({
@@ -76,9 +89,12 @@ const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
     unwritten: {...amounts.unwritten, 'games-added': clockLimits.secondsAddedTaken(typed)},
     limitsMet: {...amounts.limitsMet, added: typed > clockLimits.mostSecondsAdded ? 'most' : 'none'}
   }),
-  addressChanged: (amounts, {visit, shown}): AmountsTyped =>
-    ({visit, unwritten: typedSince(amounts, shown), limitsMet: limitsStillShown(amounts.limitsMet, shown)}),
-  written: (amounts): AmountsTyped => ({...amounts, writing: amounts.unwritten}),
+  addressChanged: (amounts, {visit, shown, replaced}): AmountsTyped => {
+    const moved = movedAway(amounts, visit, shown);
+    return replaced ? writeLanded(amounts, visit, shown).orElse(moved) : moved;
+  },
+  writeStarted: (typed, {amounts}): AmountsTyped =>
+    ({...typed, writesInFlight: [...typed.writesInFlight, amounts]}),
   limitsCleared: (amounts): AmountsTyped => ({...amounts, limitsMet: noLimits})
 });
 
@@ -87,7 +103,7 @@ const change = actions.creatorsOf<AmountsTypedChange>();
 const timeTyped = change('timeTyped');
 const addedTyped = change('addedTyped');
 const addressChanged = change('addressChanged');
-const written = change('written');
+const writeStarted = change('writeStarted');
 const limitsCleared = change('limitsCleared');
 
 const timeSaid = (limit: LimitOnTime): string => unions.caseOf(limit, {
@@ -106,5 +122,5 @@ const limitsSaid = ({limitsMet: {time, added}}: AmountsTyped): string =>
   [timeSaid(time), addedSaid[added]].filter(said => has(said)).join(' ');
 
 export const amountsTyped = {
-  initial, reduce, timeTyped, addedTyped, written, addressChanged, limitsCleared, limitsSaid
+  initial, reduce, timeTyped, addedTyped, writeStarted, addressChanged, limitsCleared, limitsSaid
 };
