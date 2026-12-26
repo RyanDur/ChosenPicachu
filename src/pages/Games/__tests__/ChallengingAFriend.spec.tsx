@@ -223,6 +223,14 @@ describe('challenging a friend from the New game card', () => {
     expect(await newGame.friendField()).not.toBeRequired();
   });
 
+  test('should ask for a name in the friend’s field once a friend is named', async () => {
+    await signIn.signsIn(true);
+
+    await newGame.forFriend('iris_mori');
+
+    expect(await newGame.friendField()).toBeRequired();
+  });
+
   test('should not send a challenge to the player’s own name', async () => {
     const asked = lichessChallenge.refusedAt(lichess, 429);
     await signIn.signsIn(true);
