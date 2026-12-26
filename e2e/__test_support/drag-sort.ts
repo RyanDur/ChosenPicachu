@@ -1,4 +1,4 @@
-import type {FrameLocator, Locator, Page} from '@playwright/test';
+import {expect, type FrameLocator, type Locator, type Page} from '@playwright/test';
 import {siteFrame} from './site';
 import {type Box, boxOf} from './box';
 import {dragReads} from './drag-reads';
@@ -179,6 +179,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     },
     announcedShare: async (name: string): Promise<number> => {
       await siteFrame(page).hydrated();
+      await expect(resizeHandle(name)).toHaveAttribute('aria-label', /, \d+%$/);
       const label = await resizeHandle(name).getAttribute('aria-label') ?? '';
       const share = /, (\d+)%$/.exec(label)?.[1] ?? '';
       if (share === '') throw new Error(`the handle "${label}" names no share`);
