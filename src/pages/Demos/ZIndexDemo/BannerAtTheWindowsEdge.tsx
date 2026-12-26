@@ -3,7 +3,7 @@ import {flushSync} from 'react-dom';
 import * as schema from 'schemawax';
 import {has, maybe, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
-import {popovers} from '@page/popovers';
+import {popovers} from '@page/popoverClosing';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, ResultNote, Verdict} from '../Exhibit';

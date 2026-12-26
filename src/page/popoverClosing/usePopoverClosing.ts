@@ -1,8 +1,8 @@
 import {RefCallback, ToggleEvent, useCallback, useEffect, useEffectEvent, useState} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {popovers} from '../popovers';
 import {phoneLayout, usePage} from '../thePage';
+import {popovers} from './popovers';
 
 type Closing = {readonly pastAPhone?: boolean; readonly leavesBehind?: () => void};
 
