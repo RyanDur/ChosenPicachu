@@ -20,6 +20,10 @@ export const usersPage = (page: Page) => {
   const candidates = page.getByRole('region', {name: 'User Candidates'});
   const columns = candidates.getByRole('columnheader');
   const firstRowActions = page.getByRole('button', {name: /^Actions for /}).first();
+  const actionsOf = async (toggle = firstRowActions): Promise<Locator> =>
+    page.getByLabel(`${await toggle.getAttribute('aria-label')}, chosen`);
+  const inTheFirstRowsActions = async (choice: 'View' | 'Edit' | 'Clone'): Promise<Locator> =>
+    (await actionsOf()).getByRole('link', {name: choice});
   const homeState = home.getByLabel(/^State/);
   const addButton = form.getByRole('button', {name: 'Add'});
   const fillOut = async ({firstName, lastName, born, street, city, state, zip}: Person): Promise<void> => {
@@ -40,10 +44,11 @@ export const usersPage = (page: Page) => {
     roster: dragSortTable(page, candidates),
     alert: page.getByRole('alert'),
     firstRowActions,
-    actionsOf: async (toggle = firstRowActions) => page.getByLabel(`${await toggle.getAttribute('aria-label')}, chosen`),
+    actionsOf,
+    inTheFirstRowsActions,
     viewTheFirstRow: async (): Promise<void> => {
       await firstRowActions.click();
-      await page.getByLabel(`${await firstRowActions.getAttribute('aria-label')}, chosen`).getByRole('link', {name: 'View'}).click();
+      await (await inTheFirstRowsActions('View')).click();
     },
     editTheShownPerson: async (): Promise<void> => form.getByRole('link', {name: 'Edit'}).click(),
     shownName: async (): Promise<string> =>

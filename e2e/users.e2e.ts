@@ -129,6 +129,45 @@ test('following View in a row\'s actions closes the actions and shows that perso
   await expect.poll(() => users.shownName()).toBe(viewed);
 });
 
+const opensTheFirstRowsActions = async (page: Page) => {
+  const users = usersPage(page);
+  await page.goto('users');
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  await users.firstRowActions.click();
+  await expect(await users.actionsOf()).toBeVisible();
+  return users;
+};
+
+test('following Edit in a row\'s actions closes the actions', async ({page}) => {
+  const users = await opensTheFirstRowsActions(page);
+
+  await (await users.inTheFirstRowsActions('Edit')).click();
+
+  await expect(page).toHaveURL(/users-mode=edit/);
+  await expect(await users.actionsOf()).toBeHidden();
+});
+
+test('following Clone in a row\'s actions closes the actions', async ({page}) => {
+  const users = await opensTheFirstRowsActions(page);
+
+  await (await users.inTheFirstRowsActions('Clone')).click();
+
+  await expect(page).toHaveURL(/users-id=/);
+  await expect(await users.actionsOf()).toBeHidden();
+});
+
+test('a keyboard reader who follows View in a row\'s actions is back on that row\'s actions button', async ({page}) => {
+  const users = usersPage(page);
+  await page.goto('users');
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  await users.firstRowActions.press('Enter');
+
+  await (await users.inTheFirstRowsActions('View')).press('Enter');
+
+  await expect(await users.actionsOf()).toBeHidden();
+  await expect(users.firstRowActions).toBeFocused();
+});
+
 test('editing a person and going Back shows that person as stored', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
