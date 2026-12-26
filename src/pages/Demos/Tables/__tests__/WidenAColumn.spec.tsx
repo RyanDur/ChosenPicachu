@@ -26,6 +26,16 @@ describe('the widths of the columns, as the address holds them on the part Widen
     expect(aggregations.resizeHandle('vwap')).toHaveAccessibleName('resize vwap');
   });
 
+  test('should make no share for a column widened by key before the headers have reported their sizes', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={widenAColumn}/>);
+    await aggregations.arrived();
+
+    await aggregations.widenByKey('vwap');
+
+    expect(aggregations.resizeHandle('vwap')).toHaveAccessibleName('resize vwap');
+  });
+
   test('should keep a resize in the address, so a copied link opens with the same widths', async () => {
     tradeHistoryKeepsQuiet();
     const linked = `${widenAColumn}&${narrowVwap}`;

@@ -252,7 +252,10 @@ const scriptPieces: Record<World, ReactNode> = {
           className="monospaced">ownHandle</code>, keeps the button for the check below and measures the handle’s width
         the way the other parts do. Safari’s
         Tab key passes over a button that has no tabindex, so the handle writes one. On focus it turns the sizes in the
-        measures store into shares, so the arrow keys have shares to trade.
+        measures store into shares, so the arrow keys have shares to trade. <code
+          className="monospaced">widths</code> and <code className="monospaced">floors</code> answer nothing until every
+        header and its name have reported their sizes, so a handle reached before that makes no shares from part of the
+        table.
         On <code className="monospaced">pointerdown</code> it stops the press from reaching the header, which would lift
         the column, then keeps the pointer with <code
           className="monospaced">setPointerCapture</code>, takes the shares, and records the grip. While it is held,

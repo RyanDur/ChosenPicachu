@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {actions, reducers, store, Store} from '@components/store';
 import {ColumnWidths, shares} from './shares';
 
@@ -32,34 +32,36 @@ const reduce = reducers.from<Measures, MeasureAction>({
     ({...measures, names: {...measures.names, [column]: width}})
 });
 
+const reportedBy = ({headers, names}: Measures) => (column: string): boolean =>
+  maybe(headers[column]).mBind(() => maybe(names[column])).map(() => true).orElse(false);
+
+const complete = (measures: Measures, order: readonly string[]): Maybe<Measures> =>
+  order.every(reportedBy(measures)) ? some(measures) : nothing();
+
 const headerWidth = ({headers}: Measures, column: string): number =>
   maybe(headers[column]).map(({width}) => width).orElse(0);
 
 const totalWidth = (measures: Measures, order: readonly string[]): number =>
   order.reduce((sum, column) => sum + headerWidth(measures, column), 0);
 
-const widths = (measures: Measures, order: readonly string[]): ColumnWidths => {
-  const total = totalWidth(measures, order);
-  return order.reduce<ColumnWidths>((measured, column) =>
-    ({...measured, [column]: headerWidth(measures, column) / (total || 1) * 100}), {});
-};
+const widths = (measures: Measures, order: readonly string[]): Maybe<ColumnWidths> =>
+  complete(measures, order).map(whole => order.reduce<ColumnWidths>((measured, column) =>
+    ({...measured, [column]: headerWidth(whole, column) / (totalWidth(whole, order) || 1) * 100}), {}));
 
 const controlsWidth = ({controls}: Measures, column: string): number =>
   Object.values(maybe(controls[column]).orElse({})).reduce((sum, width) => sum + width, 0);
 
-const floors = (measures: Measures, order: readonly string[]): ColumnWidths => {
-  const total = totalWidth(measures, order);
-  return order.reduce<ColumnWidths>((measured, column) => ({
+const floors = (measures: Measures, order: readonly string[]): Maybe<ColumnWidths> =>
+  complete(measures, order).map(whole => order.reduce<ColumnWidths>((measured, column) => ({
     ...measured,
-    [column]: maybe(measures.headers[column])
+    [column]: maybe(whole.headers[column])
       .map(({padded, borders}) => shares.floorShare({
-        controlsWidth: controlsWidth(measures, column) + borders,
+        controlsWidth: controlsWidth(whole, column) + borders,
         paddedWidth: padded,
-        nameWidth: maybe(measures.names[column]).orElse(0)
-      }, total))
+        nameWidth: maybe(whole.names[column]).orElse(0)
+      }, totalWidth(whole, order)))
       .orElse(0)
-  }), {});
-};
+  }), {}));
 
 export const measures = {
   none,
