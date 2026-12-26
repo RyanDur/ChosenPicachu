@@ -8,12 +8,13 @@ import noImage from '../../../assets/icons/missing-art.svg?url';
 import './Image.css';
 import {standInLook} from '@pages/Gallery/standInLook';
 import {Art} from '@pages/Gallery/museums';
+import {pictureSizes} from './pictureSizes';
 
 type Arrival = 'arriving' | 'shown' | 'missing';
 
 type ImageProps = PropsWithClassName<{
   piece: Art;
-  sizes: string;
+  sizes: (typeof pictureSizes)[keyof typeof pictureSizes];
   linkEnabled?: boolean;
   priority?: boolean;
   lazy?: boolean;
