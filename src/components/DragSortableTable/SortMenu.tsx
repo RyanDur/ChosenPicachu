@@ -6,7 +6,7 @@ import {useTableDispatch} from './useTableDispatch';
 import {maybe, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {useSelfMeasured} from './useSelfMeasured';
-import {selfMeasures} from './selfMeasures';
+import {selfMeasures} from './measuring';
 
 export const SortMenu: FC<{column: string}> = ({column}) => {
   const {onSorted} = useHeaderEvents();

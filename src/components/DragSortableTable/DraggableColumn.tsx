@@ -6,7 +6,7 @@ import {useTableDispatch} from './useTableDispatch';
 import {useTableNow} from './useTableNow';
 import {useTableRead} from './useTableRead';
 import {useSelfMeasured} from './useSelfMeasured';
-import {selfMeasures} from './selfMeasures';
+import {selfMeasures} from './measuring';
 import {
   arrangements,
   arrows,

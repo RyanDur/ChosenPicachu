@@ -1,7 +1,7 @@
 import {RefCallback, useCallback} from 'react';
 import {MeasureAction} from './model';
 import {useTableMeasures} from './useTableMeasures';
-import {selfMeasures} from './selfMeasures';
+import {selfMeasures} from './measuring';
 
 export const useSelfMeasured = <Own extends Element>(
   measuring: (key: string, own: Own) => MeasureAction,

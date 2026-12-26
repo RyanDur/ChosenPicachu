@@ -1,4 +1,4 @@
-import {HeaderSize} from './measures';
+import {HeaderSize} from '../model';
 
 const pixels = (length: string): number => parseFloat(length) || 0;
 
