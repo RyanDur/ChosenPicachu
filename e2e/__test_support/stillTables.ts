@@ -1,6 +1,7 @@
 import {type FrameLocator, type Locator, type Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {market} from './market';
+import {frameOf} from './frameOf';
 import {siteFrame} from './site';
 import {pillSwitch} from './pills';
 
@@ -15,6 +16,12 @@ type Parts = {page: Page; world: string; holder: Page | FrameLocator; shown: Loc
 const frameTitle = 'the still table, in vanilla';
 const stillFrameAssemblyScript = /\/still-frame-[^/]*\.js$/;
 const tableIn = (holder: Page | FrameLocator): Locator => holder.getByRole('table', {name: 'Totals by lookback'});
+
+// Firefox takes no focus inside a frame that is visibility: hidden
+const shownAfter = async (shown: Locator, arrival: Promise<void>): Promise<void> => {
+  await arrival;
+  await shown.waitFor({state: 'visible'});
+};
 
 const stillTableOf = ({page, world, holder, shown}: Parts) => {
   const table = tableIn(holder);
@@ -34,10 +41,10 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
     });
   };
 
-  const open = async (widths: Widths): Promise<void> => {
+  const arrivesAt = async (choices: string): Promise<void> => {
     await market(page).answers();
-    await page.goto(`demos/tables/the-still-table/?demos-world=${world}&demos-widths=${widths}&demos-numbers=set-1`);
-    await siteFrame(page).hydrated();
+    await page.goto(`demos/tables/the-still-table/?demos-world=${world}&demos-numbers=set-1&${choices}`);
+    await shownAfter(shown, siteFrame(page).hydrated());
   };
 
   return {
@@ -48,7 +55,8 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
     numberAt,
     whatAScreenReaderSays: page.getByRole('paragraph').filter({hasText: /^A screen reader says:/}),
     refusal: holder.getByText('The market didn’t answer. Reload to try again.'),
-    open,
+    open: (widths: Widths): Promise<void> => arrivesAt(`demos-widths=${widths}`),
+    followsALinkToANumber: (pressed: string): Promise<void> => arrivesAt(`demos-pressed=${pressed}`),
     vwapStartsAt,
     otherNumbers,
     showOtherNumbers: (): Promise<void> => otherNumbers.click(),
@@ -64,11 +72,8 @@ export const stillTables = {
       shown: page.getByTitle(frameTitle)});
     return {
       ...still,
-      // Firefox takes no focus inside a frame that is visibility: hidden
-      open: async (widths: Widths): Promise<void> => {
-        await still.open(widths);
-        await still.shown.waitFor({state: 'visible'});
-      },
+      reloadsTheFrame: (): Promise<void> =>
+        shownAfter(still.shown, frameOf(still.shown).reloadUntilItHasThePagesChoices()),
       drawnInThePage: tableIn(page),
       assemblyHeld: async (): Promise<{letGo: () => void}> => {
         const held = Promise.withResolvers<void>();
