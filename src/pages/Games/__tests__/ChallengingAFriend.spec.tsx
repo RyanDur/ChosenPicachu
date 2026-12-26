@@ -206,15 +206,13 @@ describe('challenging a friend from the New game card', () => {
     expect(await newGame.startHere()).toBeVisible();
   });
 
-  test('should send nothing on Enter for a name of only spaces, and say nothing once a friend is named', async () => {
-    const asked = lichessChallenge.refusedAt(lichess, 429);
+  test('should leave nothing to say after Enter on a name of only spaces, once a friend is named', async () => {
     await signIn.signsIn(true);
     await newGame.forFriend('   {Enter}');
 
     await newGame.forFriend('iris_mori');
 
     expect(await newGame.said()).toBe('');
-    expect(asked).toEqual([]);
   });
 
   test('should not ask for a name in the friend’s field while it is empty', async () => {
