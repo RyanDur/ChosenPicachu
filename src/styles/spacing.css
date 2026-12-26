@@ -90,6 +90,8 @@
 @custom-media --sideways-window (orientation: landscape);
 @custom-media --phone (width <= 37.5em), (width <= 68.75em) and (height <= 600px);
 @custom-media --past-a-phone (width > 68.75em), (width > 37.5em) and (height > 600px);
+@custom-media --phone-width (width <= 37.5em);
+@custom-media --window-without-gutters (width <= 96.6875em);
 @custom-media --phone-upright (width <= 37.5em) and (--upright-window);
 @custom-media --upright-past-a-phone (width > 37.5em) and (--upright-window);
 @custom-media --phone-sideways (--narrow-window) and (height <= 600px) and (--sideways-window);

@@ -110,7 +110,7 @@
   }
 }
 
-@media (width <= 96.6875em) {
+@media (--window-without-gutters) {
   .user-information {
     grid-template-columns: repeat(3, 1fr minmax(0, var(--base-x-25)));
     grid-template-areas:

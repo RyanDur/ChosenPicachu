@@ -9,7 +9,7 @@
 
   &[inert] { visibility: hidden; }
 
-  @media (width <= 96.6875em) {
+  @media (--window-without-gutters) {
     justify-self: stretch;
     min-inline-size: 0;
   }
@@ -17,11 +17,11 @@
   @media (--narrow-window) { margin-inline-end: 0; }
 }
 
-@media (width <= 96.6875em) {
+@media (--window-without-gutters) {
   #root .app-header:has(> .player-seat) {
     grid-template-columns: minmax(0, 1fr) fit-content(60%);
     grid-template-areas: 'title search';
 
-    @media (width <= 37.5em) { padding-block-end: var(--base); }
+    @media (--phone-width) { padding-block-end: var(--base); }
   }
 }

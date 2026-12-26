@@ -280,7 +280,7 @@
   border-radius: 50%;
   font-weight: 600;
 
-  @media (width <= 37.5em) {
+  @media (--phone-width) {
     font-size: var(--text-caption);
   }
 }

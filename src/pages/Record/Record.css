@@ -150,7 +150,7 @@
     margin: 0;
   }
 
-  @media (width <= 37.5em) {
+  @media (--phone-width) {
     .moments-of-a-year .moment {
       grid-template-columns: minmax(0, 1fr);
       column-gap: 0;

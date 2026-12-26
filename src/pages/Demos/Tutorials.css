@@ -53,7 +53,7 @@
       display: none;
     }
 
-    @media (width <= 37.5em) {
+    @media (--phone-width) {
       display: block;
 
       .tutorial-headings {
