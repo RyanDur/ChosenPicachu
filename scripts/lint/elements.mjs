@@ -211,26 +211,33 @@ const propertyOf = (node, name) => node.properties.find(property =>
 const opensAuto = popover => not(['ObjectExpression', 'ArrayExpression'].includes(popover.value.type)) &&
   not(popover.value.type === 'Literal' && popover.value.value === 'manual');
 
+/**
+ * @param {import('eslint').Rule.RuleContext} context
+ * @param {any} node
+ * @param {(name: string) => any} holds
+ */
+const reportsAnUnclosed = (context, node, holds) => {
+  if (not(holds('onBeforeToggle'))) context.report({node, messageId: 'unclosed'});
+  else if (not(holds('ref'))) context.report({node, messageId: 'unfound'});
+};
+
 /** @type {import('eslint').Rule.RuleModule} */
 const popoverClosesWithHistory = {
   meta: {
     type: 'problem',
     messages: {
-      unclosed: 'an auto popover stays open through Back and Forward unless its onBeforeToggle closes it, with usePopoverClosing'
+      unclosed: 'an auto popover stays open through Back and Forward unless its onBeforeToggle closes it, with usePopoverClosing',
+      unfound: 'an auto popover opened before hydration stays open unless the ref from usePopoverClosing finds it open'
     }
   },
   create: context => ({
     'JSXOpeningElement[name.type="JSXIdentifier"][name.name=/^[a-z]/]': node => {
       const popover = attributeOf(node, 'popover');
-      if (is(popover) && not(staysOpen(popover)) && not(attributeOf(node, 'onBeforeToggle'))) {
-        context.report({node, messageId: 'unclosed'});
-      }
+      if (is(popover) && not(staysOpen(popover))) reportsAnUnclosed(context, node, name => attributeOf(node, name));
     },
     ObjectExpression: node => {
       const popover = propertyOf(node, 'popover');
-      if (is(popover) && opensAuto(popover) && not(propertyOf(node, 'onBeforeToggle'))) {
-        context.report({node, messageId: 'unclosed'});
-      }
+      if (is(popover) && opensAuto(popover)) reportsAnUnclosed(context, node, name => propertyOf(node, name));
     }
   })
 };
