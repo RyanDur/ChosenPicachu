@@ -174,3 +174,13 @@ describe('the desk', () => {
     expect(chartTravel.inMotion(dropped, 'pie,candles,price')).toBe(false);
   });
 });
+
+describe('the seat a carry holds', () => {
+  test('is the seat it was carried to, on the desk it was lifted from', () => {
+    expect(chartTravel.heldAt(carriedTwoDown, deskBeforeTheDrop).orElse(-1)).toBe(2);
+  });
+
+  test('is no seat when the desk changed under the carry', () => {
+    expect(chartTravel.heldAt(carriedTwoDown, deskChangedUnderTheCarry).orElse(-1)).toBe(-1);
+  });
+});

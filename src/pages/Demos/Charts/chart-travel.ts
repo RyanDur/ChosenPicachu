@@ -38,8 +38,11 @@ const stillAt = (aloft: Maybe<number>, held: number): boolean => aloft.map(at =>
 const liftedFrom = ({lift}: ChartTravelState, desk: string): Maybe<number> =>
   lift.mBind(({from, on}) => on === desk ? some(from) : nothing());
 
+const heldAt = (travel: ChartTravelState, desk: string): Maybe<number> =>
+  liftedFrom(travel, desk).mBind(() => travel.aloft);
+
 const moveOf = (travel: ChartTravelState, desk: string): Maybe<Move> =>
-  liftedFrom(travel, desk).mBind(from => travel.aloft.mBind(to => from === to ? nothing() : some({from, to})));
+  liftedFrom(travel, desk).mBind(from => heldAt(travel, desk).mBind(to => from === to ? nothing() : some({from, to})));
 
 const stillLanding = ({landing}: ChartTravelState, desk: string): Maybe<Move> =>
   landing.mBind(({on, ...move}) => on === desk ? some(move) : nothing());
@@ -48,7 +51,7 @@ const isLanding = (travel: ChartTravelState, desk: string): boolean =>
   stillLanding(travel, desk).map(() => true).orElse(false);
 
 const inMotion = (travel: ChartTravelState, desk: string): boolean =>
-  liftedFrom(travel, desk).map(() => true).orElse(false) || isLanding(travel, desk);
+  heldAt(travel, desk).map(() => true).orElse(false) || isLanding(travel, desk);
 
 const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, desk: string): readonly Item[] =>
   moveOf(travel, desk).or(() => stillLanding(travel, desk)).map(({from, to}) => {
@@ -87,8 +90,9 @@ type ChartTravelModule = {
   reduce: (travel: ChartTravelState, change: ChartTravelChange) => ChartTravelState;
   arranged: <Item>(items: readonly Item[], travel: ChartTravelState, desk: string) => readonly Item[];
   liftedFrom: (travel: ChartTravelState, desk: string) => Maybe<number>;
+  heldAt: (travel: ChartTravelState, desk: string) => Maybe<number>;
   isLanding: (travel: ChartTravelState, desk: string) => boolean;
   inMotion: (travel: ChartTravelState, desk: string) => boolean;
 };
 
-export const chartTravel: ChartTravelModule = {initial, reduce, arranged, liftedFrom, isLanding, inMotion};
+export const chartTravel: ChartTravelModule = {initial, reduce, arranged, liftedFrom, heldAt, isLanding, inMotion};
