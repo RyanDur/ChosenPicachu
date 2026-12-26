@@ -9,7 +9,7 @@ import {useResizeDispatch} from './useResizeDispatch';
 import {useTableElement} from './useTableElement';
 import {useTableNow} from './useTableNow';
 import {useTableMeasures} from './useTableMeasures';
-import {selfMeasures} from './selfMeasures';
+import {selfMeasures} from './measuring';
 
 export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const {onColumnResized} = useHeaderEvents();

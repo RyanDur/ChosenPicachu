@@ -1,5 +1,6 @@
 import {maybe, not} from '@ryandur/sand';
-import {Measures, ownSizes} from '@components/DragSortableTable/model';
+import {Measures} from '@components/DragSortableTable/model';
+import {ownSizes} from '@components/DragSortableTable/measuring';
 import {mountedTable} from './table-state';
 
 type ByColumn<Size> = Readonly<Record<string, Size>>;
