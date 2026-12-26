@@ -164,6 +164,18 @@ for (const stage of tableWorlds.menuPart) {
         await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`The order the read hands the table: ${tradersRows}.`);
       });
 
+      test('closes a sort menu left open on Back', async ({page}) => {
+        const table = await openedOnTwoTrades(page, stage);
+        await table.sortBy('volume', 'descending');
+        await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+        await table.sortToggle('volume').click();
+        await expect(table.sortMenu('volume')).toBeVisible();
+
+        await page.goBack();
+
+        await expect(table.sortMenu('volume')).toBeHidden();
+      });
+
       test('writes nothing when reset is chosen with nothing sorted', async ({page}) => {
         await page.goto('/ChosenPicachu/demos/tables/');
         const table = await openedOnTwoTrades(page, stage);
