@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, ReactNode} from 'react';
-import {useShownOnApproach} from '@components/shownOnApproach';
+import {useShownOnApproach} from '@components';
 import './Defined.css';
 
 export const Defined: FC<PropsWithChildren<{term: string; definition: ReactNode}>> = ({term, definition, children}) => {

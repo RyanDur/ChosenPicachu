@@ -316,7 +316,7 @@ const owedReactLookups = [
   'src/components/DragSortableTable/model/arrows.ts',
   'src/components/DragSortableTable/model/lift.ts',
   'src/components/DragSortableTable/model/survey.ts',
-  'src/components/shownOnApproach/useShownOnApproach.ts',
+  'src/components/useShownOnApproach.ts',
   'src/feedback/Feedback.tsx',
   'src/pages/Demos/Charts/ChartDesk.tsx',
   'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
