@@ -91,9 +91,9 @@ const sizesTaken: Record<World, ReactNode> = {
 };
 
 const floorsWhen: Record<World, string> = {
-  react: 'floors runs once every header and its name have reported their sizes, again each time a header, its name or '
-    + 'one of its buttons changes size, and when the trader focuses or presses a handle or a link brings shares. '
-    + 'floorOf runs on every trade.',
+  react: 'floors runs each time a header, its name or one of its buttons changes size, and answers once every header '
+    + 'and its name have reported. It runs again each time the trader focuses or presses a handle, on every arrow key, '
+    + 'and when a link brings shares. floorOf runs on every trade.',
   vanilla: 'floors runs each time the trader focuses or presses a handle, on every arrow key, and when a link brings '
     + 'shares. floorOf runs on every trade.'
 };
@@ -119,15 +119,21 @@ const SharedPieces: FC = () => {
     {sizesTaken[world]}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(measuresSource, 'const reportedBy = '), lines.blank,
+        ...carve.unit(measuresSource, 'const complete = '), lines.blank,
         ...carve.unit(measuresSource, 'const headerWidth = '), lines.blank,
         ...carve.unit(measuresSource, 'const totalWidth = '), lines.blank,
+        ...carve.unit(measuresSource, 'const tableWidth = '), lines.blank,
         ...carve.unit(measuresSource, 'const widths = ')
       ]}/></PieceCode>
       <PieceNote when={'The answer is kept the first time the trader focuses or presses a handle while the store has ' +
         'no shares.'}>The first measurement as shares. <code className="monospaced">widths</code> turns each header’s
         width into a share: a percentage of all of them together. Until the store has shares, from here or from a link
         that carries them, the widths are the style sheet’s, and the script knows none of them. A share still fits when
-        the window changes size. Widths in pixels would no longer add up to the table.</PieceNote>
+        the window changes size. Widths in pixels would no longer add up to the table. Each part reports its size on
+        its own, so <code className="monospaced">complete</code> answers only once every header and its name have
+        reported, and <code className="monospaced">tableWidth</code> adds up the headers’ widths from
+        there.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -196,7 +202,7 @@ const SharedPieces: FC = () => {
       ]}/></PieceCode>
       <PieceNote when={'grippedAt and grip run once for each press. sought and dragHandle run on every move of the ' +
         'pointer.'}>The handle, held by a pointer. <code className="monospaced">grippedAt</code> notes where the pointer
-        went down and how many pixels one share is: the table’s width over 100. <code
+        went down and how many pixels one share is: <code className="monospaced">tableWidth</code> over 100. <code
           className="monospaced">gripFor</code> keeps that, the pointer’s id, and the shares as they were, <code
           className="monospaced">began</code>. <code className="monospaced">sought</code> turns the pointer’s distance
         from where it went down into shares, and <code className="monospaced">dragHandle</code> trades that whole
@@ -260,9 +266,8 @@ const scriptPieces: Record<World, ReactNode> = {
         width the way the other parts do. Safari’s
         Tab key passes over a button that has no tabindex, so the handle writes one. On focus it turns the sizes in the
         measures store into shares, so the arrow keys have shares to trade. <code
-          className="monospaced">widths</code> and <code className="monospaced">floors</code> answer nothing until every
-        header and its name have reported their sizes, so a handle reached before that makes no shares from part of the
-        table.
+          className="monospaced">complete</code> holds the sizes until every header and its name have reported their
+        own, so a handle used before then makes no shares from part of the table.
         On <code className="monospaced">pointerdown</code> it stops the press from reaching the header, which would lift
         the column, then keeps the pointer with <code
           className="monospaced">setPointerCapture</code>, takes the shares, and records the grip. While it is held,
@@ -270,7 +275,12 @@ const scriptPieces: Record<World, ReactNode> = {
         lost capture all end the resize the same way, and so does a move with no button down, which means the button
         came up where the handle could not hear it. When a column moves while its handle is held, React moves the
         header, and the browser may never tell the handle that the move took its pointer. So once the move is drawn, the
-        held handle asks whether it still has the pointer, and ends the resize if it does not. Every dispatch goes to
+        held handle asks whether it still has the pointer, and ends the resize if it does not. That check, <code
+          className="monospaced">releaseLostHold</code>, is an effect event, made with React’s <code
+          className="monospaced">useEffectEvent</code>. It reads the latest store and dispatch each time it runs, and
+        neither one makes it run. The effect runs it when the columns change places. The order is a new list on every
+        render, so the effect watches <code className="monospaced">columnsInPlace</code>, the column names joined into
+        one string, which changes only when the columns move. Every dispatch goes to
         the table’s own store.</PieceNote>
     </Piece>
     <Piece>
