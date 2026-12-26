@@ -333,6 +333,20 @@ describe('The gallery.', () => {
     expect(galleryPage.pageInSettings()).toHaveValue(1);
   });
 
+  test('the gallery settings show the first page once a museum is chosen there, after a page was sent from them', async () => {
+    setupAICEveryPage(aicArtResponse);
+    setupHarvardAllArtResponse(harvardArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.sendPageInSettings(4);
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=4(&|$)/));
+
+    await galleryPage.chooseMuseum('Harvard Art Museums');
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-tab=harvard'));
+    expect(galleryPage.pageInSettings()).toHaveValue(1);
+  });
+
   test('the page field in the gallery settings shows the last page and keeps the focus the reader moved there, when the size they left puts the page past the end', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=50`} pageHasFocus={() => true}/>);
