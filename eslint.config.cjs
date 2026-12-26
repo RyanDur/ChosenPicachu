@@ -289,7 +289,10 @@ const lookupsWithAReason = [
   'src/navigation/arrival/arrival.ts',
   // the measured fold is an old way the Accordions tab shows, measuring the text its panel holds, and the page shows
   // the file whole
-  'src/pages/Demos/Accordions/MeasuredPanel.tsx'
+  'src/pages/Demos/Accordions/MeasuredPanel.tsx',
+  // a send whose page is clamped writes the clamped page into the field the reader typed in; the key holds across the
+  // send to keep the focus there
+  'src/pages/Gallery/PageControl/PageControl.tsx'
 ];
 
 // the 2026-12-25 React-behavior pass: the site's code that still finds an element by a lookup or a walk through the
