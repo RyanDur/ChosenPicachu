@@ -6,4 +6,4 @@ const narrowWindow = '(width <= 68.75em)';
 const shortWindow = '(height <= 600px)';
 const noGutters = '(width <= 96.6875em)';
 
-export const windowQueries = {phoneHeldUpright, narrowWindow, shortWindow, noGutters};
+export const windowQueries = {phoneHeldUpright, narrowWindow, shortWindow, noGutters} as const;
