@@ -75,8 +75,8 @@ test('a player typing on a phone when the game ends is at the Chat heading, with
   await page.setViewportSize(phoneWithItsKeyboardUp);
   const {game} = await opensAGameWhereTheOpponentSaidHi(page, context);
   await gameChat.types(page, 'good g');
+  await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
   await expect.poll(() => wheel.towardTheTop(page)).toBe(0);
-  await expect(gameChat.heading(page)).not.toBeInViewport();
 
   game.theirResignation();
 
