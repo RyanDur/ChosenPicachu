@@ -121,6 +121,18 @@ describe('The page controls', () => {
     expect(pageControl.pageField()).not.toHaveFocus();
   });
 
+  test('a size sent with Enter keeps the focus in the Per page field', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={Paths.artGallery}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typeSize('16');
+
+    await pageControl.sendSizeWithEnter();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=16'));
+    expect(pageControl.sizeField()).toHaveFocus();
+  });
+
   test('a page sent from Go by the keyboard keeps the focus on Go', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);

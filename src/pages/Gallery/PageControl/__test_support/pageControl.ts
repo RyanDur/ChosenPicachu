@@ -23,6 +23,7 @@ export const pageControl = {
   typePage: (page: string): Promise<void> => typedOver(pageField(), page),
   rubOutPage: (): Promise<void> => userEvent.clear(pageField()),
   sendWithEnter: (): Promise<void> => userEvent.type(pageField(), '{Enter}'),
+  sendSizeWithEnter: (): Promise<void> => userEvent.type(sizeField(), '{Enter}'),
   typeSize: (size: string): Promise<void> => typedOver(sizeField(), size),
   rubOutSize: (): Promise<void> => userEvent.clear(sizeField()),
   go: (): Promise<void> => userEvent.click(goButton()),
