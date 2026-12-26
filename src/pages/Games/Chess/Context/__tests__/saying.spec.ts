@@ -11,7 +11,7 @@ const line = saying.lineAfter({lines: [mine('hi')]}, 'good luck');
 
 const typed = saying.typing(saying.nothingSaid, 'good luck');
 
-const sent = saying.sending(typed, line);
+const sent = saying.sending(saying.logMoves(typed, {atItsEnd: false}), line);
 
 const taken = saying.taken(sent, line);
 
@@ -212,6 +212,16 @@ describe('an answer that comes after its line did', () => {
 describe('the chat log following a line the player sent', () => {
   test('should follow it once it is sent', () => {
     expect(saying.logFollowsTheLine(sent)).toBe(true);
+  });
+
+  test('should not follow it when it is sent from the log’s end, which keeps the newest line in view', () => {
+    expect(saying.logFollowsTheLine(saying.sending(typed, line))).toBe(false);
+  });
+
+  test('should not follow it when it is sent once the reader is back at the log’s end', () => {
+    const backAtTheEnd = saying.logMoves(saying.logMoves(typed, {atItsEnd: false}), {atItsEnd: true});
+
+    expect(saying.logFollowsTheLine(saying.sending(backAtTheEnd, line))).toBe(false);
   });
 
   test('should still follow it once Lichess says ok', () => {

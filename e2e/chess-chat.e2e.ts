@@ -132,6 +132,17 @@ test('a player who sent a line from earlier in the chat moves back with their fi
   await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
 });
 
+test('a player who sent a line from the chat\'s end moves back with their first turn of the wheel', async ({page, context}) => {
+  const {game} = await opensALongChat(page, context);
+  await game.dropsThePlayersLines();
+  await gameChat.types(page, 'good luck');
+  await gameChat.pressesEnter(page);
+
+  await gameChat.turnsTheWheelBackOnce(page, 'iris_mori');
+
+  await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
+});
+
 test('a player who scrolled back to read earlier lines sees their own line arrive after the chat has come to its end', async ({page, context}) => {
   const {game} = await sendsALineFromEarlierInTheChat(page, context);
 

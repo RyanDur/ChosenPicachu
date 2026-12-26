@@ -2,7 +2,7 @@ import {maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {Chat, GameNews, WhyNotTaken} from '../lichess';
-import {LineSent, Saying, saying} from './saying';
+import {LineSent, Saying, saying, WhereTheLogIs} from './saying';
 
 type Asked = {readonly id: string; readonly player: string};
 
@@ -33,7 +33,8 @@ type AboutALine =
   | {readonly type: 'lineTaken'; readonly asked: Asked; readonly line: LineSent}
   | {readonly type: 'lineNotTaken'; readonly asked: Asked; readonly line: LineSent; readonly why: WhyNotTaken}
   | {readonly type: 'lineUnheard'; readonly asked: Asked}
-  | {readonly type: 'logStoppedFollowing'; readonly asked: Asked};
+  | {readonly type: 'logStoppedFollowing'; readonly asked: Asked}
+  | {readonly type: 'logMoved'; readonly asked: Asked} & WhereTheLogIs;
 
 const askingFor = (asked: Asked): Following => ({
   asked, saying: saying.nothingSaid, unanswered: 'asking', isFollowedInAnotherTab: false
@@ -61,6 +62,7 @@ const lineNotTaken = change('lineNotTaken');
 const lineUnheard = change('lineUnheard');
 
 const logStoppedFollowing = change('logStoppedFollowing');
+const logMoved = change('logMoved');
 
 const awaited = (chat: Chat): Chat => ({...chat, isAwaited: true});
 
@@ -101,7 +103,8 @@ const reduce = reducers.from<Following, Told | AboutALine>({
   lineNotTaken: (held, {asked, line, why}): Following =>
     saidWith(held, asked, said => saying.notTaken(said, line, why)),
   lineUnheard: (held, {asked}): Following => saidWith(held, asked, saying.unheard),
-  logStoppedFollowing: (held, {asked}): Following => saidWith(held, asked, saying.logStopsFollowing)
+  logStoppedFollowing: (held, {asked}): Following => saidWith(held, asked, saying.logStopsFollowing),
+  logMoved: (held, {asked, atItsEnd}): Following => saidWith(held, asked, said => saying.logMoves(said, {atItsEnd}))
 });
 
 export const following = {
@@ -114,5 +117,6 @@ export const following = {
   lineNotTaken,
   lineUnheard,
   logStoppedFollowing,
+  logMoved,
   heardAbout
 };
