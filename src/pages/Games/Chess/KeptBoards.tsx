@@ -24,10 +24,6 @@ const unreadableSaid = (count: number): string => count === 1
 const gameToCopy = ({nativeEvent: {submitter}}: SubmitEvent): Maybe<string> =>
   maybe(submitter).mBind(pressed => maybe(pressed.getAttribute('value')));
 
-const movesToTheHeading = (boards: HTMLElement): void => {
-  maybe(boards.querySelector('h3')).map(boardsHeading => boardsHeading.focus());
-};
-
 export const KeptBoards: FC = () => {
   const {asked} = useBoardAsked();
   const {blocked, copy, remove, unreadable, whenRead} = useKeptGames();
@@ -40,7 +36,7 @@ export const KeptBoards: FC = () => {
       blocked: browserRefused,
       full: browserRefused,
       removed: () => {
-        movesToTheHeading(boards);
+        boards.focus();
         dispatchCopying(copyings.gone());
       }
     };
@@ -52,7 +48,7 @@ export const KeptBoards: FC = () => {
       asking: ({id}): Result<void, StorageRefusal> => remove(id)
     }).map(result => result.either(
       () => {
-        movesToTheHeading(boards);
+        boards.focus();
         dispatch(removals.removed());
       },
       () => dispatch(removals.refused())
@@ -66,7 +62,7 @@ export const KeptBoards: FC = () => {
   const foundNoGame = copyings.foundNoGame(copying);
   const shownForTheAddress = has(asked) && whyNotOpened === notKeptSaid;
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
-    onSubmit={answers}>
+    tabIndex={-1} onSubmit={answers}>
     <h3 className="serif sub-title bold" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
     {has(asked) && <WhyNotOpened/>}
     <output className={foundNoGame && not(shownForTheAddress) ? 'paragraph bold' : 'off-screen'}>

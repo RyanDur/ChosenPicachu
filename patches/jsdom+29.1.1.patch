@@ -153,10 +153,10 @@ index 0ef1ce8..3d8e664 100644
      return {
        x: 0,
 diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js
-index 0bd1c81..16254e8 100644
+index 0bd1c81..78c2e50 100644
 --- a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js
 +++ b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js
-@@ -26,6 +26,25 @@ class HTMLButtonElementImpl extends HTMLElementImpl {
+@@ -26,6 +26,53 @@ class HTMLButtonElementImpl extends HTMLElementImpl {
          form._doReset();
        }
      }
@@ -169,7 +169,15 @@ index 0bd1c81..16254e8 100644
 +    const id = this.getAttributeNS(null, "commandfor");
 +    const command = asciiLowercase(this.getAttributeNS(null, "command") || "");
 +    const target = id === null ? null : this.getRootNode({}).getElementById(id);
-+    if (target === null || target.localName !== "dialog") {
++    if (target === null) {
++      this._runThePopoverTargetSteps();
++      return;
++    }
++    if (target.hasAttributeNS(null, "popover")) {
++      this._invokePopover(target, { "show-popover": "show", "hide-popover": "hide", "toggle-popover": "toggle" }[command]);
++      return;
++    }
++    if (target.localName !== "dialog") {
 +      return;
 +    }
 +    const open = target.hasAttributeNS(null, "open");
@@ -178,6 +186,26 @@ index 0bd1c81..16254e8 100644
 +    }
 +    if ((command === "close" || command === "request-close") && open) {
 +      target.close();
++    }
++  }
++
++  // https://html.spec.whatwg.org/multipage/popover.html#popover-target-attribute-activation-behavior
++  _runThePopoverTargetSteps() {
++    const id = this.getAttributeNS(null, "popovertarget");
++    const target = id === null ? null : this.getRootNode({}).getElementById(id);
++    if (target === null || !target.hasAttributeNS(null, "popover")) {
++      return;
++    }
++    const action = asciiLowercase(this.getAttributeNS(null, "popovertargetaction") || "toggle");
++    this._invokePopover(target, action);
++  }
++
++  _invokePopover(target, action) {
++    const showing = target._popoverShowing();
++    if ((action === "show" || action === "toggle") && !showing && target.isConnected) {
++      target.showPopover();
++    } else if ((action === "hide" || action === "toggle") && showing) {
++      target.hidePopover();
 +    }
    }
  
@@ -215,7 +243,7 @@ index d020e3c..a1b38fa 100644
  module.exports = {
    implementation: HTMLDialogElementImpl
 diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
-index aa91a74..4e24c07 100644
+index aa91a74..fe46f53 100644
 --- a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
 +++ b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
 @@ -1,5 +1,6 @@
@@ -225,7 +253,7 @@ index aa91a74..4e24c07 100644
  const ElementImpl = require("./Element-impl").implementation;
  const DOMException = require("../../../generated/idl/DOMException");
  const PointerEvent = require("../../../generated/idl/PointerEvent");
-@@ -66,6 +67,39 @@ class HTMLElementImpl extends ElementImpl {
+@@ -66,6 +67,51 @@ class HTMLElementImpl extends ElementImpl {
      }
    }
  
@@ -256,7 +284,19 @@ index aa91a74..4e24c07 100644
 +    this._setPopoverShowing(false);
 +  }
 +
++  _popoverShowing() {
++    return idlUtils.wrapperForImpl(this)[Symbol.for("jsdom.popoverShowing")] === true;
++  }
++
++  // https://html.spec.whatwg.org/multipage/popover.html#queue-a-popover-toggle-event-task
 +  _setPopoverShowing(showing) {
++    const wasShowing = this._popoverShowing();
++    if (wasShowing !== showing) {
++      const wrapper = idlUtils.wrapperForImpl(this);
++      const toggle = new this._globalObject.Event("toggle");
++      Object.assign(toggle, { oldState: wasShowing ? "open" : "closed", newState: showing ? "open" : "closed" });
++      queueMicrotask(() => wrapper.dispatchEvent(toggle));
++    }
 +    idlUtils.wrapperForImpl(this)[Symbol.for("jsdom.popoverShowing")] = showing;
 +    this._ownerDocument._clearStyleCache();
 +    this._ownerDocument._clearDOMSelector();

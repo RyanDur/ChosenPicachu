@@ -106,22 +106,22 @@ describe('removing a kept game', () => {
     expect(keptGames.readFrom(page).map(({games}) => games).orElse([])).toEqual([afterOneMove]);
   });
 
-  test('should put the focus on the Boards heading once a game is removed', async () => {
+  test('should put the focus on the Boards part once a game is removed', async () => {
     openWithTwoGames();
 
     await removalQuestion.removesTheFirst();
 
-    expect(await chessDashboard.boardsHeading()).toHaveFocus();
+    expect(await chessDashboard.boardsPart()).toHaveFocus();
   });
 
-  test('should put the focus on the Boards heading once the last game is removed', async () => {
+  test('should put the focus on the Boards part once the last game is removed', async () => {
     openWithTwoGames();
     await removalQuestion.removesTheFirst();
 
     await removalQuestion.removesTheFirst();
 
     expect(chessDashboard.hasNoBoards()).toBe(true);
-    expect(await chessDashboard.boardsHeading()).toHaveFocus();
+    expect(await chessDashboard.boardsPart()).toHaveFocus();
   });
 
   test('should tell a screen reader the game is removed', async () => {

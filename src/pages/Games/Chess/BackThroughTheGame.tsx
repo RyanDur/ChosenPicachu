@@ -5,7 +5,7 @@ import {tickScale} from './tickScale';
 import './BackThroughTheGame.css';
 
 export const BackThroughTheGame: FC = () => {
-  const {played: {moves}, sheet, moveShown, slideTo} = useChessGame();
+  const {played: {moves}, sheet, moveShown, slideTo, listOfMoves} = useChessGame();
   const last = moves.length;
   const {who, written, said} = sheet.after(moveShown);
   return <fieldset className="back-through-the-game club-ruled-above">
@@ -17,7 +17,10 @@ export const BackThroughTheGame: FC = () => {
     <input type="range" className="move-slider bare club-ticked borderless focus-ringed" aria-label="Move shown"
       aria-valuetext={said} min={0} max={last} step={1} value={moveShown}
       style={{'--moves-to-mark': Math.max(1, last), '--moves-per-tick': tickScale.movesPerTick(last)}}
-      onChange={({currentTarget}) => slideTo(currentTarget.valueAsNumber)}/>
+      onChange={({currentTarget}) => {
+        listOfMoves.follows();
+        slideTo(currentTarget.valueAsNumber);
+      }}/>
     <StepsAndPlay/>
   </fieldset>;
 };

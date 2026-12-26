@@ -1,9 +1,26 @@
 const aPopover = (): HTMLElement => {
   const popover = document.createElement('section');
   popover.setAttribute('popover', 'manual');
+  popover.id = 'the-popover';
   document.body.append(popover);
   return popover;
 };
+
+const aButtonWith = (attributes: Readonly<Record<string, string>>): HTMLButtonElement => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  Object.entries(attributes).forEach(([name, value]) => button.setAttribute(name, value));
+  document.body.append(button);
+  return button;
+};
+
+const togglesHeard = (popover: HTMLElement): string[] => {
+  const heard: string[] = [];
+  popover.addEventListener('toggle', event => heard.push(`${Reflect.get(event, 'oldState')} to ${Reflect.get(event, 'newState')}`));
+  return heard;
+};
+
+const aTaskLater = (): Promise<void> => new Promise(resolve => queueMicrotask(resolve));
 
 describe('a popover in the test page', () => {
   afterEach(() => document.body.replaceChildren());
@@ -63,5 +80,55 @@ describe('a popover in the test page', () => {
     document.body.append(plain);
 
     expect(() => plain.hidePopover()).toThrow(expect.objectContaining({name: 'NotSupportedError'}));
+  });
+
+  test('should be hidden by a button that commands it to hide', () => {
+    const popover = aPopover();
+    popover.showPopover();
+
+    aButtonWith({commandfor: 'the-popover', command: 'hide-popover'}).click();
+
+    expect(popover.matches(':popover-open')).toBe(false);
+  });
+
+  test('should be shown by a button that names it as the popover it targets', () => {
+    const popover = aPopover();
+
+    aButtonWith({popovertarget: 'the-popover'}).click();
+
+    expect(popover.matches(':popover-open')).toBe(true);
+  });
+
+  test('should be hidden again by a second press of the button that targets it', () => {
+    const popover = aPopover();
+    const opener = aButtonWith({popovertarget: 'the-popover'});
+    opener.click();
+
+    opener.click();
+
+    expect(popover.matches(':popover-open')).toBe(false);
+  });
+
+  test('should tell of its hiding in a toggle event after the hiding', async () => {
+    const popover = aPopover();
+    popover.showPopover();
+    await aTaskLater();
+    const heard = togglesHeard(popover);
+
+    popover.hidePopover();
+    expect(heard).toEqual([]);
+    await aTaskLater();
+
+    expect(heard).toEqual(['open to closed']);
+  });
+
+  test('should send no toggle event when hidden while already hidden', async () => {
+    const popover = aPopover();
+    const heard = togglesHeard(popover);
+
+    popover.hidePopover();
+    await aTaskLater();
+
+    expect(heard).toEqual([]);
   });
 });
