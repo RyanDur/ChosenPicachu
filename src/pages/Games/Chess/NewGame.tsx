@@ -1,5 +1,6 @@
 import {FC, useId} from 'react';
-import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
+import {classes} from '@components';
+import {Choice, equalPillsLook, LegendLook, PillGlider} from '@components/PillGlider';
 import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
 import {challenges, useChallenge} from './challenging';
@@ -59,11 +60,11 @@ export const NewGame: FC = () => {
       ? undefined
       : turnedBoard.withAtTheBottom(color === 'black' ? 'black' : 'white')}/>
     <LegendLook.Provider value="caption">
-      <PillGlider pills="equal" className="new-game-choice new-game-players" label="Players" name="players"
+      <PillGlider className={classes.of(equalPillsLook, 'new-game-choice new-game-players')} label="Players" name="players"
         choices={playersOffered} chosen={players} onChosen={choosing(forPlayers)}/>
-      <PillGlider pills="equal" className="new-game-choice new-game-level" label="Computer level" name="level"
+      <PillGlider className={classes.of(equalPillsLook, 'new-game-choice new-game-level')} label="Computer level" name="level"
         choices={levels} chosen={level} onChosen={atLevel} disabled={against !== 'computer'}/>
-      <PillGlider pills="equal" className="new-game-choice new-game-color" label="You play" name="color"
+      <PillGlider className={classes.of(equalPillsLook, 'new-game-choice new-game-color')} label="You play" name="color"
         choices={colors} chosen={color} onChosen={playing} disabled={against === 'someoneHere'}/>
       <ClockChoice/>
     </LegendLook.Provider>
