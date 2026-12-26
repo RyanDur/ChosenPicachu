@@ -47,7 +47,7 @@ const TabbedPageLink: FC<TabbedPageLinkProps> = ({id, page, to, children}) => {
 
 const closedOnAPageChosen = (event: MouseEvent<HTMLElement>) => {
   const {target, currentTarget} = event;
-  if (not(linkClick.opensElsewhere(event)) && target instanceof Element && target.closest('a')) currentTarget.hidePopover();
+  if (not(linkClick.opensElsewhere(event)) && target instanceof HTMLAnchorElement) currentTarget.hidePopover();
 };
 
 export const SideNav: FC = () =>
