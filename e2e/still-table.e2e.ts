@@ -303,6 +303,7 @@ test('a reader of the still table in Vanilla who reloads the frame finds the num
   await frameOf(vanilla.shown).reload();
 
   await expect(vanilla.whatAScreenReaderSays).toHaveText('A screen reader says: last 5 minutes, vwap, $97,405.66');
+  await expect(vanilla.shown).toBeVisible();
   await vanilla.section.focus();
   await page.keyboard.press('Tab');
   await expect(vanilla.numberAt('last 5 minutes', 'vwap')).toBeFocused();
