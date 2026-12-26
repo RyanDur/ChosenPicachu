@@ -198,9 +198,17 @@ const staysOpen = popover => {
 
 /**
  * @param {any} node
+ * @param {string} name
+ * @returns {any}
+ */
+const propertyOf = (node, name) =>
+  node.properties.find(property => property.type === 'Property' && property.key.name === name);
+
+/**
+ * @param {any} popover
  * @returns {boolean}
  */
-const spreads = node => node.attributes.some(attribute => attribute.type === 'JSXSpreadAttribute');
+const opensAuto = popover => popover.value.type === 'Literal' && popover.value.value !== 'manual';
 
 /** @type {import('eslint').Rule.RuleModule} */
 const popoverClosesWithHistory = {
@@ -213,7 +221,13 @@ const popoverClosesWithHistory = {
   create: context => ({
     'JSXOpeningElement[name.type="JSXIdentifier"][name.name=/^[a-z]/]': node => {
       const popover = attributeOf(node, 'popover');
-      if (is(popover) && not(staysOpen(popover)) && not(attributeOf(node, 'onBeforeToggle')) && not(spreads(node))) {
+      if (is(popover) && not(staysOpen(popover)) && not(attributeOf(node, 'onBeforeToggle'))) {
+        context.report({node, messageId: 'unclosed'});
+      }
+    },
+    ObjectExpression: node => {
+      const popover = propertyOf(node, 'popover');
+      if (is(popover) && opensAuto(popover) && not(propertyOf(node, 'onBeforeToggle'))) {
         context.report({node, messageId: 'unclosed'});
       }
     }
