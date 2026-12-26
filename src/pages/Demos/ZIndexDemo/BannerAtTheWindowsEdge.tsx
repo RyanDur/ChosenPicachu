@@ -271,7 +271,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
   };
 
   const closes = (banner: EdgeBanner): void => {
-    // Firefox draws no focus ring for a keyboard reader once the button they pressed is inert, so the focus goes first
+    // for a key pressed after a mouse press, Firefox draws no focus ring once the pressed button is inert
     flushSync(() => dispatch(edgeBannerChange.focusHandedOn({from: banner})));
     dispatch(edgeBannerChange.closed({banner}));
   };
