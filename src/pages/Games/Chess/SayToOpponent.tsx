@@ -2,16 +2,18 @@ import {FC, SubmitEvent, useId} from 'react';
 import {classes} from '@components';
 import {clockFieldLook} from './clockFieldLook';
 import {useTheLine} from './Context';
+import {useWhereTheLogIs} from './useWhereTheLogIs';
 
 // Lichess turns a longer line away (Line.textMaxSize, lichess-org/lila)
 const longestLine = 140;
 
-export const SayToOpponent: FC<{readonly logIsAtItsEnd: boolean}> = ({logIsAtItsEnd}) => {
+export const SayToOpponent: FC = () => {
   const id = useId();
   const {typed, sendWaits, notSaid, types, says} = useTheLine();
+  const whereTheLogIs = useWhereTheLogIs();
   const sends = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    says({atItsEnd: logIsAtItsEnd});
+    says(whereTheLogIs);
   };
   return <form className="say-to-opponent" onSubmit={sends}>
     <label className="off-screen" htmlFor={id}>Your message</label>

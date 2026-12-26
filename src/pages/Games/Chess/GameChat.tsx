@@ -1,9 +1,11 @@
-import {FC, UIEvent, useState} from 'react';
+import {FC, useMemo, useState} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useTheLine} from './Context';
 import {Chat, WhyLinesMissing} from './lichess';
+import {logIsAtItsEnd} from './logIsAtItsEnd';
 import {SayToOpponent} from './SayToOpponent';
+import {TheLogsPlace} from './theLogsPlace';
 import {useGameChat} from './useGameChat';
 import {usePlaceInTheChat} from './usePlaceInTheChat';
 import './GameChat.css';
@@ -26,9 +28,6 @@ const nameOf: Record<Speaker, (opponent: string) => string> = {
   opponent: opponent => opponent
 };
 
-// a column-reverse log sits at its end when it is scrolled to 0, and scrolls back below 0
-const isAtItsEnd = ({currentTarget}: UIEvent<HTMLElement>): boolean => currentTarget.scrollTop === 0;
-
 const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
 type ChatRead = Chat & {
@@ -37,12 +36,12 @@ type ChatRead = Chat & {
   readonly isFollowedInAnotherTab: boolean;
 };
 
-// each log the chat draws opens at its end, so where the reader has scrolled it is the mounted log's own
 const ReadableChat: FC<ChatRead> = ({opponent, lines, missing, isNotReadYet, hasAField, isFollowedInAnotherTab}) => {
   const {logFollowsTheLine, logStopsFollowing} = useTheLine();
-  const [logIsAtItsEnd, logMoves] = useState(true);
+  const [atItsEnd, logMoves] = useState(true);
+  const whereTheLogIs = useMemo(() => ({atItsEnd}), [atItsEnd]);
   const place = usePlaceInTheChat(hasAField);
-  return <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name"
+  return <TheLogsPlace.Provider value={whereTheLogIs}><section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name"
     {...place}>
     <h3 id="chess-chat-name" className="serif sub-title bold" tabIndex={-1}>Chat</h3>
     <output className={isFollowedInAnotherTab ? 'paragraph muted-ink' : 'off-screen'}>
@@ -55,7 +54,7 @@ const ReadableChat: FC<ChatRead> = ({opponent, lines, missing, isNotReadYet, has
       className={classes.of('chat-log club-outlined focus-ringed', logFollowsTheLine ? 'follows-the-newest' : '')}
       /* Firefox scrolls a wheel turn by the snap it had before the turn, so the log stops following once its snap
         lands */
-      onScroll={event => logMoves(isAtItsEnd(event))} onScrollEnd={logStopsFollowing}
+      onScroll={({currentTarget}) => logMoves(logIsAtItsEnd(currentTarget.scrollTop))} onScrollEnd={logStopsFollowing}
       onPointerDown={logStopsFollowing} onWheel={logStopsFollowing}
       onFocus={logStopsFollowing}>
       {not(lines.length || has(missing) || isNotReadYet) && <p className="paragraph muted-ink">Nothing said yet.</p>}
@@ -65,8 +64,8 @@ const ReadableChat: FC<ChatRead> = ({opponent, lines, missing, isNotReadYet, has
           <p className="paragraph">{text}</p>
         </li>)}</ol>}
     </section>
-    {hasAField && <SayToOpponent logIsAtItsEnd={logIsAtItsEnd}/>}
-  </section>;
+    {hasAField && <SayToOpponent/>}
+  </section></TheLogsPlace.Provider>;
 };
 
 export const GameChat: FC = () => {
