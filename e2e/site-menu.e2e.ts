@@ -130,6 +130,18 @@ const widensPastAPhone = async (page: Page): Promise<void> => {
   await twoFramesLater(page);
 };
 
+const opensTheMenuBeforeTheScript = async (page: Page): Promise<{takesOver: () => void}> => {
+  const script = Promise.withResolvers<void>();
+  await page.route('**/assets/entry.client-*.js', async route => {
+    await script.promise;
+    await route.continue();
+  });
+  await page.goto('', {waitUntil: 'commit'});
+  await siteFrame(page).menu.click();
+  await expect(siteFrame(page).nav).toBeVisible();
+  return {takesOver: () => script.resolve()};
+};
+
 test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () => {
   test('finds the site nav in the rail', async ({page}) => {
     const site = siteFrame(page);
@@ -160,17 +172,23 @@ test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () =
 
   test('finds the site menu closed once the view is a phone’s width again, though it was opened before the script took over', async ({page}) => {
     const site = siteFrame(page);
-    const script = Promise.withResolvers<void>();
-    await page.route('**/assets/entry.client-*.js', async route => {
-      await script.promise;
-      await route.continue();
-    });
-    await page.goto('', {waitUntil: 'commit'});
-    await site.menu.click();
-    await expect(site.nav).toBeVisible();
-    script.resolve();
+    const script = await opensTheMenuBeforeTheScript(page);
+    script.takesOver();
     await site.hydrated();
     await widensPastAPhone(page);
+
+    await page.setViewportSize(devices.iPadSplitView.viewport);
+
+    await expect(site.menu).toBeVisible();
+    await expect(site.nav).toBeHidden();
+  });
+
+  test('finds the site menu closed once the view is a phone’s width again, though it was opened and the view widened before the script took over', async ({page}) => {
+    const site = siteFrame(page);
+    const script = await opensTheMenuBeforeTheScript(page);
+    await widensPastAPhone(page);
+    script.takesOver();
+    await site.hydrated();
 
     await page.setViewportSize(devices.iPadSplitView.viewport);
 
