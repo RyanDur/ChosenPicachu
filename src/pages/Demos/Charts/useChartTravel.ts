@@ -16,10 +16,10 @@ type Travel = {
 
 export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, onRemoved}: Travel) => {
   const [carry, dispatch] = useReducer(chartTravel.reduce, chartTravel.initial);
-  const {armed, aloft, liftedFrom, pointerYAtLastSeat, heldHeight, pushed, seated, placed, landing} = carry;
+  const {armed, aloft, lift: lifted, pointerYAtLastSeat, heldHeight, pushed, seated, placed, landing} = carry;
   const seatings = seated.map(({count}) => count).orElse(0);
   const tellsTheSeat = useEffectEvent(() =>
-    seated.map(({to}) => liftedFrom.map(from => onCarried(from, to))));
+    seated.map(({to}) => lifted.map(({from}) => onCarried(from, to))));
   useLayoutEffect(() => {
     tellsTheSeat();
   }, [seatings]);
@@ -30,7 +30,7 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
   }, [placings]);
 
   const landsTheMove = useEffectEvent(() => {
-    if (landing.map(({before}) => before !== desk).orElse(false)) dispatch(chartTravelChange.landed());
+    if (landing.map(({on}) => on !== desk).orElse(false)) dispatch(chartTravelChange.landed());
   });
   useLayoutEffect(() => {
     landsTheMove();
@@ -53,7 +53,7 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
   const lift = (at: number) => (event: DragEvent<HTMLElement>) => {
     event.dataTransfer.effectAllowed = 'move';
     const {height} = event.currentTarget.getBoundingClientRect();
-    dispatch(chartTravelChange.lifted({at, pointer: event.pageY, height}));
+    dispatch(chartTravelChange.lifted({at, pointer: event.pageY, height, desk}));
   };
 
   const travel = (event: DragEvent<HTMLElement>) => {
