@@ -21,6 +21,7 @@ const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
   .map(property => ({property, message: lookInAJourney}));
 const readsWithAReason = [
   'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/drag-reads.ts', 'e2e/__test_support/dragover-heard.ts',
+  'e2e/__test_support/focusRing.ts',
   'e2e/__test_support/frameOf.ts',
   'e2e/__test_support/hydration.ts',
   'e2e/__test_support/keyboard.ts',
