@@ -8,6 +8,7 @@ type Closing = {readonly pastAPhone?: boolean; readonly leavesBehind?: () => voi
 type ClosesWithHistory = {
   readonly onBeforeToggle: (event: ToggleEvent<HTMLElement>) => void;
   readonly ref: RefCallback<HTMLElement>;
+  readonly isLeaving: boolean;
 };
 
 type Popover =
@@ -19,13 +20,13 @@ const noLayoutHeard = (): void => undefined;
 
 // Back and Forward through history leave a popover open, and CSS can't close one when its query stops matching;
 // a close request, Escape or Android's back gesture, closes a popover without moving history.
-// The popover hides once what it leaves behind is drawn: hiding moves the focus, and a field's blur would send it
+// Hiding gives the focus back to the popover's invoker only from inside it, so what it leaves behind is drawn after
 export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = {}): ClosesWithHistory => {
   const page = usePage();
   const [popover, becomes] = useState<Popover>();
-  const startsLeaving = useEffectEvent((element: HTMLElement): void => {
+  const startsLeaving = (element: HTMLElement): void => becomes({type: 'leaving', element});
+  const leftBehind = useEffectEvent((): void => {
     maybe(leavesBehind).map(left => left());
-    becomes({type: 'leaving', element});
   });
   const open = maybe(popover)
     .mBind(shown => unions.someCaseOf(shown, {open: ({element}): HTMLElement => element})).orElse(undefined);
@@ -49,7 +50,10 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
   }, [popover, page, pastAPhone]);
   useEffect(() => {
     maybe(popover).mBind(shown => unions.someCaseOf(shown, {leaving: ({element}): HTMLElement => element}))
-      .map(element => element.hidePopover());
+      .map(element => {
+        element.hidePopover();
+        leftBehind();
+      });
   }, [popover]);
   // a popover opened before hydration fired its toggle before React could hear it, and the view may have left a phone's
   // width while no one listened
@@ -62,6 +66,7 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
     onBeforeToggle: ({newState, currentTarget, defaultPrevented}) => {
       if (not(defaultPrevented)) becomes(newState === 'open' ? {type: 'open', element: currentTarget} : undefined);
     },
-    ref
+    ref,
+    isLeaving: maybe(popover).map(({type}) => type === 'leaving').orElse(false)
   };
 };

@@ -1,4 +1,6 @@
-import {ChangeEvent, FC, FocusEvent, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer} from 'react';
+import {
+  ChangeEvent, createContext, FC, FocusEvent, Fragment, KeyboardEvent, ToggleEvent, useContext, useId, useReducer
+} from 'react';
 import {has, maybe, not, nothing, some} from '@ryandur/sand';
 import {usePageFocus} from '@page';
 import {usePopoverClosing} from '@page/popoverClosing';
@@ -22,11 +24,17 @@ const whenEntered = (send: (field: HTMLInputElement) => void) => (event: Keyboar
   if (event.key === 'Enter' && not(confirmsAComposition(event))) send(event.currentTarget);
 };
 
-// A browser blurs the focused field when the whole window loses focus, as when a phone reader switches apps
-const whenLeftForThePage = (pageHasFocus: () => boolean) =>
-  (send: (field: HTMLInputElement) => void) => (event: FocusEvent<HTMLInputElement>) => {
-    if (pageHasFocus()) send(event.currentTarget);
+const SettingsAreLeaving = createContext(false);
+
+// A browser blurs the focused field when the whole window loses focus, as when a phone reader switches apps, and when
+// the settings hide on Back or past a phone, which give the focus back to their button
+const useLeftForThePage = () => {
+  const pageHasFocus = usePageFocus();
+  const leaving = useContext(SettingsAreLeaving);
+  return (send: (field: HTMLInputElement) => void) => (event: FocusEvent<HTMLInputElement>) => {
+    if (pageHasFocus() && not(leaving)) send(event.currentTarget);
   };
+};
 
 // the rows share no form, so a send that moves the page writes the Page field through the popover's own list of fields:
 // react-dom leaves the default of a field the reader typed in as it was
@@ -68,7 +76,7 @@ const MuseumRow: FC = () => {
 
 const SearchRow: FC = () => {
   const {'gallery-tab': museum, 'gallery-search': search} = useGallery();
-  const leftForThePage = whenLeftForThePage(usePageFocus());
+  const leftForThePage = useLeftForThePage();
   const address = useGalleryAddress();
   const searched = maybe(search).orElse('');
   const onTheGallery = useOnTheGallery();
@@ -115,7 +123,7 @@ const sendingNumber = (current: number, send: (value: number) => void) =>
 
 const SizeRow: FC = () => {
   const {'gallery-page': page, 'gallery-size': size, pagination} = useGallery();
-  const leftForThePage = whenLeftForThePage(usePageFocus());
+  const leftForThePage = useLeftForThePage();
   const address = useGalleryAddress();
   const fieldId = useId();
   const sending = (accepted: (field: HTMLInputElement) => boolean) => (input: HTMLInputElement): void =>
@@ -136,7 +144,7 @@ const SizeRow: FC = () => {
 
 const PageRow: FC = () => {
   const {'gallery-page': page, 'gallery-size': size, pagination} = useGallery();
-  const leftForThePage = whenLeftForThePage(usePageFocus());
+  const leftForThePage = useLeftForThePage();
   const address = useGalleryAddress();
   const fieldId = useId();
   const shown = pages.withinTheEnd(page, size, pagination);
@@ -165,11 +173,13 @@ export const GallerySettingsPopover: FC<{readonly id: string}> = ({id}) => {
   return <fieldset id={id} ref={closing.ref} popover="auto"
     className="gallery-settings-popover phone-popover backdrop veiled" onBeforeToggle={fillsFromTheAddress}>
     <legend className="off-screen">gallery settings</legend>
-    <Fragment key={drawn}>
-      <MuseumRow/>
-      <SearchRow/>
-      <SizeRow/>
-      <PageRow/>
-    </Fragment>
+    <SettingsAreLeaving.Provider value={closing.isLeaving}>
+      <Fragment key={drawn}>
+        <MuseumRow/>
+        <SearchRow/>
+        <SizeRow/>
+        <PageRow/>
+      </Fragment>
+    </SettingsAreLeaving.Provider>
   </fieldset>;
 };

@@ -14,6 +14,17 @@ const pageThreeSentFromPageTwo = async (page: Page) => {
   return gallery;
 };
 
+const searchedForLiliesInTheSettings = async (page: Page) => {
+  const gallery = galleryPage(page);
+  await gallery.answerEveryWallFromTheRecording();
+  await page.goto('gallery/?gallery-tab=vam');
+  await gallery.openSettings();
+  await gallery.searchField.fill('lilies');
+  await gallery.searchField.press('Enter');
+  await expect(page).toHaveURL(/gallery-search=lilies/);
+  return gallery;
+};
+
 test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@phoneSideways']}, () => {
   test('reads the search label once the settings are open', async ({page}) => {
     const gallery = galleryPage(page);
@@ -181,13 +192,7 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
   });
 
   test('closes the gallery settings on Back from a search made there, and opens them again on the address\'s words', async ({page}) => {
-    const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
-    await page.goto('gallery/?gallery-tab=vam');
-    await gallery.openSettings();
-    await gallery.searchField.fill('lilies');
-    await gallery.searchField.press('Enter');
-    await expect(page).toHaveURL(/gallery-search=lilies/);
+    const gallery = await searchedForLiliesInTheSettings(page);
 
     await page.goBack();
 
@@ -195,6 +200,26 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
     await expect(gallery.sheet).toBeHidden();
     await gallery.openSettings();
     await expect(gallery.searchField).toHaveValue('');
+  });
+
+  test('gives the focus back to the Gallery settings button on Back from a field in the settings', async ({page}) => {
+    const gallery = await searchedForLiliesInTheSettings(page);
+    await gallery.pageSize.focus();
+
+    await page.goBack();
+
+    await expect(gallery.sheet).toBeHidden();
+    await expect(gallery.settings).toBeFocused();
+  });
+
+  test('sends nothing typed in the settings and never sent on Back', async ({page}) => {
+    const gallery = await searchedForLiliesInTheSettings(page);
+    await gallery.pageSize.fill('12');
+
+    await page.goBack();
+
+    await expect(gallery.sheet).toBeHidden();
+    await expect(page).not.toHaveURL(/gallery-size=/);
   });
 
   test('waits for Enter before searching the words typed in the gallery settings', async ({page}) => {
