@@ -3,7 +3,8 @@ import {createRoot, hydrateRoot} from 'react-dom/client';
 import {DataRouter, NavigationType, RouterProvider} from 'react-router';
 import {Arrival, arrival, ArrivalDrawn} from '@navigation/arrival';
 import {SettledAt, settledIn} from '@navigation/settled';
-import {PageFocus, PagePaints, PushedLast, ThePage} from '@page';
+import {PageFocus, PagePaints, PushedLast} from '@page';
+import {ThePage} from '@page/thePage';
 import {Site} from './Site';
 
 type RoutedSiteProps = {router: DataRouter; arrived: Arrival};

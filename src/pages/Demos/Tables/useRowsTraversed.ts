@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import {usePage} from '@page';
+import {usePage} from '@page/thePage';
 import {rowOrder} from './rowOrder';
 
 export const useRowsTraversed = (traversed: (order: readonly string[]) => void): void => {

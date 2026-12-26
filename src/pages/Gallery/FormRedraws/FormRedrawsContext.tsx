@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useEffect, useReducer} from 'react';
 import {NavigationType, useLocation, useNavigationType} from 'react-router';
-import {usePage} from '@page';
+import {usePage} from '@page/thePage';
 import {formRedraws} from './formRedraws';
 import {TheFormRedraws} from './theFormRedraws';
 

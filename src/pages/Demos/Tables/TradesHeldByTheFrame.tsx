@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useEffect} from 'react';
 import {maybe} from '@ryandur/sand';
-import {usePage} from '@page';
+import {usePage} from '@page/thePage';
 import {frameHeard, frameHeardChange, useFramedTableTold} from './Frame';
 import {tradesHeldMessage} from './tradesHeldMessage';
 import {tradesAskedMessage} from './tradesAskedMessage';

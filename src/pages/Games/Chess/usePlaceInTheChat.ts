@@ -1,6 +1,6 @@
 import {FocusEvent, useEffect, useEffectEvent, useState} from 'react';
 import {maybe, not} from '@ryandur/sand';
-import {usePage} from '@page';
+import {usePage} from '@page/thePage';
 
 type PlaceInTheChat = {
   readonly onFocus: (event: FocusEvent<HTMLElement>) => void;

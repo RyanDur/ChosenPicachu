@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
 import {maybe} from '@ryandur/sand';
-import {usePage} from '@page';
+import {usePage} from '@page/thePage';
 import {gameClock} from './gameClock';
 import {OpenGame, OpenGameStore} from './openGame';
 import {openGameChange} from './openGameChange';
