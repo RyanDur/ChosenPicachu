@@ -1,5 +1,5 @@
 import {useNewGame} from '../useNewGame';
-import {Against, opponent} from './opponent';
+import {Against, againstWhom} from './againstWhom';
 import {useNewGameFriend} from './useNewGameFriend';
 
-export const useAgainst = (): Against => opponent.of(useNewGame().players, useNewGameFriend().friend);
+export const useAgainst = (): Against => againstWhom.of(useNewGame().players, useNewGameFriend().friend);
