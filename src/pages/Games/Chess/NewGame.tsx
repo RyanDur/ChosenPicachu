@@ -59,11 +59,11 @@ export const NewGame: FC = () => {
       ? undefined
       : turnedBoard.withAtTheBottom(color === 'black' ? 'black' : 'white')}/>
     <LegendLook.Provider value="caption">
-      <PillGlider pills="even" className="new-game-choice new-game-players" label="Players" name="players"
+      <PillGlider pills="equal" className="new-game-choice new-game-players" label="Players" name="players"
         choices={playersOffered} chosen={players} onChosen={choosing(forPlayers)}/>
-      <PillGlider pills="even" className="new-game-choice new-game-level" label="Computer level" name="level"
+      <PillGlider pills="equal" className="new-game-choice new-game-level" label="Computer level" name="level"
         choices={levels} chosen={level} onChosen={atLevel} disabled={against !== 'computer'}/>
-      <PillGlider pills="even" className="new-game-choice new-game-color" label="You play" name="color"
+      <PillGlider pills="equal" className="new-game-choice new-game-color" label="You play" name="color"
         choices={colors} chosen={color} onChosen={playing} disabled={against === 'someoneHere'}/>
       <ClockChoice/>
     </LegendLook.Provider>

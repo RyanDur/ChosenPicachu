@@ -4,7 +4,7 @@ import {useContext} from 'react';
 import {LegendLook} from './LegendLook';
 import './PillGlider.css';
 
-export type Pills = 'word-sized' | 'even';
+export type Pills = 'word-sized' | 'equal';
 
 export type Choice<T extends string> = {
   words: string;
@@ -27,16 +27,16 @@ export const PillGlider = <T extends string>(
 ) => {
   const hydrated = useHydrated();
   const legendLook = useContext(LegendLook);
-  const even = pills === 'even';
-  const evenCounts = {
+  const isEqual = pills === 'equal';
+  const equalCounts = {
     '--characters-in-the-longest-choice': Math.max(0, ...choices.map(({words}) => words.length)),
     '--pill-count': choices.length
   };
   return <fieldset key={String(hydrated)} disabled={disabled}
     className={classes.of(
-      'pill-glider rounded-corners ringed hover-veiled choice-filled-before', even && 'even', className
+      'pill-glider rounded-corners ringed hover-veiled choice-filled-before', isEqual && 'equal-pills', className
     )}
-    style={even ? evenCounts : undefined}>
+    style={isEqual ? equalCounts : undefined}>
     <legend className={classes.of('pill-glider-legend', legendLook)}>{label}</legend>
     {choices.map(({words, value}) =>
       <label className="pill rounded-corners reachable unfilled focus-haloed hover-inverse-ink choice-inverse-ink choice-filled-without-anchors"
