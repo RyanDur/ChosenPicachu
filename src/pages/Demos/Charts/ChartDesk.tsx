@@ -52,7 +52,7 @@ export const ChartDesk: FC = () => {
   };
   const toldMoved = (from: number, to: number): void =>
     reported(`${nameAt(from)} moved to ${to + 1} of ${seats.length}`, desk.seated(from, to, seats));
-  const {arranged, isArmed, arm, disarm, dress, lift, travel, release, keys, settled} =
+  const {arranged, unlessLanding, isArmed, arm, disarm, dress, lift, travel, release, keys, settled} =
     useChartTravel({
       seats: seats.length,
       desk: charts,
@@ -64,6 +64,11 @@ export const ChartDesk: FC = () => {
       onPlaced: (from, to) => reorder(from, to, {replace: true}),
       onRemoved: removed
     });
+  const removedByPress = unlessLanding(removed);
+  const added = unlessLanding((kind: ChartKind): void => {
+    add(kind);
+    reported(`${chartKinds.names[kind]} added`, desk.added(kind, seats));
+  });
   const plural = seats.length > 1;
 
   return <>
@@ -82,16 +87,13 @@ export const ChartDesk: FC = () => {
                 <Entry key={kind}>
                   <Item className="sub-title"
                     popoverTarget="add-chart" popoverTargetAction="hide"
-                    onClick={() => {
-                      add(kind);
-                      reported(`${chartKinds.names[kind]} added`, desk.added(kind, seats));
-                    }}>{chartKinds.names[kind]}</Item>
+                    onClick={() => added(kind)}>{chartKinds.names[kind]}</Item>
                 </Entry>)}
             </Menu>
           </>}
     </header>
     <ol className="chart-list reorderable" aria-label="charts">{arranged(seats).map(({kind}, at) => {
-      const dismissal = plural && <Dismissal onRemoved={pressed => removed(at, pressed)}/>;
+      const dismissal = plural && <Dismissal onRemoved={pressed => removedByPress(at, pressed)}/>;
       return <li key={kind}
         className={classes.of('card rounded-corners lifted', dress(at))}
         onAnimationEnd={settled(at)}

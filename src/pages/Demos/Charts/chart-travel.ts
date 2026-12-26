@@ -44,6 +44,9 @@ const moveOf = (travel: ChartTravelState, desk: string): Maybe<Move> =>
 const stillLanding = ({landing}: ChartTravelState, desk: string): Maybe<Move> =>
   landing.mBind(({on, ...move}) => on === desk ? some(move) : nothing());
 
+const isLanding = (travel: ChartTravelState, desk: string): boolean =>
+  stillLanding(travel, desk).map(() => true).orElse(false);
+
 const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, desk: string): readonly Item[] =>
   moveOf(travel, desk).or(() => stillLanding(travel, desk)).map(({from, to}) => {
     const others = items.filter((_, at) => at !== from);
@@ -53,8 +56,8 @@ const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, desk: 
 const reduce = reducers.from<ChartTravelState, ChartTravelChange>({
   armed: (travel, {at}): ChartTravelState => ({...travel, armed: some(at)}),
   disarmed: (travel): ChartTravelState => ({...travel, armed: nothing()}),
-  lifted: (travel, {at, pointer, height, desk}): ChartTravelState =>
-    ({...travel, pointerYAtLastSeat: pointer, heldHeight: height, aloft: some(at), lift: some({from: at, on: desk})}),
+  lifted: (travel, {at, pointer, height, desk}): ChartTravelState => isLanding(travel, desk) ? travel
+    : {...travel, pointerYAtLastSeat: pointer, heldHeight: height, aloft: some(at), lift: some({from: at, on: desk})},
   swapped: (travel, {held, to, pointer}): ChartTravelState =>
     stillAt(travel.aloft, held) && atRest(travel.pushed, to) ? {
       ...travel,
@@ -81,6 +84,7 @@ type ChartTravelModule = {
   reduce: (travel: ChartTravelState, change: ChartTravelChange) => ChartTravelState;
   arranged: <Item>(items: readonly Item[], travel: ChartTravelState, desk: string) => readonly Item[];
   liftedFrom: (travel: ChartTravelState, desk: string) => Maybe<number>;
+  isLanding: (travel: ChartTravelState, desk: string) => boolean;
 };
 
-export const chartTravel: ChartTravelModule = {initial, reduce, arranged, liftedFrom};
+export const chartTravel: ChartTravelModule = {initial, reduce, arranged, liftedFrom, isLanding};
