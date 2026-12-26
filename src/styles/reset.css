@@ -156,12 +156,8 @@ input {
 }
 
 a {
+  color: var(--ink);
   text-decoration: none;
-
-  &,
-  &:visited {
-    color: var(--ink);
-  }
 
   &:hover,
   &:focus {
