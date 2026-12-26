@@ -19,7 +19,7 @@ paths:
 
 ## Reading the page
 
-- A journey finds nothing itself, not even inside what a page object returned (the page-object bullet in `.claude/rules/tests.md`), and the `expect` stays in the journey.
+- A journey finds nothing itself, not even inside what a page object returned (the page-object bullet in `.claude/rules/tests.md`), and the `expect` stays in the journey. It may press a key or turn the wheel on `page` itself, since neither finds an element.
 - A journey and its page objects read the page only through locators and web-first assertions, never `page.evaluate` or `document`: a script inside the page checks the DOM or the browser's own events, not what the reader meets. ESLint refuses `evaluate`, `evaluateAll`, `evaluateHandle`, `waitForFunction`, `$eval` and `$$eval` in `e2e/` outside `e2e/looks/` and `e2e/media/`. What only the browser draws, such as a drag image, is the lead's hand check.
 - A script that only stages the scene, with nothing read back, stays: `addInitScript` sets the page up before it loads, and `exposeFunction` carries back only a stub's calls, such as a clipboard write, never the DOM or the browser's events.
 - These files keep a refused call for good, and only for the reason here. They are listed as `readsWithAReason`:
