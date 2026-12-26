@@ -7,7 +7,7 @@ export type MovesList = {readonly isFollowing: boolean; readonly sentTo?: SentFo
 
 type MovesListChange =
   | {readonly type: 'followed'}
-  | {readonly type: 'read'}
+  | {readonly type: 'followEnded'}
   | {readonly type: 'sent'; readonly at: number}
   | {readonly type: 'focusCameIn'};
 
@@ -17,19 +17,20 @@ const timesSent = ({sentTo}: MovesList): number => maybe(sentTo).map(({times}) =
 
 const reduce = reducers.from<MovesList, MovesListChange>({
   followed: (list): MovesList => ({...list, isFollowing: true}),
-  read: (list): MovesList => ({...list, isFollowing: false}),
+  followEnded: (list): MovesList => ({...list, isFollowing: false}),
   sent: (list, {at}): MovesList => ({...list, sentTo: {at, times: timesSent(list) + 1, arrived: false}}),
-  focusCameIn: ({sentTo}): MovesList => ({
+  focusCameIn: (list): MovesList => ({
+    ...list,
     isFollowing: false,
-    sentTo: maybe(sentTo).map((sent): SentFocus => ({...sent, arrived: true})).orElse(undefined)
+    sentTo: maybe(list.sentTo).map((sent): SentFocus => ({...sent, arrived: true})).orElse(undefined)
   })
 });
 
 const change = actions.creatorsOf<MovesListChange>();
 
 const followed = change('followed');
-const read = change('read');
+const followEnded = change('followEnded');
 const sent = change('sent');
 const focusCameIn = change('focusCameIn');
 
-export const movesList = {initial, reduce, followed, read, sent, focusCameIn};
+export const movesList = {initial, reduce, followed, followEnded, sent, focusCameIn};
