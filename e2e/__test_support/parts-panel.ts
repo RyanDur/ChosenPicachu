@@ -19,6 +19,11 @@ export const partsPanel = (page: Page) => ({
     await page.getByRole('button', {name: 'Hide parts'}).click();
     await page.getByRole('button', {name: 'Show parts'}).waitFor();
   },
+  hideThePartsByKey: async (): Promise<void> => {
+    await page.getByRole('button', {name: 'Hide parts', exact: true}).focus();
+    await page.keyboard.press('Enter');
+    await page.getByRole('button', {name: 'Show parts', exact: true}).waitFor();
+  },
   showTheParts: async (): Promise<void> => {
     await page.getByRole('button', {name: 'Show parts'}).click();
     await page.getByRole('button', {name: 'Hide parts'}).waitFor();
