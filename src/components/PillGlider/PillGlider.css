@@ -61,12 +61,14 @@
     --pill-count: 1;
     --least-pill: calc(var(--characters-in-the-longest-choice) * 1ch + var(--base-x-2));
     --one-row: calc(var(--pill-count) * var(--least-pill));
+    /* an odd count in two columns would leave a pill alone on its row, so it goes straight to one */
+    --cramped-column: calc(50% * (1 + mod(var(--pill-count), 2)));
 
     @media (pointer: coarse) { --least-pill: max(calc(var(--characters-in-the-longest-choice) * 1ch + var(--base-x-2)), var(--finger-reach)); }
 
     width: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(max(var(--least-pill), round(up, clamp(0px, var(--one-row) - 100%, 100%), 100%)), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(var(--least-pill), round(up, clamp(0px, var(--one-row) - 100%, var(--cramped-column)), var(--cramped-column))), 1fr));
   }
 
   .pill:has(:checked) { anchor-name: --chosen-pill; }
