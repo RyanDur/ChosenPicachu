@@ -1,8 +1,5 @@
-import {
-  ChangeEvent, createContext, FC, FocusEvent, Fragment, KeyboardEvent, ToggleEvent, useContext, useId, useReducer
-} from 'react';
+import {ChangeEvent, FC, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer} from 'react';
 import {has, maybe, not, nothing, some} from '@ryandur/sand';
-import {usePageFocus} from '@page';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {useGallery, useKnownDoors} from '@pages/Gallery/Context';
 import {museums, sourceParam} from '@pages/Gallery/museums';
@@ -12,7 +9,9 @@ import {pages} from '@pages/Gallery/pages';
 import {numberField} from '@pages/Gallery/numberField';
 import {useOnTheGallery} from '@pages/Gallery/useOnTheGallery';
 import {limits} from '@pages/Gallery/limits';
+import {SettingsAreLeaving} from './settingsAreLeaving';
 import {settingsFields} from './settingsFields';
+import {useLeftForThePage} from './useLeftForThePage';
 import {useGalleryAddress} from './useGalleryAddress';
 
 // WebKit ends a composition before the keydown of the Enter that confirms it,
@@ -22,18 +21,6 @@ const confirmsAComposition = ({nativeEvent, keyCode}: KeyboardEvent<HTMLInputEle
 
 const whenEntered = (send: (field: HTMLInputElement) => void) => (event: KeyboardEvent<HTMLInputElement>) => {
   if (event.key === 'Enter' && not(confirmsAComposition(event))) send(event.currentTarget);
-};
-
-const SettingsAreLeaving = createContext(false);
-
-// A browser blurs the focused field when the whole window loses focus, as when a phone reader switches apps, and when
-// the settings hide on Back or past a phone, which give the focus back to their button
-const useLeftForThePage = () => {
-  const pageHasFocus = usePageFocus();
-  const leaving = useContext(SettingsAreLeaving);
-  return (send: (field: HTMLInputElement) => void) => (event: FocusEvent<HTMLInputElement>) => {
-    if (pageHasFocus() && not(leaving)) send(event.currentTarget);
-  };
 };
 
 // the rows share no form, so a send that moves the page writes the Page field through the popover's own list of fields:
