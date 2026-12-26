@@ -34,6 +34,23 @@ describe('the table store', () => {
     expect(widths(measuredState)).toEqual([40, 30, 30]);
   });
 
+  test('shares a link gave before the floors were measured are raised to the floors once they are', () => {
+    const store = tableStore();
+    store.dispatch(tableActions.widthsGiven({widths: columnShares(40, 30), floors: noFloors}));
+
+    store.dispatch(tableActions.floorsMeasured({floors: {trades: 35}}));
+
+    expect(widths(store.state)).toEqual([35, 35, 30]);
+  });
+
+  test('floors measured while the table holds no shares leave the style sheet\'s widths standing', () => {
+    const store = tableStore();
+
+    store.dispatch(tableActions.floorsMeasured({floors: {trades: 35}}));
+
+    expect(tableState.widthsOf(store.state).orNull()).toBeNull();
+  });
+
   test("the reducer hands back the same state for anyone else's action", () => {
     const untouched = tableReducer(tableState.resting, {type: 'userArrived'});
 
