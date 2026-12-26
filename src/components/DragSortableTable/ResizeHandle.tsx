@@ -1,4 +1,4 @@
-import {FC, PointerEvent, useCallback, useLayoutEffect, useState} from 'react';
+import {FC, PointerEvent, useCallback, useEffectEvent, useLayoutEffect, useState} from 'react';
 import {maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import './Table.css';
@@ -29,12 +29,16 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
       setResizeButton(null);
     };
   }, [measure, column]);
-
-  useLayoutEffect(() => {
-    maybe(resizeButton).mBind(button => tableState.pointerHolder(now()).mBind(holder =>
-      holder.column === column && not(button.hasPointerCapture(holder.pointerId)) ? some(holder) : nothing()))
+  const releaseLostHold = useEffectEvent((button: HTMLButtonElement): void => {
+    tableState.pointerHolder(now()).mBind(holder =>
+      holder.column === column && not(button.hasPointerCapture(holder.pointerId)) ? some(holder) : nothing())
       .map(lost => dispatch(tableActions.handleReleased({column, pointerId: lost.pointerId})));
-  }, [order, resizeButton, now, column, dispatch]);
+  });
+
+  const columnsInPlace = order.join('\n');
+  useLayoutEffect(() => {
+    maybe(resizeButton).map(button => releaseLostHold(button));
+  }, [columnsInPlace, resizeButton]);
 
   const awakened = (): void => {
     measures.widths(measured(), order).mBind(widths => measures.floors(measured(), order)
