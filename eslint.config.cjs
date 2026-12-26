@@ -292,7 +292,10 @@ const lookupsWithAReason = [
   'src/pages/Gallery/PageControl/PageControl.tsx',
   // an arrow key moves the focus between number cells, and no attribute moves the focus to a cell; the walk stays
   // inside the table the key was pressed in
-  'src/pages/Demos/Tables/numberCells.ts'
+  'src/pages/Demos/Tables/numberCells.ts',
+  // a send from the settings that moves the page writes it into the Page field the reader may have typed in, reached
+  // through the popover's fieldset, since the rows share no form
+  'src/pages/Gallery/Settings/GallerySettingsPopover.tsx'
 ];
 
 // the 2026-12-25 React-behavior pass: the site's code that still finds an element by a lookup or a walk through the
