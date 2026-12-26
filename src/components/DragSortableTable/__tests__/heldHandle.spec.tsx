@@ -19,7 +19,7 @@ describe('a resize handle held by a pointer', () => {
     await waitFor(() => expect(heldHandles.told()).toHaveTextContent('trades'));
   });
 
-  it('keeps its hold when a column move leaves its header in place', async () => {
+  it('keeps a hold that still has its pointer when a column moves', async () => {
     const {redrawn} = heldHandles.shown();
     redrawn(heldHandles.arrived, everyHeader);
     await heldHandles.hold('trades');
