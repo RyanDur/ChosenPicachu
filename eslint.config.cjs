@@ -266,7 +266,7 @@ const aBrowserForEachSpec = {
 const refsRestricted = {
   name: 'react',
   importNames: ['useRef', 'createRef', 'forwardRef'],
-  message: 'a ref holds a dialog shown as a modal, reads an element\'s details nothing else gives, shows a popover the site raises with no invoker, or shows a dialog that is not modal by show() where a tutorial\'s sample calls it; list the file in refsWithAReason. An element an event hands over, its currentTarget, needs no ref'
+  message: 'a ref holds a dialog shown as a modal, reads an element\'s details nothing else gives, shows or hides a popover that no attribute opens in every browser, or shows a dialog that is not modal by show() where a tutorial\'s sample calls it; list the file in refsWithAReason. An element an event hands over, its currentTarget, needs no ref'
 };
 
 const carriedLinks = ['src/navigation/carried-link/CarriedLink.tsx', 'src/navigation/carried-link/CarriedNavLink.tsx'];
