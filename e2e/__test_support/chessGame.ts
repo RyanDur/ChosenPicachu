@@ -71,6 +71,7 @@ export const chessGame = {
   sideToMove: (page: Page, words: string): Locator => page.getByText(words, {exact: true}),
   movesListed: (page: Page): Locator => movesListed(page).getByRole('button'),
   goesToTheFirstMoveListed: (page: Page): Promise<void> => movesListed(page).getByRole('button').last().press('Home'),
+  goesToTheLastMoveListed: (page: Page): Promise<void> => movesListed(page).getByRole('button').first().press('End'),
   moveListedAt: (page: Page, place: number): Locator => movesListed(page).getByRole('button').nth(place - 1),
   moveListed: (page: Page, name: string): Locator => movesListed(page).getByRole('button', {name, exact: true}),
   moveScored: (page: Page, name: string): Locator => region(page).getByRole('button', {name}),
