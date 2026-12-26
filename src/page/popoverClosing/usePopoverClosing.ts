@@ -12,6 +12,7 @@ type ClosesWithHistory = {
 };
 
 type Popover =
+  | {readonly type: 'foundOpen'; readonly element: HTMLElement}
   | {readonly type: 'open'; readonly element: HTMLElement}
   | {readonly type: 'leaving'; readonly element: HTMLElement};
 
@@ -42,13 +43,20 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
     };
   }).orElse(undefined), [open, page, pastAPhone]);
   useEffect(() => {
+    maybe(popover).mBind(shown => unions.someCaseOf(shown, {foundOpen: ({element}): HTMLElement => element}))
+      .map(element => pastAPhone && not(phoneLayout(page).isOn())
+        ? startsLeaving(element)
+        : becomes({type: 'open', element}));
+  }, [popover, page, pastAPhone]);
+  useEffect(() => {
     maybe(popover).mBind(shown => unions.someCaseOf(shown, {leaving: ({element}): HTMLElement => element}))
       .map(element => element.hidePopover());
   }, [popover]);
-  // a popover opened before hydration fired its toggle before React could hear it
+  // a popover opened before hydration fired its toggle before React could hear it, and the view may have left a phone's
+  // width while no one listened
   const ref = useCallback((element: HTMLElement | null): void => {
     maybe(element).map(drawn => {
-      if (drawn.matches(':popover-open')) becomes({type: 'open', element: drawn});
+      if (drawn.matches(':popover-open')) becomes({type: 'foundOpen', element: drawn});
     });
   }, []);
   return {
