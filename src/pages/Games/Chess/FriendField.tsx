@@ -41,7 +41,8 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
     <input type="search" id={id} list={namesId} autoComplete="off" spellCheck={false}
       placeholder="Type a friend’s name" className={classes.of('friend-named', clockFieldLook, 'ellipsis')}
       maxLength={playersOnLichess.longestName}
-      required={against === 'friend'} enterKeyHint="send" readOnly={not(isOpen)} aria-disabled={not(isOpen)}
+      required={against === 'friend'} enterKeyHint={isSendable ? 'send' : undefined}
+      readOnly={not(isOpen)} aria-disabled={not(isOpen)}
       form={isSendable ? form : undefined}
       aria-describedby={needsSigningIn ? signInFirstId : undefined}
       value={friend} onChange={event => typesOver(event.currentTarget.value)}
