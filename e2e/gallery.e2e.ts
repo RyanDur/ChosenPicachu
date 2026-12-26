@@ -907,6 +907,24 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toBeFocused();
   });
 
+  test('leaves the focus where the reader moved it when the museum answer moves the page sent', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    const {asked, hang} = await gallery.holdTheWall();
+    await page.goto('gallery/?gallery-tab=vam');
+    await siteFrame(page).hydrated();
+    await asked;
+    await gallery.pageNumber.fill('99999');
+    await gallery.pageNumber.press('Enter');
+    await expect(page).toHaveURL(/gallery-page=99999/);
+    await gallery.searchField.focus();
+
+    hang();
+
+    await expect(gallery.count).toHaveText(/ of 1,247$/);
+    await expect(gallery.searchField).toBeFocused();
+  });
+
   test('keeps the focus on the number per page after sending it with Enter', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
