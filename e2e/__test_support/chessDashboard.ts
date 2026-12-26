@@ -91,7 +91,7 @@ export const chessDashboard = {
   boards,
   challengeButton: (page: Page): Locator => newGame(page).getByRole('button', {name: 'Challenge'}),
   friend: (page: Page): Locator => newGame(page).getByRole('combobox', {name: 'Friend'}),
-  challenges: (page: Page): Promise<void> => newGame(page).getByRole('button', {name: 'Challenge'}).click(),
+  challenges: (page: Page): Promise<void> => chessDashboard.challengeButton(page).click(),
   saidOfTheChallenge: (page: Page): Locator => newGame(page).getByRole('status'),
   goesToTheGame: (page: Page): Promise<void> =>
     newGame(page).getByRole('link', {name: 'Go to the game.'}).click()
