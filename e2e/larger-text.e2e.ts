@@ -1,12 +1,12 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {readersText, siteFrame, webKitSetsNoTextSize} from './__test_support';
+import {readersText, siteFrame} from './__test_support';
 
 test.use({
   launchOptions: [({browserName}, use) => use(readersText.setTo(24, browserName).orElse({})), {scope: 'worker'}]
 });
 
-test.skip(({browserName}) => browserName === 'webkit', webKitSetsNoTextSize);
+test.skip(({browserName}) => browserName === 'webkit', readersText.webKitSkipReason);
 
 const pages = ['Record', 'Practice', 'Demos', 'Users', 'Gallery', 'Games'];
 
