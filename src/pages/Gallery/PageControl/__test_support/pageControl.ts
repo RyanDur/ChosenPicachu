@@ -24,6 +24,7 @@ export const pageControl = {
   rubOutPage: (): Promise<void> => userEvent.clear(pageField()),
   sendWithEnter: (): Promise<void> => userEvent.type(pageField(), '{Enter}'),
   typeSize: (size: string): Promise<void> => typedOver(sizeField(), size),
+  rubOutSize: (): Promise<void> => userEvent.clear(sizeField()),
   go: (): Promise<void> => userEvent.click(goButton()),
   tabToGo: async (): Promise<void> => {
     await userEvent.tab();

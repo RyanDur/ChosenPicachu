@@ -290,8 +290,8 @@ const lookupsWithAReason = [
   // the measured fold is an old way the Accordions tab shows, measuring the text its panel holds, and the page shows
   // the file whole
   'src/pages/Demos/Accordions/MeasuredPanel.tsx',
-  // a send whose page is clamped writes the clamped page into the field the reader typed in; the key holds across the
-  // send to keep the focus there
+  // a send writes the page and size it sent back into the fields the reader typed in (a page past the end clamped, an
+  // empty size filled); the form keeps its key across its own send so the focus stays
   'src/pages/Gallery/PageControl/PageControl.tsx'
 ];
 

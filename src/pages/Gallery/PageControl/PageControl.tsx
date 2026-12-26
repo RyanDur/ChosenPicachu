@@ -11,8 +11,9 @@ import './PageControl.css';
 const inputNamed = (form: HTMLFormElement, name: string): Maybe<HTMLInputElement> =>
   maybe(form.elements.namedItem(name)).mBind(field => field instanceof HTMLInputElement ? some(field) : nothing());
 
-const numberIn = (field: HTMLInputElement): Maybe<number> =>
-  maybe(field.valueAsNumber, number => not(Number.isNaN(number)));
+const numberSent = (sent: FormData, name: string): Maybe<number> => maybe(sent.get(name))
+  .mBind(typed => typeof typed === 'string' && typed.trim() !== '' ? some(Number(typed)) : nothing())
+  .mBind(number => maybe(number, read => not(Number.isNaN(read))));
 
 export const PageControl = () => {
   const {pagination, 'gallery-page': page, 'gallery-size': size, keep} = useGallery();
@@ -24,12 +25,11 @@ export const PageControl = () => {
 
   const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const pageField = inputNamed(event.currentTarget, 'gallery-page');
-    const sizeField = inputNamed(event.currentTarget, 'gallery-size');
-    const sizeChosen = sizeField.mBind(numberIn).orElse(size);
-    const pageSent = pages.withinTheEnd(pageField.mBind(numberIn).orElse(page), sizeChosen, pagination);
-    pageField.map(field => numberField.shows(field, pageSent));
-    sizeField.map(field => numberField.shows(field, sizeChosen));
+    const sent = new FormData(event.currentTarget);
+    const sizeChosen = numberSent(sent, 'gallery-size').orElse(size);
+    const pageSent = pages.withinTheEnd(numberSent(sent, 'gallery-page').orElse(page), sizeChosen, pagination);
+    inputNamed(event.currentTarget, 'gallery-page').map(field => numberField.shows(field, pageSent));
+    inputNamed(event.currentTarget, 'gallery-size').map(field => numberField.shows(field, sizeChosen));
     keep({'gallery-page': pageSent, 'gallery-size': sizeChosen},
       {preventScrollReset: false, state: keptForm.across('pages', formKey)});
   };

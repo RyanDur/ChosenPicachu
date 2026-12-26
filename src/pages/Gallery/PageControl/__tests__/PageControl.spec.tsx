@@ -95,6 +95,17 @@ describe('The page controls', () => {
     await waitFor(() => expect(pageControl.pageField()).toHaveValue(4));
   });
 
+  test('a size rubbed out and sent shows the address\'s size again', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-size=16`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.rubOutSize();
+
+    await pageControl.go();
+
+    await waitFor(() => expect(pageControl.sizeField()).toHaveValue(16));
+  });
+
   test('a page sent with Enter keeps the focus in the page field, and Back leaves it unfocused', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp cameFrom={`${Paths.artGallery}?gallery-page=2`} at={`${Paths.artGallery}?gallery-page=3`}/>);
