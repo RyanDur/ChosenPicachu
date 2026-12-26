@@ -104,6 +104,20 @@ describe('chosen/named-breakpoints', () => {
       .toEqual([expect.stringMatching(/60ch\) is in ch.*write it in em\b/)]);
   });
 
+  it('should name the stray bound of a range whose other bound is in px, in the same run', async () => {
+    expect(await lineWarnings('@media (38em < width <= 1100px) {}')).toEqual([
+      expect.stringContaining('write (38em < width <= 68.75em)'),
+      expect.stringContaining('38em is not a named breakpoint')
+    ]);
+  });
+
+  it('should name what a breakpoint in px becomes in em when spacing.css does not name it', async () => {
+    expect(await lineWarnings('@media (width <= 1000px) {}')).toEqual([
+      expect.stringContaining('write (width <= 62.5em)'),
+      expect.stringContaining('62.5em is not a named breakpoint')
+    ]);
+  });
+
   it('should refuse a height in px that spacing.css does not name', async () => {
     expect(await lineWarnings('@media (height <= 610px) {}')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
   });
