@@ -32,6 +32,8 @@ type OnTheBoard = OnASquare & {
   promotes: () => boolean;
   isInCheck: () => boolean;
   cameFrom: () => Maybe<Square>;
+  focusKey: () => string;
+  takesTheFocus: () => boolean;
 };
 
 export type Voice = {
@@ -67,7 +69,7 @@ export type Game = {
   readonly lastHappening: Happening;
 };
 
-export type SentFocus = {readonly square: Square; readonly times: number};
+export type SentFocus = {readonly square: Square; readonly timesTo: Readonly<Partial<Record<Square, number>>>};
 
 export type StillBoard = {readonly position: Position; readonly ended: Maybe<Ending>};
 
@@ -129,8 +131,16 @@ const comeBackTo = ({moves, ending, judge}: Opened): Game => {
 const broughtTo = ({place, judge, sentTo}: Game, soFar: SoFar): Game =>
   ({...comeBackTo({...soFar, judge}), place, sentTo});
 
-const sendsFocus = ({sentTo}: Game, square: Square): SentFocus =>
-  ({square, times: maybe(sentTo).map(({times}) => times).orElse(0) + 1});
+const timesSentTo = (sentTo: Maybe<SentFocus>, square: Square): Maybe<number> =>
+  sentTo.mBind(({timesTo}) => maybe(timesTo[square]));
+
+const sendsFocus = ({sentTo}: Game, square: Square): SentFocus => ({
+  square,
+  timesTo: {
+    ...maybe(sentTo).map(({timesTo}) => timesTo).orElse({}),
+    [square]: timesSentTo(maybe(sentTo), square).orElse(0) + 1
+  }
+});
 
 const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappening, {
   turnedAway: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}}),
@@ -144,7 +154,8 @@ const takesThePawnBack = (played: Game): Pick<Game, 'place' | 'sentTo'> => maybe
 
 const changed = reducers.from<Game, Change>({
   placeMoved: (played, {to}): Game => ({...played, place: to}),
-  placeStepped: (played, {to}): Game => ({...played, place: to, sentTo: sendsFocus(played, to)}),
+  placeStepped: (played, {to}): Game =>
+    to === played.place ? played : {...played, place: to, sentTo: sendsFocus(played, to)},
   slid: (played): Game => ({...played, movedHere: undefined}),
   picked: (played, {square}): Game =>
     ({...played, place: square, picked: square, lastHappening: {type: 'pickedUp', square}}),
@@ -398,7 +409,9 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
         offer: () => offer,
         promotes: () => promotes,
         isInCheck: () => isInCheck,
-        cameFrom: () => maybe(movedHere.find(({to}) => to === square)).map(({from}) => from)
+        cameFrom: () => maybe(movedHere.find(({to}) => to === square)).map(({from}) => from),
+        focusKey: () => timesSentTo(maybe(played.sentTo), square).map(times => `${square} sent ${times}`).orElse(square),
+        takesTheFocus: () => maybe(played.sentTo).map(sent => sent.square === square).orElse(false)
       };
     }
   };

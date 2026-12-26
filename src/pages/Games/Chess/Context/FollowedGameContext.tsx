@@ -66,6 +66,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
     typed: line.typed,
     sendWaits,
     canBeSent,
+    linesSent: line.linesSent,
     notSaid: saying.whyNot(line).map(notSaid.said).orElse(''),
     types: (words: string) => dispatch(following.lineTyped({asked: {id, player}, typed: words})),
     says

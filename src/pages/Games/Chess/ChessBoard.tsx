@@ -1,5 +1,5 @@
 import {FC, KeyboardEvent} from 'react';
-import {maybe, not, nothing} from '@ryandur/sand';
+import {not, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
 import {game, Offer, pieces, Square, squares} from './model';
 import {useChessGame} from './Context';
@@ -19,7 +19,7 @@ const offerLook: Readonly<Record<Offer, string>> = {
 
 export const ChessBoard: FC = () => {
   const {kind, played, reading, hasCaughtUp, pieceSlid, dispatch} = useChessGame();
-  const {place, sentTo} = played;
+  const {place} = played;
   const playedHere = gameSetUp.isPlayedHere(kind);
   const mayMove = gameSetUp.mayMove(kind, reading, hasCaughtUp);
   const takesAPress = playedHere || mayMove;
@@ -43,9 +43,7 @@ export const ChessBoard: FC = () => {
       const onTheSquare = reading.on(square);
       const asksWhatItBecomes = takesAPress && onTheSquare.promotes();
       const slide = pieceSlide(onTheSquare.cameFrom(), square);
-      const sent = maybe(sentTo).mBind(focus => maybe(focus.square === square ? focus : undefined));
-      return <button type="button" key={sent.map(({times}) => `${square} sent ${times}`).orElse(square)}
-        autoFocus={sent.map(() => true).orElse(false)}
+      return <button type="button" key={onTheSquare.focusKey()} autoFocus={onTheSquare.takesTheFocus()}
         className={classes.of('chess-square borderless wood-focus-ringed', squareWood.on(square),
           square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
           onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}

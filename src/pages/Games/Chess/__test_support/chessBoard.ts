@@ -4,6 +4,7 @@ import {computeAccessibleName} from 'dom-accessibility-api';
 import {is, maybe, not} from '@ryandur/sand';
 
 const pressesBeforeGivingUp = 100;
+const squaresAlongAnEdge = 8;
 
 const found = (): Promise<HTMLElement> => screen.findByRole('group', {name: 'The board'});
 
@@ -62,6 +63,12 @@ const tabInto = async (): Promise<void> => tabbedInto(await found(), pressesBefo
 
 const step = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): Promise<void> => {
   await userEvent.keyboard(`{${key}}`);
+};
+
+const withTheFocus = (): Element | null => document.activeElement;
+
+const stepToTheEdge = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): Promise<void> => {
+  await userEvent.keyboard(`{${key}}`.repeat(squaresAlongAnEdge));
 };
 
 const stepHolding = async (modifier: 'Alt' | 'Control' | 'Meta', key: 'ArrowLeft' | 'ArrowRight'): Promise<void> => {
@@ -219,5 +226,6 @@ export const chessBoard = {
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
   bringThePositionUpThreeTimes, claimIfAny, saidUnderTheBoard, movesCard, playedMove, focusIsInTheMoves,
   tabIntoTheMoves, moveKey, pointAtMove, pointAwayFromMove, pressMove, wordsOfTheMove,
-  tabInto, step, stepHolding, enter, escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
+  tabInto, withTheFocus, step, stepToTheEdge, stepHolding, enter, escape, press, pressInTurn, pressAndSlideOff,
+  tabOut, tabBack
 };

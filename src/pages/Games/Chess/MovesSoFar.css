@@ -1,6 +1,4 @@
 .moves-so-far {
-  --moves-head: calc(var(--text-caption) * var(--caption-leading) + 2 * var(--base-x-0_75) + var(--hairline));
-
   position: relative;
   flex: 0 1 auto;
   min-block-size: 6.4rem;
@@ -8,11 +6,9 @@
   overflow: auto;
   display: flex;
   flex-direction: column-reverse;
-  scroll-padding-block-start: var(--moves-head);
-
-  &.following { scroll-snap-type: block mandatory; }
 
   @media (pointer: coarse) {
+    --moves-head: calc(var(--text-caption) * var(--caption-leading) + 2 * var(--base-x-0_75) + var(--hairline));
     --moves-in-view: 1;
 
     min-block-size: calc(var(--moves-head) + var(--moves-in-view) * var(--finger-reach) + 2 * var(--hairline));
@@ -53,10 +49,7 @@
     @media (pointer: coarse) { padding-block: 0; }
   }
 
-  .move-written:has(> [aria-current]) {
-    scroll-initial-target: nearest;
-    scroll-snap-align: start;
-  }
+  .move-written:has(> [aria-current="true"]) { scroll-initial-target: nearest; }
 
   .moves-listed > :first-child { --words-beside: block-end; }
 
