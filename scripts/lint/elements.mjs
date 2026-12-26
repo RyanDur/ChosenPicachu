@@ -201,14 +201,15 @@ const staysOpen = popover => {
  * @param {string} name
  * @returns {any}
  */
-const propertyOf = (node, name) =>
-  node.properties.find(property => property.type === 'Property' && property.key.name === name);
+const propertyOf = (node, name) => node.properties.find(property =>
+  property.type === 'Property' && (property.key.name === name || property.key.value === name));
 
 /**
  * @param {any} popover
  * @returns {boolean}
  */
-const opensAuto = popover => popover.value.type === 'Literal' && popover.value.value !== 'manual';
+const opensAuto = popover => not(['ObjectExpression', 'ArrayExpression'].includes(popover.value.type)) &&
+  not(popover.value.type === 'Literal' && popover.value.value === 'manual');
 
 /** @type {import('eslint').Rule.RuleModule} */
 const popoverClosesWithHistory = {
