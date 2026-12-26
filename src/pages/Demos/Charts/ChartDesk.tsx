@@ -24,6 +24,7 @@ import {Pie} from './Pie';
 import './ChartDesk.css';
 import {DemoButton} from '@pages/Demos/DemoButton';
 
+// owed: a link takes no autoFocus, so this walk stays until Ryan rules on code that moves the focus
 const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
   maybe(pressed.closest('li'))
     .mBind(removed => maybe(removed.parentElement))
