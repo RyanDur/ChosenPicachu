@@ -1,7 +1,7 @@
 import {actions} from '@components/store';
 type Armed = {readonly type: 'armed'; readonly at: number};
 type Disarmed = {readonly type: 'disarmed'};
-type Lifted = {readonly type: 'lifted'; readonly at: number; readonly pointer: number};
+type Lifted = {readonly type: 'lifted'; readonly at: number; readonly pointer: number; readonly height: number};
 type Swapped = {readonly type: 'swapped'; readonly held: number; readonly to: number; readonly pointer: number};
 type Released = {readonly type: 'released'};
 type Settled = {readonly type: 'settled'};

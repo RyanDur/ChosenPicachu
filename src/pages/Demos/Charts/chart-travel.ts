@@ -8,15 +8,19 @@ export type ChartTravelState = {
   readonly armed: Maybe<number>;
   readonly aloft: Maybe<number>;
   readonly pointerYAtLastSeat: number;
+  readonly heldHeight: number;
   readonly pushed: Pushed;
 };
 
-const initial: ChartTravelState = {armed: nothing(), aloft: nothing(), pointerYAtLastSeat: 0, pushed: {}};
+const initial: ChartTravelState = {
+  armed: nothing(), aloft: nothing(), pointerYAtLastSeat: 0, heldHeight: 0, pushed: {}
+};
 
 const reduce = reducers.from<ChartTravelState, ChartTravelChange>({
   armed: (travel, {at}): ChartTravelState => ({...travel, armed: some(at)}),
   disarmed: (travel): ChartTravelState => ({...travel, armed: nothing()}),
-  lifted: (travel, {at, pointer}): ChartTravelState => ({...travel, pointerYAtLastSeat: pointer, aloft: some(at)}),
+  lifted: (travel, {at, pointer, height}): ChartTravelState =>
+    ({...travel, pointerYAtLastSeat: pointer, heldHeight: height, aloft: some(at)}),
   swapped: (travel, {held, to, pointer}): ChartTravelState => ({
     ...travel,
     pointerYAtLastSeat: pointer,
