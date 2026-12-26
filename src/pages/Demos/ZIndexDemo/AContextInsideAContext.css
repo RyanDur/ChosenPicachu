@@ -1,5 +1,4 @@
 .context-inside {
-    .nesting-steps { container-type: inline-size; }
 
     .nesting-drawing.isolating {
         .card-a {

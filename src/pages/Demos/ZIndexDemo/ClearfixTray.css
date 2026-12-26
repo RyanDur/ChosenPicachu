@@ -54,10 +54,6 @@
         padding-block-start: var(--base-x-2);
     }
 
-    .lost-height-steps {
-        container-type: inline-size;
-    }
-
     .lost-height-code {
         display: grid;
         gap: var(--base-x-1_5);

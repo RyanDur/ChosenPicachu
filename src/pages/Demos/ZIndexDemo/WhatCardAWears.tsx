@@ -7,7 +7,6 @@ import {useControls} from '../Controls';
 import {inOrder, Worn} from '../ReaderSettings';
 import {TheList} from './TheList';
 import './ZIndexDemo.css';
-import './WhatCardAWears.css';
 
 type Wearing = {words: string; story: string; whereWeMeetIt: string; rule: string; wornAs: string};
 
@@ -75,9 +74,9 @@ export const WhatCardAWears: FC = () => {
   const formsAContext = worn !== 'nothing';
 
   return <Exhibit name="What card A wears">
-    <figure className="what-card-a-wears code-beside-drawing field">
+    <figure className="code-beside-drawing field">
       <p className="caption uppercase" aria-hidden="true">Card A wears</p>
-      <section className="card-a-wears">
+      <section>
         <PillGlider label="Card A wears" name="wears" choices={choices} chosen={worn}
           onChosen={wears => change({wears})}/>
       </section>
