@@ -3,6 +3,7 @@ import {waitFor} from '@testing-library/react';
 import {heldHandles} from '../__test_support';
 
 const buysFirst = ['lookback', 'buys', 'trades'];
+const lookbackPastTrades = ['trades', 'lookback', 'buys'];
 const everyHeader = heldHandles.arrived;
 
 describe('a resize handle held by a pointer', () => {
@@ -18,12 +19,12 @@ describe('a resize handle held by a pointer', () => {
     await waitFor(() => expect(heldHandles.told()).toHaveTextContent('trades'));
   });
 
-  it('keeps its hold after a column move that leaves it the pointer', async () => {
+  it('keeps its hold when a column move leaves its header in place', async () => {
     const {redrawn} = heldHandles.shown();
     redrawn(heldHandles.arrived, everyHeader);
     await heldHandles.hold('trades');
 
-    redrawn(buysFirst, everyHeader);
+    redrawn(lookbackPastTrades, everyHeader);
     await heldHandles.widenByKey('trades');
 
     expect(heldHandles.told()).toBeEmptyDOMElement();

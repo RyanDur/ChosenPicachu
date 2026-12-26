@@ -34,8 +34,8 @@ globalThis.AnimationEvent ??= class extends Event {
   readonly elapsedTime = 0;
   readonly pseudoElement = '';
 };
-/* eslint-disable tests/no-double-of-ours -- jsdom lacks these; pointer capture is kept as the platform keeps it,
-   the rest are inert */
+/* eslint-disable tests/no-double-of-ours -- jsdom lacks these; pointer capture is kept until it is released,
+   where the platform also drops it when the element leaves the page; the rest are inert */
 const capturedPointers = new WeakMap<Element, Set<number>>();
 const pointersCapturedBy = (element: Element): Set<number> =>
   capturedPointers.get(element) ?? capturedPointers.set(element, new Set()).get(element) ?? new Set();
