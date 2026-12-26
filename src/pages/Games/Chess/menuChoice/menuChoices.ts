@@ -1,10 +1,9 @@
 import {actions, reducers} from '@components/store';
-import {Side} from '../model';
 
 export type Chosen =
   | {readonly type: 'claimsADraw'}
   | {readonly type: 'agreesADraw'}
-  | {readonly type: 'resigns'; readonly side: Side}
+  | {readonly type: 'resigns'}
   | {readonly type: 'offersADraw'}
   | {readonly type: 'resignsOnline'}
   | {readonly type: 'playsAgain'};

@@ -36,7 +36,7 @@ export const GameMenu: FC = () => {
   const runs = (chose: Chosen): void => unions.caseOf(chose, {
     claimsADraw: (): void => dispatch(game.drawClaimed()),
     agreesADraw: (): void => dispatch(game.drawAgreed()),
-    resigns: ({side}): void => dispatch(game.ended({ending: {type: 'resigned', side}})),
+    resigns: (): void => dispatch(game.resigned(played)),
     offersADraw: (): void => draw.offers(),
     resignsOnline: (): void => resigns(),
     playsAgain
@@ -67,7 +67,7 @@ export const GameMenu: FC = () => {
         </Entry>
         <Entry>
           <Item {...closesTheGameMenu} className="sub-title"
-            onClick={chooses({type: 'resigns', side: game.turn(played)})}>{pieces.sideNamed(game.turn(played))} resigns</Item>
+            onClick={chooses({type: 'resigns'})}>{pieces.sideNamed(game.turn(played))} resigns</Item>
         </Entry>
       </>}
       {draw.mayOffer && not(isResigning) && <Entry>
