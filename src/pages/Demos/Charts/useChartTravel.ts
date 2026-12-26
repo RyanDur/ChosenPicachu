@@ -68,9 +68,9 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
     }
   };
 
-  const settled = ({target, currentTarget}: AnimationEvent<HTMLElement>) => {
+  const settled = (at: number) => ({target, currentTarget}: AnimationEvent<HTMLElement>) => {
     // the gate opens in the slide's own step, so a dragover at continuous priority can't outrun it
-    if (target === currentTarget) flushSync(() => dispatch(chartTravelChange.settled()));
+    if (target === currentTarget) flushSync(() => dispatch(chartTravelChange.settled({at})));
   };
 
   return {isArmed, arm, disarm, dress, lift, travel, release, keys, settled};
