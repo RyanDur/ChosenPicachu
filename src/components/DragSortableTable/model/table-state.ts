@@ -94,7 +94,7 @@ const measure = (state: TableState, widths: ColumnWidths, floors: ColumnWidths):
 const awaken = (
   {sharesAsked: _answered, ...state}: TableState, widths: ColumnWidths, floors: ColumnWidths
 ): TableState =>
-  has(state.widths) ? {...state, floors} : measure(state, widths, floors);
+  has(state.widths) ? {...state, floors} : measure(forget(state), widths, floors);
 
 const askForShares = (state: TableState): TableState => has(state.widths) ? state : {...state, sharesAsked: true};
 
@@ -114,7 +114,7 @@ const takeFloors = (state: TableState, floors: ColumnWidths): TableState =>
   widthsOf(state).mBind(held => linkAwaitsFloors(state) ? some(give(state, held, floors)) : nothing())
     .orElse({...state, floors});
 
-const forget = ({widths: _forgotten, ...state}: TableState): TableState => state;
+const forget = ({widths: _forgotten, linkAwaitsFloors: _dropped, ...state}: TableState): TableState => state;
 
 const widthsOf = ({widths}: TableState): Maybe<ColumnWidths> => maybe(widths);
 

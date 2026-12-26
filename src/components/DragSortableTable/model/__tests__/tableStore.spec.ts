@@ -53,6 +53,18 @@ describe('the table store', () => {
     expect(widths(store.state)).toEqual([35, 35, 30]);
   });
 
+  test('a link the address forgot before the floors came leaves the reader\'s own shares to later floors', () => {
+    const store = tableStore();
+    store.dispatch(tableActions.widthsGiven({widths: columnShares(40, 30), floors: noFloors}));
+    store.dispatch(tableActions.widthsForgotten());
+    store.dispatch(tableActions.awoken({widths: columnShares(40, 30), floors: {trades: 20}}));
+    store.dispatch(tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 2}));
+
+    store.dispatch(tableActions.floorsMeasured({floors: {trades: 45}}));
+
+    expect(widths(store.state)).toEqual([42, 28, 30]);
+  });
+
   test('floors measured while the table holds no shares leave the style sheet\'s widths standing', () => {
     const store = tableStore();
 
