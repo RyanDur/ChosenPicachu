@@ -40,7 +40,7 @@ export const bannerWindowsEdge = (page: Page) => {
       await dismissOf(words).focus();
       await page.keyboard.press('Enter');
     },
-    wheelsSaveOutOfView: async (): Promise<void> => {
+    wheelsThePageDown: async (): Promise<void> => {
       await inTheWindow.pointsBesideWhatItHolds(page, exhibit);
       await wheelsTheDocumentDown(page, 500);
       await inTheWindow.pointsBesideWhatItHolds(page, exhibit);
