@@ -4,13 +4,13 @@ import {Column, DraggableColumn, DragSortable, Headers, ResizeHandle, useDragSor
 import {ColumnWidths, measures, tableActions} from '@components/DragSortableTable/model';
 import {useTableMeasures} from '../useTableMeasures';
 
-const nameWidths: Readonly<Record<string, number>> = {trades: 80};
+const handleWidths: Readonly<Record<string, number>> = {trades: 101};
 
 const HeadersReported: FC<{readonly reporting: readonly string[]}> = ({reporting}) => {
   const {measure} = useTableMeasures();
   useEffect(() => reporting.forEach(column => {
     measure(measures.ofHeader({column, size: {width: 100, padded: 20, borders: 0}}));
-    measure(measures.ofName({column, width: maybe(nameWidths[column]).orElse(0)}));
+    measure(measures.ofControl({column, control: 'resize', width: maybe(handleWidths[column]).orElse(0)}));
   }), [reporting, measure]);
   return null;
 };

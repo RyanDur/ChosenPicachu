@@ -11,7 +11,6 @@ export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, cla
     .orElse(tableReads.unknownColumn(column));
   const width = useTableRead(tableReads.widthOfColumn(column));
   const measuredHeader = useSelfMeasured(selfMeasures.header, column);
-  const measuredName = useSelfMeasured(selfMeasures.name, column);
 
   return <th {...th} ref={measuredHeader}
     data-column={column}
@@ -20,7 +19,7 @@ export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, cla
     aria-label={data.label}
     aria-sort={sorted}
     style={{'--share': width.map(shares.width).orElse(undefined)}}>
-    <span ref={measuredName} className="ellipsis">{data.label}</span>
+    <span className="ellipsis">{data.label}</span>
     {children}
   </th>;
 };
