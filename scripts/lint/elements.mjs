@@ -188,13 +188,30 @@ const attributeOf = (node, name) =>
   node.attributes.find(attribute => attribute.type === 'JSXAttribute' && attribute.name.name === name);
 
 /**
+ * @param {any} written
+ * @returns {any}
+ */
+const readThrough = written => ['TSAsExpression', 'TSSatisfiesExpression'].includes(written?.type)
+  ? readThrough(written.expression)
+  : written;
+
+/**
+ * @param {any} value
+ * @returns {boolean}
+ */
+const saysManual = value => {
+  const written = readThrough(value);
+  if (written?.type === 'Literal') return written.value === 'manual';
+  return written?.type === 'TemplateLiteral' && written.expressions.length === 0 &&
+    written.quasis[0].value.cooked === 'manual';
+};
+
+/**
  * @param {any} popover
  * @returns {boolean}
  */
-const staysOpen = popover => {
-  const written = popover.value?.type === 'JSXExpressionContainer' ? popover.value.expression : popover.value;
-  return written?.type === 'Literal' && written.value === 'manual';
-};
+const staysOpen = popover =>
+  saysManual(popover.value?.type === 'JSXExpressionContainer' ? popover.value.expression : popover.value);
 
 /**
  * @param {any} node
@@ -209,7 +226,7 @@ const propertyOf = (node, name) => node.properties.find(property =>
  * @returns {boolean}
  */
 const opensAuto = popover => not(['ObjectExpression', 'ArrayExpression'].includes(popover.value.type)) &&
-  not(popover.value.type === 'Literal' && popover.value.value === 'manual');
+  not(saysManual(popover.value));
 
 /**
  * @param {import('eslint').Rule.RuleContext} context
