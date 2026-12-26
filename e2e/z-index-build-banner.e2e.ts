@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {bannerWindowsEdge, hydration, siteFrame} from './__test_support';
+import {bannerWindowsEdge, documentScrollY, hydration, siteFrame, twoFramesLater} from './__test_support';
 
 const address = 'demos/z-index/lets-build-this-feature/';
 
@@ -248,6 +248,22 @@ test('closing a banner by keyboard moves the focus to the next banner’s ×', a
   await exhibit.dismissesByKeyboardThe('Saved.');
 
   await expect(exhibit.dismissOf('Copied.')).toBeFocused();
+});
+
+test('closing the last banner with the mouse leaves the page where the reader scrolled it', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+  await exhibit.wheelsSaveOutOfView();
+  await expect(exhibit.save).not.toBeInViewport();
+  const scrolled = await documentScrollY(page);
+
+  await exhibit.dismissesThe('Saved.');
+
+  await expect(exhibit.news).toHaveCount(0);
+  await twoFramesLater(page);
+  expect(await documentScrollY(page)).toBe(scrolled);
 });
 
 test('after a banner closed by keyboard and the list emptied, Save keeps the focus as new banners open', async ({page}) => {

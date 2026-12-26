@@ -2,7 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {boxOf, type Box} from './box';
 import {drawingReads} from './drawing-reads';
 import {inTheWindow} from './in-the-window';
-import {wheelsAway} from './scrolling';
+import {wheelsAway, wheelsTheDocumentDown} from './scrolling';
 
 const boxesOf = async (shown: Locator): Promise<Box[]> => Promise.all((await shown.all()).map(item => boxOf(item)));
 
@@ -39,6 +39,11 @@ export const bannerWindowsEdge = (page: Page) => {
     dismissesByKeyboardThe: async (words: string): Promise<void> => {
       await dismissOf(words).focus();
       await page.keyboard.press('Enter');
+    },
+    wheelsSaveOutOfView: async (): Promise<void> => {
+      await wheelsTheDocumentDown(page, 500);
+      await wheelsTheDocumentDown(page, 500);
+      await wheelsTheDocumentDown(page, 500);
     },
     savesByKeyboard: async (): Promise<void> => {
       await save.focus();
