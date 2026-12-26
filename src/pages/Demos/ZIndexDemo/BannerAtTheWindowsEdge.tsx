@@ -266,7 +266,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
     keep,
     without
   } = useDecodedSearchParams(theSettings);
-  const [{banners}, dispatch] = useReducer(edgeBanners.reduce, edgeBanners.initial);
+  const [banners, dispatch] = useReducer(edgeBanners.reduce, edgeBanners.initial);
   if (not(has(goes)) && has(banners)) dispatch(edgeBannerChange.emptied());
   const chosen = theBannerChosen({lands, from, goes, room}, banners);
   const bannerId = useId();

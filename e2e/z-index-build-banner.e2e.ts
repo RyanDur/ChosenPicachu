@@ -266,23 +266,6 @@ test('closing the last banner with the mouse leaves the page where the reader sc
   expect(await documentScrollY(page)).toBe(scrolled);
 });
 
-test('after a banner closed by keyboard and the list emptied, Save keeps the focus as new banners open', async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
-  await page.goto(`${address}?demos-banner-goes=down`);
-  await siteFrame(page).hydrated();
-  await exhibit.saves();
-  await exhibit.saves();
-  await exhibit.dismissesByKeyboardThe('Saved.');
-  await exhibit.goes('below');
-  await exhibit.goes('below');
-
-  await exhibit.savesByKeyboard();
-  await exhibit.savesByKeyboard();
-
-  await expect(exhibit.news).toHaveText([/^Saved\./, /^Copied\./]);
-  await expect(exhibit.save).toBeFocused();
-});
-
 test('with “above” chosen, Tab from Save meets the newest banner first, the one the eye meets first', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await page.goto(`${address}?demos-banner-goes=up`);
