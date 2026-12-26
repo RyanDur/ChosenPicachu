@@ -1,4 +1,4 @@
-import {is, maybe, not} from '@ryandur/sand';
+import {has, is, maybe, not} from '@ryandur/sand';
 import {existsSync, readFileSync} from 'node:fs';
 import {join, relative} from 'node:path';
 
@@ -150,6 +150,13 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
    * @param {string} inEm
    */
   widthInPx: (feature, inEm) => `${feature} is in px, so a reader's larger text never moves it; write ${inEm}`,
+  /**
+   * @param {string} feature
+   * @param {string} inEm
+   * @param {string[]} listedInEm
+   */
+  ownWidthInPx: (feature, inEm, listedInEm) => `${feature} is in px, so a reader's larger text never moves it; write ${inEm}, `
+    + `and list it as ${listedInEm.join(' and ')} in stylelint.config.cjs`,
   /** @param {string} feature */
   widthInCh: feature =>
     `${feature} is in ch, which changes with the font where em follows only the reader's text size; write it in em`,
@@ -334,7 +341,12 @@ const namedBreakpointsRule = (primary, {
     .map(namedBreakpointsMessages.unreadable)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   queries.forEach(query => sizeFeaturesIn(query).filter(isAWidthInPx(query))
-    .map(feature => namedBreakpointsMessages.widthInPx(feature, pxAsEm(feature)))
+    .map(feature => {
+      const listedInPx = measuresIn(feature).filter(found => ownBreakpoints.includes(found));
+      return has(listedInPx)
+        ? namedBreakpointsMessages.ownWidthInPx(feature, pxAsEm(feature), listedInPx.map(pxAsEm))
+        : namedBreakpointsMessages.widthInPx(feature, pxAsEm(feature));
+    })
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   queries.forEach(query => sizeFeaturesIn(query).filter(isAWidthInCh(query))
     .map(namedBreakpointsMessages.widthInCh)
