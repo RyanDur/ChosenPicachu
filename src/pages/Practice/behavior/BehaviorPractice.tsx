@@ -255,14 +255,14 @@ export const BehaviorPractice: FC = () =>
       the four reasons the rules for components give: <a className="signpost" href={repository.file('.claude/rules/components.md')}>“A <code className="monospaced">useRef</code> is
         allowed only (1) to hold a <code className="monospaced">dialog</code> shown as a modal, to show it
         with <code className="monospaced">showModal()</code> or to close it when the page removes it, (2) to read the
-        element’s own details, such as its measured size, when nothing else gives them, such as an event, (3) to show a
-        popover the site raises with no invoker, by <code className="monospaced">showPopover()</code>, or (4) to show
-        a <code className="monospaced">dialog</code> that is not modal, by <code className="monospaced">show()</code>,
-        where a tutorial’s sample calls it, so the page runs what the sample shows.”</a> The list itself
-      names the files that hold a <code className="monospaced">useRef</code> today, each with its reason. A callback
-      ref, such as <code className="monospaced">Modal</code>’s or the banner’s, is a function the lint does not read, so
-      it needs no place on the list, and the review holds it to the same four reasons. The feedback dialog needs no ref
-      of its own: its buttons open and close it with invoker commands, the fallback above finds it from the click that
-      closes it, and <code
+        element’s own details, such as its measured size, when nothing else gives them, such as an event, (3) to show or
+        hide a popover that no attribute opens in every browser, by <code className="monospaced">showPopover()</code>, <code className="monospaced">hidePopover()</code> or <code className="monospaced">togglePopover()</code>,
+        or (4) to show a <code className="monospaced">dialog</code> that is not modal,
+        by <code className="monospaced">show()</code>, where a tutorial’s sample calls it, so the page runs what the
+        sample shows.”</a> The list itself names the files that hold a <code className="monospaced">useRef</code> today,
+      each with its reason. A callback ref, such as <code className="monospaced">Modal</code>’s or the banner’s, is a
+      function the lint does not read, so it needs no place on the list, and the review holds it to the same four
+      reasons. The feedback dialog needs no ref of its own: its buttons open and close it with invoker commands, the
+      fallback above finds it from the click that closes it, and <code
       className="monospaced">Modal</code>’s ref closes it when the page removes it.</p>
   </>;
