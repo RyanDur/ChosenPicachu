@@ -1,6 +1,7 @@
 import {FC, SubmitEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
+import {useChallenge} from './challenging';
 import {clockFieldLook} from './clockFieldLook';
 import {useListedFriends} from './friends';
 import {playersOnLichess, usePlayer} from './lichess';
@@ -16,6 +17,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const {names, wantsTheList} = useListedFriends();
   const {players} = useNewGame();
   const {friend, types, leavesTheField} = useNewGameFriend();
+  const {choosesAnotherGame} = useChallenge();
   const {signedInAs} = usePlayer();
   const against = useAgainst();
   const isSignedIn = useHydrated() && signedInAs().map(() => true).orElse(false);
@@ -24,6 +26,10 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const entered = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
     if (isSignedIn) onEntered();
+  };
+  const typesOver = (name: string): void => {
+    if (against === 'friend' && not(has(name.trim()))) choosesAnotherGame();
+    types(name);
   };
   const field = <>
     <label className="friend-label caption" htmlFor={id}>Friend</label>
@@ -34,7 +40,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
       maxLength={playersOnLichess.longestName}
       required enterKeyHint="send" disabled={not(isOpen)}
       aria-describedby={needsSigningIn ? signInFirstId : undefined}
-      value={friend} onChange={event => types(event.currentTarget.value)}
+      value={friend} onChange={event => typesOver(event.currentTarget.value)}
       onFocus={wantsTheList} onBlur={leavesTheField}/>
     <datalist id={namesId}>{names.map(name => <option key={name} value={name}/>)}</datalist>
   </>;

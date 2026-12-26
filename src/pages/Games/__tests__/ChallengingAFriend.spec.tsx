@@ -639,6 +639,15 @@ describe('a challenge that waits for a friend', () => {
     expect(await newGame.said()).toBe('');
   });
 
+  test('should let the challenge go when the friend’s name is cleared', async () => {
+    const {body} = await isWaitingFor();
+
+    await newGame.clearsTheFriend();
+
+    expect(await newGame.startHere()).toBeVisible();
+    expect(body.isLetGo()).toBe(true);
+  });
+
   test('should say so, and send nothing more, when the same friend is challenged again', async () => {
     const {body} = await isWaitingFor();
 

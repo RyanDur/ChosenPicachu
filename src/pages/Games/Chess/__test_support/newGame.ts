@@ -81,8 +81,8 @@ export const newGame = {
     within(await card()).getByRole('listbox', {hidden: true})
   ).queryAllByRole('option', {hidden: true}).map(name => name.getAttribute('value')),
   forFriend: async (name: string): Promise<void> => {
-    await userEvent.clear(await friendField());
-    await userEvent.type(await friendField(), name);
+    await userEvent.tripleClick(await friendField());
+    await userEvent.keyboard(name);
   },
   goesToTheFriendField: async (): Promise<void> => userEvent.click(await friendField()),
   leavesTheFriendField: (): Promise<void> => userEvent.tab(),
