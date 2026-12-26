@@ -132,11 +132,11 @@ const SizeRow: FC = () => {
 };
 
 const PageRow: FC = () => {
-  const {'gallery-page': page, pagination} = useGallery();
+  const {'gallery-page': page, 'gallery-size': size, pagination} = useGallery();
   const leftForThePage = whenLeftForThePage(usePageFocus());
   const address = useGalleryAddress();
   const fieldId = useId();
-  const shown = pages.shown(page, pagination);
+  const shown = pages.shown(page, size, pagination);
   const goTo = (to: number) => address.choose({'gallery-page': to}, scrolledToTheTop);
 
   return <>

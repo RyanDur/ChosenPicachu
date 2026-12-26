@@ -13,8 +13,10 @@ export const pages = {
   counted: (pagination: Maybe<Pagination>) => ({
     when: <T>(drawn: (totalPages: number) => T): T | null => last(pagination).map(drawn).orNull()
   }),
-  shown: (page: number, pagination: Maybe<Pagination>): number =>
-    pagination.map(({totalPages}) => Math.min(page, Math.max(totalPages, limits.firstPage))).orElse(page),
+  shown: (page: number, size: number, pagination: Maybe<Pagination>): number =>
+    pagination.mBind(answer => answer.limit === size ? some(answer.totalPages) : nothing())
+      .map(totalPages => Math.min(page, Math.max(totalPages, limits.firstPage)))
+      .orElse(page),
   withinTheEnd: (page: number, size: number, pagination: Maybe<Pagination>): number =>
     pagination.map(reachable)
       .map(works => Math.min(page, Math.max(Math.ceil(works / size), limits.firstPage)))
