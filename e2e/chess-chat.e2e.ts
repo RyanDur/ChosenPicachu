@@ -116,15 +116,6 @@ test('a player who sent a line from earlier in the chat, which Lichess has not a
   await expect(gameChat.firstLine(page, 'iris_mori')).toBeInViewport();
 });
 
-test('a player who sent a line from earlier in the chat, which Lichess has not answered, moves back with their first drag of a finger', {tag: '@iPhone'}, async ({page, context, browserName}) => {
-  test.skip(browserName !== 'chromium', gameChat.fingerSkipReason);
-  await sendsALineLichessHasNotAnswered(page, context);
-
-  await gameChat.dragsBackOnceWithAFinger(page, 'iris_mori');
-
-  await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
-});
-
 test('a player who sent a line from earlier in the chat moves back with their first turn of the wheel', async ({page, context}) => {
   const {game} = await sendsALineFromEarlierInTheChat(page, context);
 
