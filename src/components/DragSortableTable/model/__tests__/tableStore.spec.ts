@@ -43,6 +43,16 @@ describe('the table store', () => {
     expect(widths(store.state)).toEqual([35, 35, 30]);
   });
 
+  test('floors measured again, as when the window narrows, leave the shares a link was raised to', () => {
+    const store = tableStore();
+    store.dispatch(tableActions.widthsGiven({widths: columnShares(40, 30), floors: noFloors}));
+    store.dispatch(tableActions.floorsMeasured({floors: {trades: 35}}));
+
+    store.dispatch(tableActions.floorsMeasured({floors: {trades: 45}}));
+
+    expect(widths(store.state)).toEqual([35, 35, 30]);
+  });
+
   test('floors measured while the table holds no shares leave the style sheet\'s widths standing', () => {
     const store = tableStore();
 
