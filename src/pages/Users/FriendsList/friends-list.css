@@ -30,7 +30,6 @@
 
   .select-friend {
     width: 100%;
-    min-width: var(--base-x-15);
     height: var(--base-x-4);
     padding: 0;
     text-align: center;
