@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {anotherWindow, frameOf, market, pillSwitch, siteFrame, stillTables, stoppedClock} from './__test_support';
+import {anotherWindow, market, pillSwitch, siteFrame, stillTables, stoppedClock} from './__test_support';
 
 test('a reader of the still table in React finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
@@ -54,7 +54,7 @@ test('a reader of the still table in Vanilla who reloads the frame finds their c
   await vanilla.showOtherNumbers();
   await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
 
-  await frameOf(vanilla.shown).reload();
+  await vanilla.reloadsTheFrame();
 
   await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
   await expect(vanilla.shown).toBeVisible();
@@ -232,13 +232,10 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
 
   test(`a reader who opens a link to a number of the still table in ${build} reads it, and Tab lands on it`,
     async ({page}) => {
-      await market(page).answers();
-      await page.goto(`${address}&demos-pressed=five-minutes,vwap`);
-      await siteFrame(page).hydrated();
       const still = stillTables[world](page);
+      await still.followsALinkToANumber('five-minutes,vwap');
 
       await expect(still.whatAScreenReaderSays).toHaveText(vwapSaid);
-      await expect(still.shown).toBeVisible();
       await expect(still.numberAt('last 5 minutes', 'vwap')).not.toBeFocused();
       await still.section.focus();
       await page.keyboard.press('Tab');
@@ -300,10 +297,9 @@ test('a reader of the still table in Vanilla who reloads the frame finds the num
   await vanilla.numberAt('last 5 minutes', 'vwap').click();
   await expect(vanilla.whatAScreenReaderSays).toHaveText('A screen reader says: last 5 minutes, vwap, $97,405.66');
 
-  await frameOf(vanilla.shown).reload();
+  await vanilla.reloadsTheFrame();
 
   await expect(vanilla.whatAScreenReaderSays).toHaveText('A screen reader says: last 5 minutes, vwap, $97,405.66');
-  await expect(vanilla.shown).toBeVisible();
   await vanilla.section.focus();
   await page.keyboard.press('Tab');
   await expect(vanilla.numberAt('last 5 minutes', 'vwap')).toBeFocused();

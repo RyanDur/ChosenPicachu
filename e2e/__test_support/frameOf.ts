@@ -9,5 +9,21 @@ export const frameOf = (frame: Locator) => ({
     }
     element.addEventListener('load', () => loaded(), {once: true});
     element.contentWindow.location.reload();
-  }))
+  })),
+  // nothing on the page shows when the new frame has taken the page's choices
+  reloadUntilItHasThePagesChoices: (): Promise<void> =>
+    frame.evaluate(element => new Promise<void>((applied, refused) => {
+      const framed = element instanceof HTMLIFrameElement ? element.contentWindow : null;
+      if (!framed) {
+        return refused(new Error(`${element.tagName} is not a frame with a window to reload`));
+      }
+      const hearing = ({source, data}: MessageEvent) => {
+        if (source === framed && data?.type === 'readerChoseApplied') {
+          window.removeEventListener('message', hearing);
+          applied();
+        }
+      };
+      window.addEventListener('message', hearing);
+      framed.location.reload();
+    }))
 });

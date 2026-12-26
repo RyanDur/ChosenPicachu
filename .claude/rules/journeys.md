@@ -23,7 +23,7 @@ paths:
 - A script that only stages the scene, with nothing read back, stays: `addInitScript` sets the page up before it loads, and `exposeFunction` carries back only a stub's calls, such as a clipboard write, never the DOM or the browser's events.
 - These files keep a refused call for good, and only for the reason here. They are listed as `readsWithAReason`:
   - `hydration.ts` sends an event the browser never sends.
-  - `frameOf.ts` reloads a frame's document as Firefox's This Frame > Reload Frame does, from a menu Playwright cannot open.
+  - `frameOf.ts` reloads a frame's document as Firefox's This Frame > Reload Frame does, from a menu Playwright cannot open, and waits until the new frame says it has the page's choices, which nothing on the page shows.
   - `anotherWindow.ts` opens another window of the page's origin and posts a message from it into a frame, which no reader can do by hand.
   - `arrival.e2e.ts` reloads the entry the reader is on, because Playwright's own reload in Firefox opens the address anew.
   - `dragover-heard.ts` waits for the browser to fire dragover at the drop's target. Without one WebKit drops nothing, and nothing on the page shows it: the site's own list has no line for it, and the three-items window's events line prints only what its own items heard, so showing the list's would change the demo's words (the lead, 2026-12-05, on #813).
