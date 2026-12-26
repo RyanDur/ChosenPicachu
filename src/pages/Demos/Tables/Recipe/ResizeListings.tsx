@@ -330,7 +330,9 @@ const scriptPieces: Record<World, ReactNode> = {
         same widths. Going the other way, <code className="monospaced">giveShares</code> takes the shares in the address
         to the table’s store. The link may come from a wider window, so <code className="monospaced">give</code> first
         raises any column that is under its floor here. A link that arrives while a handle is asking for shares answers
-        the ask, so <code className="monospaced">give</code> drops it. When the address has no shares the store forgets
+        the ask, so <code className="monospaced">give</code> drops it. A link that comes before the floors are measured
+        is marked <code className="monospaced">linkAwaitsFloors</code>, so the first complete measures raise it once,
+        and later sizes change only the floors. When the address has no shares the store forgets
         its own, and the style sheet’s widths come back.</PieceNote>
     </Piece>
   </AnnotatedListing>,
@@ -383,7 +385,9 @@ const scriptPieces: Record<World, ReactNode> = {
         page the shares, and the page writes them into the address, so a copied link opens with the same widths. When
         the page sends shares, the frame gives them to the table’s store. The link may come from a wider window,
         so <code
-          className="monospaced">give</code> first raises any column that is under its floor here. When the page says
+          className="monospaced">give</code> first raises any column that is under its floor here. A link that comes
+        before the floors are measured is marked <code className="monospaced">linkAwaitsFloors</code>, so the first
+        complete measures raise it once, and later sizes change only the floors. When the page says
         the address has none, the store forgets its own, and the style sheet’s widths come back.</PieceNote>
     </Piece>
   </AnnotatedListing>
