@@ -36,7 +36,6 @@ const reduce = reducers.from<ChartTravelState, ChartTravelChange>({
 type ChartTravelModule = {
   initial: ChartTravelState;
   reduce: (travel: ChartTravelState, change: ChartTravelChange) => ChartTravelState;
-  atRest: (pushed: Pushed, at: number) => boolean;
 };
 
-export const chartTravel: ChartTravelModule = {initial, reduce, atRest};
+export const chartTravel: ChartTravelModule = {initial, reduce};

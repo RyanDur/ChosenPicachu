@@ -11,8 +11,8 @@ type Travel = {
 };
 
 export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
-  const [{armed, aloft, pointerYAtLastSeat, heldHeight, pushed}, dispatch] =
-    useReducer(chartTravel.reduce, chartTravel.initial);
+  const [carry, dispatch] = useReducer(chartTravel.reduce, chartTravel.initial);
+  const {armed, aloft, pointerYAtLastSeat, heldHeight, pushed} = carry;
 
   const isArmed = (at: number) => armed.map(gripped => gripped === at).orElse(false);
 
@@ -33,8 +33,12 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
   };
 
   const swap = (held: number, to: number, pointer: number) => {
-    dispatch(chartTravelChange.swapped({held, to, pointer}));
-    onSeated(held, to, {replace: true});
+    const swapped = chartTravelChange.swapped({held, to, pointer});
+    const moved = chartTravel.reduce(carry, swapped).aloft.map(at => at !== held).orElse(false);
+    if (moved) {
+      dispatch(swapped);
+      onSeated(held, to, {replace: true});
+    }
   };
 
   const travel = (event: DragEvent<HTMLElement>) => {
@@ -46,9 +50,7 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
       if (to === held || to < 0 || to >= seats) {
         return;
       }
-      if (chartTravel.atRest(pushed, to)) {
-        swap(held, to, pointer);
-      }
+      swap(held, to, pointer);
     });
   };
 
