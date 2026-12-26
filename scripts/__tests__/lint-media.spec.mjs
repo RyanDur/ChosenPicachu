@@ -96,7 +96,7 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should refuse a height in ch in a media query', async () => {
-    expect(await lineWarnings('@media (height <= 30ch) {}', ['30ch'])).toEqual([expect.stringContaining('30ch) is in ch')]);
+    expect(await lineWarnings('@media (height <= 30ch) {}', ['30ch'])).toEqual([expect.stringMatching(/30ch\) is in ch.*write it in px\b/)]);
   });
 
   it('should refuse a height in px that spacing.css does not name', async () => {
@@ -304,6 +304,10 @@ describe('chosen/named-breakpoints', () => {
 
   it('should keep an own breakpoint listed in em that a media query writes in px', async () => {
     expect(await lineWarnings('@media (width > 1000px) {}', ['62.5em'])).toEqual([expect.stringContaining('1000px) is in px')]);
+  });
+
+  it('should keep an own breakpoint listed in px that a media query\'s height writes in em', async () => {
+    expect(await lineWarnings('@media (height <= 30em) {}', ['480px'])).toEqual([expect.stringContaining('30em) is in em')]);
   });
 
   it('should refuse an own breakpoint the sheet no longer breaks at', async () => {
