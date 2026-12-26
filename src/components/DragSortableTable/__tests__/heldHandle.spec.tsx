@@ -4,16 +4,14 @@ import {heldHandles} from '../__test_support';
 
 const buysFirst = ['lookback', 'buys', 'trades'];
 const lookbackPastTrades = ['trades', 'lookback', 'buys'];
-const everyHeader = heldHandles.arrived;
 
 describe('a resize handle held by a pointer', () => {
   it('lets go once a column move takes its pointer, so an arrow after it tells its resize', async () => {
     const {redrawn} = heldHandles.shown();
-    redrawn(heldHandles.arrived, everyHeader);
     await heldHandles.hold('trades');
     heldHandles.pointerLost('trades');
 
-    redrawn(buysFirst, everyHeader);
+    redrawn(buysFirst);
     await heldHandles.widenByKey('trades');
 
     await waitFor(() => expect(heldHandles.told()).toHaveTextContent('trades'));
@@ -21,54 +19,11 @@ describe('a resize handle held by a pointer', () => {
 
   it('keeps a hold that still has its pointer when a column moves', async () => {
     const {redrawn} = heldHandles.shown();
-    redrawn(heldHandles.arrived, everyHeader);
     await heldHandles.hold('trades');
 
-    redrawn(lookbackPastTrades, everyHeader);
+    redrawn(lookbackPastTrades);
     await heldHandles.widenByKey('trades');
 
     expect(heldHandles.told()).toBeEmptyDOMElement();
-  });
-});
-
-describe('the floors the headers report', () => {
-  it('raise a link’s shares once every header has reported', async () => {
-    const {redrawn} = heldHandles.shown();
-    await waitFor(() => expect(heldHandles.resizeButton('trades')).toHaveAccessibleName('resize trades, 10%'));
-
-    redrawn(heldHandles.arrived, everyHeader);
-
-    await waitFor(() => expect(heldHandles.resizeButton('trades')).toHaveAccessibleName('resize trades, 34%'));
-  });
-
-  it('leave a link’s shares as they are while a header has not reported', async () => {
-    const {redrawn} = heldHandles.shown();
-    await waitFor(() => expect(heldHandles.resizeButton('trades')).toHaveAccessibleName('resize trades, 10%'));
-
-    redrawn(heldHandles.arrived, ['trades']);
-
-    expect(heldHandles.resizeButton('trades')).toHaveAccessibleName('resize trades, 10%');
-  });
-});
-
-describe('a handle reached before every header has reported its size', () => {
-  it('gives its share once the last size arrives', async () => {
-    const {redrawn} = heldHandles.shownWithoutALink();
-    await heldHandles.reach('trades');
-
-    redrawn(heldHandles.arrived, everyHeader);
-
-    await waitFor(() => expect(heldHandles.resizeButton('trades')).toHaveAccessibleName('resize trades, 33%'));
-  });
-
-  it('raises a link that came while it asked to the floors the last size brings', async () => {
-    const {redrawn} = heldHandles.shownWithoutALink();
-    await heldHandles.reach('trades');
-    redrawn(heldHandles.arrived, [], heldHandles.aLink);
-    await waitFor(() => expect(heldHandles.resizeButton('trades')).toHaveAccessibleName('resize trades, 10%'));
-
-    redrawn(heldHandles.arrived, everyHeader, heldHandles.aLink);
-
-    await waitFor(() => expect(heldHandles.resizeButton('trades')).toHaveAccessibleName('resize trades, 34%'));
   });
 });

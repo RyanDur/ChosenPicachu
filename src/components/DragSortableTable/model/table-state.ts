@@ -1,5 +1,5 @@
 import {Report} from './report';
-import {has, maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {ColumnWidths, Grip, shares} from './shares';
 import {Direction, SortKey} from './sorting';
 import {Drift, Moving, travel} from './travel';
@@ -76,8 +76,6 @@ export type Traces<Shove> = {
 
 export type TableState = {
   readonly widths?: ColumnWidths;
-  readonly sharesAsked?: boolean;
-  readonly linkAwaitsFloors?: boolean;
   readonly floors: ColumnWidths;
   readonly columnTraces: Readonly<Record<string, Traces<ColumnShove>>>;
   readonly rowTraces: Readonly<Record<string, Traces<RowShove>>>;
@@ -91,38 +89,20 @@ const resting: TableState = {columnTraces: {}, rowTraces: {}, floors: {}};
 const measure = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
   ({...state, widths, floors});
 
-const awaken = (
-  {sharesAsked: _answered, ...state}: TableState, widths: ColumnWidths, floors: ColumnWidths
-): TableState =>
-  has(state.widths) ? {...state, floors} : measure(forget(state), widths, floors);
+const awaken = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
+  has(state.widths) ? {...state, floors} : measure(state, widths, floors);
 
-const askForShares = (state: TableState): TableState => has(state.widths) ? state : {...state, sharesAsked: true};
-
-const asksForShares = ({sharesAsked}: TableState): boolean => maybe(sharesAsked).orElse(false);
-
-const give = (
-  {sharesAsked: _answered, linkAwaitsFloors: _floored, ...state}: TableState, widths: ColumnWidths,
-  floors: ColumnWidths
-): TableState => {
-  const raised = measure(state, shares.raisedToFloors(floors)(widths), floors);
-  return has(floors) ? raised : {...raised, linkAwaitsFloors: true};
-};
-
-const linkAwaitsFloors = (state: TableState): boolean => maybe(state.linkAwaitsFloors).orElse(false);
+const give = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
+  measure(state, shares.raisedToFloors(floors)(widths), floors);
 
 const sameFloors = (held: ColumnWidths, measured: ColumnWidths): boolean =>
   Object.keys(held).length === Object.keys(measured).length
   && Object.entries(measured).every(([column, floor]) => held[column] === floor);
 
-const withFloors = (state: TableState, floors: ColumnWidths): TableState =>
-  sameFloors(state.floors, floors) ? state : {...state, floors};
-
 const takeFloors = (state: TableState, floors: ColumnWidths): TableState =>
-  widthsOf(state)
-    .map(held => linkAwaitsFloors(state) ? give(state, held, floors) : withFloors(state, floors))
-    .orElse(state);
+  has(state.widths) && not(sameFloors(state.floors, floors)) ? {...state, floors} : state;
 
-const forget = ({widths: _forgotten, linkAwaitsFloors: _dropped, ...state}: TableState): TableState => state;
+const forget = ({widths: _forgotten, ...state}: TableState): TableState => state;
 
 const widthsOf = ({widths}: TableState): Maybe<ColumnWidths> => maybe(widths);
 
@@ -311,8 +291,6 @@ export const tableState = {
   resting,
   measure,
   awaken,
-  askForShares,
-  asksForShares,
   widthsOf,
   give,
   takeFloors,
