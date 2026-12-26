@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer, useState, useSyncExternalStore} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
-import {game, scoreSheet, SoFar} from '../model';
+import {game, scoreSheet, SoFar, Square} from '../model';
 import {clockInTheAddress, useClockChosen} from '../clock';
 import {useKeptGames} from '../kept';
 import {usePlayer} from '../lichess';
@@ -11,6 +11,7 @@ import {openedGame} from '../openedGame';
 import {draws} from './draws';
 import {WhyBehind} from './following';
 import {gameClock} from './gameClock';
+import {boardFocus} from './boardFocus';
 import {movesList} from './movesList';
 import {notKept} from './notKept';
 import {openGame} from './openGame';
@@ -81,6 +82,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop, slid} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
   const [list, dispatchList] = useReducer(movesList.reduce, movesList.initial);
+  const [focus, dispatchFocus] = useReducer(boardFocus.reduce, boardFocus.initial);
   const mayBeBehind = maybe(ended ? undefined : behind).map(why => behindSaid[why]).orElse('');
   const drawSaid = draws.said(open.draws, played.moves, gameSetUp.opponentNamed(kind));
   const theGame = {
@@ -109,6 +111,11 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
       on: (at: number) => movesList.on(list, at),
       sends: (at: number) => dispatchList(movesList.sent({at})),
       focusCameIn: () => dispatchList(movesList.focusCameIn())
+    },
+    focusOnTheBoard: {
+      on: (square: Square) => boardFocus.on(focus, square),
+      stepped: (from: Square, to: Square) => dispatchFocus(boardFocus.stepped({from, to})),
+      sends: (square: Square) => dispatchFocus(boardFocus.sent({square}))
     },
     warned: sentences.joined(notKept.said(open, keptSoFar), mayBeBehind),
     isResigning: open.isResigning,

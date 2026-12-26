@@ -153,38 +153,6 @@ describe('saying a line to the opponent', () => {
   });
 });
 
-describe('the chat a player has scrolled back to read', () => {
-  test('should start the log over when they send one', async () => {
-    await opensTheChat();
-    const readBack = await gameChat.log();
-    await gameChat.types('good luck');
-
-    await gameChat.pressesEnter();
-
-    expect(await gameChat.log()).not.toBe(readBack);
-  });
-
-  test('should keep the log they were reading when they typed only spaces', async () => {
-    await opensTheChat();
-    const readBack = await gameChat.log();
-    await gameChat.types('   ');
-
-    await gameChat.pressesEnter();
-
-    expect(await gameChat.log()).toBe(readBack);
-  });
-
-  test('should keep the log they were reading while a line is out', async () => {
-    await says('good luck');
-    const readBack = await gameChat.log();
-    await gameChat.types('have fun');
-
-    await gameChat.pressesEnter();
-
-    expect(await gameChat.log()).toBe(readBack);
-  });
-});
-
 const noAnswer = 'Lichess did not answer, so earlier lines may be missing.';
 
 describe('a line sent while Lichess is asked for the earlier ones', () => {

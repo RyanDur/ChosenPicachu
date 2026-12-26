@@ -191,6 +191,18 @@ describe('the moves from the keyboard', () => {
     expect(await chessBoard.playedMove('knight to f3, Nf3')).toHaveFocus();
   });
 
+  test('should keep the move an arrow key leaves, after an arrow key brought the focus to it', async () => {
+    await afterThreeMoves();
+    await chessBoard.moveKey('Home');
+    await chessBoard.moveKey('ArrowRight');
+    await chessBoard.moveKey('ArrowLeft');
+    const left = await chessBoard.playedMove('pawn to e4, e4');
+
+    await chessBoard.moveKey('ArrowRight');
+
+    expect(await chessBoard.playedMove('pawn to e4, e4')).toBe(left);
+  });
+
   test('should go to the first move with Home', async () => {
     await afterThreeMoves();
 

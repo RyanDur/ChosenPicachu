@@ -142,6 +142,10 @@ describe('the square a piece came from', () => {
     expect(cameFrom({...game.start, moves: [{from: 'e2', to: 'e4'}]}, 'e4')).toBeNull();
   });
 
+  test('should be none once the piece has slid there, so the slide plays once', () => {
+    expect(cameFrom(game.reduce(pressedIn(game.start, 'e2', 'e4'), game.slid()), 'e4')).toBeNull();
+  });
+
   test('should still be known once the next piece is picked up', () => {
     expect(cameFrom(pressedIn(game.start, 'e2', 'e4', 'g8'), 'e4')).toBe('e2');
   });

@@ -12,7 +12,6 @@ import {gameMenuId} from './gameMenuId';
 import {gameSetUp} from './gameSetUp';
 import {Chosen, menuChoices, useMenuChoice} from './menuChoice';
 import {usePlayer} from './lichess';
-import {PlayTheComputerAgain} from './PlayTheComputerAgain';
 import {useComputerGame} from './starting';
 import {useMovesCard} from './useMovesCard';
 import './GameMenu.css';
@@ -87,7 +86,7 @@ export const GameMenu: FC = () => {
         </Entry>,
         online: ({opponent}): ReactNode => unions.someCaseOf(opponent, {
           computer: (): ReactNode => whenSignedIn(() => <Entry>
-            <PlayTheComputerAgain/>
+            <Item {...closesTheGameMenu} className="sub-title" onClick={chooses({type: 'playsAgain'})}>Play again</Item>
           </Entry>)
         }).orElse('')
       })}

@@ -32,8 +32,6 @@ type OnTheBoard = OnASquare & {
   promotes: () => boolean;
   isInCheck: () => boolean;
   cameFrom: () => Maybe<Square>;
-  focusKey: () => string;
-  takesTheFocus: () => boolean;
 };
 
 export type Voice = {
@@ -63,13 +61,10 @@ export type Game = {
   readonly movedHere?: Move;
   readonly picked?: Square;
   readonly promoting?: Move;
-  readonly sentTo?: SentFocus;
   readonly ending?: ToldEnding;
   readonly judge?: 'lichess';
   readonly lastHappening: Happening;
 };
-
-export type SentFocus = {readonly square: Square; readonly timesTo: Readonly<Partial<Record<Square, number>>>};
 
 export type StillBoard = {readonly position: Position; readonly ended: Maybe<Ending>};
 
@@ -80,7 +75,6 @@ type Opened = SoFar & Pick<Game, 'judge'>;
 export type GoneBack = {readonly upTo: number; readonly steppedForward: boolean};
 
 type PlaceMoved = {readonly type: 'placeMoved'; readonly to: Square};
-type PlaceStepped = {readonly type: 'placeStepped'; readonly to: Square};
 type Pressed = {readonly type: 'pressed'; readonly square: Square};
 type Picked = {readonly type: 'picked'; readonly square: Square};
 type Put = {readonly type: 'put'; readonly move: Move};
@@ -97,8 +91,8 @@ type StandingTold = {readonly type: 'standingTold'};
 type Slid = {readonly type: 'slid'};
 
 export type GameAction =
-  PlaceMoved | PlaceStepped | Pressed | Became | LetGo | Ended | PlayedElsewhere | PlayedOn | SentBack | Explained
-  | StandingTold | Slid;
+  PlaceMoved | Pressed | Became | LetGo | Ended | PlayedElsewhere | PlayedOn | SentBack | Explained | StandingTold
+  | Slid;
 
 type Change = Exclude<GameAction, Pressed | Became> | Picked | Put | Promoting | TurnedAway;
 
@@ -107,7 +101,6 @@ const start: Game = {place: 'e2', moves: [], lastHappening: {type: 'started'}};
 const change = actions.creatorsOf<GameAction | Change>();
 
 const placeMoved = change('placeMoved');
-const placeStepped = change('placeStepped');
 const pressed = change('pressed');
 const picked = change('picked');
 const put = change('put');
@@ -128,19 +121,7 @@ const comeBackTo = ({moves, ending, judge}: Opened): Game => {
   return {...start, place, moves, ending, judge};
 };
 
-const broughtTo = ({place, judge, sentTo}: Game, soFar: SoFar): Game =>
-  ({...comeBackTo({...soFar, judge}), place, sentTo});
-
-const timesSentTo = (sentTo: Maybe<SentFocus>, square: Square): Maybe<number> =>
-  sentTo.mBind(({timesTo}) => maybe(timesTo[square]));
-
-const sendsFocus = ({sentTo}: Game, square: Square): SentFocus => ({
-  square,
-  timesTo: {
-    ...maybe(sentTo).map(({timesTo}) => timesTo).orElse({}),
-    [square]: timesSentTo(maybe(sentTo), square).orElse(0) + 1
-  }
-});
+const broughtTo = ({place, judge}: Game, soFar: SoFar): Game => ({...comeBackTo({...soFar, judge}), place});
 
 const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappening, {
   turnedAway: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}}),
@@ -148,20 +129,16 @@ const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappen
   explained: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}})
 }).orElse(played);
 
-const takesThePawnBack = (played: Game): Pick<Game, 'place' | 'sentTo'> => maybe(played.promoting)
-  .map(({from}): Pick<Game, 'place' | 'sentTo'> => ({place: from, sentTo: sendsFocus(played, from)}))
-  .orElse({place: played.place, sentTo: played.sentTo});
+const placeAfterLettingGo = (played: Game): Square =>
+  maybe(played.promoting).map(({from}) => from).orElse(played.place);
 
 const changed = reducers.from<Game, Change>({
   placeMoved: (played, {to}): Game => ({...played, place: to}),
-  placeStepped: (played, {to}): Game =>
-    to === played.place ? played : {...played, place: to, sentTo: sendsFocus(played, to)},
   slid: (played): Game => ({...played, movedHere: undefined}),
   picked: (played, {square}): Game =>
     ({...played, place: square, picked: square, lastHappening: {type: 'pickedUp', square}}),
   put: (played, {move}): Game => ({
     place: move.to,
-    sentTo: played.sentTo,
     moves: [...played.moves, move],
     movedHere: move,
     judge: played.judge,
@@ -170,7 +147,7 @@ const changed = reducers.from<Game, Change>({
   promoting: (played, {move}): Game => ({...played, place: move.to, promoting: move}),
   letGo: (played): Game => maybe(played.picked)
     .map((square): Game =>
-      ({...played, ...takesThePawnBack(played), picked: undefined, promoting: undefined,
+      ({...played, place: placeAfterLettingGo(played), picked: undefined, promoting: undefined,
         lastHappening: {type: 'letGo', square}}))
     .orElse(withNoReason(played)),
   turnedAway: (played, {square, refusal}): Game =>
@@ -274,7 +251,6 @@ const isClaim = (action: GameAction): boolean => unions.someCaseOf(action, {
 
 const whatAnActionDoes = (played: Game, action: GameAction): Change => unions.caseOf(action, {
   placeMoved: (moved): Change => moved,
-  placeStepped: (stepped): Change => stepped,
   slid: (sliding): Change => sliding,
   pressed: ({square}): Change => whatAPressDoes(played, square),
   became: ({kind}): Change => whatAChoiceDoes(played, kind),
@@ -409,9 +385,7 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
         offer: () => offer,
         promotes: () => promotes,
         isInCheck: () => isInCheck,
-        cameFrom: () => maybe(movedHere.find(({to}) => to === square)).map(({from}) => from),
-        focusKey: () => timesSentTo(maybe(played.sentTo), square).map(times => `${square} sent ${times}`).orElse(square),
-        takesTheFocus: () => maybe(played.sentTo).map(sent => sent.square === square).orElse(false)
+        cameFrom: () => maybe(movedHere.find(({to}) => to === square)).map(({from}) => from)
       };
     }
   };
@@ -420,6 +394,6 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
 export const game = {
   areSameMoves,
   start, reduce, placement: placementOf, read, still, hasEnded, pressed, turn, reason,
-  placeMoved, placeStepped, became, letGo, resigned, ranOutOfTime, drawAgreed, drawClaimed, playedElsewhere, playedOn,
-  sentBack, ended, explained, standingTold, slid, comeBackTo, hasAMoveLeft
+  placeMoved, became, letGo, resigned, ranOutOfTime, drawAgreed, drawClaimed, playedElsewhere, playedOn, sentBack,
+  ended, explained, standingTold, slid, comeBackTo, hasAMoveLeft
 };

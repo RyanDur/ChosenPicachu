@@ -129,8 +129,8 @@ const playedInAnotherTab = (open: OpenGame, elsewhere: PlayedElsewhere): OpenGam
 };
 
 const openedAt = (open: OpenGame, soFar: SoFar): OpenGame => {
-  const {place, judge, sentTo} = open.played;
-  return {...open, played: {...game.comeBackTo({...soFar, judge}), place, sentTo}};
+  const {place, judge} = open.played;
+  return {...open, played: {...game.comeBackTo({...soFar, judge}), place}};
 };
 
 const judgedByLichess = (open: OpenGame): OpenGame => open.played.judge === 'lichess'
@@ -194,7 +194,6 @@ const reducedWith = (
 ): Reduced<OpenGameAction> => reducers.from<OpenGame, OpenGameAction>({
   keepingTold: (open, telling): OpenGame => told(open, telling),
   placeMoved: (open, playing): OpenGame => played(open, playing),
-  placeStepped: (open, playing): OpenGame => played(open, playing),
   slid: (open, playing): OpenGame => played(open, playing),
   pressed: (open, playing): OpenGame => played(open, playing),
   became: (open, playing): OpenGame => played(open, playing),

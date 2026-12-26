@@ -1,7 +1,8 @@
 import {createContext, Dispatch} from 'react';
 import {TimeLeft} from '../clock';
-import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet} from '../model';
+import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet, Square} from '../model';
 import {GameKind} from '../kept';
+import {SquareFocus} from './boardFocus';
 import {MoveInTheList} from './movesList';
 import {GoTo} from './useMoveShown';
 
@@ -18,6 +19,12 @@ type ListOfMoves = {
   readonly on: (at: number) => MoveInTheList;
   readonly sends: (at: number) => void;
   readonly focusCameIn: () => void;
+};
+
+type FocusOnTheBoard = {
+  readonly on: (square: Square) => SquareFocus;
+  readonly stepped: (from: Square, to: Square) => void;
+  readonly sends: (square: Square) => void;
 };
 
 type TheGame = {
@@ -37,6 +44,7 @@ type TheGame = {
   playOrStop: () => void;
   pieceSlid: () => void;
   listOfMoves: ListOfMoves;
+  focusOnTheBoard: FocusOnTheBoard;
   warned: string;
   isResigning: boolean;
   resigns: () => void;
@@ -52,6 +60,10 @@ export const TheGame = createContext<TheGame>({
   listOfMoves: {
     sends: () => undefined,
     focusCameIn: () => undefined, on: () => ({focusKey: () => 'move', takesTheFocus: () => false})
+  },
+  focusOnTheBoard: {
+    on: square => ({focusKey: () => square, takesTheFocus: () => false}),
+    stepped: () => undefined, sends: () => undefined
   },
   warned: '', isResigning: false, resigns: () => undefined,
   draw: {
