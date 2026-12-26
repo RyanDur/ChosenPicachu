@@ -15,13 +15,13 @@ test('the price period menu stays hidden until the reader asks for it', async ({
 
 test('the feed says it is connecting, then that it is live', async ({page}) => {
   const feed = await chartsPage(page).feedStillConnecting([50000, 50100]);
-  const status = page.getByRole('status', {name: 'feed'});
+  const charts = chartsPage(page);
   await page.goto('demos/charts/the-workspace/');
-  await expect(status).toHaveText('connecting to the live feed…');
+  await expect(charts.feed).toHaveText('connecting to the live feed…');
 
   feed.opens();
 
-  await expect(status).toHaveText('live');
+  await expect(charts.feed).toHaveText('live');
 });
 
 test('a link saved with an old name keeps the reader’s place on the page while the address takes the new name', async ({page}) => {
@@ -56,7 +56,7 @@ const aPressOpensTheFirstPartBuildingIt = async (
 ): Promise<void> => {
   await page.goto(`demos/charts/the-workspace/?demos-charts=${kind}`);
   await siteFrame(page).hydrated();
-  const drawing = page.getByRole('region', {name: region, exact: true}).getByRole('figure');
+  const drawing = chartsPage(page).drawingIn(region);
   await drawing.scrollIntoViewIfNeeded();
   const box = await boxOf(drawing, `the ${kind} drawing is not shown`);
 
@@ -97,7 +97,7 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     const carried = await charts.carryByTheGrip('Price line');
 
     await carried.pointerWhenTheyTrade(1);
-    await expect(charts.lastSeat.getByRole('region', {name: 'Price line', exact: true})).toBeVisible();
+    await expect(charts.inTheLastSeat('Price line')).toBeVisible();
     await expect(charts.verdict).toHaveText('2 charts on the desk: Price line, Pie.');
     await page.mouse.up();
 
