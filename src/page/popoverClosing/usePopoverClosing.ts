@@ -63,8 +63,10 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
     });
   }, []);
   return {
-    onBeforeToggle: ({newState, currentTarget, defaultPrevented}) => {
-      if (not(defaultPrevented)) becomes(newState === 'open' ? {type: 'open', element: currentTarget} : undefined);
+    // React hands a popover's toggle to every popover around it too
+    onBeforeToggle: ({newState, target, currentTarget, defaultPrevented}) => {
+      if (target !== currentTarget || defaultPrevented) return;
+      becomes(newState === 'open' ? {type: 'open', element: currentTarget} : undefined);
     },
     ref,
     isLeaving: maybe(popover).map(({type}) => type === 'leaving').orElse(false)
