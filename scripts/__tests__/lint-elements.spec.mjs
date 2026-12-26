@@ -186,13 +186,17 @@ tester.run('popover-closes-with-history', elements.rules['popover-closes-with-hi
     {name: 'should accept a manual popover written as an expression', code: "export const b = <section popover={'manual'}/>;"},
     {name: 'should accept props that open an auto popover and close it on its toggle', code: "export const shown = {popover: 'auto', onBeforeToggle: closesOnBackAndForward};"},
     {name: 'should accept props that open a manual popover with no toggle handler', code: "export const shown = {popover: 'manual'};"},
-    {name: 'should leave alone a key named popover that holds no popover state', code: "export const told = {popover: {caption: 'The window'}};"}
+    {name: 'should leave alone a key named popover that holds no popover state', code: "export const told = {popover: {caption: 'The window'}};"},
+    {name: 'should leave alone a key named popover that holds a list', code: "export const steps = {popover: ['opens', 'closes']};"},
+    {name: 'should accept props that name the popover key as a string and open a manual popover', code: "export const shown = {'popover': 'manual'};"}
   ],
   invalid: [
     {name: 'should refuse an auto popover with no toggle handler', code: 'export const m = <menu popover="auto"/>;', errors: [{messageId: 'unclosed'}]},
     {name: 'should refuse a bare popover attribute, which is auto, with no toggle handler', code: 'export const m = <ul popover/>;', errors: [{messageId: 'unclosed'}]},
     {name: 'should refuse an auto popover written as an expression with no toggle handler', code: "export const m = <menu popover={'auto'}/>;", errors: [{messageId: 'unclosed'}]},
     {name: 'should refuse an auto popover beside a spread, which carries no toggle handler it names', code: 'export const m = <menu popover="auto" {...closing}/>;', errors: [{messageId: 'unclosed'}]},
-    {name: 'should refuse props that open an auto popover with no toggle handler', code: "export const shown = {id: 'shown', popover: 'auto'};", errors: [{messageId: 'unclosed'}]}
+    {name: 'should refuse props that open an auto popover with no toggle handler', code: "export const shown = {id: 'shown', popover: 'auto'};", errors: [{messageId: 'unclosed'}]},
+    {name: 'should refuse props whose popover it cannot read, with no toggle handler', code: 'export const shown = {popover: kind};', errors: [{messageId: 'unclosed'}]},
+    {name: 'should refuse props that name the popover key as a string, with no toggle handler', code: "export const shown = {'popover': 'auto'};", errors: [{messageId: 'unclosed'}]}
   ]
 });
