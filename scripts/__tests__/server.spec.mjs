@@ -318,7 +318,7 @@ describe('the stub stage rendering on request', () => {
     stage.kill();
 
     expect(answer).toMatch(
-      /<head><link rel="stylesheet" href="\/ChosenPicachu\/assets\/style\.css"\/><script src="\/ChosenPicachu\/env\.js">/);
+      /<head><link rel="modulepreload" href="\/ChosenPicachu\/assets\/client\.js"\/><link rel="stylesheet" href="\/ChosenPicachu\/assets\/style\.css"\/><script src="\/ChosenPicachu\/env\.js">/);
   });
 
   test('should refuse to draw a page whose head has no script for the style sheet to come before', async () => {
