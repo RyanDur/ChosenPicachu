@@ -249,8 +249,8 @@ const scriptPieces: Record<World, ReactNode> = {
         handle, <code
           className="monospaced">ResizeHandle</code>. It is a button, so it takes the focus and has a name. Its callback
         ref, <code
-          className="monospaced">ownHandle</code>, keeps the button for the check below and measures the handle’s width
-        the way the other parts do. Safari’s
+          className="monospaced">keepResizeButton</code>, keeps the button for the check below and measures the handle’s
+        width the way the other parts do. Safari’s
         Tab key passes over a button that has no tabindex, so the handle writes one. On focus it turns the sizes in the
         measures store into shares, so the arrow keys have shares to trade. <code
           className="monospaced">widths</code> and <code className="monospaced">floors</code> answer nothing until every
