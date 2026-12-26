@@ -63,13 +63,18 @@
     --label-room: calc(var(--characters-in-the-longest-choice) * 1ch + var(--base));
     --least-pill: var(--label-room);
     --one-row: calc(var(--pill-count) * var(--least-pill));
+    --half-row-column: calc(200% / var(--pill-count) * (1 - mod(var(--pill-count), 2)) + 100% * mod(var(--pill-count), 2));
     --cramped-column: calc(50% * (1 + mod(var(--pill-count), 2)));
 
     @media (pointer: coarse) { --least-pill: max(var(--label-room), var(--finger-reach)); }
 
     width: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(max(var(--least-pill), round(up, clamp(0px, var(--one-row) - 100%, var(--cramped-column)), var(--cramped-column))), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(
+      var(--least-pill),
+      round(up, clamp(0px, var(--one-row) - 100%, var(--half-row-column)), var(--half-row-column)),
+      round(up, clamp(0px, var(--one-row) / 2 - 100%, var(--cramped-column)), var(--cramped-column))
+    ), 1fr));
 
     .pill {
       --room-beside-the-label: clamp(var(--base-x-0_5), (100% - var(--characters-in-the-longest-choice) * 1ch) / 2, var(--base));
