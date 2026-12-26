@@ -35,8 +35,11 @@ const atRest = (pushed: Pushed, at: number): boolean => not(has(pushed[at]));
 
 const stillAt = (aloft: Maybe<number>, held: number): boolean => aloft.map(at => at === held).orElse(false);
 
-const moveOf = ({lift, aloft}: ChartTravelState, desk: string): Maybe<Move> =>
-  lift.mBind(({from, on}) => aloft.mBind(to => from === to || on !== desk ? nothing() : some({from, to})));
+const liftedFrom = ({lift}: ChartTravelState, desk: string): Maybe<number> =>
+  lift.mBind(({from, on}) => on === desk ? some(from) : nothing());
+
+const moveOf = (travel: ChartTravelState, desk: string): Maybe<Move> =>
+  liftedFrom(travel, desk).mBind(from => travel.aloft.mBind(to => from === to ? nothing() : some({from, to})));
 
 const stillLanding = ({landing}: ChartTravelState, desk: string): Maybe<Move> =>
   landing.mBind(({on, ...move}) => on === desk ? some(move) : nothing());
@@ -77,6 +80,7 @@ type ChartTravelModule = {
   initial: ChartTravelState;
   reduce: (travel: ChartTravelState, change: ChartTravelChange) => ChartTravelState;
   arranged: <Item>(items: readonly Item[], travel: ChartTravelState, desk: string) => readonly Item[];
+  liftedFrom: (travel: ChartTravelState, desk: string) => Maybe<number>;
 };
 
-export const chartTravel: ChartTravelModule = {initial, reduce, arranged};
+export const chartTravel: ChartTravelModule = {initial, reduce, arranged, liftedFrom};

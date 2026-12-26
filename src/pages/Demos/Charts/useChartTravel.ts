@@ -16,10 +16,10 @@ type Travel = {
 
 export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, onRemoved}: Travel) => {
   const [carry, dispatch] = useReducer(chartTravel.reduce, chartTravel.initial);
-  const {armed, aloft, lift: lifted, pointerYAtLastSeat, heldHeight, pushed, seated, placed, landing} = carry;
+  const {armed, aloft, pointerYAtLastSeat, heldHeight, pushed, seated, placed, landing} = carry;
   const seatings = seated.map(({count}) => count).orElse(0);
   const tellsTheSeat = useEffectEvent(() =>
-    seated.map(({to}) => lifted.map(({from}) => onCarried(from, to))));
+    seated.map(({to}) => chartTravel.liftedFrom(carry, desk).map(from => onCarried(from, to))));
   useLayoutEffect(() => {
     tellsTheSeat();
   }, [seatings]);

@@ -109,3 +109,13 @@ describe('where a carry places its chart', () => {
     expect(droppedOnAnotherDesk.placed.map(({count}) => count).orElse(0)).toBe(0);
   });
 });
+
+describe('the seat a carry was lifted from', () => {
+  test('is the seat it was lifted from, on the desk it was lifted from', () => {
+    expect(chartTravel.liftedFrom(carriedTwoDown, deskBeforeTheDrop).orElse(-1)).toBe(0);
+  });
+
+  test('is nothing when the desk changed under the carry', () => {
+    expect(chartTravel.liftedFrom(carriedTwoDown, deskChangedUnderTheCarry).orElse(-1)).toBe(-1);
+  });
+});
