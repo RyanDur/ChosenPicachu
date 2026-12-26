@@ -85,6 +85,12 @@ describe('a line the player says in a followed game', () => {
     expect(saying.whyNot(unheard.saying).orNull()).toBe('unheard');
   });
 
+  test('should no longer be followed by the log once the game falls behind, when no wait for it can run out', () => {
+    const behind = following.reduce(answered, following.told({asked: here, news: {type: 'behind', why: 'silent'}}));
+
+    expect(saying.logFollowsTheLine(behind.saying)).toBe(false);
+  });
+
   test('should stay out when a move is played', () => {
     expect(isOut(following.reduce(answered, following.told({asked: here, news: position})))).toBe(true);
   });
