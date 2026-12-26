@@ -1,4 +1,4 @@
-import {AnimationEvent, DragEvent, KeyboardEvent, useEffect, useEffectEvent, useReducer} from 'react';
+import {AnimationEvent, DragEvent, KeyboardEvent, useEffectEvent, useLayoutEffect, useReducer} from 'react';
 import {flushSync} from 'react-dom';
 import {classes} from '@components';
 import {crossing} from '../DragAndDrop';
@@ -17,7 +17,7 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
   const seatings = seated.map(({count}) => count).orElse(0);
   const seatsTheCarriedChart = useEffectEvent(() =>
     seated.map(({held, to}) => onSeated(held, to, {replace: true})));
-  useEffect(() => {
+  useLayoutEffect(() => {
     seatsTheCarriedChart();
   }, [seatings]);
 
