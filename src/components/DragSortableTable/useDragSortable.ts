@@ -1,15 +1,15 @@
 import {useEffect, useState, useSyncExternalStore} from 'react';
 import {classes} from '@components';
 import {TableContext} from './tableContexts';
-import {Maybe, some} from '@ryandur/sand';
+import {Maybe} from '@ryandur/sand';
 import {Labeled, Measures, measures, Seated, TableAction, TableColumn, tableActions, tableState, tableStore} from './model';
 import './Table.css';
 import './sortable.css';
 
 const measuresNews = (sharesAsked: boolean, measured: Measures, order: readonly string[]): Maybe<TableAction> =>
-  measures.floors(measured, order).mBind((floors): Maybe<TableAction> => sharesAsked
-    ? measures.widths(measured, order).map(widths => tableActions.awoken({widths, floors}))
-    : some(tableActions.floorsMeasured({floors})));
+  measures.sharesAndFloors(measured, order).map(({widths, floors}): TableAction => sharesAsked
+    ? tableActions.awoken({widths, floors})
+    : tableActions.floorsMeasured({floors}));
 
 export type Sortable = TableContext & {
   readonly className: string;
