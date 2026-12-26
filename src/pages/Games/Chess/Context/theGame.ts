@@ -16,7 +16,7 @@ type TheDraw = {
 type ListOfMoves = {
   readonly isFollowing: boolean;
   readonly follows: () => void;
-  readonly isRead: () => void;
+  readonly endsTheFollow: () => void;
 };
 
 type TheGame = {
@@ -34,6 +34,7 @@ type TheGame = {
   slideTo: GoTo;
   playing: boolean;
   playOrStop: () => void;
+  pieceSlid: () => void;
   listOfMoves: ListOfMoves;
   warned: string;
   isResigning: boolean;
@@ -46,7 +47,8 @@ export const TheGame = createContext<TheGame>({
   id: '', kind: {type: 'local'}, played: game.start, hasCaughtUp: false, movesMadeHere: 0,
   reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '',
   goTo: () => undefined, slideTo: () => undefined, playing: false, playOrStop: () => undefined,
-  listOfMoves: {isFollowing: false, follows: () => undefined, isRead: () => undefined},
+  pieceSlid: () => undefined,
+  listOfMoves: {isFollowing: false, follows: () => undefined, endsTheFollow: () => undefined},
   warned: '', isResigning: false, resigns: () => undefined,
   draw: {
     isOffered: false, mayOffer: false, said: '',

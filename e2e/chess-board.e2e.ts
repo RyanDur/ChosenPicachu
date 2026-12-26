@@ -193,11 +193,11 @@ test('a player who presses a piece after the game has ended reads that no piece 
   await openAChessGame(page);
   await chessGame.opensTheMenu(page);
   await chessGame.menuItem(page, 'Agree a draw').click();
+  await expect(chessGame.saysInTheGame(page, 'The players agreed a draw.')).toBeVisible();
 
   await chessGame.squareSaying(page, 'e2, white pawn').press('Enter');
 
   await expect(chessGame.saysInTheGame(page, 'The game is over, so no piece can move.')).toBeVisible();
-  await expect(chessGame.saysInTheGame(page, 'The players agreed a draw.')).toBeVisible();
 });
 
 test('a player whose rook is blocked reads how a rook moves, and still holds it', async ({page}) => {

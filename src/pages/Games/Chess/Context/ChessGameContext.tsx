@@ -77,7 +77,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const {played} = open;
   const sheet = useMemo(() => scoreSheet.of(played.moves), [played.moves]);
   const ended = useMemo(() => game.read(played).hasEnded(), [played]);
-  const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop} = useMoveShown(played, ended);
+  const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop, slid} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
   const [listIsFollowing, setListIsFollowing] = useState(false);
   const mayBeBehind = maybe(ended ? undefined : behind).map(why => behindSaid[why]).orElse('');
@@ -100,10 +100,14 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     slideTo,
     playing,
     playOrStop,
+    pieceSlid: () => {
+      slid();
+      store.dispatch(game.slid());
+    },
     listOfMoves: {
       isFollowing: listIsFollowing,
       follows: () => setListIsFollowing(true),
-      isRead: () => setListIsFollowing(false)
+      endsTheFollow: () => setListIsFollowing(false)
     },
     warned: sentences.joined(notKept.said(open, keptSoFar), mayBeBehind),
     isResigning: open.isResigning,

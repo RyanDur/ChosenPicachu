@@ -1,11 +1,11 @@
-import {ButtonHTMLAttributes, FC, KeyboardEvent, useState} from 'react';
+import {ComponentProps, FC, KeyboardEvent, useState} from 'react';
 import {has, maybe, Maybe, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
 import {useChessGame} from './Context';
 import {PlayedMove} from './PlayedMove';
 import './MovesSoFar.css';
 
-type MoveAttributes = ButtonHTMLAttributes<HTMLButtonElement> & {readonly marked: boolean};
+type MoveAttributes = ComponentProps<typeof PlayedMove>;
 
 type MoveSaid = {readonly words: string; readonly notation: string; readonly formal: string};
 
@@ -55,8 +55,9 @@ export const MovesSoFar: FC = () => {
     });
   };
   return <section className={classes.of('moves-so-far club-outlined focus-ringed', listOfMoves.isFollowing ? 'following' : '')}
-    aria-label="Moves so far" tabIndex={has(moves) ? undefined : 0} onPointerOver={listOfMoves.isRead}
-    onPointerDown={listOfMoves.isRead} onWheel={listOfMoves.isRead} onKeyDown={listOfMoves.isRead}>
+    aria-label="Moves so far" tabIndex={has(moves) ? undefined : 0} onPointerOver={listOfMoves.endsTheFollow}
+    onPointerDown={listOfMoves.endsTheFollow} onWheel={listOfMoves.endsTheFollow} onKeyDown={listOfMoves.endsTheFollow}
+    onFocus={listOfMoves.endsTheFollow}>
     <table className="moves-written paragraph">
       <thead>
         <tr>
