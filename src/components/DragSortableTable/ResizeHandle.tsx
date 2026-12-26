@@ -6,7 +6,6 @@ import {useTableRead} from './useTableRead';
 import {measures, shares, tableActions, tableReads, tableState} from './model';
 import {useHeaderEvents} from './useHeaderEvents';
 import {useResizeDispatch} from './useResizeDispatch';
-import {useTableElement} from './useTableElement';
 import {useTableNow} from './useTableNow';
 import {useTableMeasures} from './useTableMeasures';
 import {selfMeasures} from './measuring';
@@ -20,7 +19,6 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const namedShare = useTableRead(tableReads.namedShareOfColumn(column));
   const held = useTableRead(tableReads.columnGripped(column));
   const hydrated = useHydrated();
-  const table = useTableElement();
   const {measure, measured} = useTableMeasures();
   const [handle, setHandle] = useState<HTMLButtonElement | null>(null);
   const ownHandle = useCallback((own: HTMLButtonElement) => {
@@ -69,7 +67,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
       event.stopPropagation();
       event.currentTarget.setPointerCapture(event.pointerId);
       awakened();
-      maybe(table.current).mBind(own => shares.grippedAt(own.getBoundingClientRect().width, event.clientX))
+      measures.tableWidth(measured(), order).mBind(width => shares.grippedAt(width, event.clientX))
         .map(grip => dispatch(tableActions.gripped({column, grip, pointerId: event.pointerId})));
     }}
     onPointerMove={held ? followed : undefined}

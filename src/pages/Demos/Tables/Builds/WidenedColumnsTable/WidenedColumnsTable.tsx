@@ -22,7 +22,7 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const sharesKept = useSharesKept(sortable.dispatch, () => measures.floors(sortable.measured(), order).orElse({}));
   return <DragSortable value={sortable}>
     <section aria-label="live aggregations" className="still-table widened-columns ticking contained focus-ringed" tabIndex={0}>
-      <table ref={sortable.table} id="live-aggregations" className={sortable.className}>
+      <table id="live-aggregations" className={sortable.className}>
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
           <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}
