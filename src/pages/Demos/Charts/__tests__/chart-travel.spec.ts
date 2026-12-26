@@ -119,3 +119,29 @@ describe('the seat a carry was lifted from', () => {
     expect(chartTravel.liftedFrom(carriedTwoDown, deskChangedUnderTheCarry).orElse(-1)).toBe(-1);
   });
 });
+
+describe('a chart lifted just after a drop', () => {
+  test('is not carried while the address has yet to take the move', () => {
+    const liftedWhileLanding =
+      chartTravel.reduce(dropped, chartTravelChange.lifted({at: 0, pointer: 100, height: 90, desk: deskBeforeTheDrop}));
+
+    expect(liftedWhileLanding.aloft.orElse(-1)).toBe(-1);
+  });
+
+  test('is carried once the address has taken the move', () => {
+    const liftedAfterTheLanding = chartTravel.reduce(dropped,
+      chartTravelChange.lifted({at: 0, pointer: 100, height: 90, desk: 'pie,candles,price'}));
+
+    expect(liftedAfterTheLanding.aloft.orElse(-1)).toBe(0);
+  });
+});
+
+describe('a move', () => {
+  test('is landing from the drop until the address takes it', () => {
+    expect(chartTravel.isLanding(dropped, deskBeforeTheDrop)).toBe(true);
+  });
+
+  test('has landed once the address has taken it', () => {
+    expect(chartTravel.isLanding(dropped, 'pie,candles,price')).toBe(false);
+  });
+});

@@ -1,5 +1,6 @@
 import {AnimationEvent, DragEvent, KeyboardEvent, useEffectEvent, useLayoutEffect, useReducer} from 'react';
 import {flushSync} from 'react-dom';
+import {not} from '@ryandur/sand';
 import {classes} from '@components';
 import {crossing} from '../DragAndDrop';
 import {chartTravel} from './chart-travel';
@@ -37,6 +38,12 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
   }, [desk]);
 
   const arranged = <Item>(items: readonly Item[]): readonly Item[] => chartTravel.arranged(items, carry, desk);
+
+  const unlessLanding = <Args extends readonly unknown[]>(write: (...args: Args) => void) => (...args: Args): void => {
+    if (not(chartTravel.isLanding(carry, desk))) write(...args);
+  };
+  const movedByKey = unlessLanding(onMovedByKey);
+  const removedByKey = unlessLanding(onRemoved);
 
   const isArmed = (at: number) => armed.map(gripped => gripped === at).orElse(false);
 
@@ -77,12 +84,12 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
       event.preventDefault();
       const to = Math.min(Math.max(at + (event.key === 'ArrowDown' ? 1 : -1), 0), seats - 1);
       if (to !== at) {
-        onMovedByKey(at, to);
+        movedByKey(at, to);
       }
     }
     if ((event.key === 'Delete' || event.key === 'Backspace') && seats > 1) {
       event.preventDefault();
-      onRemoved(at, event.currentTarget);
+      removedByKey(at, event.currentTarget);
     }
   };
 
@@ -91,5 +98,5 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
     if (target === currentTarget) flushSync(() => dispatch(chartTravelChange.settled({at})));
   };
 
-  return {arranged, isArmed, arm, disarm, dress, lift, travel, release, keys, settled};
+  return {arranged, unlessLanding, isArmed, arm, disarm, dress, lift, travel, release, keys, settled};
 };
