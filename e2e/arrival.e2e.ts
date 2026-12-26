@@ -1,3 +1,4 @@
+import {setTimeout} from 'node:timers/promises';
 import {type Locator, type Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {clickWhereItIs, documentScrollY, siteFrame, zIndexTab} from './__test_support';
@@ -87,19 +88,30 @@ test('Back into a page that had to load again returns the reader to where they w
   await expect.poll(async () => Math.abs(await documentScrollY(page) - onTheRecord)).toBeLessThanOrEqual(theSamePlace);
 });
 
-test('a reload returns the reader to where they were on the page', async ({page}) => {
+const reloadReturnsTheReader = async (
+  page: Page, beforeTheReload: () => Promise<unknown> = async () => undefined
+): Promise<void> => {
   await page.goto('record/');
   await siteFrame(page).hydrated();
   await page.mouse.wheel(0, 3000);
   await expect.poll(() => documentScrollY(page)).toBeGreaterThan(300);
   const where = await settledScrollY(page);
+  await beforeTheReload();
 
   // Playwright's reload in Firefox opens the address anew rather than reloading the entry the reader is on
   await Promise.all([page.waitForEvent('load'), page.evaluate(() => location.reload())]);
   await siteFrame(page).hydrated();
 
   await expect.poll(() => documentScrollY(page)).toBe(where);
-});
+};
+
+test('a reload returns the reader to where they were on the page', ({page}) => reloadReturnsTheReader(page));
+
+test('a reload whose style sheet arrives late returns the reader to where they were on the page', ({page}) =>
+  reloadReturnsTheReader(page, () => page.route('**/*.css', async route => {
+    await setTimeout(1000);
+    await route.continue();
+  })));
 
 const opensAtTheSlideInStep = async (page: Page): Promise<void> => {
   await page.goto('demos/z-index/lets-build-this-feature/#step-slide-in');
