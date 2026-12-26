@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {DialRow, Reading, useControls} from '../Controls';
+import {Reading, useControls} from '../Controls';
+import '../DialRow.css';
 import {FoldType} from '../ReaderSettings';
 
 const foldTypes = [{words: 'Inclusive', value: 'inclusive'}, {words: 'Exclusive', value: 'exclusive'}] as const;
@@ -12,12 +13,12 @@ const readings: Record<FoldType, string> = {
 
 export const FoldTypeDial: FC = () => {
   const {foldType, change} = useControls();
-  return <DialRow>
+  return <li className="dial-row veiled-rule-below">
     <PillGlider label="fold type"
       name="fold-type"
       choices={foldTypes}
       chosen={foldType}
       onChosen={next => change({foldType: next})}/>
     <Reading>{readings[foldType]}</Reading>
-  </DialRow>;
+  </li>;
 };
