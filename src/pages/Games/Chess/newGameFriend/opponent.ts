@@ -7,4 +7,4 @@ const twoPlayersWith = (friend: string): Against => has(friend.trim()) ? 'friend
 
 const of = (players: Players, friend: string): Against => players === '1' ? 'computer' : twoPlayersWith(friend);
 
-export const against = {of};
+export const opponent = {of};
