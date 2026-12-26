@@ -2,7 +2,7 @@ import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {foldJourneys} from './__test_support/fold-journeys';
 import {pages} from './pages';
-import {accordions, siteFrame, twoFramesLater} from './__test_support';
+import {accordions, scrolling, siteFrame} from './__test_support';
 
 const addressesBesideThePages = [
   'gallery/?gallery-page=1&gallery-size=8&gallery-tab=aic', 'gallery/O9138?gallery-tab=vam', 'games/colorGame', 'demos/tables/sort/', 'demos/tables/sort/#sort-row-story',
@@ -14,7 +14,7 @@ for (const path of [...pages.map(({path}) => path), ...addressesBesideThePages])
     await page.goto(path);
 
     await siteFrame(page).hydrated();
-    await twoFramesLater(page);
+    await scrolling.twoFramesLater(page);
   });
 }
 

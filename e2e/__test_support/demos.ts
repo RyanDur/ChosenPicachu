@@ -2,10 +2,15 @@ import type {Locator, Page} from '@playwright/test';
 import {siteFrame} from './site';
 
 export const demosPage = (page: Page) => {
-  const tab = (name: string): Locator =>
-    page.getByRole('navigation', {name: 'demos', exact: true}).getByRole('link', {name, exact: true});
+  const tabs = page.getByRole('navigation', {name: 'demos', exact: true});
+  const tab = (name: string): Locator => tabs.getByRole('link', {name, exact: true});
+  const section = (name: string): Locator => page.getByRole('region', {name, exact: true});
   return {
+    tabs,
     tab,
+    partTitle: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
+    section,
+    linkIn: (sectionName: string, name: string): Locator => section(sectionName).getByRole('link', {name, exact: true}),
     titleOf: (name: string): Locator => page.getByRole('heading', {level: 1, name: `Demos ${name}`, exact: true}),
     opensTheTablesFromTheRail: async (): Promise<void> => {
       await siteFrame(page).railLink('Demos').click();

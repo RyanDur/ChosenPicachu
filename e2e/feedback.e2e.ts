@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {clickWhereItIs, demosPage, feedbackOn, github, siteFrame, tabsTo, twoFramesLater} from './__test_support';
+import {demosPage, feedbackOn, github, scrolling, siteFrame, tabsTo} from './__test_support';
 
 const findsFeedbackWithoutScrolling = async (page: Page, path: string): Promise<void> => {
   await github.answers(page);
@@ -152,14 +152,14 @@ const sentAndClosed = async (page: Page): Promise<void> => {
   const feedback = await aNoteGitHubHas(page);
   await feedback.close.click();
   await expect(feedback.dialog).toBeHidden();
-  await twoFramesLater(page);
+  await scrolling.twoFramesLater(page);
 };
 
 test.describe('a phone on a page with tabs', {tag: '@iPhone'}, () => {
   test('reaches Feedback once the sent note’s dialog closes', async ({page}) => {
     await sentAndClosed(page);
 
-    await clickWhereItIs(page, feedbackOn(page).open);
+    await scrolling.clickWhereItIs(page, feedbackOn(page).open);
 
     await expect(feedbackOn(page).dialog).toBeVisible();
   });
@@ -169,9 +169,9 @@ test.describe('a phone on a page with tabs', {tag: '@iPhone'}, () => {
 
     const charts = demosPage(page).tab('Previous tab: Charts');
     await charts.scrollIntoViewIfNeeded();
-    await twoFramesLater(page);
+    await scrolling.twoFramesLater(page);
 
-    await clickWhereItIs(page, charts);
+    await scrolling.clickWhereItIs(page, charts);
 
     await expect(page).toHaveURL(/demos\/charts\/$/);
   });
@@ -179,7 +179,7 @@ test.describe('a phone on a page with tabs', {tag: '@iPhone'}, () => {
   test('reaches the site menu once the sent note’s dialog closes', async ({page}) => {
     await sentAndClosed(page);
 
-    await clickWhereItIs(page, siteFrame(page).menu);
+    await scrolling.clickWhereItIs(page, siteFrame(page).menu);
 
     await expect(siteFrame(page).nav).toBeVisible();
   });

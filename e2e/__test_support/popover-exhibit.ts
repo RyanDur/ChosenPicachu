@@ -2,7 +2,7 @@ import type {Page} from '@playwright/test';
 import {boxOf} from './box';
 import {inTheWindow} from './in-the-window';
 import {pillSwitch} from './pills';
-import {wheelsAway} from './scrolling';
+import {wheel} from './wheel';
 
 export type Place = 'left alone' | 'top corner' | 'bottom middle' | 'bottom corner';
 
@@ -21,7 +21,7 @@ export const popoverExhibit = (page: Page) => {
     open: exhibit.getByRole('button', {name: 'Open', exact: true}),
     nineThousand: exhibit.getByRole('checkbox', {name: /Give card one z-index: 9999\.$/}),
     nineThousandWords: exhibit.getByText(/^Curious whether a z-index changes any of this\?/),
-    bringsCardOneToTheMiddleOfTheWindow: (): Promise<void> => wheelsAway(page, {
+    bringsCardOneToTheMiddleOfTheWindow: (): Promise<void> => wheel.away(page, {
       points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
       stillToScroll: async () => {
         const {y, height} = await boxOf(cardOne);

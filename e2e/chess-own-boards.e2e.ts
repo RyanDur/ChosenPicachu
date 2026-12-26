@@ -1,6 +1,6 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, documentScrollY, playerSeat, scrollsTowardTheTop, standInGames, standInLichess} from './__test_support';
+import {chessDashboard, chessGame, playerSeat, scrolling, standInGames, standInLichess} from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
@@ -81,14 +81,14 @@ test('a player on a phone declines a draw by keyboard, and is on the game with t
   const game = await goesOnAgainstAPerson(page, context);
   game.offersADraw();
   await expect(chessGame.offerToDeclineTheDraw(page)).toBeVisible();
-  await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
-  await scrollsTowardTheTop(page);
-  await expect.poll(() => documentScrollY(page)).toBe(0);
+  await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
+  await scrolling.towardTheTop(page);
+  await expect.poll(() => scrolling.documentY(page)).toBe(0);
 
   await chessGame.offerToDeclineTheDraw(page).press('Enter');
 
   await expect(chessGame.against(page, 'iris_mori')).toBeFocused();
-  expect(await documentScrollY(page)).toBe(0);
+  expect(await scrolling.documentY(page)).toBe(0);
 });
 
 test('a player finds how a game they finished in another browser ended', async ({page, context}) => {

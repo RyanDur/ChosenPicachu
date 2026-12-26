@@ -1,6 +1,6 @@
 import {type Locator, type Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {clickWhereItIs, demosPage, documentScrollY, settledScrollY, siteFrame, tablesDemo, zIndexTab} from './__test_support';
+import {demosPage, scrolling, siteFrame, tablesDemo, wheel, zIndexTab} from './__test_support';
 
 // Firefox restores a fractional scroll as much as a pixel and a fifth from where the reader left it, on a phone and on
 // a desk
@@ -13,21 +13,21 @@ const backAndForwardReturnTheReader = async (
   await page.goto('demos/tables/#station-6');
   await expect(page).toHaveURL(/\/demos\/tables\/the-slices\/#the-slices-heading$/);
   await expect(theSlices).toBeInViewport();
-  const atTheTutorial = await settledScrollY(page);
-  await clickWhereItIs(page, demosPage(page).tab(otherTab));
+  const atTheTutorial = await wheel.documentAtRest(page);
+  await scrolling.clickWhereItIs(page, demosPage(page).tab(otherTab));
   await expect(arrivedOnTheOtherTab).toBeAttached();
-  const onTheOtherTab = await settledScrollY(page);
+  const onTheOtherTab = await wheel.documentAtRest(page);
 
   await page.goBack();
 
   await expect(theSlices).toBeAttached();
-  await expect.poll(async () => Math.abs(await documentScrollY(page) - atTheTutorial))
+  await expect.poll(async () => Math.abs(await scrolling.documentY(page) - atTheTutorial))
     .toBeLessThanOrEqual(theSamePlace);
 
   await page.goForward();
 
   await expect(arrivedOnTheOtherTab).toBeAttached();
-  await expect.poll(async () => Math.abs(await documentScrollY(page) - onTheOtherTab))
+  await expect.poll(async () => Math.abs(await scrolling.documentY(page) - onTheOtherTab))
     .toBeLessThanOrEqual(theSamePlace);
 };
 
@@ -44,13 +44,12 @@ test.describe('a desk', {tag: '@desktop'}, () => {
 test('a page opened by its address after another opens at its top, not where the reader left the other', async ({page}) => {
   await page.goto('record/');
   await siteFrame(page).hydrated();
-  await page.mouse.wheel(0, 3000);
-  await expect.poll(() => documentScrollY(page)).toBeGreaterThan(300);
+  expect(await wheel.documentDown(page, 3000)).toBeGreaterThan(300);
 
   await page.goto('demos/tables/');
   await siteFrame(page).hydrated();
 
-  expect(await documentScrollY(page)).toBe(0);
+  expect(await scrolling.documentY(page)).toBe(0);
 });
 
 test('Back into a page that had to load again returns the reader to where they were, not where they were on another page', async ({page}) => {
@@ -58,22 +57,21 @@ test('Back into a page that had to load again returns the reader to where they w
   await page.addInitScript(() => addEventListener('unload', () => undefined));
   await page.goto('record/');
   await siteFrame(page).hydrated();
-  await page.mouse.wheel(0, 3000);
-  await expect.poll(() => documentScrollY(page)).toBeGreaterThan(300);
-  const onTheRecord = await settledScrollY(page);
-  await clickWhereItIs(page, siteFrame(page).railLink('Practice'));
+  const onTheRecord = await wheel.documentDown(page, 3000);
+  expect(onTheRecord).toBeGreaterThan(300);
+  await scrolling.clickWhereItIs(page, siteFrame(page).railLink('Practice'));
   await expect(page).toHaveURL(/practice\//);
   await page.goto('demos/tables/');
   await siteFrame(page).hydrated();
-  await page.mouse.wheel(0, 1200);
-  await expect.poll(() => documentScrollY(page)).toBeGreaterThan(300);
+  expect(await wheel.documentDown(page, 1200)).toBeGreaterThan(300);
   await page.goBack();
   await siteFrame(page).hydrated();
 
   await page.goBack();
 
   await expect(page).toHaveURL(/record\/$/);
-  await expect.poll(async () => Math.abs(await documentScrollY(page) - onTheRecord)).toBeLessThanOrEqual(theSamePlace);
+  await expect.poll(async () => Math.abs(await scrolling.documentY(page) - onTheRecord))
+    .toBeLessThanOrEqual(theSamePlace);
 });
 
 const reloadReturnsTheReader = async (
@@ -81,16 +79,15 @@ const reloadReturnsTheReader = async (
 ): Promise<void> => {
   await page.goto('record/');
   await siteFrame(page).hydrated();
-  await page.mouse.wheel(0, 3000);
-  await expect.poll(() => documentScrollY(page)).toBeGreaterThan(300);
-  const where = await settledScrollY(page);
+  const where = await wheel.documentDown(page, 3000);
+  expect(where).toBeGreaterThan(300);
   await beforeTheReload();
 
   // Playwright's reload in Firefox opens the address anew rather than reloading the entry the reader is on
   await Promise.all([page.waitForEvent('load'), page.evaluate(() => location.reload())]);
   await siteFrame(page).hydrated();
 
-  await expect.poll(() => documentScrollY(page)).toBe(where);
+  await expect.poll(() => scrolling.documentY(page)).toBe(where);
 };
 
 test('a reload returns the reader to where they were on the page', ({page}) => reloadReturnsTheReader(page));

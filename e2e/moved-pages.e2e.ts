@@ -1,22 +1,22 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  addressTrail, chartsPage, documentScrollY, hydration, pillSwitch, pressTab, siteFrame, tablesDemo, twoFramesLater
+  addressTrail, chartsPage, demosPage, hydration, pillSwitch, practicePage, pressTab, scrolling, siteFrame, tablesDemo
 } from './__test_support';
 
 test('a link saved to the old Development address lands on its Practice tab, and Back returns to where it was followed from',
   async ({page}) => {
     await page.goto('');
-    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+    await expect(siteFrame(page).title).toHaveText('The three languages');
 
     await page.goto('development/?tab=presentation');
 
-    await expect(page.getByRole('heading', {level: 1, name: 'Practice Presentation'})).toBeVisible();
+    await expect(practicePage(page).title('Presentation')).toBeVisible();
     await expect(page).toHaveURL(/\/practice\/presentation\/$/);
 
     await page.goBack();
 
-    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+    await expect(siteFrame(page).title).toHaveText('The three languages');
   });
 
 test('a link saved to an old demos tab lands on that tab\'s own address, its dials kept under their new names from the start',
@@ -24,7 +24,7 @@ test('a link saved to an old demos tab lands on that tab\'s own address, its dia
     const trail = addressTrail(page);
     await page.goto('demos/?tab=tables&world=vanilla');
 
-    await expect(page.getByRole('heading', {level: 1, name: 'Demos Tables'})).toBeVisible();
+    await expect(demosPage(page).titleOf('Tables')).toBeVisible();
     await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
     expect(trail.searchesAt('/demos/tables/')).toEqual(['?demos-world=vanilla']);
   });
@@ -45,7 +45,7 @@ test('a link saved with an old name and a setting the demos no longer offer sett
 test('a link saved to an old tables tutorial address lands on that tutorial, and Back returns to where it was followed from',
   async ({page}) => {
     await page.goto('');
-    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+    await expect(siteFrame(page).title).toHaveText('The three languages');
 
     await page.goto('demos/tables/?tut=menu&world=vanilla');
 
@@ -54,22 +54,22 @@ test('a link saved to an old tables tutorial address lands on that tutorial, and
 
     await page.goBack();
 
-    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+    await expect(siteFrame(page).title).toHaveText('The three languages');
   });
 
 test('a link saved with the drag sort tab\'s retired lazy pace lands on Making room, on the drop, and Back returns to where it was followed from',
   async ({page}) => {
     await page.goto('');
-    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+    await expect(siteFrame(page).title).toHaveText('The three languages');
 
     await page.goto('demos/drag-and-drop/?demos-pace=lazy');
 
     await expect(page).toHaveURL(/\/demos\/drag-and-drop\/making-room\/\?demos-makes-room=drop$/);
-    await expect(page.getByRole('radio', {name: 'on the drop'})).toBeChecked();
+    await expect(pillSwitch(page, 'The list makes room').pill('on the drop')).toBeChecked();
 
     await page.goBack();
 
-    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+    await expect(siteFrame(page).title).toHaveText('The three languages');
   });
 
 test('a link saved with the drag sort tab\'s retired static motion lands on Sliding the neighbors, the item jumping there',
@@ -77,7 +77,7 @@ test('a link saved with the drag sort tab\'s retired static motion lands on Slid
     await page.goto('demos/drag-and-drop/?motion=static');
 
     await expect(page).toHaveURL(/\/demos\/drag-and-drop\/sliding-the-neighbors\/\?demos-changes-place=jumps$/);
-    await expect(page.getByRole('radio', {name: 'jumps there'})).toBeChecked();
+    await expect(pillSwitch(page, 'An item that changes place').pill('jumps there')).toBeChecked();
   });
 
 test('a link saved to the Drag sort part\'s address lands on Move a column, its build kept under its new name from the start',
@@ -100,24 +100,23 @@ test('a link saved to the Drag sort part\'s row story lands on Move a row, at th
 test('a keyboard reader who follows a link saved to the row story is one Tab from how we will know it is done',
   async ({page}) => {
     await page.goto('demos/tables/sort/#sort-row-story');
-    await expect(page.getByRole('region', {name: 'The trader can move a row', exact: true})).toBeFocused();
+    await expect(demosPage(page).section('The trader can move a row')).toBeFocused();
 
     await pressTab(page);
 
-    await expect(page.getByRole('region', {name: 'How we will know it is done', exact: true})
-      .getByRole('link', {name: 'examples', exact: true})).toBeFocused();
+    await expect(demosPage(page).linkIn('How we will know it is done', 'examples')).toBeFocused();
   });
 
 test('Back from the story\'s page after a saved story link returns to the page the link was followed from',
   async ({page}) => {
     await page.goto('');
-    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+    await expect(siteFrame(page).title).toHaveText('The three languages');
     await page.goto('demos/tables/?living=store');
     await expect(page).toHaveURL(/\/demos\/tables\/the-live-table-and-the-store\/$/);
 
     await page.goBack();
 
-    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+    await expect(siteFrame(page).title).toHaveText('The three languages');
   });
 
 test('a link saved to an old tables story with the drag sort tab\'s retired pace lands on the part that story is built in, in one move',
@@ -136,7 +135,7 @@ test('a link saved to one story while the address named another lands on the par
     await page.goto('demos/tables/?living=flow#living-still-story');
 
     await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
-    await expect(page.getByRole('heading', {level: 2, name: 'Read the market in a table'})).toBeVisible();
+    await expect(demosPage(page).partTitle('Read the market in a table')).toBeVisible();
   });
 
 test('a link saved with the drag sort tab\'s retired origin lands on The item left behind, the item kept as the link saved it',
@@ -144,7 +143,7 @@ test('a link saved with the drag sort tab\'s retired origin lands on The item le
     await page.goto('demos/drag-and-drop/?demos-origin=keep');
 
     await expect(page).toHaveURL(/\/demos\/drag-and-drop\/the-item-left-behind\/\?demos-left-behind=stays$/);
-    await expect(page.getByRole('radio', {name: 'stays'})).toBeChecked();
+    await expect(pillSwitch(page, 'The item we lifted').pill('stays')).toBeChecked();
   });
 
 test('a link saved to the drag sort tab\'s retired keyboard story lands on The same moves from the keyboard',
@@ -152,14 +151,14 @@ test('a link saved to the drag sort tab\'s retired keyboard story lands on The s
     await page.goto('demos/drag-and-drop/#native-keyboard-story');
 
     await expect(page).toHaveURL(/\/demos\/drag-and-drop\/the-same-moves-from-the-keyboard\/$/);
-    await expect(page.getByRole('heading', {level: 2, name: 'The same moves from the keyboard'})).toBeVisible();
+    await expect(demosPage(page).partTitle('The same moves from the keyboard')).toBeVisible();
   });
 
 test('a link saved to the drag sort tab\'s retired held-in-state step lands on Making room', async ({page}) => {
   await page.goto('demos/drag-and-drop/#step-held-in-state');
 
   await expect(page).toHaveURL(/\/demos\/drag-and-drop\/making-room\/$/);
-  await expect(page.getByRole('heading', {level: 2, name: 'Making room: as we hover, or on the drop'})).toBeVisible();
+  await expect(demosPage(page).partTitle('Making room: as we hover, or on the drop')).toBeVisible();
 });
 
 test('a link saved to a retired station of the drag sort tab lands at the top of part 1, the fragment dropped',
@@ -168,8 +167,8 @@ test('a link saved to a retired station of the drag sort tab lands at the top of
 
     await expect(page).toHaveURL(/\/demos\/drag-and-drop\/$/);
     await siteFrame(page).hydrated();
-    await twoFramesLater(page);
-    expect(await documentScrollY(page)).toBe(0);
+    await scrolling.twoFramesLater(page);
+    expect(await scrolling.documentY(page)).toBe(0);
   });
 
 type ScrolledBeforeItsScript = {readonly scrolledTo: number; readonly release: () => Promise<boolean>};
@@ -179,8 +178,8 @@ const scrolledBeforeItsScriptRuns = async (page: Page, address: string): Promise
   await script.holdBack(address);
   await page.goto(address);
   await page.mouse.wheel(0, 400);
-  await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
-  return {scrolledTo: await documentScrollY(page), release: script.release};
+  await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
+  return {scrolledTo: await scrolling.documentY(page), release: script.release};
 };
 
 test('a reader who scrolls a tables part opened from a link with a retired choice keeps their place once the choice is dropped',
@@ -191,8 +190,8 @@ test('a reader who scrolls a tables part opened from a link with a retired choic
 
     await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
     await siteFrame(page).hydrated();
-    await twoFramesLater(page);
-    expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
+    await scrolling.twoFramesLater(page);
+    expect(await scrolling.documentY(page)).toBeGreaterThanOrEqual(scrolledTo);
   });
 
 test('a reader who scrolls part 1 of the drag sort tab, opened from a link with the retired eager pace, keeps their place once the pace is dropped',
@@ -203,8 +202,8 @@ test('a reader who scrolls part 1 of the drag sort tab, opened from a link with 
 
     await expect(page).toHaveURL(/\/demos\/drag-and-drop\/$/);
     await siteFrame(page).hydrated();
-    await twoFramesLater(page);
-    expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
+    await scrolling.twoFramesLater(page);
+    expect(await scrolling.documentY(page)).toBeGreaterThanOrEqual(scrolledTo);
   });
 
 test.describe('a reader with script turned off', () => {
@@ -223,13 +222,13 @@ test.describe('a reader with script turned off', () => {
     const answer = await page.goto('demos/charts/candles/');
 
     expect(answer?.status()).toBe(200);
-    await expect(page.getByRole('heading', {level: 2, name: 'Draw the chart'})).toBeVisible();
+    await expect(demosPage(page).partTitle('Draw the chart')).toBeVisible();
   });
 
   test('finds the candles drawn and chosen at a link saved to the old candles page', async ({page}) => {
     await page.goto('demos/charts/candles/');
 
-    await expect(page.getByRole('region', {name: 'A candle for each bucket'})).toBeVisible();
+    await expect(demosPage(page).section('A candle for each bucket')).toBeVisible();
     expect(await pillSwitch(page, 'The chart this tutorial builds').chosen()).toBe('candles');
   });
 
@@ -237,7 +236,7 @@ test.describe('a reader with script turned off', () => {
     const answer = await page.goto('demos/charts/draw-the-chart/');
 
     expect(answer?.status()).toBe(200);
-    await expect(page.getByRole('heading', {level: 2, name: 'Draw the chart'})).toBeVisible();
+    await expect(demosPage(page).partTitle('Draw the chart')).toBeVisible();
   });
 
   test('follows a link saved to the Drag sort part\'s address to Move a column', async ({page}) => {
@@ -298,7 +297,7 @@ test('a link at the tab carrying the charts’ new name stays on the first part'
   await siteFrame(page).hydrated();
 
   await expect(page).toHaveURL(/\/demos\/charts\/\?demos-charts=price,pie$/);
-  await expect(page.getByRole('heading', {level: 2, name: 'Draw the chart'})).toBeVisible();
+  await expect(demosPage(page).partTitle('Draw the chart')).toBeVisible();
 });
 
 test('an address with no page answers that it is not found, and says there is no such room', async ({page}) => {

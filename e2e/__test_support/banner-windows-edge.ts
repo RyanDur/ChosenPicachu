@@ -2,7 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {boxOf, type Box} from './box';
 import {drawingReads} from './drawing-reads';
 import {inTheWindow} from './in-the-window';
-import {wheelsAway, wheelsTheDocumentDown} from './scrolling';
+import {wheel} from './wheel';
 
 const boxesOf = async (shown: Locator): Promise<Box[]> => Promise.all((await shown.all()).map(item => boxOf(item)));
 
@@ -42,11 +42,11 @@ export const bannerWindowsEdge = (page: Page) => {
     },
     wheelsThePageDown: async (): Promise<void> => {
       await inTheWindow.pointsBesideWhatItHolds(page, exhibit);
-      await wheelsTheDocumentDown(page, 500);
+      await wheel.documentDown(page, 500);
       await inTheWindow.pointsBesideWhatItHolds(page, exhibit);
-      await wheelsTheDocumentDown(page, 500);
+      await wheel.documentDown(page, 500);
       await inTheWindow.pointsBesideWhatItHolds(page, exhibit);
-      await wheelsTheDocumentDown(page, 500);
+      await wheel.documentDown(page, 500);
     },
     tabsOnFromSave: async (): Promise<void> => {
       await save.focus();
@@ -69,7 +69,7 @@ export const bannerWindowsEdge = (page: Page) => {
         height: second.y - (first.y + first.height)
       };
       const middleOfTheGap = gap.y + gap.height / 2;
-      await wheelsAway(page, {
+      await wheel.away(page, {
         points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
         stillToScroll: async () => {
           const {y, height} = await boxOf(toTheRight);

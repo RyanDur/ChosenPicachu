@@ -1,7 +1,7 @@
 import {type Page, expect} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {test} from './__test_support/journey';
-import {clickWhereItIs, devices, documentScrollY, galleryPage, hydration, siteFrame, tabsTo, twoFramesLater} from './__test_support';
+import {devices, galleryPage, hydration, scrolling, siteFrame, tabsTo} from './__test_support';
 
 const pageThreeSentFromPageTwo = async (page: Page) => {
   const gallery = galleryPage(page);
@@ -443,9 +443,9 @@ test.describe('a reader on a phone, partway down the wall', {tag: '@iPhone'}, ()
     await page.goto('gallery/?gallery-tab=vam');
     await expect(gallery.firstPiece).toBeVisible();
     await gallery.scrollsHalfwayDownTheWall();
-    await twoFramesLater(page);
+    await scrolling.twoFramesLater(page);
 
-    await clickWhereItIs(page, gallery.nextPage);
+    await scrolling.clickWhereItIs(page, gallery.nextPage);
 
     await expect(gallery.count).toHaveText(/^Page 2 of /);
   });
@@ -1011,13 +1011,13 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await page.goto('gallery/?gallery-tab=vam');
     await expect(gallery.firstPiece).toBeVisible();
     await gallery.lastPiece.scrollIntoViewIfNeeded();
-    await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
+    await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
 
     await gallery.pageNumber.fill('2');
     await gallery.go.click();
     await expect(page).toHaveURL(/gallery-page=2/);
 
-    await expect.poll(() => documentScrollY(page)).toBe(0);
+    await expect.poll(() => scrolling.documentY(page)).toBe(0);
   });
 
   test('takes the loading sign off a piece once its picture arrives', async ({page}) => {
@@ -1066,12 +1066,12 @@ test.describe('a reader on a phone held sideways, partway down the gallery', {ta
     await expect(gallery.firstPiece).toBeVisible();
     await gallery.lastPiece.scrollIntoViewIfNeeded();
     await gallery.nextPage.scrollIntoViewIfNeeded();
-    await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
+    await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
 
     await gallery.nextPage.click();
     await expect(page).toHaveURL(/gallery-page=2/);
 
-    await expect.poll(() => documentScrollY(page)).toBe(0);
+    await expect.poll(() => scrolling.documentY(page)).toBe(0);
   });
 });
 
