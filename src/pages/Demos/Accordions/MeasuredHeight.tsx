@@ -206,7 +206,7 @@ export const MeasuredHeight: FC = () => {
                 item around the radio handles it by dispatching <code className="monospaced">opened</code> with the bar
                 that names its fold. The accordion’s reducer keeps that one fold open and closes the rest, and each
                 panel reads from the context whether its fold is still the open one.</p>
-              <Snippet label="TS" lines={lines.fromTheExhibit(carve.between(exclusiveMeasuredAccordionSource, '<li className="fold" key={heading} onChange={() => dispatch(', '<MeasuredPanel namedBy={barOf(id)}>'))}/>
+              <Snippet label="TS" lines={lines.fromTheExhibit(carve.between(exclusiveMeasuredAccordionSource, '<li className="fold" key={heading} onChange={() => dispatch(', '<MeasuredPanel namedBy={barOf(at)}>'))}/>
             </li>}
           </ol>
         </details>
