@@ -79,7 +79,8 @@ export const chartsPage = (page: Page) => {
     scriptedMarket: (prices: number[]): Promise<void> => scriptedMarket(page, prices),
     feedStillConnecting: (prices: number[]): Promise<{opens: () => void}> => feedStillConnecting(page, prices),
     seat,
-    lastSeat: page.getByRole('list', {name: 'charts', exact: true}).getByRole('listitem').last(),
+    lastSeat: page.getByRole('list', {name: 'charts', exact: true}).getByRole('listitem')
+      .filter({has: page.getByRole('link', {name: /^Draw the .+ in part 1$/})}).last(),
     region: (name: string): Locator => page.getByRole('region', {name}),
     doorway: (chart: string): Locator => page.getByRole('link', {name: `Draw the ${chart.toLowerCase()} in part 1`, exact: true}),
     partLink: (name: string): Locator =>
