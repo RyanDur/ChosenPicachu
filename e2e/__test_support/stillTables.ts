@@ -64,8 +64,7 @@ export const stillTables = {
       shown: page.getByTitle(frameTitle)});
     return {
       ...still,
-      // Firefox doesn't take focus inside a visibility: hidden frame, and this one stays hidden until it stands, so the
-      // reader's table is shown first
+      // Firefox takes no focus inside a frame that is visibility: hidden
       open: async (widths: Widths): Promise<void> => {
         await still.open(widths);
         await still.shown.waitFor({state: 'visible'});
