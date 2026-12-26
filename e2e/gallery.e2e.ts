@@ -922,6 +922,20 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toBeFocused();
   });
 
+  test('keeps the focus on the number per page when the reader tabs there straight after going to a page with Enter', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('gallery/?gallery-tab=vam');
+    await siteFrame(page).hydrated();
+    await gallery.pageNumber.fill('2');
+
+    await gallery.pageNumber.press('Enter');
+    await page.keyboard.press('Tab');
+
+    await expect(page).toHaveURL(/gallery-page=2/);
+    await expect(gallery.pageSize).toBeFocused();
+  });
+
   test('leaves the focus where the reader moved it when the museum answer moves the page sent', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
