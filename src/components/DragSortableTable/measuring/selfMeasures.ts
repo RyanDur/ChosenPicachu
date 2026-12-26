@@ -3,7 +3,7 @@ import {ownSizes} from './ownSizes';
 
 const watched = (part: Element, resized: () => void): (() => void) => {
   const watcher = new ResizeObserver(resized);
-  watcher.observe(part);
+  watcher.observe(part, {box: 'border-box'});
   return () => watcher.disconnect();
 };
 
