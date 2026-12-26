@@ -19,7 +19,7 @@ export type MeasureAction =
 
 export type MeasuresStore = Store<Measures, MeasureAction>;
 
-const unmeasured: Measures = {headers: {}, controls: {}, names: {}};
+const none: Measures = {headers: {}, controls: {}, names: {}};
 
 const action = actions.creatorsOf<MeasureAction>();
 
@@ -62,12 +62,12 @@ const floors = (measures: Measures, order: readonly string[]): ColumnWidths => {
 };
 
 export const measures = {
-  unmeasured,
+  none,
   reduce,
-  store: (): MeasuresStore => store({slice: {initial: unmeasured, reduce}}),
-  headerMeasured: action('headerMeasured'),
-  controlMeasured: action('controlMeasured'),
-  nameMeasured: action('nameMeasured'),
+  store: (): MeasuresStore => store({slice: {initial: none, reduce}}),
+  ofHeader: action('headerMeasured'),
+  ofControl: action('controlMeasured'),
+  ofName: action('nameMeasured'),
   widths,
   floors
 };

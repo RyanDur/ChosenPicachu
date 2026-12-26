@@ -7,15 +7,15 @@ const watched = (own: Element, resized: () => void): (() => void) => {
 };
 
 const header = (column: string, own: Element): MeasureAction =>
-  measures.headerMeasured({column, size: ownSizes.header(own)});
+  measures.ofHeader({column, size: ownSizes.header(own)});
 
 const name = (column: string, own: Element): MeasureAction =>
-  measures.nameMeasured({column, width: ownSizes.nameWidth(own)});
+  measures.ofName({column, width: ownSizes.nameWidth(own)});
 
 const sortControl = (column: string, own: Element): MeasureAction =>
-  measures.controlMeasured({column, control: 'sort', width: ownSizes.width(own)});
+  measures.ofControl({column, control: 'sort', width: ownSizes.width(own)});
 
 const resizeControl = (column: string, own: Element): MeasureAction =>
-  measures.controlMeasured({column, control: 'resize', width: ownSizes.width(own)});
+  measures.ofControl({column, control: 'resize', width: ownSizes.width(own)});
 
 export const selfMeasures = {watched, header, name, sortControl, resizeControl};
