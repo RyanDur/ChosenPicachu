@@ -22,15 +22,11 @@ const controls = (header: Element): Measures['controls'][string] => {
   };
 };
 
-const nameWidth = (header: Element): number =>
-  Math.max(0, ...[...header.querySelectorAll(':scope > :not(button, menu)')].map(ownSizes.nameWidth));
-
 const of = (table: HTMLTableElement, order: readonly string[]): Measures => {
   const headers = mountedTable.columnHeaders(table);
   return {
     headers: byColumn(order, headers, ownSizes.header),
-    controls: byColumn(order, headers, controls),
-    names: byColumn(order, headers, nameWidth)
+    controls: byColumn(order, headers, controls)
   };
 };
 

@@ -4,13 +4,10 @@ const SLIMMEST = 5;
 
 export type ColumnWidths = Readonly<Record<string, number>>;
 
-// scrollWidth rounds to the nearest pixel, so a laid-out name can need up to half a pixel more than it reports.
-const withRoundingRoom = (width: number): number => width && width + 1;
-
-type HeaderRoom = {readonly controlsWidth: number; readonly paddedWidth: number; readonly nameWidth: number};
+type HeaderRoom = {readonly controlsWidth: number; readonly paddedWidth: number};
 
 const floorShare = (room: HeaderRoom, total: number): number =>
-  Math.max(room.controlsWidth, room.paddedWidth + withRoundingRoom(room.nameWidth)) / (total || 1) * 100;
+  Math.max(room.controlsWidth, room.paddedWidth) / (total || 1) * 100;
 
 const floorOf = (floors: ColumnWidths, column: string): number => Math.max(SLIMMEST, maybe(floors[column]).orElse(0));
 

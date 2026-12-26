@@ -50,7 +50,6 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const travels = useTableRead(tableReads.columnTravels(column));
   const movable = useHydrated() && travels;
   const measuredHeader = useSelfMeasured(selfMeasures.header, column);
-  const measuredName = useSelfMeasured(selfMeasures.name, column);
 
   const landed = (landing: readonly string[]): void => {
     maybe(onColumnLanded).map(tellLanded => tellLanded({column, order: landing}));
@@ -101,7 +100,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
       '--share': width.map(shares.width).orElse(undefined),
       ...looks.placement({seat, drift, settlingFrom, shove: shoved})
     }}>
-    <span ref={measuredName} className="ellipsis">{data.label}</span>
+    <span className="ellipsis">{data.label}</span>
     {children}
   </th>;
 };

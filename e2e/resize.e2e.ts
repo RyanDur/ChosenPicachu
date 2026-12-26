@@ -83,6 +83,18 @@ for (const stage of tableWorlds.stages) {
       await expect(dragged.resizeHandle('buys')).toHaveAccessibleName(floorName);
     });
 
+    test('keeps widening trades as buys, the column beside it, narrows past its whole name', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
+      const startingName = await measuredName(table.resizeHandle('trades'));
+      await table.dragEdge('trades', {by: 30, moves: 8});
+      await nameOnceMoved(table.resizeHandle('trades'), startingName);
+      const afterTheFirstDrag = await table.announcedShare('trades');
+
+      await table.dragEdge('trades', {by: 170, moves: 20});
+
+      await expect.poll(() => table.announcedShare('trades')).toBeGreaterThan(afterTheFirstDrag);
+    });
+
     test('a flick that leaves the edge in one move widens a column as far as a slow drag does', async ({page, context}) => {
       const slow = await tableWorlds.opened(await context.newPage(), stage, {patience: arrivalPatience});
       const flicked = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
@@ -117,6 +129,18 @@ for (const stage of tableWorlds.stages) {
   });
 
   test.describe(`a keyboard, in ${stage.name}`, {tag: '@desktop'}, () => {
+    test('widens trades with the right arrow as far as a mouse does', async ({page, context}) => {
+      const dragged = await tableWorlds.opened(await context.newPage(), stage, {patience: arrivalPatience});
+      const keyed = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
+      const startingName = await measuredName(dragged.resizeHandle('trades'));
+      await dragged.dragEdge('trades', {by: 200, moves: 20});
+      const draggedName = await nameOnceMoved(dragged.resizeHandle('trades'), startingName);
+
+      await keyed.widenByKeys('trades', 40);
+
+      await expect(keyed.resizeHandle('trades')).toHaveAccessibleName(draggedName);
+    });
+
     test('keeps an arrow’s resize in the address after a column move left a mouse’s hold behind', async ({page}) => {
       const table = await tableWithAHoldAColumnMoveTook(page, stage);
 

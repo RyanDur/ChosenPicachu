@@ -75,6 +75,14 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     return centerOf(await boxOf(resizeHandle(name)));
   };
 
+  const arrowed = async (name: string, arrow: 'ArrowLeft' | 'ArrowRight', presses: number): Promise<void> => {
+    await siteFrame(page).hydrated();
+    await resizeHandle(name).focus();
+    for (let press = 0; press < presses; press++) {
+      await page.keyboard.press(arrow);
+    }
+  };
+
   const fingerOnHandle = async (name: string, finger: number): Promise<{
     carryTo: (by: number) => Promise<void>;
     lift: () => Promise<void>;
@@ -170,13 +178,8 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       await page.mouse.move(middle.x, middle.y);
       await page.mouse.move(middle.x + by, middle.y, {steps: 8});
     },
-    narrowByKeys: async (name: string, presses: number): Promise<void> => {
-      await siteFrame(page).hydrated();
-      await resizeHandle(name).focus();
-      for (let press = 0; press < presses; press++) {
-        await page.keyboard.press('ArrowLeft');
-      }
-    },
+    narrowByKeys: (name: string, presses: number): Promise<void> => arrowed(name, 'ArrowLeft', presses),
+    widenByKeys: (name: string, presses: number): Promise<void> => arrowed(name, 'ArrowRight', presses),
     drawnWidth: async (column: string): Promise<number> => {
       await siteFrame(page).hydrated();
       return (await boxOf(columnHeader(column))).width;

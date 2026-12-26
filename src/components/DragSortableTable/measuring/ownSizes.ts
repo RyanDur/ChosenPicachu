@@ -14,6 +14,4 @@ const header = (cell: Element): HeaderSize => {
 
 const width = (control: Element): number => control.getBoundingClientRect().width;
 
-const nameWidth = (nameSpan: Element): number => nameSpan.scrollWidth;
-
-export const ownSizes = {header, width, nameWidth};
+export const ownSizes = {header, width};

@@ -9,17 +9,15 @@ export type Control = 'sort' | 'resize';
 export type Measures = {
   readonly headers: Readonly<Record<string, HeaderSize>>;
   readonly controls: Readonly<Record<string, Readonly<Partial<Record<Control, number>>>>>;
-  readonly names: Readonly<Record<string, number>>;
 };
 
 export type MeasureAction =
   | {readonly type: 'headerMeasured'; readonly column: string; readonly size: HeaderSize}
-  | {readonly type: 'controlMeasured'; readonly column: string; readonly control: Control; readonly width: number}
-  | {readonly type: 'nameMeasured'; readonly column: string; readonly width: number};
+  | {readonly type: 'controlMeasured'; readonly column: string; readonly control: Control; readonly width: number};
 
 export type MeasuresStore = Store<Measures, MeasureAction>;
 
-const none: Measures = {headers: {}, controls: {}, names: {}};
+const none: Measures = {headers: {}, controls: {}};
 
 const action = actions.creatorsOf<MeasureAction>();
 
@@ -27,14 +25,11 @@ const reduce = reducers.from<Measures, MeasureAction>({
   headerMeasured: (measures, {column, size}): Measures =>
     ({...measures, headers: {...measures.headers, [column]: size}}),
   controlMeasured: (measures, {column, control, width}): Measures =>
-    ({...measures, controls: {...measures.controls, [column]: {...measures.controls[column], [control]: width}}}),
-  nameMeasured: (measures, {column, width}): Measures =>
-    ({...measures, names: {...measures.names, [column]: width}})
+    ({...measures, controls: {...measures.controls, [column]: {...measures.controls[column], [control]: width}}})
 });
 
-const reportedBy = ({headers, names}: Measures) => (column: string): boolean =>
-  maybe(headers[column]).map(({width}) => width > 0).orElse(false)
-  && maybe(names[column]).map(() => true).orElse(false);
+const reportedBy = ({headers}: Measures) => (column: string): boolean =>
+  maybe(headers[column]).map(({width}) => width > 0).orElse(false);
 
 const complete = (measures: Measures, order: readonly string[]): Maybe<Measures> =>
   order.every(reportedBy(measures)) ? some(measures) : nothing();
@@ -61,8 +56,7 @@ const floors = (measures: Measures, order: readonly string[]): Maybe<ColumnWidth
     [column]: maybe(whole.headers[column])
       .map(({padded, borders}) => shares.floorShare({
         controlsWidth: controlsWidth(whole, column) + borders,
-        paddedWidth: padded,
-        nameWidth: maybe(whole.names[column]).orElse(0)
+        paddedWidth: padded
       }, totalWidth(whole, order)))
       .orElse(0)
   }), {}));
@@ -79,7 +73,6 @@ export const measures = {
   store: (): MeasuresStore => store({slice: {initial: none, reduce}}),
   ofHeader: action('headerMeasured'),
   ofControl: action('controlMeasured'),
-  ofName: action('nameMeasured'),
   tableWidth,
   widths,
   sharesAndFloors,

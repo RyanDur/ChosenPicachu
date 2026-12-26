@@ -79,19 +79,18 @@ const sizesTaken: Record<World, ReactNode> = {
       a <code className="monospaced">ResizeObserver</code>, which the browser calls whenever the element’s size changes.
       Each call sends the new size to the table’s measures store, a second store beside the one that holds a drag. The
       ref returns a function, and React calls it when the element leaves the page, so the observer stops. The header,
-      its name, its sort button and its handle each measure themselves this way.</PieceNote>
+      its sort button and its handle each measure themselves this way.</PieceNote>
   </Piece>,
   vanilla: <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(measuredTableSource, 'const controls = '), lines.blank,
-      ...carve.unit(measuredTableSource, 'const nameWidth = '), lines.blank,
       ...carve.unit(measuredTableSource, 'const of = ')
     ]}/></PieceCode>
     <PieceNote when={'Runs each time the trader focuses or presses a handle, on every arrow key, and when a link ' +
       'brings shares.'}>The script measures the table when it needs the
       sizes. <code className="monospaced">of</code> takes the headers in the order they stand and asks each for its
-      sizes: the header, the name beside its buttons, and the
-      buttons. <code className="monospaced">controls</code> tells the two buttons apart by the handle’s <code
+      sizes: the header and its buttons. <code className="monospaced">controls</code> tells the two buttons apart by the
+      handle’s <code
         className="monospaced">data-resize-handle</code> attribute. The answer has the same shape as the React world’s
       measures store, so both worlds share the arithmetic that follows.</PieceNote>
   </Piece>
@@ -105,16 +104,16 @@ const widthsWhen: Record<World, string> = {
 
 const sizesReported: Record<World, ReactNode> = {
   react: <>Each part reports its size on its own, so <code className="monospaced">complete</code> answers only once
-    every header and its name have reported, and <code className="monospaced">tableWidth</code> adds up the headers’
+    every header has reported, and <code className="monospaced">tableWidth</code> adds up the headers’
     widths from there.</>,
-  vanilla: <>The script measures every header and name at once, so <code className="monospaced">complete</code> answers
+  vanilla: <>The script measures every header at once, so <code className="monospaced">complete</code> answers
     the first time it measures the table shown, and <code className="monospaced">tableWidth</code> adds up the
     headers’ widths from there.</>
 };
 
 const floorsWhen: Record<World, string> = {
-  react: 'floors runs each time a header, its name or one of its buttons changes size, and answers once every header '
-    + 'and its name have reported. It runs again each time the trader focuses or presses a handle, on every arrow key, '
+  react: 'floors runs each time a header or one of its buttons changes size, and answers once every header has '
+    + 'reported. It runs again each time the trader focuses or presses a handle, on every arrow key, '
     + 'and when a link brings shares. floorOf runs on every trade.',
   vanilla: 'floors runs each time the trader focuses or presses a handle, on every arrow key, and when a link brings '
     + 'shares. floorOf runs on every trade.'
@@ -127,16 +126,13 @@ const SharedPieces: FC = () => {
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(ownSizesSource, 'const pixels = '), lines.blank,
         ...carve.unit(ownSizesSource, 'const header = '), lines.blank,
-        ...carve.unit(ownSizesSource, 'const width = '), lines.blank,
-        ...carve.unit(ownSizesSource, 'const nameWidth = ')
+        ...carve.unit(ownSizesSource, 'const width = ')
       ]}/></PieceCode>
-      <PieceNote when="Runs each time a header, its name or one of its buttons is measured.">What a header reports
+      <PieceNote when="Runs each time a header or one of its buttons is measured.">What a header reports
         about itself. <code className="monospaced">getBoundingClientRect</code> asks the browser how big a box
         is. <code className="monospaced">header</code> takes the header’s width, and reads its padding and borders
         from <code className="monospaced">getComputedStyle</code>, the values in force once every rule
-        applies. <code className="monospaced">width</code> is the width of one button. <code
-        className="monospaced">nameWidth</code> is the name’s <code className="monospaced">scrollWidth</code>: how wide
-        the name is when none of it is cut off, even while the column shows less of it.</PieceNote>
+        applies. <code className="monospaced">width</code> is the width of one button.</PieceNote>
     </Piece>
     {sizesTaken[world]}
     <Piece>
@@ -182,7 +178,6 @@ const SharedPieces: FC = () => {
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(sharesSource, 'const SLIMMEST'), lines.blank,
         ...carve.unit(measuresSource, 'const controlsWidth = '), lines.blank,
-        ...carve.unit(sharesSource, 'const withRoundingRoom = '), lines.blank,
         ...carve.unit(sharesSource, 'const floorShare = '), lines.blank,
         ...carve.unit(measuresSource, 'const floors = '), lines.blank,
         ...carve.unit(measuresSource, 'const sharesAndFloors = '), lines.blank,
@@ -191,13 +186,12 @@ const SharedPieces: FC = () => {
       <PieceNote when={floorsWhen[world]}>How narrow a column may go. <code
         className="monospaced">controlsWidth</code> adds up the widths of a header’s buttons, and <code
         className="monospaced">floors</code> adds the header’s borders. Those borders and the padding come from <code
-        className="monospaced">header</code> above, and the name’s width from <code
-        className="monospaced">nameWidth</code>. The browser rounds that width to a whole pixel,
-        so <code className="monospaced">withRoundingRoom</code> adds one
-        more. <code className="monospaced">floorShare</code> takes the wider of the two, the buttons or the name with
-        its padding, and turns it into a share. <code className="monospaced">floorOf</code> is the floor that is used:
-        that share, or 5% of the table when that is more. <code className="monospaced">sharesAndFloors</code> gives a
-        handle the shares and the floors together, or nothing while a size is still missing.</PieceNote>
+        className="monospaced">header</code> above. <code className="monospaced">floorShare</code> takes the wider of
+        the two, the buttons or the padding, and turns it into a share. The name has no part in it, so a column can
+        narrow past its name, which then ends in an ellipsis. <code className="monospaced">floorOf</code> is the floor
+        that is used: that share, or 5% of the table when that is
+        more. <code className="monospaced">sharesAndFloors</code> gives a handle the shares and the floors together, or
+        nothing while a header’s size is still missing.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -287,7 +281,7 @@ const scriptPieces: Record<World, ReactNode> = {
         width the way the other parts do. Safari’s
         Tab key passes over a button that has no tabindex, so the handle writes one. On focus it turns the sizes in the
         measures store into shares, so the arrow keys have shares to trade. <code
-          className="monospaced">complete</code> holds the sizes until every header and its name have reported their
+          className="monospaced">complete</code> holds the sizes until every header has reported its
         own, so a handle used before then makes no shares from part of the table. A handle reached before then asks for
         shares, and the table gives them when the last size arrives.
         On <code className="monospaced">pointerdown</code> it stops the press from reaching the header, which would lift
