@@ -73,7 +73,7 @@ const reduce = reducers.from<ChartTravelState, ChartTravelChange>({
     armed: nothing(),
     placed: moveOf(travel, desk).map(({from, to}) =>
       some({from, to, count: travel.placed.map(({count}) => count).orElse(0) + 1})).orElse(travel.placed),
-    landing: moveOf(travel, desk).map(move => ({...move, on: desk}))
+    landing: moveOf(travel, desk).map(move => some({...move, on: desk})).orElse(travel.landing)
   }),
   landed: (travel): ChartTravelState => ({...travel, landing: nothing()}),
   settled: (travel, {at}): ChartTravelState => atRest(travel.pushed, at) ? travel : {...travel, pushed: {}}

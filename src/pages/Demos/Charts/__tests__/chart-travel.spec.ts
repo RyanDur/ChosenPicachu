@@ -145,3 +145,14 @@ describe('a move', () => {
     expect(chartTravel.isLanding(dropped, 'pie,candles,price')).toBe(false);
   });
 });
+
+describe('a drag let go after a lift refused during the landing', () => {
+  test('keeps drawing the dropped move until the address takes it', () => {
+    const refused =
+      chartTravel.reduce(dropped, chartTravelChange.lifted({at: 0, pointer: 100, height: 90, desk: deskBeforeTheDrop}));
+    const letGo = chartTravel.reduce(refused, chartTravelChange.released({desk: deskBeforeTheDrop}));
+
+    expect(chartTravel.arranged(['price', 'pie', 'candles'], letGo, deskBeforeTheDrop))
+      .toEqual(['pie', 'candles', 'price']);
+  });
+});
