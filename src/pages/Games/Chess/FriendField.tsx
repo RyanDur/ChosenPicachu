@@ -1,5 +1,5 @@
 import {FC, SubmitEvent, useId} from 'react';
-import {not} from '@ryandur/sand';
+import {has, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {clockFieldLook} from './clockFieldLook';
 import {useListedFriends} from './friends';
@@ -20,10 +20,10 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const against = useAgainst();
   const isSignedIn = useHydrated() && signedInAs().map(() => true).orElse(false);
   const needsSigningIn = not(isSignedIn) && against === 'someoneHere';
-  const mayChoose = isSignedIn && players === '2';
+  const isOpen = players === '2' && (isSignedIn || has(friend));
   const entered = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    onEntered();
+    if (isSignedIn) onEntered();
   };
   const field = <>
     <label className="friend-label caption" htmlFor={id}>Friend</label>
@@ -32,13 +32,13 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
     <input type="search" id={id} list={namesId} autoComplete="off" spellCheck={false}
       placeholder="Type a friend’s name" className={classes.of('friend-named', clockFieldLook, 'ellipsis')}
       maxLength={playersOnLichess.longestName}
-      required enterKeyHint="send" disabled={not(mayChoose)}
+      required enterKeyHint="send" disabled={not(isOpen)}
       aria-describedby={needsSigningIn ? signInFirstId : undefined}
       value={friend} onChange={event => types(event.currentTarget.value)}
       onFocus={wantsTheList} onBlur={leavesTheField}/>
     <datalist id={namesId}>{names.map(name => <option key={name} value={name}/>)}</datalist>
   </>;
-  return mayChoose
+  return isOpen
     ? <form className="new-game-friend" id={form} onSubmit={entered}>{field}</form>
     : <p className="new-game-friend">{field}</p>;
 };
