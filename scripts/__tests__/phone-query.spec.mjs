@@ -40,13 +40,11 @@ describe('the phone query a script reads', () => {
 
 describe('the picture sizes a sizes attribute reads', () => {
   it('should ask the gallery its narrow short window, its narrow window, then its columns with no gutters, in that order', () => {
-    expect(pictureSizes.inTheGallery).toBe(
-      `${windowQueries.narrowWindow} and ${windowQueries.shortWindow} 50vw, ${windowQueries.narrowWindow} 100vw, `
-      + `${windowQueries.noGutters} 50vw, 25vw`
-    );
+    expect(pictureSizes.inTheGallery)
+      .toBe('(width <= 68.75em) and (height <= 600px) 50vw, (width <= 68.75em) 100vw, (width <= 96.6875em) 50vw, 25vw');
   });
 
   it('should ask a piece on its own page its narrow window', () => {
-    expect(pictureSizes.onItsOwnPage).toBe(`${windowQueries.narrowWindow} 100vw, 70vw`);
+    expect(pictureSizes.onItsOwnPage).toBe('(width <= 68.75em) 100vw, 70vw');
   });
 });
