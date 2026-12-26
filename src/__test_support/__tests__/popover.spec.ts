@@ -1,3 +1,5 @@
+import {popoverInvokers} from '../popoverInvokers';
+
 const aPopover = (): HTMLElement => {
   const popover = document.createElement('section');
   popover.setAttribute('popover', 'manual');
@@ -84,56 +86,57 @@ describe('a popover in the test page', () => {
     expect(() => plain.hidePopover()).toThrow(expect.objectContaining({name: 'NotSupportedError'}));
   });
 
-  test('should be hidden by a button that commands it to hide', () => {
+  test('should be hidden by a button that commands it to hide', async () => {
     const popover = aPopover();
     popover.showPopover();
 
-    aButtonWith({commandfor: 'the-popover', command: 'hide-popover'}).click();
+    await popoverInvokers.presses(aButtonWith({commandfor: 'the-popover', command: 'hide-popover'}));
 
     expect(popover.matches(':popover-open')).toBe(false);
   });
 
-  test('should be shown by a button that names it as the popover it targets', () => {
+  test('should be shown by a button that names it as the popover it targets', async () => {
     const popover = aPopover();
 
-    aButtonWith({popovertarget: 'the-popover'}).click();
+    await popoverInvokers.presses(aButtonWith({popovertarget: 'the-popover'}));
 
     expect(popover.matches(':popover-open')).toBe(true);
   });
 
-  test('should be shown by a button whose action for it is not one a popover knows', () => {
+  test('should be shown by a button whose action for it is not one a popover knows', async () => {
     const popover = aPopover();
 
-    aButtonWith({popovertarget: 'the-popover', popovertargetaction: 'unfold'}).click();
+    await popoverInvokers.presses(aButtonWith({popovertarget: 'the-popover', popovertargetaction: 'unfold'}));
 
     expect(popover.matches(':popover-open')).toBe(true);
   });
 
-  test('should be shown by a submit button outside any form that targets it', () => {
+  test('should be shown by a submit button outside any form that targets it', async () => {
     const popover = aPopover();
 
-    aButtonWith({type: 'submit', popovertarget: 'the-popover'}).click();
+    await popoverInvokers.presses(aButtonWith({type: 'submit', popovertarget: 'the-popover'}));
 
     expect(popover.matches(':popover-open')).toBe(true);
   });
 
-  test('should be shown by a reset button inside a form that targets it', () => {
+  test('should be shown by a reset button inside a form that targets it', async () => {
     const popover = aPopover();
     const form = document.createElement('form');
-    form.append(aButtonWith({type: 'reset', popovertarget: 'the-popover'}));
+    const reset = aButtonWith({type: 'reset', popovertarget: 'the-popover'});
+    form.append(reset);
     document.body.append(form);
 
-    form.querySelector('button')?.click();
+    await popoverInvokers.presses(reset);
 
     expect(popover.matches(':popover-open')).toBe(true);
   });
 
-  test('should be hidden again by a second press of the button that targets it', () => {
+  test('should be hidden again by a second press of the button that targets it', async () => {
     const popover = aPopover();
     const opener = aButtonWith({popovertarget: 'the-popover'});
-    opener.click();
+    await popoverInvokers.presses(opener);
 
-    opener.click();
+    await popoverInvokers.presses(opener);
 
     expect(popover.matches(':popover-open')).toBe(false);
   });

@@ -49,7 +49,7 @@
     @media (pointer: coarse) { padding-block: 0; }
   }
 
-  .move-written:has(> [aria-current="true"]) { scroll-initial-target: nearest; }
+  .move-written:has(> [aria-current="step"]) { scroll-initial-target: nearest; }
 
   .moves-listed > :first-child { --words-beside: block-end; }
 
