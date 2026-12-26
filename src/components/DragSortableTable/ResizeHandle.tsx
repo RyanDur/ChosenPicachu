@@ -20,21 +20,21 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const held = useTableRead(tableReads.columnGripped(column));
   const hydrated = useHydrated();
   const {measure, measured} = useTableMeasures();
-  const [handle, setHandle] = useState<HTMLButtonElement | null>(null);
-  const ownHandle = useCallback((own: HTMLButtonElement) => {
-    setHandle(own);
-    const unwatched = selfMeasures.watched(own, () => measure(selfMeasures.resizeControl(column, own)));
+  const [resizeButton, setResizeButton] = useState<HTMLButtonElement | null>(null);
+  const keepResizeButton = useCallback((button: HTMLButtonElement) => {
+    setResizeButton(button);
+    const unwatched = selfMeasures.watched(button, () => measure(selfMeasures.resizeControl(column, button)));
     return () => {
       unwatched();
-      setHandle(null);
+      setResizeButton(null);
     };
   }, [measure, column]);
 
   useLayoutEffect(() => {
-    maybe(handle).mBind(own => tableState.pointerHolder(now()).mBind(holder =>
-      holder.column === column && not(own.hasPointerCapture(holder.pointerId)) ? some(holder) : nothing()))
+    maybe(resizeButton).mBind(button => tableState.pointerHolder(now()).mBind(holder =>
+      holder.column === column && not(button.hasPointerCapture(holder.pointerId)) ? some(holder) : nothing()))
       .map(lost => dispatch(tableActions.handleReleased({column, pointerId: lost.pointerId})));
-  }, [order, handle, now, column, dispatch]);
+  }, [order, resizeButton, now, column, dispatch]);
 
   const awakened = (): void => {
     measures.widths(measured(), order).mBind(widths => measures.floors(measured(), order)
@@ -52,7 +52,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
       column, neighbor, pointerAt: {clientX: event.clientX, pointerId: event.pointerId}
     }));
 
-  return <button ref={ownHandle} type="button"
+  return <button ref={keepResizeButton} type="button"
     tabIndex={0}
     data-resize-handle
     disabled={not(hydrated)}

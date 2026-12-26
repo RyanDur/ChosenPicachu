@@ -2,18 +2,18 @@ import {HeaderSize} from '../model';
 
 const pixels = (length: string): number => parseFloat(length) || 0;
 
-const header = (own: Element): HeaderSize => {
-  const {paddingInlineStart, paddingInlineEnd, borderInlineStartWidth, borderInlineEndWidth} = getComputedStyle(own);
+const header = (cell: Element): HeaderSize => {
+  const {paddingInlineStart, paddingInlineEnd, borderInlineStartWidth, borderInlineEndWidth} = getComputedStyle(cell);
   const borders = pixels(borderInlineStartWidth) + pixels(borderInlineEndWidth);
   return {
-    width: own.getBoundingClientRect().width,
+    width: cell.getBoundingClientRect().width,
     padded: pixels(paddingInlineStart) + pixels(paddingInlineEnd) + borders,
     borders
   };
 };
 
-const width = (own: Element): number => own.getBoundingClientRect().width;
+const width = (control: Element): number => control.getBoundingClientRect().width;
 
-const nameWidth = (own: Element): number => own.scrollWidth;
+const nameWidth = (nameSpan: Element): number => nameSpan.scrollWidth;
 
 export const ownSizes = {header, width, nameWidth};
