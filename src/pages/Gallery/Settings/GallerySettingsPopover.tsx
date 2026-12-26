@@ -1,5 +1,5 @@
-import {ChangeEvent, FC, FocusEvent, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer, useState} from 'react';
-import {has, maybe, not} from '@ryandur/sand';
+import {ChangeEvent, FC, FocusEvent, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer} from 'react';
+import {has, maybe, not, nothing, some} from '@ryandur/sand';
 import {usePageFocus, usePopoverClosing} from '@page';
 import {useGallery, useKnownDoors} from '@pages/Gallery/Context';
 import {museums, sourceParam} from '@pages/Gallery/museums';
@@ -27,6 +27,15 @@ const whenLeftForThePage = (pageHasFocus: () => boolean) =>
     if (pageHasFocus()) send(event.currentTarget);
   };
 
+// the rows share no form, so a send that moves the page writes the Page field through the popover's own list of fields:
+// react-dom leaves the default of a field the reader typed in as it was
+const showsThePage = (sentFrom: HTMLElement, page: number): void => {
+  maybe(sentFrom.closest('fieldset'))
+    .mBind(({elements}) => maybe(elements.namedItem('gallery-page')))
+    .mBind(field => field instanceof HTMLInputElement ? some(field) : nothing())
+    .map(field => numberField.shows(field, page));
+};
+
 const refusedSaysWhy = (field: HTMLInputElement): boolean => field.reportValidity();
 
 const refusedGoesBackTo = (shown: number) => (field: HTMLInputElement): boolean => {
@@ -44,6 +53,7 @@ const MuseumRow: FC = () => {
   const chosen = ({currentTarget}: ChangeEvent<HTMLSelectElement>) =>
     maybe(sourceParam.decode(currentTarget.value)).map(picked => {
       address.choose({'gallery-tab': picked, 'gallery-page': opening.page});
+      showsThePage(currentTarget, opening.page);
     });
   return <>
     <label className="settings-label field bold" htmlFor={choice}>Museum</label>
@@ -68,6 +78,7 @@ const SearchRow: FC = () => {
   const sent = (input: HTMLInputElement) => {
     if (input.value === '') address.leaveOut(['gallery-search', 'gallery-page']);
     else address.choose({'gallery-search': input.value, 'gallery-page': opening.page});
+    showsThePage(input, opening.page);
   };
 
   const searchedFor = (input: HTMLInputElement) => {
@@ -106,10 +117,12 @@ const SizeRow: FC = () => {
   const leftForThePage = whenLeftForThePage(usePageFocus());
   const address = useGalleryAddress();
   const fieldId = useId();
-  const sending = sendingNumber(size, perPage => {
-    const pageSent = pages.withinTheEnd(page, perPage, pagination);
-    address.choose({'gallery-size': perPage, 'gallery-page': pageSent}, scrolledToTheTop);
-  });
+  const sending = (accepted: (field: HTMLInputElement) => boolean) => (input: HTMLInputElement): void =>
+    sendingNumber(size, perPage => {
+      const pageSent = pages.withinTheEnd(page, perPage, pagination);
+      address.choose({'gallery-size': perPage, 'gallery-page': pageSent}, scrolledToTheTop);
+      showsThePage(input, pageSent);
+    })(accepted)(input);
 
   return <>
     <label className="settings-label field bold" htmlFor={fieldId}>Per page</label>
@@ -127,19 +140,14 @@ const PageRow: FC = () => {
   const fieldId = useId();
   const shown = pages.withinTheEnd(page, size, pagination);
   const goTo = (to: number) => address.choose({'gallery-page': to}, scrolledToTheTop);
-  const [inTheField, holdsTheFocus] = useState(false);
-  const left = leftForThePage(sendingNumber(shown, goTo)(refusedGoesBackTo(shown)));
 
   return <>
     <label className="settings-label field bold" htmlFor={fieldId}>Page</label>
-    <input key={shown} type="number" id={fieldId} name="gallery-page" min={limits.firstPage} autoFocus={inTheField}
+    <input type="number" id={fieldId} name="gallery-page" min={limits.firstPage}
       max={pages.lastFor(size, pagination)}
       required enterKeyHint="go" className="settings-field bare card borderless" defaultValue={shown}
       onKeyDown={whenEntered(sendingNumber(page, goTo)(refusedSaysWhy))}
-      onFocus={() => holdsTheFocus(true)} onBlur={event => {
-        holdsTheFocus(false);
-        left(event);
-      }}/>
+      onBlur={leftForThePage(sendingNumber(shown, goTo)(refusedGoesBackTo(shown)))}/>
   </>;
 };
 
