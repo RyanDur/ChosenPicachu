@@ -156,6 +156,7 @@ export const standInGames = {
         await route.fulfill({json: {ok: true}});
         game.ends('draw');
       }),
+      showsThePlayersLineLate: game.hearsThePlayer,
       // Lichess says ok to a line it drops (ChatApi.scala, lichess-org/lila)
       dropsThePlayersLines: () => context.route(`**/lichess/api/board/game/${id}/chat`, route =>
         route.request().method() === 'POST' ? route.fulfill({json: {ok: true}}) : route.fallback()),
