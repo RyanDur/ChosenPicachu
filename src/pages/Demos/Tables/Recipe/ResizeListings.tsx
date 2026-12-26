@@ -90,6 +90,14 @@ const sizesTaken: Record<World, ReactNode> = {
   </Piece>
 };
 
+const floorsWhen: Record<World, string> = {
+  react: 'floors runs once every header and its name have reported their sizes, again each time a header, its name or '
+    + 'one of its buttons changes size, and when the trader focuses or presses a handle or a link brings shares. '
+    + 'floorOf runs on every trade.',
+  vanilla: 'floors runs each time the trader focuses or presses a handle, on every arrow key, and when a link brings '
+    + 'shares. floorOf runs on every trade.'
+};
+
 const SharedPieces: FC = () => {
   const {world} = useControls();
   return <>
@@ -154,12 +162,11 @@ const SharedPieces: FC = () => {
         ...carve.unit(measuresSource, 'const floors = '), lines.blank,
         ...carve.unit(sharesSource, 'const floorOf = ')
       ]}/></PieceCode>
-      <PieceNote when={'floors runs each time the trader focuses or presses a handle, on every arrow key, and ' +
-        'when a link brings shares. floorOf runs on every trade.'}>How narrow a column may go. <code
-          className="monospaced">controlsWidth</code> adds up the widths of a header’s buttons, and <code
-          className="monospaced">floors</code> adds the header’s borders. Those borders and the padding come from <code
-          className="monospaced">header</code> above, and the name’s width from <code
-          className="monospaced">nameWidth</code>. The browser rounds that width to a whole pixel,
+      <PieceNote when={floorsWhen[world]}>How narrow a column may go. <code
+        className="monospaced">controlsWidth</code> adds up the widths of a header’s buttons, and <code
+        className="monospaced">floors</code> adds the header’s borders. Those borders and the padding come from <code
+        className="monospaced">header</code> above, and the name’s width from <code
+        className="monospaced">nameWidth</code>. The browser rounds that width to a whole pixel,
         so <code className="monospaced">withRoundingRoom</code> adds one
         more. <code className="monospaced">floorShare</code> takes the wider of the two, the buttons or the name with
         its padding, and turns it into a share. <code className="monospaced">floorOf</code> is the floor that is used:
