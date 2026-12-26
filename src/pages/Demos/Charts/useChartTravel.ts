@@ -7,19 +7,28 @@ import {chartTravelChange} from './chart-travel-change';
 
 type Travel = {
   seats: number;
-  onSeated: (from: number, to: number, options?: {replace?: boolean}) => void;
+  onSeated: (from: number, to: number) => void;
+  onCarried: (from: number, to: number) => void;
+  onPlaced: (from: number, to: number) => void;
   onRemoved: (at: number, pressed: Element) => void;
 };
 
-export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
+export const useChartTravel = ({seats, onSeated, onCarried, onPlaced, onRemoved}: Travel) => {
   const [carry, dispatch] = useReducer(chartTravel.reduce, chartTravel.initial);
-  const {armed, aloft, pointerYAtLastSeat, heldHeight, pushed, seated} = carry;
+  const {armed, aloft, liftedFrom, pointerYAtLastSeat, heldHeight, pushed, seated, placed} = carry;
   const seatings = seated.map(({count}) => count).orElse(0);
-  const seatsTheCarriedChart = useEffectEvent(() =>
-    seated.map(({held, to}) => onSeated(held, to, {replace: true})));
+  const tellsTheSeat = useEffectEvent(() =>
+    seated.map(({to}) => liftedFrom.map(from => onCarried(from, to))));
   useLayoutEffect(() => {
-    seatsTheCarriedChart();
+    tellsTheSeat();
   }, [seatings]);
+  const placings = placed.map(({count}) => count).orElse(0);
+  const placesTheCarriedChart = useEffectEvent(() => placed.map(({from, to}) => onPlaced(from, to)));
+  useLayoutEffect(() => {
+    placesTheCarriedChart();
+  }, [placings]);
+
+  const arranged = <Item>(items: readonly Item[]): readonly Item[] => chartTravel.arranged(items, carry);
 
   const isArmed = (at: number) => armed.map(gripped => gripped === at).orElse(false);
 
@@ -73,5 +82,5 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
     if (target === currentTarget) flushSync(() => dispatch(chartTravelChange.settled({at})));
   };
 
-  return {isArmed, arm, disarm, dress, lift, travel, release, keys, settled};
+  return {arranged, isArmed, arm, disarm, dress, lift, travel, release, keys, settled};
 };
