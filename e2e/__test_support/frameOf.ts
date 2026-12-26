@@ -10,7 +10,7 @@ export const frameOf = (frame: Locator) => ({
     element.addEventListener('load', () => loaded(), {once: true});
     element.contentWindow.location.reload();
   })),
-  // nothing on the page shows when the new frame has taken the page's choices
+  // the frame shown before the reload looks the same as the new one shown, so only the new frame's own word tells them apart
   reloadUntilItHasThePagesChoices: (): Promise<void> =>
     frame.evaluate(element => new Promise<void>((applied, refused) => {
       const framed = element instanceof HTMLIFrameElement ? element.contentWindow : null;

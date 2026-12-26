@@ -160,14 +160,11 @@ test('a reader of the still table in Vanilla who changes its columns from sized 
   });
 
 for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as const) {
-  const address = `demos/tables/the-still-table/?demos-world=${world}&demos-numbers=set-1`;
   const vwapSaid = 'A screen reader says: last 5 minutes, vwap, $97,405.66';
 
   const pressedAnotherAfterChangingTheNumbers = async (page: Page) => {
-    await market(page).answers();
-    await page.goto(`${address}&demos-pressed=five-minutes,vwap`);
-    await siteFrame(page).hydrated();
     const still = stillTables[world](page);
+    await still.followsALinkToANumber('five-minutes,vwap');
     await still.showOtherNumbers();
     await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: last 5 minutes, vwap, $97,421.37');
     await still.numberAt('this hour', 'trades').click();
