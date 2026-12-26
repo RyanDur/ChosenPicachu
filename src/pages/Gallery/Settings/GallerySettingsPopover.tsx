@@ -136,7 +136,7 @@ const PageRow: FC = () => {
   const leftForThePage = whenLeftForThePage(usePageFocus());
   const address = useGalleryAddress();
   const fieldId = useId();
-  const shown = pages.shown(page, size, pagination);
+  const shown = pages.withinTheEnd(page, size, pagination);
   const goTo = (to: number) => address.choose({'gallery-page': to}, scrolledToTheTop);
 
   return <>
