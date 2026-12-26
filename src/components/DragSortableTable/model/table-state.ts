@@ -114,9 +114,13 @@ const sameFloors = (held: ColumnWidths, measured: ColumnWidths): boolean =>
   Object.keys(held).length === Object.keys(measured).length
   && Object.entries(measured).every(([column, floor]) => held[column] === floor);
 
+const withFloors = (state: TableState, floors: ColumnWidths): TableState =>
+  sameFloors(state.floors, floors) ? state : {...state, floors};
+
 const takeFloors = (state: TableState, floors: ColumnWidths): TableState =>
-  widthsOf(state).mBind(held => linkAwaitsFloors(state) ? some(give(state, held, floors)) : nothing())
-    .orElse(sameFloors(state.floors, floors) ? state : {...state, floors});
+  widthsOf(state)
+    .map(held => linkAwaitsFloors(state) ? give(state, held, floors) : withFloors(state, floors))
+    .orElse(state);
 
 const forget = ({widths: _forgotten, linkAwaitsFloors: _dropped, ...state}: TableState): TableState => state;
 

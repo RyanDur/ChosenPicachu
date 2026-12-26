@@ -75,12 +75,13 @@ describe('the table store', () => {
     expect(store.state).toBe(before);
   });
 
-  test('floors measured while the table holds no shares leave the style sheet\'s widths standing', () => {
+  test('floors measured while the table holds no shares leave the table as it was, so nothing redraws', () => {
     const store = tableStore();
+    const before = store.state;
 
     store.dispatch(tableActions.floorsMeasured({floors: {trades: 35}}));
 
-    expect(tableState.widthsOf(store.state).orNull()).toBeNull();
+    expect(store.state).toBe(before);
   });
 
   test("the reducer hands back the same state for anyone else's action", () => {
