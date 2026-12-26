@@ -1,6 +1,6 @@
 import {CSSProperties, HTMLAttributes, RefCallback, useEffect, useId, useState} from 'react';
 import {Maybe, maybe, not} from '@ryandur/sand';
-import {usePopoverClosing} from '@page';
+import {usePopoverClosing} from '@page/popoverClosing';
 
 type Opener = Required<Pick<HTMLAttributes<HTMLElement>,
   'onPointerEnter' | 'onPointerLeave' | 'onFocus' | 'onBlur' | 'onClick'>> & {readonly style: CSSProperties};

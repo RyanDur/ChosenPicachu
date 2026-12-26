@@ -1,7 +1,7 @@
 import {ComponentProps, FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
-import {usePopoverClosing} from '@page';
+import {usePopoverClosing} from '@page/popoverClosing';
 import './Menu.css';
 
 export const Menu: FC<ComponentProps<'menu'>> = ({className, onBeforeToggle, ...menu}) => {
