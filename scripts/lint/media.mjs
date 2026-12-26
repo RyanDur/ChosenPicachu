@@ -158,7 +158,7 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
   definedElsewhere: name => `${name} is defined outside spacing.css; define a custom media only in spacing.css`
 });
 
-const widthNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--phone-held-upright'];
+const widthNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--parts-beside-the-page', '--phone-held-upright'];
 const heightNames = ['--room-to-stand-open', '--phone-on-its-side'];
 const breakpointNames = [...widthNames, ...heightNames];
 
