@@ -1,6 +1,8 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, playerSeat, scrolling, standInGames, standInLichess, wheel} from './__test_support';
+import {
+  chessDashboard, chessGame, gameChat, playerSeat, scrolling, standInGames, standInLichess, wheel
+} from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
@@ -74,6 +76,44 @@ test('a player accepts a draw they are offered, and no piece can be picked up', 
   await expect(chessGame.saysOnTheMovesCard(page, 'Draw agreed.')).toBeVisible();
   await chessGame.square(page, 'g1').press('Enter');
   await expect(chessGame.square(page, 'g1')).toHaveAccessibleName('g1, white knight');
+});
+
+const goesOnAtMoveFortyFive = async (page: Page, context: BrowserContext) => {
+  const game = await standInGames.opensFor(context, {opponent: 'person'});
+  for (let round = 0; round < 11; round++) ['g1f3', 'g8f6', 'f3g1', 'f6g8'].forEach(move => game.plays(move));
+  game.plays('g1f3');
+  await standInGames.listsOneGoing(context, 'person');
+  await chessDashboard.opens(page);
+  await playerSeat.signsIn(page);
+  await chessDashboard.goesOnWithTheirGame(page);
+  await expect(chessGame.movesListed(page)).toHaveCount(45);
+  await expect(chessGame.against(page, 'iris_mori')).toBeFocused();
+  return game;
+};
+
+test('a player who reads the first moves of a game still going and reloads finds the list at the newest', async ({page, context}) => {
+  await goesOnAtMoveFortyFive(page, context);
+  await chessGame.goesToTheFirstMoveListed(page);
+  await expect(chessGame.moveListedAt(page, 45)).not.toBeInViewport();
+
+  await page.reload();
+
+  await expect(gameChat.heading(page)).toBeVisible();
+  await expect(chessGame.moveListedAt(page, 45)).toBeInViewport();
+});
+
+test('a player reloads on a move near the end of a finished game, and the list still shows it once the chat arrives', async ({page, context}) => {
+  const game = await goesOnAtMoveFortyFive(page, context);
+  game.theirResignation();
+  await expect(chessGame.moveLine(page)).toBeVisible();
+  await chessGame.moveListedAt(page, 40).click();
+  await expect(page).toHaveURL(/games-move=40/);
+  await chessGame.goesToTheFirstMoveListed(page);
+
+  await page.reload();
+
+  await expect(gameChat.heading(page)).toBeVisible();
+  await expect(chessGame.moveListedAt(page, 40)).toBeInViewport();
 });
 
 test('a player reading the first moves of a long game stays there as their opponent moves, and then resigns', async ({page, context}) => {

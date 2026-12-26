@@ -1,4 +1,4 @@
-import {expect} from '@playwright/test';
+import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chessDashboard, chessGame, finishedChessGame, scrolling} from './__test_support';
 
@@ -34,16 +34,22 @@ test('players press a move in the list, and reload to the same move', async ({pa
   await expect(chessGame.moveListed(page, 'Go to move 4, knight to c6, Nc6')).toHaveAttribute('aria-current', 'step');
 });
 
-test('players reload on an early move of a long game, and the list opens at it', async ({page}) => {
+const opensAtMoveThreeAndGoesToTheEndOfTheList = async (page: Page): Promise<void> => {
   await finishedChessGame.opensALongOne(page, 3);
+  await chessGame.goesToTheLastMoveListed(page);
+  await expect(chessGame.moveListedAt(page, 3)).not.toBeInViewport();
+};
+
+test('players reload on an early move of a long game with the list elsewhere, and it opens at that move', async ({page}) => {
+  await opensAtMoveThreeAndGoesToTheEndOfTheList(page);
 
   await page.reload();
 
   await expect(chessGame.moveListedAt(page, 3)).toBeInViewport();
 });
 
-test('players who leave an early move of a long game and come Back find the list at it', async ({page}) => {
-  await finishedChessGame.opensALongOne(page, 3);
+test('players who leave an early move of a long game with the list elsewhere come Back to it at that move', async ({page}) => {
+  await opensAtMoveThreeAndGoesToTheEndOfTheList(page);
   await chessGame.returnsToTheDashboard(page);
 
   await page.goBack();
