@@ -101,6 +101,10 @@
   margin-block: var(--base);
 
   .pill { white-space: nowrap; }
+
+  @media (width >= 44em) {
+    flex-wrap: nowrap;
+  }
 }
 
 .parts-panel > .pill-glider {
