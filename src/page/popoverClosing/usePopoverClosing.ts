@@ -69,6 +69,6 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
       becomes(newState === 'open' ? {type: 'open', element: currentTarget} : undefined);
     },
     ref,
-    isLeaving: maybe(popover).map(({type}) => type === 'leaving').orElse(false)
+    isLeaving: maybe(popover).mBind(shown => unions.someCaseOf(shown, {leaving: (): boolean => true})).orElse(false)
   };
 };
