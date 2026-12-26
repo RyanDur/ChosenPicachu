@@ -1,4 +1,4 @@
-import {ComponentProps, FC, useCallback} from 'react';
+import {ComponentProps, FC, useMemo} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {useBodyEvents} from './useBodyEvents';
@@ -29,9 +29,9 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   const columnDrift = useTableRead(tableReads.driftOfColumn(column));
   const rowDrift = useTableRead(tableReads.driftOfRow(row));
   const settling = useTableRead(tableReads.settlingOfRowIn(row, standing));
-  const {measure, measured} = useTableMeasures();
-  const measuredCell = useCallback((cell: HTMLTableCellElement) =>
-    selfMeasures.watched(cell, () => measure(selfMeasures.rowHeader({column, row}, cell))), [measure, column, row]);
+  const {measured} = useTableMeasures();
+  const cellKey = useMemo(() => ({column, row}), [column, row]);
+  const measuredCell = useSelfMeasured(selfMeasures.rowHeader, cellKey);
   const measuredGrip = useSelfMeasured(selfMeasures.rowGrip, column);
   const seat = columnSeat.or(() => rowSeat);
   const drift = columnDrift.or(() => rowDrift);
@@ -71,7 +71,8 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
       ...looks.motionStates(columnCarried || carried, settlingFrom, shoved))}
     style={looks.placement({seat, drift, settlingFrom, shove: shoved})}>
     <RowGrip position={position} ref={measuredGrip}
-      onPointerDown={lifting.row(row, () => standing, () => measures.surveyed(measured(), order, standing), lift)}
+      onPointerDown={event => maybe(measured().table).map(box => lifting.row(row, () => standing,
+        () => measures.surveyed(box, measured(), order, standing), lift)(event))}
       {...travel.whileHeld(drag, moved, release)}
       onKeyDown={arrows.row(row, () => standing, () => measures.rowHeights(measured(), standing), {
         nudged: ({to, heights}) => nudged(to, heights),

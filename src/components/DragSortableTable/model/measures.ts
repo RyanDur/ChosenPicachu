@@ -14,7 +14,7 @@ export type Measures = {
   readonly rowGrips: Readonly<Record<string, number>>;
 };
 
-export type ReportedMeasures = Measures & {readonly rowHeights: PixelSizes; readonly table: TableBox};
+export type ReportedMeasures = Measures & {readonly rowHeights: PixelSizes; readonly table?: TableBox};
 
 export type MeasureAction =
   | {readonly type: 'headerMeasured'; readonly column: string; readonly size: HeaderSize}
@@ -29,7 +29,7 @@ export type MeasureAction =
 export type MeasuresStore = Store<ReportedMeasures, MeasureAction>;
 
 const none: ReportedMeasures = {
-  headers: {}, controls: {}, rowHeaders: {}, rowGrips: {}, rowHeights: {}, table: {left: 0, top: 0, width: 0, height: 0}
+  headers: {}, controls: {}, rowHeaders: {}, rowGrips: {}, rowHeights: {}
 };
 
 const action = actions.creatorsOf<MeasureAction>();
@@ -64,8 +64,13 @@ const columnWidths = (measures: Measures, order: readonly string[]): PixelSizes 
 const rowHeights = ({rowHeights: reported}: ReportedMeasures, standing: readonly string[]): PixelSizes =>
   Object.fromEntries(standing.map(row => [row, maybe(reported[row]).orElse(0)]));
 
-const surveyed = (measures: ReportedMeasures, order: readonly string[], standing: readonly string[]): Survey => ({
-  ...measures.table,
+const surveyed = (
+  table: TableBox,
+  measures: ReportedMeasures,
+  order: readonly string[],
+  standing: readonly string[]
+): Survey => ({
+  ...table,
   columnWidths: columnWidths(measures, order),
   rowHeights: rowHeights(measures, standing)
 });
