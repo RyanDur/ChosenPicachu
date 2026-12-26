@@ -56,7 +56,7 @@
     cursor: pointer;
   }
 
-  &.even {
+  &.equal-pills {
     --characters-in-the-longest-choice: 1;
     --pill-count: 1;
     --least-pill: calc(var(--characters-in-the-longest-choice) * 1ch + var(--base));
