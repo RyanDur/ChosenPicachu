@@ -110,6 +110,19 @@ describe('The page controls', () => {
     expect(pageControl.pageField()).not.toHaveFocus();
   });
 
+  test('a page sent from Go by the keyboard gives Go the focus back', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={Paths.artGallery}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typePage('3');
+    await pageControl.tabToGo();
+
+    await pageControl.sendFromGo();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-page=3'));
+    await waitFor(() => expect(pageControl.goButton()).toHaveFocus());
+  });
+
   describe('changing the number of elements', () => {
     it('should allow the user to change the elements per page', async () => {
       setupAICEveryPage(aicArtResponse);
