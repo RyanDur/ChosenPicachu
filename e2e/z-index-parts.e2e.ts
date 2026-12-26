@@ -32,7 +32,7 @@ test('a card raised on the z-index tab is still raised on the page for why Third
   await pileSteps(page).givesAZIndexTo('Second');
   await expect(page).toHaveURL(/[?&]demos-raised=second$/);
 
-  await zIndexTab(page).partLink(whyThirdIsOnTop).click();
+  await zIndexTab(page).followsThePartLinkByKeyboard(whyThirdIsOnTop);
 
   await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/\?demos-pile=z-index&demos-raised=second$/);
   await expect.poll(stackingPile(page).isOnTop('Second')).toBe(true);

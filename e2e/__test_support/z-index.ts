@@ -9,8 +9,13 @@ export const zIndexTab = (page: Page) => {
     .getByRole('button', {name: 'Raise a banner', exact: true});
   const alert = page.getByRole('alert');
   const banners = alert.getByRole('listitem');
+  const partLink = (name: string): Locator => partsNavigation.getByRole('link', {name, exact: true});
   return {
-    partLink: (name: string): Locator => partsNavigation.getByRole('link', {name, exact: true}),
+    partLink,
+    // after content above the view changes size, WebKit can hold its scroll-anchoring correction until the next mouse
+    // hit-test, so the page moves under a press and the click goes to the list around the link; a key press is not
+    // hit-tested
+    followsThePartLinkByKeyboard: (name: string): Promise<void> => partLink(name).press('Enter'),
     partTitle: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
     saysPart: (part: number): Locator => page.getByText(`Z-index · part ${part} of 8`, {exact: true}),
     exhibit: (name: string): Locator => page.getByRole('region', {name, exact: true}),
