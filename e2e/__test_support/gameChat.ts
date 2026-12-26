@@ -10,5 +10,10 @@ export const gameChat = {
     await message(page).click();
     await message(page).fill(words);
   },
-  pressesEnter: (page: Page): Promise<void> => message(page).press('Enter')
+  pressesEnter: (page: Page): Promise<void> => message(page).press('Enter'),
+  scrollsBack: async (page: Page, opponent: string): Promise<void> => {
+    const log = page.getByRole('log', {name: `Chat with ${opponent}`});
+    await log.focus();
+    await log.press('Home');
+  }
 };
