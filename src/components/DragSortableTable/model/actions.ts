@@ -13,6 +13,7 @@ export type TableAction =
   | {readonly type: 'measured'; readonly widths: ColumnWidths; readonly floors: ColumnWidths}
   | {readonly type: 'awoken'; readonly widths: ColumnWidths; readonly floors: ColumnWidths}
   | {readonly type: 'widthsGiven'; readonly widths: ColumnWidths; readonly floors: ColumnWidths}
+  | {readonly type: 'floorsMeasured'; readonly floors: ColumnWidths}
   | {readonly type: 'widthsForgotten'}
   | {readonly type: 'tradedBy'; readonly column: string; readonly neighbor: string; readonly delta: number}
   | {readonly type: 'gripped'; readonly column: string; readonly grip: Grip; readonly pointerId: number}
@@ -42,6 +43,7 @@ const actionTypes: Record<Action['type'], true> = {
   measured: true,
   awoken: true,
   widthsGiven: true,
+  floorsMeasured: true,
   widthsForgotten: true,
   tradedBy: true,
   gripped: true,
@@ -71,6 +73,7 @@ const action = actions.creatorsOf<TableAction>();
 const measured = action('measured');
 const awoken = action('awoken');
 const widthsGiven = action('widthsGiven');
+const floorsMeasured = action('floorsMeasured');
 const widthsForgotten = action('widthsForgotten');
 const tradedBy = action('tradedBy');
 const gripped = action('gripped');
@@ -97,6 +100,7 @@ export const tableActions = {
   measured,
   awoken,
   widthsGiven,
+  floorsMeasured,
   widthsForgotten,
   tradedBy,
   gripped,
