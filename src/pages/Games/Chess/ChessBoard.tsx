@@ -4,7 +4,6 @@ import {classes, modifiers} from '@components';
 import {game, Offer, pieces, Square, squares} from './model';
 import {useChessGame} from './Context';
 import {arrowSteps} from './arrowSteps';
-import {boardButtons} from './boardButtons';
 import {gameSetUp} from './gameSetUp';
 import {pieceLook} from './pieceLook';
 import {pieceSlide} from './pieceSlide';
@@ -19,7 +18,7 @@ const offerLook: Readonly<Record<Offer, string>> = {
 };
 
 export const ChessBoard: FC = () => {
-  const {kind, played, reading, hasCaughtUp, dispatch} = useChessGame();
+  const {kind, played, reading, hasCaughtUp, pieceSlid, focusOnTheBoard, dispatch} = useChessGame();
   const {place} = played;
   const playedHere = gameSetUp.isPlayedHere(kind);
   const mayMove = gameSetUp.mayMove(kind, reading, hasCaughtUp);
@@ -30,11 +29,11 @@ export const ChessBoard: FC = () => {
     (modifiers.leftToTheBrowser(event) ? nothing() : arrowSteps.on(event.currentTarget, event.key)).map(step => {
       event.preventDefault();
       const to = squares.stepped(place, step);
-      placeMoved(to);
-      boardButtons.on(event.currentTarget, to).map(button => button.focus());
+      dispatch(game.placeMoved({to}));
+      focusOnTheBoard.stepped(place, to);
     });
   };
-  return <fieldset onKeyDown={keyPressed} aria-describedby="chess-board-keys"
+  return <fieldset onKeyDown={keyPressed} onFocus={focusOnTheBoard.focusCameIn} aria-describedby="chess-board-keys"
     className={classes.of('chess-board wood-framed rounded-corners borderless', gameSetUp.boardTurned(kind))}>
     <legend className="off-screen">The board</legend>
     <p className="off-screen" id="chess-board-keys">
@@ -46,7 +45,8 @@ export const ChessBoard: FC = () => {
       const onTheSquare = reading.on(square);
       const asksWhatItBecomes = takesAPress && onTheSquare.promotes();
       const slide = pieceSlide(onTheSquare.cameFrom(), square);
-      return <button type="button" key={square}
+      const focus = focusOnTheBoard.on(square);
+      return <button type="button" key={focus.focusKey()} autoFocus={focus.takesTheFocus()}
         className={classes.of('chess-square borderless wood-focus-ringed', squareWood.on(square),
           square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
           onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}
@@ -60,7 +60,7 @@ export const ChessBoard: FC = () => {
         {onTheSquare.whenOccupied(piece =>
           // CSS starts an animation when an element arrives
           <span key={piece.side} className={classes.of(pieceLook.of(piece.side), slide.className())}
-            style={slide.startingPlace()} aria-hidden="true">
+            style={slide.startingPlace()} onAnimationEnd={pieceSlid} aria-hidden="true">
             {pieces.glyphOf(piece.kind)}
           </span>)}
       </button>;

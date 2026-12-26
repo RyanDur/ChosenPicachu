@@ -3,7 +3,7 @@ import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {game, Game} from './model';
 import {useChessGame} from './Context';
-import {boardButtons} from './boardButtons';
+import {drawAnswerName} from './drawAnswerName';
 import {gameSetUp} from './gameSetUp';
 import {ChessSides} from './ChessSides';
 import {CardStandIn} from './CardStandIn';
@@ -24,22 +24,16 @@ const standingOf = ({moves, ending}: Game): string =>
   `${moves.length} ${maybe(ending).map(({type}) => type).orElse('going on')}`;
 
 const keepsTheFocus = ({currentTarget: chess, target}: SyntheticEvent<HTMLElement>): void => {
-  maybe(target instanceof Element ? target : undefined)
-    .mBind(pressed => maybe(pressed.closest('.draw-answer')))
-    .map(() => chess.focus({preventScroll: true}));
+  if (target instanceof HTMLButtonElement && target.name === drawAnswerName) chess.focus({preventScroll: true});
 };
 
 export const ChessGame: FC = () => {
-  const {kind, played, heard, dispatch} = useChessGame();
+  const {kind, played, heard, focusOnTheBoard, dispatch} = useChessGame();
   const followsTheStep = useListFollowingSteps();
-  const takesTheMoveBack = ({currentTarget: choice}: SyntheticEvent<HTMLDialogElement>): void => {
+  const takesTheMoveBack = (): void => {
     maybe(played.promoting).map(({from}) => {
       dispatch(game.letGo());
-      maybe(choice.closest('.chess-game'))
-        .mBind(chess => maybe(chess.querySelector('.chess-board')))
-        .mBind(board => maybe(board instanceof HTMLFieldSetElement ? board : undefined))
-        .mBind(board => boardButtons.on(board, from))
-        .map(pawn => pawn.focus());
+      focusOnTheBoard.sends(from);
     });
   };
   return <section className={classes.of('chess-game', gameSetUp.namesAround(kind))}

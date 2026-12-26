@@ -11,7 +11,7 @@ const line = saying.lineAfter({lines: [mine('hi')]}, 'good luck');
 
 const typed = saying.typing(saying.nothingSaid, 'good luck');
 
-const sent = saying.sending(typed, line);
+const sent = saying.sending(saying.logMoves(typed, {atItsEnd: false}), line);
 
 const taken = saying.taken(sent, line);
 
@@ -206,5 +206,58 @@ describe('an answer that comes after its line did', () => {
 
     expect(saying.isOut(saying.notTaken(nextOut, line, 'silent'))).toBe(true);
     expect(saying.isWaitedFor(saying.taken(nextOut, line))).toBe(false);
+  });
+});
+
+describe('the chat log following a line the player sent', () => {
+  test('should follow it once it is sent', () => {
+    expect(saying.logFollowsTheLine(sent)).toBe(true);
+  });
+
+  test('should not follow it when it is sent from the log’s end, which keeps the newest line in view', () => {
+    expect(saying.logFollowsTheLine(saying.sending(typed, line))).toBe(false);
+  });
+
+  test('should not follow it when it is sent once the reader is back at the log’s end', () => {
+    const backAtTheEnd = saying.logMoves(saying.logMoves(typed, {atItsEnd: false}), {atItsEnd: true});
+
+    expect(saying.logFollowsTheLine(saying.sending(backAtTheEnd, line))).toBe(false);
+  });
+
+  test('should still follow it once Lichess says ok', () => {
+    expect(saying.logFollowsTheLine(taken)).toBe(true);
+  });
+
+  test('should stop once the chat holds it', () => {
+    expect(saying.logFollowsTheLine(saying.heard(taken, {lines: [mine('hi'), mine('good luck')]}))).toBe(false);
+  });
+
+  test('should stop once Lichess refuses it', () => {
+    expect(saying.logFollowsTheLine(saying.notTaken(sent, line, 'refused'))).toBe(false);
+  });
+
+  test('should stop once Lichess never shows it in time', () => {
+    expect(saying.logFollowsTheLine(unheard)).toBe(false);
+  });
+
+  test('should stop once the reader moves in the log', () => {
+    expect(saying.logFollowsTheLine(saying.logStopsFollowing(sent))).toBe(false);
+  });
+
+  test('should follow again when the player sends after moving in the log', () => {
+    const next = saying.lineAfter({lines: [mine('hi')]}, 'have fun');
+
+    expect(saying.logFollowsTheLine(saying.sending(saying.logStopsFollowing(sent), next))).toBe(true);
+  });
+
+  test('should keep following the next line when the one before it arrives', () => {
+    const next = saying.lineAfter({lines: [mine('hi')]}, 'have fun');
+    const bothOut = saying.sending(sent, next);
+
+    expect(saying.logFollowsTheLine(saying.heard(bothOut, {lines: [mine('hi'), mine('good luck')]}))).toBe(true);
+  });
+
+  test('should keep following while only the opponent speaks', () => {
+    expect(saying.logFollowsTheLine(saying.heard(taken, {lines: [mine('hi'), theirs('thanks')]}))).toBe(true);
   });
 });

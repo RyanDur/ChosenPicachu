@@ -6,7 +6,7 @@ import {GameNews, lichessGameId, usePlayer} from '../lichess';
 import {useBoardAsked} from '../useBoardAsked';
 import {following} from './following';
 import {notSaid} from './notSaid';
-import {saying} from './saying';
+import {saying, WhereTheLogIs} from './saying';
 import {TheFollowedGame} from './theFollowedGame';
 import {TheLine} from './theLine';
 import {useWaitForLichess} from './useWaitForLichess';
@@ -66,9 +66,12 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
     typed: line.typed,
     sendWaits,
     canBeSent,
+    logFollowsTheLine: saying.logFollowsTheLine(line),
     notSaid: saying.whyNot(line).map(notSaid.said).orElse(''),
     types: (words: string) => dispatch(following.lineTyped({asked: {id, player}, typed: words})),
-    says
+    says,
+    logStopsFollowing: () => dispatch(following.logStoppedFollowing({asked: {id, player}})),
+    logMoves: (where: WhereTheLogIs) => dispatch(following.logMoved({asked: {id, player}, ...where}))
   };
   return <TheFollowedGame.Provider value={theFollowedGame}>
     <TheLine.Provider value={theLine}>{children}</TheLine.Provider>

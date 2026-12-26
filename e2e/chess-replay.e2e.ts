@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, finishedChessGame} from './__test_support';
+import {chessDashboard, chessGame, cssSupport, finishedChessGame} from './__test_support';
 
 test('players go back one move, and the address names it', async ({page}) => {
   await finishedChessGame.opens(page);
@@ -31,7 +31,17 @@ test('players press a move in the list, and reload to the same move', async ({pa
   await page.reload();
 
   await expect(chessGame.moveShown(page)).toHaveText('Moves 4 of 12');
-  await expect(chessGame.moveListed(page, 'Go to move 4, knight to c6, Nc6')).toHaveAttribute('aria-current', 'true');
+  await expect(chessGame.moveListed(page, 'Go to move 4, knight to c6, Nc6')).toHaveAttribute('aria-current', 'step');
+});
+
+test('players reload on an early move of a long game, and the list opens at it', async ({page}) => {
+  await finishedChessGame.opensALongOne(page, 3);
+  test.skip(!await cssSupport.has(page, 'scroll-initial-target', 'nearest'),
+    'the list opens at the move shown by scroll-initial-target, an enhancement this engine lacks');
+
+  await page.reload();
+
+  await expect(chessGame.moveListedAt(page, 3)).toBeInViewport();
 });
 
 test('players open a link to a move', async ({page}) => {

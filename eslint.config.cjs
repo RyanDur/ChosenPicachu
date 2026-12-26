@@ -20,7 +20,8 @@ const readByLocators = 'a journey reads the page through locators and web-first 
 const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
   .map(property => ({property, message: lookInAJourney}));
 const readsWithAReason = [
-  'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/drag-reads.ts', 'e2e/__test_support/dragover-heard.ts',
+  'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/cssSupport.ts', 'e2e/__test_support/drag-reads.ts',
+  'e2e/__test_support/dragover-heard.ts',
   'e2e/__test_support/frameOf.ts',
   'e2e/__test_support/hydration.ts',
   'e2e/__test_support/keyboard.ts',
@@ -299,9 +300,7 @@ const lookupsWithAReason = [
 // page, which the pass rebuilds with the element's own handler, state or context, or an allowed ref (Ryan, 2026-12-25,
 // "we should not have to use dom methods in react elements")
 const owedClassLookups = [
-  'src/pages/Games/Chess/ChessGame.tsx',
   'src/pages/Games/Chess/movesInTheList.ts',
-  'src/pages/Games/Chess/newestLine.ts',
   'src/pages/Games/Chess/useChallengeFocus.ts',
   'src/pages/Games/Chess/useListFollowingSteps.ts',
   'src/pages/Games/Chess/usePlaceInTheChat.ts'
@@ -323,12 +322,7 @@ const owedReactLookups = [
   'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
   'src/pages/Demos/ZIndexDemo/PileLines.tsx',
   'src/pages/Gallery/Settings/GallerySettingsPopover.tsx',
-  'src/pages/Games/Chess/ChessGame.tsx',
-  'src/pages/Games/Chess/GameMenu.tsx',
-  'src/pages/Games/Chess/KeptBoards.tsx',
-  'src/pages/Games/Chess/MovesSoFar.tsx',
   'src/pages/Games/Chess/movesInTheList.ts',
-  'src/pages/Games/Chess/newestLine.ts',
   'src/pages/Games/Chess/useChallengeFocus.ts',
   'src/pages/Games/Chess/useListFollowingSteps.ts',
   'src/pages/Games/Chess/usePlaceInTheChat.ts',

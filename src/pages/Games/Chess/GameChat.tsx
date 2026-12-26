@@ -1,9 +1,8 @@
-import {FC, SubmitEvent} from 'react';
+import {FC, UIEvent} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useTheLine} from './Context';
 import {Chat, WhyLinesMissing} from './lichess';
-import {newestLine} from './newestLine';
 import {SayToOpponent} from './SayToOpponent';
 import {useGameChat} from './useGameChat';
 import {usePlaceInTheChat} from './usePlaceInTheChat';
@@ -27,18 +26,18 @@ const nameOf: Record<Speaker, (opponent: string) => string> = {
   opponent: opponent => opponent
 };
 
+// a column-reverse log sits at its end when it is scrolled to 0, and scrolls back below 0
+const isAtItsEnd = ({currentTarget}: UIEvent<HTMLElement>): boolean => currentTarget.scrollTop === 0;
+
 const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
 export const GameChat: FC = () => {
   const {hasAField, isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
-  const {canBeSent} = useTheLine();
+  const {logFollowsTheLine, logStopsFollowing, logMoves} = useTheLine();
   const place = usePlaceInTheChat(hasAField);
-  const showsTheirLine = ({currentTarget: card}: SubmitEvent<HTMLElement>): void => {
-    if (canBeSent) newestLine.bringsIntoView(card);
-  };
   return whenItCanBeRead(({opponent, lines, missing, isNotReadYet}) =>
     <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name"
-      onSubmit={showsTheirLine} {...place}>
+      {...place}>
       <h3 id="chess-chat-name" className="serif sub-title bold" tabIndex={-1}>Chat</h3>
       <output className={isFollowedInAnotherTab ? 'paragraph muted-ink' : 'off-screen'}>
         {isFollowedInAnotherTab ? elsewhere : ''}
@@ -47,7 +46,12 @@ export const GameChat: FC = () => {
         {maybe(missing).map(why => missingSaid[why]).orElse('')}
       </output>
       <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
-        className="chat-log club-outlined focus-ringed">
+        className={classes.of('chat-log club-outlined focus-ringed', logFollowsTheLine ? 'follows-the-newest' : '')}
+        /* Firefox scrolls a wheel turn by the snap it had before the turn, so the log stops following once its snap
+        lands */
+        onScroll={event => logMoves({atItsEnd: isAtItsEnd(event)})} onScrollEnd={logStopsFollowing}
+        onPointerDown={logStopsFollowing} onWheel={logStopsFollowing}
+        onFocus={logStopsFollowing}>
         {not(lines.length || has(missing) || isNotReadYet) && <p className="paragraph muted-ink">Nothing said yet.</p>}
         {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text, learned}) =>
           <li key={learned} className={classes.of('chat-line', looksOf[by])}>

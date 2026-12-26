@@ -62,7 +62,7 @@ export const chessDashboard = {
   },
   offerToKeepIt: (page: Page): Locator => page.getByRole('button', {name: 'Keep it'}),
   noGamesKept: (page: Page): Locator => page.getByText('None yet.'),
-  boardsHeading: (page: Page): Locator => page.getByRole('heading', {name: 'Boards', exact: true}),
+  boardsPart: (page: Page): Locator => page.getByRole('region', {name: 'Boards', exact: true}),
   playRegion: (page: Page): Locator => page.getByRole('region', {name: 'Play', exact: true}),
   playsAGameSignedIn: async (page: Page): Promise<void> => {
     await opens(page);

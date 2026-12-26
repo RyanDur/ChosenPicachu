@@ -231,7 +231,7 @@ test('a player who keeps a game after all is back on the button that asked', asy
   await expect(chessDashboard.offerToRemoveIt(page)).toBeFocused();
 });
 
-test('a player who removes the last game lands on the Boards heading', async ({page}) => {
+test('a player who removes the last game lands on the Boards part', async ({page}) => {
   await openAChessGame(page);
   await chessGame.whiteOpens(page);
   await chessDashboard.opens(page);
@@ -239,7 +239,7 @@ test('a player who removes the last game lands on the Boards heading', async ({p
   await chessDashboard.removesIt(page);
 
   await expect(chessDashboard.noGamesKept(page)).toBeVisible();
-  await expect(chessDashboard.boardsHeading(page)).toBeFocused();
+  await expect(chessDashboard.boardsPart(page)).toBeFocused();
 });
 
 test('a game removed in one tab leaves the other, and does not come back', async ({page, context}) => {

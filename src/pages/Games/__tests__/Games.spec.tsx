@@ -133,6 +133,15 @@ describe('the moves of the game', () => {
 
     expect(await chessBoard.movesHeard()).toEqual([['1.', 'pawn to e4, e4']]);
   });
+
+  test('should tell a screen reader the move shown is the current step while the game goes on', async () => {
+    openAChessGame();
+    await chessBoard.press('e2');
+
+    await chessBoard.press('e4');
+
+    expect(await chessBoard.playedMove('pawn to e4, e4')).toHaveAttribute('aria-current', 'step');
+  });
 });
 
 describe('the moves from the keyboard', () => {
@@ -237,6 +246,15 @@ describe('the moves from the keyboard', () => {
 
     expect(await chessBoard.playedMove('pawn to e5, e5')).toHaveFocus();
   });
+
+  test('should leave the focus on the board when a move is made after an arrow key in the moves', async () => {
+    await afterThreeMoves();
+    await chessBoard.moveKey('ArrowLeft');
+
+    await chessBoard.pressInTurn('b8', 'c6');
+
+    expect(await chessBoard.square('c6')).toHaveFocus();
+  });
 });
 
 describe('a move in words', () => {
@@ -315,6 +333,17 @@ describe('the chess board', () => {
     await chessBoard.tabOut();
 
     expect(await chessBoard.holdsFocus()).toBe(false);
+  });
+
+  test('should keep the square that has the focus when an arrow key presses against the board’s edge', async () => {
+    openAChessGame();
+    await chessBoard.tabInto();
+    await chessBoard.stepToTheEdge('ArrowLeft');
+    const heard = chessBoard.focusesHeard();
+
+    await chessBoard.step('ArrowLeft');
+
+    expect(heard).toEqual([]);
   });
 
   test('should move the reader’s place to the next square with an arrow key', async () => {

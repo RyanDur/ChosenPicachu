@@ -1,7 +1,8 @@
 import {createContext, Dispatch} from 'react';
 import {TimeLeft} from '../clock';
-import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet} from '../model';
+import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet, Square} from '../model';
 import {GameKind} from '../kept';
+import {FocusOnAnItem} from './keyedFocus';
 import {GoTo} from './useMoveShown';
 
 type TheDraw = {
@@ -11,6 +12,19 @@ type TheDraw = {
   readonly offers: () => void;
   readonly accepts: () => void;
   readonly declines: () => void;
+};
+
+type ListOfMoves = {
+  readonly on: (at: number) => FocusOnAnItem;
+  readonly sends: (at: number) => void;
+  readonly focusCameIn: () => void;
+};
+
+type FocusOnTheBoard = {
+  readonly on: (square: Square) => FocusOnAnItem;
+  readonly stepped: (from: Square, to: Square) => void;
+  readonly sends: (square: Square) => void;
+  readonly focusCameIn: () => void;
 };
 
 type TheGame = {
@@ -28,6 +42,9 @@ type TheGame = {
   slideTo: GoTo;
   playing: boolean;
   playOrStop: () => void;
+  pieceSlid: () => void;
+  listOfMoves: ListOfMoves;
+  focusOnTheBoard: FocusOnTheBoard;
   warned: string;
   isResigning: boolean;
   resigns: () => void;
@@ -39,6 +56,15 @@ export const TheGame = createContext<TheGame>({
   id: '', kind: {type: 'local'}, played: game.start, hasCaughtUp: false, movesMadeHere: 0,
   reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '',
   goTo: () => undefined, slideTo: () => undefined, playing: false, playOrStop: () => undefined,
+  pieceSlid: () => undefined,
+  listOfMoves: {
+    sends: () => undefined,
+    focusCameIn: () => undefined, on: () => ({focusKey: () => 'move', takesTheFocus: () => false})
+  },
+  focusOnTheBoard: {
+    on: square => ({focusKey: () => square, takesTheFocus: () => false}),
+    stepped: () => undefined, sends: () => undefined, focusCameIn: () => undefined
+  },
   warned: '', isResigning: false, resigns: () => undefined,
   draw: {
     isOffered: false, mayOffer: false, said: '',

@@ -194,6 +194,7 @@ const reducedWith = (
 ): Reduced<OpenGameAction> => reducers.from<OpenGame, OpenGameAction>({
   keepingTold: (open, telling): OpenGame => told(open, telling),
   placeMoved: (open, playing): OpenGame => played(open, playing),
+  slid: (open, playing): OpenGame => played(open, playing),
   pressed: (open, playing): OpenGame => played(open, playing),
   became: (open, playing): OpenGame => played(open, playing),
   letGo: (open, playing): OpenGame => played(open, playing),

@@ -22,7 +22,9 @@ const readings = 60;
 const readingsOfAStop = 5;
 
 // a turn of the wheel can move the page some frames after it is sent, so one reading like the last is not yet a stop
-const onceItStops = async (page: Page, stillToScroll: () => Promise<number>, reading = 1, alike = 1): Promise<void> => {
+export const onceItStops = async (
+  page: Page, stillToScroll: () => Promise<number>, reading = 1, alike = 1
+): Promise<void> => {
   if (alike === readingsOfAStop) return;
   if (reading > readings) throw new Error(`the page still moves after ${readings} readings`);
   const before = await stillToScroll();
