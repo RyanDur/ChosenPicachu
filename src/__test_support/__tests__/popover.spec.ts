@@ -94,6 +94,54 @@ describe('a popover in the test page', () => {
     expect(() => plain.hidePopover()).toThrow(expect.objectContaining({name: 'NotSupportedError'}));
   });
 
+  test('should be shown when toggled to open', () => {
+    const popover = aPopover();
+
+    popover.togglePopover(true);
+
+    expect(popover.matches(':popover-open')).toBe(true);
+  });
+
+  test('should stay shown when toggled to open again', () => {
+    const popover = aPopover();
+    popover.showPopover();
+
+    popover.togglePopover(true);
+
+    expect(popover.matches(':popover-open')).toBe(true);
+  });
+
+  test('should be hidden when toggled to closed', () => {
+    const popover = aPopover();
+    popover.showPopover();
+
+    popover.togglePopover(false);
+
+    expect(popover.matches(':popover-open')).toBe(false);
+  });
+
+  test('should stay hidden when toggled to closed again', () => {
+    const popover = aPopover();
+
+    popover.togglePopover(false);
+
+    expect(popover.matches(':popover-open')).toBe(false);
+  });
+
+  test('should refuse to toggle an element that is not a popover', () => {
+    const plain = document.createElement('section');
+    document.body.append(plain);
+
+    expect(() => plain.togglePopover(true)).toThrow(expect.objectContaining({name: 'NotSupportedError'}));
+  });
+
+  test('should refuse to toggle a popover that is not in the page, even to closed', () => {
+    const popover = document.createElement('section');
+    popover.setAttribute('popover', 'manual');
+
+    expect(() => popover.togglePopover(false)).toThrow(expect.objectContaining({name: 'InvalidStateError'}));
+  });
+
   test('should be hidden by a button that commands it to hide', async () => {
     const popover = aPopover();
     popover.showPopover();
