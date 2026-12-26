@@ -8,12 +8,11 @@ export type TheLine = {
   readonly logFollowsTheLine: boolean;
   readonly notSaid: string;
   readonly types: (words: string) => void;
-  readonly says: () => void;
+  readonly says: (where: WhereTheLogIs) => void;
   readonly logStopsFollowing: () => void;
-  readonly logMoves: (where: WhereTheLogIs) => void;
 };
 
 export const TheLine = createContext<TheLine>({
   typed: '', sendWaits: false, canBeSent: false, logFollowsTheLine: false, notSaid: '', types: () => undefined,
-  says: () => undefined, logStopsFollowing: () => undefined, logMoves: () => undefined
+  says: () => undefined, logStopsFollowing: () => undefined
 });

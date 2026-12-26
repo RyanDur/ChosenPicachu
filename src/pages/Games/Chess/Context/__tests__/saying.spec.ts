@@ -11,7 +11,11 @@ const line = saying.lineAfter({lines: [mine('hi')]}, 'good luck');
 
 const typed = saying.typing(saying.nothingSaid, 'good luck');
 
-const sent = saying.sending(saying.logMoves(typed, {atItsEnd: false}), line);
+const fromEarlierInTheLog = {atItsEnd: false};
+
+const fromTheLogsEnd = {atItsEnd: true};
+
+const sent = saying.sending(typed, line, fromEarlierInTheLog);
 
 const taken = saying.taken(sent, line);
 
@@ -36,7 +40,7 @@ describe('a line on its way to Lichess', () => {
   test('should be back even when Lichess has lowered its capitals', () => {
     const loud = saying.lineAfter({lines: []}, 'GOOD LUCK');
 
-    expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, loud), {lines: [mine('good luck')]}))).toBe(false);
+    expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, loud, fromTheLogsEnd), {lines: [mine('good luck')]}))).toBe(false);
   });
 
   test('should still be out when the opponent says something meanwhile', () => {
@@ -56,13 +60,13 @@ describe('a line on its way to Lichess', () => {
   test('should still be out when only an earlier line says the same', () => {
     const again = saying.lineAfter({lines: [mine('gg')]}, 'gg');
 
-    expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, again), {lines: [mine('gg')]}))).toBe(true);
+    expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, again, fromTheLogsEnd), {lines: [mine('gg')]}))).toBe(true);
   });
 
   test('should be back once a second line says the same as an earlier one', () => {
     const again = saying.lineAfter({lines: [mine('gg')]}, 'gg');
 
-    expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, again), {lines: [mine('gg'), mine('gg')]})))
+    expect(saying.isOut(saying.heard(saying.sending(saying.nothingSaid, again, fromTheLogsEnd), {lines: [mine('gg'), mine('gg')]})))
       .toBe(false);
   });
 
@@ -70,14 +74,14 @@ describe('a line on its way to Lichess', () => {
     const back = saying.heard(taken, {lines: [mine('hi'), mine('good luck')]});
     const next = saying.lineAfter({lines: [mine('hi'), mine('good luck')]}, 'have fun');
 
-    expect(saying.isOut(saying.sending(back, next))).toBe(true);
+    expect(saying.isOut(saying.sending(back, next, fromEarlierInTheLog))).toBe(true);
   });
 });
 
 describe('a line sent while earlier lines may be missing', () => {
   const inPart = saying.lineAfter({lines: [], missing: 'silent'}, 'good luck');
 
-  const out = saying.taken(saying.sending(typed, inPart), inPart);
+  const out = saying.taken(saying.sending(typed, inPart, fromTheLogsEnd), inPart);
 
   const answered = saying.heard(out, {lines: [mine('good luck')]});
 
@@ -101,7 +105,7 @@ describe('a line sent while earlier lines may be missing', () => {
   });
 
   test('should not be back when Lichess says ok after it answered for the earlier lines', () => {
-    const okAfter = saying.taken(saying.heard(saying.sending(typed, inPart), {lines: [mine('good luck')]}), inPart);
+    const okAfter = saying.taken(saying.heard(saying.sending(typed, inPart, fromTheLogsEnd), {lines: [mine('good luck')]}), inPart);
 
     expect(saying.isOut(saying.heard(okAfter, {lines: [mine('good luck'), theirs('hi')]}))).toBe(true);
   });
@@ -121,7 +125,7 @@ describe('a line Lichess did not take', () => {
   });
 
   test('should no longer say why while it is sent again', () => {
-    const again = saying.sending(saying.notTaken(sent, line, 'busy'), line);
+    const again = saying.sending(saying.notTaken(sent, line, 'busy'), line, fromEarlierInTheLog);
 
     expect(saying.whyNot(again).orNull()).toBeNull();
   });
@@ -202,7 +206,7 @@ describe('an answer that comes after its line did', () => {
   });
 
   test('should say nothing of the next line', () => {
-    const nextOut = saying.sending(back, next);
+    const nextOut = saying.sending(back, next, fromEarlierInTheLog);
 
     expect(saying.isOut(saying.notTaken(nextOut, line, 'silent'))).toBe(true);
     expect(saying.isWaitedFor(saying.taken(nextOut, line))).toBe(false);
@@ -215,13 +219,7 @@ describe('the chat log following a line the player sent', () => {
   });
 
   test('should not follow it when it is sent from the log’s end, which keeps the newest line in view', () => {
-    expect(saying.logFollowsTheLine(saying.sending(typed, line))).toBe(false);
-  });
-
-  test('should not follow it when it is sent once the reader is back at the log’s end', () => {
-    const backAtTheEnd = saying.logMoves(saying.logMoves(typed, {atItsEnd: false}), {atItsEnd: true});
-
-    expect(saying.logFollowsTheLine(saying.sending(backAtTheEnd, line))).toBe(false);
+    expect(saying.logFollowsTheLine(saying.sending(typed, line, fromTheLogsEnd))).toBe(false);
   });
 
   test('should still follow it once Lichess says ok', () => {
@@ -247,12 +245,14 @@ describe('the chat log following a line the player sent', () => {
   test('should follow again when the player sends after moving in the log', () => {
     const next = saying.lineAfter({lines: [mine('hi')]}, 'have fun');
 
-    expect(saying.logFollowsTheLine(saying.sending(saying.logStopsFollowing(sent), next))).toBe(true);
+    const sentAgain = saying.sending(saying.logStopsFollowing(sent), next, fromEarlierInTheLog);
+
+    expect(saying.logFollowsTheLine(sentAgain)).toBe(true);
   });
 
   test('should keep following the next line when the one before it arrives', () => {
     const next = saying.lineAfter({lines: [mine('hi')]}, 'have fun');
-    const bothOut = saying.sending(sent, next);
+    const bothOut = saying.sending(sent, next, fromEarlierInTheLog);
 
     expect(saying.logFollowsTheLine(saying.heard(bothOut, {lines: [mine('hi'), mine('good luck')]}))).toBe(true);
   });

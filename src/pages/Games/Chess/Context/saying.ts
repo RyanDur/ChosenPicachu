@@ -18,14 +18,13 @@ type Sent = {
 
 export type Saying = {
   readonly typed: string;
-  readonly logIsAtItsEnd: boolean;
   readonly logFollowsTheLine: boolean;
   readonly sent?: Sent;
 };
 
 export type WhereTheLogIs = {readonly atItsEnd: boolean};
 
-const nothingSaid: Saying = {typed: '', logIsAtItsEnd: true, logFollowsTheLine: false};
+const nothingSaid: Saying = {typed: '', logFollowsTheLine: false};
 
 const typing = (held: Saying, typed: string): Saying => ({...held, typed});
 
@@ -42,8 +41,8 @@ const lineAfter = (chat: Chat, words: string): LineSent => ({words, counted: cou
 
 // the log's end keeps its newest line in view, so a line sent from there needs no snap: Firefox scrolls a wheel turn by
 // the snap it had before the turn, and a snap that never lands would take the reader's first turn
-const sending = (held: Saying, line: LineSent): Saying =>
-  ({...held, logFollowsTheLine: not(held.logIsAtItsEnd), sent: {line, counted: line.counted, stands: 'out'}});
+const sending = (held: Saying, line: LineSent, {atItsEnd}: WhereTheLogIs): Saying =>
+  ({...held, logFollowsTheLine: not(atItsEnd), sent: {line, counted: line.counted, stands: 'out'}});
 
 // Lichess's answer to one line can come after that line did, when the next is already out
 const answered = (held: Saying, {line, ...told}: Omit<Sent, 'counted'>): Saying => maybe(held.sent)
@@ -79,7 +78,7 @@ const lookedFor = ({sent}: Saying): Maybe<Sent> => maybe(sent)
 const heard = (held: Saying, chat: Chat): Saying => lookedFor(held).map((sent): Saying => {
   if (isTheFirstWhole(chat, sent)) return {...held, sent: {...sent, counted: countedIn(chat, sent.line.words)}};
   return isArrivedIn(chat, sent)
-    ? {typed: held.typed.trim() === sent.line.words ? '' : held.typed, logIsAtItsEnd: held.logIsAtItsEnd, logFollowsTheLine: false}
+    ? {typed: held.typed.trim() === sent.line.words ? '' : held.typed, logFollowsTheLine: false}
     : held;
 }).orElse(held);
 
@@ -89,12 +88,9 @@ const logFollowsTheLine = (held: Saying): boolean => held.logFollowsTheLine && i
 
 const logStopsFollowing = (held: Saying): Saying => held.logFollowsTheLine ? {...held, logFollowsTheLine: false} : held;
 
-const logMoves = (held: Saying, {atItsEnd}: WhereTheLogIs): Saying =>
-  held.logIsAtItsEnd === atItsEnd ? held : {...held, logIsAtItsEnd: atItsEnd};
-
 const whyNot = ({sent}: Saying): Maybe<WhyNotSaid> => maybe(sent).mBind(line => maybe(line.whyNot));
 
 export const saying = {
   nothingSaid, typing, lineAfter, sending, taken, notTaken, unheard, heard, isOut, isWaitedFor, logFollowsTheLine,
-  logStopsFollowing, logMoves, whyNot
+  logStopsFollowing, whyNot
 };

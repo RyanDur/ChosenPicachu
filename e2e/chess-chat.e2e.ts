@@ -1,6 +1,6 @@
 import {type BrowserContext, expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, gameChat, playerSeat, standInGames, standInLichess} from './__test_support';
+import {chessDashboard, chessGame, gameChat, playerSeat, standInGames, standInLichess} from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
@@ -137,6 +137,21 @@ test('a player who sent a line from earlier in the chat moves back with their fi
 
 test('a player who sent a line from the chat\'s end moves back with their first turn of the wheel', async ({page, context}) => {
   const {game} = await opensALongChat(page, context);
+  await game.dropsThePlayersLines();
+  await gameChat.types(page, 'good luck');
+  await gameChat.pressesEnter(page);
+
+  await gameChat.turnsTheWheelBackOnce(page, 'iris_mori');
+
+  await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
+});
+
+test('a player who scrolled back, left the game and came back to it moves back with their first turn of the wheel after sending from the chat\'s end', async ({page, context}) => {
+  const {game} = await opensALongChat(page, context);
+  await scrollsBackToTheFirstLine(page);
+  await chessGame.returnsToTheDashboard(page);
+  await chessDashboard.goesOnWithTheirGame(page);
+  await expect(gameChat.newestLine(page, 'iris_mori')).toBeInViewport();
   await game.dropsThePlayersLines();
   await gameChat.types(page, 'good luck');
   await gameChat.pressesEnter(page);
