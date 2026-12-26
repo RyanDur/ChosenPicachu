@@ -1,31 +1,11 @@
-import {useState} from 'react';
-import {NavigationType, useLocation, useNavigationType} from 'react-router';
-import {maybe, nothing} from '@ryandur/sand';
+import {Maybe, maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
 
-type Form = 'search';
-
-type Moves = {readonly locationKey: string; readonly moves: number};
+export type Form = 'search';
 
 const keptKeys = schema.object({optional: {search: schema.string}});
 
-const useMoves = (): number => {
-  const {key} = useLocation();
-  const moved = useNavigationType() !== NavigationType.Replace;
-  const [seen, setSeen] = useState<Moves>({locationKey: key, moves: 0});
-  const now = key === seen.locationKey ? seen : {locationKey: key, moves: moved ? seen.moves + 1 : seen.moves};
-  if (now !== seen) setSeen(now);
-  return now.moves;
-};
-
 export const keptForm = {
-  useMoves,
   across: (form: Form, key: string): Partial<Record<Form, string>> => ({[form]: key}),
-  useKey: (form: Form): string => {
-    const {state} = useLocation();
-    const moves = useMoves();
-    const sentFromTheForm = useNavigationType() === NavigationType.Pop ? nothing() : maybe(keptKeys.decode(state));
-    return sentFromTheForm.mBind(kept => maybe(kept[form]))
-      .orElse(String(moves));
-  }
+  keptIn: (state: unknown, form: Form): Maybe<string> => maybe(keptKeys.decode(state)).mBind(kept => maybe(kept[form]))
 };
