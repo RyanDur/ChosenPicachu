@@ -59,17 +59,26 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
 
 export const stillTables = {
   react: (page: Page) => stillTableOf({page, world: 'react', holder: page, shown: tableIn(page)}),
-  vanilla: (page: Page) => ({
-    ...stillTableOf({page, world: 'vanilla', holder: page.getByTitle(frameTitle).contentFrame(),
-      shown: page.getByTitle(frameTitle)}),
-    drawnInThePage: tableIn(page),
-    assemblyHeld: async (): Promise<{letGo: () => void}> => {
-      const held = Promise.withResolvers<void>();
-      await page.route(stillFrameAssemblyScript, async route => {
-        await held.promise;
-        await route.continue();
-      });
-      return {letGo: () => held.resolve()};
-    }
-  })
+  vanilla: (page: Page) => {
+    const still = stillTableOf({page, world: 'vanilla', holder: page.getByTitle(frameTitle).contentFrame(),
+      shown: page.getByTitle(frameTitle)});
+    return {
+      ...still,
+      // Firefox doesn't take focus inside a visibility: hidden frame, and this one stays hidden until it stands, so the
+      // reader's table is shown first
+      open: async (widths: Widths): Promise<void> => {
+        await still.open(widths);
+        await still.shown.waitFor({state: 'visible'});
+      },
+      drawnInThePage: tableIn(page),
+      assemblyHeld: async (): Promise<{letGo: () => void}> => {
+        const held = Promise.withResolvers<void>();
+        await page.route(stillFrameAssemblyScript, async route => {
+          await held.promise;
+          await route.continue();
+        });
+        return {letGo: () => held.resolve()};
+      }
+    };
+  }
 };
