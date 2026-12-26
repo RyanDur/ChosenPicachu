@@ -99,6 +99,8 @@
   grid-row: 2;
   justify-self: start;
   margin-block: var(--base);
+
+  .pill { white-space: nowrap; }
 }
 
 .parts-panel > .pill-glider {
