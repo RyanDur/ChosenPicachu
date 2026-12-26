@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
-import {usePopoverClosing} from '@page';
+import {usePopoverClosing} from '@page/popoverClosing';
 import {Choice, equalPillsLook, LegendLook, PillGlider} from '@components/PillGlider';
 import {ClockKind, clocks} from './clock';
 import {EachMoveClock} from './EachMoveClock';

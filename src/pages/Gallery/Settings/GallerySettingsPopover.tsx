@@ -1,6 +1,7 @@
 import {ChangeEvent, FC, FocusEvent, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer} from 'react';
 import {has, maybe, not, nothing, some} from '@ryandur/sand';
-import {usePageFocus, usePopoverClosing} from '@page';
+import {usePageFocus} from '@page';
+import {usePopoverClosing} from '@page/popoverClosing';
 import {useGallery, useKnownDoors} from '@pages/Gallery/Context';
 import {museums, sourceParam} from '@pages/Gallery/museums';
 import {useSuggestions} from '@pages/Gallery/Search';

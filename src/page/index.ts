@@ -15,7 +15,6 @@ export {useIsPhone} from './useIsPhone';
 export {usePage} from './usePage';
 export {usePageFocus} from './usePageFocus';
 export {usePagePaints} from './usePagePaints';
-export {usePopoverClosing} from './usePopoverClosing';
 export {usePushedLast} from './usePushedLast';
 export {windowQueries} from './windowQueries';
 export {closedListings} from './closed-listings';

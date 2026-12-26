@@ -8,7 +8,7 @@ import {demoPages, DemoTopics, demoTab} from '@pages/Demos';
 import {practiceAddress} from '@pages/Practice';
 import {opening} from '@pages/Gallery';
 import {addingLeaves} from '@pages/Users';
-import {usePopoverClosing} from '@page';
+import {usePopoverClosing} from '@page/popoverClosing';
 import {siteNav} from './siteNav';
 import {PageUnknown} from './PageUnknown';
 

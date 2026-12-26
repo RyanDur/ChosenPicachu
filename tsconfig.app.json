@@ -9,6 +9,7 @@
       "@feedback": ["./src/feedback"],
       "@frame": ["./src/frame"],
       "@page": ["./src/page"],
+      "@page/*": ["./src/page/*"],
       "@page-name": ["./src/page-name"],
       "@environment": ["./src/environment"],
       "@components": ["./src/components"],

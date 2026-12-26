@@ -4,7 +4,7 @@ import {is, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {useDecodedSearchParams} from '@navigation/search-params';
-import {usePopoverClosing} from '@page';
+import {usePopoverClosing} from '@page/popoverClosing';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
