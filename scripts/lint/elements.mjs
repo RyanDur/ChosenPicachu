@@ -231,7 +231,7 @@ const popoverClosesWithHistory = {
     }
   },
   create: context => ({
-    'JSXOpeningElement[name.type="JSXIdentifier"][name.name=/^[a-z]/]': node => {
+    'JSXOpeningElement[name.type="JSXIdentifier"][name.name!="Menu"]': node => {
       const popover = attributeOf(node, 'popover');
       if (is(popover) && not(staysOpen(popover))) reportsAnUnclosed(context, node, name => attributeOf(node, name));
     },

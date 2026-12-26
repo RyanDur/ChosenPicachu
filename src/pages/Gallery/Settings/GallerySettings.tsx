@@ -6,11 +6,11 @@ import {museums} from '@pages/Gallery/museums';
 import {GallerySettingsPopover} from './GallerySettingsPopover';
 import './GallerySettings.css';
 
-const SettingsButton: FC<{readonly popover: string}> = ({popover}) => {
+const SettingsButton: FC<{readonly popoverTarget: string}> = ({popoverTarget}) => {
   const {'gallery-search': search, 'gallery-tab': museum} = useGallery();
   const museumName = maybe(museum).map(museums.named).orElse('the gallery');
   const shown = has(search) ? `${museumName}, ${search}` : museumName;
-  return <button type="button" popoverTarget={popover} aria-label={`Gallery settings: ${shown}`}
+  return <button type="button" popoverTarget={popoverTarget} aria-label={`Gallery settings: ${shown}`}
     className="header-settings gallery-readout backdrop borderless reachable">
     <span className="gallery-readout-tile field bold attentive">
       <span className="ellipsis">{museumName}</span>
@@ -23,7 +23,7 @@ export const GallerySettings: FC = () => {
   const popover = useId();
   return <>
     <Search className="header-settings settings-standing"/>
-    <SettingsButton popover={popover}/>
+    <SettingsButton popoverTarget={popover}/>
     <GallerySettingsPopover id={popover}/>
   </>;
 };

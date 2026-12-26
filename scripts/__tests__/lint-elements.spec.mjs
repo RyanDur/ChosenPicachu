@@ -182,7 +182,7 @@ tester.run('popover-closes-with-history', elements.rules['popover-closes-with-hi
   valid: [
     {name: 'should accept an auto popover that closes on its toggle and is found open by its ref', code: 'export const m = <menu popover="auto" onBeforeToggle={closing.onBeforeToggle} ref={closing.ref}/>;'},
     {name: 'should accept a manual popover with no toggle handler', code: 'export const b = <section popover="manual"/>;'},
-    {name: 'should leave a component alone, which closes its own popover', code: 'export const m = <Menu popover="auto"/>;'},
+    {name: 'should leave Menu alone, which closes its own popover', code: 'export const m = <Menu popover="auto"/>;'},
     {name: 'should accept a manual popover written as an expression', code: "export const b = <section popover={'manual'}/>;"},
     {name: 'should accept props that open an auto popover, close it on its toggle and find it open by its ref', code: "export const shown = {popover: 'auto', onBeforeToggle: closing.onBeforeToggle, ref: closing.ref};"},
     {name: 'should accept props that open a manual popover with no toggle handler', code: "export const shown = {popover: 'manual'};"},
@@ -198,6 +198,7 @@ tester.run('popover-closes-with-history', elements.rules['popover-closes-with-hi
     {name: 'should refuse props that open an auto popover with no toggle handler', code: "export const shown = {id: 'shown', popover: 'auto'};", errors: [{messageId: 'unclosed'}]},
     {name: 'should refuse props whose popover it cannot read, with no toggle handler', code: 'export const shown = {popover: kind};', errors: [{messageId: 'unclosed'}]},
     {name: 'should refuse props that name the popover key as a string, with no toggle handler', code: "export const shown = {'popover': 'auto'};", errors: [{messageId: 'unclosed'}]},
+    {name: 'should refuse an auto popover on a component other than Menu, which closes no popover of its own', code: 'export const p = <Panel popover="auto"/>;', errors: [{messageId: 'unclosed'}]},
     {name: 'should refuse an auto popover that closes on its toggle but has no ref to find it open before hydration', code: 'export const m = <menu popover="auto" onBeforeToggle={closing.onBeforeToggle}/>;', errors: [{messageId: 'unfound'}]},
     {name: 'should refuse props that open an auto popover and close it on its toggle but hold no ref to find it open before hydration', code: "export const shown = {popover: 'auto', onBeforeToggle: closing.onBeforeToggle};", errors: [{messageId: 'unfound'}]}
   ]
