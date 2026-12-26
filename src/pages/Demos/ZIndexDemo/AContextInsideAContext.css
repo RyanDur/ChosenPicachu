@@ -1,5 +1,4 @@
 .context-inside {
-
     .nesting-drawing.isolating {
         .card-a {
             isolation: isolate;
