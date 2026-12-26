@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 
 /**
  * @param {string} client
@@ -33,6 +33,10 @@ export const pageLoading = (client, base) => {
     const chunks = [entry, ...rooms.map(room => `src/${room}`)].reduce((into, chunk) => withImports(chunk, into), new Set());
     const preloads = [...chunks].map(chunk => `<link rel="modulepreload" href="${base}${manifest[chunk].file}"/>`);
     const sheet = `<link rel="stylesheet" href="${base}${manifest['style.css'].file}"/>`;
+    const [head] = html.split('</head>');
+    if (not(head.includes('<script '))) {
+      throw new Error('The page has no script in its head for the style sheet to come before.');
+    }
     return html
       // WebKit runs a module script while a style sheet still loads, and the router then turns off the browser's scroll
       // restoration before a reload has used it; a classic script below the sheet holds the page until the sheet is in

@@ -288,12 +288,13 @@ const aBuildThatDrawsAUsersPage = () => {
   }));
   writeFileSync(join(client, 'env.js'), 'window.__environment = {"tradeProduct": "the build’s own"};');
   writeFileSync(join(build, 'server', 'entry.server.js'), `export const prerender = {
-  pages: ['/users/', '/broken/'],
+  pages: ['/users/', '/broken/', '/scriptless/'],
   page: async path => {
     if (path === '/broken/') throw new Error('the users page would not draw');
-    return {html: '<html><head></head><body>drawn users</body></html>', rooms: []};
+    if (path === '/scriptless/') return {html: '<html><head></head><body><script src="late.js"></script></body></html>', rooms: []};
+    return {html: '<html><head><script src="/ChosenPicachu/env.js"></script></head><body>drawn users</body></html>', rooms: []};
   },
-  fallback: async () => '<html><head></head><body>drawn fallback</body></html>'
+  fallback: async () => '<html><head><script src="/ChosenPicachu/env.js"></script></head><body>drawn fallback</body></html>'
 };
 `);
   return client;
@@ -308,6 +309,25 @@ describe('the stub stage rendering on request', () => {
 
     expect(answer).toMatch(/^HTTP\/1\.1 200/);
     expect(answer).toMatch(/drawn users<script type="module" src="\/ChosenPicachu\/assets\/client\.js">/);
+  });
+
+  test('should load the style sheet before the first script, so no script runs on a page without its styles', async () => {
+    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: aBuildThatDrawsAUsersPage()});
+
+    const answer = await answerTo(port, get('/ChosenPicachu/users/'));
+    stage.kill();
+
+    expect(answer).toMatch(
+      /<head><link rel="stylesheet" href="\/ChosenPicachu\/assets\/style\.css"\/><script src="\/ChosenPicachu\/env\.js">/);
+  });
+
+  test('should refuse to draw a page whose head has no script for the style sheet to come before', async () => {
+    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: aBuildThatDrawsAUsersPage()});
+
+    const answer = await answerTo(port, get('/ChosenPicachu/scriptless/'));
+    stage.kill();
+
+    expect(answer).toMatch(/^HTTP\/1\.1 500/);
   });
 
   test('should answer an address the build does not know with the drawn fallback', async () => {

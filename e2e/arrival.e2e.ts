@@ -107,6 +107,7 @@ const reloadReturnsTheReader = async (
 
 test('a reload returns the reader to where they were on the page', ({page}) => reloadReturnsTheReader(page));
 
+// the page does nothing until its style sheet is in, so only time can say the sheet was late
 test('a reload whose style sheet arrives late returns the reader to where they were on the page', ({page}) =>
   reloadReturnsTheReader(page, () => page.route('**/*.css', async route => {
     await setTimeout(1000);
