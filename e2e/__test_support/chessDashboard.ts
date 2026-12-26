@@ -92,6 +92,16 @@ export const chessDashboard = {
   challengeButton: (page: Page): Locator => newGame(page).getByRole('button', {name: 'Challenge'}),
   friend: (page: Page): Locator => newGame(page).getByRole('combobox', {name: 'Friend'}),
   challenges: (page: Page): Promise<void> => chessDashboard.challengeButton(page).click(),
+  typesAFriend: async (page: Page, name: string): Promise<void> => {
+    // fill never scrolls, and WebKit opens the suggestion list of a field below the window and never closes it
+    await chessDashboard.friend(page).scrollIntoViewIfNeeded();
+    await chessDashboard.friend(page).fill(name);
+  },
+  sendsTheTypedName: async (page: Page, browserName: string): Promise<void> => {
+    // WebKit's datalist spends the first Enter after an edit closing its suggestion list, as Safari does for a reader
+    if (browserName === 'webkit') await chessDashboard.friend(page).press('Enter');
+    await chessDashboard.friend(page).press('Enter');
+  },
   saidOfTheChallenge: (page: Page): Locator => newGame(page).getByRole('status'),
   goesToTheGame: (page: Page): Promise<void> =>
     newGame(page).getByRole('link', {name: 'Go to the game.'}).click()
