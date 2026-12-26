@@ -41,7 +41,8 @@ describe('the phone query a script reads', () => {
 
 describe('the picture sizes a sizes attribute reads', () => {
   it('should ask the gallery its narrow short window first', () => {
-    expect(pictureSizes.inTheGallery).toContain(`${windowQueries.narrowWindow} and ${windowQueries.shortWindow} 50vw`);
+    expect(pictureSizes.inTheGallery.startsWith(`${windowQueries.narrowWindow} and ${windowQueries.shortWindow} 50vw, `))
+      .toBe(true);
   });
 
   it('should ask the gallery its narrow window', () => {
