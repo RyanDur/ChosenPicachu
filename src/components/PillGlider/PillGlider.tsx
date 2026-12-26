@@ -30,7 +30,7 @@ export const PillGlider = <T extends string>(
   const even = pills === 'even';
   return <fieldset key={String(hydrated)} disabled={disabled}
     className={classes.of('pill-glider rounded-corners ringed hover-veiled choice-filled-before', even && 'even', className)}
-    style={even ? {'--longest-words': Math.max(...choices.map(({words}) => words.length)), '--pill-count': choices.length} : undefined}>
+    style={even ? {'--characters-in-the-longest-choice': Math.max(...choices.map(({words}) => words.length)), '--pill-count': choices.length} : undefined}>
     <legend className={classes.of('pill-glider-legend', legendLook)}>{label}</legend>
     {choices.map(({words, value}) =>
       <label className="pill rounded-corners reachable unfilled focus-haloed hover-inverse-ink choice-inverse-ink choice-filled-without-anchors"
