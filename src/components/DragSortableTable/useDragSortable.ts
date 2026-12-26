@@ -28,8 +28,12 @@ export const useDragSortable = <C extends Labeled>(
       hand.dispatch(tableActions.released());
     }
   }, [hand, state, columns]);
-  useEffect(() => sizes.subscribe((_previous, measured) => {
-    measuresNews(tableState.asksForShares(hand.state), measured(), columns.map(({name}) => name)).map(hand.dispatch);
-  }), [sizes, hand, columns]);
+  useEffect(() => {
+    const takeTheSizesIn = () => {
+      measuresNews(tableState.asksForShares(hand.state), sizes.state, columns.map(({name}) => name)).map(hand.dispatch);
+    };
+    takeTheSizesIn();
+    return sizes.subscribe(takeTheSizesIn);
+  }, [sizes, hand, columns]);
   return {state, columns, rows, dispatch: hand.dispatch, now, measure: sizes.dispatch, measured: () => sizes.state, className: classes.of('fancy-table', 'sortable', 'apportioned', 'hide', 'animated')};
 };
