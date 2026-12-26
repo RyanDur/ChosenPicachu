@@ -91,14 +91,17 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     expect(down - back).toBeLessThan(carried.height / 3 + 6);
   });
 
-  test('the carried chart takes its neighbor\'s seat in the list before it is dropped', async ({page}) => {
+  test('the carried chart takes its neighbor\'s seat in the list at once, and the address only once it is dropped', async ({page}) => {
     await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
     const charts = chartsPage(page);
     const carried = await charts.carryByTheGrip('Price line');
 
     await carried.pointerWhenTheyTrade(1);
-
     await expect(charts.lastSeat.getByRole('region', {name: 'Price line', exact: true})).toBeVisible();
+    await expect(charts.verdict).toHaveText('2 charts on the desk: Price line, Pie.');
+    await page.mouse.up();
+
+    await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
   });
 });
 
