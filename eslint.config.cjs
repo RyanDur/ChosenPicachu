@@ -306,9 +306,7 @@ const lookupsWithAReason = [
 // page, which the pass rebuilds with the element's own handler, state or context, or an allowed ref (Ryan, 2026-12-25,
 // "we should not have to use dom methods in react elements")
 const owedClassLookups = [
-  'src/pages/Games/Chess/ChessGame.tsx',
   'src/pages/Games/Chess/movesInTheList.ts',
-  'src/pages/Games/Chess/newestLine.ts',
   'src/pages/Games/Chess/useChallengeFocus.ts',
   'src/pages/Games/Chess/useListFollowingSteps.ts',
   'src/pages/Games/Chess/usePlaceInTheChat.ts'
@@ -321,12 +319,7 @@ const owedReactLookups = [
   'src/feedback/Feedback.tsx',
   'src/pages/Demos/Charts/ChartDesk.tsx',
   'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
-  'src/pages/Games/Chess/ChessGame.tsx',
-  'src/pages/Games/Chess/GameMenu.tsx',
-  'src/pages/Games/Chess/KeptBoards.tsx',
-  'src/pages/Games/Chess/MovesSoFar.tsx',
   'src/pages/Games/Chess/movesInTheList.ts',
-  'src/pages/Games/Chess/newestLine.ts',
   'src/pages/Games/Chess/useChallengeFocus.ts',
   'src/pages/Games/Chess/useListFollowingSteps.ts',
   'src/pages/Games/Chess/usePlaceInTheChat.ts',
