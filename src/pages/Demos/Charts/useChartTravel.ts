@@ -1,5 +1,5 @@
 import {DragEvent, KeyboardEvent, useReducer} from 'react';
-import {Maybe, maybe, not} from '@ryandur/sand';
+import {has, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {crossing} from '../DragAndDrop';
 import {chartTravel} from './chart-travel';
@@ -12,7 +12,8 @@ type Travel = {
 };
 
 export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
-  const [{armed, aloft, pointerYAtLastSeat, pushed}, dispatch] = useReducer(chartTravel.reduce, chartTravel.initial);
+  const [{armed, aloft, pointerYAtLastSeat, heldHeight, pushed}, dispatch] =
+    useReducer(chartTravel.reduce, chartTravel.initial);
 
   const isArmed = (at: number) => armed.map(gripped => gripped === at).orElse(false);
 
@@ -28,10 +29,11 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
 
   const lift = (at: number) => (event: DragEvent<HTMLElement>) => {
     event.dataTransfer.effectAllowed = 'move';
-    dispatch(chartTravelChange.lifted({at, pointer: event.pageY}));
+    const {height} = event.currentTarget.getBoundingClientRect();
+    dispatch(chartTravelChange.lifted({at, pointer: event.pageY, height}));
   };
 
-  const resting = (place: Element) => not(place.getAnimations().length);
+  const resting = (at: number): boolean => not(has(pushed[at]));
 
   const swap = (held: number, to: number, pointer: number) => {
     dispatch(chartTravelChange.swapped({held, to, pointer}));
@@ -41,18 +43,16 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
   const travel = (event: DragEvent<HTMLElement>) => {
     event.preventDefault();
     event.dataTransfer.dropEffect = 'move';
-    const places = maybe(event.currentTarget.parentElement).map(parent => parent.children);
-    const placeAt = (at: number): Maybe<Element> => places.mBind(all => maybe(all.item(at)));
-    aloft.map(held => placeAt(held).map(place => place.getBoundingClientRect()).map(bounds => {
+    aloft.map(held => {
       const pointer = event.pageY;
-      const to = crossing.strayedTo(pointer, pointerYAtLastSeat, bounds.height / 3, held);
+      const to = crossing.strayedTo(pointer, pointerYAtLastSeat, heldHeight / 3, held);
       if (to === held || to < 0 || to >= seats) {
         return;
       }
-      if (placeAt(to).map(resting).orElse(false)) {
+      if (resting(to)) {
         swap(held, to, pointer);
       }
-    }));
+    });
   };
 
   const release = () => dispatch(chartTravelChange.released());
