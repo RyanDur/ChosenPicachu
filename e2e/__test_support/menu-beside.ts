@@ -60,12 +60,6 @@ export const menuBeside = (page: Page) => {
       await sortBy.click();
       await list.waitFor();
     },
-    openNearTheBottomOfTheWindow: async (): Promise<void> => {
-      await siteFrame(page).hydrated();
-      await bringSortByTo(40, bottomOfTheWindow);
-      await sortBy.click();
-      await list.waitFor();
-    },
     openNearTheBottomOfTheView: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       await bringSortByTo(aFewPixels, bottomOfTheView);
