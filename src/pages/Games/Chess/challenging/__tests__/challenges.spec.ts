@@ -243,3 +243,20 @@ describe('choosing another kind of game', () => {
     expect(saidAfter(challenges.reduce(waiting, challenges.friendNotChosen()))).toBe('');
   });
 });
+
+describe('the connection a challenge holds open', () => {
+  const letGo = (): void => undefined;
+  const connected = challenges.reduce(waiting, challenges.connected({letsGo: letGo}));
+
+  test('should keep the way to let it go once it connects', () => {
+    expect(connected.letsGo).toBe(letGo);
+  });
+
+  test('should drop it when another game is chosen', () => {
+    expect(challenges.reduce(connected, challenges.otherGameChosen()).letsGo).not.toBe(letGo);
+  });
+
+  test('should drop it when another player takes the seat', () => {
+    expect(challenges.reduce(connected, challenges.playerChanged({player: 'grace_h'})).letsGo).not.toBe(letGo);
+  });
+});

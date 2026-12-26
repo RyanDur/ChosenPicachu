@@ -2,7 +2,6 @@ import {ChangeEvent, FC, useId} from 'react';
 import {maybe, Maybe, notEmpty} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {classes} from '@components';
-import {AmountField} from './AmountField';
 import {clockLimits} from './clock';
 import {clockFieldLook} from './clockFieldLook';
 import {TypedAmount, useNewGameClock} from './newGameClock';
@@ -23,6 +22,8 @@ export const WholeGameClock: FC = () => {
   const {enoughSaid} = useTooFastOnline();
   const unitId = useId();
   const secondsId = useId();
+  const timeId = useId();
+  const addedId = useId();
   const most = clockLimits.most[unitChosen];
 
   const startsWith = ({currentTarget}: ChangeEvent<HTMLInputElement>): void => {
@@ -48,16 +49,21 @@ export const WholeGameClock: FC = () => {
             {clockLimits.seconds.map(offered => <option key={offered} value={offered}>{offered}</option>)}
           </select>
         </>
-        : <AmountField label="Each player starts with" value={shown('games-time', amount)} min={1} max={most}
-          onChange={startsWith} onBlur={leavesTheField}/>}
+        : <>
+          <label className="clock-label" htmlFor={timeId}>Each player starts with</label>
+          <input type="number" id={timeId} step={1} inputMode="numeric" min={1} max={most}
+            className={classes.of('clock-amount', clockFieldLook)}
+            value={shown('games-time', amount)} onChange={startsWith} onBlur={leavesTheField}/>
+        </>}
       <label className="off-screen" htmlFor={unitId}>Unit</label>
       <select id={unitId} className={classes.of('clock-unit clock-field', clockFieldLook)} value={unitChosen}
         onChange={picksUnit}>
         {Object.keys(amountsAtFirst).map(offered => <option key={offered} value={offered}>{offered}</option>)}
       </select>
-      <AmountField label="Added after each move" value={shown('games-added', secondsAdded)}
-        min={0} max={clockLimits.mostSecondsAdded}
-        onChange={adds} onBlur={leavesTheField}/>
+      <label className="clock-label" htmlFor={addedId}>Added after each move</label>
+      <input type="number" id={addedId} step={1} inputMode="numeric" min={0} max={clockLimits.mostSecondsAdded}
+        className={classes.of('clock-amount', clockFieldLook)}
+        value={shown('games-added', secondsAdded)} onChange={adds} onBlur={leavesTheField}/>
       <span className="clock-unit muted-ink">seconds</span>
     </section>
     <output className="caption refusal-ink">{maybe(limitsSaid, notEmpty).orElse(enoughSaid)}</output>
