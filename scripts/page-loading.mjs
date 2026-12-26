@@ -40,8 +40,7 @@ export const pageLoading = (client, base) => {
     return html
       // WebKit runs a module script while a style sheet still loads, and the router then turns off the browser's scroll
       // restoration before a reload has used it; a classic script below the sheet holds the page until the sheet is in
-      .replace('<script ', `${sheet}<script `)
-      .replace('</head>', `${preloads.join('')}</head>`)
+      .replace('<script ', `${preloads.join('')}${sheet}<script `)
       .replace('</body>', `<script type="module" src="${base}${manifest[entry].file}"></script></body>`);
   };
 

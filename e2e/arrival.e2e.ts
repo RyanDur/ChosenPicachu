@@ -44,7 +44,7 @@ const backAndForwardReturnTheReader = async (
 
 test.describe('a phone', {tag: '@iPhone'}, () => {
   test('Back to a tutorial from another tab, and Forward again, return the reader to where they were', ({page}) =>
-    backAndForwardReturnTheReader(page, 'Previous tab: Charts', siteFrame(page).title.filter({hasText: 'Charts'})));
+    backAndForwardReturnTheReader(page, 'Previous tab: Charts', demosPage(page).titleOf('Charts')));
 });
 
 test.describe('a desk', {tag: '@desktop'}, () => {
