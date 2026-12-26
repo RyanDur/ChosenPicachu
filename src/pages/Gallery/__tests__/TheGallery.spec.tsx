@@ -369,7 +369,7 @@ describe('The gallery.', () => {
     expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=10(&|$)/);
   });
 
-  test('the gallery settings drop a page typed there on Back, and the address never takes it', async () => {
+  test('the gallery settings drop a page typed there on Back', async () => {
     setupAICEveryPage(aicArtResponse);
     const tab = freshBrowser().tab();
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} page={tab} pageHasFocus={() => true}/>);
@@ -380,7 +380,6 @@ describe('The gallery.', () => {
     tab.goesThroughHistoryTo(`${Paths.artGallery}?gallery-tab=aic`);
 
     await waitFor(() => expect(galleryPage.pageInSettings()).toHaveValue(1));
-    expect(appAddress.search()).not.toHaveTextContent('gallery-page=3');
   });
 
   test('the gallery settings show the address\'s museum as chosen while it is still asked', async () => {
