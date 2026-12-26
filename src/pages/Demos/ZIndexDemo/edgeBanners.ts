@@ -12,7 +12,7 @@ type News = typeof news[number];
 
 export type EdgeBanner = {readonly arrival: number; readonly news: News; readonly open: boolean};
 
-export type EdgeBannersUp = {readonly arrived: number; readonly banners: readonly EdgeBanner[]};
+export type ArrivedBanners = {readonly arrivals: number; readonly banners: readonly EdgeBanner[]};
 
 const isOpen = (banner: EdgeBanner): boolean => banner.open;
 
@@ -30,25 +30,25 @@ const newestFirst = (travel: Travel): boolean => travel === 'up' || travel === '
 const atTheNewestEnd = (travel: Travel, banners: readonly EdgeBanner[], opening: EdgeBanner): readonly EdgeBanner[] =>
   newestFirst(travel) ? [opening, ...banners] : [...banners, opening];
 
-const withTheNext = ({arrived, banners}: EdgeBannersUp, travel: Travel): EdgeBannersUp =>
-  nextToOpen(banners)
-    .map((opening): EdgeBannersUp => ({
-      arrived: arrived + 1,
-      banners: atTheNewestEnd(travel, banners, {arrival: arrived, news: opening, open: true})
+const withTheNext = (arrived: ArrivedBanners, travel: Travel): ArrivedBanners =>
+  nextToOpen(arrived.banners)
+    .map((opening): ArrivedBanners => ({
+      arrivals: arrived.arrivals + 1,
+      banners: atTheNewestEnd(travel, arrived.banners, {arrival: arrived.arrivals, news: opening, open: true})
     }))
-    .orElse({arrived, banners});
+    .orElse(arrived);
 
 const closing = (banners: readonly EdgeBanner[], closed: EdgeBanner): readonly EdgeBanner[] =>
   banners.map(banner => banner.arrival === closed.arrival ? {...banner, open: false} : banner);
 
-const initial: EdgeBannersUp = {arrived: 0, banners: []};
+const initial: ArrivedBanners = {arrivals: 0, banners: []};
 
-const reduce = reducers.from<EdgeBannersUp, EdgeBannerChange>({
-  openedNext: (up, {travel}): EdgeBannersUp => withTheNext(up, travel),
-  closed: ({arrived, banners}, {banner}): EdgeBannersUp => ({arrived, banners: closing(banners, banner)}),
-  carried: ({arrived, banners}): EdgeBannersUp =>
-    ({arrived: arrived + 1, banners: [...banners, {arrival: arrived, news: news[0], open: true}]}),
-  emptied: ({arrived}): EdgeBannersUp => ({arrived, banners: []})
+const reduce = reducers.from<ArrivedBanners, EdgeBannerChange>({
+  openedNext: (arrived, {travel}): ArrivedBanners => withTheNext(arrived, travel),
+  closed: ({arrivals, banners}, {banner}): ArrivedBanners => ({arrivals, banners: closing(banners, banner)}),
+  carried: ({arrivals, banners}): ArrivedBanners =>
+    ({arrivals: arrivals + 1, banners: [...banners, {arrival: arrivals, news: news[0], open: true}]}),
+  emptied: ({arrivals}): ArrivedBanners => ({arrivals, banners: []})
 });
 
 const nextOpen = (banners: readonly EdgeBanner[], closed: EdgeBanner): Maybe<number> => {

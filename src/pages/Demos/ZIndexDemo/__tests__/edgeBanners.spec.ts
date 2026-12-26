@@ -1,13 +1,13 @@
 import {edgeBannerChange} from '../edgeBannerChange';
-import {EdgeBannersUp, edgeBanners} from '../edgeBanners';
+import {ArrivedBanners, edgeBanners} from '../edgeBanners';
 
-const saved = (up: EdgeBannersUp): EdgeBannersUp => edgeBanners.reduce(up, edgeBannerChange.openedNext({travel: 'down'}));
+const saved = (arrived: ArrivedBanners): ArrivedBanners => edgeBanners.reduce(arrived, edgeBannerChange.openedNext({travel: 'down'}));
 
-const closed = (words: string) => (up: EdgeBannersUp): EdgeBannersUp =>
-  up.banners.filter(banner => banner.open && banner.news === words)
-    .reduce((left, banner) => edgeBanners.reduce(left, edgeBannerChange.closed({banner})), up);
+const closed = (words: string) => (arrived: ArrivedBanners): ArrivedBanners =>
+  arrived.banners.filter(banner => banner.open && banner.news === words)
+    .reduce((left, banner) => edgeBanners.reduce(left, edgeBannerChange.closed({banner})), arrived);
 
-const openNews = ({banners}: EdgeBannersUp): readonly string[] =>
+const openNews = ({banners}: ArrivedBanners): readonly string[] =>
   banners.filter(banner => banner.open).map(banner => banner.news);
 
 describe('the edge banners', () => {
