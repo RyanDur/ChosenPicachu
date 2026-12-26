@@ -44,8 +44,9 @@ export const GameChat: FC = () => {
       </output>
       <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
         className={classes.of('chat-log club-outlined focus-ringed', isFollowed ? 'follows-the-newest' : '')}
-        onPointerDown={endsTheFollow} onWheel={endsTheFollow} onTouchStart={endsTheFollow}
-        onFocus={endsTheFollow} onKeyDown={endsTheFollow}>
+        /* Firefox scrolls a wheel turn by the snap it had before the turn, so the follow ends once its snap lands.
+        A send from the log's end moves nothing and lands nowhere: there Firefox loses the reader's first turn */
+        onScrollEnd={endsTheFollow} onPointerDown={endsTheFollow} onWheel={endsTheFollow} onFocus={endsTheFollow}>
         {not(lines.length || has(missing) || isNotReadYet) && <p className="paragraph muted-ink">Nothing said yet.</p>}
         {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text, learned}) =>
           <li key={learned} className={classes.of('chat-line', looksOf[by])}>

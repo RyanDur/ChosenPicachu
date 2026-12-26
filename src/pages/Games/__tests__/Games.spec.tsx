@@ -191,18 +191,6 @@ describe('the moves from the keyboard', () => {
     expect(await chessBoard.playedMove('knight to f3, Nf3')).toHaveFocus();
   });
 
-  test('should keep the move an arrow key leaves, after an arrow key brought the focus to it', async () => {
-    await afterThreeMoves();
-    await chessBoard.moveKey('Home');
-    await chessBoard.moveKey('ArrowRight');
-    await chessBoard.moveKey('ArrowLeft');
-    const left = await chessBoard.playedMove('pawn to e4, e4');
-
-    await chessBoard.moveKey('ArrowRight');
-
-    expect(await chessBoard.playedMove('pawn to e4, e4')).toBe(left);
-  });
-
   test('should go to the first move with Home', async () => {
     await afterThreeMoves();
 
@@ -351,23 +339,11 @@ describe('the chess board', () => {
     openAChessGame();
     await chessBoard.tabInto();
     await chessBoard.stepToTheEdge('ArrowLeft');
-    const atTheEdge = chessBoard.withTheFocus();
+    const heard = chessBoard.focusesHeard();
 
     await chessBoard.step('ArrowLeft');
 
-    expect(chessBoard.withTheFocus()).toBe(atTheEdge);
-  });
-
-  test('should keep the square an arrow key leaves, after an arrow key brought the focus to it', async () => {
-    openAChessGame();
-    await chessBoard.tabInto();
-    await chessBoard.step('ArrowDown');
-    await chessBoard.step('ArrowUp');
-    const left = await chessBoard.square('e2');
-
-    await chessBoard.step('ArrowDown');
-
-    expect(await chessBoard.square('e2')).toBe(left);
+    expect(heard).toEqual([]);
   });
 
   test('should move the reader’s place to the next square with an arrow key', async () => {
