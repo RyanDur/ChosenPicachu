@@ -1,10 +1,10 @@
-import {SubmitEvent, useId, useState} from 'react';
+import {SubmitEvent, useId} from 'react';
 import {useGallery} from '@pages/Gallery/Context';
 import {keptForm} from '@pages/Gallery/keptForm';
 import {pages} from '@pages/Gallery/pages';
 import {limits} from '@pages/Gallery/limits';
 import {formNumber} from './formNumber';
-import {Focus, pageSends, usePageSends} from './sends';
+import {pageSends, usePageSends} from './sends';
 import './PageControl.css';
 
 export const PageControl = () => {
@@ -13,9 +13,8 @@ export const PageControl = () => {
   const perPage = useId();
   const formKey = keptForm.useKey('pages');
 
-  const [focus, focusOn] = useState<Focus>('elsewhere');
-  const {last, dispatch} = usePageSends();
-  const sentHere = pageSends.sentFrom(last, formKey);
+  const {sends, dispatch} = usePageSends();
+  const sentHere = pageSends.sentFrom(sends, formKey);
   const drawnFor = sentHere.map(({count}) => `${formKey} ${count}`).orElse(formKey);
   const shown = sentHere.map(({page: pageSent, size: sizeSent}) => ({page: pageSent, size: sizeSent}))
     .orElse({page: pages.shown(page, pagination), size});
@@ -26,7 +25,7 @@ export const PageControl = () => {
     const typed = new FormData(event.currentTarget);
     const sizeChosen = formNumber.read(typed, 'gallery-size').orElse(size);
     const pageSent = pages.withinTheEnd(formNumber.read(typed, 'gallery-page').orElse(page), sizeChosen, pagination);
-    dispatch(pageSends.sent({form: formKey, page: pageSent, size: sizeChosen, from: focus}));
+    dispatch(pageSends.sent({form: formKey, page: pageSent, size: sizeChosen}));
     keep({'gallery-page': pageSent, 'gallery-size': sizeChosen},
       {preventScrollReset: false, state: keptForm.across('pages', formKey)});
   };
@@ -37,8 +36,8 @@ export const PageControl = () => {
       id={goTo}
       defaultValue={shown.page}
       autoFocus={refocused === 'page'}
-      onFocus={() => focusOn('page')}
-      onBlur={() => focusOn('elsewhere')}
+      onFocus={() => dispatch(pageSends.focused({control: 'page'}))}
+      onBlur={() => dispatch(pageSends.left())}
       min={limits.firstPage}
       max={limits.largestExactPage}
       name="gallery-page"
@@ -47,16 +46,16 @@ export const PageControl = () => {
     <input type="number"
       defaultValue={shown.size}
       autoFocus={refocused === 'size'}
-      onFocus={() => focusOn('size')}
-      onBlur={() => focusOn('elsewhere')}
+      onFocus={() => dispatch(pageSends.focused({control: 'size'}))}
+      onBlur={() => dispatch(pageSends.left())}
       className="per-page control borderless focus-ringed"
       min={limits.fewestPerPage}
       max={limits.mostPerPage}
       id={perPage}
       name="gallery-size"/>
     <button type="submit" autoFocus={refocused === 'go'}
-      onFocus={() => focusOn('go')}
-      onBlur={() => focusOn('elsewhere')}
+      onFocus={() => dispatch(pageSends.focused({control: 'go'}))}
+      onBlur={() => dispatch(pageSends.left())}
       className="submit-page control borderless field bold square-cornered attentive">Go
     </button>
   </form>;
