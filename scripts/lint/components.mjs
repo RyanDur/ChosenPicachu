@@ -258,7 +258,7 @@ const stateInAReducer = {
      * @returns {string | undefined}
      */
     const nameOf = (key, computed) => {
-      if (not(computed)) return key.name;
+      if (not(computed)) return key.type === 'Literal' ? key.value : key.name;
       if (key.type === 'TemplateLiteral' && key.expressions.length === 0) return key.quasis[0].value.cooked;
       return key.value;
     };
@@ -290,6 +290,13 @@ const stateInAReducer = {
       },
       'VariableDeclarator[id.type="Identifier"][init.type="Identifier"]': declarator => {
         if (namespaces.has(declarator.init.name)) namespaces.add(declarator.id.name);
+        if (names.has(declarator.init.name)) names.add(declarator.id.name);
+      },
+      'VariableDeclarator[id.type="Identifier"][init.type="MemberExpression"][init.object.type="Identifier"]': declarator => {
+        const {init} = declarator;
+        if (namespaces.has(init.object.name) && nameOf(init.property, init.computed) === 'useState') {
+          names.add(declarator.id.name);
+        }
       },
       CallExpression: call => {
         const {callee} = call;

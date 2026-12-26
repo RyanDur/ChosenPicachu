@@ -55,7 +55,8 @@ export const WholeGameClock: FC = () => {
         onChange={picksUnit}>
         {Object.keys(amountsAtFirst).map(offered => <option key={offered} value={offered}>{offered}</option>)}
       </select>
-      <AmountField label="Added after each move" value={shown('games-added', secondsAdded)} min={0} max={clockLimits.mostSecondsAdded}
+      <AmountField label="Added after each move" value={shown('games-added', secondsAdded)}
+        min={0} max={clockLimits.mostSecondsAdded}
         onChange={adds} onBlur={leavesTheField}/>
       <span className="clock-unit muted-ink">seconds</span>
     </section>

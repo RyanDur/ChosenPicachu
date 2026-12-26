@@ -206,6 +206,21 @@ tester.run('state-in-a-reducer', components.rules['state-in-a-reducer'], {
       name: 'should refuse useState taken out of React with a default',
       code: `${reactItself}\nconst {useState: use = fallback} = React;\nconst [n, setN] = use(0);`,
       errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState given another name after its import',
+      code: "import {useState} from 'react';\nconst keep = useState;\nconst [n, setN] = keep(0);",
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState read off React into another name',
+      code: `${reactItself}\nconst keep = React.useState;\nconst [n, setN] = keep(0);`,
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState taken out of React by a quoted key',
+      code: `${reactItself}\nconst {'useState': use} = React;\nconst [n, setN] = use(0);`,
+      errors: [{messageId: 'changed'}]
     }
   ]
 });

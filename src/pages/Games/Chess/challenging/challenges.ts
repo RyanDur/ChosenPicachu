@@ -43,7 +43,9 @@ export type ChallengeChange =
 
 const unconnected = (): void => undefined;
 
-const initial = (player: string): Challenge => ({player, turnedBack: nothing(), sent: {type: 'ready'}, letsGo: unconnected});
+const initial = (player: string): Challenge => ({
+  player, turnedBack: nothing(), sent: {type: 'ready'}, letsGo: unconnected
+});
 
 const isSamePlayer = (one: string, other: string): boolean => one.toLowerCase() === other.toLowerCase();
 

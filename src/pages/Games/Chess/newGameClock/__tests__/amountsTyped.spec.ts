@@ -55,6 +55,11 @@ describe('an amount the player empties', () => {
       .toBeUndefined();
   });
 
+  test('should leave nothing to write when the emptied time was all that was typed', () => {
+    const typed = amountsTyped.reduce(first, amountsTyped.timeTyped({unit: 'minutes', typed: 1}));
+    expect(amountsTyped.reduce(typed, amountsTyped.amountEmptied({amount: 'games-time'})).unwritten).toBeUndefined();
+  });
+
   test('should take away the limit an emptied time had met', () => {
     const typed = amountsTyped.reduce(first, amountsTyped.timeTyped({unit: 'minutes', typed: 999}));
     expect(amountsTyped.reduce(typed, amountsTyped.amountEmptied({amount: 'games-time'})).limitsMet.time)

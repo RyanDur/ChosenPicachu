@@ -68,9 +68,9 @@ const nothingAdded = (amounts: AmountsTyped): AmountsTyped => ({
   limitsMet: {...amounts.limitsMet, added: 'none'}
 });
 
-const theAddressesTime = (amounts: AmountsTyped): AmountsTyped => ({
+const theAddressesTime = ({unwritten, ...amounts}: AmountsTyped): AmountsTyped => ({
   ...amounts,
-  unwritten: maybe(amounts.unwritten?.['games-added']).map((added): Unwritten => ({'games-added': added})).orElse({}),
+  ...maybe(unwritten?.['games-added']).map(added => ({unwritten: {'games-added': added}})).orElse({}),
   limitsMet: {...amounts.limitsMet, time: noLimits.time}
 });
 
