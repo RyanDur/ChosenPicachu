@@ -11,7 +11,7 @@ import './OldWayMotion.css';
 const toggled = ({currentTarget}: ChangeEvent<HTMLInputElement>, bar: string): Opened | Closed =>
   currentTarget.checked ? foldChange.opened({bar}) : foldChange.closed({bar});
 
-const barOf = (id: number): string => `measured-fold-${id}-checkbox-label`;
+const barOf = (at: number): string => `measured-fold-${at}-checkbox-label`;
 
 export const InclusiveMeasuredAccordion: FC<AccordionProps> = ({
   className,
@@ -23,14 +23,14 @@ export const InclusiveMeasuredAccordion: FC<AccordionProps> = ({
       <fieldset>
         <legend className="off-screen">folds</legend>
         <ul className="accordion">
-          {folds.map(({heading, story}, id) =>
+          {folds.map(({heading, story}, at) =>
             <li key={heading} className="fold">
-              <input id={`measured-fold-${id}-checkbox`} className="info-toggle off-screen" type="checkbox"
-                onChange={event => dispatch(toggled(event, barOf(id)))}/>
-              <label id={barOf(id)}
+              <input id={`measured-fold-${at}-checkbox`} className="info-toggle off-screen" type="checkbox"
+                onChange={event => dispatch(toggled(event, barOf(at)))}/>
+              <label id={barOf(at)}
                 className="info-label opening-arrow inverse-filled field-outlined attentive prior-approached corner-after"
-                htmlFor={`measured-fold-${id}-checkbox`}>{heading}</label>
-              <MeasuredPanel namedBy={barOf(id)}>
+                htmlFor={`measured-fold-${at}-checkbox`}>{heading}</label>
+              <MeasuredPanel namedBy={barOf(at)}>
                 <p className="info-paragraph">{story}</p>
               </MeasuredPanel>
             </li>)}

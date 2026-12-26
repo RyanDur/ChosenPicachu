@@ -8,7 +8,7 @@ import {OpenFolds} from './OpenFolds';
 import './Accordions.css';
 import './OldWayMotion.css';
 
-const barOf = (id: number): string => `measured-fold-${id}-radio-label`;
+const barOf = (at: number): string => `measured-fold-${at}-radio-label`;
 
 export const ExclusiveMeasuredAccordion: FC<AccordionProps> = ({
   className,
@@ -26,14 +26,14 @@ export const ExclusiveMeasuredAccordion: FC<AccordionProps> = ({
             <label className="info-label inverse-filled field-outlined attentive prior-approached reachable"
               htmlFor="measured-close-radio">Close</label>
           </li>
-          {folds.map(({heading, story}, id) =>
-            <li className="fold" key={heading} onChange={() => dispatch(foldChange.opened({bar: barOf(id)}))}>
-              <input id={`measured-fold-${id}-radio`} className="info-toggle off-screen" type="radio"
+          {folds.map(({heading, story}, at) =>
+            <li className="fold" key={heading} onChange={() => dispatch(foldChange.opened({bar: barOf(at)}))}>
+              <input id={`measured-fold-${at}-radio`} className="info-toggle off-screen" type="radio"
                 name="measured-group"/>
-              <label id={barOf(id)}
+              <label id={barOf(at)}
                 className="info-label opening-arrow inverse-filled field-outlined attentive prior-approached corner-after"
-                htmlFor={`measured-fold-${id}-radio`}>{heading}</label>
-              <MeasuredPanel namedBy={barOf(id)}>
+                htmlFor={`measured-fold-${at}-radio`}>{heading}</label>
+              <MeasuredPanel namedBy={barOf(at)}>
                 <p className="info-paragraph">{story}</p>
               </MeasuredPanel>
             </li>)}
