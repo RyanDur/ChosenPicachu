@@ -1,5 +1,6 @@
 import {AnimationEvent, DragEvent, KeyboardEvent, useEffectEvent, useLayoutEffect, useReducer} from 'react';
 import {flushSync} from 'react-dom';
+import {useLocation} from 'react-router';
 import {not} from '@ryandur/sand';
 import {classes} from '@components';
 import {crossing} from '../DragAndDrop';
@@ -30,12 +31,13 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
     placesTheCarriedChart();
   }, [placings]);
 
+  const {key: visit} = useLocation();
   const landsTheMove = useEffectEvent(() => {
-    if (landing.map(({on}) => on !== desk).orElse(false)) dispatch(chartTravelChange.landed());
+    if (landing.map(() => true).orElse(false)) dispatch(chartTravelChange.landed());
   });
   useLayoutEffect(() => {
     landsTheMove();
-  }, [desk]);
+  }, [visit]);
 
   const arranged = <Item>(items: readonly Item[]): readonly Item[] => chartTravel.arranged(items, carry, desk);
 
