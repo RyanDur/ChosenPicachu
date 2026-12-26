@@ -56,7 +56,7 @@
   }
 }
 
-@media (width <= 96.6875em) {
+@media (--window-without-gutters) {
   #art-gallery {
     grid-template-columns: repeat(2, 1fr);
     grid-template-areas:

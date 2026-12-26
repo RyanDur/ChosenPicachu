@@ -189,7 +189,7 @@
   }
 }
 
-@media (width <= 96.6875em) {
+@media (--window-without-gutters) {
   #root {
     grid-template-columns: max-content 1fr var(--base-x-16_75);
     grid-template-areas:
@@ -424,7 +424,7 @@
   }
 }
 
-@media (width <= 37.5em) {
+@media (--phone-width) {
   #root .app-header {
     padding-block-start: var(--base);
     grid-template-columns: 1fr;
@@ -446,7 +446,7 @@
 }
 
 @media not (pointer: coarse) {
-  @media (width > 68.75em) {
+  @media not (--narrow-window) {
     :root {
       --frame-reach: calc(var(--header-block) + var(--base));
     }
@@ -494,7 +494,7 @@
   }
 }
 
-@media (width > 68.75em) {
+@media not (--narrow-window) {
   #root .rail {
     grid-area: nav / nav / feedback / feedback;
     align-self: start;
@@ -505,7 +505,7 @@
 }
 
 @media not (pointer: coarse) {
-  @media (width > 68.75em) {
+  @media not (--narrow-window) {
     #root {
       .rail,
       .filter {

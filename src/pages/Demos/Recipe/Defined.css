@@ -17,7 +17,7 @@
   text-wrap: pretty;
 }
 
-@media (width <= 37.5em) {
+@media (--phone-width) {
   .term-definition {
     position-area: block-end span-all;
     justify-self: center;

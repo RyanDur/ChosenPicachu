@@ -14,7 +14,7 @@
         position: relative;
     }
 
-    @media (width <= 37.5em) {
+    @media (--phone-width) {
         overflow-x: auto;
     }
 }
