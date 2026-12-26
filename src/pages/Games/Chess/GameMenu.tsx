@@ -1,5 +1,5 @@
 import {FC, ReactNode, ToggleEvent} from 'react';
-import {not} from '@ryandur/sand';
+import {matchOn, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Entry, Item, itemLinkLook, Menu} from '@components/Menu';
 import {unions} from '@components/unions';
@@ -18,6 +18,8 @@ import {useMovesCard} from './useMovesCard';
 import './GameMenu.css';
 
 const linkLook = classes.of(itemLinkLook, 'sub-title');
+
+const toggledTo = matchOn(['open', 'closed']);
 
 export const GameMenu: FC = () => {
   const {kind, played, reading, isResigning, resigns, draw, dispatch} = useChessGame();
@@ -42,15 +44,17 @@ export const GameMenu: FC = () => {
     playsAgain
   });
   const runsTheChoice = ({newState}: ToggleEvent<HTMLMenuElement>): void => {
-    if (newState === 'open') dispatchChoice(menuChoices.ran());
-    if (newState === 'closed') {
-      unions.someCaseOf(choice, {
-        chosen: ({chose}): void => {
-          dispatchChoice(menuChoices.ran());
-          runs(chose);
-        }
-      });
-    }
+    toggledTo(newState, {
+      open: (): void => dispatchChoice(menuChoices.ran()),
+      closed: (): void => {
+        unions.someCaseOf(choice, {
+          chosen: ({chose}): void => {
+            dispatchChoice(menuChoices.ran());
+            runs(chose);
+          }
+        });
+      }
+    });
   };
   return <>
     <button type="button" className="chess-menu-opener card hairline-outline rounded-corners paragraph bold attentive reachable"

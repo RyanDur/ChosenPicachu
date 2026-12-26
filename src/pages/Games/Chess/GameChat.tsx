@@ -1,4 +1,4 @@
-import {FC, useState} from 'react';
+import {FC} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useTheLine} from './Context';
@@ -30,15 +30,11 @@ const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
 export const GameChat: FC = () => {
   const {hasAField, isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
-  const {canBeSent} = useTheLine();
+  const {linesSent} = useTheLine();
   const place = usePlaceInTheChat(hasAField);
-  const [linesSent, setLinesSent] = useState(0);
-  const showsTheirLine = (): void => {
-    if (canBeSent) setLinesSent(sent => sent + 1);
-  };
   return whenItCanBeRead(({opponent, lines, missing, isNotReadYet}) =>
     <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name"
-      onSubmit={showsTheirLine} {...place}>
+      {...place}>
       <h3 id="chess-chat-name" className="serif sub-title bold" tabIndex={-1}>Chat</h3>
       <output className={isFollowedInAnotherTab ? 'paragraph muted-ink' : 'off-screen'}>
         {isFollowedInAnotherTab ? elsewhere : ''}
