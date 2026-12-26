@@ -33,7 +33,8 @@ const reduce = reducers.from<Measures, MeasureAction>({
 });
 
 const reportedBy = ({headers, names}: Measures) => (column: string): boolean =>
-  maybe(headers[column]).mBind(() => maybe(names[column])).map(() => true).orElse(false);
+  maybe(headers[column]).map(({width}) => width > 0).orElse(false)
+  && maybe(names[column]).map(() => true).orElse(false);
 
 const complete = (measures: Measures, order: readonly string[]): Maybe<Measures> =>
   order.every(reportedBy(measures)) ? some(measures) : nothing();
