@@ -33,7 +33,7 @@ export type BodyEvents = {
 export const tableContexts = {
   State: createContext<TableContext>({
     state: tableState.resting, columns: [], rows: [], dispatch: () => undefined, now: () => tableState.resting,
-    table: {current: null}, measure: () => undefined, measured: () => measures.unmeasured
+    table: {current: null}, measure: () => undefined, measured: () => measures.none
   }),
   Header: createContext<HeaderEvents>({}),
   Body: createContext<BodyEvents>({})
