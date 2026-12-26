@@ -51,11 +51,8 @@
     }
 
     @media (--phone-sideways) {
-      position-area: none;
-      inset: 0;
-      margin: auto;
-      block-size: fit-content;
-      max-block-size: calc(100dvh - var(--base-x-2));
+      inset-block-start: 100dvh;
+      position-try-fallbacks: --in-the-middle-of-the-window;
     }
   }
 
