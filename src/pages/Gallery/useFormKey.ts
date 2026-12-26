@@ -6,6 +6,6 @@ import {useMoves} from './useMoves';
 export const useFormKey = (form: Form): string => {
   const {state} = useLocation();
   const moves = useMoves();
-  const sentFromTheForm = useNavigationType() === NavigationType.Pop ? nothing() : keptForm.keptIn(state, form);
+  const sentFromTheForm = useNavigationType() === NavigationType.Pop ? nothing() : keptForm.in(state, form);
   return sentFromTheForm.orElse(String(moves));
 };
