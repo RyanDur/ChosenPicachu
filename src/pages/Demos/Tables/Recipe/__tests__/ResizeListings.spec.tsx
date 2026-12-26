@@ -16,7 +16,8 @@ describe('the code of the part Widen a column', () => {
 
     expect(listings.steps(listings.headed(demoPage.part(wideningAColumn), listingHeadings.script)))
       .toContainEqual(['The handle, ResizeHandle',
-        'Drawn once for each header. The listeners run on focus, press, move, release and key.']);
+        'Drawn once for each header. The listeners run on focus, press, move, release and key, and the check runs ' +
+        'each time the columns change places.']);
   });
 
   test('says under the vanilla handle what it means, and when it runs', async () => {
@@ -60,14 +61,18 @@ describe('the code of the part Widen a column', () => {
 
     expect(listings.workingCode(demoPage.part(wideningAColumn))).toEqual([
       ['DragSortableTable/model/shares.ts', `${onGitHub}/components/DragSortableTable/model/shares.ts`],
+      ['DragSortableTable/model/measures.ts', `${onGitHub}/components/DragSortableTable/model/measures.ts`],
+      ['DragSortableTable/measuring/ownSizes.ts', `${onGitHub}/components/DragSortableTable/measuring/ownSizes.ts`],
       ['DragSortableTable/model/table-state.ts', `${onGitHub}/components/DragSortableTable/model/table-state.ts`],
       ['DragSortableTable/model/reducer.ts', `${onGitHub}/components/DragSortableTable/model/reducer.ts`],
       ['components/store/reducers.ts', `${onGitHub}/components/store/reducers.ts`],
       ['components/modifiers.ts', `${onGitHub}/components/modifiers.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/ResizeHandle.tsx', `${onGitHub}/components/DragSortableTable/ResizeHandle.tsx`],
-      ['DragSortableTable/lostHold.ts', `${onGitHub}/components/DragSortableTable/lostHold.ts`],
-      ['DragSortableTable/captured.ts', `${onGitHub}/components/DragSortableTable/captured.ts`],
+      ['DragSortableTable/measuring/selfMeasures.ts', `${onGitHub}/components/DragSortableTable/measuring/selfMeasures.ts`],
+      ['DragSortableTable/useSelfMeasured.ts', `${onGitHub}/components/DragSortableTable/useSelfMeasured.ts`],
+      ['DragSortableTable/useTableMeasures.ts', `${onGitHub}/components/DragSortableTable/useTableMeasures.ts`],
+      ['DragSortableTable/SortMenu.tsx', `${onGitHub}/components/DragSortableTable/SortMenu.tsx`],
       ['DragSortableTable/resizeDispatch.ts', `${onGitHub}/components/DragSortableTable/resizeDispatch.ts`],
       ['DragSortableTable/useResizeDispatch.ts', `${onGitHub}/components/DragSortableTable/useResizeDispatch.ts`],
       ['Tables/useSharesKept.ts', `${onGitHub}/pages/Demos/Tables/useSharesKept.ts`],
@@ -91,12 +96,15 @@ describe('the code of the part Widen a column', () => {
 
     expect(listings.workingCode(demoPage.part(wideningAColumn))).toEqual([
       ['DragSortableTable/model/shares.ts', `${onGitHub}/components/DragSortableTable/model/shares.ts`],
+      ['DragSortableTable/model/measures.ts', `${onGitHub}/components/DragSortableTable/model/measures.ts`],
+      ['DragSortableTable/measuring/ownSizes.ts', `${onGitHub}/components/DragSortableTable/measuring/ownSizes.ts`],
       ['DragSortableTable/model/table-state.ts', `${onGitHub}/components/DragSortableTable/model/table-state.ts`],
       ['DragSortableTable/model/reducer.ts', `${onGitHub}/components/DragSortableTable/model/reducer.ts`],
       ['components/store/reducers.ts', `${onGitHub}/components/store/reducers.ts`],
       ['components/modifiers.ts', `${onGitHub}/components/modifiers.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['Vanilla/table/handle.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/handle.ts`],
+      ['Vanilla/table/measuredTable.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/measuredTable.ts`],
       ['Vanilla/table/resize.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/resize.ts`],
       ['Vanilla/table/parts.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/parts.ts`],
       ['Vanilla/Eager.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/Eager.ts`],

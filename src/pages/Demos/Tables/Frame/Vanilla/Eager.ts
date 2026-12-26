@@ -1,5 +1,5 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
-import {arrangements, arrows, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting, shares} from '@components/DragSortableTable/model';
+import {arrangements, arrows, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting, measures} from '@components/DragSortableTable/model';
 import {
   columnWidths,
   Given,
@@ -9,6 +9,7 @@ import {
   tableEvents,
   wireParts,
   mountedTable,
+  measuredTable,
   carry,
   frameColumns,
   sortMenus,
@@ -176,7 +177,9 @@ const wired = (context: TableContext): void => {
   hand.subscribe((previous, current) =>
     tableState.resized(previous, current()).map(resized => tableEvents.tell(table, 'column-resized', resized)));
   table.addEventListener('shares-given', ({detail}) =>
-    hand.dispatch(tableActions.widthsGiven({widths: detail, floors: shares.measuredFloors(order(), table)})));
+    hand.dispatch(tableActions.widthsGiven({
+      widths: detail, floors: measures.floors(measuredTable.of(table, order()), order())
+    })));
   table.addEventListener('shares-forgotten', () => hand.dispatch(tableActions.widthsForgotten()));
   frameColumns.makeMovableHeadersGrabbable(table);
   wireParts(context);

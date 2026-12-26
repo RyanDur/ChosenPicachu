@@ -107,6 +107,8 @@ const widths = reducers.fromSome<TableState, TableAction>({
   measured: (state, {widths, floors}): TableState => tableState.measure(state, widths, floors),
   awoken: (state, {widths, floors}): TableState => tableState.awaken(state, widths, floors),
   widthsGiven: (state, {widths, floors}): TableState => tableState.give(state, widths, floors),
+  floorsMeasured: (state, {floors}): TableState =>
+    tableState.widthsOf(state).either(held => tableState.give(state, held, floors), () => state),
   widthsForgotten: (state): TableState => tableState.forget(state),
   tradedBy: (state, {column, neighbor, delta}): TableState => tableState.tradeBy(state, column, neighbor, delta),
   arrowLifted: (state, {column}): TableState => tableState.endKeyedSizingOf(state, column),
