@@ -1,7 +1,9 @@
 import {FC, MouseEvent, PropsWithChildren, ReactElement, useId, useReducer} from 'react';
+import {flushSync} from 'react-dom';
 import * as schema from 'schemawax';
 import {has, maybe, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
+import {popovers} from '@page/popovers';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, ResultNote, Verdict} from '../Exhibit';
@@ -36,18 +38,7 @@ const placedBeside = (travel: Travel): string =>
   sideways.has(travel) ? `${travelNames[travel]} of` : travelNames[travel];
 
 const singleBannerOpen = ({currentTarget}: MouseEvent<HTMLButtonElement>, banners: readonly EdgeBanner[]): boolean =>
-  not(has(banners)) && maybe(currentTarget.popoverTargetElement).either(
-    banner => banner.matches(':popover-open'), () => false);
-
-const focusAfterClosing = (
-  {currentTarget}: MouseEvent<HTMLButtonElement>, banners: readonly EdgeBanner[], closed: EdgeBanner
-): void => {
-  maybe(currentTarget.closest('ul')).mBind(list => edgeBanners.nextOpen(banners, closed)
-    .mBind(at => maybe(list.children[at]).mBind(listItem => maybe(listItem.querySelector('button'))))
-    .or(() => maybe(list.parentElement)
-      .mBind(card => maybe(card.querySelector<HTMLButtonElement>('[popovertarget]')))))
-    .map(next => next.focus({preventScroll: true}));
-};
+  not(has(banners)) && maybe(currentTarget.popoverTargetElement).either(popovers.isOpen, () => false);
 
 const bannerLook = 'wrapping-row plan-mint hairline-outline rounded-corners lifted caption';
 
@@ -266,11 +257,24 @@ export const BannerAtTheWindowsEdge: FC = () => {
     keep,
     without
   } = useDecodedSearchParams(theSettings);
-  const [banners, dispatch] = useReducer(edgeBanners.reduce, edgeBanners.initial);
+  const [raised, dispatch] = useReducer(edgeBanners.reduce, edgeBanners.initial);
+  const {banners} = raised;
   if (not(has(goes)) && has(banners)) dispatch(edgeBannerChange.emptied());
   const chosen = theBannerChosen({lands, from, goes, room}, banners);
   const bannerId = useId();
   const hydrated = useHydrated();
+  const takesTheFocus = (control: HTMLButtonElement | null): void => {
+    maybe(control).map(drawn => {
+      drawn.focus({preventScroll: true});
+      dispatch(edgeBannerChange.focusGiven());
+    });
+  };
+
+  const closes = (banner: EdgeBanner): void => {
+    // Firefox draws no focus ring for a keyboard reader once the button they pressed is inert, so the focus goes first
+    flushSync(() => dispatch(edgeBannerChange.focusHandedOn({from: banner})));
+    dispatch(edgeBannerChange.closed({banner}));
+  };
 
   return <Exhibit name="The banner, at the window’s edge">
     <figure className="banner-at-the-windows-edge field">
@@ -312,6 +316,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
             <TextOnThePage/>
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
+                ref={edgeBanners.saveIsNext(raised) ? takesTheFocus : undefined}
                 onClick={event => maybe(goes).map(travel => {
                   if (singleBannerOpen(event, banners)) dispatch(edgeBannerChange.carried());
                   dispatch(edgeBannerChange.openedNext({travel}));
@@ -326,10 +331,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
                     <span className={bannerLook}>
                       <span>{banner.news}</span>
                       <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={badgedLittleButtonLook}
-                        onClick={event => {
-                          focusAfterClosing(event, banners, banner);
-                          dispatch(edgeBannerChange.closed({banner}));
-                        }}>×</DemoButton>
+                        ref={edgeBanners.dismissalIsNext(raised, banner) ? takesTheFocus : undefined}
+                        onClick={() => closes(banner)}>×</DemoButton>
                     </span>
                   </p>
                 </li>)}

@@ -38,7 +38,13 @@ const place = async (named: Place): Promise<HTMLElement> => within(await itLands
 
 const side = async (named: Side): Promise<HTMLElement> => within(await comesFrom()).getByRole('button', {name: named});
 
+const pressesInTheWindow = async (name: string): Promise<void> =>
+  userEvent.click(within(await exhibitRegion()).getByRole('button', {name}));
+
 export const bannerAtTheWindowsEdge = {
+  place,
+  saves: (): Promise<void> => pressesInTheWindow('Save'),
+  dismissesThe: (news: string): Promise<void> => pressesInTheWindow(`dismiss ${news}`),
   places: async (): Promise<string[]> => within(await itLands()).getAllByRole('button')
     .map(cell => cell.getAttribute('aria-label') ?? ''),
   pressedPlaces: async (): Promise<string[]> => within(await itLands()).queryAllByRole('button', {pressed: true})

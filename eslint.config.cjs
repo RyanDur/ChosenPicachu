@@ -285,8 +285,8 @@ const lookupsWithAReason = [
   // a link's #fragment names an element of any page, which no handler, state or ref of ours holds
   'src/navigation/arrival/arrival.ts',
   // a popover opened before hydration fired its toggle before React could hear it, and the platform marks an open
-  // popover with no attribute, so its ref asks whether it is open
-  'src/page/popoverClosing/usePopoverClosing.ts',
+  // popover with no attribute, so whoever holds one asks it whether it is open
+  'src/page/popovers/popovers.ts',
   // the measured fold is an old way the Accordions tab shows, measuring the text its panel holds, and the page shows
   // the file whole
   'src/pages/Demos/Accordions/MeasuredPanel.tsx',
@@ -305,8 +305,7 @@ const lookupsWithAReason = [
 // page, which the pass rebuilds with the element's own handler, state or context, or an allowed ref (Ryan, 2026-12-25,
 // "we should not have to use dom methods in react elements")
 const owedReactLookups = [
-  'src/pages/Demos/Charts/ChartDesk.tsx',
-  'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx'
+  'src/pages/Demos/Charts/ChartDesk.tsx'
 ];
 
 const oldWayExhibits = [

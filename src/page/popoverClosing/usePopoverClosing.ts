@@ -1,6 +1,7 @@
 import {RefCallback, ToggleEvent, useCallback, useEffect, useEffectEvent, useState} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
+import {popovers} from '../popovers';
 import {phoneLayout, usePage} from '../thePage';
 
 type Closing = {readonly pastAPhone?: boolean; readonly leavesBehind?: () => void};
@@ -60,7 +61,7 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
   // width while no one listened
   const ref = useCallback((element: HTMLElement | null): void => {
     maybe(element).map(drawn => {
-      if (drawn.matches(':popover-open')) becomes({type: 'foundOpen', element: drawn});
+      if (popovers.isOpen(drawn)) becomes({type: 'foundOpen', element: drawn});
     });
   }, []);
   return {

@@ -156,6 +156,18 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
   });
 
+  test('a place chosen after a banner is closed keeps the focus the reader gave it', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.dismissesThe('Saved.');
+
+    await bannerAtTheWindowsEdge.landsAt('at the top edge');
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('demos-banner-lands=top'));
+    expect(await bannerAtTheWindowsEdge.place('at the top edge')).toHaveFocus();
+  });
+
   test('should offer two times for a banner’s room to open', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
