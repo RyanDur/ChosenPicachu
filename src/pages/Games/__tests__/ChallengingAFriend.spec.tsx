@@ -79,8 +79,9 @@ describe('a game for two players', () => {
     await signIn.signsIn(true);
 
     await newGame.forOnePlayer();
+    await newGame.forFriend('iris_mori');
 
-    expect(await newGame.friendField()).toBeDisabled();
+    expect(await newGame.friendField()).toHaveValue('');
   });
 
   test('should tell a signed-out player that playing online needs them signed in', async () => {
@@ -149,6 +150,14 @@ describe('choosing a game against a friend', () => {
     await newGame.clearsTheFriend();
 
     expect(await newGame.startHere()).toBeVisible();
+  });
+
+  test('should keep a signed-out player in the friend’s field once they clear the name a link gave', async () => {
+    signIn.gamesAt(`${Paths.games}?games-friend=iris_mori`);
+
+    await newGame.clearsTheFriend();
+
+    expect(await newGame.friendField()).toHaveFocus();
   });
 });
 
@@ -485,6 +494,16 @@ describe('the names in the player’s list, on the New game card', () => {
     await newGame.goesToTheFriendField();
 
     expect(asked()).toHaveLength(1);
+  });
+
+  test('should not be asked for when the player goes to the closed field of a game against the computer', async () => {
+    const {asked} = followedPlayers.areHeld();
+    await signIn.signsIn(true);
+    await newGame.forOnePlayer();
+
+    await newGame.goesToTheFriendField();
+
+    expect(asked()).toHaveLength(0);
   });
 
   test('should be suggested once the player goes to the friend’s field', async () => {

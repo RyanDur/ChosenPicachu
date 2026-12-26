@@ -40,13 +40,11 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
     <input type="search" id={id} list={namesId} autoComplete="off" spellCheck={false}
       placeholder="Type a friend’s name" className={classes.of('friend-named', clockFieldLook, 'ellipsis')}
       maxLength={playersOnLichess.longestName}
-      required={against === 'friend'} enterKeyHint="send" disabled={not(isOpen)}
+      required={against === 'friend'} enterKeyHint="send" readOnly={not(isOpen)}
       aria-describedby={needsSigningIn ? signInFirstId : undefined}
       value={friend} onChange={event => typesOver(event.currentTarget.value)}
-      onFocus={wantsTheList} onBlur={leavesTheField}/>
+      onFocus={isOpen ? wantsTheList : undefined} onBlur={leavesTheField}/>
     <datalist id={namesId}>{names.map(name => <option key={name} value={name}/>)}</datalist>
   </>;
-  return isOpen
-    ? <form className="new-game-friend" id={form} onSubmit={entered}>{field}</form>
-    : <p className="new-game-friend">{field}</p>;
+  return <form className="new-game-friend" id={form} onSubmit={entered}>{field}</form>;
 };
