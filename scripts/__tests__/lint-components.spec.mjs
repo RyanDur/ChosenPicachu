@@ -196,8 +196,7 @@ tester.run('state-in-a-reducer', components.rules['state-in-a-reducer'], {
       name: 'should refuse useState reached through React imported whole',
       code: "import * as Kit from 'react';\nconst [n, setN] = Kit.useState(0);",
       errors: [{messageId: 'changed'}]
-    }
- ,
+    },
     {
       name: 'should refuse useState reached through another name for React',
       code: `${reactItself}\nconst kit = React;\nconst [n, setN] = kit.useState(0);`,

@@ -59,7 +59,8 @@ const limitsStillShown = ({time, added}: LimitsMet, shown: ClockChoices): Limits
 const typedAmounts: readonly TypedAmount[] = ['games-time', 'games-added'];
 
 const isOwnWrite = ({wrote}: AmountsTyped, shown: ClockChoices): boolean => has(wrote)
-  && typedAmounts.every(amount => maybe(wrote[amount]).map(amountWritten => amountWritten === shown[amount]).orElse(true));
+  && typedAmounts.every(amount =>
+    maybe(wrote[amount]).map(amountWritten => amountWritten === shown[amount]).orElse(true));
 
 const nothingAdded = (amounts: AmountsTyped): AmountsTyped => ({
   ...amounts,
