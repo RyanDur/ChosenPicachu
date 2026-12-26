@@ -4,7 +4,8 @@ import {readersText, siteFrame} from './__test_support';
 import {pages} from './pages';
 
 test.use({
-  launchOptions: [({browserName}, use) => use(readersText.setTo(24, browserName).orElse({})), {scope: 'worker'}]
+  launchOptions: [({browserName}, use, {project}) =>
+    use(readersText.setTo(24, {browserName, headless: project.use.headless ?? true}).orElse({})), {scope: 'worker'}]
 });
 
 test.skip(({browserName}) => browserName === 'webkit', readersText.webKitSkipReason);

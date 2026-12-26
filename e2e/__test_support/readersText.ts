@@ -3,11 +3,16 @@ import {maybe, Maybe} from '@ryandur/sand';
 
 type Engine = 'chromium' | 'firefox' | 'webkit';
 
-// Chromium keeps only the last --blink-settings, so this one repeats the hover and pointer settings Playwright passes
-const playwrightsOwnBlinkSettings = 'primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4';
+type Launch = {readonly browserName: Engine; readonly headless: boolean};
 
-const launchedWithTextAt: Record<Engine, (textSize: number) => Maybe<LaunchOptions>> = {
-  chromium: textSize => maybe({args: [`--blink-settings=${playwrightsOwnBlinkSettings},defaultFontSize=${textSize}`]}),
+// Chromium keeps only the last --blink-settings, and Playwright passes its own hover and pointer settings in one only
+// when headless, so a headless launch repeats them
+const playwrightsOwnBlinkSettings = ['primaryHoverType=2', 'availableHoverTypes=2', 'primaryPointerType=4', 'availablePointerTypes=4'];
+
+const launchedWithTextAt: Record<Engine, (textSize: number, headless: boolean) => Maybe<LaunchOptions>> = {
+  chromium: (textSize, headless) => maybe({
+    args: [`--blink-settings=${[...headless ? playwrightsOwnBlinkSettings : [], `defaultFontSize=${textSize}`].join(',')}`]
+  }),
   firefox: textSize => maybe({
     firefoxUserPrefs: {'font.size.variable.x-western': textSize, 'font.size.variable.x-unicode': textSize}
   }),
@@ -16,5 +21,6 @@ const launchedWithTextAt: Record<Engine, (textSize: number) => Maybe<LaunchOptio
 
 export const readersText = {
   webKitSkipReason: 'Playwright\'s WebKit has no way to set the browser\'s own text size',
-  setTo: (textSize: number, browserName: Engine): Maybe<LaunchOptions> => launchedWithTextAt[browserName](textSize)
+  setTo: (textSize: number, {browserName, headless}: Launch): Maybe<LaunchOptions> =>
+    launchedWithTextAt[browserName](textSize, headless)
 };
