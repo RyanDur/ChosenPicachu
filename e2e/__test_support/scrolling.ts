@@ -30,9 +30,14 @@ const onceItStops = async (page: Page, stillToScroll: () => Promise<number>, rea
   await onceItStops(page, stillToScroll, reading + 1, await stillToScroll() === before ? alike + 1 : 1);
 };
 
+export const settledScrollY = async (page: Page): Promise<number> => {
+  await onceItStops(page, () => documentScrollY(page));
+  return documentScrollY(page);
+};
+
 export const wheelsTheDocumentDown = async (page: Page, pixels: number): Promise<void> => {
   await page.mouse.wheel(0, pixels);
-  await onceItStops(page, () => documentScrollY(page));
+  await settledScrollY(page);
 };
 
 // Firefox scrolls no more than about a page for one turn of the wheel
