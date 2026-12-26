@@ -1,4 +1,4 @@
-import {ComponentProps, FC, KeyboardEvent, useState} from 'react';
+import {ComponentProps, FC, useState} from 'react';
 import {has, maybe, nothing} from '@ryandur/sand';
 import {modifiers} from '@components';
 import {useChessGame} from './Context';
@@ -38,17 +38,17 @@ export const MovesSoFar: FC = () => {
     autoFocus: listOfMoves.on(at).takesTheFocus(),
     'aria-label': ended ? `Go to move ${at + 1}, ${nameOf(move)}` : nameOf(move),
     'aria-current': moveShown === at + 1 ? 'step' : undefined,
-    onClick: () => goTo(at + 1)
+    onClick: () => goTo(at + 1),
+    onKeyDown: event => {
+      (modifiers.leftToTheBrowser(event) ? nothing() : maybe(destinations[event.key])).map(destination => {
+        event.preventDefault();
+        const to = destination(at, newest);
+        if (to !== at && to >= 0 && to <= newest) {
+          listOfMoves.sends(to);
+        }
+      });
+    }
   });
-  const keyPressed = (event: KeyboardEvent<HTMLTableSectionElement>): void => {
-    (modifiers.leftToTheBrowser(event) ? nothing() : maybe(destinations[event.key])).map(destination => {
-      event.preventDefault();
-      const at = destination(stop, newest);
-      if (at !== stop && at >= 0 && at <= newest) {
-        listOfMoves.sends(at);
-      }
-    });
-  };
   return <section className="moves-so-far club-outlined focus-ringed" aria-label="Moves so far"
     tabIndex={has(moves) ? undefined : 0} onFocus={listOfMoves.focusCameIn}>
     <table className="moves-written paragraph">
@@ -59,7 +59,7 @@ export const MovesSoFar: FC = () => {
           <th scope="col" className="moves-head card club-ruled-below caption">Black</th>
         </tr>
       </thead>
-      <tbody className="moves-listed" onKeyDown={keyPressed}>
+      <tbody className="moves-listed">
         {sheet.rows.map(({moveNumber, white, whenBlackMoved}, row) => {
           const whiteAt = row * 2;
           const blackAt = whiteAt + 1;

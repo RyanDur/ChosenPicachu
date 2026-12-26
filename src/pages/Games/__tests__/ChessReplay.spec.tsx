@@ -508,6 +508,18 @@ describe('playing a finished game through', () => {
     expect(await chessReplay.heading()).toBe('Moves 2 of 4');
   });
 
+  test('should bring the focus to the last move with End once the moves have played on past the one focused', async () => {
+    chessReplay.opensFinished('&games-move=2');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await chessBoard.tabIntoTheMoves();
+    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(untilTheNextMove);
+
+    await chessBoard.moveKey('End');
+
+    expect(await chessBoard.playedMove('Go to move 4, knight to c6, Nc6')).toHaveFocus();
+  });
+
   test('should stop when a player presses an arrow', async () => {
     chessReplay.opensFinished('&games-move=2');
     await chessReplay.pressesPlayThrough('Play it through from here');
