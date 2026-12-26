@@ -183,7 +183,7 @@
   }
 }
 
-@media (width > 96.6875em) and (height > 600px) {
+@media (--tall-window-with-gutters) {
   #root.pushed-last {
     transition: grid-template-columns var(--panel-push-duration) ease;
   }

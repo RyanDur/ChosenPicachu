@@ -176,7 +176,7 @@
   --bars-reach-start: calc(var(--frame-reach, 0px) + var(--tab-bar-stuck-reach) + var(--parts-head-reach));
 }
 
-@media (width > 96.6875em) and (height > 600px) {
+@media (--tall-window-with-gutters) {
   #root:has(.parts-head) {
     --side-room: minmax(0, 0fr);
   }
@@ -186,7 +186,7 @@
   }
 }
 
-@media (width > 56.25em) and (height > 600px) {
+@media (--parts-stand-beside) {
   .parts-panel {
     position: sticky;
     inset-block-start: calc(var(--parts-inset) + var(--parts-head-reach) + var(--base-x-2));
