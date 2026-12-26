@@ -405,7 +405,7 @@ describe('challenging a friend from the New game card', () => {
 });
 
 describe('the names in the player’s list, on the New game card', () => {
-  test('should be asked for when the player goes to the field after leaving the Friends tab before Lichess answered', async () => {
+  test('should be asked for when the player goes to the field after leaving the Friends tab mid-request', async () => {
     const {next} = followedPlayers.areHeld();
     await signIn.signsIn(true);
     await friendsTab.opens('Friends');
@@ -419,7 +419,7 @@ describe('the names in the player’s list, on the New game card', () => {
     await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori']));
   });
 
-  test('should be asked for again when the player comes back to the field after Lichess did not send them', async () => {
+  test('should be asked for again at the field after Lichess did not send them', async () => {
     const {next} = followedPlayers.areHeld();
     await signIn.signsIn(true);
     await newGame.goesToTheFriendField();
