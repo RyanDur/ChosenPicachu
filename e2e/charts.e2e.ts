@@ -79,6 +79,7 @@ test.describe('a press in the middle of a drawing', {tag: ['@iPhone', '@desktop'
 test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, () => {
   test('the chart swaps back only once the pointer has come a third of its height back', async ({page}) => {
     await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
+    await siteFrame(page).hydrated();
     const charts = chartsPage(page);
     const carried = await charts.carryByTheGrip('Price line');
 
@@ -93,6 +94,7 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
 
   test('the carried chart takes its neighbor\'s seat in the list at once, and the address only once it is dropped', async ({page}) => {
     await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
+    await siteFrame(page).hydrated();
     const charts = chartsPage(page);
     const carried = await charts.carryByTheGrip('Price line');
 
