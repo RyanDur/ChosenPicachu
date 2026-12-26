@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {clickWhereItIs, devices, siteFrame, tabsTo, twoFramesLater} from './__test_support';
+import {clickWhereItIs, devices, feedbackOn, siteFrame, tabsTo, twoFramesLater} from './__test_support';
 
 const pages = ['Home', 'Record', 'Practice', 'Demos', 'Users', 'Gallery', 'Games', 'Repo'];
 
@@ -19,9 +19,8 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
 
     await siteFrame(page).menu.tap();
 
-    const nav = siteFrame(page).nav;
-    await expect(nav.getByRole('link')).toHaveText(pages);
-    await expect(nav.getByRole('link', {name: 'Users'})).toHaveAttribute('aria-current', 'page');
+    await expect(siteFrame(page).pageLinks).toHaveText(pages);
+    await expect(siteFrame(page).railLink('Users')).toHaveAttribute('aria-current', 'page');
   });
 
   test('the site menu marks the page the reader lands on, even at an address typed without its slash', async ({page}) => {
@@ -31,7 +30,7 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
     await siteFrame(page).menu.tap();
 
     await expect(page).toHaveURL(/\/users\/$/);
-    await expect(siteFrame(page).nav.getByRole('link', {name: 'Users'})).toHaveAttribute('aria-current', 'page');
+    await expect(siteFrame(page).railLink('Users')).toHaveAttribute('aria-current', 'page');
   });
 
   test('choosing Demos opens it, and the site menu then marks Demos', async ({page}) => {
@@ -39,11 +38,11 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
     await siteFrame(page).hydrated();
     await siteFrame(page).menu.tap();
 
-    await siteFrame(page).nav.getByRole('link', {name: 'Demos'}).tap();
+    await siteFrame(page).railLink('Demos').tap();
 
     await expect(page).toHaveURL(/\/demos\//);
     await siteFrame(page).menu.tap();
-    await expect(siteFrame(page).nav.getByRole('link', {name: 'Demos'})).toHaveAttribute('aria-current', 'page');
+    await expect(siteFrame(page).railLink('Demos')).toHaveAttribute('aria-current', 'page');
   });
 
   test('Feedback in the foot opens its dialog', async ({page}) => {
@@ -52,7 +51,7 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
 
     await siteFrame(page).feedback.tap();
 
-    await expect(page.getByRole('dialog', {name: 'Feedback'})).toBeVisible();
+    await expect(feedbackOn(page).dialog).toBeVisible();
   });
 
   test('Escape closes the site menu', async ({page}) => {
@@ -82,7 +81,7 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
     await siteFrame(page).hydrated();
     await siteFrame(page).menu.tap();
 
-    await siteFrame(page).nav.getByRole('link', {name: 'Record'}).tap();
+    await siteFrame(page).railLink('Record').tap();
 
     await expect(page).toHaveURL(/\/record\/$/);
     await expect(siteFrame(page).nav).toBeHidden();
@@ -94,7 +93,7 @@ test('Back closes the site menu, and the reader is on the page before', {tag: '@
   await page.goto('');
   await site.hydrated();
   await site.menu.tap();
-  await site.nav.getByRole('link', {name: 'Demos'}).tap();
+  await site.railLink('Demos').tap();
   await expect(page).toHaveURL(/\/demos\//);
   await site.menu.tap();
   await expect(site.nav).toBeVisible();
@@ -113,13 +112,12 @@ test.describe('a keyboard reader', {tag: '@iPhone'}, () => {
     await site.menu.focus();
     await page.keyboard.press('Enter');
     await expect(site.nav).toBeVisible();
-    await tabsTo(page, site.nav.getByRole('link', {name: 'Record'}));
+    await tabsTo(page, site.railLink('Record'));
 
     await page.keyboard.press('Enter');
 
     await expect(page).toHaveURL(/\/record\/$/);
-    await expect(page.getByRole('navigation', {name: 'site', includeHidden: true}).getByRole('link', {name: 'Record', includeHidden: true}))
-      .toHaveAttribute('aria-current', 'page');
+    await expect(site.linkInTheClosedMenu('Record')).toHaveAttribute('aria-current', 'page');
     await expect(site.menu).toBeFocused();
     await expect(site.menu).toBeVisible();
   });
@@ -135,12 +133,12 @@ test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () =
 
     await page.setViewportSize(devices.iPadUpright.viewport);
 
-    await expect(page.getByRole('region', {name: 'pages and feedback'}).getByRole('navigation', {name: 'site'})).toBeVisible();
+    await expect(site.navInTheRail).toBeVisible();
   });
 
   test('keeps a keyboard reader on the link they were on in the menu', async ({page}) => {
     const site = siteFrame(page);
-    const record = site.nav.getByRole('link', {name: 'Record'});
+    const record = site.railLink('Record');
     await page.goto('');
     await site.hydrated();
     await site.menu.focus();
@@ -199,7 +197,7 @@ test('a Command-click on a page in the site menu opens it in a new tab and leave
   await expect(site.nav).toBeVisible();
   const newTab = context.waitForEvent('page');
 
-  await site.nav.getByRole('link', {name: 'Record'}).click({modifiers: ['ControlOrMeta']});
+  await site.railLink('Record').click({modifiers: ['ControlOrMeta']});
 
   await expect(await newTab).toHaveURL(/\/record\/$/);
   await expect(site.nav).toBeVisible();
@@ -212,7 +210,7 @@ test('the site menu keeps Home in reach on a screen too short to show it whole',
 
   await twoFramesLater(page);
 
-  await clickWhereItIs(page, siteFrame(page).nav.getByRole('link', {name: 'Home'}));
+  await clickWhereItIs(page, siteFrame(page).home);
 
   await expect(page).toHaveURL(/\/ChosenPicachu\/$/);
 });

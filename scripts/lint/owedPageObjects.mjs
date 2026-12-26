@@ -17,7 +17,6 @@ export const owedPageObjects = {
     'e2e/rows-moved.e2e.ts',
     'e2e/rows-ordered.e2e.ts',
     'e2e/scrolling.e2e.ts',
-    'e2e/site-menu.e2e.ts',
     'e2e/smoke.e2e.ts',
     'e2e/table-parts.e2e.ts',
     'e2e/table-worlds.e2e.ts',
