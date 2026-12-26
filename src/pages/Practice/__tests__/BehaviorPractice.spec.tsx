@@ -154,11 +154,11 @@ describe('the Behavior practice tab', () => {
     expect(practicePage.link('CustomEvent'))
       .toHaveAttribute('href', 'https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent');
   });
-  test('should send the four specs to the table’s tests', async () => {
+  test('should link the model’s specs to their folder', async () => {
     render(<TestApp at={practiceAt('behavior')}/>);
     await practicePage.arrivedOn('Behavior');
 
-    expect(practicePage.linkUnder('The test the state has to pass', 'Five specs'))
+    expect(practicePage.linkUnder('The test the state has to pass', 'The specs for the table’s model'))
       .toHaveAttribute('href', repository.directory('src/components/DragSortableTable/model/__tests__'));
   });
 

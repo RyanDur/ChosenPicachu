@@ -98,13 +98,23 @@ const sharedPieces = <>
       calls <code className="monospaced">sortKeyOf</code>, which finds the value an ordering goes by.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(liftSource, 'const row = (')}/></PieceCode>
-    <PieceNote when="Runs once for each drag, on pointerdown.">The lift for a row. It runs when the pointer goes down
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(liftSource, 'const row = ('), lines.blank,
+      ...carve.unit(surveySource, 'const sizeOf = <'), lines.blank,
+      ...carve.unit(surveySource, 'const stackedLength = <'), lines.blank,
+      ...carve.unit(surveySource, 'const rowsTop = ('), lines.blank,
+      ...carve.unit(surveySource, 'const rowTop = (')
+    ]}/></PieceCode>
+    <PieceNote when={'row and rowTop run once for each drag, on pointerdown. rowsTop, stackedLength and sizeOf also '
+      + 'run on every move of the pointer.'}>The lift for a row. It runs when the pointer goes down
       on a grip. <code className="monospaced">claim</code>, from part {columnPart}, keeps the pointer’s moves coming
       to the grip wherever the pointer goes. The row is what gets carried,
       so <code className="monospaced">rowTop</code> works out where it stands, from the top of the rows and the
-      heights of the rows above it. Part {columnPart}’s lift left at once for the first and the last column. This one
-      has no such test: every row can move.</PieceNote>
+      heights of the rows above it. The body is the last thing in the table, so <code
+        className="monospaced">rowsTop</code> starts the rows at the table’s bottom edge less all their heights, which
+      leaves the header row out. <code className="monospaced">stackedLength</code> adds those heights up, and <code
+        className="monospaced">sizeOf</code> reads each one, or 0 for a row that was not measured. Part {columnPart}’s
+      lift left at once for the first and the last column. This one has no such test: every row can move.</PieceNote>
   </Piece>
 </>;
 
@@ -129,7 +139,7 @@ const heightsTaken: Record<World, ReactNode> = {
       + 'pressed on a grip.'}>The survey’s other half. Part {columnPart} used the
       table and the width of each column. <code className="monospaced">rowHeights</code> asks the browser how tall each
       row of the body is, in the order the rows stand. <code className="monospaced">of</code> puts the measurements
-      together, all taken once, at the lift.</PieceNote>
+      together, all taken once for each drag, at the lift.</PieceNote>
   </Piece>
 };
 
@@ -137,19 +147,13 @@ const crossingPiece =
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(surveySource, 'const laidFrom = <'), lines.blank,
-      ...carve.unit(surveySource, 'const sizeOf = <'), lines.blank,
-      ...carve.unit(surveySource, 'const stackedLength = <'), lines.blank,
-      ...carve.unit(surveySource, 'const rowsTop = ('), lines.blank,
       ...carve.unit(surveySource, 'const rowUnder = (')
     ]}/></PieceCode>
-    <PieceNote when={'Runs on every move of the pointer during a drag. rowsTop and stackedLength also run at the '
-      + 'lift.'}>Which row the pointer is over. The first test is
+    <PieceNote when="Runs on every move of the pointer during a drag.">Which row the pointer is over. The first test is
       sideways: when the pointer is left or right of the table, no row gives way. Then <code
-        className="monospaced">laidFrom</code> lays the rows out from the measurements. The body is the last thing in
-      the table, so <code className="monospaced">rowsTop</code> starts the rows at the table’s bottom edge less all
-      their heights, which leaves the header row out. <code className="monospaced">stackedLength</code> adds those
-      heights up, and <code className="monospaced">sizeOf</code> reads each one, or 0 for a row that was not
-      measured. <code className="monospaced">struckPast</code> is the test from
+      className="monospaced">laidFrom</code> lays the rows out from the
+      measurements, starting
+      at <code className="monospaced">rowsTop</code>. <code className="monospaced">struckPast</code> is the test from
       part {columnPart} with the same margin, now run against the pointer’s y.</PieceNote>
   </Piece>;
 

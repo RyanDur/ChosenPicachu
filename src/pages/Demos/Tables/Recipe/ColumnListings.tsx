@@ -130,9 +130,9 @@ const surveyTaken: Record<World, ReactNode> = {
       the table hears the press before the header does, and sends its own box to a store of sizes, which the lift
       reads. <code
       className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which makes
-      the browser finish its layout first. The headers report their own widths, as part {widthPart} shows, so
-      the survey only gathers them. The rows’ heights come in part {rowPart}. The answer is kept with the
-      drag.</PieceNote>
+      the browser finish its layout first. Each header measures its own width when it is drawn, and again each time its
+      size changes, and sends it to the same store, so the survey only gathers the widths. Part {widthPart} shows how.
+      The rows’ heights come in part {rowPart}. The answer is kept with the drag.</PieceNote>
   </Piece>,
   vanilla: <Piece>
     <PieceCode><InkedLines label="TS" lines={[
@@ -144,8 +144,8 @@ const surveyTaken: Record<World, ReactNode> = {
     <PieceNote when={'of runs once for each drag, inside the lift. columnWidths also runs each time an arrow key moves '
       + 'a column.'}>The survey. <code
         className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which
-      makes the browser finish its layout first. We ask for the table, for each header and for each row’s height,
-      once. <code
+      makes the browser finish its layout first. We ask for the table, for each header and for each row’s height, once
+      for each drag. <code
         className="monospaced">byName</code> files each size under the name of the column or row it belongs
       to. <code className="monospaced">maybe</code> wraps each part in a <DemoLink to={maybeTaughtAt}>Maybe</DemoLink>,
       a value that holds one thing or nothing, and <code className="monospaced">orElse</code> answers 0 when it holds
@@ -213,19 +213,21 @@ const scriptPieces: Record<World, ReactNode> = {
       ]}/></PieceCode>
       <PieceNote when={'The store is built once, when the table first appears. The rest runs on pointerdown, on each '
         + 'move while held and each arrow key, and once more when the move ends.'}>The header that can move, <code
-          className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above and records the drag.
-        While the header is held, each move of the pointer records how far it has drifted, then asks the survey which
-        column is under it. When a neighbor gives way, <code className="monospaced">beside</code> records the move and
-        tells the page through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small
-        store of its own, <code className="monospaced">hand</code>, and that is where these dispatches go. It holds only
-        what the trader does to the table, and part {widthPart} shows its reducer. The trades, and the order the page
-        shows, stay in the page’s store. Each move takes
-        the pointer’s capture again, and once more just after it, because a cell that moves in the page loses the
-        capture it held. A lost capture is read as one more move, so the drag ends only when the button is up. The
-        header takes the keyboard’s focus only when it can move, and an arrow key walks it one place. Its keydown claims
-        only the left and right arrows, with preventDefault, so the page does not scroll and every other key keeps its
-        use. An anchored column does not walk, a walk stops short of the anchors, and the column and the one it passes
-        both slide into their new seats. A key walk or a release hands the new order to <code
+          className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above, with the box the
+        table sent on the way down, and records the drag. In a table that sends no box, such as a
+        plain <code className="monospaced">table</code> element, the header does not lift. While the header is held,
+        each move of the pointer records how far it has drifted, then asks the survey which column is under it. When a
+        neighbor gives way, <code className="monospaced">beside</code> records the move and tells the page
+        through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small store of its
+        own, <code className="monospaced">hand</code>, and that is where these dispatches go. It holds only what the
+        trader does to the table, and part {widthPart} shows its reducer. The trades, and the order the page shows, stay
+        in the page’s store. Each move takes the pointer’s capture again, and once more just after it, because a cell
+        that moves in the page loses the capture it held. A lost capture is read as one more move, so the drag ends only
+        when the button is up. The header takes the keyboard’s focus only when it can move, and an arrow key walks it
+        one place. Its keydown claims only the left and right arrows, with preventDefault, so the page does not scroll
+        and every other key keeps its use. An anchored column does not walk, a walk stops short of the anchors, and the
+        column and the one it passes both slide into their new seats. A key walk or a release hands the new order
+        to <code
           className="monospaced">onColumnLanded</code>, but only when it differs from the order the move began with. If
         the page’s order changes while the column is held, as on a Back, the table lets the column go and the release
         hands nothing. While the pointer holds a column, the arrow keys move no column, so only one gesture changes the
