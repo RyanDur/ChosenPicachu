@@ -80,8 +80,6 @@ export const useFriends = (): Friends => {
     notListed: ({why}): boolean => why === 'notPermitted'
   }).orElse(false);
   const saidOfTheList = unions.caseOf(listing, {
-    unasked: (): string => 'Asking Lichess who you follow.',
-    wanted: (): string => 'Asking Lichess who you follow.',
     asking: (): string => 'Asking Lichess who you follow.',
     listed: ({listed}): string => listedSaid(listed),
     notListed: ({why}): string => missingSaid[why]

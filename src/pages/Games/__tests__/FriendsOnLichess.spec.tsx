@@ -570,7 +570,7 @@ describe('leaving the players someone follows before Lichess has answered', () =
     (await streams.live()).sends(lichessGame.full(''));
     await chessBoard.followFromTheMenu('Back to the dashboard');
     await friendsTab.opens('Friends');
-    const list = await held.next();
+    const list = await held.next(3);
 
     await appAddress.back();
     await appAddress.back();
@@ -582,7 +582,7 @@ describe('leaving the players someone follows before Lichess has answered', () =
     await moves.takes();
     await appAddress.forward();
     await appAddress.forward();
-    (await held.next(2)).lets(followedPlayers.linesOf([followedPlayers.someone('marco_egret')]));
+    (await held.next(6)).lets(followedPlayers.linesOf([followedPlayers.someone('marco_egret')]));
     expect(await friendsTab.names()).toEqual(['marco_egret']);
   });
 });
@@ -853,6 +853,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   test('should say it is signing in when Lichess ends the old sign-in before it answers', async () => {
     const {lets} = await waitsForTheAnswer();
     listedGames.areRefusedAt(lichess, 401);
+    followedPlayers.areAt([]);
 
     await friendsTab.opens('Games');
 

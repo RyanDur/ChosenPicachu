@@ -77,39 +77,3 @@ describe('what the player types in the search', () => {
       .searchField.unwritten).toBeUndefined();
   });
 });
-
-describe('the times the friend’s field wanted the list', () => {
-  const wantedAfter = (...changes: readonly Change[]): number => after(...changes, friendsKnown.wanted()).timesWanted;
-
-  test('should count a want before the list was asked for', () => {
-    expect(wantedAfter()).toBe(1);
-  });
-
-  test('should not count a second want before the list is asked for', () => {
-    expect(wantedAfter(friendsKnown.wanted())).toBe(1);
-  });
-
-  test('should count a want while the Friends tab is asking', () => {
-    expect(wantedAfter(friendsKnown.asked())).toBe(1);
-  });
-
-  test('should not count a want while the field’s own ask is out', () => {
-    expect(wantedAfter(friendsKnown.wanted(), friendsKnown.asked())).toBe(1);
-  });
-
-  test('should not count a want once the list is in', () => {
-    expect(wantedAfter(friendsKnown.asked(), friendsKnown.listed({listed: {friends: [], isWhole: true}}))).toBe(0);
-  });
-
-  test('should count a want after Lichess did not answer', () => {
-    expect(wantedAfter(friendsKnown.asked(), friendsKnown.notListed({why: 'silent'}))).toBe(1);
-  });
-
-  test('should not count a want after Lichess was busy', () => {
-    expect(wantedAfter(friendsKnown.asked(), friendsKnown.notListed({why: 'busy'}))).toBe(0);
-  });
-
-  test('should not count a want after Lichess refused to show the list', () => {
-    expect(wantedAfter(friendsKnown.asked(), friendsKnown.notListed({why: 'notPermitted'}))).toBe(0);
-  });
-});
