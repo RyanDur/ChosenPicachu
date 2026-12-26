@@ -1,6 +1,6 @@
 import {SubmitEvent, useId} from 'react';
 import {useGallery} from '@pages/Gallery/Context';
-import {keptForm} from '@pages/Gallery/keptForm';
+import {useMoves} from '@pages/Gallery/useMoves';
 import {pages} from '@pages/Gallery/pages';
 import {limits} from '@pages/Gallery/limits';
 import {formNumber} from './formNumber';
@@ -11,7 +11,7 @@ export const PageControl = () => {
   const {pagination, 'gallery-page': page, 'gallery-size': size, keep} = useGallery();
   const goTo = useId();
   const perPage = useId();
-  const moves = keptForm.useMoves();
+  const moves = useMoves();
   const {sends, dispatch} = usePageSends();
 
   const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {

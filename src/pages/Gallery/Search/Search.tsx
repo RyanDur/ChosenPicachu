@@ -5,6 +5,7 @@ import {classes, PropsWithClassName} from '@components';
 import {useGallery} from '@pages/Gallery/Context';
 import {useSuggestions} from './useSuggestions';
 import {keptForm} from '@pages/Gallery/keptForm';
+import {useFormKey} from '@pages/Gallery/useFormKey';
 import {opening} from '@pages/Gallery/opening';
 import {useOnTheGallery} from '@pages/Gallery/useOnTheGallery';
 import './Search.css';
@@ -22,7 +23,7 @@ export const Search: FC<PropsWithClassName> = ({className}) => {
   const {suggestions, typed, cleared} = useSuggestions(museum);
   const query = useId();
   const options = useId();
-  const formKey = keptForm.useKey('search');
+  const formKey = useFormKey('search');
   const onTheGallery = useOnTheGallery();
 
   const submitted = (event: SubmitEvent<HTMLFormElement>) => {
