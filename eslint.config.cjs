@@ -314,7 +314,6 @@ const owedReactLookups = [
   'src/components/DragSortableTable/model/survey.ts',
   'src/components/useShownOnApproach.ts',
   'src/feedback/Feedback.tsx',
-  'src/frame/SideNav.tsx',
   'src/page/popovers.ts',
   'src/page/typedValues.ts',
   'src/pages/Demos/Charts/ChartDesk.tsx',
