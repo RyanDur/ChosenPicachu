@@ -95,6 +95,10 @@ describe('chosen/named-breakpoints', () => {
       .toEqual([expect.stringMatching(/^\(height <= 37\.5em\) .*write \(height <= 600px\)/)]);
   });
 
+  it('should refuse a height in ch in a media query', async () => {
+    expect(await lineWarnings('@media (height <= 30ch) {}', ['30ch'])).toEqual([expect.stringContaining('30ch) is in ch')]);
+  });
+
   it('should refuse a height in px that spacing.css does not name', async () => {
     expect(await lineWarnings('@media (height <= 610px) {}')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
   });
