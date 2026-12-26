@@ -22,6 +22,7 @@ What things are is the Structure concern, `src/pages/Practice/structure/Structur
 ## The platform first
 
 - `details` and `popover` come before script, and script is the enhancement, so a failure leaves a working page. Why: what the browser does can't break when the script doesn't load, and it comes with keys and announcements ([progressive enhancement](https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement)).
+- The browser leaves an open popover open through Back and Forward, and leaves a phone's popover open once the view is wider than a phone's, so each popover's `onBeforeToggle` closes it with a handler from `usePopoverClosing`, which takes the popover from the event. ESLint's `elements/popover-closes-with-history` refuses an element whose `popover` is not "manual" and that has no `onBeforeToggle` and no spread that could carry one. `onBeforeToggle` fires before the popover shows, so a Back right after it still finds the handler. `Menu` brings its own.
 - A feature every major browser has shipped, such as [invoker commands](https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API), gets no fallback. Why: Ryan, 2026-11-08, "I am not concerned about older browsers".
 
 ## Keys

@@ -1,6 +1,6 @@
-import {ChangeEvent, FC, FocusEvent, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer} from 'react';
+import {ChangeEvent, FC, FocusEvent, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer, useState} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
-import {usePageFocus} from '@page';
+import {usePageFocus, usePopoverClosing} from '@page';
 import {useGallery, useKnownDoors} from '@pages/Gallery/Context';
 import {museums, sourceParam} from '@pages/Gallery/museums';
 import {useSuggestions} from '@pages/Gallery/Search';
@@ -9,6 +9,7 @@ import {pages} from '@pages/Gallery/pages';
 import {numberField} from '@pages/Gallery/numberField';
 import {useOnTheGallery} from '@pages/Gallery/useOnTheGallery';
 import {limits} from '@pages/Gallery/limits';
+import {settingsFields} from './settingsFields';
 import {useGalleryAddress} from './useGalleryAddress';
 
 // WebKit ends a composition before the keydown of the Enter that confirms it,
@@ -34,15 +35,6 @@ const refusedGoesBackTo = (shown: number) => (field: HTMLInputElement): boolean 
   return false;
 };
 
-// react-dom leaves a focused number field's default as it was
-const pageFieldShows = (page: number) => (sentFrom: HTMLElement): void => {
-  maybe(sentFrom.closest('fieldset'))
-    .mBind(fieldset => maybe(fieldset.elements.namedItem('gallery-page')))
-    .map(pageField => {
-      if (pageField instanceof HTMLInputElement) numberField.shows(pageField, page);
-    });
-};
-
 const MuseumRow: FC = () => {
   const {'gallery-tab': museum} = useGallery();
   const address = useGalleryAddress();
@@ -52,7 +44,6 @@ const MuseumRow: FC = () => {
   const chosen = ({currentTarget}: ChangeEvent<HTMLSelectElement>) =>
     maybe(sourceParam.decode(currentTarget.value)).map(picked => {
       address.choose({'gallery-tab': picked, 'gallery-page': opening.page});
-      pageFieldShows(opening.page)(currentTarget);
     });
   return <>
     <label className="settings-label field bold" htmlFor={choice}>Museum</label>
@@ -77,7 +68,6 @@ const SearchRow: FC = () => {
   const sent = (input: HTMLInputElement) => {
     if (input.value === '') address.leaveOut(['gallery-search', 'gallery-page']);
     else address.choose({'gallery-search': input.value, 'gallery-page': opening.page});
-    pageFieldShows(opening.page)(input);
   };
 
   const searchedFor = (input: HTMLInputElement) => {
@@ -104,10 +94,10 @@ const SearchRow: FC = () => {
 
 const scrolledToTheTop = {preventScrollReset: false};
 
-const sendingNumber = (current: number, send: (value: number, input: HTMLInputElement) => void) =>
+const sendingNumber = (current: number, send: (value: number) => void) =>
   (accepted: (field: HTMLInputElement) => boolean) => (input: HTMLInputElement): void => {
     if (input.valueAsNumber === current || not(accepted(input))) return;
-    send(input.valueAsNumber, input);
+    send(input.valueAsNumber);
     numberField.shows(input, input.valueAsNumber);
   };
 
@@ -116,10 +106,9 @@ const SizeRow: FC = () => {
   const leftForThePage = whenLeftForThePage(usePageFocus());
   const address = useGalleryAddress();
   const fieldId = useId();
-  const sending = sendingNumber(size, (perPage, input) => {
+  const sending = sendingNumber(size, perPage => {
     const pageSent = pages.withinTheEnd(page, perPage, pagination);
     address.choose({'gallery-size': perPage, 'gallery-page': pageSent}, scrolledToTheTop);
-    pageFieldShows(pageSent)(input);
   });
 
   return <>
@@ -138,28 +127,36 @@ const PageRow: FC = () => {
   const fieldId = useId();
   const shown = pages.withinTheEnd(page, size, pagination);
   const goTo = (to: number) => address.choose({'gallery-page': to}, scrolledToTheTop);
+  const [inTheField, holdsTheFocus] = useState(false);
+  const left = leftForThePage(sendingNumber(shown, goTo)(refusedGoesBackTo(shown)));
 
   return <>
     <label className="settings-label field bold" htmlFor={fieldId}>Page</label>
-    <input type="number" id={fieldId} name="gallery-page" min={limits.firstPage}
+    <input key={shown} type="number" id={fieldId} name="gallery-page" min={limits.firstPage} autoFocus={inTheField}
       max={pages.lastFor(size, pagination)}
       required enterKeyHint="go" className="settings-field bare card borderless" defaultValue={shown}
       onKeyDown={whenEntered(sendingNumber(page, goTo)(refusedSaysWhy))}
-      onBlur={leftForThePage(sendingNumber(shown, goTo)(refusedGoesBackTo(shown)))}/>
+      onFocus={() => holdsTheFocus(true)} onBlur={event => {
+        holdsTheFocus(false);
+        left(event);
+      }}/>
   </>;
 };
 
-const oneMore = (openings: number): number => openings + 1;
-
 export const GallerySettingsPopover: FC<{readonly id: string}> = ({id}) => {
-  const [openings, opened] = useReducer(oneMore, 0);
-  const showingTheAddress = ({newState}: ToggleEvent<HTMLElement>) => {
-    if (newState === 'open') opened();
+  const [drawn, dispatch] = useReducer(settingsFields.reduce, settingsFields.initial);
+  const leftOnBackAndForwardAndPastAPhone = usePopoverClosing({
+    pastAPhone: true,
+    leavesBehind: () => dispatch(settingsFields.leftBehind())
+  });
+  const fillsFromTheAddress = (event: ToggleEvent<HTMLElement>): void => {
+    leftOnBackAndForwardAndPastAPhone(event);
+    if (event.newState === 'open') dispatch(settingsFields.opened());
   };
   return <fieldset id={id} popover="auto" className="gallery-settings-popover phone-popover backdrop veiled"
-    onBeforeToggle={showingTheAddress}>
+    onBeforeToggle={fillsFromTheAddress}>
     <legend className="off-screen">gallery settings</legend>
-    <Fragment key={openings}>
+    <Fragment key={drawn}>
       <MuseumRow/>
       <SearchRow/>
       <SizeRow/>

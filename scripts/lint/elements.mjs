@@ -179,11 +179,53 @@ const noLookupsInReact = {
   })
 };
 
+/**
+ * @param {any} node
+ * @param {string} name
+ * @returns {any}
+ */
+const attributeOf = (node, name) =>
+  node.attributes.find(attribute => attribute.type === 'JSXAttribute' && attribute.name.name === name);
+
+/**
+ * @param {any} popover
+ * @returns {boolean}
+ */
+const staysOpen = popover => {
+  const written = popover.value?.type === 'JSXExpressionContainer' ? popover.value.expression : popover.value;
+  return written?.type === 'Literal' && written.value === 'manual';
+};
+
+/**
+ * @param {any} node
+ * @returns {boolean}
+ */
+const spreads = node => node.attributes.some(attribute => attribute.type === 'JSXSpreadAttribute');
+
+/** @type {import('eslint').Rule.RuleModule} */
+const popoverClosesWithHistory = {
+  meta: {
+    type: 'problem',
+    messages: {
+      unclosed: 'an auto popover stays open through Back and Forward unless its onBeforeToggle closes it, with usePopoverClosing'
+    }
+  },
+  create: context => ({
+    'JSXOpeningElement[name.type="JSXIdentifier"][name.name=/^[a-z]/]': node => {
+      const popover = attributeOf(node, 'popover');
+      if (is(popover) && not(staysOpen(popover)) && not(attributeOf(node, 'onBeforeToggle')) && not(spreads(node))) {
+        context.report({node, messageId: 'unclosed'});
+      }
+    }
+  })
+};
+
 export const elements = {rules: {
   'no-class-lookups': noClassLookups,
   'no-lookups-in-react': noLookupsInReact,
   'no-div': noDiv,
   'step-opens-with-its-heading': stepOpensWithItsHeading,
   'fieldset-opens-with-its-legend': fieldsetOpensWithItsLegend,
-  'no-footer-in-a-dialog': noFooterInADialog
+  'no-footer-in-a-dialog': noFooterInADialog,
+  'popover-closes-with-history': popoverClosesWithHistory
 }};

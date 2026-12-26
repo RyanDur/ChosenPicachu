@@ -314,15 +314,11 @@ const owedReactLookups = [
   'src/components/DragSortableTable/model/survey.ts',
   'src/components/useShownOnApproach.ts',
   'src/feedback/Feedback.tsx',
-  'src/frame/SideNav.tsx',
-  'src/page/popovers.ts',
-  'src/page/typedValues.ts',
   'src/pages/Demos/Charts/ChartDesk.tsx',
   'src/pages/Demos/Charts/useChartTravel.ts',
   'src/pages/Demos/Tables/numberCells.ts',
   'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
   'src/pages/Demos/ZIndexDemo/PileLines.tsx',
-  'src/pages/Gallery/Settings/GallerySettingsPopover.tsx',
   'src/pages/Games/Chess/ChessGame.tsx',
   'src/pages/Games/Chess/GameMenu.tsx',
   'src/pages/Games/Chess/KeptBoards.tsx',
@@ -569,7 +565,11 @@ module.exports = [
   {
     files: ['src/**/*.tsx'],
     plugins: {elements},
-    rules: {'elements/fieldset-opens-with-its-legend': 'error', 'elements/no-footer-in-a-dialog': 'error'}
+    rules: {
+      'elements/fieldset-opens-with-its-legend': 'error',
+      'elements/no-footer-in-a-dialog': 'error',
+      'elements/popover-closes-with-history': 'error'
+    }
   },
   {
     files: ['src/**/*.{ts,tsx}'],

@@ -4,6 +4,7 @@ import {is, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {useDecodedSearchParams} from '@navigation/search-params';
+import {usePopoverClosing} from '@page';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
@@ -106,6 +107,7 @@ export const MenuInTheTopLayer: FC = () => {
   const hydrated = useHydrated();
   const sortById = useId();
   const listId = useId();
+  const closesOnBackAndForward = usePopoverClosing();
 
   return <Exhibit name="The menu in the top layer">
     <figure className="menu-in-the-top-layer field">
@@ -132,7 +134,8 @@ export const MenuInTheTopLayer: FC = () => {
               <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
                 className={badgedLittleButtonLook}>Sort by</button>
               <p className="paragraph">Card one</p>
-              <ul id={listId} popover="auto" aria-labelledby={sortById} className={listLook}>
+              <ul id={listId} popover="auto" aria-labelledby={sortById} className={listLook}
+                onBeforeToggle={closesOnBackAndForward}>
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <button type="button" tabIndex={0} popoverTarget={listId} popoverTargetAction="hide"
                     className={badgedLittleButtonLook}>{choice}</button>

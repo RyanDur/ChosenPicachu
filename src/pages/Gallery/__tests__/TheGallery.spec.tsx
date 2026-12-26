@@ -1,4 +1,5 @@
 import {appAddress} from '@__test_support/address';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {siteLinks} from '@__test_support/siteLinks';
 import {TestApp} from '@__test_support/TestApp';
 import {
@@ -319,6 +320,30 @@ describe('The gallery.', () => {
     expect(appAddress.search()).not.toHaveTextContent('gallery-page=4');
   });
 
+  test('the gallery settings show the first page once a search is sent there, after a page was sent from them', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.sendPageInSettings(4);
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=4(&|$)/));
+
+    await galleryPage.searchInSettings('cat');
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=cat'));
+    expect(galleryPage.pageInSettings()).toHaveValue(1);
+  });
+
+  test('the page field in the gallery settings shows the last page and keeps the focus the reader moved there, when the size they left puts the page past the end', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=50`} pageHasFocus={() => true}/>);
+    await galleryWall.framesAppear();
+
+    await galleryPage.sizeInSettingsThenMoveToThePage(100);
+
+    await waitFor(() => expect(galleryPage.pageInSettings()).toHaveValue(10));
+    expect(galleryPage.pageInSettings()).toHaveFocus();
+  });
+
   test('a page size chosen in the gallery settings that puts the page past the end lands on the last page', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=50`}/>);
@@ -328,6 +353,20 @@ describe('The gallery.', () => {
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=100'));
     expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=10(&|$)/);
+  });
+
+  test('the gallery settings drop a page typed there on Back, and the address never takes it', async () => {
+    setupAICEveryPage(aicArtResponse);
+    const tab = freshBrowser().tab();
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} page={tab} pageHasFocus={() => true}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+    await galleryPage.typePageInSettings('3');
+
+    tab.goesThroughHistoryTo(`${Paths.artGallery}?gallery-tab=aic`);
+
+    await waitFor(() => expect(galleryPage.pageInSettings()).toHaveValue(1));
+    expect(appAddress.search()).not.toHaveTextContent('gallery-page=3');
   });
 
   test('the gallery settings show the address\'s museum as chosen while it is still asked', async () => {

@@ -8,6 +8,7 @@ import {demoPages, DemoTopics, demoTab} from '@pages/Demos';
 import {practiceAddress} from '@pages/Practice';
 import {opening} from '@pages/Gallery';
 import {addingLeaves} from '@pages/Users';
+import {usePopoverClosing} from '@page';
 import {siteNav} from './siteNav';
 import {PageUnknown} from './PageUnknown';
 
@@ -47,12 +48,13 @@ const TabbedPageLink: FC<TabbedPageLinkProps> = ({id, page, to, children}) => {
 
 const closedOnAPageChosen = (event: MouseEvent<HTMLElement>) => {
   const {target, currentTarget} = event;
-  if (not(linkClick.opensElsewhere(event)) && target instanceof Element && target.closest('a')) currentTarget.hidePopover();
+  if (not(linkClick.opensElsewhere(event)) && target instanceof HTMLAnchorElement) currentTarget.hidePopover();
 };
 
-export const SideNav: FC = () =>
-  <nav id={siteNav.id} popover="auto" className="side-nav phone-popover field backdrop-separated veiled"
-    aria-label="site" onClick={closedOnAPageChosen}>
+export const SideNav: FC = () => {
+  const closesOnBackAndForwardAndPastAPhone = usePopoverClosing({pastAPhone: true});
+  return <nav id={siteNav.id} popover="auto" className="side-nav phone-popover field backdrop-separated veiled"
+    aria-label="site" onClick={closedOnAPageChosen} onBeforeToggle={closesOnBackAndForwardAndPastAPhone}>
     <PathLink id="navigate-home" to={Paths.home}>Home</PathLink>
     <PathLink id="navigate-record" to={Paths.record}>Record</PathLink>
     <TabbedPageLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}>Practice</TabbedPageLink>
@@ -68,3 +70,4 @@ export const SideNav: FC = () =>
     <a id="navigate-repo" className="path rail-path bold attentive field reachable" href={Paths.repo}
       rel="noopener noreferrer" target="_blank">Repo</a>
   </nav>;
+};
