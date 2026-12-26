@@ -60,7 +60,7 @@
   }
 }
 
-@media not (--phone) {
+@media (--past-a-phone) {
   .home {
     grid-template-columns: minmax(0, 1fr) fit-content(max(var(--figure-column), var(--drawn-least)));
     grid-template-rows: repeat(5, auto) 1fr auto;

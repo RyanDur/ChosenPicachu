@@ -27,7 +27,7 @@
   }
 }
 
-@media not (--phone) {
+@media (--past-a-phone) {
   .demo-tabs .tab-pager {
     display: none;
   }
