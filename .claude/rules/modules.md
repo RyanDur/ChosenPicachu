@@ -25,7 +25,7 @@ What the types allow, how failure travels and what names say are in `scripts/rev
 - No default exports, in source, scripts, specs or tool configs. ESLint's `no-restricted-exports` refuses them. A tool's config is a `.cjs` file that sets `module.exports`. Importing a default we don't write, such as Vite's `?url` and `?raw`, is fine. Why: Ryan, 2026-11-07, "NO DEFAULT EXPORTS. this should be a linting rule."
 - The site's own data is a `.ts` module, never JSON. ESLint's `modules/no-json-import` refuses the import. `e2e/__test_support/devices.json` and `patience.json` stay JSON, because readers outside the lint's reach, such as `playwright.config.cjs`, read them too; the lint runs in `src` and `e2e`, and its exemption names the readers there.
 - A page's title and description live beside the page, in its folder's `*-listing.ts`, or `*-listings.ts` where one folder holds several pages' listings. A listing imports nothing, because the journeys read it without the site's path aliases.
-- A file on an owed list (`scripts/lint/owed*.mjs`) gains no more of what its list excuses, though no lint sees it. The list's rule is in `.claude/rules/lints.md`.
+- A file on an owed list (`scripts/lint/owed*.mjs`, or an `owed…` list in `eslint.config.cjs`) gains no more of what its list excuses, though no lint sees it. The list's rule is in `.claude/rules/lints.md`.
 
 ## Results and promises
 

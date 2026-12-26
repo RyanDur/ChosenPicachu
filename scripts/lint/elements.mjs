@@ -62,7 +62,126 @@ const noFooterInADialog = {
   })
 };
 
+const selectorCalls = new Set(['querySelector', 'querySelectorAll', 'closest', 'matches']);
+const quoted = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g;
+const bracketed = /\[[^\]]*\]/g;
+
+/**
+ * @param {string} selector
+ * @returns {boolean}
+ */
+const namesAClass = selector => {
+  const unquoted = selector.replace(quoted, '""').replace(/\\\\/g, '_');
+  return /\[\s*class\s*(?:[~|^$*]?=|\])/i.test(unquoted)
+    || /(?<!\\)\.(?:-?[A-Za-z_\u0080-\uFFFF]|--|\\)/.test(unquoted.replace(bracketed, ''));
+};
+
+/**
+ * @param {any} property
+ * @param {boolean} computed
+ * @returns {string | undefined}
+ */
+const nameOf = (property, computed) => {
+  if (!computed) return property?.name;
+  if (property?.type === 'Literal') return property.value;
+  if (property?.type === 'TemplateLiteral' && property.expressions.length === 0) return property.quasis[0].value.cooked;
+  return undefined;
+};
+
+const standInName = 'x';
+
+const wrappers = new Set(['TSNonNullExpression', 'TSAsExpression', 'TSSatisfiesExpression', 'ChainExpression']);
+
+/**
+ * @param {any} argument
+ * @returns {string}
+ */
+const writtenSelector = argument => {
+  if (wrappers.has(argument?.type)) return writtenSelector(argument.expression);
+  if (argument?.type === 'Literal' && typeof argument.value === 'string') return argument.value;
+  if (argument?.type === 'TemplateLiteral') {
+    return argument.quasis.map((quasi, at) => at === 0 ? quasi.value.cooked
+      : `${writtenSelector(argument.expressions[at - 1]) || standInName}${quasi.value.cooked}`).join('');
+  }
+  if (argument?.type === 'ConditionalExpression') {
+    return `${writtenSelector(argument.consequent)} ${writtenSelector(argument.alternate)}`;
+  }
+  if (argument?.type === 'LogicalExpression') return `${writtenSelector(argument.left)} ${writtenSelector(argument.right)}`;
+  if (argument?.type === 'BinaryExpression' && argument.operator === '+') {
+    return `${writtenSelector(argument.left) || standInName}${writtenSelector(argument.right) || standInName}`;
+  }
+  return '';
+};
+
+/**
+ * @param {any} node
+ * @returns {any}
+ */
+const unwrapped = node => wrappers.has(node.type) ? unwrapped(node.expression) : node;
+
+/** @type {import('eslint').Rule.RuleModule} */
+const noClassLookups = {
+  meta: {
+    type: 'problem',
+    messages: {
+      byClass: 'a class dresses an element: a plain script finds it by a data attribute that names the behavior, '
+        + 'such as [data-drag-sortable], or by its element, such as thead, and React code takes it from its own handler, '
+        + 'its state or an allowed ref; an exhibit whose sample shows the old way lists its file in classLookupsWithAReason'
+    }
+  },
+  create: context => ({
+    CallExpression: call => {
+      const callee = unwrapped(call.callee);
+      if (callee.type !== 'MemberExpression') return;
+      const named = nameOf(callee.property, callee.computed);
+      const readsAClass = named === 'getElementsByClassName'
+        || (named === 'contains' && unwrapped(callee.object).type === 'MemberExpression'
+          && nameOf(unwrapped(callee.object).property, unwrapped(callee.object).computed) === 'classList')
+        || (selectorCalls.has(named) && namesAClass(writtenSelector(call.arguments[0])));
+      if (readsAClass) context.report({node: call, messageId: 'byClass'});
+    }
+  })
+};
+
+const lookups = new Set([
+  'querySelector', 'querySelectorAll', 'closest', 'matches', 'getElementById', 'getElementsByClassName',
+  'getElementsByTagName', 'getElementsByName', 'namedItem', 'elementFromPoint', 'elementsFromPoint',
+  'createTreeWalker', 'createNodeIterator', 'assignedElements', 'assignedNodes', 'composedPath', 'caretPositionFromPoint'
+]);
+const walks = new Set([
+  'parentElement', 'parentNode', 'firstElementChild', 'lastElementChild', 'nextElementSibling',
+  'previousElementSibling', 'offsetParent', 'childNodes', 'firstChild', 'lastChild', 'nextSibling', 'previousSibling',
+  'tHead', 'tBodies', 'tFoot', 'assignedSlot', 'ownerElement', 'selectedOptions', 'commandForElement'
+]);
+
+/** @type {import('eslint').Rule.RuleModule} */
+const noLookupsInReact = {
+  meta: {
+    type: 'problem',
+    messages: {
+      lookup: 'React code takes an element from its own handler, its state or context, or a ref under '
+        + 'components.md\'s reasons, never by a lookup or a walk through the page'
+    }
+  },
+  create: context => ({
+    CallExpression: call => {
+      const callee = unwrapped(call.callee);
+      if (callee.type === 'MemberExpression' && lookups.has(nameOf(callee.property, callee.computed))) {
+        context.report({node: call, messageId: 'lookup'});
+      }
+    },
+    MemberExpression: member => {
+      if (walks.has(nameOf(member.property, member.computed))) context.report({node: member, messageId: 'lookup'});
+    },
+    'ObjectPattern > Property': property => {
+      if (walks.has(nameOf(property.key, property.computed))) context.report({node: property.key, messageId: 'lookup'});
+    }
+  })
+};
+
 export const elements = {rules: {
+  'no-class-lookups': noClassLookups,
+  'no-lookups-in-react': noLookupsInReact,
   'no-div': noDiv,
   'step-opens-with-its-heading': stepOpensWithItsHeading,
   'fieldset-opens-with-its-legend': fieldsetOpensWithItsLegend,

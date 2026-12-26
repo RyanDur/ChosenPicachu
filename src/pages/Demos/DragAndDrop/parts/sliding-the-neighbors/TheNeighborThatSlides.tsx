@@ -110,16 +110,28 @@ const scripts: Record<MakingRoom, Record<ChangesPlace, Line[]>> = {
       lines.plain('}')
     ],
     slides: [
-      ...lines.marked([lines.plain('if (past && !item.classList.contains(\'sliding-in\')) {')]),
+      ...lines.marked([
+        lines.plain('// made once, beside the list'), lines.plain('const sliding = new Set();'), lines.blank,
+        lines.plain('// in ondragover: the held item, the crossed one and every item between'),
+        lines.plain('const [first, last] = [order.indexOf(lifted), order.indexOf(item.textContent)].sort((a, b) => a - b);'),
+        lines.plain('const inTheWay = order.slice(first, last + 1).map(name => itemFor[name]);'),
+        lines.plain('if (past && !inTheWay.some(each => sliding.has(each))) {')
+      ]),
       lines.plain('  move(lifted, item.textContent);'),
       ...lines.marked([
         lines.plain('  const from = neighborComesFirst ? -1 : 1;'),
         lines.plain('  item.style.setProperty(\'--starts-places-right\', String(from));'),
-        lines.plain('  item.classList.add(\'sliding-in\');')
+        lines.plain('  item.classList.add(\'sliding-in\');'),
+        lines.plain('  sliding.add(item);')
       ]),
       lines.plain('}'),
       lines.blank,
-      ...lines.marked([lines.plain('item.onanimationend = () => item.classList.remove(\'sliding-in\');')])
+      ...lines.marked([
+        lines.plain('item.onanimationend = () => {'),
+        lines.plain('  item.classList.remove(\'sliding-in\');'),
+        lines.plain('  sliding.delete(item);'),
+        lines.plain('};')
+      ])
     ]
   }
 };

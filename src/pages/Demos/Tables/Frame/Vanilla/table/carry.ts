@@ -13,7 +13,7 @@ const carriedCells = (mounted: MountedTable, state: TableState): readonly HTMLTa
 };
 
 const dress = (mounted: MountedTable, state: TableState): void => {
-  [...mounted.table.rows].flatMap(row => [...row.cells]).filter(cell => cell.classList.contains('carried'))
+  [...mounted.table.rows].flatMap(row => [...row.cells]).filter(cell => settle.isWearing(cell, 'carried'))
     .forEach(cell => {
       settle.changeMotion(cell, {off: ['carried']});
       ['--seat-x', '--seat-y', '--drift-x', '--drift-y'].forEach(property => cell.style.removeProperty(property));

@@ -24,7 +24,7 @@ const noPageGlobals = {
     type: 'problem',
     messages: {
       reached: 'React code never reaches for the {{name}}; a vanilla build lives in its own directory',
-      climbed: 'a walk from an element stays among the component\'s own parts; {{name}} reaches the page'
+      climbed: 'React code takes no walk through the page, and {{name}} reaches it'
     }
   },
   create(context) {

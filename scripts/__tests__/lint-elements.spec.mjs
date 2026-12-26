@@ -1,7 +1,12 @@
 import {RuleTester} from 'eslint';
+import parser from '@babel/eslint-parser';
 import {elements} from '../lint/elements.mjs';
 
 const tester = new RuleTester({languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}}});
+const typed = new RuleTester({languageOptions: {
+  parser,
+  parserOptions: {requireConfigFile: false, babelOptions: {parserOpts: {plugins: ['typescript']}}}
+}});
 
 tester.run('no-div', elements.rules['no-div'], {
   valid: [
@@ -46,5 +51,129 @@ tester.run('no-footer-in-a-dialog', elements.rules['no-footer-in-a-dialog'], {
   invalid: [
     {name: 'should refuse a footer inside a dialog', code: 'export const d = <dialog><form><footer/></form></dialog>;', errors: [{messageId: 'landmark'}]},
     {name: 'should refuse a footer inside a Modal', code: 'export const d = <Modal><form><footer/></form></Modal>;', errors: [{messageId: 'landmark'}]}
+  ]
+});
+
+tester.run('no-class-lookups', elements.rules['no-class-lookups'], {
+  valid: [
+    {name: 'should allow a conditional between two data attributes', code: "el.querySelector(on ? '[data-a]' : '[data-b]');"},
+    {name: 'should accept a lookup by a data attribute', code: "document.querySelectorAll('table[data-drag-sortable]');"},
+    {name: 'should accept a lookup by an element', code: "list.querySelectorAll('tbody button');"},
+    {name: 'should accept a lookup by an id', code: "page.document.querySelector('#site-nav');"},
+    {name: 'should accept a state the platform names', code: "popover.matches(':popover-open');"},
+    {name: 'should accept a number in a selector', code: "row.closest('[data-at=\"1.5\"]');"},
+    {name: 'should accept a lookup built from a name the script holds', code: 'table.querySelector(selector);'},
+    {name: 'should accept a dot inside an attribute value', code: "row.closest('[title=\"a, .b\"]');"},
+    {name: 'should accept an unquoted number in an attribute value', code: "row.closest('[data-at=.5]');"},
+    {name: 'should accept an attribute whose name begins with class', code: "a.closest('[class-x]');"},
+    {name: 'should accept a value named at ${} inside an attribute', code: 'a.closest(`[data-at="${v}"]`);'},
+    {name: 'should accept an attribute put together with +', code: "a.closest('[data-at=' + v + ']');"},
+    {name: 'should accept the word class inside a quoted value', code: "a.closest('[title=\"[class]\"]');"},
+    {name: 'should accept a bracket and a dot inside a quoted value', code: "a.closest('[title=\"a].b\"]');"},
+    {name: 'should accept an escaped dot in an id', code: "a.closest('#a\\\\.b');"}
+  ],
+  invalid: [
+    {name: 'should refuse a class in either branch of a conditional selector', code: "el.querySelector(on ? '.a' : '[data-b]');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class behind a nullish fallback', code: "el.querySelector(chosen ?? '.x');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class given inside a template expression', code: "el.querySelector(`${'.x'} td`);", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class selector given to an optional chain in parentheses', code: "(el?.closest)('.x');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse querySelector by a class', code: "card.querySelector('.chat-log');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse querySelectorAll by a class after a combinator', code: "group.querySelectorAll(':scope > .dial-row');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse closest by one class of a list', code: "pressed.closest('[data-x], .move-arrow');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse matches by a class inside :not()', code: "cell.matches(':not(.carried)');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class in a template', code: 'card.querySelector(`.${name} .chat-log`);', errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class right after an element', code: "list.querySelector('section .moves');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class right after a tag', code: "list.querySelector('th.moves-head');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class right after an attribute', code: "row.querySelector('[data-x].on');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class attribute selector', code: "row.querySelector('[class~=a]');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class that starts with two hyphens', code: "row.querySelector('.--x');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class that starts with an escape', code: "row.querySelector('.\\\\31 x');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a lookup whose call is written in brackets', code: "row['querySelector']('.x');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class named at ${}', code: 'row.querySelector(`.${name}`);', errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class named at ${} after a tag', code: 'row.querySelector(`${tag}.${name}`);', errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class put together with +', code: "row.querySelector('.' + name);", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse classList.contains', code: "cell.classList.contains('carried');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse getElementsByClassName', code: "document.getElementsByClassName('chat-log');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse classList written in brackets', code: "el['classList'].contains('x');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a lookup whose call is a template in brackets', code: 'row[`querySelector`](\'.x\');', errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class that opens with a letter past ASCII', code: "row.querySelector('.é');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class after an escaped backslash', code: "a.closest('#a\\\\\\\\.x');", errors: [{messageId: 'byClass'}]}
+  ]
+});
+
+tester.run('no-lookups-in-react', elements.rules['no-lookups-in-react'], {
+  valid: [
+    {name: 'should accept the element a handler hands over', code: 'const opens = ({currentTarget}) => currentTarget.showPopover();'},
+    {name: 'should accept a media query that matches', code: 'const isPhone = page.matchMedia(query).matches;'},
+    {name: 'should accept a component\'s children', code: 'const Card = props => props.children;'},
+    {name: 'should accept a ref\'s own element', code: 'maybe(ref.current).map(list => list.scrollTo(top));'}
+  ],
+  invalid: [
+    {name: 'should refuse a lookup through an optional chain in parentheses', code: "(el?.querySelector)('h3');", errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse querySelector', code: "card.querySelector('h3');", errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse querySelectorAll', code: "body.querySelectorAll('button');", errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse closest', code: "list.closest('[data-x]');", errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse matches', code: "list.matches(':popover-open');", errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse getElementById', code: "page.document.getElementById('x');", errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse getElementsByTagName', code: "form.getElementsByTagName('input');", errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse getElementsByName', code: "page.document.getElementsByName('x');", errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a lookup written in brackets', code: "row['closest']('tr');", errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the parent element', code: 'const list = button.parentElement;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the parent node', code: 'const list = button.parentNode;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the first child', code: 'const text = panel.firstElementChild;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the last child', code: 'const text = panel.lastElementChild;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the next sibling', code: 'const popover = opener.nextElementSibling;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the sibling before', code: 'const label = field.previousElementSibling;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the offset parent', code: 'const box = cell.offsetParent;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a form field found by its name', code: "form.elements.namedItem('page');", errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the child nodes', code: 'const nodes = list.childNodes;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the first child node', code: 'const node = list.firstChild;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the last child node', code: 'const node = list.lastChild;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the next node', code: 'const node = item.nextSibling;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the node before', code: 'const node = item.previousSibling;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to a table\'s head', code: 'const head = table.tHead;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to a table\'s bodies', code: 'const body = table.tBodies[0];', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to a table\'s foot', code: 'const foot = table.tFoot;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk taken out by destructuring', code: 'const {parentElement} = button;', errors: [{messageId: 'lookup'}]},
+    {
+      name: 'should refuse a walk taken out of a handler\'s element',
+      code: 'const moved = ({currentTarget: {nextElementSibling}}) => nextElementSibling;',
+      errors: [{messageId: 'lookup'}]
+    },
+    {name: 'should refuse an element found at a point', code: 'document.elementFromPoint(x, y);', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse the elements found at a point', code: 'document.elementsFromPoint(x, y);', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a tree walker', code: 'document.createTreeWalker(root);', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a node iterator', code: 'document.createNodeIterator(root);', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a slot\'s assigned elements', code: 'slot.assignedElements();', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a slot\'s assigned nodes', code: 'slot.assignedNodes();', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to an element\'s slot', code: 'const slot = item.assignedSlot;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to an attribute\'s element', code: 'const owner = attribute.ownerElement;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse an event\'s composed path', code: 'event.composedPath();', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse the caret position at a point', code: 'document.caretPositionFromPoint(x, y);', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to a select\'s chosen options', code: 'const chosen = select.selectedOptions;', errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a walk to the element a button commands', code: 'const target = button.commandForElement;', errors: [{messageId: 'lookup'}]}
+  ]
+});
+
+typed.run('no-class-lookups written in TypeScript', elements.rules['no-class-lookups'], {
+  valid: [],
+  invalid: [
+    {name: 'should refuse classList.contains past a non-null mark', code: "el.classList!.contains('x');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse classList.contains past an as', code: "(el.classList as DOMTokenList).contains('x');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse classList.contains past a satisfies', code: "(el.classList satisfies DOMTokenList).contains('x');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class selector past a non-null mark on the lookup', code: "el.querySelector!('.x');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class selector past an as on the lookup', code: "(el.closest as any)('.x');", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class selector written with an as', code: "el.querySelector('.x' as string);", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class selector written with a non-null mark', code: "el.querySelector('.x'!);", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class selector written with a satisfies', code: "el.closest('.x' satisfies string);", errors: [{messageId: 'byClass'}]},
+    {name: 'should refuse a class in a selector joined past an as', code: "el.querySelector(('.x' as string) + ' td');", errors: [{messageId: 'byClass'}]}
+  ]
+});
+
+typed.run('no-lookups-in-react written in TypeScript', elements.rules['no-lookups-in-react'], {
+  valid: [],
+  invalid: [
+    {name: 'should refuse a lookup past a non-null mark', code: "el.querySelector!('h3');", errors: [{messageId: 'lookup'}]},
+    {name: 'should refuse a lookup past an as', code: "(el.closest as any)('h3');", errors: [{messageId: 'lookup'}]}
   ]
 });
