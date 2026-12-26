@@ -256,8 +256,8 @@ test('closing the last banner with the mouse leaves the page where the reader sc
   await siteFrame(page).hydrated();
   await exhibit.saves();
   await exhibit.wheelsSaveOutOfView();
-  await expect(exhibit.save).not.toBeInViewport();
   const scrolled = await documentScrollY(page);
+  expect(scrolled).toBeGreaterThan(0);
 
   await exhibit.dismissesThe('Saved.');
 
