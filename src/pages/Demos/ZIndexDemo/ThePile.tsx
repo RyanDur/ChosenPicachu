@@ -73,9 +73,7 @@ export const ThePile: FC = () => {
   return <Exhibit name="The pile">
     <figure className="the-pile code-beside-drawing field">
       <p className="caption uppercase" aria-hidden="true">Step</p>
-      <section>
-        <PillGlider label="Step" name="pile" choices={steps} chosen={step} onChosen={chooseStep}/>
-      </section>
+      <PillGlider label="Step" name="pile" choices={steps} chosen={step} onChosen={chooseStep}/>
       <p className="paragraph">{stories[step]}</p>
       <section className="beside">
         <PileLines/>
