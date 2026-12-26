@@ -18,13 +18,10 @@ type Sent = {
 
 export type Saying = {
   readonly typed: string;
-  readonly logFollowsTheLine: boolean;
   readonly sent?: Sent;
 };
 
-export type WhereTheLogIs = {readonly atItsEnd: boolean};
-
-const nothingSaid: Saying = {typed: '', logFollowsTheLine: false};
+const nothingSaid: Saying = {typed: ''};
 
 const typing = (held: Saying, typed: string): Saying => ({...held, typed});
 
@@ -41,11 +38,7 @@ const lineAfter = (chat: Chat, words: string): LineSent => ({words, counted: cou
 
 const isOut = ({sent}: Saying): boolean => maybe(sent).map(({stands}) => stands !== 'notSaid').orElse(false);
 
-// the log's end keeps its newest line in view, so a line sent from there needs no snap: Firefox scrolls a wheel turn by
-// the snap it had before the turn, and a snap that never lands would take the reader's first turn
-const sending = (held: Saying, line: LineSent, {atItsEnd}: WhereTheLogIs): Saying => isOut(held)
-  ? held
-  : {...held, logFollowsTheLine: not(atItsEnd), sent: {line, counted: line.counted, stands: 'out'}};
+const sending = (held: Saying, line: LineSent): Saying => ({...held, sent: {line, counted: line.counted, stands: 'out'}});
 
 // Lichess's answer to one line can come after that line did, when the next is already out
 const answered = (held: Saying, {line, ...told}: Omit<Sent, 'counted'>): Saying => maybe(held.sent)
@@ -81,17 +74,12 @@ const lookedFor = ({sent}: Saying): Maybe<Sent> => maybe(sent)
 const heard = (held: Saying, chat: Chat): Saying => lookedFor(held).map((sent): Saying => {
   if (isTheFirstWhole(chat, sent)) return {...held, sent: {...sent, counted: countedIn(chat, sent.line.words)}};
   return isArrivedIn(chat, sent)
-    ? {typed: held.typed.trim() === sent.line.words ? '' : held.typed, logFollowsTheLine: false}
+    ? {typed: held.typed.trim() === sent.line.words ? '' : held.typed}
     : held;
 }).orElse(held);
-
-const logFollowsTheLine = (held: Saying): boolean => held.logFollowsTheLine && isOut(held);
-
-const logStopsFollowing = (held: Saying): Saying => held.logFollowsTheLine ? {...held, logFollowsTheLine: false} : held;
 
 const whyNot = ({sent}: Saying): Maybe<WhyNotSaid> => maybe(sent).mBind(line => maybe(line.whyNot));
 
 export const saying = {
-  nothingSaid, typing, lineAfter, sending, taken, notTaken, unheard, heard, isOut, isWaitedFor, logFollowsTheLine,
-  logStopsFollowing, whyNot
+  nothingSaid, typing, lineAfter, sending, taken, notTaken, unheard, heard, isOut, isWaitedFor, whyNot
 };
