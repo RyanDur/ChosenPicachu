@@ -246,6 +246,15 @@ describe('the moves from the keyboard', () => {
 
     expect(await chessBoard.playedMove('pawn to e5, e5')).toHaveFocus();
   });
+
+  test('should leave the focus on the board when a move is made after an arrow key in the moves', async () => {
+    await afterThreeMoves();
+    await chessBoard.moveKey('ArrowLeft');
+
+    await chessBoard.pressInTurn('b8', 'c6');
+
+    expect(await chessBoard.square('c6')).toHaveFocus();
+  });
 });
 
 describe('a move in words', () => {

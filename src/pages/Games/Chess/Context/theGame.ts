@@ -2,6 +2,7 @@ import {createContext, Dispatch} from 'react';
 import {TimeLeft} from '../clock';
 import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet} from '../model';
 import {GameKind} from '../kept';
+import {SentFocus} from './movesList';
 import {GoTo} from './useMoveShown';
 
 type TheDraw = {
@@ -15,8 +16,11 @@ type TheDraw = {
 
 type ListOfMoves = {
   readonly isFollowing: boolean;
+  readonly sentTo?: SentFocus;
   readonly follows: () => void;
   readonly endsTheFollow: () => void;
+  readonly sends: (at: number) => void;
+  readonly focusCameIn: () => void;
 };
 
 type TheGame = {
@@ -48,7 +52,10 @@ export const TheGame = createContext<TheGame>({
   reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '',
   goTo: () => undefined, slideTo: () => undefined, playing: false, playOrStop: () => undefined,
   pieceSlid: () => undefined,
-  listOfMoves: {isFollowing: false, follows: () => undefined, endsTheFollow: () => undefined},
+  listOfMoves: {
+    isFollowing: false, follows: () => undefined, endsTheFollow: () => undefined, sends: () => undefined,
+    focusCameIn: () => undefined
+  },
   warned: '', isResigning: false, resigns: () => undefined,
   draw: {
     isOffered: false, mayOffer: false, said: '',

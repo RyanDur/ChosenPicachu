@@ -4,15 +4,16 @@ import {classes} from '@components';
 import {Entry, Item, itemLinkLook, Menu} from '@components/Menu';
 import {unions} from '@components/unions';
 import {CarriedLink} from '@navigation/carried-link';
-import {game, GameAction, pieces} from './model';
+import {game, pieces} from './model';
 import {useChessGame} from './Context';
 import {chessPlaces} from './chessPlaces';
 import {closesTheGameMenu} from './closesTheGameMenu';
 import {gameMenuId} from './gameMenuId';
 import {gameSetUp} from './gameSetUp';
-import {menuChoices, useMenuChoice} from './menuChoice';
+import {Chosen, menuChoices, useMenuChoice} from './menuChoice';
 import {usePlayer} from './lichess';
 import {PlayTheComputerAgain} from './PlayTheComputerAgain';
+import {useComputerGame} from './starting';
 import {useMovesCard} from './useMovesCard';
 import './GameMenu.css';
 
@@ -23,15 +24,31 @@ export const GameMenu: FC = () => {
   const {whenSignedIn} = usePlayer();
   const {shown} = useMovesCard();
   const playedHere = gameSetUp.isPlayedHere(kind);
+  const {asksFor} = useComputerGame();
   const {choice, dispatch: dispatchChoice} = useMenuChoice();
-  const chooses = (runs: () => void) => (): void => dispatchChoice(menuChoices.chosen({runs}));
-  const plays = (action: GameAction) => chooses(() => dispatch(action));
+  const chooses = (chose: Chosen) => (): void => dispatchChoice(menuChoices.chosen({chose}));
+  const playsAgain = (): void => unions.someCaseOf(kind, {
+    online: ({opponent, side, clock}): void => unions.someCaseOf(opponent, {
+      computer: ({level}): void =>
+        asksFor({level, color: side, clock}, said => dispatch(game.explained({because: said})))
+    }).orElse(undefined)
+  }).orElse(undefined);
+  const runs = (chose: Chosen): void => unions.caseOf(chose, {
+    claimsADraw: (): void => dispatch(game.drawClaimed()),
+    agreesADraw: (): void => dispatch(game.drawAgreed()),
+    resigns: ({side}): void => dispatch(game.ended({ending: {type: 'resigned', side}})),
+    offersADraw: (): void => draw.offers(),
+    resignsOnline: (): void => resigns(),
+    playsAgain
+  });
   const runsTheChoice = ({newState}: ToggleEvent<HTMLMenuElement>): void => {
     if (newState === 'open') dispatchChoice(menuChoices.ran());
     if (newState === 'closed') {
-      menuChoices.whenChosen(choice, runs => {
-        dispatchChoice(menuChoices.ran());
-        runs();
+      unions.someCaseOf(choice, {
+        chosen: ({chose}): void => {
+          dispatchChoice(menuChoices.ran());
+          runs(chose);
+        }
       });
     }
   };
@@ -41,22 +58,23 @@ export const GameMenu: FC = () => {
     <Menu key={shown ? 'shown' : 'hidden'} id={gameMenuId} tabIndex={-1} popover="auto"
       className="card rounded-corners lifted" aria-label="Game" onToggle={runsTheChoice}>
       {playedHere && reading.canClaimADraw() && <Entry>
-        <Item {...closesTheGameMenu} className="sub-title" onClick={plays(game.drawClaimed())}>Claim a draw</Item>
+        <Item {...closesTheGameMenu} className="sub-title" onClick={chooses({type: 'claimsADraw'})}>Claim a draw</Item>
       </Entry>}
       {playedHere && not(reading.hasEnded()) && <>
         <Entry>
-          <Item {...closesTheGameMenu} className="sub-title" onClick={plays(game.drawAgreed())}>Agree a draw</Item>
+          <Item {...closesTheGameMenu} className="sub-title"
+            onClick={chooses({type: 'agreesADraw'})}>Agree a draw</Item>
         </Entry>
         <Entry>
           <Item {...closesTheGameMenu} className="sub-title"
-            onClick={plays(game.resigned(played))}>{pieces.sideNamed(game.turn(played))} resigns</Item>
+            onClick={chooses({type: 'resigns', side: game.turn(played)})}>{pieces.sideNamed(game.turn(played))} resigns</Item>
         </Entry>
       </>}
       {draw.mayOffer && not(isResigning) && <Entry>
-        <Item {...closesTheGameMenu} className="sub-title" onClick={chooses(draw.offers)}>Offer a draw</Item>
+        <Item {...closesTheGameMenu} className="sub-title" onClick={chooses({type: 'offersADraw'})}>Offer a draw</Item>
       </Entry>}
       {not(playedHere || reading.hasEnded() || isResigning) && <Entry>
-        <Item {...closesTheGameMenu} className="sub-title" onClick={chooses(resigns)}>Resign</Item>
+        <Item {...closesTheGameMenu} className="sub-title" onClick={chooses({type: 'resignsOnline'})}>Resign</Item>
       </Entry>}
       {reading.hasEnded() && unions.caseOf(kind, {
         local: ({clock}): ReactNode => <Entry>
