@@ -363,6 +363,22 @@ describe('The gallery.', () => {
     expect(galleryPage.pageInSettings()).toBeValid();
   });
 
+  test('a page past the last of the new size is refused in the gallery settings while the museum answers for that size', async () => {
+    const threeThousandWorks = {
+      ...aicArtResponse, pagination: {...aicArtResponse.pagination, total: 3000, limit: 30, total_pages: 100}
+    };
+    setupAICEveryPage(threeThousandWorks);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-size=30`}/>);
+    await galleryWall.framesAppear();
+    heldAICAllArtResponse(threeThousandWorks, {limit: 60, page: 1});
+    await galleryPage.sizeInSettings(60);
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=60'));
+
+    await galleryPage.typePageInSettings('150');
+
+    expect(galleryPage.pageInSettings()).toBeInvalid();
+  });
+
   test('a museum whose pictures are refused is not offered in the gallery settings', async () => {
     setupAICAllArtResponse(aicArtResponse);
     refuseAICPictures();

@@ -20,7 +20,7 @@ export const PageControl = () => {
   const perPage = useId();
   const formKey = useFormKey('pages');
 
-  const pageShown = pages.shown(page, size, pagination);
+  const pageShown = pages.withinTheEnd(page, size, pagination);
 
   const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
