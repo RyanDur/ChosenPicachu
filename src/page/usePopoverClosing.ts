@@ -1,5 +1,6 @@
 import {ToggleEvent, useEffect, useEffectEvent, useState} from 'react';
 import {maybe, not} from '@ryandur/sand';
+import {unions} from '@components/unions';
 import {phoneLayout} from './phoneLayout';
 import {usePage} from './usePage';
 
@@ -7,7 +8,9 @@ type Closing = {readonly pastAPhone?: boolean; readonly leavesBehind?: () => voi
 
 type HearsTheToggle = (event: ToggleEvent<HTMLElement>) => void;
 
-type Popover = {readonly element: HTMLElement; readonly is: 'open' | 'leaving'};
+type Popover =
+  | {readonly type: 'open'; readonly element: HTMLElement}
+  | {readonly type: 'leaving'; readonly element: HTMLElement};
 
 const noLayoutHeard = (): void => undefined;
 
@@ -19,9 +22,10 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
   const [popover, becomes] = useState<Popover>();
   const startsLeaving = useEffectEvent((element: HTMLElement): void => {
     maybe(leavesBehind).map(left => left());
-    becomes({element, is: 'leaving'});
+    becomes({type: 'leaving', element});
   });
-  const open = maybe(popover).mBind(({element, is}) => maybe(is === 'open' ? element : undefined)).orElse(undefined);
+  const open = maybe(popover)
+    .mBind(shown => unions.someCaseOf(shown, {open: ({element}): HTMLElement => element})).orElse(undefined);
   useEffect(() => maybe(open).map(element => {
     const close = (): void => startsLeaving(element);
     const layout = phoneLayout(page);
@@ -35,9 +39,8 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
     };
   }).orElse(undefined), [open, page, pastAPhone]);
   useEffect(() => {
-    maybe(popover).map(({element, is}) => {
-      if (is === 'leaving') element.hidePopover();
-    });
+    maybe(popover).mBind(shown => unions.someCaseOf(shown, {leaving: ({element}): HTMLElement => element}))
+      .map(element => element.hidePopover());
   }, [popover]);
-  return ({newState, currentTarget}) => becomes(newState === 'open' ? {element: currentTarget, is: 'open'} : undefined);
+  return ({newState, currentTarget}) => becomes(newState === 'open' ? {type: 'open', element: currentTarget} : undefined);
 };
