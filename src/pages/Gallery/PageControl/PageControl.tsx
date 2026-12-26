@@ -1,36 +1,44 @@
 import {SubmitEvent, useId} from 'react';
+import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {useGallery} from '@pages/Gallery/Context';
-import {useMoves} from '@pages/Gallery/useMoves';
+import {keptForm} from '@pages/Gallery/keptForm';
+import {useFormKey} from '@pages/Gallery/useFormKey';
 import {pages} from '@pages/Gallery/pages';
+import {numberField} from '@pages/Gallery/numberField';
 import {limits} from '@pages/Gallery/limits';
-import {formNumber} from './formNumber';
-import {pageSends, usePageSends} from './sends';
 import './PageControl.css';
+
+const inputNamed = (form: HTMLFormElement, name: string): Maybe<HTMLInputElement> =>
+  maybe(form.elements.namedItem(name)).mBind(field => field instanceof HTMLInputElement ? some(field) : nothing());
+
+const numberIn = (field: HTMLInputElement): Maybe<number> =>
+  maybe(field.valueAsNumber, number => not(Number.isNaN(number)));
 
 export const PageControl = () => {
   const {pagination, 'gallery-page': page, 'gallery-size': size, keep} = useGallery();
   const goTo = useId();
   const perPage = useId();
-  const moves = useMoves();
-  const {sends, dispatch} = usePageSends();
+  const formKey = useFormKey('pages');
+
+  const pageShown = pages.shown(page, size, pagination);
 
   const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const typed = new FormData(event.currentTarget);
-    const sizeChosen = formNumber.read(typed, 'gallery-size').orElse(size);
-    const pageSent = pages.withinTheEnd(formNumber.read(typed, 'gallery-page').orElse(page), sizeChosen, pagination);
-    dispatch(pageSends.sent({move: moves}));
-    keep({'gallery-page': pageSent, 'gallery-size': sizeChosen}, {preventScrollReset: false});
+    const pageField = inputNamed(event.currentTarget, 'gallery-page');
+    const sizeField = inputNamed(event.currentTarget, 'gallery-size');
+    const sizeChosen = sizeField.mBind(numberIn).orElse(size);
+    const pageSent = pages.withinTheEnd(pageField.mBind(numberIn).orElse(page), sizeChosen, pagination);
+    pageField.map(field => numberField.shows(field, pageSent));
+    sizeField.map(field => numberField.shows(field, sizeChosen));
+    keep({'gallery-page': pageSent, 'gallery-size': sizeChosen},
+      {preventScrollReset: false, state: keptForm.across('pages', formKey)});
   };
 
-  return <form key={moves} onSubmit={onSubmit} className="page-control backdrop">
+  return <form key={formKey} onSubmit={onSubmit} className="page-control backdrop">
     <label className="go-to-label control-label field next-approached bold" htmlFor={goTo}>Page</label>
     <input type="number"
       id={goTo}
-      defaultValue={pages.shown(page, size, pagination)}
-      autoFocus={pageSends.refocuses(sends, 'page', moves)}
-      onFocus={() => dispatch(pageSends.focused({control: 'page'}))}
-      onBlur={() => dispatch(pageSends.left())}
+      defaultValue={pageShown}
       min={limits.firstPage}
       max={limits.largestExactPage}
       name="gallery-page"
@@ -38,18 +46,12 @@ export const PageControl = () => {
     <label className="per-page-label control-label field next-approached bold" htmlFor={perPage}>Per page</label>
     <input type="number"
       defaultValue={size}
-      autoFocus={pageSends.refocuses(sends, 'size', moves)}
-      onFocus={() => dispatch(pageSends.focused({control: 'size'}))}
-      onBlur={() => dispatch(pageSends.left())}
       className="per-page control borderless focus-ringed"
       min={limits.fewestPerPage}
       max={limits.mostPerPage}
       id={perPage}
       name="gallery-size"/>
-    <button type="submit" autoFocus={pageSends.refocuses(sends, 'go', moves)}
-      onFocus={() => dispatch(pageSends.focused({control: 'go'}))}
-      onBlur={() => dispatch(pageSends.left())}
-      className="submit-page control borderless field bold square-cornered attentive">Go
+    <button type="submit" className="submit-page control borderless field bold square-cornered attentive">Go
     </button>
   </form>;
 };
