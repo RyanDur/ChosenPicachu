@@ -12,7 +12,6 @@ const movesCardParam = {'games-details': schema.literalUnion('shown', 'hidden')}
 
 const newGameParams = {
   'games-players': schema.literalUnion('1', '2'),
-  'games-where': schema.literalUnion('local', 'online'),
   'games-friend': schema.string,
   'games-level': schema.literalUnion('1', '2', '3', '4', '5', '6', '7', '8'),
   'games-color': schema.literalUnion('white', 'either', 'black')
@@ -50,7 +49,7 @@ export const chessPlaces = {
   tabNames,
   leftToChallenge: [...tabNames, 'games-players'],
   toChallenge: (friend: string): string => `${Paths.games}${addressQuery.fromChoices({
-    'games-where': 'online', 'games-friend': friend
+    'games-friend': friend
   })}#${playHeading}`,
   friendsSearchNames: Object.keys(friendsSearchParam),
   friendsPageNames: Object.keys(friendsPageParam),

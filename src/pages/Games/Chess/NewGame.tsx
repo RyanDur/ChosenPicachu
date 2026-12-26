@@ -12,7 +12,7 @@ import {KeptWhere} from './KeptWhere';
 import {ColorAsked} from './lichess';
 import {useNewGameClock} from './newGameClock';
 import {newGameGoLook} from './newGameGoLook';
-import {useNewGameFriend} from './newGameFriend';
+import {useAgainst, useNewGameFriend} from './newGameFriend';
 import {SaidOnceSignedIn} from './SaidOnceSignedIn';
 import {StartAComputerGame} from './StartAComputerGame';
 import {starts, useStart} from './starting';
@@ -23,10 +23,6 @@ import './NewGame.css';
 
 const playersOffered: readonly Choice<'1' | '2'>[] = [{words: '1 player', value: '1'}, {words: '2 players', value: '2'}];
 
-const places: readonly Choice<'local' | 'online'>[] = [
-  {words: 'local', value: 'local'}, {words: 'online', value: 'online'}
-];
-
 const levels = (['1', '2', '3', '4', '5', '6', '7', '8'] as const).map(level => ({words: level, value: level}));
 
 const colors: readonly Choice<ColorAsked>[] = [
@@ -36,9 +32,8 @@ const colors: readonly Choice<ColorAsked>[] = [
 const tooFastSaid = 'The clock is too fast for an online game. Open Clock to change it.';
 
 export const NewGame: FC = () => {
-  const {
-    against, players, where, level, color, forPlayers, playedAt, atLevel, playing
-  } = useNewGame();
+  const {players, level, color, forPlayers, atLevel, playing} = useNewGame();
+  const against = useAgainst();
   const {friend} = useNewGameFriend();
   const {start} = useStart();
   const {challenge, sends, choosesAnotherGame, whenAccepted} = useChallenge();
@@ -66,8 +61,6 @@ export const NewGame: FC = () => {
     <LegendLook.Provider value="caption">
       <PillGlider className="new-game-choice new-game-players" label="Players" name="players"
         choices={playersOffered} chosen={players} onChosen={choosing(forPlayers)}/>
-      <PillGlider className="new-game-choice new-game-where" label="Where" name="where"
-        choices={places} chosen={where} onChosen={choosing(playedAt)} disabled={against === 'computer'}/>
       <PillGlider className="new-game-choice new-game-level" label="Computer level" name="level"
         choices={levels} chosen={level} onChosen={atLevel} disabled={against !== 'computer'}/>
       <PillGlider className="new-game-choice new-game-color" label="You play" name="color"

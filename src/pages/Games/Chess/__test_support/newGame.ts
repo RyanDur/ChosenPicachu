@@ -50,6 +50,9 @@ const lichessHoldsItsAnswer = () => {
   };
 };
 
+const startHere = async (): Promise<HTMLElement> =>
+  within(await card()).findByRole('link', {name: 'Start a game'});
+
 const signInToPlay = async (): Promise<HTMLElement> =>
   within(await card()).findByRole('button', {name: 'Sign in to play'});
 
@@ -63,7 +66,6 @@ const challengeButton = async (): Promise<HTMLElement> =>
   within(await card()).findByRole('button', {name: 'Challenge'});
 
 const players = 'Players';
-const where = 'Where';
 const level = 'Computer level';
 const color = 'You play';
 
@@ -74,9 +76,6 @@ export const newGame = {
   forTwoPlayers: (): Promise<void> => chooses(players, '2 players'),
   atLevel: (chosen: string): Promise<void> => chooses(level, chosen),
   playing: (chosen: string): Promise<void> => chooses(color, chosen),
-  where: (chosen: 'local' | 'online'): Promise<HTMLElement> => choice(where, chosen),
-  online: (): Promise<void> => chooses(where, 'online'),
-  local: (): Promise<void> => chooses(where, 'local'),
   friendField,
   suggested: async (): Promise<(string | null)[]> => within(
     within(await card()).getByRole('listbox', {hidden: true})
@@ -85,8 +84,12 @@ export const newGame = {
     await userEvent.clear(await friendField());
     await userEvent.type(await friendField(), name);
   },
+  goesToTheFriendField: async (): Promise<void> => userEvent.click(await friendField()),
   leavesTheFriendField: (): Promise<void> => userEvent.tab(),
   challengeButton,
+  challengeIfAny: async (): Promise<HTMLElement | null> =>
+    within(await card()).queryByRole('button', {name: 'Challenge'}),
+  clearsTheFriend: async (): Promise<void> => userEvent.clear(await friendField()),
   challenges: async (): Promise<void> => userEvent.click(await challengeButton()),
   gameLinkIfAny: (): HTMLElement | null => screen.queryByRole('link', {name: 'Go to the game.'}),
   gameLinkSaid: async (): Promise<HTMLElement> =>
@@ -99,8 +102,10 @@ export const newGame = {
   signsInToPlay: async (): Promise<void> => userEvent.click(await signInToPlay()),
   startButton,
   starts: async (): Promise<void> => userEvent.click(await startButton()),
-  startsHere: async (): Promise<void> =>
-    userEvent.click(await within(await card()).findByRole('link', {name: 'Start a game'})),
+  startHere,
+  startHereIfAny: async (): Promise<HTMLElement | null> =>
+    within(await card()).queryByRole('link', {name: 'Start a game'}),
+  startsHere: async (): Promise<void> => userEvent.click(await startHere()),
   lichessStarts,
   lichessAnswers,
   lichessHoldsItsAnswer,

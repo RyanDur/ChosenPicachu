@@ -1,7 +1,7 @@
 import {nothing} from '@ryandur/sand';
 import {clocks} from './clock';
 import {useNewGameClock} from './newGameClock';
-import {useNewGame} from './useNewGame';
+import {useAgainst} from './newGameFriend';
 
 type TooFastOnline = {
   readonly isTooFast: boolean;
@@ -12,7 +12,7 @@ type TooFastOnline = {
 const tooFastSaid = 'Too fast for an online game.';
 
 export const useTooFastOnline = (): TooFastOnline => {
-  const {against} = useNewGame();
+  const against = useAgainst();
   const {clock} = useNewGameClock();
   const enough = against === 'someoneHere' ? nothing() : clocks.enoughOnline(clock);
   return {

@@ -4,7 +4,7 @@ import {classes, useHydrated} from '@components';
 import {clockFieldLook} from './clockFieldLook';
 import {useListedFriends} from './friends';
 import {playersOnLichess, usePlayer} from './lichess';
-import {useNewGameFriend} from './newGameFriend';
+import {useAgainst, useNewGameFriend} from './newGameFriend';
 import {useNewGame} from './useNewGame';
 
 type FriendFieldProps = {readonly form: string; readonly onEntered: () => void};
@@ -12,22 +12,30 @@ type FriendFieldProps = {readonly form: string; readonly onEntered: () => void};
 export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const id = useId();
   const namesId = useId();
-  const {names} = useListedFriends();
-  const {against} = useNewGame();
+  const signInFirstId = useId();
+  const {names, wantsTheList} = useListedFriends();
+  const {players} = useNewGame();
   const {friend, types, leavesTheField} = useNewGameFriend();
   const {signedInAs} = usePlayer();
-  const mayChoose = useHydrated() && signedInAs().map(() => true).orElse(false) && against === 'friend';
+  const against = useAgainst();
+  const isSignedIn = useHydrated() && signedInAs().map(() => true).orElse(false);
+  const needsSigningIn = not(isSignedIn) && against === 'someoneHere';
+  const mayChoose = isSignedIn && players === '2';
   const entered = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
     onEntered();
   };
   const field = <>
-    <label className="caption" htmlFor={id}>Friend</label>
+    <label className="friend-label caption" htmlFor={id}>Friend</label>
+    {needsSigningIn && <span className="caption muted-ink" id={signInFirstId}>Playing online needs you signed
+      in.</span>}
     <input type="search" id={id} list={namesId} autoComplete="off" spellCheck={false}
       placeholder="Type a friend’s name" className={classes.of('friend-named', clockFieldLook, 'ellipsis')}
       maxLength={playersOnLichess.longestName}
       required enterKeyHint="send" disabled={not(mayChoose)}
-      value={friend} onChange={event => types(event.currentTarget.value)} onBlur={leavesTheField}/>
+      aria-describedby={needsSigningIn ? signInFirstId : undefined}
+      value={friend} onChange={event => types(event.currentTarget.value)}
+      onFocus={wantsTheList} onBlur={leavesTheField}/>
     <datalist id={namesId}>{names.map(name => <option key={name} value={name}/>)}</datalist>
   </>;
   return mayChoose
