@@ -144,6 +144,9 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
    * @param {string} inEm
    */
   widthInPx: (feature, inEm) => `${feature} is in px, so a reader's larger text never moves it; write ${inEm}`,
+  /** @param {string} feature */
+  widthInCh: feature =>
+    `${feature} is in ch, which changes with the font where em follows only the reader's text size; write it in em`,
   /**
    * @param {string} feature
    * @param {string} unit
@@ -247,6 +250,13 @@ const isAWidthInPx = query => feature => not(asksAContainer(query)) && readableI
  * @param {import('postcss').AtRule} query
  * @returns {(feature: string) => boolean}
  */
+const isAWidthInCh = query => feature => not(asksAContainer(query)) && readableIn(query)(feature)
+  && not(asksTheHeight(feature)) && /[\d.]ch\b/.test(feature);
+
+/**
+ * @param {import('postcss').AtRule} query
+ * @returns {(feature: string) => boolean}
+ */
 const isAHeightInTextSize = query => feature => not(asksAContainer(query)) && readableIn(query)(feature)
   && asksTheHeight(feature) && lengthInTextSize.test(feature);
 
@@ -288,7 +298,8 @@ const measuresIn = feature => maybe(feature.match(summedBreakpoint))
  * @returns {string[]}
  */
 const breakpointFeaturesIn = query => sizeFeaturesIn(query).filter(readableIn(query))
-  .filter(feature => not(isAWidthInPx(query)(feature) || isAHeightInTextSize(query)(feature)));
+  .filter(feature => not(isAWidthInPx(query)(feature) || isAWidthInCh(query)(feature)
+    || isAHeightInTextSize(query)(feature)));
 
 /** @type {import('stylelint').Rule} */
 const namedBreakpointsRule = (primary, {
@@ -317,6 +328,9 @@ const namedBreakpointsRule = (primary, {
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   queries.forEach(query => sizeFeaturesIn(query).filter(isAWidthInPx(query))
     .map(feature => namedBreakpointsMessages.widthInPx(feature, pxAsEm(feature)))
+    .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
+  queries.forEach(query => sizeFeaturesIn(query).filter(isAWidthInCh(query))
+    .map(namedBreakpointsMessages.widthInCh)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   queries.forEach(query => sizeFeaturesIn(query).filter(isAHeightInTextSize(query))
     .map(feature => namedBreakpointsMessages.heightInTextSize(feature, unitOf(feature),
