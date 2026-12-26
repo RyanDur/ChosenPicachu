@@ -229,6 +229,21 @@ describe('the focus when a challenge leaves', () => {
     await waitFor(async () => expect(await challengesWaiting.button('Accept', 'iris_mori')).toHaveFocus());
   });
 
+  test('should go on again when the next challenge leaves too, for a player still in another window', async () => {
+    const {stream, page} = await isChallenged();
+    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
+    stream.sends(sentChallenges.waiting({id: 'cccccccc', from: 'tom_vale'}));
+    await challengesWaiting.card('tom_vale');
+    await tabbing.to(await challengesWaiting.button('Accept'));
+    page.losesTheReaderToAnotherWindow();
+    stream.sends(sentChallenges.canceled());
+    await waitFor(async () => expect(await challengesWaiting.button('Accept', 'iris_mori')).toHaveFocus());
+
+    stream.sends(sentChallenges.canceled({id: 'bbbbbbbb'}));
+
+    await waitFor(async () => expect(await challengesWaiting.button('Accept', 'tom_vale')).toHaveFocus());
+  });
+
   test('should stay where the player took it when the next challenge leaves too', async () => {
     const {stream, accepting} = await accepts();
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));

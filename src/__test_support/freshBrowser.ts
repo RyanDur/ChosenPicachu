@@ -1,3 +1,4 @@
+import {onTestFinished} from 'vitest';
 import {maybe, not} from '@ryandur/sand';
 import {store} from '@components/store';
 import {type Page, phoneQuery} from '@page/thePage';
@@ -83,6 +84,15 @@ const joins = (heard: readonly Hearing[], hearing: Hearing): readonly Hearing[] 
 const tells = (listener: EventListenerOrEventListenerObject, event: Event): void =>
   typeof listener === 'function' ? listener(event) : listener.handleEvent(event);
 
+const focusEvents = ['focus', 'focusin', 'blur', 'focusout'];
+
+const goesUnheard = (event: Event): void => event.stopImmediatePropagation();
+
+const hearsNoFocusEvents = (): void => focusEvents.forEach(type => window.addEventListener(type, goesUnheard, true));
+
+const hearsFocusEventsAgain = (): void =>
+  focusEvents.forEach(type => window.removeEventListener(type, goesUnheard, true));
+
 export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
   const kept = nothingKept();
   const heard = store<readonly Hearing[], readonly Hearing[]>({slice: {initial: [], reduce: (_, next) => next}});
@@ -125,11 +135,16 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
           queueMicrotask(() => tellsTheTabs(itself => itself === tab, new PopStateEvent('popstate')));
         },
         origin,
-        // a browser blurs what holds focus when the reader goes to another window, and its document still names it
+        // a browser blurs what holds focus when the reader goes to another window, and its document still names it;
+        // focus given while they are away moves with no event until they are back
         losesTheReaderToAnotherWindow: () => {
           const focused = window.document.activeElement;
           heldWhileAway.dispatch(focused);
-          if (focused instanceof HTMLElement) queueMicrotask(() => focused.blur());
+          queueMicrotask(() => {
+            if (focused instanceof HTMLElement) focused.blur();
+            hearsNoFocusEvents();
+          });
+          onTestFinished(hearsFocusEventsAgain);
         },
         document: {
           get activeElement() {

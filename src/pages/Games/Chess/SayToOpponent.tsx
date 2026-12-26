@@ -10,7 +10,7 @@ const longestLine = 140;
 export const SayToOpponent: FC = () => {
   const id = useId();
   const {chatHeading} = useChessGame();
-  const watched = useFocusHandedOn(chatHeading.takesTheFocus);
+  const {watched} = useFocusHandedOn(chatHeading.takesTheFocus);
   const {typed, sendWaits, notSaid, types, says} = useTheLine();
   const sends = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
