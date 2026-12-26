@@ -39,20 +39,14 @@ describe('the phone query a script reads', () => {
 });
 
 describe('the picture sizes a sizes attribute reads', () => {
-  it('should ask the gallery its narrow short window first', () => {
-    expect(pictureSizes.inTheGallery.startsWith(`${windowQueries.narrowWindow} and ${windowQueries.shortWindow} 50vw, `))
-      .toBe(true);
-  });
-
-  it('should ask the gallery its narrow window', () => {
-    expect(pictureSizes.inTheGallery).toContain(`, ${windowQueries.narrowWindow} 100vw`);
-  });
-
-  it('should ask the gallery its two columns where there are no gutters', () => {
-    expect(pictureSizes.inTheGallery).toContain(`${windowQueries.noGutters} 50vw`);
+  it('should ask the gallery its narrow short window, its narrow window, then its columns with no gutters, in that order', () => {
+    expect(pictureSizes.inTheGallery).toBe(
+      `${windowQueries.narrowWindow} and ${windowQueries.shortWindow} 50vw, ${windowQueries.narrowWindow} 100vw, `
+      + `${windowQueries.noGutters} 50vw, 25vw`
+    );
   });
 
   it('should ask a piece on its own page its narrow window', () => {
-    expect(pictureSizes.onItsOwnPage).toContain(`${windowQueries.narrowWindow} 100vw`);
+    expect(pictureSizes.onItsOwnPage).toBe(`${windowQueries.narrowWindow} 100vw, 70vw`);
   });
 });
