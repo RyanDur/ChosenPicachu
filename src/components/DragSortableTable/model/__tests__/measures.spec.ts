@@ -11,6 +11,25 @@ const measuredHeaders = () => {
 };
 
 describe('the measures of a table', () => {
+  it('gives each column the width its header reported last', () => {
+    const sizes = measuredHeaders();
+    sizes.dispatch(measures.ofHeader({column: 'vwap', size: {width: 140, padded: 20, borders: 2}}));
+
+    expect(measures.columnWidths(sizes.state, order)).toEqual({trades: 300, vwap: 140});
+  });
+
+  it('gives each row the height it reported, in the order the rows stand', () => {
+    const sizes = measures.store();
+    sizes.dispatch(measures.ofRowHeader({column: 'lookback', row: 'minute', paddingBefore: 14, height: 40}));
+    sizes.dispatch(measures.ofRowHeader({column: 'lookback', row: 'session', paddingBefore: 14, height: 56}));
+
+    expect(Object.entries(measures.rowHeights(sizes.state, ['session', 'minute']))).toEqual([['session', 56], ['minute', 40]]);
+  });
+
+  it('gives a row that has not reported no height', () => {
+    expect(measures.rowHeights(measures.none, ['minute'])).toEqual({minute: 0});
+  });
+
   it('shares the table among its headers by their widths', () => {
     expect(measures.widths(measuredHeaders().state, order).orNull()).toEqual({trades: 75, vwap: 25});
   });
@@ -33,7 +52,7 @@ describe('the measures of a table', () => {
   it('floors a column at its row grip, the padding before it and the borders when they are wider than the buttons in the header', () => {
     const sizes = measuredHeaders();
     sizes.dispatch(measures.ofControl({column: 'trades', control: 'resize', width: 16}));
-    sizes.dispatch(measures.ofRowHeader({column: 'trades', paddingBefore: 14}));
+    sizes.dispatch(measures.ofRowHeader({column: 'trades', row: 'minute', paddingBefore: 14, height: 40}));
     sizes.dispatch(measures.ofRowGrip({column: 'trades', width: 44}));
 
     expect(measures.floors(sizes.state, order).map(floors => floors.trades).orNull()).toBe(15);

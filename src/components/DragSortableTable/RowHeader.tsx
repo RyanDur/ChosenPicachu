@@ -1,10 +1,11 @@
-import {ComponentProps, FC} from 'react';
+import {ComponentProps, FC, useCallback} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {useBodyEvents} from './useBodyEvents';
 import {useTableDispatch} from './useTableDispatch';
+import {useTableMeasures} from './useTableMeasures';
 import {useTableRead} from './useTableRead';
-import {Grab, Moving, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState, survey, looks, travel, lifting} from './model';
+import {Grab, Moving, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState, survey, looks, travel, lifting, measures} from './model';
 import {RowGrip} from './RowGrip';
 import {useSelfMeasured} from './useSelfMeasured';
 import {selfMeasures} from './measuring';
@@ -25,7 +26,9 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   const columnDrift = useTableRead(tableReads.driftOfColumn(column));
   const rowDrift = useTableRead(tableReads.driftOfRow(row));
   const settling = useTableRead(tableReads.settlingOfRowIn(row, standing));
-  const measuredCell = useSelfMeasured(selfMeasures.rowHeader, column);
+  const {measure, measured} = useTableMeasures();
+  const measuredCell = useCallback((cell: HTMLTableCellElement) =>
+    selfMeasures.watched(cell, () => measure(selfMeasures.rowHeader({column, row}, cell))), [measure, column, row]);
   const measuredGrip = useSelfMeasured(selfMeasures.rowGrip, column);
   const seat = columnSeat.or(() => rowSeat);
   const drift = columnDrift.or(() => rowDrift);
@@ -67,7 +70,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
     <RowGrip position={position} ref={measuredGrip}
       onPointerDown={lifting.row(() => order, () => standing, lift)}
       {...travel.whileHeld(drag, moved, release)}
-      onKeyDown={arrows.row(row, () => standing, {
+      onKeyDown={arrows.row(row, () => standing, () => measures.rowHeights(measured(), standing), {
         nudged: ({to, heights}) => nudged(to, heights),
         moved: ({to}) => arrived(to)
       })}/>

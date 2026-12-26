@@ -3,6 +3,7 @@ import {maybe} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {useHeaderEvents} from './useHeaderEvents';
 import {useTableDispatch} from './useTableDispatch';
+import {useTableMeasures} from './useTableMeasures';
 import {useTableNow} from './useTableNow';
 import {useTableRead} from './useTableRead';
 import {useSelfMeasured} from './useSelfMeasured';
@@ -14,6 +15,7 @@ import {
   Grab,
   lifting,
   looks,
+  measures,
   Moving,
   PixelSizes,
   shares,
@@ -49,6 +51,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const settling = useTableRead(tableReads.settlingOfColumnIn(column, order));
   const travels = useTableRead(tableReads.columnTravels(column));
   const movable = useHydrated() && travels;
+  const {measured} = useTableMeasures();
   const measuredHeader = useSelfMeasured(selfMeasures.header, column);
 
   const landed = (landing: readonly string[]): void => {
@@ -91,10 +94,8 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     tabIndex={movable ? 0 : undefined}
     onPointerDown={movable ? lifting.column(column, () => order, () => standing, lift) : undefined}
     {...travel.whileHeld(drag, moved, release)}
-    onKeyDown={movable ? arrows.column(column, () => order, ({
-      to,
-      widths
-    }) => walkedTo(to, widths)) : undefined}
+    onKeyDown={movable ? arrows.column(column, () => order, () => measures.columnWidths(measured(), order),
+      ({to, widths}) => walkedTo(to, widths)) : undefined}
     onAnimationEnd={() => dispatch(tableActions.settled({carry: {type: 'column', held: column}}))}
     style={{
       '--share': width.map(shares.width).orElse(undefined),
