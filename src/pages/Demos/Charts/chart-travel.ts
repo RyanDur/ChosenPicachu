@@ -48,7 +48,7 @@ const isLanding = (travel: ChartTravelState, desk: string): boolean =>
   stillLanding(travel, desk).map(() => true).orElse(false);
 
 const inMotion = (travel: ChartTravelState, desk: string): boolean =>
-  travel.aloft.map(() => true).orElse(false) || isLanding(travel, desk);
+  liftedFrom(travel, desk).map(() => true).orElse(false) || isLanding(travel, desk);
 
 const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, desk: string): readonly Item[] =>
   moveOf(travel, desk).or(() => stillLanding(travel, desk)).map(({from, to}) => {

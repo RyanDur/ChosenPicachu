@@ -166,6 +166,10 @@ describe('the desk', () => {
     expect(chartTravel.inMotion(dropped, deskBeforeTheDrop)).toBe(true);
   });
 
+  test('is at rest when the desk changed under the carry', () => {
+    expect(chartTravel.inMotion(carriedTwoDown, deskChangedUnderTheCarry)).toBe(false);
+  });
+
   test('is at rest once the address has taken the move', () => {
     expect(chartTravel.inMotion(dropped, 'pie,candles,price')).toBe(false);
   });
