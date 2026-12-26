@@ -250,6 +250,13 @@ const isAWidthInPx = query => feature => not(asksAContainer(query)) && readableI
 const isAHeightInTextSize = query => feature => not(asksAContainer(query)) && readableIn(query)(feature)
   && asksTheHeight(feature) && lengthInTextSize.test(feature);
 
+/**
+ * @param {import('postcss').AtRule} query
+ * @returns {(feature: string) => string}
+ */
+const inItsNamedUnit = query => feature => isAWidthInPx(query)(feature) ? pxAsEm(feature)
+  : isAHeightInTextSize(query)(feature) ? emAsPx(feature) : feature;
+
 const importedSheet = /^\s*(?:url\([^)]*\)|"[^"]*"|'[^']*')/i;
 const importConditions = /(?:layer|supports)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\blayer\b/gi;
 
@@ -334,7 +341,8 @@ const namedBreakpointsRule = (primary, {
   mediaQueries.forEach(query => namesWrittenOut(mediaListOf(query), customMedia)
     .map(namedBreakpointsMessages.writtenOut)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
-  const broken = queries.flatMap(query => sizeFeaturesIn(query).filter(readableIn(query)).flatMap(measuresIn));
+  const broken = queries.flatMap(query => sizeFeaturesIn(query).filter(readableIn(query))
+    .flatMap(feature => [feature, inItsNamedUnit(query)(feature)]).flatMap(measuresIn));
   ownBreakpoints.filter(listed => not(broken.includes(listed))).forEach(listed =>
     stylelint.utils.report({
       ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.unused(listed)
