@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
-import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
+import {Choice, equalPillsLook, LegendLook, PillGlider} from '@components/PillGlider';
 import {ClockKind, clocks} from './clock';
 import {EachMoveClock} from './EachMoveClock';
 import {useNewGameClock} from './newGameClock';
@@ -32,7 +32,7 @@ export const ClockChoice: FC = () => {
       aria-labelledby={titleId}>
       <h4 className="clock-title serif sub-title bold" id={titleId}>Clock</h4>
       <LegendLook.Provider value="off-screen">
-        <PillGlider pills="equal" className="clock-kinds" label="The kind of clock" name="clock"
+        <PillGlider className={classes.of(equalPillsLook, 'clock-kinds')} label="The kind of clock" name="clock"
           choices={kinds} chosen={kind} onChosen={chosen => chooses({'games-clock': chosen})}/>
       </LegendLook.Provider>
       <section className="clock-body">
