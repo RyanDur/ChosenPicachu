@@ -20,8 +20,7 @@ const readByLocators = 'a journey reads the page through locators and web-first 
 const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
   .map(property => ({property, message: lookInAJourney}));
 const readsWithAReason = [
-  'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/cssSupport.ts', 'e2e/__test_support/drag-reads.ts',
-  'e2e/__test_support/dragover-heard.ts',
+  'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/drag-reads.ts', 'e2e/__test_support/dragover-heard.ts',
   'e2e/__test_support/frameOf.ts',
   'e2e/__test_support/hydration.ts',
   'e2e/__test_support/keyboard.ts',
@@ -237,9 +236,9 @@ const refsWithAReason = [
   // reasons (1) and (4): its sample calls show(), so its page does too, and it closes the dialog when the page
   // removes it
   'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx',
-  // reason (2): while the moves play, the card measures where its list, the list's head and the move shown are;
-  // no event hands it over as each move is played
-  'src/pages/Games/Chess/MovesCard.tsx'
+  // reason (2): as the move shown changes, the list measures where it, its head and that move's row are; no event
+  // hands them over when a game opens at a move or plays through its moves
+  'src/pages/Games/Chess/useListAtTheMoveShown.ts'
 ];
 
 const specsAndTheirSupport = ['**/__tests__/**', '**/__test_support/**'];
@@ -305,10 +304,7 @@ const lookupsWithAReason = [
 // the 2026-12-25 React-behavior pass: the site's code that still finds an element by a lookup or a walk through the
 // page, which the pass rebuilds with the element's own handler, state or context, or an allowed ref (Ryan, 2026-12-25,
 // "we should not have to use dom methods in react elements")
-const owedClassLookups = [
-  'src/pages/Games/Chess/movesInTheList.ts',
-  'src/pages/Games/Chess/useListFollowingSteps.ts'
-];
+const owedClassLookups = [];
 const owedReactLookups = [
   'src/components/DragSortableTable/model/arrows.ts',
   'src/components/DragSortableTable/model/lift.ts',
@@ -316,8 +312,6 @@ const owedReactLookups = [
   'src/feedback/Feedback.tsx',
   'src/pages/Demos/Charts/ChartDesk.tsx',
   'src/pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge.tsx',
-  'src/pages/Games/Chess/movesInTheList.ts',
-  'src/pages/Games/Chess/useListFollowingSteps.ts',
   'src/pages/Users/UsersTable/UserMenu.tsx'
 ];
 

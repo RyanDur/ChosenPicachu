@@ -28,7 +28,7 @@ export const StepsAndPlay: FC = () => {
   return <>
     {arrows.map(({name, title, to, drawn}) => {
       const destination = to(moveShown, last);
-      return <button key={name} type="button" value={destination} aria-label={name} title={title}
+      return <button key={name} type="button" aria-label={name} title={title}
         className="move-arrow card club-outlined club-dimmable rounded-corners attentive reachable"
         aria-disabled={destination === moveShown && not(playing)} onClick={() => goTo(destination)}>
         <svg className={stepLook} viewBox="0 0 24 24" aria-hidden="true"><path d={drawn}/></svg>

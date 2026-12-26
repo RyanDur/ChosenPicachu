@@ -15,7 +15,6 @@ import {MovesCard} from './MovesCard';
 import {GameChat} from './GameChat';
 import {gameDetailsId} from './gameDetailsId';
 import {chessPlaces} from './chessPlaces';
-import {useListFollowingSteps} from './useListFollowingSteps';
 import './GameDetails.css';
 import './ChessGame.css';
 
@@ -24,7 +23,6 @@ const standingOf = ({moves, ending}: Game): string =>
 
 export const ChessGame: FC = () => {
   const {kind, played, heard, focusOnTheBoard, region, dispatch} = useChessGame();
-  const followsTheStep = useListFollowingSteps();
   const takesTheMoveBack = (): void => {
     maybe(played.promoting).map(({from}) => {
       dispatch(game.letGo());
@@ -32,8 +30,7 @@ export const ChessGame: FC = () => {
     });
   };
   return <section ref={region.keeps} className={classes.of('chess-game', gameSetUp.namesAround(kind))}
-    id={chessPlaces.gameRegion} tabIndex={-1} aria-label={gameSetUp.gameNamed(kind)}
-    onClick={followsTheStep} onChange={followsTheStep}>
+    id={chessPlaces.gameRegion} tabIndex={-1} aria-label={gameSetUp.gameNamed(kind)}>
     <ChessSides/>
     <ChessBoard/>
     <StepThroughTheGame/>

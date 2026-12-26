@@ -49,8 +49,6 @@
     @media (pointer: coarse) { padding-block: 0; }
   }
 
-  .move-written:has(> [aria-current="step"]) { scroll-initial-target: nearest; }
-
   .moves-listed > :first-child { --words-beside: block-end; }
 
   .move-written + .move-written { --words-along: span-inline-start; }
