@@ -6,6 +6,7 @@ import {useSettledAt} from '@navigation/settled';
 import {useIsPhone} from '@page';
 import {asked} from '../asked';
 import {chessPlaces} from '../chessPlaces';
+import {useNewGame} from '../useNewGame';
 import {useWrittenOnceStill} from '../useWrittenOnceStill';
 import {playersOnLichess, usePlayer, WhyNoFriends, WhyNotFollowed, WhyNotKnown} from '../lichess';
 import {friendPages} from './friendPages';
@@ -55,7 +56,8 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const listed = friendsKnown.listedIn(known);
   const mayRead = friendsPermission('follow:read') === 'given';
   const mayAsk = isShown && mayRead;
-  const mayAskForTheList = mayRead && (isShown || known.timesWanted > 0);
+  const {friend: named} = useNewGame();
+  const mayAskForTheList = mayRead && (isShown || known.timesWanted > 0 || has(named.trim()));
   const location = useLocation();
   const {key: visit} = location;
   const settledAt = useSettledAt();

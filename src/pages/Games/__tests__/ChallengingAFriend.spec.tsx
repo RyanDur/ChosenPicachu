@@ -355,6 +355,19 @@ describe('challenging a friend from the New game card', () => {
     expect(asked).toEqual([]);
   });
 
+  test('should turn away a name off the player’s list that a link names, before the field is focused', async () => {
+    const asked = lichessChallenge.refusedAt(lichess, 429);
+    followedPlayers.areAt([followedPlayers.someone('tom_vale', 1611)]);
+    await signedInAt(`${Paths.games}?games-friend=nobody_here`);
+    await waitFor(async () => expect(await newGame.suggested()).toEqual(['tom_vale']));
+
+    await newGame.challenges();
+
+    expect(await newGame.says('nobody_here is not in your list. Follow them on the Friends tab first.'))
+      .toBeVisible();
+    expect(asked).toEqual([]);
+  });
+
   test('should look up a name challenged while the player’s list is still coming', async () => {
     const {next} = followedPlayers.areHeld();
     lichessChallenge.refusedAt(lichess, 400);
