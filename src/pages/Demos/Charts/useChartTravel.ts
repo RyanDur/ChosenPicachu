@@ -9,19 +9,19 @@ import {chartTravelChange} from './chart-travel-change';
 
 type Travel = {
   seats: number;
-  desk: string;
+  charts: string;
   onMovedByKey: (from: number, to: number) => void;
   onCarried: (from: number, to: number) => void;
   onPlaced: (from: number, to: number) => void;
   onRemoved: (at: number, pressed: Element) => void;
 };
 
-export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, onRemoved}: Travel) => {
+export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced, onRemoved}: Travel) => {
   const [carry, dispatch] = useReducer(chartTravel.reduce, chartTravel.initial);
   const {armed, pointerYAtLastSeat, heldHeight, pushed, seated, placed, landing} = carry;
   const seatings = seated.map(({count}) => count).orElse(0);
   const tellsTheSeat = useEffectEvent(() =>
-    seated.map(({to}) => chartTravel.liftedFrom(carry, desk).map(from => onCarried(from, to))));
+    seated.map(({to}) => chartTravel.liftedFrom(carry, charts).map(from => onCarried(from, to))));
   useLayoutEffect(() => {
     tellsTheSeat();
   }, [seatings]);
@@ -39,10 +39,10 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
     landsTheMove();
   }, [visit]);
 
-  const arranged = <Item>(items: readonly Item[]): readonly Item[] => chartTravel.arranged(items, carry, desk);
+  const arranged = <Item>(items: readonly Item[]): readonly Item[] => chartTravel.arranged(items, carry, charts);
 
   const unlessInMotion = <Args extends readonly unknown[]>(write: (...args: Args) => void) => (...args: Args): void => {
-    if (not(chartTravel.inMotion(carry, desk))) write(...args);
+    if (not(chartTravel.inMotion(carry, charts))) write(...args);
   };
   const movedByKey = unlessInMotion(onMovedByKey);
   const removedByKey = unlessInMotion(onRemoved);
@@ -54,7 +54,7 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
   const disarm = () => dispatch(chartTravelChange.disarmed());
 
   const dress = (at: number) => classes.of('chart-place', 'focal-ringed',
-    chartTravel.heldAt(carry, desk).map(held => held === at).orElse(false) && 'hide',
+    chartTravel.heldAt(carry, charts).map(held => held === at).orElse(false) && 'hide',
     pushed[at] && 'chart-pushed',
     pushed[at] === 'up' && 'upward',
     pushed[at] === 'down' && 'downward');
@@ -62,13 +62,13 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
   const lift = (at: number) => (event: DragEvent<HTMLElement>) => {
     event.dataTransfer.effectAllowed = 'move';
     const {height} = event.currentTarget.getBoundingClientRect();
-    dispatch(chartTravelChange.lifted({at, pointer: event.pageY, height, desk}));
+    dispatch(chartTravelChange.lifted({at, pointer: event.pageY, height, charts}));
   };
 
   const travel = (event: DragEvent<HTMLElement>) => {
     event.preventDefault();
     event.dataTransfer.dropEffect = 'move';
-    chartTravel.heldAt(carry, desk).map(held => {
+    chartTravel.heldAt(carry, charts).map(held => {
       const pointer = event.pageY;
       const to = crossing.strayedTo(pointer, pointerYAtLastSeat, heldHeight / 3, held);
       if (to === held || to < 0 || to >= seats) {
@@ -79,7 +79,7 @@ export const useChartTravel = ({seats, desk, onMovedByKey, onCarried, onPlaced, 
     });
   };
 
-  const release = () => dispatch(chartTravelChange.released({desk}));
+  const release = () => dispatch(chartTravelChange.released({charts}));
 
   const keys = (at: number) => (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {

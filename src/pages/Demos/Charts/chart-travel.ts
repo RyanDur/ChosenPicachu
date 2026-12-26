@@ -10,9 +10,9 @@ export type Placing = {readonly from: number; readonly to: number; readonly coun
 
 type Move = {readonly from: number; readonly to: number};
 
-type Lift = {readonly from: number; readonly on: string};
+type Lift = {readonly from: number; readonly onCharts: string};
 
-type Landing = Move & {readonly on: string};
+type Landing = Move & {readonly onCharts: string};
 
 export type ChartTravelState = {
   readonly armed: Maybe<number>;
@@ -35,26 +35,27 @@ const atRest = (pushed: Pushed, at: number): boolean => not(has(pushed[at]));
 
 const stillAt = (aloft: Maybe<number>, held: number): boolean => aloft.map(at => at === held).orElse(false);
 
-const liftedFrom = ({lift}: ChartTravelState, desk: string): Maybe<number> =>
-  lift.mBind(({from, on}) => on === desk ? some(from) : nothing());
+const liftedFrom = ({lift}: ChartTravelState, charts: string): Maybe<number> =>
+  lift.mBind(({from, onCharts}) => onCharts === charts ? some(from) : nothing());
 
-const heldAt = (travel: ChartTravelState, desk: string): Maybe<number> =>
-  liftedFrom(travel, desk).mBind(() => travel.aloft);
+const heldAt = (travel: ChartTravelState, charts: string): Maybe<number> =>
+  liftedFrom(travel, charts).mBind(() => travel.aloft);
 
-const moveOf = (travel: ChartTravelState, desk: string): Maybe<Move> =>
-  liftedFrom(travel, desk).mBind(from => heldAt(travel, desk).mBind(to => from === to ? nothing() : some({from, to})));
+const moveOf = (travel: ChartTravelState, charts: string): Maybe<Move> =>
+  liftedFrom(travel, charts).mBind(from =>
+    heldAt(travel, charts).mBind(to => from === to ? nothing() : some({from, to})));
 
-const stillLanding = ({landing}: ChartTravelState, desk: string): Maybe<Move> =>
-  landing.mBind(({on, ...move}) => on === desk ? some(move) : nothing());
+const stillLanding = ({landing}: ChartTravelState, charts: string): Maybe<Move> =>
+  landing.mBind(({onCharts, ...move}) => onCharts === charts ? some(move) : nothing());
 
-const isLanding = (travel: ChartTravelState, desk: string): boolean =>
-  stillLanding(travel, desk).map(() => true).orElse(false);
+const isLanding = (travel: ChartTravelState, charts: string): boolean =>
+  stillLanding(travel, charts).map(() => true).orElse(false);
 
-const inMotion = (travel: ChartTravelState, desk: string): boolean =>
-  heldAt(travel, desk).map(() => true).orElse(false) || isLanding(travel, desk);
+const inMotion = (travel: ChartTravelState, charts: string): boolean =>
+  heldAt(travel, charts).map(() => true).orElse(false) || isLanding(travel, charts);
 
-const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, desk: string): readonly Item[] =>
-  moveOf(travel, desk).or(() => stillLanding(travel, desk)).map(({from, to}) => {
+const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, charts: string): readonly Item[] =>
+  moveOf(travel, charts).or(() => stillLanding(travel, charts)).map(({from, to}) => {
     const others = items.filter((_, at) => at !== from);
     return [...others.slice(0, to), items[from], ...others.slice(to)];
   }).orElse(items);
@@ -62,8 +63,11 @@ const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, desk: 
 const reduce = reducers.from<ChartTravelState, ChartTravelChange>({
   armed: (travel, {at}): ChartTravelState => ({...travel, armed: some(at)}),
   disarmed: (travel): ChartTravelState => ({...travel, armed: nothing()}),
-  lifted: (travel, {at, pointer, height, desk}): ChartTravelState => isLanding(travel, desk) ? travel
-    : {...travel, pointerYAtLastSeat: pointer, heldHeight: height, aloft: some(at), lift: some({from: at, on: desk})},
+  lifted: (travel, {at, pointer, height, charts}): ChartTravelState => isLanding(travel, charts) ? travel
+    : {
+      ...travel, pointerYAtLastSeat: pointer, heldHeight: height, aloft: some(at),
+      lift: some({from: at, onCharts: charts})
+    },
   swapped: (travel, {held, to, pointer}): ChartTravelState =>
     stillAt(travel.aloft, held) && atRest(travel.pushed, to) ? {
       ...travel,
@@ -72,14 +76,14 @@ const reduce = reducers.from<ChartTravelState, ChartTravelChange>({
       aloft: some(to),
       seated: some({to, count: travel.seated.map(({count}) => count).orElse(0) + 1})
     } : travel,
-  released: (travel, {desk}): ChartTravelState => ({
+  released: (travel, {charts}): ChartTravelState => ({
     ...travel,
     aloft: nothing(),
     lift: nothing(),
     armed: nothing(),
-    placed: moveOf(travel, desk).map(({from, to}) =>
+    placed: moveOf(travel, charts).map(({from, to}) =>
       some({from, to, count: travel.placed.map(({count}) => count).orElse(0) + 1})).orElse(travel.placed),
-    landing: moveOf(travel, desk).map(move => some({...move, on: desk})).orElse(travel.landing)
+    landing: moveOf(travel, charts).map(move => some({...move, onCharts: charts})).orElse(travel.landing)
   }),
   landed: (travel): ChartTravelState => ({...travel, landing: nothing()}),
   settled: (travel, {at}): ChartTravelState => atRest(travel.pushed, at) ? travel : {...travel, pushed: {}}
@@ -88,11 +92,11 @@ const reduce = reducers.from<ChartTravelState, ChartTravelChange>({
 type ChartTravelModule = {
   initial: ChartTravelState;
   reduce: (travel: ChartTravelState, change: ChartTravelChange) => ChartTravelState;
-  arranged: <Item>(items: readonly Item[], travel: ChartTravelState, desk: string) => readonly Item[];
-  liftedFrom: (travel: ChartTravelState, desk: string) => Maybe<number>;
-  heldAt: (travel: ChartTravelState, desk: string) => Maybe<number>;
-  isLanding: (travel: ChartTravelState, desk: string) => boolean;
-  inMotion: (travel: ChartTravelState, desk: string) => boolean;
+  arranged: <Item>(items: readonly Item[], travel: ChartTravelState, charts: string) => readonly Item[];
+  liftedFrom: (travel: ChartTravelState, charts: string) => Maybe<number>;
+  heldAt: (travel: ChartTravelState, charts: string) => Maybe<number>;
+  isLanding: (travel: ChartTravelState, charts: string) => boolean;
+  inMotion: (travel: ChartTravelState, charts: string) => boolean;
 };
 
 export const chartTravel: ChartTravelModule = {initial, reduce, arranged, liftedFrom, heldAt, isLanding, inMotion};
