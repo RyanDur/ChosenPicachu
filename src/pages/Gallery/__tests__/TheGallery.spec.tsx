@@ -350,6 +350,19 @@ describe('The gallery.', () => {
     expect(galleryPage.pageInSettings()).toBeInvalid();
   });
 
+  test('a page past the last of the old size is taken in the gallery settings while the museum answers for the new size', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+    await galleryWall.framesAppear();
+    heldAICAllArtResponse(aicArtResponse, {limit: 4, page: 1});
+    await galleryPage.sizeInSettings(4);
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=4'));
+
+    await galleryPage.typePageInSettings('200');
+
+    expect(galleryPage.pageInSettings()).toBeValid();
+  });
+
   test('a museum whose pictures are refused is not offered in the gallery settings', async () => {
     setupAICAllArtResponse(aicArtResponse);
     refuseAICPictures();
