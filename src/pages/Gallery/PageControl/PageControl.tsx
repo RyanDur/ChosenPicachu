@@ -27,7 +27,7 @@ export const PageControl = () => {
     <label className="go-to-label control-label field next-approached bold" htmlFor={goTo}>Page</label>
     <input type="number"
       id={goTo}
-      defaultValue={pages.shown(page, pagination)}
+      defaultValue={pages.shown(page, size, pagination)}
       autoFocus={pageSends.refocuses(sends, 'page')}
       onFocus={() => dispatch(pageSends.focused({control: 'page'}))}
       onBlur={() => dispatch(pageSends.left())}

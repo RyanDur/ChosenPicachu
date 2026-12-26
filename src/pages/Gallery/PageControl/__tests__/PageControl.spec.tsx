@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
 import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {Paths} from '@navigation';
-import {setupAICEveryPage, galleryWall} from '@pages/Gallery/__test_support';
+import {heldAICAllArtResponse, setupAICEveryPage, galleryWall} from '@pages/Gallery/__test_support';
 import {pageControl} from '@pages/Gallery/PageControl/__test_support';
 
 describe('The page controls', () => {
@@ -121,6 +121,26 @@ describe('The page controls', () => {
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-page=3'));
     await waitFor(() => expect(pageControl.goButton()).toHaveFocus());
+  });
+
+  test('a smaller per page sent with a page past the old last page shows that page while the wall is asked and once it answers', async () => {
+    setupAICEveryPage(
+      {...aicArtResponse, pagination: {...aicArtResponse.pagination, total: 3000, limit: 30, total_pages: 100}});
+    const tenPerPageArrives = heldAICAllArtResponse(
+      {...aicArtResponse, pagination: {...aicArtResponse.pagination, total: 3000, limit: 10, total_pages: 300}},
+      {limit: 10, page: 200});
+    render(<TestApp at={`${Paths.artGallery}?gallery-size=30`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typeSize('10');
+    await pageControl.typePage('200');
+
+    await pageControl.sendWithEnter();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-page=200'));
+    expect(pageControl.pageField()).toHaveValue(200);
+    tenPerPageArrives();
+    await waitFor(() => expect(galleryWall.loadingSign()).not.toBeInTheDocument());
+    expect(pageControl.pageField()).toHaveValue(200);
   });
 
   describe('changing the number of elements', () => {
