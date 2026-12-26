@@ -506,7 +506,7 @@ index d020e3c..a1b38fa 100644
  module.exports = {
    implementation: HTMLDialogElementImpl
 diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
-index aa91a74..07c8343 100644
+index aa91a74..cf66e51 100644
 --- a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
 +++ b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
 @@ -1,8 +1,10 @@
@@ -520,7 +520,7 @@ index aa91a74..07c8343 100644
  const ElementInternals = require("../../../generated/idl/ElementInternals");
  const ElementCSSInlineStyleImpl = require("../css/ElementCSSInlineStyle-impl").implementation;
  const GlobalEventHandlersImpl = require("./GlobalEventHandlers-impl").implementation;
-@@ -66,6 +68,84 @@ class HTMLElementImpl extends ElementImpl {
+@@ -66,6 +68,83 @@ class HTMLElementImpl extends ElementImpl {
      }
    }
  
@@ -540,7 +540,6 @@ index aa91a74..07c8343 100644
 +    this._setPopoverShowing(false);
 +  }
 +
-+  // the site always says which way, so the specs have only the forced toggle
 +  togglePopover(force) {
 +    if (typeof force !== "boolean") {
 +      throw new TypeError("togglePopover is patched in for a forced toggle only");
