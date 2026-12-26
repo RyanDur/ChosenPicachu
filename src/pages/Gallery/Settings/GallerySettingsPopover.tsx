@@ -14,8 +14,7 @@ import {settingsFields} from './settingsFields';
 import {useLeftForThePage} from './useLeftForThePage';
 import {useGalleryAddress} from './useGalleryAddress';
 
-// WebKit ends a composition before the keydown of the Enter that confirms it,
-// so only that keydown's keyCode, 229, marks it
+// noinspection JSDeprecatedSymbols: WebKit ends a composition before Enter's keydown; only keyCode 229 marks it
 const confirmsAComposition = ({nativeEvent, keyCode}: KeyboardEvent<HTMLInputElement>): boolean =>
   nativeEvent.isComposing || keyCode === 229;
 
