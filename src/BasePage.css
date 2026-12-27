@@ -551,6 +551,10 @@
 .stick-to-bottom {
   position: sticky;
   bottom: 0;
+
+  @media (--few-lines-tall) {
+    position: static;
+  }
 }
 
 .menu-button {
