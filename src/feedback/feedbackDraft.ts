@@ -34,6 +34,9 @@ const sendingOnOpening = ({sending}: Draft): Sending => unions.someCaseOf(sendin
 }).orElse({type: 'writing'});
 const readOnOpening = ({sentNote}: Draft): SentNote => sentNote.type === 'unread' ? {type: 'read', url: sentNote.url} : {type: 'none'};
 
+const withNoThread = (draft: Draft, key: string): Draft =>
+  aboutPage(draft, key) ? {...draft, thread: github.discussions} : draft;
+
 const reduce = reducers.from<Draft, FeedbackChange>({
   opened: (draft, {key}): Draft => ({
     ...draft,
@@ -43,7 +46,8 @@ const reduce = reducers.from<Draft, FeedbackChange>({
     sentNote: readOnOpening(draft)
   }),
   threadFound: (draft, {key, url}): Draft => aboutPage(draft, key) ? {...draft, thread: url} : draft,
-  threadNotFound: (draft, {key}): Draft => aboutPage(draft, key) ? {...draft, thread: github.discussions} : draft,
+  threadNotFound: (draft, {key}): Draft => withNoThread(draft, key),
+  threadLookupFailed: (draft, {key}): Draft => withNoThread(draft, key),
   wordsEdited: (draft, {words}): Draft => ({...draft, words}),
   reachEdited: (draft, {reach}): Draft => ({...draft, reach}),
   noteSubmitted: (draft): Draft =>
