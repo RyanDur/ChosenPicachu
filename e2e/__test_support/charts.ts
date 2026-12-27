@@ -40,7 +40,9 @@ export const chartsPage = (page: Page) => {
   const periodMenu = page.getByLabel('price period by');
   const seat = (region: string): Locator => page.getByRole('listitem').filter({has: page.getByRole('region', {name: region, exact: true})});
   const report = page.getByRole('status', {name: 'The desk report, which a screen reader announces:'});
-  const carryByTheGrip = async (region: string): Promise<{downBy: (heights: number) => Promise<void>}> => {
+  const carryByTheGrip = async (
+    region: string
+  ): Promise<{toHeightsBelowThePress: (heights: number) => Promise<void>}> => {
     const chart = seat(region);
     await chart.hover();
     const noGrip = `the ${region} chart has no grip`;
@@ -53,7 +55,7 @@ export const chartsPage = (page: Page) => {
     await page.mouse.down();
     await page.mouse.move(x, pressedAt + 10, {steps: 5});
     return {
-      downBy: async (heights: number): Promise<void> => {
+      toHeightsBelowThePress: async (heights: number): Promise<void> => {
         const y = pressedAt + box.height * heights;
         await page.mouse.move(x, y);
         // WebKit sends a move onto another element as a dragenter alone, and the dragover only with the next move
