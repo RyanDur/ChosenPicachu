@@ -38,6 +38,17 @@ describe('viewing a piece', () => {
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.artGallery}$`)));
   });
 
+  test('an empty search sent from the header with nothing to clear keeps the reader on the piece', async () => {
+    setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
+    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Source.AIC}&gallery-page=40`}/>);
+    await waitFor(() => expect(piecePage.title()).toHaveTextContent(pieceResponse.data.title));
+
+    await searchPage.bar.submit();
+
+    expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.artGallery}${pieceResponse.data.id}$`));
+    expect(appAddress.search()).toHaveTextContent('gallery-page=40');
+  });
+
   test('a reset of the header’s search over words never sent keeps the page the reader came from', async () => {
     setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
     render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Source.AIC}&gallery-page=40`}/>);

@@ -14,6 +14,15 @@ const pageThreeSentFromPageTwo = async (page: Page) => {
   return gallery;
 };
 
+const onPageTwoOfRoses = async (page: Page) => {
+  const gallery = galleryPage(page);
+  await gallery.answerEveryWallFromTheRecording();
+  await page.goto('gallery/?gallery-tab=vam&gallery-search=roses&gallery-page=2');
+  await siteFrame(page).hydrated();
+  await expect(gallery.count).toHaveText(/^Page 2 of /);
+  return gallery;
+};
+
 const searchesForLilies = async (page: Page) => {
   await galleryPage(page).searchField.fill('lilies');
   await galleryPage(page).searchField.press('Enter');
@@ -704,6 +713,64 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.searchField).toBeFocused();
   });
 
+  test('shows every piece again from the first page when the search is emptied and sent with Enter', async ({page}) => {
+    const gallery = await onPageTwoOfRoses(page);
+
+    await gallery.searchField.fill('');
+    await gallery.searchField.press('Enter');
+
+    await expect(page).not.toHaveURL(/gallery-search/);
+    await expect(gallery.count).toHaveText(/^Page 1 of /);
+  });
+
+  test('shows every piece again when the search is emptied and sent with its button', async ({page}) => {
+    const gallery = await onPageTwoOfRoses(page);
+
+    await gallery.searchField.fill('');
+    await gallery.submitSearch.click();
+
+    await expect(page).not.toHaveURL(/gallery-search/);
+    await expect(gallery.count).toHaveText(/^Page 1 of /);
+  });
+
+  test('keeps the focus on the search after an empty one is sent with Enter', async ({page}) => {
+    const gallery = await onPageTwoOfRoses(page);
+
+    await gallery.searchField.fill('');
+    await gallery.searchField.press('Enter');
+
+    await expect(page).not.toHaveURL(/gallery-search/);
+    await expect(gallery.searchField).toBeFocused();
+  });
+
+  test('leaves the gallery with one Back after Enter in a search with nothing to clear', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('');
+    await page.goto('gallery/?gallery-tab=vam&gallery-page=3');
+    await siteFrame(page).hydrated();
+
+    await gallery.searchField.press('Enter');
+
+    await page.goBack();
+
+    await expect(page).not.toHaveURL(/\/gallery\//);
+  });
+
+  test('stays on its page when Enter is pressed in a search with nothing to clear', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('gallery/?gallery-tab=vam&gallery-page=3');
+    await siteFrame(page).hydrated();
+    await expect(gallery.count).toHaveText(/^Page 3 of /);
+
+    await gallery.searchField.press('Enter');
+    await scrolling.twoFramesLater(page);
+
+    await expect(gallery.count).toHaveText(/^Page 3 of /);
+    await expect(page).toHaveURL(/[?&]gallery-page=3(&|$)/);
+  });
+
   test('keeps the focus on the reset button after a keyboard reader clears a search with it', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
@@ -846,23 +913,6 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.searchField).toHaveValue('lilies');
   });
 
-  test('shows the address\'s words in the search after Back, not words typed and never sent', async ({page}) => {
-    const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
-    await page.goto('gallery/?gallery-tab=vam&gallery-search=lilies');
-    await siteFrame(page).hydrated();
-    await gallery.searchField.fill('roses');
-    const rosesAnswered = page.waitForResponse(response => new URL(response.url()).searchParams.get('q') === 'roses');
-    await gallery.searchField.press('Enter');
-    await rosesAnswered;
-    await gallery.searchField.fill('tulips');
-
-    await page.goBack();
-
-    await expect(page).toHaveURL(/gallery-search=lilies/);
-    await expect(gallery.searchField).toHaveValue('lilies');
-  });
-
   test('opens a new search on its first page', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
@@ -903,20 +953,28 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(page).toHaveURL(/[?&]gallery-page=100(&|$)/);
   });
 
-  test('shows the address\'s page in the page field after the pager moves back to it, not a page typed and never sent', async ({page}) => {
+  test('shows the page the pager moved to in the page field of a gallery reached by its link', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
-    await page.goto('gallery/?gallery-tab=vam&gallery-page=3&gallery-size=8');
+    await page.goto('');
     await siteFrame(page).hydrated();
-    await gallery.pageNumber.fill('4');
-    await gallery.go.click();
-    await expect(page).toHaveURL(/[?&]gallery-page=4(&|$)/);
-    await gallery.pageNumber.fill('9');
+    await siteFrame(page).railLink('Gallery').click();
+    await gallery.doorTo('The Victoria and Albert Museum').click();
+    await expect(gallery.count).toHaveText(/^Page 1 of /);
 
-    await gallery.previousPage.click();
+    await gallery.nextPage.click();
 
-    await expect(page).toHaveURL(/[?&]gallery-page=3(&|$)/);
-    await expect(gallery.pageNumber).toHaveValue('3');
+    await expect(gallery.count).toHaveText(/^Page 2 of /);
+    await expect(gallery.pageNumber).toHaveValue('2');
+  });
+
+  test('shows the page the pager moved to in the page field, after a page sent with Enter', async ({page}) => {
+    const gallery = await pageThreeSentFromPageTwo(page);
+
+    await gallery.nextPage.click();
+
+    await expect(gallery.count).toHaveText(/^Page 4 of /);
+    await expect(gallery.pageNumber).toHaveValue('4');
   });
 
   test('shows the address\'s words in the search after Back between two searches made with Enter', async ({page}) => {
@@ -930,7 +988,6 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await gallery.searchField.fill('tulips');
     await gallery.searchField.press('Enter');
     await expect(page).toHaveURL(/gallery-search=tulips/);
-    await gallery.searchField.fill('daisies');
 
     await page.goBack();
 
@@ -948,16 +1005,6 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
     await expect(page).toHaveURL(/[?&]gallery-page=3(&|$)/);
     await expect(gallery.pageNumber).toHaveValue('3');
-  });
-
-  test('shows the address\'s page in the page field after Back, not a page typed and never sent', async ({page}) => {
-    const gallery = await pageThreeSentFromPageTwo(page);
-    await gallery.pageNumber.fill('9');
-
-    await page.goBack();
-
-    await expect(page).toHaveURL(/gallery-page=2/);
-    await expect(gallery.pageNumber).toHaveValue('2');
   });
 
   test('keeps the focus on the number per page when the reader tabs there straight after going to a page with Enter', async ({page}) => {

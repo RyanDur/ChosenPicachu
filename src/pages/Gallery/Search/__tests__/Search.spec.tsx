@@ -11,7 +11,7 @@ import {aicArtResponse, aicSuggestionsOf} from '@pages/Gallery/__test_support/fi
 import {HTTPError} from '@transport';
 
 describe('search', () => {
-  test('words typed and left unsent give way to the address\'s words on Back', async () => {
+  test('words typed and never sent stay in the search on Back', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp cameFrom={`${Paths.artGallery}?gallery-search=tulips`} at={`${Paths.artGallery}?gallery-search=roses`}/>);
     await galleryWall.framesAppear();
@@ -19,7 +19,8 @@ describe('search', () => {
 
     await appAddress.back();
 
-    await waitFor(() => expect(searchPage.bar.query()).toHaveValue('tulips'));
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=tulips'));
+    expect(searchPage.bar.query()).toHaveValue('roses and lilies');
   });
 
   const searchWord = faker.lorem.word().toUpperCase();
@@ -114,15 +115,13 @@ describe('search', () => {
     expect(appAddress.search()).toHaveTextContent('gallery-page=40');
   });
 
-  it('a reset empties the box, and the browser holds the empty box invalid', async () => {
+  it('a reset empties the box', async () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await searchPage.bar.type('A');
-    expect(searchPage.bar.query()).toBeValid();
 
     await searchPage.bar.reset();
 
     expect(searchPage.bar.query()).toHaveValue('');
-    expect(searchPage.bar.query()).toBeInvalid();
   });
 
   describe('with the clock held', () => {

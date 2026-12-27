@@ -311,7 +311,7 @@ const lookupsWithAReason = [
   // the file whole
   'src/pages/Demos/Accordions/MeasuredPanel.tsx',
   // a send writes the page and size it sent back into the fields the reader typed in (a page past the end clamped, an
-  // empty size filled); the form keeps its key across its own send so the focus stays
+  // empty size filled)
   'src/pages/Gallery/PageControl/PageControl.tsx',
   // an arrow key moves the focus between number cells, and no attribute moves the focus to a cell; the walk stays
   // inside the table the key was pressed in
