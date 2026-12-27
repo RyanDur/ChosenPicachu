@@ -28,6 +28,9 @@ type RemovedBy = 'key' | 'press';
 
 type NextFocused = {readonly kind: ChartKind; readonly removedBy: RemovedBy};
 
+// for a key pressed after a mouse press, Firefox draws no focus ring unless it is asked to
+const focusOptions: Record<RemovedBy, FocusOptions> = {key: {focusVisible: true}, press: {}};
+
 const doorwayNames: Record<ChartKind, string> = {
   price: 'Draw the price line in part 1',
   candles: 'Draw the candles in part 1',
@@ -46,8 +49,7 @@ export const ChartDesk: FC = () => {
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
   const takesTheFocus = ({removedBy}: NextFocused) => (doorway: HTMLAnchorElement | null): void => {
     maybe(doorway).map(drawn => {
-      // for a key pressed after a mouse press, Firefox draws no focus ring unless it is asked to
-      drawn.focus(removedBy === 'key' ? {focusVisible: true} : undefined);
+      drawn.focus(focusOptions[removedBy]);
       setNextFocused(undefined);
     });
   };
