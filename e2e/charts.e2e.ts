@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, chartsPage, focusRing, hydration, scrolling, siteFrame} from './__test_support';
+import {boxOf, chartsPage, focusRing, hydration, scrolling, siteBars, siteFrame, wheel} from './__test_support';
 
 test('the price period menu stays hidden until the reader asks for it', async ({page}) => {
   const charts = chartsPage(page);
@@ -88,6 +88,27 @@ test('two quick presses of Delete remove two charts, and neither comes back', as
 
   await expect(charts.doorway('Pressure')).toBeFocused();
   await expect(page).toHaveURL(/\?demos-charts=pressure,pie$/);
+});
+
+test('deleting a chart the reader has scrolled out of view brings the next one into view', async ({page}) => {
+  const charts = chartsPage(page);
+  await page.setViewportSize({width: 1280, height: 800});
+  await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pressure,pie');
+  await siteFrame(page).hydrated();
+  await charts.doorway('Price line').focus();
+  await wheel.away(page, {
+    points: () => page.mouse.move(640, 700),
+    stillToScroll: async () => {
+      const [{y, height}, bars] = await Promise.all([boxOf(charts.doorway('Price line')), siteBars(page).edgeAbove()]);
+      return y + height + 100 - bars.at;
+    }
+  });
+
+  await page.keyboard.press('Delete');
+
+  await expect(charts.doorway('Candles')).toBeFocused();
+  await scrolling.documentAtRest(page);
+  expect(await siteBars(page).cover(charts.doorway('Candles'))).toBe(false);
 });
 
 const aPressOpensTheFirstPartBuildingIt = async (
