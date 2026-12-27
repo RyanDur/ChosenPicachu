@@ -6,6 +6,7 @@
 
   .feed-view {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--base);
     padding: var(--base) var(--base-x-2);
   }
@@ -20,5 +21,10 @@
     gap: var(--base-x-2);
     align-items: center;
     padding-block: var(--base);
+
+    @media (--few-words-wide) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0;
+    }
   }
 }

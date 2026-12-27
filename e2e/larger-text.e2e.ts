@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {boxOf, chartsPage, galleryPage, practicePage, readersText, scrolling, siteFrame} from './__test_support';
+import {boxOf, chartsPage, galleryPage, madeUpFeed, practicePage, readersText, scrolling, siteFrame} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -122,4 +122,13 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await siteFrame(page).hydrated();
 
   expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large finds what each message of the feed is under the message on a small phone', async ({page}) => {
+  const feed = madeUpFeed(page);
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/charts/open-a-socket/');
+  await siteFrame(page).hydrated();
+
+  expect(await feed.whatTheNewestIsStarts()).toBeGreaterThanOrEqual(await feed.newestMessageEnds());
 });
