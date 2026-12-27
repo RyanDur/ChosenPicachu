@@ -10,6 +10,7 @@ export const siteFrame = (page: Page) => {
     nav,
     pageWords: page.getByRole('main'),
     title,
+    header: page.getByRole('banner'),
     railLink,
     pageLinks: nav.getByRole('link'),
     linkInTheClosedMenu: (name: string): Locator => nav.getByRole('link', {name, exact: true, includeHidden: true}),
