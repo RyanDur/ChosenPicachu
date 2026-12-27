@@ -277,3 +277,16 @@ test('a reader whose browser text is half again as large reads the whole note un
 
   await expect(note).toBeInViewport({ratio: 0.99});
 });
+
+test('a reader whose browser text is half again as large opens a fuller story in the record on a small phone and has nothing to scroll to sideways', async ({page}) => {
+  const record = theRecord(page);
+  const moment = record.moment('Authors need control of the look');
+  await page.setViewportSize(smallPhone);
+  await page.goto('record/');
+  await siteFrame(page).hydrated();
+
+  await record.fullerStoryOf(moment).click();
+
+  await expect(record.fullerStoryTold(moment)).toBeVisible();
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
