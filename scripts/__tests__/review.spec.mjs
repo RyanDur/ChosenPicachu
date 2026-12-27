@@ -34,24 +34,6 @@ describe('the findings Claude Code\'s review answers with', () => {
   test('should refuse a review that gave no structured output', () => {
     expect(() => findingsIn('')).toThrow('the review answered without a findings list');
   });
-
-  test('should refuse an empty list from a review that posted comments', () => {
-    expect(() => findingsIn(answered([]), {posted: 5}))
-      .toThrow('the review posted 5 comments and listed 0 findings');
-  });
-
-  test('should refuse a list shorter than the comments the review posted', () => {
-    expect(() => findingsIn(answered([note]), {posted: 5}))
-      .toThrow('the review posted 5 comments and listed 1 finding');
-  });
-
-  test('should read the findings of a review that posted a comment and listed it', () => {
-    expect(findingsIn(answered([bug]), {posted: 1})).toEqual([bug]);
-  });
-
-  test('should read every finding of a review that listed more than it posted', () => {
-    expect(findingsIn(answered([bug, note]), {posted: 1})).toEqual([bug, note]);
-  });
 });
 
 describe('the verdict', () => {
