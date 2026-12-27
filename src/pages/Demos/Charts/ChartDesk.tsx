@@ -24,6 +24,10 @@ import {Pie} from './Pie';
 import './ChartDesk.css';
 import {DemoButton} from '@pages/Demos/DemoButton';
 
+type RemovedBy = 'key' | 'press';
+
+type NextFocused = {readonly kind: ChartKind; readonly removedBy: RemovedBy};
+
 const doorwayNames: Record<ChartKind, string> = {
   price: 'Draw the price line in part 1',
   candles: 'Draw the candles in part 1',
@@ -38,16 +42,17 @@ export const ChartDesk: FC = () => {
   const {said, reported} = useDeskReport();
   const reportLabel = useId();
   const hydrated = useHydrated();
-  const [nextFocused, setNextFocused] = useState<ChartKind>();
+  const [nextFocused, setNextFocused] = useState<NextFocused>();
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
-  const takesTheFocus = (doorway: HTMLAnchorElement | null): void => {
+  const takesTheFocus = ({removedBy}: NextFocused) => (doorway: HTMLAnchorElement | null): void => {
     maybe(doorway).map(drawn => {
-      drawn.focus();
+      // for a key pressed after a mouse press, Firefox draws no focus ring unless it is asked to
+      drawn.focus(removedBy === 'key' ? {focusVisible: true} : undefined);
       setNextFocused(undefined);
     });
   };
-  const removed = (at: number): void => {
-    desk.atAfterRemoval(at, seats.length).map(next => setNextFocused(seats[next].kind));
+  const removed = (removedBy: RemovedBy) => (at: number): void => {
+    desk.atAfterRemoval(at, seats.length).map(next => setNextFocused({kind: seats[next].kind, removedBy}));
     remove(at);
     reported(`${nameAt(at)} removed`, desk.without(at, seats));
   };
@@ -63,9 +68,9 @@ export const ChartDesk: FC = () => {
       },
       onCarried: toldMoved,
       onPlaced: (from, to) => reorder(from, to, {replace: true}),
-      onRemoved: removed
+      onRemoved: removed('key')
     });
-  const removedByPress = unlessInMotion(removed);
+  const removedByPress = unlessInMotion(removed('press'));
   const added = unlessInMotion((kind: ChartKind): void => {
     add(kind);
     reported(`${chartKinds.names[kind]} added`, desk.added(kind, seats));
@@ -104,7 +109,7 @@ export const ChartDesk: FC = () => {
         onDrop={event => event.preventDefault()}
         onDragEnd={release}>
         <CarriedLink className="doorway focal" to={createPath(firstPart.building(kind))} onKeyDown={keys(at)}
-          ref={kind === nextFocused ? takesTheFocus : undefined}>
+          ref={nextFocused?.kind === kind ? takesTheFocus(nextFocused) : undefined}>
           <span className="off-screen">{doorwayNames[kind]}</span>
         </CarriedLink>
         {plural && <Grip onPressed={() => arm(at)} onReleased={disarm}/>}
