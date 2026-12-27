@@ -81,7 +81,7 @@ export const Feedback: FC = () => {
       .onSuccess(found => dispatch(found.either(
         ({url}) => feedbackChange.threadFound({key: here.key, url}),
         () => feedbackChange.threadNotFound({key: here.key}))))
-      .onFailure(() => dispatch(feedbackChange.threadNotFound({key: here.key})));
+      .onFailure(() => dispatch(feedbackChange.threadLookupFailed({key: here.key})));
   };
 
   const send = (event: SubmitEvent<HTMLFormElement>) => {
