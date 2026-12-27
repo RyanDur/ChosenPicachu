@@ -708,6 +708,17 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     expect(await scrolling.leftBeside(page)).toBe(0);
   });
 
+  test('has nothing to scroll to sideways on a far page of the gallery in a narrow window', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.setViewportSize({width: 640, height: 900});
+    await page.goto('gallery/?gallery-tab=vam&gallery-page=1000');
+    await siteFrame(page).hydrated();
+    await expect(gallery.count).toHaveText(/^Page 1,000 of /);
+
+    expect(await scrolling.leftBeside(page)).toBe(0);
+  });
+
   test('has nothing to scroll to sideways on a piece whose picture is partly here', async ({page}) => {
     const {opensAPieceWhosePictureStopsHalfway, loadingSign} = piecePage(page);
     await opensAPieceWhosePictureStopsHalfway();
