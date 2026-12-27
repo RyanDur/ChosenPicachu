@@ -328,6 +328,13 @@
   }
 }
 
+@media (--few-words-wide) {
+  :root {
+    --page-inset: var(--base);
+    --edge-room: var(--base-x-2) var(--base);
+  }
+}
+
 @media (--nav-in-a-row-above-the-page) {
   #root .side-nav {
     width: 100%;
