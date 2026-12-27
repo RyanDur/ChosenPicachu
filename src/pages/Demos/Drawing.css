@@ -1,6 +1,7 @@
 .diagram {
   --drawn-width: 320px;
   --widest-drawing: var(--base-x-60);
+  --largest-drawn-words: 14.2px;
 
   .topmost,
   .clip,

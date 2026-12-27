@@ -8,9 +8,9 @@ export const SeenFromTheSide: FC<{cards: [Card, Card, Card]; under: string}> = (
   <Arrow through={[{x: 60, y: 22}, {x: 60, y: 50}]}/>
   {cards.map(({kind, says}, at) => <Fragment key={says}>
     <Box kind={kind} x={20} y={60 + at * 28} width={180} height={16}/>
-    <Label x={210} y={72 + at * 28} anchor="start">{says}</Label>
+    <Label x={205} y={72 + at * 28} anchor="start">{says}</Label>
   </Fragment>)}
   <Box kind="native" x={10} y={144} width={200} height={16}/>
   <Label x={218} y={156} anchor="start">the page</Label>
-  <Label x={110} y={184}>{under}</Label>
+  <Label x={114} y={184}>{under}</Label>
 </>;
