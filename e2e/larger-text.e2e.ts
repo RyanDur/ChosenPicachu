@@ -62,3 +62,19 @@ test('a reader whose browser text is half again as large reads the longest word 
 
   expect(word.x + word.width).toBeLessThanOrEqual(figure.x + figure.width);
 });
+
+test('a reader whose browser text is half again as large has nothing to scroll to sideways on the Structure tab of Practice on a small phone', async ({page}) => {
+  await page.setViewportSize({width: 240, height: 500});
+  await page.goto('practice/structure/');
+  await siteFrame(page).hydrated();
+
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large has nothing to scroll to sideways on the Presentation tab of Practice on a small phone', async ({page}) => {
+  await page.setViewportSize({width: 240, height: 500});
+  await page.goto('practice/presentation/');
+  await siteFrame(page).hydrated();
+
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
