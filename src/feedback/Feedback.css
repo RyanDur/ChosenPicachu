@@ -45,7 +45,6 @@
 }
 
 .feedback-form {
-  --one-button: calc(9.5 * var(--base));
   --room-for-the-words: calc(var(--base-x-15) - 2 * var(--base));
 
   display: grid;
@@ -124,10 +123,12 @@
   grid-area: actions;
   min-inline-size: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(max(var(--one-button), 34%), 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: end;
   gap: var(--base);
   padding: var(--base);
+
+  @media (--few-words-wide) { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (--phone-width-or-height) {
@@ -157,7 +158,7 @@
 
 @media (--sideways-window) and (height <= 500px) {
   .feedback-form {
-    --two-buttons: calc(2 * var(--one-button) + 3 * var(--base));
+    --two-buttons: calc(22 * var(--base));
     --room-for-the-words: 2lh;
 
     grid-template-columns: minmax(0, 1fr) minmax(min(var(--two-buttons), 65%), 1fr);

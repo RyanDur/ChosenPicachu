@@ -13,6 +13,7 @@ export const feedbackOn = (page: Page) => {
   const status = dialog.getByRole('status');
   const sent = page.getByRole('paragraph').filter({has: open}).getByRole('status');
   const onGitHub = (told: Locator): Locator => told.getByRole('link', {name: 'Read it on GitHub'});
+  const send = dialog.getByRole('button', {name: 'Send'});
   const sendOrCancel = dialog.getByRole('group', {name: 'Send or cancel'});
   const scrollsToTheFoot = (): Promise<void> => wheel.away(page, {
     points: () => dialog.hover(),
@@ -24,7 +25,8 @@ export const feedbackOn = (page: Page) => {
     dialog,
     words: dialog.getByRole('textbox', {name: 'What did you find?'}),
     reach: dialog.getByRole('textbox', {name: 'A way to reach you, if you like'}),
-    send: dialog.getByRole('button', {name: 'Send'}),
+    send,
+    drawnWidthOfSend: async (): Promise<number> => (await boxOf(send)).width,
     cancel: dialog.getByRole('button', {name: 'Cancel'}),
     close: dialog.getByRole('button', {name: 'Close'}),
     status,
