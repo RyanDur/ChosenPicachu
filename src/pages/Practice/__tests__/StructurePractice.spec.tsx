@@ -7,7 +7,9 @@ import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice'
 
 const leftOnStructure = '?practice-place=structure';
 
-const tableOfContents = 'The page’s table of contents. Each landmark, with its element and, where it has one, its name.';
+const tableOfContents = 'The page’s table of contents. Each landmark, with its element and, where it has one, its name. ' +
+  'The tabs’ nav sits inside main, and the banners’ section comes last on the page. On a phone, the pages and ' +
+  'feedback section and the tabs show at the foot, and the site’s nav opens from Menu.';
 
 describe('the Structure practice tab', () => {
   test('should head the Structure tab’s parts, each title stating the part’s answer', async () => {
