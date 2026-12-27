@@ -38,7 +38,7 @@ test('a reader whose browser text is half again as large taps the message box in
   await page.goto('');
   await siteFrame(page).hydrated();
   await feedback.open.tap();
-  await feedback.reach.focus();
+  await feedback.reach.tap();
 
   await feedback.words.tap();
 
