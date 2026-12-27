@@ -8,6 +8,15 @@ const closed = (words: string) => (raised: RaisedBanners): RaisedBanners =>
   raised.banners.filter(banner => banner.open && banner.news === words)
     .reduce((left, banner) => edgeBanners.reduce(left, edgeBannerChange.closed({banner})), raised);
 
+const handedOnFrom = (words: string) => (raised: RaisedBanners): RaisedBanners =>
+  raised.banners.filter(banner => banner.news === words)
+    .reduce((left, from) => edgeBanners.reduce(left, edgeBannerChange.focusHandedOn({from})), raised);
+
+const threeRaised = [saved, saved, saved].reduce((state, change) => change(state), edgeBanners.initial);
+
+const newsWhoseDismissalIsNext = (raised: RaisedBanners): readonly string[] =>
+  raised.banners.filter(banner => edgeBanners.dismissalIsNext(raised, banner)).map(banner => banner.news);
+
 const openNews = ({banners}: RaisedBanners): readonly string[] =>
   banners.filter(banner => banner.open).map(banner => banner.news);
 
@@ -29,5 +38,37 @@ describe('the edge banners', () => {
     const emptied = edgeBanners.reduce(saved(saved(edgeBanners.initial)), edgeBannerChange.emptied());
 
     expect(emptied.banners).toEqual([]);
+  });
+
+  test('should hand the focus to the banner after the one it leaves', () => {
+    expect(newsWhoseDismissalIsNext(handedOnFrom('Copied.')(threeRaised))).toEqual(['Sent.']);
+  });
+
+  test('should hand the focus to the banner before the last one, when it leaves the last', () => {
+    expect(newsWhoseDismissalIsNext(handedOnFrom('Sent.')(threeRaised))).toEqual(['Copied.']);
+  });
+
+  test('should pass over a closed banner when it hands the focus on', () => {
+    expect(newsWhoseDismissalIsNext(handedOnFrom('Saved.')(closed('Copied.')(threeRaised)))).toEqual(['Sent.']);
+  });
+
+  test('should hand the focus to Save when no other banner is open', () => {
+    expect(edgeBanners.saveIsNext(handedOnFrom('Saved.')(saved(edgeBanners.initial)))).toBe(true);
+  });
+
+  test('should leave Save alone while another banner is open', () => {
+    expect(edgeBanners.saveIsNext(handedOnFrom('Saved.')(threeRaised))).toBe(false);
+  });
+
+  test('should name no banner once the focus is given', () => {
+    const given = edgeBanners.reduce(handedOnFrom('Copied.')(threeRaised), edgeBannerChange.focusGiven());
+
+    expect(newsWhoseDismissalIsNext(given)).toEqual([]);
+  });
+
+  test('should not name Save once the focus is given', () => {
+    const given = edgeBanners.reduce(handedOnFrom('Saved.')(saved(edgeBanners.initial)), edgeBannerChange.focusGiven());
+
+    expect(edgeBanners.saveIsNext(given)).toBe(false);
   });
 });
