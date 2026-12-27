@@ -252,8 +252,8 @@ const stateWithAReason = [
   'src/pages/Demos/Tables/useMarketSnapshot.ts',
   // the element reports whether its image loaded or failed
   'src/pages/Gallery/Image/Image.tsx',
-  // unfinished typing: while the field is empty the player is between one amount and the next, and the clock keeps the
-  // last amount typed
+  // unfinished typing: while the field is empty the player is between one amount and the next, and the clock already
+  // has one
   'src/pages/Games/Chess/AmountField.tsx',
   // the element reports which move last held the focus
   'src/pages/Games/Chess/MovesSoFar.tsx',

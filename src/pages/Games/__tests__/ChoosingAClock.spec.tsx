@@ -160,6 +160,16 @@ describe('choosing a clock', () => {
     expect(clockMenu.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
   });
 
+  test('should stop saying so once the player empties the field', async () => {
+    signIn.gamesAt(Paths.games);
+    await clockMenu.ofKind('whole game');
+    await clockMenu.startingWith('500');
+
+    await clockMenu.empties();
+
+    expect(clockMenu.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
+  });
+
   test('should still say so when the player changes how many play', async () => {
     signIn.gamesAt(gamesWith(tenPlusFive));
     await clockMenu.opener();
@@ -261,6 +271,112 @@ describe('a time still being typed', () => {
 
     expect(signIn.address()).toBe(thirtyMinutes);
     expect(await clockMenu.opener()).toHaveTextContent('30 minutes each');
+  });
+});
+
+describe('a time emptied one digit at a time', () => {
+  const tenMinutes = gamesWith('games-time=10');
+  const oneMinute = gamesWith('games-time=1');
+  const thirtyMinutes = gamesWith('games-time=30');
+
+  beforeEach(() => heldClock.hold());
+
+  afterEach(() => vi.useRealTimers());
+
+  test('should be the time it was before, once the player leaves the field', async () => {
+    signIn.gamesAt(gamesWith('games-time=120'));
+    await clockMenu.opener();
+    await clockMenu.deletesADigit();
+    await clockMenu.deletesADigit();
+    await clockMenu.deletesADigit();
+
+    await clockMenu.leavesTheField();
+
+    expect(clockMenu.startingWithField()).toHaveValue(120);
+  });
+
+  test('should be the time it was before on the card, while the field is still empty', async () => {
+    signIn.gamesAt(tenMinutes);
+    await clockMenu.opener();
+
+    await clockMenu.deletesADigit();
+    await clockMenu.deletesADigit();
+
+    expect(clockMenu.startingWithField()).toHaveValue(null);
+    expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
+  });
+
+  test('should be the time it was before, when the digit left was already in the address', async () => {
+    signIn.gamesAt(tenMinutes);
+    await clockMenu.opener();
+    await clockMenu.deletesADigit();
+    await heldClock.moves(longerThanTypingSettles);
+    expect(signIn.address()).toBe(oneMinute);
+
+    await clockMenu.deletesADigit();
+    await heldClock.moves(longerThanTypingSettles);
+
+    expect(signIn.address()).toBe(tenMinutes);
+    expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
+    await clockMenu.leavesTheField();
+    expect(clockMenu.startingWithField()).toHaveValue(10);
+  });
+
+  test('should be the time typed next, when the player types another', async () => {
+    signIn.gamesAt(tenMinutes);
+    await clockMenu.opener();
+    await clockMenu.deletesADigit();
+    await clockMenu.deletesADigit();
+
+    await clockMenu.typesOn('25');
+    await clockMenu.leavesTheField();
+
+    expect(clockMenu.startingWithField()).toHaveValue(25);
+    expect(signIn.address()).toBe(gamesWith('games-time=25'));
+  });
+
+  test('should be the time the player set last, when they come back to the field to empty it', async () => {
+    signIn.gamesAt(tenMinutes);
+    await clockMenu.opener();
+    await clockMenu.startingWith('25');
+    await clockMenu.leavesTheField();
+
+    await clockMenu.deletesADigit();
+    await clockMenu.deletesADigit();
+    await clockMenu.leavesTheField();
+
+    expect(clockMenu.startingWithField()).toHaveValue(25);
+  });
+
+  test('should be the time in the address the player goes back to', async () => {
+    signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
+    await clockMenu.opener();
+    await clockMenu.deletesADigit();
+    await clockMenu.deletesADigit();
+
+    await clockMenu.goesBackWhileTyping();
+    await waitFor(() => expect(signIn.address()).toBe(thirtyMinutes));
+    await heldClock.moves(longerThanTypingSettles);
+
+    expect(signIn.address()).toBe(thirtyMinutes);
+    expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 30 minutes each. Change it.');
+    await clockMenu.leavesTheField();
+    expect(clockMenu.startingWithField()).toHaveValue(30);
+  });
+
+  test('should be the time gone back to, when the player types over that one and empties it too', async () => {
+    signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
+    await clockMenu.opener();
+    await clockMenu.deletesADigit();
+    await clockMenu.deletesADigit();
+    await clockMenu.goesBackWhileTyping();
+    await waitFor(() => expect(signIn.address()).toBe(thirtyMinutes));
+
+    await clockMenu.typesOn('5');
+    await clockMenu.deletesADigit();
+    await clockMenu.leavesTheField();
+
+    expect(clockMenu.startingWithField()).toHaveValue(30);
   });
 });
 

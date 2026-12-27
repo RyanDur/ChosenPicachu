@@ -33,6 +33,35 @@ test('a player who types a time and starts at once finds that time when they go 
   await expect(chessDashboard.clockSetTo(page, '10 minutes each. Change it.')).toBeVisible();
 });
 
+test('a player who empties the starting time a key at a time gets back the time they had', async ({page}) => {
+  await opensTheClock(page);
+  await chessDashboard.startingTime(page).fill('20');
+  await chessDashboard.startingTime(page).press('Tab');
+  await expect.poll(() => timeInTheAddress(page)).toBe('20');
+
+  await chessDashboard.startingTime(page).press('End');
+  await chessDashboard.startingTime(page).press('Backspace');
+  await expect.poll(() => timeInTheAddress(page)).toBe('2');
+  await chessDashboard.startingTime(page).press('Backspace');
+
+  await expect(chessDashboard.clockSetTo(page, '20 minutes each. Change it.')).toBeVisible();
+  await expect.poll(() => timeInTheAddress(page)).toBe('20');
+  await chessDashboard.startingTime(page).press('Tab');
+  await expect(chessDashboard.startingTime(page)).toHaveValue('20');
+});
+
+test('a stray letter after the starting time leaves the time typed', async ({page}) => {
+  await opensTheClock(page);
+  await chessDashboard.startingTime(page).fill('20');
+  await chessDashboard.startingTime(page).press('End');
+
+  await chessDashboard.startingTime(page).press('e');
+
+  await expect(chessDashboard.clockSetTo(page, '20 minutes each. Change it.')).toBeVisible();
+  await chessDashboard.startingTime(page).press('Tab');
+  await expect(chessDashboard.startingTime(page)).toHaveValue('20');
+});
+
 test('a player cannot open the clock before the script arrives, so no time they type is lost', async ({page}) => {
   const clock = chessDashboard.clockSetting(page);
   await hydration(page).holdBack('games/');

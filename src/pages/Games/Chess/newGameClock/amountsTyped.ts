@@ -16,13 +16,16 @@ type Amounts = Partial<Pick<ClockChoices, 'games-time' | 'games-added'>>;
 
 type AmountsTyped = {
   readonly visit: string;
+  readonly timeBeforeTyping?: number;
   readonly unwritten?: Amounts;
   readonly writeInFlight?: Amounts;
   readonly limitsMet: LimitsMet;
 };
 
 type AmountsTypedChange =
-  | {readonly type: 'timeTyped'; readonly unit: ClockUnit; readonly typed: number}
+  | {readonly type: 'timeTyped'; readonly unit: ClockUnit; readonly typed: number; readonly timeShown: number}
+  | {readonly type: 'timeEmptied'}
+  | {readonly type: 'fieldLeft'}
   | {readonly type: 'addedTyped'; readonly typed: number}
   | {readonly type: 'addressChanged'; readonly visit: string; readonly shown: ClockChoices; readonly replaced: boolean}
   | {readonly type: 'writeStarted'; readonly sent: Amounts}
@@ -65,20 +68,29 @@ const typedSince = (shown: ClockChoices, typed: Amounts): Maybe<Amounts> => {
 const movedAway = ({limitsMet}: AmountsTyped, visit: string, shown: ClockChoices): AmountsTyped =>
   ({visit, limitsMet: limitsStillShown(limitsMet, shown)});
 
-const writeLanded = ({unwritten, limitsMet}: AmountsTyped, visit: string, shown: ClockChoices): AmountsTyped => {
+const writeLanded = (
+  {timeBeforeTyping, unwritten, limitsMet}: AmountsTyped, visit: string, shown: ClockChoices
+): AmountsTyped => {
   const kept = maybe(unwritten).mBind(typed => typedSince(shown, typed)).orElse(undefined);
-  return {visit, unwritten: kept, limitsMet: limitsStillShown(limitsMet, {...shown, ...kept})};
+  return {visit, timeBeforeTyping, unwritten: kept, limitsMet: limitsStillShown(limitsMet, {...shown, ...kept})};
 };
 
 const showsTheWrite = ({writeInFlight}: AmountsTyped, shown: ClockChoices): boolean =>
   maybe(writeInFlight).map(write => amountNames.every(isShownIn(shown, write))).orElse(false);
 
 const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
-  timeTyped: (amounts, {unit, typed}): AmountsTyped => ({
+  timeTyped: (amounts, {unit, typed, timeShown}): AmountsTyped => ({
     ...amounts,
+    timeBeforeTyping: maybe(amounts.timeBeforeTyping).orElse(timeShown),
     unwritten: {...amounts.unwritten, 'games-time': clockLimits.amountTaken(unit, typed)},
     limitsMet: {...amounts.limitsMet, time: limitOnTime(unit, typed)}
   }),
+  timeEmptied: (amounts): AmountsTyped => maybe(amounts.timeBeforeTyping).map((time): AmountsTyped => ({
+    ...amounts,
+    unwritten: {...amounts.unwritten, 'games-time': time},
+    limitsMet: {...amounts.limitsMet, time: noLimits.time}
+  })).orElse(amounts),
+  fieldLeft: (amounts): AmountsTyped => ({...amounts, timeBeforeTyping: undefined}),
   addedTyped: (amounts, {typed}): AmountsTyped => ({
     ...amounts,
     unwritten: {...amounts.unwritten, 'games-added': clockLimits.secondsAddedTaken(typed)},
@@ -94,6 +106,8 @@ const reduce = reducers.from<AmountsTyped, AmountsTypedChange>({
 const change = actions.creatorsOf<AmountsTypedChange>();
 
 const timeTyped = change('timeTyped');
+const timeEmptied = change('timeEmptied');
+const fieldLeft = change('fieldLeft');
 const addedTyped = change('addedTyped');
 const addressChanged = change('addressChanged');
 const writeStarted = change('writeStarted');
@@ -115,5 +129,6 @@ const limitsSaid = ({limitsMet: {time, added}}: AmountsTyped): string =>
   [timeSaid(time), addedSaid[added]].filter(said => has(said)).join(' ');
 
 export const amountsTyped = {
-  initial, reduce, timeTyped, addedTyped, writeStarted, addressChanged, limitsCleared, limitsSaid
+  initial, reduce, timeTyped, timeEmptied, fieldLeft, addedTyped, writeStarted, addressChanged, limitsCleared,
+  limitsSaid
 };

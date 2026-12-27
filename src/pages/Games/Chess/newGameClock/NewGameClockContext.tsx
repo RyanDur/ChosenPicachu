@@ -34,9 +34,15 @@ export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
       dispatch(amountsTyped.limitsCleared());
       chooses(changed);
     },
-    typesTheTime: typed => dispatch(amountsTyped.timeTyped({unit: chosen['games-unit'], typed})),
+    typesTheTime: typed => dispatch(amountsTyped.timeTyped({
+      unit: chosen['games-unit'], typed, timeShown: chosen['games-time']
+    })),
+    emptiesTheTime: () => dispatch(amountsTyped.timeEmptied()),
     typesWhatIsAdded: typed => dispatch(amountsTyped.addedTyped({typed})),
-    leavesTheField: writes
+    leavesTheField: () => {
+      dispatch(amountsTyped.fieldLeft());
+      writes();
+    }
   };
   return <NewGameClock.Provider value={newGameClock}>{children}</NewGameClock.Provider>;
 };
