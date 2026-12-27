@@ -143,7 +143,7 @@ test('Enter in the note field sends, and the dialog says where the note is on Gi
 
 test('Enter in the reach field sends, and the dialog says where the note is on GitHub', ({page}) => enterSendsOntoSent(page, 'reach'));
 
-const writesANoteToGitHub = async (page: Page) => {
+const writesANoteInFeedback = async (page: Page) => {
   const posted = await github.answers(page);
   const feedback = feedbackOn(page);
   await page.goto('demos/tables/');
@@ -153,7 +153,7 @@ const writesANoteToGitHub = async (page: Page) => {
 };
 
 test('Enter on Send sends the note once', async ({page}) => {
-  const {posted, feedback} = await writesANoteToGitHub(page);
+  const {posted, feedback} = await writesANoteInFeedback(page);
 
   await feedback.send.press('Enter');
 
@@ -162,7 +162,7 @@ test('Enter on Send sends the note once', async ({page}) => {
 });
 
 test('Enter on Cancel closes Feedback, and the note stays unsent', async ({page}) => {
-  const {posted, feedback} = await writesANoteToGitHub(page);
+  const {posted, feedback} = await writesANoteInFeedback(page);
 
   await feedback.cancel.press('Enter');
 
@@ -170,6 +170,8 @@ test('Enter on Cancel closes Feedback, and the note stays unsent', async ({page}
   await feedback.open.click();
   await expect(feedback.words).toHaveValue('The sort menu hides behind the header.');
   await expect(feedback.cancel).toBeVisible();
+  await expect(feedback.status).toBeEmpty();
+  await expect(feedback.send).toBeEnabled();
   expect(posted).toHaveLength(0);
 });
 
