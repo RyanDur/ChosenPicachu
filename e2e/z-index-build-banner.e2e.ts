@@ -261,7 +261,7 @@ test('a reader who closes one banner with the mouse and the next with Enter sees
   await page.keyboard.press('Enter');
 
   await expect(exhibit.dismissOf('Sent.')).toBeFocused();
-  expect(await focusRing.shownOn(exhibit.dismissOf('Sent.'))).toBe(true);
+  await expect.poll(() => focusRing.shownOn(exhibit.dismissOf('Sent.'))).toBe(true);
 });
 
 test('closing the last banner with the mouse leaves the page where the reader scrolled it', async ({page}) => {
