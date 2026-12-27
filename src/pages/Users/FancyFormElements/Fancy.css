@@ -1,4 +1,6 @@
 .fancy {
+  --label-rise: calc(-2 * var(--base-x-1_25));
+
   min-height: var(--base-x-5);
   position: relative;
 
@@ -20,7 +22,7 @@
   &:has(.fancy-text[type='date']:valid) .fancy-title,
   &:has(.fancy-text[placeholder]:not(:placeholder-shown)) .fancy-title {
     opacity: 1;
-    translate: 0 calc(-2 * var(--base-x-1_25));
+    translate: 0 var(--label-rise);
   }
 
   .fancy-text {
@@ -28,5 +30,23 @@
     width: 100%;
     height: 100%;
     position: absolute;
+  }
+
+  @media (--few-words-wide) {
+    --label-rise: 0;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(var(--base-x-5), 1fr);
+
+    .fancy-title {
+      position: static;
+      justify-self: start;
+      margin-left: 0;
+      max-width: none;
+      opacity: 1;
+    }
+
+    .fancy-text { position: static; }
   }
 }
