@@ -27,7 +27,7 @@ export const ClockChoice: FC = () => {
       aria-label={`The clock: ${inWords}. ${isTooFast ? `${tooFastSaid} ` : ''}Change it.`}
       className={classes.of('clock-opener card rounded-corners paragraph attentive reachable',
         isTooFast ? 'refusal-outlined refusal-ink' : 'club-outlined ringed-when-open')}>
-      <span className="capitalized ellipsis">{inWords}</span>
+      <span className="capitalized">{inWords}</span>
       <span className="clock-arrow" aria-hidden="true">▾</span>
     </button>
     <section id={menuId} ref={closing.ref} popover="auto" className="clock-menu card club-outlined rounded-corners lifted"

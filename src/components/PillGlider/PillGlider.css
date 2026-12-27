@@ -79,11 +79,11 @@
     .pills {
       width: auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(max(
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(
         var(--least-pill),
         round(up, clamp(0px, var(--one-row) - 100%, var(--half-row-column)), var(--half-row-column)),
         round(up, clamp(0px, var(--one-row) / 2 - 100%, var(--cramped-column)), var(--cramped-column))
-      ), 1fr));
+      )), 1fr));
     }
 
     .pill {
