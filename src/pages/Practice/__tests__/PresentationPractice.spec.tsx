@@ -4,7 +4,9 @@ import {Paths} from '@navigation';
 import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 
-const whereARuleLives = 'Where a rule lives. The shared words live in src/styles, by concern. A component’s structure lives beside the component.';
+const whereARuleLives = 'Where a rule lives. The shared words live in src/styles, by concern. A component’s ' +
+  'structure lives beside the component. DragSortableTable keeps Table.css, Header.css and RowGrip.css beside its ' +
+  'parts, and its SortMenu wears lifted, a word from surface.';
 
 describe('the Presentation practice tab', () => {
   test('should open the Presentation tab from its address', async () => {

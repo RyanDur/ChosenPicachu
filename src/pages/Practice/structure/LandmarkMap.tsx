@@ -17,6 +17,8 @@ export const LandmarkMap: FC = () =>
       <img className="drawing" src={wideFrame} width={wide.width} height={wide.height} alt=""/>
     </picture>
     <figcaption className="caption"><strong className="bold">The page’s table of contents.</strong> Each landmark, with
-      its element and, where it has one, its name.
+      its element and, where it has one, its name. The tabs’ nav sits inside main, and the banners’ section comes last
+      on the page. On a phone, the pages and feedback section and the tabs show at the foot, and the site’s nav opens
+      from Menu.
     </figcaption>
   </figure>;
