@@ -1,4 +1,5 @@
 .art-work {
+  position: relative;
   display: grid;
   align-content: start;
   justify-items: center;

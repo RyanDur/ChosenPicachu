@@ -1,7 +1,7 @@
 import {type Page, expect} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {test} from './__test_support/journey';
-import {devices, galleryPage, hydration, scrolling, siteFrame, tabsTo} from './__test_support';
+import {devices, galleryPage, hydration, piecePage, scrolling, siteFrame, tabsTo} from './__test_support';
 
 const pageThreeSentFromPageTwo = async (page: Page) => {
   const gallery = galleryPage(page);
@@ -695,6 +695,14 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.firstPiece).toBeVisible();
 
     expect(await gallery.picturesNotShown()).toEqual([]);
+  });
+
+  test('has nothing to scroll to sideways on a piece whose picture is partly here', async ({page}) => {
+    const {opensAPieceWhosePictureStopsHalfway, loadingSign} = piecePage(page);
+    await opensAPieceWhosePictureStopsHalfway();
+    await expect(loadingSign).toBeVisible();
+
+    expect(await scrolling.leftBeside(page)).toBe(0);
   });
 
   test('keeps the focus on a piece whose picture arrives while it holds it', async ({page}) => {
