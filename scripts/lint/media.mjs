@@ -133,7 +133,7 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
   emInAContainer: (breakpoint, inPx) => `${breakpoint} is named for a media query, where em is the reader's text size; `
     + `a container query reads em at the container's own text size, so write it in px or rem, as ${inPx}`,
   /** @param {string} breakpoint */
-  stray: breakpoint => `${breakpoint} is not a named breakpoint in spacing.css; name it there and add the name to widthNames or heightNames in scripts/lint/media.mjs, or list it as this sheet's own breakpoint`,
+  stray: breakpoint => `${breakpoint} is not a named breakpoint in spacing.css; name it there and add the name to widthNames, heightNames or heightInLinesNames in scripts/lint/media.mjs, or list it as this sheet's own breakpoint`,
   /** @param {string} breakpoint */
   unused: breakpoint => `${breakpoint} is listed as this sheet's own breakpoint, and the sheet no longer breaks at it; take it off the list`,
   /** @param {string} sheet */
@@ -179,12 +179,14 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
 const widthNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--parts-beside-the-page', '--room-for-a-few-words',
   '--room-beside-the-board', '--phone-held-upright'];
 const heightNames = ['--room-to-stand-open', '--phone-on-its-side'];
-const breakpointNames = [...widthNames, ...heightNames];
+// how many of the reader's lines the window holds, so the only height in em
+const heightInLinesNames = ['--room-for-a-few-lines'];
+const breakpointNames = [...widthNames, ...heightNames, ...heightInLinesNames];
 
 /**
  * @param {string[]} names
  * @param {string} unit
- * @returns {(spacing: string) => {name: string, measure: string}[]}
+ * @returns {(spacing: string) => Breakpoint[]}
  */
 const namedIn = (names, unit) => spacing =>
   [...spacing.matchAll(new RegExp(String.raw`(?<![\w-])(${names.join('|')}):\s*([\d.]+${unit})\b`, 'g'))]
@@ -192,6 +194,7 @@ const namedIn = (names, unit) => spacing =>
 
 const widthsNamedIn = namedIn(widthNames, 'em');
 const heightsNamedIn = namedIn(heightNames, 'px');
+const heightsInLinesNamedIn = namedIn(heightInLinesNames, 'em');
 const comments = /\/\*[\s\S]*?\*\//g;
 const length = String.raw`([\d.]+(?:px|rem|ch|em))`;
 const breakpointSource = String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`;
@@ -268,18 +271,53 @@ const isAWidthInCh = query => feature => not(asksAContainer(query)) && readableI
   && not(asksTheHeight(feature)) && /[\d.]ch\b/.test(feature);
 
 /**
- * @param {import('postcss').AtRule} query
- * @returns {(feature: string) => boolean}
+ * @param {string} feature
+ * @returns {string[]}
  */
-const isAHeightInTextSize = query => feature => not(asksAContainer(query)) && readableIn(query)(feature)
-  && asksTheHeight(feature) && lengthInTextSize.test(feature);
+const measuresIn = feature => maybe(feature.match(summedBreakpoint))
+  .map(([, px, rem]) => [`${Math.round(parseFloat(px) + parseFloat(rem) * 10)}px`])
+  .orElse([...feature.matchAll(queriedBreakpoint)]
+    .flatMap(([, ...lengths]) => lengths.filter(found => is(found)).map(asBreakpoint)));
+
+/** @typedef {{name: string, measure: string}} Breakpoint */
+
+/**
+ * @param {Breakpoint[]} inLines
+ * @returns {(length: string) => boolean}
+ */
+const isNamedInLines = inLines => length => inLines.some(({measure}) => measure === length);
+
+/**
+ * @param {string} feature
+ * @param {Breakpoint[]} inLines
+ * @returns {string[]}
+ */
+const strayInTextSize = (feature, inLines) => measuresIn(feature)
+  .filter(found => lengthInTextSize.test(found) && not(isNamedInLines(inLines)(found)));
+
+/**
+ * @param {string} text
+ * @param {Breakpoint[]} inLines
+ * @returns {string}
+ */
+const heightAsPx = (text, inLines) => text.replace(lengthInEm,
+  found => isNamedInLines(inLines)(found) ? found : emAsPx(found));
 
 /**
  * @param {import('postcss').AtRule} query
+ * @param {Breakpoint[]} inLines
+ * @returns {(feature: string) => boolean}
+ */
+const isAHeightInTextSize = (query, inLines) => feature => not(asksAContainer(query)) && readableIn(query)(feature)
+  && asksTheHeight(feature) && has(strayInTextSize(feature, inLines));
+
+/**
+ * @param {import('postcss').AtRule} query
+ * @param {Breakpoint[]} inLines
  * @returns {(feature: string) => string}
  */
-const inItsNamedUnit = query => feature => isAWidthInPx(query)(feature) ? pxAsEm(feature)
-  : isAHeightInTextSize(query)(feature) ? emAsPx(feature) : feature;
+const inItsNamedUnit = (query, inLines) => feature => isAWidthInPx(query)(feature) ? pxAsEm(feature)
+  : isAHeightInTextSize(query, inLines)(feature) ? heightAsPx(feature, inLines) : feature;
 
 const importedSheet = /^\s*(?:url\([^)]*\)|"[^"]*"|'[^']*')/i;
 const importConditions = /(?:layer|supports)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\blayer\b/gi;
@@ -299,20 +337,12 @@ const mediaListOf = ({name, params}) => /^import$/i.test(name)
 const sizeFeaturesIn = query => parenthesizedGroupsIn(spelledOut(mediaListOf(query))).filter(isASizeFeature);
 
 /**
- * @param {string} feature
- * @returns {string[]}
- */
-const measuresIn = feature => maybe(feature.match(summedBreakpoint))
-  .map(([, px, rem]) => [`${Math.round(parseFloat(px) + parseFloat(rem) * 10)}px`])
-  .orElse([...feature.matchAll(queriedBreakpoint)]
-    .flatMap(([, ...lengths]) => lengths.filter(found => is(found)).map(asBreakpoint)));
-
-/**
  * @param {import('postcss').AtRule} query
+ * @param {Breakpoint[]} inLines
  * @returns {string[]}
  */
-const breakpointFeaturesIn = query => sizeFeaturesIn(query).filter(readableIn(query))
-  .filter(feature => not(isAWidthInCh(query)(feature) || isAHeightInTextSize(query)(feature)))
+const breakpointFeaturesIn = (query, inLines) => sizeFeaturesIn(query).filter(readableIn(query))
+  .filter(feature => not(isAWidthInCh(query)(feature) || isAHeightInTextSize(query, inLines)(feature)))
   .map(feature => isAWidthInPx(query)(feature) ? pxAsEm(feature) : feature);
 
 /** @type {import('stylelint').Rule} */
@@ -329,7 +359,8 @@ const namedBreakpointsRule = (primary, {
   }
   const spacing = readFileSync(breakpointsFrom, 'utf8').replace(comments, '');
   const widths = widthsNamedIn(spacing);
-  const heights = heightsNamedIn(spacing);
+  const inLines = heightsInLinesNamedIn(spacing);
+  const heights = [...heightsNamedIn(spacing), ...inLines];
   const customMedia = [...spacing.matchAll(customMediaDefinition)]
     .map(([, name, query]) => ({name, query: query.trim()}));
   const namedFor = (query, feature) => (asksTheHeight(feature) ? heights : widths)
@@ -352,9 +383,10 @@ const namedBreakpointsRule = (primary, {
   queries.forEach(query => sizeFeaturesIn(query).filter(isAWidthInCh(query))
     .map(namedBreakpointsMessages.widthInCh)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
-  queries.forEach(query => sizeFeaturesIn(query).filter(isAHeightInTextSize(query))
-    .map(feature => namedBreakpointsMessages.heightInTextSize(feature, unitOf(feature),
-      unitOf(feature) === 'em' ? emAsPx(feature) : 'it in px'))
+  queries.forEach(query => sizeFeaturesIn(query).filter(isAHeightInTextSize(query, inLines))
+    .map(feature => ({feature, unit: unitOf(strayInTextSize(feature, inLines).join(' '))}))
+    .map(({feature, unit}) => namedBreakpointsMessages.heightInTextSize(feature, unit,
+      unit === 'em' ? heightAsPx(feature, inLines) : 'it in px'))
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   /**
    * @param {import('postcss').AtRule} query
@@ -364,7 +396,7 @@ const namedBreakpointsRule = (primary, {
    */
   const namedForAMediaQuery = (query, feature, found) => asksAContainer(query) && found.endsWith('em')
     && (asksTheHeight(feature) ? heights : widths).some(({measure}) => measure === found);
-  queries.forEach(query => breakpointFeaturesIn(query)
+  queries.forEach(query => breakpointFeaturesIn(query, inLines)
     .flatMap(feature => measuresIn(feature).filter(found =>
       not(namedFor(query, feature).includes(found)) && not(ownBreakpoints.includes(found))
       && not(ownBreakpoints.includes(emAsPx(found))))
@@ -387,7 +419,7 @@ const namedBreakpointsRule = (primary, {
     .map(namedBreakpointsMessages.writtenOut)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   const broken = queries.flatMap(query => sizeFeaturesIn(query).filter(readableIn(query))
-    .flatMap(feature => [feature, inItsNamedUnit(query)(feature)]).flatMap(measuresIn));
+    .flatMap(feature => [feature, inItsNamedUnit(query, inLines)(feature)]).flatMap(measuresIn));
   ownBreakpoints.filter(listed => not(broken.includes(listed))).forEach(listed =>
     stylelint.utils.report({
       ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.unused(listed)
@@ -400,7 +432,8 @@ const namedBreakpointsRule = (primary, {
     const isMissingFrom = defined => name => not(defined.some(found => found.name === name));
     [
       ...widthNames.filter(isMissingFrom(widths)).map(name => namedBreakpointsMessages.undefinedBreakpoint(name, 'em')),
-      ...heightNames.filter(isMissingFrom(heights)).map(name => namedBreakpointsMessages.undefinedBreakpoint(name, 'px'))
+      ...heightNames.filter(isMissingFrom(heights)).map(name => namedBreakpointsMessages.undefinedBreakpoint(name, 'px')),
+      ...heightInLinesNames.filter(isMissingFrom(inLines)).map(name => namedBreakpointsMessages.undefinedBreakpoint(name, 'em'))
     ].forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: root, message}));
   }
 };
