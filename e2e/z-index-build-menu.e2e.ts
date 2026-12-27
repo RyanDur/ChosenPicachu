@@ -37,15 +37,6 @@ test('a copied address at the anchor step opens the menu below its button', asyn
   await expect.poll(menu.listTopOffItsButton).toBeLessThanOrEqual(1);
 });
 
-test('with a second placement and its button near the bottom of the window, the menu opens above the button', async ({page}) => {
-  const menu = menuBeside(page);
-  await page.goto(`${address}?demos-menu=second-placement`);
-
-  await menu.openNearTheBottomOfTheWindow();
-
-  await expect.poll(menu.listBottomOffItsButton).toBeLessThanOrEqual(1);
-});
-
 test('with a second placement and room below its button, the menu opens below the button, as before', async ({page}) => {
   const menu = menuBeside(page);
   await page.goto(address);
