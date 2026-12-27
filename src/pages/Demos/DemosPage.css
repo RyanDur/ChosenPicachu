@@ -27,6 +27,10 @@
 
     @media (pointer: coarse) {
       grid-template-columns: var(--finger-reach) 1fr var(--finger-reach);
+
+      @media (--few-words-wide) {
+        --finger-reach: var(--least-finger-reach);
+      }
     }
 
     &::before {
