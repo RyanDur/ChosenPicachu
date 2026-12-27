@@ -78,6 +78,18 @@ test('a reader who removes one chart with the mouse and the next with Delete see
   expect(await focusRing.shownOn(charts.doorway('Pie'))).toBe(true);
 });
 
+test('two quick presses of Delete remove two charts, and neither comes back', async ({page}) => {
+  const charts = chartsPage(page);
+  await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pressure,pie');
+  await siteFrame(page).hydrated();
+  await charts.doorway('Price line').focus();
+
+  await Promise.all([page.keyboard.press('Delete'), page.keyboard.press('Delete')]);
+
+  await expect(charts.doorway('Pressure')).toBeFocused();
+  await expect(page).toHaveURL(/\?demos-charts=pressure,pie$/);
+});
+
 const aPressOpensTheFirstPartBuildingIt = async (
   page: Page, byTouch: boolean, kind: string, region: string
 ): Promise<void> => {
