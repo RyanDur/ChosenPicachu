@@ -44,6 +44,12 @@ describe('the feedback reducer', () => {
     expect(draft.thread).toBe(github.discussions);
   });
 
+  test('should link to Discussions when the look for its thread fails', () => {
+    const draft = feedbackDraft.reduce({...openOn, thread: 'https://github.test/github.discussions/7'}, feedbackChange.threadLookupFailed({key: tables}));
+
+    expect(draft.thread).toBe(github.discussions);
+  });
+
   test('should hold the words and the way to reach the reader as they are typed', () => {
     const draft = feedbackDraft.reduce(feedbackDraft.reduce(openOn, feedbackChange.wordsEdited({words: 'It hides.'})), feedbackChange.reachEdited({reach: 'reader@example.test'}));
 
