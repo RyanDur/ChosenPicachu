@@ -23,7 +23,6 @@ import bannersCss from '@banners/Banners.css?sample';
 import placementCss from '../../../styles/placement.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
 import typographyCss from '../../../styles/typography.css?sample';
-import '../Recipe/Recipe.css';
 
 export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
   can="The user sees the news over the page"
