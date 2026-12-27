@@ -47,6 +47,38 @@ test('a reader whose browser text is half again as large taps the message box in
   await expect(feedback.words).toHaveValue('The sort menu hides behind the header.');
 });
 
+test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone, and sends a note', async ({page}) => {
+  await github.answers(page);
+  const feedback = feedbackOn(page);
+  await page.setViewportSize({width: 240, height: 568});
+  await page.goto('');
+  await siteFrame(page).hydrated();
+  await feedback.open.click();
+  await feedback.words.fill('The sort menu hides behind the header.');
+
+  await feedback.scrollsToTheFoot();
+
+  await expect(feedback.send).toBeInViewport({ratio: 0.99});
+  await feedback.send.click();
+  await expect(feedback.noteOnGitHub).toBeVisible();
+});
+
+test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone held sideways, and sends a note', async ({page}) => {
+  await github.answers(page);
+  const feedback = feedbackOn(page);
+  await page.setViewportSize({width: 480, height: 240});
+  await page.goto('');
+  await siteFrame(page).hydrated();
+  await feedback.open.click();
+  await feedback.words.fill('The sort menu hides behind the header.');
+
+  await feedback.scrollsToTheFoot();
+
+  await expect(feedback.send).toBeInViewport({ratio: 0.99});
+  await feedback.send.click();
+  await expect(feedback.noteOnGitHub).toBeVisible();
+});
+
 test('a reader whose browser text is half again as large has nothing to scroll to sideways on Join the past', async ({page}) => {
   await page.setViewportSize({width: 440, height: 900});
   await page.goto('demos/charts/join-the-past/');
