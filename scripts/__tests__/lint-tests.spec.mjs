@@ -87,7 +87,8 @@ tester.run('through-page-objects', tests.rules['through-page-objects'], {
   valid: [
     {name: 'should accept an act through a page object', code: 'chessGame.opensTheMenu(page);'},
     {name: 'should accept an expect on what a page object found', code: "expect(gameChat.lines(page)).toHaveText(['hi']);"},
-    {name: 'should accept a narrowing of what a page object found', code: 'friendsTab.rows(page).first();'},
+    {name: 'should accept several promises awaited together', code: 'Promise.all([one, other]);'},
+    {name: 'should accept a list of its own narrowed', code: "listed.filter(({name}) => name === 'react');"},
     {name: 'should accept an address opened', code: "page.goto('games/');"}
   ],
   invalid: [
@@ -95,6 +96,14 @@ tester.run('through-page-objects', tests.rules['through-page-objects'], {
     {name: 'should refuse a journey that finds by text', code: "expect(page.getByText('Draw agreed.')).toBeVisible();", errors: [{messageId: 'past'}]},
     {name: 'should refuse a journey that looks inside what a page object found', code: "chessGame.movesCard(page).getByText('Draw agreed.');", errors: [{messageId: 'past'}]},
     {name: 'should refuse a journey that finds by selector', code: "page.locator('tbody tr');", errors: [{messageId: 'past'}]},
-    {name: 'should refuse a journey that reaches into a frame', code: "page.frameLocator('iframe');", errors: [{messageId: 'past'}]}
+    {name: 'should refuse a journey that reaches into a frame', code: "page.frameLocator('iframe');", errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that picks the first of what a page object found', code: 'friendsTab.rows(page).first();', errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that picks the last', code: 'friendsTab.rows(page).last();', errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that picks one by its place', code: 'gallery.doors.nth(2);', errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that takes every one apart', code: 'record.stories.all();', errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that narrows by text', code: "gallery.doors.filter({hasText: 'Harvard'});", errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that narrows by what it named above', code: 'gallery.doors.filter(harvard);', errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that narrows by a second thing found', code: 'gallery.doors.and(gallery.open);', errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that takes one of two things found', code: 'gallery.doors.or(gallery.walls);', errors: [{messageId: 'past'}]}
   ]
 });

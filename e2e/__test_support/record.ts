@@ -9,12 +9,15 @@ const customElementsParagraphOn = (page: Page): Locator => page.getByText(/^Scri
 
 const styleInScriptParagraphOn = (page: Page): Locator => page.getByText(/^Script covered for style twice/);
 
+const timelineStoriesOn = (page: Page): Locator => page.getByRole('list', {name: 'the timeline'}).getByRole('group')
+  .filter({has: page.getByText('the fuller story')});
+
 export const recordPage = (page: Page) => ({
   title: page.getByRole('heading', {name: 'The record', level: 1}),
   linkToTheDemos: page.getByRole('link', {name: 'the accordions', exact: true}),
-  timelineStory: (place: number): Locator => page.getByRole('list', {name: 'the timeline'}).getByRole('group')
-    .filter({has: page.getByText('the fuller story')}).nth(place - 1),
-  timelineStories: page.getByRole('list', {name: 'the timeline'}).getByRole('group').filter({has: page.getByText('the fuller story')}),
+  timelineStory: (place: number): Locator => timelineStoriesOn(page).nth(place - 1),
+  lastTimelineStory: timelineStoriesOn(page).last(),
+  everyTimelineStory: (): Promise<Locator[]> => timelineStoriesOn(page).all(),
   moment: (title: string): Locator => momentOn(page, title),
   titleOfTheMoment: (title: string): Locator => momentOn(page, title).getByRole('heading', {name: title}),
   linkInTheMoment: (title: string, name: string): Locator => momentOn(page, title).getByRole('link', {name}),

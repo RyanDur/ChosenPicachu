@@ -145,7 +145,7 @@ test('a game against the computer has no accessibility violations', async ({page
 
   const signedOut = await new AxeBuilder({page}).withTags(standards).analyze();
 
-  await playerSeat.opener(page).first().click();
+  await playerSeat.openerInTheHeader(page).click();
   await playerSeat.goesOn(page);
   await standInLichess.saysYes(page);
   await expect(chessGame.board(page)).toBeVisible();
@@ -175,11 +175,11 @@ test('a game against a person has no accessibility violations with lines in its 
 test('the record has no accessibility violations with its folds open', async ({page}) => {
   const record = recordPage(page);
   await page.goto('record/');
-  await expect(record.timelineStories.last()).toBeVisible();
+  await expect(record.lastTimelineStory).toBeVisible();
   await record.opensTheResearch();
 
   const found = violationsOf(await new AxeBuilder({page}).withTags(standards).analyze());
-  for (const story of await record.timelineStories.all()) {
+  for (const story of await record.everyTimelineStory()) {
     await record.fullerStoryOf(story).click();
     found.push(...violationsOf(
       await new AxeBuilder({page}).include(record.timelineScope).withTags(standards).analyze()

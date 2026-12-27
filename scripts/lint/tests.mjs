@@ -190,6 +190,14 @@ const tagsAreDevices = {
 };
 
 const finders = /^(getBy[A-Z]\w*|locator|frameLocator)$/;
+const picks = /^(first|last|nth|and|or)$/;
+const isAFunction = given => /^(ArrowFunction|Function)Expression$/.test(given?.type);
+
+const picksAmongTheFound = ({callee, arguments: given}) => {
+  const asked = spelled(callee.property);
+  return picks.test(asked) || asked === 'all' && given.length === 0 ||
+    asked === 'filter' && not(isAFunction(given[0]));
+};
 
 /** @type {import('eslint').Rule.RuleModule} */
 const throughPageObjects = {
@@ -197,12 +205,12 @@ const throughPageObjects = {
     type: 'problem',
     messages: {
       past: 'a journey acts and asks through a page object in e2e/__test_support, in the words of the person it follows; ' +
-        'only the page object finds an element, and the expect stays in the journey (.claude/rules/journeys.md)'
+        'only the page object finds an element or picks one of several, and the expect stays in the journey (.claude/rules/journeys.md)'
     }
   },
   create: context => ({
     'CallExpression[callee.type="MemberExpression"]': node => {
-      if (finders.test(spelled(node.callee.property))) context.report({node: node.callee.property, messageId: 'past'});
+      if (finders.test(spelled(node.callee.property)) || picksAmongTheFound(node)) context.report({node: node.callee.property, messageId: 'past'});
     }
   })
 };

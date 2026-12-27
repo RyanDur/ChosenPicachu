@@ -13,7 +13,7 @@ test('going back shows the link the reader left from', {
   await page.goto('record/');
   const away = recordPage(page).linkToTheDemos;
   await away.scrollIntoViewIfNeeded();
-  await expect(recordPage(page).timelineStories.first()).not.toBeInViewport();
+  await expect(recordPage(page).timelineStory(1)).not.toBeInViewport();
 
   await away.click();
   await expect(demosPage(page).tabs).toBeVisible();
