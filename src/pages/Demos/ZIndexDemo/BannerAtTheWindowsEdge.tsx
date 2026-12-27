@@ -272,7 +272,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
 
   const closes = (banner: EdgeBanner): void => {
     // for a key pressed after a mouse press, Firefox draws the focus ring only if the focus moves within the press or
-    // the code asks for it, as the chart desk does with focusVisible
+    // the code asks for it
     flushSync(() => dispatch(edgeBannerChange.focusHandedOn({from: banner})));
     dispatch(edgeBannerChange.closed({banner}));
   };
