@@ -1,12 +1,9 @@
 export const owedPageObjects = {
   journeys: [
-    'e2e/chart-chooser.e2e.ts',
     'e2e/demo-tabs.e2e.ts',
     'e2e/fits-the-view.e2e.ts',
     'e2e/focus.e2e.ts',
-    'e2e/group-trades-into-buckets.e2e.ts',
     'e2e/live-table.e2e.ts',
-    'e2e/menus.e2e.ts',
     'e2e/nav-rail.e2e.ts',
     'e2e/parts-panel.e2e.ts',
     'e2e/record.e2e.ts',

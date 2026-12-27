@@ -10,6 +10,7 @@ export const pillSwitch = (page: Page, name: string) => {
       await group.getByText(pill, {exact: true}).click();
     },
     pill: (name: string): Locator => group.getByRole('radio', {name, exact: true}),
+    chosenPill: group.getByRole('radio', {checked: true}),
     wordsOf: (pill: string): Locator => group.getByText(pill, {exact: true}).first(),
     names: async (): Promise<string[]> => [...(await group.ariaSnapshot()).matchAll(/radio "([^"]+)"/g)].map(([, name]) => name),
     chosen: async (): Promise<string> =>

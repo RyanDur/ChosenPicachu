@@ -100,6 +100,7 @@ export const chartsPage = (page: Page) => {
       `section[aria-labelledby="${await priceCard.getAttribute('aria-labelledby')}"]`,
     priceDelta: priceCard.getByText(/^[+-]\$/),
     periodToggle: page.getByRole('button', {name: 'price period'}),
+    periodMenu,
     period: (name: string): Locator => periodMenu.getByRole('button', {name}),
     adder: page.getByRole('button', {name: 'Add a chart', exact: true}),
     chartToAdd: (name: string): Locator => page.getByLabel('charts to add').getByRole('button', {name, exact: true}),
