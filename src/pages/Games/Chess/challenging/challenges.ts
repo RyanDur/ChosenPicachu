@@ -21,10 +21,16 @@ type TurnedBack =
   | {readonly type: 'notAPlayersName'; readonly friend: string}
   | {readonly type: 'notInTheList'; readonly friend: string};
 
-export type Challenge = {readonly player: string; readonly turnedBack: Maybe<TurnedBack>; readonly sent: Sent};
+export type Challenge = {
+  readonly player: string;
+  readonly turnedBack: Maybe<TurnedBack>;
+  readonly sent: Sent;
+  readonly letsGo: () => void;
+};
 
-export type ChallengeChange =
+type ChallengeChange =
   | {readonly type: 'asked'; readonly friend: string}
+  | {readonly type: 'connected'; readonly letsGo: () => void}
   | {readonly type: 'heard'; readonly news: ChallengeNews}
   | {readonly type: 'ownNameChosen'}
   | {readonly type: 'notAPlayersName'; readonly friend: string}
@@ -33,7 +39,11 @@ export type ChallengeChange =
   | {readonly type: 'friendChosen'}
   | {readonly type: 'playerChanged'; readonly player: string};
 
-const initial = (player: string): Challenge => ({player, turnedBack: nothing(), sent: {type: 'ready'}});
+const unconnected = (): void => undefined;
+
+const initial = (player: string): Challenge => ({
+  player, turnedBack: nothing(), sent: {type: 'ready'}, letsGo: unconnected
+});
 
 const isSamePlayer = (one: string, other: string): boolean => one.toLowerCase() === other.toLowerCase();
 
@@ -66,6 +76,7 @@ const unlessOver = (sent: Sent): Sent => unions.someCaseOf(sent, {
 const reduce = reducers.from<Challenge, ChallengeChange>({
   asked: (challenge, {friend}): Challenge =>
     ({...challenge, turnedBack: nothing(), sent: askedOf(challenge.sent, friend)}),
+  connected: (challenge, {letsGo}): Challenge => ({...challenge, letsGo}),
   heard: (challenge, {news}): Challenge => ({...challenge, turnedBack: nothing(), sent: heardOf(challenge.sent, news)}),
   ownNameChosen: (challenge): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'ownName'})}),
   notAPlayersName: (challenge, {friend}): Challenge =>
@@ -73,7 +84,7 @@ const reduce = reducers.from<Challenge, ChallengeChange>({
   notInTheList: (challenge, {friend}): Challenge =>
     ({...challenge, turnedBack: some<TurnedBack>({type: 'notInTheList', friend})}),
   otherGameChosen: (challenge): Challenge =>
-    ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent)}),
+    ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent), letsGo: unconnected}),
   friendChosen: (challenge): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessOver(challenge.sent)}),
   playerChanged: (_, {player}): Challenge => initial(player)
 });
@@ -144,6 +155,7 @@ export const challenges = {
   initial,
   reduce,
   asked: change('asked'),
+  connected: change('connected'),
   heard: change('heard'),
   ownNameChosen: change('ownNameChosen'),
   notAPlayersName: change('notAPlayersName'),
