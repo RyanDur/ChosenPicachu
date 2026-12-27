@@ -1,4 +1,6 @@
-import {CSSProperties, HTMLAttributes, RefCallback, useCallback, useId, useLayoutEffect, useReducer, useState} from 'react';
+import {
+  CSSProperties, HTMLAttributes, RefCallback, useCallback, useId, useLayoutEffect, useReducer, useState
+} from 'react';
 import {maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {usePopoverClosing} from '@page/popoverClosing';
@@ -53,7 +55,7 @@ export const useShownOnApproach = (): ShownOnApproach => {
       },
       onPointerLeave: ({pointerType}) => {
         if (pointerType !== 'mouse') return;
-        dispatch(approach.ended());
+        dispatch(approach.mouseLeft());
         hide();
       },
       onFocus: showAtOnce,
@@ -66,7 +68,7 @@ export const useShownOnApproach = (): ShownOnApproach => {
       style: anchoredTogether,
       onBeforeToggle,
       ref: keepPopover,
-      onToggle: () => dispatch(approach.ended())
+      onToggle: () => dispatch(approach.popoverToggled())
     }
   };
 };
