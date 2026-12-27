@@ -96,6 +96,7 @@ export const chartsPage = (page: Page) => {
     explainerBar: explainer.getByText('what am I looking at?', {exact: true}),
     explanation: explainer.getByRole('paragraph', {includeHidden: true}).first(),
     priceCard,
+    priceShown: (price: string): Locator => priceCard.getByText(price),
     priceCardScope: async (): Promise<string> =>
       `section[aria-labelledby="${await priceCard.getAttribute('aria-labelledby')}"]`,
     priceDelta: priceCard.getByText(/^[+-]\$/),
