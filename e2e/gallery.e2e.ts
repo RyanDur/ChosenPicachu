@@ -498,6 +498,16 @@ test.describe('a reader at a desk\'s width', {tag: ['@iPadSideways', '@desktop',
   });
 });
 
+test('a reader who holds an iPad sideways has the search in view and nothing to scroll to sideways', {tag: '@iPadSideways'}, async ({page}) => {
+  const gallery = galleryPage(page);
+  await page.goto('gallery/?gallery-tab=vam');
+  await siteFrame(page).hydrated();
+  await expect(gallery.firstPiece).toBeVisible();
+
+  await expect(gallery.searchField).toBeInViewport({ratio: 1});
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
 test.describe('a desktop window made narrow', {tag: '@desktop'}, () => {
   test('offers the Gallery settings once it is a phone\'s width', async ({page}) => {
     const gallery = galleryPage(page);
