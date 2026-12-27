@@ -265,7 +265,7 @@ export const BehaviorPractice: FC = () =>
       to writing <code className="monospaced">autofocus</code> on a field in a dialog, or to giving the focus its next
       place when a change takes away the control that held it. The feedback dialog needs no ref of its own to open or
       close: its buttons do both with invoker commands, the fallback above finds it from the click that closes it,
-      and <code className="monospaced">Modal</code>’s ref closes it when the page removes it. Its first field has one,
-      which writes the <code className="monospaced">autofocus</code> attribute that React leaves out, so the dialog
-      opens on that field.</p>
+      and <code className="monospaced">Modal</code>’s ref closes it when the page removes it. Its first field has a
+      callback ref, which writes the <code className="monospaced">autofocus</code> attribute that React leaves out, so
+      the dialog opens on that field.</p>
   </>;
