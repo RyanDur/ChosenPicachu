@@ -1,6 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {useLocation} from 'react-router';
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {useHydrated} from '@components';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {useSettledAt} from '@navigation/settled';
 import {useIsPhone} from '@page/thePage';
@@ -57,7 +58,8 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const mayRead = friendsPermission('follow:read') === 'given';
   const mayAsk = isShown && mayRead;
   const {players} = useNewGame();
-  const mayAskForTheList = mayRead && (isShown || players === '2');
+  const hydrated = useHydrated();
+  const mayAskForTheList = hydrated && mayRead && (isShown || players === '2');
   const location = useLocation();
   const {key: visit} = location;
   const settledAt = useSettledAt();

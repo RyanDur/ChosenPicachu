@@ -1,9 +1,13 @@
-import {waitFor} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {FreshBrowser} from '@__test_support/freshBrowser';
+import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
+import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
+import {TestApp} from '@__test_support/TestApp';
 import {banners} from '@banners/__test_support/banners';
+import {Room} from '../route';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {friendsTab} from '../Chess/__test_support/friendsTab';
@@ -40,6 +44,21 @@ describe('the players someone follows on Lichess', () => {
     expect(await friendsTab.names()).toEqual(['marco_egret', 'Iris_Mori']);
     expect(appAddress.shown()).toBe(friendsTab.address);
     expect(await friendsTab.saysBeside('Iris_Mori', '1498')).toBeVisible();
+  });
+
+  test('should be asked for once when their tab is opened by its link', async () => {
+    const list = followedPlayers.areHeld();
+    render(<TestApp at={friendsTab.address} page={browserOf(both).tab()}>
+      <PageBuiltAheadOfTime><Room/></PageBuiltAheadOfTime>
+    </TestApp>);
+
+    await pageAheadOfTime.isTakenOver();
+
+    const first = await list.next();
+    expect(first.isDropped()).toBe(false);
+    first.lets(followedPlayers.linesOf([followedPlayers.someone('marco_egret')]));
+    expect(await friendsTab.names()).toEqual(['marco_egret']);
+    expect(list.asked()).toHaveLength(1);
   });
 
   test('should be one part of the page, not two of one name', async () => {
