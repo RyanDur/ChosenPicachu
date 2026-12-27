@@ -73,6 +73,7 @@
 
 .drawn-small-caption {
   --drawn-type-size: var(--text-small-caption);
+  --largest-drawn-words: var(--largest-small-drawn-words, 9999px);
 }
 
 /* declared only so stylelint's csstools/value-no-unknown-custom-properties knows the name; it changes nothing at runtime */
