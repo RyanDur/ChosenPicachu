@@ -37,7 +37,7 @@ const rect = ({look, x, y, width, height}: Box): string =>
 // an image cannot read the page's style sheets
 const framed = (drawing: string, size: Size, siteStyle: string, drawn: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" class="${drawing} ink-filled" viewBox="0 0 ${size.width} ${size.height}" width="${size.width}" height="${size.height}">` +
-  `<style><![CDATA[${siteStyle}:root{--drawing-column:100vw;--drawn-width:${size.width}px;}]]></style>` +
+  `<style><![CDATA[${siteStyle}:root{--drawing-column:100vw;--drawn-width:${size.width}px;--largest-drawn-words:12px;}]]></style>` +
   drawn +
   '</svg>';
 
