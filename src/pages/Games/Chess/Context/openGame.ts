@@ -55,7 +55,7 @@ const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 
   keepingTold: (): boolean => false,
   followed: (): boolean => false,
   notPlayed: (): boolean => false,
-  resignationSent: (): boolean => false,
+  resignationChosen: (): boolean => false,
   notResigned: (): boolean => false,
   askedAboutADraw: (): boolean => false,
   drawTaken: (): boolean => false,
@@ -218,7 +218,7 @@ const reducedWith = (
   clockResumed: (open, {at}): OpenGame =>
     withClock(open, {readAt: maybe(open.clock).mBind(({readAt}) => maybe(readAt)).orElse(at)}),
   timeTold: (open, {left, at}): OpenGame => withClock(open, {left, readAt: at}),
-  resignationSent: (open): OpenGame => ({...open, isResigning: true}),
+  resignationChosen: (open): OpenGame => ({...open, isResigning: true}),
   notResigned: (open, {why}): OpenGame => has(open.played.ending)
     ? open
     : {...playedOn(open, game.explained({because: notResigned.said(why)})), isResigning: false}
