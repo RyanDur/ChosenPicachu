@@ -140,7 +140,7 @@
   inset-block-start: var(--parts-inset);
 
   &:has(> .pill-glider) {
-    @media (width < 12em) {
+    @media (width < 16em), (width < 44em) and (--phone-sideways) {
       position: static;
     }
   }
@@ -205,7 +205,7 @@
 }
 
 :root:has(.parts-head.parts-away > .pill-glider) {
-  @media (width < 12em) {
+  @media (width < 16em), (width < 44em) and (--phone-sideways) {
     --bars-reach-start: var(--parts-inset);
   }
 }
