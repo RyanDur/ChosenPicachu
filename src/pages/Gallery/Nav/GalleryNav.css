@@ -3,8 +3,6 @@
   column-gap: var(--base);
   grid-template-columns: repeat(2, max-content) minmax(min-content, max-content) repeat(2, max-content);
   grid-template-areas: "first prev info next last";
-  max-width: 100%;
-  width: fit-content;
   height: 100%;
   pointer-events: none;
 
