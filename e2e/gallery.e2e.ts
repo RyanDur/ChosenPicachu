@@ -771,6 +771,18 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(page).toHaveURL(/[?&]gallery-page=3(&|$)/);
   });
 
+  test('stays on a piece when Enter is pressed in a search with nothing to clear', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('gallery/O9138?gallery-tab=vam&gallery-page=40');
+    await siteFrame(page).hydrated();
+
+    await gallery.searchField.press('Enter');
+    await scrolling.twoFramesLater(page);
+
+    await expect(page).toHaveURL(/\/gallery\/O9138\?gallery-tab=vam&gallery-page=40$/);
+  });
+
   test('keeps the focus on the reset button after a keyboard reader clears a search with it', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
