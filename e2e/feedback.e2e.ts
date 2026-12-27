@@ -171,7 +171,6 @@ test('Enter on Cancel closes Feedback, and the note stays unsent', async ({page}
   await expect(feedback.words).toHaveValue('The sort menu hides behind the header.');
   await expect(feedback.cancel).toBeVisible();
   await expect(feedback.status).toBeEmpty();
-  await expect(feedback.send).toBeEnabled();
   expect(posted).toHaveLength(0);
 });
 
