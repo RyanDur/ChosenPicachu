@@ -116,6 +116,7 @@ const vamInfo = {record_count: 500, pages: 42, page_size: limits.record};
 const vamSearchRecords = [...Array(vamInfo.page_size)].map((_, index) => ({
   systemNumber: `O${index}`,
   _primaryTitle: index === 0 ? '' : faker.lorem.words(),
+  objectType: faker.lorem.word(),
   _primaryMaker: {name: faker.person.fullName()},
   _images: {_iiif_image_base_url: `https://framemark.vam.ac.uk/collections/${faker.lorem.word()}${index}/`}
 }));
@@ -128,13 +129,13 @@ export const fromVAMArt: AllArt = {
   },
   pieces: vamSearchRecords.map(record => ({
     id: record.systemNumber,
-    title: record._primaryTitle || 'Untitled',
+    title: record._primaryTitle || record.objectType,
     picture: {
       src: `${record._images._iiif_image_base_url}full/!800,800/0/default.jpg`,
       srcSet: [400, 800, 1200].map(size => `${record._images._iiif_image_base_url}full/!${size},${size}/0/default.jpg ${size}w`).join(', ')
     },
     artistInfo: record._primaryMaker.name,
-    altText: record._primaryTitle || 'Untitled'
+    altText: record._primaryTitle || record.objectType
   }))
 };
 const vamPieceRecord = {
@@ -155,7 +156,11 @@ export const fromVAMToPiece: Art = {
 const vamOptionNumbers = faker.helpers.uniqueArray(() => faker.lorem.word(), options.length);
 export const vamArtOptions: VAMAllArtResponse = {
   info: vamInfo,
-  records: options.map((title, at) => ({systemNumber: vamOptionNumbers[at], _primaryTitle: title}))
+  records: options.map((title, at) => ({
+    systemNumber: vamOptionNumbers[at],
+    _primaryTitle: title,
+    objectType: faker.lorem.word()
+  }))
 };
 
 export const fromAICArt: AllArt = {
