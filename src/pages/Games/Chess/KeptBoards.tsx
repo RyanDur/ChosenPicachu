@@ -25,7 +25,7 @@ const gameToCopy = ({nativeEvent: {submitter}}: SubmitEvent): Maybe<string> =>
   maybe(submitter).mBind(pressed => maybe(pressed.getAttribute('value')));
 
 export const KeptBoards: FC = () => {
-  const {asked} = useBoardAsked();
+  const asked = useBoardAsked();
   const {blocked, copy, remove, unreadable, whenRead} = useKeptGames();
   const {said: whyNotOpened} = useWhyNotOpened();
   const {removal, dispatch} = useRemoval();

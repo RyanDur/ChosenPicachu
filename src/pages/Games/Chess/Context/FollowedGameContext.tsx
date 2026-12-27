@@ -12,7 +12,7 @@ import {TheLine} from './theLine';
 import {useWaitForLichess} from './useWaitForLichess';
 
 export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
-  const {asked: id} = useBoardAsked();
+  const id = useBoardAsked();
   const {gameOn, typeOf, isAnothers} = useKeptGames();
   const {signedInAs, followsGame, readsChatWhileWaiting, saysInTheGame} = usePlayer();
   const player = signedInAs().orElse('');
