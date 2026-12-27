@@ -1,5 +1,5 @@
 import {useParams} from 'react-router';
-import {useEffect} from 'react';
+import {FC, useEffect} from 'react';
 import {maybe, nothing} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {loadingLook} from '@components/Loading';
@@ -18,7 +18,7 @@ const theArtist = ({artistInfo}: Art) => ({
   namedOr: (unnamed: string): string => maybe(artistInfo).orElse(unnamed)
 });
 
-export const ArtPiece = () => {
+export const ArtPiece: FC = () => {
   const {easel, dispatch} = useArtPiece();
   const dispatchBanner = useBannerDispatch();
   const {'gallery-tab': museum} = useGallery();
