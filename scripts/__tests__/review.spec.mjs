@@ -48,6 +48,10 @@ describe('the findings Claude Code\'s review answers with', () => {
   test('should read the findings of a review that posted a comment and listed it', () => {
     expect(findingsIn(answered([bug]), {posted: 1})).toEqual([bug]);
   });
+
+  test('should read every finding of a review that listed more than it posted', () => {
+    expect(findingsIn(answered([bug, note]), {posted: 1})).toEqual([bug, note]);
+  });
 });
 
 describe('the verdict', () => {
