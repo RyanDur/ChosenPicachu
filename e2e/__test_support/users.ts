@@ -42,6 +42,7 @@ export const usersPage = (page: Page) => {
   };
   return {
     sameAsHome: form.getByRole('checkbox', {name: 'Same as Home'}),
+    people: page.getByRole('table'),
     names,
     firstInTheRoster: names.first(),
     rowsNamed: (lastName: string): Locator => names.filter({hasText: lastName}),

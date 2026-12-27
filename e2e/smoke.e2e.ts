@@ -1,11 +1,11 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {galleryPage, piecePage} from './__test_support';
+import {galleryPage, piecePage, siteFrame, usersPage} from './__test_support';
 
 test('every door the gallery offers hangs art from its museum', async ({page}) => {
   const gallery = galleryPage(page);
   await page.goto('gallery?gallery-page=1&gallery-size=8');
-  await expect(gallery.doors.first()).toBeVisible({timeout: 30_000});
+  await expect(gallery.firstDoor).toBeVisible({timeout: 30_000});
 
   const offered = await gallery.doors.count();
   expect(offered).toBeGreaterThan(0);
@@ -14,7 +14,7 @@ test('every door the gallery offers hangs art from its museum', async ({page}) =
 
     await expect(gallery.wall).toHaveCount(8, {timeout: 30_000});
     await expect(gallery.emptyWall).toHaveCount(0);
-    await expect(gallery.wall.first()).not.toBeEmpty();
+    await expect(gallery.firstPiece).not.toBeEmpty();
   }
 });
 
@@ -58,21 +58,21 @@ test('a search typed into the box lands in the address and the wall stays hung',
 test('a piece page names the artwork it shows', async ({page}) => {
   await page.goto('gallery/O9138?gallery-tab=vam');
 
-  await expect(page.getByRole('banner')).toContainText('Great Bed of Ware', {timeout: 30_000});
+  await expect(siteFrame(page).header).toContainText('Great Bed of Ware', {timeout: 30_000});
 });
 
 test('the users page opens with somewhere to add a person and the people already there', async ({page}) => {
   await page.goto('users');
 
-  await expect(page.getByLabel('First Name')).toBeVisible({timeout: 15_000});
-  await expect(page.getByRole('table')).toBeVisible();
+  await expect(usersPage(page).firstName).toBeVisible({timeout: 15_000});
+  await expect(usersPage(page).people).toBeVisible();
 });
 
 const arrivesDirectly = async (page: Page, entry: string): Promise<void> => {
   const response = await page.goto(entry);
 
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole('navigation').first()).toBeVisible({timeout: 30_000});
+  await expect(siteFrame(page).readyPart('navigation')).toBeVisible({timeout: 30_000});
 };
 
 test('arriving directly at users is a real 200, not a fallback', ({page}) => arrivesDirectly(page, 'users'));
