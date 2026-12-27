@@ -1,6 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
+import {tablesDemo} from './__test_support';
 
 test.describe('a reader on a desk or a phone', {tag: ['@desktop', '@iPhone']}, () => {
   test('folds the parts list away, and the parts count and Show parts stay', async ({page}) => {
@@ -22,8 +23,7 @@ test.describe('a reader on a desk or a phone', {tag: ['@desktop', '@iPhone']}, (
     await panel.showTheParts();
 
     await expect(panel.parts).toBeVisible();
-    await expect(panel.parts.getByRole('link', {name: 'Sketch a design from the need'}))
-      .toHaveAttribute('aria-current', 'page');
+    await expect(tablesDemo(page).partLink('Sketch a design from the need')).toHaveAttribute('aria-current', 'page');
   });
 
   test('finds the parts list still folded on the next part and again after Back', async ({page}) => {
