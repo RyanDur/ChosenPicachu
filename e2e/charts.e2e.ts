@@ -62,7 +62,7 @@ test('a reader who removes a chart with the mouse sees no focus ring on the next
   await charts.removes('Price line');
 
   await expect(charts.doorway('Candles')).toBeFocused();
-  expect(await focusRing.shownOn(charts.doorway('Candles'))).toBe(false);
+  await expect.poll(() => focusRing.shownOn(charts.doorway('Candles'))).toBe(false);
 });
 
 test('a reader who removes one chart with the mouse and the next with Delete sees the focus on the one after', async ({page}) => {
@@ -75,7 +75,7 @@ test('a reader who removes one chart with the mouse and the next with Delete see
   await page.keyboard.press('Delete');
 
   await expect(charts.doorway('Pie')).toBeFocused();
-  expect(await focusRing.shownOn(charts.doorway('Pie'))).toBe(true);
+  await expect.poll(() => focusRing.shownOn(charts.doorway('Pie'))).toBe(true);
 });
 
 test('two quick presses of Delete remove two charts, and neither comes back', async ({page}) => {
