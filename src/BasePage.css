@@ -587,6 +587,7 @@
 
   #root .app-footer {
     bottom: var(--foot-reach);
+    justify-items: stretch;
   }
 
   #root .rail {

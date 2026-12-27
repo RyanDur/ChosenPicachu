@@ -51,7 +51,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
     height: 100%;
     white-space: nowrap;
     pointer-events: all;
@@ -66,7 +65,6 @@
     @media (pointer: coarse) {
       grid-template-columns: var(--finger-reach) 1fr var(--finger-reach);
     }
-    width: 100%;
 
     &::before {
       grid-column: prev;
