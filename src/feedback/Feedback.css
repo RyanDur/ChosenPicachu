@@ -46,6 +46,7 @@
 
 .feedback-form {
   --one-button: calc(9.5 * var(--base));
+  --room-for-the-words: calc(var(--base-x-15) - 2 * var(--base));
 
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -93,7 +94,7 @@
 }
 
 .feedback-words {
-  min-block-size: var(--base-x-15);
+  min-block-size: calc(var(--room-for-the-words) + 2 * var(--base));
   resize: vertical;
 }
 
@@ -157,6 +158,7 @@
 @media (--sideways-window) and (height <= 500px) {
   .feedback-form {
     --two-buttons: calc(2 * var(--one-button) + 3 * var(--base));
+    --room-for-the-words: 2lh;
 
     grid-template-columns: minmax(0, 1fr) minmax(min(var(--two-buttons), 65%), 1fr);
     grid-template-rows: auto auto 1fr;
@@ -164,9 +166,5 @@
       "heading thread"
       "words   reach"
       "words   actions";
-  }
-
-  .feedback-words {
-    min-block-size: calc(2 * var(--body-leading) * var(--text-body) + 2 * var(--base));
   }
 }
