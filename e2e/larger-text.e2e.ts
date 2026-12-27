@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo} from './__test_support';
+import {boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -241,4 +241,15 @@ test('a reader whose browser text is half again as large opens the record’s re
 
   await expect(theRecord(page).structureResearch).toBeVisible();
   expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large sees the last of the three items whole on a small phone', async ({page}) => {
+  const {firstItem, lastItem} = landingList(page, 'The list that takes a drop');
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/drag-and-drop/where-it-may-land/');
+  await siteFrame(page).hydrated();
+
+  await firstItem.scrollIntoViewIfNeeded();
+
+  await expect(lastItem).toBeInViewport({ratio: 0.99});
 });
