@@ -37,7 +37,7 @@ export const PlatformGivesNow: FC = () => {
           Pressing the open one closes it, so the list needs no Close bar.</>} This build replaces the
           three old ways: the max-height guess, the height measured by script, and the known height.</p>
         <Snippet label="TS" lines={platform.sample}/>
-        <OneJobTwoWays input={input}/>
+        <OneJobTwoWays/>
         <ThreeBecomeTwo/>
       </li>
       <li className="part-depth">

@@ -137,6 +137,22 @@ describe('what the platform gives now, on its own page', () => {
     expect(explanation.drawingsTitled(platform, ['One job, two ways', 'Three pieces become two', 'Sized to the text'])).toEqual(explanation.drawingsIn(platform));
   });
 
+  test('should name the checkbox in the drawing of one job done two ways, with inclusive chosen', async () => {
+    render(<TestApp at={demosAt(platformWay, '?demos-fold-type=inclusive')}/>);
+
+    const platform = await explanation.part(title);
+
+    expect(explanation.drawingNamed(platform, /^One job, two ways\..* the trick needs a checkbox,/)).toBeVisible();
+  });
+
+  test('should name the radio in the drawing of one job done two ways, with exclusive chosen', async () => {
+    render(<TestApp at={demosAt(platformWay, '?demos-fold-type=exclusive')}/>);
+
+    const platform = await explanation.part(title);
+
+    expect(explanation.drawingNamed(platform, /^One job, two ways\..* the trick needs a radio,/)).toBeVisible();
+  });
+
   test('should link the checkbox build, at its first use in what the platform gives and in How details works, to part 2’s page', async () => {
     render(<TestApp at={demosAt(platformWay, build)}/>);
 
