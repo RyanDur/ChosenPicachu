@@ -4,6 +4,7 @@ import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Re
 import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
+import {FromTheKeyboard} from '../FromTheKeyboard';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
@@ -76,6 +77,7 @@ export const TheListThatTakesADrop: FC = () => {
       {items === 'accept' && <ResultNote label="The drop handler:">it calls preventDefault too. For a dropped link or
         file the browser’s default is to open it as a page. This list accepts whatever is dragged over it, so the call
         matters here: without it, a link or a file let go over an item would open in the tab.</ResultNote>}
+      <FromTheKeyboard/>
     </figure>
     <ExhibitFoot>
       <strong className="bold">The list that takes a drop.</strong> Three draggable items that refuse a drop, then

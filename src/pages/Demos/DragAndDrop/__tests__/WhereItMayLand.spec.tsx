@@ -46,6 +46,14 @@ describe('the list that takes a drop', () => {
     expect(appAddress.shown()).toBe(demosAt('z-index'));
   });
 
+  test('should lead from its keyboard line on to part 7, the same moves from the keyboard', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    await whereItMayLand.follow('Part 7 gives the keyboard the same moves.');
+
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
+  });
+
   test('should stand in the second part', async () => {
     render(<TestApp at={demosAt(whereItMayLandAt)}/>);
 
