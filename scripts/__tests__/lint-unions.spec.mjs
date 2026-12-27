@@ -160,7 +160,13 @@ tester.run('past-tense-events', unions.rules['past-tense-events'], {
       name: 'should accept a state named for how something stands',
       code: 'const said = unions.caseOf(seat, {signingIn: (): string => \'Signing in\'});'
     },
-    {name: 'should accept another function given a name', code: 'const change = pick();\nconst over = change(\'over\');'}
+    {name: 'should accept another function given a name', code: 'const change = pick();\nconst over = change(\'over\');'},
+    {name: 'should pass over a creator given a number, which TypeScript refuses', code: `${creators}\nconst first = change(1);`},
+    {name: 'should pass over a creator given null, which TypeScript refuses', code: `${creators}\nconst none = change(null);`},
+    {
+      name: 'should pass over a case named by a number, which TypeScript refuses',
+      code: 'const reduce = reducers.from<State, Change>({0: (): State => open});'
+    }
   ]),
   invalid: ts([
     {
