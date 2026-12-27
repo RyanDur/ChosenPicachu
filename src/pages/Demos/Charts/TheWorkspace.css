@@ -5,6 +5,10 @@
   gap: var(--base);
 }
 
+.kept-together {
+  display: inline-block;
+}
+
 .desk-window > .little-view {
   display: grid;
   gap: var(--base-x-2);
