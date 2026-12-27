@@ -1,6 +1,7 @@
 import {useParams} from 'react-router';
 import {useEffect} from 'react';
-import {maybe} from '@ryandur/sand';
+import {maybe, nothing} from '@ryandur/sand';
+import {useHydrated} from '@components';
 import {loadingLook} from '@components/Loading';
 import {useArtPiece} from '@pages/Gallery/ArtPiece/Context';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
@@ -22,12 +23,15 @@ export const ArtPiece = () => {
   const dispatchBanner = useBannerDispatch();
   const {'gallery-tab': museum} = useGallery();
   const {id} = useParams<{id: string}>();
+  const hydrated = useHydrated();
 
   useEffect(() => museumReply.ask(
-    maybe(id).map(chosen => () => art.get({id: chosen, source: maybe(museum).orElse(opening.museum)})),
+    hydrated
+      ? maybe(id).map(chosen => () => art.get({id: chosen, source: maybe(museum).orElse(opening.museum)}))
+      : nothing(),
     dispatch,
     error => dispatchBanner(bannerChange.raised(trouble.with('the museum')(error)))
-  ), [id, museum, dispatch, dispatchBanner]);
+  ), [hydrated, id, museum, dispatch, dispatchBanner]);
 
   return <>
     {museumReply.awaited(easel) && <progress className={loadingLook} aria-label="loading piece"/>}
