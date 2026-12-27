@@ -22,7 +22,7 @@ const Switch: FC<{step: Box}> = ({step}) => {
 export const TwoTracks: FC = () =>
   <figure className="practice-drawing">
     <svg className="drawing center ink-filled" viewBox="0 0 480 176" width="480" height="176" aria-hidden="true">
-      <text className="drawn-caption" x={6} y={4} dominantBaseline="hanging">success</text>
+      <text className="drawn-caption" x={6} y={1} dominantBaseline="hanging">success</text>
       <text className="drawn-caption" x={6} y={failure - 6}>failure</text>
       <DrawnBox box={fetch} look="hollow drawn"/>
       <DrawnBox box={decode} look="hollow drawn"/>
