@@ -79,7 +79,7 @@ describe('chosen/compositor-motion', () => {
   });
 
   it('should accept the pill glider’s highlight sliding its anchored inset', async () => {
-    expect(await warningsFor('.pill-glider { &::before { transition: inset .15s ease-in-out; } }',
+    expect(await warningsFor('.pills { &::before { transition: inset .15s ease-in-out; } }',
       {codeFilename: 'src/components/PillGlider/PillGlider.css'})).toEqual([]);
   });
 
@@ -88,27 +88,27 @@ describe('chosen/compositor-motion', () => {
   });
 
   it('should refuse an inset sliding in the pill glider on anything but its highlight', async () => {
-    expect(await warningsFor('.pill-glider { .pill { transition: inset .15s; } }',
+    expect(await warningsFor('.pills { .pill { transition: inset .15s; } }',
       {codeFilename: 'src/components/PillGlider/PillGlider.css'})).toHaveLength(1);
   });
 
   it('should refuse an inset sliding on a pill’s own ::before in the pill glider', async () => {
-    expect(await warningsFor('.pill-glider { .pill::before { transition: inset .15s; } }',
+    expect(await warningsFor('.pills { .pill::before { transition: inset .15s; } }',
       {codeFilename: 'src/components/PillGlider/PillGlider.css'})).toHaveLength(1);
   });
 
   it('should refuse an inset sliding on a hovered pill’s ::before in the pill glider', async () => {
-    expect(await warningsFor('.pill-glider { .pill { &:hover::before { transition: inset .15s; } } }',
+    expect(await warningsFor('.pills { .pill { &:hover::before { transition: inset .15s; } } }',
       {codeFilename: 'src/components/PillGlider/PillGlider.css'})).toHaveLength(1);
   });
 
   it('should accept the pill glider’s highlight sliding its inset inside an at-rule', async () => {
-    expect(await warningsFor('.pill-glider { @supports (anchor-scope: --x) { &::before { transition: inset .15s; } } }',
+    expect(await warningsFor('.pills { @supports (anchor-scope: --x) { &::before { transition: inset .15s; } } }',
       {codeFilename: 'src/components/PillGlider/PillGlider.css'})).toEqual([]);
   });
 
   it('should refuse an inset sliding on a list that names the pill glider beside something else', async () => {
-    expect(await warningsFor('.pill-glider, .a { &::before { transition: inset .15s; } }',
+    expect(await warningsFor('.pills, .a { &::before { transition: inset .15s; } }',
       {codeFilename: 'src/components/PillGlider/PillGlider.css'})).toHaveLength(1);
   });
 

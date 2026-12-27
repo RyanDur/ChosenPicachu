@@ -1,14 +1,10 @@
 .control-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: last baseline;
   gap: var(--base);
 
   .control-row-legend {
     margin-block-end: var(--base-x-0_75);
   }
-}
-
-.room-for-a-drawn-legend {
-  margin-block-start: var(--room-for-a-drawn-legend);
 }

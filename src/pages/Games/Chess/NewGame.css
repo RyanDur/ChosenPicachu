@@ -40,7 +40,7 @@
   }
 
   .new-game-choice {
-    margin-block-start: var(--room-for-a-caption);
+    margin-block-start: calc(var(--room-for-a-caption) - var(--room-for-a-drawn-legend));
   }
 
   .new-game-players { grid-area: players; }

@@ -4,11 +4,6 @@
   row-gap: var(--base-x-2);
   padding: var(--base-x-2);
 
-  > .pill-glider {
-    justify-self: start;
-    margin-block-start: var(--room-for-a-drawn-legend);
-  }
-
   .past-minutes {
     display: flex;
     flex-wrap: wrap;

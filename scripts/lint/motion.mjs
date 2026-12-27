@@ -46,7 +46,7 @@ const allowed = property => property === 'none' || composited.has(property) || d
 
 const layoutMotionWithAReason = [
   {property: 'block-size', file: 'src/styles/reset.css', selector: 'details::details-content'},
-  {property: 'inset', file: 'src/components/PillGlider/PillGlider.css', selector: '.pill-glider::before'}
+  {property: 'inset', file: 'src/components/PillGlider/PillGlider.css', selector: '.pills::before'}
 ];
 
 /**
