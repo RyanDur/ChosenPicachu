@@ -1,18 +1,23 @@
 .banner-at-the-windows-edge {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: var(--base-x-2);
 
   .lands {
     display: grid;
-    grid-template-columns: 1fr repeat(3, auto) 1fr;
+    grid-template-columns: 1fr repeat(3, minmax(0, var(--pointer-reach))) 1fr;
     gap: var(--base-x-0_5);
+
+    @media (pointer: coarse) {
+      grid-template-columns: 1fr repeat(3, minmax(0, var(--finger-reach))) 1fr;
+    }
 
     .lands-label {
       margin-inline: auto;
     }
 
     .lands-cell {
-      inline-size: var(--base-x-3);
+      min-inline-size: 0;
       block-size: var(--base-x-3);
       padding: 0;
 
@@ -34,9 +39,11 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--base);
+    min-inline-size: 0;
 
     .choices-label {
       margin-inline: auto;
+      text-align: center;
     }
   }
 

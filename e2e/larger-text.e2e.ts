@@ -115,3 +115,11 @@ test('a reader whose browser text is half again as large reads a page title whol
 
   await expect.poll(async () => (await boxOf(site.title, 'the page has no title')).height).toBeGreaterThan(onOneLine);
 });
+
+test('a reader whose browser text is half again as large has nothing to scroll to sideways where a tutorial builds the menu and its banner, on a small phone', async ({page}) => {
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/z-index/lets-build-this-feature/');
+  await siteFrame(page).hydrated();
+
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
