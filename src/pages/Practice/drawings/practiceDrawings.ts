@@ -59,7 +59,7 @@ const whereARuleLives = ((): Drawing<'wide' | 'stacked'> => {
   const ownSheets = ['Table.css', 'Header.css', 'RowGrip.css'] as const;
 
   type Column = {readonly x: number; readonly y: number; readonly width: number; readonly look: string};
-  type Wears = {readonly from: Point; readonly to: Point};
+  type Wears = {readonly from: Point; readonly to: Point; readonly word: Point};
 
   const row = (label: string, {x, y, width, look}: Column, at: number): Box =>
     ({label, look, x, y: y + at * 24, width, height: 18});
@@ -105,20 +105,26 @@ const whereARuleLives = ((): Drawing<'wide' | 'stacked'> => {
   const styles = tree(6, 6);
   const wideComponent = component(252, 6, false);
   const wide: Box[] = [...styles.boxes, ...wideComponent.boxes];
-  const wideWears: Wears = {from: rightMiddle(styles.surface), to: leftMiddle(wideComponent.sortMenu)};
+  const wideWears: Wears = {
+    from: rightMiddle(styles.surface), to: leftMiddle(wideComponent.sortMenu),
+    word: {x: 218, y: 204}
+  };
   const stackedComponent = component(6, 354, true);
   const stacked: Box[] = [...styles.boxes, ...stackedComponent.boxes];
-  const stackedWears: Wears = {from: rightMiddle(styles.surface), to: topMiddle(stackedComponent.sortMenu)};
+  const stackedWears: Wears = {
+    from: rightMiddle(styles.surface), to: topMiddle(stackedComponent.sortMenu),
+    word: {x: 132, y: 343}
+  };
 
   const drawnBox = (box: Box): string =>
     rect(box) +
     caption(box.label, {x: box.x + inset, y: box.y + inset}) +
     (box.label === styles.surface.label ? caption('lifted', liftedIn(box)) : '');
 
-  const frame = (boxes: Box[], {from, to}: Wears, siteStyle: string): string => framed('where-a-rule-lives', sizeAround(boxes), siteStyle,
+  const frame = (boxes: Box[], {from, to, word}: Wears, siteStyle: string): string => framed('where-a-rule-lives', sizeAround(boxes), siteStyle,
     boxes.map(drawnBox).join('') +
     `<line class="drawn drawn-line dashed-drawn" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"/>` +
-    caption('wears', {x: (from.x + to.x) / 2 + inset, y: (from.y + to.y) / 2}));
+    caption('wears', word));
 
   return {
     sheet: 'src/pages/Practice/presentation/WhereARuleLives.css',
