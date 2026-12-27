@@ -32,6 +32,8 @@ module.exports = defineConfig({
   expect: {timeout: assertionPatience},
   use: {
     baseURL: stage,
+    // the browser asks the stage for every other site, and the stage refuses, so no journey leaves this machine
+    proxy: {server: new URL(stage).origin, bypass: 'localhost, 127.0.0.1'},
     contextOptions: {reducedMotion: 'reduce'},
     trace: 'retain-on-failure'
   },
