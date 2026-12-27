@@ -333,6 +333,8 @@
 
 .pill-cornered { border-radius: var(--radius-pill); }
 
+.round-ended { border-radius: calc(infinity * 1px); }
+
 .square-cornered { border-radius: 0; }
 
 .writable {

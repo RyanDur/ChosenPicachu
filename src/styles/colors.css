@@ -37,6 +37,28 @@
   --markup-attribute: rgb(138, 90, 47);
   --markup-bracket: rgb(138, 138, 138);
 
+  --walnut: rgb(138, 90, 60);
+  --walnut-grain: rgb(123, 77, 50);
+  --maple: rgb(241, 229, 200);
+  --maple-grain: rgb(233, 218, 182);
+  --bog-oak: rgb(44, 20, 17);
+  --straw: rgb(230, 211, 166);
+  --club-blue: rgb(31, 58, 95);
+  --club-navy: rgb(22, 43, 71);
+  --club-mist: rgb(231, 236, 242);
+  --club-sky: rgb(211, 223, 238);
+  --club-haze: rgb(163, 177, 194);
+  --club-frost: rgb(244, 246, 249);
+  --club-slate: rgb(102, 118, 138);
+  --club-pearl: rgb(205, 214, 224);
+  --club-fern: rgb(46, 125, 50);
+  --midnight: rgb(19, 28, 40);
+  --ebony: rgb(20, 10, 8);
+  --ivory: rgb(246, 236, 212);
+  --jade: rgb(47, 158, 131);
+  --oxblood: rgb(125, 28, 33);
+  --carmine: rgb(198, 40, 40);
+
   --mint-ink: color-mix(in srgb, var(--mint) 45%, var(--black));
   --mint-shade: color-mix(in srgb, var(--mint) 85%, var(--black));
   --international-orange-engineering-shade: color-mix(in srgb, var(--international-orange-engineering) 70%, var(--black));
@@ -84,4 +106,25 @@
 
   --code-comment: var(--smoke);
   --code-type: var(--code-tag);
+
+  --dark-square: var(--walnut);
+  --dark-square-grain: var(--walnut-grain);
+  --light-square: var(--maple);
+  --light-square-grain: var(--maple-grain);
+  --board-frame: var(--bog-oak);
+  --board-line: var(--straw);
+  --club: var(--club-blue);
+  --club-approached: var(--club-navy);
+  --club-ground: var(--club-mist);
+  --club-ink: var(--midnight);
+  --club-rule: var(--club-haze);
+  --club-settled: var(--club-frost);
+  --club-tick: var(--club-slate);
+  --club-line: var(--club-pearl);
+  --turn-ground: var(--club-sky);
+  --piece-ink: var(--ebony);
+  --piece-edge: var(--ivory);
+  --picked: var(--jade);
+  --refusal-ink: var(--oxblood);
+  --check: var(--carmine);
 }

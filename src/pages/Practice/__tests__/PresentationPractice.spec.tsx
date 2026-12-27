@@ -119,7 +119,7 @@ describe('the Presentation practice tab', () => {
     ]);
   });
 
-  test('should send each of the ten shared style sheets walked under where a rule lives to its file in the repository', async () => {
+  test('should send each of the eleven shared style sheets walked under where a rule lives to its file in the repository', async () => {
     render(<TestApp at={practiceAt('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
@@ -134,7 +134,8 @@ describe('the Presentation practice tab', () => {
       ['surface', `${Paths.repo}/blob/main/src/styles/surface.css`],
       ['drawing', `${Paths.repo}/blob/main/src/styles/drawing.css`],
       ['placement', `${Paths.repo}/blob/main/src/styles/placement.css`],
-      ['glide', `${Paths.repo}/blob/main/src/styles/glide.css`]
+      ['glide', `${Paths.repo}/blob/main/src/styles/glide.css`],
+      ['chess', `${Paths.repo}/blob/main/src/styles/chess.css`]
     ]);
   });
 
