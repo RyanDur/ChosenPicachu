@@ -30,7 +30,7 @@
   grid-column: 3;
 }
 
-@container (width <= 48rem) {
+@container (width <= 50rem) {
   .address .city,
   .address .state,
   .address .zip {
