@@ -132,9 +132,9 @@ export const PresentationPractice: FC = () =>
       multi-cursor edit earns nothing, since <a className="signpost" href={stylingWithUtilities.address}>“there’s no
         benefit to introducing any additional abstraction”</a>.
       When styles do repeat across files, <a className="signpost" href={stylingWithUtilities.address}>“the best strategy
-        is to create a component”</a> in the framework, or a template partial, rather than a CSS class. I keep two
-      things from that: no structure shared before its second use, and every value from a constrained set. I give up
-      two: the value in the class name, and reuse in the component rather than the style sheet.</p>
+        is to create a component”</a> in the framework, or a template partial, rather than a CSS class. I keep one
+      thing from that: every value from a constrained set. I give up three: waiting for a second use before a look is
+      shared, the value in the class name, and reuse in the component rather than the style sheet.</p>
     <h3 className="paragraph bold">Where a rule lives</h3>
     <p className="paragraph">Here is each style sheet in turn, in the
       order <code className="monospaced">index.css</code> imports them. First
@@ -183,12 +183,12 @@ export const PresentationPractice: FC = () =>
       style sheet already reads: a measured height, a position after a drag, the direction of a slide. Custom
       properties are the <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink>’s lesson: they took over the
       theme variables that script had held.</p>
-    <p className="paragraph">Then the vocabulary, six files by
+    <p className="paragraph">Then the vocabulary, by
       concern: <a className="signpost" href={sheet('button')}>button</a>, <a className="signpost" href={sheet('typography')}>typography</a>, <a className="signpost" href={sheet('surface')}>surface</a>, <a className="signpost" href={sheet('drawing')}>drawing</a>, <a className="signpost" href={sheet('placement')}>placement</a> and <a className="signpost" href={sheet('glide')}>glide</a>.
-      A word in it is one look under one name that any element can wear, resolved through a token. A seventh
-      file, <a className="signpost" href={sheet('chess')}>chess</a>, holds the looks only the chess club
-      wears. A look goes here from its first use, since a component’s style sheet holds only structure, and a second
-      element that needs it finds it already named.</p>
+      A word in it is one look under one name that any element can wear, resolved through a token. A look goes here from
+      its first use, since a component’s style sheet holds only structure, and a second element that needs it finds it
+      already named. After them comes <a className="signpost" href={sheet('chess')}>chess</a>, the looks only the
+      chess club wears.</p>
     <p className="paragraph">Then the component style sheets, which <code className="monospaced">index.css</code> does
       not import, since each component imports its own. A component’s style sheet holds its structure only, the grid and
       placement of that one component, named for it and kept beside it. A family of components shares a style sheet at
