@@ -135,7 +135,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
 test('a reader whose browser text is half again as large finds what the feed’s newest message is under the message on a small phone', async ({page}) => {
   const feed = madeUpFeed(page);
   await page.setViewportSize(smallPhone);
-  await page.goto('demos/charts/open-a-socket/');
+  await page.goto('demos/charts/open-a-socket/?demos-connection=closed');
   await siteFrame(page).hydrated();
 
   expect(await feed.whatTheNewestIsStarts()).toBeGreaterThanOrEqual(await feed.newestMessageEnds());
