@@ -54,6 +54,11 @@ const answerTo = (port, request) => new Promise(resolve => {
   socket.on('connect', () => socket.write(request));
 });
 
+const postedToFeedback = body =>
+  `POST /feedback-graphql HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nContent-Length: ${Buffer.byteLength(body)}\r\nConnection: close\r\n\r\n${body}`;
+
+const asked = (query, variables) => postedToFeedback(JSON.stringify({query, variables}));
+
 const handshake = 'GET /ws-feed HTTP/1.1\r\nHost: localhost\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n';
 
 const maskedText = text => {
@@ -175,12 +180,29 @@ describe('the stub stage', () => {
       stage.kill();
     }
   });
-});
 
-const asked = (query, variables) => {
-  const body = JSON.stringify({query, variables});
-  return `POST /feedback-graphql HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nContent-Length: ${Buffer.byteLength(body)}\r\nConnection: close\r\n\r\n${body}`;
-};
+  test('should refuse a feedback note, which it has no answer to, and keep running', async () => {
+    const {stage, port} = await stageUp();
+
+    const answer = await answerTo(port, asked('mutation($body: String!) { addDiscussionComment(input: {body: $body}) { comment { url } } }', {body: 'The menu is hard to find'}));
+    const next = await answerTo(port, get('/ChosenPicachu/env.js'));
+    stage.kill();
+
+    expect(answer).toMatch(/^HTTP\/1\.1 501/);
+    expect(next).toMatch(/^HTTP\/1\.1 200/);
+  });
+
+  test('should refuse feedback it cannot read, and keep running', async () => {
+    const {stage, port} = await stageUp();
+
+    const answer = await answerTo(port, postedToFeedback('{"query":'));
+    const next = await answerTo(port, get('/ChosenPicachu/env.js'));
+    stage.kill();
+
+    expect(answer).toMatch(/^HTTP\/1\.1 501/);
+    expect(next).toMatch(/^HTTP\/1\.1 200/);
+  });
+});
 
 const searchFor = key => asked('query($search: String!) { search(query: $search) { nodes { id } } }', {search: `repo:RyanDur/ChosenPicachu in:title "(${key})"`});
 
