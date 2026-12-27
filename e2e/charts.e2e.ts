@@ -51,6 +51,20 @@ test('removing a chart leaves focus on the next chart\'s link', async ({page}) =
   await expect(charts.doorway('Candles')).toBeFocused();
 });
 
+test('removing the first chart leaves the reader where they were on the page, on the next chart\'s link', {tag: '@desktop'}, async ({page}) => {
+  const charts = chartsPage(page);
+  await page.setViewportSize({width: 1280, height: 800});
+  await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pie');
+  await siteFrame(page).hydrated();
+  await charts.doorway('Price line').focus();
+  const before = await scrolling.documentAtRest(page);
+
+  await page.keyboard.press('Delete');
+
+  await expect(charts.doorway('Candles')).toBeFocused();
+  expect(await scrolling.documentAtRest(page)).toBe(before);
+});
+
 const aPressOpensTheFirstPartBuildingIt = async (
   page: Page, byTouch: boolean, kind: string, region: string
 ): Promise<void> => {
