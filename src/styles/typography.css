@@ -41,7 +41,7 @@
   }
 }
 
-.caption {
+.caption, .caption-before::before {
   font-size: var(--text-caption);
   line-height: var(--caption-leading);
   color: var(--ink-faint);
@@ -199,7 +199,7 @@
 
 .capitalized::first-letter { text-transform: uppercase; }
 
-.uppercase {
+.uppercase, .uppercase-before::before {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }

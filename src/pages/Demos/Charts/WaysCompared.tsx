@@ -1,17 +1,20 @@
 import {FC, PropsWithChildren} from 'react';
+import {wayHeads} from './wayHeads';
 import './WaysCompared.css';
 
 export const WaysCompared: FC<PropsWithChildren> = ({children}) =>
-  <table className="ways-compared card hairline-outline">
-    <caption className="off-screen">The two ways, compared</caption>
-    <thead>
-      <tr>
-        <th scope="col" className="way-cell caption uppercase">The way</th>
-        <th scope="col" className="way-cell caption uppercase">What it gives us</th>
-        <th scope="col" className="way-cell caption uppercase">What to expect from it</th>
-      </tr>
-    </thead>
-    <tbody>
-      {children}
-    </tbody>
-  </table>;
+  <section className="ways-room">
+    <table className="ways-compared card hairline-outline">
+      <caption className="off-screen">The two ways, compared</caption>
+      <thead className="way-heads">
+        <tr>
+          <th scope="col" className="way-cell caption uppercase">The way</th>
+          <th scope="col" className="way-cell caption uppercase">{wayHeads.gives}</th>
+          <th scope="col" className="way-cell caption uppercase">{wayHeads.expect}</th>
+        </tr>
+      </thead>
+      <tbody className="ways">
+        {children}
+      </tbody>
+    </table>
+  </section>;

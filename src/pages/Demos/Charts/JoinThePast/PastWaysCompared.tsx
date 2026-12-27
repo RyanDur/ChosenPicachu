@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {RequestWritten} from '../../ReaderSettings';
 import {WaysCompared} from '../WaysCompared';
+import {wayHeads} from '../wayHeads';
 import {wayRowLook} from '../wayRowLook';
 import {wayNameLook} from '../wayNameLook';
 import {wayToldLook} from '../wayToldLook';
@@ -30,8 +31,8 @@ export const PastWaysCompared: FC = () => {
       const isChosen = written === requestWritten;
       return <tr key={written} className={wayRowLook(isChosen)} aria-current={isChosen || undefined}>
         <th scope="row" className={wayNameLook(isChosen)}>{way}</th>
-        <td className={wayToldLook}>{gives}</td>
-        <td className={wayToldLook}>{expect}</td>
+        <td className={wayToldLook} data-head={wayHeads.gives}>{gives}</td>
+        <td className={wayToldLook} data-head={wayHeads.expect}>{expect}</td>
       </tr>;
     })}
   </WaysCompared>;

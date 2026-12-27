@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {readersText, siteFrame} from './__test_support';
+import {readersText, scrolling, siteFrame} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -27,3 +27,11 @@ for (const {name, path} of pages) {
     await expect(page).toHaveURL(away.address);
   });
 }
+
+test('a reader whose browser text is half again as large has nothing to scroll to sideways on Join the past', async ({page}) => {
+  await page.setViewportSize({width: 440, height: 900});
+  await page.goto('demos/charts/join-the-past/');
+  await siteFrame(page).hydrated();
+
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
