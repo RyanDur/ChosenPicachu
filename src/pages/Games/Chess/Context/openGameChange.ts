@@ -9,7 +9,7 @@ export type KeepingTold = {readonly type: 'keepingTold'; readonly notKept?: NotK
 export type Followed = {readonly type: 'followed'; readonly soFar: SoFar; readonly offered?: DrawHeard['offered']};
 export type OutMove = {readonly move: Move; readonly after: readonly Move[]};
 type NotPlayed = {readonly type: 'notPlayed'; readonly out: OutMove; readonly why: WhyNotTaken};
-type Resigning = {readonly type: 'resigning'};
+type ResignationSent = {readonly type: 'resignationSent'};
 type NotResigned = {readonly type: 'notResigned'; readonly why: WhyNotTaken};
 type AskedAboutADraw = {readonly type: 'askedAboutADraw'; readonly asked: DrawAsked};
 type DrawTaken = {readonly type: 'drawTaken'; readonly asked: DrawAsked};
@@ -23,7 +23,7 @@ type ClockResumed = {readonly type: 'clockResumed'; readonly at: number};
 type TimeTold = {readonly type: 'timeTold'; readonly left: TimeLeft; readonly at: number};
 
 export type OpenGameChange =
-  | KeepingTold | Followed | NotPlayed | Resigning | NotResigned
+  | KeepingTold | Followed | NotPlayed | ResignationSent | NotResigned
   | AskedAboutADraw | DrawTaken | DrawNotTaken | DrawUnheard
   | TimePassed | PageLeft | PageHidden | ClockResumed | TimeTold;
 
@@ -33,7 +33,7 @@ export const openGameChange = {
   keepingTold: change('keepingTold'),
   followed: change('followed'),
   notPlayed: change('notPlayed'),
-  resigning: change('resigning'),
+  resignationSent: change('resignationSent'),
   notResigned: change('notResigned'),
   askedAboutADraw: change('askedAboutADraw'),
   drawTaken: change('drawTaken'),

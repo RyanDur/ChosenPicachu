@@ -33,8 +33,8 @@ type ChallengeChange =
   | {readonly type: 'connected'; readonly letsGo: () => void}
   | {readonly type: 'heard'; readonly news: ChallengeNews}
   | {readonly type: 'ownNameChosen'}
-  | {readonly type: 'notAPlayersName'; readonly friend: string}
-  | {readonly type: 'notInTheList'; readonly friend: string}
+  | {readonly type: 'impossibleNameChosen'; readonly friend: string}
+  | {readonly type: 'unlistedFriendChosen'; readonly friend: string}
   | {readonly type: 'otherGameChosen'}
   | {readonly type: 'friendChosen'}
   | {readonly type: 'playerChanged'; readonly player: string};
@@ -79,9 +79,9 @@ const reduce = reducers.from<Challenge, ChallengeChange>({
   connected: (challenge, {letsGo}): Challenge => ({...challenge, letsGo}),
   heard: (challenge, {news}): Challenge => ({...challenge, turnedBack: nothing(), sent: heardOf(challenge.sent, news)}),
   ownNameChosen: (challenge): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'ownName'})}),
-  notAPlayersName: (challenge, {friend}): Challenge =>
+  impossibleNameChosen: (challenge, {friend}): Challenge =>
     ({...challenge, turnedBack: some<TurnedBack>({type: 'notAPlayersName', friend})}),
-  notInTheList: (challenge, {friend}): Challenge =>
+  unlistedFriendChosen: (challenge, {friend}): Challenge =>
     ({...challenge, turnedBack: some<TurnedBack>({type: 'notInTheList', friend})}),
   otherGameChosen: (challenge): Challenge =>
     ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent), letsGo: unconnected}),
@@ -158,8 +158,8 @@ export const challenges = {
   connected: change('connected'),
   heard: change('heard'),
   ownNameChosen: change('ownNameChosen'),
-  notAPlayersName: change('notAPlayersName'),
-  notInTheList: change('notInTheList'),
+  impossibleNameChosen: change('impossibleNameChosen'),
+  unlistedFriendChosen: change('unlistedFriendChosen'),
   otherGameChosen: change('otherGameChosen'),
   friendChosen: change('friendChosen'),
   playerChanged: change('playerChanged'),

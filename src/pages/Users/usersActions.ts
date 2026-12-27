@@ -5,7 +5,7 @@ import {NewUser, User, UserEdit} from './profile';
 export type UsersAction =
   | ArrangementAction
   | {readonly type: 'opened'}
-  | {readonly type: 'serverUnreachable'}
+  | {readonly type: 'serverNotReached'}
   | {readonly type: 'usersArrived'; readonly users: readonly User[]}
   | {readonly type: 'rosterRefused'}
   | {readonly type: 'userAdded'; readonly user: NewUser}
@@ -22,7 +22,7 @@ const action = actions.creatorsOf<UsersAction>();
 
 export const usersActions = {
   opened: action('opened'),
-  serverUnreachable: action('serverUnreachable'),
+  serverNotReached: action('serverNotReached'),
   usersArrived: action('usersArrived'),
   rosterRefused: action('rosterRefused'),
   userAdded: action('userAdded'),

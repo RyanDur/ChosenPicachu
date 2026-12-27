@@ -410,7 +410,7 @@ describe('hearing challenges', () => {
 
     (await streams.opens(1)).sends(sentChallenges.waiting());
 
-    await vi.waitFor(() => expect(heard.map(({type}) => type)).toEqual(['heardIn', 'waiting']));
+    await vi.waitFor(() => expect(heard.map(({type}) => type)).toEqual(['heardIn', 'challengesListed']));
     expect(streams.tokens).toEqual(['Bearer lio_new']);
   });
 

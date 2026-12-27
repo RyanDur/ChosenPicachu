@@ -103,4 +103,60 @@ const declaredAnswers = {
   }
 };
 
-export const unions = {rules: {'no-switch': noSwitch, 'declared-answers': declaredAnswers}};
+const irregularPastForms = [
+  'awoken', 'became', 'brought', 'came', 'chose', 'chosen', 'dealt', 'drawn', 'fell', 'forgotten', 'found',
+  'gave', 'given', 'gone', 'grown', 'heard', 'held', 'hidden', 'kept', 'left', 'let', 'put', 'ran', 'reread',
+  'reset', 'said', 'sat', 'seen', 'sent', 'slid', 'stood', 'taken', 'told', 'took', 'unheard', 'went',
+  'withdrawn', 'written'
+];
+
+/**
+ * Whether one of the name's words is a past form: one listed above, or one ending in "ed".
+ * @param {string} name
+ */
+const saysItHappened = name => name.split(/(?=[A-Z])/).map(word => word.toLowerCase()).some(word =>
+  irregularPastForms.includes(word) || word.endsWith('ed'));
+
+const isCreatorsOf = (context, node) => node.type === 'CallExpression' && propertyNamed(node.callee, 'creatorsOf') &&
+  named(context, node.callee.object, 'actions');
+
+const makesACreator = (context, callee) => isCreatorsOf(context, callee) ||
+  (callee.type === 'Identifier' && definitionsOf(context, callee).some(made => isCreatorsOf(context, made)));
+
+const nameIn = node => node.type === 'Identifier' ? node.name : node.value;
+
+/**
+ * The events a call names: the cases of reducers.from and reducers.fromSome, and the name given to what
+ * actions.creatorsOf made, called at once or by the name it was given.
+ * @param {import('eslint').Rule.RuleContext} context
+ * @param {import('estree').CallExpression} call
+ */
+const eventsNamedIn = (context, {callee, arguments: [given]}) => {
+  if (not(is(given))) return [];
+  if (isReducerOfCases(context, callee) && given.type === 'ObjectExpression') {
+    return given.properties.filter(({type, computed}) => type === 'Property' && not(computed)).map(({key}) => key);
+  }
+  return makesACreator(context, callee) && given.type === 'Literal' ? [given] : [];
+};
+
+/** @type {import('eslint').Rule.RuleModule} */
+const pastTenseEvents = {
+  meta: {
+    type: 'problem',
+    schema: [],
+    messages: {
+      notPast: '{{name}} does not say that something happened: name the event for what happened, in the past tense, ' +
+        'as drawTaken or friendAdded. If one of its words is an irregular past form, add that word to ' +
+        'irregularPastForms in scripts/lint/unions.mjs'
+    }
+  },
+  create(context) {
+    return {CallExpression: call => eventsNamedIn(context, call)
+      .filter(node => not(saysItHappened(nameIn(node))))
+      .forEach(node => context.report({node, messageId: 'notPast', data: {name: nameIn(node)}}))};
+  }
+};
+
+export const unions = {
+  rules: {'no-switch': noSwitch, 'declared-answers': declaredAnswers, 'past-tense-events': pastTenseEvents}
+};

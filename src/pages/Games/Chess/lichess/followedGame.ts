@@ -19,7 +19,7 @@ type GameGone = {
   readonly type: 'signInEnded' | 'notFound' | 'tooFast' | 'notStandard' | 'unreadable';
 };
 
-type Behind = {readonly type: 'behind'; readonly why: WhyBehind};
+type FellBehind = {readonly type: 'fellBehind'; readonly why: WhyBehind};
 
 type FollowedBy = {readonly type: 'followedBy'; readonly tab: 'this' | 'another'};
 
@@ -36,7 +36,7 @@ type ChatAskedFor = {readonly type: 'chatAskedFor'};
 
 type ChatWithheld = {readonly type: 'chatWithheld'};
 
-export type GameNews = Position | ChatTold | ChatAskedFor | ChatWithheld | Behind | GameGone | FollowedBy;
+export type GameNews = Position | ChatTold | ChatAskedFor | ChatWithheld | FellBehind | GameGone | FollowedBy;
 
 type Asked = {
   readonly lichess: string;
@@ -126,7 +126,7 @@ const listen = (
 
   const stream = openStream.listen<GameGone>(
     {address: `${lichess}/api/board/game/stream/${id}`, token, rest, refusals: goneFor},
-    {hears, behind: why => tell({type: 'behind', why}), refused: tell}
+    {hears, behind: why => tell({type: 'fellBehind', why}), refused: tell}
   );
   return letsGo;
 };
