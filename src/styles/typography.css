@@ -85,7 +85,10 @@
 .drawn-small-caption {
   --drawing-column: var(--drawn-words-column);
 
-  font-size: calc(var(--drawn-type-size) / min(var(--drawn-growth, 1), tan(atan2(var(--drawing-column), var(--drawn-width, 1px)))));
+  font-size: calc(min(
+    var(--largest-drawn-words, 9999px),
+    var(--drawn-type-size) / min(var(--drawn-growth, 1), tan(atan2(var(--drawing-column), var(--drawn-width, 1px))))
+  ));
 }
 
 .page-title {

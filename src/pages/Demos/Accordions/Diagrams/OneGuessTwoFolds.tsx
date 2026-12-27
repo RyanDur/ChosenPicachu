@@ -8,9 +8,9 @@ export const OneGuessTwoFolds: FC = () =>
     <Box x={40} y={30} width={100} height={110} kind="unseen"/>
     <Box x={40} y={30} width={100} height={30} kind="clip"/>
     <Box x={50} y={36} width={80} height={18} kind="native"/>
-    <Label x={90} y={160}>short: guess mostly empty</Label>
+    <Label x={86} y={160}>short: guess mostly empty</Label>
     <Box x={180} y={30} width={100} height={110} kind="unseen"/>
     <Box x={180} y={30} width={100} height={80} kind="clip"/>
     <Box x={190} y={36} width={80} height={68} kind="native"/>
-    <Label x={230} y={160}>tall: less of it empty</Label>
+    <Label x={234} y={160}>tall: less of it empty</Label>
   </Diagram>;
