@@ -1,15 +1,10 @@
 .pagination {
   display: grid;
   column-gap: var(--base);
-  grid-template-columns: repeat(2, max-content) minmax(min-content, max-content) repeat(2, max-content);
+  grid-template-columns: repeat(2, minmax(max-content, 1fr)) minmax(min-content, max-content) repeat(2, minmax(max-content, 1fr));
   grid-template-areas: "first prev info next last";
   height: 100%;
   pointer-events: none;
-
-  &::before,
-  &::after {
-    inline-size: calc(var(--base-x-8) * 2 + var(--base));
-  }
 
   &::before {
     grid-column: 1 / span 2;
@@ -72,11 +67,6 @@
       grid-template-columns: var(--finger-reach) 1fr var(--finger-reach);
     }
     width: 100%;
-
-    &::before,
-    &::after {
-      inline-size: auto;
-    }
 
     &::before {
       grid-column: prev;
