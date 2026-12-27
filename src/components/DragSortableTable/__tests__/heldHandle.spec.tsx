@@ -27,14 +27,3 @@ describe('a resize handle held by a pointer', () => {
     expect(heldHandles.told()).toBeEmptyDOMElement();
   });
 });
-
-describe('a header in a plain table, which sends no box', () => {
-  it('is not lifted by a press, so an arrow key still moves its column', async () => {
-    heldHandles.shown(['lookback', 'trades', 'buys', 'sells']);
-    await heldHandles.holdHeader('trades');
-
-    await heldHandles.moveByKey('trades');
-
-    await waitFor(() => expect(heldHandles.moveTold()).toHaveTextContent('trades'));
-  });
-});

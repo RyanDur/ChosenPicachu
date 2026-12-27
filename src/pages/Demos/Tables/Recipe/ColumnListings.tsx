@@ -23,8 +23,11 @@ import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 import ownSizesSource from '@components/DragSortableTable/measuring/ownSizes.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
+import selfMeasuredPath from '@components/DragSortableTable/useSelfMeasured.ts?path';
+import tableMeasuresPath from '@components/DragSortableTable/useTableMeasures.ts?path';
 import selfMeasuresPath from '@components/DragSortableTable/measuring/selfMeasures.ts?path';
 import tableSource from '@components/DragSortableTable/Table.tsx?sample';
+import byNameSource from '../Frame/Vanilla/table/byName.ts?sample';
 import surveyedTableSource from '../Frame/Vanilla/table/surveyedTable.ts?sample';
 import travelSource from '@components/DragSortableTable/model/travel.ts?sample';
 import arrowsSource from '@components/DragSortableTable/model/arrows.ts?sample';
@@ -121,23 +124,27 @@ const sharedPieces = <>
 const surveyTaken: Record<World, ReactNode> = {
   react: <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...carve.between(tableSource, 'onPointerDownCapture', 'onPointerDownCapture'), lines.blank,
+      ...carve.between(tableSource, 'onPointerDownCapture={', 'onPointerDownCapture={'), lines.blank,
       ...carve.unit(ownSizesSource, 'const box = '), lines.blank,
+      ...carve.unit(measuresSource, 'const columnWidths = '), lines.blank,
       ...carve.unit(measuresSource, 'const surveyed = ')
     ]}/></PieceCode>
-    <PieceNote when="The table measures itself on every press. surveyed runs once for each drag, inside the lift.">The
+    <PieceNote when={'The table measures itself on every press. surveyed runs once for each drag, inside the lift. '
+      + 'columnWidths also runs each time an arrow key moves a column.'}>The
       survey. <code className="monospaced">onPointerDownCapture</code> runs on the way down to whatever was pressed, so
-      the table hears the press before the header does, and sends its own box to a store of sizes, which the lift
-      reads. <code
-      className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which makes
-      the browser finish its layout first. Each header measures its own width when it is drawn, and again each time its
-      size changes, and sends it to the same store, so the survey only gathers the widths. Part {widthPart} shows how.
-      The rows’ heights come in part {rowPart}. The answer is kept with the drag.</PieceNote>
+      the table hears the press before the header does. <code className="monospaced">selfMeasures.table</code> takes the
+      table’s <code className="monospaced">box</code> and wraps it in an action, which goes to a store of sizes that the
+      lift reads. <code
+        className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which
+      makes the browser finish its layout first. Each header measures its own width when it is drawn, and again each
+      time its size changes, and sends it to the same store, so <code className="monospaced">columnWidths</code> only
+      gathers the widths, in the order the columns stand. Part {widthPart} shows how. The rows’ heights come in
+      part {rowPart}. The answer is kept with the drag.</PieceNote>
   </Piece>,
   vanilla: <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(ownSizesSource, 'const box = '), lines.blank,
-      ...carve.unit(surveyedTableSource, 'const byName = '), lines.blank,
+      ...carve.unit(byNameSource, 'export const byName = <'), lines.blank,
       ...carve.unit(surveyedTableSource, 'const columnWidths = '), lines.blank,
       ...carve.unit(surveyedTableSource, 'const of = ')
     ]}/></PieceCode>
@@ -148,8 +155,9 @@ const surveyTaken: Record<World, ReactNode> = {
       for each drag. <code
         className="monospaced">byName</code> files each size under the name of the column or row it belongs
       to. <code className="monospaced">maybe</code> wraps each part in a <DemoLink to={maybeTaughtAt}>Maybe</DemoLink>,
-      a value that holds one thing or nothing, and <code className="monospaced">orElse</code> answers 0 when it holds
-      nothing. Part {rowPart} puts the heights to use. The answer is kept with the drag.</PieceNote>
+      a value that holds one thing or nothing, and <code className="monospaced">some</code> makes one that holds the
+      size. A name with no part or no size is left out. Part {rowPart} puts the heights to use. The answer is kept with
+      the drag.</PieceNote>
   </Piece>
 };
 
@@ -157,8 +165,8 @@ const seatRead: Record<World, ReactNode> = {
   react: <><code className="monospaced">maybe</code> wraps that seat in a <DemoLink
     to={maybeTaughtAt}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
     className="monospaced">orElse</code> answers 0 when it holds nothing.</>,
-  vanilla: <><code className="monospaced">maybe</code> and <code className="monospaced">orElse</code> answer 0 when
-    there is no such seat, as they did in the survey.</>
+  vanilla: <><code className="monospaced">maybe</code> wraps that seat, as it wrapped each part in the survey, and <code
+    className="monospaced">orElse</code> answers 0 when there is no such seat.</>
 };
 
 const CrossingPiece: FC = () => {
@@ -414,12 +422,12 @@ const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySour
 
 const workingCode: Record<World, readonly string[]> = {
   react: [...[...sharedCode, tableSource, ownSizesSource, measuresSource, draggableColumnSource].map(({path}) => path),
-    selfMeasuresPath, tableNowPath, dragSortableSource.path,
+    selfMeasuresPath, selfMeasuredPath, tableMeasuresPath, tableNowPath, dragSortableSource.path,
     tableStatePath, reducerPath, arrangedColumnsTableSource.path, inItsWorldPath, columnsKeptSource.path,
     columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath, orderTraversedSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
     stillCssPath, tableRoomCssPath, tickingCssPath],
-  vanilla: [...[...sharedCode, ownSizesSource, surveyedTableSource].map(({path}) => path),
+  vanilla: [...[...sharedCode, ownSizesSource, byNameSource, surveyedTableSource].map(({path}) => path),
     eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, inItsWorldPath, tableFramePath,
     columnOrderHookPath, landedEntryPath, orderTraversedSource.path, readersChoicesPath,

@@ -12,6 +12,7 @@ import {
 } from '../../Recipe';
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
+import {tableTutorials} from '../tutorial-pages';
 import sharesSource from '@components/DragSortableTable/model/shares.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
 import ownSizesSource from '@components/DragSortableTable/measuring/ownSizes.ts?sample';
@@ -20,6 +21,7 @@ import selfMeasuredSource from '@components/DragSortableTable/useSelfMeasured.ts
 import dragSortablePath from '@components/DragSortableTable/useDragSortable.ts?path';
 import tableMeasuresPath from '@components/DragSortableTable/useTableMeasures.ts?path';
 import sortMenuPath from '@components/DragSortableTable/SortMenu.tsx?path';
+import byNamePath from '../Frame/Vanilla/table/byName.ts?path';
 import measuredTableSource from '../Frame/Vanilla/table/measuredTable.ts?sample';
 import stateSource from '@components/DragSortableTable/model/table-state.ts?sample';
 import modifiersSource from '@components/modifiers.ts?sample';
@@ -73,11 +75,12 @@ const sizesTaken: Record<World, ReactNode> = {
       className="monospaced">useSelfMeasured</code> hands one back,
       and <code className="monospaced">watched</code> measures the element at once, then gives it
       a <code className="monospaced">ResizeObserver</code>, which the browser calls whenever the element’s size changes.
-      Each call sends the new size to the table’s measures store, a second store beside the one that holds a drag. The
-      ref returns a function, and React calls it when the element leaves the page, so the observer stops. The header,
-      its sort button and its handle measure themselves this way, and so do the grip that moves each row and the cell
-      the grip sits in. The rows are drawn along with the headers, even while they wait for trades, so every size is in
-      before a link’s shares arrive.</PieceNote>
+      Each call sends the new size to the table’s measures store, the store of sizes the survey in
+      part {tableTutorials.ordinalOf('column')} read. It sits beside the one that holds a drag. The ref returns a
+      function, and React calls it when the element leaves the page, so the observer stops. The header, its sort button
+      and its handle measure themselves this way, and so do the grip that moves each row and the cell the grip sits in.
+      The rows are drawn along with the headers, even while they wait for trades, so every size is in before a link’s
+      shares arrive.</PieceNote>
   </Piece>,
   vanilla: <Piece>
     <PieceCode><InkedLines label="TS" lines={[
@@ -89,8 +92,8 @@ const sizesTaken: Record<World, ReactNode> = {
     <PieceNote when={'Runs each time the trader focuses or presses a handle, on every arrow key, and when a link ' +
       'brings shares.'}>The script measures the table when it needs the
       sizes. <code className="monospaced">of</code> takes the headers in the order they stand and asks each for its
-      sizes: the header and its buttons. <code className="monospaced">controls</code> tells the two buttons apart by the
-      handle’s <code
+      sizes: the header and its buttons. <code className="monospaced">byName</code> files each answer under its column’s
+      name. <code className="monospaced">controls</code> tells the two buttons apart by the handle’s <code
         className="monospaced">data-resize-handle</code> attribute. <code className="monospaced">firstCellUnder</code> finds the cell under a header in the first row of the body, and <code className="monospaced">rowGripUnder</code> looks in it for the grip that moves the row. A column without a grip has nothing written for it, and counts 0. The answer has the sizes the arithmetic reads
       from the React world’s measures store, so both worlds share the arithmetic that follows.</PieceNote>
   </Piece>
@@ -125,8 +128,8 @@ const SharedPieces: FC = () => {
         each part reports about itself. <code className="monospaced">getBoundingClientRect</code> asks the browser how
         big a box is. <code className="monospaced">header</code> takes the header’s width, and reads its padding and
         borders from <code className="monospaced">getComputedStyle</code>, the values in force once every rule
-        applies. <code className="monospaced">width</code> is the width of one button, a row’s grip
-        included. <code className="monospaced">paddingBefore</code> is the space a cell keeps before its
+        applies. <code className="monospaced">width</code> is how wide one part is, such as a button or a row’s
+        grip. <code className="monospaced">paddingBefore</code> is the space a cell keeps before its
         grip.</PieceNote>
     </Piece>
     {sizesTaken[world]}
@@ -429,7 +432,8 @@ const workingCode: Record<World, readonly string[]> = {
     sortMenuPath, resizeDispatchSource.path, useResizeDispatchPath, sharesKeptSource.path, columnSharesHookPath,
     sharesTraversedPath, columnSharesPath, widenedColumnsTablePath, inItsWorldPath, draggableColumnPath,
     columnSource.path, looksSource.path, tableCss.path, stillCssPath],
-  vanilla: [...sharedCode, frameHandleSource.path, measuredTableSource.path, frameResizeSource.path, framePartsPath,
+  vanilla: [...sharedCode, frameHandleSource.path, byNamePath, measuredTableSource.path,
+    frameResizeSource.path, framePartsPath,
     eagerSource.path, framedSharesSource.path, chosenSharesPath, columnsResizedMessagePath, sharesForgottenMessagePath,
     columnSharesPath, inItsWorldPath, tableFramePath, columnSharesHookPath, tableCss.path, stillCssPath,
     frameHtml.path]

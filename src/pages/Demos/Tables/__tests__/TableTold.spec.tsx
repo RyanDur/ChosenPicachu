@@ -9,7 +9,8 @@ const movedRows = 'A row the trader can put on top';
 const widenedColumns = 'A column the trader can widen';
 
 const arrangementLine = 'The arrangement the store holds:';
-const measuredLine = 'Measured at the grab:';
+const readLine = 'Read at the grab:';
+const vanillaMeasuredLine = 'Measured at the grab:';
 const reportLine = 'The move report, which a screen reader announces:';
 
 const theVanillaColumnPart = async (): Promise<void> => {
@@ -46,7 +47,7 @@ describe('what the table tells under it on the part Move a column', () => {
 
     await aggregations.handOn('trades').press();
 
-    expect(aggregations.told(movedColumns, measuredLine)).toMatch(/^the table starts /);
+    expect(aggregations.told(movedColumns, vanillaMeasuredLine)).toMatch(/^the table starts /);
   });
 
   test('in the vanilla world, tells the report of a move on the table that stands in for the frame', async () => {
@@ -60,7 +61,7 @@ describe('what the table tells under it on the part Move a column', () => {
   test('before any press, has measured nothing', async () => {
     await theColumnPart();
 
-    expect(aggregations.told(movedColumns, measuredLine)).toBe('nothing yet. Press a header.');
+    expect(aggregations.told(movedColumns, readLine)).toBe('nothing yet. Press a header.');
   });
 
   test('before any move, has reported nothing', async () => {
@@ -69,12 +70,12 @@ describe('what the table tells under it on the part Move a column', () => {
     expect(aggregations.told(movedColumns, reportLine)).toBe('nothing yet');
   });
 
-  test('while a header is held, tells what was measured at the grab', async () => {
+  test('while a header is held, tells the sizes read at the grab', async () => {
     await theColumnPart();
 
     await aggregations.handOn('trades').press();
 
-    expect(aggregations.told(movedColumns, measuredLine)).toMatch(/^the table starts /);
+    expect(aggregations.told(movedColumns, readLine)).toMatch(/^the table starts /);
   });
 
   test('once the header is let go, has nothing measured again', async () => {
@@ -84,7 +85,7 @@ describe('what the table tells under it on the part Move a column', () => {
 
     await hand.letGo();
 
-    expect(aggregations.told(movedColumns, measuredLine)).toBe('nothing yet. Press a header.');
+    expect(aggregations.told(movedColumns, readLine)).toBe('nothing yet. Press a header.');
   });
 
   test('after a move, holds the columns in their new order', async () => {
@@ -151,7 +152,7 @@ describe('what the table tells under it on the part Order the rows by a measure'
   test('before any press, asks for a grip or a header', async () => {
     await theOrderedPart();
 
-    expect(aggregations.told(orderedRows, measuredLine)).toBe('nothing yet. Press a grip or a header.');
+    expect(aggregations.told(orderedRows, readLine)).toBe('nothing yet. Press a grip or a header.');
   });
 
   test('while a row is held by its grip, tells where the rows start and how tall they are', async () => {
@@ -159,7 +160,7 @@ describe('what the table tells under it on the part Order the rows by a measure'
 
     await aggregations.handOnGrip(1).press();
 
-    expect(aggregations.told(orderedRows, measuredLine)).toMatch(/^the rows start /);
+    expect(aggregations.told(orderedRows, readLine)).toMatch(/^the rows start /);
   });
 
   test('in the vanilla world, holds the trader’s rows before the frame tells', async () => {
@@ -191,7 +192,7 @@ describe('what the table tells under it on the part Move a row', () => {
   test('before any press, asks for a grip or a header', async () => {
     await theRowPart();
 
-    expect(aggregations.told(movedRows, measuredLine)).toBe('nothing yet. Press a grip or a header.');
+    expect(aggregations.told(movedRows, readLine)).toBe('nothing yet. Press a grip or a header.');
   });
 
   test('before any move, has reported nothing', async () => {
@@ -205,7 +206,7 @@ describe('what the table tells under it on the part Move a row', () => {
 
     await aggregations.handOnGrip(1).press();
 
-    expect(aggregations.told(movedRows, measuredLine)).toMatch(/^the rows start /);
+    expect(aggregations.told(movedRows, readLine)).toMatch(/^the rows start /);
   });
 
   test('while a header is held, tells where the table starts and how wide its columns are', async () => {
@@ -213,7 +214,7 @@ describe('what the table tells under it on the part Move a row', () => {
 
     await aggregations.handOn('trades').press();
 
-    expect(aggregations.told(movedRows, measuredLine)).toMatch(/^the table starts /);
+    expect(aggregations.told(movedRows, readLine)).toMatch(/^the table starts /);
   });
 
   test('after session is moved to the top, reports where it landed', async () => {
@@ -248,7 +249,7 @@ describe('what the table tells under it on the part Widen a column', () => {
   test('before any press, asks for a header', async () => {
     await theWidenedPart();
 
-    expect(aggregations.told(widenedColumns, measuredLine)).toBe('nothing yet. Press a header.');
+    expect(aggregations.told(widenedColumns, readLine)).toBe('nothing yet. Press a header.');
   });
 
   test('while a row is held by its grip, has measured nothing', async () => {
@@ -256,14 +257,14 @@ describe('what the table tells under it on the part Widen a column', () => {
 
     await aggregations.handOnGrip(1).press();
 
-    expect(aggregations.told(widenedColumns, measuredLine)).toBe('nothing yet. Press a header.');
+    expect(aggregations.told(widenedColumns, readLine)).toBe('nothing yet. Press a header.');
   });
 
-  test('while a header is held, tells what was measured at the grab', async () => {
+  test('while a header is held, tells the sizes read at the grab', async () => {
     await theWidenedPart();
 
     await aggregations.handOn('trades').press();
 
-    expect(aggregations.told(widenedColumns, measuredLine)).toMatch(/^the table starts /);
+    expect(aggregations.told(widenedColumns, readLine)).toMatch(/^the table starts /);
   });
 });

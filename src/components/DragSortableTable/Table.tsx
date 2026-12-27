@@ -5,7 +5,7 @@ import {useTableMeasures} from './useTableMeasures';
 import './Table.css';
 import './sortable.css';
 
-export const Table: FC<ComponentProps<'table'>> = ({className, children, ...table}) => {
+export const Table: FC<Omit<ComponentProps<'table'>, 'onPointerDownCapture'>> = ({className, children, ...table}) => {
   const {measure} = useTableMeasures();
 
   return <table {...table}
