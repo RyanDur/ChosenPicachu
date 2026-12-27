@@ -1,5 +1,6 @@
 .join-the-past {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: var(--base-x-2);
   padding: var(--base-x-2);
 
