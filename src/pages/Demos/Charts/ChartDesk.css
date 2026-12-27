@@ -48,7 +48,6 @@
 }
 #add-chart {
   position-area: block-start;
-  position-try-fallbacks: flip-block;
 }
 
 .remove-chart {

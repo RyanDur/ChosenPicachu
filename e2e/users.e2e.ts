@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {arrivalPatience, assertionPatience, Person, usersPage} from './__test_support';
+import {arrivalPatience, assertionPatience, Person, scrolling, usersPage} from './__test_support';
 import {usersServer} from '../src/pages/Users/usersServer';
 
 const ada: Person = {
@@ -156,6 +156,22 @@ test('following Clone in a row\'s actions closes the actions and opens the form 
   await expect(await users.theFirstRowsActions()).toBeHidden();
   await expect.poll(() => users.shownName()).toBe(cloned);
   await expect(users.addButton).toBeVisible();
+});
+
+test('a reader with the phone held sideways follows Clone in the actions of the last row but one, all of it in the window', async ({page}) => {
+  const users = usersPage(page);
+  await page.setViewportSize({width: 640, height: 320});
+  await page.goto('users/');
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  const cloned = await users.lastRowButOneName.textContent();
+  await users.goesToTheFoot();
+  await expect.poll(() => scrolling.leftBelow(page)).toBe(0);
+
+  await users.opensTheLastRowButOnesActions();
+
+  await expect(users.cloneInTheOpenActions).toBeInViewport({ratio: 0.99});
+  await users.cloneInTheOpenActions.click();
+  await expect.poll(() => users.shownName()).toBe(cloned);
 });
 
 test('a keyboard reader who follows View in a row\'s actions is back on that row\'s actions button', async ({page}) => {

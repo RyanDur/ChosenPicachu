@@ -26,6 +26,7 @@ import selfMeasuredPath from '@components/DragSortableTable/useSelfMeasured.ts?p
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import headerCss from '@components/DragSortableTable/Header.css?sample';
 import menuCss from '@components/Menu/Menu.css?sample';
+import placementCss from '../../../../styles/placement.css?sample';
 import menuPath from '@components/Menu/Menu.tsx?path';
 import entryPath from '@components/Menu/Entry.tsx?path';
 import itemPath from '@components/Menu/Item.tsx?path';
@@ -250,13 +251,19 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.unit(menuCss, '.menu {'), lines.blank,
+      ...carve.unit(placementCss, '@position-try --at-the-foot-of-the-window {'), lines.blank,
+      ...carve.unit(placementCss, '@position-try --in-the-middle-of-the-window {'), lines.blank,
       ...carve.unit(menuCss, '@supports not (position-area: block-end)')
     ]}/></PieceCode>
     <PieceNote when="Never changes.">Where the menu opens. A popover opens in the middle of the window unless told
       otherwise, and <code className="monospaced">inset: auto</code> clears that. <code
       className="monospaced">position-area</code> places the menu against the button that opened it: below it, reaching
-      back toward the start of the line. <code className="monospaced">position-try-fallbacks: flip-block</code> puts it
-      above the button when there is no room below. The <code className="monospaced">@supports</code> block is for a
+      back toward the start of the line. <code className="monospaced">position-try-fallbacks</code> lists the places
+      to try next, in order, when the menu would run past the edge of the window. <code
+      className="monospaced">flip-block</code> puts it above the button. The other two are named by the <code
+      className="monospaced">@position-try</code> rules under it: the menu stands at the foot of the window, or in
+      the middle and no taller than the window. There <code className="monospaced">overflow: auto</code> lets the
+      reader scroll to the choices that don’t fit. The <code className="monospaced">@supports</code> block is for a
       browser without <code className="monospaced">position-area</code>: there the menu opens in the middle of the
       window. Where the main pointer is a finger, each choice is as tall as the button.</PieceNote>
   </Piece>
@@ -286,10 +293,11 @@ const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, sortMenuSource.path, selfMeasuredPath, selfMeasuresPath, menuPath, entryPath, itemPath,
     orderedRowsTableSource.path,
     inItsWorldPath, orderingKeptSource.path, orderedByHookPath, orderedByPath, orderingTraversedPath,
-    draggableColumnSource.path, reportSource.path, headerCss.path, menuCss.path],
+    draggableColumnSource.path, reportSource.path, headerCss.path, menuCss.path, placementCss.path],
   vanilla: [...sharedCode, frameMenusSource.path, orderingBootSource.path, eagerPath, frameRowsPath,
     framedOrderingSource.path, orderedByMessagePath, framedMenusPath, historyTraversedMessagePath, orderedByPath,
-    inItsWorldPath, tableFramePath, orderedByHookPath, reportSource.path, headerCss.path, menuCss.path, frameHtml.path]
+    inItsWorldPath, tableFramePath, orderedByHookPath, reportSource.path, headerCss.path, menuCss.path,
+    placementCss.path, frameHtml.path]
 };
 
 export const MenuListings: FC = () => {

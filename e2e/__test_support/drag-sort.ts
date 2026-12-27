@@ -2,6 +2,7 @@ import type {FrameLocator, Locator, Page} from '@playwright/test';
 import {siteFrame} from './site';
 import {type Box, boxOf} from './box';
 import {dragReads} from './drag-reads';
+import {scrolling} from './scrolling';
 
 type Point = {x: number; y: number};
 
@@ -265,6 +266,13 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     },
     whatTheMoveReportSaid: (): Promise<unknown[]> =>
       dragReads.moveReport.whatWasSaid(holder.getByRole('status', {name: 'move report'})),
+    opensTheSortMenu: async (column: string): Promise<void> => {
+      await holder.getByRole('button', {name: `sort ${column}`}).click();
+      const menu = holder.getByLabel(`sort ${column} by`);
+      await scrolling.comesToRest(page, async () => (await boxOf(menu, 'no sort menu opened')).y);
+    },
+    sortMenuChoice: (column: string, direction: string): Locator =>
+      holder.getByLabel(`sort ${column} by`).getByRole('button', {name: direction}),
     sortBy: async (column: string, direction: string): Promise<void> => {
       await siteFrame(page).hydrated();
       await holder.getByRole('button', {name: `sort ${column}`}).click();

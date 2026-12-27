@@ -2,6 +2,20 @@
 .reorderable { overflow-anchor: none; }
 .path { display: flex; align-items: center; justify-content: center; }
 
+@position-try --at-the-foot-of-the-window {
+  position-area: span-all span-inline-start;
+  align-self: end;
+}
+
+@position-try --in-the-middle-of-the-window {
+  position-area: span-all;
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  block-size: fit-content;
+  max-block-size: calc(100dvh - var(--base-x-2));
+}
+
 .off-screen {
   position: absolute;
   right: 1000vw;

@@ -22,6 +22,8 @@ export const usersPage = (page: Page) => {
   const candidates = page.getByRole('region', {name: 'User Candidates'});
   const columns = candidates.getByRole('columnheader');
   const firstRowActions = page.getByRole('button', {name: /^Actions for /}).first();
+  const lastRowButOneName = names.nth(-2);
+  const lastRowButOneActions = page.getByRole('button', {name: /^Actions for /}).nth(-2);
   const theFirstRowsActions = async (): Promise<Locator> =>
     page.getByLabel(`${await firstRowActions.getAttribute('aria-label')}, chosen`);
   const inTheFirstRowsActions = async (choice: RowChoice): Promise<Locator> =>
@@ -51,6 +53,10 @@ export const usersPage = (page: Page) => {
     firstRowActions,
     theFirstRowsActions,
     opensTheFirstRowsActions,
+    lastRowButOneName,
+    goesToTheFoot: (): Promise<void> => page.keyboard.press('End'),
+    opensTheLastRowButOnesActions: (): Promise<void> => lastRowButOneActions.click(),
+    cloneInTheOpenActions: page.getByRole('link', {name: 'Clone'}).filter({visible: true}),
     opensTheFirstRowsActionsByKeyboard: (): Promise<void> => firstRowActions.press('Enter'),
     follows,
     followsByKeyboard: async (choice: RowChoice): Promise<void> => (await inTheFirstRowsActions(choice)).press('Enter'),
