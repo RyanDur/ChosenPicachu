@@ -71,6 +71,16 @@
     justify-self: end;
   }
 
+  @media (--few-words-wide) {
+    .story-moment {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .story-moment-year {
+      justify-self: start;
+    }
+  }
+
   .concert {
     display: grid;
     gap: var(--base-x-1_5);
@@ -174,6 +184,25 @@
     }
   }
 
+  @media (--few-words-wide) {
+    .moment {
+      grid-template-columns: minmax(0, 1fr);
+      column-gap: 0;
+    }
+
+    .moment > * {
+      grid-column: 1;
+      grid-row: auto;
+      justify-self: start;
+      padding-inline-start: 0;
+    }
+
+    .moment-title::before,
+    .moment::after {
+      content: none;
+    }
+  }
+
   .moment-title {
     align-self: baseline;
     margin: 0;
@@ -234,6 +263,7 @@
   }
 
   .provenance {
+    overflow-wrap: anywhere;
     margin-inline-start: var(--base);
   }
 
