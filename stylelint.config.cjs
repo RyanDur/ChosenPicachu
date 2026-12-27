@@ -24,7 +24,7 @@ const structure = [
 const ownBreakpoints = {
   'src/pages/Demos/Charts/ChartDesk.css': ['870px'],
   'src/pages/Demos/DemoTabs.css': ['47.5em'],
-  'src/pages/Demos/PageWithParts.css': ['16em', '44em', '22em'],
+  'src/pages/Demos/PageWithParts.css': ['12em', '16em', '44em', '22em'],
   'src/pages/Demos/Recipe/NumberedListing.css': ['760px'],
   'src/pages/Demos/Tables/Builds/still-table.css': ['700px'],
   'src/pages/Demos/Runs.css': ['92ch'],
