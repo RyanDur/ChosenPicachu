@@ -36,7 +36,7 @@
     justify-content: center;
     align-items: center;
     padding-inline: var(--base-x-2);
-    white-space: nowrap;
+    text-align: center;
     pointer-events: all;
   }
 
@@ -89,6 +89,10 @@
 
     .next::before {
       content: '›' / '';
+    }
+
+    .info {
+      padding-inline: var(--base-x-0_25);
     }
   }
 }
