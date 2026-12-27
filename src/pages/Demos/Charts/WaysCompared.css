@@ -1,3 +1,5 @@
+.ways-room { container-type: inline-size; }
+
 .ways-compared {
   inline-size: 100%;
 
@@ -5,5 +7,21 @@
     padding: var(--base-x-0_75) var(--base);
     text-align: start;
     vertical-align: top;
+  }
+
+  @container (width < 17.9em) {
+    &, .ways, .way, .way-cell { display: block; }
+
+    .way-heads {
+      position: absolute;
+      right: 1000vw;
+    }
+
+    .way:first-child { border-block-start-width: 0; }
+
+    .way-told::before {
+      content: attr(data-head) / '';
+      display: block;
+    }
   }
 }

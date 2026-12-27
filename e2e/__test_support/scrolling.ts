@@ -12,6 +12,12 @@ const leftBelow = (page: Page): Promise<number> =>
     return scrollHeight - clientHeight - window.scrollY;
   });
 
+const leftBeside = (page: Page): Promise<number> =>
+  page.evaluate(() => {
+    const {scrollWidth, clientWidth} = document.documentElement;
+    return scrollWidth - clientWidth;
+  });
+
 const clickWhereItIs = async (page: Page, target: Locator): Promise<void> => {
   const box = await boxOf(target, 'nothing on screen to click');
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
@@ -37,4 +43,6 @@ const documentAtRest = async (page: Page): Promise<number> => {
   return documentY(page);
 };
 
-export const scrolling = {clickWhereItIs, comesToRest, documentAtRest, documentY, leftBelow, twoFramesLater};
+export const scrolling = {
+  clickWhereItIs, comesToRest, documentAtRest, documentY, leftBelow, leftBeside, twoFramesLater
+};
