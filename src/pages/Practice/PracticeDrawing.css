@@ -1,5 +1,6 @@
 .practice-drawing {
   --drawn-width: 480px;
+  --largest-drawn-words: 22px;
 
   display: grid;
   gap: var(--base);
