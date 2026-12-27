@@ -1,6 +1,5 @@
 import {Entry, Item, Menu} from '@components/Menu';
 import {FC, useId, useState} from 'react';
-import {flushSync} from 'react-dom';
 import {createPath} from 'react-router';
 import {maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
@@ -48,8 +47,7 @@ export const ChartDesk: FC = () => {
     });
   };
   const removed = (at: number): void => {
-    // a browser scrolls to the link that takes the focus, and lands elsewhere if the removed chart has already gone
-    flushSync(() => desk.atAfterRemoval(at, seats.length).map(next => setNextFocused(seats[next].kind)));
+    desk.atAfterRemoval(at, seats.length).map(next => setNextFocused(seats[next].kind));
     remove(at);
     reported(`${nameAt(at)} removed`, desk.without(at, seats));
   };
