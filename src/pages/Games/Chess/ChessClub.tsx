@@ -14,11 +14,14 @@ import {chessPlaces} from './chessPlaces';
 import {StartContext} from './starting';
 import {useBoardAsked} from './useBoardAsked';
 import {useMovesCard} from './useMovesCard';
+import {useNewGameId} from './useNewGameId';
 import {ChallengeArrival, WaitingContext} from './waiting';
 import './ChessClub.css';
 
 const ChessRoom: FC = () => {
-  const {asked, id} = useBoardAsked();
+  const asked = useBoardAsked();
+  const newGameId = useNewGameId();
+  const id = asked === chessPlaces.newGame ? newGameId : asked;
   const {isKept, isYours} = useKeptGames();
   const {isOnLichess, position, refused} = useFollowedGame();
   const {title} = useGameKind(asked);

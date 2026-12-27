@@ -25,7 +25,7 @@ const anothersSaid = 'That game is kept for the player who played it. Sign in as
 const signInFirst = 'Sign in to open that game.';
 
 export const useWhyNotOpened = () => {
-  const {asked} = useBoardAsked();
+  const asked = useBoardAsked();
   const {isAnothers, unreadable} = useKeptGames();
   const {isOnLichess, unanswered, refused} = useFollowedGame();
   const {signedInAs} = usePlayer();
