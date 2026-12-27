@@ -7,13 +7,6 @@
   right: 1000vw;
 }
 
-.off-screen-on-a-phone {
-  @media (--phone) {
-    position: absolute;
-    right: 1000vw;
-  }
-}
-
 .quoted-terms {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);

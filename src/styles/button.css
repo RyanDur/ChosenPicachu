@@ -7,10 +7,6 @@
     display: grid;
     place-items: center;
 
-    .icon {
-      block-size: var(--base-x-2_5);
-    }
-
     &:active {
       box-shadow: var(--press-glow);
     }
