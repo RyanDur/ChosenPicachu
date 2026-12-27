@@ -104,7 +104,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   expect(await scrolling.leftBeside(page)).toBe(0);
 });
 
-test('a reader whose browser text is half again as large reads a page title whole on a small phone, on more lines', async ({page}) => {
+test('a reader whose browser text is half again as large meets a page title that takes more lines on a small phone', async ({page}) => {
   const site = siteFrame(page);
   await page.setViewportSize({width: 440, height: 500});
   await page.goto('practice/presentation/');
@@ -132,7 +132,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   expect(await scrolling.leftBeside(page)).toBe(0);
 });
 
-test('a reader whose browser text is half again as large finds what each message of the feed is under the message on a small phone', async ({page}) => {
+test('a reader whose browser text is half again as large finds what the feed’s newest message is under the message on a small phone', async ({page}) => {
   const feed = madeUpFeed(page);
   await page.setViewportSize(smallPhone);
   await page.goto('demos/charts/open-a-socket/');
