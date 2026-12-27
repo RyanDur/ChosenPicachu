@@ -28,7 +28,6 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import '../../Recipe/Recipe.css';
 import '../../Tutorials.css';
 import '../../LittleWindow.css';
 
