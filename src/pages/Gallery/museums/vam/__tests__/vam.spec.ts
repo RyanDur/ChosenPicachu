@@ -34,6 +34,17 @@ describe('VAM as a source of art', () => {
       expect(actual?.pieces.filter(piece => 'artistInfo' in piece)).toEqual([]);
     });
 
+    // api.vam.ac.uk/v2/objects/search?page=1246&page_size=8&images_exist=true, read 2026-12-27: record O487121
+    test('gives every work of a page where one has a maker with no name', async () => {
+      const [first, ...others] = vamArtResponse.records;
+      anyRequestRespondsWith(JSON.stringify({...vamArtResponse, records: [{...first, _primaryMaker: {}}, ...others]}));
+
+      const actual = await art.getAll({page: 1, size: 8, source: Source.VAM}).orNull();
+
+      const [{artistInfo: _, ...firstWithNoArtist}, ...otherPieces] = fromVAMArt.pieces;
+      expect(actual?.pieces).toEqual([firstWithNoArtist, ...otherPieces]);
+    });
+
     test('asks VAM for the works matching a search term', async () => {
       setupVAMAllArtResponse(vamArtResponse, {limit: 8, page: 1, search: 'rad'});
 
@@ -74,6 +85,26 @@ describe('VAM as a source of art', () => {
 
     test("reads the suggestions out of VAM's answer", async () => {
       anyRequestRespondsWith(JSON.stringify(vamArtOptions));
+
+      const actual = await art.search({search, source: Source.VAM}).orNull();
+
+      expect(actual).toEqual(options);
+    });
+
+    // api.vam.ac.uk/v2/objects/search?page=1246&page_size=8&images_exist=true, read 2026-12-27: record O487121
+    test('gives every suggestion when one match has a maker with no name', async () => {
+      const [first, ...others] = vamArtOptions.records;
+      anyRequestRespondsWith(JSON.stringify({...vamArtOptions, records: [{...first, _primaryMaker: {}}, ...others]}));
+
+      const actual = await art.search({search, source: Source.VAM}).orNull();
+
+      expect(actual).toEqual(options);
+    });
+
+    // api.vam.ac.uk/v2/objects/search?q=rose&page_size=5, read 2026-12-27: record O380306
+    test('gives every suggestion when one match has no picture', async () => {
+      const [first, ...others] = vamArtOptions.records;
+      anyRequestRespondsWith(JSON.stringify({...vamArtOptions, records: [{...first, _images: {}}, ...others]}));
 
       const actual = await art.search({search, source: Source.VAM}).orNull();
 

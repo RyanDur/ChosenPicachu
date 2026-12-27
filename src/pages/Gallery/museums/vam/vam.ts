@@ -21,7 +21,7 @@ const iiifSrcSet = (base: string) =>
 const vamRecordToArt = (record: VAMSearchRecord): Art => ({
   id: record.systemNumber,
   title: record._primaryTitle || 'Untitled',
-  ...maybe(record._images).map(({_iiif_image_base_url: base}) => ({
+  ...maybe(record._images).mBind(({_iiif_image_base_url: base}) => maybe(base)).map(base => ({
     picture: {src: iiifImage(base, 800), srcSet: iiifSrcSet(base)}
   })).orElse({}),
   ...maybe(record._primaryMaker).map(maker => artFields.attributed(maker.name)).orElse({}),

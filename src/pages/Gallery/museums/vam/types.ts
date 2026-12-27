@@ -8,14 +8,15 @@ const VAMInfoDecoder = schema.object({
   }
 });
 
+// the V&A sends empty images for a work with no picture, and an empty maker for some works
 const VAMImagesDecoder = schema.object({
-  required: {
+  optional: {
     _iiif_image_base_url: schema.string
   }
 });
 
 const VAMMakerDecoder = schema.object({
-  required: {
+  optional: {
     name: schema.string
   }
 });
