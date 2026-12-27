@@ -1,5 +1,6 @@
 .build-steps {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--base-x-3);
 
   .steps {
@@ -7,6 +8,7 @@
     margin: 0;
     padding: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--base-x-3);
   }
 
@@ -35,6 +37,7 @@
     flex: 1 1 var(--measure-floor);
     min-width: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--base);
   }
 
@@ -42,6 +45,7 @@
     flex: 1 1 52ch;
     min-width: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--base);
   }
 
@@ -83,6 +87,7 @@
     margin: 0;
     padding: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--base-x-5);
   }
 
