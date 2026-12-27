@@ -45,7 +45,7 @@ const closing = (banners: readonly EdgeBanner[], closed: EdgeBanner): readonly E
   banners.map(banner => banner.arrival === closed.arrival ? {...banner, open: false} : banner);
 
 const nextOpen = (banners: readonly EdgeBanner[], closed: EdgeBanner): Maybe<EdgeBanner> => {
-  const at = banners.indexOf(closed);
+  const at = banners.findIndex(banner => banner.arrival === closed.arrival);
   return maybe(banners.slice(at + 1).find(isOpen)).or(() => maybe(banners.slice(0, at).reverse().find(isOpen)));
 };
 
