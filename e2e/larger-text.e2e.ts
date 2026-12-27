@@ -110,6 +110,19 @@ test('a reader whose browser text is half again as large meets a museum’s name
   await expect.poll(async () => (await boxOf(name, 'the header has no museum in it')).height).toBeGreaterThan(onOneLine);
 });
 
+test('a reader whose browser text is half again as large meets a gallery piece’s title above the search on a small phone', {tag: '@iPhone'}, async ({page}) => {
+  const site = siteFrame(page);
+  await page.setViewportSize(smallPhone);
+  await page.goto('gallery/O9138?gallery-tab=vam');
+  await site.hydrated();
+  await expect(site.title).toHaveText('Great Bed of Ware');
+
+  const title = await boxOf(site.title, 'the page has no title');
+  const search = await boxOf(galleryPage(page).searchInTheHeader, 'the header has no search in it');
+
+  expect(title.y + title.height).toBeLessThanOrEqual(search.y);
+});
+
 test('a reader whose browser text is half again as large, with the parts hidden on an upright phone, scrolls to the chart, and the bar has scrolled away', async ({page}) => {
   await page.setViewportSize({width: 375, height: 667});
   await page.goto('demos/charts/?demos-parts=hidden');

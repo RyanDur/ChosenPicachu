@@ -435,12 +435,14 @@
   }
 }
 
-@media (--narrow-short-window) {
-  #root {
-    .app-header {
-      grid-template-columns: auto 1fr;
-      grid-auto-rows: auto;
-      grid-template-areas: 'title search';
+@media not (--few-words-wide) {
+  @media (--narrow-short-window) {
+    #root {
+      .app-header {
+        grid-template-columns: auto 1fr;
+        grid-auto-rows: auto;
+        grid-template-areas: 'title search';
+      }
     }
   }
 }
