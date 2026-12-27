@@ -1,5 +1,5 @@
 import {Entry, Item, Menu} from '@components/Menu';
-import {FC, useId, useState} from 'react';
+import {FC, useId, useReducer} from 'react';
 import {createPath} from 'react-router';
 import {maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
@@ -14,6 +14,7 @@ import {useMarketRead} from '../Market/Trading';
 import {useDesk} from './useDesk';
 import {desk} from './desk';
 import {useDeskReport} from './deskReport';
+import {NextFocused, nextFocus, RemovedBy} from './nextFocus';
 import {useChartTravel} from './useChartTravel';
 import {Grip} from './Grip';
 import {Dismissal} from './Dismissal';
@@ -23,10 +24,6 @@ import {Pressure} from './Pressure';
 import {Pie} from './Pie';
 import './ChartDesk.css';
 import {DemoButton} from '@pages/Demos/DemoButton';
-
-type RemovedBy = 'key' | 'press';
-
-type NextFocused = {readonly kind: ChartKind; readonly removedBy: RemovedBy};
 
 // for a key pressed after a mouse press, Firefox draws no focus ring unless it is asked to
 const focusOptions: Record<RemovedBy, FocusOptions> = {key: {focusVisible: true}, press: {}};
@@ -45,16 +42,17 @@ export const ChartDesk: FC = () => {
   const {said, reported} = useDeskReport();
   const reportLabel = useId();
   const hydrated = useHydrated();
-  const [nextFocused, setNextFocused] = useState<NextFocused>();
+  const [{nextFocused}, dispatch] = useReducer(nextFocus.reduce, nextFocus.initial);
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
   const takesTheFocus = ({removedBy}: NextFocused) => (doorway: HTMLAnchorElement | null): void => {
     maybe(doorway).map(drawn => {
       drawn.focus(focusOptions[removedBy]);
-      setNextFocused(undefined);
+      dispatch(nextFocus.given());
     });
   };
   const removed = (removedBy: RemovedBy) => (at: number): void => {
-    desk.atAfterRemoval(at, seats.length).map(next => setNextFocused({kind: seats[next].kind, removedBy}));
+    desk.atAfterRemoval(at, seats.length)
+      .map(next => dispatch(nextFocus.handedOn({nextFocused: {kind: seats[next].kind, removedBy}})));
     remove(at);
     reported(`${nameAt(at)} removed`, desk.without(at, seats));
   };

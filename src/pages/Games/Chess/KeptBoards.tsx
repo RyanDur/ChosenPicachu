@@ -1,4 +1,4 @@
-import {FC, SubmitEvent, useState} from 'react';
+import {FC, SubmitEvent} from 'react';
 import {has, Maybe, maybe, not, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {copyings, useCopying} from './copying';
@@ -10,6 +10,7 @@ import {AnonymousBoards} from './AnonymousBoards';
 import {YourBoards} from './YourBoards';
 import {chessPlaces} from './chessPlaces';
 import {useBoardAsked} from './useBoardAsked';
+import {usePlaceForTheFocus} from './usePlaceForTheFocus';
 import {notKeptSaid} from './notKeptSaid';
 import {useWhyNotOpened} from './useWhyNotOpened';
 import {WhyNotOpened} from './WhyNotOpened';
@@ -30,17 +31,14 @@ export const KeptBoards: FC = () => {
   const {said: whyNotOpened} = useWhyNotOpened();
   const {removal, dispatch} = useRemoval();
   const {copying, dispatch: dispatchCopying} = useCopying();
-  const [heading, setHeading] = useState<HTMLElement | null>(null);
-  const movesToTheHeading = (): void => {
-    maybe(heading).map(drawn => drawn.focus());
-  };
+  const heading = usePlaceForTheFocus();
   const copiesTheGame = (id: string): void => {
     const browserRefused = (): void => dispatchCopying(copyings.refused({id}));
     const answersNotKept: Record<NotKept, () => void> = {
       blocked: browserRefused,
       full: browserRefused,
       removed: () => {
-        movesToTheHeading();
+        heading.takesTheFocus();
         dispatchCopying(copyings.gone());
       }
     };
@@ -52,7 +50,7 @@ export const KeptBoards: FC = () => {
       asking: ({id}): Result<void, StorageRefusal> => remove(id)
     }).map(result => result.either(
       () => {
-        movesToTheHeading();
+        heading.takesTheFocus();
         dispatch(removals.removed());
       },
       () => dispatch(removals.refused())
@@ -66,7 +64,7 @@ export const KeptBoards: FC = () => {
   const shownForTheAddress = has(asked) && whyNotOpened === notKeptSaid;
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
     onSubmit={answers}>
-    <h3 ref={setHeading} className="serif sub-title bold" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
+    <h3 ref={heading.keeps} className="serif sub-title bold" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
     {has(asked) && <WhyNotOpened/>}
     <output className={foundNoGame && not(shownForTheAddress) ? 'paragraph bold' : 'off-screen'}>
       {foundNoGame && <span key={copyings.times(copying)}>{notKeptSaid}</span>}

@@ -1,7 +1,5 @@
-import {useState} from 'react';
-import {Maybe, nothing, some} from '@ryandur/sand';
-
-type HandOff<Control extends string> = {readonly to: Maybe<Control>; readonly count: number};
+import {useReducer} from 'react';
+import {focusHandOffs} from './focusHandOffs';
 
 type FocusHandOff<Control extends string> = {
   readonly handTo: (control: Control) => void;
@@ -10,10 +8,10 @@ type FocusHandOff<Control extends string> = {
 };
 
 export const useFocusHandOff = <Control extends string>(): FocusHandOff<Control> => {
-  const [handOff, setHandOff] = useState<HandOff<Control>>({to: nothing(), count: 0});
+  const [handOff, dispatch] = useReducer(focusHandOffs.reduce, focusHandOffs.initial);
   const takes = (control: Control): boolean => handOff.to.map(to => to === control).orElse(false);
   return {
-    handTo: control => setHandOff(({count}) => ({to: some(control), count: count + 1})),
+    handTo: control => dispatch(focusHandOffs.handedOn({to: control})),
     takes,
     keyOf: control => takes(control) ? `${control} handed the focus ${handOff.count}` : control
   };
