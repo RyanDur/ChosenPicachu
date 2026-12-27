@@ -43,6 +43,8 @@
       transition: transform var(--lift-duration) var(--curve);
     }
 
+    .piece.arriving { translate: -50%; }
+
     .scrim:focus .piece,
     .scrim:hover .piece {
       transform: translateY(calc(var(--rise) * -1));
