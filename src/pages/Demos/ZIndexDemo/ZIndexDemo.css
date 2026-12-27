@@ -88,6 +88,10 @@
     align-items: center;
     gap: var(--base-x-1_25);
 
+    @media (--few-words-wide) {
+        .button { padding-inline: var(--base); }
+    }
+
     .demo-container {
         width: 100%;
         position: relative;
