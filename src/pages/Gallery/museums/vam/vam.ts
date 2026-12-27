@@ -55,7 +55,7 @@ const inQuotationMarks = (words: string): Maybe<string> =>
 // the V&A counts no works for some of its own titles, such as "Charles Kemble as Romeo", outside quotation marks
 const askedInQuotationMarks = (request: GetAllArtRequest, noWorks: VAMAllArtResponse) => maybe(request.search)
   .mBind(inQuotationMarks)
-  .map(search => worksFound({...request, search}))
+  .map(search => worksFound({...request, search}).or(() => asyncSuccess(noWorks)))
   .orElse(asyncSuccess(noWorks));
 
 export const vam = {
