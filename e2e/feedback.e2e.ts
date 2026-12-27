@@ -290,6 +290,23 @@ test.describe('a phone', {tag: '@iPhone'}, () => {
   });
 });
 
+test('on a desk, Send is as wide while a note is sending as it was before', {tag: '@desktop'}, async ({page}) => {
+  const answer = await githubHoldingItsAnswer(page);
+  const feedback = feedbackOn(page);
+  await page.goto('demos/tables/');
+  await siteFrame(page).hydrated();
+  await feedback.open.click();
+  await feedback.words.pressSequentially('The sort menu hides.');
+  const before = await feedback.drawnWidthOfSend();
+
+  await feedback.send.click();
+
+  await expect(feedback.status).toHaveText('Sending the note to GitHub.');
+  expect(await feedback.drawnWidthOfSend()).toBe(before);
+  await answer();
+  await expect(feedback.noteOnGitHub).toBeVisible();
+});
+
 test('words added while a note is sending stay once GitHub has it', async ({page}) => {
   const {feedback, answer} = await aNoteSendingWhileGitHubHoldsIt(page, 'The sort menu hides.');
   await feedback.words.pressSequentially(' It also flickers.');
