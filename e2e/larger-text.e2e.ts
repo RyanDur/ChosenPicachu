@@ -266,3 +266,14 @@ test('a reader whose browser text is half again as large sees the last of the th
 
   await expect(lastItem).toBeInViewport({ratio: 0.99});
 });
+
+test('a reader whose browser text is half again as large reads the whole note under a listing’s code on a small phone', async ({page}) => {
+  const note = demosPage(page).noteUnderItsCode(/^Hides the drawing from screen readers\./);
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/charts/');
+  await siteFrame(page).hydrated();
+
+  await note.scrollIntoViewIfNeeded();
+
+  await expect(note).toBeInViewport({ratio: 0.99});
+});
