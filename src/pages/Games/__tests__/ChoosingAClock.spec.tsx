@@ -266,7 +266,7 @@ describe('a time still being typed', () => {
     await clockMenu.startingWith('20');
 
     await clockMenu.goesBackWhileTyping();
-    await waitFor(() => expect(signIn.address()).toBe(thirtyMinutes));
+    await signIn.reaches(thirtyMinutes);
     await heldClock.moves(longerThanTypingSettles);
 
     expect(signIn.address()).toBe(thirtyMinutes);
@@ -311,14 +311,26 @@ describe('a time emptied one digit at a time', () => {
     await clockMenu.opener();
     await clockMenu.deletesADigit();
     await heldClock.moves(longerThanTypingSettles);
-    expect(signIn.address()).toBe(oneMinute);
+    await signIn.reaches(oneMinute);
 
     await clockMenu.deletesADigit();
     await heldClock.moves(longerThanTypingSettles);
 
     expect(signIn.address()).toBe(tenMinutes);
     expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
+  });
+
+  test('should be back in the field once the player leaves it, when the digit left was already in the address', async () => {
+    signIn.gamesAt(tenMinutes);
+    await clockMenu.opener();
+    await clockMenu.deletesADigit();
+    await heldClock.moves(longerThanTypingSettles);
+    await signIn.reaches(oneMinute);
+    await clockMenu.deletesADigit();
+    await heldClock.moves(longerThanTypingSettles);
+
     await clockMenu.leavesTheField();
+
     expect(clockMenu.startingWithField()).toHaveValue(10);
   });
 
@@ -355,12 +367,24 @@ describe('a time emptied one digit at a time', () => {
     await clockMenu.deletesADigit();
 
     await clockMenu.goesBackWhileTyping();
-    await waitFor(() => expect(signIn.address()).toBe(thirtyMinutes));
+    await signIn.reaches(thirtyMinutes);
     await heldClock.moves(longerThanTypingSettles);
 
     expect(signIn.address()).toBe(thirtyMinutes);
     expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 30 minutes each. Change it.');
+  });
+
+  test('should be the time gone back to, in the field once the player leaves it', async () => {
+    signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
+    await clockMenu.opener();
+    await clockMenu.deletesADigit();
+    await clockMenu.deletesADigit();
+    await clockMenu.goesBackWhileTyping();
+    await signIn.reaches(thirtyMinutes);
+    await heldClock.moves(longerThanTypingSettles);
+
     await clockMenu.leavesTheField();
+
     expect(clockMenu.startingWithField()).toHaveValue(30);
   });
 
@@ -370,7 +394,7 @@ describe('a time emptied one digit at a time', () => {
     await clockMenu.deletesADigit();
     await clockMenu.deletesADigit();
     await clockMenu.goesBackWhileTyping();
-    await waitFor(() => expect(signIn.address()).toBe(thirtyMinutes));
+    await signIn.reaches(thirtyMinutes);
 
     await clockMenu.typesOn('5');
     await clockMenu.deletesADigit();

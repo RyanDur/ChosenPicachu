@@ -196,6 +196,11 @@ const opensTheAccount = async (name = 'Ryan_D'): Promise<void> =>
 const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
+const address = (): string => ['url path', 'url search', 'url fragment']
+  .map(part => screen.getByLabelText(part).textContent).join('');
+
+const reaches = (at: string): Promise<void> => waitFor(() => expect(address()).toBe(at));
+
 export const signIn = {
   siteBrowser, gamesAt, gamesAfter, asItIs, notSecure, onAPhone,
   keepsNothing: storageRefused.altogether,
@@ -213,6 +218,5 @@ export const signIn = {
   saysIfAny: (words: string): HTMLElement | null => screen.queryByText(words),
   says: (words: string): Promise<HTMLElement> => screen.findByText(words),
   saysInTheDialog: (words: string): Promise<HTMLElement> => within(dialog()).findByText(words),
-  address: (): string => ['url path', 'url search', 'url fragment']
-    .map(part => screen.getByLabelText(part).textContent).join('')
+  address, reaches
 };
