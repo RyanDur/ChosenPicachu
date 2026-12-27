@@ -5,8 +5,8 @@ import {practicePage, pressTab, recordPage, siteFrame, tabsTo} from './__test_su
 test('opening one fuller story closes the one that was open', async ({page}) => {
   const record = recordPage(page);
   await page.goto('record/');
-  const first = record.timelineStories.nth(0);
-  const second = record.timelineStories.nth(1);
+  const first = record.timelineStory(1);
+  const second = record.timelineStory(2);
 
   await record.fullerStoryOf(first).click();
   await expect(record.storyTold(first)).toBeVisible();
@@ -26,7 +26,7 @@ test('a keyboard reader who follows a line in Presentation\'s story reaches that
 
   await pressTab(page);
 
-  await expect(moment.getByRole('link', {name: 'The Box Acid Test'})).toBeFocused();
+  await expect(recordPage(page).linkInTheMoment('The browsers need to agree', 'The Box Acid Test')).toBeFocused();
 });
 
 test('a reader who follows the Presentation story\'s link to Practice lands on the Practice page\'s Presentation tab', async ({page}) => {
@@ -42,7 +42,7 @@ test('an address that names a moment inside a year of two lands on that moment, 
   await page.goto('record/#pages-need-to-respond');
   const moment = recordPage(page).moment('Pages need to respond');
 
-  await expect(moment.getByRole('heading', {name: 'Pages need to respond'})).toBeVisible();
+  await expect(recordPage(page).titleOfTheMoment('Pages need to respond')).toBeVisible();
   await expect(moment).toBeFocused();
 });
 
@@ -53,7 +53,7 @@ test('a keyboard reader who follows a line in Structure\'s story to a moment ins
   await expect(page).toHaveURL(/\/record\/#the-browsers-tags-need-a-standard$/);
   const moment = recordPage(page).moment('The browsers’ tags need a standard');
 
-  await expect(moment.getByRole('heading', {name: 'The browsers’ tags need a standard'})).toBeVisible();
+  await expect(recordPage(page).titleOfTheMoment('The browsers’ tags need a standard')).toBeVisible();
   await expect(moment).toBeFocused();
 });
 
@@ -61,24 +61,24 @@ test('a reader following the Structure tab\'s link to the concert lands on its p
   await page.goto('practice/structure/');
   await siteFrame(page).hydrated();
 
-  await practicePage(page).practice.getByRole('link', {name: 'concert', exact: true}).click();
+  await practicePage(page).link('concert').click();
 
   await expect(page).toHaveURL(/\/record\/\?practice-place=structure#custom-elements$/);
   await expect(recordPage(page).customElementsParagraph).toBeFocused();
   await pressTab(page);
-  await expect(recordPage(page).customElementsParagraph.getByRole('link').first()).toBeFocused();
+  await expect(recordPage(page).firstLinkIn(recordPage(page).customElementsParagraph)).toBeFocused();
 });
 
 test('a reader following the Presentation tab\'s link to the concert lands on its paragraph quoting Chedeau\'s list, and one Tab carries on to that paragraph\'s first link', async ({page}) => {
   await page.goto('practice/presentation/');
   await siteFrame(page).hydrated();
 
-  await practicePage(page).practice.getByRole('link', {name: 'concert', exact: true}).click();
+  await practicePage(page).link('concert').click();
 
   await expect(page).toHaveURL(/\/record\/\?practice-place=presentation#style-in-script$/);
   await expect(recordPage(page).styleInScriptParagraph).toBeFocused();
   await pressTab(page);
-  await expect(recordPage(page).styleInScriptParagraph.getByRole('link').first()).toBeFocused();
+  await expect(recordPage(page).firstLinkIn(recordPage(page).styleInScriptParagraph)).toBeFocused();
 });
 
 test('the concert\'s link to a moment inside a year of two lands on it again after the reader closes the year\'s fold', async ({page}) => {
@@ -86,7 +86,7 @@ test('the concert\'s link to a moment inside a year of two lands on it again aft
   const record = recordPage(page);
   const link = record.concertLinkTo('the 1996 moment');
   const moment = record.moment('The pages need to look the same');
-  const heading = moment.getByRole('heading', {name: 'The pages need to look the same'});
+  const heading = record.titleOfTheMoment('The pages need to look the same');
 
   await link.click();
   await expect(heading).toBeVisible();

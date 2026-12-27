@@ -1,7 +1,5 @@
 export const owedPageObjects = {
   journeys: [
-    'e2e/focus.e2e.ts',
-    'e2e/record.e2e.ts',
     'e2e/smoke.e2e.ts',
     'e2e/z-index-banner.e2e.ts'
   ],

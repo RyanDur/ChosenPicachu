@@ -5,7 +5,7 @@ export const practicePage = (page: Page) => {
   return {
     practice,
     title: (concern: string): Locator => page.getByRole('heading', {name: `Practice ${concern}`, level: 1}),
-    link: (name: string): Locator => practice.getByRole('link', {name}).first(),
+    link: (name: string): Locator => practice.getByRole('link', {name, exact: true}),
     tradeLink: (name: string): Locator => page.getByRole('region', {name: 'Where the page is made'}).getByRole('link', {name}),
     part: (name: string): Locator => practice.getByRole('heading', {name, level: 3}),
     figure: (caption: RegExp): Locator => practice.getByRole('figure', {name: caption}),
