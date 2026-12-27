@@ -37,5 +37,7 @@ export const popoverStanding = {
   whenOpen: (popover: PopoverStanding): Maybe<HTMLElement> =>
     unions.someCaseOf(popover, {open: ({element}): HTMLElement => element}),
   whenLeaving: (popover: PopoverStanding): Maybe<HTMLElement> =>
-    unions.someCaseOf(popover, {leaving: ({element}): HTMLElement => element})
+    unions.someCaseOf(popover, {leaving: ({element}): HTMLElement => element}),
+  isLeaving: (popover: PopoverStanding): boolean =>
+    unions.someCaseOf(popover, {leaving: (): boolean => true}).orElse(false)
 };
