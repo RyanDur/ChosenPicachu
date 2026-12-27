@@ -13,7 +13,7 @@ const openedOnTwoTrades = async (page: Page, stage: Stage) => {
   await market(page).answers();
   await market(page).keepsItsFeedQuiet();
   const table = await tableWorlds.opened(page, stage);
-  await expect(stage.holder(page).getByRole('row', {name: /^this hour/})).toContainText('0.35');
+  await expect(table.row(/^this hour/)).toContainText('0.35');
   return table;
 };
 
@@ -102,17 +102,16 @@ for (const stage of tableWorlds.menuPart) {
     });
 
     test('offers the menu in every measure’s header and none in the lookback’s', async ({page}) => {
-      await openedOnTwoTrades(page, stage);
-      const holder = stage.holder(page);
+      const table = await openedOnTwoTrades(page, stage);
 
-      await expect(holder.getByRole('button', {name: /^sort /})).toHaveCount(6);
-      await expect(holder.getByRole('button', {name: 'sort lookback'})).toHaveCount(0);
+      await expect(table.sortToggles).toHaveCount(6);
+      await expect(table.sortToggle('lookback')).toHaveCount(0);
     });
 
     test('offers no resize handle', async ({page}) => {
-      await openedOnTwoTrades(page, stage);
+      const table = await openedOnTwoTrades(page, stage);
 
-      await expect(stage.holder(page).getByRole('button', {name: /^resize /})).toHaveCount(0);
+      await expect(table.resizeHandles).toHaveCount(0);
     });
 
     test('still moves a row by its grip and a column past its neighbor', async ({page}) => {

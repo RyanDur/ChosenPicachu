@@ -134,6 +134,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       }
       await touch('touchEnd', pressed.x + by);
     },
+    sortToggles: holder.getByRole('button', {name: /^sort /}),
     sortToggle: (name: string): Locator => holder.getByRole('button', {name: `sort ${name}`}),
     sortMenu: (name: string): Locator => holder.getByLabel(`sort ${name} by`),
     pressBesideEdgeAndDrag: async (name: string, {besideBy, by}: {besideBy: number; by: number}): Promise<void> => {
@@ -159,6 +160,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       await siteFrame(page).hydrated();
       await dragReads.centeredInView(grip(row));
     },
+    resizeHandles: holder.getByRole('button', {name: /^resize /}),
     resizeHandle,
     focusHandle: async (name: string): Promise<void> => {
       await siteFrame(page).hydrated();
