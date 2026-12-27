@@ -29,6 +29,8 @@ export type Finding =
 
 export type WhyNotAdded = Exclude<WhyNotFollowed, 'signInEnded' | 'notPermitted'>;
 
+type WhyRefused = WhyNotFollowed | 'signedOut';
+
 export type Following =
   | {readonly type: 'nobody'}
   | {readonly type: 'needsApproval'}
@@ -68,7 +70,9 @@ export type Change =
   | {readonly type: 'searched'; readonly finding: Finding}
   | {readonly type: 'rated'; readonly rated: RatedByName}
   | {readonly type: 'notRated'; readonly why: WhyNotFound}
-  | {readonly type: 'followingChanged'; readonly following: Following}
+  | {readonly type: 'followApprovalNeeded'}
+  | {readonly type: 'followAsked'; readonly name: string}
+  | {readonly type: 'followRefused'; readonly name: string; readonly why: WhyRefused}
   | {readonly type: 'followed'; readonly name: string}
   | {readonly type: 'typed'; readonly text: string}
   | {readonly type: 'addressChanged'; readonly visit: string; readonly written: string}
@@ -127,7 +131,20 @@ const followed = (known: FriendsKnown, name: string): FriendsKnown => ({
 const keptThroughItsOwnWrite = ({unwritten, writing}: SearchField, written: string): Pick<SearchField, 'unwritten'> =>
   writing === written ? {unwritten} : {};
 
-const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>(['followingChanged', 'followed']);
+const afterARefusal: Record<WhyRefused, (name: string) => Following> = {
+  notPermitted: () => ({type: 'needsApproval'}),
+  busy: name => ({type: 'notAdded', name, why: 'busy'}),
+  tooManyLately: name => ({type: 'notAdded', name, why: 'tooManyLately'}),
+  listFull: name => ({type: 'notAdded', name, why: 'listFull'}),
+  notAdded: name => ({type: 'notAdded', name, why: 'notAdded'}),
+  silent: name => ({type: 'notAdded', name, why: 'silent'}),
+  signInEnded: () => nobodyFollowed,
+  signedOut: () => nobodyFollowed
+};
+
+const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>([
+  'followApprovalNeeded', 'followAsked', 'followRefused', 'followed'
+]);
 
 const changed = reducers.from<FriendsKnown, Change>({
   asked: (known): FriendsKnown => ({...known, listing: {type: 'asking'}, whyStopped: nothing()}),
@@ -146,7 +163,9 @@ const changed = reducers.from<FriendsKnown, Change>({
   searched: (known, {finding}): FriendsKnown => ({...known, finding: some(finding)}),
   rated: (known, {rated}): FriendsKnown => ({...known, rated: new Map([...known.rated, ...rated])}),
   notRated: (known, {why}): FriendsKnown => ({...known, whyNotRated: some(why), unanswered: newest(known, 'ratings')}),
-  followingChanged: (known, {following}): FriendsKnown => ({...known, following}),
+  followApprovalNeeded: (known): FriendsKnown => ({...known, following: {type: 'needsApproval'}}),
+  followAsked: (known, {name}): FriendsKnown => ({...known, following: {type: 'asking', name, isTypedOver: false}}),
+  followRefused: (known, {name, why}): FriendsKnown => ({...known, following: afterARefusal[why](name)}),
   followed: (known, {name}): FriendsKnown => followed(known, name),
   typed: (known, {text}): FriendsKnown => ({
     ...known, searchField: {...known.searchField, unwritten: text},
@@ -242,7 +261,9 @@ export const friendsKnown = {
   searched: change('searched'),
   rated: change('rated'),
   notRated: change('notRated'),
-  followingChanged: change('followingChanged'),
+  followApprovalNeeded: change('followApprovalNeeded'),
+  followAsked: change('followAsked'),
+  followRefused: change('followRefused'),
   followed: change('followed'),
   typed: change('typed'),
   addressChanged: change('addressChanged'),
