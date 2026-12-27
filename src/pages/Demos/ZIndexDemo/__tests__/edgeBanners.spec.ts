@@ -44,6 +44,14 @@ describe('the edge banners', () => {
     expect(newsWhoseDismissalIsNext(handedOnFrom('Copied.')(threeRaised))).toEqual(['Sent.']);
   });
 
+  test('should hand the focus on from a banner read before the list was rebuilt', () => {
+    const [handedOn] = threeRaised.banners
+      .filter(banner => banner.news === 'Copied.')
+      .map(banner => edgeBanners.reduce(threeRaised, edgeBannerChange.focusHandedOn({from: {...banner}})));
+
+    expect(newsWhoseDismissalIsNext(handedOn)).toEqual(['Sent.']);
+  });
+
   test('should hand the focus to the banner before the last one, when it leaves the last', () => {
     expect(newsWhoseDismissalIsNext(handedOnFrom('Sent.')(threeRaised))).toEqual(['Copied.']);
   });
