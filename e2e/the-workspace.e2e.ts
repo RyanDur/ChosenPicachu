@@ -60,6 +60,7 @@ test.describe('a mouse dragging a chart on the desk', {tag: '@desktop'}, () => {
     await siteFrame(page).hydrated();
     const carried = await chartsPage(page).carryByTheGrip('Price line');
     await carried.toHeightsBelowThePress(0.6);
+    await expect(chartsPage(page).inTheLastSeat('Price line')).toBeVisible();
     await page.mouse.up();
     await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Pie, Price line.');
 
