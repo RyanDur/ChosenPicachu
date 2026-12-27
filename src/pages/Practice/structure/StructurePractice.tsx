@@ -22,10 +22,11 @@ export const StructurePractice: FC = () =>
     <p className="paragraph">ESLint refuses a class written into a script’s lookup, except in tests and in the plain
       accordion’s script, which finds by class on purpose, since it shows the old way. The review catches a class the
       lint can’t read, such as one kept in a constant.</p>
-    <p className="paragraph">In React code ESLint refuses any lookup or walk through the page. The code takes the
-      element from its own handler, its state or context, or an allowed ref, and needs no data attribute. A few files
-      keep a lookup, and they are on <a className="signpost" href={repository.file('eslint.config.cjs')}>a list in its
-        configuration</a>, each with its reason.</p>
+    <p className="paragraph">In React code ESLint refuses a lookup or a walk through the page, and the review catches
+      the ones the lint can’t read. The code takes the element from its own handler, its state or context, or an allowed
+      ref, and needs no data attribute. A few files keep a lookup, and they are
+      on <a className="signpost" href={repository.file('eslint.config.cjs')}>a list in its configuration</a>, each
+      with its reason.</p>
     <p className="paragraph">The rules come from the readers: the markup is read by more than the browser, and I write
       it for all of its readers at once. A screen reader reads it for roles, names and states, and for a way to move. On
       a long page most of its users go to the headings first: 71.6%
