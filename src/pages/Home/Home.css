@@ -4,6 +4,8 @@
   --drawn-height-per-width: tan(atan2(var(--drawn-height), var(--drawn-width)));
   --drawn-width-per-height: tan(atan2(var(--drawn-width), var(--drawn-height)));
   --drawn-least: min(var(--base-x-40), var(--drawn-width));
+  --largest-drawn-words: 20.8px;
+  --largest-small-drawn-words: 13.6px;
   --figure-share: 0.45;
   --figure-column: calc(var(--figure-share) * 100%);
 
