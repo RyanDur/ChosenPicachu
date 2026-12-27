@@ -58,8 +58,16 @@ describe('the review\'s list beside the comments it posted', () => {
       .toEqual({passed: false, summary: 'Comments posted by the review: 1. Findings on its list: 0.'});
   });
 
-  test('should refuse a review that posted a comment and gave no list', () => {
-    expect(checked({posted: [byTheReview], answer: ''}).passed).toBe(false);
+  test('should refuse a review that gave no answer, even when it posted nothing', () => {
+    expect(checked({posted: [], answer: ''})).toEqual({passed: false, summary: 'The review gave no list of findings'});
+  });
+
+  test('should refuse a review that answered without findings, even when it posted nothing', () => {
+    expect(checked({posted: [], answer: '{}'})).toEqual({passed: false, summary: 'The review gave no list of findings'});
+  });
+
+  test('should refuse a review that answered in words, not a list, even when it posted nothing', () => {
+    expect(checked({posted: [], answer: 'No findings.'})).toEqual({passed: false, summary: 'The review gave no list of findings'});
   });
 
   test('should refuse a review that posted more comments than it listed', () => {

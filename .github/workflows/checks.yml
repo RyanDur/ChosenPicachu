@@ -476,13 +476,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REVIEW_FINDINGS: ${{ steps.review.outputs.structured_output }}
         run: |
+          if ! jq -e '.findings | type == "array"' <<< "$REVIEW_FINDINGS" > /dev/null 2>&1; then
+            echo "The review gave no list of findings" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           for try in $(seq 5); do
             if comments=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$REVIEW_PULL/comments?since=$REVIEW_BEGAN&per_page=100" \
               -q '.[] | select(.user.login == "github-actions[bot]" and .in_reply_to_id == null and .created_at >= env.REVIEW_BEGAN) | .id'); then
               posted=$(grep -c . <<< "$comments" || true)
               listed=$(jq '.findings | length' <<< "$REVIEW_FINDINGS")
-              if [ "$posted" -le "${listed:-0}" ]; then exit 0; fi
-              echo "Comments posted by the review: $posted. Findings on its list: ${listed:-0}." >> "$GITHUB_STEP_SUMMARY"
+              if [ "$posted" -le "$listed" ]; then exit 0; fi
+              echo "Comments posted by the review: $posted. Findings on its list: $listed." >> "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
             if [ "$try" -lt 5 ]; then sleep 15; fi
