@@ -3,27 +3,23 @@ import {empty, has, maybe, not} from '@ryandur/sand';
 
 const severities = ['violation', 'concern', 'note'];
 
-const plural = (count, word) => `${count} ${count === 1 ? word : `${word}s`}`;
-
 /**
  * Reads the findings from the review's structured output: the action's `structured_output`, or the result message
  * that `claude --print --output-format json` writes, which carries it as `structured_output`.
  * @param {string} answer
- * @param {{posted?: number}} [review]
  */
-export const findingsIn = (answer, {posted = 0} = {}) => {
+export const findingsIn = answer => {
   const output = empty(answer.trim()) ? {} : JSON.parse(answer);
   const {findings} = maybe(output.structured_output).orElse(output);
   if (not(Array.isArray(findings))) {
     throw new Error('the review answered without a findings list');
   }
-  if (posted > findings.length) {
-    throw new Error(`the review posted ${plural(posted, 'comment')} and listed ${plural(findings.length, 'finding')}`);
-  }
   return findings;
 };
 
 const bySeverity = (a, b) => severities.indexOf(a.severity) - severities.indexOf(b.severity);
+
+const plural = (count, word) => `${count} ${count === 1 ? word : `${word}s`}`;
 
 const asText = part => part.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -71,10 +67,8 @@ export const summaryOf = (findings, {commit, subject} = {}) => [
 export const verdictOf = findings => findings.some(({severity}) => severity === 'violation') ? 1 : 0;
 
 if (import.meta.main) {
-  const {
-    GITHUB_REPOSITORY: repository, REVIEW_AFTER: sha, REVIEW_POSTED: posted, REVIEW_SUBJECT: subject
-  } = process.env;
-  const findings = findingsIn(readFileSync(process.stdin.fd, 'utf8'), {posted: Number(maybe(posted).orElse('0'))});
+  const findings = findingsIn(readFileSync(process.stdin.fd, 'utf8'));
+  const {GITHUB_REPOSITORY: repository, REVIEW_AFTER: sha, REVIEW_SUBJECT: subject} = process.env;
   const commit = has(repository) && has(sha) ? {repository, sha} : undefined;
   const summary = summaryOf(findings, {commit, subject});
   process.stdout.write(summary);

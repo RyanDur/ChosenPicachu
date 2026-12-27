@@ -470,20 +470,24 @@ jobs:
             --max-turns 80
             --json-schema '${{ env.REVIEW_SCHEMA }}'
             --allowedTools "Agent,Read,Grep,Glob,Skill,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),mcp__github_inline_comment__create_inline_comment"
-      - name: Count the comments the review posted
+      - name: Every comment the review posted is on its list
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REVIEW_FINDINGS: ${{ steps.review.outputs.structured_output }}
         run: |
           for try in $(seq 5); do
             if comments=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$REVIEW_PULL/comments?since=$REVIEW_BEGAN&per_page=100" \
               -q '.[] | select(.user.login == "github-actions[bot]" and .in_reply_to_id == null and .created_at >= env.REVIEW_BEGAN) | .id'); then
-              echo "REVIEW_POSTED=$(grep -c . <<< "$comments" || true)" >> "$GITHUB_ENV"
-              exit 0
+              posted=$(grep -c . <<< "$comments" || true)
+              listed=$(jq '.findings | length' <<< "$REVIEW_FINDINGS")
+              if [ "$posted" -le "${listed:-0}" ]; then exit 0; fi
+              echo "Comments posted by the review: $posted. Findings on its list: ${listed:-0}." >> "$GITHUB_STEP_SUMMARY"
+              exit 1
             fi
             if [ "$try" -lt 5 ]; then sleep 15; fi
           done
-          echo "GitHub did not answer how many comments the review posted" >&2
+          echo "GitHub did not answer how many comments the review posted" >> "$GITHUB_STEP_SUMMARY"
           exit 1
       - name: A violation stops the merge
         env:
