@@ -183,11 +183,12 @@ export const PresentationPractice: FC = () =>
       style sheet already reads: a measured height, a position after a drag, the direction of a slide. Custom
       properties are the <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink>’s lesson: they took over the
       theme variables that script had held.</p>
-    <p className="paragraph">Then the vocabulary, six files by
-      concern: <a className="signpost" href={sheet('button')}>button</a>, <a className="signpost" href={sheet('typography')}>typography</a>, <a className="signpost" href={sheet('surface')}>surface</a>, <a className="signpost" href={sheet('drawing')}>drawing</a>, <a className="signpost" href={sheet('placement')}>placement</a> and <a className="signpost" href={sheet('glide')}>glide</a>.
-      A word in it is one look under one name that any element can wear, resolved through a token. There are about a
-      hundred and fifty. I add a word when a second element needs the look, not the first: before that it is structure
-      in the one component’s style sheet.</p>
+    <p className="paragraph">Then the vocabulary, seven files by
+      concern: <a className="signpost" href={sheet('button')}>button</a>, <a className="signpost" href={sheet('typography')}>typography</a>, <a className="signpost" href={sheet('surface')}>surface</a>, <a className="signpost" href={sheet('drawing')}>drawing</a>, <a className="signpost" href={sheet('placement')}>placement</a>, <a className="signpost" href={sheet('glide')}>glide</a> and <a className="signpost" href={sheet('chess')}>chess</a>,
+      the looks only the chess club wears.
+      A word in it is one look under one name that any element can wear, resolved through a token. There are more
+      than two hundred. A look goes here from its first use, since a component’s style sheet holds only structure, and
+      a second element that needs it finds it already named.</p>
     <p className="paragraph">Then the component style sheets, which <code className="monospaced">index.css</code> does
       not import, since each component imports its own. A component’s style sheet holds its structure only, the grid and
       placement of that one component, named for it and kept beside it. A family of components shares a style sheet at
