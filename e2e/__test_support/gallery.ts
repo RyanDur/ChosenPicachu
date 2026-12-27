@@ -53,6 +53,7 @@ export const galleryPage = (page: Page) => {
     pageNumberInThePanel: settingsPanel.getByRole('spinbutton', {name: 'Page', exact: true}),
     museum,
     museumChosen: museum.getByRole('option', {selected: true}),
+    museumLabel: sheet.getByText('Museum', {exact: true}),
     settings: page.getByRole('button', {name: /^Gallery settings/}),
     museumInTheHeader: (name: string): Locator =>
       page.getByRole('button', {name: /^Gallery settings/}).getByText(name, {exact: true}),
