@@ -14,6 +14,7 @@ const tablesCard = (page: Page) => {
     card,
     vanillaFrameShown,
     vanillaFrame,
+    couldNotBeAssembled: page.getByRole('alert'),
     ownTables: card.getByRole('table'),
     vanillaTable: vanillaFrame.getByRole('table')
   };

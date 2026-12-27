@@ -56,6 +56,7 @@ export {dialogExhibit, type OpenedWith, type ClosedBy} from './dialog-exhibit';
 export {market} from './market';
 export {stoppedClock} from './stoppedClock';
 export {stillTables} from './stillTables';
+export {liveTables} from './liveTables';
 export {openAChessGame} from './open-a-chess-game';
 export {standInLichess} from './stand-in-lichess';
 export {standInGames} from './standInGames';

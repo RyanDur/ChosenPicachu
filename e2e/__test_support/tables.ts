@@ -7,5 +7,7 @@ export const tablesDemo = (page: Page) => ({
     script: page.getByRole('figure', {name: /^Script/})
   },
   partLink: (name: string): Locator =>
-    page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name, exact: true})
+    page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name, exact: true}),
+  linkOnTheStories: (name: string): Locator =>
+    page.getByRole('list', {name: 'the stories'}).getByRole('link', {name})
 });
