@@ -11,7 +11,6 @@ const {modules} = require('./scripts/lint/modules.mjs');
 const {components} = require('./scripts/lint/components.mjs');
 const {prose} = require('./scripts/lint/prose.mjs');
 const {elements} = require('./scripts/lint/elements.mjs');
-const {owedPageObjects} = require('./scripts/lint/owedPageObjects.mjs');
 const {tests} = require('./scripts/lint/tests.mjs');
 const {unions} = require('./scripts/lint/unions.mjs');
 
@@ -432,7 +431,6 @@ module.exports = [
   },
   {
     files: ['src/**/__tests__/**/*.{ts,tsx}'],
-    ignores: owedPageObjects.specs,
     rules: specImports
   },
   {
@@ -555,7 +553,7 @@ module.exports = [
   },
   {
     files: ['e2e/**/*.e2e.ts'],
-    ignores: ['e2e/looks/**', 'e2e/media/**', ...owedPageObjects.journeys],
+    ignores: ['e2e/looks/**', 'e2e/media/**'],
     plugins: {tests},
     rules: {'tests/through-page-objects': 'error'}
   },
