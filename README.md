@@ -61,6 +61,6 @@ STAGE_RENDER=on npx playwright test e2e/accordions.e2e.ts e2e/accordions-measure
 Every pull request that changes code runs the linters, the typecheck, the unit tests, the production build, the journeys,
 Lighthouse and the review before it can merge, and nothing reaches main any other way. A pull request of documents alone gets only the review. The one git hook, `.githooks/pre-push`,
 refuses a push of a branch that doesn't hold origin/main; a Claude session installs it, and anywhere else
-`git fetch origin main && git merge-base --is-ancestor origin/main HEAD && echo current || echo behind` is the same test.
+`git fetch origin +refs/heads/main:refs/remotes/origin/main && { git merge-base --is-ancestor refs/remotes/origin/main <local ref>; case $? in 0) echo current;; 1) echo behind;; esac; }`, where `<local ref>` is the local side of the push (`HEAD` for `HEAD:verify/<issue>`), is the same test.
 No hook runs the linters, so run them before a push: `npm run lint`, `npm run lint:css` and `npm run lint:style`.
 CI smoke-tests the deployed site.
