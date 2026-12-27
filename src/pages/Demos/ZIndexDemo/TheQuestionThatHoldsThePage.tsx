@@ -21,7 +21,7 @@ const firstStackingPart = zIndexParts.told('why-third-is-on-top').ordinal;
 const lastStackingPart = zIndexParts.told('what-else-forms-a-stacking-context').ordinal;
 
 const ways: Choice<Way>[] = [
-  {words: 'command="show-modal"', value: 'modal'},
+  {words: 'show-modal', value: 'modal'},
   {words: 'show()', value: 'show'}
 ];
 

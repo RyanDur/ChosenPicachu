@@ -7,7 +7,7 @@ import {questionThatHoldsThePage} from '@pages/Demos/ZIndexDemo/__test_support';
 const aModal = 'z-index/a-modal-with-the-dialog-element';
 
 describe('the question that holds the page, in a modal with the dialog element', () => {
-  test('should say its markup was written for the page while the reader opens the dialog with command="show-modal"',
+  test('should say its markup was written for the page while the reader opens the dialog with show-modal',
     async () => {
       render(<TestApp at={demosAt(aModal)}/>);
 
@@ -35,7 +35,7 @@ describe('the question that holds the page, in a modal with the dialog element',
     expect(await questionThatHoldsThePage.scriptSamples()).toHaveLength(1);
   });
 
-  test('should show no script sample while the reader opens the dialog with command="show-modal"', async () => {
+  test('should show no script sample while the reader opens the dialog with show-modal', async () => {
     render(<TestApp at={demosAt(aModal)}/>);
 
     expect(await questionThatHoldsThePage.scriptSamples()).toEqual([]);
@@ -52,11 +52,11 @@ describe('the question that holds the page, in a modal with the dialog element',
     expect(after).not.toEqual(withCommand);
   });
 
-  test('should mark another part of the samples once the reader goes back to command="show-modal"', async () => {
+  test('should mark another part of the samples once the reader goes back to show-modal', async () => {
     render(<TestApp at={demosAt(aModal, '?demos-opens-with=show')}/>);
     const withShow = await questionThatHoldsThePage.markedWords();
 
-    await questionThatHoldsThePage.opensWith('command="show-modal"');
+    await questionThatHoldsThePage.opensWith('show-modal');
 
     const after = await questionThatHoldsThePage.markedWords();
     expect(after).not.toHaveLength(0);
@@ -74,7 +74,7 @@ describe('the question that holds the page, in a modal with the dialog element',
     const atShow = (await questionThatHoldsThePage.whatTheDialogDid()).textContent;
     expect(atShow).not.toBe('');
 
-    await questionThatHoldsThePage.opensWith('command="show-modal"');
+    await questionThatHoldsThePage.opensWith('show-modal');
 
     expect((await questionThatHoldsThePage.whatTheDialogDid()).textContent).not.toBe(atShow);
   });
@@ -116,15 +116,15 @@ describe('the question that holds the page, in a modal with the dialog element',
     expect(await questionThatHoldsThePage.wayPill('show()')).toBeChecked();
   });
 
-  test('should choose command="show-modal" when a copied address says so', async () => {
+  test('should choose show-modal when a copied address says so', async () => {
     render(<TestApp at={demosAt(aModal, '?demos-opens-with=modal')}/>);
 
-    expect(await questionThatHoldsThePage.wayPill('command="show-modal"')).toBeChecked();
+    expect(await questionThatHoldsThePage.wayPill('show-modal')).toBeChecked();
   });
 
-  test('should choose command="show-modal" when the address names a way it doesn’t know', async () => {
+  test('should choose show-modal when the address names a way it doesn’t know', async () => {
     render(<TestApp at={demosAt(aModal, '?demos-opens-with=sideways')}/>);
 
-    expect(await questionThatHoldsThePage.wayPill('command="show-modal"')).toBeChecked();
+    expect(await questionThatHoldsThePage.wayPill('show-modal')).toBeChecked();
   });
 });
