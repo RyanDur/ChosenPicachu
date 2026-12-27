@@ -283,6 +283,19 @@ describe('a list of charts', () => {
     expect(chartsDesk.doorway('Price line')).toHaveFocus();
   });
 
+  test('a chart moved after a removal keeps the focus the trader gave it', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles,pie')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await chartsDesk.findChart('Price line');
+    await chartsDesk.keys('Price line', 'Delete');
+
+    await chartsDesk.keys('Pie', 'ArrowUp');
+
+    await waitFor(() => expect(chartsDesk.deskReport()).toHaveTextContent('Pie moved to 1 of 2'));
+    expect(chartsDesk.doorway('Pie')).toHaveFocus();
+  });
+
   test('the delete key leaves the last chart standing', async () => {
     const feed = await listeningFeed();
 

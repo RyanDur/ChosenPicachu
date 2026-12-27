@@ -1,7 +1,8 @@
 import {Entry, Item, Menu} from '@components/Menu';
-import {FC, useId} from 'react';
+import {FC, useId, useState} from 'react';
+import {flushSync} from 'react-dom';
 import {createPath} from 'react-router';
-import {maybe, Maybe, has, not} from '@ryandur/sand';
+import {maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {CarriedLink} from '@navigation/carried-link';
 import {chartKinds} from './chart-kinds';
@@ -24,12 +25,6 @@ import {Pie} from './Pie';
 import './ChartDesk.css';
 import {DemoButton} from '@pages/Demos/DemoButton';
 
-const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
-  maybe(pressed.closest('li'))
-    .mBind(removed => maybe(removed.parentElement))
-    .mBind(list => maybe(list.children[at]))
-    .mBind(neighbor => maybe([...neighbor.children].find(child => child instanceof HTMLAnchorElement)));
-
 const doorwayNames: Record<ChartKind, string> = {
   price: 'Draw the price line in part 1',
   candles: 'Draw the candles in part 1',
@@ -44,9 +39,17 @@ export const ChartDesk: FC = () => {
   const {said, reported} = useDeskReport();
   const reportLabel = useId();
   const hydrated = useHydrated();
+  const [nextFocused, setNextFocused] = useState<ChartKind>();
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
-  const removed = (at: number, pressed: Element): void => {
-    desk.atAfterRemoval(at, seats.length).mBind(next => doorwayAt(next, pressed)).map(link => link.focus());
+  const takesTheFocus = (doorway: HTMLAnchorElement | null): void => {
+    maybe(doorway).map(drawn => {
+      drawn.focus();
+      setNextFocused(undefined);
+    });
+  };
+  const removed = (at: number): void => {
+    // a browser scrolls to the link that takes the focus, and lands elsewhere if the removed chart has already gone
+    flushSync(() => desk.atAfterRemoval(at, seats.length).map(next => setNextFocused(seats[next].kind)));
     remove(at);
     reported(`${nameAt(at)} removed`, desk.without(at, seats));
   };
@@ -93,7 +96,7 @@ export const ChartDesk: FC = () => {
           </>}
     </header>
     <ol className="chart-list reorderable" aria-label="charts">{arranged(seats).map(({kind}, at) => {
-      const dismissal = plural && <Dismissal onRemoved={pressed => removedByPress(at, pressed)}/>;
+      const dismissal = plural && <Dismissal onRemoved={() => removedByPress(at)}/>;
       return <li key={kind}
         className={classes.of('card rounded-corners lifted', dress(at))}
         onAnimationEnd={settled(at)}
@@ -102,7 +105,8 @@ export const ChartDesk: FC = () => {
         onDragOver={travel}
         onDrop={event => event.preventDefault()}
         onDragEnd={release}>
-        <CarriedLink className="doorway focal" to={createPath(firstPart.building(kind))} onKeyDown={keys(at)}>
+        <CarriedLink className="doorway focal" to={createPath(firstPart.building(kind))} onKeyDown={keys(at)}
+          ref={kind === nextFocused ? takesTheFocus : undefined}>
           <span className="off-screen">{doorwayNames[kind]}</span>
         </CarriedLink>
         {plural && <Grip onPressed={() => arm(at)} onReleased={disarm}/>}

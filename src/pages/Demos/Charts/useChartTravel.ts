@@ -13,7 +13,7 @@ type Travel = {
   onMovedByKey: (from: number, to: number) => void;
   onCarried: (from: number, to: number) => void;
   onPlaced: (from: number, to: number) => void;
-  onRemoved: (at: number, pressed: Element) => void;
+  onRemoved: (at: number) => void;
 };
 
 export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced, onRemoved}: Travel) => {
@@ -95,7 +95,7 @@ export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced
     }
     if ((event.key === 'Delete' || event.key === 'Backspace') && seats > 1) {
       event.preventDefault();
-      removedByKey(at, event.currentTarget);
+      removedByKey(at);
     }
   };
 
