@@ -40,9 +40,7 @@ export const chartsPage = (page: Page) => {
   const periodMenu = page.getByLabel('price period by');
   const seat = (region: string): Locator => page.getByRole('listitem').filter({has: page.getByRole('region', {name: region, exact: true})});
   const report = page.getByRole('status', {name: 'The desk report, which a screen reader announces:'});
-  const carryByTheGrip = async (
-    region: string
-  ): Promise<{height: number; pointerWhenTheyTrade: (step: number) => Promise<number>}> => {
+  const carryByTheGrip = async (region: string): Promise<{downBy: (heights: number) => Promise<void>}> => {
     const chart = seat(region);
     await chart.hover();
     const noGrip = `the ${region} chart has no grip`;
@@ -50,20 +48,18 @@ export const chartsPage = (page: Page) => {
       boxOf(chart, noGrip), boxOf(chart.getByRole('button', {name: 'move chart', exact: true}), noGrip)
     ]);
     const x = grip.x + grip.width / 2;
-    let pointer = grip.y + grip.height / 2;
-    await page.mouse.move(x, pointer);
+    const pressedAt = grip.y + grip.height / 2;
+    await page.mouse.move(x, pressedAt);
     await page.mouse.down();
-    pointer += 10;
-    await page.mouse.move(x, pointer, {steps: 5});
-    const pointerWhenTheyTrade = async (step: number): Promise<number> => {
-      const told = await report.textContent();
-      for (const start = pointer; Math.abs(pointer - start) < box.height; pointer += step) {
-        await page.mouse.move(x, pointer);
-        if (await report.textContent() !== told) return pointer;
+    await page.mouse.move(x, pressedAt + 10, {steps: 5});
+    return {
+      downBy: async (heights: number): Promise<void> => {
+        const y = pressedAt + box.height * heights;
+        await page.mouse.move(x, y);
+        // WebKit sends a move onto another element as a dragenter alone, and the dragover only with the next move
+        await page.mouse.move(x, y);
       }
-      throw new Error(`the ${region} chart never traded places`);
     };
-    return {height: box.height, pointerWhenTheyTrade};
   };
   const fingerOnTheGrip = async (region: string): Promise<{canceled: () => Promise<void>}> => {
     const devtools = await page.context().newCDPSession(page);

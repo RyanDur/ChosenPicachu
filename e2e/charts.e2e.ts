@@ -181,19 +181,22 @@ test.describe('a press in the middle of a drawing', {tag: ['@iPhone', '@desktop'
 });
 
 test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, () => {
-  test('the chart swaps back only once the pointer has come a third of its height back', async ({page}) => {
+  test('the chart keeps its neighbor\'s seat when it comes a quarter of its height back, and takes its own again at half', async ({page}) => {
     await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
     await siteFrame(page).hydrated();
     const charts = chartsPage(page);
     const carried = await charts.carryByTheGrip('Price line');
 
-    const down = await carried.pointerWhenTheyTrade(1);
+    await carried.downBy(0.6);
+    await expect(charts.inTheLastSeat('Price line')).toBeVisible();
     await expect.poll(charts.stillSliding).toBe(0);
-    const back = await carried.pointerWhenTheyTrade(-1);
-    await page.mouse.up();
 
-    expect(down - back).toBeGreaterThan(carried.height / 3 - 6);
-    expect(down - back).toBeLessThan(carried.height / 3 + 6);
+    await carried.downBy(0.6 - 1 / 4);
+    await expect.poll(charts.stillSliding).toBe(0);
+    await expect(charts.inTheLastSeat('Price line')).toBeVisible();
+
+    await carried.downBy(0.6 - 1 / 2);
+    await expect(charts.inTheLastSeat('Pie')).toBeVisible();
   });
 
   test('the carried chart takes its neighbor\'s seat in the list at once, and the address only once it is dropped', async ({page}) => {
@@ -202,7 +205,7 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     const charts = chartsPage(page);
     const carried = await charts.carryByTheGrip('Price line');
 
-    await carried.pointerWhenTheyTrade(1);
+    await carried.downBy(0.6);
     await expect(charts.inTheLastSeat('Price line')).toBeVisible();
     await expect(charts.verdict).toHaveText('2 charts on the desk: Price line, Pie.');
     await page.mouse.up();
