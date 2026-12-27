@@ -67,11 +67,11 @@ describe('viewing a piece', () => {
   });
 
   test('a piece saved with the old name for its museum opens from that museum, and reads with the new name', async () => {
-    setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
-    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?tab=${Source.AIC}&search=cats`}/>);
+    anyRequestRespondsWith(JSON.stringify(vamPieceResponse));
+    render(<TestApp at={`${Paths.artGallery}${fromVAMToPiece.id}?tab=${Source.VAM}&search=cats`}/>);
 
-    await waitFor(() => expect(appAddress.search()).toHaveTextContent(new RegExp(`^\\?gallery-tab=${Source.AIC}&gallery-search=cats$`)));
-    expect(await piecePage.artistAppears(pieceResponse.data.artist_display)).toBeInTheDocument();
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(new RegExp(`^\\?gallery-tab=${Source.VAM}&gallery-search=cats$`)));
+    await waitFor(() => expect(piecePage.title()).toHaveTextContent(fromVAMToPiece.title));
   });
 
   test('a piece opened with a museum the gallery does not know is shown from the Art Institute', async () => {
