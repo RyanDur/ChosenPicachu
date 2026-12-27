@@ -153,6 +153,16 @@ test('a reader whose browser text is half again as large follows Clone in the ac
   await expect.poll(() => users.shownName()).toBe(cloned);
 });
 
+test('a reader whose browser text is half again as large opens the gallery on a small phone held sideways, and no bar lies over its settings button', async ({page}) => {
+  const gallery = galleryPage(page);
+  await page.setViewportSize(smallPhoneSideways);
+  await page.goto('gallery/?gallery-tab=vam');
+  await siteFrame(page).hydrated();
+  await expect(gallery.count).toHaveText(/^Page 1 of /);
+
+  await expect.poll(() => gallery.isClearOfTheBars(gallery.settings)).toBe(true);
+});
+
 test('a reader whose browser text is half again as large, with the parts hidden on an upright phone, scrolls to the chart, and the bar has scrolled away', async ({page}) => {
   await page.setViewportSize({width: 375, height: 667});
   await page.goto('demos/charts/?demos-parts=hidden');

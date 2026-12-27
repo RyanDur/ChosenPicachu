@@ -2,6 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import * as schema from 'schemawax';
 import {maybe, not} from '@ryandur/sand';
+import {boxOf} from './box';
 import {inTime} from './inTime';
 import {assertionPatience} from './patience';
 import {siteFrame} from './site';
@@ -66,6 +67,12 @@ export const galleryPage = (page: Page) => {
       await siteFrame(page).hydrated();
       await page.getByRole('button', {name: /^Gallery settings/}).press('Enter');
       await searchField.waitFor();
+    },
+    isClearOfTheBars: async (part: Locator): Promise<boolean> => {
+      const {y, height} = await boxOf(part);
+      const bars = [page.getByRole('contentinfo'), page.getByRole('region', {name: 'pages and feedback', exact: true})];
+      const tops = await Promise.all(bars.map(async bar => (await boxOf(bar)).y));
+      return y >= 0 && tops.every(top => top >= y + height);
     },
     count: page.getByRole('navigation', {name: 'pagination'}).getByRole('status'),
     submitSearch: page.getByRole('button', {name: 'submit search'}),
