@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {boxOf, chartsPage, feedbackOn, galleryPage, github, madeUpFeed, practicePage, readersText, scrolling, siteFrame} from './__test_support';
+import {boxOf, chartsPage, feedbackOn, galleryPage, github, madeUpFeed, practicePage, readersText, scrolling, siteFrame, tablesDemo} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -187,4 +187,28 @@ test('a reader whose browser text is half again as large finds what the feed’s
   await siteFrame(page).hydrated();
 
   expect(await feed.whatTheNewestIsStarts()).toBeGreaterThanOrEqual(await feed.newestMessageEnds());
+});
+
+test('a reader whose browser text is half again as large has nothing to scroll to sideways beside the sketch of the table on a small phone', async ({page}) => {
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/tables/the-sketch/');
+  await siteFrame(page).hydrated();
+
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large moves the sketch of the table along with the arrow keys to its last measure on a small phone', async ({page}) => {
+  const {sketch, sketchedMeasure} = tablesDemo(page);
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/tables/the-sketch/');
+  await siteFrame(page).hydrated();
+  await sketchedMeasure('trades').scrollIntoViewIfNeeded();
+  await expect(sketchedMeasure('change')).not.toBeInViewport();
+
+  await sketch.focus();
+
+  await expect(async () => {
+    await page.keyboard.press('ArrowRight');
+    await expect(sketchedMeasure('change')).toBeInViewport({ratio: 0.9, timeout: 100});
+  }).toPass();
 });

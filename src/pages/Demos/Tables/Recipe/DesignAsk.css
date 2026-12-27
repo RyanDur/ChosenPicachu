@@ -1,5 +1,10 @@
+.sketch {
+  overflow-x: auto;
+}
+
 .sketched {
   inline-size: 100%;
+  padding: var(--edge-room);
   border-collapse: separate;
   border-spacing: 0;
 
