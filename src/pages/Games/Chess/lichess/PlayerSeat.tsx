@@ -1,7 +1,6 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {ModalOpener} from '@components/Modal';
 import {AccountMenu} from './AccountMenu';
 import {LeavingContext} from './leaving';
 import {SignInDialog} from './SignInDialog';
@@ -18,9 +17,9 @@ export const PlayerSeat: FC = () => {
     <AccountMenu autoFocus={held} {...watched}/>
     {whenSigningIn(() => <output className="player-seat paragraph bold">Signing in…</output>)}
     {whenSignedOut(({justNow}) => <>
-      <ModalOpener className="player-seat path field hairline-outline paragraph bold attentive reachable"
-        autoFocus={justNow || held} modal={hydrated ? signInDialogId : undefined} inert={not(hydrated)}
-        {...watched}>Sign in</ModalOpener>
+      <button type="button" command="show-modal" commandfor={hydrated ? signInDialogId : undefined}
+        className="player-seat path field hairline-outline paragraph bold attentive reachable"
+        autoFocus={justNow || held} inert={not(hydrated)} {...watched}>Sign in</button>
       {hydrated && <LeavingContext><SignInDialog id={signInDialogId} {...watched}/></LeavingContext>}
     </>)}
   </>;
