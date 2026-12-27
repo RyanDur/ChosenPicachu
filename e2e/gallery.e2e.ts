@@ -836,14 +836,18 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
   test('keeps the focus on the reset button after a keyboard reader clears a search with it', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEverySearchWithTwoPages();
     await page.goto('gallery/?gallery-tab=vam&gallery-search=lilies');
     await siteFrame(page).hydrated();
+    await expect(gallery.count).toHaveText('Page 1 of 2');
     await gallery.resetSearch.focus();
 
     await gallery.resetSearch.press('Enter');
 
     await expect(page).not.toHaveURL(/gallery-search=/);
     await expect(gallery.searchField).toHaveValue('');
+    await expect(gallery.count).toHaveText(pageOfEveryPiece(1));
+    await scrolling.twoFramesLater(page);
     await expect(gallery.resetSearch).toBeFocused();
   });
 
