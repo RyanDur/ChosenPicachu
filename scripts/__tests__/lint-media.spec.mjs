@@ -95,6 +95,27 @@ describe('chosen/named-breakpoints', () => {
       .toEqual([expect.stringMatching(/^\(height <= 37\.5em\) .*write \(height <= 600px\)/)]);
   });
 
+  it('should accept in em the one height spacing.css names in the reader’s lines', async () => {
+    expect(await lineWarnings('@media (height <= 14em) {}')).toEqual([]);
+  });
+
+  it('should refuse any other height in em beside it', async () => {
+    expect(await lineWarnings('@media (14em < height <= 37.5em) {}'))
+      .toEqual([expect.stringContaining('write (14em < height <= 600px)')]);
+  });
+
+  it('should accept a range from the height named in lines to a height named in px', async () => {
+    expect(await lineWarnings('@media (14em < height <= 600px) {}')).toEqual([]);
+  });
+
+  it('should name the unit of the height it refuses beside the one named in lines', async () => {
+    expect(await lineWarnings('@media (14em < height <= 30ch) {}')).toEqual([expect.stringContaining('is in ch')]);
+  });
+
+  it('should refuse a width at the height named in lines', async () => {
+    expect(await lineWarnings('@media (width <= 14em) {}')).toEqual([expect.stringContaining('14em is not a named breakpoint')]);
+  });
+
   it('should refuse a height in ch in a media query', async () => {
     expect(await lineWarnings('@media (height <= 30ch) {}', ['30ch'])).toEqual([expect.stringMatching(/30ch\) is in ch.*write it in px\b/)]);
   });
@@ -315,10 +336,11 @@ describe('chosen/named-breakpoints', () => {
     expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('--phone-on-its-side is a named breakpoint')]);
   });
 
-  it('should refuse, on spacing.css, a named width in px and a named height in em', async () => {
+  it('should refuse, on spacing.css, a named width in px, a named height in em and a height named in lines in px', async () => {
     expect(await spacingNamedWarnings('spacing-other-unit.css')).toEqual([
       expect.stringMatching(/^--phone-held-upright .*no longer defines it in em/),
-      expect.stringMatching(/^--phone-on-its-side .*no longer defines it in px/)
+      expect.stringMatching(/^--phone-on-its-side .*no longer defines it in px/),
+      expect.stringMatching(/^--room-for-a-few-lines .*no longer defines it in em/)
     ]);
   });
 

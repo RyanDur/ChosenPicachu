@@ -160,7 +160,7 @@ export const PresentationPractice: FC = () =>
         type;</li>
       <li className="paragraph">a text measure, in ch, since it follows a line of text;</li>
       <li className="paragraph">the breakpoints: widths in ems, since they follow the reader’s text size, and heights in
-        pixels, since they follow the window.</li>
+        pixels, since they follow the window, except one in ems that asks how many lines of the reader’s text fit.</li>
     </ul>
     <p className="paragraph">The third token file, <a className="signpost" href={sheet('timing')}>timing.css</a>,
       names the site’s easing curves and how long its motions take. A transition is a change of style over time, and
