@@ -37,6 +37,10 @@
     --parts-dial-rows: 2;
   }
 
+  @media (width < 12em) {
+    --parts-dial-rows: 4;
+  }
+
   @media (width < 22em) {
     --parts-head-reach: calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--parts-button-reach)
       + var(--base-x-4) + var(--hairline-x-2));
@@ -100,10 +104,10 @@
   justify-self: start;
   margin-block: var(--base);
 
-  .pill { white-space: nowrap; }
-
   @media (width >= 44em) {
     flex-wrap: nowrap;
+
+    .pill { white-space: nowrap; }
   }
 }
 
@@ -115,6 +119,16 @@
   @media (width < 44em) {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+
+    .pill { padding-block: 0; }
+  }
+
+  @media (width < 16em) {
+    .pill { padding-inline: var(--base-x-0_25); }
+  }
+
+  @media (width < 12em) {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -122,6 +136,12 @@
   pointer-events: auto;
   position: sticky;
   inset-block-start: var(--parts-inset);
+
+  &:has(> .pill-glider) {
+    @media (width < 12em) {
+      position: static;
+    }
+  }
 }
 
 .parts-count {
@@ -180,6 +200,12 @@
 
 :root:has(.parts-head.parts-away) {
   --bars-reach-start: calc(var(--frame-reach, 0px) + var(--tab-bar-stuck-reach) + var(--parts-head-reach));
+}
+
+:root:has(.parts-head.parts-away > .pill-glider) {
+  @media (width < 12em) {
+    --bars-reach-start: var(--parts-inset);
+  }
 }
 
 @media (--tall-window-with-gutters) {
