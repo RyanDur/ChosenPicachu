@@ -102,6 +102,15 @@ describe('challenging a friend on Lichess', () => {
     expect(await told(2)).toEqual([{type: 'waiting', id: 'Xe0KZgVJ'}, {type: 'declined'}]);
   });
 
+  test('should tell nothing that comes in the same breath after they declined', async () => {
+    const {heard, body} = await isWaiting();
+
+    body.sendsTogether([{done: 'declined'}, lichessChallenge.sent]);
+
+    await vi.waitFor(() => expect(body.isLetGo()).toBe(true));
+    expect(heard).toEqual([{type: 'waiting', id: 'Xe0KZgVJ'}, {type: 'declined'}]);
+  });
+
   test('should tell that the player canceled it on Lichess', async () => {
     const {told, body} = await isWaiting();
 

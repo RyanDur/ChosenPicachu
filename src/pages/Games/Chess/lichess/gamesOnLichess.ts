@@ -2,7 +2,7 @@ import {asyncFailure, asyncSuccess, has, maybe, Maybe, Result} from '@ryandur/sa
 import * as schema from 'schemawax';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
-import {decoded, http, HTTPError} from '@transport';
+import {bodyLines, decoded, http, HTTPError} from '@transport';
 import {PlayersTimeLeft} from '../clock';
 import {keptJson} from '../keptJson';
 import {fen, Position, ToldEnding} from '../model';
@@ -150,12 +150,12 @@ const finishedOnes = new URLSearchParams({
 const finished = (
   {lichessRequests, lichess, token, name, leaving}: Asked
 ): Result.Async<readonly GameFinished[], HTTPError> => {
-  const lines = store<readonly string[], string>({slice: {initial: [], reduce: (heard, line) => [...heard, line]}});
+  const taken = store<readonly string[], string>({slice: {initial: [], reduce: (before, line) => [...before, line]}});
   const {headers} = bearing(token);
-  return lichessRequests.ask(() => http.lines(`${lichess}/api/games/user/${name}?${finishedOnes}`, lines.dispatch, {
+  return lichessRequests.ask(() => http.body(`${lichess}/api/games/user/${name}?${finishedOnes}`, {
     headers: {...headers, accept: 'application/x-ndjson'},
     signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)
-  })).map(() => readable(lines.state.map(line => finishedIn(line, name))));
+  }).mBind(bodyLines.each(taken.dispatch))).map(() => readable(taken.state.map(line => finishedIn(line, name))));
 };
 
 // a game that ends between the two requests is in both answers
@@ -174,8 +174,8 @@ const onlyGoing = (going: readonly GameGoing[], reason: WhyNotListed): Result.As
 const list = (asked: Asked): Result.Async<GamesListed, WhyNotListed> =>
   stillGoing(asked)
     .or(error => asyncFailure(whyNotListed(error)))
-    .mBind(heard => finished(asked)
-      .map((ended): GamesListed => ({type: 'all', ...notIn(ended, heard), finished: ended}))
-      .or(error => onlyGoing(heard.going, whyNotListed(error))));
+    .mBind(underWay => finished(asked)
+      .map((ended): GamesListed => ({type: 'all', ...notIn(ended, underWay), finished: ended}))
+      .or(error => onlyGoing(underWay.going, whyNotListed(error))));
 
 export const gamesOnLichess = {list};

@@ -3,6 +3,7 @@ import {server} from '@__test_support/server';
 
 type Answer = {
   readonly sends: (line: object) => void;
+  readonly sendsTogether: (lines: readonly object[]) => void;
   readonly staysOpen: () => void;
   readonly closes: () => void;
   readonly breaks: () => void;
@@ -14,6 +15,8 @@ type Asked = {readonly friend: string; readonly fields: Record<string, string>};
 // the fields Lichess's JsonView.scala writes for a challenge, cut down to the ones a reader would tell it by
 const sent = {id: 'Xe0KZgVJ', status: 'created', rated: false, color: 'white', finalColor: 'white'};
 
+const written = (line: object): string => `${JSON.stringify(line)}\n`;
+
 const answersAt = (lichess: string) => {
   const answers: Answer[] = [];
   const encoder = new TextEncoder();
@@ -24,7 +27,8 @@ const answersAt = (lichess: string) => {
         // a browser breaks the body off when its request is aborted, and msw does not
         request.signal.addEventListener('abort', breaks);
         answers.push({
-          sends: line => body.enqueue(encoder.encode(`${JSON.stringify(line)}\n`)),
+          sends: line => body.enqueue(encoder.encode(written(line))),
+          sendsTogether: lines => body.enqueue(encoder.encode(lines.map(written).join(''))),
           staysOpen: () => body.enqueue(encoder.encode('\n')),
           closes: () => body.close(),
           breaks,

@@ -8,10 +8,13 @@ type Line = Record<string, unknown>;
 type Stream = {
   readonly isLive: () => boolean;
   readonly sends: (line: Line) => void;
+  readonly sendsTogether: (lines: readonly Line[]) => void;
   readonly staysOpen: () => void;
   readonly closes: () => void;
   readonly breaks: () => void;
 };
+
+const written = (line: Line): string => `${JSON.stringify(line)}\n`;
 
 const openedAt = (address: string) => {
   const opened: Stream[] = [];
@@ -26,7 +29,8 @@ const openedAt = (address: string) => {
         request.signal.addEventListener('abort', breaks);
         opened.push({
           isLive: () => not(request.signal.aborted),
-          sends: line => body.enqueue(encoder.encode(`${JSON.stringify(line)}\n`)),
+          sends: line => body.enqueue(encoder.encode(written(line))),
+          sendsTogether: lines => body.enqueue(encoder.encode(lines.map(written).join(''))),
           staysOpen: () => body.enqueue(encoder.encode('\n')),
           closes: () => body.close(),
           breaks
