@@ -44,8 +44,9 @@ export const BehaviorPractice: FC = () =>
     <p className="paragraph">Behavior splits into what is true and what happened. The state is what is
       true: the order the rows are in, the choice the reader made, the thing being dragged. It holds only what
       the code cannot work out from something else. Events are what happened, so I name them in the past tense:
-      lifted, dropped, chosen. Each event goes to a pure function that takes the current state and returns the next.
-      I keep the state in one place, and replacing it is the only way anything on screen changes.</p>
+      lifted, dropped, chosen. ESLint refuses a name with no past form in it, and the review reads the ones it lets
+      through. Each event goes to a pure function that takes the current state and returns the next. I keep the state in
+      one place, and replacing it is the only way anything on screen changes.</p>
     <p className="paragraph">Without that, state kept in two places drifts apart, and a change on screen has no event to
       explain it.</p>
     <p className="paragraph">ESLint refuses a <code className="monospaced">useState</code> that hands back a setter, so
