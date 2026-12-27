@@ -1,15 +1,12 @@
 .pill-glider-legend {
-  position: absolute;
-  inset-block-end: 100%;
   margin-block-end: var(--base);
-  white-space: nowrap;
 }
 
 :where(.pill-glider .pill) {
   min-block-size: var(--base-x-5);
 }
 
-.pill-glider {
+.pills {
   width: fit-content;
   position: relative;
   isolation: isolate;
@@ -57,6 +54,17 @@
     &.one-word { white-space: nowrap; }
   }
 
+  .pill:has(:checked) { anchor-name: --chosen-pill; }
+
+  @media (forced-colors: active) {
+    &::before,
+    .pill { transition: none; }
+  }
+}
+
+.pill-glider {
+  min-inline-size: 0;
+
   &.equal-pills {
     --characters-in-the-longest-choice: 1;
     --pill-count: 1;
@@ -68,13 +76,15 @@
 
     @media (pointer: coarse) { --least-pill: max(var(--label-room), var(--finger-reach)); }
 
-    width: auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(max(
-      var(--least-pill),
-      round(up, clamp(0px, var(--one-row) - 100%, var(--half-row-column)), var(--half-row-column)),
-      round(up, clamp(0px, var(--one-row) / 2 - 100%, var(--cramped-column)), var(--cramped-column))
-    ), 1fr));
+    .pills {
+      width: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(max(
+        var(--least-pill),
+        round(up, clamp(0px, var(--one-row) - 100%, var(--half-row-column)), var(--half-row-column)),
+        round(up, clamp(0px, var(--one-row) / 2 - 100%, var(--cramped-column)), var(--cramped-column))
+      ), 1fr));
+    }
 
     .pill {
       --room-beside-the-label: clamp(var(--base-x-0_5), (100% - var(--characters-in-the-longest-choice) * 1ch) / 2, var(--base));
@@ -84,12 +94,5 @@
     }
   }
 
-  .pill:has(:checked) { anchor-name: --chosen-pill; }
-
   &:disabled .pill { cursor: default; }
-
-  @media (forced-colors: active) {
-    &::before,
-    .pill { transition: none; }
-  }
 }
