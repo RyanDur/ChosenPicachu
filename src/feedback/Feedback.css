@@ -46,7 +46,7 @@
 
 .feedback-form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
     "heading heading"
     "thread  thread"
@@ -70,6 +70,7 @@
 
 .feedback-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .feedback-label {
@@ -136,23 +137,21 @@
   }
 
   .feedback-form {
-    block-size: 100%;
+    min-block-size: 100%;
     grid-template-rows: auto auto 1fr auto auto;
   }
 
   .feedback-field:has(.feedback-words) {
     grid-template-rows: auto 1fr;
     align-self: stretch;
-    min-block-size: 0;
   }
 
   .feedback-words {
-    min-block-size: 0;
     resize: none;
   }
 }
 
-@media (height <= 500px) {
+@media (--sideways-window) and (height <= 500px) {
   .feedback-form {
     grid-template-rows: auto auto 1fr;
     grid-template-areas:
