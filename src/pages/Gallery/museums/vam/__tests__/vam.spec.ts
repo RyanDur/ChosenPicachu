@@ -169,8 +169,16 @@ describe('VAM as a source of art', () => {
       expect(asked).toEqual([' ']);
     });
 
-    test('fails when VAM refuses the words in quotation marks', async () => {
+    test('says there are none when VAM refuses the words in quotation marks', async () => {
       setupVAMAllArtResponse(noWorks, {limit: 8, page: 1, search: words});
+
+      const actual = await art.getAll({page: 1, size: 8, search: words, source: Source.VAM}).orNull();
+
+      expect(actual).toEqual({pagination: {total: 0, limit: 8, totalPages: 0}, pieces: []});
+    });
+
+    test('fails when VAM refuses the words as the reader typed them', async () => {
+      setupVAMAllArtResponse(vamArtResponse, {limit: 8, page: 1, search: inQuotes});
 
       const actual = await art.getAll({page: 1, size: 8, search: words, source: Source.VAM}).value;
 
