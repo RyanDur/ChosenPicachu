@@ -133,8 +133,8 @@ export const PresentationPractice: FC = () =>
         benefit to introducing any additional abstraction”</a>.
       When styles do repeat across files, <a className="signpost" href={stylingWithUtilities.address}>“the best strategy
         is to create a component”</a> in the framework, or a template partial, rather than a CSS class. I keep two
-      things from that: no shared look before its second use, and every value from a constrained set. I give up two: the
-      value in the class name, and reuse in the component rather than the style sheet.</p>
+      things from that: no structure shared before its second use, and every value from a constrained set. I give up
+      two: the value in the class name, and reuse in the component rather than the style sheet.</p>
     <h3 className="paragraph bold">Where a rule lives</h3>
     <p className="paragraph">Here is each style sheet in turn, in the
       order <code className="monospaced">index.css</code> imports them. First
