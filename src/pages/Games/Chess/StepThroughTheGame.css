@@ -1,7 +1,7 @@
 .step-through-the-game {
   display: none;
 
-  @media (--upright-window) {
+  @media not (--moves-beside-the-board) {
     grid-column: board;
     min-inline-size: 0;
     display: grid;

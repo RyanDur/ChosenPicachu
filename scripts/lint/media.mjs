@@ -177,7 +177,7 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
 });
 
 const widthNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--parts-beside-the-page', '--room-for-a-few-words',
-  '--phone-held-upright'];
+  '--room-beside-the-board', '--phone-held-upright'];
 const heightNames = ['--room-to-stand-open', '--phone-on-its-side'];
 const breakpointNames = [...widthNames, ...heightNames];
 

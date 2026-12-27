@@ -77,6 +77,7 @@
   --search-under-the-title: 37.5em;
   --parts-beside-the-page: 56.25em;
   --room-for-a-few-words: 16em;
+  --room-beside-the-board: 30em;
 
   --room-to-stand-open: 600px;
   --phone-held-upright: 37.5em;
@@ -99,4 +100,6 @@
 @custom-media --phone-sideways (--narrow-window) and (height <= 600px) and (--sideways-window);
 @custom-media --short-landscape (--phone-sideways), (--sideways-window) and (height <= 500px);
 @custom-media --few-words-wide (width < 16em);
+@custom-media --moves-beside-the-board (--sideways-window) and (width >= 30em);
+@custom-media --moves-under-the-board (--phone-upright), (--sideways-window) and (width < 30em);
 @custom-media --phone-width-or-height (width <= 37.5em), (height <= 500px);

@@ -10,9 +10,9 @@
 
   &:has(> .game-chat) { grid-template-rows: var(--moves-share) var(--chat-share); }
 
-  @media (--phone-upright) { --chat-share: minmax(31svh, auto); }
+  @media (--moves-under-the-board) { --chat-share: minmax(31svh, auto); }
 
-  @media (--sideways-window) {
+  @media (--moves-beside-the-board) {
     --moves-share: minmax(min-content, 1fr);
     --chat-share: minmax(min-content, 1.3fr);
 
@@ -25,7 +25,7 @@
     }
   }
 
-  @media (--short-landscape) {
+  @media (--short-landscape) and (--moves-beside-the-board) {
     --chat-share: minmax(66svh, auto);
 
     &:not(:has(> .game-chat)) { --moves-share: minmax(0, 1fr); }

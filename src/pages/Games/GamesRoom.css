@@ -25,14 +25,14 @@
     --beyond-the-board: 0fr;
   }
 
-  @media (--short-landscape) {
+  @media (--short-landscape) and (--moves-beside-the-board) {
     &:has(.moves-card-away :is(.chess-note:not(:empty), .chess-game > .card-stand-in)) {
       --beside-the-panel: 0fr;
       --beyond-the-board: 1fr;
     }
   }
 
-  @media (--phone-upright) {
+  @media (--moves-under-the-board) {
     grid-template-columns: [panel-start middle-start] minmax(0, 1fr) [middle-end panel-end];
   }
 }
