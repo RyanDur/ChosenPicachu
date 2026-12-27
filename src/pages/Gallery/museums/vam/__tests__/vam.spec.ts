@@ -45,6 +45,17 @@ describe('VAM as a source of art', () => {
       expect(actual?.pieces).toEqual([firstWithNoArtist, ...otherPieces]);
     });
 
+    // api.vam.ac.uk/v2/objects/search?q=rose&page_size=5, read 2026-12-27: record O380306
+    test('gives every work of a page where one has empty images', async () => {
+      const [first, ...others] = vamArtResponse.records;
+      anyRequestRespondsWith(JSON.stringify({...vamArtResponse, records: [{...first, _images: {}}, ...others]}));
+
+      const actual = await art.getAll({page: 1, size: 8, source: Source.VAM}).orNull();
+
+      const [{picture: _, ...firstWithNoPicture}, ...otherPieces] = fromVAMArt.pieces;
+      expect(actual?.pieces).toEqual([firstWithNoPicture, ...otherPieces]);
+    });
+
     test('asks VAM for the works matching a search term', async () => {
       setupVAMAllArtResponse(vamArtResponse, {limit: 8, page: 1, search: 'rad'});
 
