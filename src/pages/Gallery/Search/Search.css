@@ -28,6 +28,10 @@
   .submit-query {
     grid-area: submit;
   }
+
+  .icon {
+    block-size: var(--base-x-2_5);
+  }
 }
 
 .search-form {

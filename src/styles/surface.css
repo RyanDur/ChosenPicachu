@@ -441,8 +441,6 @@
 
 .field-after::after { background: var(--field); }
 
-.faded-mint { background: var(--faded-mint); }
-
 .field-outlined { border: var(--hairline) solid var(--field); }
 
 .field-inverse-outlined { border: var(--hairline-x-2) solid var(--field-inverse); }

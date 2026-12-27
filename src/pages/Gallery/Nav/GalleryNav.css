@@ -79,6 +79,11 @@
       display: none;
     }
 
+    .off-screen-on-a-phone {
+      position: absolute;
+      right: 1000vw;
+    }
+
     .prev::before {
       content: '‹' / '';
     }
