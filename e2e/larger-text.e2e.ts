@@ -212,3 +212,11 @@ test('a reader whose browser text is half again as large moves the sketch of the
     await expect(sketchedMeasure('change')).toBeInViewport({ratio: 0.9, timeout: 100});
   }).toPass();
 });
+
+test('a reader whose browser text is half again as large has nothing to scroll to sideways beside the workspace on a small phone', async ({page}) => {
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/charts/the-workspace/');
+  await siteFrame(page).hydrated();
+
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});

@@ -68,7 +68,8 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">What is new is where the page keeps the layout. A page has to keep
             its <PartTermLink part="why-the-popover-wins">state</PartTermLink> somewhere: here, which charts are on
             the desk and in what order. We keep it in the address, after a
-            question mark: <code className="monospaced unbroken">?demos-charts=candles,price</code>. Every change
+            question mark: <span className="kept-together"><code
+            className="monospaced">?demos-charts=<wbr/>candles,price</code>.</span> Every change
             writes a new address, and the page draws whatever the address says, except during a drag: then the desk
             follows the chart in hand, and the address takes the new order when the chart is dropped.</p>
           <p className="paragraph">The address stores the state, and the browser already knows what to do with an
