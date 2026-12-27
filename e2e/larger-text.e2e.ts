@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {boxOf, chartsPage, feedbackOn, galleryPage, github, madeUpFeed, practicePage, readersText, scrolling, siteFrame, tablesDemo} from './__test_support';
+import {boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, madeUpFeed, practicePage, readersText, scrolling, siteFrame, tablesDemo} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -219,4 +219,15 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await siteFrame(page).hydrated();
 
   expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large reads the whole name of a listing’s file on a small phone', async ({page}) => {
+  const {listingHeading, fileOnGitHub} = demosPage(page);
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/accordions/');
+  await siteFrame(page).hydrated();
+
+  await listingHeading('HTML · the exhibit’s source').scrollIntoViewIfNeeded();
+
+  await expect(fileOnGitHub('Accordions/ExclusiveHtmlAlone.tsx')).toBeInViewport({ratio: 0.99});
 });
