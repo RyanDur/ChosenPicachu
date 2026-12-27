@@ -751,6 +751,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await siteFrame(page).hydrated();
 
     await gallery.searchField.press('Enter');
+    await scrolling.twoFramesLater(page);
 
     await page.goBack();
 
