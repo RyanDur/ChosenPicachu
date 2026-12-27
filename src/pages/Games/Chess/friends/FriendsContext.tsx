@@ -8,9 +8,9 @@ import {asked} from '../asked';
 import {chessPlaces} from '../chessPlaces';
 import {useNewGame} from '../useNewGame';
 import {useWrittenOnceStill} from '../useWrittenOnceStill';
-import {playersOnLichess, usePlayer, WhyNoFriends, WhyNotFollowed, WhyNotKnown} from '../lichess';
+import {playersOnLichess, usePlayer, WhyNoFriends, WhyNotKnown} from '../lichess';
 import {friendPages} from './friendPages';
-import {Change, Following, friendsKnown, LastPlayed, WhyMissing} from './friendsKnown';
+import {Change, friendsKnown, LastPlayed, WhyMissing} from './friendsKnown';
 import {TheFriends} from './theFriends';
 import {useFriendsAsked} from './useFriendsAsked';
 
@@ -30,17 +30,6 @@ const whenNotKnown: Record<WhyNotKnown | 'signedOut', (friend: string) => Maybe<
   silent: () => some(friendsKnown.stoppedAsking({why: 'silent'})),
   signInEnded: nothing,
   signedOut: nothing
-};
-
-const afterARefusal: Record<WhyNotFollowed | 'signedOut', (name: string) => Following> = {
-  notPermitted: () => ({type: 'needsApproval'}),
-  busy: name => ({type: 'notAdded', name, why: 'busy'}),
-  tooManyLately: name => ({type: 'notAdded', name, why: 'tooManyLately'}),
-  listFull: name => ({type: 'notAdded', name, why: 'listFull'}),
-  notAdded: name => ({type: 'notAdded', name, why: 'notAdded'}),
-  silent: name => ({type: 'notAdded', name, why: 'silent'}),
-  signInEnded: () => ({type: 'nobody'}),
-  signedOut: () => ({type: 'nobody'})
 };
 
 export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
@@ -127,12 +116,12 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const follow = (name: string): void => {
     if (known.following.type === 'asking') return;
     if (friendsPermission('follow:write') !== 'given') {
-      return tells(friendsKnown.followingChanged({following: {type: 'needsApproval'}}));
+      return tells(friendsKnown.followApprovalNeeded());
     }
-    tells(friendsKnown.followingChanged({following: {type: 'asking', name, isTypedOver: false}}));
+    tells(friendsKnown.followAsked({name}));
     followsPlayer(name)
       .onSuccess(() => tells(friendsKnown.followed({name})))
-      .onFailure(why => tells(friendsKnown.followingChanged({following: afterARefusal[why](name)})));
+      .onFailure(why => tells(friendsKnown.followRefused({name, why})));
   };
 
   const writesTheAddress = (words: string): void => {
