@@ -697,6 +697,17 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     expect(await gallery.picturesNotShown()).toEqual([]);
   });
 
+  test('has nothing to scroll to sideways on the wall while its lower pictures wait for the reader to scroll', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.setViewportSize({width: 768, height: 1024});
+    await page.goto('gallery/?gallery-tab=vam');
+    await siteFrame(page).hydrated();
+    await expect(gallery.lastPiece).toBeVisible();
+
+    expect(await scrolling.leftBeside(page)).toBe(0);
+  });
+
   test('has nothing to scroll to sideways on a piece whose picture is partly here', async ({page}) => {
     const {opensAPieceWhosePictureStopsHalfway, loadingSign} = piecePage(page);
     await opensAPieceWhosePictureStopsHalfway();
