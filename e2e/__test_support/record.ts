@@ -2,16 +2,22 @@ import type {Locator, Page} from '@playwright/test';
 
 const researchFoldOn = (page: Page): Locator => page.getByRole('region', {name: 'The research'}).getByRole('group').first();
 
+const momentOn = (page: Page, title: string): Locator => page.getByRole('list', {name: 'the timeline'})
+  .getByRole('listitem').filter({has: page.getByRole('heading', {name: title, exact: true}), hasNot: page.getByRole('list')});
+
 export const recordPage = (page: Page) => ({
   title: page.getByRole('heading', {name: 'The record', level: 1}),
   linkToTheDemos: page.getByRole('link', {name: 'the accordions', exact: true}),
   timelineStory: (place: number): Locator => page.getByRole('list', {name: 'the timeline'}).getByRole('group')
     .filter({has: page.getByText('the fuller story')}).nth(place - 1),
   timelineStories: page.getByRole('list', {name: 'the timeline'}).getByRole('group').filter({has: page.getByText('the fuller story')}),
-  moment: (title: string): Locator => page.getByRole('list', {name: 'the timeline'}).getByRole('listitem').filter({has: page.getByRole('heading', {name: title, exact: true}), hasNot: page.getByRole('list')}),
+  moment: (title: string): Locator => momentOn(page, title),
+  titleOfTheMoment: (title: string): Locator => momentOn(page, title).getByRole('heading', {name: title}),
+  linkInTheMoment: (title: string, name: string): Locator => momentOn(page, title).getByRole('link', {name}),
   year: (year: string): Locator => page.getByRole('list', {name: 'the timeline'}).getByRole('listitem').filter({has: page.getByRole('list', {name: year})}),
   customElementsParagraph: page.getByText(/^Script covered for structure too/),
   styleInScriptParagraph: page.getByText(/^Script covered for style twice/),
+  firstLinkIn: (paragraph: Locator): Locator => paragraph.getByRole('link').first(),
   concertLinkTo: (moment: string): Locator => page.getByRole('region', {name: 'The concert'}).getByRole('link', {name: moment}),
   story: (concern: string): Locator => page.getByRole('region', {name: concern, exact: true}),
   storyLinkTo: (concern: string, name: string): Locator => page.getByRole('region', {name: concern, exact: true}).getByRole('link', {name}),

@@ -21,5 +21,5 @@ test.describe('reaching a control by keyboard', {tag: '@desktop'}, () => {
   test('the keyboard reaches Same as Home on the users form', ({page}) => theKeyboardReaches(page, 'users/', usersPage(page).sameAsHome));
 
   test('the keyboard reaches a link in a Practice tab’s how I organize it', ({page}) =>
-    theKeyboardReaches(page, 'practice/', practicePage(page).practice.getByRole('link', {name: 'progress', exact: true})));
+    theKeyboardReaches(page, 'practice/', practicePage(page).link('progress')));
 });
