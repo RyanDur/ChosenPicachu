@@ -247,8 +247,7 @@ const specsAndTheirSupport = ['**/__tests__/**', '**/__test_support/**'];
 const stateWithAReason = [
   // holds its button, handed over by a callback ref, to let go of a pointer the button has lost
   'src/components/DragSortableTable/ResizeHandle.tsx',
-  // holds its popover, handed over by a callback ref, and what its opener reports: a mouse resting on it, a focus or a
-  // press
+  // holds its popover, handed over by a callback ref
   'src/components/useShownOnApproach.ts',
   // the Tables tab shows this hook as the reader would first write it, before it teaches a reducer
   'src/pages/Demos/Tables/useMarketSnapshot.ts',

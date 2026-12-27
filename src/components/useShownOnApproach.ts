@@ -1,7 +1,8 @@
-import {CSSProperties, HTMLAttributes, RefCallback, useCallback, useId, useLayoutEffect, useState} from 'react';
+import {CSSProperties, HTMLAttributes, RefCallback, useCallback, useId, useLayoutEffect, useReducer, useState} from 'react';
 import {maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {usePopoverClosing} from '@page/popoverClosing';
+import {approach} from './approach';
 
 type Opener = Required<Pick<HTMLAttributes<HTMLElement>,
   'onPointerEnter' | 'onPointerLeave' | 'onFocus' | 'onBlur' | 'onClick'>> & {readonly style: CSSProperties};
@@ -11,8 +12,6 @@ type Shown = Required<Pick<HTMLAttributes<HTMLElement>, 'id' | 'popover' | 'onBe
 
 type ShownOnApproach = {readonly opener: Opener; readonly shown: Shown};
 
-type Approach = {readonly type: 'mouseResting'} | {readonly type: 'focusedOrPressed'};
-
 type StopsShowing = (() => void) | undefined;
 
 const millisecondsTheMouseRests = 120;
@@ -20,15 +19,16 @@ const millisecondsTheMouseRests = 120;
 export const useShownOnApproach = (): ShownOnApproach => {
   const anchor = `--approached-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
   const [popover, setPopover] = useState<HTMLElement | null>(null);
-  const [approach, setApproach] = useState<Approach>();
+  const [approached, dispatch] = useReducer(approach.reduce, approach.initial);
   const {onBeforeToggle, ref: foundOpen} = usePopoverClosing();
   const keepPopover = useCallback((element: HTMLElement | null): void => {
     foundOpen(element);
     setPopover(element);
   }, [foundOpen]);
   useLayoutEffect(() => {
-    if (popover && approach) {
-      return unions.caseOf(approach, {
+    if (popover) {
+      return unions.caseOf(approached, {
+        away: (): StopsShowing => undefined,
         mouseResting: (): StopsShowing => {
           const intent = setTimeout(() => popover.togglePopover(true), millisecondsTheMouseRests);
           return () => clearTimeout(intent);
@@ -39,22 +39,21 @@ export const useShownOnApproach = (): ShownOnApproach => {
         }
       });
     }
-  }, [popover, approach]);
+  }, [popover, approached]);
   const anchoredTogether = {'--approach-anchor': anchor};
   const hide = (): void => {
     maybe(popover).map(shown => shown.togglePopover(false));
   };
-  // a press outside an open auto popover closes it before the click is heard, so each approach is a new value
-  const showAtOnce = (): void => setApproach({type: 'focusedOrPressed'});
+  const showAtOnce = (): void => dispatch(approach.focusOrPressArrived());
   return {
     opener: {
       style: anchoredTogether,
       onPointerEnter: ({pointerType}) => {
-        if (pointerType === 'mouse') setApproach({type: 'mouseResting'});
+        if (pointerType === 'mouse') dispatch(approach.mouseEntered());
       },
       onPointerLeave: ({pointerType}) => {
         if (pointerType !== 'mouse') return;
-        setApproach(undefined);
+        dispatch(approach.ended());
         hide();
       },
       onFocus: showAtOnce,
@@ -67,7 +66,7 @@ export const useShownOnApproach = (): ShownOnApproach => {
       style: anchoredTogether,
       onBeforeToggle,
       ref: keepPopover,
-      onToggle: () => setApproach(undefined)
+      onToggle: () => dispatch(approach.ended())
     }
   };
 };
