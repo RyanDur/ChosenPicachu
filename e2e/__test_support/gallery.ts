@@ -10,9 +10,17 @@ const stageAnswers = schema.array(schema.object({
   required: {key: schema.string, contentType: schema.string, body: schema.string}
 }));
 
+const wallOfWorks = schema.object({required: {records: schema.array(schema.unknown)}});
+
+const wallOfEight = '/vam/objects/search?page=1&page_size=8&images_exist=true';
+
 const recordedOnTheStage = (key: string) =>
   stageAnswers.forceDecode(JSON.parse(readFileSync('scripts/lighthouse/fixtures/rest.json', 'utf8')))
     .find(answer => answer.key === key);
+
+const theRecordedWall = () => maybe(recordedOnTheStage(wallOfEight)).either(answer => answer, () => {
+  throw new Error(`the stage has no recording of ${wallOfEight}`);
+});
 
 const theArtInstitutesOpeningPicture = '**/2d484387-2509-5e8e-2c43-22f9981972eb/info.json';
 
@@ -85,11 +93,17 @@ export const galleryPage = (page: Page) => {
       });
     },
     answerEveryWallFromTheRecording: async (): Promise<void> => {
-      const wallOfEight = '/vam/objects/search?page=1&page_size=8&images_exist=true';
-      const {contentType, body} = maybe(recordedOnTheStage(wallOfEight)).either(answer => answer, () => {
-        throw new Error(`the stage has no recording of ${wallOfEight}`);
-      });
+      const {contentType, body} = theRecordedWall();
       await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({contentType, body}));
+    },
+    answerEverySearchWithTwoPages: async (): Promise<void> => {
+      const {contentType, body} = theRecordedWall();
+      const {records} = wallOfWorks.forceDecode(JSON.parse(body));
+      const twoPages = JSON.stringify({info: {record_count: 16, pages: 2, page_size: 8}, records});
+      await page.route(anyWallOfTheVictoriaAndAlbert, route =>
+        new URL(route.request().url()).searchParams.has('q')
+          ? route.fulfill({contentType, body: twoPages})
+          : route.fallback());
     },
     answerEverySearchWithNothing: async (): Promise<void> => {
       await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({

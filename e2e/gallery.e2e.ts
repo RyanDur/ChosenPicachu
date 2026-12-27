@@ -14,12 +14,15 @@ const pageThreeSentFromPageTwo = async (page: Page) => {
   return gallery;
 };
 
+const pageOfEveryPiece = (page: number): RegExp => new RegExp(`^Page ${page} of \\d,\\d{3}$`);
+
 const onPageTwoOfRoses = async (page: Page) => {
   const gallery = galleryPage(page);
   await gallery.answerEveryWallFromTheRecording();
+  await gallery.answerEverySearchWithTwoPages();
   await page.goto('gallery/?gallery-tab=vam&gallery-search=roses&gallery-page=2');
   await siteFrame(page).hydrated();
-  await expect(gallery.count).toHaveText(/^Page 2 of /);
+  await expect(gallery.count).toHaveText('Page 2 of 2');
   return gallery;
 };
 
@@ -703,14 +706,16 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
   test('keeps the focus on the search after searching with Enter', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEverySearchWithTwoPages();
     await page.goto('gallery/?gallery-tab=vam&gallery-page=2');
     await siteFrame(page).hydrated();
-    await expect(gallery.count).toHaveText(/^Page 2 of /);
+    await expect(gallery.count).toHaveText(pageOfEveryPiece(2));
     await gallery.searchField.fill('lilies');
 
     await gallery.searchField.press('Enter');
 
-    await expect(gallery.count).toHaveText(/^Page 1 of /);
+    await expect(page).toHaveURL(/gallery-search=lilies/);
+    await expect(gallery.count).toHaveText('Page 1 of 2');
     await scrolling.twoFramesLater(page);
     await expect(gallery.searchField).toBeFocused();
   });
@@ -722,7 +727,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await gallery.searchField.press('Enter');
 
     await expect(page).not.toHaveURL(/gallery-search/);
-    await expect(gallery.count).toHaveText(/^Page 1 of /);
+    await expect(gallery.count).toHaveText(pageOfEveryPiece(1));
   });
 
   test('shows every piece again when the search is emptied and sent with its button', async ({page}) => {
@@ -732,7 +737,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await gallery.submitSearch.click();
 
     await expect(page).not.toHaveURL(/gallery-search/);
-    await expect(gallery.count).toHaveText(/^Page 1 of /);
+    await expect(gallery.count).toHaveText(pageOfEveryPiece(1));
   });
 
   test('keeps the focus on the search after an empty one is sent with Enter', async ({page}) => {
@@ -741,7 +746,8 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await gallery.searchField.fill('');
     await gallery.searchField.press('Enter');
 
-    await expect(gallery.count).toHaveText(/^Page 1 of /);
+    await expect(page).not.toHaveURL(/gallery-search/);
+    await expect(gallery.count).toHaveText(pageOfEveryPiece(1));
     await scrolling.twoFramesLater(page);
     await expect(gallery.searchField).toBeFocused();
   });
