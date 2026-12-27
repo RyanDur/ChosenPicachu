@@ -260,6 +260,10 @@
 
 .unbroken {
   white-space: nowrap;
+
+  @media (--few-words-wide) {
+    white-space: normal;
+  }
 }
 
 .broken-anywhere {
