@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {chartsPage, readersText, scrolling, siteFrame} from './__test_support';
+import {boxOf, chartsPage, practicePage, readersText, scrolling, siteFrame} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -48,4 +48,17 @@ test('a reader whose browser text is half again as large, with the parts hidden 
 
   await expect(chart).toBeInViewport();
   await expect(partsPanel(page).showParts).not.toBeInViewport();
+});
+
+test('a reader whose browser text is half again as large reads the longest word of a Practice caption whole on a small phone', async ({page}) => {
+  await page.setViewportSize({width: 240, height: 500});
+  await page.goto('practice/presentation/');
+  await siteFrame(page).hydrated();
+  const practice = practicePage(page);
+  const drawing = practice.figure(/^Where a rule lives\./);
+
+  const word = await boxOf(practice.wordIn(drawing, 'DragSortableTable'), 'the caption has lost its longest word');
+  const figure = await boxOf(drawing, 'the drawing is not on the page');
+
+  expect(word.x + word.width).toBeLessThanOrEqual(figure.x + figure.width);
 });
