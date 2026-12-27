@@ -62,6 +62,18 @@ test('a stray letter after the starting time leaves the time typed', async ({pag
   await expect(chessDashboard.startingTime(page)).toHaveValue('20');
 });
 
+test('a stray letter after the seconds added leaves the seconds typed', async ({page}) => {
+  await opensTheClock(page);
+  await chessDashboard.secondsAdded(page).fill('5');
+  await chessDashboard.secondsAdded(page).press('End');
+
+  await chessDashboard.secondsAdded(page).press('e');
+
+  await expect(chessDashboard.clockSetTo(page, '15 minutes each, plus 5 seconds a move. Change it.')).toBeVisible();
+  await chessDashboard.secondsAdded(page).press('Tab');
+  await expect(chessDashboard.secondsAdded(page)).toHaveValue('5');
+});
+
 test('a player cannot open the clock before the script arrives, so no time they type is lost', async ({page}) => {
   const clock = chessDashboard.clockSetting(page);
   await hydration(page).holdBack('games/');
