@@ -124,6 +124,14 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   expect(await scrolling.leftBeside(page)).toBe(0);
 });
 
+test('a reader whose browser text is half again as large has nothing to scroll to sideways beside the dialog on a small phone', async ({page}) => {
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/z-index/a-modal-with-the-dialog-element/');
+  await siteFrame(page).hydrated();
+
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
 test('a reader whose browser text is half again as large finds what each message of the feed is under the message on a small phone', async ({page}) => {
   const feed = madeUpFeed(page);
   await page.setViewportSize(smallPhone);

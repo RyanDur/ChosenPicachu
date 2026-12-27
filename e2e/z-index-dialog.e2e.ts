@@ -59,7 +59,7 @@ test('a dialog opened with show() lets the Tab key go on past its buttons to Ope
   await expect(exhibit.open).toBeFocused();
 });
 
-test('a dialog opened with command="show-modal" keeps Tab from Open, on the page behind it', async ({page}) => {
+test('a dialog opened with show-modal keeps Tab from Open, on the page behind it', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
   await exhibit.openTheDialog();
@@ -67,7 +67,7 @@ test('a dialog opened with command="show-modal" keeps Tab from Open, on the page
   await tabsWithoutReachingOpen(page);
 });
 
-test('a dialog opened with command="show-modal" closes on Escape', async ({page}) => {
+test('a dialog opened with show-modal closes on Escape', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
   await exhibit.openTheDialog();
@@ -77,7 +77,7 @@ test('a dialog opened with command="show-modal" closes on Escape', async ({page}
   await expect(exhibit.dialog).toBeHidden();
 });
 
-test('a dialog opened with command="show-modal" closes on Cancel', async ({page}) => {
+test('a dialog opened with show-modal closes on Cancel', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
   await exhibit.openTheDialog();
@@ -87,7 +87,7 @@ test('a dialog opened with command="show-modal" closes on Cancel', async ({page}
   await expect(exhibit.dialog).toBeHidden();
 });
 
-test('a dialog opened with command="show-modal" closes on Delete', async ({page}) => {
+test('a dialog opened with show-modal closes on Delete', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
   await exhibit.openTheDialog();
@@ -133,7 +133,7 @@ test('a modal taken away by Back gives the focus back to Delete card', async ({p
   const exhibit = dialogExhibit(page);
   await page.goto(address);
   await exhibit.openWith('show()');
-  await exhibit.openWith('command="show-modal"');
+  await exhibit.openWith('show-modal');
   await exhibit.openTheDialog();
 
   await page.goBack();
@@ -164,7 +164,7 @@ test('a dialog opened with show() opens under its button, over card two', async 
   await expect.poll(exhibit.underItsButtonOverCardTwo).toBe(true);
 });
 
-test('a dialog opened with command="show-modal" opens in the middle of the window', async ({page}) => {
+test('a dialog opened with show-modal opens in the middle of the window', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
 
@@ -173,16 +173,16 @@ test('a dialog opened with command="show-modal" opens in the middle of the windo
   await expect.poll(exhibit.placeInTheWindow).toEqual(middleOfTheWindow);
 });
 
-test('a dialog left open with show() opens with command="show-modal" after Forward to the command="show-modal" address', async ({page}) => {
+test('a dialog left open with show() opens with show-modal after Forward to the show-modal address', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
   await exhibit.openWith('show()');
-  await exhibit.openWith('command="show-modal"');
+  await exhibit.openWith('show-modal');
   await page.goBack();
   await exhibit.showsTheWay('show()');
   await exhibit.openTheDialog();
   await page.goForward();
-  await exhibit.showsTheWay('command="show-modal"');
+  await exhibit.showsTheWay('show-modal');
 
   await exhibit.openTheDialog();
 

@@ -4,7 +4,7 @@ import {inTheWindow} from './in-the-window';
 import {pillSwitch} from './pills';
 import {siteFrame} from './site';
 
-export type OpenedWith = 'command="show-modal"' | 'show()';
+export type OpenedWith = 'show-modal' | 'show()';
 
 export type ClosedBy = 'Escape' | 'Cancel' | 'Delete';
 

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {exhibitSamples} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 
-type Way = 'command="show-modal"' | 'show()';
+type Way = 'show-modal' | 'show()';
 
 type ResultLabel = 'Where we meet it:' | 'Tab order:' | 'Closing:';
 
