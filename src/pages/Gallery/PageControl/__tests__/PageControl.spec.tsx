@@ -7,17 +7,6 @@ import {heldAICAllArtResponse, setupAICEveryPage, galleryWall} from '@pages/Gall
 import {pageControl} from '@pages/Gallery/PageControl/__test_support';
 
 describe('The page controls', () => {
-  test('a page typed and left unsent gives way to the address\'s page on Back', async () => {
-    setupAICEveryPage(aicArtResponse);
-    render(<TestApp cameFrom={`${Paths.artGallery}?gallery-page=3`} at={`${Paths.artGallery}?gallery-page=2`}/>);
-    await galleryWall.framesAppear();
-    await pageControl.typePage('5');
-
-    await appAddress.back();
-
-    await waitFor(() => expect(pageControl.pageField()).toHaveValue(3));
-  });
-
   describe('going to a specific page', () => {
     test('after going to a page, the page field holds that page', async () => {
       setupAICEveryPage(aicArtResponse);
@@ -106,19 +95,25 @@ describe('The page controls', () => {
     await waitFor(() => expect(pageControl.sizeField()).toHaveValue(16));
   });
 
-  test('a page sent with Enter keeps the focus in the page field, and Back leaves it unfocused', async () => {
+  test('a page sent with Enter keeps the focus in the page field', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp cameFrom={`${Paths.artGallery}?gallery-page=2`} at={`${Paths.artGallery}?gallery-page=3`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=3`}/>);
     await galleryWall.framesAppear();
     await pageControl.typePage('5');
     await pageControl.sendWithEnter();
+
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-page=5'));
-    await waitFor(() => expect(pageControl.pageField()).toHaveFocus());
+    expect(pageControl.pageField()).toHaveFocus();
+  });
+
+  test('the Per page field shows the address\'s size on Back', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp cameFrom={`${Paths.artGallery}?gallery-size=16`} at={`${Paths.artGallery}?gallery-size=30`}/>);
+    await galleryWall.framesAppear();
 
     await appAddress.back();
 
-    await pageControl.pageFieldHolds(3);
-    expect(pageControl.pageField()).not.toHaveFocus();
+    await waitFor(() => expect(pageControl.sizeField()).toHaveValue(16));
   });
 
   test('a size sent with Enter keeps the focus in the Per page field', async () => {

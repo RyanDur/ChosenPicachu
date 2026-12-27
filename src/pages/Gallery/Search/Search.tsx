@@ -1,12 +1,11 @@
 import {FC, SubmitEvent, useContext, useId} from 'react';
-import {has} from '@ryandur/sand';
+import {has, maybe} from '@ryandur/sand';
 import {GalleryLinks} from '@pages/Gallery/Links';
 import {classes, PropsWithClassName} from '@components';
 import {useGallery} from '@pages/Gallery/Context';
 import {useSuggestions} from './useSuggestions';
-import {keptForm} from '@pages/Gallery/keptForm';
-import {useFormKey} from '@pages/Gallery/useFormKey';
 import {opening} from '@pages/Gallery/opening';
+import {useFollowsTheAddress} from '@pages/Gallery/useFollowsTheAddress';
 import {useOnTheGallery} from '@pages/Gallery/useOnTheGallery';
 import './Search.css';
 import searchIcon from '../../../assets/icons/search.svg?url';
@@ -21,29 +20,29 @@ export const Search: FC<PropsWithClassName> = ({className}) => {
   const {gallery} = useContext(GalleryLinks);
   const {'gallery-tab': museum, 'gallery-search': search, keep, without} = useGallery();
   const {suggestions, typed, cleared} = useSuggestions(museum);
+  const searched = maybe(search).orElse('');
   const query = useId();
   const options = useId();
-  const formKey = useFormKey('search');
   const onTheGallery = useOnTheGallery();
 
   const submitted = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const words = wordsIn(event.currentTarget);
-    if (words === search && onTheGallery) return;
-    keep({'gallery-search': words, 'gallery-page': opening.page},
-      {to: gallery, state: keptForm.across('search', formKey)});
+    if (words === searched && (onTheGallery || words === '')) return;
+    if (words === '') without(['gallery-search', 'gallery-page'], {to: gallery});
+    else keep({'gallery-search': words, 'gallery-page': opening.page}, {to: gallery});
   };
 
   const reset = () => {
     cleared();
-    if (has(search)) without(['gallery-search', 'gallery-page'], {state: keptForm.across('search', formKey)});
+    if (has(search)) without(['gallery-search', 'gallery-page']);
   };
 
   return <search className={classes.of('search', 'backdrop', className)}>
-    <form key={formKey} className="search-form" onSubmit={submitted}>
+    <form className="search-form" onSubmit={submitted}>
       <label className="query-label field next-approached ellipsis bold" htmlFor={query}>Search</label>
-      <input type="search" name="gallery-search" autoComplete="off" list={options} id={query} required
-        defaultValue={search}
+      <input type="search" name="gallery-search" autoComplete="off" list={options} id={query}
+        ref={useFollowsTheAddress(searched)} defaultValue={searched}
         className="query bare card borderless"
         onInput={event => typed(event.currentTarget.value)}/>
       <button className="reset-query button icon-button borderless field attentive reachable" type="reset"

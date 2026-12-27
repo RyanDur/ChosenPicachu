@@ -1,10 +1,9 @@
 import {SubmitEvent, useId} from 'react';
 import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {useGallery} from '@pages/Gallery/Context';
-import {keptForm} from '@pages/Gallery/keptForm';
-import {useFormKey} from '@pages/Gallery/useFormKey';
 import {pages} from '@pages/Gallery/pages';
 import {numberField} from '@pages/Gallery/numberField';
+import {useFollowsTheAddress} from '@pages/Gallery/useFollowsTheAddress';
 import {limits} from '@pages/Gallery/limits';
 import './PageControl.css';
 
@@ -19,7 +18,6 @@ export const PageControl = () => {
   const {pagination, 'gallery-page': page, 'gallery-size': size, keep} = useGallery();
   const goTo = useId();
   const perPage = useId();
-  const formKey = useFormKey('pages');
 
   const pageShown = pages.withinTheEnd(page, size, pagination);
 
@@ -30,14 +28,14 @@ export const PageControl = () => {
     const pageSent = pages.withinTheEnd(numberSent(sent, 'gallery-page').orElse(page), sizeChosen, pagination);
     inputNamed(event.currentTarget, 'gallery-page').map(field => numberField.shows(field, pageSent));
     inputNamed(event.currentTarget, 'gallery-size').map(field => numberField.shows(field, sizeChosen));
-    keep({'gallery-page': pageSent, 'gallery-size': sizeChosen},
-      {preventScrollReset: false, state: keptForm.across('pages', formKey)});
+    keep({'gallery-page': pageSent, 'gallery-size': sizeChosen}, {preventScrollReset: false});
   };
 
-  return <form key={formKey} onSubmit={onSubmit} className="page-control backdrop">
+  return <form onSubmit={onSubmit} className="page-control backdrop">
     <label className="go-to-label control-label field next-approached bold" htmlFor={goTo}>Page</label>
     <input type="number"
       id={goTo}
+      ref={useFollowsTheAddress(String(pageShown))}
       defaultValue={pageShown}
       min={limits.firstPage}
       max={limits.largestExactPage}
@@ -45,6 +43,7 @@ export const PageControl = () => {
       className="go-to control borderless focus-ringed"/>
     <label className="per-page-label control-label field next-approached bold" htmlFor={perPage}>Per page</label>
     <input type="number"
+      ref={useFollowsTheAddress(String(size))}
       defaultValue={size}
       className="per-page control borderless focus-ringed"
       min={limits.fewestPerPage}
