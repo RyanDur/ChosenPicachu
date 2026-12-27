@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, chartsPage, hydration, scrolling, siteFrame} from './__test_support';
+import {boxOf, chartsPage, focusRing, hydration, scrolling, siteFrame} from './__test_support';
 
 test('the price period menu stays hidden until the reader asks for it', async ({page}) => {
   const charts = chartsPage(page);
@@ -40,18 +40,7 @@ test('a link saved with an old name keeps the reader’s place on the page while
   expect(await scrolling.documentY(page)).toBeGreaterThanOrEqual(scrolledTo);
 });
 
-test('removing a chart leaves focus on the next chart\'s link', async ({page}) => {
-  const charts = chartsPage(page);
-  await page.goto('demos/charts/the-workspace/?demos-charts=price,candles');
-  await siteFrame(page).hydrated();
-  await charts.doorway('Price line').focus();
-
-  await page.keyboard.press('Delete');
-
-  await expect(charts.doorway('Candles')).toBeFocused();
-});
-
-test('removing the first chart leaves the reader where they were on the page, on the next chart\'s link', {tag: '@desktop'}, async ({page}) => {
+test('removing the first chart leaves the reader where they were on the page, on the next chart\'s link', async ({page}) => {
   const charts = chartsPage(page);
   await page.setViewportSize({width: 1280, height: 800});
   await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pie');
@@ -63,6 +52,30 @@ test('removing the first chart leaves the reader where they were on the page, on
 
   await expect(charts.doorway('Candles')).toBeFocused();
   expect(await scrolling.documentAtRest(page)).toBe(before);
+});
+
+test('a reader who removes a chart with the mouse sees no focus ring on the next one', async ({page}) => {
+  const charts = chartsPage(page);
+  await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pie');
+  await siteFrame(page).hydrated();
+
+  await charts.removes('Price line');
+
+  await expect(charts.doorway('Candles')).toBeFocused();
+  expect(await focusRing.shownOn(charts.doorway('Candles'))).toBe(false);
+});
+
+test('a reader who removes one chart with the mouse and the next with Delete sees the focus on the one after', async ({page}) => {
+  const charts = chartsPage(page);
+  await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pie');
+  await siteFrame(page).hydrated();
+  await charts.removes('Price line');
+  await expect(charts.doorway('Candles')).toBeFocused();
+
+  await page.keyboard.press('Delete');
+
+  await expect(charts.doorway('Pie')).toBeFocused();
+  expect(await focusRing.shownOn(charts.doorway('Pie'))).toBe(true);
 });
 
 const aPressOpensTheFirstPartBuildingIt = async (

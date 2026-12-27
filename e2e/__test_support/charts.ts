@@ -88,6 +88,10 @@ export const chartsPage = (page: Page) => {
     doorway: (chart: string): Locator => page.getByRole('link', {name: `Draw the ${chart.toLowerCase()} in part 1`, exact: true}),
     partLink: (name: string): Locator =>
       page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name, exact: true}),
+    removes: async (region: string): Promise<void> => {
+      await seat(region).hover();
+      await seat(region).getByRole('button', {name: 'remove chart', exact: true}).click();
+    },
     carryByTheGrip,
     fingerOnTheGrip,
     explainer,
