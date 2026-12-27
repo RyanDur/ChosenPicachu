@@ -21,6 +21,6 @@
     margin-block: calc(var(--base-x-1_5) * -1);
     padding: var(--base-x-0_5) var(--base-x-1_75);
 
-    @media (--phone-upright) { display: none; }
+    @media (--moves-under-the-board) { display: none; }
   }
 }

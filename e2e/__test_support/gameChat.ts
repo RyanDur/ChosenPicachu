@@ -17,6 +17,7 @@ export const gameChat = {
     await message(page).click();
     await message(page).fill(words);
   },
+  sends: (page: Page): Promise<void> => page.getByRole('button', {name: 'Send', exact: true}).click(),
   pressesEnter: (page: Page): Promise<void> => message(page).press('Enter'),
   scrollsBack: async (page: Page, opponent: string): Promise<void> => {
     await log(page, opponent).focus();

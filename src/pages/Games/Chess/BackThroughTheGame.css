@@ -36,7 +36,7 @@
     }
   }
 
-  @media (--upright-window) {
+  @media not (--moves-beside-the-board) {
     .move-arrow,
     .play-through { display: none; }
   }

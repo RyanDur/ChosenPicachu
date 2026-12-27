@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns:
     minmax(0, var(--flank))
-    [board-start] minmax(0, var(--board-room)) [board-end]
+    [board-start moves-start] minmax(0, var(--board-room)) [board-end moves-end]
     minmax(0, var(--flank));
   grid-template-rows: var(--names-row);
   justify-items: stretch;
@@ -17,8 +17,9 @@
   .chess-sides,
   .chess-board,
   .chess-note,
-  > .card-stand-in,
-  .game-details { grid-column: board; }
+  > .card-stand-in { grid-column: board; }
+
+  .game-details { grid-column: moves; }
 
   .chess-board { inline-size: 100%; }
 
@@ -38,11 +39,20 @@
     .step-through-the-game { transition: visibility var(--panel-push-duration); }
   }
 
-  @media (--phone-upright) {
+  @media (--moves-under-the-board) {
     .moves-card-away & :is(.game-details, .step-through-the-game) { visibility: visible; }
 
     .card-stand-in { display: none; }
 
+    @media (--sideways-window) {
+      grid-template-columns:
+        [moves-start] minmax(0, var(--flank))
+        [board-start] minmax(0, var(--board-room)) [board-end]
+        minmax(0, var(--flank)) [moves-end];
+    }
+  }
+
+  @media (--phone-upright) {
     @supports (writing-mode: sideways-lr) {
       --board-room: min(100cqw - var(--base-x-2) * 2, var(--board-down));
 
@@ -65,9 +75,9 @@
 
     grid-template-columns:
       minmax(0, var(--flank))
-      [board-start] minmax(0, var(--spread))
+      [board-start moves-start] minmax(0, var(--spread))
       minmax(0, var(--board-room))
-      minmax(0, var(--spread)) [board-end]
+      minmax(0, var(--spread)) [board-end moves-end]
       minmax(0, var(--flank));
     grid-template-rows:
       var(--names-row) auto minmax(0, var(--steps-row)) repeat(2, auto) var(--note-room) minmax(0, var(--card-row));
@@ -104,7 +114,7 @@
     }
   }
 
-  @media (--sideways-window) {
+  @media (--moves-beside-the-board) {
     --flank: 0fr;
     --narrowest-board: 0px;
     --beside: var(--base-x-4);
@@ -131,7 +141,7 @@
     }
   }
 
-  @media (--short-landscape) {
+  @media (--short-landscape) and (--moves-beside-the-board) {
     --narrowest-board: 21.6rem;
     --beside: var(--base-x-2);
     --left-by-the-board: calc(100cqi - var(--base-x-2) * 2 - var(--narrowest-board));
@@ -185,7 +195,7 @@
       margin-block-end: var(--below-the-board);
     }
 
-    @media (--short-landscape) {
+    @media (--short-landscape) and (--moves-beside-the-board) {
       --names-row: calc(var(--base-x-2_5) + var(--base-x-1_25));
 
       .chess-sides {

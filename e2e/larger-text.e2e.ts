@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {arrivalPatience, boxOf, chartsPage, chessDashboard, chessGame, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, openAChessGame, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo, usersPage, whichCardIsOnTop, zIndexTab} from './__test_support';
+import {arrivalPatience, boxOf, chartsPage, chessDashboard, chessGame, demosPage, feedbackOn, galleryPage, gameChat, github, landingList, madeUpFeed, openAChessGame, playerSeat, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, standInGames, standInLichess, tablesDemo, usersPage, whichCardIsOnTop, zIndexTab} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -375,4 +375,19 @@ test('a reader whose browser text is half again as large makes a pawn a knight o
   await expect(chessGame.promotionChoice(page, 'Knight')).toBeInViewport({ratio: 0.99});
   await chessGame.promotionChoice(page, 'Knight').click();
   await expect(chessGame.piece(page, 'b8, white knight')).toBeVisible();
+});
+
+test('a reader whose browser text is half again as large writes to their opponent on a small phone held sideways', async ({page, context}) => {
+  await page.setViewportSize(smallPhoneSideways);
+  await standInLichess.answersFor(context, 'Ryan_D');
+  await standInGames.opensFor(context, {opponent: 'person'});
+  await standInGames.listsOneGoing(context, 'person');
+  await chessDashboard.opens(page);
+  await playerSeat.signsIn(page);
+  await chessDashboard.goesOnWithTheirGame(page);
+
+  await gameChat.types(page, 'good luck');
+  await gameChat.sends(page);
+
+  await expect(gameChat.linesWith(page, 'iris_mori')).toHaveText([/you\s*good luck/]);
 });

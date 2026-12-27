@@ -16,7 +16,7 @@
     @media (--phone-sideways) { --moves-in-view: 2; }
   }
 
-  @media (--sideways-window) {
+  @media (--moves-beside-the-board) {
     flex: 1 1 0;
     max-block-size: none;
   }
