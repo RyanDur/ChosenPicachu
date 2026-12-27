@@ -15,16 +15,16 @@ const buildPage = 'demos/z-index/lets-build-this-feature/';
 test('a reader with a saved link that still names the story\'s record lands on the story, open', async ({page}) => {
   await page.goto('demos/z-index/lets-build-this-feature/?news=top#news-top-story');
 
-  await expect(page.getByRole('group', {name: 'The user sees the news over the page'})).toHaveAttribute('open');
-  await expect(page.getByText('The user sees the news over the page').first()).toBeInViewport();
+  await expect(zIndexTab(page).storyNamed('The user sees the news over the page')).toHaveAttribute('open');
+  await expect(zIndexTab(page).storyTitle('The user sees the news over the page')).toBeInViewport();
 });
 
 test('a story the reader opened by hand is closed again after a reload, and the address keeps no record of it', async ({page}) => {
   await page.goto('demos/z-index/lets-build-this-feature/');
   await siteFrame(page).hydrated();
-  const story = page.getByRole('group', {name: 'The user can have multiple banners'});
+  const story = zIndexTab(page).storyNamed('The user can have multiple banners');
 
-  await story.getByText('The user can have multiple banners').click();
+  await zIndexTab(page).storyTitle('The user can have multiple banners').click();
   await expect(story).toHaveAttribute('open');
   await expect(page).toHaveURL(/\/lets-build-this-feature\/$/);
 
@@ -49,8 +49,8 @@ const lessMotionEntrance = 'If your system asks for less motion, a new banner ap
 test('the recipe’s entrance step says where the banner starts, and that a new banner appears in place once the reader asks for less motion', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto(`${buildPage}?demos-enter=right`);
-  const story = await zIndexTab(page).opensTheStory('The user can have multiple banners');
-  const says = story.getByRole('paragraph').filter({hasText: 'The distance to the starting place is'});
+  await zIndexTab(page).opensTheStory('The user can have multiple banners');
+  const says = zIndexTab(page).startingPlaceIn('The user can have multiple banners');
   await says.scrollIntoViewIfNeeded();
 
   await expect(says).toContainText('Here the banner starts a full window’s width to the right of its place.', {useInnerText: true});
@@ -68,7 +68,7 @@ test('a reader who dismisses the site’s only banner is left with no site banne
   await banners.raisesABanner();
   await expect(banners.banners).toHaveCount(1);
 
-  await banners.newestBanner().getByRole('button', {name: /^dismiss /}).click();
+  await banners.dismissesTheNewest();
 
   await expect(banners.banners).toHaveCount(0);
 });
@@ -115,7 +115,7 @@ test('a site banner dismissed just before the Feedback dialog opens is gone once
   await banners.raisesABanner();
   await expect(banners.newestBanner()).toBeVisible();
 
-  await banners.newestBanner().getByRole('button', {name: /^dismiss /}).click();
+  await banners.dismissesTheNewest();
   await feedback.open.click();
   await expect(feedback.dialog).toBeVisible();
   await page.keyboard.press('Escape');
@@ -138,7 +138,7 @@ test('a site banner stays up through Back from the part before Let’s build thi
 
   await page.goBack();
 
-  await expect(banners.banners.first()).toBeVisible();
+  await expect(banners.oldestBanner()).toBeVisible();
   await banners.raisesABanner();
   await expect(banners.newestBanner()).toBeVisible();
 });
@@ -149,9 +149,9 @@ test('a reader who dismisses one of two site banners is left with the other', as
   await banners.raisesABanner();
   await banners.raisesABanner();
   await expect(banners.banners).toHaveCount(2);
-  const kept = await banners.banners.last().textContent();
+  const kept = await banners.newestBanner().textContent();
 
-  await banners.banners.first().getByRole('button', {name: /^dismiss /}).click();
+  await banners.dismissesTheOldest();
 
   await expect(banners.banners).toHaveCount(1);
   await expect(banners.newestBanner()).toHaveText(kept ?? '');
@@ -163,7 +163,7 @@ test('in a stack that grows sideways, a dismissed banner leaves', async ({page})
   await banners.raisesABanner();
   await expect(banners.banners).toHaveCount(1);
 
-  await banners.newestBanner().getByRole('button', {name: /^dismiss /}).click();
+  await banners.dismissesTheNewest();
 
   await expect(banners.banners).toHaveCount(0);
 });

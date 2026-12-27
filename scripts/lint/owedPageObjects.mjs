@@ -1,7 +1,5 @@
 export const owedPageObjects = {
   journeys: [
-    'e2e/smoke.e2e.ts',
-    'e2e/z-index-banner.e2e.ts'
   ],
   specs: [
     'src/pages/Games/__tests__/PlayingAPerson.spec.tsx'
