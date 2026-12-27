@@ -173,7 +173,8 @@ export const PresentationPractice: FC = () =>
         measure in ch, since they follow the reader’s text size, a container or a line of text;</li>
       <li className="paragraph">a table’s or a page’s width, in rems, measured to what it holds: a table’s columns at
         their widest values, a touch header’s two 44px controls, a box that scrolls itself so the page does not;</li>
-      <li className="paragraph">a drawing’s width, in pixels, to match its view box.</li>
+      <li className="paragraph">a drawing’s width, in pixels, to match its view box, and the largest its words may
+        grow, in the same units.</li>
     </ul>
     <p className="paragraph">A drawing on these tabs floats only where its width and 45ch of text fit side by side in
       the column.</p>
