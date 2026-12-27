@@ -263,9 +263,9 @@ const stateInAReducer = {
       'ImportDeclaration[source.value="react"] > ImportSpecifier[imported.name="useState"]': specifier => {
         const [useState] = context.sourceCode.getDeclaredVariables(specifier);
         useState.references
-          .map(({identifier}) => identifier.parent)
-          .filter(call => call.type === 'CallExpression' && not(madeOnce(call)))
-          .forEach(call => context.report({node: call, messageId: 'changed'}));
+          .filter(({identifier: {parent: call}, identifier}) =>
+            call.type === 'CallExpression' && call.callee === identifier && not(madeOnce(call)))
+          .forEach(({identifier: {parent: call}}) => context.report({node: call, messageId: 'changed'}));
       }
     };
   }

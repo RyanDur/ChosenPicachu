@@ -158,7 +158,8 @@ const fromReact = "import {useState} from 'react';";
 tester.run('state-in-a-reducer', components.rules['state-in-a-reducer'], {
   valid: [
     {name: 'should accept a value made once', code: `${fromReact}\nconst [hand] = useState(() => tableStore());`},
-    {name: 'should accept a useState that is not React\'s', code: 'const [count, setCount] = useState(0);'}
+    {name: 'should accept a useState that is not React\'s', code: 'const [count, setCount] = useState(0);'},
+    {name: 'should accept useState handed to another call', code: `${fromReact}\nconst hands = wrapped(useState);`}
   ],
   invalid: [
     {
