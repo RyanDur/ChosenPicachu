@@ -39,7 +39,7 @@ describe('the feedback reducer', () => {
   });
 
   test('should link to Discussions when the page has no thread it can find', () => {
-    const draft = feedbackDraft.reduce({...openOn, thread: 'https://github.test/github.discussions/7'}, feedbackChange.threadUnknown({key: tables}));
+    const draft = feedbackDraft.reduce({...openOn, thread: 'https://github.test/github.discussions/7'}, feedbackChange.threadNotFound({key: tables}));
 
     expect(draft.thread).toBe(github.discussions);
   });

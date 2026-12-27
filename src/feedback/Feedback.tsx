@@ -80,8 +80,8 @@ export const Feedback: FC = () => {
     github.threadFor({endpoint: feedbackEndpoint, token: feedbackToken}, here)
       .onSuccess(found => dispatch(found.either(
         ({url}) => feedbackChange.threadFound({key: here.key, url}),
-        () => feedbackChange.threadUnknown({key: here.key}))))
-      .onFailure(() => dispatch(feedbackChange.threadUnknown({key: here.key})));
+        () => feedbackChange.threadNotFound({key: here.key}))))
+      .onFailure(() => dispatch(feedbackChange.threadNotFound({key: here.key})));
   };
 
   const send = (event: SubmitEvent<HTMLFormElement>) => {

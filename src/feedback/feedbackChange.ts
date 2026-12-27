@@ -3,7 +3,7 @@ import {HTTPError} from '@transport';
 
 export type Opened = {readonly type: 'opened'; readonly key: string};
 export type ThreadFound = {readonly type: 'threadFound'; readonly key: string; readonly url: string};
-export type ThreadUnknown = {readonly type: 'threadUnknown'; readonly key: string};
+export type ThreadNotFound = {readonly type: 'threadNotFound'; readonly key: string};
 export type WordsEdited = {readonly type: 'wordsEdited'; readonly words: string};
 export type ReachEdited = {readonly type: 'reachEdited'; readonly reach: string};
 export type NoteSubmitted = {readonly type: 'noteSubmitted'};
@@ -13,7 +13,7 @@ export type NoteRefused = {readonly type: 'noteRefused'; readonly why: HTTPError
 export type FeedbackChange =
   | Opened
   | ThreadFound
-  | ThreadUnknown
+  | ThreadNotFound
   | WordsEdited
   | ReachEdited
   | NoteSubmitted
@@ -25,7 +25,7 @@ const change = actions.creatorsOf<FeedbackChange>();
 export const feedbackChange = {
   opened: change('opened'),
   threadFound: change('threadFound'),
-  threadUnknown: change('threadUnknown'),
+  threadNotFound: change('threadNotFound'),
   wordsEdited: change('wordsEdited'),
   reachEdited: change('reachEdited'),
   noteSubmitted: change('noteSubmitted'),

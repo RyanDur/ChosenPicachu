@@ -3,16 +3,16 @@ import {IncomingChallenge} from './challengeLines';
 
 type Sent = {readonly type: 'sent'; readonly challenge: IncomingChallenge};
 type Gone = {readonly type: 'gone'; readonly id: string};
-type ListWhole = {readonly type: 'listWhole'};
+type ListCompleted = {readonly type: 'listCompleted'};
 type Dropped = {readonly type: 'dropped'};
 
-export type WaitingChange = Sent | Gone | ListWhole | Dropped;
+export type WaitingChange = Sent | Gone | ListCompleted | Dropped;
 
 const change = actions.creatorsOf<WaitingChange>();
 
 export const waitingChange = {
   sent: change('sent'),
   gone: change('gone'),
-  listWhole: change('listWhole'),
+  listCompleted: change('listCompleted'),
   dropped: change('dropped')
 };

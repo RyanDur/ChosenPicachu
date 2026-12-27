@@ -109,7 +109,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
 
   const asksLichessFor = useEffectEvent((leaving: AbortSignal): void => {
     const hears = heardBefore(leaving);
-    hears(friendsKnown.searching());
+    hears(friendsKnown.searchStarted());
     findsPlayers(term, leaving)
       .onSuccess(names => hears(friendsKnown.searched({finding: {type: 'found', term, names}})))
       .onFailure(why => hears(friendsKnown.searched({finding: {type: 'notFound', term, why}})));
@@ -127,12 +127,12 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const follow = (name: string): void => {
     if (known.following.type === 'asking') return;
     if (friendsPermission('follow:write') !== 'given') {
-      return tells(friendsKnown.following({following: {type: 'needsApproval'}}));
+      return tells(friendsKnown.followingChanged({following: {type: 'needsApproval'}}));
     }
-    tells(friendsKnown.following({following: {type: 'asking', name, isTypedOver: false}}));
+    tells(friendsKnown.followingChanged({following: {type: 'asking', name, isTypedOver: false}}));
     followsPlayer(name)
       .onSuccess(() => tells(friendsKnown.followed({name})))
-      .onFailure(why => tells(friendsKnown.following({following: afterARefusal[why](name)})));
+      .onFailure(why => tells(friendsKnown.followingChanged({following: afterARefusal[why](name)})));
   };
 
   const writesTheAddress = (words: string): void => {

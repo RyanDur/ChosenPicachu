@@ -41,7 +41,7 @@ const initial: Challenged = {id: nothing(), isAnswered: false, isOver: false};
 const reduce = reducers.from<Challenged, ChallengedChange>({
   sent: (challenged, {id}): Challenged => ({...challenged, id: some(id)}),
   answered: (challenged): Challenged => ({...challenged, isAnswered: true}),
-  over: (challenged): Challenged => ({...challenged, isOver: true})
+  ended: (challenged): Challenged => ({...challenged, isOver: true})
 });
 
 const sent = schema.object({required: {id: schema.string}});
@@ -74,7 +74,7 @@ const send = (
   const connection = new AbortController();
 
   const letsGo = (): void => {
-    challenged.dispatch(challengedChange.over());
+    challenged.dispatch(challengedChange.ended());
     connection.abort();
   };
 

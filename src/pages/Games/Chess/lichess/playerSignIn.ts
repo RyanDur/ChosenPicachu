@@ -131,7 +131,7 @@ const isTheLast = (news: GameNews): boolean => unions.caseOf(news, {
   chat: (): boolean => false,
   chatAskedFor: (): boolean => false,
   chatWithheld: (): boolean => false,
-  behind: (): boolean => false,
+  fellBehind: (): boolean => false,
   followedBy: (): boolean => false,
   notFound: (): boolean => true,
   tooFast: (): boolean => true,
@@ -215,8 +215,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     initial: {seat: seated(read(), signedOut)},
     reduce: reducers.from<Player, SeatChange>({
       answered: (held, {search}): Player => ({...held, answered: search}),
-      asking: (held): Player => ({...held, seat: signingIn}),
-      approving: (held): Player => ({...held, seat: approving(held.seat)}),
+      signInStarted: (held): Player => ({...held, seat: signingIn}),
+      approvalStarted: (held): Player => ({...held, seat: approving(held.seat)}),
       settled: (held, {signedIn}): Player => ({...held, seat: seated(signedIn, signedOut)}),
       signedOut: (held): Player => ({...held, seat: left(held.seat)}),
       reread: (held, {signedIn}): Player => ({...held, seat: reread(held.seat, signedIn, signedOut)}),
@@ -392,7 +392,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   ): Result.Async<SignedIn, Why | WhyNotSignedIn> =>
     unions.caseOf(back, {
       approved: ({code, secret, keep, permissions: given}): Result.Async<SignedIn, Why | WhyNotSignedIn> => {
-        player.dispatch(back.wasSignedIn ? seatChange.approving() : seatChange.asking());
+        player.dispatch(back.wasSignedIn ? seatChange.approvalStarted() : seatChange.signInStarted());
         return account.signIn({lichess, code, secret, returnTo, permissions: given, now: Date.now()})
           .or(why => asyncFailure<Why | WhyNotSignedIn, SignedIn>(unlessSignedOut(why)))
           .mBind((signedIn): Result.Async<SignedIn, Why | WhyNotSignedIn> => seated(lichess, signedIn))

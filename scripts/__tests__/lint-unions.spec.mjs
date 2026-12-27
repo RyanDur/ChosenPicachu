@@ -144,3 +144,54 @@ tester.run('declared-answers', unions.rules['declared-answers'], {
     }
   ])
 });
+
+const creators = 'const change = actions.creatorsOf<Change>();';
+
+tester.run('past-tense-events', unions.rules['past-tense-events'], {
+  valid: ts([
+    {name: 'should accept a creator named in the past tense', code: `${creators}\nconst typed = change('timeTyped');`},
+    {name: 'should accept an irregular past form', code: `${creators}\nconst drawTaken = change('drawTaken');`},
+    {name: 'should accept what did not happen', code: `${creators}\nconst notSeen = change('notSeen');`},
+    {
+      name: 'should accept cases named in the past tense',
+      code: 'const reduce = reducers.from<State, Change>({opened: (): State => open, pageLeft: (): State => shut});'
+    },
+    {
+      name: 'should accept a state named for how something stands',
+      code: 'const said = unions.caseOf(seat, {signingIn: (): string => \'Signing in\'});'
+    },
+    {name: 'should accept another function given a name', code: 'const change = pick();\nconst over = change(\'over\');'}
+  ]),
+  invalid: ts([
+    {
+      name: 'should refuse a creator that does not say something happened',
+      code: `${creators}\nconst resigning = change('resigning');`,
+      errors: [{messageId: 'notPast', data: {name: 'resigning'}}]
+    },
+    {
+      name: 'should refuse one made where creatorsOf is called',
+      code: "const over = actions.creatorsOf<Over>()('over');",
+      errors: [{messageId: 'notPast', data: {name: 'over'}}]
+    },
+    {
+      name: 'should refuse one made by actions imported under another name',
+      code: "import {actions as made} from '@components/store';\nconst over = made.creatorsOf<Over>()('over');",
+      errors: [{messageId: 'notPast', data: {name: 'over'}}]
+    },
+    {
+      name: 'should refuse a case of reducers.from',
+      code: 'const reduce = reducers.from<State, Change>({opened: (): State => open, leaves: (): State => shut});',
+      errors: [{messageId: 'notPast', data: {name: 'leaves'}}]
+    },
+    {
+      name: 'should refuse a case of reducers.fromSome',
+      code: 'const reduce = reducers.fromSome<State, Change>({serverUnreachable: (): State => shut});',
+      errors: [{messageId: 'notPast', data: {name: 'serverUnreachable'}}]
+    },
+    {
+      name: 'should refuse a past form that is only part of a word',
+      code: `${creators}\nconst input = change('inputOver');`,
+      errors: [{messageId: 'notPast', data: {name: 'inputOver'}}]
+    }
+  ])
+});

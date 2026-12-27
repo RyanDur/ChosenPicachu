@@ -78,7 +78,7 @@ type PlaceMoved = {readonly type: 'placeMoved'; readonly to: Square};
 type Pressed = {readonly type: 'pressed'; readonly square: Square};
 type Picked = {readonly type: 'picked'; readonly square: Square};
 type Put = {readonly type: 'put'; readonly move: Move};
-type Promoting = {readonly type: 'promoting'; readonly move: Move};
+type LastRankReached = {readonly type: 'lastRankReached'; readonly move: Move};
 type Became = {readonly type: 'became'; readonly kind: Promoted};
 type LetGo = {readonly type: 'letGo'};
 type TurnedAway = {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal};
@@ -94,7 +94,7 @@ export type GameAction =
   PlaceMoved | Pressed | Became | LetGo | Ended | PlayedElsewhere | PlayedOn | SentBack | Explained | StandingTold
   | Slid;
 
-type Change = Exclude<GameAction, Pressed | Became> | Picked | Put | Promoting | TurnedAway;
+type Change = Exclude<GameAction, Pressed | Became> | Picked | Put | LastRankReached | TurnedAway;
 
 const start: Game = {place: 'e2', moves: [], lastHappening: {type: 'started'}};
 
@@ -104,7 +104,7 @@ const placeMoved = change('placeMoved');
 const pressed = change('pressed');
 const picked = change('picked');
 const put = change('put');
-const promoting = change('promoting');
+const lastRankReached = change('lastRankReached');
 const became = change('became');
 const letGo = change('letGo');
 const turnedAway = change('turnedAway');
@@ -144,7 +144,7 @@ const changed = reducers.from<Game, Change>({
     judge: played.judge,
     lastHappening: {type: 'moved'}
   }),
-  promoting: (played, {move}): Game => ({...played, place: move.to, promoting: move}),
+  lastRankReached: (played, {move}): Game => ({...played, place: move.to, promoting: move}),
   letGo: (played): Game => maybe(played.picked)
     .map((square): Game =>
       ({...played, place: placeAfterLettingGo(played), picked: undefined, promoting: undefined,
@@ -219,7 +219,7 @@ const pressedHolding = (standing: GameStanding, from: Square, square: Square): C
   if (sameSide(standing.placed, from, square)) return picked({square});
   return arbiter.judge(standing, {from, to: square})
     .either(
-      (move): Change => arbiter.promotes(standing.placed, move) ? promoting({move}) : put({move}),
+      (move): Change => arbiter.promotes(standing.placed, move) ? lastRankReached({move}) : put({move}),
       refusal => turnedAway({square, refusal})
     );
 };

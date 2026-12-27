@@ -43,7 +43,7 @@ const reduce = reducers.from<Draft, FeedbackChange>({
     sentNote: readOnOpening(draft)
   }),
   threadFound: (draft, {key, url}): Draft => aboutPage(draft, key) ? {...draft, thread: url} : draft,
-  threadUnknown: (draft, {key}): Draft => aboutPage(draft, key) ? {...draft, thread: github.discussions} : draft,
+  threadNotFound: (draft, {key}): Draft => aboutPage(draft, key) ? {...draft, thread: github.discussions} : draft,
   wordsEdited: (draft, {words}): Draft => ({...draft, words}),
   reachEdited: (draft, {reach}): Draft => ({...draft, reach}),
   noteSubmitted: (draft): Draft =>

@@ -177,7 +177,7 @@ describe('a challenge to a name no player can have', () => {
   });
 
   test('should say Lichess has no player by that name', () => {
-    expect(challenges.said(challenges.reduce(none, challenges.notAPlayersName({friend: 'open'}))))
+    expect(challenges.said(challenges.reduce(none, challenges.impossibleNameChosen({friend: 'open'}))))
       .toBe('Lichess has no player named open.');
   });
 });

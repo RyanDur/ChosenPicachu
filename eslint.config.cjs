@@ -591,7 +591,7 @@ module.exports = [
   {
     files: ['src/**/*.{ts,tsx}'],
     plugins: {unions},
-    rules: {'unions/declared-answers': 'error', 'unions/no-switch': 'error'}
+    rules: {'unions/declared-answers': 'error', 'unions/no-switch': 'error', 'unions/past-tense-events': 'error'}
   },
   {
     files: ['src/**/*.{ts,tsx}'],

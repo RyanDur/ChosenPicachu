@@ -125,7 +125,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     chatHeading,
     warned: sentences.joined(notKept.said(open, keptSoFar), mayBeBehind),
     isResigning: open.isResigning,
-    resigns: () => store.dispatch(openGameChange.resigning()),
+    resigns: () => store.dispatch(openGameChange.resignationSent()),
     draw: {
       isOffered: not(ended) && draws.isOffered(open.draws, played.moves),
       mayOffer: gameSetUp.isAgainstAPerson(kind) && open.hasHeardFromLichess && not(ended)

@@ -62,7 +62,7 @@ const stand = (framing: Framed, exchange: Exchange): void => {
   marketFill.ask(exchange, {
     arrived: rows => shown.dispatch(shownNumbers.marketAnswered({rows})),
     refused: () => shown.dispatch(shownNumbers.marketRefused()),
-    unasked: () => shown.dispatch(shownNumbers.noMarketToAsk())
+    unasked: () => shown.dispatch(shownNumbers.marketUnasked())
   });
 };
 

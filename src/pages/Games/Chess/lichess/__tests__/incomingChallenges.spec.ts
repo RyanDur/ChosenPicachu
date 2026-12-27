@@ -22,9 +22,9 @@ const listens = (otherwise: () => void = () => undefined) => {
 };
 
 const namesIn = (news: ChallengesNews): unknown =>
-  news.type === 'waiting' ? news.challenges.map(({challenger}) => challenger) : news;
+  news.type === 'challengesListed' ? news.challenges.map(({challenger}) => challenger) : news;
 
-const arrivedIn = (news: ChallengesNews): unknown => news.type === 'waiting' ? news.arrived?.challenger : news;
+const arrivedIn = (news: ChallengesNews): unknown => news.type === 'challengesListed' ? news.arrived?.challenger : news;
 
 describe('hearing the challenges sent to the player', () => {
   beforeEach(() => {
@@ -40,7 +40,7 @@ describe('hearing the challenges sent to the player', () => {
 
     (await streams.opens(1)).sends(sentChallenges.waiting());
 
-    expect(await told(1)).toEqual({type: 'waiting', challenges: [{
+    expect(await told(1)).toEqual({type: 'challengesListed', challenges: [{
       id: 'Xe0KZgVJ', challenger: 'marco_egret', color: 'black', isRated: false,
       clock: {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 5}
     }]});
@@ -51,7 +51,7 @@ describe('hearing the challenges sent to the player', () => {
     const {streams, told} = listens();
     (await streams.opens(1)).sends(sentChallenges.waiting({timeControl}));
     const news = await told(1);
-    return news.type === 'waiting' && news.challenges[0].clock;
+    return news.type === 'challengesListed' && news.challenges[0].clock;
   };
 
   test('should tell the days for each move', async () => {
@@ -66,7 +66,7 @@ describe('hearing the challenges sent to the player', () => {
     const {streams, told} = listens();
     (await streams.opens(1)).sends(sentChallenges.waiting(sent));
     const news = await told(1);
-    return news.type === 'waiting' && news.challenges[0].whyNotPlayed;
+    return news.type === 'challengesListed' && news.challenges[0].whyNotPlayed;
   };
 
   test('should tell that bullet is too fast for this site', async () => {
@@ -148,7 +148,7 @@ describe('hearing the challenges sent to the player', () => {
   const openedAgain = async () => {
     const heard = await twoWaiting();
     heard.stream.closes();
-    expect(await heard.told(4)).toEqual({type: 'behind', why: 'silent'});
+    expect(await heard.told(4)).toEqual({type: 'fellBehind', why: 'silent'});
     await vi.advanceTimersByTimeAsync(aSecond);
     return {...heard, again: await heard.streams.opens(2)};
   };
