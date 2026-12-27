@@ -1,7 +1,7 @@
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {reducers, store} from '@components/store';
-import {http, HTTPError} from '@transport';
+import {bodyLines, http, HTTPError} from '@transport';
 import {Clock} from '../clock';
 import {keptJson} from '../keptJson';
 import {Side} from '../model';
@@ -94,7 +94,6 @@ const send = (
   const isAnswered = (): void => challenged.dispatch(challengedChange.answered());
 
   const hears = (line: string): void => {
-    if (challenged.state.isOver) return;
     keptJson.readBy(sent)(line).map(({id}) => {
       challenged.dispatch(challengedChange.sent({id}));
       tell({type: 'waiting', id});
@@ -122,19 +121,16 @@ const send = (
 
   lichessRequests.ask(() => {
     waitsForTheAnswer();
-    const {signal, heard} = patience.runsOutInSilence(silenceInMilliseconds, connection.signal);
-    return http.postFormForLines(
+    const {signal, whileListening} = patience.runsOutInSilence(silenceInMilliseconds, connection.signal);
+    return http.postFormForBody(
       `${lichess}/api/challenge/${encodeURIComponent(friend)}`,
       {rated: 'false', color: side, keepAliveStream: 'true', ...lichessClock.fields(clock)},
       {...bearing(token), signal}
-    ).map(read => ({read, heard}));
+    ).map(body => ({body, whileListening}));
   })
-    .onSuccess(({read, heard}) => {
+    .onSuccess(({body, whileListening}) => {
       isAnswered();
-      read(line => {
-        heard();
-        hears(line);
-      }).onSuccess(loses).onFailure(loses);
+      bodyLines.each(whileListening(hears))(body).onSuccess(loses).onFailure(loses);
     })
     .onFailure(error => {
       isAnswered();

@@ -20,23 +20,27 @@ const runsOutOnLeaving = (milliseconds: number, leaving: AbortSignal): AbortSign
   return waiting.signal;
 };
 
-type Listening = {readonly signal: AbortSignal; readonly heard: () => void};
+type TakesLine = (line: string) => void;
+
+type Listening = {readonly signal: AbortSignal; readonly whileListening: (takes: TakesLine) => TakesLine};
 
 const runsOutInSilence = (milliseconds: number, leaving: AbortSignal): Listening => {
   const waiting = untilLeaving(leaving);
-  const timesHeard = store<number, number>({slice: {initial: 0, reduce: (heard, more) => heard + more}});
+  const waitsBegun = store<number, number>({slice: {initial: 0, reduce: (begun, more) => begun + more}});
   const waits = (): void => {
-    const heardSoFar = timesHeard.state;
+    const begunSoFar = waitsBegun.state;
     setTimeout(() => {
-      if (timesHeard.state === heardSoFar) waiting.abort();
+      if (waitsBegun.state === begunSoFar) waiting.abort();
     }, milliseconds);
   };
   waits();
   return {
     signal: waiting.signal,
-    heard: () => {
-      timesHeard.dispatch(1);
+    whileListening: takes => line => {
+      if (waiting.signal.aborted) return;
+      waitsBegun.dispatch(1);
       waits();
+      takes(line);
     }
   };
 };

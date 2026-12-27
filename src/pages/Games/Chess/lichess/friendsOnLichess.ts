@@ -1,7 +1,7 @@
 import {asyncFailure, asyncResult, asyncSuccess, has, maybe, Maybe, not, nothing, Result, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
-import {decoded, http, HTTPError, refusals} from '@transport';
+import {bodyLines, decoded, http, HTTPError, refusals} from '@transport';
 import {keptJson} from '../keptJson';
 import {bearing} from './bearing';
 import {lichessIds} from './lichessIds';
@@ -55,27 +55,25 @@ type CutShort = {readonly error: HTTPError; readonly arrived: readonly string[]}
 const linesAt = (
   address: string, {lichessRequests, token, leaving}: Asked
 ): Result.Async<readonly string[], CutShort> => {
-  const lines = store<readonly string[], string>({slice: {initial: [], reduce: (heard, line) => [...heard, line]}});
-  const arrived = (): readonly string[] => lines.state.filter(line => has(line));
+  const taken = store<readonly string[], string>({slice: {initial: [], reduce: (before, line) => [...before, line]}});
+  const arrived = (): readonly string[] => taken.state.filter(line => has(line));
   const {headers} = bearing(token);
   return lichessRequests.ask(() => {
-    const {signal, heard} = patience.runsOutInSilence(patience.whenStaying, leaving);
-    return http.lines(address, line => {
-      heard();
-      lines.dispatch(line);
-    }, {headers: {...headers, accept: 'application/x-ndjson'}, signal});
+    const {signal, whileListening} = patience.runsOutInSilence(patience.whenStaying, leaving);
+    return http.body(address, {headers: {...headers, accept: 'application/x-ndjson'}, signal})
+      .mBind(bodyLines.each(whileListening(taken.dispatch)));
   }).map(arrived).or(error => asyncFailure({error, arrived: arrived()}));
 };
 
 const friendIn = (line: string): Maybe<Friend> =>
   keptJson.readBy(writtenPlayer.shape)(line).map(writtenPlayer.read);
 
-const friendsIn = (lines: readonly string[]): readonly Friend[] =>
-  lines.flatMap(line => friendIn(line).map((friend): readonly Friend[] => [friend]).orElse([]));
+const friendsIn = (written: readonly string[]): readonly Friend[] =>
+  written.flatMap(line => friendIn(line).map((friend): readonly Friend[] => [friend]).orElse([]));
 
 const list = (asked: Asked): Result.Async<FriendsListed, WhyNoFriends> =>
   linesAt(`${asked.lichess}/api/rel/following`, asked)
-    .map((lines): FriendsListed => ({friends: friendsIn(lines), isWhole: true}))
+    .map((written): FriendsListed => ({friends: friendsIn(written), isWhole: true}))
     .or(({error, arrived}) => {
       const friends = friendsIn(arrived);
       return has(friends)

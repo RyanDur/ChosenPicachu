@@ -1,7 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
-import {http, HTTPError} from '@transport';
+import {bodyLines, http, HTTPError} from '@transport';
 import {bearing} from './bearing';
 import {Rest} from './minuteOfRest';
 import {OpenStreamChange, openStreamChange} from './openStreamChange';
@@ -44,7 +44,7 @@ const reduce = (connection: Connection, change: OpenStreamChange): Connection =>
   }),
   settled: ({drops}): Connection => unions.caseOf(change, {
     lineHeard: (): Connection => ({type: 'settled', drops: 0}),
-    settled: (): Connection => connection,
+    settled: (): Connection => ({type: 'settled', drops: 0}),
     dropped: (): Connection => ({type: 'opening', drops: drops + 1}),
     finished: (): Connection => ({type: 'finished'})
   }),
@@ -53,6 +53,12 @@ const reduce = (connection: Connection, change: OpenStreamChange): Connection =>
 
 // Lichess sends an empty line about every seven seconds, "to prevent the client and proxies from closing the stream"
 const silenceInMilliseconds = 20_000;
+
+const changeAfter: Record<Heard, OpenStreamChange> = {
+  settles: openStreamChange.settled(),
+  'goes on': openStreamChange.lineHeard(),
+  ends: openStreamChange.finished()
+};
 
 const firstWaitInMilliseconds = 1000;
 
@@ -68,16 +74,11 @@ const listen = <Refusal>(
   const lettingGo = new AbortController();
   const isFinished = (): boolean => unions.someCaseOf(connection.state, {finished: (): boolean => true}).orElse(false);
 
-  const letsGo = (): void => {
-    connection.dispatch(openStreamChange.finished());
-    lettingGo.abort();
-  };
+  connection.subscribe(() => {
+    if (isFinished()) lettingGo.abort();
+  });
 
-  const answers: Record<Heard, () => void> = {
-    settles: () => connection.dispatch(openStreamChange.settled()),
-    'goes on': () => undefined,
-    ends: letsGo
-  };
+  const letsGo = (): void => connection.dispatch(openStreamChange.finished());
 
   const rests = (): void => {
     behind('busy');
@@ -105,13 +106,9 @@ const listen = <Refusal>(
   const opens = (): void => {
     if (isFinished()) return;
     if (rest.isOn()) return rests();
-    const {signal, heard} = patience.runsOutInSilence(silenceInMilliseconds, lettingGo.signal);
-    http.lines(address, line => {
-      if (isFinished()) return;
-      connection.dispatch(openStreamChange.lineHeard());
-      heard();
-      answers[hears(line)]();
-    }, {...bearing(token), signal})
+    const {signal, whileListening} = patience.runsOutInSilence(silenceInMilliseconds, lettingGo.signal);
+    http.body(address, {...bearing(token), signal})
+      .mBind(bodyLines.each(whileListening(line => connection.dispatch(changeAfter[hears(line)]))))
       .onSuccess(() => dropped(HTTPError.NETWORK_ERROR))
       .onFailure(dropped);
   };

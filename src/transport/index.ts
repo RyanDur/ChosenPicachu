@@ -1,3 +1,4 @@
+export {bodyLines} from './bodyLines';
 export {decoded} from './decoded';
 export type {SessionEntries, Environment, SessionEntry, Workers} from './environment';
 export {environment} from './environment';
