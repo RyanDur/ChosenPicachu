@@ -1,4 +1,5 @@
 import type {Page} from '@playwright/test';
+import {empty} from '@ryandur/sand';
 import {boxOf} from './box';
 
 export const waysCompared = (page: Page) => {
@@ -12,6 +13,7 @@ export const waysCompared = (page: Page) => {
     },
     sentencesStart: async (name: string): Promise<number> => {
       const boxes = await Promise.all((await way(name).getByRole('cell').all()).map(cell => boxOf(cell)));
+      if (empty(boxes)) throw new Error(`no sentences stand beside ${name}`);
       return Math.min(...boxes.map(({y}) => y));
     }
   };
