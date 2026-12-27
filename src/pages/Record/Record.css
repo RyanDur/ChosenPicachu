@@ -169,8 +169,11 @@
     .moments-of-a-year .moment > * {
       grid-column: 1;
       grid-row: auto;
-      justify-self: start;
       padding-inline-start: 0;
+    }
+
+    .moments-of-a-year .month {
+      justify-self: start;
     }
 
     .moments-of-a-year .moment-heading {
@@ -193,8 +196,12 @@
     .moment > * {
       grid-column: 1;
       grid-row: auto;
-      justify-self: start;
       padding-inline-start: 0;
+    }
+
+    .year,
+    .month {
+      justify-self: start;
     }
 
     .moment-title::before,

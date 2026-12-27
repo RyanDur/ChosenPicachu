@@ -35,5 +35,6 @@ export const recordPage = (page: Page) => ({
   opensTheResearch: (): Promise<void> => researchFoldOn(page).getByRole('heading', {name: 'The research'}).click(),
   structureResearch: page.getByRole('region', {name: 'structure research', exact: true}),
   fullerStoryOf: (story: Locator): Locator => story.getByText('the fuller story'),
+  fullerStoryTold: (moment: Locator): Locator => moment.getByText(/^Style sheets were older than CSS\./),
   storyTold: (story: Locator): Locator => story.getByRole('paragraph').first()
 });
