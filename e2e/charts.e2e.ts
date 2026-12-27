@@ -90,11 +90,15 @@ test('two quick presses of Delete remove two charts, and neither comes back', as
   await expect(page).toHaveURL(/\?demos-charts=pressure,pie$/);
 });
 
-test('deleting a chart the reader has scrolled out of view brings the next one into view', async ({page}) => {
-  const charts = chartsPage(page);
+const fourChartsInAShortWindow = async (page: Page): Promise<void> => {
   await page.setViewportSize({width: 1280, height: 800});
   await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pressure,pie');
   await siteFrame(page).hydrated();
+};
+
+test('deleting a chart the reader has scrolled out of view brings the next one into view', async ({page}) => {
+  const charts = chartsPage(page);
+  await fourChartsInAShortWindow(page);
   await charts.doorway('Price line').focus();
   await wheel.away(page, {
     points: () => page.mouse.move(640, 700),
@@ -109,6 +113,46 @@ test('deleting a chart the reader has scrolled out of view brings the next one i
   await expect(charts.doorway('Candles')).toBeFocused();
   await scrolling.documentAtRest(page);
   expect(await siteBars(page).cover(charts.doorway('Candles'))).toBe(false);
+});
+
+test('a chart moved down by an arrow key is still in view, with the focus on its link', async ({page}) => {
+  const charts = chartsPage(page);
+  await fourChartsInAShortWindow(page);
+  await charts.doorway('Candles').focus();
+
+  await page.keyboard.press('ArrowDown');
+
+  await expect(charts.report).toHaveText('Candles moved to 3 of 4');
+  await expect(charts.doorway('Candles')).toBeFocused();
+  await scrolling.documentAtRest(page);
+  expect(await siteBars(page).cover(charts.doorway('Candles'))).toBe(false);
+});
+
+test('a chart moved up by an arrow key is still in view, with the focus on its link', async ({page}) => {
+  const charts = chartsPage(page);
+  await fourChartsInAShortWindow(page);
+  await charts.doorway('Candles').focus();
+
+  await page.keyboard.press('ArrowUp');
+
+  await expect(charts.report).toHaveText('Candles moved to 1 of 4');
+  await expect(charts.doorway('Candles')).toBeFocused();
+  await scrolling.documentAtRest(page);
+  expect(await siteBars(page).cover(charts.doorway('Candles'))).toBe(false);
+});
+
+test('deleting a chart just moved by an arrow key leaves the next chart in view', async ({page}) => {
+  const charts = chartsPage(page);
+  await fourChartsInAShortWindow(page);
+  await charts.doorway('Candles').focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(charts.report).toHaveText('Candles moved to 3 of 4');
+
+  await page.keyboard.press('Delete');
+
+  await expect(charts.doorway('Pie')).toBeFocused();
+  await scrolling.documentAtRest(page);
+  expect(await siteBars(page).cover(charts.doorway('Pie'))).toBe(false);
 });
 
 const aPressOpensTheFirstPartBuildingIt = async (

@@ -44,7 +44,11 @@ export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced
   const unlessInMotion = <Args extends readonly unknown[]>(write: (...args: Args) => void) => (...args: Args): void => {
     if (not(chartTravel.inMotion(carry, charts))) write(...args);
   };
-  const movedByKey = unlessInMotion(onMovedByKey);
+  const movedByKey = unlessInMotion((from: number, to: number, chart: HTMLElement) => {
+    // a scroll measures the chart where it is drawn
+    flushSync(() => onMovedByKey(from, to));
+    chart.scrollIntoView({block: 'nearest'});
+  });
   const removedByKey = unlessInMotion(onRemoved);
 
   const isArmed = (at: number) => armed.map(gripped => gripped === at).orElse(false);
@@ -90,7 +94,7 @@ export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced
       event.preventDefault();
       const to = Math.min(Math.max(at + (event.key === 'ArrowDown' ? 1 : -1), 0), seats - 1);
       if (to !== at) {
-        movedByKey(at, to);
+        movedByKey(at, to, event.currentTarget);
       }
     }
     if ((event.key === 'Delete' || event.key === 'Backspace') && seats > 1) {
