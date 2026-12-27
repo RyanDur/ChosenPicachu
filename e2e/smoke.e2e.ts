@@ -9,8 +9,8 @@ test('every door the gallery offers hangs art from its museum', async ({page}) =
 
   const offered = await gallery.doors.count();
   expect(offered).toBeGreaterThan(0);
-  for (let door = 0; door < offered; door += 1) {
-    await gallery.doors.nth(door).click();
+  for (let place = 1; place <= offered; place += 1) {
+    await gallery.door(place).click();
 
     await expect(gallery.wall).toHaveCount(8, {timeout: 30_000});
     await expect(gallery.emptyWall).toHaveCount(0);

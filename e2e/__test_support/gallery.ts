@@ -30,6 +30,7 @@ export const galleryPage = (page: Page) => {
   return {
     doors,
     firstDoor: doors.first(),
+    door: (place: number): Locator => doors.nth(place - 1),
     doorTo: (museum: string): Locator => doors.filter({hasText: museum}),
     wall,
     firstPiece: wall.first(),

@@ -53,6 +53,7 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
     shown,
     lastColumn: table.getByRole('columnheader').last(),
     thisHour,
+    tradesThisHour: thisHour.first(),
     numberAt,
     whatAScreenReaderSays: page.getByRole('paragraph').filter({hasText: /^A screen reader says:/}),
     refusal: holder.getByText('The market didn’t answer. Reload to try again.'),
