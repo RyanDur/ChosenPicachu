@@ -105,6 +105,7 @@ describe('the code of the part Widen a column', () => {
       ['components/modifiers.ts', `${onGitHub}/components/modifiers.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['Vanilla/table/handle.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/handle.ts`],
+      ['Vanilla/table/byName.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/byName.ts`],
       ['Vanilla/table/measuredTable.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/measuredTable.ts`],
       ['Vanilla/table/resize.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/resize.ts`],
       ['Vanilla/table/parts.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/parts.ts`],

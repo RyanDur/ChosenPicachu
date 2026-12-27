@@ -232,8 +232,9 @@ export const BehaviorPractice: FC = () =>
     <ul className="practice-list">
       <li className="paragraph">The specs test the core as functions, because it is
         functions. <a className="signpost" href={repository.directory('src/components/DragSortableTable/model/__tests__')}>The
-          specs for the table’s model</a> call its code with no page at all: <code className="monospaced">sorting</code>, <code className="monospaced">shares</code>, <code className="monospaced">measures</code>, <code className="monospaced">survey</code> and <code className="monospaced">tableStore</code>.
-        They run on every pull request that changes code, before it can merge.
+          specs for the table’s model</a> call its code with no page at all: how a sort orders the rows, how the columns
+        share the width, and which neighbor gives way to a drag. They run on every pull request that changes code,
+        before it can merge.
       </li>
       <li className="paragraph">The journeys test the shell, because it touches the world. They drive the tables by
         pointer and by key in three browsers, and check the order a reader sees and the move report a screen reader

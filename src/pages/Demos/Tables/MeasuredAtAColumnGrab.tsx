@@ -1,8 +1,12 @@
 import {FC} from 'react';
+import {useControls} from '../Controls';
 import {ResultNote} from '../Exhibit';
+import {grabLabels} from './grabLabels';
 import {tableTold} from './table-told';
 import {useTableTold} from './useTableTold';
 
-export const MeasuredAtAColumnGrab: FC = () =>
-  <ResultNote className="told" label="Measured at the grab:">{
+export const MeasuredAtAColumnGrab: FC = () => {
+  const {world} = useControls();
+  return <ResultNote className="told" label={grabLabels[world]}>{
     tableTold.said(useTableTold()).measuredOr('nothing yet. Press a header.', ['column'])}</ResultNote>;
+};

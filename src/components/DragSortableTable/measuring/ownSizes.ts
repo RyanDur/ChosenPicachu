@@ -12,7 +12,7 @@ const header = (cell: Element): HeaderSize => {
   };
 };
 
-const width = (control: Element): number => control.getBoundingClientRect().width;
+const width = (part: Element): number => part.getBoundingClientRect().width;
 
 const height = (part: Element): number => part.getBoundingClientRect().height;
 

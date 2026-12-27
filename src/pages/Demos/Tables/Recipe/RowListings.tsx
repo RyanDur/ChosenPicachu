@@ -19,6 +19,7 @@ import arrangementSource from '@components/DragSortableTable/model/arrangement.t
 import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
+import byNamePath from '../Frame/Vanilla/table/byName.ts?path';
 import surveyedTableSource from '../Frame/Vanilla/table/surveyedTable.ts?sample';
 import gripNameSource from '@components/DragSortableTable/model/grip.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
@@ -28,6 +29,7 @@ import rowGripSource from '@components/DragSortableTable/RowGrip.tsx?sample';
 import rowGripCss from '@components/DragSortableTable/RowGrip.css?sample';
 import ownSizesPath from '@components/DragSortableTable/measuring/ownSizes.ts?path';
 import selfMeasuresSource from '@components/DragSortableTable/measuring/selfMeasures.ts?sample';
+import tableMeasuresPath from '@components/DragSortableTable/useTableMeasures.ts?path';
 import selfMeasuredPath from '@components/DragSortableTable/useSelfMeasured.ts?path';
 import rowHeaderSource from '@components/DragSortableTable/RowHeader.tsx?sample';
 import tablePath from '@components/DragSortableTable/Table.tsx?path';
@@ -105,8 +107,9 @@ const sharedPieces = <>
       ...carve.unit(surveySource, 'const rowsTop = ('), lines.blank,
       ...carve.unit(surveySource, 'const rowTop = (')
     ]}/></PieceCode>
-    <PieceNote when={'row runs once for each drag, on pointerdown. The other four run then, and again on every move of '
-      + 'the pointer. stackedLength and sizeOf also run each time an arrow key moves a row.'}>The lift for a
+    <PieceNote when={'row runs once for each drag, on pointerdown. The other four run then, on every move of the '
+      + 'pointer, and each time the held row is drawn again. stackedLength and sizeOf also run when an arrow key moves '
+      + 'a row, and when a column moves.'}>The lift for a
       row. It runs when the pointer goes down on a grip. <code className="monospaced">claim</code>, from
       part {columnPart}, keeps the pointer’s moves coming to the grip wherever the pointer goes. The row is what gets
       carried, so <code className="monospaced">rowTop</code> works out where it stands, from the top of the rows and the
@@ -318,11 +321,13 @@ const sharedCode = [
 ];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, rowGripSource.path, rowHeaderSource.path, selfMeasuredPath, selfMeasuresSource.path,
+  react: [...sharedCode, rowGripSource.path, rowHeaderSource.path, selfMeasuredPath, tableMeasuresPath,
+    selfMeasuresSource.path,
     ownSizesPath, measuresSource.path, tablePath, bodyPath, arrangedRowsTableSource.path,
     inItsWorldPath, rowsKeptSource.path, rowOrderHookPath, rowOrderPath, rowsTraversedPath, reportSource.path,
     rowGripCss.path, sortableCssPath],
-  vanilla: [...sharedCode, ownSizesPath, surveyedTableSource.path, frameGripSource.path, carryPath, eagerSource.path,
+  vanilla: [...sharedCode, ownSizesPath, byNamePath, surveyedTableSource.path,
+    frameGripSource.path, carryPath, eagerSource.path,
     bootSource.path, keyOfLookbackPath,
     frameRowsSource.path, focusPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, inItsWorldPath,
     rowOrderHookPath, rowOrderPath, reportSource.path, rowGripCss.path, sortableCssPath, frameHtml.path]

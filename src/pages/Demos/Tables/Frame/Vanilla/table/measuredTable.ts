@@ -1,16 +1,8 @@
 import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {Measures} from '@components/DragSortableTable/model';
 import {ownSizes} from '@components/DragSortableTable/measuring';
+import {byName} from './byName';
 import {mountedTable} from './table-state';
-
-type ByColumn<Size> = Readonly<Record<string, Size>>;
-
-const byColumn = <Size>(
-  order: readonly string[], headers: readonly HTMLTableCellElement[],
-  sized: (header: HTMLTableCellElement) => Maybe<Size>
-): ByColumn<Size> =>
-  order.reduce<ByColumn<Size>>((sizes, column, at) =>
-    maybe(headers[at]).mBind(sized).map(size => ({...sizes, [column]: size})).orElse(sizes), {});
 
 const widthOf = (controls: readonly Element[]): number =>
   controls.reduce((sum, control) => sum + ownSizes.width(control), 0);
@@ -34,11 +26,11 @@ const rowGripUnder = (table: HTMLTableElement, header: HTMLTableCellElement): Ma
 const of = (table: HTMLTableElement, order: readonly string[]): Measures => {
   const headers = mountedTable.columnHeaders(table);
   return {
-    headers: byColumn(order, headers, header => some(ownSizes.header(header))),
-    controls: byColumn(order, headers, header => some(controls(header))),
-    rowHeaders: byColumn(order, headers, header =>
+    headers: byName(order, headers, header => some(ownSizes.header(header))),
+    controls: byName(order, headers, header => some(controls(header))),
+    rowHeaders: byName(order, headers, header =>
       rowGripUnder(table, header).map(({cell}) => ownSizes.paddingBefore(cell))),
-    rowGrips: byColumn(order, headers, header => rowGripUnder(table, header).map(({grip}) => ownSizes.width(grip)))
+    rowGrips: byName(order, headers, header => rowGripUnder(table, header).map(({grip}) => ownSizes.width(grip)))
   };
 };
 
