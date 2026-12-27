@@ -5,11 +5,21 @@ if ! git fetch -q origin +refs/heads/main:refs/remotes/origin/main 2>/dev/null; 
   exit 0
 fi
 behind=
+unknown=
 while read -r local_ref local_sha remote_ref remote_sha; do
   case $local_sha in *[!0]*) ;; *) continue ;; esac
   case $remote_ref in refs/heads/main) continue ;; refs/heads/*) ;; *) continue ;; esac
-  git merge-base --is-ancestor origin/main "$local_sha" || behind="$behind ${remote_ref#refs/heads/}"
+  git merge-base --is-ancestor refs/remotes/origin/main "$local_sha"
+  case $? in
+    0) ;;
+    1) behind="$behind ${remote_ref#refs/heads/}" ;;
+    *) unknown="$unknown ${remote_ref#refs/heads/}" ;;
+  esac
 done
+if [ -n "$unknown" ]; then
+  echo "Refused: git couldn't compare what this push sends to$unknown with origin/main. Its own message above says why; a shallow clone needs git fetch --unshallow." >&2
+  exit 1
+fi
 [ -z "$behind" ] && exit 0
 echo "Refused: main has moved past what this push sends to$behind. Rebase onto origin/main, then push the fixes with the rebase (AGENTS.md, the up-to-date rule)." >&2
 exit 1
