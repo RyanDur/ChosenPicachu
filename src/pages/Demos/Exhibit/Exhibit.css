@@ -3,11 +3,6 @@
     grid-template-columns: minmax(0, 1fr);
     justify-self: stretch;
 
-    & > .button {
-        justify-self: start;
-        margin: 0 var(--base-x-3) var(--base-x-2);
-    }
-
     & > :has(> .written-in) {
         display: flex;
         flex-wrap: wrap;
@@ -27,7 +22,7 @@
     }
 }
 
-.exhibit > :not(.button, .full-bleed, .little-window) {
+.exhibit > :not(.full-bleed, .little-window) {
     padding: var(--edge-room);
 }
 
