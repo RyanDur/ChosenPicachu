@@ -101,7 +101,6 @@
 
   .app-main {
     grid-area: main;
-    min-width: 0;
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -192,7 +191,7 @@
 
 @media (--window-without-gutters) {
   #root {
-    grid-template-columns: max-content 1fr var(--base-x-16_75);
+    grid-template-columns: max-content minmax(0, 1fr) var(--base-x-16_75);
     grid-template-areas:
       'nav      header filter'
       'nav      main   filter'
@@ -239,7 +238,7 @@
   }
 
   #root {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows:
       var(--base-x-6)
       var(--header-block)
