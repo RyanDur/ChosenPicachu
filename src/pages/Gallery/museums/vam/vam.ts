@@ -60,7 +60,7 @@ export const vam = {
       id: record.systemNumber,
       title: titleOf(record),
       ...maybe(record.images).mBind(images => maybe(images[0]))
-        .map(first => ({picture: {src: iiifImage(`https://framemark.vam.ac.uk/collections/${first}/`, 2000)}})).orElse({}),
+        .map(first => ({picture: {src: iiifImage(`${environment.vamPictures}/${first}/`, 2000)}})).orElse({}),
       ...maybe(record.artistMakerPerson).mBind(makers => maybe(makers[0]))
         .map(maker => artFields.attributed(maker.name.text)).orElse({}),
       altText: titleOf(record)

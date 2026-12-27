@@ -117,6 +117,11 @@ const answers = (request, response) => {
     return send(200, readFileSync(existsSync(sized) ? sized : fallback), 'image/jpeg', false);
   }
 
+  // the recording keeps the V&A's pictures alone, so one of them stands in for the other museums'
+  if (/^\/(harvard|cleveland)-image\//.test(url)) {
+    return send(200, readFileSync(join(fixtures, 'assets', 'vam-0-800.jpg')), 'image/jpeg', false);
+  }
+
   const recorded = recordedAddress(url);
   if (rest.has(recorded)) {
     const {contentType, body} = rest.get(recorded);
