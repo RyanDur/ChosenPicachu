@@ -743,13 +743,15 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
   test('keeps the focus on the search after searching with Enter', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
-    await page.goto('gallery/?gallery-tab=vam');
+    await page.goto('gallery/?gallery-tab=vam&gallery-page=2');
     await siteFrame(page).hydrated();
+    await expect(gallery.count).toHaveText(/^Page 2 of /);
     await gallery.searchField.fill('lilies');
 
     await gallery.searchField.press('Enter');
 
-    await expect(page).toHaveURL(/gallery-search=lilies/);
+    await expect(gallery.count).toHaveText(/^Page 1 of /);
+    await scrolling.twoFramesLater(page);
     await expect(gallery.searchField).toBeFocused();
   });
 
@@ -779,7 +781,8 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await gallery.searchField.fill('');
     await gallery.searchField.press('Enter');
 
-    await expect(page).not.toHaveURL(/gallery-search/);
+    await expect(gallery.count).toHaveText(/^Page 1 of /);
+    await scrolling.twoFramesLater(page);
     await expect(gallery.searchField).toBeFocused();
   });
 
