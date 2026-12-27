@@ -21,7 +21,11 @@ const tablesCard = (page: Page) => {
 
 const columnFrame = (page: Page) => {
   const vanillaFrame = page.getByTitle('the table whose columns move, in vanilla').contentFrame();
-  return {vanillaFrame, vanillaTable: vanillaFrame.getByRole('table')};
+  return {
+    vanillaFrame,
+    vanillaView: vanillaFrame.getByRole('region', {name: 'live aggregations'}),
+    vanillaTable: vanillaFrame.getByRole('table')
+  };
 };
 
 const menuFrame = (page: Page) => {

@@ -76,16 +76,16 @@ for (const stage of tableWorlds.rowPart) {
       await hold.carryTo(table.row(/^this minute/));
       await hold.drop();
 
-      await expect(table.row(/^session/).getByRole('button', {name: 'move row 1', exact: true})).toBeVisible();
+      await expect(table.gripIn(/^session/, 1)).toBeVisible();
     });
 
     test('keeps a moved row where the reader put it while trades keep arriving', async ({page}) => {
       const table = await tableWorlds.opened(page, stage);
       await table.moveRowByKey(5, 'ArrowUp');
       await expect.poll(() => table.rowOrder()).not.toEqual(tradersRows);
-      const tradesBefore = await table.row(/^session/).getByRole('cell').first().textContent();
+      const tradesBefore = await table.tradesIn(/^session/);
 
-      await expect.poll(() => table.row(/^session/).getByRole('cell').first().textContent()).not.toBe(tradesBefore);
+      await expect.poll(() => table.tradesIn(/^session/)).not.toBe(tradesBefore);
 
       expect(await table.rowOrder()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour']);
     });
@@ -101,7 +101,7 @@ for (const stage of tableWorlds.rowPart) {
     test('offers no sort menu and no resize handle', async ({page}) => {
       const table = await tableWorlds.opened(page, stage);
 
-      await expect(table.row(/^lookback/).getByRole('button', {name: /^(sort|resize) /})).toHaveCount(0);
+      await expect(table.columnControls()).toHaveCount(0);
     });
 
     test('writes a move into the address', async ({page}) => {
