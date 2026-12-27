@@ -1,6 +1,7 @@
 import type {Locator} from '@playwright/test';
 import {maybe, not} from '@ryandur/sand';
 import type {Box} from './box';
+import {dragReads} from './drag-reads';
 import {inTime} from './inTime';
 import {middleOf} from './middleOf';
 import {assertionPatience} from './patience';
@@ -56,9 +57,13 @@ const whereTheyMeetOn = async (
 const landsOn = (pressed: Locator, position: Point): Promise<boolean> =>
   inTime(pressed.click({trial: true, position, timeout: aPressLandsWithin}));
 
-// a trial click that something covers scrolls and tries again, which can slide the target out from under it
-const takesAPressWhereAllMeet = async (pressed: Locator, meeting: Locator[]): Promise<boolean> => {
+// a trial click that something covers scrolls and tries again, which can slide the target out from under it; it
+// leaves a box that is only partly in view where it is, so its first try can press below the window
+const takesAPressWhereAllMeet = async (
+  pressed: Locator, meeting: Locator[], centered = pressed
+): Promise<boolean> => {
   await siteFrame(pressed.page()).hydrated();
+  await dragReads.centeredInView(centered);
   const position = await whereTheyMeetOn(pressed, meeting);
   if (position === 'not drawn yet' || not(await landsOn(pressed, position))) return false;
   const after = await whereTheyMeetOn(pressed, meeting);

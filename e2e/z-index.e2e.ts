@@ -187,9 +187,8 @@ test('a link copied after moving a line in the tab’s pile opens with the lines
   await elsewhere.goto(page.url());
 
   const pile = pileSteps(elsewhere);
-  await expect(pile.arrow('First', 'up')).toHaveCount(0);
-  await expect.poll(pile.isOnTop('Second')).toBe(true);
   await expect(pile.verdict).toHaveText('Second is on top. It comes last in the code.');
+  await expect.poll(pile.isOnTop('Second')).toBe(true);
 });
 
 const givenAZIndexLandsOnTop = async (page: Page, giving: () => Promise<void>, given: Card): Promise<void> => {

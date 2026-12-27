@@ -28,8 +28,8 @@ export const bannerAtTheEdge = (page: Page) => {
       await littlePage.focus();
     },
     takesAPressWhereCardTwoMeetsTheBanner: (pressed: Drawn) => (): Promise<boolean> =>
-      drawingReads.takesAPressWhereAllMeet(drawn[pressed], [banner, cardTwo]),
+      drawingReads.takesAPressWhereAllMeet(drawn[pressed], [banner, cardTwo], littlePage),
     takesAPressAtTheBannersEnd: (pressed: Drawn) => (): Promise<boolean> =>
-      drawingReads.takesAPressWhereAllMeet(drawn[pressed], [dismiss])
+      drawingReads.takesAPressWhereAllMeet(drawn[pressed], [dismiss], littlePage)
   };
 };
