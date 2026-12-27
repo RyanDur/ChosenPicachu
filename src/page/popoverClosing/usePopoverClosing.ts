@@ -62,6 +62,6 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
       dispatch(newState === 'open' ? popoverStanding.opened({element: currentTarget}) : popoverStanding.closed());
     },
     ref,
-    isLeaving: popover.type === 'leaving'
+    isLeaving: popoverStanding.isLeaving(popover)
   };
 };
