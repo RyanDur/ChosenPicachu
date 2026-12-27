@@ -1,7 +1,7 @@
-import {RefCallback, ToggleEvent, useCallback, useEffect, useEffectEvent, useState} from 'react';
+import {RefCallback, ToggleEvent, useCallback, useEffect, useEffectEvent, useReducer} from 'react';
 import {maybe, not} from '@ryandur/sand';
-import {unions} from '@components/unions';
 import {phoneLayout, usePage} from '../thePage';
+import {popoverStanding} from './popoverStanding';
 import {popovers} from './popovers';
 
 type Closing = {readonly pastAPhone?: boolean; readonly leavesBehind?: () => void};
@@ -12,11 +12,6 @@ type ClosesWithHistory = {
   readonly isLeaving: boolean;
 };
 
-type Popover =
-  | {readonly type: 'foundOpen'; readonly element: HTMLElement}
-  | {readonly type: 'open'; readonly element: HTMLElement}
-  | {readonly type: 'leaving'; readonly element: HTMLElement};
-
 const noLayoutHeard = (): void => undefined;
 
 // Back and Forward through history leave a popover open, and CSS can't close one when its query stops matching;
@@ -24,15 +19,13 @@ const noLayoutHeard = (): void => undefined;
 // Hiding gives the focus back to the popover's invoker only from inside it, so what it leaves behind is drawn after
 export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = {}): ClosesWithHistory => {
   const page = usePage();
-  const [popover, becomes] = useState<Popover>();
-  const startsLeaving = (element: HTMLElement): void => becomes({type: 'leaving', element});
+  const [popover, dispatch] = useReducer(popoverStanding.reduce, popoverStanding.initial);
   const leftBehind = useEffectEvent((): void => {
     maybe(leavesBehind).map(left => left());
   });
-  const open = maybe(popover)
-    .mBind(shown => unions.someCaseOf(shown, {open: ({element}): HTMLElement => element})).orElse(undefined);
+  const open = popoverStanding.whenOpen(popover).orElse(undefined);
   useEffect(() => maybe(open).map(element => {
-    const close = (): void => startsLeaving(element);
+    const close = (): void => dispatch(popoverStanding.sentAway({element}));
     const layout = phoneLayout(page);
     page.addEventListener('popstate', close);
     const stopsHearingTheLayout = pastAPhone ? layout.changes(() => {
@@ -44,33 +37,31 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = 
     };
   }).orElse(undefined), [open, page, pastAPhone]);
   useEffect(() => {
-    maybe(popover).mBind(shown => unions.someCaseOf(shown, {foundOpen: ({element}): HTMLElement => element}))
-      .map(element => pastAPhone && not(phoneLayout(page).isOn())
-        ? startsLeaving(element)
-        : becomes({type: 'open', element}));
+    popoverStanding.whenFoundOpen(popover).map(element => dispatch(pastAPhone && not(phoneLayout(page).isOn())
+      ? popoverStanding.sentAway({element})
+      : popoverStanding.opened({element})));
   }, [popover, page, pastAPhone]);
   useEffect(() => {
-    maybe(popover).mBind(shown => unions.someCaseOf(shown, {leaving: ({element}): HTMLElement => element}))
-      .map(element => {
-        element.hidePopover();
-        leftBehind();
-        becomes(undefined);
-      });
+    popoverStanding.whenLeaving(popover).map(element => {
+      element.hidePopover();
+      leftBehind();
+      dispatch(popoverStanding.closed());
+    });
   }, [popover]);
   // a popover opened before hydration fired its toggle before React could hear it, and the view may have left a phone's
   // width while no one listened
   const ref = useCallback((element: HTMLElement | null): void => {
     maybe(element).map(drawn => {
-      if (popovers.isOpen(drawn)) becomes({type: 'foundOpen', element: drawn});
+      if (popovers.isOpen(drawn)) dispatch(popoverStanding.found({element: drawn}));
     });
   }, []);
   return {
     // React hands a popover's toggle to every popover around it too
     onBeforeToggle: ({newState, target, currentTarget, defaultPrevented}) => {
       if (target !== currentTarget || defaultPrevented) return;
-      becomes(newState === 'open' ? {type: 'open', element: currentTarget} : undefined);
+      dispatch(newState === 'open' ? popoverStanding.opened({element: currentTarget}) : popoverStanding.closed());
     },
     ref,
-    isLeaving: maybe(popover).mBind(shown => unions.someCaseOf(shown, {leaving: (): boolean => true})).orElse(false)
+    isLeaving: popover.type === 'leaving'
   };
 };
