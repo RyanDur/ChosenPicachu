@@ -1,4 +1,11 @@
 import type {Locator, Page} from '@playwright/test';
+import {boxOf} from './box';
+import {wheel} from './wheel';
+
+const footOf = async (locator: Locator): Promise<number> => {
+  const {y, height} = await boxOf(locator);
+  return y + height;
+};
 
 export const feedbackOn = (page: Page) => {
   const dialog = page.getByRole('dialog', {name: 'Feedback'});
@@ -6,10 +13,11 @@ export const feedbackOn = (page: Page) => {
   const status = dialog.getByRole('status');
   const sent = page.getByRole('paragraph').filter({has: open}).getByRole('status');
   const onGitHub = (told: Locator): Locator => told.getByRole('link', {name: 'Read it on GitHub'});
-  const scrollsToTheFoot = async (): Promise<void> => {
-    await dialog.hover();
-    await page.mouse.wheel(0, 2000);
-  };
+  const sendOrCancel = dialog.getByRole('group', {name: 'Send or cancel'});
+  const scrollsToTheFoot = (): Promise<void> => wheel.away(page, {
+    points: () => dialog.hover(),
+    stillToScroll: async () => await footOf(sendOrCancel) - await footOf(dialog)
+  });
   return {
     scrollsToTheFoot,
     open,

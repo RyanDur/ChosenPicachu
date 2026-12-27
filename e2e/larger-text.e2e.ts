@@ -58,7 +58,7 @@ test('a reader whose browser text is half again as large scrolls down to Send in
 
   await feedback.scrollsToTheFoot();
 
-  await expect(feedback.send).toBeInViewport({ratio: 0.99});
+  await expect(feedback.send).toBeInViewport({ratio: 1});
   await feedback.send.click();
   await expect(feedback.noteOnGitHub).toBeVisible();
 });
@@ -74,7 +74,7 @@ test('a reader whose browser text is half again as large scrolls down to Send in
 
   await feedback.scrollsToTheFoot();
 
-  await expect(feedback.send).toBeInViewport({ratio: 0.99});
+  await expect(feedback.send).toBeInViewport({ratio: 1});
   await feedback.send.click();
   await expect(feedback.noteOnGitHub).toBeVisible();
 });
