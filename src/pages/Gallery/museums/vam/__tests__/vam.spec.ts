@@ -7,10 +7,12 @@ import {
   vamArtResponse,
   vamPieceResponse
 } from '@pages/Gallery/__test_support/fixtures';
-import {setupVAMAllArtResponse, setupVAMOptionsResponse} from '@pages/Gallery/__test_support';
+import {requestsAsked, setupVAMAllArtResponse, setupVAMOptionsResponse} from '@pages/Gallery/__test_support';
 import {art} from '@pages/Gallery/museums';
 import {Source} from '@pages/Gallery/source';
 import {faker} from '@faker-js/faker';
+
+const wordsAsked = () => requestsAsked(address => address.searchParams.get('q'));
 
 const wallOf = (work: {_primaryTitle: string; objectType?: string}) =>
   JSON.stringify({...vamArtResponse, records: [{...vamArtResponse.records[0], ...work}]});
@@ -111,6 +113,77 @@ describe('VAM as a source of art', () => {
       const actual = await art.getAll({page: 1, size: 8, search: 'rock & roll', source: Source.VAM}).orNull();
 
       expect(actual).toEqual(fromVAMArt);
+    });
+
+    // api.vam.ac.uk/v2/objects/search?q="Charles+Kemble+as+Romeo"&page=2&images_exist=true, read 2026-12-27
+    test('asks VAM once for a page past the end of the works found', async () => {
+      const asked = wordsAsked();
+      anyRequestRespondsWith(JSON.stringify({info: {record_count: 7, pages: 0, page_size: 8}, records: []}));
+
+      await art.getAll({page: 3, size: 8, search: 'romeo', source: Source.VAM}).orNull();
+
+      expect(asked).toEqual(['romeo']);
+    });
+  });
+
+  // api.vam.ac.uk/v2/objects/search?q=Charles+Kemble+as+Romeo&images_exist=true counts 0 works, and 7 with the words in
+  // quotation marks, read 2026-12-27
+  describe('a search VAM counts no works for', () => {
+    const words = 'Charles Kemble as Romeo';
+    const inQuotes = `"${words}"`;
+    const noWorks = {info: {record_count: 0, pages: 0, page_size: 8}, records: []};
+
+    test('gives the works it finds with the words in quotation marks', async () => {
+      setupVAMAllArtResponse(noWorks, {limit: 8, page: 1, search: words});
+      setupVAMAllArtResponse(vamArtResponse, {limit: 8, page: 1, search: inQuotes});
+
+      const actual = await art.getAll({page: 1, size: 8, search: words, source: Source.VAM}).orNull();
+
+      expect(actual).toEqual(fromVAMArt);
+    });
+
+    test('gives the second page of the works it finds in quotation marks', async () => {
+      setupVAMAllArtResponse(noWorks, {limit: 8, page: 2, search: words});
+      setupVAMAllArtResponse(vamArtResponse, {limit: 8, page: 2, search: inQuotes});
+
+      const actual = await art.getAll({page: 2, size: 8, search: words, source: Source.VAM}).orNull();
+
+      expect(actual).toEqual(fromVAMArt);
+    });
+
+    test('says there are none when it finds none in quotation marks either', async () => {
+      setupVAMAllArtResponse(noWorks, {limit: 8, page: 1, search: words});
+      setupVAMAllArtResponse(noWorks, {limit: 8, page: 1, search: inQuotes});
+
+      const actual = await art.getAll({page: 1, size: 8, search: words, source: Source.VAM}).orNull();
+
+      expect(actual).toEqual({pagination: {total: 0, limit: 8, totalPages: 0}, pieces: []});
+    });
+
+    test('is asked for once when it holds only a space', async () => {
+      const asked = wordsAsked();
+      anyRequestRespondsWith(JSON.stringify(noWorks));
+
+      await art.getAll({page: 1, size: 8, search: ' ', source: Source.VAM}).orNull();
+
+      expect(asked).toEqual([' ']);
+    });
+
+    test('fails when VAM refuses the words in quotation marks', async () => {
+      setupVAMAllArtResponse(noWorks, {limit: 8, page: 1, search: words});
+
+      const actual = await art.getAll({page: 1, size: 8, search: words, source: Source.VAM}).value;
+
+      expect(actual.isSuccess).toBe(false);
+    });
+
+    test('is asked for once when the reader typed a quotation mark', async () => {
+      const asked = wordsAsked();
+      anyRequestRespondsWith(JSON.stringify(noWorks));
+
+      await art.getAll({page: 1, size: 8, search: inQuotes, source: Source.VAM}).orNull();
+
+      expect(asked).toEqual([inQuotes]);
     });
   });
 

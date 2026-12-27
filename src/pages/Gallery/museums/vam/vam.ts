@@ -5,7 +5,7 @@ import {
   vamSchema
 } from '@pages/Gallery/museums/vam/types';
 import {limits} from '@pages/Gallery/limits';
-import {has, maybe} from '@ryandur/sand';
+import {asyncSuccess, has, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {environment, queryString} from '@transport';
 import {AllArt, Art, Door, SearchOptions} from '@pages/Gallery/museums/types';
 import {decoded} from '@transport';
@@ -40,15 +40,27 @@ const vamRecordToArt = (record: VAMSearchRecord): Art => ({
 
 const tipuSultan = '2009BY1329';
 
+const worksFound = ({page, search, size = limits.record}: GetAllArtRequest) => http
+  .get(`${environment.vamDomain}/objects/search${queryString.from({
+    q: search,
+    page,
+    page_size: size,
+    images_exist: true
+  })}`, {cache: 'force-cache'})
+  .mBind(decoded.by(vamSchema.allArt));
+
+const inQuotationMarks = (words: string): Maybe<string> =>
+  words.includes('"') || words.trim() === '' ? nothing() : some(`"${words}"`);
+
+// the V&A counts no works for some of its own titles, such as "Charles Kemble as Romeo", outside quotation marks
+const askedInQuotationMarks = (request: GetAllArtRequest, noWorks: VAMAllArtResponse) => maybe(request.search)
+  .mBind(inQuotationMarks)
+  .map(search => worksFound({...request, search}))
+  .orElse(asyncSuccess(noWorks));
+
 export const vam = {
-  allArt: ({page, search, size = limits.record}: GetAllArtRequest) => http
-    .get(`${environment.vamDomain}/objects/search${queryString.from({
-      q: search,
-      page,
-      page_size: size,
-      images_exist: true
-    })}`, {cache: 'force-cache'})
-    .mBind(decoded.by(vamSchema.allArt))
+  allArt: (request: GetAllArtRequest) => worksFound(request)
+    .mBind(answer => answer.info.record_count === 0 ? askedInQuotationMarks(request, answer) : asyncSuccess(answer))
     .map(({info, records}: VAMAllArtResponse): AllArt => ({
       pagination: {
         total: info.record_count,
