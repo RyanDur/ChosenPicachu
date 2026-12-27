@@ -61,3 +61,13 @@ test('the button says the details are expanded while they show, and collapsed wh
 
   await expect(chessGame.offerToShowDetails(page, {expanded: false})).toBeVisible();
 });
+
+test('two players who hide the details on a small phone held sideways read both sides’ names whole', async ({page}) => {
+  await page.setViewportSize({width: 640, height: 320});
+  await openAChessGame(page);
+
+  await chessGame.hidesTheDetails(page);
+
+  await expect(chessGame.nameOfASide(page, 'White')).toBeInViewport({ratio: 1});
+  await expect(chessGame.nameOfASide(page, 'Black')).toBeInViewport({ratio: 1});
+});

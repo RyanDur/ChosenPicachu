@@ -47,6 +47,8 @@ export const chessGame = {
   saysOfAMissingGame: (page: Page): Locator => page.getByText('That game is not kept in this browser.'),
   announced: (page: Page): Locator => region(page).getByRole('status'),
   sides: (page: Page): Locator => page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'),
+  nameOfASide: (page: Page, name: 'White' | 'Black'): Locator =>
+    page.getByRole('list', {name: 'The two sides'}).getByText(name),
   offerToHideDetails,
   offerToShowDetails,
   hidesTheDetails: (page: Page): Promise<void> => offerToHideDetails(page).click(),
