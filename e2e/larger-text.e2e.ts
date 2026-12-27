@@ -352,3 +352,15 @@ test('a reader whose browser text is half again as large sets the chess clock on
   const unit = await boxOf(chessDashboard.startingUnit(page), 'the number has no unit');
   expect(unit.y).toBeGreaterThanOrEqual(number.y + number.height);
 });
+
+test('a reader whose browser text is half again as large meets a postal code’s label that takes more lines on a small phone', async ({page}) => {
+  const label = usersPage(page).homePostalLabel;
+  await page.setViewportSize({width: 440, height: 500});
+  await page.goto('users/');
+  await siteFrame(page).hydrated();
+  const {height: onOneLine} = await boxOf(label, 'the postal code has no label');
+
+  await page.setViewportSize(smallPhone);
+
+  await expect.poll(async () => (await boxOf(label, 'the postal code has no label')).height).toBeGreaterThan(onOneLine);
+});

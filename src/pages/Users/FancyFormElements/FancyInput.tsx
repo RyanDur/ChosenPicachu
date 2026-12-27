@@ -34,7 +34,7 @@ export const FancyInput: FC<PropsWithChildren<FancyInputProps>> = (
   'soft-cornered',
   className
 )}>
-  <span className={classes.of('fancy-title', 'ellipsis', 'bold', 'card-banded', required && 'alarm-starred', labelClass)}>{children}</span>
+  <span className={classes.of('fancy-title', 'bold', 'card-banded', required && 'alarm-starred', labelClass)}>{children}</span>
   <input className={classes.of('fancy-text', 'writable', 'soft-cornered', 'lifted', 'raisable', inputClass)}
     pattern={pattern}
     placeholder={type === 'date' ? undefined : ' '}
