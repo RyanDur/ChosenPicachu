@@ -73,25 +73,27 @@ const rowHeaderLook = `row-header cell ${cellNeedsLook}`;
 const sketchName = 'The sketch: periods down the side, measures across the top';
 
 const Sketch: FC = () =>
-  <table className="sketched fancy-table">
-    <caption className="off-screen">{sketchName}</caption>
-    <thead>
-      <tr className="row">
-        <th className={headerLook} scope="col">lookback</th>
-        {measures.map(measure =>
-          <th className={`sketched-measure ${headerLook}`} scope="col" key={measure}><span
-            className="sketched-name">{measure}</span></th>)}
-      </tr>
-    </thead>
-    <tbody className="body">
-      {lookbacks.map(lookback =>
-        <tr className="row" key={lookback}>
-          <th className={`sketched-lookback ${rowHeaderLook}`} scope="row"><span className="grip"
-            aria-hidden="true">=</span>{lookback}</th>
-          {measures.map(measure => <td className={cellLook} key={measure}/>)}
-        </tr>)}
-    </tbody>
-  </table>;
+  <section aria-label="the sketch" className="sketch full-bleed bottom-rounded-corners focus-ringed" tabIndex={0}>
+    <table className="sketched fancy-table">
+      <caption className="off-screen">{sketchName}</caption>
+      <thead>
+        <tr className="row">
+          <th className={headerLook} scope="col">lookback</th>
+          {measures.map(measure =>
+            <th className={`sketched-measure ${headerLook}`} scope="col" key={measure}><span
+              className="sketched-name">{measure}</span></th>)}
+        </tr>
+      </thead>
+      <tbody className="body">
+        {lookbacks.map(lookback =>
+          <tr className="row" key={lookback}>
+            <th className={`sketched-lookback ${rowHeaderLook}`} scope="row"><span className="grip"
+              aria-hidden="true">=</span>{lookback}</th>
+            {measures.map(measure => <td className={cellLook} key={measure}/>)}
+          </tr>)}
+      </tbody>
+    </table>
+  </section>;
 
 export const DesignAsk: FC = () => {
   const settledId = useId();
