@@ -1,11 +1,11 @@
 import {TestApp} from '@__test_support/TestApp';
 import {anyRequestRespondsWith} from '@__test_support/server';
 import {render, waitFor} from '@testing-library/react';
-import {HTTPError} from '@transport';
+import {environment, HTTPError} from '@transport';
 import {Paths} from '@navigation';
 import {Source} from '@pages/Gallery/source';
-import {heldAICArtPieceResponse, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
-import {anAICPieceResponse, harvardPiece, harvardPieceResponse} from '@pages/Gallery/__test_support/fixtures';
+import {heldAICArtPieceResponse, requestsAsked, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
+import {anAICPieceResponse, fromVAMToPiece, harvardPiece, harvardPieceResponse, vamPieceResponse} from '@pages/Gallery/__test_support/fixtures';
 import {piecePage} from '@pages/Gallery/ArtPiece/__test_support';
 import {searchPage} from '@pages/Gallery/Search/__test_support';
 import {appAddress} from '@__test_support/address';
@@ -54,6 +54,16 @@ describe('viewing a piece', () => {
     render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}`}/>);
 
     expect(await piecePage.artistAppears(pieceResponse.data.artist_display)).toBeInTheDocument();
+  });
+
+  test('a piece opened from another museum is never asked of the Art Institute', async () => {
+    const asked = requestsAsked(({href}) => href.startsWith(environment.aicDomain) ? href : null);
+    anyRequestRespondsWith(JSON.stringify(vamPieceResponse));
+
+    render(<TestApp at={`${Paths.artGallery}${fromVAMToPiece.id}?gallery-tab=${Source.VAM}`}/>);
+
+    await waitFor(() => expect(piecePage.title()).toHaveTextContent(fromVAMToPiece.title));
+    expect(asked).toEqual([]);
   });
 
   test('a piece saved with the old name for its museum opens from that museum, and reads with the new name', async () => {
