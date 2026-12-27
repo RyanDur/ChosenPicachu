@@ -1,4 +1,5 @@
 .dead-zone {
   --drawn-width: 480px;
   --widest-drawing: var(--base-x-60);
+  --largest-drawn-words: 27px;
 }
