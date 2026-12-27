@@ -302,11 +302,6 @@ const lookupsWithAReason = [
   'src/pages/Gallery/Settings/GallerySettingsPopover.tsx'
 ];
 
-// the 2026-12-25 React-behavior pass: the site's code that still finds an element by a lookup or a walk through the
-// page, which the pass rebuilds with the element's own handler, state or context, or an allowed ref (Ryan, 2026-12-25,
-// "we should not have to use dom methods in react elements")
-const owedReactLookups = [];
-
 const oldWayExhibits = [
   'src/pages/Demos/Accordions/ExclusiveAccordion.tsx', 'src/pages/Demos/Accordions/InclusiveAccordion.tsx'
 ];
@@ -559,7 +554,7 @@ module.exports = [
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: [...specsAndTheirSupport, ...vanilla, ...lookupsWithAReason, ...owedReactLookups],
+    ignores: [...specsAndTheirSupport, ...vanilla, ...lookupsWithAReason],
     plugins: {elements},
     rules: {'elements/no-lookups-in-react': 'error'}
   },
