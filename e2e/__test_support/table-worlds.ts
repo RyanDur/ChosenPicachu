@@ -14,7 +14,7 @@ const tablesCard = (page: Page) => {
     card,
     vanillaFrameShown,
     vanillaFrame,
-    couldNotBeAssembled: page.getByRole('alert'),
+    couldNotBeAssembled: page.getByRole('alert').filter({hasText: 'the table could not be assembled'}),
     ownTables: card.getByRole('table'),
     vanillaTable: vanillaFrame.getByRole('table')
   };

@@ -157,8 +157,8 @@ const tab = (page: Page) => {
   };
 };
 
-const rememberedFolds = (page: Page): Locator =>
-  page.getByRole('region', {name: /and a known height$/}).getByRole('radio');
+const firstRememberedFold = (page: Page): Locator =>
+  page.getByRole('region', {name: /and a known height$/}).getByRole('radio').first();
 
 const rememberedFoldLabels = (page: Page): Promise<string[]> => pillSwitch(page, 'folds').names();
 
@@ -204,7 +204,7 @@ export const accordions = {
   boxOn: (fold: Locator): Locator => fold.getByRole('checkbox'),
   tab,
   plainFold,
-  rememberedFolds,
+  firstRememberedFold,
   rememberedFoldLabels,
   textBelow
 };
