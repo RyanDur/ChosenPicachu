@@ -8,7 +8,7 @@ const plural = (count, word) => `${count} ${count === 1 ? word : `${word}s`}`;
 /**
  * Reads the findings from the review's structured output: the action's `structured_output`, or the result message
  * that `claude --print --output-format json` writes, which carries it as `structured_output`.
- * A review that posted comments and lists nothing is refused, since the verdict reads only the list.
+ * A review that posted more comments than it lists findings is refused, since the verdict reads only the list.
  * @param {string} answer
  * @param {{posted?: number}} [review]
  */
@@ -18,8 +18,8 @@ export const findingsIn = (answer, {posted = 0} = {}) => {
   if (not(Array.isArray(findings))) {
     throw new Error('the review answered without a findings list');
   }
-  if (empty(findings) && posted > 0) {
-    throw new Error(`the review posted ${plural(posted, 'comment')} and listed no findings`);
+  if (posted > findings.length) {
+    throw new Error(`the review posted ${plural(posted, 'comment')} and listed ${plural(findings.length, 'finding')}`);
   }
   return findings;
 };

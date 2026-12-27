@@ -37,7 +37,12 @@ describe('the findings Claude Code\'s review answers with', () => {
 
   test('should refuse an empty list from a review that posted comments', () => {
     expect(() => findingsIn(answered([]), {posted: 5}))
-      .toThrow('the review posted 5 comments and listed no findings');
+      .toThrow('the review posted 5 comments and listed 0 findings');
+  });
+
+  test('should refuse a list shorter than the comments the review posted', () => {
+    expect(() => findingsIn(answered([note]), {posted: 5}))
+      .toThrow('the review posted 5 comments and listed 1 finding');
   });
 
   test('should read the findings of a review that posted a comment and listed it', () => {
