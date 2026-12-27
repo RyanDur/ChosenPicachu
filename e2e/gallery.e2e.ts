@@ -968,6 +968,19 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toHaveValue('2');
   });
 
+  test('keeps a page typed and never sent in the page field after the pager moves, with the count naming the page shown', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('gallery/?gallery-tab=vam&gallery-page=3');
+    await siteFrame(page).hydrated();
+    await gallery.pageNumber.fill('9');
+
+    await gallery.nextPage.click();
+
+    await expect(gallery.count).toHaveText(/^Page 4 of /);
+    await expect(gallery.pageNumber).toHaveValue('9');
+  });
+
   test('shows the page the pager moved to in the page field, after a page sent with Enter', async ({page}) => {
     const gallery = await pageThreeSentFromPageTwo(page);
 
