@@ -7,6 +7,14 @@
     gap: var(--base);
     margin: 0;
     padding: var(--base-x-2);
+
+    @media (--few-words-wide) {
+      padding-inline: var(--base);
+
+      .little-box {
+        padding-inline: var(--base);
+      }
+    }
   }
 
   &.two-choices > .pill-glider {
