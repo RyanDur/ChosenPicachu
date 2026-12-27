@@ -28,3 +28,15 @@ test("a column's sort menu opens from the keyboard and closes on Escape", ({page
 
   return opensFromTheKeyboardClosesOnEscape(page, 'demos/tables/resize/', trades.sortToggle('trades'), trades.sortMenu('trades'));
 });
+
+for (const stage of tableWorlds.menuPart) {
+  test(`a reader in a narrow window orders the rows from a column's sort menu in the ${stage.name} world`, async ({page}) => {
+    await page.setViewportSize({width: 320, height: 480});
+    const trades = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
+
+    await trades.opensTheSortMenu('volume');
+    await trades.sortMenuChoice('volume', 'descending').click();
+
+    await expect(trades.columnHeader('volume')).toHaveAttribute('aria-sort', 'descending');
+  });
+}

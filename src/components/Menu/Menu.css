@@ -1,11 +1,11 @@
 .menu {
   width: var(--base-x-25);
-  overflow: clip;
+  overflow: auto;
 
   &[popover] {
     inset: auto;
     position-area: block-end span-inline-start;
-    position-try-fallbacks: flip-block;
+    position-try-fallbacks: flip-block, --at-the-foot-of-the-window, --in-the-middle-of-the-window;
   }
 
   .item {

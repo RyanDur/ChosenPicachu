@@ -127,19 +127,6 @@
   }
 }
 
-@position-try --at-the-foot-of-the-window {
-  position-area: span-all span-inline-start;
-  align-self: end;
-}
-
-@position-try --in-the-middle-of-the-window {
-  position-area: none;
-  inset: 0;
-  margin: auto;
-  block-size: fit-content;
-  max-block-size: calc(100dvh - var(--base-x-2));
-}
-
 @supports not (position-area: block-end) {
   .clock-menu[popover] {
     position: fixed;

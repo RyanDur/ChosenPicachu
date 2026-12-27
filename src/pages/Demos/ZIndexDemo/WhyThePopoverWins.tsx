@@ -3,6 +3,7 @@ import {Mdn, Snippet, lines, carve} from '../Recipe';
 import {MenuInTheTopLayer} from './MenuInTheTopLayer';
 import exhibitSource from './MenuInTheTopLayer.tsx?sample';
 import menuCss from '@components/Menu/Menu.css?sample';
+import placementCss from '../../../styles/placement.css?sample';
 import itemSource from '@components/Menu/Item.tsx?sample';
 import bannersSource from '@banners/Banners.tsx?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -67,7 +68,8 @@ export const WhyThePopoverWins: FC = () => <>
     <li className="run">
       <p className="paragraph">The site’s Menu component places a menu
         with <Mdn path="Web/CSS/position-area">position-area</Mdn>, below the button that opened it or above it when
-        there is no room below, and where a browser has no position-area, it centers the menu on the screen.
+        there is no room below. With no room above either, the menu stands at the foot of the window, or in the
+        middle, where the reader scrolls it. Where a browser has no position-area, it centers the menu on the screen.
         The period menu in the <DemoLink to={workspace}>Charts tab’s workspace</DemoLink> is placed this way.
         In the style sheet the placement sits under <code className="monospaced">&amp;[popover]</code>, which reads as
         a menu that is also a popover. The placement is measured from an anchor, and a popover’s anchor is the button
@@ -75,7 +77,9 @@ export const WhyThePopoverWins: FC = () => <>
         the rule leaves
         that menu out.</p>
       <Snippet label="CSS" lines={[
-        ...carve.between(menuCss, '.menu {', 'position-try-fallbacks: flip-block;'), lines.blank,
+        ...carve.between(menuCss, '.menu {', '--in-the-middle-of-the-window;'), lines.blank,
+        ...carve.unit(placementCss, '@position-try --at-the-foot-of-the-window {'), lines.blank,
+        ...carve.unit(placementCss, '@position-try --in-the-middle-of-the-window {'), lines.blank,
         ...carve.unit(menuCss, '@supports not (position-area: block-end) {')
       ]}/>
     </li>

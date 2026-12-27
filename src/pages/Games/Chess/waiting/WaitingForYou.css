@@ -28,7 +28,7 @@
 
   .menu.decline-reasons {
     position-area: block-end span-inline-end;
-    position-try-fallbacks: flip-block, inline-end span-all;
+    position-try-fallbacks: flip-block, inline-end span-all, --at-the-foot-of-the-window, --in-the-middle-of-the-window;
     inline-size: calc(var(--base-x-7) * 5);
     max-inline-size: calc(100% - var(--base-x-2));
     margin-block: var(--base);

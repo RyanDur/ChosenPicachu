@@ -107,7 +107,8 @@ describe('the code of the part Order the rows by a measure', () => {
       ['DragSortableTable/DraggableColumn.tsx', `${onGitHub}/components/DragSortableTable/DraggableColumn.tsx`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/Header.css', `${onGitHub}/components/DragSortableTable/Header.css`],
-      ['Menu/Menu.css', `${onGitHub}/components/Menu/Menu.css`]
+      ['Menu/Menu.css', `${onGitHub}/components/Menu/Menu.css`],
+      ['styles/placement.css', `${onGitHub}/styles/placement.css`]
     ]);
   });
 
@@ -137,6 +138,7 @@ describe('the code of the part Order the rows by a measure', () => {
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/Header.css', `${onGitHub}/components/DragSortableTable/Header.css`],
       ['Menu/Menu.css', `${onGitHub}/components/Menu/Menu.css`],
+      ['styles/placement.css', `${onGitHub}/styles/placement.css`],
       ['Vanilla/ordered-rows-table.html', `${onGitHub}/pages/Demos/Tables/Builds/OrderedRowsTable/Vanilla/ordered-rows-table.html`]
     ]);
   });
