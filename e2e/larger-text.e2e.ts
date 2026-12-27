@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo, whichCardIsOnTop, zIndexTab} from './__test_support';
+import {arrivalPatience, boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo, usersPage, whichCardIsOnTop, zIndexTab} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -121,6 +121,22 @@ test('a reader whose browser text is half again as large meets a gallery pieceâ€
   const search = await boxOf(galleryPage(page).searchInTheHeader, 'the header has no search in it');
 
   expect(title.y + title.height).toBeLessThanOrEqual(search.y);
+});
+
+test('a reader whose browser text is half again as large follows Clone in the actions of the last row but one on a small phone, all of it in the window', async ({page}) => {
+  const users = usersPage(page);
+  await page.setViewportSize(smallPhone);
+  await page.goto('users/');
+  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  const cloned = await users.lastRowButOneName.textContent();
+  await users.goesToTheFoot();
+  await expect.poll(() => scrolling.leftBelow(page)).toBe(0);
+
+  await users.opensTheLastRowButOnesActions();
+
+  await expect(users.cloneInTheOpenActions).toBeInViewport({ratio: 0.99});
+  await users.cloneInTheOpenActions.click();
+  await expect.poll(() => users.shownName()).toBe(cloned);
 });
 
 test('a reader whose browser text is half again as large, with the parts hidden on an upright phone, scrolls to the chart, and the bar has scrolled away', async ({page}) => {
