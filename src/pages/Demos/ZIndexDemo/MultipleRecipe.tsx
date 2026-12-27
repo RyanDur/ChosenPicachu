@@ -10,7 +10,6 @@ import newsSource from '@banners/bannerNews.ts?sample';
 import bannersCss from '@banners/Banners.css?sample';
 import timingCss from '../../../styles/timing.css?sample';
 import {PartTermLink} from './PartTermLink';
-import '../Recipe/Recipe.css';
 
 const stackFact: Record<Stack, string> = {
   down: 'the stack grows downward, so the track is a row.',
