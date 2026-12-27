@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo} from './__test_support';
+import {boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo, zIndexTab} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -288,5 +288,17 @@ test('a reader whose browser text is half again as large opens a fuller story in
   await record.fullerStoryOf(moment).click();
 
   await expect(record.fullerStoryTold(moment)).toBeVisible();
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large opens a story of the menu and its banner on a small phone and has nothing to scroll to sideways', async ({page}) => {
+  const story = 'The user can have multiple banners';
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/z-index/lets-build-this-feature/');
+  await siteFrame(page).hydrated();
+
+  await zIndexTab(page).opensTheStory(story);
+
+  await expect(zIndexTab(page).startingPlaceIn(story)).toBeVisible();
   expect(await scrolling.leftBeside(page)).toBe(0);
 });
