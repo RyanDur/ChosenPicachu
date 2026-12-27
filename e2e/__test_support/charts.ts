@@ -82,6 +82,7 @@ export const chartsPage = (page: Page) => {
       .getByRole('region', {name: region, exact: true}),
     feed: page.getByRole('status', {name: 'feed'}),
     drawingIn: (region: string): Locator => page.getByRole('region', {name: region, exact: true}).getByRole('figure'),
+    drawingOfTheClosingPrices: page.getByRole('figure', {name: /^The drawing · /}),
     region: (name: string): Locator => page.getByRole('region', {name}),
     doorway: (chart: string): Locator => page.getByRole('link', {name: `Draw the ${chart.toLowerCase()} in part 1`, exact: true}),
     partLink: (name: string): Locator =>

@@ -54,3 +54,16 @@ test('a keyboard reader on a narrow phone with the parts hidden tabs from the ch
 
   await expect(partsPanel(page).showParts).toBeFocused();
 });
+
+test('a reader on a phone held sideways, with the parts hidden, scrolls to the chart, and the bar has scrolled away', async ({page}) => {
+  await page.setViewportSize({width: 667, height: 375});
+  await page.goto('demos/charts/?demos-parts=hidden');
+  await siteFrame(page).hydrated();
+  await expect(partsPanel(page).showParts).toBeInViewport();
+  const chart = chartsPage(page).drawingOfTheClosingPrices;
+
+  await chart.scrollIntoViewIfNeeded();
+
+  await expect(chart).toBeInViewport();
+  await expect(partsPanel(page).showParts).not.toBeInViewport();
+});

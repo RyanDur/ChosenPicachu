@@ -1,6 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {readersText, scrolling, siteFrame} from './__test_support';
+import {partsPanel} from './__test_support/parts-panel';
+import {chartsPage, readersText, scrolling, siteFrame} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -34,4 +35,17 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await siteFrame(page).hydrated();
 
   expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large, with the parts hidden on an upright phone, scrolls to the chart, and the bar has scrolled away', async ({page}) => {
+  await page.setViewportSize({width: 375, height: 667});
+  await page.goto('demos/charts/?demos-parts=hidden');
+  await siteFrame(page).hydrated();
+  await expect(partsPanel(page).showParts).toBeVisible();
+  const chart = chartsPage(page).drawingOfTheClosingPrices;
+
+  await chart.scrollIntoViewIfNeeded();
+
+  await expect(chart).toBeInViewport();
+  await expect(partsPanel(page).showParts).not.toBeInViewport();
 });
