@@ -65,6 +65,7 @@ const pressedOn = async (header: Locator, name: string, where: FingerPress): Pro
 
 export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
   const columnHeader = (name: string): Locator => holder.getByRole('columnheader', {name});
+  const row = (name: RegExp): Locator => holder.getByRole('row', {name});
   const grip = (row: number): Locator => holder.getByRole('button', {name: `move row ${row}`, exact: true});
   const holdColumn = (column: string): Promise<Hold> =>
     held(page, columnHeader(column), 'x', header => pressedOn(header, column, 'name'));
@@ -223,7 +224,11 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     reading: async (): Promise<string[]> => (await holder.getByRole('table').ariaSnapshot()).split('\n')
       .map(line => line.trim())
       .filter(line => /^- (table|caption|columnheader|rowheader|img)\b/.test(line)),
-    row: (name: RegExp): Locator => holder.getByRole('row', {name}),
+    row,
+    gripIn: (name: RegExp, place: number): Locator =>
+      row(name).getByRole('button', {name: `move row ${place}`, exact: true}),
+    tradesIn: (name: RegExp): Promise<string | null> => row(name).getByRole('cell').first().textContent(),
+    columnControls: (): Locator => row(/^lookback/).getByRole('button', {name: /^(sort|resize) /}),
     moveColumnByKey: async (column: string, key: string): Promise<void> => {
       await siteFrame(page).hydrated();
       await columnHeader(column).focus();
