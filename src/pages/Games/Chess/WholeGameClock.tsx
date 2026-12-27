@@ -18,16 +18,15 @@ const typedIn = ({value, valueAsNumber}: HTMLInputElement): Maybe<number> =>
 export const WholeGameClock: FC = () => {
   const {
     'games-time': amount, 'games-unit': unitChosen, 'games-added': secondsAdded,
-    limitsSaid, chooses, typesTheTime, typesWhatIsAdded, leavesTheField
+    limitsSaid, chooses, typesTheTime, emptiesTheTime, typesWhatIsAdded, leavesTheField
   } = useNewGameClock();
   const {enoughSaid} = useTooFastOnline();
   const unitId = useId();
   const secondsId = useId();
   const most = clockLimits.most[unitChosen];
 
-  const startsWith = ({currentTarget}: ChangeEvent<HTMLInputElement>): void => {
-    typedIn(currentTarget).map(typesTheTime);
-  };
+  const startsWith = ({currentTarget}: ChangeEvent<HTMLInputElement>): void =>
+    typedIn(currentTarget).either(typesTheTime, emptiesTheTime);
   const adds = ({currentTarget}: ChangeEvent<HTMLInputElement>): void =>
     typesWhatIsAdded(typedIn(currentTarget).orElse(0));
   const picksSeconds = ({currentTarget}: ChangeEvent<HTMLSelectElement>): void =>

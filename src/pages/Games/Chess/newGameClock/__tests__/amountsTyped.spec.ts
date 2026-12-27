@@ -4,7 +4,7 @@ import {amountsTyped} from '../amountsTyped';
 const shownAt = (time: number): ClockChoices =>
   ({'games-clock': 'whole', 'games-time': time, 'games-unit': 'minutes', 'games-added': 0, 'games-days': 1});
 
-const typed = (time: number) => amountsTyped.timeTyped({unit: 'minutes', typed: time});
+const typed = (time: number) => amountsTyped.timeTyped({unit: 'minutes', typed: time, timeShown: 15});
 
 const writeStarted = (time: number) => amountsTyped.writeStarted({sent: {'games-time': time}});
 

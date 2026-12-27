@@ -6,6 +6,8 @@ const inTheMenu = (role: string, name: string): HTMLElement => screen.getByRole(
 
 const opener = (): Promise<HTMLElement> => screen.findByRole('button', {name: /^The clock: /});
 
+const startingWithField = (): HTMLElement => inTheMenu('spinbutton', 'Each player starts with');
+
 const types = async (label: string, typed: string): Promise<void> => {
   const field = inTheMenu('spinbutton', label);
   await userEvent.clear(field);
@@ -30,8 +32,10 @@ export const clockMenu = {
     await userEvent.click(inTheMenu('radio', kind));
   },
   startingWith: (typed: string): Promise<void> => types('Each player starts with', typed),
-  startingWithField: (): HTMLElement => inTheMenu('spinbutton', 'Each player starts with'),
-  empties: (): Promise<void> => userEvent.clear(inTheMenu('spinbutton', 'Each player starts with')),
+  startingWithField,
+  empties: (): Promise<void> => userEvent.clear(startingWithField()),
+  deletesADigit: (): Promise<void> => userEvent.type(startingWithField(), '{Backspace}'),
+  typesOn: (typed: string): Promise<void> => userEvent.type(startingWithField(), typed),
   addsNothing: (): Promise<void> => userEvent.clear(inTheMenu('spinbutton', 'Added after each move')),
   goesBackWhileTyping,
   leavesTheField: (): Promise<void> => userEvent.tab(),

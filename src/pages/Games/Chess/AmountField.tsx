@@ -12,6 +12,7 @@ export const AmountField: FC<AmountFieldProps> = ({label, value, onChange, onBlu
   const [isEmptied, setIsEmptied] = useState(false);
   const changes = (event: ChangeEvent<HTMLInputElement>): void => {
     setIsEmptied(event.currentTarget.value === '');
+    if (event.currentTarget.validity.badInput) return;
     maybe(onChange).map(tells => tells(event));
   };
   const leaves = (event: FocusEvent<HTMLInputElement>): void => {
