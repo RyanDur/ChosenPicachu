@@ -10,6 +10,14 @@
     justify-content: space-between;
     gap: var(--base-x-1_5);
     padding: var(--base-x-1_5) var(--base-x-3);
+
+    @media (--few-words-wide) {
+      padding-inline: var(--base);
+    }
+  }
+
+  .source-link {
+    overflow-wrap: anywhere;
   }
 
   .notes {
