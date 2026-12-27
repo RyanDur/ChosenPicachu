@@ -19,7 +19,9 @@ export const galleryPage = {
   museumAppears: (name: string): Promise<HTMLElement> => screen.findByRole('link', {name}),
   museum: (name: string): HTMLElement => screen.getByRole('link', {name}),
   museumIfAny: (name: string): HTMLElement | null => screen.queryByRole('link', {name}),
-  currentMuseum: (name: string): Promise<HTMLElement> => screen.findByRole('link', {name, current: 'page'}),
+  currentMuseums: async (): Promise<(string | null)[]> =>
+    (await within(await screen.findByRole('navigation', {name: 'museums'})).findAllByRole('link', {current: 'page'}))
+      .map(({textContent}) => textContent),
   enter: async (name: string): Promise<void> => userEvent.click(await screen.findByRole('link', {name})),
   emptyWallIfAny: (): HTMLElement | null => screen.queryByAltText('the museum answered with nothing'),
   noMuseumOpen: (): Promise<HTMLElement> => screen.findByAltText('no museum is open'),

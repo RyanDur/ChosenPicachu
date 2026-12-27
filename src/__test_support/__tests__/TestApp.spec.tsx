@@ -2,6 +2,7 @@ import {FC, useState} from 'react';
 import {render, waitFor} from '@testing-library/react';
 import {Route} from 'react-router';
 import * as schema from 'schemawax';
+import {CarriedLink} from '@navigation/carried-link';
 import {Tabs} from '@navigation/Tabs';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {tabStrip} from '@navigation/Tabs/__test_support/tabStrip';
@@ -14,7 +15,9 @@ const doors = [{display: 'First', param: 'first', to: '?tab=first'}, {display: '
 
 const Doors: FC = () => {
   const {tab} = useDecodedSearchParams({tab: schema.string});
-  return <Tabs label="doors" current={tab} tabs={doors}/>;
+  return <Tabs label="doors">{doors.map(({display, param, to}) => <li key={param}>
+    <CarriedLink to={to} aria-current={param === tab ? 'page' : undefined}>{display}</CarriedLink>
+  </li>)}</Tabs>;
 };
 
 describe('the test app', () => {

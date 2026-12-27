@@ -225,7 +225,7 @@ describe('The gallery.', () => {
     render(<TestApp at={`${Paths.artGallery}?tab=harvard&page=1`}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard&gallery-page=1$/));
-    expect(await galleryPage.currentMuseum('Harvard Art Museums')).toBeVisible();
+    expect(await galleryPage.currentMuseums()).toEqual(['Harvard Art Museums']);
   });
 
   test('an address saved with the old names for the page, the size and the search reads with the new names', async () => {
@@ -255,7 +255,7 @@ describe('The gallery.', () => {
     render(<TestApp at={`${Paths.artGallery}?tab=vam&gallery-tab=aic`}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=aic$/));
-    expect(await galleryPage.currentMuseum('The Art Institute of Chicago')).toBeVisible();
+    expect(await galleryPage.currentMuseums()).toEqual(['The Art Institute of Chicago']);
   });
 
   test('should open the first page for an address whose page number is past the largest exact page', async () => {
@@ -505,7 +505,7 @@ describe('The gallery.', () => {
 
     aicAnswers();
 
-    expect(await galleryPage.currentMuseum('The Art Institute of Chicago')).toBeInTheDocument();
+    expect(await galleryPage.currentMuseums()).toEqual(['The Art Institute of Chicago']);
     expect(galleryPage.urlSearch()).toHaveTextContent('gallery-tab=aic');
   });
 
