@@ -69,10 +69,22 @@ const types = {
 const compressible = new Set(['.html', '.js', '.css', '.json', '.svg', '.txt', '.map']);
 
 /**
- * @param {{variables: {search: string}}} asked
+ * @param {string} asked
+ * @returns {import('@ryandur/sand').Maybe<string>}
  */
-const feedbackAnswerTo = ({variables}) =>
-  ({search: {nodes: threads.filter(({title}) => variables.search.includes(title.slice(title.lastIndexOf('('))))}});
+const searchIn = asked => {
+  try {
+    return maybe(JSON.parse(asked)?.variables?.search);
+  } catch {
+    return maybe();
+  }
+};
+
+/**
+ * @param {string} search
+ */
+const threadsFoundBy = search =>
+  ({search: {nodes: threads.filter(({title}) => search.includes(title.slice(title.lastIndexOf('('))))}});
 
 /**
  * @param {import('node:http').IncomingMessage} request
@@ -102,7 +114,9 @@ const answers = (request, response) => {
     request.on('data', chunk => {
       asked += chunk;
     });
-    request.on('end', () => send(200, JSON.stringify({data: feedbackAnswerTo(JSON.parse(asked))}), 'application/json', false));
+    request.on('end', () => searchIn(asked).either(
+      search => send(200, JSON.stringify({data: threadsFoundBy(search)}), 'application/json', false),
+      () => send(501, 'the stage answers a search for a thread, and no other feedback', 'text/plain', false)));
     return;
   }
 
