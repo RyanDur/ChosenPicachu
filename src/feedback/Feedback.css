@@ -156,10 +156,17 @@
 
 @media (--sideways-window) and (height <= 500px) {
   .feedback-form {
+    --two-buttons: calc(2 * var(--one-button) + 3 * var(--base));
+
+    grid-template-columns: minmax(0, 1fr) minmax(min(var(--two-buttons), 65%), 1fr);
     grid-template-rows: auto auto 1fr;
     grid-template-areas:
       "heading thread"
       "words   reach"
       "words   actions";
+  }
+
+  .feedback-words {
+    min-block-size: calc(2 * var(--body-leading) * var(--text-body) + 2 * var(--base));
   }
 }
