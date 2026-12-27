@@ -105,16 +105,19 @@ const sharedPieces = <>
       ...carve.unit(surveySource, 'const rowsTop = ('), lines.blank,
       ...carve.unit(surveySource, 'const rowTop = (')
     ]}/></PieceCode>
-    <PieceNote when={'row and rowTop run once for each drag, on pointerdown. rowsTop, stackedLength and sizeOf also '
-      + 'run on every move of the pointer.'}>The lift for a row. It runs when the pointer goes down
-      on a grip. <code className="monospaced">claim</code>, from part {columnPart}, keeps the pointer’s moves coming
-      to the grip wherever the pointer goes. The row is what gets carried,
-      so <code className="monospaced">rowTop</code> works out where it stands, from the top of the rows and the
+    <PieceNote when={'row runs once for each drag, on pointerdown. The other four run then, and again on every move of '
+      + 'the pointer. stackedLength and sizeOf also run each time an arrow key moves a row.'}>The lift for a
+      row. It runs when the pointer goes down on a grip. <code className="monospaced">claim</code>, from
+      part {columnPart}, keeps the pointer’s moves coming to the grip wherever the pointer goes. The row is what gets
+      carried, so <code className="monospaced">rowTop</code> works out where it stands, from the top of the rows and the
       heights of the rows above it. The body is the last thing in the table, so <code
         className="monospaced">rowsTop</code> starts the rows at the table’s bottom edge less all their heights, which
       leaves the header row out. <code className="monospaced">stackedLength</code> adds those heights up, and <code
-        className="monospaced">sizeOf</code> reads each one, or 0 for a row that was not measured. Part {columnPart}’s
-      lift left at once for the first and the last column. This one has no such test: every row can move.</PieceNote>
+        className="monospaced">sizeOf</code> reads each one, or 0 for a row that was not measured. While the row is
+      held, <code className="monospaced">rowTop</code> is asked again on every move, with the rows in the order they
+      stand in now. The table shifts the row by the difference from where it stood at the lift, so the row stays under
+      the pointer when a neighbor gives way. Part {columnPart}’s lift left at once for the first and the last column.
+      This one has no such test: every row can move.</PieceNote>
   </Piece>
 </>;
 
