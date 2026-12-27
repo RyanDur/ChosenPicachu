@@ -51,6 +51,7 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
     table,
     section: holder.getByRole('region', {name: 'the still table', exact: true}),
     shown,
+    lastColumn: table.getByRole('columnheader').last(),
     thisHour,
     numberAt,
     whatAScreenReaderSays: page.getByRole('paragraph').filter({hasText: /^A screen reader says:/}),

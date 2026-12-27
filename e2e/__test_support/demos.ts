@@ -8,6 +8,9 @@ export const demosPage = (page: Page) => {
   return {
     tabs,
     tab,
+    tabShown: (name: string): Locator => tab(name).filter({visible: true}),
+    nextTab: (name: string): Locator => tabs.getByRole('link', {name: `Next tab: ${name}`}),
+    previousTab: (name: string): Locator => tabs.getByRole('link', {name: `Previous tab: ${name}`}),
     partTitle: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
     section,
     linkIn: (sectionName: string, name: string): Locator => section(sectionName).getByRole('link', {name, exact: true}),
