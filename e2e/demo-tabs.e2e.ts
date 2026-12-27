@@ -6,7 +6,7 @@ test('the accordion labels survive a visit to the streaming charts', async ({pag
   await chartsPage(page).scriptedMarket([50000, 50001]);
   await page.goto('demos/accordions/a-box-remembers-the-fold/?demos-fold-type=exclusive');
   await siteFrame(page).hydrated();
-  await expect(accordions.rememberedFolds(page).first()).toBeAttached();
+  await expect(accordions.firstRememberedFold(page)).toBeAttached();
   const before = await accordions.rememberedFoldLabels(page);
 
   await demosPage(page).tab('Charts').click();

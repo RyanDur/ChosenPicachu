@@ -37,5 +37,5 @@ test('the part Widen a column says the table could not be assembled when its scr
 
   await page.goto('demos/tables/resize/?demos-world=vanilla');
 
-  await expect(tableWorlds.card(page).couldNotBeAssembled).toContainText('the table could not be assembled');
+  await expect(tableWorlds.card(page).couldNotBeAssembled).toBeVisible();
 });

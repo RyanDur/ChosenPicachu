@@ -35,7 +35,7 @@ test('a reader of the live table in Vanilla reads under it how many trades the s
   await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
-  await expect(liveTables.vanilla(page).saysUnderIt(/^2 trades held\. The last write changed \d+ of 30 cells\.$/)).toBeVisible();
+  await expect(liveTables.part(page).saysUnderTheTable(/^2 trades held\. The last write changed \d+ of 30 cells\.$/)).toBeVisible();
 });
 
 test('a reader of the live table in Vanilla reads above it what the store holds, on the path of a trade', async ({page}) => {
@@ -44,19 +44,19 @@ test('a reader of the live table in Vanilla reads above it what the store holds,
   await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
-  await expect(liveTables.vanilla(page).stepOnThePath('3 · the store')).toHaveText(/2 trades in the last hour/);
+  await expect(liveTables.part(page).stepOnThePath('3 · the store')).toHaveText(/2 trades in the last hour/);
 });
 
 test('a reader of the live table in Vanilla reads on the path of a trade that a delivery arrived', async ({page}) => {
   await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
-  await expect(liveTables.vanilla(page).newsOnTheStep('2 · an action')).toHaveText(/^tradesArrived: /);
+  await expect(liveTables.part(page).newsOnTheStep('2 · an action')).toHaveText(/^tradesArrived: /);
 });
 
 test('a reader of the live table in Vanilla reads on the path of a trade how many cells were written', async ({page}) => {
   await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
-  await expect(liveTables.vanilla(page).newsOnTheStep('5 · the table')).toHaveText(/^[1-9]\d* of 30 cells written$/);
+  await expect(liveTables.part(page).newsOnTheStep('5 · the table')).toHaveText(/^[1-9]\d* of 30 cells written$/);
 });

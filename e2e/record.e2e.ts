@@ -66,7 +66,7 @@ test('a reader following the Structure tab\'s link to the concert lands on its p
   await expect(page).toHaveURL(/\/record\/\?practice-place=structure#custom-elements$/);
   await expect(recordPage(page).customElementsParagraph).toBeFocused();
   await pressTab(page);
-  await expect(recordPage(page).firstLinkIn(recordPage(page).customElementsParagraph)).toBeFocused();
+  await expect(recordPage(page).firstLinkOnCustomElements).toBeFocused();
 });
 
 test('a reader following the Presentation tab\'s link to the concert lands on its paragraph quoting Chedeau\'s list, and one Tab carries on to that paragraph\'s first link', async ({page}) => {
@@ -78,7 +78,7 @@ test('a reader following the Presentation tab\'s link to the concert lands on it
   await expect(page).toHaveURL(/\/record\/\?practice-place=presentation#style-in-script$/);
   await expect(recordPage(page).styleInScriptParagraph).toBeFocused();
   await pressTab(page);
-  await expect(recordPage(page).firstLinkIn(recordPage(page).styleInScriptParagraph)).toBeFocused();
+  await expect(recordPage(page).firstLinkOnStyleInScript).toBeFocused();
 });
 
 test('the concert\'s link to a moment inside a year of two lands on it again after the reader closes the year\'s fold', async ({page}) => {

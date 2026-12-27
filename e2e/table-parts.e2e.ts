@@ -44,7 +44,7 @@ test('a reader who follows a link out of the part Watch the market live and come
   await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
-  await liveTables.vanilla(page).linkToTheSocketPart.click();
+  await liveTables.part(page).linkToTheSocketPart.click();
   await expect(page).toHaveURL(/demos\/charts\/open-a-socket\/\?demos-world=vanilla$/);
   await page.goBack();
 
@@ -58,6 +58,6 @@ test.describe('a reader with script turned off', () => {
   test('reads how React follows the store in the part Watch the market live', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
 
-    await expect(liveTables.react(page).howReactFollowsTheStore).toBeVisible();
+    await expect(liveTables.part(page).howReactFollowsTheStore).toBeVisible();
   });
 });
