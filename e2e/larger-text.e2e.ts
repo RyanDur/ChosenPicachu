@@ -11,6 +11,8 @@ test.use({
 
 test.skip(({browserName}) => browserName === 'webkit', readersText.webKitSkipReason);
 
+const smallPhone = {width: 240, height: 500};
+
 const homePage = {link: 'Home', address: /\/ChosenPicachu\/(\?|$)/};
 const recordPage = {link: 'Record', address: /\/ChosenPicachu\/record\/(\?|$)/};
 
@@ -100,4 +102,16 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await siteFrame(page).hydrated();
 
   expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large reads a page title whole on a small phone, on more lines', async ({page}) => {
+  const site = siteFrame(page);
+  await page.setViewportSize({width: 440, height: 500});
+  await page.goto('practice/presentation/');
+  await site.hydrated();
+  const {height: onOneLine} = await boxOf(site.title, 'the page has no title');
+
+  await page.setViewportSize(smallPhone);
+
+  await expect.poll(async () => (await boxOf(site.title, 'the page has no title')).height).toBeGreaterThan(onOneLine);
 });
