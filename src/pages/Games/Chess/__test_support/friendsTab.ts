@@ -85,6 +85,8 @@ export const friendsTab = {
   address: `${Paths.games}?games-tab=friends`,
   opens,
   tabs,
+  current: async (): Promise<(string | null)[]> =>
+    within(await tabs()).queryAllByRole('link', {current: 'page'}).map(({textContent}) => textContent),
   tabsIfAny: (): HTMLElement | null => screen.queryByRole('navigation', {name: 'Chess club'}),
   list,
   listIfAny: (): HTMLElement | null => screen.queryByRole('table', {name: 'Who you follow'}),

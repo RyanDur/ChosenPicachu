@@ -33,4 +33,14 @@ describe('a carried link', () => {
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.demos}$`)));
     expect(appAddress.search()).toHaveTextContent(/[?&]practice-place=behavior(&|$)/);
   });
+
+  test('should leave behind the choices it is told to, and keep the rest', async () => {
+    render(<TestApp at={`${Paths.games}?games-tab=friends&games-details=hidden`}>
+      <CarriedLink to={Paths.games} leaving={['games-tab']}>Games</CarriedLink>
+    </TestApp>);
+
+    await carriedLink.follow('Games');
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?games-details=hidden$/));
+  });
 });

@@ -133,6 +133,32 @@ describe('the players someone follows on Lichess', () => {
     expect(friendsTab.tabsIfAny()).toBeNull();
   });
 
+  test('should mark Friends as the current tab while the player is on it', async () => {
+    followedPlayers.areAt(followedPlayers.manyOf(9));
+    opensAs(both);
+
+    expect(await friendsTab.current()).toEqual(['Friends']);
+  });
+
+  test('should mark Games as the current tab when the player goes back to their games', async () => {
+    followedPlayers.areAt(followedPlayers.manyOf(9));
+    opensAs(both);
+
+    await friendsTab.opens('Games');
+
+    expect(await chessDashboard.part('Play')).toBeVisible();
+    expect(await friendsTab.current()).toEqual(['Games']);
+  });
+
+  test('should open the list at its first page when the player presses Friends from a later one', async () => {
+    followedPlayers.areAt(followedPlayers.manyOf(9));
+    opensAs(both, `${friendsTab.address}&games-friends-page=2`);
+
+    await friendsTab.opens('Friends');
+
+    await waitFor(() => expect(appAddress.shown()).toBe(friendsTab.address));
+  });
+
   test('should leave the plain address when the player goes back to their games', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(9));
     opensAs(both, `${friendsTab.address}&games-friends-page=2`);

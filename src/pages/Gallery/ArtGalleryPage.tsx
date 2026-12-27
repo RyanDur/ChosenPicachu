@@ -2,7 +2,8 @@ import {FC, ReactElement, useEffect} from 'react';
 import {useLocation} from 'react-router';
 import {useHydrated} from '@components';
 import {has, maybe, not, notEmpty} from '@ryandur/sand';
-import {Tabs} from '@navigation/Tabs';
+import {CarriedLink} from '@navigation/carried-link';
+import {tabLook, Tabs} from '@navigation/Tabs';
 import {loadingLook} from '@components/Loading';
 import {unions} from '@components/unions';
 import {ArtGallery} from '@pages/Gallery/Art';
@@ -47,11 +48,15 @@ export const ArtGalleryPage: FC = () => {
   }, [hydrated, movingTo, keep]);
 
   return <>
-    {notEmpty(open) && <Tabs label="museums" className="museum-tabs" current={museum}
-      tabs={open.map(door => ({...door, to: addressWith({
-        'gallery-tab': door.param,
-        'gallery-page': door.param === museum ? undefined : opening.page
-      }, pathname)}))}/>}
+    {notEmpty(open) && <Tabs label="museums" className="museum-tabs">
+      {open.map(({param, display}) => <li key={param} className={tabLook}>
+        <CarriedLink className="path" preventScrollReset aria-current={param === museum ? 'page' : undefined}
+          to={addressWith({
+            'gallery-tab': param,
+            'gallery-page': param === museum ? undefined : opening.page
+          }, pathname)}>{display}</CarriedLink>
+      </li>)}
+    </Tabs>}
     {unions.caseOf(shown, {
       wall: (): ReactElement => <ArtGallery/>,
       noMuseumOpen: (): ReactElement => <img className={standInLook} src={missingWall} alt="no museum is open"/>,

@@ -19,7 +19,7 @@ How things respond is the Dynamic interaction concern, `src/pages/Practice/behav
 ## Props
 
 - A component takes what an element takes: attributes, such as a class name, an id, a label or `disabled`, its children, and the handlers an element would fire. Why: Ryan, 2026-11-07, "I think you geve a component what you would give an element. and state is owned by context".
-- No prop carries state down or a setter up, and a component never receives a prop only to give it to the component inside it. The component that needs a value reads it from the address or from its context's hook. ESLint's `components/no-forwarded-props` catches a prop given on whole and a full spread; the reviewer reads the rest, such as a prop given on indexed, combined or under an attribute's name.
+- No prop carries state down or a setter up, and a component never receives a prop only to give it to the component inside it. The component that needs a value reads it from the address or from its context's hook. ESLint's `components/no-forwarded-props` catches a prop given on whole and a full spread; the reviewer reads the rest, such as a prop given on indexed, combined or under an attribute's name. These are not state handed down, so a prop may carry them: a label's words, a control's value with its handler, a key a child reads its own context with, a provider's seed, and a constant written in the page. Why: a component takes what an element takes, and state is owned by a context (the lead, 2026-12-27). The review holds it.
 - A component that wraps one control and adds behavior to it may spread the rest of that control's attributes onto it.
 
 ## State
