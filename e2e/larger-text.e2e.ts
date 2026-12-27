@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {boxOf, chartsPage, practicePage, readersText, scrolling, siteFrame} from './__test_support';
+import {boxOf, chartsPage, galleryPage, practicePage, readersText, scrolling, siteFrame} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -33,6 +33,17 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await page.setViewportSize({width: 440, height: 900});
   await page.goto('demos/charts/join-the-past/');
   await siteFrame(page).hydrated();
+
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large has nothing to scroll to sideways on a far page of the gallery', async ({page}) => {
+  const gallery = galleryPage(page);
+  await gallery.answerEveryWallFromTheRecording();
+  await page.setViewportSize({width: 320, height: 700});
+  await page.goto('gallery/?gallery-tab=vam&gallery-page=1000');
+  await siteFrame(page).hydrated();
+  await expect(gallery.count).toHaveText(/^Page 1,000 of /);
 
   expect(await scrolling.leftBeside(page)).toBe(0);
 });
