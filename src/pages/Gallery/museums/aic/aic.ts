@@ -1,7 +1,7 @@
 import {
   AICAllArtResponse,
   AICArt,
-  AICPieceData,
+  AICArtResponse,
   AICSearchResponse,
   aicSchema
 } from '@pages/Gallery/museums/aic/types';
@@ -44,7 +44,7 @@ export const aic = {
   art: (id: string) => http
     .get(`${environment.aicDomain}/${id}${queryString.from({fields})}`, {cache: 'force-cache'})
     .mBind(decoded.by(aicSchema.art))
-    .map(({data}: AICPieceData): Art => aicToPiece(843)(data)),
+    .map(({data}: AICArtResponse): Art => aicToPiece(843)(data)),
 
   searchOptions: (search: string) => http
     .get(`${environment.aicDomain}/search${queryString.from({
