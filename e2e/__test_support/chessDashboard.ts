@@ -48,6 +48,7 @@ export const chessDashboard = {
   clockSetTo: (page: Page, time: string): Locator => page.getByRole('button', {name: `The clock: ${time}`}),
   opensTheClockSetting: (page: Page): Promise<void> => clockSetting(page).click(),
   startingTime: (page: Page): Locator => page.getByRole('spinbutton', {name: 'Each player starts with'}),
+  secondsAdded: (page: Page): Locator => page.getByRole('spinbutton', {name: 'Added after each move'}),
   closesTheClock: (page: Page): Promise<void> => page.getByRole('button', {name: 'Done'}).click(),
   theirBoards: (page: Page): Locator => page.getByRole('list', {name: 'Your boards'}),
   keptGames,
