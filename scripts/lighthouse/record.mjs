@@ -18,6 +18,11 @@ const localized = {
   'https://api.exchange.coinbase.com': '/trade-history'
 };
 
+const pictures = {
+  'https://nrs.harvard.edu': '/harvard-image',
+  'https://openaccess-cdn.clevelandart.org': '/cleveland-image'
+};
+
 const rest = new Map();
 const frames = [];
 
@@ -102,7 +107,11 @@ for (const [base, slot] of [...bases].filter(([, slot], at) => at < assetCap && 
 }
 for (const [key, entry] of rest) {
   for (const [base, slot] of bases) {
-    entry.body = entry.body.replaceAll(base, `/vam-image/${slot}/`);
+    const asset = base.split('/').at(-2);
+    entry.body = entry.body.replaceAll(base, `/vam-image/${slot}/`).replaceAll(`"${asset}"`, `"${slot}"`);
+  }
+  for (const [server, path] of Object.entries(pictures)) {
+    entry.body = entry.body.replaceAll(server, path);
   }
   rest.set(key, entry);
 }

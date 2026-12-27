@@ -143,6 +143,19 @@ describe('the stub stage', () => {
     expect(answer).toMatch(/^HTTP\/1\.1 200/);
   });
 
+  test('should answer a picture of every museum it recorded, so a page on it asks no museum for one', async () => {
+    const {stage, port} = await stageUp();
+
+    const answers = await Promise.all([
+      '/vam-image/2/full/!2000,2000/0/default.jpg',
+      '/harvard-image/urn-3:HUAM:75720_dynmc',
+      '/cleveland-image/1915.534/1915.534_web.jpg'
+    ].map(picture => answerTo(port, get(picture))));
+    stage.kill();
+
+    expect(answers).toEqual(Array(3).fill(expect.stringMatching(/^HTTP\/1\.1 200[^]*content-type: image\/jpeg/i)));
+  });
+
   test('should keep running after a feed client sends a frame it cannot read', async () => {
     const {stage, port, life} = await stageUp();
     try {

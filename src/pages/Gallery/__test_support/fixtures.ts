@@ -149,7 +149,7 @@ export const vamPieceResponse: VAMArtResponse = {record: vamPieceRecord};
 export const fromVAMToPiece: Art = {
   id: vamPieceRecord.systemNumber,
   title: vamPieceRecord.titles[0].title,
-  picture: {src: `https://framemark.vam.ac.uk/collections/${vamPieceRecord.images[0]}/full/!2000,2000/0/default.jpg`},
+  picture: {src: `${environment.vamPictures}/${vamPieceRecord.images[0]}/full/!2000,2000/0/default.jpg`},
   artistInfo: vamPieceRecord.artistMakerPerson[0].name.text,
   altText: vamPieceRecord.titles[0].title
 };
