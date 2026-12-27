@@ -48,6 +48,18 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   expect(await scrolling.leftBeside(page)).toBe(0);
 });
 
+test('a reader whose browser text is half again as large meets a museum’s name that takes more lines in the gallery’s header on a small phone', async ({page}) => {
+  const name = galleryPage(page).museumInTheHeader('The Art Institute of Chicago');
+  await page.setViewportSize({width: 560, height: 700});
+  await page.goto('gallery/?gallery-tab=aic&gallery-search=roses');
+  await siteFrame(page).hydrated();
+  const {height: onOneLine} = await boxOf(name, 'the header has no museum in it');
+
+  await page.setViewportSize({width: 320, height: 700});
+
+  await expect.poll(async () => (await boxOf(name, 'the header has no museum in it')).height).toBeGreaterThan(onOneLine);
+});
+
 test('a reader whose browser text is half again as large, with the parts hidden on an upright phone, scrolls to the chart, and the bar has scrolled away', async ({page}) => {
   await page.setViewportSize({width: 375, height: 667});
   await page.goto('demos/charts/?demos-parts=hidden');

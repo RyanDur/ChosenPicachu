@@ -13,8 +13,10 @@ const SettingsButton: FC<{readonly popoverTarget: string}> = ({popoverTarget}) =
   return <button type="button" popoverTarget={popoverTarget} aria-label={`Gallery settings: ${shown}`}
     className="header-settings gallery-readout backdrop borderless reachable">
     <span className="gallery-readout-tile field bold attentive">
-      <span className="ellipsis">{museumName}</span>
-      {has(search) && <span className="searched ellipsis italic">“{search}”</span>}
+      <span className="gallery-readout-words">
+        <span>{museumName}</span>
+        {has(search) && <span className="searched ellipsis italic">“{search}”</span>}
+      </span>
     </span>
   </button>;
 };

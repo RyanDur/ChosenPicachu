@@ -21,21 +21,29 @@
     display: flex;
     align-items: center;
     gap: var(--base-x-2);
-    block-size: var(--pointer-reach);
+    min-block-size: var(--pointer-reach);
 
     @media (pointer: coarse) {
-      block-size: var(--finger-reach);
+      min-block-size: var(--finger-reach);
     }
     padding-inline: var(--base-x-2);
-
-    > .searched {
-      padding-inline-end: var(--base-x-0_25);
-    }
 
     &::after {
       content: '⚙' / '';
       flex-shrink: 0;
       margin-inline-start: auto;
+    }
+  }
+
+  .gallery-readout-words {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--base-x-2);
+    min-width: 0;
+    text-align: start;
+
+    > .searched {
+      padding-inline-end: var(--base-x-0_25);
     }
   }
 

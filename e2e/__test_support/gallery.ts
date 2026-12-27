@@ -45,6 +45,8 @@ export const galleryPage = (page: Page) => {
     museum,
     museumChosen: museum.getByRole('option', {selected: true}),
     settings: page.getByRole('button', {name: /^Gallery settings/}),
+    museumInTheHeader: (name: string): Locator =>
+      page.getByRole('button', {name: /^Gallery settings/}).getByText(name, {exact: true}),
     sheet,
     waysToApplyTheSettings: sheet.getByRole('button'),
     openSettings: async (): Promise<void> => {
