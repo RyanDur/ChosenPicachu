@@ -244,6 +244,27 @@ const refsWithAReason = [
 
 const specsAndTheirSupport = ['**/__tests__/**', '**/__test_support/**'];
 
+const stateWithAReason = [
+  // holds its button, handed over by a callback ref, to let go of a pointer the button has lost
+  'src/components/DragSortableTable/ResizeHandle.tsx',
+  // holds its popover, handed over by a callback ref, and what its opener reports: a mouse resting on it, a focus or a
+  // press
+  'src/components/useShownOnApproach.ts',
+  // the Tables tab shows this hook as the reader would first write it, before it teaches a reducer
+  'src/pages/Demos/Tables/useMarketSnapshot.ts',
+  // the element reports whether its image loaded or failed
+  'src/pages/Gallery/Image/Image.tsx',
+  // unfinished typing: while the field is empty the player is between one amount and the next, and the clock keeps the
+  // last amount typed
+  'src/pages/Games/Chess/AmountField.tsx',
+  // the element reports which move last held the focus
+  'src/pages/Games/Chess/MovesSoFar.tsx',
+  // the element reports whether it holds the focus
+  'src/pages/Games/Chess/lichess/useHeldFocus.ts',
+  // holds the heading, region or answer that takes the focus, handed over by a callback ref
+  'src/pages/Games/Chess/usePlaceForTheFocus.ts'
+];
+
 const theRunnersStorage = ['localStorage', 'sessionStorage'].map(name => ({
   name,
   message: `No ${name} of the runner's window in a spec: every spec would share it. Build a page with freshBrowser from ` +
@@ -508,6 +529,12 @@ module.exports = [
     files: ['src/**/*.{ts,tsx}'],
     ignores: [...specsAndTheirSupport, ...refsWithAReason, ...carriedLinks],
     rules: {'no-restricted-imports': ['error', {paths: [refsRestricted, linksRestricted]}]}
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: [...specsAndTheirSupport, ...stateWithAReason],
+    plugins: {components},
+    rules: {'components/state-in-a-reducer': 'error'}
   },
   {
     files: refsWithAReason,

@@ -47,7 +47,14 @@ export const BehaviorPractice: FC = () =>
       lifted, dropped, chosen. Each event goes to a pure function that takes the current state and returns the next.
       I keep the state in one place, and replacing it is the only way anything on screen changes.</p>
     <p className="paragraph">Without that, state kept in two places drifts apart, and a change on screen has no event to
-      explain it. The parts below show the split in this site’s code, then the rules that sit beside it.</p>
+      explain it.</p>
+    <p className="paragraph">ESLint refuses a <code className="monospaced">useState</code> that hands back a setter, so
+      state that changes goes through a reducer. A few files keep one: for what an element reports about itself, such
+      as the focus; for the element itself, when a callback ref hands it over; for typing that isn’t finished; or for a
+      tutorial’s sample, written as the reader would first write it. They are
+      on <a className="signpost" href={repository.file('eslint.config.cjs')}>a list in its configuration</a>, each
+      with its reason.</p>
+    <p className="paragraph">The parts below show the split in this site’s code, then the rules that sit beside it.</p>
     <h3 className="paragraph bold">One reducer, one direction</h3>
     <p className="paragraph">A reducer is the pure function each event goes to, and its type says so: it takes the state
       and an event and returns the state.</p>
