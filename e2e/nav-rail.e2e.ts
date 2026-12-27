@@ -10,18 +10,18 @@ test('the site nav shows', {tag: '@iPad13Upright'}, async ({page}) => {
 
 test('the site nav and Feedback show inside the pages and feedback rail under the real style sheet', {tag: ['@iPadUpright', '@desktop']}, async ({page}) => {
   await page.goto('');
-  const rail = page.getByRole('region', {name: 'pages and feedback'});
+  const site = siteFrame(page);
 
-  await expect(rail.getByRole('navigation', {name: 'site'})).toBeVisible();
-  await expect(rail.getByRole('button', {name: 'Feedback'})).toBeVisible();
+  await expect(site.navInTheRail).toBeVisible();
+  await expect(site.feedbackInTheRail).toBeVisible();
 });
 
 test('Feedback and the site menu show inside the pages and feedback rail under the real style sheet', {tag: '@iPhone'}, async ({page}) => {
   await page.goto('');
-  const rail = page.getByRole('region', {name: 'pages and feedback'});
+  const site = siteFrame(page);
 
-  await expect(rail.getByRole('button', {name: 'Feedback'})).toBeVisible();
-  await expect(rail.getByRole('button', {name: 'Menu', exact: true})).toBeVisible();
+  await expect(site.feedbackInTheRail).toBeVisible();
+  await expect(site.menuInTheRail).toBeVisible();
 });
 
 test.describe('the rail says which page the reader is on', {tag: '@desktop'}, () => {
@@ -29,14 +29,13 @@ test.describe('the rail says which page the reader is on', {tag: '@desktop'}, ()
     await page.goto('users');
 
     await expect(page).toHaveURL(/\/users\/$/);
-    const nav = siteFrame(page).nav;
-    await expect(nav.getByRole('link', {name: 'Users'})).toHaveAttribute('aria-current', 'page');
+    await expect(siteFrame(page).railLink('Users')).toHaveAttribute('aria-current', 'page');
   });
 
   test('moves the mark to Demos and back to Home, and the followed item keeps focus', async ({page}) => {
     await page.goto('');
-    const nav = siteFrame(page).nav;
-    const demos = nav.getByRole('link', {name: 'Demos'});
+    const site = siteFrame(page);
+    const demos = site.railLink('Demos');
     await demos.focus();
 
     await page.keyboard.press('Enter');
@@ -46,7 +45,7 @@ test.describe('the rail says which page the reader is on', {tag: '@desktop'}, ()
 
     await page.goBack();
 
-    await expect(nav.getByRole('link', {name: 'Home'})).toHaveAttribute('aria-current', 'page');
+    await expect(site.home).toHaveAttribute('aria-current', 'page');
     await expect(demos).not.toHaveAttribute('aria-current');
   });
 });
