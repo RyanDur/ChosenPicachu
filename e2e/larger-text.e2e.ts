@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo, zIndexTab} from './__test_support';
+import {boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo, whichCardIsOnTop, zIndexTab} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -300,5 +300,17 @@ test('a reader whose browser text is half again as large opens a story of the me
   await zIndexTab(page).opensTheStory(story);
 
   await expect(zIndexTab(page).startingPlaceIn(story)).toBeVisible();
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large opens the answer to which card is on top on a small phone and has nothing to scroll to sideways', async ({page}) => {
+  const asking = whichCardIsOnTop(page);
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/z-index/why-a-fixed-banner-still-loses/');
+  await siteFrame(page).hydrated();
+
+  await asking.summary.click();
+
+  await expect(asking.answer).toBeVisible();
   expect(await scrolling.leftBeside(page)).toBe(0);
 });
