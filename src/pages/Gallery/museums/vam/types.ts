@@ -27,6 +27,7 @@ const VAMSearchRecordDecoder = schema.object({
     _primaryTitle: schema.string
   },
   optional: {
+    objectType: schema.string,
     _primaryMaker: VAMMakerDecoder,
     _images: VAMImagesDecoder
   }

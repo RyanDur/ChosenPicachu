@@ -15,7 +15,8 @@ export {
   setupAICEveryPage,
   setupClevelandAllArtResponse,
   setupHarvardAllArtResponse,
-  setupVAMAllArtResponse
+  setupVAMAllArtResponse,
+  setupVAMOptionsResponse
 } from './museums';
 export {galleryWall} from './wall';
 export {galleryRegions} from './galleryRegions';
