@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, madeUpFeed, practicePage, readersText, scrolling, siteFrame, tablesDemo} from './__test_support';
+import {boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -230,4 +230,15 @@ test('a reader whose browser text is half again as large reads the whole name of
   await listingHeading('HTML · the exhibit’s source').scrollIntoViewIfNeeded();
 
   await expect(fileOnGitHub('Accordions/ExclusiveHtmlAlone.tsx')).toBeInViewport({ratio: 0.99});
+});
+
+test('a reader whose browser text is half again as large opens the record’s research on a small phone and has nothing to scroll to sideways', async ({page}) => {
+  await page.setViewportSize(smallPhone);
+  await page.goto('record/');
+  await siteFrame(page).hydrated();
+
+  await theRecord(page).opensTheResearch();
+
+  await expect(theRecord(page).structureResearch).toBeVisible();
+  expect(await scrolling.leftBeside(page)).toBe(0);
 });
