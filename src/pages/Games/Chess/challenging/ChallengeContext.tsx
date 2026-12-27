@@ -18,8 +18,8 @@ export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
     const friend = asked.friend.trim();
     if (challenges.isAsking(challenge)) return;
     if (challenges.isOwnName(challenge, friend)) return dispatch(challenges.ownNameChosen());
-    if (not(challenges.isAPlayersName(friend))) return dispatch(challenges.notAPlayersName({friend}));
-    if (areAllKnown && not(asked.isListed)) return dispatch(challenges.notInTheList({friend}));
+    if (not(challenges.isAPlayersName(friend))) return dispatch(challenges.impossibleNameChosen({friend}));
+    if (areAllKnown && not(asked.isListed)) return dispatch(challenges.unlistedFriendChosen({friend}));
     dispatch(challenges.asked({friend}));
     if (not(challenges.sends(challenge, friend))) return;
     const letsGo = challengesAFriend({...asked, friend}, news => dispatch(challenges.heard({news})));

@@ -8,7 +8,7 @@ type Asked = {readonly id: string; readonly player: string};
 
 type Position = Extract<GameNews, {type: 'position'}>;
 
-export type WhyBehind = Extract<GameNews, {type: 'behind'}>['why'];
+export type WhyBehind = Extract<GameNews, {type: 'fellBehind'}>['why'];
 
 export type Unanswered = 'asking' | 'busy' | 'silent';
 
@@ -72,7 +72,7 @@ const afterNews = (held: Following, {asked, news}: Told): Following => {
       const chat = {lines, missing, isAwaited};
       return {...following, chat, saying: saying.heard(following.saying, chat)};
     },
-    behind: ({why}): Following => ({...following, unanswered: why, behind: why}),
+    fellBehind: ({why}): Following => ({...following, unanswered: why, behind: why}),
     followedBy: ({tab}): Following => tab === 'another'
       ? {...following, isFollowedInAnotherTab: true}
       : {...following, isFollowedInAnotherTab: false, chat: maybe(following.chat).map(awaited).orElse(undefined)},

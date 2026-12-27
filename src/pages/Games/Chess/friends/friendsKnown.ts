@@ -64,11 +64,11 @@ export type Change =
   | {readonly type: 'stoppedAsking'; readonly why: WhyStopped}
   | {readonly type: 'seen'; readonly names: readonly string[]; readonly now: NowByName}
   | {readonly type: 'notSeen'; readonly why: WhyNotSeen}
-  | {readonly type: 'searching'}
+  | {readonly type: 'searchStarted'}
   | {readonly type: 'searched'; readonly finding: Finding}
   | {readonly type: 'rated'; readonly rated: RatedByName}
   | {readonly type: 'notRated'; readonly why: WhyNotFound}
-  | {readonly type: 'following'; readonly following: Following}
+  | {readonly type: 'followingChanged'; readonly following: Following}
   | {readonly type: 'followed'; readonly name: string}
   | {readonly type: 'typed'; readonly text: string}
   | {readonly type: 'addressChanged'; readonly visit: string; readonly written: string}
@@ -127,7 +127,7 @@ const followed = (known: FriendsKnown, name: string): FriendsKnown => ({
 const keptThroughItsOwnWrite = ({unwritten, writing}: SearchField, written: string): Pick<SearchField, 'unwritten'> =>
   writing === written ? {unwritten} : {};
 
-const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>(['following', 'followed']);
+const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>(['followingChanged', 'followed']);
 
 const changed = reducers.from<FriendsKnown, Change>({
   asked: (known): FriendsKnown => ({...known, listing: {type: 'asking'}, whyStopped: nothing()}),
@@ -142,11 +142,11 @@ const changed = reducers.from<FriendsKnown, Change>({
   ])}),
   notSeen: (known, {why}): FriendsKnown =>
     ({...known, whyNotSeen: some(why), unanswered: newest(known, 'whoIsOnline')}),
-  searching: (known): FriendsKnown => ({...known, finding: nothing()}),
+  searchStarted: (known): FriendsKnown => ({...known, finding: nothing()}),
   searched: (known, {finding}): FriendsKnown => ({...known, finding: some(finding)}),
   rated: (known, {rated}): FriendsKnown => ({...known, rated: new Map([...known.rated, ...rated])}),
   notRated: (known, {why}): FriendsKnown => ({...known, whyNotRated: some(why), unanswered: newest(known, 'ratings')}),
-  following: (known, {following}): FriendsKnown => ({...known, following}),
+  followingChanged: (known, {following}): FriendsKnown => ({...known, following}),
   followed: (known, {name}): FriendsKnown => followed(known, name),
   typed: (known, {text}): FriendsKnown => ({
     ...known, searchField: {...known.searchField, unwritten: text},
@@ -238,11 +238,11 @@ export const friendsKnown = {
   stoppedAsking: change('stoppedAsking'),
   seen: change('seen'),
   notSeen: change('notSeen'),
-  searching: change('searching'),
+  searchStarted: change('searchStarted'),
   searched: change('searched'),
   rated: change('rated'),
   notRated: change('notRated'),
-  following: change('following'),
+  followingChanged: change('followingChanged'),
   followed: change('followed'),
   typed: change('typed'),
   addressChanged: change('addressChanged'),

@@ -58,7 +58,7 @@ describe('the users store', () => {
   it('an add still waits when the users server could not be reached', () => {
     const store = usersStore();
 
-    store.dispatch(usersActions.serverUnreachable());
+    store.dispatch(usersActions.serverNotReached());
 
     expect(usersSelectors.addWaits(store.state)).toBe(true);
   });
@@ -67,14 +67,14 @@ describe('the users store', () => {
     const store = usersStore();
     store.dispatch(usersActions.rosterRefused());
 
-    store.dispatch(usersActions.serverUnreachable());
+    store.dispatch(usersActions.serverNotReached());
 
     expect(usersSelectors.addWaits(store.state)).toBe(true);
   });
 
   it('a server reached after it was unreachable leaves the roster waiting, not unreachable', () => {
     const store = usersStore();
-    store.dispatch(usersActions.serverUnreachable());
+    store.dispatch(usersActions.serverNotReached());
 
     store.dispatch(usersActions.opened());
 

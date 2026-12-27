@@ -16,7 +16,7 @@ export type ShownNumbers = {
 export type ShownNumbersAction =
   | {readonly type: 'marketAnswered'; readonly rows: readonly Measures[]}
   | {readonly type: 'marketRefused'}
-  | {readonly type: 'noMarketToAsk'}
+  | {readonly type: 'marketUnasked'}
   | {readonly type: 'readerChose'; readonly numbers: NumbersShown}
   | {readonly type: 'numberPressed'; readonly pressed?: PressedNumber};
 
@@ -27,7 +27,7 @@ const initial: ShownNumbers = {market: {rows: waitingRows, busy: true, refused: 
 const reduce = reducers.from<ShownNumbers, ShownNumbersAction>({
   marketAnswered: (shown, {rows}): ShownNumbers => ({...shown, market: {rows, busy: false, refused: false}}),
   marketRefused: (shown): ShownNumbers => ({...shown, market: {rows: waitingRows, busy: false, refused: true}}),
-  noMarketToAsk: (shown): ShownNumbers => ({...shown, market: {rows: waitingRows, busy: false, refused: false}}),
+  marketUnasked: (shown): ShownNumbers => ({...shown, market: {rows: waitingRows, busy: false, refused: false}}),
   readerChose: (shown, {numbers}): ShownNumbers => ({...shown, numbers}),
   numberPressed: (shown, {pressed}): ShownNumbers => ({...shown, pressed})
 });
@@ -48,7 +48,7 @@ export const shownNumbers = {
   saidOf,
   marketAnswered: action('marketAnswered'),
   marketRefused: action('marketRefused'),
-  noMarketToAsk: action('noMarketToAsk'),
+  marketUnasked: action('marketUnasked'),
   readerChose: action('readerChose'),
   numberPressed: action('numberPressed')
 };

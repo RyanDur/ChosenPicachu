@@ -24,7 +24,7 @@ type About = {readonly player: string; readonly challenge: IncomingChallenge};
 
 export type WaitingChange =
   | {readonly type: 'told'; readonly player: string; readonly news: ChallengesHeard}
-  | {readonly type: 'leaves'; readonly player: string}
+  | {readonly type: 'playerLeft'; readonly player: string}
   | About & {readonly type: 'asked'; readonly answer: Answer}
   | About & {readonly type: 'accepted'}
   | About & {readonly type: 'declined'; readonly reason?: DeclineReason}
@@ -64,7 +64,7 @@ const opens = (waiting: Waiting, id: string): Waiting =>
 
 const hears = reducers.from<Waiting, ChallengesHeard>({
   heardIn: (waiting, {tab}): Waiting => ({...initial(waiting.player), isHeardInAnotherTab: tab === 'another'}),
-  waiting: (waiting, {challenges, arrived, started}): Waiting => {
+  challengesListed: (waiting, {challenges, arrived, started}): Waiting => {
     const heard = {
       ...waiting,
       triesFailed: 0,
@@ -73,7 +73,7 @@ const hears = reducers.from<Waiting, ChallengesHeard>({
     };
     return maybe(started).map(id => opens(heard, id)).orElse(heard);
   },
-  behind: (waiting): Waiting => ({...waiting, triesFailed: waiting.triesFailed + 1}),
+  fellBehind: (waiting): Waiting => ({...waiting, triesFailed: waiting.triesFailed + 1}),
   signInEnded: (waiting): Waiting => initial(waiting.player)
 });
 
@@ -106,7 +106,7 @@ const declinedSaid = (challenge: IncomingChallenge, reason?: DeclineReason): str
 
 const changed = reducers.from<Waiting, WaitingChange>({
   told: (waiting, {news}): Waiting => hears(waiting, news),
-  leaves: (): Waiting => initial(''),
+  playerLeft: (): Waiting => initial(''),
   asked: (waiting, {challenge: {id}, answer}): Waiting =>
     ({...asks(waiting, {id, answer, standing: 'asking'}), said: ''}),
   accepted: (waiting, {challenge}): Waiting => opens(waiting, challenge.id),
@@ -148,7 +148,7 @@ export const waiting = {
   about,
   reduce,
   told: change('told'),
-  leaves: change('leaves'),
+  playerLeft: change('playerLeft'),
   asked: change('asked'),
   accepted: change('accepted'),
   declined: change('declined'),

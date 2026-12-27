@@ -22,7 +22,7 @@ type PointerAndRead = {readonly pointerOverNeighbor?: PointerOverNeighbor; reado
 export type Happened =
   | {readonly type: 'started'; readonly on: string}
   | {readonly type: 'pictureTaken'}
-  | {readonly type: 'over'; readonly on: string; readonly learned: PointerAndRead}
+  | {readonly type: 'draggedOver'; readonly on: string; readonly learned: PointerAndRead}
   | {readonly type: 'leftTheList'}
   | {readonly type: 'dropped'; readonly on: string; readonly carried: Maybe<string>}
   | {readonly type: 'ended'}
@@ -44,7 +44,7 @@ const started = change('started');
 
 const pictureTaken: Happened = {type: 'pictureTaken'};
 
-const over = (on: string, learned: PointerAndRead = {}) => change('over')({on, learned});
+const draggedOver = (on: string, learned: PointerAndRead = {}) => change('draggedOver')({on, learned});
 
 const leftTheList: Happened = {type: 'leftTheList'};
 
@@ -116,7 +116,7 @@ const next = reducers.from<ThreeItems, Happened>({
     slidesTheMoved: items.slidesTheMoved
   }),
   pictureTaken: (items): ThreeItems => ({...items, sent: eventsSent.pictureTaken(items.sent)}),
-  over: (items, {on, learned}): ThreeItems => overNeighbor(items, on, learned),
+  draggedOver: (items, {on, learned}): ThreeItems => overNeighbor(items, on, learned),
   leftTheList: (items): ThreeItems => ({...items, sent: eventsSent.leftTheList(items.sent)}),
   dropped: (items, {on, carried}): ThreeItems => {
     const order = orderAfter(items, on, carried);
@@ -141,5 +141,6 @@ const next = reducers.from<ThreeItems, Happened>({
 });
 
 export const threeItems = {
-  letters, markup, markupOpenedBy, untouched, next, started, pictureTaken, over, leftTheList, dropped, ended, slid
+  letters, markup, markupOpenedBy, untouched, next,
+  started, pictureTaken, draggedOver, leftTheList, dropped, ended, slid
 };

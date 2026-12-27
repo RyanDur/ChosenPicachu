@@ -63,7 +63,7 @@ export const ThreeItemsWindow: FC = () => {
               event.preventDefault();
               event.dataTransfer.dropEffect = 'move';
             }
-            dispatch(threeItems.over(letter, {
+            dispatch(threeItems.draggedOver(letter, {
               pointerOverNeighbor: whatTheListDoes[behavior].makesRoom
                 ? pointerOverNeighbor(event, drawnAt)
                 : undefined,

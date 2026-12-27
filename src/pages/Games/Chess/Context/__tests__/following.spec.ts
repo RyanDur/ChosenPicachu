@@ -29,7 +29,7 @@ describe('what is said in a followed game', () => {
   });
 
   test('should stay when the game falls behind', () => {
-    expect(heard(chat, {type: 'behind', why: 'silent'}).chat).toEqual({lines: [hi]});
+    expect(heard(chat, {type: 'fellBehind', why: 'silent'}).chat).toEqual({lines: [hi]});
   });
 
   test('should be awaited when it is asked for again', () => {

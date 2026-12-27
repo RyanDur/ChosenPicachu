@@ -44,7 +44,7 @@ const requesting = reducers.fromSome<RosterRequest, UsersAction>({
   opened: (): RosterRequest => 'waiting',
   usersArrived: (): RosterRequest => 'arrived',
   rosterRefused: (): RosterRequest => 'refused',
-  serverUnreachable: (): RosterRequest => 'unreachable'
+  serverNotReached: (): RosterRequest => 'unreachable'
 });
 
 const seating = (arrangement: Arrangement, action: UsersAction): Arrangement =>

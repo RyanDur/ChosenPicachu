@@ -36,7 +36,7 @@ export const UsersProvider: FC<PropsWithChildren> = ({children}) => {
       },
       unreachable: () => {
         dispatchBanner(unreachableBanner);
-        store.dispatch(usersActions.serverUnreachable());
+        store.dispatch(usersActions.serverNotReached());
       }
     });
     return () => {
