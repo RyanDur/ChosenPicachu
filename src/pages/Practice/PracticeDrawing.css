@@ -3,6 +3,7 @@
   --largest-drawn-words: 22px;
 
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--base);
   container-type: inline-size;
 
