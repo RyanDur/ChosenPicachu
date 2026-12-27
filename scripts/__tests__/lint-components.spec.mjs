@@ -152,3 +152,39 @@ tester.run('no-forwarded-props', components.rules['no-forwarded-props'], {
     }
   ]
 });
+
+const fromReact = "import {useState} from 'react';";
+
+tester.run('state-in-a-reducer', components.rules['state-in-a-reducer'], {
+  valid: [
+    {name: 'should accept a value made once', code: `${fromReact}\nconst [hand] = useState(() => tableStore());`},
+    {name: 'should accept a useState that is not React\'s', code: 'const [count, setCount] = useState(0);'}
+  ],
+  invalid: [
+    {
+      name: 'should refuse state with its setter',
+      code: `${fromReact}\nconst [name, setName] = useState(unnamed);`,
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse a setter with the state left out',
+      code: `${fromReact}\nconst [, setName] = useState(unnamed);`,
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse the state and its setter kept as one',
+      code: `${fromReact}\nconst named = useState(unnamed);`,
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse the state and its setter gathered by a rest',
+      code: `${fromReact}\nconst [...named] = useState(unnamed);`,
+      errors: [{messageId: 'changed'}]
+    },
+    {
+      name: 'should refuse useState imported under another name',
+      code: "import {useState as useKept} from 'react';\nconst [name, setName] = useKept(unnamed);",
+      errors: [{messageId: 'changed'}]
+    }
+  ]
+});
