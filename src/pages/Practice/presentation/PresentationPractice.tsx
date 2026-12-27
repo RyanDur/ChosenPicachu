@@ -151,11 +151,13 @@ export const PresentationPractice: FC = () =>
       base, eight tenths of the root’s font size, and most sizes as multiples of the base. It reads that size
       through <code className="monospaced">--root-font-size</code>, worked out on the root
       in <code className="monospaced">em</code>, because Safari reads <code className="monospaced">rem</code> on the
-      root against its own 16px, not the site’s 10px. Four kinds of size it names outside that scale:</p>
+      root against its own 16px, not the site’s 10px. Five kinds of size it names outside that scale:</p>
     <ul className="practice-list">
       <li className="paragraph">the hairlines, in pixels, so they do not scale with the type;</li>
       <li className="paragraph">the corner radii: a pixel value for the small one, multiples of the root’s font size
         for the soft one and the pill;</li>
+      <li className="paragraph">the least width a finger is given, in pixels, since a finger does not grow with the
+        type;</li>
       <li className="paragraph">a text measure, in ch, since it follows a line of text;</li>
       <li className="paragraph">the breakpoints: widths in ems, since they follow the reader’s text size, and heights in
         pixels, since they follow the window.</li>
