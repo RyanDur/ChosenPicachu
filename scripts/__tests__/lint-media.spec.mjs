@@ -156,7 +156,7 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should hold a breakpoint in em in a media query to the sheet\'s own breakpoints', async () => {
-    expect(await lineWarnings('@media (width < 16em) {}', ['16em'])).toEqual([]);
+    expect(await lineWarnings('@media (width < 17em) {}', ['17em'])).toEqual([]);
   });
 
   it('should refuse a breakpoint written with =', async () => {
