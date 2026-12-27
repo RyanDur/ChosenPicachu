@@ -123,7 +123,7 @@
   grid-area: actions;
   min-inline-size: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(var(--one-button), 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(max(var(--one-button), 34%), 100%), 1fr));
   align-content: end;
   gap: var(--base);
   padding: var(--base);
