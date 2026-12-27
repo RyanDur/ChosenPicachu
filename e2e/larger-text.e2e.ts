@@ -163,6 +163,20 @@ test('a reader whose browser text is half again as large opens the gallery on a 
   await expect.poll(() => gallery.isClearOfTheBars(gallery.settings)).toBe(true);
 });
 
+test('a reader whose browser text is half again as large chooses a museum from a field that stands under its label on a small phone', async ({page}) => {
+  const gallery = galleryPage(page);
+  await page.setViewportSize({width: 320, height: 700});
+  await page.goto('gallery/?gallery-tab=vam');
+  await gallery.openSettings();
+
+  await gallery.museum.selectOption({label: 'Harvard Art Museums'});
+
+  await expect(gallery.museumInTheHeader('Harvard Art Museums')).toBeVisible();
+  const label = await boxOf(gallery.museumLabel, 'the museum field has no label');
+  const field = await boxOf(gallery.museum, 'the settings have no museum field');
+  expect(field.y).toBeGreaterThanOrEqual(label.y + label.height);
+});
+
 test('a reader whose browser text is half again as large, with the parts hidden on an upright phone, scrolls to the chart, and the bar has scrolled away', async ({page}) => {
   await page.setViewportSize({width: 375, height: 667});
   await page.goto('demos/charts/?demos-parts=hidden');

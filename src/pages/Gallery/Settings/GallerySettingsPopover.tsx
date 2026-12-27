@@ -51,8 +51,8 @@ const MuseumRow: FC = () => {
       showsThePage(currentTarget, opening.page);
     });
   return <>
-    <label className="settings-label field bold" htmlFor={choice}>Museum</label>
-    <select id={choice} className="settings-field card ellipsis" value={maybe(museum).orElse('')}
+    <label className="settings-label museum-row field bold" htmlFor={choice}>Museum</label>
+    <select id={choice} className="settings-field museum-row card ellipsis" value={maybe(museum).orElse('')}
       onChange={chosen}>
       {has(museum) || <option value="" disabled>Choose a museum</option>}
       {offered.map(({display, param}) => <option key={param} value={param}>{display}</option>)}

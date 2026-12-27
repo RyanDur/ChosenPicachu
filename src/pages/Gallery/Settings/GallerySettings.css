@@ -67,6 +67,12 @@
       min-width: 0;
       padding-inline: var(--base-x-2);
     }
+
+    @media (--few-words-wide) {
+      .museum-row { grid-column: 1 / -1; }
+
+      .settings-field.museum-row { padding-inline: var(--base-x-0_25); }
+    }
   }
 }
 
