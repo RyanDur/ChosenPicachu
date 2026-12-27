@@ -123,6 +123,8 @@ const isCreatorsOf = (context, node) => node.type === 'CallExpression' && proper
 const makesACreator = (context, callee) => isCreatorsOf(context, callee) ||
   (callee.type === 'Identifier' && definitionsOf(context, callee).some(made => isCreatorsOf(context, made)));
 
+const isAWord = node => node.type === 'Literal' && typeof node.value === 'string';
+
 const nameIn = node => node.type === 'Identifier' ? node.name : node.value;
 
 /**
@@ -134,9 +136,10 @@ const nameIn = node => node.type === 'Identifier' ? node.name : node.value;
 const eventsNamedIn = (context, {callee, arguments: [given]}) => {
   if (not(is(given))) return [];
   if (isReducerOfCases(context, callee) && given.type === 'ObjectExpression') {
-    return given.properties.filter(({type, computed}) => type === 'Property' && not(computed)).map(({key}) => key);
+    return given.properties.filter(({type, computed}) => type === 'Property' && not(computed)).map(({key}) => key)
+      .filter(key => key.type === 'Identifier' || isAWord(key));
   }
-  return makesACreator(context, callee) && given.type === 'Literal' ? [given] : [];
+  return makesACreator(context, callee) && isAWord(given) ? [given] : [];
 };
 
 /** @type {import('eslint').Rule.RuleModule} */
