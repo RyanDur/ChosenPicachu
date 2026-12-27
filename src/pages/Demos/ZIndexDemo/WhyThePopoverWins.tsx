@@ -68,8 +68,11 @@ export const WhyThePopoverWins: FC = () => <>
     <li className="run">
       <p className="paragraph">The site’s Menu component places a menu
         with <Mdn path="Web/CSS/position-area">position-area</Mdn>, below the button that opened it or above it when
-        there is no room below. With no room above either, the menu stands at the foot of the window, or in the
-        middle, where the reader scrolls it. Where a browser has no position-area, it centers the menu on the screen.
+        there is no room below. The names after <code className="monospaced">flip-block</code> in <code
+        className="monospaced">position-try-fallbacks</code> are two more places to try, and
+        the <code className="monospaced">@position-try</code> rules define them: the foot of the window, then the
+        middle, no taller than the window. There <code className="monospaced">overflow: auto</code> lets the reader
+        scroll to the choices that don’t fit. Where a browser has no position-area, it centers the menu on the screen.
         The period menu in the <DemoLink to={workspace}>Charts tab’s workspace</DemoLink> is placed this way.
         In the style sheet the placement sits under <code className="monospaced">&amp;[popover]</code>, which reads as
         a menu that is also a popover. The placement is measured from an anchor, and a popover’s anchor is the button
