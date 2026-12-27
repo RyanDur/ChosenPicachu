@@ -1,5 +1,5 @@
 .menu {
-  width: var(--base-x-25);
+  width: min(var(--base-x-25), 100vw - var(--base-x-4));
   overflow: auto;
 
   &[popover] {

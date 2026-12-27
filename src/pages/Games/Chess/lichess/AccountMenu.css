@@ -9,7 +9,7 @@
 }
 
 .menu.account-menu {
-  inline-size: calc(var(--base-x-7) * 5);
+  inline-size: min(var(--base-x-7) * 5, 100vw - var(--base-x-4));
   margin-block-start: var(--base);
 
   &:popover-open {
