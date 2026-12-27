@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {arrivalPatience, boxOf, chartsPage, chessDashboard, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo, usersPage, whichCardIsOnTop, zIndexTab} from './__test_support';
+import {arrivalPatience, boxOf, chartsPage, chessDashboard, chessGame, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, openAChessGame, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo, usersPage, whichCardIsOnTop, zIndexTab} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -12,6 +12,7 @@ test.use({
 test.skip(({browserName}) => browserName === 'webkit', readersText.webKitSkipReason);
 
 const smallPhone = {width: 240, height: 500};
+const smallPhoneSideways = {width: 480, height: 240};
 
 const homePage = {link: 'Home', address: /\/ChosenPicachu\/(\?|$)/};
 const recordPage = {link: 'Record', address: /\/ChosenPicachu\/record\/(\?|$)/};
@@ -66,7 +67,7 @@ test('a reader whose browser text is half again as large scrolls down to Send in
 test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone held sideways, and sends a note', async ({page}) => {
   await github.answers(page);
   const feedback = feedbackOn(page);
-  await page.setViewportSize({width: 480, height: 240});
+  await page.setViewportSize(smallPhoneSideways);
   await page.goto('');
   await siteFrame(page).hydrated();
   await feedback.open.click();
@@ -363,4 +364,15 @@ test('a reader whose browser text is half again as large meets a postal code’s
   await page.setViewportSize(smallPhone);
 
   await expect.poll(async () => (await boxOf(label, 'the postal code has no label')).height).toBeGreaterThan(onOneLine);
+});
+
+test('a reader whose browser text is half again as large makes a pawn a knight on a small phone held sideways', async ({page}) => {
+  await page.setViewportSize(smallPhoneSideways);
+  await openAChessGame(page);
+
+  await chessGame.whiteReachesTheLastRow(page);
+
+  await expect(chessGame.promotionChoice(page, 'Knight')).toBeInViewport({ratio: 0.99});
+  await chessGame.promotionChoice(page, 'Knight').click();
+  await expect(chessGame.piece(page, 'b8, white knight')).toBeVisible();
 });
