@@ -2,42 +2,40 @@
   display: flex;
   justify-content: space-between;
   align-items: start;
+  column-gap: var(--base);
   min-block-size: var(--base-x-2_5);
 }
 
 .chess-side {
   --beside-each: var(--base-x-1_25);
-  --clock-track: minmax(8.2rem, auto);
+  --clock-room: 8.2rem;
 
-  display: grid;
-  grid-template: "said" / auto;
-  column-gap: var(--beside-each);
-  justify-content: start;
+  min-inline-size: 0;
+  display: flex;
   align-items: start;
-
-  &:has(> .side-clock) { grid-template: "said clock" / auto var(--clock-track); }
+  gap: var(--base-x-0_5) var(--beside-each);
 
   @media (--narrow-window) {
     --beside-each: var(--base-x-0_75);
-    --clock-track: minmax(6rem, auto);
+    --clock-room: 6rem;
   }
 }
 
 .chess-side-said {
-  grid-area: said;
   display: flex;
   align-items: baseline;
   gap: var(--beside-each);
 }
 
-.chess-game:not(.names-around-the-board) .chess-side:last-child {
-  &:has(> .side-clock) { grid-template: "clock said" / var(--clock-track) auto; }
+.chess-game:not(.names-around-the-board) .chess-side {
+  flex-wrap: wrap;
 
-  .chess-side-said { flex-direction: row-reverse; }
+  &:last-child,
+  &:last-child .chess-side-said { flex-direction: row-reverse; }
 }
 
 .side-clock {
-  grid-area: clock;
+  min-inline-size: var(--clock-room);
   padding-inline: var(--base-x-0_75);
   text-align: center;
 }
@@ -62,8 +60,7 @@
     }
 
     .chess-game:not(.names-around-the-board) .chess-side:last-child {
-      &:has(> .side-clock) { grid-template: "said clock" / auto var(--clock-track); }
-
+      &,
       .chess-side-said { flex-direction: row; }
     }
   }
