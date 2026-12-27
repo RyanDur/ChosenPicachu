@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {boxOf, chartsPage, galleryPage, madeUpFeed, practicePage, readersText, scrolling, siteFrame} from './__test_support';
+import {boxOf, chartsPage, feedbackOn, galleryPage, github, madeUpFeed, practicePage, readersText, scrolling, siteFrame} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -30,6 +30,22 @@ for (const {name, path} of pages) {
     await expect(page).toHaveURL(away.address);
   });
 }
+
+test('a reader whose browser text is half again as large taps the message box in Feedback on a small phone and writes in it', {tag: '@iPhone'}, async ({page}) => {
+  await github.answers(page);
+  const feedback = feedbackOn(page);
+  await page.setViewportSize({width: 240, height: 568});
+  await page.goto('');
+  await siteFrame(page).hydrated();
+  await feedback.open.tap();
+  await feedback.reach.focus();
+
+  await feedback.words.tap();
+
+  await expect(feedback.words).toBeFocused();
+  await page.keyboard.type('The sort menu hides behind the header.');
+  await expect(feedback.words).toHaveValue('The sort menu hides behind the header.');
+});
 
 test('a reader whose browser text is half again as large has nothing to scroll to sideways on Join the past', async ({page}) => {
   await page.setViewportSize({width: 440, height: 900});
