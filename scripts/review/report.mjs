@@ -8,7 +8,6 @@ const plural = (count, word) => `${count} ${count === 1 ? word : `${word}s`}`;
 /**
  * Reads the findings from the review's structured output: the action's `structured_output`, or the result message
  * that `claude --print --output-format json` writes, which carries it as `structured_output`.
- * A review that posted more comments than it lists findings is refused, since the verdict reads only the list.
  * @param {string} answer
  * @param {{posted?: number}} [review]
  */
