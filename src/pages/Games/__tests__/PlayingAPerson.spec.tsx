@@ -1,4 +1,4 @@
-import {waitFor, within} from '@testing-library/react';
+import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
@@ -31,7 +31,7 @@ describe('a game against a person', () => {
   test('should say in the club’s header who plays', async () => {
     await opensTheBoard('');
 
-    expect(within(await chessBoard.clubFound()).getByText('You against iris_mori')).toBeVisible();
+    expect(await chessBoard.clubSays('You against iris_mori')).toBeVisible();
   });
 
   test('should name the person at their side of the board', async () => {
@@ -119,7 +119,7 @@ describe('a game against a person without an account', () => {
   test('should call them another player in the header', async () => {
     await opensTheBoard('', nobodyNamed);
 
-    expect(within(await chessBoard.clubFound()).getByText('You against another player')).toBeVisible();
+    expect(await chessBoard.clubSays('You against another player')).toBeVisible();
   });
 
   test('should call them another player in the game’s name', async () => {

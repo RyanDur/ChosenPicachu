@@ -14,6 +14,8 @@ const gameFound = (): Promise<HTMLElement> =>
 
 const clubFound = (): Promise<HTMLElement> => screen.findByRole('article', {name: 'Chess club'});
 
+const clubSays = async (words: string): Promise<HTMLElement> => within(await clubFound()).getByText(words);
+
 const clubHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {level: 2, name: 'Chess club'});
 
 const squareNames = async (): Promise<string[]> =>
@@ -228,7 +230,7 @@ const tabOut = (): Promise<void> => userEvent.tab();
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessBoard = {
-  found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
+  found, gameFound, clubFound, clubSays, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, clock, clocksIfAny,
   whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf, nameWhenFirstShown, saidWhenFirstShown,
   menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny,
