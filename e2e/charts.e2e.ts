@@ -187,15 +187,15 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     const charts = chartsPage(page);
     const carried = await charts.carryByTheGrip('Price line');
 
-    await carried.downBy(0.6);
+    await carried.toHeightsBelowThePress(0.6);
     await expect(charts.inTheLastSeat('Price line')).toBeVisible();
     await expect.poll(charts.stillSliding).toBe(0);
 
-    await carried.downBy(0.6 - 1 / 4);
+    await carried.toHeightsBelowThePress(0.6 - 1 / 4);
     await expect.poll(charts.stillSliding).toBe(0);
     await expect(charts.inTheLastSeat('Price line')).toBeVisible();
 
-    await carried.downBy(0.6 - 1 / 2);
+    await carried.toHeightsBelowThePress(0.6 - 1 / 2);
     await expect(charts.inTheLastSeat('Pie')).toBeVisible();
   });
 
@@ -205,7 +205,7 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     const charts = chartsPage(page);
     const carried = await charts.carryByTheGrip('Price line');
 
-    await carried.downBy(0.6);
+    await carried.toHeightsBelowThePress(0.6);
     await expect(charts.inTheLastSeat('Price line')).toBeVisible();
     await expect(charts.verdict).toHaveText('2 charts on the desk: Price line, Pie.');
     await page.mouse.up();
