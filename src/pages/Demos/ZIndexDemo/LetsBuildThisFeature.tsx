@@ -9,6 +9,7 @@ import {RaiseABanner} from './RaiseABanner';
 import {MenuBesideItsButton} from './MenuBesideItsButton';
 import {TopLayerRecipe} from './TopLayerRecipe';
 import {MultipleRecipe} from './MultipleRecipe';
+import '../Recipe/Recipe.css';
 import '../Tutorials.css';
 
 export const LetsBuildThisFeature: FC = () => <>
