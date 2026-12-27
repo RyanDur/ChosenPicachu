@@ -2,7 +2,7 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {demosPage, siteFrame, stillTables} from './__test_support';
 
-const demos = ['Accordions', 'Z-index', 'Drag sort', 'Charts', 'Tables'];
+const demos = ['Z-index', 'Drag sort', 'Charts', 'Tables', 'Accordions'];
 
 test.describe('a width between a phone\'s and a desk\'s', {tag: ['@iPadUpright', '@iPad11Upright', '@splitViewWide', '@justPastAPhone']}, () => {
   test('opens each demos tab in turn', async ({page}) => {
