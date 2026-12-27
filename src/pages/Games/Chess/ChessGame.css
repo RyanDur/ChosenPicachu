@@ -132,7 +132,7 @@
   }
 
   @media (--short-landscape) {
-    --narrowest-board: 21.6rem;
+    --narrowest-board: var(--smallest-board);
     --beside: var(--base-x-2);
     --left-by-the-board: calc(100cqi - var(--base-x-2) * 2 - var(--narrowest-board));
     --moves-room: minmax(min(27rem + var(--beside), var(--left-by-the-board)), 1fr);
