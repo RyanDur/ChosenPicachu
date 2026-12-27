@@ -37,7 +37,7 @@
     grid-template-columns: max-content 1fr;
     gap: var(--base-x-0_5) var(--base);
 
-    @media (width < 16em) {
+    @media (--few-words-wide) {
       grid-template-columns: minmax(0, 1fr);
       row-gap: 0;
 
