@@ -62,7 +62,8 @@ test('a reader who removes a chart with the mouse sees no focus ring on the next
   await charts.removes('Price line');
 
   await expect(charts.doorway('Candles')).toBeFocused();
-  await expect.poll(() => focusRing.shownOn(charts.doorway('Candles'))).toBe(false);
+  await scrolling.twoFramesLater(page);
+  expect(await focusRing.shownOn(charts.doorway('Candles'))).toBe(false);
 });
 
 test('a reader who removes one chart with the mouse and the next with Delete sees the focus on the one after', async ({page}) => {
