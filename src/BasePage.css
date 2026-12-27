@@ -333,6 +333,8 @@
     --page-inset: var(--base);
     --edge-room: var(--base-x-2) var(--base);
   }
+
+  #root .app-header .app-title { white-space: normal; }
 }
 
 @media (--nav-in-a-row-above-the-page) {
