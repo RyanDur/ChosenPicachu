@@ -14,7 +14,8 @@ const isWebKitNoise = (message: string): boolean =>
 const isOnTheStage = (address: string): boolean => /^(localhost|.+\.test)$/.test(new URL(address).hostname);
 const isAsked = (address: string): boolean => /^(http|ws)s?:/.test(address);
 
-// no setting can point the users' portraits at the stage, so the stage refuses them, as it refuses every other site
+// the portraits' address comes whole from the random-avatar-generator package, in the page and in the users' worker,
+// which can't read the site's settings, so nothing points it at the stage, and the stage refuses it like any other site
 const portraitSite = 'https://avataaars.io/';
 
 export const test = base.extend<{noUncaughtErrors: void; noStubOutlivesTheJourney: void; noLiveAddress: void}>({
