@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
-import {arrivalPatience, boxOf, chartsPage, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo, usersPage, whichCardIsOnTop, zIndexTab} from './__test_support';
+import {arrivalPatience, boxOf, chartsPage, chessDashboard, demosPage, feedbackOn, galleryPage, github, landingList, madeUpFeed, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, tablesDemo, usersPage, whichCardIsOnTop, zIndexTab} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -329,4 +329,26 @@ test('a reader whose browser text is half again as large opens the answer to whi
 
   await expect(asking.answer).toBeVisible();
   expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large meets a chess clock whose words take more lines on a small phone', async ({page}) => {
+  const words = chessDashboard.clockInWords(page);
+  await page.setViewportSize({width: 440, height: 500});
+  await chessDashboard.opens(page);
+  const {height: onOneLine} = await boxOf(words, 'the clock says nothing');
+
+  await page.setViewportSize(smallPhone);
+
+  await expect.poll(async () => (await boxOf(words, 'the clock says nothing')).height).toBeGreaterThan(onOneLine);
+});
+
+test('a reader whose browser text is half again as large sets the chess clock on a small phone, where the unit stands under its number', async ({page}) => {
+  await page.setViewportSize(smallPhone);
+  await chessDashboard.opens(page);
+
+  await chessDashboard.opensTheClockSetting(page);
+
+  const number = await boxOf(chessDashboard.startingTime(page), 'the clock has no number');
+  const unit = await boxOf(chessDashboard.startingUnit(page), 'the number has no unit');
+  expect(unit.y).toBeGreaterThanOrEqual(number.y + number.height);
 });
