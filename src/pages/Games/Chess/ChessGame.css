@@ -144,13 +144,12 @@
     --left-by-the-board: calc(100cqi - var(--base-x-2) * 2 - var(--narrowest-board));
     --moves-room: minmax(min(27rem + var(--beside), var(--left-by-the-board)), 1fr);
 
-    grid-template-rows:
-      auto [beside-start note-start] auto [note-end] minmax(0, 1fr) [board-end] auto [beside-end];
+    grid-template-rows: auto [beside-start note-start] auto [note-end] minmax(0, 1fr) [beside-end];
     row-gap: 0;
 
     .chess-sides { margin-block-end: var(--base-x-1_25); }
 
-    .chess-board { grid-row: beside-start / board-end; }
+    .chess-board { grid-row: beside; }
 
     .game-details {
       grid-row: note-end / beside-end;
