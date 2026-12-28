@@ -53,7 +53,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const {key: visit} = location;
   const settledAt = useSettledAt();
   const {searchField} = known;
-  if (searchField.visit !== visit) dispatch(friendsKnown.told(player, friendsKnown.addressChanged({visit, written})));
+  if (searchField.visit !== visit) dispatch(friendsKnown.told(friendsKnown.addressChanged({visit, written}), player));
   const {unwritten} = searchField;
   const typed = maybe(unwritten).orElse(written);
   const search = typed.trim();
@@ -71,7 +71,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const next = isPhone ? '' : friendsKnown.nextToAskAbout(known, shown).orElse('');
 
   const heardBefore = (leaving: AbortSignal) => (change: Change): void => {
-    if (not(leaving.aborted)) dispatch(friendsKnown.told(player, change));
+    if (not(leaving.aborted)) dispatch(friendsKnown.told(change, player));
   };
 
   const asksForTheList = useEffectEvent((leaving: AbortSignal): void => {
@@ -113,7 +113,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
       .onFailure(why => hears(friendsKnown.notRated({why})));
   });
 
-  const tells = (change: Change): void => dispatch(friendsKnown.told(player, change));
+  const tells = (change: Change): void => dispatch(friendsKnown.told(change, player));
 
   const follow = (name: string): void => {
     if (known.following.type === 'asking') return;
@@ -144,7 +144,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
     () => mayAskForTheList ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAskForTheList, isShown]
   );
   useEffect(() => mayAsk
-    ? () => dispatch(friendsKnown.told(player, friendsKnown.tabLeft()))
+    ? () => dispatch(friendsKnown.told(friendsKnown.tabLeft(), player))
     : undefined, [player, mayAsk]);
   useEffect(() => has(term) ? asked.untilLeaving(asksLichessFor) : undefined, [player, term]);
   useEffect(() => has(namesToSee) ? asked.untilLeaving(asksWhoIsAround) : undefined, [player, namesToSee]);

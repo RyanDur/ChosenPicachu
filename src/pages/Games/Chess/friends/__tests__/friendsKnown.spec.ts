@@ -3,7 +3,7 @@ import {Change, FriendsKnown, friendsKnown} from '../friendsKnown';
 const shown = [{name: 'marco_egret'}, {name: 'iris_mori'}];
 
 const after = (...changes: readonly Change[]): FriendsKnown =>
-  changes.map(change => friendsKnown.told('Ryan_D', change))
+  changes.map(change => friendsKnown.told(change, 'Ryan_D'))
     .reduce(friendsKnown.reduce, friendsKnown.atFirst('Ryan_D'));
 
 const next = (known: FriendsKnown): string => friendsKnown.nextToAskAbout(known, shown).orElse('nobody');
@@ -52,7 +52,7 @@ describe('an answer to a follow', () => {
   test('should change nothing once someone else is signed in', () => {
     const theirs = after(friendsKnown.listed({listed: {friends: shown, isWhole: true}}));
 
-    expect(friendsKnown.reduce(theirs, friendsKnown.told('Grace', friendsKnown.followed({name: 'sol_reyes'}))))
+    expect(friendsKnown.reduce(theirs, friendsKnown.told(friendsKnown.followed({name: 'sol_reyes'}), 'Grace')))
       .toBe(theirs);
   });
 });
@@ -65,14 +65,14 @@ describe('what the player types in the search', () => {
 
   test('should be kept when the address brings the search written from it', () => {
     expect(friendsKnown.reduce(
-      typedOver, friendsKnown.told('Ryan_D', friendsKnown.addressChanged({visit: 'next', written: 'iris'}))
+      typedOver, friendsKnown.told(friendsKnown.addressChanged({visit: 'next', written: 'iris'}), 'Ryan_D')
     )
       .searchField.unwritten).toBe('iris_');
   });
 
   test('should go when the address brings another search', () => {
     expect(friendsKnown.reduce(
-      typedOver, friendsKnown.told('Ryan_D', friendsKnown.addressChanged({visit: 'back', written: ''}))
+      typedOver, friendsKnown.told(friendsKnown.addressChanged({visit: 'back', written: ''}), 'Ryan_D')
     )
       .searchField.unwritten).toBeUndefined();
   });
