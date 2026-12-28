@@ -30,7 +30,7 @@ export const Exhibit: FC<Exhibited> = ({
   const generatedId = `exhibit${useId()}`;
   const headingId = heading ?? generatedId;
   const rank = useContext(ExhibitRank);
-  return <section aria-labelledby={headingId} className={classes.of('exhibit card rounded-corners lifted', className)}>
+  return <section aria-labelledby={headingId} className={classes.of('exhibit raised-card', className)}>
     <header className="veiled-rule-below">
       <hgroup>
         <p className="caption uppercase" aria-hidden="true">{kind}</p>

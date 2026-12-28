@@ -1,10 +1,8 @@
 import {ChangeEvent, FC, useId} from 'react';
 import {maybe, Maybe, notEmpty} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import {classes} from '@components';
 import {AmountField} from './AmountField';
 import {clockLimits} from './clock';
-import {clockFieldLook} from './clockFieldLook';
 import {useNewGameClock} from './newGameClock';
 import {useTooFastOnline} from './useTooFastOnline';
 
@@ -41,7 +39,7 @@ export const WholeGameClock: FC = () => {
       {unitChosen === 'seconds'
         ? <>
           <label className="clock-label" htmlFor={secondsId}>Each player starts with</label>
-          <select id={secondsId} className={classes.of('clock-seconds clock-field', clockFieldLook)} value={amount}
+          <select id={secondsId} className="clock-seconds clock-field club-field" value={amount}
             onChange={picksSeconds}>
             {clockLimits.seconds.map(offered => <option key={offered} value={offered}>{offered}</option>)}
           </select>
@@ -49,7 +47,7 @@ export const WholeGameClock: FC = () => {
         : <AmountField label="Each player starts with" value={amount} min={1} max={most}
           onChange={startsWith} onBlur={leavesTheField}/>}
       <label className="off-screen" htmlFor={unitId}>Unit</label>
-      <select id={unitId} className={classes.of('clock-unit clock-field', clockFieldLook)} value={unitChosen}
+      <select id={unitId} className="clock-unit clock-field club-field" value={unitChosen}
         onChange={picksUnit}>
         {Object.keys(amountsAtFirst).map(offered => <option key={offered} value={offered}>{offered}</option>)}
       </select>

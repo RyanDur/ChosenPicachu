@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
-import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 
@@ -15,11 +14,11 @@ const prototypeArticle = 'https://en.wikipedia.org/wiki/Prototype_JavaScript_Fra
 
 export const PageBecomesApplication: FC = () =>
   <YearMoment heading={moments.headings.pageBecomesApplication}>
-    <p className={momentInBriefLook}>Ajax let a page fetch data and rewrite itself without reloading. Garrett named the
-      approach and pointed at Google’s newest products as its highest-profile examples. Prototype and jQuery smoothed
-      over the differences between the browsers, and then the frameworks came.</p>
+    <p className="moment-summary paragraph in-brief">Ajax let a page fetch data and rewrite itself without reloading.
+      Garrett named the approach and pointed at Google’s newest products as its highest-profile examples. Prototype and
+      jQuery smoothed over the differences between the browsers, and then the frameworks came.</p>
     <FullerStory>
-      <p className="paragraph muted-ink hyphenated">Garrett opens with the gap. Desktop
+      <p className="paragraph in-brief">Garrett opens with the gap. Desktop
         applications <a className="signpost" href={garrettAjaxEssay}>“have a richness and responsiveness that has seemed
           out of reach on the Web”</a>. In the classic model <a className="signpost" href={garrettAjaxEssay}>“Most user
             actions in the interface trigger an HTTP request back to a web server”</a>,
@@ -28,7 +27,7 @@ export const PageBecomesApplication: FC = () =>
         he writes, was <a className="signpost" href={garrettAjaxEssay}>“adapted from the Web’s original use as
           a hypertext medium”</a>, and <a className="signpost" href={garrettAjaxEssay}>“what makes the Web good for
             hypertext doesn’t necessarily make it good for software applications”</a>.</p>
-      <p className="paragraph muted-ink hyphenated">He published <a className="signpost" href={garrettAjaxEssay}>the
+      <p className="paragraph in-brief">He published <a className="signpost" href={garrettAjaxEssay}>the
         essay</a> on 18 February 2005, insisting that <a className="signpost" href={garrettAjaxEssay}>“Ajax isn’t a
           technology”</a> but several: presentation in XHTML and CSS, display through the DOM, data in
         XML, <a className="signpost" href={garrettAjaxEssay}>“asynchronous data retrieval using
@@ -41,7 +40,7 @@ export const PageBecomesApplication: FC = () =>
         said, <a className="signpost" href={garrettAjaxEssay}>something shorter to use with
           clients</a> than <a className="signpost" href={garrettAjaxEssay}>“Asynchronous
             JavaScript+CSS+DOM+XMLHttpRequest”</a>.</p>
-      <p className="paragraph muted-ink hyphenated">His exhibits were Google Suggest and Google Maps, which Google had
+      <p className="paragraph in-brief">His exhibits were Google Suggest and Google Maps, which Google had
         announced <a className="signpost" href={googleMaps}>ten days before the essay</a>, with Orkut, Gmail and the
         Google Groups beta behind them, and Flickr and Amazon’s A9 following. They showed
         Ajax <a className="signpost" href={garrettAjaxEssay}>“is not only technically sound, but also practical for
@@ -56,7 +55,7 @@ export const PageBecomesApplication: FC = () =>
         applications <a className="signpost" href={computerworldInterview}>“even in late 1995”</a> prefiguring the
         whole style, and sums up JavaScript’s part in the era: <a className="signpost" href={computerworldInterview}>“JS
           was the tap root.”</a></p>
-      <p className="paragraph muted-ink hyphenated">When people came to JavaScript to program the browser, Eich
+      <p className="paragraph in-brief">When people came to JavaScript to program the browser, Eich
         says, <a className="signpost" href={infoworldInterview}>“they want the same APIs and they don’t get them”</a>:
         the browsers still differed in the objects a script used to reach the page, so a page written once did not run
         in every browser. What <a className="signpost" href={infoworldInterview}>“helps make this less painful”</a>, he

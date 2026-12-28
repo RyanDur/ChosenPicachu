@@ -4,8 +4,6 @@ import {money, periodHistory} from '../../Market';
 import {candleShapes} from './candle-shapes';
 import {chartCaption} from '../chart-caption';
 import {useShownCandles} from '../useShownCandles';
-import {classes} from '@components';
-import {loadingLook} from '@components/Loading';
 import {PeriodMenu} from '../PeriodMenu';
 import {Axes, axisExtent, ChartAxes} from '../Axes';
 import '../chart-card.css';
@@ -57,7 +55,7 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
           </ShapedCandles.Provider>
         </Axes>
       </ChartAxes.Provider>
-      {periodHistory.stillComing(fetchedPast) && <progress className={classes.of('chart-loading', loadingLook)} aria-label="loading"/>}
+      {periodHistory.stillComing(fetchedPast) && <progress className="chart-loading loading spinning-dots" aria-label="loading"/>}
       <figcaption className="chart-caption caption">{chartCaption.of(fetchedPast, candles.length, period)}</figcaption>
     </figure>
     <Explainer>

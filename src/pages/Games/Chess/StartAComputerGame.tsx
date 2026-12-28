@@ -1,8 +1,6 @@
 import {FC} from 'react';
-import {classes} from '@components';
 import {useHeldFocus, usePlayer} from './lichess';
 import {useNewGameClock} from './newGameClock';
-import {newGameGoLook} from './newGameGoLook';
 import {SignInToPlay} from './SignInToPlay';
 import {starts, useComputerGame} from './starting';
 import {useNewGame} from './useNewGame';
@@ -22,7 +20,7 @@ export const StartAComputerGame: FC = () => {
   };
 
   return <>
-    {whenSignedIn(() => <button type="button" className={classes.of(newGameGoLook, 'club-dimmable')}
+    {whenSignedIn(() => <button type="button" className="new-game-go club-pressable smoked-while-disabled club-dimmable"
       aria-disabled={isTooFast || starts.isAsking(start)} onClick={asksTheComputer} {...watched}>Start a game</button>)}
     <SignInToPlay held={held} watched={watched}/>
   </>;

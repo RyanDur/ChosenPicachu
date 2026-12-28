@@ -2,7 +2,6 @@ import {useParams} from 'react-router';
 import {FC, useEffect} from 'react';
 import {maybe, nothing} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {loadingLook} from '@components/Loading';
 import {useArtPiece} from '@pages/Gallery/ArtPiece/Context';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/Context';
@@ -12,7 +11,7 @@ import {trouble} from '@transport';
 import {art, Art, museumReply} from '@pages/Gallery/museums';
 import noImage from '../../../assets/icons/missing-art.svg?url';
 import './Piece.css';
-import {standInLook} from '@pages/Gallery/standInLook';
+import '../StandIn.css';
 
 const theArtist = ({artistInfo}: Art) => ({
   namedOr: (unnamed: string): string => maybe(artistInfo).orElse(unnamed)
@@ -34,12 +33,12 @@ export const ArtPiece: FC = () => {
   ), [hydrated, id, museum, dispatch, dispatchBanner]);
 
   return <>
-    {museumReply.awaited(easel) && <progress className={loadingLook} aria-label="loading piece"/>}
+    {museumReply.awaited(easel) && <progress className="loading spinning-dots" aria-label="loading piece"/>}
     {easel.type === 'answered' && <figure className="art-work">
       <Image src={easel.answer.picture?.src} srcSet={easel.answer.picture?.srcSet} sizes={pictureSizes.onItsOwnPage}
         alt={easel.answer.altText} title={easel.answer.title} className="piece hung"/>
       <figcaption className="artist-display trim hairline-outline italic caption ink">{theArtist(easel.answer).namedOr('Unknown')}</figcaption>
     </figure>}
-    {easel.type === 'refused' && <img className={standInLook} src={noImage} alt="the museum refused to answer"/>}
+    {easel.type === 'refused' && <img className="stand-in" src={noImage} alt="the museum refused to answer"/>}
   </>;
 };

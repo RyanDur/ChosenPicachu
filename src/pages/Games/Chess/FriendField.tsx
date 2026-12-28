@@ -1,8 +1,7 @@
 import {FC, SubmitEvent, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
-import {classes, useHydrated} from '@components';
+import {useHydrated} from '@components';
 import {useChallenge} from './challenging';
-import {clockFieldLook} from './clockFieldLook';
 import {useListedFriends} from './friends';
 import {playersOnLichess, usePlayer} from './lichess';
 import {useAgainst, useNewGameFriend} from './newGameFriend';
@@ -40,7 +39,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
     {needsSigningIn && <span className="caption muted-ink" id={signInFirstId}>Playing online needs you signed
       in.</span>}
     <input type="search" id={id} list={namesId} autoComplete="off" spellCheck={false}
-      placeholder="Type a friend’s name" className={classes.of('friend-named', clockFieldLook, 'ellipsis')}
+      placeholder="Type a friend’s name" className="friend-named club-field ellipsis"
       maxLength={playersOnLichess.longestName}
       required={against === 'friend'} enterKeyHint={isSendable ? 'send' : undefined}
       readOnly={not(isOpen)} aria-disabled={not(isOpen)}

@@ -1,8 +1,6 @@
 import {FC} from 'react';
-import {classes} from '@components';
 import {useChallenge} from './challenging';
 import {useHeldFocus, usePlayer} from './lichess';
-import {newGameGoLook} from './newGameGoLook';
 import {SignInToPlay} from './SignInToPlay';
 import {useTooFastOnline} from './useTooFastOnline';
 
@@ -14,7 +12,7 @@ export const ChallengeButton: FC<ChallengeButtonProps> = ({form}) => {
   const {isAsking} = useChallenge();
   const {isTooFast} = useTooFastOnline();
   return <>
-    {whenSignedIn(() => <button type="submit" form={form} className={classes.of(newGameGoLook, 'club-dimmable')}
+    {whenSignedIn(() => <button type="submit" form={form} className="new-game-go club-pressable smoked-while-disabled club-dimmable"
       aria-disabled={isTooFast || isAsking} {...watched}>Challenge</button>)}
     <SignInToPlay held={held} watched={watched}/>
   </>;

@@ -41,11 +41,18 @@
 .contained { overscroll-behavior-x: contain; }
 
 @media (pointer: coarse) {
-  .reachable {
+  .reachable, .card-pressable, .club-pressable, .club-field {
     min-block-size: var(--finger-reach);
     min-inline-size: var(--finger-reach);
     align-content: center;
   }
+}
+
+.card-pressable {
+  color: var(--ink);
+  background: var(--card);
+  border: var(--hairline) solid currentcolor;
+  border-radius: var(--radius);
 }
 
 .attentive:where(:not(:disabled)) {
@@ -100,7 +107,20 @@
 
 .backdrop-above { box-shadow: 0 calc(var(--base) * -1) 0 var(--backdrop); }
 
-.backdrop-underlined {
+.backdrop-strip {
+  background: var(--backdrop);
+  box-shadow: 0 calc(var(--base) * -1) 0 var(--backdrop);
+  overscroll-behavior-x: contain;
+
+  @media (pointer: coarse) { scrollbar-width: none; }
+}
+
+.tabbed {
+  font-weight: 600;
+  background: var(--field);
+}
+
+.backdrop-underlined, .tabbed {
   box-shadow: inset 0 calc(-1 * var(--base)) 0 var(--backdrop);
 
   &:has(> [aria-current="page"], > [aria-current="true"]) {
@@ -169,6 +189,13 @@
 }
 
 .hairline-outline { border: var(--hairline) solid currentcolor; }
+
+.mint-raised {
+  background: var(--plan-mint);
+  border: var(--hairline) solid currentcolor;
+  border-radius: var(--radius);
+  box-shadow: var(--light-box-shadow);
+}
 
 .alarm-ink { color: var(--alarm-ink); }
 
@@ -331,6 +358,18 @@
 
 .hairline-edged { border: var(--hairline) solid var(--shadow); }
 
+.raised-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--light-box-shadow);
+}
+
+.edged-card {
+  background: var(--card);
+  border: var(--hairline) solid var(--shadow);
+  border-radius: var(--radius);
+}
+
 .soft-cornered { border-radius: var(--radius-soft); }
 
 .pill-cornered { border-radius: var(--radius-pill); }
@@ -472,11 +511,21 @@
 
 .muted-rule-below { border-block-end: var(--hairline) solid var(--ink-muted); }
 
+.ruled-cell {
+  border-inline-end: var(--hairline) solid var(--ink-muted);
+  border-block-end: var(--hairline) solid var(--ink-muted);
+}
+
 .hairline-rule-below { border-block-end: var(--hairline) solid currentcolor; }
 
 .muted-rule-after { border-inline-end: var(--hairline) solid var(--ink-muted); }
 
 .muted-bar-below { border-block-end: var(--hairline-x-3) solid var(--ink-muted); }
+
+.ruled-heading {
+  border-inline-end: var(--hairline) solid var(--ink-muted);
+  border-block-end: var(--hairline-x-3) solid var(--ink-muted);
+}
 
 .veiled-rule-below { border-block-end: var(--hairline) solid var(--charcoal-veil); }
 

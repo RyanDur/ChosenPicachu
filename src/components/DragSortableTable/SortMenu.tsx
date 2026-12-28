@@ -19,7 +19,7 @@ export const SortMenu: FC<{column: string}> = ({column}) => {
       popoverTarget={`sort-${column}`}
       onPointerDown={event => event.stopPropagation()}
       aria-label={`sort ${column}`}/>
-    <Menu id={`sort-${column}`} tabIndex={-1} popover="auto" className="card rounded-corners lifted sub-title" aria-label={`sort ${column} by`}
+    <Menu id={`sort-${column}`} tabIndex={-1} popover="auto" className="raised-card sub-title" aria-label={`sort ${column} by`}
       onPointerDown={event => event.stopPropagation()}>
       {sorting.choices.map(choice =>
         <li key={choice}>

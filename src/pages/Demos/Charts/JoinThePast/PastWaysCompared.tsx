@@ -1,11 +1,9 @@
+import {classes} from '@components';
 import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {RequestWritten} from '../../ReaderSettings';
 import {WaysCompared} from '../WaysCompared';
 import {wayHeads} from '../wayHeads';
-import {wayRowLook} from '../wayRowLook';
-import {wayNameLook} from '../wayNameLook';
-import {wayToldLook} from '../wayToldLook';
 
 type Way = {written: RequestWritten; way: string; gives: string; expect: string};
 
@@ -29,10 +27,10 @@ export const PastWaysCompared: FC = () => {
   return <WaysCompared>
     {pastWays.map(({written, way, gives, expect}) => {
       const isChosen = written === requestWritten;
-      return <tr key={written} className={wayRowLook(isChosen)} aria-current={isChosen || undefined}>
-        <th scope="row" className={wayNameLook(isChosen)}>{way}</th>
-        <td className={wayToldLook} data-head={wayHeads.gives}>{gives}</td>
-        <td className={wayToldLook} data-head={wayHeads.expect}>{expect}</td>
+      return <tr key={written} className={classes.of('way muted-rule-above', isChosen && 'field')} aria-current={isChosen || undefined}>
+        <th scope="row" className={classes.of('way-cell paragraph bold', isChosen && 'muted-bar-beside')}>{way}</th>
+        <td className="way-cell way-told paragraph caption-before uppercase-before" data-head={wayHeads.gives}>{gives}</td>
+        <td className="way-cell way-told paragraph caption-before uppercase-before" data-head={wayHeads.expect}>{expect}</td>
       </tr>;
     })}
   </WaysCompared>;

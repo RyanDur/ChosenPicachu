@@ -1,7 +1,5 @@
-export {centeredMainLook} from './centeredMainLook';
 export {ClosedRoom} from './ClosedRoom';
 export {Header, type Listing} from './Header';
-export {mainLook} from './mainLook';
 export {PageError} from './PageError';
 export {PageFocus} from './PageFocus';
 export {PagePaints, type Paints} from './PagePaints';

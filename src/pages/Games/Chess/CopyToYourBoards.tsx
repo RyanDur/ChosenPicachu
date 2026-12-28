@@ -15,7 +15,7 @@ export const CopyToYourBoards: FC<CopyToYourBoardsProps> = described => {
   const said = copyings.saidOn(copying, id);
   return whenSignedIn(() => isAnonymous(id) && <form className="board-copy">
     <button type="submit" value={id} {...described}
-      className="board-link card hairline-outline rounded-corners paragraph attentive reachable">
+      className="board-link card-pressable attentive paragraph">
       Copy to my boards
     </button>
     <output className={copyings.wasRefused(copying, id) ? 'copy-refused paragraph' : 'off-screen'}>

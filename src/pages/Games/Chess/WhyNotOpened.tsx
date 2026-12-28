@@ -9,7 +9,7 @@ export const WhyNotOpened: FC = () => {
     ? <>
       <output className="paragraph bold">{said}</output>
       {whenSignedOut(() => <button type="button" command="show-modal" commandfor={signInDialogId}
-        className="board-link sign-in-to-open club-pressable borderless rounded-corners paragraph bold reachable">
+        className="board-link sign-in-to-open club-pressable">
         Sign in</button>)}
     </>
     : <p className="paragraph bold">{said}</p>;

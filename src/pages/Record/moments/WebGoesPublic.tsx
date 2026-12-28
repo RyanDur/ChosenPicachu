@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
-import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 
@@ -10,12 +9,12 @@ const w3cHistory = 'https://www.w3.org/History.html';
 
 export const WebGoesPublic: FC = () =>
   <YearMoment heading={moments.headings.webGoesPublic}>
-    <p className={momentInBriefLook}>On 6 August 1991 Berners-Lee answered a question on the alt.hypertext newsgroup,
-      and an hour later posted a summary of the project. Both gave the address of info.cern.ch, where the browser, the
-      editor, the server and the documentation sat for anyone to fetch. HTML left the lab before it had a specification,
-      as a list of tags and a working program.</p>
+    <p className="moment-summary paragraph in-brief">On 6 August 1991 Berners-Lee answered a question on the
+      alt.hypertext newsgroup, and an hour later posted a summary of the project. Both gave the address of info.cern.ch,
+      where the browser, the editor, the server and the documentation sat for anyone to fetch. HTML left the lab before
+      it had a specification, as a list of tags and a working program.</p>
     <FullerStory>
-      <p className="paragraph muted-ink hyphenated">Someone had asked the group whether anyone knew of work on hypertext
+      <p className="paragraph in-brief">Someone had asked the group whether anyone knew of work on hypertext
         links that could retrieve from many different sources. Berners-Lee’s reply is the web’s answer. The
         project <a className="signpost" href={altHypertextReply}>“aims to allow links to be made to any information
           anywhere”</a>; its address format carries an access method, a hostname and a path, so one link could reach a
@@ -30,7 +29,7 @@ export const WebGoesPublic: FC = () =>
         then: <a className="signpost" href={altHypertextReply}>“Collaborators welcome!”</a> A newsgroup is a public
         discussion board that predates the web; alt.hypertext was the one for people who cared about linked
         documents.</p>
-      <p className="paragraph muted-ink hyphenated">The summary he posted an hour later says what the project was for
+      <p className="paragraph in-brief">The summary he posted an hour later says what the project was for
         and how to join it. It <a className="signpost" href={altHypertextSummary}>“started with the philosophy that much
           academic information should be freely available to anyone”</a>. For a reader there were two operations,
         following a link and giving keywords, and <a className="signpost" href={altHypertextSummary}>“these are the only
@@ -45,7 +44,7 @@ export const WebGoesPublic: FC = () =>
         the <a className="signpost" href="https://info.cern.ch/hypertext/WWW/MarkUp/Tags.html">“Tags used in
           HTML”</a> document, the list the 1990 moment reads, with no specification behind it beyond the program that
         read it.</p>
-      <p className="paragraph muted-ink hyphenated">W3C’s history lists the browser going to a limited audience in March
+      <p className="paragraph in-brief">W3C’s history lists the browser going to a limited audience in March
         and to CERN’s central machines in May; the August postings are the first it lists beyond CERN. In October the
         project started its mailing lists, <a className="signpost" href={w3cHistory}>www-talk</a> among them, and the
         record of HTML from then on is a record of that list. In December Paul Kunz installed the first server outside

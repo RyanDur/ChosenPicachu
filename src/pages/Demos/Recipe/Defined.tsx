@@ -13,6 +13,6 @@ export const Defined: FC<PropsWithChildren<{term: string; definition: ReactNode}
     <span {...shown}
       role="definition"
       aria-label={term}
-      className="term-definition card rounded-corners lifted paragraph">{definition}</span>
+      className="term-definition raised-card paragraph">{definition}</span>
   </>;
 };

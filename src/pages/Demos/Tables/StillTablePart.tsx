@@ -7,14 +7,11 @@ import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import {useControls} from '../Controls';
 import type {World} from '../ReaderSettings';
 import stillTableSource from './Builds/StillTable/StillTable.tsx?sample';
-import headerCellLookSource from './Builds/StillTable/headerCellLook.ts?sample';
-import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
-import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';
 import useNumberCellsSource from './Builds/StillTable/useNumberCells.ts?sample';
 import stillHtml from './Builds/StillTable/Vanilla/still-table.html?sample';
 import stillCss from './Builds/still-table.css?sample';
 import tableRoomCss from './table-room.css?sample';
-import surfaceCssPath from '../../../styles/surface.css?path';
+import surfaceCss from '../../../styles/surface.css?sample';
 import snapshotPath from './Builds/StillTable/snapshot.ts?path';
 import fillSource from './Builds/StillTable/Vanilla/fill.ts?sample';
 import stillScriptPath from './Builds/StillTable/Vanilla/still.main.ts?path';
@@ -55,8 +52,6 @@ import {Exhibit} from '../Exhibit';
 import {stillExhibitName} from './stillExhibitName';
 import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {StillTableAsChosen} from './StillTableAsChosen';
-import {classes} from '@components';
-import {controlRowLook} from '@pages/Demos/controlRowLook';
 import '@pages/Demos/ControlRow.css';
 import {ColumnWidthsChoice} from './ColumnWidthsChoice';
 import {NumbersChoice} from './NumbersChoice';
@@ -102,7 +97,7 @@ const markupPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading="React · under each piece, what it means and when it runs">
     <li className="piece muted-rule-above">
       <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.elided(carve.elided(carve.withoutImports(stillTableSource),
-        'className={`buys ', '</tr>', eachMeasureInJsx),
+        'className="buys ', '</tr>', eachMeasureInJsx),
       'cellFor(row, \'buys\')', '</tr>)}', eachMeasureInJsx)}/></code></pre>
       <PieceNote when="Runs each time the page is drawn."><code className="monospaced">StillTable</code> is a
         component, a function that writes a piece of the page, as taught in the z-index part <ZIndexPartLink
@@ -126,22 +121,17 @@ const markupPieces: Record<World, ReactNode> = {
         there. <code className="monospaced">ringed</code> draws the mark around it.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.withoutImports(headerCellLookSource)}/></code></pre>
-      <PieceNote when="Never changes."><ClassGloss/> The classes every header cell ends with: <code
-        className="monospaced">header-cell</code> and <code className="monospaced">cell</code>, then the rule after
-        the cell and the bar below it. Before them comes the column’s own word and, on the number columns, <code
-        className="monospaced">numbers-lined-up</code>, which sets the name against the end of its
-        column.</PieceNote>
-    </li>
-    <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
-        ...carve.withoutImports(rowHeaderLookSource), lines.blank, ...carve.withoutImports(numberCellLookSource)
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
+        ...carve.unit(surfaceCss, '.ruled-heading {'), lines.blank, ...carve.unit(surfaceCss, '.ruled-cell {')
       ]}/></code></pre>
-      <PieceNote when="Never changes.">The classes for the cell that names a row and for each number. <code
-        className="monospaced">row-header</code> comes first on the one that names the row, and <code
-        className="monospaced">numbers-lined-up</code> first on each number, which sets it against the end of its
-        column. Then both have <code className="monospaced">cell</code>, the rule after it and the rule below
-        it.</PieceNote>
+      <PieceNote when="Applied by the browser."><ClassGloss/> Every header cell wears <code
+        className="monospaced">header-cell</code> and <code className="monospaced">cell</code>, which say what it is,
+        then <code className="monospaced">ruled-heading</code>, which draws the rule after it and the bar below it. The
+        cell that names a row wears <code className="monospaced">row-header</code> and each number <code
+        className="monospaced">numbers-lined-up</code>, then both <code className="monospaced">cell</code> and <code
+        className="monospaced">ruled-cell</code>, which draws a rule after the cell and one below it. <code
+        className="monospaced">numbers-lined-up</code> sets a number, and its column’s name, against the end of the
+        column.</PieceNote>
     </li>
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={listingHeadings.markup}>
@@ -345,18 +335,18 @@ const fetchCode = [snapshotPath, recentTradesSource.path, tradeTotalsSource.path
 const numberSaidCode = [numberSaidPath, wordsSaidPath, theWordsSaidPath, useWordsSaidPath];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [stillTableSource.path, headerCellLookSource.path, rowHeaderLookSource.path, numberCellLookSource.path,
-    useNumberCellsSource.path, numberCellsSource.path, pressedNumberSource.path, usePressedNumberPath,
-    ...numberSaidCode, snapshotHookSource.path, ...fetchCode, numberSetsPath, stillTableInItsWorldPath,
-    marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath, stillTableAsChosenPath,
-    useChosenForTheTablePath, stillCss.path, tableRoomCss.path, stillPartCssPath, surfaceCssPath],
+  react: [stillTableSource.path, useNumberCellsSource.path, numberCellsSource.path, pressedNumberSource.path,
+    usePressedNumberPath, ...numberSaidCode, snapshotHookSource.path, ...fetchCode, numberSetsPath,
+    stillTableInItsWorldPath, marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
+    stillTableAsChosenPath, useChosenForTheTablePath, stillCss.path, tableRoomCss.path, stillPartCssPath,
+    surfaceCss.path],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
     pressedCellsSource.path, numberCellsSource.path, pressedNumberSource.path, numberPressedMessagePath,
     numberSaidMessagePath, numberSaidByTheFrameSource.path, usePressedNumberPath, ...numberSaidCode, marketRefusalPath,
     shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
     stillTableAsChosenPath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
     readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, tableRoomCss.path,
-    stillPartCssPath, surfaceCssPath]
+    stillPartCssPath, surfaceCss.path]
 };
 
 const TheCode: FC = () => {
@@ -374,7 +364,7 @@ export const StillTablePart: FC = () => <>
   <StoryThisPartBuilds/>
   <HowWeWillKnow/>
   <Exhibit name={stillExhibitName}>{opening}
-    <fieldset className={classes.of('still-table-choices', controlRowLook)}>
+    <fieldset className="still-table-choices control-row">
       <legend className="off-screen">the table’s choices</legend>
       <ColumnWidthsChoice/>
       <NumbersChoice/>

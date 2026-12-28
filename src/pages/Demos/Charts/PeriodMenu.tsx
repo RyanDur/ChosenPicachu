@@ -22,7 +22,7 @@ export const PeriodMenu: FC<Props> = ({id, kind}) => {
       popoverTarget={id} disabled={not(hydrated)}>
       <span className="off-screen">{`${spoken[kind]} period`}</span>{' '}{period}
     </button>
-    <Menu id={id} tabIndex={-1} popover="auto" className="card rounded-corners lifted sub-title" aria-label={`${spoken[kind]} period by`}>
+    <Menu id={id} tabIndex={-1} popover="auto" className="raised-card sub-title" aria-label={`${spoken[kind]} period by`}>
       {Object.values(Period).map(option =>
         <li key={option}>
           <button type="button" className="choosable"

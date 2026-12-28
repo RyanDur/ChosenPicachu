@@ -5,7 +5,7 @@ import './index.css';
 import './BasePage.css';
 import {environment} from '@transport';
 import {Frame, PageRenaming} from '@frame';
-import {centeredMainLook, closedListings, Header, PageError, usePushedLast} from '@page';
+import {closedListings, Header, PageError, usePushedLast} from '@page';
 import {classes} from '@components';
 import {SiteProviders} from './SiteProviders';
 
@@ -39,7 +39,7 @@ export const Layout: FC<PropsWithChildren> = ({children}) => {
 export const ErrorBoundary: FC = () =>
   <BannerProvider>
     <Header pageName="Closed site" listed={closedListings.site}/>
-    <main className={centeredMainLook}>
+    <main className="app-main field">
       <PageError>{closedListings.site.description}</PageError>
     </main>
     <Banners/>

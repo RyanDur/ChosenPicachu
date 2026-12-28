@@ -1,12 +1,11 @@
 import {FC} from 'react';
 import {lines, Mdn, Snippet} from '../Recipe';
 import {OneGuessTwoFolds} from './Diagrams';
-import {looks} from './looks';
 import {RemembersTheFoldLink} from './RemembersTheFoldLink';
 import '../Runs.css';
 
 export const MaxHeightGuess: FC = () => <>
-  <ol className={looks.runs}>
+  <ol className="runs raised-card padded">
     <li className="run">
       <p className="paragraph">When the height isn’t known ahead of time, most of us slid a fold open with a
         guess. A <RemembersTheFoldLink>transition</RemembersTheFoldLink> moves a property over a set time, but it

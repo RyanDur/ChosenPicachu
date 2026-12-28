@@ -1,7 +1,6 @@
 import {FC, useId} from 'react';
 import {designWords} from '@pages/Demos/Recipe';
 import {Exhibit} from '../../Exhibit';
-import {cellHeadingLook} from './cellHeadingLook';
 import './DesignAsk.css';
 
 const heading = {need: 'the need', choice: 'what we choose', why: 'why'};
@@ -63,13 +62,6 @@ const unanswered = [
   'Which measures are worth ranking at all.'
 ];
 
-const headingLook = 'caption uppercase';
-
-const headerLook = 'header-cell cell muted-rule-after muted-bar-below';
-const cellNeedsLook = 'muted-rule-after muted-rule-below';
-const cellLook = `cell ${cellNeedsLook}`;
-const rowHeaderLook = `row-header cell ${cellNeedsLook}`;
-
 const sketchName = 'The sketch: periods down the side, measures across the top';
 
 const Sketch: FC = () =>
@@ -78,18 +70,18 @@ const Sketch: FC = () =>
       <caption className="off-screen">{sketchName}</caption>
       <thead>
         <tr className="row">
-          <th className={headerLook} scope="col">lookback</th>
+          <th className="header-cell cell ruled-heading" scope="col">lookback</th>
           {measures.map(measure =>
-            <th className={`sketched-measure ${headerLook}`} scope="col" key={measure}><span
+            <th className="sketched-measure header-cell cell ruled-heading" scope="col" key={measure}><span
               className="sketched-name">{measure}</span></th>)}
         </tr>
       </thead>
       <tbody className="body">
         {lookbacks.map(lookback =>
           <tr className="row" key={lookback}>
-            <th className={`sketched-lookback ${rowHeaderLook}`} scope="row"><span className="grip"
+            <th className="sketched-lookback row-header cell ruled-cell" scope="row"><span className="grip"
               aria-hidden="true">=</span>{lookback}</th>
-            {measures.map(measure => <td className={cellLook} key={measure}/>)}
+            {measures.map(measure => <td className="cell ruled-cell" key={measure}/>)}
           </tr>)}
       </tbody>
     </table>
@@ -114,20 +106,20 @@ export const DesignAsk: FC = () => {
         {choices.map(({need, choice, why}) =>
           <tr className="tutorial-row" key={choice}>
             <th className="tutorial-cell" scope="row">{need}</th>
-            <td className="tutorial-cell"><span className={cellHeadingLook}>{heading.choice}</span>{' '}{choice}</td>
-            <td className="tutorial-cell muted-ink"><span className={cellHeadingLook}>{heading.why}</span>{' '}{why}</td>
+            <td className="tutorial-cell"><span className="cell-heading caption uppercase">{heading.choice}</span>{' '}{choice}</td>
+            <td className="tutorial-cell muted-ink"><span className="cell-heading caption uppercase">{heading.why}</span>{' '}{why}</td>
           </tr>)}
       </tbody>
     </table>
     <Exhibit kind="Sketch" name={sketchName}><Sketch/></Exhibit>
     <section aria-labelledby={settledId}>
-      <h3 id={settledId} className={headingLook}>what the sketch settles</h3>
+      <h3 id={settledId} className="caption uppercase">what the sketch settles</h3>
       <ul className="design-list bulleted">
         {settled.map(line => <li className="paragraph" key={line}>{line}</li>)}
       </ul>
     </section>
     <section aria-labelledby={unansweredId}>
-      <h3 id={unansweredId} className={headingLook}>{designWords.unanswered}</h3>
+      <h3 id={unansweredId} className="caption uppercase">{designWords.unanswered}</h3>
       <ul className="design-list bulleted">
         {unanswered.map(question => <li className="paragraph" key={question}>{question}</li>)}
       </ul>

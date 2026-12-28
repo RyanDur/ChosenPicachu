@@ -36,14 +36,13 @@ const rowHeaderCell = ['row-header', 'cell'] as const;
 const headerCell = ['header-cell', 'cell'] as const;
 
 const headerNeeds = (movable: boolean, width: Maybe<number>): readonly (string | false)[] => [
-  'muted-rule-after',
-  'muted-bar-below',
+  'ruled-heading',
   'focus-ringed',
   movable && 'grabbable',
   not(width.isNothing) && 'shared'
 ];
 
-const cellNeeds = ['muted-rule-after', 'muted-rule-below'] as const;
+const cellNeeds = ['ruled-cell'] as const;
 
 const motionStates = (
   carried: boolean,

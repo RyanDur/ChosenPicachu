@@ -11,8 +11,6 @@ import {ClearfixTray} from './ClearfixTray';
 import {ParentPosition, Position} from '../ReaderSettings';
 import {MeasuredFrom, secondPosition} from './second-position';
 import {Exhibit, ResultLine} from '../Exhibit';
-import {fillerBoxLook} from './fillerBoxLook';
-import {measuringDotLook} from './measuringDotLook';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './WhereSecondGoes.css';
@@ -168,14 +166,14 @@ export const WhereSecondGoes: FC = () => {
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
         <section className="little-view transformed">
-          {measuredFrom === 'view' && <span className={measuringDotLook} aria-hidden="true"/>}
+          {measuredFrom === 'view' && <span className="measured-from alarm-dot" aria-hidden="true"/>}
           {measuredFrom === 'scroll-edge' && <span className="sticking-edge alarm-backed" aria-hidden="true"/>}
           <section className="little-page focus-ringed" aria-label="The little page" tabIndex={0}>
-            {measuredFrom === 'little-page' && <span className={measuringDotLook} aria-hidden="true"/>}
+            {measuredFrom === 'little-page' && <span className="measured-from alarm-dot" aria-hidden="true"/>}
             <p className="page-top little-box muted-dashed-outline rounded-corners caption">the top of the page</p>
             <section className={classes.of('parent little-parent plan-sand muted-dashed-outline rounded-corners',
               measuredFrom === 'parent' && 'positioned alarm-ringed')}>
-              {measuredFrom === 'parent' && <span className={measuringDotLook} aria-hidden="true"/>}
+              {measuredFrom === 'parent' && <span className="measured-from alarm-dot" aria-hidden="true"/>}
               <p className="little-box plan-blue hairline-outline rounded-corners">First</p>
               <p className={classes.of('second little-box plan-mint hairline-outline rounded-corners',
                 chosenPosition)}>
@@ -184,9 +182,11 @@ export const WhereSecondGoes: FC = () => {
                   <span className="old-place alarm-dashed-outline rounded-corners" aria-hidden="true"/>}
               </p>
               <p className="little-box plan-blue hairline-outline rounded-corners">Third</p>
-              {sixBoxes.map(box => <p key={box} className={fillerBoxLook}>more inside the parent</p>)}
+              {sixBoxes.map(box => <p key={box} className="little-box muted-dashed-outline rounded-corners caption">more
+                inside the parent</p>)}
             </section>
-            {fourBoxes.map(box => <p key={box} className={fillerBoxLook}>more of the page</p>)}
+            {fourBoxes.map(box => <p key={box} className="little-box muted-dashed-outline rounded-corners caption">more
+              of the page</p>)}
           </section>
           {measuredFrom === 'little-page' && <span className="page-ring alarm-ringed" aria-hidden="true"/>}
         </section>

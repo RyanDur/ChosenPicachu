@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
-import {Header, Listing, mainLook} from '@page';
+import {Header, Listing} from '@page';
 import {useArtPiece} from '@pages/Gallery/ArtPiece/Context';
 import {GalleryProviders} from '@pages/Gallery/Providers';
 import {Search} from '@pages/Gallery/Search';
@@ -30,5 +30,5 @@ export const ErrorBoundary = GalleryError;
 export const Room: FC = () =>
   <GalleryProviders gallery={Paths.artGallery}>
     <PieceHeader/>
-    <main className={mainLook}><ArtGalleryPiecePage/></main>
+    <main className="app-main field in-view"><ArtGalleryPiecePage/></main>
   </GalleryProviders>;

@@ -24,7 +24,7 @@ export const FoundPlayers: FC = () => {
       </>}
       <td className="friend-cell friend-choice">
         <button type="button" aria-label={`Follow ${player.name}`} aria-disabled={isFollowing}
-          className="friend-go club-pressable borderless rounded-corners paragraph bold reachable"
+          className="friend-go club-pressable"
           onClick={() => follow(player.name)}>Follow</button>
       </td>
     </tr>)}

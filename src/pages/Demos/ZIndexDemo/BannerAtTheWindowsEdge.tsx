@@ -8,7 +8,6 @@ import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ResultLine, ResultNote} from '../Exhibit';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import {EdgeBanner, edgeBanners, Travel} from './edgeBanners';
@@ -40,8 +39,6 @@ const placedBeside = (travel: Travel): string =>
 const singleBannerOpen = ({currentTarget}: MouseEvent<HTMLButtonElement>, banners: readonly EdgeBanner[]): boolean =>
   not(has(banners)) && maybe(currentTarget.popoverTargetElement).either(popovers.isOpen, () => false);
 
-const bannerLook = 'wrapping-row plan-mint hairline-outline rounded-corners lifted caption';
-
 const landings = [
   'top-left', 'top', 'top-right', 'left', 'right', 'bottom-left', 'bottom', 'bottom-right'
 ] as const;
@@ -66,8 +63,6 @@ const places: readonly Place[] = [
   {name: 'in the middle'},
   ...landings.slice(4).map(landing => ({name: landingNames[landing], landing}))
 ];
-
-const choiceLook = 'button card hairline-outline rounded-corners paragraph attentive reachable pressed-filled ink';
 
 const timings = ['before', 'with'] as const;
 
@@ -111,7 +106,7 @@ const Choice: FC<PropsWithChildren<ChoiceProps>> = ({name, value, children}) => 
     .filter(([setting]) => not(has(chosen[setting]))));
   const hydrated = useHydrated();
   return <DemoButton type="button" aria-pressed={chosen[name] === value}
-    disabled={not(hydrated)} className={choiceLook} onClick={() => chosen[name] === value
+    disabled={not(hydrated)} className="button card-pressable attentive paragraph pressed-filled" onClick={() => chosen[name] === value
       ? without([name, ...maybe(emptiedWith[name]).orElse([])])
       : keep({...emptyFills, [name]: value})}>
     {children}
@@ -322,30 +317,30 @@ export const BannerAtTheWindowsEdge: FC = () => {
                   if (singleBannerOpen(event, banners)) dispatch(edgeBannerChange.carried());
                   dispatch(edgeBannerChange.openedNext({travel}));
                 })}
-                className={badgedLittleButtonLook}>Save</DemoButton>
+                className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Save</DemoButton>
               <p className="paragraph">Card one</p>
               {chosen.whenListed(travel => <ul id={bannerId} popover="manual"
                 className={classes.of(listClasses({lands, from, room}, travel), 'unfilled')}>
                 {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
                   className={classes.of(itemClasses(from), not(banner.open) && 'closed')}>
                   <p className={foldClasses(room)}>
-                    <span className={bannerLook}>
+                    <span className="wrapping-row mint-raised caption">
                       <span>{banner.news}</span>
-                      <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={badgedLittleButtonLook}
+                      <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before"
                         ref={edgeBanners.dismissalIsNext(raised, banner) ? takesTheFocus : undefined}
                         onClick={() => closes(banner)}>×</DemoButton>
                     </span>
                   </p>
                 </li>)}
-              </ul>, () => <p id={bannerId} popover="manual" className={classes.of(bannerClasses({lands, from}), bannerLook)}>
+              </ul>, () => <p id={bannerId} popover="manual" className={classes.of(bannerClasses({lands, from}), 'wrapping-row mint-raised caption')}>
                 <span>Saved.</span>
                 <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="hide" aria-label="dismiss Saved."
-                  className={badgedLittleButtonLook}>×</DemoButton>
+                  className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">×</DemoButton>
               </p>)}
             </section>
             <section className="words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
-              <DemoButton type="button" className={badgedLittleButtonLook}>Open</DemoButton>
+              <DemoButton type="button" className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Open</DemoButton>
             </section>
           </section>
         </section>

@@ -1,6 +1,4 @@
 import {FC} from 'react';
-import {headerCellLook} from './headerCellLook';
-import {rowHeaderLook} from './rowHeaderLook';
 import {useNumberCells} from './useNumberCells';
 import {useTableSnapshot} from './useTableSnapshot';
 import '../still-table.css';
@@ -13,19 +11,19 @@ export const StillTable: FC = () => {
       <caption className="off-screen">Totals by lookback</caption>
       <thead>
         <tr className="row">
-          <th scope="col" className={`lookback ${headerCellLook}`}>lookback</th>
-          <th scope="col" className={`trades numbers-lined-up ${headerCellLook}`}>trades</th>
-          <th scope="col" className={`buys numbers-lined-up ${headerCellLook}`}>buys</th>
-          <th scope="col" className={`sells numbers-lined-up ${headerCellLook}`}>sells</th>
-          <th scope="col" className={`volume numbers-lined-up ${headerCellLook}`}>volume</th>
-          <th scope="col" className={`vwap numbers-lined-up ${headerCellLook}`}>vwap</th>
-          <th scope="col" className={`change numbers-lined-up ${headerCellLook}`}>change</th>
+          <th scope="col" className="lookback header-cell cell ruled-heading">lookback</th>
+          <th scope="col" className="trades numbers-lined-up header-cell cell ruled-heading">trades</th>
+          <th scope="col" className="buys numbers-lined-up header-cell cell ruled-heading">buys</th>
+          <th scope="col" className="sells numbers-lined-up header-cell cell ruled-heading">sells</th>
+          <th scope="col" className="volume numbers-lined-up header-cell cell ruled-heading">volume</th>
+          <th scope="col" className="vwap numbers-lined-up header-cell cell ruled-heading">vwap</th>
+          <th scope="col" className="change numbers-lined-up header-cell cell ruled-heading">change</th>
         </tr>
       </thead>
       <tbody className="body">
         {rows.map(row =>
           <tr key={row.lookback.key} className="row hover-approached">
-            <th scope="row" className={rowHeaderLook}>{row.lookback.display}</th>
+            <th scope="row" className="row-header cell ruled-cell">{row.lookback.display}</th>
             <td {...cellFor(row, 'trades')}>{row.trades.display}</td>
             <td {...cellFor(row, 'buys')}>{row.buys.display}</td>
             <td {...cellFor(row, 'sells')}>{row.sells.display}</td>

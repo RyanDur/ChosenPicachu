@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
-import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 
@@ -13,19 +12,19 @@ const ieForMac = 'https://en.wikipedia.org/wiki/Internet_Explorer_for_Mac';
 
 export const BrowsersAgree: FC = () =>
   <YearMoment heading={moments.headings.browsersAgree}>
-    <p className={momentInBriefLook}>In 1998 the standards were ahead of every browser. Todd Fahrner wrote
-      a page, <a className="signpost" href={boxAcidTest}>The Box Acid Test</a>, that a correct CSS1 browser renders to
-      the pixel, and no browser that year did. The browsers took a decade to catch up, pushed by tests, hacks and
-      failures named in public.</p>
+    <p className="moment-summary paragraph in-brief">In 1998 the standards were ahead of every browser. Todd Fahrner
+      wrote a page, <a className="signpost" href={boxAcidTest}>The Box Acid Test</a>, that a correct CSS1 browser
+      renders to the pixel, and no browser that year did. The browsers took a decade to catch up, pushed by tests, hacks
+      and failures named in public.</p>
     <FullerStory>
-      <p className="paragraph muted-ink hyphenated">The specifications were ahead of every browser. CSS2 became a
+      <p className="paragraph in-brief">The specifications were ahead of every browser. CSS2 became a
         Recommendation on 12 May 1998, edited by Bos and Lie. Its abstract lists what it
         added: <a className="signpost" href={css2}>“media-specific style sheets so that authors may tailor the
           presentation of their documents to visual browsers, aural devices, printers, braille devices, handheld
           devices”</a>, and <a className="signpost" href={css2}>“content positioning, downloadable fonts, table layout,
             features for internationalization, automatic counters and numbering”</a>. With them came z-index,
         bidirectional text and aural style sheets: presentation for ears as well as eyes.</p>
-      <p className="paragraph muted-ink hyphenated">The browsers were measured by tests. The CSS1 Test Suite was a joint
+      <p className="paragraph in-brief">The browsers were measured by tests. The CSS1 Test Suite was a joint
         effort of the W3C, NIST and Case Western Reserve University, and its credits say how it came about. Eric
         Meyer <a className="signpost" href={css1TestSuiteAcknowledgments}>“had created his own private test suite in
           order to create a set of compatibility charts for the Internet community’s reference”</a>. Håkon
@@ -40,7 +39,7 @@ export const BrowsersAgree: FC = () =>
         the box model. Opera 3.5 earned the era’s driest compliment from Lie and Bos: its
         developers <a className="signpost" href={cssSaga}>“found the time to test their implementation before shipping
           it”</a>.</p>
-      <p className="paragraph muted-ink hyphenated">Inside that suite sits Todd Fahrner’s box model “acid test”, Test
+      <p className="paragraph in-brief">Inside that suite sits Todd Fahrner’s box model “acid test”, Test
         5.5.26c: a deliberately nonsensical page, T.S. Eliot fragments and radio buttons labeled bang and whimper,
         because only the boxes were under test. Its style sheet shows its work so no vendor could
         argue: <a className="signpost" href={boxAcidTest}>“width: 10.638%; /* refers to parent element’s width of 47em.
@@ -49,7 +48,7 @@ export const BrowsersAgree: FC = () =>
             indistinguishably (to the pixel) from this reference rendering”</a>. Its last line is the whole era in one
         sentence: <a className="signpost" href={boxAcidTest}>“All discrepancies should be traceable to CSS1
           implementation shortcomings.”</a></p>
-      <p className="paragraph muted-ink hyphenated">None of 1998’s browsers managed that. Lie and Bos record that
+      <p className="paragraph in-brief">None of 1998’s browsers managed that. Lie and Bos record that
         Internet Explorer 4 <a className="signpost" href={cssSaga}>“does not fully support CSS1”</a>, that in Navigator
         4 <a className="signpost" href={cssSaga}>“many CSS properties cannot be used”</a>, and that Opera
         3.5 <a className="signpost" href={cssSaga}>“supports most of CSS1”</a>. The Web Standards Project turned the

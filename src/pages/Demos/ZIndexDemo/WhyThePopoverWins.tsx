@@ -15,7 +15,7 @@ const workspace = chartsBook.address(chartsBook.theWorkspace);
 
 export const WhyThePopoverWins: FC = () => <>
   <MenuInTheTopLayer/>
-  <ol className="runs card rounded-corners lifted padded">
+  <ol className="runs raised-card padded">
     <li className="run">
       <p className="paragraph">React is the library this site’s script is written in. A component is a function that
         writes a piece of the page from what it is given, and writes it again when what it holds changes; what it

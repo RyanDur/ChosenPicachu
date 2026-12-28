@@ -2,7 +2,7 @@ import {FC, useId} from 'react';
 import {lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {HidingList} from '../../HidingList';
-import {letterLook, MoveReport} from '../../items';
+import {MoveReport} from '../../items';
 import gripPath from '../../items/Grip.tsx?path';
 import moveReportPath from '../../items/MoveReport.tsx?path';
 import useMoveReportPath from '../../items/useMoveReport.ts?path';
@@ -53,13 +53,11 @@ export const TheGripThatTakesTheKeys: FC = () => {
       <figure className="little-window card hairline-outline rounded-corners">
         <figcaption className="little-bar caption uppercase field hairline-rule-below">
           The window · tab to a grip, then press ← or →</figcaption>
-        <section className="little-view">
-          <letterLook.Provider value="display-figure-sized-to-its-item">
-            <HidingList list={new Set(['A', 'B', 'C'])}>
-              <p className="events-sent paragraph"><label className="caption uppercase" htmlFor={heard}>What a screen
-                reader hears</label> <MoveReport className="monospaced" id={heard}>nothing yet</MoveReport></p>
-            </HidingList>
-          </letterLook.Provider>
+        <section className="little-view figures-sized-to-their-items">
+          <HidingList list={new Set(['A', 'B', 'C'])}>
+            <p className="events-sent paragraph"><label className="caption uppercase" htmlFor={heard}>What a screen
+              reader hears</label> <MoveReport className="monospaced" id={heard}>nothing yet</MoveReport></p>
+          </HidingList>
         </section>
       </figure>
       <Snippet label="HTML" lines={markup}/>

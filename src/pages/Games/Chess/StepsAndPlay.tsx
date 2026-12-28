@@ -1,7 +1,6 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
 import {useChessGame} from './Context';
-import {stepLook} from './stepLook';
 import './StepsAndPlay.css';
 
 type Arrow = {
@@ -31,12 +30,12 @@ export const StepsAndPlay: FC = () => {
       return <button key={name} type="button" aria-label={name} title={title}
         className="move-arrow card club-outlined club-dimmable rounded-corners attentive reachable"
         aria-disabled={destination === moveShown && not(playing)} onClick={() => goTo(destination)}>
-        <svg className={stepLook} viewBox="0 0 24 24" aria-hidden="true"><path d={drawn}/></svg>
+        <svg className="step-drawn club-stroked" viewBox="0 0 24 24" aria-hidden="true"><path d={drawn}/></svg>
       </button>;
     })}
     {has(moves) && <button type="button" onClick={playOrStop}
       className="play-through card club-outlined rounded-corners paragraph attentive reachable">
-      <svg className={stepLook} viewBox="0 0 24 24" aria-hidden="true">
+      <svg className="step-drawn club-stroked" viewBox="0 0 24 24" aria-hidden="true">
         <path d={playing ? stopDrawn : playDrawn}/>
       </svg>
       {playing ? 'Stop' : playThrough}

@@ -1,6 +1,4 @@
 import {FC} from 'react';
-import {classes} from '@components';
-import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {BannerAtTheWindowsEdge} from './BannerAtTheWindowsEdge';
@@ -17,12 +15,12 @@ export const LetsBuildThisFeature: FC = () => <>
     whatever the news is. Elsewhere on this site it reports real trouble. On this page a Save button in a little window
     raises one, and the Raise a banner button by the recipe raises the real one so you can watch it work.</p>
   <BannerAtTheWindowsEdge/>
-  <figure className={quotationLook}>
-    <blockquote><p className={classes.of(quoteLook, 'paragraph')}>
+  <figure className="quotation">
+    <blockquote><p className="quote paragraph">
       When something breaks, tell me. Do not make me guess why the chart went quiet,
       and do not hide the note under the thing that broke.
     </p></blockquote>
-    <figcaption className={attributionLook}>a user</figcaption>
+    <figcaption className="attribution caption">a user</figcaption>
   </figure>
   <p className="paragraph pretty-wrapped">
     A <a
@@ -33,7 +31,7 @@ export const LetsBuildThisFeature: FC = () => <>
     and why. The conversation settles what the card leaves open. The confirmation says what a reader meets when the
     story is done. Here is the banner’s, walked through once.
   </p>
-  <p className="story walked-through card rounded-corners lifted">
+  <p className="story walked-through raised-card">
     <span className="can paragraph bold">As a reader who missed the news, I want the banner to raise
       it,</span> <span className="so-that paragraph italic muted-ink">so that I do not go looking.</span>
   </p>

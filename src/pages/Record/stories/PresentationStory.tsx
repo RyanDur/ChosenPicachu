@@ -1,17 +1,15 @@
 import {FC} from 'react';
-import {classes} from '@components';
-import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {practiceAddress} from '@pages/Practice';
 import {CarriedLink} from '@navigation/carried-link';
 
 export const PresentationStory: FC = () =>
   <>
-    <figure className={quotationLook}>
-      <blockquote><p className={classes.of(quoteLook, 'paragraph')}>
+    <figure className="quotation">
+      <blockquote><p className="quote paragraph">
         The separation of HTML from CSS makes it easier to maintain sites, share style sheets across pages, and tailor
         pages to different environments.
       </p></blockquote>
-      <figcaption className={attributionLook}><a className="signpost" href="https://web.archive.org/web/20141221170539/https://www.w3.org/standards/webdesign/htmlcss.html">the W3C, on HTML and CSS</a></figcaption>
+      <figcaption className="attribution caption"><a className="signpost" href="https://web.archive.org/web/20141221170539/https://www.w3.org/standards/webdesign/htmlcss.html">the W3C, on HTML and CSS</a></figcaption>
     </figure>
     <p className="paragraph">That separation is the rule this story ends on: the look lives in the style sheet. What
       follows is how the web came to keep it.</p>

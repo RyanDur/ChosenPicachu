@@ -4,7 +4,6 @@ import {classes} from '@components';
 import {CarriedLink} from '@navigation/carried-link';
 import {useStillGame} from './Context';
 import {BoardDiagram} from './BoardDiagram';
-import {boardTagLook} from './boardTagLook';
 import {chessPlaces} from './chessPlaces';
 import {copyings, useCopying} from './copying';
 import {CopyToYourBoards} from './CopyToYourBoards';
@@ -13,7 +12,6 @@ import {useOnlineGames} from './online';
 import {removals, useRemoval} from './removal';
 import {RemovalQuestion} from './RemovalQuestion';
 import {movesCounted} from './movesCounted';
-import {standingLook} from './standingLook';
 
 export const KeptBoard: FC = () => {
   const {id, kind, tags, movesPlayed, hasEnded, said, timeLeftSaid} = useStillGame();
@@ -32,19 +30,19 @@ export const KeptBoard: FC = () => {
     <h5 className="board-title paragraph bold">{gameSetUp.title(kind)}</h5>
     <ul className="board-tags" aria-label="How this game was set up">
       {tags.map(tag =>
-        <li key={tag} className={boardTagLook}>{tag}</li>)}
+        <li key={tag} className="board-tag club-tagged">{tag}</li>)}
     </ul>
     {hasEnded
       ? <p className="board-result paragraph bold" id={standingId}>{said}</p>
       : <p className="board-standing" id={standingId}>
-        <span className={classes.of('board-turn', standingLook)}>{said}</span>{
+        <span className="board-turn chess-standing club-marked caption">{said}</span>{
           has(timeLeftSaid) && <> <span
             className="board-time card club-outlined rounded-corners caption steady-figures">{timeLeftSaid}</span></>}
       </p>}
     <p className="board-moves caption" id={movesPlayedId}>{movesCounted.said(movesPlayed)} played.</p>
     {isRemovable && removals.asksAbout(removal, id) ? <RemovalQuestion/> : <section className="board-ways">
       <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
-        hasEnded ? 'card hairline-outline attentive' : 'club-pressable bold')}
+        hasEnded ? 'card hairline-outline attentive' : 'club-pressable')}
       to={chessPlaces.toGame(id)} leaving={chessPlaces.leftAtTheBoard}
       aria-describedby={gameInWords}>{hasEnded ? 'Replay' : 'Continue'}</CarriedLink>
       <CopyToYourBoards aria-describedby={gameInWords}/>

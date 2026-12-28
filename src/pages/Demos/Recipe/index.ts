@@ -1,5 +1,4 @@
 export {Story} from './Story';
-export {pieceNoteLook} from './pieceNoteLook';
 export {Step} from './Step';
 export {DialStep} from './DialStep';
 export {StepHeading} from './StepHeading';

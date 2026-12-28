@@ -1,15 +1,13 @@
 import {FC} from 'react';
-import {classes} from '@components';
-import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 
 export const StructureStory: FC = () =>
   <>
-    <figure className={quotationLook}>
-      <blockquote><p className={classes.of(quoteLook, 'paragraph')}>
+    <figure className="quotation">
+      <blockquote><p className="quote paragraph">
         It is not a programming language, but rather a language that identifies the meaning, purpose, and structure of
         text within a document.
       </p></blockquote>
-      <figcaption className={attributionLook}><a className="signpost" href="https://html.com/html5/">html.com, on
+      <figcaption className="attribution caption"><a className="signpost" href="https://html.com/html5/">html.com, on
         HTML</a></figcaption>
     </figure>
     <p className="paragraph">The rule this story ends on follows from that definition: choose the element that means

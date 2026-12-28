@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {Paths} from '@navigation';
-import {mainLook} from '@page';
 import {GalleryProviders} from '@pages/Gallery/Providers';
 import {GalleryAside} from '@pages/Gallery/Settings';
 import {GalleryNav} from '@pages/Gallery/Nav';
@@ -16,7 +15,7 @@ export const Room: FC = () =>
     <MuseumDoors>
       <GalleryHeader/>
       <GalleryAside/>
-      <main className={mainLook}><ArtGalleryPage/></main>
+      <main className="app-main field in-view"><ArtGalleryPage/></main>
       <footer id="app-footer" className="app-footer stick-to-bottom field backdrop-above"><GalleryNav id="gallery-nav"/></footer>
     </MuseumDoors>
   </GalleryProviders>;

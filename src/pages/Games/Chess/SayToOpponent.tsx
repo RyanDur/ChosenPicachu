@@ -1,6 +1,4 @@
 import {FC, SubmitEvent, useId} from 'react';
-import {classes} from '@components';
-import {clockFieldLook} from './clockFieldLook';
 import {useChessGame, useTheLine} from './Context';
 import {useFocusHandedOn} from './useFocusHandedOn';
 
@@ -19,10 +17,10 @@ export const SayToOpponent: FC = () => {
   return <form className="say-to-opponent" onSubmit={sends} {...watched}>
     <label className="off-screen" htmlFor={id}>Your message</label>
     <input type="text" id={id} required maxLength={longestLine} autoComplete="off" enterKeyHint="send"
-      placeholder="Your message" className={classes.of('line-typed', clockFieldLook)}
+      placeholder="Your message" className="line-typed club-field"
       value={typed} onChange={event => types(event.currentTarget.value)}/>
     <button type="submit" aria-disabled={sendWaits}
-      className="send-line club-pressable smoked-while-disabled borderless rounded-corners paragraph bold reachable">
+      className="send-line club-pressable smoked-while-disabled">
       Send</button>
     <output className="line-not-said paragraph muted-ink">{notSaid}</output>
   </form>;

@@ -14,7 +14,7 @@ const Question: FC<PropsWithChildren> = ({children}) => {
   };
   return whenSignedIn(({kept}) => <>
     {is(children) && <p className="paragraph">{children}</p>}
-    <button type="button" className="approval-go club-pressable borderless rounded-corners paragraph bold reachable"
+    <button type="button" className="approval-go club-pressable"
       onClick={() => goesOn(kept)}>Continue with Lichess</button>
     <output className="paragraph refusal-ink">{leavings.said(leaving, approvalNotGiven)}</output>
   </>);

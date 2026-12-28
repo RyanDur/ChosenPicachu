@@ -14,7 +14,7 @@ export const ChallengeCell: FC<ChallengeCellProps> = ({friend}) => {
       onClick={click => {
         if (not(linkClick.opensElsewhere(click))) onChallenged();
       }}
-      className="friend-go card hairline-outline ink rounded-corners paragraph attentive reachable">
+      className="friend-go card-pressable attentive paragraph">
       Challenge</CarriedLink>)}
   </td>;
 };

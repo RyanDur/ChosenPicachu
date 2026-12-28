@@ -1,20 +1,18 @@
 import {FC, ReactElement, useEffect} from 'react';
 import {useLocation} from 'react-router';
-import {classes, useHydrated} from '@components';
+import {useHydrated} from '@components';
 import {has, maybe, not, notEmpty} from '@ryandur/sand';
 import {CarriedLink} from '@navigation/carried-link';
-import {tabListLook, tabLook, tabsLook} from '@navigation/Tabs';
-import {loadingLook} from '@components/Loading';
 import {unions} from '@components/unions';
 import {ArtGallery} from '@pages/Gallery/Art';
 import {Source} from '@pages/Gallery/source';
 import {museums} from '@pages/Gallery/museums';
 import missingWall from '../../assets/icons/missing-wall.svg?url';
-import {standInLook} from '@pages/Gallery/standInLook';
 import {opening} from '@pages/Gallery/opening';
 import {useGallery, useKnownDoors} from '@pages/Gallery/Context';
 import {Doors, doors} from '@pages/Gallery/doors';
 import './ArtGalleryPage.css';
+import './StandIn.css';
 
 const settledIn = (doors: Doors): boolean => museums.all.every(({param}) => doors[param] !== 'unknown');
 
@@ -48,9 +46,9 @@ export const ArtGalleryPage: FC = () => {
   }, [hydrated, movingTo, keep]);
 
   return <>
-    {notEmpty(open) && <nav aria-label="museums" className={classes.of(tabsLook, 'museum-tabs')}>
-      <ul className={tabListLook}>
-        {open.map(({param, display}) => <li key={param} className={tabLook}>
+    {notEmpty(open) && <nav aria-label="museums" className="museum-tabs tabs backdrop-strip">
+      <ul className="tab-list">
+        {open.map(({param, display}) => <li key={param} className="tab tabbed attentive">
           <CarriedLink className="path" preventScrollReset aria-current={param === museum ? 'page' : undefined}
             to={addressWith({
               'gallery-tab': param,
@@ -61,9 +59,9 @@ export const ArtGalleryPage: FC = () => {
     </nav>}
     {unions.caseOf(shown, {
       wall: (): ReactElement => <ArtGallery/>,
-      noMuseumOpen: (): ReactElement => <img className={standInLook} src={missingWall} alt="no museum is open"/>,
-      movingToAnOpenMuseum: (): ReactElement => <progress className={loadingLook} aria-label="loading gallery"/>,
-      loading: (): ReactElement => <progress className={loadingLook} aria-label="loading gallery"/>
+      noMuseumOpen: (): ReactElement => <img className="stand-in" src={missingWall} alt="no museum is open"/>,
+      movingToAnOpenMuseum: (): ReactElement => <progress className="loading spinning-dots" aria-label="loading gallery"/>,
+      loading: (): ReactElement => <progress className="loading spinning-dots" aria-label="loading gallery"/>
     })}
   </>;
 };
