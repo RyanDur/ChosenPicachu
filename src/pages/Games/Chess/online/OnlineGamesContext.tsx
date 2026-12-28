@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
-import {has, not} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {asked} from '../asked';
 import {gamesMissingFor, usePlayer} from '../lichess';
@@ -9,21 +9,23 @@ import {TheOnlineGames} from './theOnlineGames';
 export const OnlineGamesContext: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, listsGames} = usePlayer();
   const hydrated = useHydrated();
-  const player = signedInAs().orElse('');
-  const [online, dispatch] = useReducer(onlineGames.reduce, onlineGames.asking(player));
-  const asks = useEffectEvent((leaving: AbortSignal): void => {
+  const player = signedInAs().orElse(undefined);
+  const [online, dispatch] = useReducer(onlineGames.reduce, player, onlineGames.initial);
+  const asksFor = (signedIn: string, leaving: AbortSignal): void => {
     const hears = (change: OnlineGamesChange): void => {
       if (not(leaving.aborted)) dispatch(change);
     };
-    hears(onlineGames.asked({player}));
-    if (not(has(player) && hydrated)) return;
+    hears(onlineGames.asked({player: signedIn}));
+    if (not(hydrated)) return;
     const askedAt = Date.now();
     listsGames(leaving)
-      .onSuccess(games => hears(onlineGames.listed({player, games, askedAt})))
+      .onSuccess(games => hears(onlineGames.listed({player: signedIn, games, askedAt})))
       .onFailure(reason => {
-        gamesMissingFor[reason].map(why => hears(onlineGames.notListed({player, why})));
+        gamesMissingFor[reason].map(why => hears(onlineGames.notListed({player: signedIn, why})));
       });
-  });
+  };
+  const asks = useEffectEvent((leaving: AbortSignal): void =>
+    maybe(player).either(signedIn => asksFor(signedIn, leaving), () => dispatch(onlineGames.playerLeft())));
   useEffect(() => asked.untilLeaving(asks), [player, hydrated]);
   return <TheOnlineGames.Provider value={onlineGames.about(online, player)}>{children}</TheOnlineGames.Provider>;
 };

@@ -1,5 +1,5 @@
 import {useContext} from 'react';
-import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {PlayersTimeLeft} from '../clock';
 import {GameKind, useKeptGames} from '../kept';
@@ -50,11 +50,12 @@ export const useOnlineGames = (): Online => {
     all: ({hidden}): boolean => hidden.every(isYours),
     onlyGoing: (): boolean => false
   });
-  const isAsking = online.type === 'asking' && has(online.player);
+  const isAsking = online.type === 'asking';
   return {
     going,
     finished,
     said: unions.caseOf(online, {
+      nobody: (): string => '',
       asking: (): string => 'Asking Lichess for your games.',
       listed: (): string => unions.caseOf(games, {
         all: (): string => areAllHere ? '' : hiddenSaid,
