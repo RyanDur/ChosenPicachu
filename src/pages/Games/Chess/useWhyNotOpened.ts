@@ -25,13 +25,13 @@ const anothersSaid = 'That game is kept for the player who played it. Sign in as
 
 const signInFirst = 'Sign in to open that game.';
 
-type WhyNotOpened = {
+type ReasonNotOpened = {
   readonly waitsOnLichess: boolean;
   readonly saysNotKept: () => boolean;
   readonly whenSaid: (show: (why: string) => ReactNode) => ReactNode;
 };
 
-export const useWhyNotOpened = (): WhyNotOpened => {
+export const useWhyNotOpened = (): ReasonNotOpened => {
   const asked = useBoardAsked();
   const {blocked, isAnothers, unreadable} = useKeptGames();
   const {isOnLichess, unanswered, refused} = useFollowedGame();

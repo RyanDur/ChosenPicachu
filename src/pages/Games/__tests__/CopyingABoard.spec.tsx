@@ -3,6 +3,7 @@ import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {boardCopy} from '../Chess/__test_support/boardCopy';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {newGame} from '../Chess/__test_support/newGame';
 import {removalQuestion} from '../Chess/__test_support/removalQuestion';
 import {listedGames} from '../Chess/lichess/__test_support/listedGames';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
@@ -29,6 +30,8 @@ const opensAsRyan = (browser: FreshBrowser, at: string = Paths.games, tab = sign
 };
 
 const notKept = 'That game is not kept in this browser.';
+
+const copied = 'Copied to your boards.';
 
 const blocked = 'This browser does not let this site keep games. ' +
   'You can still play, but a game is gone when you leave it.';
@@ -66,7 +69,7 @@ describe('copying an anonymous board', () => {
 
     await boardCopy.asksForOne();
 
-    expect(chessDashboard.heard()).toEqual(['Copied to your boards.']);
+    expect(chessDashboard.heard()).toEqual([copied]);
     expect(await boardCopy.button()).toHaveFocus();
   });
 
@@ -246,6 +249,24 @@ describe('copying an anonymous board', () => {
     keptGames.writeTo(browser.tab(), {...afterOneMove, id: 'three', lastPlayed: 3});
 
     expect(await removalQuestion.askedOn()).toEqual([false, false, false]);
+  });
+
+  test('should not say a board is copied again once a new game meets the block, then the games can be read again', async () => {
+    const browser = aBrowserHolding(afterOneMove);
+    opensAsRyan(browser);
+    newGame.lichessStarts('started1');
+    await newGame.forOnePlayer();
+    await boardCopy.asksForOne();
+    expect(chessDashboard.heard()).toEqual([copied]);
+    browser.blocksStorage();
+    await newGame.starts();
+    expect(await chessDashboard.says(blocked)).toBeVisible();
+    browser.allowsStorageAgain();
+
+    keptGames.writeTo(browser.tab(), {...afterOneMove, id: 'two', lastPlayed: 2});
+    await boardCopy.button();
+
+    expect(chessDashboard.saysIfAny(copied)).not.toBeInTheDocument();
   });
 
   test('should leave the focus on the Boards heading when the games can be read again, after a removal the reader turned down', async () => {

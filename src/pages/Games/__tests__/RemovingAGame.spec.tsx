@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
-import {freshBrowser, Tab} from '@__test_support/freshBrowser';
+import {FreshBrowser, freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
 import {TestApp} from '@__test_support/TestApp';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
@@ -20,6 +20,14 @@ const openWithTwoGames = (): Tab => {
   keptGames.writeTo(page, afterTwoMoves);
   render(<TestApp at={Paths.games} page={page}/>);
   return page;
+};
+
+const openWithOneGame = (): FreshBrowser => {
+  const browser = freshBrowser();
+  const page = browser.tab();
+  keptGames.writeTo(page, afterOneMove);
+  render(<TestApp at={Paths.games} page={page}/>);
+  return browser;
 };
 
 const openWhereNothingCanBeRemoved = (): void => {
@@ -181,10 +189,7 @@ describe('removing a kept game', () => {
   });
 
   test('should put the focus on the Boards heading when the browser blocks every game instead of removing one', async () => {
-    const browser = freshBrowser();
-    const page = browser.tab();
-    keptGames.writeTo(page, afterOneMove);
-    render(<TestApp at={Paths.games} page={page}/>);
+    const browser = openWithOneGame();
     await removalQuestion.asksAbout(0);
     browser.blocksStorage();
 
@@ -194,10 +199,7 @@ describe('removing a kept game', () => {
   });
 
   test('should not go on asking about a removal the browser blocked, once it lets the games be read again', async () => {
-    const browser = freshBrowser();
-    const page = browser.tab();
-    keptGames.writeTo(page, afterOneMove);
-    render(<TestApp at={Paths.games} page={page}/>);
+    const browser = openWithOneGame();
     await removalQuestion.asksAbout(0);
     browser.blocksStorage();
     await removalQuestion.removesIt();

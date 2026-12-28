@@ -38,7 +38,6 @@ export const KeptBoards: FC = () => {
       blocked: () => {
         if (canBeRead()) return browserRefused();
         heading.takesTheFocus();
-        dispatchCopying(copyings.gamesBlocked());
       },
       full: browserRefused,
       removed: () => {
