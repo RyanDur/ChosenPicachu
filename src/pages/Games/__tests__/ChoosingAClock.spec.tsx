@@ -548,6 +548,19 @@ describe('the clock of a game against the computer', () => {
     await waitFor(() => expect(clocksKeptIn(browser)).toEqual([tenMinutesPlusFive]));
   });
 
+  test('should be the one the player chose in the menu', async () => {
+    const asked = newGame.lichessStarts('Xe0KZgVJ');
+    await signedInWith('games-players=1');
+    await clockMenu.startingWith('10');
+    await waitFor(async () => expect(await clockMenu.opener()).toHaveTextContent('10 minutes each'));
+    await newGame.playing('white');
+
+    await newGame.starts();
+
+    await waitFor(() => expect(asked)
+      .toEqual([{level: '3', color: 'white', 'clock.limit': '600', 'clock.increment': '0'}]));
+  });
+
   test('should be the clock of the next one when the player plays again', async () => {
     const asked = newGame.lichessStarts('aNewGame');
     const browser = signIn.siteBrowser();

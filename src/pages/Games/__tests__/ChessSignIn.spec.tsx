@@ -62,6 +62,20 @@ describe('signing in with Lichess', () => {
     expect(signIn.address()).toBe(openGame);
   });
 
+  test('should come back to the move the player made before they left', async () => {
+    signIn.answers('Ryan_D');
+    const trip = await signIn.leaves(`${Paths.games}?games-board=new`, false, signIn.siteBrowser(), async () => {
+      await chessBoard.whitePlays();
+      await signIn.opens();
+    });
+
+    signIn.comesBack(trip, {code: 'given'});
+    await signIn.player('Ryan_D');
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+    expect(signIn.address()).not.toContain('games-board=new');
+  });
+
   test('should open the board of a game whose address asked the player to sign in', async () => {
     const theirGame = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
     const streams = lichessGame.streamsAt(environment.lichessDomain);

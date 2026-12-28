@@ -179,6 +179,7 @@ describe('removing a kept game', () => {
     await removalQuestion.removesTheFirst();
 
     expect(chessDashboard.hasNoBoards()).toBe(true);
+    expect(await chessDashboard.says('None yet.')).toBeVisible();
     expect(await chessDashboard.boardsHeading()).toHaveFocus();
   });
 

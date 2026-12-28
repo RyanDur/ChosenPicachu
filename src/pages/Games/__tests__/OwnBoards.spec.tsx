@@ -136,6 +136,7 @@ describe('whose a kept chess game is', () => {
 
     await chessDashboard.boardsHeading();
     expect(signIn.address()).toBe(Paths.games);
+    expect(await signIn.opener()).toHaveFocus();
     expect(chessDashboard.saysIfAny(anothersSaid)).toBeNull();
   });
 

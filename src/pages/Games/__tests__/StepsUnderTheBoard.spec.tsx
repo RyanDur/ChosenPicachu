@@ -11,6 +11,14 @@ describe('the steps under the board', () => {
     ]);
   });
 
+  test('should lead on by Tab from the last arrow to play', async () => {
+    chessReplay.opensFinished('&games-move=2');
+
+    await stepsUnderTheBoard.tabsOnFrom('To the end of the game');
+
+    expect(await stepsUnderTheBoard.button('Play it through from here')).toHaveFocus();
+  });
+
   test('should be the four arrows alone for a game that ended before any move', async () => {
     chessReplay.opensEndedBeforeAnyMove();
 
