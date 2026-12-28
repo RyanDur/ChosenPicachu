@@ -300,6 +300,7 @@ describe('the frame table', () => {
 describe('a press of the mouse in the frame table', () => {
   afterEach(() => {
     document.body.innerHTML = '';
+    hangUpEveryFeed();
   });
 
   it('on a column keeps the focus there once it is let go, and an arrow moves the column next', async () => {
@@ -325,19 +326,27 @@ describe('a press of the mouse in the frame table', () => {
   });
 
   it('on a column’s sort button picks up no column, so the last move’s report stands', async () => {
-    vanillaFrame.stand();
+    const feed = await listeningFeed();
+    vanillaFrame.stand({feed});
+    await feedIsSubscribed(feed);
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
     await vanillaFrame.pressSortToggle('buys');
+    broadcast(feed, [tradeFrame(100)]);
+    await waitFor(() => expect(vanillaFrame.numberIn('this minute', 'trades')).toBe('1'));
 
     expect(vanillaFrame.moveReport()).toHaveTextContent('trades moved to column 3 of 7');
   });
 
   it('on a choice in the sort menu picks up no column, so the last move’s report stands', async () => {
-    vanillaFrame.stand();
+    const feed = await listeningFeed();
+    vanillaFrame.stand({feed});
+    await feedIsSubscribed(feed);
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
     await vanillaFrame.pressSortChoice('buys', 'descending');
+    broadcast(feed, [tradeFrame(100)]);
+    await waitFor(() => expect(vanillaFrame.numberIn('this minute', 'trades')).toBe('1'));
 
     expect(vanillaFrame.moveReport()).toHaveTextContent('trades moved to column 3 of 7');
   });

@@ -139,13 +139,16 @@ describe('the order of the rows, as the address holds it on the part Move a row'
 
   test('should keep the ordering of part 8 when a row is lifted and let go where it was', async () => {
     const orderedByVolume = `${moveARow}&demos-ordered=volume,descending`;
-    render(<TestApp at={orderedByVolume}/>);
+    render(<TestApp at={orderedByVolume} cameFrom={theTables}/>);
     await aggregations.arrived();
     const hand = aggregations.handOnGrip(3);
-
     await hand.press();
     await hand.letGo();
+    await aggregations.moveRowByKey(3, '{ArrowUp}');
+    const afterTheMove = await appAddress.movedOnFrom(orderedByVolume);
 
-    expect(appAddress.shown()).toBe(orderedByVolume);
+    await appAddress.back();
+
+    expect(await appAddress.movedOnFrom(afterTheMove)).toBe(orderedByVolume);
   });
 });

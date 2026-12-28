@@ -93,10 +93,11 @@ describe('the still frame', () => {
 
       await stillTable.tabOn();
       expect(stillTable.cellAt('this minute', 'trades')).toHaveFocus();
-      expect(pressesTold).toEqual([]);
-
       await stillTable.pressKeys(' ');
-      await waitFor(() => expect(pressesTold).toEqual(['minute,trades']));
+
+      await stillTable.press('this hour', 'vwap');
+      await waitFor(() => expect(pressesTold).toContain('hour,vwap'));
+      expect(pressesTold).toEqual(['minute,trades', 'hour,vwap']);
     });
 
     test('should have nothing said of it while it is a dash', async () => {
