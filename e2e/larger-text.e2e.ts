@@ -112,6 +112,17 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   expect(await scrolling.leftBeside(page)).toBe(0);
 });
 
+test('a reader whose browser text is half again as large has nothing to scroll to sideways on the gallery’s wall on a small phone', async ({page}) => {
+  const gallery = galleryPage(page);
+  await gallery.titleEveryUntitledWork('Wandsworth-Featherstonehaugh');
+  await page.setViewportSize(smallPhone);
+  await page.goto('gallery/?gallery-tab=vam');
+  await siteFrame(page).hydrated();
+  await expect(gallery.firstPiece).toHaveAccessibleName(/Wandsworth-Featherstonehaugh/);
+
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
 test('a reader whose browser text is half again as large meets a museum’s name that takes more lines in the gallery’s header on a small phone', async ({page}) => {
   const name = galleryPage(page).museumInTheHeader('The Art Institute of Chicago');
   await page.setViewportSize({width: 560, height: 700});
