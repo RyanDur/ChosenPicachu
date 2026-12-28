@@ -1,11 +1,12 @@
 import type {BrowserContext, Page} from '@playwright/test';
+import {maybe} from '@ryandur/sand';
 import {openLines} from './openLines';
 
 type Side = 'white' | 'black';
 
-type Opponent = 'computer' | 'person';
+type Opponent = 'computer' | 'person' | 'longNamed';
 
-type Opened = {readonly side?: Side; readonly id?: string; readonly opponent?: Opponent};
+type Opened = {readonly side?: Side; readonly id?: string; readonly opponent?: Opponent; readonly minutes?: number};
 
 const firstGame = 'Xe0KZgVJ';
 
@@ -15,15 +16,22 @@ const computer = {aiLevel: 3};
 
 const person = {id: 'iris_mori', name: 'iris_mori'};
 
-const seatOf = {computer, person};
+// the longest name on Lichess (historicalRegex, userId.scala:63, lichess-org/lila)
+const longNamed = {id: 'a_name_of_thirty_characters_on', name: 'a_name_of_thirty_characters_on'};
+
+const seatOf = {computer, person, longNamed};
 
 // the list of games names the one across the board in its own way, with a null id for the computer
 const listed = {
   computer: {source: 'ai', opponent: {id: null, username: 'Stockfish level 3', ai: computer.aiLevel}},
-  person: {source: 'friend', opponent: {id: person.id, username: person.name}}
+  person: {source: 'friend', opponent: {id: person.id, username: person.name}},
+  longNamed: {source: 'friend', opponent: {id: longNamed.id, username: longNamed.name}}
 };
 
-const streamed = async (context: BrowserContext, id: string, opponent: Opponent) => {
+const streamed = async (context: BrowserContext, id: string, opponent: Opponent, minutes?: number) => {
+  const wholeGame = maybe(minutes).map(each => each * 60_000);
+  const timeLeft = wholeGame.map(each => ({wtime: each, btime: each, winc: 0, binc: 0})).orElse({});
+  const clock = wholeGame.map(initial => ({clock: {initial, increment: 0}})).orElse({});
   const played: string[] = [];
   const said: {user: string; text: string}[] = [];
   const endings: {status: string; winner?: Side}[] = [];
@@ -34,13 +42,13 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent)
     return {...by === 'white' && {wdraw: true}, ...by === 'black' && {bdraw: true}};
   };
   const state = () =>
-    ({type: 'gameState', moves: played.join(' '), status: 'started', ...offered(), ...endings.at(-1)});
+    ({type: 'gameState', moves: played.join(' '), status: 'started', ...timeLeft, ...offered(), ...endings.at(-1)});
   const sides: Side[] = [];
   const seats = () => sides.includes('black')
     ? {white: seatOf[opponent], black: player} : {white: player, black: seatOf[opponent]};
   const lines = await openLines.servedAt(context, `**/lichess/api/board/game/stream/${id}`, () => ({
     type: 'gameFull', id, variant: {key: 'standard', name: 'Standard'}, initialFen: 'startpos',
-    ...seats(), state: state()
+    ...clock, ...seats(), state: state()
   }));
   const hears = (by: {readonly id: string; readonly name: string}, text: string): void => {
     said.push({user: by.id, text});
@@ -74,10 +82,11 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent)
 
 const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
 
-const listsOneGoing = async (context: BrowserContext, against: Opponent = 'computer'): Promise<void> => {
+const listsOneGoing = async (context: BrowserContext, against: Opponent = 'computer', minutes?: number): Promise<void> => {
+  const pace = maybe(minutes).map(each => ({speed: 'rapid', secondsLeft: each * 60})).orElse({speed: 'correspondence'});
   await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: [{
-    gameId: firstGame, color: 'white', fen: afterOneMove, speed: 'correspondence', variant: {key: 'standard'},
-    ...listed[against]
+    gameId: firstGame, color: 'white', fen: afterOneMove, variant: {key: 'standard'},
+    ...pace, ...listed[against]
   }]}}));
 };
 
@@ -115,8 +124,8 @@ export const standInGames = {
   listsOneGoing,
   listsOneFinished,
   address: `games/?games-board=${firstGame}#chess-game`,
-  opensFor: async (context: BrowserContext, {side = 'white', id = firstGame, opponent = 'computer'}: Opened = {}) => {
-    const game = await streamed(context, id, opponent);
+  opensFor: async (context: BrowserContext, {side = 'white', id = firstGame, opponent = 'computer', minutes}: Opened = {}) => {
+    const game = await streamed(context, id, opponent, minutes);
     game.takes(side);
     // `player` in Lichess's answer is whose turn it is, never which side the player has
     await context.route('**/lichess/api/challenge/ai', route =>
