@@ -1,6 +1,5 @@
-import {FC, MouseEvent, PropsWithChildren, SyntheticEvent} from 'react';
+import {ComponentProps, FC, MouseEvent} from 'react';
 import {not} from '@ryandur/sand';
-import {PropsWithClassName} from '@components';
 
 const lightDismissMissing = (): boolean => not('closedBy' in HTMLDialogElement.prototype);
 
@@ -14,19 +13,13 @@ const closesOnTheVeil = (event: MouseEvent<HTMLDialogElement>) => {
   }
 };
 
-type ModalProps = PropsWithChildren<PropsWithClassName<{
-  id: string;
-  'aria-labelledby': string;
-  'aria-describedby'?: string;
-  onClose?: (event: SyntheticEvent<HTMLDialogElement>) => void;
-}>>;
+type DialogProps = ComponentProps<'dialog'>;
 
+type ModalProps = Omit<DialogProps, 'ref' | 'onClick' | 'closedby' | 'open'>
+  & Required<Pick<DialogProps, 'id' | 'aria-labelledby'>>;
+
+// A dialog removed while open gives no focus back to the button that opened it unless it closes first
 const closesInPlaceWhenRemoved = (dialog: HTMLDialogElement) => () => dialog.close();
 
-export const Modal: FC<ModalProps> = ({
-  id, 'aria-labelledby': ariaLabelledBy, 'aria-describedby': ariaDescribedBy, className, onClose, children
-}) =>
-  <dialog id={id} ref={closesInPlaceWhenRemoved} className={className} closedby="any" aria-labelledby={ariaLabelledBy}
-    aria-describedby={ariaDescribedBy} onClick={closesOnTheVeil} onClose={onClose}>
-    {children}
-  </dialog>;
+export const Modal: FC<ModalProps> = attributes =>
+  <dialog {...attributes} ref={closesInPlaceWhenRemoved} closedby="any" onClick={closesOnTheVeil}/>;
