@@ -1,6 +1,4 @@
 import type {Locator, Page} from '@playwright/test';
-import {demosPage} from './demos';
-import {partFoot} from './partFoot';
 import {assertionPatience} from './patience';
 import {siteFrame} from './site';
 
@@ -16,11 +14,6 @@ export const zIndexTab = (page: Page) => {
   const dismisses = (banner: Locator): Promise<void> => banner.getByRole('button', {name: /^dismiss /}).click();
   return {
     partLink,
-    partTitle: demosPage(page).partTitle,
-    saysPart: (part: number): Locator => page.getByText(`Z-index · part ${part} of 8`, {exact: true}),
-    exhibit: demosPage(page).section,
-    followsTheFoot: (name: string): Promise<void> =>
-      partFoot(page).link(name).click(),
     raiser,
     raisesABanner: (): Promise<void> => raiser.click(),
     storyNamed,
@@ -40,7 +33,6 @@ export const zIndexTab = (page: Page) => {
     banners,
     dismissals: alert.getByRole('button', {name: /^dismiss/}),
     newestBanner: (): Locator => banners.last(),
-    oldestBanner: (): Locator => banners.first(),
     dismissesTheNewest: (): Promise<void> => dismisses(banners.last()),
     dismissesTheOldest: (): Promise<void> => dismisses(banners.first())
   };

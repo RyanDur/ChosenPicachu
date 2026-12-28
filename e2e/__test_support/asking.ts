@@ -7,23 +7,6 @@ export const whichCardIsOnTop = (page: Page) => {
   const summary = reveal.getByText(named);
   return {
     summary,
-    answer: reveal.getByRole('paragraph'),
-    askFromTheKeyboard: async (): Promise<void> => {
-      await summary.focus();
-      await page.keyboard.press('Enter');
-    },
-    readInOrder: async (): Promise<string[]> => {
-      const read = await part.ariaSnapshot();
-      const opened = read.indexOf(`- group "${named}"`);
-      const marks = opened < 0 ? {} : {
-        question: read.lastIndexOf('- paragraph', opened),
-        answer: read.indexOf('- paragraph', opened),
-        drawing: read.indexOf('- figure', opened)
-      };
-      return Object.entries(marks)
-        .filter(([, at]) => at >= 0)
-        .sort(([, one], [, other]) => one - other)
-        .map(([mark]) => mark);
-    }
+    answer: reveal.getByRole('paragraph')
   };
 };

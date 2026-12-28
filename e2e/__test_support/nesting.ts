@@ -1,4 +1,4 @@
-import type {Locator, Page} from '@playwright/test';
+import type {Page} from '@playwright/test';
 import {drawingReads, type Pressed} from './drawingReads';
 import {pillSwitch} from './pills';
 
@@ -10,7 +10,6 @@ export const nestingExhibit = (page: Page) => {
   const steps = pillSwitch(page, 'Step');
   return {
     stepsTo: (step: NestingStep): Promise<void> => steps.choose(step),
-    step: (step: NestingStep): Locator => steps.pill(step),
     takesAPressWhereTheyMeet: (pressed: Pressed) => (): Promise<boolean> =>
       drawingReads.takesAPressWhereTheyMeet(drawing, pressed),
     verdict: exhibit.getByRole('status', {name: 'what the browser drew'})

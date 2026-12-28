@@ -1,6 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
 import {drawingReads} from './drawingReads';
-import {siteFrame} from './site';
 import {pillSwitch} from './pills';
 
 type BannerStep = '1 · Written in a card' | '2 · Moved to the page' | '3 · A bigger number arrives';
@@ -17,16 +16,8 @@ export const bannerAtTheEdge = (page: Page) => {
   const drawn: Record<Drawn, Locator> = {'the banner': banner, 'card two': cardTwo, 'the help button': help};
   return {
     stepsTo: (step: BannerStep): Promise<void> => steps.choose(step),
-    verdict: exhibit.getByRole('status', {name: 'what the browser drew'}),
-    buttons: littlePage.getByRole('button'),
-    raise: littlePage.getByRole('button', {name: 'Raise a banner'}),
-    open: littlePage.getByRole('button', {name: 'Open', exact: true}),
     dismiss,
     help,
-    startsAtTheLittlePage: async (): Promise<void> => {
-      await siteFrame(page).hydrated();
-      await littlePage.focus();
-    },
     takesAPressWhereCardTwoMeetsTheBanner: (pressed: Drawn) => (): Promise<boolean> =>
       drawingReads.takesAPressWhereAllMeet(drawn[pressed], [banner, cardTwo], littlePage),
     takesAPressAtTheBannersEnd: (pressed: Drawn) => (): Promise<boolean> =>

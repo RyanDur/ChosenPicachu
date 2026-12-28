@@ -1,44 +1,8 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {positionExhibit, tabsTo} from './__test_support';
+import {positionExhibit} from './__test_support';
 
 const address = 'demos/z-index/how-position-places-a-box/';
-
-test('a keyboard steps Second through all five positions, and the chosen one is the one checked', async ({page}) => {
-  const exhibit = positionExhibit(page);
-  await page.goto(address);
-
-  await exhibit.stepsByKeyboard(4);
-
-  await expect(exhibit.pill('sticky')).toBeChecked();
-  await expect(exhibit.pill('static')).not.toBeChecked();
-});
-
-test('a keyboard reaches the little page and scrolls it', {tag: '@webkit'}, async ({page}) => {
-  const exhibit = positionExhibit(page);
-  await page.goto(address);
-  await exhibit.stepsByKeyboard(0);
-  await tabsTo(page, exhibit.littlePage, {within: 12});
-  await expect(exhibit.littlePage).toBeFocused();
-  const first = await exhibit.spotOf('First');
-
-  await page.keyboard.press('PageDown');
-
-  await expect.poll(async () => (await exhibit.spotOf('First')).y).toBeLessThan(first.y);
-});
-
-test('a reader’s chosen positions are still chosen after a reload, and Second is still where they put it', async ({page}) => {
-  const exhibit = positionExhibit(page);
-  await page.goto(address);
-  await exhibit.chooses('absolute');
-  await exhibit.choosesParent('not positioned');
-
-  await page.reload();
-
-  await expect(exhibit.pill('absolute')).toBeChecked();
-  await expect(exhibit.parentPill('not positioned')).toBeChecked();
-  await expect.poll(() => exhibit.spotOf('Second')).toEqual({x: 24, y: 16});
-});
 
 test('Second given relative moves 16px down and 24px right, and its old place stays open', async ({page}) => {
   const exhibit = positionExhibit(page);

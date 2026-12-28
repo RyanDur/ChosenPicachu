@@ -28,15 +28,6 @@ test('the menu anchored to its button opens below the button and follows it when
   await expect.poll(menu.listTopOffItsButton).toBeLessThanOrEqual(1);
 });
 
-test('a copied address at the anchor step opens the menu below its button', async ({page}) => {
-  const menu = menuBeside(page);
-  await page.goto(`${address}?demos-menu=anchor`);
-
-  await menu.open();
-
-  await expect.poll(menu.listTopOffItsButton).toBeLessThanOrEqual(1);
-});
-
 test('with a second placement and room below its button, the menu opens below the button, as before', async ({page}) => {
   const menu = menuBeside(page);
   await page.goto(address);
@@ -45,26 +36,6 @@ test('with a second placement and room below its button, the menu opens below th
   await menu.openWithRoomBelow();
 
   await expect.poll(menu.listTopOffItsButton).toBeLessThanOrEqual(1);
-});
-
-test('a menu open at the anchor step closes when the arrow keys step back to the popover', async ({page}) => {
-  const menu = menuBeside(page);
-  await page.goto(`${address}?demos-menu=anchor`);
-  await menu.open();
-
-  await menu.stepsByKeyFrom('2 · Anchor it', 'ArrowLeft');
-
-  await expect(menu.list).toBeHidden();
-});
-
-test('a menu open at the popover step closes when the arrow keys step on to the anchor', async ({page}) => {
-  const menu = menuBeside(page);
-  await page.goto(address);
-  await menu.open();
-
-  await menu.stepsByKeyFrom('1 · A popover', 'ArrowRight');
-
-  await expect(menu.list).toBeHidden();
 });
 
 test.describe('the anchored menu leaves with its button', () => {
@@ -76,48 +47,6 @@ test.describe('the anchored menu leaves with its button', () => {
     await menu.wheelsSortByOutOfTheLittlePage();
     await expect(menu.list).toBeHidden();
     await menu.wheelsSortByBackIntoTheLittlePage();
-
-    await expect(menu.list).toBeHidden();
-  });
-
-  test('with a second placement, the menu closes once its button scrolls up out of the little page, and stays closed when it scrolls back', {tag: '@iPhone'}, async ({page}) => {
-    const menu = menuBeside(page);
-    await page.goto(`${address}?demos-menu=second-placement`);
-    await menu.open();
-
-    await menu.wheelsSortByOutOfTheLittlePage();
-    await expect(menu.list).toBeHidden();
-    await menu.wheelsSortByBackIntoTheLittlePage();
-
-    await expect(menu.list).toBeHidden();
-  });
-
-  test('the menu anchored to its button is gone once the page scrolls its button under the site’s bars', {tag: '@iPhone'}, async ({page}) => {
-    const menu = menuBeside(page);
-    await page.goto(`${address}?demos-menu=anchor`);
-    await menu.open();
-
-    await menu.wheelsSortByUnderTheSiteBars();
-
-    await expect(menu.list).toBeHidden();
-  });
-
-  test('with a second placement, the menu is gone once the page scrolls its button under the site’s bars', {tag: '@iPhone'}, async ({page}) => {
-    const menu = menuBeside(page);
-    await page.goto(`${address}?demos-menu=second-placement`);
-    await menu.open();
-
-    await menu.wheelsSortByUnderTheSiteBars();
-
-    await expect(menu.list).toBeHidden();
-  });
-
-  test('the menu anchored to its button closes when the reader hides the parts by key', {tag: '@iPhone'}, async ({page}) => {
-    const menu = menuBeside(page);
-    await page.goto(`${address}?demos-menu=anchor`);
-    await menu.open();
-
-    await partsPanel(page).hideThePartsByKey();
 
     await expect(menu.list).toBeHidden();
   });

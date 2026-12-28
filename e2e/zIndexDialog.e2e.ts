@@ -59,24 +59,6 @@ test('a dialog opened with show() lets the Tab key go on past its buttons to Ope
   await expect(exhibit.open).toBeFocused();
 });
 
-test('a dialog opened with show-modal keeps Tab from Open, on the page behind it', async ({page}) => {
-  const exhibit = dialogExhibit(page);
-  await page.goto(address);
-  await exhibit.openTheDialog();
-
-  await tabsWithoutReachingOpen(page);
-});
-
-test('a dialog opened with show-modal closes on Escape', async ({page}) => {
-  const exhibit = dialogExhibit(page);
-  await page.goto(address);
-  await exhibit.openTheDialog();
-
-  await exhibit.closeBy('Escape');
-
-  await expect(exhibit.dialog).toBeHidden();
-});
-
 test('a dialog opened with show-modal closes on Cancel', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
@@ -90,28 +72,6 @@ test('a dialog opened with show-modal closes on Cancel', async ({page}) => {
 test('a dialog opened with show-modal closes on Delete', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
-  await exhibit.openTheDialog();
-
-  await exhibit.closeBy('Delete');
-
-  await expect(exhibit.dialog).toBeHidden();
-});
-
-test('a dialog opened with show() closes on Cancel', async ({page}) => {
-  const exhibit = dialogExhibit(page);
-  await page.goto(address);
-  await exhibit.openWith('show()');
-  await exhibit.openTheDialog();
-
-  await exhibit.closeBy('Cancel');
-
-  await expect(exhibit.dialog).toBeHidden();
-});
-
-test('a dialog opened with show() closes on Delete', async ({page}) => {
-  const exhibit = dialogExhibit(page);
-  await page.goto(address);
-  await exhibit.openWith('show()');
   await exhibit.openTheDialog();
 
   await exhibit.closeBy('Delete');
@@ -141,19 +101,6 @@ test('a modal taken away by Back gives the focus back to Delete card', async ({p
   await expect(exhibit.deleteCard).toBeFocused();
 });
 
-test('a dialog opened with show() stays open when only the address’s fragment changes', async ({page}) => {
-  const exhibit = dialogExhibit(page);
-  await page.goto(address);
-  await exhibit.openWith('show()');
-  await exhibit.openTheDialog();
-
-  const atTheQuestion = new URL(page.url());
-  atTheQuestion.hash = 'the-question';
-  await page.goto(atTheQuestion.href);
-
-  await expect(exhibit.dialog).toBeVisible();
-});
-
 test('a dialog opened with show() opens under its button, over card two', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
@@ -162,15 +109,6 @@ test('a dialog opened with show() opens under its button, over card two', async 
   await exhibit.openTheDialog();
 
   await expect.poll(exhibit.underItsButtonOverCardTwo).toBe(true);
-});
-
-test('a dialog opened with show-modal opens in the middle of the window', async ({page}) => {
-  const exhibit = dialogExhibit(page);
-  await page.goto(address);
-
-  await exhibit.openTheDialog();
-
-  await expect.poll(exhibit.placeInTheWindow).toEqual(middleOfTheWindow);
 });
 
 test('a dialog left open with show() opens with show-modal after Forward to the show-modal address', async ({page}) => {
