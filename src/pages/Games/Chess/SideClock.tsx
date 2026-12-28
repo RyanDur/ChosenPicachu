@@ -9,7 +9,7 @@ import {Side} from './model';
 
 type Standing = 'waiting' | 'running' | 'low' | 'out';
 
-const looks: Readonly<Record<Standing, string>> = {
+const clockLook: Readonly<Record<Standing, string>> = {
   waiting: 'card club-outlined muted-ink',
   running: 'clock-running bold',
   low: 'clock-running clock-low bold',
@@ -31,6 +31,6 @@ export const SideClock: FC<{side: Side}> = ({side}) => {
   };
   return has(clock) && <span role="timer" aria-label={gameSetUp.clockNamed(kind, side)}
     className={classes.of('side-clock rounded-corners steady-figures',
-      looks[standing(millisecondsOn(clock, side, timeLeft))])}>{
+      clockLook[standing(millisecondsOn(clock, side, timeLeft))])}>{
       timeLeftWritten.onTheClock(clock, side, timeLeft)}</span>;
 };

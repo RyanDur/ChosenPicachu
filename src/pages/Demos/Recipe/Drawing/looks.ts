@@ -4,7 +4,7 @@ type Looks = {
   worn: (kind: Kind) => string;
 };
 
-const looksOf: Record<Kind, string> = {
+const partLook: Record<Kind, string> = {
   piece: 'paper-filled drawn drawn-line',
   native: 'faded-mint-filled drawn drawn-line',
   unseen: 'hollow drawn drawn-line dashed-drawn',
@@ -16,5 +16,5 @@ const looksOf: Record<Kind, string> = {
 };
 
 export const looks: Looks = {
-  worn: kind => looksOf[kind]
+  worn: kind => partLook[kind]
 };

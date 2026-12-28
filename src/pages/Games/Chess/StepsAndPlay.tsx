@@ -34,7 +34,7 @@ export const StepsAndPlay: FC = () => {
       </button>;
     })}
     {has(moves) && <button type="button" onClick={playOrStop}
-      className="play-through card club-outlined rounded-corners paragraph attentive reachable">
+      className="play-through club-field attentive">
       <svg className="step-drawn club-stroked" viewBox="0 0 24 24" aria-hidden="true">
         <path d={playing ? stopDrawn : playDrawn}/>
       </svg>

@@ -35,6 +35,18 @@ describe('chosen/sheet-imported', () => {
     expect(await warningsFor('Dropped.css')).toHaveLength(1);
   });
 
+  it('should accept a sheet another sheet imports by url', async () => {
+    expect(await warningsFor('styles/linked.css')).toEqual([]);
+  });
+
+  it('should accept a sheet loaded when it is needed', async () => {
+    expect(await warningsFor('Later.css')).toEqual([]);
+  });
+
+  it('should refuse a sheet whose import is commented out', async () => {
+    expect(await warningsFor('Silenced.css')).toHaveLength(1);
+  });
+
   it('should refuse a sheet left behind under the name of one that is imported', async () => {
     expect(await warningsFor('moved/Loaded.css')).toHaveLength(1);
   });

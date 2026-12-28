@@ -11,7 +11,7 @@ type Drawing<Frame extends string> = {
   readonly frames: (siteStyle: string) => Record<Frame, string>;
 };
 
-const drawnAs = {
+const boxLook = {
   outline: 'hollow drawn drawn-line',
   sheet: 'sheet-box hollow drawn',
   landmark: 'landmark-box hollow drawn',
@@ -20,7 +20,7 @@ const drawnAs = {
 
 type Box = {
   readonly label: string;
-  readonly kind: keyof typeof drawnAs;
+  readonly kind: keyof typeof boxLook;
   readonly x: number;
   readonly y: number;
   readonly width: number;
@@ -39,7 +39,7 @@ const caption = (words: string, {x, y}: Point): string =>
   `<text class="drawn-caption" x="${x}" y="${y}" dominant-baseline="hanging">${words}</text>`;
 
 const rect = ({kind, x, y, width, height}: Box): string =>
-  `<rect class="${drawnAs[kind]}" x="${x}" y="${y}" width="${width}" height="${height}"/>`;
+  `<rect class="${boxLook[kind]}" x="${x}" y="${y}" width="${width}" height="${height}"/>`;
 
 // an image cannot read the page's style sheets
 const framed = (drawing: string, size: Size, siteStyle: string, drawn: string): string =>
