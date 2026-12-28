@@ -1,6 +1,7 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {frameOf, market, type Stage, tableWorlds} from './__test_support';
+import {partsPanel} from './__test_support/partsPanel';
+import {dragSortTable, frameOf, market, partFoot, type Stage, tableWorlds} from './__test_support';
 
 const held = 'The arrangement the store holds:';
 const handed = 'The order the read hands the table:';
@@ -169,3 +170,25 @@ test.describe('the part Order the rows by a measure in the vanilla world, opened
         /^The arrangement the store holds: columns: lookback, buys, trades, sells, volume, vwap, change\. /);
     });
   });
+
+test.describe('the part Order the rows by a measure in the react world, past the part Move a row', {tag: '@desktop'}, () => {
+  test('orders the rows by the address again after a row on Move a row is carried away and home', async ({page}) => {
+    const [react] = tableWorlds.menuPart;
+    const ordered = await openedOnTwoTrades(page, react);
+    await ordered.sortBy('volume', 'descending');
+    await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+    await partFoot(page).link('Previous: 7. Move a row').click();
+    await expect(partsPanel(page).partTitled('Move a row')).toBeVisible();
+    const [rowsMove] = tableWorlds.rowPart.filter(({name}) => name === 'react');
+    const moving = dragSortTable(page, rowsMove.holder(page));
+    const hold = await moving.holdRow(1);
+    await hold.carryTo(moving.row(/^last 15 minutes/));
+    await hold.carryHome();
+    await hold.drop();
+
+    await partFoot(page).link('Next: 8. Order the rows by a measure').click();
+
+    await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+  });
+});
