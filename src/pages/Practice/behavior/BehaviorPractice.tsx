@@ -247,7 +247,7 @@ export const BehaviorPractice: FC = () =>
         pointer and by key in three browsers, and check the order a reader sees and the move report a screen reader
         hears. One of the repository’s rules for
         journeys reads: <a className="signpost" href={repository.file('.claude/rules/journeys.md')}>“Journeys run as a
-          reader who asks for less motion, and none is retried or skipped.”</a>
+          reader who asks for less motion. None is retried”</a>, and one is skipped only for a written reason.
       </li>
       <li className="paragraph">Every pull request that changes code runs <code className="monospaced">tsc
         -b</code> <a className="signpost" href={repository.file('.github/workflows/checks.yml')}>before it can

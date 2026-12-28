@@ -22,7 +22,7 @@
       "error",
       {
         "fn": "Assert what the reader sees or the request the server received, not that a function was called.",
-        "mock": "Real collaborators: only the network, the users resource and the trade feed are stubbed."
+        "mock": "Real collaborators: the world is stubbed only at its edge (scripts/review/tests.md)."
       }
     ],
     "no-unused-expressions": [
