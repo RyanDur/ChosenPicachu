@@ -27,7 +27,7 @@ const gameToCopy = ({nativeEvent: {submitter}}: SubmitEvent): Maybe<string> =>
 
 export const KeptBoards: FC = () => {
   const asked = useBoardAsked();
-  const {blocked, copy, remove, unreadable, whenRead} = useKeptGames();
+  const {blocked, canBeRead, copy, remove, unreadable, whenRead} = useKeptGames();
   const {said: whyNotOpened} = useWhyNotOpened();
   const {removal, dispatch} = useRemoval();
   const {copying, dispatch: dispatchCopying} = useCopying();
@@ -36,8 +36,9 @@ export const KeptBoards: FC = () => {
     const browserRefused = (): void => dispatchCopying(copyings.refused({id}));
     const answersNotKept: Record<NotKept, () => void> = {
       blocked: () => {
+        if (canBeRead()) return browserRefused();
         heading.takesTheFocus();
-        browserRefused();
+        dispatchCopying(copyings.cleared());
       },
       full: browserRefused,
       removed: () => {
@@ -73,7 +74,8 @@ export const KeptBoards: FC = () => {
       {foundNoGame && <span key={copyings.times(copying)}>{notKeptSaid}</span>}
     </output>
     {has(unreadable) && <p className="caption">{unreadableSaid(unreadable.length)}</p>}
-    {blocked ? <p className="caption">{blockedSaid}</p> : <>
+    <output className={blocked ? 'caption' : 'off-screen'}>{blocked && blockedSaid}</output>
+    {not(blocked) && <>
       <YourBoards/>
       <WithoutOnlineGames><AnonymousBoards/></WithoutOnlineGames>
     </>}

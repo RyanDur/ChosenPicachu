@@ -22,13 +22,16 @@ const aBrowserHoldingTwo = (): FreshBrowser => {
   return browser;
 };
 
-const opensAsRyan = (browser: FreshBrowser, at: string = Paths.games): void => {
+const opensAsRyan = (browser: FreshBrowser, at: string = Paths.games, tab = signIn.asItIs): void => {
   listedGames.areAt(environment.lichessDomain, {});
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
-  signIn.gamesAt(at, signIn.asItIs, browser);
+  signIn.gamesAt(at, tab, browser);
 };
 
 const notKept = 'That game is not kept in this browser.';
+
+const blocked = 'This browser does not let this site keep games. ' +
+  'You can still play, but a game is gone when you leave it.';
 
 const copiesABoardJustRemoved = async (at: string = Paths.games): Promise<void> => {
   const browser = aBrowserHolding(afterOneMove);
@@ -122,6 +125,30 @@ describe('copying an anonymous board', () => {
     expect(await boardCopy.button()).toHaveFocus();
   });
 
+  test('should leave the focus on the button when the browser still lets the boards be read', async () => {
+    opensAsRyan(aBrowserHolding(afterOneMove), Paths.games, signIn.keepsNothingMore);
+
+    await boardCopy.asksForOne();
+
+    expect(await boardCopy.refusalSaid()).toBeVisible();
+    expect(await boardCopy.button()).toHaveFocus();
+  });
+
+  test('should no longer say a board is not kept once the browser blocks them all', async () => {
+    const browser = aBrowserHoldingTwo();
+    opensAsRyan(browser);
+    await boardCopy.button();
+    browser.loses(keptGames.keyOf('two'));
+    await boardCopy.asksForOne();
+    expect(await chessDashboard.says(notKept)).toBeVisible();
+    browser.blocksStorage();
+
+    await boardCopy.asksForOne();
+
+    expect(await chessDashboard.says(blocked)).toBeVisible();
+    expect(chessDashboard.heard()).toEqual([blocked]);
+  });
+
   test('should say the browser keeps no games, from the Boards heading, once it blocks them all', async () => {
     const browser = aBrowserHolding(afterOneMove);
     opensAsRyan(browser);
@@ -130,9 +157,9 @@ describe('copying an anonymous board', () => {
 
     await boardCopy.asksForOne();
 
-    expect(await chessDashboard.says('This browser does not let this site keep games. ' +
-      'You can still play, but a game is gone when you leave it.')).toBeVisible();
+    expect(await chessDashboard.says(blocked)).toBeVisible();
     expect(await chessDashboard.boardsHeading()).toHaveFocus();
+    expect(chessDashboard.heard()).toEqual([blocked]);
   });
 
   test('should say the game is not kept when another tab has just removed the board', async () => {

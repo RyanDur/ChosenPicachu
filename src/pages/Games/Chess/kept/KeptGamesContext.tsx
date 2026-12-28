@@ -14,6 +14,7 @@ export const KeptGamesContext: FC<PropsWithChildren> = ({children}) => {
   const read = useSyncExternalStore(shelf.subscribe, shelf.now, shelf.now);
   const theShelf = useMemo((): TheShelf => ({
     read: hydrated ? some(read) : nothing(),
+    canBeRead: shelf.canBeRead,
     keep: shelf.keep,
     copy: shelf.copy,
     remove: shelf.remove,
