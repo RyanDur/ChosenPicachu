@@ -591,7 +591,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
     await page.goto('gallery/O9138?gallery-tab=vam&gallery-search=roses');
-    await siteFrame(page).hydrated();
+    await expect(gallery.searchField).toHaveValue('roses');
     const galleryArrives = await gallery.holdTheScriptsStillToLoad();
     await gallery.searchField.fill('lilies');
 
