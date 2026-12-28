@@ -9,7 +9,6 @@ type FancySelectProps = PropsWithClassName<{
   onChange: Consumer<ChangeEvent<HTMLSelectElement>>;
   value?: string;
   required?: boolean;
-  disabled?: boolean;
   readOnly?: boolean;
 }>;
 
@@ -21,11 +20,10 @@ export const FancySelect: FC<PropsWithChildren<FancySelectProps>> = (
     className,
     onChange,
     required = false,
-    disabled = false,
     readOnly = false
   }
-) => (readOnly || disabled)
-  ? <FancyInput className={className} value={value} readOnly={readOnly} disabled={disabled}>
+) => readOnly
+  ? <FancyInput className={className} value={value} readOnly={readOnly}>
     {children}
   </FancyInput> :
   <label className={classes.of('fancy-select', 'fancy', 'soft-cornered', className)}>
@@ -34,7 +32,6 @@ export const FancySelect: FC<PropsWithChildren<FancySelectProps>> = (
       className={classes.of('fancy-text', 'bare', 'writable', 'soft-cornered', 'chevroned', 'lifted', 'raisable')}
       {...(value ? {value} : {defaultValue: ''})}
       required={required}
-      disabled={disabled || readOnly}
       onChange={onChange}>
       {[<option key="placeholder" value="" disabled hidden/>,
         ...Array.from(optionValues).map(state => <option key={state}>{state}</option>)

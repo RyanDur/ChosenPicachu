@@ -7,11 +7,8 @@ export type FancyInputProps = PropsWithClassName<{
   type?: 'text' | 'email' | 'date';
   required?: boolean;
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
-  inputClass?: string;
-  labelClass?: string;
   value?: string | Date;
   readOnly?: boolean;
-  disabled?: boolean;
   pattern?: string;
 }>;
 
@@ -21,11 +18,8 @@ export const FancyInput: FC<PropsWithChildren<FancyInputProps>> = (
     children,
     onChange,
     className,
-    inputClass,
-    labelClass,
     required = false,
     readOnly = false,
-    disabled = false,
     pattern,
     value = ''
   }
@@ -34,12 +28,11 @@ export const FancyInput: FC<PropsWithChildren<FancyInputProps>> = (
   'soft-cornered',
   className
 )}>
-  <span className={classes.of('fancy-title', 'bold', 'card-banded', required && 'alarm-starred', labelClass)}>{children}</span>
-  <input className={classes.of('fancy-text', 'writable', 'soft-cornered', 'lifted', 'raisable', inputClass)}
+  <span className={classes.of('fancy-title', 'bold', 'card-banded', required && 'alarm-starred')}>{children}</span>
+  <input className="fancy-text writable soft-cornered lifted raisable"
     pattern={pattern}
     placeholder={type === 'date' ? undefined : ' '}
     readOnly={readOnly}
-    disabled={disabled}
     required={required}
     value={value instanceof Date ? format(value, 'yyyy-MM-dd') : value}
     type={type}
