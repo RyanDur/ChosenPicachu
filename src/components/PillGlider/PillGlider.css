@@ -48,8 +48,6 @@
     cursor: pointer;
 
     :disabled & { cursor: default; }
-
-    &.one-word { white-space: nowrap; }
   }
 
   .pill:has(:checked) { anchor-name: --chosen-pill; }

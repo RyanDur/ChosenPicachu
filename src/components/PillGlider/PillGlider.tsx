@@ -1,4 +1,4 @@
-import {classes, useHydrated} from '@components';
+import {useHydrated} from '@components';
 import {not} from '@ryandur/sand';
 import './PillGlider.css';
 
@@ -21,10 +21,8 @@ export const PillGlider = <T extends string>(
   return <section key={String(hydrated)}
     className="pills rounded-corners ringed hover-veiled choice-filled-before">
     {choices.map(({words, value}) =>
-      <label className={classes.of(
-        'pill rounded-corners reachable unfilled focus-haloed hover-inverse-ink choice-inverse-ink choice-filled-without-anchors',
-        not(words.includes(' ')) && 'one-word'
-      )} key={value}>
+      <label key={value}
+        className="pill rounded-corners reachable unfilled focus-haloed hover-inverse-ink choice-inverse-ink choice-filled-without-anchors">
         {words}
         <input type="radio"
           className="off-screen"
