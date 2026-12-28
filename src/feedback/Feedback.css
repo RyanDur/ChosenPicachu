@@ -144,6 +144,8 @@
   }
 
   .feedback-form {
+    --room-for-the-words: 2lh;
+
     min-block-size: 100%;
     grid-template-rows: auto auto 1fr auto auto;
   }
@@ -161,7 +163,6 @@
 @media (--sideways-window) and (height <= 500px) {
   .feedback-form {
     --two-buttons: calc(22 * var(--base));
-    --room-for-the-words: 2lh;
 
     grid-template-columns: minmax(0, 1fr) minmax(min(var(--two-buttons), 65%), 1fr);
     grid-template-rows: auto auto 1fr;

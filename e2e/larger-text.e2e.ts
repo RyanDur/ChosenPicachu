@@ -48,6 +48,19 @@ test('a reader whose browser text is half again as large taps the message box in
   await expect(feedback.words).toHaveValue('The sort menu hides behind the header.');
 });
 
+test('a reader whose browser text is half again as large has Send in view as Feedback opens, in a window with room for two lines of the note but not five', async ({page}) => {
+  await github.answers(page);
+  const feedback = feedbackOn(page);
+  await page.setViewportSize({width: 375, height: 720});
+  await page.goto('');
+  await siteFrame(page).hydrated();
+
+  await feedback.open.click();
+
+  await expect(feedback.words).toBeFocused();
+  await expect(feedback.send).toBeInViewport({ratio: 1});
+});
+
 test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone, and sends a note', async ({page}) => {
   await github.answers(page);
   const feedback = feedbackOn(page);
