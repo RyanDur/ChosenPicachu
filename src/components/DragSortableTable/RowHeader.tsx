@@ -67,7 +67,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   return <th {...th} ref={measuredCell} scope="row" aria-label={label}
     onAnimationEnd={() => dispatch(tableActions.settled({carry: {type: 'row', held: row}}))}
     className={classes.of(
-      className, ...looks.rowHeaderCell, ...looks.cellNeeds,
+      className, 'row-header cell ruled-cell',
       ...looks.motionStates(columnCarried || carried, settlingFrom, shoved))}
     style={looks.placement({seat, drift, settlingFrom, shove: shoved})}>
     <RowGrip position={position} ref={measuredGrip}

@@ -174,6 +174,8 @@ tester.run('no-list-held', classes.rules['no-list-held'], {
     {name: 'should accept a constant that holds one class', code: "const place = 'open';\nconst p = <p className={place}/>;"},
     {name: 'should accept a class picked from what the component is given', code: 'const Row = ({look}) => <p className={look.className}/>;'},
     {name: 'should accept an imported record read by a state', code: "import {minuteLook} from './minuteLook';\nconst p = <p className={minuteLook[kind]}/>;"},
+    {name: 'should accept a class an imported function answers', code: "import {pieceLook} from './pieceLook';\nconst p = <p className={pieceLook()}/>;"},
+    {name: 'should accept classes a function works out from what it is given', code: "const needs = on => ['ruled', on && 'held'];\nconst p = <p className={classes.of('cell', ...needs(on))}/>;"},
     {name: 'should accept a class a function answers', code: "import {pieceLook} from './pieceLook';\nconst p = <p className={pieceLook.of(side)}/>;"}
   ],
   invalid: [
@@ -183,6 +185,10 @@ tester.run('no-list-held', classes.rules['no-list-held'], {
     {name: 'should refuse one written as a template', code: 'const card = `card lifted`;\nconst p = <li className={card}/>;', errors: [{messageId: 'held', data: {name: 'card'}}]},
     {name: 'should refuse one worn in one state', code: "const card = 'card lifted';\nconst p = <li className={on ? card : 'flat'}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
     {name: 'should refuse one worn while something holds', code: "const card = 'card lifted';\nconst p = <li className={classes.of('item', on && card)}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
+    {name: 'should refuse one held as an array and spread', code: "const cell = ['header-cell', 'cell'];\nconst p = <th className={classes.of('trades', ...cell)}/>;", errors: [{messageId: 'held', data: {name: 'cell'}}]},
+    {name: 'should refuse an array spread from an imported object', code: "import {looks} from './looks';\nconst p = <th className={classes.of('trades', ...looks.cell)}/>;", errors: [{messageId: 'unseen', data: {name: 'looks.cell'}}]},
+    {name: 'should refuse one a function always answers', code: "const railPath = () => 'path attentive';\nconst p = <a className={railPath()}/>;", errors: [{messageId: 'held', data: {name: 'railPath'}}]},
+    {name: 'should refuse such a function handed to the element', code: "const railPath = () => 'path attentive';\nconst p = <NavLink className={railPath}/>;", errors: [{messageId: 'held', data: {name: 'railPath'}}]},
     {name: 'should refuse an imported name, saying it cannot see what the name holds', code: "import {itemLook} from './itemLook';\nconst p = <li className={itemLook}/>;", errors: [{messageId: 'unseen', data: {name: 'itemLook'}}]},
     {name: 'should refuse one inside a template', code: "const card = 'card lifted';\nconst p = <li className={`item ${card}`}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
     {name: 'should refuse one worn when nothing else is', code: "const card = 'card lifted';\nconst p = <li className={card || other}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},

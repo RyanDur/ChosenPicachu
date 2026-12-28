@@ -12,8 +12,6 @@ import {usePopoverClosing} from '@page/popoverClosing';
 import {siteNav} from './siteNav';
 import {PageUnknown} from './PageUnknown';
 
-const railPath = () => 'path rail-path bold attentive field void-dot-before reachable';
-
 type PathLinkProps = PropsWithChildren<{
   readonly id: string;
   readonly to: string;
@@ -22,8 +20,10 @@ type PathLinkProps = PropsWithChildren<{
 const leftOnTheWay = (to: string): readonly string[] => to === Paths.users ? addingLeaves : [];
 
 const PathLink: FC<PathLinkProps> = ({id, to, children}) => useContext(PageUnknown)
-  ? <CarriedLink id={id} className={railPath()} to={to} leaving={leftOnTheWay(to)}>{children}</CarriedLink>
-  : <CarriedNavLink id={id} className={railPath} to={to} leaving={leftOnTheWay(to)}>{children}</CarriedNavLink>;
+  ? <CarriedLink id={id} className="path rail-path bold attentive field void-dot-before reachable" to={to}
+    leaving={leftOnTheWay(to)}>{children}</CarriedLink>
+  : <CarriedNavLink id={id} className={() => 'path rail-path bold attentive field void-dot-before reachable'} to={to}
+    leaving={leftOnTheWay(to)}>{children}</CarriedNavLink>;
 
 type TabbedPage = Paths.practice | Paths.demos;
 
@@ -42,8 +42,8 @@ const TabbedPageLink: FC<TabbedPageLinkProps> = ({id, page, to, children}) => {
   const pageUnknown = useContext(PageUnknown);
   const onThePage = is(useMatch({path: page, end: false})) && not(pageUnknown);
   const placeLeft = usePlaceLeftIn(page, addressIn[page]);
-  return <CarriedLink id={id} className={railPath()} to={onThePage ? to : placeLeft.orElse(to)}
-    aria-current={onThePage ? 'page' : undefined}>{children}</CarriedLink>;
+  return <CarriedLink id={id} className="path rail-path bold attentive field void-dot-before reachable"
+    to={onThePage ? to : placeLeft.orElse(to)} aria-current={onThePage ? 'page' : undefined}>{children}</CarriedLink>;
 };
 
 export const SideNav: FC = () => {

@@ -31,18 +31,12 @@ const placement = ({seat, drift, settlingFrom, shove}: Placement): CSSProperties
   };
 };
 
-const rowHeaderCell = ['row-header', 'cell'] as const;
-
-const headerCell = ['header-cell', 'cell'] as const;
-
 const headerNeeds = (movable: boolean, width: Maybe<number>): readonly (string | false)[] => [
   'ruled-heading',
   'focus-ringed',
   movable && 'grabbable',
   not(width.isNothing) && 'shared'
 ];
-
-const cellNeeds = ['ruled-cell'] as const;
 
 const motionStates = (
   carried: boolean,
@@ -57,9 +51,6 @@ const motionStates = (
 
 export const looks = {
   placement,
-  rowHeaderCell,
-  headerCell,
   headerNeeds,
-  cellNeeds,
   motionStates
 };
