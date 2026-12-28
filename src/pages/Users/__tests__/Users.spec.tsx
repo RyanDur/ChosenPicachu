@@ -673,6 +673,21 @@ describe('the users page', () => {
     expect(await site.arrivedAt('Practice')).toBeInTheDocument();
   });
 
+  test('going Back from an edit shows the user as stored', async () => {
+    const person = aUser();
+    setupUsersResponse([person]);
+    render(<TestApp cameFrom={Paths.home} at={openings.at(person.id, 'view')}/>);
+    await userForm.showing(person);
+    await userForm.edit();
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('users-mode=edit'));
+    await userForm.typeInto('First Name', ' unsaved');
+
+    await appAddress.back();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('users-mode=view'));
+    expect(userForm.field('First Name')).toHaveDisplayValue(person.person.firstName);
+  });
+
   test('a cloned user stands once more in the roster', async () => {
     const person = aUser();
     setupUsersResponse([person]);

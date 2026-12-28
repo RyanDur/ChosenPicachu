@@ -36,6 +36,8 @@ const addressField = (kind: string, label: string): HTMLElement => address(kind)
 
 const sameAsHome = (): HTMLElement => screen.getByRole('checkbox', {name: 'Same as Home'});
 
+const editLink = (): HTMLElement => within(form()).getByRole('link', {name: 'Edit'});
+
 export const userForm = {
   addressField,
   field,
@@ -78,7 +80,9 @@ export const userForm = {
     return {visited, escaped: not(form().contains(document.activeElement))};
   },
 
-  editLink: (): HTMLElement => within(form()).getByRole('link', {name: 'Edit'}),
+  editLink,
+
+  edit: (): Promise<void> => userEvent.click(editLink()),
 
   typeInto: (label: string, text: string): Promise<void> => userEvent.type(field(label), text),
 
