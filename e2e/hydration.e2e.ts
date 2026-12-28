@@ -55,8 +55,6 @@ test('a reader whose script has yet to arrive at an address with no page sees th
 test('the script at an address with no page draws its own room, with its page marked on the rail', ({page}) =>
   theScriptDrawsItsRoom(page, 'games/colorGame', 'No such room', 'Games'));
 
-// either server answers an address it has no page for with one 404 page, which the server-rendered run reads at
-// games/colorGame
 test('a reader whose script has yet to arrive at a piece’s address sees the site under its own name, and not the words kept for a reader without it', ({page}) =>
   theSiteNameBeforeTheScript(page, 'gallery/O9138?gallery-tab=vam'));
 
