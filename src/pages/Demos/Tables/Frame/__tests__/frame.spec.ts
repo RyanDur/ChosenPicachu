@@ -1,8 +1,9 @@
 import {waitFor} from '@testing-library/react';
-import {broadcast, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {broadcast, Feed, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {vanillaFrame} from '../__test_support';
 import {blurFocusOnMoves} from '@__test_support/focus';
+import {orderedByMessage} from '../../orderedByMessage';
 import {rowsMovedMessage} from '../../rowsMovedMessage';
 import {rowsToldMessage} from '../../rowsToldMessage';
 import type {RowsTold} from '../../rowsTold';
@@ -345,23 +346,28 @@ describe('a press of the mouse in the frame table', () => {
 describe('the rows the reader arranged in the frame table', () => {
   const now = 1700000000000;
   const rowsTold: string[] = [];
+  const orderingsTold: string[] = [];
   const toldUnderTheTable: RowsTold[] = [];
   const lastToldUnderTheTable = (): RowsTold => toldUnderTheTable[toldUnderTheTable.length - 1];
   const hearing = ({data}: MessageEvent): void => {
     rowsMovedMessage.heard(data).map(rows => rowsTold.push(rows));
+    orderedByMessage.heard(data).map(ordering =>
+      orderingsTold.push(ordering.map(({column, direction}) => `${column}, ${direction}`).orElse('none')));
     rowsToldMessage.heard(data).map(told => toldUnderTheTable.push(told));
   };
 
-  const standTraded = async (): Promise<void> => {
+  const standTraded = async (): Promise<Feed> => {
     const feed = await listeningFeed();
     vanillaFrame.stand({feed});
     await feedIsSubscribed(feed);
     broadcast(feed, [tradeFrame(100, now, '0.25'), tradeFrame(101, now - 1800000, '0.10')]);
     await waitFor(() => expect(vanillaFrame.numberIn('this hour', 'trades')).toBe('2'));
+    return feed;
   };
 
   beforeEach(() => {
     rowsTold.length = 0;
+    orderingsTold.length = 0;
     toldUnderTheTable.length = 0;
     window.addEventListener('message', hearing);
   });
@@ -416,13 +422,21 @@ describe('the rows the reader arranged in the frame table', () => {
     expect(vanillaFrame.moveReport()).toHaveTextContent('volume sorted descending');
   });
 
-  it('should tell the page no rows when a row of a sorted table is lifted and let go where it was', async () => {
-    vanillaFrame.stand();
-    await vanillaFrame.choose('trades', 'descending');
+  it('should keep their ordering, and tell the page no rows, when a row of a sorted table is lifted and let go where it was', async () => {
+    const feed = await standTraded();
+    await vanillaFrame.choose('volume', 'descending');
 
     await vanillaFrame.liftAndLetGo(1);
 
+    broadcast(feed, [tradeFrame(102, now, '0.01')]);
+    await waitFor(() => expect(vanillaFrame.numberIn('this hour', 'trades')).toBe('3'));
+    expect(lastToldUnderTheTable()).toEqual({
+      held: ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'],
+      handed: ['this hour', 'session', 'this minute', 'last 5 minutes', 'last 15 minutes'],
+      orderedBy: {column: 'volume', direction: 'descending'}
+    });
     await vanillaFrame.moveRowByKey(1, '{ArrowDown}');
-    await waitFor(() => expect(rowsTold).toEqual(['five-minutes,minute,fifteen-minutes,hour,session']));
+    await waitFor(() => expect(rowsTold).toEqual(['session,hour,minute,five-minutes,fifteen-minutes']));
+    expect(orderingsTold).toEqual(['volume, descending']);
   });
 });
