@@ -29,7 +29,7 @@ test('a link saved to an old demos tab lands on that tab\'s own address, its dia
     expect(trail.searchesAt('/demos/tables/')).toEqual(['?demos-world=vanilla']);
   });
 
-test('a link saved with an old name and a setting the demos no longer offer settles with the new name, and the old name never comes back',
+test('a link saved with an old name and a setting the demos no longer offer settles with the new name, and the old name never comes back', {tag: '@serverRendered'},
   async ({page}) => {
     const trail = addressTrail(page);
     const saved = '?style=static&demos-side=bottom';
@@ -182,7 +182,7 @@ const scrolledBeforeItsScriptRuns = async (page: Page, address: string): Promise
   return {scrolledTo: await scrolling.documentY(page), release: script.release};
 };
 
-test('a reader who scrolls a tables part opened from a link with a retired choice keeps their place once the choice is dropped',
+test('a reader who scrolls a tables part opened from a link with a retired choice keeps their place once the choice is dropped', {tag: '@serverRendered'},
   async ({page}) => {
     const {scrolledTo, release} = await scrolledBeforeItsScriptRuns(page, 'demos/tables/the-still-table/?sort=menu');
 

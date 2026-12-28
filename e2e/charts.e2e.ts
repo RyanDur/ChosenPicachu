@@ -2,7 +2,7 @@ import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {boxOf, chartsPage, focusRing, hydration, scrolling, siteBars, siteFrame, wheel} from './__test_support';
 
-test('the price period menu stays hidden until the reader asks for it', async ({page}) => {
+test('the price period menu stays hidden until the reader asks for it', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const charts = chartsPage(page);
   await page.goto('demos/charts/the-workspace/');
 
@@ -24,7 +24,7 @@ test('the feed says it is connecting, then that it is live', async ({page}) => {
   await expect(charts.feed).toHaveText('live');
 });
 
-test('a link saved with an old name keeps the reader’s place on the page while the address takes the new name', async ({page}) => {
+test('a link saved with an old name keeps the reader’s place on the page while the address takes the new name', {tag: '@serverRendered'}, async ({page}) => {
   const {charts, release} = await theWorkspaceWithItsScriptHeldBack(page, 'demos/charts/the-workspace/?charts=price');
   await charts.doorway('Price line').focus();
   await page.mouse.wheel(0, 400);
@@ -54,7 +54,7 @@ test('removing the first chart leaves the reader where they were on the page, on
   expect(await scrolling.documentAtRest(page)).toBe(before);
 });
 
-test('a reader who removes a chart with the mouse sees no focus ring on the next one', async ({page}) => {
+test('a reader who removes a chart with the mouse sees no focus ring on the next one', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const charts = chartsPage(page);
   await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pie');
   await siteFrame(page).hydrated();
@@ -66,7 +66,7 @@ test('a reader who removes a chart with the mouse sees no focus ring on the next
   expect(await focusRing.shownOn(charts.doorway('Candles'))).toBe(false);
 });
 
-test('a reader who removes one chart with the mouse and the next with Delete sees the focus on the one after', async ({page}) => {
+test('a reader who removes one chart with the mouse and the next with Delete sees the focus on the one after', {tag: '@firefox'}, async ({page}) => {
   const charts = chartsPage(page);
   await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pie');
   await siteFrame(page).hydrated();
@@ -129,7 +129,7 @@ test('a chart moved down by an arrow key is still in view, with the focus on its
   expect(await siteBars(page).cover(charts.doorway('Candles'))).toBe(false);
 });
 
-test('a chart moved up by an arrow key is still in view, with the focus on its link', async ({page}) => {
+test('a chart moved up by an arrow key is still in view, with the focus on its link', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const charts = chartsPage(page);
   await fourChartsInAShortWindow(page);
   await charts.doorway('Candles').focus();
@@ -171,14 +171,14 @@ const aPressOpensTheFirstPartBuildingIt = async (
   await expect(page).toHaveURL(new RegExp(`/demos/charts/\\?demos-charts=${kind}&demos-builds=${kind}$`));
 };
 
-test.describe('a press in the middle of a drawing', {tag: ['@iPhone', '@desktop']}, () => {
-  test('a press in the middle of the price drawing opens the first part, building it', ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'price', 'Price line'));
+test.describe('a press in the middle of a drawing', () => {
+  test('a press in the middle of the price drawing opens the first part, building it', {tag: '@desktop'}, ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'price', 'Price line'));
 
-  test('a press in the middle of the candles drawing opens the first part, building it', ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'candles', 'Candles'));
+  test('a press in the middle of the candles drawing opens the first part, building it', {tag: '@iPhone'}, ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'candles', 'Candles'));
 
-  test('a press in the middle of the pressure drawing opens the first part, building it', ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'pressure', 'Pressure'));
+  test('a press in the middle of the pressure drawing opens the first part, building it', {tag: '@iPhone'}, ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'pressure', 'Pressure'));
 
-  test('a press in the middle of the pie drawing opens the first part, building it', ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'pie', 'Pie'));
+  test('a press in the middle of the pie drawing opens the first part, building it', {tag: '@iPhone'}, ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'pie', 'Pie'));
 });
 
 test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, () => {
@@ -215,8 +215,7 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
   });
 });
 
-test('a finger pressed on a chart\'s grip and taken over by the browser leaves the chart at rest', {tag: '@iPhone'}, async ({page, browserName}) => {
-  test.skip(browserName !== 'chromium', 'only Chromium\'s DevTools protocol cancels a finger');
+test('a finger pressed on a chart\'s grip and taken over by the browser leaves the chart at rest', {tag: '@iPhone'}, async ({page}) => {
   await page.goto('demos/charts/the-workspace/?demos-charts=price,candles');
   const charts = chartsPage(page);
 

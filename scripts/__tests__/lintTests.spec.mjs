@@ -59,10 +59,13 @@ tester.run('devices-are-projects', tests.rules['devices-are-projects'], {
   ]
 });
 
-tester.run('tags-are-devices', tests.rules['tags-are-devices'], {
+tester.run('tags-name-a-run', tests.rules['tags-name-a-run'], {
   valid: [
     {name: 'should accept a journey tagged with a device', code: "test('x', {tag: '@iPhone'}, () => {});"},
     {name: 'should accept a describe tagged with devices', code: "test.describe('x', {tag: ['@desktop', '@phoneSideways']}, () => {});"},
+    {name: 'should accept a journey tagged with an engine', code: "test('x', {tag: '@webkit'}, () => {});"},
+    {name: 'should accept a journey tagged with engines and a device', code: "test('x', {tag: ['@chromium', '@firefox', '@iPhone']}, () => {});"},
+    {name: 'should accept a journey tagged for the site rendered by the server', code: "test('x', {tag: '@serverRendered'}, () => {});"},
     {name: 'should accept a journey with no options', code: "test('x', () => {});"},
     {name: 'should accept a tag on something that runs no test', code: "label('x', {tag: '@iphone'});"},
     {name: 'should accept a lone @ before a space in a title', code: "test('meet @ noon', () => {});"},
@@ -73,13 +76,31 @@ tester.run('tags-are-devices', tests.rules['tags-are-devices'], {
   invalid: [
     {name: 'should refuse a misspelled device', code: "test('x', {tag: '@iphone'}, () => {});", errors: [{messageId: 'unknown'}]},
     {name: 'should refuse an unknown device among known ones', code: "test.describe('x', {tag: ['@desktop', '@tablet']}, () => {});", errors: [{messageId: 'unknown'}]},
+    {name: 'should refuse an engine no project runs', code: "test('x', {tag: '@safari'}, () => {});", errors: [{messageId: 'unknown'}]},
     {name: 'should refuse a tag held in a variable', code: "test('x', {tag: onAPhone}, () => {});", errors: [{messageId: 'unread'}]},
+    {name: 'should refuse options held in a variable, which may hold a tag', code: "test('x', onAPhone, () => {});", errors: [{messageId: 'unread'}]},
+    {name: 'should refuse options spread in, which may hold a tag', code: "test('x', {...onAPhone}, () => {});", errors: [{messageId: 'unread'}]},
     {name: 'should refuse a tag built in a template', code: "test('x', {tag: [`@${reader}`]}, () => {});", errors: [{messageId: 'unread'}]},
     {name: 'should refuse a tag written in a title', code: "test('a phone reader @iphone', () => {});", errors: [{messageId: 'titled'}]},
     {name: 'should refuse a tag written in a describe\'s title', code: "test.describe('a phone reader @iphone', () => {});", errors: [{messageId: 'titled'}]},
     {name: 'should refuse a tag written in a serial describe\'s title', code: "test.describe.serial('a phone reader @iphone', () => {});", errors: [{messageId: 'titled'}]},
     {name: 'should refuse a tag written in a template title', code: 'test(`an open part of ${build} @iphone`, () => {});', errors: [{messageId: 'titled'}]},
     {name: 'should refuse a tag that a template title builds from a reader', code: 'test(`a @${reader}`, () => {});', errors: [{messageId: 'titled'}]}
+  ]
+});
+
+tester.run('no-skips', tests.rules['no-skips'], {
+  valid: [
+    {name: 'should accept a journey that runs', code: "test('x', {tag: '@webkit'}, () => {});"},
+    {name: 'should accept a skip that isn\'t the test\'s', code: 'page.skip();'}
+  ],
+  invalid: [
+    {name: 'should refuse a journey skipped where it is declared', code: "test.skip('x', () => {});", errors: [{messageId: 'skipped'}]},
+    {name: 'should refuse a journey that skips itself as it runs', code: "test('x', () => { test.skip(browserName === 'webkit', 'why'); });", errors: [{messageId: 'skipped'}]},
+    {name: 'should refuse a journey put off as broken', code: "test.fixme('x', () => {});", errors: [{messageId: 'skipped'}]},
+    {name: 'should refuse a journey that skips itself through its info', code: "test('x', ({}, testInfo) => { testInfo.skip(); });", errors: [{messageId: 'skipped'}]},
+    {name: 'should refuse a journey that skips itself through the info it asks for', code: 'test.info().skip();', errors: [{messageId: 'skipped'}]},
+    {name: 'should refuse a group skipped', code: "test.describe.skip('x', () => {});", errors: [{messageId: 'skipped'}]}
   ]
 });
 

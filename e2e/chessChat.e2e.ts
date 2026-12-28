@@ -16,7 +16,7 @@ const opensAGameWhereTheOpponentSaidHi = async (page: Page, context: BrowserCont
   return {game, lines};
 };
 
-test('a player reads what their opponent says as it arrives', async ({page, context}) => {
+test('a player reads what their opponent says as it arrives', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
   const {game, lines} = await opensAGameWhereTheOpponentSaidHi(page, context);
 
   game.says('good luck');
@@ -24,7 +24,7 @@ test('a player reads what their opponent says as it arrives', async ({page, cont
   await expect(lines).toHaveText([/iris_mori\s*hi/, /iris_mori\s*good luck/]);
 });
 
-test('a player answers their opponent and goes on typing', async ({page, context}) => {
+test('a player answers their opponent and goes on typing', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
   const {lines} = await opensAGameWhereTheOpponentSaidHi(page, context);
   await gameChat.types(page, 'good luck');
 

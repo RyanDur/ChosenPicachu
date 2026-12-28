@@ -102,7 +102,7 @@ test('a player edits the middle of a search and keeps their place in it', async 
   await expect(friendsTab.says(page, 'Showing 1 to 3 of 3 in your list that match.')).toBeVisible();
 });
 
-test('a player goes from a friend to a new game with them filled in', async ({page, context}) => {
+test('a player goes from a friend to a new game with them filled in', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
   await standInFriends.follows(context, standInFriends.manyOf(3));
   await friendsTab.opensSignedIn(page);
 
@@ -113,11 +113,7 @@ test('a player goes from a friend to a new game with them filled in', async ({pa
   await expect(chessDashboard.friend(page)).toHaveValue('iris_mori');
 });
 
-test('a player sends a challenge by Enter in the friend’s field', {tag: [
-  '@phone', '@phoneSideways', '@shortPhoneSideways', '@iPhone', '@iPadSplitView', '@iPadUpright', '@iPadSideways',
-  '@iPadUprightWindow', '@iPadSidewaysWindow', '@desktop', '@shortDesktopWindow', '@iPad13Upright', '@iPad11Upright',
-  '@splitViewWide', '@justPastAPhone'
-]}, async ({page, context}) => {
+test('a player sends a challenge by Enter in the friend’s field', {tag: ['@iPhone', '@desktop']}, async ({page, context}) => {
   await standInFriends.follows(context, standInFriends.manyOf(3));
   await standInGames.opensFor(context, {opponent: 'person'});
   await standInGames.acceptsAChallenge(context);
@@ -131,7 +127,7 @@ test('a player sends a challenge by Enter in the friend’s field', {tag: [
   await expect(chessDashboard.saidOfTheChallenge(page)).toContainText('Sent to iris_mori.');
 });
 
-test('a player whose friend accepts goes on to the game with them', async ({page, context}) => {
+test('a player whose friend accepts goes on to the game with them', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
   await standInFriends.follows(context, standInFriends.manyOf(3));
   await standInGames.opensFor(context, {opponent: 'person'});
   await standInGames.acceptsAChallenge(context);

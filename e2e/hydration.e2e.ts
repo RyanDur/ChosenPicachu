@@ -10,7 +10,7 @@ const addressesBesideThePages = [
 ];
 
 for (const path of [...pages.map(({path}) => path), ...addressesBesideThePages]) {
-  test(`the script takes over /${path} without an error`, async ({page}) => {
+  test(`the script takes over /${path} without an error`, {tag: '@serverRendered'}, async ({page}) => {
     await page.goto(path);
 
     await siteFrame(page).hydrated();
@@ -18,7 +18,7 @@ for (const path of [...pages.map(({path}) => path), ...addressesBesideThePages])
   });
 }
 
-test('a reader whose room fails to load keeps the built page, its words, its folds and its links, and a Feedback button that cannot be pressed until the script arrives', async ({page}) => {
+test('a reader whose room fails to load keeps the built page, its words, its folds and its links, and a Feedback button that cannot be pressed until the script arrives', {tag: '@serverRendered'}, async ({page}) => {
   await page.route(/\/assets\/(route|tab)-[^/]+\.js$/, route => route.abort());
   const roomRefused = page.waitForEvent('console', message =>
     message.type() === 'error' && message.text().includes('/demos/accordions/ did not load'));
@@ -49,7 +49,7 @@ const theScriptDrawsItsRoom = async (page: Page, path: string, title: string, cu
   await expect(siteFrame(page).railLink(current)).toHaveAttribute('aria-current', 'page');
 };
 
-test('a reader whose script has yet to arrive at an address with no page sees the site under its own name, and not the words kept for a reader without it', ({page}) =>
+test('a reader whose script has yet to arrive at an address with no page sees the site under its own name, and not the words kept for a reader without it', {tag: '@serverRendered'}, ({page}) =>
   theSiteNameBeforeTheScript(page, 'games/colorGame'));
 
 test('the script at an address with no page draws its own room, with its page marked on the rail', ({page}) =>
@@ -58,5 +58,5 @@ test('the script at an address with no page draws its own room, with its page ma
 test('a reader whose script has yet to arrive at a piece’s address sees the site under its own name, and not the words kept for a reader without it', ({page}) =>
   theSiteNameBeforeTheScript(page, 'gallery/O9138?gallery-tab=vam'));
 
-test('the script at a piece’s address draws its own room, with its page marked on the rail', ({page}) =>
+test('the script at a piece’s address draws its own room, with its page marked on the rail', {tag: '@serverRendered'}, ({page}) =>
   theScriptDrawsItsRoom(page, 'gallery/O9138?gallery-tab=vam', 'Great Bed of Ware', 'Gallery'));

@@ -42,7 +42,7 @@ test('a player finds a game they started in another browser, and goes on with it
   await expect(chessGame.square(page, 'e4')).toHaveAccessibleName('e4, white pawn');
 });
 
-test('a player goes on with their game against a person, and gets an answer', async ({page, context}) => {
+test('a player goes on with their game against a person, and gets an answer', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
   const game = await goesOnAgainstAPerson(page, context);
   await game.answersAMoveWith('b8c6');
 

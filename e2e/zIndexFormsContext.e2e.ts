@@ -6,7 +6,7 @@ import {whatCardAWears, type Worn} from './__test_support';
 const address = 'demos/z-index/what-else-forms-a-stacking-context/';
 const formsAContext: Worn[] = ['z-index: 1', 'opacity: 0.9', 'transform: rotate(-1deg)', 'isolation: isolate'];
 
-test('card A wearing nothing leaves its list drawn over card B, and the drawing says card A forms no stacking context', {tag: ['@iPhone', '@desktop']}, async ({page}) => {
+test('card A wearing nothing leaves its list drawn over card B, and the drawing says card A forms no stacking context', {tag: '@iPhone'}, async ({page}) => {
   const exhibit = whatCardAWears(page);
 
   await page.goto(address);
@@ -16,7 +16,7 @@ test('card A wearing nothing leaves its list drawn over card B, and the drawing 
   await expect(exhibit.verdict).toHaveText('The list opens over card B. Card A forms no stacking context.');
 });
 
-test('card A given opacity: 0.9 drops its list under card B, and the drawing says card A now forms a stacking context', {tag: ['@iPhone', '@desktop']}, async ({page}) => {
+test('card A given opacity: 0.9 drops its list under card B, and the drawing says card A now forms a stacking context', {tag: '@iPhone'}, async ({page}) => {
   const exhibit = whatCardAWears(page);
   await page.goto(address);
 

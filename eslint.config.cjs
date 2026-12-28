@@ -480,7 +480,6 @@ module.exports = [
     plugins: {playwright},
     rules: {
       ...journeys,
-      'playwright/no-skipped-test': ['error', {allowConditional: true}],
       'no-restricted-globals': ['error', {name: 'getComputedStyle', message: lookInAJourney}],
       'no-restricted-properties': ['error', ...looksRefused]
     }
@@ -566,15 +565,21 @@ module.exports = [
     rules: {'tests/no-double-of-ours': 'error', 'tests/parameterized-for-drift': 'error'}
   },
   {
-    files: ['e2e/**/*.e2e.ts'],
+    files: ['e2e/**/*.ts'],
     plugins: {tests},
-    rules: {'tests/devices-are-projects': 'error', 'tests/tags-are-devices': 'error'}
+    rules: {'tests/devices-are-projects': 'error', 'tests/tags-name-a-run': 'error'}
   },
   {
     files: ['e2e/**/*.e2e.ts'],
     ignores: ['e2e/looks/**', 'e2e/media/**'],
     plugins: {tests},
     rules: {'tests/through-page-objects': 'error'}
+  },
+  {
+    files: ['e2e/**/*.ts'],
+    ignores: ['e2e/looks/**', 'e2e/media/**'],
+    plugins: {tests},
+    rules: {'tests/no-skips': 'error'}
   },
   {
     files: ['src/**/*.tsx'],

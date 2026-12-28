@@ -16,7 +16,7 @@ const startsAGame = async (page: Page, color: 'white' | 'black' = 'white'): Prom
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
-test('a signed-in player starts a game against the computer, and it is their move', async ({page, context}) => {
+test('a signed-in player starts a game against the computer, and it is their move', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
   await standInGames.opensFor(context);
   await opens(page, 'games/');
   await playerSeat.signsIn(page);
@@ -104,7 +104,7 @@ test('a game goes on in a second tab when the first one closes', async ({page, c
   await expect(chessGame.saysOnTheMovesCard(other, 'Your move. You play white.')).toBeVisible();
 });
 
-test('a player makes a move, and the computer answers it', async ({page, context}) => {
+test('a player makes a move, and the computer answers it', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
   const game = await standInGames.opensFor(context);
   await game.answersAMoveWith('g8f6');
   await opens(page, 'games/');
@@ -152,7 +152,7 @@ test('a player the computer mates is told who won, and no piece can be picked up
   await expect(chessGame.square(page, 'b1')).toBeDisabled();
 });
 
-test('a player resigns, and still finds how the game ended among their boards', async ({page, context}) => {
+test('a player resigns, and still finds how the game ended among their boards', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
   const game = await standInGames.opensFor(context);
   await game.takesAResignation();
   ['e2e4', 'e7e5'].forEach(game.plays);

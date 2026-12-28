@@ -7,7 +7,7 @@ const sessionOnTop = ['session', 'this minute', 'last 5 minutes', 'last 15 minut
 
 for (const stage of tableWorlds.rowPart) {
   test.describe(`the part Move a row in the ${stage.name} world`, {tag: '@desktop'}, () => {
-    test('puts the bottom row on top when the reader drags it there by its grip', async ({page}) => {
+    test('puts the bottom row on top when the reader drags it there by its grip', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
       const table = await tableWorlds.opened(page, stage);
       const hold = await table.holdRow(5);
 
@@ -28,7 +28,7 @@ for (const stage of tableWorlds.rowPart) {
         .toHaveText(new RegExp(`Rows: ${sessionOnTop.join(', ')}\\.$`));
     });
 
-    test('tells where the rows started and how tall they were when the reader grabbed a grip', async ({page}) => {
+    test('tells where the rows started and how tall they were when the reader grabbed a grip', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
       const table = await tableWorlds.opened(page, stage);
       await table.bringGripToTheMiddle(5);
       const rowsBeforeTheGrab = await tableWorlds.rowsAsTold(page, stage);
@@ -39,7 +39,7 @@ for (const stage of tableWorlds.rowPart) {
         .toHaveText(`${stage.grabLabel} ${rowsBeforeTheGrab} The drag takes no more measurements.`);
     });
 
-    test('reports where the moved row landed', async ({page}) => {
+    test('reports where the moved row landed', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
       const table = await tableWorlds.opened(page, stage);
       const hold = await table.holdRow(5);
 

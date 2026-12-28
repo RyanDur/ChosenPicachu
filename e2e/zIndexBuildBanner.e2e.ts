@@ -250,7 +250,7 @@ test('closing a banner by keyboard moves the focus to the next banner’s ×', a
   await expect(exhibit.dismissOf('Copied.')).toBeFocused();
 });
 
-test('a reader who closes one banner with the mouse and the next with Enter sees the focus on the one after', async ({page}) => {
+test('a reader who closes one banner with the mouse and the next with Enter sees the focus on the one after', {tag: '@firefox'}, async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
@@ -349,7 +349,7 @@ test('with “below” in the address, a banner opened before the page’s scrip
   await expect(exhibit.news).toHaveText([/^Saved\./]);
 });
 
-test('with “below” in the address and a banner opened before the page’s script ran, the next Save adds a second below it', async ({page}) => {
+test('with “below” in the address and a banner opened before the page’s script ran, the next Save adds a second below it', {tag: '@serverRendered'}, async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await savesBeforeTheScriptRuns(page);
   await hydration(page).release();

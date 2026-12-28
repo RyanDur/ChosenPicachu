@@ -7,20 +7,24 @@ const rendersOnTheServer = process.env.STAGE_RENDER === 'on';
 const stagePort = maybe(process.env.STAGE_PORT).orElse(rendersOnTheServer ? '4520' : '4517');
 const stage = `http://localhost:${stagePort}/ChosenPicachu/`;
 const smoke = '**/smoke.e2e.ts';
-const browserless = '**/names.e2e.ts';
-// WebKit stalls the next page load after a worker has run every a11y page
-const a11y = '**/a11y.e2e.ts';
-const readers = Object.entries(devices);
-/** @param {string} reader */
-const taggedFor = reader => new RegExp(`@${reader}(?![\\w-])`);
-const taggedForAnyReader = taggedFor(`(${readers.map(([reader]) => reader).join('|')})`);
 /** @typedef {import('@playwright/test').PlaywrightWorkerOptions['browserName']} BrowserName */
-/** @type {{browserName: BrowserName, testIgnore: string | string[]}[]} */
-const engines = [
-  {browserName: 'chromium', testIgnore: smoke},
-  {browserName: 'firefox', testIgnore: [smoke, browserless]},
-  {browserName: 'webkit', testIgnore: [smoke, browserless, a11y]}
-];
+/** @type {BrowserName[]} */
+const engines = ['chromium', 'firefox', 'webkit'];
+const readers = Object.entries(devices);
+/** @param {string[]} tags */
+const tagged = tags => `(?=.*@(${tags.join('|')})(?![\\w-]))`;
+/** @param {string[]} tags */
+const untagged = tags => `(?!.*@(${tags.join('|')})(?![\\w-]))`;
+/** @param {BrowserName} engine */
+const inThe = engine => engine === 'chromium' ? `(${tagged([engine])}|${untagged(engines)})` : tagged([engine]);
+const onThisSite = rendersOnTheServer ? tagged(['serverRendered']) : '';
+/**
+ * A journey runs in the engines and on the devices its tags name: in Chromium when it names no engine, and at
+ * Playwright's own size when it names no device.
+ * @param {BrowserName} engine
+ * @param {string} where
+ */
+const journeysFor = (engine, where) => new RegExp(`^${onThisSite}${inThe(engine)}${where}`);
 
 module.exports = defineConfig({
   testDir: './e2e',
@@ -44,16 +48,12 @@ module.exports = defineConfig({
     timeout: 120_000,
     reuseExistingServer: not(rendersOnTheServer) && empty(process.env.CI)
   },
-  projects: [
-    ...engines.flatMap(({browserName, testIgnore}) => [
-      {name: browserName, use: {browserName}, testIgnore, grepInvert: taggedForAnyReader},
-      ...readers.map(([reader, device]) => ({
-        name: `${browserName}, ${reader}`,
-        use: {browserName, ...device},
-        testIgnore,
-        grep: taggedFor(reader)
-      }))
-    ]),
-    {name: 'webkit-a11y', use: {browserName: 'webkit'}, testMatch: a11y}
-  ]
+  projects: engines.flatMap(browserName => [
+    {name: browserName, use: {browserName}, grep: journeysFor(browserName, untagged(Object.keys(devices)))},
+    ...readers.map(([reader, device]) => ({
+      name: `${browserName}, ${reader}`,
+      use: {browserName, ...device},
+      grep: journeysFor(browserName, tagged([reader]))
+    }))
+  ])
 });

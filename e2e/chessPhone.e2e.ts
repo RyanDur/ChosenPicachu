@@ -35,7 +35,7 @@ test.describe('a game of chess on a phone held upright', () => {
     await expect(chessGame.square(page, 'f2')).toBeFocused();
   });
 
-  test('a player who opens an address with the details hidden sees them, with no button to show or hide them', async ({page}) => {
+  test('a player who opens an address with the details hidden sees them, with no button to show or hide them', {tag: '@webkit'}, async ({page}) => {
     await page.goto('games/?games-board=new&games-details=hidden');
     await siteFrame(page).hydrated();
 
@@ -43,7 +43,7 @@ test.describe('a game of chess on a phone held upright', () => {
     await expect(chessGame.offerToShowDetails(page)).toBeHidden();
   });
 
-  test('a player who opens an address with the details hidden claims a draw, and is not told to show them', async ({page}) => {
+  test('a player who opens an address with the details hidden claims a draw, and is not told to show them', {tag: '@webkit'}, async ({page}) => {
     const claim = 'This position has come up three times. Either player can claim a draw from the Game menu.';
     await page.goto('games/?games-board=new&games-details=hidden');
     await siteFrame(page).hydrated();
@@ -61,7 +61,7 @@ test.describe('a game of chess on a phone held upright', () => {
       .toBeVisible();
   });
 
-  test('a player who opens an address with the details hidden reads who won on the Moves card alone', async ({page}) => {
+  test('a player who opens an address with the details hidden reads who won on the Moves card alone', {tag: '@webkit'}, async ({page}) => {
     await page.goto('games/?games-board=new&games-details=hidden');
     await siteFrame(page).hydrated();
 

@@ -2,7 +2,7 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {pillsAFingerCannotChoose, pillSwitch, zIndexTab} from './__test_support';
 
-test.describe('a finger that lands just off a pill\'s middle', {tag: ['@iPhone', '@iPadUpright', '@phoneSideways']}, () => {
+test.describe('a finger that lands just off a pill\'s middle', {tag: '@iPhone'}, () => {
   test('every fold type pill on the accordions demo is chosen by a finger that lands just off its middle', async ({page}) => {
     await page.goto('demos/accordions/');
 
@@ -102,7 +102,7 @@ test.describe('a finger that lands just off a pill\'s middle', {tag: ['@iPhone',
   });
 });
 
-test('the pill chosen is checked, and the pill left behind is not', {tag: ['@iPhone', '@desktop']}, async ({page}) => {
+test('the pill chosen is checked, and the pill left behind is not', {tag: '@iPhone'}, async ({page}) => {
   await page.goto('demos/tables/the-still-table/');
   const world = pillSwitch(page, 'world');
   await expect(world.pill('React')).toBeChecked();

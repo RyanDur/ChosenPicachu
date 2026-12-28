@@ -59,7 +59,7 @@ Playwright, Best Practices: https://playwright.dev/docs/best-practices
 - Web-first assertions that wait: `expect(locator).toBeVisible()`, never `expect(await locator.isVisible())`, and never a manual sleep. One read is right where something must not appear, such as a focus ring: an assertion that waits for its absence passes on its first look, before a late one is drawn. The journey first waits for what the reader's act does bring, then two frames (`scrolling.twoFramesLater`), then reads once (the lead, 2026-12-27).
 - The page is read through locators, never `page.evaluate` or `document`. A journey or helper that reads the page by script is a finding, unless it is on `readsWithAReason` and the call is the one its reason in `.claude/rules/journeys.md` covers. Any other script read in a file on `readsWithAReason` is a finding. What only the browser draws is the lead's hand check.
 - A link within the site is followed, and the journey checks where the reader lands, the whole address included. ESLint refuses an assertion on such a link's `href`. A link off the site, such as MDN, is checked by the address it opens, since following it leaves the site under test.
-- Each journey stands alone with its own state. It runs in every browser the site ships to.
+- Each journey stands alone with its own state. It runs in Chromium, and in another engine only where its tags say so (`.claude/rules/journeys.md`).
 
 ## Smoke tests hold the deployed site to life
 

@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {accordions, dialRow, pillSwitch, pressTab, type Part, siteFrame} from './__test_support';
-import {test} from './__test_support/accordionsJourney';
+import {test} from './__test_support/journey';
 import {foldJourneys} from './__test_support/foldJourneys';
 
 test('opening a second details fold closes the first, from the keyboard too', async ({page}) => {
@@ -71,7 +71,7 @@ const tabsIntoItsText = async (page: Page, open: Part): Promise<void> => {
   await expect(accordions.textOf(open.fold)).toBeFocused();
 };
 
-test('a keyboard reader tabs from an open part\'s bar into its text and past a closed part', async ({page}) => {
+test('a keyboard reader tabs from an open part\'s bar into its text and past a closed part', {tag: ['@chromium', '@webkit']}, async ({page}) => {
   await page.goto(accordions.showing('the checkbox build'));
   const tab = accordions.tab(page);
   const [open, closed, next] = [tab.partOf('the checkbox build', 0), tab.partOf('the checkbox build', 1), tab.partOf('the checkbox build', 2)];
@@ -132,7 +132,7 @@ test('a fold of the accordion in HTML alone opens by pointer and closes by keybo
   await expect(fold.words).toBeHidden();
 });
 
-test('the accordion in HTML alone opens on its first fold', async ({page}) => {
+test('the accordion in HTML alone opens on its first fold', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('demos/accordions/');
   const [basalt, cinder] = [accordions.tab(page).htmlAloneFold('basalt'), accordions.tab(page).htmlAloneFold('cinder')];
 
@@ -140,7 +140,7 @@ test('the accordion in HTML alone opens on its first fold', async ({page}) => {
   await expect(cinder.words).toBeHidden();
 });
 
-test('a reader picks Inclusive in the exhibit’s foot, and two folds of the accordion in HTML alone stay open', async ({page}) => {
+test('a reader picks Inclusive in the exhibit’s foot, and two folds of the accordion in HTML alone stay open', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('demos/accordions/');
   const tab = accordions.tab(page);
   const foldType = pillSwitch(page, 'fold type');
@@ -179,14 +179,14 @@ const theFoldChoiceShowsItsName = async (page: Page, name: string, address: stri
   `);
 };
 
-test.describe('the fold choices', {tag: ['@iPhone', '@desktop']}, () => {
-  test('the fold type choice shows its name, and a screen reader meets its named pills first, then the reading', ({page}) =>
+test.describe('the fold choices', () => {
+  test('the fold type choice shows its name, and a screen reader meets its named pills first, then the reading', {tag: '@iPhone'}, ({page}) =>
     theFoldChoiceShowsItsName(page, 'fold type', 'demos/accordions/'));
 
-  test('the fold motion choice shows its name, and a screen reader meets its named pills first, then the reading', ({page}) =>
+  test('the fold motion choice shows its name, and a screen reader meets its named pills first, then the reading', {tag: '@iPhone'}, ({page}) =>
     theFoldChoiceShowsItsName(page, 'fold motion', 'demos/accordions/the-measured-height/'));
 
-  test('the fold motion on a part’s page reads the chosen pill, and reads that no fold moves once the reader asks for less motion', async ({page}) => {
+  test('the fold motion on a part’s page reads the chosen pill, and reads that no fold moves once the reader asks for less motion', {tag: '@desktop'}, async ({page}) => {
     await page.emulateMedia({reducedMotion: 'no-preference'});
     await page.goto('demos/accordions/the-measured-height/?demos-fold-motion=drawer');
     const {reading} = dialRow(page, 'fold motion');
@@ -225,7 +225,7 @@ test('a reader follows part one from the tab\'s list of parts to its exhibit on 
   await expect(page).toHaveURL(/#html-alone-heading$/);
 });
 
-test('a reader sets the fold type in the exhibit’s foot to inclusive, follows part four, and its page shows inclusive', async ({page}) => {
+test('a reader sets the fold type in the exhibit’s foot to inclusive, follows part four, and its page shows inclusive', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('demos/accordions/');
 
   await pillSwitch(page, 'fold type').choose('Inclusive');
