@@ -1,7 +1,10 @@
 import {Locator, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {assertionPatience} from './__test_support/patience';
-import {boxOf, demosPage, feedbackOn, practicePage, recordPage, scrolling, siteFrame, wheel, zIndexTab} from './__test_support';
+import {
+  boxOf, chessDashboard, demosPage, feedbackOn, friendsTab, practicePage, recordPage, scrolling, siteFrame,
+  standInFriends, standInLichess, wheel, zIndexTab
+} from './__test_support';
 
 const topOf = async (part: Locator): Promise<number> => (await boxOf(part)).y;
 const risesAbove = async (part: Locator, mark: number): Promise<void> =>
@@ -79,5 +82,39 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
 
     await scrolling.twoFramesLater(page);
     expect(await scrolling.documentY(page)).toBe(where);
+  });
+});
+
+test.describe('a chess player signed in, in a window too short for either tab', {tag: '@desktop'}, () => {
+  test.skip(({browserName}) => browserName === 'webkit',
+    'WebKit cuts the scroll while the size container is laid out short, on main as well (the lead, 2026-12-28)');
+  test.beforeEach(async ({page, context}) => {
+    await page.setViewportSize({width: 390, height: 600});
+    await standInLichess.answersFor(context, 'Ryan_D');
+    await standInFriends.follows(context, standInFriends.manyOf(23));
+    await friendsTab.opensSignedIn(page);
+    await expect(friendsTab.list(page)).toBeVisible();
+  });
+
+  test('keeps their place on the page when they press Games partway down Friends', async ({page}) => {
+    const where = await wheel.documentDown(page, 100);
+    expect(where).toBeGreaterThan(0);
+
+    await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Games'));
+
+    await expect(chessDashboard.newGame(page)).toBeAttached();
+    expect(await scrolling.documentAtRest(page)).toBe(where);
+  });
+
+  test('keeps their place on the page when they press Friends partway down Games', async ({page}) => {
+    await friendsTab.tab(page, 'Games').click();
+    await expect(chessDashboard.newGame(page)).toBeAttached();
+    const where = await wheel.documentDown(page, 100);
+    expect(where).toBeGreaterThan(0);
+
+    await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Friends'));
+
+    await expect(friendsTab.list(page)).toBeAttached();
+    expect(await scrolling.documentAtRest(page)).toBe(where);
   });
 });

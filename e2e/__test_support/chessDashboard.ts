@@ -35,6 +35,7 @@ const newGame = (page: Page): Locator => page.getByRole('region', {name: 'New ga
 
 export const chessDashboard = {
   opens,
+  newGame,
   offerToStartAGame,
   startsAGame,
   startsAgainstTheComputer: async (page: Page): Promise<void> => {
