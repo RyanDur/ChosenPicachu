@@ -189,8 +189,8 @@ export const PresentationPractice: FC = () =>
       concern: <a className="signpost" href={sheet('button')}>button</a>, <a className="signpost" href={sheet('typography')}>typography</a>, <a className="signpost" href={sheet('surface')}>surface</a>, <a className="signpost" href={sheet('drawing')}>drawing</a>, <a className="signpost" href={sheet('placement')}>placement</a> and <a className="signpost" href={sheet('glide')}>glide</a>.
       A word in it is one look under one name that any element can wear, resolved through a token. A look goes here from
       its first use, since a component’s style sheet holds only structure, and a second element that needs it finds it
-      already named. After them comes <a className="signpost" href={sheet('chess')}>chess</a>, the looks only the
-      chess club wears.</p>
+      already named. After them comes <a className="signpost" href={sheet('chess')}>chess</a>, the chess
+      club’s own looks and sizes.</p>
     <p className="paragraph">Then the component style sheets, which <code className="monospaced">index.css</code> does
       not import, since each component imports its own. A component’s style sheet holds its structure only, the grid and
       placement of that one component, named for it and kept beside it. A family of components shares a style sheet at

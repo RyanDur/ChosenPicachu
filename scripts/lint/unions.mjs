@@ -110,11 +110,8 @@ const irregularPastForms = [
   'withdrawn', 'written'
 ];
 
-/**
- * Whether one of the name's words is a past form: one listed above, or one ending in "ed".
- * @param {string} name
- */
-const saysItHappened = name => name.split(/(?=[A-Z])/).map(word => word.toLowerCase()).some(word =>
+/** @param {string} name */
+const hasAPastForm = name => name.split(/(?=[A-Z])/).map(word => word.toLowerCase()).some(word =>
   irregularPastForms.includes(word) || word.endsWith('ed'));
 
 const isCreatorsOf = (context, node) => node.type === 'CallExpression' && propertyNamed(node.callee, 'creatorsOf') &&
@@ -128,8 +125,6 @@ const isAWord = node => node.type === 'Literal' && typeof node.value === 'string
 const nameIn = node => node.type === 'Identifier' ? node.name : node.value;
 
 /**
- * The events a call names: the cases of reducers.from and reducers.fromSome, and the name given to what
- * actions.creatorsOf made, called at once or by the name it was given.
  * @param {import('eslint').Rule.RuleContext} context
  * @param {import('estree').CallExpression} call
  */
@@ -155,7 +150,7 @@ const pastTenseEvents = {
   },
   create(context) {
     return {CallExpression: call => eventsNamedIn(context, call)
-      .filter(node => not(saysItHappened(nameIn(node))))
+      .filter(node => not(hasAPastForm(nameIn(node))))
       .forEach(node => context.report({node, messageId: 'notPast', data: {name: nameIn(node)}}))};
   }
 };
