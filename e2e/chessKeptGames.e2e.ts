@@ -4,7 +4,7 @@ import {
   chessDashboard, chessGame, openAChessGame, pressTab, siteFrame, stoppedClock
 } from './__test_support';
 
-test('players who go Back from a game find it on the dashboard', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('players who go Back from a game find it on the dashboard', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await chessDashboard.opens(page);
   await chessDashboard.startsAGame(page);
   await chessGame.whiteOpens(page);
@@ -166,7 +166,7 @@ test('the question of what a pawn becomes closes when another tab ends the game'
   await expect(chessGame.square(page, 'b8')).toBeFocused();
 });
 
-test('players who go back to the dashboard from the menu land on its Play heading', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('players who go back to the dashboard from the menu land on its Play heading', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await openAChessGame(page);
   await chessGame.whiteOpens(page);
 

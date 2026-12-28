@@ -29,7 +29,7 @@ test('a reader of the live table in Vanilla whose market refuses sees the line s
   await expect(liveTables.vanilla(page).refusal).toBeVisible();
 });
 
-test('a reader of the live table in Vanilla reads under it how many trades the store holds', {tag: ['@chromium', '@webkit']}, async ({page}) => {
+test('a reader of the live table in Vanilla reads under it how many trades the store holds', {tag: '@webkit'}, async ({page}) => {
   await market(page).answers();
   await market(page).keepsItsFeedQuiet();
   await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');

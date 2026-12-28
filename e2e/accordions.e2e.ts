@@ -71,7 +71,7 @@ const tabsIntoItsText = async (page: Page, open: Part): Promise<void> => {
   await expect(accordions.textOf(open.fold)).toBeFocused();
 };
 
-test('a keyboard reader tabs from an open part\'s bar into its text and past a closed part', {tag: ['@chromium', '@webkit']}, async ({page}) => {
+test('a keyboard reader tabs from an open part\'s bar into its text and past a closed part', {tag: '@webkit'}, async ({page}) => {
   await page.goto(accordions.showing('the checkbox build'));
   const tab = accordions.tab(page);
   const [open, closed, next] = [tab.partOf('the checkbox build', 0), tab.partOf('the checkbox build', 1), tab.partOf('the checkbox build', 2)];
@@ -83,7 +83,7 @@ test('a keyboard reader tabs from an open part\'s bar into its text and past a c
   await expect(accordions.boxOn(next.fold)).toBeFocused();
 });
 
-test('a keyboard reader tabs from an open radio part into its text and past the closed parts\' text', {tag: ['@chromium', '@webkit']}, async ({page}) => {
+test('a keyboard reader tabs from an open radio part into its text and past the closed parts\' text', {tag: '@webkit'}, async ({page}) => {
   await page.goto(accordions.showing('the radio build'));
   const open = accordions.tab(page).partOf('the radio build', 0);
   await tabsIntoItsText(page, open);
@@ -132,7 +132,7 @@ test('a fold of the accordion in HTML alone opens by pointer and closes by keybo
   await expect(fold.words).toBeHidden();
 });
 
-test('the accordion in HTML alone opens on its first fold', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('the accordion in HTML alone opens on its first fold', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('demos/accordions/');
   const [basalt, cinder] = [accordions.tab(page).htmlAloneFold('basalt'), accordions.tab(page).htmlAloneFold('cinder')];
 
@@ -140,7 +140,7 @@ test('the accordion in HTML alone opens on its first fold', {tag: ['@chromium', 
   await expect(cinder.words).toBeHidden();
 });
 
-test('a reader picks Inclusive in the exhibit’s foot, and two folds of the accordion in HTML alone stay open', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('a reader picks Inclusive in the exhibit’s foot, and two folds of the accordion in HTML alone stay open', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('demos/accordions/');
   const tab = accordions.tab(page);
   const foldType = pillSwitch(page, 'fold type');
@@ -225,7 +225,7 @@ test('a reader follows part one from the tab\'s list of parts to its exhibit on 
   await expect(page).toHaveURL(/#html-alone-heading$/);
 });
 
-test('a reader sets the fold type in the exhibit’s foot to inclusive, follows part four, and its page shows inclusive', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('a reader sets the fold type in the exhibit’s foot to inclusive, follows part four, and its page shows inclusive', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('demos/accordions/');
 
   await pillSwitch(page, 'fold type').choose('Inclusive');

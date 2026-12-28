@@ -26,7 +26,7 @@ test('a reader tries the messy desk, reads what was left out, and goes back to t
   await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Candles, Price line.');
 });
 
-test('a reader adds a chart, presses Back, and finds the desk as it was', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('a reader adds a chart, presses Back, and finds the desk as it was', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
   await siteFrame(page).hydrated();
   await chartsPage(page).adder.click();
@@ -90,7 +90,7 @@ test('a reader opens a desk saved with the old name for its charts, and its link
   await expect(chartsPage(page).linkToThisDesk).toHaveText(page.url());
 });
 
-test('a reader copies the link to their desk, and whoever opens it finds the same desk', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
+test('a reader copies the link to their desk, and whoever opens it finds the same desk', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
   let copied = '';
   await page.exposeFunction('copiedTo', (text: string) => {
     copied = text;

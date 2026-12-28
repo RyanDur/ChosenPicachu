@@ -2,7 +2,7 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {practicePage, recordPage, siteFrame} from './__test_support';
 
-test('a reader who follows the Behavior story from Practice lands on that story on the record', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('a reader who follows the Behavior story from Practice lands on that story on the record', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('practice/structure/');
   await siteFrame(page).hydrated();
 

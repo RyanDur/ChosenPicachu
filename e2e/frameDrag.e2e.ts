@@ -75,7 +75,7 @@ for (const stage of tableWorlds.stages) {
 }
 
 for (const stage of tableWorlds.stages) {
-  test(`a column dragged across the table selects no text, in ${stage.name}`, {tag: ['@chromium', '@webkit']}, async ({page}) => {
+  test(`a column dragged across the table selects no text, in ${stage.name}`, {tag: '@webkit'}, async ({page}) => {
     const trades = await tableWorlds.opened(page, stage);
 
     await trades.dragColumnPast('trades', 'vwap');

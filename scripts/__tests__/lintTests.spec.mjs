@@ -64,7 +64,7 @@ tester.run('tags-name-a-run', tests.rules['tags-name-a-run'], {
     {name: 'should accept a journey tagged with a device', code: "test('x', {tag: '@iPhone'}, () => {});"},
     {name: 'should accept a describe tagged with devices', code: "test.describe('x', {tag: ['@desktop', '@phoneSideways']}, () => {});"},
     {name: 'should accept a journey tagged with an engine', code: "test('x', {tag: '@webkit'}, () => {});"},
-    {name: 'should accept a journey tagged with engines and a device', code: "test('x', {tag: ['@chromium', '@firefox', '@iPhone']}, () => {});"},
+    {name: 'should accept a journey tagged with engines and a device', code: "test('x', {tag: ['@firefox', '@webkit', '@iPhone']}, () => {});"},
     {name: 'should accept a journey tagged for the site rendered by the server', code: "test('x', {tag: '@serverRendered'}, () => {});"},
     {name: 'should accept a journey with no options', code: "test('x', () => {});"},
     {name: 'should accept a tag on something that runs no test', code: "label('x', {tag: '@iphone'});"},
@@ -76,6 +76,7 @@ tester.run('tags-name-a-run', tests.rules['tags-name-a-run'], {
   invalid: [
     {name: 'should refuse a misspelled device', code: "test('x', {tag: '@iphone'}, () => {});", errors: [{messageId: 'unknown'}]},
     {name: 'should refuse an unknown device among known ones', code: "test.describe('x', {tag: ['@desktop', '@tablet']}, () => {});", errors: [{messageId: 'unknown'}]},
+    {name: 'should refuse the engine every journey runs in', code: "test('x', {tag: '@chromium'}, () => {});", errors: [{messageId: 'unknown'}]},
     {name: 'should refuse an engine no project runs', code: "test('x', {tag: '@safari'}, () => {});", errors: [{messageId: 'unknown'}]},
     {name: 'should refuse a tag held in a variable', code: "test('x', {tag: onAPhone}, () => {});", errors: [{messageId: 'unread'}]},
     {name: 'should refuse options held in a variable, which may hold a tag', code: "test('x', onAPhone, () => {});", errors: [{messageId: 'unread'}]},

@@ -65,7 +65,7 @@ test.describe('with a definition open', {tag: '@iPhone'}, () => {
 });
 
 test.describe('opening a definition', {tag: '@desktop'}, () => {
-  test('a mouse resting on a term opens its definition, and leaving it closes it', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+  test('a mouse resting on a term opens its definition, and leaving it closes it', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
     const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
 

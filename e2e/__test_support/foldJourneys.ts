@@ -11,7 +11,7 @@ const showsItsText = (part: Part): Promise<void> => expect(async () => {
 
 const everyBuild = (builds: readonly Build[]): void => {
   for (const build of builds.filter(build => build !== 'the details build')) {
-    test(`a keyboard reader opens the first fold of ${build} and reads its text`, {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+    test(`a keyboard reader opens the first fold of ${build} and reads its text`, {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
       await accordions.tab(page).goTo(build);
       const part = accordions.tab(page).firstPartOf(build);
       await expect(part.fold).toBeVisible();

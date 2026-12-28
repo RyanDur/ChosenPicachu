@@ -14,7 +14,7 @@ test('a reader who follows the tables demo link on the Behavior tab lands where 
   await expect(world.wordsOf('Vanilla')).toBeVisible();
 });
 
-test('a reader who follows the Behavior tab\'s link to the elements lands on that part of the Structure tab, with focus there', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('a reader who follows the Behavior tab\'s link to the elements lands on that part of the Structure tab, with focus there', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('practice/behavior/');
 
   await practicePage(page).link('From the content to the element').click();

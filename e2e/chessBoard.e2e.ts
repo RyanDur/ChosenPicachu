@@ -78,7 +78,7 @@ test('two players who start a game read that White is to move', async ({page}) =
   await expect(chessGame.saysInTheGame(page, /^White to move$/)).toBeVisible();
 });
 
-test('two players read that the turn passes to Black once White moves', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('two players read that the turn passes to Black once White moves', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await openAChessGame(page);
 
   await whiteMovesAPawn(page);

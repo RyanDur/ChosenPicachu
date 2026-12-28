@@ -2,7 +2,7 @@ import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chessDashboard, chessGame, finishedChessGame, scrolling} from './__test_support';
 
-test('players go back one move, and the address names it', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('players go back one move, and the address names it', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await finishedChessGame.opens(page);
 
   await chessGame.step(page, 'Back one move').click();
@@ -22,7 +22,7 @@ test('players go to the start, where there is nothing to go back to', async ({pa
   await expect(chessGame.step(page, 'Back one move')).toBeDisabled();
 });
 
-test('players press a move in the list, and reload to the same move', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('players press a move in the list, and reload to the same move', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await finishedChessGame.opens(page);
 
   await chessGame.moveListed(page, 'Go to move 4, knight to c6, Nc6').click();
@@ -80,7 +80,7 @@ test('players who go up the list by keyboard stay there until they step', async 
   await expect(chessGame.moveListedAt(page, 149)).toBeInViewport();
 });
 
-test('players step under the board with the list below the screen, and it follows with the page where it was', {tag: ['@chromium', '@firefox']}, async ({page}) => {
+test('players step under the board with the list below the screen, and it follows with the page where it was', {tag: '@firefox'}, async ({page}) => {
   await page.setViewportSize({width: 390, height: 400});
   await finishedChessGame.opensALongOne(page);
   await chessGame.stepUnderTheBoard(page, 'Forward one move').scrollIntoViewIfNeeded();
@@ -111,7 +111,7 @@ test('players hold an arrow through a long game, and the address ends on the mov
   await expect(page).toHaveURL(/games-move=120/);
 });
 
-test('players watch the moves play to the end', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('players watch the moves play to the end', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await finishedChessGame.opens(page, 9);
 
   await chessGame.step(page, 'Play it through from here').press('Enter');

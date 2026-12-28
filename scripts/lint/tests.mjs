@@ -109,7 +109,7 @@ const devicesAreProjects = {
   })
 };
 
-const runTags = new Set([...Object.keys(devices), 'chromium', 'firefox', 'webkit', 'serverRendered'].map(run => `@${run}`));
+const runTags = new Set([...Object.keys(devices), 'firefox', 'webkit', 'serverRendered'].map(run => `@${run}`));
 
 /**
  * @param {any} options
@@ -167,8 +167,8 @@ const tagsNameARun = {
   meta: {
     type: 'problem',
     messages: {
-      unknown: 'a journey\'s tag names a device in e2e/__test_support/devices.json, an engine (@chromium, @firefox, @webkit) ' +
-        'or the site rendered by the server (@serverRendered); playwright.config.cjs runs nothing for any other tag',
+      unknown: 'a journey\'s tag names a device in e2e/__test_support/devices.json, an engine to run in beside ' +
+        'Chromium (@firefox, @webkit) or the site rendered by the server (@serverRendered); playwright.config.cjs reads no other tag',
       unread: 'a journey\'s tag is a literal string, so the lint can check what it names',
       titled: 'a journey\'s title holds no @word; Playwright reads one as a tag, and only the tag option names where a journey runs'
     }

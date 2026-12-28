@@ -10,7 +10,7 @@ const opensTheClock = async (page: Page): Promise<void> => {
 
 const timeInTheAddress = (page: Page) => new URL(page.url()).searchParams.get('games-time');
 
-test('a player who holds an arrow in the starting time reaches the most it takes', {tag: ['@chromium', '@webkit']}, async ({page}) => {
+test('a player who holds an arrow in the starting time reaches the most it takes', {tag: '@webkit'}, async ({page}) => {
   await opensTheClock(page);
 
   await chessDashboard.startingTime(page).focus();
@@ -20,7 +20,7 @@ test('a player who holds an arrow in the starting time reaches the most it takes
   await expect.poll(() => timeInTheAddress(page)).toBe('180');
 });
 
-test('a player who types a time and starts at once finds that time when they go back', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('a player who types a time and starts at once finds that time when they go back', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await opensTheClock(page);
 
   await chessDashboard.startingTime(page).fill('10');

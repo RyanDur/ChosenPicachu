@@ -30,7 +30,7 @@ test("a column's sort menu opens from the keyboard and closes on Escape", ({page
 });
 
 for (const stage of tableWorlds.menuPart) {
-  test(`a reader in a narrow window orders the rows from a column's sort menu in the ${stage.name} world`, {tag: ['@chromium', '@firefox']}, async ({page}) => {
+  test(`a reader in a narrow window orders the rows from a column's sort menu in the ${stage.name} world`, {tag: '@firefox'}, async ({page}) => {
     await page.setViewportSize({width: 320, height: 480});
     const trades = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
 
