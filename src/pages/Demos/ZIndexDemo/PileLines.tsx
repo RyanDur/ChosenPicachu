@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
-import {classes, useHydrated} from '@components';
+import {useHydrated} from '@components';
 import {InkedLines, writtenForThisPage} from '../Recipe';
 import {Card, Way} from './pile-lines';
 import {pileCode} from './pile-code';
@@ -32,13 +32,11 @@ export const PileLines: FC = () => {
         {cardLines.map((card, at) => <li key={card} className="line-to-move">
           <DemoButton key={arrows.keyOf(arrowOf(card, 'up'))} autoFocus={arrows.takes(arrowOf(card, 'up'))} type="button"
             disabled={not(hydrated)} aria-label={`Move the ${pileCode.names[card]} line up`}
-            className={classes.of('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled',
-              at === 0 && 'at-an-end')}
+            className="arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled"
             onClick={moves(card, at, 'up')}>↑</DemoButton>
           <DemoButton key={arrows.keyOf(arrowOf(card, 'down'))} autoFocus={arrows.takes(arrowOf(card, 'down'))} type="button"
             disabled={not(hydrated)} aria-label={`Move the ${pileCode.names[card]} line down`}
-            className={classes.of('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled',
-              at === last && 'at-an-end')}
+            className="arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled"
             onClick={moves(card, at, 'down')}>↓</DemoButton>
           <code className="code-beside-the-arrows monospaced"><InkedLines label="HTML" lines={[pileCode.lineOf(step, raised, card)]}/></code>
         </li>)}
