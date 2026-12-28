@@ -108,7 +108,8 @@ export const chessGame = {
   offerToDeclineTheDraw: (page: Page): Locator => movesCard(page).getByRole('button', {name: 'Decline'}),
   offerToDeclineBesideTheBoard: (page: Page): Locator => page.getByRole('button', {name: 'Decline'}),
   against,
-  announcedAgainst: (page: Page, opponent: string): Locator => against(page, opponent).getByRole('status'),
+  announcesAgainst: (page: Page, opponent: string, words: string): Locator =>
+    against(page, opponent).getByRole('status').filter({hasText: words}),
   clock: (page: Page, name: string): Locator => page.getByRole('timer', {name}),
   blackAnswers: async (page: Page): Promise<void> => {
     await presses(page, 'e7', 'e5');
