@@ -635,6 +635,17 @@ describe('the tables tab’s parts, each on its own page', () => {
       ]);
     });
 
+  test('the build chosen under the still table should carry into the next part', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+    await tablesTab.pick('Vanilla');
+    await waitFor(() => expect(appAddress.shown()).toBe(demosAt('tables/the-still-table', '?demos-world=vanilla')));
+
+    await pageFoot.follow('Next: 5. Watch the market live');
+
+    expect(await demoPage.findTitle(theLiveTable)).toBeVisible();
+    expect(appAddress.shown()).toBe(demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'));
+  });
+
   test('the tables tab should lead to the part Read the market in a table instead of showing it', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
@@ -790,6 +801,19 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(listings.steps(listings.headed(demoPage.part(theLiveTable), listingHeadings.script)))
       .toContainEqual(['How React follows the store', 'Runs when the page arrives, and again each time the state changes.']);
   });
+
+  test('going Back from the charts part it links to should bring the reader to the part Watch the market live',
+    async () => {
+      const thePart = `${theLiveTablesPage}?demos-world=vanilla`;
+      render(<TestApp cameFrom="/" at={thePart}/>);
+      await tablesTab.follow('Charts part 2');
+      await waitFor(() => expect(appAddress.shown()).toBe(`${chartPageAt('open-a-socket')}?demos-world=vanilla`));
+
+      await appAddress.back();
+
+      await waitFor(() => expect(appAddress.shown()).toBe(thePart));
+      expect(await demoPage.findTitle(theLiveTable)).toBeVisible();
+    });
 
   test('should title the part Watch the market live with its tab', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
