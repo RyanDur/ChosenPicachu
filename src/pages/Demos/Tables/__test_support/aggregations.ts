@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {is, maybe} from '@ryandur/sand';
 import {screen, waitFor, within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import userEvent from '@testing-library/user-event';
@@ -55,6 +55,10 @@ const resizeHandle = (measure: string): HTMLElement =>
 
 const handOnGrip = (row: number): Hand => handOnThe(within(card()).getByRole('button', {name: `move row ${row}`}));
 
+const columnsWithAButton = (named: RegExp): (string | null)[] => within(card()).getAllByRole('columnheader')
+  .filter(header => is(within(header).queryByRole('button', {name: named})))
+  .map(header => header.getAttribute('aria-label'));
+
 export const aggregations = {
   arrived,
   afterItsFirstTrade,
@@ -93,9 +97,15 @@ export const aggregations = {
   },
   handOn,
   handOnGrip,
+  gripIn: (lookback: string): HTMLElement => within(rowOf(lookback)).getByRole('button', {name: /^move row/}),
+  columnsWithASortMenu: (): (string | null)[] => columnsWithAButton(/^sort /),
+  columnsWithAResizeHandle: (): (string | null)[] => columnsWithAButton(/^resize /),
   told: (exhibit: string, label: string): string =>
     maybe(within(screen.getByRole('region', {name: exhibit})).getAllByRole('paragraph').find(({textContent}) => maybe(textContent).map(text => text.startsWith(`${label} `)).orElse(false)))
       .map(({textContent}) => String(textContent).slice(label.length + 1)).orElse(''),
   buttons: (): string[] => within(card()).queryAllByRole('button', {hidden: true}).map(button => computeAccessibleName(button)),
-  sort: (measure: string, direction: 'ascending' | 'descending'): Promise<void> => sortMenu.choose(measure, direction)
+  sort: (measure: string, direction: 'ascending' | 'descending'): Promise<void> => sortMenu.choose(measure, direction),
+  opensTheSortMenu: sortMenu.opens,
+  sortMenuIsOpen: sortMenu.isOpen,
+  resetTheSort: (measure: string): Promise<void> => sortMenu.choose(measure, 'reset')
 };

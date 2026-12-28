@@ -1,0 +1,152 @@
+import {render, waitFor} from '@testing-library/react';
+import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
+import {blurFocusOnMoves} from '@__test_support/focus';
+import {tradeHistoryKeepsQuiet} from '@__test_support/server';
+import {demosAt} from '@pages/Demos/__test_support';
+import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {aggregations} from '../__test_support';
+
+const moveARow = demosAt('tables/row', '?demos-world=react');
+const theTables = demosAt('tables', '?demos-world=react');
+
+const tradersRows = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
+const sessionOverTheHour = ['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour'];
+
+describe('the table part 7 builds', () => {
+  beforeEach(() => tradeHistoryKeepsQuiet());
+
+  test('should move a row one place up on the up arrow, and keep the focus on its grip', async () => {
+    blurFocusOnMoves();
+    render(<TestApp at={moveARow}/>);
+    await aggregations.arrived();
+
+    await aggregations.moveRowByKey(5, '{ArrowUp}');
+
+    expect(aggregations.lookbacks()).toEqual(sessionOverTheHour);
+    expect(aggregations.gripIn('session')).toHaveFocus();
+  });
+
+  test('should move the first row one place down on the down arrow', async () => {
+    render(<TestApp at={moveARow}/>);
+    await aggregations.arrived();
+
+    await aggregations.moveRowByKey(1, '{ArrowDown}');
+
+    expect(aggregations.lookbacks())
+      .toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
+  });
+
+  test('should keep a moved row where the reader put it when a trade arrives', async () => {
+    const now = 1700000000000;
+    const feed = await listeningFeed();
+    render(<TestApp at={moveARow} feed={feed}/>);
+    await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now));
+    await aggregations.moveRowByKey(5, '{ArrowUp}');
+
+    broadcast(feed, [tradeFrame(50002, now + 1000)]);
+
+    await waitFor(() => expect(aggregations.numbersIn('session')[1]).toBe('2'));
+    expect(aggregations.lookbacks()).toEqual(sessionOverTheHour);
+  });
+
+  test('should name a moved row’s grip for the place the row now stands in', async () => {
+    render(<TestApp at={moveARow}/>);
+    await aggregations.arrived();
+
+    await aggregations.moveRowByKey(5, '{ArrowUp}{ArrowUp}{ArrowUp}{ArrowUp}');
+
+    expect(aggregations.gripIn('session')).toHaveAccessibleName('move row 1');
+  });
+
+  test('should move a column one place to the right on the right arrow', async () => {
+    render(<TestApp at={moveARow}/>);
+    await aggregations.arrived();
+
+    await aggregations.moveColumnByKey('trades', '{ArrowRight}');
+
+    expect(aggregations.columns()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+  });
+
+  test('should give each row a grip and no column a menu or a handle', async () => {
+    render(<TestApp at={moveARow}/>);
+
+    await aggregations.arrived();
+
+    expect(aggregations.buttons()).toEqual(['move row 1', 'move row 2', 'move row 3', 'move row 4', 'move row 5']);
+  });
+});
+
+describe('the order of the rows, as the address holds it on the part Move a row', () => {
+  beforeEach(() => tradeHistoryKeepsQuiet());
+
+  test('should keep a move in the address', async () => {
+    render(<TestApp at={moveARow}/>);
+    await aggregations.arrived();
+
+    await aggregations.moveRowByKey(5, '{ArrowUp}');
+
+    expect(await appAddress.movedOnFrom(moveARow))
+      .toBe(`${moveARow}&demos-rows=minute,five-minutes,fifteen-minutes,session,hour`);
+  });
+
+  test('should open a copied link with its rows in the reader’s order', async () => {
+    render(<TestApp at={`${moveARow}&demos-rows=session,minute,five-minutes,fifteen-minutes,hour`}/>);
+    await aggregations.arrived();
+
+    await waitFor(() => expect(aggregations.lookbacks())
+      .toEqual(['session', 'this minute', 'last 5 minutes', 'last 15 minutes', 'this hour']));
+  });
+
+  test('should put the rows back as they were when the reader goes back past a move', async () => {
+    render(<TestApp at={moveARow} cameFrom={theTables}/>);
+    await aggregations.arrived();
+    await aggregations.moveRowByKey(5, '{ArrowUp}');
+    await appAddress.movedOnFrom(moveARow);
+    expect(aggregations.lookbacks()).toEqual(sessionOverTheHour);
+
+    await appAddress.back();
+
+    await waitFor(() => expect(aggregations.lookbacks()).toEqual(tradersRows));
+  });
+
+  test('should put the rows where an earlier move left them when the reader goes back to it', async () => {
+    render(<TestApp at={moveARow} cameFrom={theTables}/>);
+    await aggregations.arrived();
+    await aggregations.moveRowByKey(5, '{ArrowUp}');
+    const afterTheFirstMove = await appAddress.movedOnFrom(moveARow);
+    await aggregations.moveRowByKey(1, '{ArrowDown}');
+    await appAddress.movedOnFrom(afterTheFirstMove);
+
+    await appAddress.back();
+
+    await waitFor(() => expect(aggregations.lookbacks()).toEqual(sessionOverTheHour));
+  });
+
+  test('should write nothing when a row is lifted and let go where it was', async () => {
+    render(<TestApp at={moveARow} cameFrom={theTables}/>);
+    await aggregations.arrived();
+    const hand = aggregations.handOnGrip(3);
+    await hand.press();
+    await hand.letGo();
+    await aggregations.moveRowByKey(3, '{ArrowUp}');
+    const afterTheMove = `${moveARow}&demos-rows=minute,fifteen-minutes,five-minutes,hour,session`;
+    await waitFor(() => expect(appAddress.shown()).toBe(afterTheMove));
+
+    await appAddress.back();
+
+    expect(await appAddress.movedOnFrom(afterTheMove)).toBe(moveARow);
+  });
+
+  test('should keep the ordering of part 8 when a row is lifted and let go where it was', async () => {
+    const orderedByVolume = `${moveARow}&demos-ordered=volume,descending`;
+    render(<TestApp at={orderedByVolume}/>);
+    await aggregations.arrived();
+    const hand = aggregations.handOnGrip(3);
+
+    await hand.press();
+    await hand.letGo();
+
+    expect(appAddress.shown()).toBe(orderedByVolume);
+  });
+});

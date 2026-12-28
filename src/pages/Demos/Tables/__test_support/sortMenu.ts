@@ -13,6 +13,8 @@ const choice = async (column: string, words: string): Promise<HTMLElement> => {
 };
 
 export const sortMenu = {
+  isOpen: (column: string): boolean => has(ifOpen(column)),
+  opens,
   choice,
   choose: async (column: string, words: string): Promise<void> => userEvent.click(await choice(column, words))
 };
