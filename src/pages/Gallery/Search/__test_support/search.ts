@@ -3,7 +3,11 @@ import {within} from '@testing-library/react';
 import {heldClock} from '@__test_support/heldClock';
 import userEvent, {type UserEvent} from '@testing-library/user-event';
 
-const searchBarOf = (user: Pick<UserEvent, 'type' | 'click' | 'tab'>) => {
+type Hands = Pick<UserEvent, 'type' | 'click' | 'clear' | 'tab'> & {
+  readonly keyboard: (keys: string) => Promise<unknown>;
+};
+
+const searchBarOf = (user: Hands) => {
   const query = (): HTMLElement => galleryRegions.banner().getByRole('combobox', {name: 'Search'});
   const submitButton = (): HTMLElement => galleryRegions.banner().getByRole('button', {name: 'submit search'});
   const resetButton = (): HTMLElement => galleryRegions.banner().getByRole('button', {name: 'reset search'});
@@ -17,6 +21,14 @@ const searchBarOf = (user: Pick<UserEvent, 'type' | 'click' | 'tab'>) => {
     submitButton,
     resetButton,
     type: (word: string): Promise<void> => user.type(query(), word),
+    rubOut: (): Promise<void> => user.clear(query()),
+    sendWithEnter: (): Promise<void> => user.type(query(), '{Enter}'),
+    moveInto: (): Promise<void> => user.click(query()),
+    resetByKeyboard: async (): Promise<void> => {
+      await user.click(query());
+      await user.tab();
+      await user.keyboard('{Enter}');
+    },
     submit: (): Promise<void> => user.click(submitButton()),
     reset: (): Promise<void> => user.click(resetButton()),
     focusMovesOn: (): Promise<void> => user.tab(),
