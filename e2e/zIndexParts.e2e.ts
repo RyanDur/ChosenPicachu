@@ -32,7 +32,7 @@ test('a card raised on the z-index tab is still raised on the page for why Third
   await pileSteps(page).givesAZIndexTo('Second');
   await expect(page).toHaveURL(/[?&]demos-raised=second$/);
 
-  await zIndexTab(page).followsThePartLinkByKeyboard(whyThirdIsOnTop);
+  await zIndexTab(page).partLink(whyThirdIsOnTop).click();
 
   await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/\?demos-pile=z-index&demos-raised=second$/);
   await expect.poll(stackingPile(page).isOnTop('Second')).toBe(true);
@@ -43,7 +43,7 @@ test('a reader who steps the tab’s pile back to the overlap finds no card rais
   await pileSteps(page).stepsTo('3 · Overlap');
   await expect(page).not.toHaveURL(/demos-raised=/);
 
-  await zIndexTab(page).followsThePartLinkByKeyboard(whyThirdIsOnTop);
+  await zIndexTab(page).partLink(whyThirdIsOnTop).click();
 
   await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/\?demos-pile=overlap$/);
   await expect.poll(stackingPile(page).isOnTop('Third')).toBe(true);

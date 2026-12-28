@@ -4,8 +4,8 @@ import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
 import {
-  chartsPage, chessDashboard, chessGame, devices, friendsTab, gameChat, hydration, playerSeat, recordPage, siteFrame,
-  standInChallenges, standInFriends, standInGames, standInLichess, violationsOf, waitingForYou, wheel
+  chartsPage, chessDashboard, chessGame, devices, friendsTab, gameChat, hydration, playerSeat, recordPage, scrolling,
+  siteFrame, standInChallenges, standInFriends, standInGames, standInLichess, violationsOf, waitingForYou, wheel
 } from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -77,7 +77,8 @@ test('a player’s own boards and the anonymous ones have no accessibility viola
   await chessDashboard.copiesToTheirBoards(page);
   await expect(chessDashboard.boards(page, 'Your boards')).toHaveCount(1);
   // axe's target-size rule counts a control the press's scroll leaves part-way under the sticky tab bar as too small
-  await expect.poll(() => wheel.towardTheTop(page)).toBe(0);
+  await wheel.toTheTop(page);
+  await expect.poll(() => scrolling.documentY(page)).toBe(0);
 
   const results = await new AxeBuilder({page}).withTags(standards).analyze();
 

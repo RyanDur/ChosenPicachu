@@ -58,7 +58,7 @@ export const chartsPage = (page: Page) => {
       toHeightsBelowThePress: async (heights: number): Promise<void> => {
         const y = pressedAt + box.height * heights;
         await page.mouse.move(x, y);
-        // WebKit sends a move onto another element as a dragenter alone, and the dragover only with the next move
+        // a browser can send a move onto another element as a dragenter alone, and the dragover only with the next move
         await page.mouse.move(x, y);
       }
     };

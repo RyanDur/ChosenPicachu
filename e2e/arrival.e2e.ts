@@ -2,10 +2,6 @@ import {type Locator, type Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {demosPage, scrolling, siteFrame, tablesDemo, wheel, zIndexTab} from './__test_support';
 
-// Firefox restores a fractional scroll as much as a pixel and a fifth from where the reader left it, on a phone and on
-// a desk
-const theSamePlace = 2;
-
 const backAndForwardReturnTheReader = async (
   page: Page, otherTab: string, arrivedOnTheOtherTab: Locator
 ): Promise<void> => {
@@ -21,14 +17,12 @@ const backAndForwardReturnTheReader = async (
   await page.goBack();
 
   await expect(theSlices).toBeAttached();
-  await expect.poll(async () => Math.abs(await scrolling.documentY(page) - atTheTutorial))
-    .toBeLessThanOrEqual(theSamePlace);
+  await expect.poll(() => scrolling.documentY(page)).toBe(atTheTutorial);
 
   await page.goForward();
 
   await expect(arrivedOnTheOtherTab).toBeAttached();
-  await expect.poll(async () => Math.abs(await scrolling.documentY(page) - onTheOtherTab))
-    .toBeLessThanOrEqual(theSamePlace);
+  await expect.poll(() => scrolling.documentY(page)).toBe(onTheOtherTab);
 };
 
 test.describe('a phone', {tag: '@iPhone'}, () => {
@@ -70,8 +64,7 @@ test('Back into a page that had to load again returns the reader to where they w
   await page.goBack();
 
   await expect(page).toHaveURL(/record\/$/);
-  await expect.poll(async () => Math.abs(await scrolling.documentY(page) - onTheRecord))
-    .toBeLessThanOrEqual(theSamePlace);
+  await expect.poll(() => scrolling.documentY(page)).toBe(onTheRecord);
 });
 
 const reloadReturnsTheReader = async (
@@ -83,8 +76,7 @@ const reloadReturnsTheReader = async (
   expect(where).toBeGreaterThan(300);
   await beforeTheReload();
 
-  // Playwright's reload in Firefox opens the address anew rather than reloading the entry the reader is on
-  await Promise.all([page.waitForEvent('load'), page.evaluate(() => location.reload())]);
+  await page.reload();
   await siteFrame(page).hydrated();
 
   await expect.poll(() => scrolling.documentY(page)).toBe(where);
