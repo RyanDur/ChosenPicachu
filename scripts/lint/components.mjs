@@ -106,10 +106,16 @@ const wrapped = node => wrapperTypes.has(node.parent.type) ? wrapped(node.parent
 
 /**
  * @param {any} callee what a call calls
+ * @returns {string} its name, bare or on what holds it
+ */
+const calledAs = callee => callee.type === 'MemberExpression' ? callee.property.name : callee.name;
+
+/**
+ * @param {any} callee what a call calls
  * @returns {boolean} whether it is memo or forwardRef, bare or on React
  */
 const wrapsAComponent = callee =>
-  ['memo', 'forwardRef'].includes(callee.type === 'MemberExpression' ? callee.property.name : callee.name);
+  ['memo', 'forwardRef'].includes(calledAs(callee));
 
 /**
  * @param {any} declared a function
@@ -322,14 +328,27 @@ const readFrom = node => {
 };
 
 /**
+ * @param {any} node a class name
+ * @returns {boolean} whether it is as given, read from a record by what is given, or answered by a call given only that
+ */
+const lookAsGiven = node => {
+  const value = unwrapped(node);
+  if (value.type === 'MemberExpression') return lookAsGiven(value.object) && (not(value.computed) || lookAsGiven(value.property));
+  if (value.type !== 'CallExpression') return writtenAsGiven(value);
+  return not(/^use[A-Z]/.test(calledAs(value.callee))) && lookAsGiven(value.callee)
+    && has(value.arguments) && is(value.arguments.every(lookAsGiven));
+};
+
+/**
  * @param {any} attribute a JSX attribute or a spread of them
  * @param {ReadonlySet<string>} given the names the component's props come in under
- * @returns {boolean} whether it adds nothing but a fixed value or what the component is given
+ * @returns {boolean} whether it adds nothing but a fixed value, what the component is given or a class picked by that
  */
 const attributeAsGiven = (attribute, given) => {
   if (attribute.type === 'JSXSpreadAttribute') return writtenAsGiven(attribute.argument);
   if (empty(attribute.value) || attribute.value.type !== 'JSXExpressionContainer') return true;
   const {expression} = attribute.value;
+  if (attribute.name.name === 'className') return lookAsGiven(expression);
   const acts = /^(ref|on[A-Z].*)$/.test(attribute.name.name);
   return writtenAsGiven(expression) && (not(acts) || given.has(readFrom(expression)));
 };
@@ -384,8 +403,8 @@ const noDressedElement = {
     type: 'problem',
     schema: [],
     messages: {
-      dressed: '{{name}} only writes a {{tag}} with fixed attributes, which is not a component: write the {{tag}} where it is used, '
-        + 'and give a look several elements share one class in src/styles (.claude/rules/components.md)'
+      dressed: '{{name}} only writes and dresses a {{tag}}, which is not a component: its caller writes the {{tag}} and its classes, '
+        + 'and a look several places share is one class in src/styles (.claude/rules/components.md)'
     }
   },
   create(context) {

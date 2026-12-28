@@ -202,6 +202,18 @@ tester.run('no-dressed-element', components.rules['no-dressed-element'], {
     {name: 'should accept content worked out by a call', code: 'const Price = ({amount}) => <output className="paragraph">{money.said(amount)}</output>;'},
     {name: 'should accept content looked up from data', code: 'const Mark = ({kind}) => <span className="caption">{marks[kind]}</span>;'},
     {name: 'should accept an attribute chosen from a prop', code: 'const Row = ({last, children}) => <li className={last ? \'last\' : \'row\'}>{children}</li>;'},
+    {name: 'should accept a class answered by a hook', code: 'const Row = ({kind, children}) => <li className={useLook(kind)}>{children}</li>;'},
+    {name: 'should accept a class answered by what a hook holds', code: 'const Row = ({kind, children}) => <li className={useLooks().worn(kind)}>{children}</li>;'},
+    {name: 'should accept a class answered by a call given nothing', code: 'const Row = ({slide, children}) => <li className={slide.className()}>{children}</li>;'},
+    {
+      name: 'should accept a class worked out before it is worn',
+      code: 'const Row = ({at, children}) => {\n  const look = looks.worn(at % 2);\n  return <li className={look}>{children}</li>;\n};'
+    },
+    {name: 'should accept a class answered by a call given something worked out', code: 'const Row = ({at, children}) => <li className={looks.worn(at % 2)}>{children}</li>;'},
+    {
+      name: 'should accept an element whose class a prop picks, beside its text',
+      code: 'const Part = ({kind, name}) => <><rect className={looks.worn(kind)}/><text className="caption">{name}</text></>;'
+    },
     {name: 'should accept several elements that act together', code: 'const Field = ({label, children}) => <label><span>{label}</span>{children}</label>;'},
     {name: 'should accept words of its own beside what it is given', code: 'const Part = ({at}) => <p className="caption">Part {at}</p>;'},
     {name: 'should accept words of its own beside what it is given, in a template', code: 'const Part = ({at}) => <p className="caption">{`Part ${at}`}</p>;'},
@@ -216,6 +228,16 @@ tester.run('no-dressed-element', components.rules['no-dressed-element'], {
       name: 'should refuse an element with fixed classes around its children',
       code: 'const Piece = ({children}) => <li className="piece">{children}</li>;',
       errors: [{messageId: 'dressed', data: {name: 'Piece', tag: 'li'}}]
+    },
+    {
+      name: 'should refuse an element whose class a prop picks from a record',
+      code: 'const Box = ({kind, ...box}) => <rect className={partLook[kind]} {...box}/>;',
+      errors: [{messageId: 'dressed', data: {name: 'Box', tag: 'rect'}}]
+    },
+    {
+      name: 'should refuse an element whose class a call answers from a prop',
+      code: 'const Circle = ({kind, ...circle}) => <circle className={looks.worn(kind)} {...circle}/>;',
+      errors: [{messageId: 'dressed', data: {name: 'Circle', tag: 'circle'}}]
     },
     {
       name: 'should refuse an element the props are spread onto',
