@@ -46,8 +46,11 @@ const paragraphAfter = async (paragraph: HTMLElement): Promise<HTMLElement> => {
   throw new Error(`no paragraph follows ${paragraph.textContent}`);
 };
 
+const theDeskLink = async (): Promise<HTMLElement> =>
+  within(await lineLabeled('The link to this desk:')).getByRole('link');
+
 const followTheDeskLink = async (): Promise<string> => {
-  const link = within(await lineLabeled('The link to this desk:')).getByRole('link');
+  const link = await theDeskLink();
   const shown = link.textContent ?? '';
   await userEvent.click(link);
   return shown;
@@ -65,6 +68,7 @@ export const theWorkspacePart = {
   axesStyleSteps: async (): Promise<string[][]> =>
     listings.steps(listings.headed(await theAxesTelling(), listingHeadings.styleSheet)),
   scriptSteps: async (): Promise<string[][]> => listings.steps(await scriptListing()),
+  theDeskLink,
   followTheDeskLink,
   followInListing: async (link: string): Promise<void> =>
     userEvent.click(within(await scriptListing()).getByRole('link', {name: link})),

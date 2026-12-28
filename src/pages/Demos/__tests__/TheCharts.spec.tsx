@@ -390,9 +390,7 @@ describe('a list of charts', () => {
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.offered('Price line')).not.toBeInTheDocument();
-    expect(chartsDesk.offered('Candles')).not.toBeInTheDocument();
-    expect(chartsDesk.offered('Pressure')).not.toBeInTheDocument();
+    expect(await chartsDesk.offered()).toEqual(['Pie']);
   });
 
   test('a full desk offers no add menu', async () => {
