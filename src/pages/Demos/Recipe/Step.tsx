@@ -5,7 +5,7 @@ import {StepHeadingId} from './StepHeadingId';
 import '../Recipe.css';
 
 type Props = PropsWithChildren<{
-  className: string;
+  className: 'shadow-badge-before' | 'mint-badge-before';
   id?: string;
 }>;
 
