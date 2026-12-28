@@ -1,11 +1,15 @@
 import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
+import {environment} from '@transport';
 import {FreshBrowser, freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
 import {TestApp} from '@__test_support/TestApp';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
+import {newGame} from '../Chess/__test_support/newGame';
 import {removalQuestion} from '../Chess/__test_support/removalQuestion';
+import {listedGames} from '../Chess/lichess/__test_support/listedGames';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/kept';
 
 const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
@@ -27,6 +31,15 @@ const openWithOneGame = (): FreshBrowser => {
   const page = browser.tab();
   keptGames.writeTo(page, afterOneMove);
   render(<TestApp at={Paths.games} page={page}/>);
+  return browser;
+};
+
+const openAsRyan = (game: KeptGame): FreshBrowser => {
+  const browser = signIn.siteBrowser();
+  keptGames.writeTo(browser.tab(), game);
+  listedGames.areAt(environment.lichessDomain, {});
+  signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+  signIn.gamesAt(Paths.games, signIn.asItIs, browser);
   return browser;
 };
 
@@ -112,6 +125,43 @@ describe('removing a kept game', () => {
 
     expect(await chessDashboard.diagrams()).toEqual(['The board after 1 move']);
     expect(keptGames.readFrom(page).map(({games}) => games).orElse([])).toEqual([afterOneMove]);
+  });
+
+  test('should leave the focus where the player put it when they are signed in again after a removal they turned down', async () => {
+    const browser = openAsRyan({...afterOneMove, owner: 'Ryan_D'});
+    await removalQuestion.asksAbout(0, 'Your boards');
+    await removalQuestion.keepsIt();
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+    await newGame.forTwoPlayers();
+
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    await removalQuestion.asker(0, 'Your boards');
+
+    expect(await newGame.players('2')).toHaveFocus();
+  });
+
+  test('should not go on asking about a player’s game once they have signed out and in again', async () => {
+    const browser = openAsRyan({...afterOneMove, owner: 'Ryan_D'});
+    signIn.accessTaken();
+    await removalQuestion.asksAbout(0, 'Your boards');
+    await signIn.opensTheAccount();
+    await signIn.signsOut();
+    await signIn.opener();
+
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+
+    expect(await removalQuestion.askedOn('Your boards')).toEqual([false]);
+  });
+
+  test('should go on asking about an anonymous game when the player signs out in another tab', async () => {
+    const browser = openAsRyan(afterOneMove);
+    await removalQuestion.asksAbout(0);
+
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+
+    expect(await removalQuestion.keepButton()).toHaveFocus();
   });
 
   test('should put the focus on the Boards heading once a game is removed', async () => {
