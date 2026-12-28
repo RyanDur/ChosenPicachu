@@ -63,3 +63,83 @@ describe('the widths of the columns, as the address holds them on the part Widen
     await waitFor(() => expect(aggregations.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 8%'));
   });
 });
+
+describe('a column resized by the arrows on its handle', () => {
+  const linked = `${widenAColumn}&demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:12,change:17`;
+
+  test('should take two points from the column beside it at the right arrow', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={linked}/>);
+    await aggregations.sharesArrived();
+
+    await aggregations.resizeByKey('trades', '{ArrowRight}');
+
+    expect(aggregations.resizeHandle('trades')).toHaveAccessibleName('resize trades, 15%');
+    expect(aggregations.resizeHandle('buys')).toHaveAccessibleName('resize buys, 10%');
+  });
+
+  test('should give two points to the column beside it at the left arrow', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={linked}/>);
+    await aggregations.sharesArrived();
+
+    await aggregations.resizeByKey('trades', '{ArrowLeft}');
+
+    expect(aggregations.resizeHandle('trades')).toHaveAccessibleName('resize trades, 11%');
+    expect(aggregations.resizeHandle('buys')).toHaveAccessibleName('resize buys, 14%');
+  });
+
+  test('should stay in its place', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={linked}/>);
+    await aggregations.sharesArrived();
+
+    await aggregations.resizeByKey('trades', '{ArrowRight}');
+
+    expect(aggregations.columns()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+  });
+
+  test('should trade two points with the column that has moved past it', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={linked}/>);
+    await aggregations.sharesArrived();
+    await aggregations.moveColumnByKey('trades', '{ArrowRight}');
+
+    await aggregations.resizeByKey('buys', '{ArrowRight}');
+
+    expect(aggregations.resizeHandle('buys')).toHaveAccessibleName('resize buys, 14%');
+    expect(aggregations.resizeHandle('trades')).toHaveAccessibleName('resize trades, 11%');
+  });
+
+  test('should say nothing while the arrow is held', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={linked}/>);
+    await aggregations.sharesArrived();
+
+    await aggregations.holdArrowOnHandle('vwap', {repeats: 3});
+
+    expect(aggregations.moveReport()).toBeEmptyDOMElement();
+  });
+
+  test('should say the share it came to when the arrow is let go', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={linked}/>);
+    await aggregations.sharesArrived();
+    const arrow = await aggregations.holdArrowOnHandle('vwap', {repeats: 3});
+
+    await arrow.letGo();
+
+    expect(aggregations.moveReport()).toHaveTextContent('vwap resized to 18%');
+  });
+
+  test('should say its share when the reader tabs away with the arrow still held', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={linked}/>);
+    await aggregations.sharesArrived();
+    const arrow = await aggregations.holdArrowOnHandle('vwap', {repeats: 1});
+
+    await arrow.tabAway();
+
+    expect(aggregations.moveReport()).toHaveTextContent('vwap resized to 14%');
+  });
+});
