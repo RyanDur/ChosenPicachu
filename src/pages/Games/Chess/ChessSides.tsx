@@ -1,6 +1,7 @@
-import {FC} from 'react';
-import {empty, has} from '@ryandur/sand';
+import {FC, ReactNode} from 'react';
+import {has} from '@ryandur/sand';
 import {classes} from '@components';
+import {unions} from '@components/unions';
 import {useChessGame} from './Context';
 import {SideClock} from './SideClock';
 import {gameSetUp} from './gameSetUp';
@@ -26,13 +27,13 @@ export const ChessSides: FC = () => {
       const beside = besideTheName(side);
       const standing = has(beside) && <> <span
         className={classes.of('chess-standing club-marked caption', reading.hasEnded() && 'card-stand-in')}>{beside}</span></>;
-      if (empty(color)) return <li key={side} className="chess-side bold">
-        <span className="chess-side-said">{name}{standing}</span> <SideClock side={side}/></li>;
-      return <li key={side} className="chess-side bold">
-        <span className="chess-side-said">{name}</span>
-        <span className="chess-side-turn"> <span className="caption muted-ink">{color}</span>
-          <span className="room-for-the-standing caption-before"
-            data-words={toMove}>{standing}</span> <SideClock side={side}/></span></li>;
+      return <li key={side} className="chess-side bold">{unions.caseOf(kind, {
+        local: (): ReactNode => <><span className="chess-side-said">{name}{standing}</span> <SideClock side={side}/></>,
+        online: (): ReactNode => <><span className="chess-side-said">{name}</span>
+          <span className="chess-side-turn"> <span className="caption muted-ink">{color}</span>
+            <span className="room-for-the-standing caption-before"
+              data-words={toMove}>{standing}</span> <SideClock side={side}/></span></>
+      })}</li>;
     })}
   </ul>;
 };
