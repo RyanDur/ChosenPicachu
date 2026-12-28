@@ -129,8 +129,8 @@ export const TheQuestionThatHoldsThePage: FC = () => {
         <legend className="off-screen">Open the dialog with</legend>
         <PillGlider name="opens-with" choices={ways} chosen={way} onChosen={choose}/>
       </fieldset>
-      <section className="little-window card hairline-outline rounded-corners">
-        <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
+      <section className="little-window outlined-card">
+        <p className="little-bar captioned-bar">The window</p>
         <section className="little-view">
           <section className="little-page tab-stops focus-ringed" aria-label="The little page" tabIndex={0}>
             <TextOnThePage/>
@@ -138,20 +138,20 @@ export const TheQuestionThatHoldsThePage: FC = () => {
               <header className="words-and-button wrapping-row">
                 <p className="paragraph">Card one</p>
                 <DemoButton type="button" {...opens[way]}
-                  className="page-button little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">Delete card</DemoButton>
+                  className="page-button little-button button badged-pressable attentive">Delete card</DemoButton>
               </header>
               <dialog key={way} ref={holdsTheDialog} id={dialogId} aria-labelledby={questionId}
                 className="question veiled mint-raised">
                 <p id={questionId} className="paragraph">Delete this card?</p>
                 <form method="dialog" className="answers">
-                  <DemoButton type="submit" className="little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">Cancel</DemoButton>
-                  <DemoButton type="submit" className="little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">Delete</DemoButton>
+                  <DemoButton type="submit" className="little-button button badged-pressable attentive">Cancel</DemoButton>
+                  <DemoButton type="submit" className="little-button button badged-pressable attentive">Delete</DemoButton>
                 </form>
               </dialog>
             </section>
             <section className="words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
-              <DemoButton type="button" className="page-button little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">Open</DemoButton>
+              <DemoButton type="button" className="page-button little-button button badged-pressable attentive">Open</DemoButton>
             </section>
           </section>
         </section>

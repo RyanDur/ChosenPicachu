@@ -14,7 +14,7 @@ export const MovesCard: FC = () => {
   return <section className="moves-card card club-outlined rounded-corners"
     aria-labelledby="chess-moves-name">
     <header className="moves-card-head">
-      <h3><span id="chess-moves-name" className="serif sub-title bold">Moves</span>{reading.hasEnded() &&
+      <h3><span id="chess-moves-name" className="serif-heading">Moves</span>{reading.hasEnded() &&
         <> <span className="paragraph muted-ink">{moveShown} of {played.moves.length}</span></>}</h3>
       <MenuChoiceContext><GameMenu/></MenuChoiceContext>
       <p className="moves-card-said paragraph muted-ink">{gameSetUp.said(kind, reading, draw.said)}</p>

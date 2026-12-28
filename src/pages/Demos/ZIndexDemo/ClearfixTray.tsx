@@ -96,8 +96,8 @@ export const ClearfixTray: FC = () => {
             <Snippet label="HTML" lines={markup} saysWritten={step !== 'in-the-flow'}/>
             <Snippet label="CSS" lines={rules} saysWritten={step === 'in-the-flow'}/>
           </section>
-          <section className="little-window card hairline-outline rounded-corners">
-            <p className="little-bar caption uppercase field hairline-rule-below" id={pageLabelId}>The page</p>
+          <section className="little-window outlined-card">
+            <p className="little-bar captioned-bar" id={pageLabelId}>The page</p>
             <section className={classes.of('lost-height', parentLooks)} aria-labelledby={pageLabelId}>
               <section className="parent the-parent plan-sand ink-dashed-outline rounded-corners">
                 <p className="kid little-box plan-blue hairline-outline rounded-corners">First</p>

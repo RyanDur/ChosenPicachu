@@ -13,7 +13,14 @@ import {dealtFolds} from './dealt-folds';
 import {customPropertiesTaughtAt} from './part-pages';
 import {ExclusiveAccordion} from './ExclusiveAccordion';
 import {InclusiveAccordion} from './InclusiveAccordion';
-import {FocusOnTheBar, OffScreenNotGone, OneNameOneChoice, TheKnownHeight, TheRuleMatchesTheBox, TwoBordersTurned} from './Diagrams';
+import {
+  FocusOnTheBar,
+  OffScreenNotGone,
+  OneNameOneChoice,
+  TheKnownHeight,
+  TheRuleMatchesTheBox,
+  TwoBordersTurned
+} from './Diagrams';
 import {foldInput} from './fold-input';
 import exclusiveAccordionSource from './ExclusiveAccordion.tsx?sample';
 import inclusiveAccordionSource from './InclusiveAccordion.tsx?sample';

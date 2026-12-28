@@ -81,8 +81,8 @@ export const TheWorkspace: FC = () => {
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
           <p className="desk-links paragraph"><MessyDeskLink/>
             <DeskCopyProvider key={deskLink.orElse('')}><CopyDeskLink/></DeskCopyProvider></p>
-          <figure className="desk-window little-window card hairline-outline rounded-corners">
-            <figcaption className="little-bar caption uppercase field hairline-rule-below">The desk · press +, press ×,
+          <figure className="desk-window little-window outlined-card">
+            <figcaption className="little-bar captioned-bar">The desk · press +, press ×,
               drag a grip, or focus a chart and press an arrow key</figcaption>
             <section className="little-view">
               <DeskReportProvider><ChartDesk/></DeskReportProvider>

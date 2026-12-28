@@ -68,7 +68,7 @@ export const KeptBoards: FC = () => {
   const shownForTheAddress = has(asked) && whyNotOpened === notKeptSaid;
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
     onSubmit={answers}>
-    <h3 ref={heading.keeps} className="serif sub-title bold" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
+    <h3 ref={heading.keeps} className="serif-heading" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
     {has(asked) && <WhyNotOpened/>}
     <output className={foundNoGame && not(shownForTheAddress) ? 'paragraph bold' : 'off-screen'}>
       {foundNoGame && <span key={copyings.times(copying)}>{notKeptSaid}</span>}

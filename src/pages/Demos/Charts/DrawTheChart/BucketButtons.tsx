@@ -12,9 +12,9 @@ export const BucketButtons: FC<PropsWithChildren> = ({children}) => {
   return <fieldset className="control-row">
     <legend className="drawn-legend">The trades, in buckets of time</legend>
     <DemoButton type="button" onClick={addTheNextBucket} disabled={waiting} aria-disabled={allDrawn}
-      className="little-button button card-pressable ink attentive caption smoked-while-disabled">add the next
+      className="little-button button little-pressable attentive smoked-while-disabled">add the next
       bucket</DemoButton>
-    <DemoButton type="button" onClick={startAgain} disabled={waiting} className="little-button button card-pressable ink attentive caption smoked-while-disabled">start
+    <DemoButton type="button" onClick={startAgain} disabled={waiting} className="little-button button little-pressable attentive smoked-while-disabled">start
       again</DemoButton>
     {children}
   </fieldset>;

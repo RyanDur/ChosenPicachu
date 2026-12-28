@@ -36,7 +36,7 @@
 .contained { overscroll-behavior-x: contain; }
 
 @media (pointer: coarse) {
-  .reachable, .card-pressable, .club-pressable, .club-field {
+  .reachable, .card-pressable, .badged-pressable, .little-pressable, .club-pressable, .club-field {
     min-block-size: var(--finger-reach);
     min-inline-size: var(--finger-reach);
     align-content: center;
@@ -51,10 +51,32 @@
   border-radius: var(--radius-pill);
 }
 
-.card-pressable {
+.outlined-card, .card-pressable, .badged-pressable, .little-pressable {
   background: var(--card);
   border: var(--hairline) solid currentcolor;
   border-radius: var(--radius);
+}
+
+.badged-pressable {
+  font-size: var(--text-body);
+  line-height: var(--body-leading);
+  color: var(--ink);
+}
+
+.little-pressable {
+  font-size: var(--text-caption);
+  line-height: var(--caption-leading);
+  color: var(--ink);
+}
+
+.captioned-bar {
+  font-size: var(--text-caption);
+  line-height: var(--caption-leading);
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--field);
+  border-block-end: var(--hairline) solid currentcolor;
 }
 
 .attentive:where(:not(:disabled)) {
@@ -305,7 +327,7 @@
 
 .trim-rail-along::after { background: var(--trim); }
 
-.badge-before::before {
+.badge-before::before, .badged-pressable::before {
   border-radius: 50%;
   font-weight: 600;
 
@@ -318,7 +340,7 @@
 
 .mint-badge-before::before { background: var(--mint); }
 
-.alarm-badge-before::before {
+.alarm-badge-before::before, .badged-pressable::before {
   background: var(--alarm-ink);
   color: var(--ink-inverse);
 }
@@ -593,12 +615,13 @@
 
   .alarm-dot,
   .alarm-backed,
-  .alarm-badge-before::before {
+  .alarm-badge-before::before,
+  .badged-pressable::before {
     forced-color-adjust: none;
     background: var(--highlight);
   }
 
-  .alarm-badge-before::before { color: var(--highlight-ink); }
+  .alarm-badge-before::before, .badged-pressable::before { color: var(--highlight-ink); }
 
   .alarm-dot { box-shadow: none; }
 

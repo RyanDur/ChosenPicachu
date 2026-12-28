@@ -19,7 +19,7 @@ const Games: FC = () => {
   return <section className="chess-dashboard">
     <WaitingForYou/>
     <section className="dashboard-part" aria-labelledby={chessPlaces.playHeading}>
-      <h3 ref={keepsThePlayHeading} className="serif sub-title bold" id={chessPlaces.playHeading} tabIndex={-1}>Play</h3>
+      <h3 ref={keepsThePlayHeading} className="serif-heading" id={chessPlaces.playHeading} tabIndex={-1}>Play</h3>
       <StartContext><NewGameClockContext><NewGameFriendContext>
         <NewGame/>
       </NewGameFriendContext></NewGameClockContext></StartContext>

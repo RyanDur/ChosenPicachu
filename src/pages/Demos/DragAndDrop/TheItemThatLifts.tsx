@@ -62,8 +62,8 @@ export const TheItemThatLifts: FC = () => {
         <legend className="off-screen">Each item is</legend>
         <PillGlider name="each-item" choices={choices} chosen={kindOfItem} onChosen={choose}/>
       </fieldset>
-      <figure className="little-window card hairline-outline rounded-corners">
-        <figcaption className="little-bar caption uppercase field hairline-rule-below">
+      <figure className="little-window outlined-card">
+        <figcaption className="little-bar captioned-bar">
           The window · press an item and pull</figcaption>
         <section className="little-view">
           <ol className="three-items">

@@ -11,8 +11,8 @@ export const TheMinutes: FC = () => {
   const {past, requestWritten} = useControls();
   const {minutes} = thePast.joined(past, requestWritten, arrived);
   const barId = useId();
-  return <figure className="little-window card hairline-outline rounded-corners">
-    <figcaption id={barId} className="little-bar caption uppercase field hairline-rule-below">One box for each minute ·
+  return <figure className="little-window outlined-card">
+    <figcaption id={barId} className="little-bar captioned-bar">One box for each minute ·
       light is fetched, dark is live, dashed is fetched and dropped by the join</figcaption>
     <ol className="past-minutes little-view" aria-labelledby={barId}>
       {minutes.map(({candle, kind}) => {

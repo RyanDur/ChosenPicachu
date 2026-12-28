@@ -163,8 +163,8 @@ export const WhereSecondGoes: FC = () => {
       </dl>
       <Snippet label="HTML" lines={markupShown(chosenPosition, measuredFrom)} saysWritten/>
       <Snippet label="CSS" lines={rulesShown(chosenPosition, measuredFrom)}/>
-      <section className="little-window card hairline-outline rounded-corners">
-        <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
+      <section className="little-window outlined-card">
+        <p className="little-bar captioned-bar">The window</p>
         <section className="little-view transformed">
           {measuredFrom === 'view' && <span className="measured-from alarm-dot" aria-hidden="true"/>}
           {measuredFrom === 'scroll-edge' && <span className="sticking-edge alarm-backed" aria-hidden="true"/>}

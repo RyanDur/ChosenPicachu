@@ -1,5 +1,14 @@
 import {FC, PropsWithChildren} from 'react';
-import {Cell, Column, DraggableColumn, DragSortable, Headers, Row, Table, useDragSortable} from '@components/DragSortableTable';
+import {
+  Cell,
+  Column,
+  DraggableColumn,
+  DragSortable,
+  Headers,
+  Row,
+  Table,
+  useDragSortable
+} from '@components/DragSortableTable';
 import {tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '../../../Market';
 import {useMarketRead} from '../../../Market/Trading';

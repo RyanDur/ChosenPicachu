@@ -11,7 +11,7 @@ type Props = {
 
 export const NumberedListing: FC<PropsWithChildren<Props>> = ({heading, source, children}) => {
   const headingId = useId();
-  return <figure className="numbered-listing card ink hairline-outline rounded-corners" aria-labelledby={headingId}>
+  return <figure className="numbered-listing outlined-card ink" aria-labelledby={headingId}>
     <figcaption className="bar code-paper-filled muted-rule-below caption inverse-ink">
       <span className="uppercase" id={headingId}>{heading}</span>
       <a className="source-link inverse-signpost reachable" href={source.url} target="_blank" rel="noreferrer">

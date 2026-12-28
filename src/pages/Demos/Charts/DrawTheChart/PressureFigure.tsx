@@ -7,8 +7,8 @@ import './ChartFigure.css';
 
 export const PressureFigure: FC = () => {
   const {pressures, bars, peak} = useChartDrawings().pressure;
-  return <figure className="little-window chart-figure card hairline-outline rounded-corners">
-    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
+  return <figure className="little-window chart-figure outlined-card">
+    <figcaption className="little-bar captioned-bar">The drawing
       · {handDrawnPressure.width} across, {handDrawnPressure.height} down</figcaption>
     <section className="little-view">
       <p className="caption monospaced">above the line: bought. The tallest side is {peak} bitcoin.</p>
