@@ -16,8 +16,6 @@ export const bannerAtTheEdge = (page: Page) => {
   const drawn: Record<Drawn, Locator> = {'the banner': banner, 'card two': cardTwo, 'the help button': help};
   return {
     stepsTo: (step: BannerStep): Promise<void> => steps.choose(step),
-    dismiss,
-    help,
     takesAPressWhereCardTwoMeetsTheBanner: (pressed: Drawn) => (): Promise<boolean> =>
       drawingReads.takesAPressWhereAllMeet(drawn[pressed], [banner, cardTwo], littlePage),
     takesAPressAtTheBannersEnd: (pressed: Drawn) => (): Promise<boolean> =>

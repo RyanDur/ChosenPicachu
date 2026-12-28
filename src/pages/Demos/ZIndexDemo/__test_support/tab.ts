@@ -19,7 +19,6 @@ export const zIndexTab = {
     within(await screen.findByRole('group', {name: 'Step'})).getByRole('radio', {name}),
   size: (): Promise<HTMLElement> => screen.findByText(sizeLine),
   findFeatureStories: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Let’s build this feature'}),
-  fragmentOf: (heading: string): string => `#${screen.getByRole('heading', {name: heading}).id}`,
   findBannerExhibit: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The banner, at the window’s edge'}),
   choose: async (controls: HTMLElement, dial: string, option: string): Promise<void> =>
     userEvent.click(within(within(controls).getByRole('group', {name: dial})).getByRole('radio', {name: option})),

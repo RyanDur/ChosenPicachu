@@ -10,14 +10,12 @@ export const bannerWindowsEdge = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The banner, at the window’s edge', exact: true});
   const save = exhibit.getByRole('button', {name: 'Save', exact: true});
   const banner = exhibit.getByRole('paragraph').filter({hasText: /^Saved\./});
-  const sides = exhibit.getByRole('group', {name: 'It comes from the', exact: true}).getByRole('button');
   const places = exhibit.getByRole('group', {name: 'It lands', exact: true});
   const dismissOf = (words: string): Locator => exhibit.getByRole('button', {name: `dismiss ${words}`, exact: true});
   const directions = exhibit.getByRole('group', {name: 'A new banner goes', exact: true});
   const toTheRight = directions.getByRole('button', {name: 'to the right', exact: true});
   const news = exhibit.getByRole('paragraph').filter({hasText: /^(Saved|Copied|Sent|Synced)\./});
   return {
-    sides,
     banner,
     news,
     toTheRight,
@@ -32,7 +30,6 @@ export const bannerWindowsEdge = (page: Page) => {
     },
     goes: (named: string): Promise<void> => directions.getByRole('button', {name: named, exact: true}).click(),
     dismissesThe: (words: string): Promise<void> => dismissOf(words).click(),
-    save,
     dismissOf,
     wheelsThePageDown: async (): Promise<void> => {
       await inTheWindow.pointsBesideWhatItHolds(page, exhibit);
