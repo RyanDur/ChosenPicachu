@@ -11,6 +11,10 @@ import {Report} from '../report';
 
 const noFloors = {};
 
+type Step = Parameters<typeof tableReducer>[1];
+
+const after = (...steps: Step[]) => steps.reduce(tableReducer, tableState.resting);
+
 const widths = (state: typeof tableState.resting): readonly number[] =>
   Object.values(tableState.widthsOf(state).orElse({}));
 
@@ -295,8 +299,6 @@ describe('a held column', () => {
 });
 
 describe('a sizing', () => {
-  const after = (...actions: Parameters<typeof tableReducer>[1][]) => actions.reduce(tableReducer, tableState.resting);
-
   test('says nothing when it ends on the whole percent it began at, however far the fractions drifted', () => {
     const ended = after(
       tableActions.measured({
@@ -520,8 +522,6 @@ describe('a sizing', () => {
 });
 
 describe('widths a link gives', () => {
-  const after = (...actions: Parameters<typeof tableReducer>[1][]) => actions.reduce(tableReducer, tableState.resting);
-
   test('become the table’s shares', () => {
     const given = after(tableActions.widthsGiven({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}));
 
@@ -627,5 +627,76 @@ describe('a held row carried past its neighbors', () => {
     }));
 
     expect(reported).toEqual([{type: 'row', name: 'session', landedAt: 0, outOf: 3}]);
+  });
+});
+
+describe('a resize by hand and by key', () => {
+  const toldOver = (...steps: Step[]): readonly unknown[] => steps
+    .map((step, at) => {
+      const before = after(...steps.slice(0, at));
+      return tableState.resized(before, tableReducer(before, step));
+    })
+    .flatMap(told => told.map(resized => [resized]).orElse([]));
+
+  test('a drag stops a column at the floor an arrow stops it at', () => {
+    const measured = tableActions.measured({widths: {trades: 30, buys: 30, sells: 40}, floors: {buys: 19}});
+    const narrowed = tableActions.tradedBy({column: 'buys', neighbor: 'sells', delta: -2});
+
+    const keyed = after(measured, narrowed, narrowed, narrowed, narrowed, narrowed, narrowed, narrowed);
+    const dragged = after(
+      measured,
+      tableActions.gripped({column: 'buys', grip: {fromX: 500, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleDragged({column: 'buys', neighbor: 'sells', pointerAt: {clientX: 200, pointerId: 1}}));
+
+    expect(tableState.widthsOf(keyed).orNull()).toEqual({trades: 30, buys: 19, sells: 51});
+    expect(tableState.widthsOf(dragged).orNull()).toEqual({trades: 30, buys: 19, sells: 51});
+  });
+
+  test('an arrow back from the floor widens the column at once, however often the reader pressed on at the floor', () => {
+    const narrowed = tableActions.tradedBy({column: 'buys', neighbor: 'sells', delta: -2});
+
+    const widened = after(
+      tableActions.measured({widths: {trades: 30, buys: 20, sells: 50}, floors: {buys: 19}}),
+      narrowed, narrowed, narrowed,
+      tableActions.tradedBy({column: 'buys', neighbor: 'sells', delta: 2}));
+
+    expect(tableState.widthsOf(widened).orNull()).toEqual({trades: 30, buys: 21, sells: 49});
+  });
+
+  test('a drag and an arrow widen a column only until the one beside it meets its floor', () => {
+    const measured = tableActions.measured({widths: {lookback: 40, vwap: 12, change: 48}, floors: {change: 45}});
+    const widened = tableActions.tradedBy({column: 'vwap', neighbor: 'change', delta: 2});
+
+    const keyed = after(measured, widened, widened, widened);
+    const dragged = after(
+      measured,
+      tableActions.gripped({column: 'vwap', grip: {fromX: 500, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointerAt: {clientX: 560, pointerId: 1}}));
+
+    expect(tableState.widthsOf(keyed).orNull()).toEqual({lookback: 40, vwap: 15, change: 45});
+    expect(tableState.widthsOf(dragged).orNull()).toEqual({lookback: 40, vwap: 15, change: 45});
+  });
+
+  test('a second resize says its share in place of the first one’s', () => {
+    const resizedTwice = after(
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 2}),
+      tableActions.arrowLifted({column: 'lookback'}),
+      tableActions.tradedBy({column: 'trades', neighbor: 'buys', delta: 2}),
+      tableActions.arrowLifted({column: 'trades'}));
+
+    expect(resizedTwice.report).toEqual({type: 'share', name: 'trades', share: 40});
+  });
+
+  test('a handle dragged, let go and then left tells its share once', () => {
+    const told = toldOver(
+      tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
+      tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}),
+      tableActions.handleReleased({column: 'lookback', pointerId: 1}),
+      tableActions.handleReleased({column: 'lookback', pointerId: 1}),
+      tableActions.handleLeft({column: 'lookback'}));
+
+    expect(told).toEqual([{column: 'lookback', shares: {lookback: 15, trades: 38, buys: 47}}]);
   });
 });

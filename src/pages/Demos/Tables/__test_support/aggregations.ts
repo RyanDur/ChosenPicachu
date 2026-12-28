@@ -53,6 +53,21 @@ const handOn = (measure: string): Hand =>
 const resizeHandle = (measure: string): HTMLElement =>
   within(card()).getByRole('button', {name: new RegExp(`^resize ${measure}`)});
 
+type HeldArrow = {
+  readonly letGo: () => Promise<void>;
+  readonly tabAway: () => Promise<void>;
+};
+
+const holdArrowOnHandle = async (measure: string, {repeats}: {repeats: number}): Promise<HeldArrow> => {
+  const hand = userEvent.setup();
+  resizeHandle(measure).focus();
+  await hand.keyboard(`{ArrowRight>${repeats}}`);
+  return {
+    letGo: async (): Promise<void> => hand.keyboard('{/ArrowRight}'),
+    tabAway: async (): Promise<void> => hand.tab()
+  };
+};
+
 const handOnGrip = (row: number): Hand => handOnThe(within(card()).getByRole('button', {name: `move row ${row}`}));
 
 const columnsWithAButton = (named: RegExp): (string | null)[] => within(card()).getAllByRole('columnheader')
@@ -95,6 +110,15 @@ export const aggregations = {
     await userEvent.tab();
     await userEvent.keyboard('{ArrowRight}');
   },
+  sharesArrived: async (): Promise<void> => {
+    await arrived();
+    await within(card()).findByRole('button', {name: /^resize vwap, \d+%$/});
+  },
+  resizeByKey: async (measure: string, key: string): Promise<void> => {
+    resizeHandle(measure).focus();
+    await userEvent.keyboard(key);
+  },
+  holdArrowOnHandle,
   handOn,
   handOnGrip,
   gripIn: (lookback: string): HTMLElement => within(rowOf(lookback)).getByRole('button', {name: /^move row/}),
