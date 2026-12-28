@@ -65,7 +65,7 @@ export const KeptBoards: FC = () => {
     gameToCopy(event).either(copiesTheGame, removesTheGame);
   };
   const foundNoGame = copyings.foundNoGame(copying);
-  const shownForTheAddress = has(asked) && whyNotOpened === notKeptSaid;
+  const shownForTheAddress = has(asked) && whyNotOpened.map(said => said === notKeptSaid).orElse(false);
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
     onSubmit={answers}>
     <h3 ref={heading.keeps} className="serif-heading" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
