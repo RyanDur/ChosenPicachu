@@ -50,8 +50,8 @@ export const TheGripThatTakesTheKeys: FC = () => {
       <p className="paragraph">Each item gets a grip, a small handle at its top. A grip that is a button is announced
         by a screen reader and pressed by the keys, with no code of ours. Safari's plain Tab passes over buttons, so the
         grip asks for its tab stop. The one thing we write is what an arrow key does while the grip has focus.</p>
-      <figure className="little-window card hairline-outline rounded-corners">
-        <figcaption className="little-bar caption uppercase field hairline-rule-below">
+      <figure className="little-window outlined-card">
+        <figcaption className="little-bar captioned-bar">
           The window · tab to a grip, then press ← or →</figcaption>
         <section className="little-view figures-sized-to-their-items">
           <HidingList list={new Set(['A', 'B', 'C'])}>

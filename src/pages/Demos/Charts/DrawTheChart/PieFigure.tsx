@@ -6,8 +6,8 @@ import './ChartFigure.css';
 
 export const PieFigure: FC = () => {
   const {cut, totals, percents: [boughtPercent, soldPercent]} = useChartDrawings().pie;
-  return <figure className="little-window chart-figure card hairline-outline rounded-corners">
-    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
+  return <figure className="little-window chart-figure outlined-card">
+    <figcaption className="little-bar captioned-bar">The drawing
       · {pieMeasures.size} across</figcaption>
     <section className="little-view">
       <p className="caption monospaced">{`${boughtPercent}% bought, ${totals.bought} bitcoin`}</p>

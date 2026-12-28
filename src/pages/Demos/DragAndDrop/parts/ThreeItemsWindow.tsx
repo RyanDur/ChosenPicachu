@@ -28,8 +28,8 @@ export const ThreeItemsWindow: FC = () => {
   const isLeftBehind = (letter: string): boolean =>
     eventsSent.itemPictured(sent).map(pictured => pictured === letter).orElse(false);
 
-  return <figure className="little-window card hairline-outline rounded-corners">
-    <figcaption className="little-bar caption uppercase field hairline-rule-below">
+  return <figure className="little-window outlined-card">
+    <figcaption className="little-bar captioned-bar">
       The window · {whatTheListDoes[behavior].instruction}</figcaption>
     <section className="little-view">
       <ol className="three-items" onDragLeave={event => {

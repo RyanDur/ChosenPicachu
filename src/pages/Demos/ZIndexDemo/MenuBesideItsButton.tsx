@@ -99,8 +99,8 @@ export const MenuBesideItsButton: FC = () => {
         <legend className="off-screen">Build the menu</legend>
         <PillGlider name="menu" choices={numberedSteps} chosen={step} onChosen={choose}/>
       </fieldset>
-      <section className="little-window card hairline-outline rounded-corners">
-        <p className="little-bar caption uppercase field hairline-rule-below">{windowCaption}</p>
+      <section className="little-window outlined-card">
+        <p className="little-bar captioned-bar">{windowCaption}</p>
         <section className="little-view">
           <section className={classes.of('little-page tab-stops focus-ringed', anchored && 'anchored', flips && 'flips')}
             aria-label="The little page" tabIndex={0}>
@@ -110,14 +110,14 @@ export const MenuBesideItsButton: FC = () => {
                 onClick={event => {
                   if (anchored) sortList(page).closesOnceItsButtonLeaves(event);
                 }}
-                className="sort-by little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">Sort
+                className="sort-by little-button button badged-pressable attentive">Sort
                 by</DemoButton>
               <p className="paragraph">Card one</p>
               <ul id={listId} ref={closing.ref} popover="auto" aria-labelledby={sortById} onBeforeToggle={closing.onBeforeToggle}
                 className="sort-list mint-raised">
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <DemoButton type="button" popoverTarget={listId} popoverTargetAction="hide"
-                    className="little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">{choice}</DemoButton>
+                    className="little-button button badged-pressable attentive">{choice}</DemoButton>
                 </li>)}
               </ul>
             </section>

@@ -32,7 +32,7 @@ export const ClockChoice: FC = () => {
     </button>
     <section id={menuId} ref={closing.ref} popover="auto" className="clock-menu raised-card club-outlined"
       aria-labelledby={titleId} onBeforeToggle={closing.onBeforeToggle}>
-      <h4 className="clock-title serif sub-title bold" id={titleId}>Clock</h4>
+      <h4 className="clock-title serif-heading" id={titleId}>Clock</h4>
       <fieldset className="clock-kinds">
         <legend className="off-screen">The kind of clock</legend>
         <PillGlider name="clock"

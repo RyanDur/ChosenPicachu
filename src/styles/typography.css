@@ -287,6 +287,13 @@
   font-style: italic;
 }
 
+.serif-heading {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
 .in-brief {
   color: var(--ink-muted);
   hyphens: auto;

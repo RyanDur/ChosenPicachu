@@ -7,8 +7,8 @@ export const FeedLog: FC = () => {
   const [{newestFirst}] = useFeed();
   const {checksWritten} = useControls();
   const barId = useId();
-  return <figure className="little-window card hairline-outline rounded-corners">
-    <figcaption id={barId} className="little-bar caption uppercase field hairline-rule-below">A made-up feed · the
+  return <figure className="little-window outlined-card">
+    <figcaption id={barId} className="little-bar captioned-bar">A made-up feed · the
       newest message is at the top</figcaption>
     <section className="little-view feed-view">
       <ol className="feed-messages" aria-labelledby={barId}>

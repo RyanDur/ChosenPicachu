@@ -12,7 +12,7 @@ export const BackThroughTheGame: FC = () => {
     <legend className="off-screen">Go back through the game</legend>
     <p className="back-through-move" aria-hidden="true">
       <span className="back-through-who paragraph muted-ink">{who}</span>
-      <strong className="back-through-written serif sub-title bold">{written}</strong>
+      <strong className="back-through-written serif-heading">{written}</strong>
     </p>
     <input type="range" className="move-slider bare club-ticked borderless focus-ringed" aria-label="Move shown"
       aria-valuetext={said} min={0} max={last} step={1} value={moveShown}

@@ -16,7 +16,7 @@ export const Friends: FC = () => {
   return <section className="chess-friends">
     <section className="friends-card raised-card">
       <section className="friends-top">
-        <h3 className="serif sub-title bold" id={headingId}>Who you follow</h3>
+        <h3 className="serif-heading" id={headingId}>Who you follow</h3>
         {isListed && <FriendSearch key={search.timesFollowed} describedBy={searchSaidId}/>}
       </section>
       {needsApproval

@@ -19,7 +19,7 @@ export const PromotionChoice: FC<PromotionChoiceProps> = ({id, onClose}) => {
     onClose={onClose}>
     <fieldset className="chess-promotions borderless">
       <legend className="chess-promotions-asked">
-        <h2 className="serif sub-title bold" id={asked}>The pawn becomes a</h2>
+        <h2 className="serif-heading" id={asked}>The pawn becomes a</h2>
       </legend>
       {pieces.promotions.map(kind =>
         <button type="button" key={kind} commandfor={id} command="close" onClick={() => dispatch(game.became({kind}))}

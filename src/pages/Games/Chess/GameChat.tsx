@@ -32,7 +32,7 @@ export const GameChat: FC = () => {
   const {chatHeading} = useChessGame();
   return whenItCanBeRead(({opponent, lines, missing, isNotReadYet}) =>
     <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name">
-      <h3 ref={chatHeading.keeps} id="chess-chat-name" className="serif sub-title bold" tabIndex={-1}>Chat</h3>
+      <h3 ref={chatHeading.keeps} id="chess-chat-name" className="serif-heading" tabIndex={-1}>Chat</h3>
       <output className={isFollowedInAnotherTab ? 'paragraph muted-ink' : 'off-screen'}>
         {isFollowedInAnotherTab ? elsewhere : ''}
       </output>

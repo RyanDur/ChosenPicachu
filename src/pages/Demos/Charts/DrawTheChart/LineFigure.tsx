@@ -7,8 +7,8 @@ import './ChartFigure.css';
 
 export const LineFigure: FC = () => {
   const {first, newest, points, highest, lowest, side} = useChartDrawings().line;
-  return <figure className="little-window chart-figure card hairline-outline rounded-corners">
-    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
+  return <figure className="little-window chart-figure outlined-card">
+    <figcaption className="little-bar captioned-bar">The drawing
       · {handDrawn.width} across, {handDrawn.height} down</figcaption>
     <section className="little-view">
       <p className="caption monospaced">highest close: {highest}</p>
