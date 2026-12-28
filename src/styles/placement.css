@@ -1,4 +1,5 @@
 .center { margin-inline: auto; }
+.drawn-legend { margin-block-end: var(--base); }
 .reorderable { overflow-anchor: none; }
 .path { display: flex; align-items: center; justify-content: center; }
 

@@ -44,8 +44,6 @@
 }
 
 .inked-pill {
-  font-size: var(--text-caption);
-  line-height: var(--caption-leading);
   color: var(--ink-inverse);
   border: var(--hairline) solid currentcolor;
   border-radius: var(--radius-pill);
@@ -57,24 +55,10 @@
   border-radius: var(--radius);
 }
 
-.badged-pressable {
-  font-size: var(--text-body);
-  line-height: var(--body-leading);
-  color: var(--ink);
-}
-
-.little-pressable {
-  font-size: var(--text-caption);
-  line-height: var(--caption-leading);
-  color: var(--ink);
-}
+.badged-pressable, .little-pressable { color: var(--ink); }
 
 .captioned-bar {
-  font-size: var(--text-caption);
-  line-height: var(--caption-leading);
   color: var(--ink-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   background: var(--field);
   border-block-end: var(--hairline) solid currentcolor;
 }
@@ -139,10 +123,7 @@
   @media (pointer: coarse) { scrollbar-width: none; }
 }
 
-.tabbed {
-  font-weight: 600;
-  background: var(--field);
-}
+.tabbed { background: var(--field); }
 
 .backdrop-underlined, .tabbed {
   box-shadow: inset 0 calc(-1 * var(--base)) 0 var(--backdrop);
@@ -327,14 +308,7 @@
 
 .trim-rail-along::after { background: var(--trim); }
 
-.badge-before::before, .badged-pressable::before {
-  border-radius: 50%;
-  font-weight: 600;
-
-  @media (--phone-width) {
-    font-size: var(--text-caption);
-  }
-}
+.badge-before::before, .badged-pressable::before { border-radius: 50%; }
 
 .shadow-badge-before::before { background: var(--shadow); }
 

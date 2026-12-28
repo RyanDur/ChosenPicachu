@@ -5,6 +5,14 @@ const {reducedMotionOnce} = require('./scripts/lint/reduced-motion.mjs');
 const {sheetImported} = require('./scripts/lint/sheets.mjs');
 const {durationToken, tokenRead} = require('./scripts/lint/tokens.mjs');
 
+const swipeKept = '/^overscroll-behavior/';
+const type = ['/^font/', 'line-height', 'letter-spacing', 'word-spacing', 'text-transform'];
+
+/** @param {string} property */
+const typeOrSwipe = property => property.startsWith('overscroll')
+  ? 'a scroller that keeps the swipe wears contained; the declaration lives in the vocabulary'
+  : `"${property}" is type, which only src/styles/typography.css sets; add the class to the list there that sets it`;
+
 const structure = [
   'display', '/^grid/', '/^flex/', 'gap', 'row-gap', 'column-gap', 'order',
   'position', 'float', 'clear', '/^inset/', 'top', 'right', 'bottom', 'left', 'z-index', '/^position-/', 'anchor-name',
@@ -81,7 +89,9 @@ module.exports = {
       }
     },
     {files: ['src/styles/**/*.css', 'src/index.css'], rules: {'property-allowed-list': null}},
-    {files: ['src/styles/surface.css'], rules: {'property-disallowed-list': null}},
+    {files: ['src/styles/**/*.css'], rules: {'property-disallowed-list': [[...type, swipeKept], {message: typeOrSwipe}]}},
+    {files: ['src/styles/surface.css'], rules: {'property-disallowed-list': [type, {message: typeOrSwipe}]}},
+    {files: ['src/styles/{typography,reset}.css'], rules: {'property-disallowed-list': [[swipeKept], {message: typeOrSwipe}]}},
     {files: ['src/styles/reset.css'], rules: {'selector-max-type': null}},
     {files: motionWithAReason, rules: {'chosen/compositor-motion': null, 'chosen/duration-token': null}}
   ],
@@ -119,8 +129,8 @@ module.exports = {
     }],
     'media-feature-range-notation': 'context',
     'property-disallowed-list': [
-      ['/^overscroll-behavior/'],
-      {message: 'a scroller that keeps the swipe wears contained; the declaration lives in the vocabulary'}
+      [swipeKept],
+      {message: typeOrSwipe}
     ],
     'property-no-vendor-prefix': true,
     'value-no-vendor-prefix': true,
