@@ -179,4 +179,17 @@ describe('removing a kept game', () => {
     expect(first).not.toBeInTheDocument();
     expect(removalQuestion.refusalSaid()).toBeVisible();
   });
+
+  test('should put the focus on the Boards heading when the browser blocks every game instead of removing one', async () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    keptGames.writeTo(page, afterOneMove);
+    render(<TestApp at={Paths.games} page={page}/>);
+    await removalQuestion.asksAbout(0);
+    browser.blocksStorage();
+
+    await removalQuestion.removesIt();
+
+    expect(await chessDashboard.boardsHeading()).toHaveFocus();
+  });
 });
