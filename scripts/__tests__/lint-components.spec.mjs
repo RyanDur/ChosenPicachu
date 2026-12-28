@@ -189,3 +189,64 @@ tester.run('state-in-a-reducer', components.rules['state-in-a-reducer'], {
     }
   ]
 });
+
+tester.run('no-dressed-element', components.rules['no-dressed-element'], {
+  valid: [
+    {name: 'should accept a component that holds behavior', code: 'const Menu = props => {\n  const closing = useClosing();\n  return <menu {...props} ref={closing.ref}/>;\n};'},
+    {name: 'should accept an element that answers an event', code: 'const Dismiss = ({children}) => <button onClick={event => event.stopPropagation()}>{children}</button>;'},
+    {
+      name: 'should accept an element with a handler and a ref of its own',
+      code: 'const closes = event => event.currentTarget.close();\nconst held = dialog => () => dialog.close();\n'
+        + 'const Modal = ({children}) => <dialog ref={held} onClick={closes}>{children}</dialog>;'
+    },
+    {name: 'should accept content worked out by a call', code: 'const Price = ({amount}) => <output className="paragraph">{money.said(amount)}</output>;'},
+    {name: 'should accept content looked up from data', code: 'const Mark = ({kind}) => <span className="caption">{marks[kind]}</span>;'},
+    {name: 'should accept an attribute chosen from a prop', code: 'const Row = ({last, children}) => <li className={last ? \'last\' : \'row\'}>{children}</li>;'},
+    {name: 'should accept several elements that act together', code: 'const Field = ({label, children}) => <label><span>{label}</span>{children}</label>;'},
+    {name: 'should accept words of its own beside what it is given', code: 'const Part = ({at}) => <p className="caption">Part {at}</p>;'},
+    {name: 'should accept a part of a page, which takes no props', code: 'const WhereARuleLives = () => <p className="paragraph">In one place.</p>;'},
+    {name: 'should accept a function that is no component', code: 'const rows = names.map(({name}) => <li className="row">{name}</li>);'}
+  ],
+  invalid: [
+    {
+      name: 'should refuse an element with fixed classes around its children',
+      code: 'const Piece = ({children}) => <li className="piece">{children}</li>;',
+      errors: [{messageId: 'dressed', data: {name: 'Piece', tag: 'li'}}]
+    },
+    {
+      name: 'should refuse an element the props are spread onto',
+      code: 'const Entry = ({className, ...li}) => <li {...li} className={classes.of(\'entry\', className)}/>;',
+      errors: [{messageId: 'dressed', data: {name: 'Entry', tag: 'li'}}]
+    },
+    {
+      name: 'should refuse an element that reads its props as members',
+      code: 'const Verdict = props => <output aria-label={props[\'aria-label\']} className="bold">{props.children}</output>;',
+      errors: [{messageId: 'dressed', data: {name: 'Verdict', tag: 'output'}}]
+    },
+    {
+      name: 'should refuse an element nested alone in another',
+      code: 'const PieceCode = ({children}) => <pre className="listing"><code>{children}</code></pre>;',
+      errors: [{messageId: 'dressed', data: {name: 'PieceCode', tag: 'pre'}}]
+    },
+    {
+      name: 'should refuse an attribute that only writes the props out',
+      code: 'const Chevron = ({x, y}) => <polyline className="chevron" transform={`translate(${x} ${y})`}/>;',
+      errors: [{messageId: 'dressed', data: {name: 'Chevron', tag: 'polyline'}}]
+    },
+    {
+      name: 'should refuse an element returned from a body that does nothing else',
+      code: 'function Says({children}) {\n  return <p className="step-says">{children}</p>;\n}',
+      errors: [{messageId: 'dressed', data: {name: 'Says', tag: 'p'}}]
+    },
+    {
+      name: 'should refuse an element whose only handler is the one it is given',
+      code: 'const Choice = ({onClick, children}) => <button className="item" onClick={onClick}>{children}</button>;',
+      errors: [{messageId: 'dressed', data: {name: 'Choice', tag: 'button'}}]
+    },
+    {
+      name: 'should refuse a dressed element that is memoized',
+      code: 'const Says = memo(({children}) => <p className="step-says">{children}</p>);',
+      errors: [{messageId: 'dressed', data: {name: 'Says', tag: 'p'}}]
+    }
+  ]
+});

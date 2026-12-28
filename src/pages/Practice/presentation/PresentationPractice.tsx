@@ -219,7 +219,8 @@ export const PresentationPractice: FC = () =>
     <p className="paragraph">The vocabulary’s words are the looks every component draws
       on: <code className="monospaced">lifted</code>, <code className="monospaced">padded</code>, <code className="monospaced">rounded-corners</code>, <code className="monospaced">muted-ink</code>, <code className="monospaced">attentive</code>.
       A word in the vocabulary is what Tailwind calls a utility. An element wears the words for its needs, and I write
-      no new rule.</p>
+      no new rule. When several elements need the same few words together, those words get one name of their
+      own: <code className="monospaced">kicker</code> is small, uppercase and muted.</p>
     <p className="paragraph"><a className="signpost" href={wathan.address}>Compose a look from a shared set of pieces
       rather than write it again</a>:
       that is Wathan’s rule, and mine. Where I part

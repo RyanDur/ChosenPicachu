@@ -164,3 +164,22 @@ describe('the class rules in a process that keeps running', () => {
     expect(await findingsIn(code)).toEqual(['classes/own-class-first']);
   });
 });
+
+tester.run('no-list-held', classes.rules['no-list-held'], {
+  valid: [
+    {name: 'should accept classes written on the element', code: '<p className="note paragraph"/>'},
+    {name: 'should accept a class read from a record by a state', code: "const clockLook = {out: 'bold'};\nconst p = <p className={classes.of('clock', clockLook[state])}/>;"},
+    {name: 'should accept a class name the component is given', code: "const Part = ({className}) => <p className={classes.of('part', className)}/>;"},
+    {name: 'should accept a class worked out from a state', code: "const place = open ? 'open' : 'shut';\nconst p = <p className={place}/>;"},
+    {name: 'should accept a class a function answers', code: "import {pieceLook} from './pieceLook';\nconst p = <p className={pieceLook.of(side)}/>;"}
+  ],
+  invalid: [
+    {name: 'should refuse a constant that holds the list', code: "const itemLook = 'item unfilled';\nconst p = <li className={itemLook}/>;", errors: [{messageId: 'held', data: {name: 'itemLook'}}]},
+    {name: 'should refuse one whatever its name', code: "const card = 'card lifted';\nconst p = <li className={classes.of('item', card)}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
+    {name: 'should refuse one joined by classes.of', code: "const card = classes.of('card', 'lifted');\nconst p = <li className={card}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
+    {name: 'should refuse one written as a template', code: 'const card = `card lifted`;\nconst p = <li className={card}/>;', errors: [{messageId: 'held', data: {name: 'card'}}]},
+    {name: 'should refuse one worn in one state', code: "const card = 'card lifted';\nconst p = <li className={on ? card : 'flat'}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
+    {name: 'should refuse one worn while something holds', code: "const card = 'card lifted';\nconst p = <li className={classes.of('item', on && card)}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
+    {name: 'should refuse one imported', code: "import {itemLook} from './itemLook';\nconst p = <li className={itemLook}/>;", errors: [{messageId: 'held', data: {name: 'itemLook'}}]}
+  ]
+});
