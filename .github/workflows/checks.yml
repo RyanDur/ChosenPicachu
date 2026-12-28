@@ -506,7 +506,6 @@ jobs:
     permissions:
       actions: read
     steps:
-      # Ryan, 2026-12-28, of the journeys: "they should take up to 5 minutes"
       - name: Warn of a journey job longer than five minutes
         continue-on-error: true
         env:
