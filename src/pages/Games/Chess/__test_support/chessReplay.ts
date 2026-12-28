@@ -15,7 +15,7 @@ type Opened = {readonly reloads: () => void};
 const addressNow = (): string | null => screen.getByLabelText('url search').textContent;
 
 const fourMoves: KeptGame = {
-  type: 'local', id: 'finished',
+  type: 'local', id: 'aFinishedGame',
   lastPlayed: 1,
   moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}, {from: 'g1', to: 'f3'}, {from: 'b8', to: 'c6'}],
   ending: {type: 'resigned', side: 'white'}
