@@ -24,11 +24,11 @@ export const TwoTracks: FC = () =>
     <svg className="drawing center ink-filled" viewBox="0 0 480 176" width="480" height="176" aria-hidden="true">
       <text className="drawn-caption" x={6} y={1} dominantBaseline="hanging">success</text>
       <text className="drawn-caption" x={6} y={failure - 6}>failure</text>
-      <DrawnBox box={fetch} look="hollow drawn"/>
-      <DrawnBox box={decode} look="hollow drawn"/>
-      <DrawnBox box={trades} look="hollow drawn"/>
-      <DrawnBox box={reducer} look="hollow drawn"/>
-      <DrawnBox box={edge} look="hollow drawn"/>
+      <DrawnBox box={fetch}/>
+      <DrawnBox box={decode}/>
+      <DrawnBox box={trades}/>
+      <DrawnBox box={reducer}/>
+      <DrawnBox box={edge}/>
       <DrawnArrow from={edges.rightMiddle(fetch)} to={edges.leftMiddle(decode)}/>
       <DrawnArrow from={edges.rightMiddle(decode)} to={edges.leftMiddle(trades)}/>
       <DrawnArrow from={edges.rightMiddle(trades)} to={edges.leftMiddle(reducer)}/>
