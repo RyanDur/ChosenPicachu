@@ -12,7 +12,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
       'The arrangement the store holds: lookback, trades, buys, sells, volume, vwap, change');
   });
 
-  test('tells what the frame’s table measured at the grab, in whole pixels', async ({page}) => {
+  test('tells what the frame’s table measured at the grab, in whole pixels', {tag: '@webkit'}, async ({page}) => {
     const table = await tableWorlds.opened(page, tableWorlds.columnPart);
     const frameStart = await boxOf(tableWorlds.columnFrame(page).vanillaView);
     const shown = await boxOf(tableWorlds.columnFrame(page).vanillaTable);
@@ -25,7 +25,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
       `Measured at the grab: the table starts ${Math.round(shown.x - frameStart.x)}px from the left, and its columns are ${widths.join(', ')}px wide. The drag takes no more measurements.`);
   });
 
-  test('tells the arrangement the store holds and the move report once a header is carried past its neighbor', async ({page}) => {
+  test('tells the arrangement the store holds and the move report once a header is carried past its neighbor', {tag: '@webkit'}, async ({page}) => {
     const table = await tableWorlds.opened(page, tableWorlds.columnPart);
     const hold = await table.holdColumn('trades');
 

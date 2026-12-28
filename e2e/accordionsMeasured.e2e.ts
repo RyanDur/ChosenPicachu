@@ -1,11 +1,7 @@
 import {expect, type Page} from '@playwright/test';
 import {accordions, assertionPatience, boxOf, type Build, type Part, pillSwitch, siteFrame} from './__test_support';
-import {test} from './__test_support/accordionsJourney';
+import {test} from './__test_support/journey';
 import {foldJourneys} from './__test_support/foldJourneys';
-
-// WebKit stopped starting page.goto after about 90 navigations of these journeys mixed with the tab's others in one
-// worker
-test.use({workerOfItsOwn: 'the measured folds'});
 
 const layoutRounding = 1;
 

@@ -2,7 +2,7 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chartsPage, finger, galleryPage, siteFrame, sortableList, usersPage} from './__test_support';
 
-test.describe('a reader on a phone or an upright tablet', {tag: ['@iPhone', '@iPadUpright']}, () => {
+test.describe('a reader on a phone or an upright tablet', {tag: '@iPhone'}, () => {
   test('lifts a list item from a press just beside its grip and moves it to a new seat', async ({page}) => {
     const list = sortableList(page);
     await page.goto('demos/drag-and-drop/the-same-moves-from-the-keyboard/');

@@ -20,7 +20,7 @@ test('a player who holds an arrow in the starting time reaches the most it takes
   await expect.poll(() => timeInTheAddress(page)).toBe('180');
 });
 
-test('a player who types a time and starts at once finds that time when they go back', async ({page}) => {
+test('a player who types a time and starts at once finds that time when they go back', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await opensTheClock(page);
 
   await chessDashboard.startingTime(page).fill('10');
@@ -75,7 +75,7 @@ test('a player who leaves the seconds added after a stray letter finds the secon
   await expect(chessDashboard.secondsAdded(page)).toHaveValue('5');
 });
 
-test('a player cannot open the clock before the script arrives, so no time they type is lost', async ({page}) => {
+test('a player cannot open the clock before the script arrives, so no time they type is lost', {tag: '@serverRendered'}, async ({page}) => {
   const clock = chessDashboard.clockSetting(page);
   await hydration(page).holdBack('games/');
   await page.goto('games/');

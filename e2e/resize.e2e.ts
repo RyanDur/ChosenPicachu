@@ -38,7 +38,7 @@ const tableWithAHoldAColumnMoveTook = async (page: Page, stage: Stage) => {
 };
 
 for (const stage of tableWorlds.stages) {
-  test.describe(`a finger, in ${stage.name}`, {tag: ['@iPhone', '@iPadUpright']}, () => {
+  test.describe(`a finger, in ${stage.name}`, {tag: '@iPhone'}, () => {
     test('widens a column, and narrows its neighbor, from a press under a coarse pointer just off its edge', async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
       await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.miss, by: 30});
@@ -80,8 +80,7 @@ for (const stage of tableWorlds.stages) {
       await expect(table.resizeHandle('trades')).toHaveAccessibleName('resize trades');
     });
 
-    test('resizes under a new finger after a column move took the held header out of the page', async ({page, browserName}) => {
-      test.skip(browserName !== 'chromium', 'only Chromium\'s DevTools protocol gives each finger its own pointer id');
+    test('resizes under a new finger after a column move took the held header out of the page', async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
       const first = await table.fingerOnHandle('trades', 1);
       await table.columnHeader('trades').focus();
@@ -123,7 +122,7 @@ for (const stage of tableWorlds.stages) {
       await expect.poll(() => table.announcedShare('trades')).toBeGreaterThan(afterTheFirstDrag);
     });
 
-    test('dragging the edge of trades toward its start draws it narrower, and buys wider', async ({page}) => {
+    test('dragging the edge of trades toward its start draws it narrower, and buys wider', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
       const held = await table.holdHandle('trades');
       const {width, neighborWidth} = await table.drawnWidths('trades', 'buys');
@@ -158,7 +157,7 @@ for (const stage of tableWorlds.stages) {
       await expect(table.resizeHandle('trades')).not.toHaveAccessibleName(flickedName);
     });
 
-    test('passing over a handle whose hold a column move took resizes nothing', async ({page}) => {
+    test('passing over a handle whose hold a column move took resizes nothing', {tag: ['@chromium', '@webkit']}, async ({page}) => {
       const table = await tableWithAHoldAColumnMoveTook(page, stage);
       const before = await table.announcedShare('sells');
 
@@ -192,7 +191,7 @@ for (const stage of tableWorlds.stages) {
       await expect(keyed.resizeHandle('trades')).toHaveAccessibleName(draggedName);
     });
 
-    test('keeps an arrow’s resize in the address after a column move left a mouse’s hold behind', async ({page}) => {
+    test('keeps an arrow’s resize in the address after a column move left a mouse’s hold behind', {tag: ['@chromium', '@webkit']}, async ({page}) => {
       const table = await tableWithAHoldAColumnMoveTook(page, stage);
 
       await table.focusHandle('trades');

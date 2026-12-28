@@ -22,7 +22,7 @@ test('a reader picks a tutorial from the tables tab, and Back and Forward step t
 test.describe('a reader with script turned off', () => {
   test.use({javaScriptEnabled: false});
 
-  test('picks a tutorial from the tables tab and reads it whole', async ({page}) => {
+  test('picks a tutorial from the tables tab and reads it whole', {tag: '@serverRendered'}, async ({page}) => {
     const {tutorials, partLink} = tablesDemo(page);
     await page.goto('demos/tables/');
 

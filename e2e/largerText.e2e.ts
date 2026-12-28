@@ -6,10 +6,8 @@ import {pages} from './pages';
 
 test.use({
   launchOptions: [({browserName}, use, {project}) =>
-    use(readersText.setTo(24, {browserName, headless: project.use.headless ?? true}).orElse({})), {scope: 'worker'}]
+    use(readersText.setTo(24, {browserName, headless: project.use.headless ?? true})), {scope: 'worker'}]
 });
-
-test.skip(({browserName}) => browserName === 'webkit', readersText.webKitSkipReason);
 
 const smallPhone = {width: 240, height: 500};
 const smallPhoneSideways = {width: 480, height: 240};
@@ -32,7 +30,7 @@ for (const {name, path} of pages) {
   });
 }
 
-test('a reader whose browser text is half again as large taps the message box in Feedback on a small phone and writes in it', {tag: '@iPhone'}, async ({page}) => {
+test('a reader whose browser text is half again as large taps the message box in Feedback on a small phone and writes in it', {tag: ['@iPhone', '@firefox']}, async ({page}) => {
   await github.answers(page);
   const feedback = feedbackOn(page);
   await page.setViewportSize({width: 240, height: 568});
@@ -61,7 +59,7 @@ test('a reader whose browser text is half again as large has Send in view as Fee
   await expect(feedback.send).toBeInViewport({ratio: 1});
 });
 
-test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone, and sends a note', async ({page}) => {
+test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone, and sends a note', {tag: '@firefox'}, async ({page}) => {
   await github.answers(page);
   const feedback = feedbackOn(page);
   await page.setViewportSize({width: 240, height: 568});

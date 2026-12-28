@@ -78,7 +78,7 @@ test('two players who start a game read that White is to move', async ({page}) =
   await expect(chessGame.saysInTheGame(page, /^White to move$/)).toBeVisible();
 });
 
-test('two players read that the turn passes to Black once White moves', async ({page}) => {
+test('two players read that the turn passes to Black once White moves', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await openAChessGame(page);
 
   await whiteMovesAPawn(page);
@@ -327,7 +327,7 @@ test.describe('a move in words', () => {
     await expect(chessGame.readsInTheGame(page, inWords)).toBeVisible();
   });
 
-  test('a player who taps a move on a phone reads it in words until they tap elsewhere', {tag: '@iPhone'}, async ({page}) => {
+  test('a player who taps a move on a phone reads it in words until they tap elsewhere', {tag: ['@iPhone', '@webkit']}, async ({page}) => {
     await afterAKnightMove(page);
     await chessGame.moveScored(page, 'knight to f3').tap();
     await expect(chessGame.readsInTheGame(page, inWords)).toBeVisible();

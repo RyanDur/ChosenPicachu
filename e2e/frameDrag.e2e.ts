@@ -75,7 +75,7 @@ for (const stage of tableWorlds.stages) {
 }
 
 for (const stage of tableWorlds.stages) {
-  test(`a column dragged across the table selects no text, in ${stage.name}`, async ({page}) => {
+  test(`a column dragged across the table selects no text, in ${stage.name}`, {tag: ['@chromium', '@webkit']}, async ({page}) => {
     const trades = await tableWorlds.opened(page, stage);
 
     await trades.dragColumnPast('trades', 'vwap');
@@ -87,11 +87,9 @@ for (const stage of tableWorlds.stages) {
 
 const aFingerCarriesTheColumn = async (
   page: Page,
-  browserName: string,
   stage: Stage,
   from: FingerPress
 ): Promise<void> => {
-  test.skip(browserName !== 'chromium', 'only Chromium\'s DevTools protocol moves a finger through a drag');
   const trades = await tableWorlds.opened(page, stage);
 
   await trades.fingerDragColumn('trades', {by: 240, from});
@@ -99,17 +97,17 @@ const aFingerCarriesTheColumn = async (
   await expect.poll(async () => (await trades.columnOrder()).indexOf('trades')).toBeGreaterThan(1);
 };
 
-test.describe('a reader on a phone or an iPad held upright', {tag: ['@iPhone', '@iPadUpright']}, () => {
+test.describe('a reader on a phone or an iPad held upright', {tag: '@iPhone'}, () => {
   for (const stage of tableWorlds.stages) {
-    test(`a finger pressed on a column's name carries it to a new seat, in ${stage.name}`, ({page, browserName}) =>
-      aFingerCarriesTheColumn(page, browserName, stage, 'name'));
+    test(`a finger pressed on a column's name carries it to a new seat, in ${stage.name}`, ({page}) =>
+      aFingerCarriesTheColumn(page, stage, 'name'));
   }
 });
 
 test.describe('a reader on a phone', {tag: '@iPhone'}, () => {
   for (const stage of tableWorlds.stages) {
-    test(`a finger pressed on a column's middle carries it to a new seat, in ${stage.name}`, ({page, browserName}) =>
-      aFingerCarriesTheColumn(page, browserName, stage, 'middle'));
+    test(`a finger pressed on a column's middle carries it to a new seat, in ${stage.name}`, ({page}) =>
+      aFingerCarriesTheColumn(page, stage, 'middle'));
   }
 
   for (const stage of tableWorlds.stages) {

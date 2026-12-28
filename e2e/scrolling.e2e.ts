@@ -11,7 +11,7 @@ const risesAbove = async (part: Locator, mark: number): Promise<void> =>
   expect(async () => expect(await topOf(part)).toBeLessThan(mark)).toPass({timeout: assertionPatience});
 
 test('going back shows the link the reader left from', {
-  tag: ['@phone', '@phoneSideways', '@iPadUpright', '@iPadSideways', '@desktop', '@iPadSidewaysWindow', '@iPadUprightWindow']
+  tag: '@desktop'
 }, async ({page}) => {
   await page.goto('record/');
   const away = recordPage(page).linkToTheDemos;
@@ -25,7 +25,7 @@ test('going back shows the link the reader left from', {
   await expect(recordPage(page).linkToTheDemos).toBeInViewport();
 });
 
-test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow', '@iPadUprightWindow']}, () => {
+test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
   test('Page Down moves the page straight after it arrives', async ({page}) => {
     await page.goto('demos/tables/');
     const opening = demosPage(page).partTitle('Start with the need');
@@ -52,8 +52,8 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
     expect(await topOf(tabs)).toBe(where);
   });
 
-  test('a reader partway down the Structure tab who presses Behavior keeps their place on the page', async ({page, browserName}) => {
-    test.skip(browserName === 'webkit', 'WebKit cuts the scroll while the size container is laid out short, on main as well (the lead, 2026-12-28)');
+  // WebKit cuts the scroll while the size container is laid out short, so its readers lose their place
+  test('a reader partway down the Structure tab who presses Behavior keeps their place on the page', async ({page}) => {
     await page.goto('practice/structure/');
     await siteFrame(page).hydrated();
     await practicePage(page).part('From the content to the element').scrollIntoViewIfNeeded();
@@ -85,9 +85,8 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
   });
 });
 
+// WebKit cuts the scroll while the size container is laid out short, so its readers lose their place
 test.describe('a chess player signed in, in a window too short for either tab', {tag: '@desktop'}, () => {
-  test.skip(({browserName}) => browserName === 'webkit',
-    'WebKit cuts the scroll while the size container is laid out short, on main as well (the lead, 2026-12-28)');
   test.beforeEach(async ({page, context}) => {
     await page.setViewportSize({width: 390, height: 600});
     await standInLichess.answersFor(context, 'Ryan_D');

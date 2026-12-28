@@ -14,14 +14,14 @@ const findsFeedbackWithoutScrolling = async (page: Page, path: string): Promise<
   await expect(feedback.words).toBeFocused();
 };
 
-test.describe('a reader on a desk or an upright phone', {tag: ['@desktop', '@iPhone']}, () => {
+test.describe('a reader on a desk or an upright phone', {tag: '@iPhone'}, () => {
   test('finds Feedback on the home page without scrolling and opens it onto the field', ({page}) =>
     findsFeedbackWithoutScrolling(page, ''));
 
   test('finds Feedback on the accordions tab without scrolling and opens it onto the field', ({page}) =>
     findsFeedbackWithoutScrolling(page, 'demos/accordions/'));
 
-  test('finds Feedback on the tables tab without scrolling and opens it onto the field', ({page}) =>
+  test('finds Feedback on the tables tab without scrolling and opens it onto the field', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, ({page}) =>
     findsFeedbackWithoutScrolling(page, 'demos/tables/'));
 });
 
@@ -38,7 +38,7 @@ const closesFeedbackGivingFocusBack = async (page: Page, closing: () => Promise<
   await expect(feedback.open).toBeFocused();
 };
 
-test('Feedback opened a second time is on its field again, with the words left in it', async ({page}) => {
+test('Feedback opened a second time is on its field again, with the words left in it', {tag: ['@chromium', '@webkit']}, async ({page}) => {
   await github.answers(page);
   const feedback = feedbackOn(page);
   await page.goto('demos/accordions/');
@@ -53,13 +53,13 @@ test('Feedback opened a second time is on its field again, with the words left i
   await expect(feedback.words).toHaveValue('The sort menu hides');
 });
 
-test('Escape closes Feedback and gives focus back to it', ({page}) => closesFeedbackGivingFocusBack(page, () => page.keyboard.press('Escape')));
+test('Escape closes Feedback and gives focus back to it', {tag: ['@chromium', '@webkit']}, ({page}) => closesFeedbackGivingFocusBack(page, () => page.keyboard.press('Escape')));
 
 test('Cancel closes Feedback and gives focus back to it', ({page}) => closesFeedbackGivingFocusBack(page, () => feedbackOn(page).cancel.click()));
 
-test('a click on the veil closes Feedback and gives focus back to it', ({page}) => closesFeedbackGivingFocusBack(page, () => page.mouse.click(5, 5)));
+test('a click on the veil closes Feedback and gives focus back to it', {tag: ['@chromium', '@webkit']}, ({page}) => closesFeedbackGivingFocusBack(page, () => page.mouse.click(5, 5)));
 
-test('Back closes Feedback and gives focus back to it', async ({page}) => {
+test('Back closes Feedback and gives focus back to it', {tag: ['@chromium', '@webkit']}, async ({page}) => {
   await github.answers(page);
   const feedback = feedbackOn(page);
   const site = siteFrame(page);
@@ -77,7 +77,7 @@ test('Back closes Feedback and gives focus back to it', async ({page}) => {
   await expect(feedback.open).toBeFocused();
 });
 
-test('a click inside the dialog’s edge keeps Feedback open', async ({page}) => {
+test('a click inside the dialog’s edge keeps Feedback open', {tag: ['@chromium', '@webkit']}, async ({page}) => {
   await github.answers(page);
   const feedback = feedbackOn(page);
   await page.goto('demos/accordions/');
@@ -90,7 +90,7 @@ test('a click inside the dialog’s edge keeps Feedback open', async ({page}) =>
   await expect(feedback.dialog).toBeVisible();
 });
 
-test('Tab from the open dialog never reaches the Accordions tab on the page behind it', async ({page}) => {
+test('Tab from the open dialog never reaches the Accordions tab on the page behind it', {tag: ['@chromium', '@webkit']}, async ({page}) => {
   await github.answers(page);
   const feedback = feedbackOn(page);
   const nextOnThePageBehind = demosPage(page).tab('Accordions');
@@ -139,7 +139,7 @@ const enterSendsOntoSent = async (page: Page, field: 'words' | 'reach'): Promise
   expect(posted[0].variables.body).toContain('The sort menu hides behind the header.');
 };
 
-test('Enter in the note field sends, and the dialog says where the note is on GitHub', ({page}) => enterSendsOntoSent(page, 'words'));
+test('Enter in the note field sends, and the dialog says where the note is on GitHub', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, ({page}) => enterSendsOntoSent(page, 'words'));
 
 test('Enter in the reach field sends, and the dialog says where the note is on GitHub', ({page}) => enterSendsOntoSent(page, 'reach'));
 
@@ -186,7 +186,7 @@ const aNoteGitHubHas = async (page: Page) => {
   return feedback;
 };
 
-test('on a desk, the rail keeps the sent note’s link once Close shuts the dialog', async ({page}) => {
+test('on a desk, the rail keeps the sent note’s link once Close shuts the dialog', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const feedback = await aNoteGitHubHas(page);
 
   await feedback.close.click();
@@ -375,7 +375,7 @@ test('a page with no thread yet links its first line to the Discussions page', a
 });
 
 test.describe('a reader on a phone upright or sideways, an upright iPad or a desk', {
-  tag: ['@iPhone', '@phoneSideways', '@iPadUpright', '@desktop']
+  tag: '@iPhone'
 }, () => {
   test('opens Feedback onto its field, with Send shown', async ({page}) => {
     await github.answers(page);

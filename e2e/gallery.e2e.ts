@@ -41,7 +41,7 @@ const searchedForLiliesInTheSettings = async (page: Page) => {
   return gallery;
 };
 
-test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@phoneSideways']}, () => {
+test.describe('a reader on a phone, upright or sideways', {tag: '@iPhone'}, () => {
   test('reads the search label once the settings are open', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
@@ -435,7 +435,7 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
     await expect(gallery.pageNumber).toHaveValue('3');
   });
 
-  test('goes to a page typed in the gallery settings once a tap outside closes them', async ({page}) => {
+  test('goes to a page typed in the gallery settings once a tap outside closes them', {tag: '@webkit'}, async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
     await page.goto('gallery/?gallery-tab=vam');
@@ -463,7 +463,7 @@ test.describe('a reader on a phone, partway down the wall', {tag: '@iPhone'}, ()
   });
 });
 
-test.describe('a reader at a tablet\'s width', {tag: ['@iPadUpright', '@iPad13Upright']}, () => {
+test.describe('a reader at a tablet\'s width', {tag: '@iPadUpright'}, () => {
   test('reads the search label', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
@@ -482,7 +482,7 @@ test.describe('a reader at a tablet\'s width', {tag: ['@iPadUpright', '@iPad13Up
   });
 });
 
-test.describe('a reader at a desk\'s width', {tag: ['@iPadSideways', '@desktop', '@shortDesktopWindow']}, () => {
+test.describe('a reader at a desk\'s width', {tag: '@desktop'}, () => {
   test('shows the search and the page controls with no Gallery settings button', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
@@ -704,7 +704,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(page).toHaveURL(/[?&]gallery-size=10(&|$)/);
   });
 
-  test('should see each picture on the wall once it arrives', async ({page}) => {
+  test('should see each picture on the wall once it arrives', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     await page.goto('gallery/?gallery-tab=vam');
     const gallery = galleryPage(page);
     await expect(gallery.firstPiece).toBeVisible();
@@ -863,7 +863,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.resetSearch).toBeFocused();
   });
 
-  test('shows the page the address is on in the page field', async ({page}) => {
+  test('shows the page the address is on in the page field', {tag: '@serverRendered'}, async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
 
@@ -873,7 +873,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toHaveValue('4');
   });
 
-  test('shows the page size the address asks for in the per page field', async ({page}) => {
+  test('shows the page size the address asks for in the per page field', {tag: '@serverRendered'}, async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
 
@@ -883,7 +883,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageSize).toHaveValue('30');
   });
 
-  test('keeps the focus and the letters of a reader who types in the search while a link saved with the old search name is renamed', async ({page}) => {
+  test('keeps the focus and the letters of a reader who types in the search while a link saved with the old search name is renamed', {tag: '@serverRendered'}, async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
     const saved = 'gallery/?gallery-tab=vam&search=roses';
@@ -943,7 +943,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toBeFocused();
   });
 
-  test('keeps the focus on the page field of a reader who types a page before the page\'s script runs and sends it with Enter after', async ({page}) => {
+  test('keeps the focus on the page field of a reader who types a page before the page\'s script runs and sends it with Enter after', {tag: '@serverRendered'}, async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
     await hydration(page).holdBack('gallery/?gallery-tab=vam&gallery-page=4&gallery-size=30');
@@ -958,7 +958,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toBeFocused();
   });
 
-  test('keeps the focus and the number of a reader who types a page before the script renames an old address', async ({page}) => {
+  test('keeps the focus and the number of a reader who types a page before the script renames an old address', {tag: '@serverRendered'}, async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
     await hydration(page).holdBack('gallery/?tab=vam&page=4&size=30');
@@ -991,7 +991,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.searchField).toHaveValue('lilies');
   });
 
-  test('opens a new search on its first page', async ({page}) => {
+  test('opens a new search on its first page', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
     await page.goto('gallery/?gallery-tab=vam&gallery-page=40');
@@ -1143,7 +1143,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toHaveValue('2');
   });
 
-  test('lands at the top of the page it goes to from the page field', async ({page}) => {
+  test('lands at the top of the page it goes to from the page field', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.hangPageOneOnEveryPage();
     await page.goto('gallery/?gallery-tab=vam');

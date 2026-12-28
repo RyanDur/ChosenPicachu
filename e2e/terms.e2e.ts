@@ -34,7 +34,7 @@ test.describe('with a definition open', {tag: '@iPhone'}, () => {
     return term;
   };
 
-  test('a second tap on the term leaves its definition open', async ({page}) => {
+  test('a second tap on the term leaves its definition open', {tag: ['@firefox', '@webkit']}, async ({page}) => {
     await page.clock.install();
     const {word, definition} = await opened(page);
 
@@ -45,7 +45,7 @@ test.describe('with a definition open', {tag: '@iPhone'}, () => {
     await expect(definition).toBeVisible();
   });
 
-  test('a tap on the page closes it', async ({page}) => {
+  test('a tap on the page closes it', {tag: ['@firefox', '@webkit']}, async ({page}) => {
     const {definition} = await opened(page);
 
     await terms(page).elsewhere.tap();
@@ -65,7 +65,7 @@ test.describe('with a definition open', {tag: '@iPhone'}, () => {
 });
 
 test.describe('opening a definition', {tag: '@desktop'}, () => {
-  test('a mouse resting on a term opens its definition, and leaving it closes it', async ({page}) => {
+  test('a mouse resting on a term opens its definition, and leaving it closes it', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
     const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
 

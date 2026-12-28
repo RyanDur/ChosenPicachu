@@ -43,7 +43,7 @@ test('a reader at the end of the buckets part follows its foot on to the workspa
   await expect(chartsPage(page).region('A desk of charts, kept in the address')).toBeVisible();
 });
 
-test('a reader on a busy machine follows the buckets part’s foot on to the workspace while trades still arrive, and the workspace is drawn as the address changes', async ({page}) => {
+test('a reader on a busy machine follows the buckets part’s foot on to the workspace while trades still arrive, and the workspace is drawn as the address changes', {tag: '@webkit'}, async ({page}) => {
   await busyMachine(page);
   await page.goto('demos/charts/group-trades-into-buckets/');
   await siteFrame(page).hydrated();
@@ -54,7 +54,7 @@ test('a reader on a busy machine follows the buckets part’s foot on to the wor
   await expect(chartsPage(page).region('The workspace')).toContainText('Charts · part 5 of 5', {timeout: 3000});
 });
 
-test('a reader opens the candles doorway on the workspace onto the first part building candles, and comes back to the desk they left', async ({page}) => {
+test('a reader opens the candles doorway on the workspace onto the first part building candles, and comes back to the desk they left', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
   await siteFrame(page).hydrated();
 

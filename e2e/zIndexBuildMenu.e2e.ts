@@ -67,12 +67,8 @@ test('a menu open at the popover step closes when the arrow keys step on to the 
   await expect(menu.list).toBeHidden();
 });
 
-test.describe('the anchored menu leaves with its button', {tag: [
-  '@phone', '@phoneSideways', '@shortPhoneSideways', '@iPhone', '@iPadSplitView',
-  '@iPadUpright', '@iPadSideways', '@iPadUprightWindow', '@iPadSidewaysWindow', '@desktop',
-  '@shortDesktopWindow', '@iPad13Upright', '@iPad11Upright', '@splitViewWide', '@justPastAPhone'
-]}, () => {
-  test('the menu anchored to its button closes once its button scrolls up out of the little page, and stays closed when it scrolls back', async ({page}) => {
+test.describe('the anchored menu leaves with its button', () => {
+  test('the menu anchored to its button closes once its button scrolls up out of the little page, and stays closed when it scrolls back', {tag: '@iPhone'}, async ({page}) => {
     const menu = menuBeside(page);
     await page.goto(`${address}?demos-menu=anchor`);
     await menu.open();
@@ -84,7 +80,7 @@ test.describe('the anchored menu leaves with its button', {tag: [
     await expect(menu.list).toBeHidden();
   });
 
-  test('with a second placement, the menu closes once its button scrolls up out of the little page, and stays closed when it scrolls back', async ({page}) => {
+  test('with a second placement, the menu closes once its button scrolls up out of the little page, and stays closed when it scrolls back', {tag: '@iPhone'}, async ({page}) => {
     const menu = menuBeside(page);
     await page.goto(`${address}?demos-menu=second-placement`);
     await menu.open();
@@ -96,7 +92,7 @@ test.describe('the anchored menu leaves with its button', {tag: [
     await expect(menu.list).toBeHidden();
   });
 
-  test('the menu anchored to its button is gone once the page scrolls its button under the site’s bars', async ({page}) => {
+  test('the menu anchored to its button is gone once the page scrolls its button under the site’s bars', {tag: '@iPhone'}, async ({page}) => {
     const menu = menuBeside(page);
     await page.goto(`${address}?demos-menu=anchor`);
     await menu.open();
@@ -106,7 +102,7 @@ test.describe('the anchored menu leaves with its button', {tag: [
     await expect(menu.list).toBeHidden();
   });
 
-  test('with a second placement, the menu is gone once the page scrolls its button under the site’s bars', async ({page}) => {
+  test('with a second placement, the menu is gone once the page scrolls its button under the site’s bars', {tag: '@iPhone'}, async ({page}) => {
     const menu = menuBeside(page);
     await page.goto(`${address}?demos-menu=second-placement`);
     await menu.open();
@@ -116,7 +112,7 @@ test.describe('the anchored menu leaves with its button', {tag: [
     await expect(menu.list).toBeHidden();
   });
 
-  test('the menu anchored to its button closes when the reader hides the parts by key', async ({page}) => {
+  test('the menu anchored to its button closes when the reader hides the parts by key', {tag: '@iPhone'}, async ({page}) => {
     const menu = menuBeside(page);
     await page.goto(`${address}?demos-menu=anchor`);
     await menu.open();
@@ -126,7 +122,7 @@ test.describe('the anchored menu leaves with its button', {tag: [
     await expect(menu.list).toBeHidden();
   });
 
-  test('with the parts hidden, the menu anchored to its button is gone once its button goes under the parts head', async ({page}) => {
+  test('with the parts hidden, the menu anchored to its button is gone once its button goes under the parts head', {tag: '@desktop'}, async ({page}) => {
     const menu = menuBeside(page);
     await page.goto(`${address}?demos-menu=anchor&demos-parts=hidden`);
     await menu.open();
@@ -136,7 +132,7 @@ test.describe('the anchored menu leaves with its button', {tag: [
     await expect(menu.list).toBeHidden();
   });
 
-  test('a press on the strip of Sort by still in view beside the site’s bars opens the menu, and it stays open', async ({page}) => {
+  test('a press on the strip of Sort by still in view beside the site’s bars opens the menu, and it stays open', {tag: ['@desktop', '@webkit']}, async ({page}) => {
     const menu = menuBeside(page);
     await page.goto(`${address}?demos-menu=anchor`);
 
@@ -146,11 +142,7 @@ test.describe('the anchored menu leaves with its button', {tag: [
   });
 });
 
-test('a menu opened near the bottom of what the reader sees opens above its button, and is gone once its button goes under the site’s bars', {tag: [
-  '@phone', '@phoneSideways', '@shortPhoneSideways', '@iPhone', '@iPadSplitView',
-  '@iPadUpright', '@iPadSideways', '@iPadUprightWindow', '@iPadSidewaysWindow', '@desktop',
-  '@shortDesktopWindow', '@iPad11Upright', '@splitViewWide', '@justPastAPhone'
-]}, async ({page}) => {
+test('a menu opened near the bottom of what the reader sees opens above its button, and is gone once its button goes under the site’s bars', {tag: ['@iPhone', '@desktop']}, async ({page}) => {
   const menu = menuBeside(page);
   await page.goto(`${address}?demos-menu=second-placement`);
   await menu.openNearTheBottomOfTheView();

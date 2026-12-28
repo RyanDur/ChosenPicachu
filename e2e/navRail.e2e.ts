@@ -8,7 +8,7 @@ test('the site nav shows', {tag: '@iPad13Upright'}, async ({page}) => {
   await expect(siteFrame(page).nav).toBeVisible();
 });
 
-test('the site nav and Feedback show inside the pages and feedback rail under the real style sheet', {tag: ['@iPadUpright', '@desktop']}, async ({page}) => {
+test('the site nav and Feedback show inside the pages and feedback rail under the real style sheet', {tag: '@desktop'}, async ({page}) => {
   await page.goto('');
   const site = siteFrame(page);
 

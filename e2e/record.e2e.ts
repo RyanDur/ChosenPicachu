@@ -2,7 +2,7 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {practicePage, pressTab, recordPage, siteFrame, tabsTo} from './__test_support';
 
-test('opening one fuller story closes the one that was open', async ({page}) => {
+test('opening one fuller story closes the one that was open', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const record = recordPage(page);
   await page.goto('record/');
   const first = record.timelineStory(1);
@@ -98,7 +98,7 @@ test('the concert\'s link to a moment inside a year of two lands on it again aft
   await expect(moment).toBeFocused();
 });
 
-test('a line in a story\'s list lands on that moment in the timeline below, with focus there', async ({page}) => {
+test('a line in a story\'s list lands on that moment in the timeline below, with focus there', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const record = recordPage(page);
   await page.goto('record/');
 

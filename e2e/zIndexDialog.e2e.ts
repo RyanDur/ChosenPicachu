@@ -16,7 +16,7 @@ const tabsWithoutReachingOpen = async (page: Page): Promise<void> => {
   await expect(exhibit.open).not.toBeFocused();
 };
 
-test.describe('with script turned off', () => {
+test.describe('with script turned off', {tag: '@serverRendered'}, () => {
   test.use({javaScriptEnabled: false});
 
   test('a press on Delete card opens the dialog as a modal from the HTML alone, in the middle of the window', async ({page}) => {
@@ -37,7 +37,7 @@ test.describe('with script turned off', () => {
   });
 });
 
-test('the Tab key goes from the little page to Delete card', async ({page}) => {
+test('the Tab key goes from the little page to Delete card', {tag: '@webkit'}, async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
 

@@ -24,7 +24,7 @@ test('a new person cannot be added without a first name', async ({page}) => {
   await expect(users.rowsNamed(ada.lastName)).toHaveCount(0);
 });
 
-test('a person added on the users page still stands in the roster after leaving and coming back', async ({page}) => {
+test('a person added on the users page still stands in the roster after leaving and coming back', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
   await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
@@ -94,7 +94,7 @@ const rosterOf = async (page: Page) => {
   return roster;
 };
 
-test('the arrow keys on home city\'s resize handle in the roster draw it narrower, and age wider', {tag: '@desktop'}, async ({page}) => {
+test('the arrow keys on home city\'s resize handle in the roster draw it narrower, and age wider', {tag: ['@desktop', '@webkit']}, async ({page}) => {
   const roster = await rosterOf(page);
   await roster.focusHandle('home-city');
   const {width, neighborWidth} = await roster.drawnWidths('Home City', 'Age');
@@ -105,7 +105,7 @@ test('the arrow keys on home city\'s resize handle in the roster draw it narrowe
   await expect.poll(() => roster.drawnWidth('Age')).toBeGreaterThan(neighborWidth);
 });
 
-test('dragging home city\'s resize handle in the roster draws it narrower, and age wider', {tag: '@desktop'}, async ({page}) => {
+test('dragging home city\'s resize handle in the roster draws it narrower, and age wider', {tag: ['@desktop', '@webkit']}, async ({page}) => {
   const roster = await rosterOf(page);
   const held = await roster.holdHandle('home-city');
   const {width, neighborWidth} = await roster.drawnWidths('Home City', 'Age');
@@ -117,7 +117,7 @@ test('dragging home city\'s resize handle in the roster draws it narrower, and a
   await expect.poll(() => roster.drawnWidth('Age')).toBeGreaterThan(neighborWidth);
 });
 
-test('following View in a row\'s actions closes the actions and shows that person in the form', async ({page}) => {
+test('following View in a row\'s actions closes the actions and shows that person in the form', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
   await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
@@ -220,7 +220,7 @@ const aFingerLandsOnTheStateChoice = async (page: Page, end: 'start' | 'end'): P
   await expect(users.homeState).toBeFocused();
 };
 
-test.describe('a reader on an iPhone or an iPad in split view', {tag: ['@iPhone', '@iPadSplitView']}, () => {
+test.describe('a reader on an iPhone or an iPad in split view', {tag: '@iPhone'}, () => {
   test('scrolling the roster sideways reaches its last column', async ({page}) => {
     const users = usersPage(page);
     await page.goto('users');
@@ -251,8 +251,7 @@ test.describe('when the browser allows no service workers', () => {
   });
 });
 
-test('a users page reloaded past its worker is taken back by it', async ({page, browserName}) => {
-  test.skip(browserName !== 'chromium', 'only Chromium offers a reload that leaves the page uncontrolled while its worker stays active, so Firefox and WebKit hold no pin for the reclaim');
+test('a users page reloaded past its worker is taken back by it', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
   await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
@@ -262,8 +261,7 @@ test('a users page reloaded past its worker is taken back by it', async ({page, 
   await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
 });
 
-test('the users page gives up on a worker script that never answers and says the users server could not be reached', async ({page, browserName}) => {
-  test.skip(browserName !== 'webkit', 'only WebKit lets a route hold a worker script unanswered, so Chromium and Firefox hold no pin for the deadline on registration');
+test('the users page gives up on a worker script that never answers and says the users server could not be reached', {tag: '@webkit'}, async ({page}) => {
   await page.route(`**/${usersServer.script}`, () => new Promise(() => undefined));
 
   await page.goto('users', {waitUntil: 'commit'});

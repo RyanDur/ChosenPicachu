@@ -92,7 +92,7 @@ const reloadReturnsTheReader = async (
 
 test('a reload returns the reader to where they were on the page', ({page}) => reloadReturnsTheReader(page));
 
-test('a reload whose style sheet arrives late returns the reader to where they were on the page', ({page}) =>
+test('a reload whose style sheet arrives late returns the reader to where they were on the page', {tag: '@webkit'}, ({page}) =>
   reloadReturnsTheReader(page, siteFrame(page).styleSheetArrivesLate));
 
 const opensAtTheSlideInStep = async (page: Page): Promise<void> => {

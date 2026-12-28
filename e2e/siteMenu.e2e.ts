@@ -5,7 +5,7 @@ import {devices, feedbackOn, scrolling, siteFrame, tabsTo} from './__test_suppor
 const pages = ['Home', 'Record', 'Practice', 'Demos', 'Users', 'Gallery', 'Games', 'Repo'];
 
 test.describe('the site menu', {tag: '@iPhone'}, () => {
-  test('opens on the page’s title, with the site menu in reach and the site’s pages out of sight', async ({page}) => {
+  test('opens on the page’s title, with the site menu in reach and the site’s pages out of sight', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     await page.goto('record/');
 
     await expect(siteFrame(page).title).toHaveText('The record');
@@ -13,7 +13,7 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
     await expect(siteFrame(page).nav).toBeHidden();
   });
 
-  test('the site menu shows the eight pages in order, with the page the reader is on marked', async ({page}) => {
+  test('the site menu shows the eight pages in order, with the page the reader is on marked', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     await page.goto('users/');
     await siteFrame(page).hydrated();
 
@@ -33,7 +33,7 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
     await expect(siteFrame(page).railLink('Users')).toHaveAttribute('aria-current', 'page');
   });
 
-  test('choosing Demos opens it, and the site menu then marks Demos', async ({page}) => {
+  test('choosing Demos opens it, and the site menu then marks Demos', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     await page.goto('');
     await siteFrame(page).hydrated();
     await siteFrame(page).menu.tap();
@@ -76,7 +76,7 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
     await expect(siteFrame(page).nav).toBeHidden();
   });
 
-  test('choosing a page in the site menu opens it and closes the menu', async ({page}) => {
+  test('choosing a page in the site menu opens it and closes the menu', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     await page.goto('');
     await siteFrame(page).hydrated();
     await siteFrame(page).menu.tap();
@@ -170,7 +170,7 @@ test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () =
     await expect(record).toBeVisible();
   });
 
-  test('finds the site menu closed once the view is a phone’s width again, though it was opened before the script took over', async ({page}) => {
+  test('finds the site menu closed once the view is a phone’s width again, though it was opened before the script took over', {tag: '@serverRendered'}, async ({page}) => {
     const site = siteFrame(page);
     const script = await opensTheMenuBeforeTheScript(page);
     script.takesOver();

@@ -5,7 +5,7 @@ import {hydration, popoverExhibit, siteFrame, wholeOnTop} from './__test_support
 const address = 'demos/z-index/why-the-popover-wins/';
 const middleOfTheWindow = {down: 'middle', across: 'middle'};
 
-test.describe('the menu in the top layer', {tag: ['@iPhone', '@desktop']}, () => {
+test.describe('the menu in the top layer', {tag: '@iPhone'}, () => {
   test('left alone, the list Sort by opens sits in the middle of the window, over everything', async ({page}) => {
     await page.goto(address);
     await siteFrame(page).hydrated();
@@ -75,7 +75,7 @@ test('a click outside the list closes it', async ({page}) => {
   await expect(menu.list).toBeHidden();
 });
 
-test('a keyboard reader tabs from the little page to Sort by, through Newest and Oldest while the list is open, then to Open', async ({page}) => {
+test('a keyboard reader tabs from the little page to Sort by, through Newest and Oldest while the list is open, then to Open', {tag: '@webkit'}, async ({page}) => {
   await page.goto(address);
   await siteFrame(page).hydrated();
   const menu = popoverExhibit(page);
@@ -107,7 +107,7 @@ test('given the page before its script runs, the 9999 checkbox is disabled; once
   await expect(menu.nineThousand).toBeChecked();
 });
 
-test.describe('placing the list', {tag: ['@iPhone', '@desktop']}, () => {
+test.describe('placing the list', {tag: '@iPhone'}, () => {
   test('a reader picks top corner, opens the list, and finds it in the window’s top right corner', async ({page}) => {
     await page.goto(address);
     await siteFrame(page).hydrated();

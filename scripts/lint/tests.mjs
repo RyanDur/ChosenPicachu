@@ -109,7 +109,7 @@ const devicesAreProjects = {
   })
 };
 
-const deviceTags = new Set(Object.keys(devices).map(device => `@${device}`));
+const runTags = new Set([...Object.keys(devices), 'chromium', 'firefox', 'webkit', 'serverRendered'].map(run => `@${run}`));
 
 /**
  * @param {any} options
@@ -163,14 +163,14 @@ const titleOf = title => {
 };
 
 /** @type {import('eslint').Rule.RuleModule} */
-const tagsAreDevices = {
+const tagsNameARun = {
   meta: {
     type: 'problem',
     messages: {
-      unknown: 'a journey\'s tag names a device in e2e/__test_support/devices.json; any other tag names no device, ' +
-        'so the journey never runs on the device it means',
-      unread: 'a journey\'s tag is a literal string, so the lint can check it names a device',
-      titled: 'a journey\'s title holds no @word; Playwright reads one as a tag, and only the tag option names a device'
+      unknown: 'a journey\'s tag names a device in e2e/__test_support/devices.json, an engine (@chromium, @firefox, @webkit) ' +
+        'or the site rendered by the server (@serverRendered); playwright.config.cjs runs nothing for any other tag',
+      unread: 'a journey\'s tag is a literal string, so the lint can check what it names',
+      titled: 'a journey\'s title holds no @word; Playwright reads one as a tag, and only the tag option names where a journey runs'
     }
   },
   create: context => ({
@@ -179,12 +179,48 @@ const tagsAreDevices = {
         context.report({node: title, messageId: 'titled'});
       }
     },
+    CallExpression: call => {
+      const [, options, body] = call.arguments;
+      if (is(body) && options.type !== 'ObjectExpression' && declaresATest(call)) context.report({node: options, messageId: 'unread'});
+    },
     'CallExpression > ObjectExpression.arguments': options => {
       if (not(declaresATest(options.parent))) return;
+      options.properties.filter(({type}) => type === 'SpreadElement')
+        .forEach(spread => context.report({node: spread, messageId: 'unread'}));
       tagsIn(options).forEach(tag => {
         if (not(isLiteralWords(tag))) context.report({node: maybe(tag).orElse(options), messageId: 'unread'});
-        else if (not(deviceTags.has(tag.value))) context.report({node: tag, messageId: 'unknown'});
+        else if (not(runTags.has(tag.value))) context.report({node: tag, messageId: 'unknown'});
       });
+    }
+  })
+};
+
+const skips = new Set(['skip', 'fixme']);
+
+/**
+ * @param {any} node
+ * @returns {boolean}
+ */
+const belongsToATest = node => {
+  const root = rootOf(node);
+  return root.type === 'CallExpression'
+    ? belongsToATest(root.callee)
+    : root.type === 'Identifier' && ['test', 'testInfo'].includes(root.name);
+};
+
+/** @type {import('eslint').Rule.RuleModule} */
+const noSkips = {
+  meta: {
+    type: 'problem',
+    messages: {
+      skipped: 'no journey is skipped: its tags name the engines and devices it runs on (.claude/rules/journeys.md)'
+    }
+  },
+  create: context => ({
+    'CallExpression > MemberExpression.callee': callee => {
+      if (skips.has(spelled(callee.property)) && belongsToATest(callee.object)) {
+        context.report({node: callee, messageId: 'skipped'});
+      }
     }
   })
 };
@@ -220,7 +256,8 @@ export const tests = {
     'no-double-of-ours': noDoubleOfOurs,
     'parameterized-for-drift': parameterizedForDrift,
     'devices-are-projects': devicesAreProjects,
-    'tags-are-devices': tagsAreDevices,
+    'tags-name-a-run': tagsNameARun,
+    'no-skips': noSkips,
     'through-page-objects': throughPageObjects
   }
 };

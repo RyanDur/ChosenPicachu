@@ -77,7 +77,7 @@ test('a reader of the still table in Vanilla whose market refuses after the tabl
   await expect(vanilla.refusal).toBeVisible();
 });
 
-test('a reader of the still table in Vanilla who asks for other numbers finds the first set in its cells', async ({page}) => {
+test('a reader of the still table in Vanilla who asks for other numbers finds the first set in its cells', {tag: '@webkit'}, async ({page}) => {
   await market(page).answers();
   await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
   await siteFrame(page).hydrated();
@@ -116,7 +116,7 @@ test('a reader of the still table in Vanilla whose market is still quiet is told
 });
 
 for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as const) {
-  test(`a reader of the still table in ${build}, its columns sized by what is in them, sees vwap move with the numbers`,
+  test(`a reader of the still table in ${build}, its columns sized by what is in them, sees vwap move with the numbers`, {tag: ['@chromium', '@webkit']},
     async ({page}) => {
       const still = stillTables[world](page);
       await still.open('sized');
@@ -143,7 +143,7 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
     });
 }
 
-test('a reader of the still table in Vanilla who changes its columns from sized to dealt sees vwap hold still',
+test('a reader of the still table in Vanilla who changes its columns from sized to dealt sees vwap hold still', {tag: '@webkit'},
   async ({page}) => {
     const still = stillTables.vanilla(page);
     await still.open('sized');
@@ -172,7 +172,7 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
     return still;
   };
 
-  test(`a reader of the still table in ${build} who presses a number reads what a screen reader says of it, and a link to it`,
+  test(`a reader of the still table in ${build} who presses a number reads what a screen reader says of it, and a link to it`, {tag: ['@chromium', '@webkit']},
     async ({page}) => {
       const still = stillTables[world](page);
       await still.open('sized');
@@ -198,7 +198,7 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
       await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: last 15 minutes, change, -$4.02');
     });
 
-  test(`a reader of the still table in ${build} whose arrow presses outrun the page still ends on the last one`,
+  test(`a reader of the still table in ${build} whose arrow presses outrun the page still ends on the last one`, {tag: ['@chromium', '@webkit']},
     async ({page}) => {
       const still = stillTables[world](page);
       await still.open('sized');
@@ -249,7 +249,7 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
       await expect(page).toHaveURL(/demos-pressed=five-minutes(,|%2C)vwap/);
     });
 
-  test(`a reader of the still table in ${build} who goes Back to an earlier number moves on from it with the arrow keys`,
+  test(`a reader of the still table in ${build} who goes Back to an earlier number moves on from it with the arrow keys`, {tag: ['@chromium', '@firefox']},
     async ({page}) => {
       const still = await pressedAnotherAfterChangingTheNumbers(page);
 
@@ -260,7 +260,7 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
       await expect(still.numberAt('last 15 minutes', 'vwap')).toBeFocused();
     });
 
-  test(`a reader of the still table in ${build} who goes Back to before they pressed a number is asked for one, and Tab reaches the first`,
+  test(`a reader of the still table in ${build} who goes Back to before they pressed a number is asked for one, and Tab reaches the first`, {tag: ['@chromium', '@firefox']},
     async ({page}) => {
       const still = stillTables[world](page);
       await still.open('sized');
@@ -276,7 +276,7 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
       await expect(still.numberAt('this minute', 'trades')).toBeFocused();
     });
 
-  test(`a reader who has left the still table in ${build} for a control outside it stays on that control on Back`,
+  test(`a reader who has left the still table in ${build} for a control outside it stays on that control on Back`, {tag: ['@chromium', '@firefox']},
     async ({page}) => {
       const still = await pressedAnotherAfterChangingTheNumbers(page);
       await still.otherNumbers.focus();

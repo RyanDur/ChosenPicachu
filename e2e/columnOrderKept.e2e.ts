@@ -25,7 +25,7 @@ test.describe('the part Move a column keeps the reader’s order in the address'
       ['lookback', 'vwap', 'trades', 'buys', 'sells', 'volume', 'change']);
   });
 
-  test('writes a move in the React world into the address', async ({page}) => {
+  test('writes a move in the React world into the address', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     const table = await tableWorlds.opened(page, tableWorlds.columnPartInReact);
     const hold = await table.holdColumn('trades');
 
@@ -45,7 +45,7 @@ test.describe('the part Move a column keeps the reader’s order in the address'
     await expect(page).toHaveURL(/[?&]demos-columns=buys,trades,sells,volume,vwap(&|$)/);
   });
 
-  test('keeps a copied link’s order in the address once the vanilla frame stands', async ({page}) => {
+  test('keeps a copied link’s order in the address once the vanilla frame stands', {tag: '@webkit'}, async ({page}) => {
     await tableWorlds.opened(page, {
       ...tableWorlds.columnPart,
       at: `${tableWorlds.columnPart.at}&${keptOrder}`
@@ -57,7 +57,7 @@ test.describe('the part Move a column keeps the reader’s order in the address'
   });
 
   for (const [world, part] of [['React', tableWorlds.columnPartInReact], ['vanilla', tableWorlds.columnPart]] as const) {
-    test(`takes a drag past four columns back in one Back in the ${world} world`, async ({page}) => {
+    test(`takes a drag past four columns back in one Back in the ${world} world`, {tag: ['@chromium', '@webkit']}, async ({page}) => {
       const table = await tableWorlds.opened(page, part);
       await table.dragColumnPast('trades', 'vwap');
       await columnHeaders.inOrder(part.holder(page),
@@ -70,7 +70,7 @@ test.describe('the part Move a column keeps the reader’s order in the address'
         ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
     });
 
-    test(`ends three quick key moves on the last, and Back takes the last one back, in the ${world} world`,
+    test(`ends three quick key moves on the last, and Back takes the last one back, in the ${world} world`, {tag: ['@chromium', '@webkit']},
       async ({page}) => {
         const table = await tableWorlds.opened(page, part);
 
@@ -88,7 +88,7 @@ test.describe('the part Move a column keeps the reader’s order in the address'
           ['lookback', 'buys', 'sells', 'trades', 'volume', 'vwap', 'change']);
       });
 
-    test(`takes a move and its quick undo back one at a time in the ${world} world`, async ({page}) => {
+    test(`takes a move and its quick undo back one at a time in the ${world} world`, {tag: ['@chromium', '@webkit']}, async ({page}) => {
       const table = await tableWorlds.opened(page, part);
 
       await table.moveColumnByKey('trades', 'ArrowRight');
@@ -128,7 +128,7 @@ test.describe('the part Move a column keeps the reader’s order in the address'
       await columnHeaders.inOrder(part.holder(page), ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
     });
 
-    test(`lets Back take the order while a column is held, and the release writes nothing, in the ${world} world`,
+    test(`lets Back take the order while a column is held, and the release writes nothing, in the ${world} world`, {tag: ['@chromium', '@webkit']},
       async ({page}) => {
         const table = await tableWorlds.opened(page, part);
         await table.moveColumnByKey('vwap', 'ArrowLeft');
@@ -159,7 +159,7 @@ test.describe('the part Move a column keeps the reader’s order in the address'
     });
   }
 
-  test('carries a moved order along the parts to the table that widens its columns', async ({page}) => {
+  test('carries a moved order along the parts to the table that widens its columns', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     const table = await tableWorlds.opened(page, tableWorlds.columnPartInReact);
     const hold = await table.holdColumn('trades');
     await hold.carryTo(table.columnHeader('buys'));

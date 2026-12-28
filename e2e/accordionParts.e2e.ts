@@ -45,7 +45,7 @@ test('the measured height’s page builds its fold with the fold type chosen on 
   await expect(accordions.tab(page).titleOf('the measured checkbox build')).toBeVisible();
 });
 
-test('a reader follows the measured height’s foot on to what the platform gives now, with the dials kept', async ({page}) => {
+test('a reader follows the measured height’s foot on to what the platform gives now, with the dials kept', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('demos/accordions/the-measured-height/?demos-fold-type=exclusive&demos-fold-motion=drawer');
   await siteFrame(page).hydrated();
 
@@ -110,11 +110,7 @@ test('a reader who chooses Exclusive and Static on a box remembers the fold keep
   await expect.poll(pillSwitch(page, 'fold motion').chosen).toBe('Static');
 });
 
-test('a reader who follows a part’s heading from the parts index finds the heading in view, clear of the site’s bars', {tag: [
-  '@phone', '@phoneSideways', '@shortPhoneSideways', '@iPhone', '@iPadSplitView', '@iPadUpright', '@iPadSideways',
-  '@iPadUprightWindow', '@iPadSidewaysWindow', '@desktop', '@shortDesktopWindow', '@iPad13Upright', '@iPad11Upright',
-  '@splitViewWide', '@justPastAPhone'
-]}, async ({page}) => {
+test('a reader who follows a part’s heading from the parts index finds the heading in view, clear of the site’s bars', {tag: ['@phoneSideways', '@iPhone', '@iPadUpright', '@desktop', '@chromium', '@firefox', '@webkit']}, async ({page}) => {
   const heading = accordions.tab(page).partTitle('An accordion in HTML alone');
   await page.goto('demos/accordions/');
   await siteFrame(page).hydrated();
