@@ -8,8 +8,6 @@ const handed = 'The order the read hands the table:';
 
 const tradersRows = 'this minute, last 5 minutes, last 15 minutes, this hour, session';
 const byVolumeDescending = 'this hour, session, this minute, last 5 minutes, last 15 minutes';
-const [react] = tableWorlds.menuPart;
-
 const openedOnTwoTrades = async (page: Page, stage: Stage) => {
   await market(page).answers();
   await market(page).keepsItsFeedQuiet();
@@ -20,7 +18,7 @@ const openedOnTwoTrades = async (page: Page, stage: Stage) => {
 
 test.describe('the part Order the rows by a measure, its table, in the react world', {tag: '@desktop'}, () => {
   test('puts the row with the most volume on top when the reader orders by volume, largest first', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    const table = await openedOnTwoTrades(page, react);
+    const table = await openedOnTwoTrades(page, tableWorlds.menuPartInReact);
 
     await table.sortBy('volume', 'descending');
 
@@ -178,8 +176,7 @@ test.describe('the part Order the rows by a measure in the vanilla world, past t
     await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
     await partFoot(page).link('Previous: 7. Move a row').click();
     await expect(partsPanel(page).partTitled('Move a row')).toBeVisible();
-    const [rowsMove] = tableWorlds.rowPart.filter(({name}) => name === 'vanilla');
-    const moving = dragSortTable(page, rowsMove.holder(page));
+    const moving = dragSortTable(page, tableWorlds.rowPartInVanilla.holder(page));
     const hold = await moving.holdRow(1);
     await hold.drop();
 
@@ -192,14 +189,12 @@ test.describe('the part Order the rows by a measure in the vanilla world, past t
 
 test.describe('the part Order the rows by a measure in the react world, past the part Move a row', {tag: '@desktop'}, () => {
   test('orders the rows by the address again after a row on Move a row is carried away and home', async ({page}) => {
-    const [react] = tableWorlds.menuPart;
-    const ordered = await openedOnTwoTrades(page, react);
+    const ordered = await openedOnTwoTrades(page, tableWorlds.menuPartInReact);
     await ordered.sortBy('volume', 'descending');
     await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
     await partFoot(page).link('Previous: 7. Move a row').click();
     await expect(partsPanel(page).partTitled('Move a row')).toBeVisible();
-    const [rowsMove] = tableWorlds.rowPart.filter(({name}) => name === 'react');
-    const moving = dragSortTable(page, rowsMove.holder(page));
+    const moving = dragSortTable(page, tableWorlds.rowPartInReact.holder(page));
     const hold = await moving.holdRow(1);
     await hold.carryTo(moving.row(/^last 15 minutes/));
     await hold.carryHome();

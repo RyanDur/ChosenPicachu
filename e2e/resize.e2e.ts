@@ -2,8 +2,6 @@ import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {arrivalPatience, columnHeaders, dragSortTable, finger, Stage, tableWorlds} from './__test_support';
 
-const [react, vanilla] = tableWorlds.stages;
-
 const namingAShare = /, \d+%$/;
 
 const nameOf = async (handle: Locator): Promise<string> => {
@@ -91,7 +89,7 @@ for (const stage of tableWorlds.stages) {
 
 test.describe('a finger, in react', {tag: '@iPhone'}, () => {
   test('widens a column, and narrows its neighbor, from a press under a coarse pointer just off its edge', async ({page}) => {
-    const table = await tableWorlds.opened(page, react, {patience: arrivalPatience});
+    const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
     await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.miss, by: 30});
     const before = await table.announcedShare('vwap');
     const {width, neighborWidth} = await table.drawnWidths('vwap', 'change');
@@ -104,7 +102,7 @@ test.describe('a finger, in react', {tag: '@iPhone'}, () => {
   });
 
   test('moves a row by the far side of its grip once the phone is turned sideways and the column narrowed', async ({page}) => {
-    const table = await tableWorlds.opened(page, react, {patience: arrivalPatience});
+    const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
     await page.setViewportSize({width: 844, height: 390});
     await narrowedToItsGrips(table);
 
@@ -115,11 +113,11 @@ test.describe('a finger, in react', {tag: '@iPhone'}, () => {
 
   // only Chromium's DevTools protocol gives each finger its own pointer id
   test('resizes under a new finger after a column move took the held header out of the page', async ({page}) => {
-    const table = await tableWorlds.opened(page, react, {patience: arrivalPatience});
+    const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
     const first = await table.fingerOnHandle('trades', 1);
     await table.columnHeader('trades').focus();
     await page.keyboard.press('ArrowRight');
-    await columnHeaders.inOrder(react.holder(page), ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+    await columnHeaders.inOrder(tableWorlds.resizePartInReact.holder(page), ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
     await first.lift();
     const before = await table.announcedShare('sells');
 
@@ -149,7 +147,7 @@ for (const stage of tableWorlds.stages) {
 
 test.describe('a mouse, in react', {tag: '@desktop'}, () => {
   test('dragging the edge of trades toward its start draws it narrower, and buys wider', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    const table = await tableWorlds.opened(page, react, {patience: arrivalPatience});
+    const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
     const held = await table.holdHandle('trades');
     const {width, neighborWidth} = await table.drawnWidths('trades', 'buys');
 
@@ -163,7 +161,7 @@ test.describe('a mouse, in react', {tag: '@desktop'}, () => {
 
 test.describe('a keyboard, in vanilla', {tag: '@desktop'}, () => {
   test('the right arrow draws trades wider, and buys narrower', async ({page}) => {
-    const table = await tableWorlds.opened(page, vanilla, {patience: arrivalPatience});
+    const table = await tableWorlds.opened(page, tableWorlds.resizePartInVanilla, {patience: arrivalPatience});
     await table.focusHandle('trades');
     const {width, neighborWidth} = await table.drawnWidths('trades', 'buys');
 
@@ -174,7 +172,7 @@ test.describe('a keyboard, in vanilla', {tag: '@desktop'}, () => {
   });
 
   test('keeps an arrow’s resize in the address after a column move left a mouse’s hold behind', {tag: '@webkit'}, async ({page}) => {
-    const table = await tableWithAHoldAColumnMoveTook(page, vanilla);
+    const table = await tableWithAHoldAColumnMoveTook(page, tableWorlds.resizePartInVanilla);
 
     await table.focusHandle('trades');
     await page.keyboard.press('ArrowRight');

@@ -124,7 +124,7 @@ describe('rows by hand', () => {
     expect(liveTable.grip('this minute')).toHaveAttribute('tabindex', '0');
     expect(liveTable.sortToggleIn('trades')).toHaveAttribute('tabindex', '0');
     expect(liveTable.resizeHandleIn('trades')).toHaveAttribute('tabindex', '0');
-    expect(await liveTable.menuChoice('trades', 'ascending')).toHaveAttribute('tabindex', '0');
+    expect(await liveTable.openedMenuChoice('trades', 'ascending')).toHaveAttribute('tabindex', '0');
   });
 
   test('the keyboard walks a row down and back up', async () => {

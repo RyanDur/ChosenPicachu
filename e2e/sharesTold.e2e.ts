@@ -2,8 +2,6 @@ import {expect, Locator} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {tableWorlds} from './__test_support';
 
-const [, vanilla] = tableWorlds.stages;
-
 const asDealt = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
 const untraded = ['lookback', 'trades', 'buys', 'sells', 'volume'];
 
@@ -45,7 +43,7 @@ for (const stage of tableWorlds.stages) {
 
 test.describe('the shares the table holds, in vanilla', {tag: '@desktop'}, () => {
   test('trade width between a dragged column and its neighbor, and the rest stay', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    const table = await tableWorlds.opened(page, tableWorlds.withStepsToGive(vanilla));
+    const table = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
     const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
     await table.dragEdge('vwap', {by: 20, moves: 5});
     await expect(shares).toHaveText(everyShareAddingUp);

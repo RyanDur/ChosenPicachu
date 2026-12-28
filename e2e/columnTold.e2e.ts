@@ -6,7 +6,7 @@ const columns = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'chang
 
 test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, () => {
   test('tells what the frame’s table measured at the grab, in whole pixels', {tag: '@webkit'}, async ({page}) => {
-    const table = await tableWorlds.opened(page, tableWorlds.columnPart);
+    const table = await tableWorlds.opened(page, tableWorlds.columnPartInVanilla);
     const frameStart = await boxOf(tableWorlds.columnFrame(page).vanillaView);
     const shown = await boxOf(tableWorlds.columnFrame(page).vanillaTable);
     const widths = await Promise.all(columns.map(async name =>
@@ -19,7 +19,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
   });
 
   test('tells the arrangement the store holds and the move report once a header is carried past its neighbor', {tag: '@webkit'}, async ({page}) => {
-    const table = await tableWorlds.opened(page, tableWorlds.columnPart);
+    const table = await tableWorlds.opened(page, tableWorlds.columnPartInVanilla);
     const hold = await table.holdColumn('trades');
 
     await hold.carryTo(table.columnHeader('buys'));
@@ -32,7 +32,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
   });
 
   test('tells the order the reader left in the vanilla world once the React table stands', async ({page}) => {
-    const vanillaTable = await tableWorlds.opened(page, tableWorlds.columnPart);
+    const vanillaTable = await tableWorlds.opened(page, tableWorlds.columnPartInVanilla);
     const hold = await vanillaTable.holdColumn('trades');
     await hold.carryTo(vanillaTable.columnHeader('buys'));
     await hold.drop();
