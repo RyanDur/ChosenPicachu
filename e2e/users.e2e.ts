@@ -248,6 +248,7 @@ test.describe('when the browser allows no service workers', () => {
   });
 });
 
+// only Chromium's DevTools protocol reloads a page past a worker that stays active
 test('a users page reloaded past its worker is taken back by it', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');

@@ -21,6 +21,7 @@ for (const stage of tableWorlds.stages) {
   test.describe(`the table, in ${stage.name}`, () => {
     test('a held column takes each seat it crosses before it is dropped', ({page}) => aHeldColumnTakesEachSeatItCrosses(page, stage));
 
+    // only Chromium's DevTools protocol moves a pointer whose button was let go elsewhere
     test('a column whose button is let go outside the page lands where it was carried', async ({page}) => {
       const trades = await tableWorlds.opened(page, stage);
       await trades.listenToTheMoveReport();

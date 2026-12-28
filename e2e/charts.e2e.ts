@@ -215,6 +215,7 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
   });
 });
 
+// only Chromium's DevTools protocol cancels a finger
 test('a finger pressed on a chart\'s grip and taken over by the browser leaves the chart at rest', {tag: '@iPhone'}, async ({page}) => {
   await page.goto('demos/charts/the-workspace/?demos-charts=price,candles');
   const charts = chartsPage(page);

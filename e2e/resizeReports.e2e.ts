@@ -139,6 +139,7 @@ for (const stage of tableWorlds.stages) {
       await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`trades resized to ${share}%`]);
     });
 
+    // only Chromium's DevTools protocol cancels a finger
     test('a resize whose finger is canceled stops following the pointer', async ({page}) => {
       const trades = await tableWorlds.opened(page, stage);
       await trades.focusHandle('lookback');

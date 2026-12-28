@@ -80,6 +80,7 @@ for (const stage of tableWorlds.stages) {
       await expect(table.resizeHandle('trades')).toHaveAccessibleName('resize trades');
     });
 
+    // only Chromium's DevTools protocol gives each finger its own pointer id
     test('resizes under a new finger after a column move took the held header out of the page', async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
       const first = await table.fingerOnHandle('trades', 1);
