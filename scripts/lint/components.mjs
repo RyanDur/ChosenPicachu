@@ -395,7 +395,7 @@ const noDressedElement = {
     const read = declared => {
       const name = declaredAs(declared);
       const element = onlyReturned(declared);
-      if (empty(declared.params) || not(/^[A-Z]/.test(name)) || empty(element)) return;
+      if (not(/^[A-Z]/.test(name)) || empty(element)) return;
       const given = new Set(context.sourceCode.getDeclaredVariables(declared)
         .filter(({defs}) => defs.some(({type}) => type === 'Parameter'))
         .map(variable => variable.name));

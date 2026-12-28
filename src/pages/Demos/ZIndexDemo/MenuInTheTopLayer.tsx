@@ -8,7 +8,6 @@ import {usePopoverClosing} from '@page/popoverClosing';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ResultLine} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
-import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuInTheTopLayer.css?sample';
 import './ZIndexDemo.css';
@@ -130,7 +129,7 @@ export const MenuInTheTopLayer: FC = () => {
         <section className="little-view">
           <section className={classes.of('little-page tab-stops focus-ringed', raised && 'card-one-raised')}
             aria-label="The little page" tabIndex={0}>
-            <TextOnThePage/>
+            <p className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>
             <section className="one little-card words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
                 className="little-button button badged-pressable attentive">Sort

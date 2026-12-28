@@ -6,7 +6,6 @@ import {Line, lines, Mdn, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ResultLine} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
 import {zIndexParts} from './part-pages';
-import {TextOnThePage} from './TextOnThePage';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './TheQuestionThatHoldsThePage.css';
@@ -133,7 +132,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
         <p className="little-bar captioned-bar">The window</p>
         <section className="little-view">
           <section className="little-page tab-stops focus-ringed" aria-label="The little page" tabIndex={0}>
-            <TextOnThePage/>
+            <p className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>
             <section className="plan-blue hairline-outline rounded-corners">
               <header className="words-and-button wrapping-row">
                 <p className="paragraph">Card one</p>

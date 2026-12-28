@@ -3,7 +3,6 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit} from '../Exhibit';
-import {TheList} from './TheList';
 import sheet from './AContextInsideAContext.css?sample';
 import drawingSheet from './ZIndexDemo.css?sample';
 import './ZIndexDemo.css';
@@ -90,12 +89,16 @@ export const AContextInsideAContext: FC = () => {
           <section className={classes.of('card-a nested-card shorter card rounded-corners plan-blue',
             isolating ? 'ink-dashed-outline' : 'hairline-edged')}>
             {isolating ? 'Card A · a context of its own' : 'Card A'}
-            {step === 'the-list-inside' && <TheList/>}
+            {step === 'the-list-inside' && <ul className="list listed card hairline-edged rounded-corners plan-mint">
+              <li>List · 9999</li>
+            </ul>}
           </section>
           <section className="card-b nested-card taller card hairline-edged rounded-corners plan-rose">
             Card B · z-index: 1
           </section>
-          {step === 'the-list-outside' && <TheList/>}
+          {step === 'the-list-outside' && <ul className="list listed card hairline-edged rounded-corners plan-mint">
+            <li>List · 9999</li>
+          </ul>}
         </section>
         <output className="paragraph bold" aria-label="what the browser drew">{verdict}</output>
       </section>
