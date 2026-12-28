@@ -1195,6 +1195,16 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     const said = maybe(await gallery.standInOf(work).getAttribute('alt')).orElse('');
     await expect(work).toHaveAccessibleName(said.replace(/ would not load$/, ''));
   });
+
+  test('leaves no link on a piece whose picture will not load', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.refuseEveryPicture();
+    await page.goto('gallery/?gallery-tab=vam');
+    const work = gallery.firstPiece;
+
+    await expect(gallery.standInOf(work)).toBeVisible();
+    await expect(gallery.linkOn(work)).toHaveCount(0);
+  });
 });
 
 test.describe('a reader on a phone held sideways, partway down the gallery', {tag: '@phoneSideways'}, () => {
