@@ -46,6 +46,36 @@ describe('the players someone follows on Lichess', () => {
     expect(await friendsTab.saysBeside('Iris_Mori', '1498')).toBeVisible();
   });
 
+  describe('when someone else signs in after the player signs out', () => {
+    const changesPlayers = async () => {
+      const browser = browserOf(both);
+      followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+      signIn.gamesAt(friendsTab.address, signIn.asItIs, browser);
+      await friendsTab.row('marco_egret');
+      signIn.signsOutInAnotherTab({browser});
+      await signIn.opener();
+      const list = followedPlayers.areHeld();
+      signIn.keptByAnotherTab({browser}, 'Grace', 'lio_another', both);
+      await signIn.player('Grace');
+      return {list, first: await list.next()};
+    };
+
+    test('should not be shown to them', async () => {
+      await changesPlayers();
+
+      expect(friendsTab.listIfAny()).toBeNull();
+    });
+
+    test('should be the ones they follow, asked for once', async () => {
+      const {list, first} = await changesPlayers();
+
+      first.lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori')]));
+
+      expect(await friendsTab.names()).toEqual(['iris_mori']);
+      expect(list.asked()).toHaveLength(1);
+    });
+  });
+
   test('should be asked for once when their tab is opened by its link', async () => {
     const list = followedPlayers.areHeld();
     render(<TestApp at={friendsTab.address} page={browserOf(both).tab()}>

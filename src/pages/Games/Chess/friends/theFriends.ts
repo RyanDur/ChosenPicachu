@@ -13,6 +13,6 @@ type Friends = {
 };
 
 export const TheFriends = createContext<Friends>({
-  known: friendsKnown.atFirst(''), typed: '', search: '', isWritten: true, page: 1,
+  known: friendsKnown.atFirst(), typed: '', search: '', isWritten: true, page: 1,
   follow: () => undefined, types: () => undefined, leavesTheSearch: () => undefined
 });
