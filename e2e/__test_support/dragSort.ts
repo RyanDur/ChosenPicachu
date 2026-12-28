@@ -191,7 +191,6 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       await page.mouse.move(middle.x + by, middle.y, {steps: 8});
     },
     narrowByKeys: (name: string, presses: number): Promise<void> => arrowed(name, 'ArrowLeft', presses),
-    widenByKeys: (name: string, presses: number): Promise<void> => arrowed(name, 'ArrowRight', presses),
     drawnWidth,
     drawnWidths: async (column: string, neighbor: string): Promise<{width: number; neighborWidth: number}> =>
       ({width: await drawnWidth(column), neighborWidth: await drawnWidth(neighbor)}),
@@ -249,7 +248,6 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       await holder.getByRole('rowheader').nth(row - 1).scrollIntoViewIfNeeded();
       await rowCarriedPast(row, past, farSideOf);
     },
-    moveReport: (): Locator => holder.getByRole('status', {name: 'move report'}),
     listenToTheMoveReport: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       await dragReads.moveReport.listenTo(holder.getByRole('status', {name: 'move report'}));

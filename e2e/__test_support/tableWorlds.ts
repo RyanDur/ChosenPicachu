@@ -116,9 +116,6 @@ const sharesWithStepsToGive = 'demos-shares=lookback:17,trades:14.5,buys:13.5,se
 
 const withStepsToGive = (stage: Stage): Stage => ({...stage, at: `${stage.at}&${sharesWithStepsToGive}`});
 
-const stagesWith = (dials: string): readonly Stage[] =>
-  stages.map(stage => ({...stage, name: `${stage.name}, ${dials}`, at: `${stage.at}&${dials}`}));
-
 const opened = async (page: Page, {at, holder}: Pick<Stage, 'at' | 'holder'>, {patience = assertionPatience} = {}) => {
   await page.goto(at);
   const table = dragSortTable(page, holder(page));
@@ -129,7 +126,6 @@ const opened = async (page: Page, {at, holder}: Pick<Stage, 'at' | 'holder'>, {p
 
 export const tableWorlds = {
   stages,
-  stagesWith,
   withStepsToGive,
   card: tablesCard,
   columnFrame,
