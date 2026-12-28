@@ -125,6 +125,16 @@ describe('the moves of the game', () => {
     expect(await chessBoard.movesHeard()).toEqual([['1.', 'knight to f3, Nf3', 'pawn to e5, e5']]);
   });
 
+  test('should be written in chess notation', async () => {
+    openAChessGame();
+
+    await chessBoard.pressInTurn('g1', 'f3', 'e7', 'e5', 'f3', 'e5');
+
+    expect(await chessBoard.wordsOfTheMove('Nf3')).toBeVisible();
+    expect(await chessBoard.wordsOfTheMove('e5')).toBeVisible();
+    expect(await chessBoard.wordsOfTheMove('Nxe5')).toBeVisible();
+  });
+
   test('should leave Black’s place empty until Black has moved', async () => {
     openAChessGame();
     await chessBoard.press('e2');
@@ -451,6 +461,16 @@ describe('the chess board', () => {
     await chessBoard.become('Queen');
 
     expect(chessBoard.promotionIfAny()).not.toBeInTheDocument();
+  });
+
+  test('should say the move and what the pawn became', async () => {
+    openAChessGame();
+    await chessBoard.bringAPawnToTheLastRow();
+
+    await chessBoard.become('Queen');
+
+    expect(await chessBoard.nameOf('b8')).toBe('b8, white queen');
+    expect(await chessBoard.heard()).toBe('White pawn, b7 to b8, becoming a queen. Black to move');
   });
 
   test('should put the player back on the pawn when they take the move back', async () => {

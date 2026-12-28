@@ -109,12 +109,13 @@ describe('going back through a finished game', () => {
     expect(await chessBoard.resultSaid('White resigned. Black wins.')).toBeVisible();
   });
 
-  test('should say so at the start', async () => {
+  test('should show the pieces unmoved at the start, and say so', async () => {
     chessReplay.opensFinished();
 
     await chessReplay.presses('To the start of the game');
 
     expect(await chessReplay.says('Before the first move')).toBeVisible();
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
   });
 
   test('should dim the arrows back at the start', async () => {
@@ -198,6 +199,8 @@ describe('the address of a move', () => {
     chessReplay.opensFinished('&games-move=1');
 
     expect(await chessReplay.heading()).toBe('Moves 1 of 4');
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessBoard.nameOf('e7')).toBe('e7, black pawn');
   });
 
   test('should open the starting position at 0', async () => {
@@ -458,6 +461,19 @@ describe('playing a finished game through', () => {
     await heldClock.moves(untilTheNextMove);
 
     expect(await chessReplay.heading()).toBe('Moves 3 of 4');
+  });
+
+  test('should have stopped at the move shown once the player reloads', async () => {
+    const {reloads} = chessReplay.opensFinished('&games-move=1');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await heldClock.moves(untilTheFirstMove);
+    await waitFor(() => expect(chessReplay.address()).toContain('games-move=2'));
+
+    reloads();
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessReplay.heading()).toBe('Moves 2 of 4');
+    expect(await chessReplay.playThrough('Play it through from here')).toBeVisible();
   });
 
   test('should go to the starting position first when it plays from the start', async () => {

@@ -10,6 +10,10 @@ type PlayThrough = 'Play it through from here' | 'Play it through from the start
 
 type Arrow = 'To the start of the game' | 'Back one move' | 'Forward one move' | 'To the end of the game';
 
+type Opened = {readonly reloads: () => void};
+
+const addressNow = (): string | null => screen.getByLabelText('url search').textContent;
+
 const fourMoves: KeptGame = {
   type: 'local', id: 'finished',
   lastPlayed: 1,
@@ -19,20 +23,26 @@ const fourMoves: KeptGame = {
 
 const opens = (
   address: string, kept: KeptGame, browser = freshBrowser(), ...rooms: readonly ReactNode[]
-): void => {
+): Opened => {
   const page = browser.tab();
   keptGames.writeTo(page, kept);
-  render(createElement(
-    TestApp, {at: `${Paths.games}?games-board=${kept.id}${address}`, cameFrom: Paths.home, page}, ...rooms
-  ));
+  const opensAt = (at: string) => render(createElement(TestApp, {at, cameFrom: Paths.home, page}, ...rooms));
+  const {unmount} = opensAt(`${Paths.games}?games-board=${kept.id}${address}`);
+  return {
+    reloads: () => {
+      const at = `${Paths.games}${addressNow()}`;
+      unmount();
+      opensAt(at);
+    }
+  };
 };
 
-const opensFinished = (address = '', browser = freshBrowser()): void => opens(address, fourMoves, browser);
+const opensFinished = (address = '', browser = freshBrowser()): Opened => opens(address, fourMoves, browser);
 
-const opensFinishedAmong = (address: string, ...rooms: readonly ReactNode[]): void =>
+const opensFinishedAmong = (address: string, ...rooms: readonly ReactNode[]): Opened =>
   opens(address, fourMoves, freshBrowser(), ...rooms);
 
-const opensUnfinished = (address = ''): void => opens(address, {...fourMoves, ending: undefined});
+const opensUnfinished = (address = ''): Opened => opens(address, {...fourMoves, ending: undefined});
 
 const knightsOutAndBack: KeptGame['moves'] =
   [{from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'}];
@@ -42,7 +52,7 @@ const opensOneMoveBeforeTheFifthTime = (address = ''): void => {
   opens(address, {type: 'local', id: 'nearlyDrawn', lastPlayed: 1, moves: aPositionFiveTimes.slice(0, -1)});
 };
 
-const opensEndedBeforeAnyMove = (): void => opens('', {...fourMoves, moves: [], ending: {type: 'drawn'}});
+const opensEndedBeforeAnyMove = (): Opened => opens('', {...fourMoves, moves: [], ending: {type: 'drawn'}});
 
 const card = async (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Moves'});
 
@@ -95,11 +105,9 @@ const followsTheLinkToTheFirstMove = async (): Promise<void> =>
 const followsTheLinkToTheBoard = async (): Promise<void> =>
   userEvent.click(screen.getByRole('link', {name: 'to the board'}));
 
-const address = (): string | null => screen.getByLabelText('url search').textContent;
-
 export const chessReplay = {
   opensFinished, opensFinishedAmong, opensUnfinished,
   opensEndedBeforeAnyMove, opensOneMoveBeforeTheFifthTime, stepsAreStillDuringThePressOf, replacesTheAddressInPlace,
   followsTheLinkToTheFirstMove, followsTheLinkToTheBoard, heading, arrow, presses, pressesMove, playThrough,
-  playThroughIfAny, pressesPlayThrough, marked, says, slider, controlsIfAny, address
+  playThroughIfAny, pressesPlayThrough, marked, says, slider, controlsIfAny, address: addressNow
 };

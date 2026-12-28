@@ -15,5 +15,9 @@ export const stepsUnderTheBoard = {
   button,
   buttonNames,
   presses: async (named: string): Promise<void> => userEvent.click(await button(named)),
+  tabsOnFrom: async (named: string): Promise<void> => {
+    (await button(named)).focus();
+    await userEvent.tab();
+  },
   ifAny: (): HTMLElement | null => screen.queryByRole('group', {name})
 };
