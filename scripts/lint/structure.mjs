@@ -193,7 +193,7 @@ const namedByTheRouter = /^src\/(pages\/.+\/(route|tab)\.tsx|root\.tsx|entry\.[^
 const declarationsIn = declaration =>
   declaration.type === 'VariableDeclaration' ? declaration.declarations : [declaration];
 
-const functions = ['FunctionDeclaration', 'ArrowFunctionExpression'];
+const functions = ['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression'];
 
 /**
  * @param {any} declared
@@ -224,7 +224,7 @@ const nameWanted = (file, program) => {
     return {shape: /^[A-Za-z][A-Za-z0-9]*$/, why: 'is a test or its support, so its name has no dash'};
   return file.endsWith('.tsx') && exportsAComponent(program)
     ? {shape: /^[A-Z][A-Za-z0-9]*$/, why: 'exports a component, so its file is PascalCase'}
-    : {shape: /^[a-z][A-Za-z0-9]*$/, why: 'is a module, so its file is camelCase'};
+    : {shape: /^[a-z][A-Za-z0-9]*$/, why: 'exports no component, a function or a value typed FC, so its file is camelCase'};
 };
 
 /**

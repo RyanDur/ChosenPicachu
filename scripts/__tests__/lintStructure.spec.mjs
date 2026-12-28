@@ -78,6 +78,7 @@ tester.run('file-name-case', structure.rules['file-name-case'], {
     {name: 'should accept a component exported by name in a PascalCase file', code: 'const Header: FC = () => null; export {Header};', filename: inTheCheckout('src/page/Header.tsx')},
     {name: 'should accept a route module, whose name the router sets', code: 'export const Room: FC = () => null;', filename: inTheCheckout('src/pages/Home/route.tsx')},
     {name: 'should accept a component declared as a function in a PascalCase file', code: 'export function Header() { return null; }', filename: inTheCheckout('src/page/Header.tsx')},
+    {name: 'should accept a component made with a function expression in a PascalCase file', code: 'export const Header = function () { return null; };', filename: inTheCheckout('src/page/Header.tsx')},
     {name: 'should accept a hook beside a type exported on its own in a camelCase .tsx file', code: "export type {Shown} from './shown'; export const useShown = () => null;", filename: inTheCheckout('src/page/useShown.tsx')},
     {name: 'should accept a hook exported with a type in a camelCase .tsx file', code: 'type Shown = boolean; const useShown = () => null; export {useShown, type Shown};', filename: inTheCheckout('src/page/useShown.tsx')},
     {name: 'should accept the root, whose name the router sets', code: 'export const Root: FC = () => null;', filename: inTheCheckout('src/root.tsx')},
