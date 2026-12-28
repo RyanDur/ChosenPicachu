@@ -26,14 +26,6 @@
   gap: var(--beside-each);
 }
 
-.chess-game:not(.names-around-the-board) .chess-side {
-  flex-wrap: wrap;
-  min-inline-size: 0;
-
-  &:last-child,
-  &:last-child .chess-side-said { flex-direction: row-reverse; }
-}
-
 .side-clock {
   min-inline-size: var(--clock-room);
   padding-inline: var(--base-x-0_75);
@@ -43,6 +35,38 @@
 .chess-standing {
   flex: none;
   padding: var(--hairline) var(--base);
+}
+
+.names-around-the-board .chess-side {
+  container-type: inline-size;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.chess-side-turn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-block-size: var(--base-x-2_5);
+  gap: var(--base-x-0_5) var(--beside-each);
+
+  @container (width < 19rem) {
+    .side-clock { order: 1; }
+  }
+}
+
+.room-for-the-turn {
+  visibility: hidden;
+
+  &::before { content: attr(data-words); }
+}
+
+.chess-game:not(.names-around-the-board) .chess-side {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+
+  &:last-child,
+  &:last-child .chess-side-said { flex-direction: row-reverse; }
 }
 
 @media (--phone-upright) {

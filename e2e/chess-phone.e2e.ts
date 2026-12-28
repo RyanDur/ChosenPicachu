@@ -1,8 +1,18 @@
+import type {BrowserContext, Page} from '@playwright/test';
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  blockStorage, chessGame, devices, friendsTab, openAChessGame, siteFrame, standInFriends, standInLichess
+  blockStorage, chessDashboard, chessGame, devices, friendsTab, openAChessGame, playerSeat, siteBars, siteFrame,
+  standInFriends, standInGames, standInLichess
 } from './__test_support';
+
+const signsInWithAGameAgainstALongName = async (page: Page, context: BrowserContext): Promise<void> => {
+  await standInLichess.answersFor(context, 'Ryan_D');
+  await standInGames.opensFor(context, {opponent: 'longNamed', minutes: 15});
+  await standInGames.listsOneGoing(context, 'longNamed', 15);
+  await chessDashboard.opens(page);
+  await playerSeat.signsIn(page);
+};
 
 test.describe('a game of chess on a phone held upright', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
@@ -61,6 +71,15 @@ test.describe('a game of chess on a phone held upright', () => {
     await expect(chessGame.sides(page)).toHaveText(['White 15:00', 'Black 15:00'], {useInnerText: true});
   });
 
+  test('a player whose opponent has a long name sees the opponent’s whole clock on a very small phone', async ({page, context}) => {
+    await page.setViewportSize({width: 240, height: 500});
+    await signsInWithAGameAgainstALongName(page, context);
+
+    await chessDashboard.goesOnWithTheirGame(page);
+
+    await expect(chessGame.clock(page, 'a_name_of_thirty_characters_on’s clock')).toBeInViewport({ratio: 0.99});
+  });
+
   test('a player who opens an address with the details hidden reads once that the game is not kept', async ({page}) => {
     const notKept = 'This browser does not let this site keep games, so this one is gone when you leave it.';
     await blockStorage(page);
@@ -84,6 +103,23 @@ test.describe('a game of chess on a phone held upright', () => {
     await page.keyboard.press('Enter');
 
     await expect(chessGame.piece(page, 'e4, white pawn')).toBeFocused();
+  });
+});
+
+test.describe('a game of chess on a phone held sideways', () => {
+  test.beforeEach(async ({page}) => page.setViewportSize(devices.phoneSideways.viewport));
+
+  test('a player whose opponent has a long name sees the whole board and both clocks at once', async ({page, context}) => {
+    await signsInWithAGameAgainstALongName(page, context);
+
+    await chessDashboard.goesOnWithTheirGame(page);
+
+    for (const shown of [
+      chessGame.clock(page, 'a_name_of_thirty_characters_on’s clock'), chessGame.board(page), chessGame.clock(page, 'Your clock')
+    ]) {
+      await expect(shown).toBeInViewport({ratio: 0.99});
+      await expect.poll(() => siteBars(page).cover(shown)).toBe(false);
+    }
   });
 });
 
