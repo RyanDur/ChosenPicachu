@@ -24,6 +24,8 @@ export const bannerAtTheEdge = {
     }
     return reached;
   },
+  buttonsOnTheLittlePage: async (): Promise<string[]> => within(within(await find()).getByRole('region', {name: 'The little page'}))
+    .getAllByRole('button').map(button => computeAccessibleName(button)),
   helpIfAny: async (): Promise<HTMLElement | null> => within(await find()).queryByRole('button', {name: /^Help/}),
   stepTo: async (step: Step): Promise<void> => userEvent.click(stepIn(await find(), step)),
   verdict: async (): Promise<HTMLElement> => within(await find()).getByRole('status', {name: 'what the browser drew'}),

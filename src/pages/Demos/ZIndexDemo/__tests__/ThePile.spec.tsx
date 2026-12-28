@@ -83,6 +83,7 @@ describe('the lines of the tab’s pile', () => {
     await stackingPile.movesTheLineOf('Third', 'up');
 
     expect(await stackingPile.verdict()).toBe('Third’s line is now second of three. Second is on top. It comes last in the code.');
+    expect(await stackingPile.cardsDrawn()).toEqual(['First', 'Third', 'Second']);
   });
 
   test('should say which card is at the top once a line moves at the block step', async () => {
@@ -100,6 +101,7 @@ describe('the lines of the tab’s pile', () => {
 
     expect(await stackingPile.verdict())
       .toBe('First’s line is now second of three. First is on top. Its z-index outranks the order in the code.');
+    expect(await stackingPile.cardsDrawn()).toEqual(['Second', 'First', 'Third']);
   });
 
   test('should keep the focus on a line moved to the top by keyboard, on its way back down', async () => {
@@ -131,6 +133,7 @@ describe('the lines of the tab’s pile', () => {
     await stackingPile.movesTheLineOf('Third', 'up');
 
     expect(await stackingPile.verdict()).toMatch(/Second is on top\./);
+    expect(await stackingPile.cardsDrawn()).toEqual(['First', 'Third', 'Second']);
   });
 
   test('should go back to where they were on Back, and no longer say where one landed', async () => {
@@ -146,6 +149,7 @@ describe('the lines of the tab’s pile', () => {
     render(<TestApp at="/?demos-pile=overlap&demos-lines=first,third,second"><ThePile/></TestApp>);
 
     expect(await stackingPile.verdict()).toBe('Second is on top. It comes last in the code.');
+    expect(await stackingPile.cardsDrawn()).toEqual(['First', 'Third', 'Second']);
   });
 
   test('should write the order they are moved into to the address', async () => {

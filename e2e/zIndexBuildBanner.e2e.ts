@@ -146,6 +146,23 @@ test('with “below” in the address and a banner opened before the page’s sc
   await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
 });
 
+test('with one banner up, choosing “to the left” and pressing Save adds a second banner left of the first, and Tab from Save meets the second first', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(address);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+  await exhibit.goes('to the left');
+
+  await exhibit.saves();
+
+  await expect(exhibit.news).toHaveText([/^Copied\./, /^Saved\./]);
+  await expect.poll(exhibit.eachRightOfTheOneBefore).toBe(true);
+
+  await exhibit.tabsOnFromSave();
+
+  await expect(exhibit.dismissOf('Copied.')).toBeFocused();
+});
+
 test('with two banners up, a press in the gap between them reaches the button beneath', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await page.goto(`${address}?demos-banner-goes=down`);

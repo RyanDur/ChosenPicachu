@@ -575,15 +575,4 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     expect(await bannerAtTheWindowsEdge.dismissalOf('Sent.')).toHaveFocus();
   });
-
-  test('should let Tab from Save meet the newest banner first with “to the left” chosen', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=left')}/>);
-    await bannerAtTheWindowsEdge.saves();
-    await bannerAtTheWindowsEdge.saves();
-    await bannerAtTheWindowsEdge.saves();
-
-    await bannerAtTheWindowsEdge.tabsOnFromSave();
-
-    expect(await bannerAtTheWindowsEdge.dismissalOf('Sent.')).toHaveFocus();
-  });
 });

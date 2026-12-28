@@ -26,6 +26,11 @@ export const bannerWindowsEdge = (page: Page) => {
       const shown = await boxesOf(news);
       return shown.length > 1 && shown.slice(1).every(({y}, index) => y >= shown[index].y + shown[index].height);
     },
+    eachRightOfTheOneBefore: async (): Promise<boolean> => {
+      const shown = await boxesOf(news);
+      return shown.length > 1 && shown.slice(1).every(({x}, index) => x >= shown[index].x + shown[index].width);
+    },
+    goes: (named: string): Promise<void> => directions.getByRole('button', {name: named, exact: true}).click(),
     dismissesThe: (words: string): Promise<void> => dismissOf(words).click(),
     save,
     dismissOf,
@@ -36,6 +41,10 @@ export const bannerWindowsEdge = (page: Page) => {
       await wheel.documentDown(page, 500);
       await inTheWindow.pointsBesideWhatItHolds(page, exhibit);
       await wheel.documentDown(page, 500);
+    },
+    tabsOnFromSave: async (): Promise<void> => {
+      await save.focus();
+      await page.keyboard.press('Tab');
     },
     whatItDid: exhibit.getByRole('status', {name: 'what the banner did', exact: true}),
     saves: async (): Promise<void> => {
