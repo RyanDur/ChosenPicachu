@@ -31,7 +31,7 @@ const stepOpensWithItsHeading = {
     messages: {unheaded: 'a step opens with its StepHeading, so a reader moving by headings reaches every step'}
   },
   create: context => ({
-    'JSXElement[openingElement.name.name=/^(Dial)?Step$/]': node => {
+    'JSXElement[openingElement.name.name="Step"]': node => {
       if (not(isElement(firstPartOf(node), 'StepHeading'))) context.report({node: node.openingElement, messageId: 'unheaded'});
     }
   })

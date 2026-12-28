@@ -2,7 +2,7 @@ import {FC, ReactNode} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {Entrance, Stack} from '@banners';
-import {Codes, Snippet, Step, DialStep, StepHeading, Story, Words, lines, carve} from '../Recipe';
+import {Codes, Snippet, Step, StepHeading, Story, Words, lines, carve} from '../Recipe';
 import {EntranceDial, StackDial, useControls} from '../Controls';
 import bannersSource from '@banners/Banners.tsx?sample';
 import changeSource from '@banners/bannerChange.ts?sample';
@@ -76,7 +76,7 @@ export const MultipleRecipe: FC = () => {
       instead of at once. A banner that has just been added has no earlier value to change from, so a starting style,
       written @starting-style, gives it one.</p>
     <ol className="steps" aria-label="the steps">
-      <Step>
+      <Step className="shadow-badge-before">
         <StepHeading title="Skip a message that is already up"/>
         <Words>
           <p className="step-want paragraph quietly-said">The same message twice tells me nothing new.</p>
@@ -103,7 +103,7 @@ export const MultipleRecipe: FC = () => {
           ]}/>
         </Codes>
       </Step>
-      <DialStep>
+      <Step className="mint-badge-before">
         <StepHeading title="Open a gap in the stack first"><StackDial name="journey-stack"/></StepHeading>
         <Words>
           <p className="step-want paragraph quietly-said">The banners already up should move apart before the new
@@ -139,8 +139,8 @@ export const MultipleRecipe: FC = () => {
             ...carve.unit(bannersCss, '.news-item {')
           ]}/>
         </Codes>
-      </DialStep>
-      <DialStep id={slideInStep}>
+      </Step>
+      <Step className="mint-badge-before" id={slideInStep}>
         <StepHeading title="Slide in from off screen"><EntranceDial name="journey-entrance"/></StepHeading>
         <Words>
           <p className="step-want paragraph quietly-said">A banner that slides in from just beside its place looks
@@ -158,8 +158,8 @@ export const MultipleRecipe: FC = () => {
             ...carve.unit(bannersCss, `&.from-${enter} {`)
           ]}/>
         </Codes>
-      </DialStep>
-      <Step>
+      </Step>
+      <Step className="shadow-badge-before">
         <StepHeading title="Slide out, then close the gap"/>
         <Words>
           <p className="step-want paragraph quietly-said">A dismissed banner should slide out first, and only then

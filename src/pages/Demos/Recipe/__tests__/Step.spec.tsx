@@ -1,18 +1,18 @@
 import {render} from '@testing-library/react';
-import {Codes, DialStep, Step, StepHeading, Words} from '@pages/Demos/Recipe';
+import {Codes, Step, StepHeading, Words} from '@pages/Demos/Recipe';
 import {recipeSteps} from '@pages/Demos/Recipe/__test_support';
 
 const twoSteps = <ol className="steps" aria-label="the steps">
-  <Step>
+  <Step className="shadow-badge-before">
     <StepHeading title="Open a gap"/>
     <Words><p>the gap opens</p></Words>
     <Codes><p>gap code</p></Codes>
   </Step>
-  <DialStep>
+  <Step className="mint-badge-before">
     <StepHeading title="Slide out"/>
     <Words><p>the panel slides</p></Words>
     <Codes><p>slide code</p></Codes>
-  </DialStep>
+  </Step>
 </ol>;
 
 describe('a step', () => {

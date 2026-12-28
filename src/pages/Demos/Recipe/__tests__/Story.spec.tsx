@@ -11,9 +11,9 @@ describe('a story card', () => {
     render(<TestApp at="/"><ol className="arcs">
       <Story titleId="told" can="The reader can follow two steps" soThat="the build is short">
         <ol className="steps" aria-label="the steps">
-          <Step>
+          <Step className="shadow-badge-before">
             <StepHeading title="First"/>one</Step>
-          <Step>
+          <Step className="shadow-badge-before">
             <StepHeading title="Second"/>two</Step>
         </ol>
       </Story>
@@ -26,7 +26,7 @@ describe('a story card', () => {
     render(<TestApp at="/"><ol className="arcs">
       <Story titleId="told" can="The reader can follow one step" soThat="the build is shortest">
         <ol className="steps" aria-label="the steps">
-          <Step>
+          <Step className="shadow-badge-before">
             <StepHeading title="Only"/>one</Step>
         </ol>
       </Story>
@@ -49,7 +49,7 @@ describe('a story card', () => {
     render(<TestApp at="/#told-first"><ol className="arcs">
       <Story titleId="told" can="The reader can arrive at a step" soThat="a link can point inside a story">
         <ol className="steps" aria-label="the steps">
-          <Step id="told-first">
+          <Step className="shadow-badge-before" id="told-first">
             <StepHeading title="First"/>one</Step>
         </ol>
       </Story>
@@ -65,7 +65,7 @@ describe('a story card', () => {
     render(<TestApp at="/#told-first"><ol className="arcs">
       <Story titleId="told" can="The reader can arrive at a step" soThat="a link can point inside a story">
         <ol className="steps" aria-label="the steps">
-          <Step id="told-first">
+          <Step className="shadow-badge-before" id="told-first">
             <StepHeading title="First"/>one</Step>
         </ol>
       </Story>
@@ -79,7 +79,7 @@ describe('a story card', () => {
     render(<TestApp at="/#told-first"><ol className="arcs">
       <Story titleId="told" can="The reader can arrive at a step" soThat="a link can point inside a story">
         <ol className="steps" aria-label="the steps">
-          <Step id="told-first">
+          <Step className="shadow-badge-before" id="told-first">
             <StepHeading title="First"/>one</Step>
         </ol>
       </Story>

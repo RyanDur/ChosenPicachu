@@ -1,6 +1,5 @@
 export {Story} from './Story';
 export {Step} from './Step';
-export {DialStep} from './DialStep';
 export {StepHeading} from './StepHeading';
 export {Words} from './Words';
 export {Reveal} from './Reveal';
