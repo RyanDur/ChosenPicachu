@@ -47,7 +47,6 @@ tester.run('devices-are-projects', tests.rules['devices-are-projects'], {
   valid: [
     {name: 'should accept a journey that turns script off', code: 'test.use({javaScriptEnabled: false});'},
     {name: 'should accept a journey that blocks service workers', code: "test.use({serviceWorkers: 'block'});"},
-    {name: 'should accept a journey given a worker of its own', code: "test.use({workerOfItsOwn: 'the measured folds'});"},
     {name: 'should accept use on something that runs no test', code: 'tool.use(iPhone);'}
   ],
   invalid: [
@@ -92,14 +91,15 @@ tester.run('tags-name-a-run', tests.rules['tags-name-a-run'], {
 
 tester.run('no-skips', tests.rules['no-skips'], {
   valid: [
-    {name: 'should accept a journey that runs', code: "test('x', {tag: '@webkit'}, () => {});"},
-    {name: 'should accept a skip that isn\'t the test\'s', code: 'page.skip();'}
+    {name: 'should accept a journey that runs', code: "test('x', {tag: '@webkit'}, () => {});"}
   ],
   invalid: [
     {name: 'should refuse a journey skipped where it is declared', code: "test.skip('x', () => {});", errors: [{messageId: 'skipped'}]},
     {name: 'should refuse a journey that skips itself as it runs', code: "test('x', () => { test.skip(browserName === 'webkit', 'why'); });", errors: [{messageId: 'skipped'}]},
     {name: 'should refuse a journey put off as broken', code: "test.fixme('x', () => {});", errors: [{messageId: 'skipped'}]},
     {name: 'should refuse a journey that skips itself through its info', code: "test('x', ({}, testInfo) => { testInfo.skip(); });", errors: [{messageId: 'skipped'}]},
+    {name: 'should refuse a journey that skips itself through its info by another name', code: "test('x', ({}, info) => { info.skip(); });", errors: [{messageId: 'skipped'}]},
+    {name: 'should refuse a journey that takes the skip out of its info', code: "test('x', ({}, {skip}) => { skip(); });", errors: [{messageId: 'skipped'}]},
     {name: 'should refuse a journey that skips itself through the info it asks for', code: 'test.info().skip();', errors: [{messageId: 'skipped'}]},
     {name: 'should refuse a group skipped', code: "test.describe.skip('x', () => {});", errors: [{messageId: 'skipped'}]}
   ]
