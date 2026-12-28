@@ -623,5 +623,10 @@ module.exports = [
       'structure/index-top-level': 'error',
       'structure/by-feature': 'error'
     }
+  },
+  {
+    files: ['{src,e2e,scripts,backend}/**/*.{ts,tsx,js,mjs,cjs}', '*.{ts,js,mjs,cjs}'],
+    plugins: {structure},
+    rules: {'structure/file-name-case': 'error'}
   }
 ];

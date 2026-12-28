@@ -1,5 +1,5 @@
 import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
-import {dirname, join, relative, sep} from 'node:path';
+import {basename, dirname, join, relative, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {has, maybe, not, nothing, some} from '@ryandur/sand';
 
@@ -182,12 +182,98 @@ const byFeature = ruleWith('a directory names a feature, never a kind of file', 
     .forEach(part => report(node, `${part} names a kind of file; files group by feature or bounded context`))
 }));
 
+const codeFile = /\.(ts|tsx|mjs|cjs|js)$/;
+
+const namedByTheRouter = /^src\/(pages\/.+\/(route|tab)\.tsx|root\.tsx|routes\.ts|entry\.[^/]+)$/;
+
+/**
+ * @param {any} node
+ * @return {string[]}
+ */
+const valueNamesExportedBy = node => {
+  if (node.exportKind === 'type') return [];
+  if (not(has(node.declaration))) return node.specifiers
+    .filter(specifier => specifier.exportKind !== 'type').map(specifier => specifier.exported.name);
+  if (node.declaration.type === 'VariableDeclaration') return node.declaration.declarations.map(({id}) => id.name);
+  return node.declaration.type === 'FunctionDeclaration' ? [node.declaration.id.name] : [];
+};
+
+/**
+ * @param {any} program
+ * @return {string[]}
+ */
+const contextNames = program => program.body
+  .map(statement => statement.type === 'ExportNamedDeclaration' ? statement.declaration : statement)
+  .filter(declaration => declaration?.type === 'VariableDeclaration')
+  .flatMap(({declarations}) => declarations)
+  .filter(({init}) => init?.type === 'CallExpression' && init.callee.name === 'createContext')
+  .map(({id}) => id.name);
+
+/**
+ * @param {any} program
+ * @return {boolean}
+ */
+const exportsAComponent = program => program.body
+  .filter(({type}) => type === 'ExportNamedDeclaration')
+  .flatMap(valueNamesExportedBy)
+  .some(name => /^[A-Z]/.test(name) && not(contextNames(program).includes(name)));
+
+/**
+ * @param {string} file
+ * @param {any} program
+ * @return {{shape: RegExp, why: string}}
+ */
+const nameWanted = (file, program) => {
+  if (isTestPlace(file) || file.startsWith('e2e/'))
+    return {shape: /^[A-Za-z][A-Za-z0-9]*$/, why: 'is a test or its support, so its name has no dash'};
+  return file.endsWith('.tsx') && exportsAComponent(program)
+    ? {shape: /^[A-Z][A-Za-z0-9]*$/, why: 'exports a component, so its file is PascalCase'}
+    : {shape: /^[a-z][A-Za-z0-9]*$/, why: 'is a module, so its file is camelCase'};
+};
+
+/**
+ * macOS takes two names that differ only by case for one file, and an import without its extension reads either.
+ * @param {string} file
+ * @return {string | undefined}
+ */
+const twinOf = file => {
+  const stem = basename(file).replace(codeFile, '');
+  const beside = readdirSync(dirname(file)).filter(name => codeFile.test(name));
+  // on macOS a path in the wrong case exists too, so the name has to be the one on disk
+  return beside.includes(basename(file)) ? beside.find(name => name.replace(codeFile, '') !== stem &&
+    name.replace(codeFile, '').toLowerCase() === stem.toLowerCase()) : undefined;
+};
+
+const fileNameCase = {
+  meta: {
+    type: 'problem',
+    docs: {description: 'a component has a PascalCase file, and every other module a camelCase one'},
+    schema: [],
+    messages: {
+      broken: '{{name}} {{why}} (.claude/rules/modules.md)',
+      twin: '{{name}} differs from {{twin}} only by case, and macOS takes them for one file'
+    }
+  },
+  create: context => {
+    const file = fromRoot(context.filename);
+    if (file.endsWith('.d.ts') || isIndex(file) || namedByTheRouter.test(file)) return {};
+    const [name] = file.split('/').at(-1).split('.');
+    return {Program: program => {
+      const {shape, why} = nameWanted(file, program);
+      if (not(shape.test(name))) context.report({node: program, messageId: 'broken', data: {name, why}});
+      const twin = existsSync(context.filename) ? twinOf(context.filename) : undefined;
+      if (has(twin)) context.report({node: program, messageId: 'twin', data: {name: basename(file), twin}});
+    }};
+  }
+};
+
 export const structure = {
   rules: {
     'one-export': oneExport,
     'has-index': everyDirectoryHasAnIndex,
     'through-index': throughIndex,
     'index-top-level': indexTopLevel,
-    'by-feature': byFeature
+    'by-feature': byFeature,
+    'file-name-case': fileNameCase
   }
 };
