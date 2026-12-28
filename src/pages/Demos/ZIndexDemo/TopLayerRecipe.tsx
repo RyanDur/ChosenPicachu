@@ -25,7 +25,7 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
     stacking context on the page, so no z-index on the page is ever compared with it. The top layer stacks in the order
     things are shown, so a menu opened after the banner goes over it.</p>
   <ol className="steps" aria-label="the steps">
-    <Step>
+    <Step className="shadow-badge-before">
       <StepHeading title="Make the panel a popover"/>
       <Words>
         <p className="step-want paragraph quietly-said">A bigger number does not get the banner out of a stacking
@@ -47,7 +47,7 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
         <Snippet label="CSS" lines={carve.unit(bannersCss, ':root:has(:modal) .banners {')}/>
       </Codes>
     </Step>
-    <Step>
+    <Step className="shadow-badge-before">
       <StepHeading title="Show it when there is news"/>
       <Words>
         <p className="step-want paragraph quietly-said">The panel should be there when news arrives, and gone when
@@ -73,7 +73,7 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
         ]}/>
       </Codes>
     </Step>
-    <Step>
+    <Step className="shadow-badge-before">
       <StepHeading title="Place the panel with two class names"/>
       <Words>
         <p className="step-want paragraph quietly-said">The panel at the top of the window, centered, with no
@@ -112,7 +112,7 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
         ]}/>
       </Codes>
     </Step>
-    <Step>
+    <Step className="shadow-badge-before">
       <StepHeading title="Style each banner"/>
       <Words>
         <p className="step-want paragraph quietly-said">A banner is read at a glance, by someone busy with something

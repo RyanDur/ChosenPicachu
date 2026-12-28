@@ -1,5 +1,15 @@
-import {FC} from 'react';
-import {StepItem, StepProps} from './StepItem';
+import {FC, PropsWithChildren, useId} from 'react';
+import {has} from '@ryandur/sand';
+import {classes} from '@components';
+import {StepHeadingId} from './StepHeadingId';
+import '../Recipe.css';
 
-export const Step: FC<StepProps> = ({id, children}) =>
-  <StepItem badge="shadow-badge-before" id={id}>{children}</StepItem>;
+type Props = PropsWithChildren<{
+  className: string;
+  id?: string;
+}>;
+
+export const Step: FC<Props> = ({className, id, children}) =>
+  <li className={classes.of('step badge-before', className)} id={id} tabIndex={has(id) ? -1 : undefined}>
+    <StepHeadingId value={useId()}>{children}</StepHeadingId>
+  </li>;
