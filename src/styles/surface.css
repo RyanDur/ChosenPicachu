@@ -244,7 +244,7 @@
 .call-ink { color: var(--code-call); }
 
 .ink-underline,
-.dial-underlined:has(> .chart-dial) { border-block-end: var(--hairline-x-2) solid var(--ink); }
+.dial-underlined:has(> .dial) { border-block-end: var(--hairline-x-2) solid var(--ink); }
 
 .underlined { text-decoration: underline; }
 
