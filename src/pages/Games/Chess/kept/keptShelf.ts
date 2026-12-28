@@ -12,6 +12,7 @@ export type NotKept = StorageRefusal | 'removed';
 export type KeptShelf = {
   readonly subscribe: (changed: () => void) => () => void;
   readonly now: () => Result<Shelf, StorageRefusal>;
+  readonly canBeRead: () => boolean;
   readonly keep: (game: PlayedGame, board?: {readonly everKept: boolean}) => Result<void, NotKept>;
   readonly copy: (id: string) => Result<void, NotKept>;
   readonly remove: (id: string) => Result<void, StorageRefusal>;
@@ -46,6 +47,7 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
       };
     },
     now: () => shelf.state,
+    canBeRead: () => shelf.state.map(() => true).orElse(false),
     keep: (played, {everKept} = {everKept: false}) => {
       const written = everKept && isGone(played.id)
         ? failure<NotKept, void>('removed')
