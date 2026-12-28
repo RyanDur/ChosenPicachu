@@ -2,6 +2,9 @@ import type {Locator, Page} from '@playwright/test';
 
 const board = (page: Page): Locator => page.getByRole('group', {name: 'The board'});
 
+const against = (page: Page, opponent: string): Locator =>
+  page.getByRole('region', {name: `A game of chess against ${opponent}`, exact: true});
+
 const piece = (page: Page, name: string): Locator => board(page).getByRole('button', {name, exact: true});
 
 const squareSaying = (page: Page, words: string | RegExp): Locator => board(page).getByRole('button', {name: words});
@@ -104,8 +107,8 @@ export const chessGame = {
   acceptsTheDraw: (page: Page): Promise<void> => movesCard(page).getByRole('button', {name: 'Accept'}).click(),
   offerToDeclineTheDraw: (page: Page): Locator => movesCard(page).getByRole('button', {name: 'Decline'}),
   offerToDeclineBesideTheBoard: (page: Page): Locator => page.getByRole('button', {name: 'Decline'}),
-  against: (page: Page, opponent: string): Locator =>
-    page.getByRole('region', {name: `A game of chess against ${opponent}`, exact: true}),
+  against,
+  announcedAgainst: (page: Page, opponent: string): Locator => against(page, opponent).getByRole('status'),
   clock: (page: Page, name: string): Locator => page.getByRole('timer', {name}),
   blackAnswers: async (page: Page): Promise<void> => {
     await presses(page, 'e7', 'e5');

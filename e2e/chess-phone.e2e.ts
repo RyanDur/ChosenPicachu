@@ -140,6 +140,7 @@ test('a player in a small sideways window with the details hidden declines a dra
   await chessGame.offerToDeclineBesideTheBoard(page).click();
 
   await expect(chessGame.offerToDeclineBesideTheBoard(page)).toBeHidden();
+  await expect(chessGame.announcedAgainst(page, 'iris_mori')).toHaveText('You declined the draw. Your move.');
 });
 
 test.describe('the players someone follows, on a phone held upright', () => {
