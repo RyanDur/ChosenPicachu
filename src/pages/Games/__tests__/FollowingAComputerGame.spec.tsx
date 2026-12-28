@@ -138,6 +138,22 @@ describe('following a game against the computer', () => {
     await waitFor(() => expect(signIn.saysIfAny(behind)).toBeNull());
   });
 
+  test('should close, and not be asked for again, when someone else signs in after its player', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const browser = browserOf('Ryan_D', kept);
+    opensTheBoardIn(browser);
+    (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
+    await waitFor(async () => expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn'));
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+
+    signIn.keptByAnotherTab({browser}, 'Grace', 'lio_another');
+
+    expect(await signIn.player('Grace')).toBeVisible();
+    expect(await signIn.says(anothersSaid)).toBeVisible();
+    expect(streams.tokens).toEqual(['Bearer lio_madeUp']);
+  });
+
   describe('when the same player signs in again in another tab', () => {
     const signsInAgainElsewhere = async () => {
       heldClock.hold();

@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 import {Chat, GameNews, WhyNotTaken} from '../lichess';
 import {LineSent, Saying, saying} from './saying';
 
-type Asked = {readonly id: string; readonly player: string};
+type Asked = {readonly id: string; readonly player?: string};
 
 type Position = Extract<GameNews, {type: 'position'}>;
 
@@ -98,7 +98,7 @@ const reduce = reducers.from<Following, Told | AboutALine>({
 });
 
 export const following = {
-  initial: askingFor({id: '', player: ''}),
+  initial: askingFor({id: ''}),
   reduce,
   told,
   lineTyped,
