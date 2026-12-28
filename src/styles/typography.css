@@ -63,10 +63,6 @@
 }
 
 .listing {
-  --ring: var(--code-ink);
-
-  color: var(--code-ink);
-  background: var(--code-paper);
   font-size: var(--text-caption);
   line-height: 1.8;
 }
