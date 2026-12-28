@@ -274,8 +274,9 @@ const theRunnersAddress = ['location', 'history'].map(name => ({
     'with freshBrowser from @__test_support/freshBrowser.'
 }));
 const theRunners = [...theRunnersStorage, ...theRunnersAddress];
+const typeTestsNeedingNoImport = typeTests.importNames.map(name => ({name, message: typeTests.message}));
 const aBrowserForEachSpec = {
-  'no-restricted-globals': ['error', ...theRunners],
+  'no-restricted-globals': ['error', ...theRunners, ...typeTestsNeedingNoImport],
   'no-restricted-properties': ['error', ...['window', 'globalThis', 'self'].flatMap(object =>
     theRunners.map(({name, message}) => ({object, property: name, message}))),
   ...theRunnersAddress.filter(({name}) => name === 'location')
