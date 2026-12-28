@@ -33,10 +33,10 @@
   text-align: center;
 }
 
-.chess-standing {
-  flex: none;
-  padding: var(--hairline) var(--base);
-}
+.chess-standing,
+.room-for-the-standing::before { padding: var(--hairline) var(--base); }
+
+.chess-standing { flex: none; }
 
 .names-around-the-board .chess-side { overflow-wrap: anywhere; }
 
@@ -48,10 +48,18 @@
   gap: var(--base-x-0_5) var(--beside-each);
 }
 
-.room-for-the-turn {
-  visibility: hidden;
+.room-for-the-standing {
+  flex: none;
+  display: grid;
+  justify-items: start;
 
-  &::before { content: attr(data-words); }
+  &::before {
+    content: attr(data-words);
+    visibility: hidden;
+  }
+
+  &::before,
+  .chess-standing { grid-area: 1 / 1; }
 }
 
 .chess-game:not(.names-around-the-board) .chess-side {
