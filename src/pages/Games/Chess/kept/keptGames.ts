@@ -1,4 +1,4 @@
-import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
+import {maybe, Maybe, nothing, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {unions} from '@components/unions';
 import {Clock, TimeLeft} from '../clock';
@@ -124,10 +124,19 @@ const shelved = (entries: readonly Entry[]): Shelf => ({
 const readFrom = (browser: Browser): Result<Shelf, StorageRefusal> =>
   tryCatch(() => shelved(entriesIn(browser)), (): StorageRefusal => 'blocked');
 
+const textOf = (browser: Browser, id: string): Result<Maybe<string>, StorageRefusal> =>
+  tryCatch(() => maybe(browser.localStorage.getItem(keyOf(id))), (): StorageRefusal => 'blocked');
+
+const holds = (browser: Browser, id: string): Result<boolean, StorageRefusal> =>
+  textOf(browser, id).map(text => text.map(() => true).orElse(false));
+
+const oneFrom = (browser: Browser, id: string): Maybe<KeptGame> =>
+  textOf(browser, id).orElse(nothing()).mBind(text => gameIn(id, text));
+
 const writeTo = (browser: Browser, {id, ...game}: KeptGame): Result<void, StorageRefusal> =>
   tryCatch(() => browser.localStorage.setItem(keyOf(id), JSON.stringify(writtenFor(game))), storageRefusal.from);
 
 const removeFrom = (browser: Browser, id: string): Result<void, StorageRefusal> =>
   tryCatch(() => browser.localStorage.removeItem(keyOf(id)), (): StorageRefusal => 'blocked');
 
-export const keptGames = {keyOf, readFrom, writeTo, removeFrom};
+export const keptGames = {keyOf, readFrom, holds, oneFrom, writeTo, removeFrom};

@@ -150,6 +150,23 @@ describe('the shelf of kept games', () => {
     expect(keptIn(page)).toEqual([]);
   });
 
+  test('should keep on with a game whose kept writing can no longer be read', () => {
+    const page = freshBrowser().tab();
+    const shelf = shelfOn(page);
+    shelf.keep(afterOneMove);
+    page.localStorage.setItem(keptGames.keyOf('one'), '{"moves":');
+
+    shelf.keep(afterTwoMoves, {everKept: true});
+
+    expect(keptIn(page)).toEqual([afterTwoMoves]);
+  });
+
+  test('should say the browser blocks a game, not that it was removed, when it lets nothing be read', () => {
+    const shelf = shelfOn(storageRefused.altogether(freshBrowser().tab()));
+
+    expect(shelf.keep(afterOneMove, {everKept: true}).either(() => 'kept', reason => reason)).toBe('blocked');
+  });
+
   test('should say a game was removed when it does not keep it for that', () => {
     const browser = freshBrowser();
     const shelf = shelfOn(browser.tab());
