@@ -121,10 +121,15 @@ describe('a user form', () => {
       });
 
       it('focus stays on Add after a confirmed add', async () => {
-        render(added().form);
+        const {form} = added();
+        const adds = userAddsHeld();
+        render(form);
         await userForm.fillOut(filledIn);
 
         await userForm.add();
+        await waitFor(() => expect(adds.heard()).toBe(1));
+        expect(userForm.addButton()).toBeEnabled();
+        adds.answer();
 
         await waitFor(() => expect(userForm.field('First Name')).toHaveValue(''));
         expect(userForm.addButton()).toHaveFocus();
