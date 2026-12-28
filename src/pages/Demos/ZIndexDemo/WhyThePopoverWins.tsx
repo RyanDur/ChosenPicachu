@@ -4,7 +4,7 @@ import {MenuInTheTopLayer} from './MenuInTheTopLayer';
 import exhibitSource from './MenuInTheTopLayer.tsx?sample';
 import menuCss from '@components/Menu/Menu.css?sample';
 import placementCss from '../../../styles/placement.css?sample';
-import itemSource from '@components/Menu/Item.tsx?sample';
+import surfaceCss from '../../../styles/surface.css?sample';
 import bannersSource from '@banners/Banners.tsx?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '@pages/Demos/Charts';
@@ -34,14 +34,15 @@ export const WhyThePopoverWins: FC = () => <>
       <Snippet label="HTML" lines={carve.between(exhibitSource, '<button type="button"', '</ul>')}/>
     </li>
     <li className="run">
-      <p className="paragraph">The site’s other menus are built from three components: Menu, Entry and Item. They
-        write one element each: a menu, an li, which is one item of a list, and a button.
-        The period menu in the <DemoLink to={workspace}>Charts tab’s workspace</DemoLink> is built from these three,
+      <p className="paragraph">The site’s other menus are built from one component, Menu, which writes a menu element.
+        Inside it, each choice is an li, which is one item of a list, holding a button.
+        The period menu in the <DemoLink to={workspace}>Charts tab’s workspace</DemoLink> is built this way,
         so you can press one there. This list is not a Menu, because Menu places its list under the
         button, and this exhibit places its list only against the window.</p>
-      <p className="paragraph"><code className="monospaced">Item</code> gives its button the site’s shared classes
-        that set its look. I leave a menu’s look to the page that uses it.</p>
-      <Snippet label="TS" lines={carve.unit(itemSource, 'export const Item')}/>
+      <p className="paragraph">Each choice’s button
+        wears <code className="monospaced">choosable</code>, the site’s shared class for a choice in a menu. I leave a
+        menu’s look to the page that uses it.</p>
+      <Snippet label="CSS" lines={carve.unit(surfaceCss, '.choosable')}/>
     </li>
     <li className="run">
       <p className="paragraph">The button that opens the list carries a tabIndex of 0, as its sample shows, and so

@@ -96,8 +96,6 @@ describe('the code of the part Order the rows by a measure', () => {
       ['DragSortableTable/useSelfMeasured.ts', `${onGitHub}/components/DragSortableTable/useSelfMeasured.ts`],
       ['DragSortableTable/measuring/selfMeasures.ts', `${onGitHub}/components/DragSortableTable/measuring/selfMeasures.ts`],
       ['Menu/Menu.tsx', `${onGitHub}/components/Menu/Menu.tsx`],
-      ['Menu/Entry.tsx', `${onGitHub}/components/Menu/Entry.tsx`],
-      ['Menu/Item.tsx', `${onGitHub}/components/Menu/Item.tsx`],
       ['OrderedRowsTable/OrderedRowsTable.tsx', `${onGitHub}/pages/Demos/Tables/Builds/OrderedRowsTable/OrderedRowsTable.tsx`],
       ['Tables/OrderedRowsTableInItsWorld.tsx', `${onGitHub}/pages/Demos/Tables/OrderedRowsTableInItsWorld.tsx`],
       ['Tables/useOrderingKept.ts', `${onGitHub}/pages/Demos/Tables/useOrderingKept.ts`],

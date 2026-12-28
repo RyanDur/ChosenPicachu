@@ -1,4 +1,4 @@
-import {Entry, Item, Menu} from '@components/Menu';
+import {Menu} from '@components/Menu';
 import {FC, useId, useReducer} from 'react';
 import {createPath} from 'react-router';
 import {maybe, has, not} from '@ryandur/sand';
@@ -87,14 +87,14 @@ export const ChartDesk: FC = () => {
               popoverTarget="add-chart" disabled={not(hydrated)}
               aria-label="Add a chart">+
             </DemoButton>
-            <Menu id="add-chart" tabIndex={-1} popover="auto" className="card rounded-corners lifted"
+            <Menu id="add-chart" tabIndex={-1} popover="auto" className="card rounded-corners lifted sub-title"
               aria-label="charts to add">
               {absentKinds.map(kind =>
-                <Entry key={kind}>
-                  <Item className="sub-title"
+                <li key={kind}>
+                  <button type="button" className="choosable"
                     popoverTarget="add-chart" popoverTargetAction="hide"
-                    onClick={() => added(kind)}>{chartKinds.names[kind]}</Item>
-                </Entry>)}
+                    onClick={() => added(kind)}>{chartKinds.names[kind]}</button>
+                </li>)}
             </Menu>
           </>}
     </header>

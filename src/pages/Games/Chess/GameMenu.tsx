@@ -1,7 +1,6 @@
 import {FC, ReactNode, ToggleEvent} from 'react';
 import {matchOn, not} from '@ryandur/sand';
-import {classes} from '@components';
-import {Entry, Item, itemLinkLook, Menu} from '@components/Menu';
+import {Menu} from '@components/Menu';
 import {unions} from '@components/unions';
 import {CarriedLink} from '@navigation/carried-link';
 import {game, pieces} from './model';
@@ -15,8 +14,6 @@ import {usePlayer} from './lichess';
 import {useComputerGame} from './starting';
 import {useMovesCard} from './useMovesCard';
 import './GameMenu.css';
-
-const linkLook = classes.of(itemLinkLook, 'sub-title');
 
 const toggledTo = matchOn(['open', 'closed']);
 
@@ -59,41 +56,43 @@ export const GameMenu: FC = () => {
     <button type="button" className="chess-menu-opener card hairline-outline rounded-corners paragraph bold attentive reachable"
       popoverTarget={gameMenuId}>Game<span className="chess-menu-arrow" aria-hidden="true">▾</span></button>
     <Menu key={shown ? 'shown' : 'hidden'} id={gameMenuId} tabIndex={-1} popover="auto"
-      className="card rounded-corners lifted" aria-label="Game" onToggle={runsTheChoice}>
-      {playedHere && reading.canClaimADraw() && <Entry>
-        <Item {...closesTheGameMenu} className="sub-title" onClick={chooses({type: 'claimsADraw'})}>Claim a draw</Item>
-      </Entry>}
+      className="card rounded-corners lifted sub-title" aria-label="Game" onToggle={runsTheChoice}>
+      {playedHere && reading.canClaimADraw() && <li>
+        <button {...closesTheGameMenu} type="button" className="choosable" onClick={chooses({type: 'claimsADraw'})}>Claim
+          a draw</button>
+      </li>}
       {playedHere && not(reading.hasEnded()) && <>
-        <Entry>
-          <Item {...closesTheGameMenu} className="sub-title"
-            onClick={chooses({type: 'agreesADraw'})}>Agree a draw</Item>
-        </Entry>
-        <Entry>
-          <Item {...closesTheGameMenu} className="sub-title"
-            onClick={chooses({type: 'resigns'})}>{pieces.sideNamed(game.turn(played))} resigns</Item>
-        </Entry>
+        <li>
+          <button {...closesTheGameMenu} type="button" className="choosable"
+            onClick={chooses({type: 'agreesADraw'})}>Agree a draw</button>
+        </li>
+        <li>
+          <button {...closesTheGameMenu} type="button" className="choosable"
+            onClick={chooses({type: 'resigns'})}>{pieces.sideNamed(game.turn(played))} resigns</button>
+        </li>
       </>}
-      {draw.mayOffer && not(isResigning) && <Entry>
-        <Item {...closesTheGameMenu} className="sub-title" onClick={chooses({type: 'offersADraw'})}>Offer a draw</Item>
-      </Entry>}
-      {not(playedHere || reading.hasEnded() || isResigning) && <Entry>
-        <Item {...closesTheGameMenu} className="sub-title" onClick={chooses({type: 'resignsOnline'})}>Resign</Item>
-      </Entry>}
+      {draw.mayOffer && not(isResigning) && <li>
+        <button {...closesTheGameMenu} type="button" className="choosable" onClick={chooses({type: 'offersADraw'})}>Offer
+          a draw</button>
+      </li>}
+      {not(playedHere || reading.hasEnded() || isResigning) && <li>
+        <button {...closesTheGameMenu} type="button" className="choosable" onClick={chooses({type: 'resignsOnline'})}>Resign</button>
+      </li>}
       {reading.hasEnded() && unions.caseOf(kind, {
-        local: ({clock}): ReactNode => <Entry>
-          <CarriedLink className={linkLook} to={chessPlaces.toNewGame(clock)}
+        local: ({clock}): ReactNode => <li>
+          <CarriedLink className="choosable" to={chessPlaces.toNewGame(clock)}
             leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>
-        </Entry>,
+        </li>,
         online: ({opponent}): ReactNode => unions.someCaseOf(opponent, {
-          computer: (): ReactNode => whenSignedIn(() => <Entry>
-            <Item {...closesTheGameMenu} className="sub-title" onClick={chooses({type: 'playsAgain'})}>Play again</Item>
-          </Entry>)
+          computer: (): ReactNode => whenSignedIn(() => <li>
+            <button {...closesTheGameMenu} type="button" className="choosable" onClick={chooses({type: 'playsAgain'})}>Play again</button>
+          </li>)
         }).orElse('')
       })}
-      <Entry>
-        <CarriedLink className={linkLook} to={chessPlaces.dashboard}
+      <li>
+        <CarriedLink className="choosable" to={chessPlaces.dashboard}
           leaving={chessPlaces.gameNames}>Back to the dashboard</CarriedLink>
-      </Entry>
+      </li>
     </Menu>
   </>;
 };

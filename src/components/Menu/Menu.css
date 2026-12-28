@@ -8,7 +8,7 @@
     position-try-fallbacks: flip-block, --at-the-foot-of-the-window, --in-the-middle-of-the-window;
   }
 
-  .item {
+  .choosable {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -18,7 +18,7 @@
     @media (pointer: coarse) { height: var(--finger-reach); }
   }
 
-  .entry:last-child .item {
+  > :last-child .choosable {
     border-block-end-width: 0;
   }
 }

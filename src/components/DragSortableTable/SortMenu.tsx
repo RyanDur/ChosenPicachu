@@ -1,4 +1,4 @@
-import {Entry, Item, Menu} from '@components/Menu';
+import {Menu} from '@components/Menu';
 import {FC} from 'react';
 import {tableActions, sorting} from './model';
 import {useHeaderEvents} from './useHeaderEvents';
@@ -19,18 +19,18 @@ export const SortMenu: FC<{column: string}> = ({column}) => {
       popoverTarget={`sort-${column}`}
       onPointerDown={event => event.stopPropagation()}
       aria-label={`sort ${column}`}/>
-    <Menu id={`sort-${column}`} tabIndex={-1} popover="auto" className="card rounded-corners lifted" aria-label={`sort ${column} by`}
+    <Menu id={`sort-${column}`} tabIndex={-1} popover="auto" className="card rounded-corners lifted sub-title" aria-label={`sort ${column} by`}
       onPointerDown={event => event.stopPropagation()}>
       {sorting.choices.map(choice =>
-        <Entry key={choice}>
-          <Item tabIndex={0} className="sub-title" value={choice}
+        <li key={choice}>
+          <button type="button" tabIndex={0} className="choosable" value={choice}
             popoverTarget={`sort-${column}`} popoverTargetAction="hide"
             onClick={() => {
               const direction = sorting.directionOf(choice);
               maybe(onSorted).map(sorted => sorted({column, direction}));
               dispatch(tableActions.sortChosen({column, direction}));
-            }}>{choice}</Item>
-        </Entry>)}
+            }}>{choice}</button>
+        </li>)}
     </Menu>
   </>;
 };
