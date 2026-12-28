@@ -3,7 +3,7 @@
   gap: var(--base-x-5);
   grid-template-columns: repeat(4, 1fr);
   align-items: start;
-  height: 100%;
+  flex-grow: 1;
   width: 100%;
   padding: var(--base-x-5);
 

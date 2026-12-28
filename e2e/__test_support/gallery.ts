@@ -69,6 +69,10 @@ export const galleryPage = (page: Page) => {
       await page.getByRole('button', {name: /^Gallery settings/}).press('Enter');
       await searchField.waitFor();
     },
+    isAboveThePager: async (part: Locator): Promise<boolean> => {
+      const {y, height} = await boxOf(part);
+      return y + height <= (await boxOf(page.getByRole('contentinfo'))).y;
+    },
     isClearOfTheBars: async (part: Locator): Promise<boolean> => {
       const {y, height} = await boxOf(part);
       const bars = [page.getByRole('contentinfo'), page.getByRole('region', {name: 'pages and feedback', exact: true})];

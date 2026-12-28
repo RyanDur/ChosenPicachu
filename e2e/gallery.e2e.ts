@@ -549,6 +549,18 @@ test.describe('a desktop window made narrow', {tag: '@desktop'}, () => {
 });
 
 test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
+  test('scrolls to the end of the wall, where the pager leaves the last piece’s name in the clear', async ({page}) => {
+    const gallery = galleryPage(page);
+    await page.goto('gallery/?gallery-tab=vam');
+    await siteFrame(page).hydrated();
+    await expect(gallery.count).toHaveText(/^Page 1 of /);
+
+    await page.keyboard.press('End');
+    await expect.poll(() => scrolling.leftBelow(page)).toBeLessThan(1);
+
+    expect(await gallery.isAboveThePager(gallery.lastPiece)).toBe(true);
+  });
+
   test('leaves the gallery with one Back after a reset over words never sent', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
