@@ -127,13 +127,16 @@ describe('the site’s banners, raised from let’s build this feature', () => {
 
 describe('the stories of let’s build this feature', () => {
   test('should leave the address as it was when the reader opens one', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(buildThisFeature)} cameFrom={demosAt('z-index')}/>);
     const stories = await zIndexTab.findFeatureStories();
 
     const story = await recipeFolds.press(stories, 'The user can have multiple banners');
 
     expect(story).toHaveAttribute('open');
-    expect(appAddress.shown()).toBe(demosAt(buildThisFeature));
+    await pageFoot.follow('Previous: 7. A modal with the dialog element');
+    const thePartBefore = await appAddress.movedOnFrom(demosAt(buildThisFeature));
+    await appAddress.back();
+    expect(await appAddress.movedOnFrom(thePartBefore)).toBe(demosAt(buildThisFeature));
   });
 
   test('should open the one a saved link names by the story’s record', async () => {

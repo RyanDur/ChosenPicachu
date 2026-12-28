@@ -257,11 +257,11 @@ describe('the table part 6 builds', () => {
 });
 
 describe('a column the reader holds in part 6', () => {
-  const firstOrder = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
+  const tradesOnePlaceOver = ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change'];
 
   test('should stay in its place when an arrow key is pressed', async () => {
     tradeHistoryKeepsQuiet();
-    render(<TestApp at={moveAColumn}/>);
+    render(<TestApp at={moveAColumn} cameFrom={theTables}/>);
     await aggregations.arrived();
     const hand = aggregations.handOn('trades');
     await hand.press();
@@ -269,13 +269,16 @@ describe('a column the reader holds in part 6', () => {
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
     await hand.letGo();
 
-    expect(aggregations.columns()).toEqual(firstOrder);
-    expect(appAddress.shown()).toBe(moveAColumn);
+    await aggregations.moveColumnByKey('trades', '{ArrowRight}');
+    const afterTheMove = await appAddress.movedOnFrom(moveAColumn);
+    expect(aggregations.columns()).toEqual(tradesOnePlaceOver);
+    await appAddress.back();
+    expect(await appAddress.movedOnFrom(afterTheMove)).toBe(moveAColumn);
   });
 
   test('should keep an arrow key from moving any other column', async () => {
     tradeHistoryKeepsQuiet();
-    render(<TestApp at={moveAColumn}/>);
+    render(<TestApp at={moveAColumn} cameFrom={theTables}/>);
     await aggregations.arrived();
     const hand = aggregations.handOn('trades');
     await hand.press();
@@ -283,8 +286,11 @@ describe('a column the reader holds in part 6', () => {
     await aggregations.moveColumnByKey('buys', '{ArrowRight}');
     await hand.letGo();
 
-    expect(aggregations.columns()).toEqual(firstOrder);
-    expect(appAddress.shown()).toBe(moveAColumn);
+    await aggregations.moveColumnByKey('trades', '{ArrowRight}');
+    const afterTheMove = await appAddress.movedOnFrom(moveAColumn);
+    expect(aggregations.columns()).toEqual(tradesOnePlaceOver);
+    await appAddress.back();
+    expect(await appAddress.movedOnFrom(afterTheMove)).toBe(moveAColumn);
   });
 
   test('should write nothing when it is let go where it was pressed', async () => {

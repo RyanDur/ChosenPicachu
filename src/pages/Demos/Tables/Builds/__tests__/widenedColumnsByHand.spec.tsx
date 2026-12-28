@@ -31,7 +31,7 @@ const seat = async (): Promise<void> => {
 };
 
 const tradesInThisMinute = async (count: string): Promise<void> =>
-  waitFor(() => expect(aggregations.numbersIn('this minute')[1]).toBe(count));
+  waitFor(() => expect(aggregations.numbersIn('this minute')[liveTable.columnOrder().indexOf('trades')]).toBe(count));
 
 const seatTraded = async (): Promise<Feed> => {
   const feed = await listeningFeed();
@@ -346,33 +346,36 @@ describe('a press of the mouse', () => {
   });
 
   test('on a column’s sort button picks up no column, so the last move’s report stands', async () => {
-    await seat();
+    const feed = await seatTraded();
     liveTable.focusColumn('trades');
     await liveTable.press('{ArrowRight}');
 
     await liveTable.pressSortToggle('buys');
 
+    await aCheapTradeArrives(feed);
     expect(liveTable.announced()).toEqual(['trades moved to column 3 of 7']);
   });
 
   test('on a choice in the sort menu picks up no column, so the last move’s report stands', async () => {
-    await seat();
+    const feed = await seatTraded();
     liveTable.focusColumn('trades');
     await liveTable.press('{ArrowRight}');
 
     await liveTable.pressSortChoice('buys', 'descending');
 
+    await aCheapTradeArrives(feed);
     expect(liveTable.announced()).toEqual(['trades moved to column 3 of 7']);
   });
 
   test('on the first or the last column picks up no column, so the last move’s report stands', async () => {
-    await seat();
+    const feed = await seatTraded();
     liveTable.focusColumn('trades');
     await liveTable.press('{ArrowRight}');
 
     await liveTable.pressHeader('lookback');
     await liveTable.pressHeader('change');
 
+    await aCheapTradeArrives(feed);
     expect(liveTable.announced()).toEqual(['trades moved to column 3 of 7']);
   });
 });

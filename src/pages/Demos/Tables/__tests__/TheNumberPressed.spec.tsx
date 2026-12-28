@@ -94,10 +94,14 @@ describe('the number a reader presses in the still table', () => {
 
     await stillTable.tabOn();
     expect(stillTable.cellAt('this minute', 'trades')).toHaveFocus();
+    await numbersChoice.showOtherNumbers();
+    await waitFor(() => expect(stillTable.numberAt('last 5 minutes', 'vwap')).toBe('$97,421.37'));
     expect(theLine()).toHaveTextContent(asksForANumber);
 
+    stillTable.section().focus();
+    await stillTable.tabOn();
     await stillTable.pressKeys(' ');
-    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: this minute, trades, 12'));
+    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: this minute, trades, 3'));
   });
 });
 

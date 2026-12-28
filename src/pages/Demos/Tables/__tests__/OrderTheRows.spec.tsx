@@ -172,7 +172,7 @@ describe('the ordering of the rows, as the address holds it on the part Order th
   });
 
   test('should keep its ordering, and write nothing, when a row is lifted and let go where it was', async () => {
-    render(<TestApp at={byVolume}/>);
+    render(<TestApp at={byVolume} cameFrom={theTables}/>);
     await filled();
     const hand = aggregations.handOnGrip(1);
 
@@ -182,7 +182,9 @@ describe('the ordering of the rows, as the address holds it on the part Order th
     expect(aggregations.header('volume')).toHaveAttribute('aria-sort', 'descending');
     expect(aggregations.lookbacks()).toEqual(mostVolumeFirst);
     await aggregations.sort('trades', 'descending');
-    expect(await appAddress.movedOnFrom(byVolume)).toBe(byTrades);
+    const afterTheSort = await appAddress.movedOnFrom(byVolume);
+    await appAddress.back();
+    expect(await appAddress.movedOnFrom(afterTheSort)).toBe(byVolume);
   });
 
   test('should take the ordering out of the address on reset', async () => {
