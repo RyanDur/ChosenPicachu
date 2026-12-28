@@ -60,7 +60,7 @@ export const menuBeside = (page: Page) => {
     openNearTheBottomOfTheView: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       await bringSortByTo(aFewPixels, bottomOfTheView);
-      // Playwright's click first scrolls a button that sits inside the root's scroll-padding
+      // Playwright's click in Chromium first scrolls a button that sits inside the root's scroll-padding
       const {x, y, width, height} = await boxOf(sortBy);
       await page.mouse.click(x + width / 2, y + height / 2);
       await list.waitFor();
