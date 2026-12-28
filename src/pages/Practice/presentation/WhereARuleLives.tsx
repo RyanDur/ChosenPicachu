@@ -18,7 +18,7 @@ export const WhereARuleLives: FC = () =>
       in <code className="monospaced">src/styles</code>, by concern. A component’s structure lives beside the
       component. <code className="monospaced">DragSortableTable</code> keeps <code className="monospaced">Table.css</code>, <code
       className="monospaced">Header.css</code> and <code className="monospaced">RowGrip.css</code> beside its parts,
-      and its <code className="monospaced">SortMenu</code> wears <code className="monospaced">lifted</code>, a word
-      from <code className="monospaced">surface</code>.
+      and its <code className="monospaced">SortMenu</code> wears <code className="monospaced">raised-card</code>,
+      a word from <code className="monospaced">surface</code>.
     </figcaption>
   </figure>;

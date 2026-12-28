@@ -155,7 +155,8 @@ const markupPieces: Record<World, ReactNode> = {
         “trades” with each number in that column. The class <code className="monospaced">lookback</code> or <code
         className="monospaced">trades</code> names the column for the style sheet that sets its width. <code
         className="monospaced">numbers-lined-up</code>, on each number and on the header above it, sets them against
-        the end of their column. The two muted classes draw the rule after the cell and the bar below it.</PieceNote>
+        the end of their column. <code
+        className="monospaced">ruled-heading</code> draws the rule after the cell and the bar below it.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="HTML" lines={[

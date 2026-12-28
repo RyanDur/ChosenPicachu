@@ -186,7 +186,8 @@ const holdsAList = worn => ({type, node}) => {
 
 const noListHeld = {
   meta: {type: 'problem', messages: {
-    held: '{{name}} holds a list of classes: write the classes on the element, and give a look several elements share one class in src/styles (.claude/rules/components.md)'
+    held: '{{name}} holds a list of classes: write the classes on the element, and give a look several elements share one class in src/styles (.claude/rules/components.md)',
+    unseen: 'this lint cannot see what the imported {{name}} holds, one class or a list: write the classes on the element, and give a look several elements share one class in src/styles (.claude/rules/components.md)'
   }},
   create: context => ({
     JSXAttribute: node => {
@@ -196,7 +197,8 @@ const noListHeld = {
         if (holder.type !== 'Identifier') return;
         const variable = variableNamed(holder.name, context.sourceCode.getScope(worn));
         if (has(variable) && is(variable.defs.some(holdsAList(worn)))) {
-          context.report({node: worn, messageId: 'held', data: {name: context.sourceCode.getText(worn)}});
+          const isImported = is(variable.defs.some(({type}) => type === 'ImportBinding'));
+          context.report({node: worn, messageId: isImported ? 'unseen' : 'held', data: {name: context.sourceCode.getText(worn)}});
         }
       });
     }

@@ -227,6 +227,16 @@ tester.run('no-dressed-element', components.rules['no-dressed-element'], {
       errors: [{messageId: 'dressed', data: {name: 'Verdict', tag: 'output'}}]
     },
     {
+      name: 'should refuse one declared as a function that reads its props as members',
+      code: 'function Verdict(props) {\n  return <output className="bold">{props.children}</output>;\n}',
+      errors: [{messageId: 'dressed', data: {name: 'Verdict', tag: 'output'}}]
+    },
+    {
+      name: 'should refuse one written as a named function that reads its props as members',
+      code: 'const Verdict = function Said(props) {\n  return <output className="bold">{props.children}</output>;\n};',
+      errors: [{messageId: 'dressed'}]
+    },
+    {
       name: 'should refuse an element nested alone in another',
       code: 'const PieceCode = ({children}) => <pre className="listing"><code>{children}</code></pre>;',
       errors: [{messageId: 'dressed', data: {name: 'PieceCode', tag: 'pre'}}]

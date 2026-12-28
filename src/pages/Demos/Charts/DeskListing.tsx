@@ -126,9 +126,9 @@ export const DeskListing: FC = () =>
         in it is an li, one item of a list, holding a button, and the
         class <code className="monospaced">choosable</code> gives every button the same
         look. <ClassGloss/> <code className="monospaced">Menu</code> leaves its own look to whatever draws it,
-        so <code className="monospaced">PeriodMenu</code> gives it four of the site’s shared
-        classes: <code className="monospaced">card</code>, <code
-        className="monospaced">rounded-corners</code>, <code className="monospaced">lifted</code> and <code
-        className="monospaced">sub-title</code>, which sets the size of every choice’s words.</PieceNote>
+        so <code className="monospaced">PeriodMenu</code> gives it two of the site’s shared
+        classes: <code className="monospaced">raised-card</code>, which draws a card with rounded corners and a shadow
+        under it, and <code className="monospaced">sub-title</code>, which sets the size of every choice’s
+        words.</PieceNote>
     </li>
   </AnnotatedListing>;
