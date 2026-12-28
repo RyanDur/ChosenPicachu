@@ -40,7 +40,6 @@ export {pileSteps, type Step} from './pileSteps';
 export type {Card} from './pileCards';
 export {nestingExhibit, type NestingStep} from './nesting';
 export {bannerAtTheEdge} from './bannerEdge';
-export {clearfixTray} from './clearfix';
 export {positionExhibit} from './position';
 export {zIndexTab} from './zIndex';
 export {partFoot} from './partFoot';

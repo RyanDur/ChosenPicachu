@@ -12,8 +12,6 @@ export const whatCardAWears = (page: Page) => {
     wears: (worn: Worn): Promise<void> => wears.choose(worn),
     chosen: (): Promise<string> => wears.chosen(),
     takesAPressWhereTheyMeet: (pressed: Pressed) => (): Promise<boolean> =>
-      drawingReads.takesAPressWhereTheyMeet(drawing, pressed),
-    cardA: drawing.getByText(/^Card A ·/),
-    verdict: exhibit.getByRole('status', {name: 'what the browser drew'})
+      drawingReads.takesAPressWhereTheyMeet(drawing, pressed)
   };
 };

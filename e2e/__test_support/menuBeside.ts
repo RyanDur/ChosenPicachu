@@ -52,10 +52,6 @@ export const menuBeside = (page: Page) => {
   };
   return {
     stepsTo: (step: MenuStep): Promise<void> => steps.choose(step),
-    stepsByKeyFrom: async (step: MenuStep, key: 'ArrowLeft' | 'ArrowRight'): Promise<void> => {
-      await steps.pill(step).focus();
-      await page.keyboard.press(key);
-    },
     open: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       await sortBy.click();

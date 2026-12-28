@@ -45,18 +45,9 @@ export const positionExhibit = (page: Page) => {
   return {
     chooses: (position: Position): Promise<void> =>
       shownOnceChosen(positionPills.pill(position), () => positionPills.choose(position)),
-    stepsByKeyboard: async (steps: number): Promise<void> => {
-      await siteFrame(page).hydrated();
-      await positionPills.pill('static').focus();
-      for (let step = 0; step < steps; step += 1) {
-        await page.keyboard.press('ArrowRight');
-      }
-    },
-    pill: (position: Position): Locator => positionPills.pill(position),
     littlePage,
     choosesParent: (position: ParentPosition): Promise<void> =>
       shownOnceChosen(parentPills.pill(position), () => parentPills.choose(position)),
-    parentPill: (position: ParentPosition): Locator => parentPills.pill(position),
     spotOf,
     secondIsOnTopWhereItMeetsFirst: (): Promise<boolean> =>
       drawingReads.takesAPressWhereAllMeet(boxNamed('Second'), [boxNamed('First'), boxNamed('Second')]),
