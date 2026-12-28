@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
 import {
-  chartsPage, chessDashboard, chessGame, devices, friendsTab, gameChat, playerSeat, recordPage, siteFrame,
+  chartsPage, chessDashboard, chessGame, devices, friendsTab, gameChat, hydration, playerSeat, recordPage, siteFrame,
   standInChallenges, standInFriends, standInGames, standInLichess, violationsOf, waitingForYou, wheel
 } from './__test_support';
 
@@ -35,6 +35,16 @@ for (const {name, path, ready, loaded} of pages) {
     expect(violationsOf(results)).toEqual([]);
   });
 }
+
+test('the page of the part Move a column has no accessibility violations before its script runs', async ({page}) => {
+  await hydration(page).holdBack('demos/tables/column/');
+  await page.goto('demos/tables/column/');
+  await expect(siteFrame(page).readyPart('main')).toBeVisible();
+
+  const results = await new AxeBuilder({page}).withTags(standards).analyze();
+
+  expect(violationsOf(results)).toEqual([]);
+});
 
 test('signing in and out with Lichess has no accessibility violations', async ({page, context}) => {
   await standInLichess.answersFor(context, 'Ryan_D');
