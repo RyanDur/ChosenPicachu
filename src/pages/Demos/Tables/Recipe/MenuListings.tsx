@@ -48,7 +48,7 @@ const sharedMenuPart = chartsBook.ordinalOf(chartsBook.theWorkspace);
 
 const sharedPieces = <>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.between(sortingSource, 'export type Direction', 'export type Direction'),
       ...carve.between(sortingSource, 'export type Choice', 'export type Choice'), lines.blank,
       ...carve.unit(sortingSource, 'const directionOf = '), lines.blank,
@@ -66,7 +66,7 @@ const sharedPieces = <>
       part {livePart}.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'const unsorted = '), lines.blank,
       ...carve.between(arrangementSource, 'sorted: (arrangement, {column, direction})', '.orElse(unsorted(arrangement)),')
     ]}/></code></pre>
@@ -77,7 +77,7 @@ const sharedPieces = <>
       were.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'const standingOf = ('), lines.blank,
       ...carve.unit(sortingSource, 'const ranked = <')
     ]}/></code></pre>
@@ -90,7 +90,7 @@ const sharedPieces = <>
       slide shows one move, and an ordering can move every row.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(cellsSource, 'const seated = ('), lines.blank,
       ...carve.unit(arrangedViewSource, 'rowsOf: (arrangement, aggregates) =>')
     ]}/></code></pre>
@@ -101,13 +101,13 @@ const sharedPieces = <>
       that is what keeps the rows in order as the numbers change.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(arrangedViewSource, 'columnsOf: arrangement =>')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(arrangedViewSource, 'columnsOf: arrangement =>')}/></code></pre>
     <PieceNote when="Runs each time the state changes.">The columns read gains one fact: <code
       className="monospaced">sorted</code>. For the column the rows are ordered by it is the direction, and for every
       other column it is undefined. The header shows it.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'const seatingOf = ('), lines.blank,
       ...carve.unit(arrangementSource, 'const sortEnded = ('), lines.blank,
       ...carve.between(arrangementSource, 'rowMoved: (arrangement, {row, to, standing})', 'rows: movedTo(standing, row, to)')
@@ -122,7 +122,7 @@ const sharedPieces = <>
 
 const reportPiece =
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (', 'sort reset`)')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (', 'sort reset`)')}/></code></pre>
     <PieceNote when="Runs each time the trader chooses from a menu.">The move report for an ordering is the
       case <code className="monospaced">unions.caseOf</code> runs when the report is about a sort: “volume sorted
       descending”, or “volume sort reset”. It goes into the same output element as the other reports.</PieceNote>
@@ -132,13 +132,14 @@ const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={
         carve.between(sortMenuSource, 'export const SortMenu', '</>;\n};')}/></code></pre>
       <PieceNote when="Drawn once for each header. The click runs each time the trader chooses.">The menu, <code
         className="monospaced">SortMenu</code>. <code className="monospaced">Menu</code> is the shared menu
         from <DemoLink to={chartsBook.address(chartsBook.theWorkspace)}>Charts part {sharedMenuPart}</DemoLink>,
-        and <code className="monospaced">choosable</code> is the class that gives its choices one look, so what
-        is written here is only what the sort menu adds. The button’s ref measures how wide the button is, so that
+        and <code className="monospaced">choosable</code> is the class that gives its choices one look. Each
+        choice is an li holding a button, and what the button does when pressed is the sort
+        menu’s own. The button’s ref measures how wide the button is, so that
         in <DemoLink to={tableTutorials.addressOf('resize')}>part {resizePart}</DemoLink>, {tableTutorials.nameOf('resize')},
         the trader can’t narrow a column past it. The button names the menu with <code
         className="monospaced">popoverTarget</code> and the menu has <code
@@ -151,7 +152,7 @@ const scriptPieces: Record<World, ReactNode> = {
         report.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.between(orderedRowsTableSource, '<Headers onColumnMoved', 'onSorted={orderingKept.sorted}>'),
         lines.blank,
         ...carve.unit(orderingKeptSource, 'export const useOrderingKept'), lines.blank,
@@ -171,7 +172,7 @@ const scriptPieces: Record<World, ReactNode> = {
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(frameMenusSource, 'const choose = ('), lines.blank,
         ...carve.unit(frameMenusSource, 'const choosing = ('), lines.blank,
         ...carve.unit(frameMenusSource, 'const keepingTheColumnStill = ('), lines.blank,
@@ -190,7 +191,7 @@ const scriptPieces: Record<World, ReactNode> = {
           className="monospaced">framedMenus</code> closes the open menu.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.between(orderingBootSource, "table.addEventListener('sorted'", "table.addEventListener('sorted'"),
         lines.blank,
         ...carve.unit(frameMenusSource, 'const announce = ('), lines.blank,
@@ -207,7 +208,7 @@ const scriptPieces: Record<World, ReactNode> = {
         way, on that header and takes it off the others.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(framedOrderingSource, 'const sharedWithThePage')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(framedOrderingSource, 'const sharedWithThePage')}/></code></pre>
       <PieceNote when={'Runs when the page sends its choices or the reader goes Back or Forward, each time the trader ' +
         'chooses, and when a row is carried back to where it began.'}>The frame’s half. When the page sends an ordering,
         the frame orders the rows by it. When the trader chooses, the frame tells the page, and the page writes the
@@ -221,7 +222,7 @@ const scriptPieces: Record<World, ReactNode> = {
 
 const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
       ...carve.unit(headerCss, '.sortable .header-cell .menu-toggle {'), lines.blank,
       ...carve.unit(headerCss, '.sortable .header-cell .menu-toggle::before {'), lines.blank,
       ...carve.unit(headerCss, ".sortable [aria-sort='ascending'] .menu-toggle::before {"), lines.blank,
@@ -239,7 +240,7 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       bottom of the header.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
       ...carve.unit(menuCss, '.menu {'), lines.blank,
       ...carve.unit(placementCss, '@position-try --at-the-foot-of-the-window {'), lines.blank,
       ...carve.unit(placementCss, '@position-try --in-the-middle-of-the-window {'), lines.blank,
@@ -261,7 +262,7 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
 
 const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={carve.between(frameHtml, '<th scope="col" class="trades', '</th>')}/>
+    <pre className="snippet listing"><code><InkedLines label="HTML" lines={carve.between(frameHtml, '<th scope="col" class="trades', '</th>')}/>
     </code></pre>
     <PieceNote when="The markup never changes. The script writes aria-sort on the header when the ordering changes.">What
       this story adds to the HTML: in each measure’s header, a button and a menu. <code

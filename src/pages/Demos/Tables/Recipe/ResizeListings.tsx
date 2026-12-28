@@ -57,7 +57,7 @@ const awakenWhen = 'Runs each time the trader focuses or presses a handle, and o
 
 const sizesTaken: Record<World, ReactNode> = {
   react: <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(selfMeasuresSource, 'const watched = '), lines.blank,
       ...carve.unit(selfMeasuresSource, 'const header = '), lines.blank,
       ...carve.unit(selfMeasuredSource, 'export const useSelfMeasured')
@@ -75,7 +75,7 @@ const sizesTaken: Record<World, ReactNode> = {
       shares arrive.</PieceNote>
   </li>,
   vanilla: <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(measuredTableSource, 'const controls = '), lines.blank,
       ...carve.unit(measuredTableSource, 'const firstCellUnder = '), lines.blank,
       ...carve.unit(measuredTableSource, 'const rowGripUnder = '), lines.blank,
@@ -110,7 +110,7 @@ const SharedPieces: FC = () => {
   const {world} = useControls();
   return <>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(ownSizesSource, 'const pixels = '), lines.blank,
         ...carve.unit(ownSizesSource, 'const header = '), lines.blank,
         ...carve.unit(ownSizesSource, 'const width = '), lines.blank,
@@ -126,7 +126,7 @@ const SharedPieces: FC = () => {
     </li>
     {sizesTaken[world]}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(measuresSource, 'const reportedBy = '), lines.blank,
         ...carve.unit(measuresSource, 'const complete = '), lines.blank,
         ...carve.unit(measuresSource, 'const headerWidth = '), lines.blank,
@@ -141,7 +141,7 @@ const SharedPieces: FC = () => {
         pixels would no longer add up to the table. {sizesReported[world]}</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(stateSource, 'const measure = '), lines.blank,
         ...carve.unit(awakenSource[world], 'const awaken = ')
       ]}/></code></pre>
@@ -152,7 +152,7 @@ const SharedPieces: FC = () => {
         widths the trader has set.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(reducerSource, 'const widths = reducers'), lines.blank,
         ...carve.unit(reducerSource, 'const answering:'), lines.blank,
         ...carve.unit(reducersSource, 'const combined = ')
@@ -165,7 +165,7 @@ const SharedPieces: FC = () => {
         className="monospaced">widths</code> answers everything a handle does.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(sharesSource, 'const SLIMMEST'), lines.blank,
         ...carve.unit(measuresSource, 'const controlsWidth = '), lines.blank,
         ...carve.unit(measuresSource, 'const roomForRowGrip = '), lines.blank,
@@ -190,7 +190,7 @@ const SharedPieces: FC = () => {
         nothing while a header’s size is still missing.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(sharesSource, 'const traded = '), lines.blank,
         ...carve.unit(sharesSource, 'const neighborOf = ')
       ]}/></code></pre>
@@ -202,7 +202,7 @@ const SharedPieces: FC = () => {
         the last column.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(sharesSource, 'const grippedAt = '), lines.blank,
         ...carve.unit(stateSource, 'const gripFor = '), lines.blank,
         ...carve.unit(stateSource, 'const heldByAnother = '), lines.blank,
@@ -224,7 +224,7 @@ const SharedPieces: FC = () => {
           className="monospaced">gripOf</code> finds no grip for its moves.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.between(sharesSource, 'const step = 2;', 'const step = 2;'), lines.blank,
         ...carve.unit(sharesSource, 'const arrowTrades'), lines.blank,
         ...carve.unit(modifiersSource, 'const leftToTheBrowser = '), lines.blank,
@@ -239,7 +239,7 @@ const SharedPieces: FC = () => {
         which is when a keyed resize ends.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(stateSource, 'const endSizing = '), lines.blank,
         ...carve.between(reportSource, 'const move = (', 'shares.wholePercent(share)}%`,'), lines.blank,
         ...carve.unit(sharesSource, 'const withoutFloatNoise = '), lines.blank,
@@ -265,7 +265,7 @@ const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     <SharedPieces/>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.between(handleSource, 'export const ResizeHandle', 'onLostPointerCapture={release}/>;\n};')
       ]}/></code></pre>
       <PieceNote when={'Drawn once for each header. The listeners run on focus, press, move, release and key, and the ' +
@@ -294,7 +294,7 @@ const scriptPieces: Record<World, ReactNode> = {
         the table’s own store.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(looksSource, 'const headerNeeds = '), lines.blank,
         ...carve.between(columnSource, "style={{'--share'", "style={{'--share'"), lines.blank,
         ...carve.unit(sharesSource, 'const width = ')
@@ -306,7 +306,7 @@ const scriptPieces: Record<World, ReactNode> = {
         no share, so the header has neither and the style sheet’s own width stands.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(stateSource, 'const resized = '), lines.blank,
         ...carve.unit(resizeDispatchSource, 'const reporting = '), lines.blank,
         ...carve.unit(sharesKeptSource, 'export const useSharesKept'), lines.blank,
@@ -326,7 +326,7 @@ const scriptPieces: Record<World, ReactNode> = {
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     <SharedPieces/>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(frameHandleSource, 'const resizing = '), lines.blank,
         ...carve.unit(frameHandleSource, 'export const resizeHandle = ')
       ]}/></code></pre>
@@ -343,7 +343,7 @@ const scriptPieces: Record<World, ReactNode> = {
         page.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(frameResizeSource, 'const labelHandle = '), lines.blank,
         ...carve.unit(frameResizeSource, 'const dressColumn = '), lines.blank,
         ...carve.unit(frameResizeSource, 'const undressColumn = '), lines.blank,
@@ -360,7 +360,7 @@ const scriptPieces: Record<World, ReactNode> = {
         stand.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(framedSharesSource, 'const sharedWithThePage = '), lines.blank,
         ...carve.unit(stateSource, 'const resized = '), lines.blank,
         ...carve.between(eagerSource, 'hand.subscribe((previous, current) =>\n    tableState.resized',
@@ -381,7 +381,7 @@ const scriptPieces: Record<World, ReactNode> = {
 
 const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
       ...carve.unit(tableCss, '.resize-handle {'), lines.blank,
       ...carve.unit(tableCss, '.fancy-table.apportioned .header-cell.shared {'), lines.blank,
       ...carve.unit(tableCss, '@media (pointer: fine) {\n  .resize-handle {'), lines.blank,
@@ -402,7 +402,7 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
 
 const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={carve.between(frameHtml,
+    <pre className="snippet listing"><code><InkedLines label="HTML" lines={carve.between(frameHtml,
       '<button type="button" tabindex="0" data-resize-handle', 'aria-label="resize lookback"></button>')}/></code></pre>
     <PieceNote when="The markup never changes. The script rewrites the aria-label when the column’s share changes.">What
       this story adds to the HTML: one button at the end of each header. It has no text, so <code

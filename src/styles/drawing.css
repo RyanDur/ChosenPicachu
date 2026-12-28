@@ -102,6 +102,10 @@
   height: 1em;
   box-shadow: var(--dots-trailing);
   animation: turning var(--spin-duration) infinite linear;
+
+  &::-webkit-progress-bar { background: none; }
+
+  &::-moz-progress-bar { background: none; }
 }
 
 @keyframes turning {

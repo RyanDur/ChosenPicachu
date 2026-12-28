@@ -18,20 +18,20 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
     which the charts and the live table read.</p>
   <AnnotatedListing heading={listingHeadings.script}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(liveTradesSource, 'export const liveTrades')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(liveTradesSource, 'export const liveTrades')}/></code></pre>
       <PieceNote when={pieceRuns.once}>The limit. <code className="monospaced">cap</code> is the most trades that wait
         at once, {capWritten}. <code className="monospaced">opening</code> is what the page starts with: a feed still
         connecting, and no trades.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'hold: trade => {')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'hold: trade => {')}/></code></pre>
       <PieceNote when="Runs on every trade that passes the checks.">Keep it. <code
         className="monospaced">hold</code> adds the trade to the ones that wait. The first to wait asks for a frame.
         When {capWritten} are held they go at once, which in practice happens only while the tab is hidden and draws
         nothing.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(frameBatchSource, 'const askForAPaint = '), lines.blank,
         ...carve.unit(frameBatchSource, 'const deliver = ')
       ]}/></code></pre>
@@ -41,19 +41,19 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
         browser draws after trades arrive.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'const handOver = ')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'const handOver = ')}/></code></pre>
       <PieceNote when={`Runs when ${capWritten} trades are held, and when the feed closes on its own.`}>How the last
         batch goes. When the feed closes on its own, <code className="monospaced">handOver</code> calls off the frame
         and sends whatever is left.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'discard: () => {')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'discard: () => {')}/></code></pre>
       <PieceNote when="Runs when the reader leaves the demos.">What is thrown away. When the reader leaves the demos,
         nothing is left to draw the trades that still wait, so <code className="monospaced">discard</code> throws them
         away.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(marketSliceSource,
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(marketSliceSource,
         'const tradesReducer =', "feedFailed: (trades): TradesState => ({...trades, status: 'failed'}),")}/></code></pre>
       <PieceNote when="Runs on every action.">The store changes only when it’s sent
         an <DemoLink to={liveTableAt}>action</DemoLink>, a record of what happened.
@@ -64,7 +64,7 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
         feed’s <code className="monospaced">status</code>.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(marketSliceSource,
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(marketSliceSource,
         '  tradesArrived: (trades, {trades: arrived})', '[...trades.streamed, ...arrived]),')}/></code></pre>
       <PieceNote when="Runs each time a batch reaches the store.">The action here
         is <code className="monospaced">tradesArrived</code>, with the batch. This case names the
@@ -74,7 +74,7 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
         for the Tables tab’s live table.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(marketSliceSource, 'const withHistory ='), lines.blank,
         ...carve.between(marketSliceSource, '  historyArrived: (trades, {trades: history})', '});')
       ]}/></code></pre>

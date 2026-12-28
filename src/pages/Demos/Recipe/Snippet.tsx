@@ -37,7 +37,7 @@ export const Snippet: FC<Props> = ({label, lines, saysWritten = false}) => {
   const exhibitFiles = sources.filter(({fromTheExhibit}) => fromTheExhibit);
   const sharedFiles = sources.filter(({fromTheExhibit}) => not(fromTheExhibit));
   return <figure className="sample">
-    <pre className="snippet listing rounded-corners monospaced">
+    <pre className="snippet listing rounded-corners">
       <span className="lang caption uppercase comment-ink" aria-hidden="true">{label}</span>
       <code><InkedLines label={label} lines={lines}/></code>
     </pre>

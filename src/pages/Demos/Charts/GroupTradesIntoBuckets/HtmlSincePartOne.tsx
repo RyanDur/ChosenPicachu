@@ -21,7 +21,7 @@ const turnedWedge = carve.elided(carve.elided(carve.elided(
   '<svg x={0}', '`${opening}deg`', '…'), '</svg>', '`${closing}deg`', '…'), '</svg>', '</g>', '…');
 
 const LineMarkup: FC = () => <li className="piece muted-rule-above">
-  <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={drawnLine}/></code></pre>
+  <pre className="snippet listing"><code><InkedLines label="HTML" lines={drawnLine}/></code></pre>
   <PieceNote when={changesWithTheNewestClose}>The three shapes are part 1’s. <ClassGloss/> Shared
     classes now carry their
     strokes: <code className="monospaced">drawn</code>, <code className="monospaced">drawn-line</code> and <code
@@ -34,13 +34,13 @@ const LineMarkup: FC = () => <li className="piece muted-rule-above">
 </li>;
 
 const BarMarkup: FC = () => <li className="piece muted-rule-above">
-  <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={barFace}/></code></pre>
+  <pre className="snippet listing"><code><InkedLines label="HTML" lines={barFace}/></code></pre>
   <PieceNote when={changesWithItsBucket}>The rect itself has not changed. Its four properties still arrive in its style
     attribute.</PieceNote>
 </li>;
 
 const WedgeMarkup: FC = () => <li className="piece muted-rule-above">
-  <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={turnedWedge}/></code></pre>
+  <pre className="snippet listing"><code><InkedLines label="HTML" lines={turnedWedge}/></code></pre>
   <PieceNote when={writtenOnEveryTrade}>The shapes have not changed. The turn and the two swings still arrive in each
     element’s style attribute.</PieceNote>
 </li>;

@@ -28,7 +28,7 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
     <Step>
       <StepHeading title="Make the panel a popover"/>
       <Words>
-        <p className="step-want paragraph italic muted-ink">A bigger number does not get the banner out of a stacking
+        <p className="step-want paragraph quietly-said">A bigger number does not get the banner out of a stacking
           context. The banner has to sit above every context on the page, in the top layer.</p>
         <p className="step-says paragraph">The panel is a section written once, at the root of the site. Its role
           is <Mdn path="Web/Accessibility/ARIA/Reference/Roles/alert_role">alert</Mdn>, so a screen reader
@@ -50,7 +50,7 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
     <Step>
       <StepHeading title="Show it when there is news"/>
       <Words>
-        <p className="step-want paragraph italic muted-ink">The panel should be there when news arrives, and gone when
+        <p className="step-want paragraph quietly-said">The panel should be there when news arrives, and gone when
           the last of it is dismissed.</p>
         <p className="step-says paragraph">The site keeps its banners in
           a <PartTermLink part="why-the-popover-wins">React</PartTermLink> context, a value React hands to every
@@ -76,7 +76,7 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
     <Step>
       <StepHeading title="Place the panel with two class names"/>
       <Words>
-        <p className="step-want paragraph italic muted-ink">The panel at the top of the window, centered, with no
+        <p className="step-want paragraph quietly-said">The panel at the top of the window, centered, with no
           arithmetic: auto margins put it there.</p>
         <p className="step-says paragraph">The browser’s own rule for a popover gives it a fixed position, inset: 0 and
           a size that fits its content. inset: 0 lets the panel reach each edge of the window, and it takes only the
@@ -115,7 +115,7 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
     <Step>
       <StepHeading title="Style each banner"/>
       <Words>
-        <p className="step-want paragraph italic muted-ink">A banner is read at a glance, by someone busy with something
+        <p className="step-want paragraph quietly-said">A banner is read at a glance, by someone busy with something
           else.</p>
         <p className="step-says paragraph">Each message sits in a paragraph with the class news. Its look comes from
           classes shared across this site: field for the background, rounded-corners, floating for the shadow, alarm-ink

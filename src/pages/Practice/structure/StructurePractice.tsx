@@ -153,12 +153,10 @@ export const StructurePractice: FC = () =>
       platform has no element for: a table whose columns and rows can be dragged, or a stack of banners that
       any page can raise. React is good at exactly that, and so are Vue, Svelte and Angular.
       A component in any of them writes a real element with its role and its keys, and attaches the behavior that is
-      new. A component is not for wrapping an element the platform already has: that is the
-      default. I keep a few wrappers that trade against it, where the trade is worth it: the menu’s Menu, Entry and
-      Item, which write one element each and carry the site’s classes for it. Each saves a line every time it is
-      used, and each costs the reader the doubt of whether it is a new element, which is why I say here that they are
-      not. The test for a component is to name the behavior the platform lacks. If there is none, it is a wrapper, and I
-      use the element bare.</p>
+      new. A component is not for wrapping an element the platform already has. A wrapper that only adds
+      classes saves a line every time it is used, and each time it costs the reader the doubt of whether it is a new
+      element. So I write the element with its classes where it is used, and a lint refuses the wrapper. The test for a
+      component is to name the behavior the platform lacks. If there is none, I use the element bare.</p>
     <p className="paragraph">And one behavior each. When no element exists for what I need, I make one, for one
       behavior. I never make an element that does everything, what I call a swiss army element. A component that takes
       twenty
@@ -171,7 +169,7 @@ export const StructurePractice: FC = () =>
       href={repository.file('src/components/DragSortableTable/SortMenu.tsx')}>SortMenu</a> sorts, <a className="signpost"
       href={repository.file('src/components/DragSortableTable/DraggableColumn.tsx')}>DraggableColumn</a> carries
       a column. The menu has one component, Menu, which writes a menu and closes it when the reader goes
-      Back or Forward. Each of its choices is a plain li holding a button, as taught in the z-index
+      Back or Forward. Each of its choices is a plain li holding a button or a link, as taught in the z-index
       part <PartLink part="why-the-popover-wins"/>. A behavior the table needs
       that no part has gets a new part with that one job, not a prop on an old one. The platform’s own elements work the
       same way, one element per meaning: a details opens, a dialog holds focus, an output announces.</p>

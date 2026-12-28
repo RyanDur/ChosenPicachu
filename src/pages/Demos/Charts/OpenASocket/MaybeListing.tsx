@@ -12,7 +12,7 @@ const handedToTheStore = '// … hands the trades still held to the store, which
 
 export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings.script}>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS"
+    <pre className="snippet listing"><code><InkedLines label="TS"
       lines={carve.between(exchangeSource, 'const stream = streaming(address', 'const stream = streaming(address')}/>
     </code></pre>
     <PieceNote when="Runs once, when the page asks for the feed.">Open. <code
@@ -22,13 +22,13 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
       makes the reason to report if the connection never opens.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(exchangeSource, '.onOpen(socket', '})')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(exchangeSource, '.onOpen(socket', '})')}/></code></pre>
     <PieceNote when="Runs once, when the connection opens.">Subscribe. Once the connection is open, we send one message
       asking for one product’s matches, and tell the page the feed is open. <code
       className="monospaced">subscribeTo</code> writes that request as JSON.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.notedAfter(carve.between(exchangeSource, '.onMessage(event', '.map(arriving.hold))'),
         '.map(arriving.hold))', heldForThePage)
     ]}/>
@@ -45,7 +45,7 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
       heading={heldTradesHeadingId}>how the trades are held and handed to the store</DemoLink>.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS"
+    <pre className="snippet listing"><code><InkedLines label="TS"
       lines={carve.between(coinbaseSource, 'const decodeTrade', 'attempt((): unknown => JSON.parse(String(raw)))')}/>
     </code></pre>
     <PieceNote when="Runs on every message.">Check 1: is it JSON? <code className="monospaced">JSON.parse</code> throws
@@ -53,7 +53,7 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
       it throws. Every later step is then passed by.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS"
+    <pre className="snippet listing"><code><InkedLines label="TS"
       lines={carve.between(coinbaseSource, '.mBind(json => maybe(MatchDecoder', '.mBind(json => maybe(MatchDecoder')}/>
     </code></pre>
     <PieceNote when="Runs on every message that parsed.">Check 2: is it a match? <code
@@ -64,7 +64,7 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
       value.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(coinbaseSource, 'const tradeFields'), lines.blank,
       ...carve.unit(coinbaseSource, 'const MatchDecoder')
     ]}/></code></pre>
@@ -73,7 +73,7 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
       page.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.between(coinbaseSource, '.mBind(toTrade);', '.mBind(toTrade);'), lines.blank,
       ...carve.unit(coinbaseSource, 'const numberIn'), lines.blank,
       ...carve.unit(coinbaseSource, 'const toTrade')
@@ -88,7 +88,7 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
       real.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(coinbaseSource, 'const takerSideOf')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(coinbaseSource, 'const takerSideOf')}/></code></pre>
     <PieceNote when="Runs on every match whose numbers are real.">Flip. Coinbase marks each match with the side of the
       order that was waiting, so a mark of sell means a buyer came and took it. The decoder lets a match through only
       when that mark is buy or sell. <code
@@ -96,7 +96,7 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
       it, as <code className="monospaced">takerSide</code>.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.elided(carve.between(exchangeSource, '.onClose(() => {', 'onTrouble(trouble);'), 'arriving.handOver()',
         'dispatch(marketActions.feedFailed())', handedToTheStore), lines.plain('});')
     ]}/></code></pre>
@@ -106,7 +106,7 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
       what went wrong.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS"
+    <pre className="snippet listing"><code><InkedLines label="TS"
       lines={carve.between(exchangeSource, 'return () => {', '};')}/></code></pre>
     <PieceNote when="Runs when the reader leaves the demos.">Stop. A way to close the connection. A close we ask for is
       quiet: neither <code className="monospaced">onClose</code> nor <code

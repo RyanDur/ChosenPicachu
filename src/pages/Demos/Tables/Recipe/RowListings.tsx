@@ -57,7 +57,7 @@ const whyTheGripCarries = 'The button that lifts the row also carries it. If ano
 
 const sharedPieces = <>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.between(arrangementSource, "| {readonly type: 'rowMoved'", "| {readonly type: 'rowMoved'"), lines.blank,
       ...carve.unit(arrangementSource, 'const action = '),
       lines.blank,
@@ -69,7 +69,7 @@ const sharedPieces = <>
       part {livePart}.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(arrangementSource, 'rowMoved: (arrangement, {row, to, standing})',
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(arrangementSource, 'rowMoved: (arrangement, {row, to, standing})',
       'rows: movedTo(standing, row, to)')}/></code></pre>
     <PieceNote when="Runs each time a row changes places.">The reducer’s answer. It takes the order the rows stood in
       and puts the row at its new place with <code className="monospaced">movedTo</code>, the function that moved a
@@ -78,7 +78,7 @@ const sharedPieces = <>
       then.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.between(marketReadsSource, 'rowsAsMoved: ({arrangement, trades}) =>',
         'markedAgainstLastShown(trades)),'), lines.blank,
       ...carve.between(arrangedViewSource, 'const byLookback', '});')
@@ -92,7 +92,7 @@ const sharedPieces = <>
       calls <code className="monospaced">sortKeyOf</code>, which finds the value an ordering goes by.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(liftSource, 'const row = ('), lines.blank,
       ...carve.unit(surveySource, 'const sizeOf = <'), lines.blank,
       ...carve.unit(surveySource, 'const stackedLength = <'), lines.blank,
@@ -118,7 +118,7 @@ const sharedPieces = <>
 
 const heightsTaken: Record<World, ReactNode> = {
   react: <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(selfMeasuresSource, 'const rowHeader = '), lines.blank,
       ...carve.unit(measuresSource, 'const rowHeights = ')
     ]}/></code></pre>
@@ -129,7 +129,7 @@ const heightsTaken: Record<World, ReactNode> = {
       heights back in the order the rows stand.</PieceNote>
   </li>,
   vanilla: <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(surveyedTableSource, 'const rowHeights = '), lines.blank,
       ...carve.unit(surveyedTableSource, 'const of = ')
     ]}/></code></pre>
@@ -143,7 +143,7 @@ const heightsTaken: Record<World, ReactNode> = {
 
 const crossingPiece =
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(surveySource, 'const laidFrom = <'), lines.blank,
       ...carve.unit(surveySource, 'const rowUnder = (')
     ]}/></code></pre>
@@ -157,7 +157,7 @@ const crossingPiece =
 
 const reportPiece =
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (',
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (',
       'moved to ${landedAt')}/></code></pre>
     <PieceNote when="Runs when a move ends in a new place.">The move report for a row, such as “session moved to 1 of
       5”, is the case <code className="monospaced">unions.caseOf</code> runs when the report is about a row. It goes
@@ -170,7 +170,7 @@ const scriptPieces: Record<World, ReactNode> = {
     {heightsTaken.react}
     {crossingPiece}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(gripNameSource, 'const label = '), lines.blank,
         ...carve.between(rowGripSource, 'export const RowGrip', '</button>;')
       ]}/></code></pre>
@@ -183,7 +183,7 @@ const scriptPieces: Record<World, ReactNode> = {
         className="monospaced">aria-hidden</code>, since the name already says what the button does.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(rowHeaderSource, 'const landed = (landing'), lines.blank,
         ...carve.unit(rowHeaderSource, 'const carriedHome = ()'), lines.blank,
         ...carve.unit(rowHeaderSource, 'const nudged = (to'), lines.blank,
@@ -207,7 +207,7 @@ const scriptPieces: Record<World, ReactNode> = {
         function React calls with the button. It measures the button, so that in <DemoLink to={tableTutorials.addressOf('resize')}>part {resizePart}</DemoLink>, {tableTutorials.nameOf('resize')}, the trader can’t narrow the column past it.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.elided(carve.between(arrangedRowsTableSource, '<Body onRowMoved', '</Body>'),
           '<Cell column="trades"', '</Row>', '{/* … one Cell for each measure */}'), lines.blank,
         ...carve.between(rowsKeptSource, 'moved: ({row, to, standing}', 'landed: ({standing: landing}')
@@ -227,7 +227,7 @@ const scriptPieces: Record<World, ReactNode> = {
     {heightsTaken.vanilla}
     {crossingPiece}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(frameGripSource, 'const gripping = ('), lines.blank,
         ...carve.unit(frameGripSource, 'export const rowGrip = (')
       ]}/></code></pre>
@@ -240,7 +240,7 @@ const scriptPieces: Record<World, ReactNode> = {
         functions the React build uses, imported from the table’s model. {whyTheGripCarries}</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.elided(carve.unit(eagerSource, 'const moved = (context'), 'travel.eager(survey.columnUnder',
           '} else if', `// … the columns, from part ${columnPart}`), lines.blank,
         ...carve.unit(eagerSource, 'const rowBeside = ('), lines.blank,
@@ -257,7 +257,7 @@ const scriptPieces: Record<World, ReactNode> = {
         reaches into the store.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(frameRowsSource, 'const reseat = (')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(frameRowsSource, 'const reseat = (')}/></code></pre>
       <PieceNote when="Runs each time the state changes.">Moves the rows. <code
         className="monospaced">standing</code> is the order the store now holds, and if the page already matches
         it, <code className="monospaced">reseat</code> leaves. Otherwise it puts each <code
@@ -267,7 +267,7 @@ const scriptPieces: Record<World, ReactNode> = {
         rewritten to its new place, such as “move row 2”, and only when it differs.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(framedRowOrderSource, 'const sharedWithThePage')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(framedRowOrderSource, 'const sharedWithThePage')}/></code></pre>
       <PieceNote when="Runs when the page sends its choices, and each time a move lands.">The frame’s half. When the
         page sends its choices, the frame puts the rows in the order they carry. When a move lands, the frame tells the
         page the new order, and the page writes it into the address.</PieceNote>
@@ -278,7 +278,7 @@ const scriptPieces: Record<World, ReactNode> = {
 
 const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
       ...carve.unit(rowGripCss, '.sortable .grip {'), lines.blank,
       ...carve.unit(rowGripCss, '@media (pointer: coarse) {')
     ]}/></code></pre>
@@ -292,7 +292,7 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
 
 const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={[
+    <pre className="snippet listing"><code><InkedLines label="HTML" lines={[
       ...carve.between(frameHtml, '<tr class="row hover-approached">', '</th>'),
       lines.aside('    <!-- … one cell for each measure -->'), lines.plain('</tr>')
     ]}/></code></pre>

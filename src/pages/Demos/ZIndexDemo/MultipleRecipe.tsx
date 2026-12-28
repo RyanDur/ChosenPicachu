@@ -79,7 +79,7 @@ export const MultipleRecipe: FC = () => {
       <Step>
         <StepHeading title="Skip a message that is already up"/>
         <Words>
-          <p className="step-want paragraph italic muted-ink">The same message twice tells me nothing new.</p>
+          <p className="step-want paragraph quietly-said">The same message twice tells me nothing new.</p>
           <p className="step-says paragraph">A page raises a banner by
             dispatching <code className="monospaced">bannerChange.raised(message)</code>. <code className="monospaced">bannerChange.raised</code> is
             an action creator, a function that builds the action, and it gives the new banner its
@@ -106,7 +106,7 @@ export const MultipleRecipe: FC = () => {
       <DialStep>
         <StepHeading title="Open a gap in the stack first"><StackDial name="journey-stack"/></StepHeading>
         <Words>
-          <p className="step-want paragraph italic muted-ink">The banners already up should move apart before the new
+          <p className="step-want paragraph quietly-said">The banners already up should move apart before the new
             one is seen. It is still a full screen away.</p>
           <p className="step-says paragraph">A banner is the list item with the class trouble. Each banner is a grid, a
             layout of rows and columns, with a single row or column, called a track. Here {stackFact[stack]} A track’s
@@ -143,7 +143,7 @@ export const MultipleRecipe: FC = () => {
       <DialStep id={slideInStep}>
         <StepHeading title="Slide in from off screen"><EntranceDial name="journey-entrance"/></StepHeading>
         <Words>
-          <p className="step-want paragraph italic muted-ink">A banner that slides in from just beside its place looks
+          <p className="step-want paragraph quietly-said">A banner that slides in from just beside its place looks
             like it popped up. The slide has to start off screen.</p>
           <p className="step-says paragraph"><span className="when-motion-allowed">{enterFact[enter]}</span> <span className="when-less-motion">If
             your system asks for less motion, a new banner appears in place, whichever entrance you
@@ -162,7 +162,7 @@ export const MultipleRecipe: FC = () => {
       <Step>
         <StepHeading title="Slide out, then close the gap"/>
         <Words>
-          <p className="step-want paragraph italic muted-ink">A dismissed banner should slide out first, and only then
+          <p className="step-want paragraph quietly-said">A dismissed banner should slide out first, and only then
             should the others close the gap.</p>
           <p className="step-says paragraph">Dismissing a banner gives it the class leaving. That rule sends the banner
             back the way it came at once, and holds the track for 0.6 seconds, the time the slide takes, before closing

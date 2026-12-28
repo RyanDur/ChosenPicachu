@@ -122,29 +122,40 @@ const classPositions = visit => ({
   }
 });
 
-const writtenOut = node => {
-  switch (node.type) {
-    case 'Literal':
-      return typeof node.value === 'string';
-    case 'TemplateLiteral':
-      return empty(node.expressions);
-    case 'CallExpression':
-      return is(joinsClasses(node.callee)) && is(node.arguments.every(writtenOut));
-    default:
-      return false;
-  }
+const typedWrappers = new Set(['TSAsExpression', 'TSSatisfiesExpression', 'TSNonNullExpression']);
+
+const wordsOf = names => names.split(/\s+/).filter(Boolean);
+
+const untyped = node => typedWrappers.has(node.type) ? untyped(node.expression) : node;
+
+/**
+ * @param {any} node
+ * @returns {string[]} the classes written in it, or none when any part of it is worked out
+ */
+const classesWritten = node => {
+  const value = untyped(node);
+  if (value.type === 'Literal' && typeof value.value === 'string') return wordsOf(value.value);
+  if (value.type === 'TemplateLiteral') return empty(value.expressions) ? wordsOf(value.quasis[0].value.cooked) : [];
+  if (value.type !== 'CallExpression' || not(joinsClasses(value.callee))) return [];
+  const each = value.arguments.map(classesWritten);
+  return is(each.every(has)) ? each.flat() : [];
 };
 
 const heldLists = (node, found) => {
   if (not(node)) return;
   switch (node.type) {
     case 'Identifier':
+    case 'MemberExpression':
       found(node);
+      return;
+    case 'TemplateLiteral':
+      node.expressions.forEach(expression => heldLists(expression, found));
       return;
     case 'CallExpression':
       if (joinsClasses(node.callee)) node.arguments.forEach(argument => heldLists(argument, found));
       return;
     case 'LogicalExpression':
+      if (node.operator !== '&&') heldLists(node.left, found);
       heldLists(node.right, found);
       return;
     case 'ConditionalExpression':
@@ -159,8 +170,19 @@ const variableNamed = (name, scope) => {
   return empty(variable) ? variableNamed(name, scope.upper) : variable;
 };
 
-const isAListHeld = ({type, node}) => type === 'ImportBinding'
-  || is(type === 'Variable' && node.id.type === 'Identifier' && has(node.init) && writtenOut(node.init));
+/**
+ * @param {any} worn a name, or a member picked from one by its own name, as looks.runs is
+ * @returns {(definition: any) => boolean} whether a definition of that name holds a list of classes
+ */
+const holdsAList = worn => ({type, node}) => {
+  if (type === 'ImportBinding') return worn.type === 'Identifier' || not(worn.computed);
+  if (type !== 'Variable' || node.id.type !== 'Identifier' || empty(node.init)) return false;
+  if (worn.type === 'Identifier') return classesWritten(node.init).length > 1;
+  const record = untyped(node.init);
+  if (is(worn.computed) || record.type !== 'ObjectExpression') return false;
+  return is(record.properties.some(({key, value}) =>
+    has(key) && key.name === worn.property.name && classesWritten(value).length > 1));
+};
 
 const noListHeld = {
   meta: {type: 'problem', messages: {
@@ -170,9 +192,11 @@ const noListHeld = {
     JSXAttribute: node => {
       if (node.name.name !== 'className' || empty(node.value) || node.value.type !== 'JSXExpressionContainer') return;
       heldLists(node.value.expression, worn => {
-        const variable = variableNamed(worn.name, context.sourceCode.getScope(worn));
-        if (has(variable) && is(variable.defs.some(isAListHeld))) {
-          context.report({node: worn, messageId: 'held', data: {name: worn.name}});
+        const holder = worn.type === 'Identifier' ? worn : worn.object;
+        if (holder.type !== 'Identifier') return;
+        const variable = variableNamed(holder.name, context.sourceCode.getScope(worn));
+        if (has(variable) && is(variable.defs.some(holdsAList(worn)))) {
+          context.report({node: worn, messageId: 'held', data: {name: context.sourceCode.getText(worn)}});
         }
       });
     }

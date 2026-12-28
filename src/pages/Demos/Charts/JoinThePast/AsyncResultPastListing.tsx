@@ -14,7 +14,7 @@ const stoppingThePeriod = carve.between(exchangeSource, fetchingThePeriod, 'retu
 
 export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listingHeadings.script}>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(historySource, 'const periodQuery'), lines.blank,
       ...carve.between(exchangeSource, fetchingThePeriod, fetchingThePeriod)
     ]}/></code></pre>
@@ -25,7 +25,7 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
       className="monospaced">fetching</code>.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(historySource, 'const periodCandles')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(historySource, 'const periodCandles')}/></code></pre>
     <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">The chain.
       A <code
       className="monospaced">Result.Async</code> is a value that arrives later and holds one of two things: what we
@@ -34,19 +34,19 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
       by, and keeps its reason.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(httpSource, 'const request = ')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(httpSource, 'const request = ')}/></code></pre>
     <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">Check 1: did
       the request reach the exchange? <code
       className="monospaced">requesting</code> sends it. The last argument is the reason to carry if it never
       arrives.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(httpSource, 'type RequestHeaders =')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(httpSource, 'type RequestHeaders =')}/></code></pre>
     <PieceNote when={pieceRuns.never}>The type. Headers are text sent along with a request, each a name with its
       value.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.between(httpSource, 'get: <T>', '.orElse(fail(response))),'),
       lines.blank,
       ...carve.unit(httpSource, 'const fail = ')
@@ -59,14 +59,14 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
       className="monospaced">signal</code> lets the caller stop it early. This chart passes neither.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(httpSource, 'const bodyResult')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(httpSource, 'const bodyResult')}/></code></pre>
     <PieceNote when="Runs on every answer the exchange said yes to.">Check 3: is the body JSON? <code
       className="monospaced">response.json()</code> hands back a promise, and the promise rejects when the body is not
       JSON. <code className="monospaced">asyncResult</code> puts that promise on the tracks, and <code
       className="monospaced">or</code> swaps the rejection for a reason of ours.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.between(decodedSource, 'by: schema =>', '.orElse(asyncFailure(HTTPError.CANNOT_DECODE))'),
       lines.blank,
       ...carve.unit(historySource, 'const HistoryRowDecoder'),
@@ -85,24 +85,24 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
       className="monospaced">orElse</code> makes nothing a failure with its reason.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(historySource, 'const CandleFields')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(historySource, 'const CandleFields')}/></code></pre>
     <PieceNote when={pieceRuns.once}>The six numbers. <code className="monospaced">CandleFields</code> is a tuple, a
       list with a fixed number of places. Here there are six, and each has to hold a number.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(historySource, 'const toCandle = ')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(historySource, 'const toCandle = ')}/></code></pre>
     <PieceNote when="Runs for every fetched row.">Name the numbers. <code className="monospaced">toCandle</code> gives
       the six numbers of a row their names. The exchange counts time in seconds and the page counts in milliseconds, so
       the opening time is multiplied by 1,000.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(historySource, 'const toCandles = ')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(historySource, 'const toCandles = ')}/></code></pre>
     <PieceNote when="Runs on every body that passed all four checks.">Turn the list around. <code
       className="monospaced">toCandles</code> names the numbers of every row, then turns the list around, so the oldest
       candle comes first.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS"
+    <pre className="snippet listing"><code><InkedLines label="TS"
       lines={carve.between(exchangeSource, '.onSuccess(candles =>', '});')}/></code></pre>
     <PieceNote when="Runs once, when the chain ends.">Use it, or fail. <code
       className="monospaced">onSuccess</code> runs with the candles. <code className="monospaced">onFailure</code> runs
@@ -110,18 +110,18 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
       why.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={stoppingThePeriod}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={stoppingThePeriod}/></code></pre>
     <PieceNote when="Runs when the reader leaves, or asks for the same period again before the answer arrives.">Stop.
       Gives up on the request if the reader leaves, or asks for the same period again before its answer
       arrives.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(candlesSource, 'const cut = ')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(candlesSource, 'const cut = ')}/></code></pre>
     <PieceNote when="Runs each time the chart is drawn.">The cut: the moment the live candles begin. With no live
       candles yet there is no such moment, so every fetched candle is kept.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS"
+    <pre className="snippet listing"><code><InkedLines label="TS"
       lines={carve.unit(candlesSource, 'return periods.lastOf')}/>
     </code></pre>
     <PieceNote when="Runs each time the chart is drawn.">The join. <code

@@ -9,6 +9,7 @@ const refused = [{message: bareInlineCode.message}];
 tester.run('inline code wears monospaced', builtinRules.get('no-restricted-syntax'), {
   valid: [
     {name: 'should accept a code element that wears monospaced among other classes', code: '<p>the <code className="readout monospaced unbroken">sized</code> class</p>;', options},
+    {name: 'should accept a code element that is the sample inside a pre that wears listing', code: '<pre className="snippet listing"><code>{lines}</code></pre>;', options},
     {name: 'should accept a code element that is the sample inside a pre that wears monospaced', code: '<pre className="snippet monospaced"><code>{lines}</code></pre>;', options}
   ],
   invalid: [

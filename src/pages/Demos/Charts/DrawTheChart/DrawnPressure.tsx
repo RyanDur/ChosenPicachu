@@ -24,7 +24,7 @@ const HtmlListing: FC = () => {
   const bought = pressureShapes.boughtPlace(first);
   return <AnnotatedListing heading={listingHeadings.markup}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '<svg class="pressures" aria-hidden="true"',
         `     viewBox="0 0 ${width} ${height}"`,
         '     preserveAspectRatio="none">'
@@ -35,19 +35,19 @@ const HtmlListing: FC = () => {
         same numbers in words.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <line class="midline drawn"',
         `        x1="0" y1="${middle}" x2="${width}" y2="${middle}"/>`
       ])}/></code></pre>
       <PieceNote when={neverChanges}>The line both sides start from. {middle} is half of {height}.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain(['  <g class="buy-side">'])}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain(['  <g class="buy-side">'])}/></code></pre>
       <PieceNote when={neverChanges}>What was bought in the first bucket. The group draws nothing itself. Its side
         class colors the bar and its wall green.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '    <rect class="shape side-wall"',
         '      y="-1" width="1" height="1"',
         ...listingLines.styleAttribute('      ', barDepth.walled(bought))
@@ -62,7 +62,7 @@ const HtmlListing: FC = () => {
         and {barDepth.down} further down than the face.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '    <rect class="shape side-face"',
         '      y="-1" width="1" height="1"',
         ...listingLines.styleAttribute('      ', bought),
@@ -72,7 +72,7 @@ const HtmlListing: FC = () => {
         bar stands on the middle line, so its foot is {middle}.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <g class="sell-side">',
         '    <rect class="shape side-wall" …/>',
         '    <rect class="shape side-face"',

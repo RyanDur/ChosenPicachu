@@ -90,7 +90,7 @@ export const AccordionsExplained: FC = () => {
         </li>
       </ol>
       <NumberedListing heading="HTML · the exhibit’s source" source={htmlAloneSource}>
-        <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listedLines}/></code></pre>
+        <pre className="snippet listing"><code><InkedLines label="HTML" lines={listedLines}/></code></pre>
         <ol className="notes field-inverse-filled inverse-ink">{notes}</ol>
       </NumberedListing>
       <ol className="runs raised-card padded">

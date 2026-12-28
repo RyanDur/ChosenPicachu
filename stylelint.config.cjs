@@ -2,6 +2,7 @@ const {join} = require('node:path');
 const {namedBreakpointsPlugin} = require('./scripts/lint/media.mjs');
 const {motion} = require('./scripts/lint/motion.mjs');
 const {reducedMotionOnce} = require('./scripts/lint/reduced-motion.mjs');
+const {sheetImported} = require('./scripts/lint/sheets.mjs');
 const {durationToken, tokenRead} = require('./scripts/lint/tokens.mjs');
 
 const structure = [
@@ -90,6 +91,7 @@ module.exports = {
     namedBreakpointsPlugin,
     reducedMotionOnce,
     tokenRead,
+    sheetImported,
     durationToken,
     'stylelint-declaration-strict-value',
     'stylelint-value-no-unknown-custom-properties',
@@ -104,6 +106,7 @@ module.exports = {
     }],
     'chosen/reduced-motion-once': true,
     'chosen/token-read': true,
+    'chosen/sheet-imported': true,
     'chosen/duration-token': true,
     'selector-disallowed-list': [
       ['/(^|[\\s>+~,])(applet|acronym|big|blink|center|font|marquee|strike|tt)(?![\\w-])/'],

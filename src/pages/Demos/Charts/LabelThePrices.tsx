@@ -30,7 +30,7 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
     this site’s script is written in, as taught in the z-index part <PartLink part="why-the-popover-wins"/>.</p>
   <AnnotatedListing heading={listingHeadings.script}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(axisExtentSource, 'type Bounds'), lines.blank,
         ...carve.unit(axisExtentSource, 'export type AxisExtent'), lines.blank,
         ...carve.unit(chartAxesSource, 'export type ChartAxes')
@@ -41,7 +41,7 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
         className="monospaced">Axes</code> is told about its chart.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(axisExtentSource, 'const extentOf'), lines.blank,
         ...carve.unit(axisExtentSource, 'const of ='), lines.blank,
         ...carve.unit(axisExtentSource, 'const ofCandles'), lines.blank,
@@ -55,13 +55,13 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
         then it writes nothing.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(chartAxesSource, 'export const ChartAxes')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(chartAxesSource, 'export const ChartAxes')}/></code></pre>
       <PieceNote when={pieceRuns.once}>Where the chart’s details go. <code className="monospaced">ChartAxes</code> is a
         React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, and it holds nothing until a chart
         fills it.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(useChartAxesSource, 'export const useChartAxes'), lines.blank,
         ...carve.elided(carve.between(priceSource, '<ChartAxes.Provider', '</ChartAxes.Provider>'),
           '<svg className="sparkline"', '</Axes>', '{/* …the line */}')
@@ -78,7 +78,7 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
         so its scale reads in bitcoin rather than dollars.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(axesSource, 'const placed'), lines.blank,
         ...carve.unit(axesSource, 'export const Axes')
       ]}/></code></pre>
@@ -94,7 +94,7 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
   </AnnotatedListing>
   <AnnotatedListing heading={listingHeadings.styleSheet}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={carve.unit(axesCss, '.chart-stage:has(> .y-labels) {')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={carve.unit(axesCss, '.chart-stage:has(> .y-labels) {')}/></code></pre>
       <PieceNote when="Applies while the stage holds price labels.">The stage becomes a grid only when it holds price
         labels: <code className="monospaced">{'.chart-stage:has(> .y-labels)'}</code>. <Mdn path="Web/CSS/:has"><code
         className="monospaced">:has()</code></Mdn>, as the <TabLink to={DemoTopics.accordions}>accordions
