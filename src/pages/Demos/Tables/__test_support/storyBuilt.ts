@@ -43,6 +43,9 @@ export const storyBuilt = {
       .sort(inDocumentOrder)
       .map(part => part === examples ? 'the examples' : textOf(part));
   },
+  tabOn: (): Promise<void> => userEvent.tab(),
+  linkInTheExamples: async (link: string): Promise<HTMLElement> => within(
+    await screen.findByRole('region', {name: 'How we will know it is done'})).getByRole('link', {name: link}),
   followFromTheExamples: async (link: string): Promise<void> => userEvent.click(within(
     await screen.findByRole('region', {name: 'How we will know it is done'})).getByRole('link', {name: link})),
   saidOutsideTheExamples: async (words: RegExp): Promise<HTMLElement[]> => {

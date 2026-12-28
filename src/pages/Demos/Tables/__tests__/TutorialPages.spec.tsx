@@ -606,8 +606,19 @@ describe('a link saved to an old tables tutorial address', () => {
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(demosAt('tables/sort'))).toBe(demosAt('tables/row'));
+    expect(appAddress.fragment()).toBe('#sort-row-story');
     const card = await storyBuilt.cardOf('The trader can move a row');
     await waitFor(() => expect(card).toHaveFocus());
+  });
+
+  test('one Tab from the row story, for a reader on a link saved to it, is the examples', async () => {
+    render(<TestApp at={`${demosAt('tables/sort')}#sort-row-story`}/>);
+    const card = await storyBuilt.cardOf('The trader can move a row');
+    await waitFor(() => expect(card).toHaveFocus());
+
+    await storyBuilt.tabOn();
+
+    expect(await storyBuilt.linkInTheExamples('examples')).toHaveFocus();
   });
 
   test('a link saved to the retired sort address at the column story should land on Move a column, at its top',
