@@ -145,6 +145,17 @@ const joinsAnArray = callee =>
   callee.type === 'MemberExpression' && not(callee.computed) && callee.property.name === 'join';
 
 /**
+ * @param {readonly any[]} given what join is called with
+ * @returns {string} what it puts between two pieces, or nothing where the lint cannot read it
+ */
+const separatorIn = ([separator]) => {
+  if (empty(separator)) return ',';
+  return separator.type === 'Literal' && typeof separator.value === 'string' ? separator.value : '';
+};
+
+const keepsClassesApart = given => /\s/.test(separatorIn(given));
+
+/**
  * @param {any} node
  * @param {any} scope
  * @param {readonly any[]} followed the values already read on the way here
@@ -169,7 +180,11 @@ const namesHeld = (node, scope, followed = []) => {
     case 'SpreadElement':
       return held(value.argument);
     case 'CallExpression':
-      if (joinsAnArray(value.callee)) return held(value.callee.object);
+      if (joinsAnArray(value.callee)) {
+        const pieces = value.callee.object;
+        if (pieces.type === 'ArrayExpression') return pieces.elements.map(held).join(separatorIn(value.arguments));
+        return keepsClassesApart(value.arguments) ? held(pieces) : '';
+      }
       return joinsClasses(value.callee) ? listed(value.arguments) : '';
     case 'LogicalExpression':
       return value.operator === '&&' ? held(value.right) : longer(held(value.left), held(value.right));
@@ -201,8 +216,10 @@ const heldLists = (node, found) => {
       node.expressions.forEach(expression => heldLists(expression, found));
       return;
     case 'CallExpression':
-      if (joinsAnArray(node.callee)) heldLists(node.callee.object, found);
-      else if (joinsClasses(node.callee)) node.arguments.forEach(argument => heldLists(argument, found));
+      if (joinsAnArray(node.callee)) {
+        const pieces = node.callee.object;
+        if (pieces.type === 'ArrayExpression' || keepsClassesApart(node.arguments)) heldLists(pieces, found);
+      } else if (joinsClasses(node.callee)) node.arguments.forEach(argument => heldLists(argument, found));
       else if (node.callee.type === 'Identifier') found(node.callee);
       return;
     case 'ArrayExpression':
