@@ -1,9 +1,9 @@
 import {FC, ReactElement, useEffect} from 'react';
 import {useLocation} from 'react-router';
-import {useHydrated} from '@components';
+import {classes, useHydrated} from '@components';
 import {has, maybe, not, notEmpty} from '@ryandur/sand';
 import {CarriedLink} from '@navigation/carried-link';
-import {tabLook, Tabs} from '@navigation/Tabs';
+import {tabListLook, tabLook, tabsLook} from '@navigation/Tabs';
 import {loadingLook} from '@components/Loading';
 import {unions} from '@components/unions';
 import {ArtGallery} from '@pages/Gallery/Art';
@@ -48,15 +48,17 @@ export const ArtGalleryPage: FC = () => {
   }, [hydrated, movingTo, keep]);
 
   return <>
-    {notEmpty(open) && <Tabs label="museums" className="museum-tabs">
-      {open.map(({param, display}) => <li key={param} className={tabLook}>
-        <CarriedLink className="path" preventScrollReset aria-current={param === museum ? 'page' : undefined}
-          to={addressWith({
-            'gallery-tab': param,
-            'gallery-page': param === museum ? undefined : opening.page
-          }, pathname)}>{display}</CarriedLink>
-      </li>)}
-    </Tabs>}
+    {notEmpty(open) && <nav aria-label="museums" className={classes.of(tabsLook, 'museum-tabs')}>
+      <ul className={tabListLook}>
+        {open.map(({param, display}) => <li key={param} className={tabLook}>
+          <CarriedLink className="path" preventScrollReset aria-current={param === museum ? 'page' : undefined}
+            to={addressWith({
+              'gallery-tab': param,
+              'gallery-page': param === museum ? undefined : opening.page
+            }, pathname)}>{display}</CarriedLink>
+        </li>)}
+      </ul>
+    </nav>}
     {unions.caseOf(shown, {
       wall: (): ReactElement => <ArtGallery/>,
       noMuseumOpen: (): ReactElement => <img className={standInLook} src={missingWall} alt="no museum is open"/>,
