@@ -10,7 +10,7 @@ export const RemovalQuestion: FC = () => {
   const {removal, dispatch} = useRemoval();
   const {dispatch: dispatchCopying} = useCopying();
   const keepsIt = (): void => {
-    dispatchCopying(copyings.cleared());
+    dispatchCopying(copyings.removalTurnedDown());
     dispatch(removals.kept());
   };
   const refusals = removals.refusals(removal);
