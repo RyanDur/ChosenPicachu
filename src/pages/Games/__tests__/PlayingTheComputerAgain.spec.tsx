@@ -18,13 +18,13 @@ const finished: KeptGame = {
 const boardOf = (id: string): string => `${Paths.games}?games-board=${id}#chess-game`;
 
 const opensTheBoardOf = async (game: KeptGame) => {
-  lichessGame.streamsAt(environment.lichessDomain);
+  const streams = lichessGame.streamsAt(environment.lichessDomain);
   const browser = signIn.siteBrowser();
   keptGames.writeTo(browser.tab(), game);
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   signIn.gamesAfter(Paths.games, boardOf(game.id), browser);
   await chessBoard.gameFound();
-  return browser;
+  return {browser, streams};
 };
 
 describe('playing the computer again', () => {
@@ -48,9 +48,22 @@ describe('playing the computer again', () => {
     expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
   });
 
+  test('should show the computer’s move in the new game as Lichess sends it', async () => {
+    newGame.lichessStarts('aNewGame');
+    const {streams} = await opensTheBoardOf(finished);
+    const finishedOne = await streams.live();
+    await chessBoard.chooseFromTheMenu('Play again');
+    await signIn.reaches(boardOf('aNewGame'));
+    await waitFor(async () => expect(await streams.live()).not.toBe(finishedOne));
+
+    (await streams.live()).sends(lichessGame.full('e2e4', {side: 'black'}));
+
+    await waitFor(async () => expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn'));
+  });
+
   test('should keep the new game beside the finished one', async () => {
     newGame.lichessStarts('aNewGame');
-    const browser = await opensTheBoardOf(finished);
+    const {browser} = await opensTheBoardOf(finished);
 
     await chessBoard.chooseFromTheMenu('Play again');
 
