@@ -1,9 +1,10 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
+import {tabbing} from '@__test_support/tabbing';
+import {chartPageAt, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {partsFold} from '@pages/Demos/__test_support/partsFold';
-import {chartChooser, drawTheCandles, drawThePie, drawThePressure} from '@pages/Demos/Charts/__test_support';
+import {chartChooser, drawTheCandles, drawThePie, drawThePressure, openASocket} from '@pages/Demos/Charts/__test_support';
 
 const drawTheChartsPage = demosAt('charts');
 
@@ -87,6 +88,25 @@ describe('choosing the chart part 1 draws', () => {
     await drawTheCandles.startAgain();
 
     expect(await appAddress.movedOnFrom(candlesAtFive)).toBe(`${drawTheChartsPage}?demos-builds=candles`);
+  });
+
+  test('should keep candles drawn for a reader who goes on to the next part and comes back by its foot', async () => {
+    render(<TestApp at={demosAt('charts', '?demos-builds=candles')}/>);
+    await pageFoot.follow('Next: 2. Open a socket');
+    await openASocket.place();
+
+    await pageFoot.follow('Previous: 1. Draw the chart');
+
+    expect(await drawTheCandles.theExhibit()).toBeInTheDocument();
+  });
+
+  test('should come just before Show parts for a keyboard reader who has hidden the parts', async () => {
+    render(<TestApp at={demosAt('charts', '?demos-parts=hidden')}/>);
+    await tabbing.to(await chartChooser.chosen());
+
+    await tabbing.toTheNextStop();
+
+    expect(await partsFold.offersShowParts()).toHaveFocus();
   });
 
   test('should offer no chart on the parts after the first', async () => {

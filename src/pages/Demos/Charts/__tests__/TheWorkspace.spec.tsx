@@ -1,10 +1,12 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {chartsDesk, clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
+import {WorkspaceBuiltAheadOfTime} from '@pages/Demos/Charts/__test_support/WorkspaceBuiltAheadOfTime';
 
 const theWorkspacePage = chartPageAt('the-workspace');
 
@@ -350,6 +352,30 @@ describe('the workspace part', () => {
       .toHaveAttribute('href', chartPageAt('the-workspace', '?demos-parts=hidden&demos-charts=pie,bogus,pie,candles:day'));
   });
 
+  test('should open the messy desk on the charts it could read, the candles by the day', async () => {
+    const theirs = chartPageAt('the-workspace', '?demos-charts=candles,price');
+    render(<TestApp at={theirs}/>);
+
+    await theWorkspacePart.triesTheMessyDesk();
+
+    expect(await appAddress.movedOnFrom(theirs))
+      .toBe(chartPageAt('the-workspace', '?demos-charts=pie,bogus,pie,candles:day'));
+    expect(await theWorkspacePart.verdict()).toHaveTextContent(/^2 charts on the desk: Pie, Candles\.$/);
+    expect(await chartsDesk.findPeriodShown('candle', 'day')).toBeVisible();
+  });
+
+  test('should bring the reader\'s own desk back when they press Back after trying the messy one', async () => {
+    const theirs = chartPageAt('the-workspace', '?demos-charts=candles,price');
+    render(<TestApp cameFrom="/" at={theirs}/>);
+    await theWorkspacePart.triesTheMessyDesk();
+    await theWorkspacePart.lineLabeled('What the page left out:');
+
+    await appAddress.back();
+
+    await waitFor(() => expect(appAddress.shown()).toBe(theirs));
+    expect(await theWorkspacePart.verdict()).toHaveTextContent(/^2 charts on the desk: Candles, Price line\.$/);
+  });
+
   test('should say its controls\' tab stop outright, so a browser that tabs only to fields still reaches them', async () => {
     render(<TestApp at={theWorkspacePage} environment={{origin: 'https://reader.example'}}/>);
 
@@ -541,5 +567,50 @@ describe('the live charts’ axes', () => {
     await theWorkspacePart.followInTelling('Label the prices and the time', 'Open a socket part');
 
     expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('open-a-socket'));
+  });
+});
+
+describe('the workspace before its script runs', () => {
+  test('should wait to offer the charts to add', async () => {
+    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+
+    expect(await theWorkspacePart.addButton()).toBeDisabled();
+  });
+
+  test('should add a chart the reader chooses once the script runs', async () => {
+    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+    await pageAheadOfTime.isTakenOver();
+
+    await chartsDesk.addChart('Candles');
+
+    expect(await chartsDesk.findChart('Candles')).toBeVisible();
+  });
+
+  test('should wait to offer another period', async () => {
+    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+
+    expect(await chartsDesk.findPeriodShown('price', 'hour')).toBeDisabled();
+  });
+
+  test('should show the period the reader chooses once the script runs', async () => {
+    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+    await pageAheadOfTime.isTakenOver();
+
+    await chartsDesk.choosePeriod('price', 'week');
+
+    expect(await chartsDesk.findPeriodShown('price', 'week')).toBeVisible();
+  });
+
+  test('should say the feed is connecting', async () => {
+    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+    await theWorkspacePart.find();
+
+    expect(chartsDesk.feedStatus()).toHaveTextContent(/^connecting to the live feed…$/);
+  });
+
+  test('should already show the link to this desk', async () => {
+    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+
+    expect(await theWorkspacePart.theDeskLink()).toHaveAccessibleName(theWorkspacePage);
   });
 });

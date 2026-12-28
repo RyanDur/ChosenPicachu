@@ -5,10 +5,18 @@ import {feedStatus} from '@pages/Demos/__test_support';
 
 const addMenu = (): HTMLElement | null => screen.queryByLabelText('charts to add');
 
-const theAddMenu = (): HTMLElement => screen.getByLabelText('charts to add');
+const opensTheAddMenu = async (): Promise<HTMLElement> => {
+  await userEvent.click(screen.getByRole('button', {name: 'Add a chart'}));
+  return screen.getByRole('list', {name: 'charts to add'});
+};
 
 const addChart = async (name: string): Promise<void> =>
-  userEvent.click(within(theAddMenu()).getByRole('button', {name, hidden: true}));
+  userEvent.click(within(await opensTheAddMenu()).getByRole('button', {name}));
+
+const opensThePeriods = async (chart: string): Promise<HTMLElement> => {
+  await userEvent.click(screen.getByRole('button', {name: new RegExp(`^${chart} period `)}));
+  return screen.getByRole('list', {name: `${chart} period by`});
+};
 
 const doorwayName = (chart: string): string => `Draw the ${chart.toLowerCase()} in part 1`;
 
@@ -70,7 +78,8 @@ const sizeLine = /^Five parts$/;
 export const chartsDesk = {
   addMenu,
   addChart,
-  offered: (name: string): HTMLElement | null => within(theAddMenu()).queryByRole('button', {name, hidden: true}),
+  offered: async (): Promise<(string | null)[]> =>
+    within(await opensTheAddMenu()).getAllByRole('button').map(({textContent}) => textContent),
   doorway,
   place,
   fingerOn,
@@ -80,7 +89,7 @@ export const chartsDesk = {
   removeOnOffer: (): HTMLElement | null => screen.queryByRole('button', {name: 'remove chart'}),
   gripOnOffer: (): HTMLElement | null => screen.queryByRole('button', {name: 'move chart', hidden: true}),
   choosePeriod: async (chart: string, period: string): Promise<void> =>
-    userEvent.click(within(screen.getByLabelText(`${chart} period by`)).getByRole('button', {name: period, hidden: true})),
+    userEvent.click(within(await opensThePeriods(chart)).getByRole('button', {name: period})),
   findPeriodShown: (chart: string, period: string): Promise<HTMLElement> => screen.findByRole('button', {name: `${chart} period ${period}`}),
   currentPeriod: (chart: string): string =>
     within(screen.getByLabelText(`${chart} period by`)).getByRole('button', {current: true, hidden: true}).textContent,
