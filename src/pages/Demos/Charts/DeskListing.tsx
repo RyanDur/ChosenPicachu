@@ -121,12 +121,14 @@ export const DeskListing: FC = () =>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(periodMenuSource, '<button', '</Menu>')}/></PieceCode>
       <PieceNote when={periodMenuRuns}>The period menu is a popover, the kind of menu taught in the z-index
-        part <PartLink part="why-the-popover-wins"/>. It is built from three components, functions that each write a
-        piece of the page, as the same part teaches: <code className="monospaced">Menu</code> writes a menu, <code
-        className="monospaced">Entry</code> an li, one item of a list, and <code className="monospaced">Item</code> a
-        button. <ClassGloss/> <code className="monospaced">Menu</code> leaves its own look to whatever draws it,
-        so <code className="monospaced">PeriodMenu</code> gives it three of the site’s shared classes, <code
-        className="monospaced">card</code>, <code className="monospaced">rounded-corners</code> and <code
-        className="monospaced">lifted</code>.</PieceNote>
+        part <PartLink part="why-the-popover-wins"/>. It is built from one component, a function that writes a
+        piece of the page: <code className="monospaced">Menu</code> writes a menu, as the same part teaches. Each choice
+        in it is an li, one item of a list, holding a button, and the
+        class <code className="monospaced">choosable</code> gives every button the same
+        look. <ClassGloss/> <code className="monospaced">Menu</code> leaves its own look to whatever draws it,
+        so <code className="monospaced">PeriodMenu</code> gives it four of the site’s shared
+        classes: <code className="monospaced">card</code>, <code
+        className="monospaced">rounded-corners</code>, <code className="monospaced">lifted</code> and <code
+        className="monospaced">sub-title</code>, which sets the size of every choice’s words.</PieceNote>
     </Piece>
   </AnnotatedListing>;

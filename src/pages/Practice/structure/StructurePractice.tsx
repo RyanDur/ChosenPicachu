@@ -170,7 +170,8 @@ export const StructurePractice: FC = () =>
       href={repository.file('src/components/DragSortableTable/ResizeHandle.tsx')}>ResizeHandle</a> resizes, <a className="signpost"
       href={repository.file('src/components/DragSortableTable/SortMenu.tsx')}>SortMenu</a> sorts, <a className="signpost"
       href={repository.file('src/components/DragSortableTable/DraggableColumn.tsx')}>DraggableColumn</a> carries
-      a column. The menu is three components that write one element each, as taught in the z-index
+      a column. The menu has one component, Menu, which writes a menu and closes it when the reader goes
+      Back or Forward. Each of its choices is a plain li holding a button, as taught in the z-index
       part <PartLink part="why-the-popover-wins"/>. A behavior the table needs
       that no part has gets a new part with that one job, not a prop on an old one. The platform’s own elements work the
       same way, one element per meaning: a details opens, a dialog holds focus, an output announces.</p>

@@ -1,5 +1,4 @@
-import {Entry, Item, itemLinkLook, Menu} from '@components/Menu';
-import {classes} from '@components';
+import {Menu} from '@components/Menu';
 import {FC} from 'react';
 import {profile} from '../profile';
 import {usersActions} from '../usersActions';
@@ -18,25 +17,25 @@ export const UserMenu: FC<{userId: string}> = ({userId}) => {
       <button type="button" className="menu-toggle borderless field three-dotted rounded-corners raisable reachable"
         popoverTarget={id}
         aria-label={`Actions for ${name}`}/>
-      <Menu id={id} tabIndex={-1} popover="auto" className="card rounded-corners lifted" aria-label={`Actions for ${name}, chosen`}
+      <Menu id={id} tabIndex={-1} popover="auto" className="card rounded-corners lifted sub-title" aria-label={`Actions for ${name}, chosen`}
         onClick={linkClick.closesItsPopover}>
-        <Entry>
+        <li>
           <CarriedLink to={openings.at(user.id, 'view')}
-            className={classes.of(itemLinkLook, 'sub-title')}>View</CarriedLink>
-        </Entry>
-        <Entry>
+            className="choosable">View</CarriedLink>
+        </li>
+        <li>
           <CarriedLink to={openings.at(user.id, 'edit')}
-            className={classes.of(itemLinkLook, 'sub-title')}>Edit</CarriedLink>
-        </Entry>
-        <Entry>
-          <Item className="sub-title"
+            className="choosable">Edit</CarriedLink>
+        </li>
+        <li>
+          <button type="button" className="choosable"
             popoverTarget={id} popoverTargetAction="hide"
-            onClick={() => dispatch(usersActions.userRemoved({user}))}>Remove</Item>
-        </Entry>
-        <Entry>
+            onClick={() => dispatch(usersActions.userRemoved({user}))}>Remove</button>
+        </li>
+        <li>
           <CarriedLink to={openings.copying(user.id)} leaving={addingLeaves}
-            className={classes.of(itemLinkLook, 'sub-title')}>Clone</CarriedLink>
-        </Entry>
+            className="choosable">Clone</CarriedLink>
+        </li>
       </Menu>
     </>;
   });

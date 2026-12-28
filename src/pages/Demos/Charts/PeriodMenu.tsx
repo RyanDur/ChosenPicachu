@@ -1,4 +1,4 @@
-import {Entry, Item, Menu} from '@components/Menu';
+import {Menu} from '@components/Menu';
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
@@ -22,14 +22,14 @@ export const PeriodMenu: FC<Props> = ({id, kind}) => {
       popoverTarget={id} disabled={not(hydrated)}>
       <span className="off-screen">{`${spoken[kind]} period`}</span>{' '}{period}
     </button>
-    <Menu id={id} tabIndex={-1} popover="auto" className="card rounded-corners lifted" aria-label={`${spoken[kind]} period by`}>
+    <Menu id={id} tabIndex={-1} popover="auto" className="card rounded-corners lifted sub-title" aria-label={`${spoken[kind]} period by`}>
       {Object.values(Period).map(option =>
-        <Entry key={option}>
-          <Item className="sub-title"
+        <li key={option}>
+          <button type="button" className="choosable"
             popoverTarget={id} popoverTargetAction="hide"
             aria-current={option === period ? 'true' : undefined}
-            onClick={() => choosePeriod(kind, option)}>{option}</Item>
-        </Entry>
+            onClick={() => choosePeriod(kind, option)}>{option}</button>
+        </li>
       )}
     </Menu>
   </>;

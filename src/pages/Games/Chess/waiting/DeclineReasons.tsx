@@ -1,5 +1,5 @@
 import {FC, useId} from 'react';
-import {Entry, Item, Menu} from '@components/Menu';
+import {Menu} from '@components/Menu';
 import type {DeclineReason} from '../lichess';
 import {declineLook} from './declineLook';
 import {useChallengeWaiting} from './useChallengeWaiting';
@@ -21,12 +21,13 @@ export const DeclineReasons: FC<DeclineReasonsProps> = ({describedBy}) => {
       className={declineLook}>
       with a reason<span className="waiting-arrow" aria-hidden="true">▾</span></button>
     <Menu id={menuId} popover="auto" aria-label="Decline with a reason"
-      className="decline-reasons card rounded-corners lifted">
-      <Entry className="waiting-terms caption muted-ink">Lichess passes the reason on, in their language.</Entry>
-      {reasons.map(({reason, said}) => <Entry key={reason}>
-        <Item className="paragraph" popoverTarget={menuId} popoverTargetAction="hide"
-          onClick={() => declines(reason)}>{said}</Item>
-      </Entry>)}
+      className="decline-reasons card rounded-corners lifted paragraph">
+      <li className="waiting-terms caption muted-ink">Lichess passes the reason on, in their language.</li>
+      {reasons.map(({reason, said}) => <li key={reason}>
+        <button type="button" className="choosable"
+          popoverTarget={menuId} popoverTargetAction="hide"
+          onClick={() => declines(reason)}>{said}</button>
+      </li>)}
     </Menu>
   </>;
 };

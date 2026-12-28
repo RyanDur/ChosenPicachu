@@ -246,15 +246,17 @@
   outline-offset: calc(var(--hairline-x-2) * -1);
 }
 
-.shadow-ringed {
+.choosable {
+  background: none;
+  border: none;
+  border-block-end: var(--hairline) solid var(--ink-muted);
+
   &:hover,
   &:focus {
     outline: var(--hairline-x-2) solid var(--shadow);
     outline-offset: calc(var(--hairline-x-2) * -1);
   }
-}
 
-.soft-press-glowing {
   &:active,
   &[aria-current="true"] {
     box-shadow: var(--press-glow-soft);

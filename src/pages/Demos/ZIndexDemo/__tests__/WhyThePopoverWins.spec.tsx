@@ -30,11 +30,11 @@ describe('why the popover wins, on its own page', () => {
     expect(await menuInTheTopLayer.find()).toBeInTheDocument();
   });
 
-  test('should send the reader from the run on Menu, Entry and Item to the Charts tab’s workspace, whose period menu is built from them', async () => {
+  test('should send the reader from the run on the site’s menus to the Charts tab’s workspace, whose period menu is built the same way', async () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
     const part = await explanation.part(title);
 
-    await explanation.followBeside(part, /built from three components: Menu, Entry and Item/, 'Charts tab’s workspace');
+    await explanation.followBeside(part, /built from one component, Menu/, 'Charts tab’s workspace');
 
     expect(await appAddress.movedOnFrom(demosAt(popoverWins))).toBe(demosAt('charts/the-workspace'));
   });

@@ -106,7 +106,7 @@ describe('the Structure practice tab', () => {
     expect(practicePage.linkUnder('ARIA last', 'Why Third is on top')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', leftOnStructure));
   });
 
-  test('should send each part of the drag-sortable table to its source, and the menu’s three components to the z-index page that defines a component', async () => {
+  test('should send each part of the drag-sortable table to its source, and the menu to the z-index page that builds it', async () => {
     render(<TestApp at={practiceAt('structure')}/>);
     await practicePage.arrivedOn('Structure');
 

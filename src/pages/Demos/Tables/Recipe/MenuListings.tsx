@@ -28,8 +28,6 @@ import headerCss from '@components/DragSortableTable/Header.css?sample';
 import menuCss from '@components/Menu/Menu.css?sample';
 import placementCss from '../../../../styles/placement.css?sample';
 import menuPath from '@components/Menu/Menu.tsx?path';
-import entryPath from '@components/Menu/Entry.tsx?path';
-import itemPath from '@components/Menu/Item.tsx?path';
 import cellsSource from '../../Market/cells.ts?sample';
 import arrangedViewSource from '../../Market/arrangedView.ts?sample';
 import marketReadsPath from '../../Market/marketReads.ts?path';
@@ -145,9 +143,9 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceCode><InkedLines label="TS" lines={
         carve.between(sortMenuSource, 'export const SortMenu', '</>;\n};')}/></PieceCode>
       <PieceNote when="Drawn once for each header. The click runs each time the trader chooses.">The menu, <code
-        className="monospaced">SortMenu</code>. <code className="monospaced">Menu</code>, <code
-        className="monospaced">Entry</code> and <code className="monospaced">Item</code> are the shared menu
-        from <DemoLink to={chartsBook.address(chartsBook.theWorkspace)}>Charts part {sharedMenuPart}</DemoLink>, so what
+        className="monospaced">SortMenu</code>. <code className="monospaced">Menu</code> is the shared menu
+        from <DemoLink to={chartsBook.address(chartsBook.theWorkspace)}>Charts part {sharedMenuPart}</DemoLink>,
+        and <code className="monospaced">choosable</code> is the class that gives its choices one look, so what
         is written here is only what the sort menu adds. The button’s ref measures how wide the button is, so that
         in <DemoLink to={tableTutorials.addressOf('resize')}>part {resizePart}</DemoLink>, {tableTutorials.nameOf('resize')},
         the trader can’t narrow a column past it. The button names the menu with <code
@@ -290,7 +288,7 @@ const sharedCode = [sortingSource.path, arrangementSource.path, cellsSource.path
   marketReadsPath];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, sortMenuSource.path, selfMeasuredPath, selfMeasuresPath, menuPath, entryPath, itemPath,
+  react: [...sharedCode, sortMenuSource.path, selfMeasuredPath, selfMeasuresPath, menuPath,
     orderedRowsTableSource.path,
     inItsWorldPath, orderingKeptSource.path, orderedByHookPath, orderedByPath, orderingTraversedPath,
     draggableColumnSource.path, reportSource.path, headerCss.path, menuCss.path, placementCss.path],
