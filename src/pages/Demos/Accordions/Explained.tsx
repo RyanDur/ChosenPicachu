@@ -1,6 +1,6 @@
 import {FC, ReactNode} from 'react';
 import {useControls} from '../Controls';
-import {Exhibit, ExhibitDials} from '../Exhibit';
+import {Exhibit} from '../Exhibit';
 import {FoldType} from '../ReaderSettings';
 import {
   carve, InkedLines, Line, lines, Mdn, NumberedListing, NumberedNote, Sample
@@ -73,9 +73,11 @@ export const AccordionsExplained: FC = () => {
       <figure className="snapping">
         <HtmlAlone/>
       </figure>
-      <ExhibitDials>
-        <FoldTypeDial/>
-      </ExhibitDials>
+      <footer className="field silver-rule-above bottom-rounded-corners">
+        <ul>
+          <FoldTypeDial/>
+        </ul>
+      </footer>
     </Exhibit>
     <section aria-labelledby={tabHeadings.exhibitSource} className="exhibit-source">
       <h2 id={tabHeadings.exhibitSource} className="sub-title bold">The exhibit’s source</h2>

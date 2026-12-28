@@ -122,6 +122,63 @@ const classPositions = visit => ({
   }
 });
 
+const writtenOut = node => {
+  switch (node.type) {
+    case 'Literal':
+      return typeof node.value === 'string';
+    case 'TemplateLiteral':
+      return empty(node.expressions);
+    case 'CallExpression':
+      return is(joinsClasses(node.callee)) && is(node.arguments.every(writtenOut));
+    default:
+      return false;
+  }
+};
+
+const heldLists = (node, found) => {
+  if (not(node)) return;
+  switch (node.type) {
+    case 'Identifier':
+      found(node);
+      return;
+    case 'CallExpression':
+      if (joinsClasses(node.callee)) node.arguments.forEach(argument => heldLists(argument, found));
+      return;
+    case 'LogicalExpression':
+      heldLists(node.right, found);
+      return;
+    case 'ConditionalExpression':
+      heldLists(node.consequent, found);
+      heldLists(node.alternate, found);
+  }
+};
+
+const variableNamed = (name, scope) => {
+  if (empty(scope)) return undefined;
+  const variable = scope.set.get(name);
+  return empty(variable) ? variableNamed(name, scope.upper) : variable;
+};
+
+const isAListHeld = ({type, node}) => type === 'ImportBinding'
+  || is(type === 'Variable' && node.id.type === 'Identifier' && has(node.init) && writtenOut(node.init));
+
+const noListHeld = {
+  meta: {type: 'problem', messages: {
+    held: '{{name}} holds a list of classes: write the classes on the element, and give a look several elements share one class in src/styles (.claude/rules/components.md)'
+  }},
+  create: context => ({
+    JSXAttribute: node => {
+      if (node.name.name !== 'className' || empty(node.value) || node.value.type !== 'JSXExpressionContainer') return;
+      heldLists(node.value.expression, worn => {
+        const variable = variableNamed(worn.name, context.sourceCode.getScope(worn));
+        if (has(variable) && is(variable.defs.some(isAListHeld))) {
+          context.report({node: worn, messageId: 'held', data: {name: worn.name}});
+        }
+      });
+    }
+  })
+};
+
 const html = {
   preprocess: text => [{
     text: text.split('\n').map(line => [...line.matchAll(/class="([^"]*)"/g)]
@@ -233,7 +290,7 @@ export const classesOver = src => {
   };
 
   return {
-    rules: {'class-defined': classDefined, 'own-class-first': ownClassFirst},
+    rules: {'class-defined': classDefined, 'own-class-first': ownClassFirst, 'no-list-held': noListHeld},
     processors: {html}
   };
 };

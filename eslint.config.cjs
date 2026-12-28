@@ -263,6 +263,19 @@ const stateWithAReason = [
   'src/pages/Games/Chess/usePlaceForTheFocus.ts'
 ];
 
+const dressedWithAReason = [
+  // evens out a browser difference: Safari's plain Tab skips a button with no tabindex written
+  'src/pages/Demos/DemoButton.tsx',
+  // knows where MDN's pages are, so a caller names only the page's path
+  'src/pages/Demos/Recipe/Mdn.tsx',
+  // a scroller the keyboard reaches and scrolls, named by its caption
+  'src/pages/Record/moments/PeriodSample.tsx',
+  // a drawing used twice, whose points no class can share
+  'src/pages/Demos/Recipe/Drawing/Chevron.tsx',
+  // a drawing used twice, whose points no class can share
+  'src/pages/Home/plates/TurnHead.tsx'
+];
+
 const theRunnersStorage = ['localStorage', 'sessionStorage'].map(name => ({
   name,
   message: `No ${name} of the runner's window in a spec: every spec would share it. Build a page with freshBrowser from ` +
@@ -416,9 +429,14 @@ module.exports = [
     rules: {'components/no-forwarded-props': 'error'}
   },
   {
+    files: ['src/**/*.tsx'],
+    ignores: ['**/__tests__/**', '**/__test_support/**', ...dressedWithAReason],
+    rules: {'components/no-dressed-element': 'error'}
+  },
+  {
     files: ['src/**/*.{ts,tsx}', 'src/**/*.html/*.htmlclasses'],
     plugins: {classes},
-    rules: {'classes/class-defined': 'error', 'classes/own-class-first': 'error'}
+    rules: {'classes/class-defined': 'error', 'classes/own-class-first': 'error', 'classes/no-list-held': 'error'}
   },
   {
     files: ['src/**/*.html'],

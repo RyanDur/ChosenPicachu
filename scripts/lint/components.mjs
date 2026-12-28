@@ -1,4 +1,4 @@
-import {empty, has, maybe, not} from '@ryandur/sand';
+import {empty, has, is, maybe, not} from '@ryandur/sand';
 import {elementAttributes} from './element-attributes.mjs';
 
 const functionTypes = new Set(['ArrowFunctionExpression', 'FunctionExpression', 'FunctionDeclaration']);
@@ -271,6 +271,98 @@ const stateInAReducer = {
   }
 };
 
+/**
+ * @param {any} declared a function
+ * @returns {any} what it returns, when returning it is all it does
+ */
+const onlyReturned = ({body}) => {
+  if (body.type !== 'BlockStatement') return unwrapped(body);
+  const [first] = body.body;
+  return body.body.length === 1 && first.type === 'ReturnStatement' ? unwrapped(first.argument) : undefined;
+};
+
+/**
+ * @param {any} node
+ * @returns {boolean} whether the value is written out as it is, with nothing worked out, chosen or looked up
+ */
+const writtenAsGiven = node => {
+  const value = unwrapped(node);
+  if (value.type === 'TemplateLiteral') return value.expressions.every(writtenAsGiven);
+  if (value.type === 'Identifier' || is(value.type.endsWith('Literal'))) return true;
+  if (value.type === 'MemberExpression') {
+    return writtenAsGiven(value.object) && (not(value.computed) || value.property.type.endsWith('Literal'));
+  }
+  return value.type === 'CallExpression' && value.callee.type === 'MemberExpression'
+    && value.callee.object.name === 'classes' && value.callee.property.name === 'of'
+    && value.arguments.every(writtenAsGiven);
+};
+
+/**
+ * @param {any} node
+ * @returns {string} the name a value is read from: props, for props.onClick
+ */
+const readFrom = node => {
+  const value = unwrapped(node);
+  if (value.type === 'MemberExpression') return readFrom(value.object);
+  return value.type === 'Identifier' ? value.name : '';
+};
+
+/**
+ * @param {any} attribute a JSX attribute or a spread of them
+ * @param {ReadonlySet<string>} given the names the component's props come in under
+ * @returns {boolean} whether it adds nothing but a fixed value or what the component is given
+ */
+const attributeAsGiven = (attribute, given) => {
+  if (attribute.type === 'JSXSpreadAttribute') return writtenAsGiven(attribute.argument);
+  if (empty(attribute.value) || attribute.value.type !== 'JSXExpressionContainer') return true;
+  const {expression} = attribute.value;
+  const acts = /^(ref|on[A-Z].*)$/.test(attribute.name.name);
+  return writtenAsGiven(expression) && (not(acts) || given.has(readFrom(expression)));
+};
+
+/**
+ * @param {any} node
+ * @param {ReadonlySet<string>} given the names the component's props come in under
+ * @returns {boolean} whether it is one element of the platform's, around nothing, what it is given or one more like it
+ */
+const onlyDressed = (node, given) => {
+  if (node.type === 'JSXExpressionContainer') return writtenAsGiven(node.expression);
+  if (node.type !== 'JSXElement' || namesAComponent(node.openingElement.name)) return false;
+  const inside = node.children.filter(child => child.type !== 'JSXText' || /\S/.test(child.value));
+  const {attributes} = node.openingElement;
+  return is(attributes.every(attribute => attributeAsGiven(attribute, given)))
+    && inside.length < 2 && is(inside.every(child => onlyDressed(child, given)));
+};
+
+/** @type {import('eslint').Rule.RuleModule} */
+const noDressedElement = {
+  meta: {
+    type: 'problem',
+    schema: [],
+    messages: {
+      dressed: '{{name}} only writes a {{tag}} with fixed attributes, which is not a component: write the {{tag}} where it is used, '
+        + 'and give a look several elements share one class in src/styles (.claude/rules/components.md)'
+    }
+  },
+  create(context) {
+    /**
+     * @param {any} declared
+     */
+    const read = declared => {
+      const name = declaredAs(declared);
+      const element = onlyReturned(declared);
+      if (empty(declared.params) || not(/^[A-Z]/.test(name)) || empty(element)) return;
+      const given = new Set(context.sourceCode.getDeclaredVariables(declared).map(variable => variable.name));
+      if (element.type !== 'JSXElement' || not(onlyDressed(element, given))) return;
+      context.report({node: declared, messageId: 'dressed', data: {name, tag: element.openingElement.name.name}});
+    };
+    return {ArrowFunctionExpression: read, FunctionExpression: read, FunctionDeclaration: read};
+  }
+};
+
 export const components = {
-  rules: {'rendered-as-jsx': renderedAsJsx, 'no-forwarded-props': noForwardedProps, 'state-in-a-reducer': stateInAReducer}
+  rules: {
+    'rendered-as-jsx': renderedAsJsx, 'no-forwarded-props': noForwardedProps, 'state-in-a-reducer': stateInAReducer,
+    'no-dressed-element': noDressedElement
+  }
 };
