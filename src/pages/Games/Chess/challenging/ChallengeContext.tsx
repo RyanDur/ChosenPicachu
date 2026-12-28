@@ -7,7 +7,7 @@ import {TheChallenge} from './theChallenge';
 
 export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, challengesAFriend} = usePlayer();
-  const player = signedInAs().orElse('');
+  const player = signedInAs().orElse(undefined);
   const {areAllKnown} = useListedFriends();
   const [challenge, dispatch] = useReducer(challenges.reduce, player, challenges.initial);
   if (challenge.player !== player) dispatch(challenges.playerChanged({player}));

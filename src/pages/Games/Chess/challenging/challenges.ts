@@ -1,4 +1,4 @@
-import {Maybe, not, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import type {ChallengeNews, WhyNotSent} from '../lichess';
@@ -22,7 +22,7 @@ type TurnedBack =
   | {readonly type: 'notInTheList'; readonly friend: string};
 
 export type Challenge = {
-  readonly player: string;
+  readonly player?: string;
   readonly turnedBack: Maybe<TurnedBack>;
   readonly sent: Sent;
   readonly letsGo: () => void;
@@ -37,11 +37,11 @@ type ChallengeChange =
   | {readonly type: 'unlistedFriendChosen'; readonly friend: string}
   | {readonly type: 'otherGameChosen'}
   | {readonly type: 'friendChosen'}
-  | {readonly type: 'playerChanged'; readonly player: string};
+  | {readonly type: 'playerChanged'; readonly player?: string};
 
 const unconnected = (): void => undefined;
 
-const initial = (player: string): Challenge => ({
+const initial = (player?: string): Challenge => ({
   player, turnedBack: nothing(), sent: {type: 'ready'}, letsGo: unconnected
 });
 
@@ -91,7 +91,8 @@ const reduce = reducers.from<Challenge, ChallengeChange>({
 
 const isAsking = ({sent}: Challenge): boolean => sent.type === 'asking';
 
-const isOwnName = ({player}: Challenge, friend: string): boolean => isSamePlayer(player, friend);
+const isOwnName = ({player}: Challenge, friend: string): boolean =>
+  maybe(player).map(name => isSamePlayer(name, friend)).orElse(false);
 
 const lichessName = /^[A-Za-z0-9_-]{2,30}$/;
 
