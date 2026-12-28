@@ -11,6 +11,13 @@ const gallerySettingsPopover = () =>
 
 const pageInSettings = (): HTMLElement =>
   gallerySettingsPopover().getByRole('spinbutton', {name: 'Page', hidden: true});
+const perPageInSettings = (): HTMLElement =>
+  gallerySettingsPopover().getByRole('spinbutton', {name: 'Per page', hidden: true});
+const searchFieldInSettings = (): HTMLElement =>
+  gallerySettingsPopover().getByRole('combobox', {name: 'Search', hidden: true});
+const museumInSettings = (): HTMLElement =>
+  gallerySettingsPopover().getByRole('combobox', {name: 'Museum', hidden: true});
+const settingsButton = (): HTMLElement => screen.getByRole('button', {name: /^Gallery settings/});
 
 export const galleryPage = {
   headerShows: (title: string): Promise<HTMLElement> => within(screen.getByRole('banner')).findByText(title),
@@ -29,37 +36,47 @@ export const galleryPage = {
   pagination: (): HTMLElement => screen.getByRole('navigation', {name: 'pagination'}),
   nextPage: (): Promise<void> => userEvent.click(screen.getByRole('link', {name: 'next page'})),
   museumChosen: (): string =>
-    within(screen.getByRole('combobox', {name: 'Museum', hidden: true}))
+    within(museumInSettings())
       .getAllByRole<HTMLOptionElement>('option', {hidden: true})
       .filter(({selected}) => selected)
       .map(({textContent}) => maybe(textContent).orElse(''))
       .join(),
   searchInSettings: (words: string): Promise<void> =>
-    userEvent.type(gallerySettingsPopover().getByRole('combobox', {name: 'Search', hidden: true}), `${words}{Enter}`),
+    userEvent.type(searchFieldInSettings(), `${words}{Enter}`),
   sendSearchInSettings: (): Promise<void> =>
-    userEvent.type(gallerySettingsPopover().getByRole('combobox', {name: 'Search', hidden: true}), '{Enter}'),
+    userEvent.type(searchFieldInSettings(), '{Enter}'),
   typeInSettingsAndLeave: async (words: string): Promise<void> => {
-    await userEvent.type(gallerySettingsPopover().getByRole('combobox', {name: 'Search', hidden: true}), words);
+    await userEvent.type(searchFieldInSettings(), words);
     await userEvent.tab();
   },
   clearSearchInSettings: async (): Promise<void> => {
-    const field = gallerySettingsPopover().getByRole('combobox', {name: 'Search', hidden: true});
+    const field = searchFieldInSettings();
     await userEvent.clear(field);
     await userEvent.type(field, '{Enter}');
   },
   sizeInSettings: async (size: number): Promise<void> => {
-    const field = gallerySettingsPopover().getByRole('spinbutton', {name: 'Per page', hidden: true});
+    const field = perPageInSettings();
     await userEvent.clear(field);
     await userEvent.type(field, `${size}{Enter}`);
   },
   sizeInSettingsThenMoveToThePage: async (size: number): Promise<void> => {
-    const field = gallerySettingsPopover().getByRole('spinbutton', {name: 'Per page', hidden: true});
+    const field = perPageInSettings();
     await userEvent.clear(field);
     await userEvent.type(field, String(size));
     await userEvent.click(pageInSettings());
   },
-  opensSettings: (): Promise<void> => userEvent.click(screen.getByRole('button', {name: /^Gallery settings/})),
+  settingsButton,
+  opensSettings: (): Promise<void> => userEvent.click(settingsButton()),
+  closesSettings: (): Promise<void> => userEvent.click(settingsButton()),
+  settingsIfOpen: (): HTMLElement | null => screen.queryByRole('group', {name: 'gallery settings'}),
+  buttonsInSettings: (): HTMLElement[] => gallerySettingsPopover().queryAllByRole('button', {hidden: true}),
+  museumInSettings,
+  searchFieldInSettings,
+  perPageInSettings,
   pageInSettings,
+  moveIntoPageInSettings: (): Promise<void> => userEvent.click(pageInSettings()),
+  sendPageShownInSettings: (): Promise<void> => userEvent.type(pageInSettings(), '{Enter}'),
+  leavesTheField: (): Promise<void> => userEvent.tab(),
   typePageInSettings: async (page: string): Promise<void> => {
     await userEvent.clear(pageInSettings());
     await userEvent.type(pageInSettings(), page);
@@ -69,9 +86,9 @@ export const galleryPage = {
     await userEvent.type(pageInSettings(), `${page}{Enter}`);
   },
   chooseMuseum: (name: string): Promise<void> =>
-    userEvent.selectOptions(screen.getByRole('combobox', {name: 'Museum', hidden: true}), name),
+    userEvent.selectOptions(museumInSettings(), name),
   museumsOffered: (): string[] =>
-    within(screen.getByRole('combobox', {name: 'Museum', hidden: true}))
+    within(museumInSettings())
       .getAllByRole('option', {hidden: true})
       .map(({textContent}) => maybe(textContent).orElse(''))
 };
