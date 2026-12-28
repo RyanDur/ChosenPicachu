@@ -123,7 +123,10 @@ export const MenuInTheTopLayer: FC = () => {
         with <code className="monospaced">inset: 0</code>, sizes it to its content, and <code
         className="monospaced">margin: auto</code> centers it between those edges. We can write over any of them.</p>
       <p className="caption uppercase" aria-hidden="true">Place the list</p>
-      <PillGlider label="Place the list" name="list-at" choices={places} chosen={place} onChosen={choose}/>
+      <fieldset>
+        <legend className="off-screen">Place the list</legend>
+        <PillGlider name="list-at" choices={places} chosen={place} onChosen={choose}/>
+      </fieldset>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
         <section className="little-view">

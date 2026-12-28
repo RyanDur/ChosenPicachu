@@ -41,11 +41,13 @@
   }
 }
 
-.caption, .caption-before::before {
+.caption, .caption-before::before, .drawn-legend {
   font-size: var(--text-caption);
   line-height: var(--caption-leading);
   color: var(--ink-faint);
 }
+
+.drawn-legend { margin-block-end: var(--base); }
 
 .listing {
   --ring: var(--code-ink);
@@ -207,7 +209,7 @@
 
 .capitalized::first-letter { text-transform: uppercase; }
 
-.uppercase, .uppercase-before::before {
+.uppercase, .uppercase-before::before, .drawn-legend {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }

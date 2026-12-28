@@ -43,11 +43,55 @@
     margin-block-start: calc(var(--room-for-a-caption) - var(--room-for-a-drawn-legend));
   }
 
+  .new-game-caption { margin-block-end: var(--base); }
+
+  .new-game-choice,
+  .clock-kinds { container-type: inline-size; }
+
+  .pills {
+    width: auto;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .pill {
+    padding-inline: var(--base-x-0_5);
+    white-space: nowrap;
+  }
+
   .new-game-players { grid-area: players; }
 
-  .new-game-level { grid-area: level; }
+  .new-game-level {
+    grid-area: level;
 
-  .new-game-color { grid-area: color; }
+    @media (pointer: coarse) {
+      @container (width < 35.2rem) {
+        .pills {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-auto-flow: row;
+        }
+      }
+
+      @container (width < 17.6rem) {
+        .pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+    }
+  }
+
+  .new-game-color {
+    grid-area: color;
+
+    @container (width < 15rem) {
+      .pills { grid-auto-flow: row; }
+    }
+  }
+
+  .clock-kinds {
+    @container (width < 29rem) {
+      .pills { grid-auto-flow: row; }
+    }
+  }
 
   .clock-choice { grid-area: clock; }
 

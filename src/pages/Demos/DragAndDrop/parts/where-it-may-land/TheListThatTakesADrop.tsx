@@ -65,7 +65,10 @@ export const TheListThatTakesADrop: FC = () => {
         className="monospaced">dragover</code> handler calls <code className="monospaced">preventDefault</code>, the
         method that tells the browser not to do what it would by default.</p>
       <p className="caption uppercase" aria-hidden="true">The items</p>
-      <PillGlider label="The items" name="the-items" choices={choices} chosen={items} onChosen={choose}/>
+      <fieldset>
+        <legend className="off-screen">The items</legend>
+        <PillGlider name="the-items" choices={choices} chosen={items} onChosen={choose}/>
+      </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[items]}>
         <ThreeItemsContext><ThreeItemsWindow/></ThreeItemsContext>
       </ThreeItemsBehavior.Provider>

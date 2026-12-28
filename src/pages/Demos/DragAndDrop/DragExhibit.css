@@ -17,7 +17,7 @@
     }
   }
 
-  &.two-choices > .pill-glider {
+  &.two-choices > .choice {
     grid-column: auto;
   }
 

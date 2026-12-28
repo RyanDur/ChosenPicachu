@@ -2,7 +2,7 @@ import {FC, useId} from 'react';
 import {not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {usePopoverClosing} from '@page/popoverClosing';
-import {Choice, equalPillsLook, LegendLook, PillGlider} from '@components/PillGlider';
+import {Choice, PillGlider} from '@components/PillGlider';
 import {ClockKind, clocks} from './clock';
 import {EachMoveClock} from './EachMoveClock';
 import {useNewGameClock} from './newGameClock';
@@ -33,10 +33,11 @@ export const ClockChoice: FC = () => {
     <section id={menuId} ref={closing.ref} popover="auto" className="clock-menu card club-outlined rounded-corners lifted"
       aria-labelledby={titleId} onBeforeToggle={closing.onBeforeToggle}>
       <h4 className="clock-title serif sub-title bold" id={titleId}>Clock</h4>
-      <LegendLook.Provider value="off-screen">
-        <PillGlider className={classes.of(equalPillsLook, 'clock-kinds')} label="The kind of clock" name="clock"
+      <fieldset className="clock-kinds">
+        <legend className="off-screen">The kind of clock</legend>
+        <PillGlider name="clock"
           choices={kinds} chosen={kind} onChosen={chosen => chooses({'games-clock': chosen})}/>
-      </LegendLook.Provider>
+      </fieldset>
       <section className="clock-body">
         {kind === 'none' && <p className="clock-lone paragraph muted-ink">Nobody runs out of time.</p>}
         {kind === 'whole' && <WholeGameClock/>}

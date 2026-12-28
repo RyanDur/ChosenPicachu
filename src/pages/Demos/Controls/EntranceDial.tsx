@@ -4,14 +4,16 @@ import {useControls} from './useControls';
 
 export const EntranceDial: FC<{name: string}> = ({name}) => {
   const {enter, change} = useControls();
-  return <PillGlider label="entrance"
-    name={name}
-    choices={[
-      {words: 'Above', value: 'above'},
-      {words: 'Below', value: 'below'},
-      {words: 'Left', value: 'left'},
-      {words: 'Right', value: 'right'}
-    ]}
-    chosen={enter}
-    onChosen={next => change({enter: next})}/>;
+  return <fieldset>
+    <legend className="off-screen">entrance</legend>
+    <PillGlider name={name}
+      choices={[
+        {words: 'Above', value: 'above'},
+        {words: 'Below', value: 'below'},
+        {words: 'Left', value: 'left'},
+        {words: 'Right', value: 'right'}
+      ]}
+      chosen={enter}
+      onChosen={next => change({enter: next})}/>
+  </fieldset>;
 };

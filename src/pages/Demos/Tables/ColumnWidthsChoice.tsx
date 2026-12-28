@@ -1,17 +1,17 @@
 import {FC} from 'react';
-import {LegendLook, PillGlider} from '@components/PillGlider';
+import {PillGlider} from '@components/PillGlider';
 import {useControls} from '../Controls';
 
 export const ColumnWidthsChoice: FC = () => {
   const {widths, change} = useControls();
-  return <LegendLook.Provider value="caption uppercase">
-    <PillGlider label="The columns’ widths"
-      name="widths"
+  return <fieldset>
+    <legend className="drawn-legend">The columns’ widths</legend>
+    <PillGlider name="widths"
       choices={[
         {words: 'sized by what is in them', value: 'sized'},
         {words: 'dealt by the style sheet', value: 'dealt'}
       ]}
       chosen={widths}
       onChosen={next => change({widths: next})}/>
-  </LegendLook.Provider>;
+  </fieldset>;
 };

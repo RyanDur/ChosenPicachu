@@ -15,11 +15,13 @@ const readings: Record<FoldType, string> = {
 export const FoldTypeDial: FC = () => {
   const {foldType, change} = useControls();
   return <li className={dialRowLook}>
-    <PillGlider label="fold type"
-      name="fold-type"
-      choices={foldTypes}
-      chosen={foldType}
-      onChosen={next => change({foldType: next})}/>
+    <fieldset className="dial">
+      <legend className="drawn-legend">fold type</legend>
+      <PillGlider name="fold-type"
+        choices={foldTypes}
+        chosen={foldType}
+        onChosen={next => change({foldType: next})}/>
+    </fieldset>
     <output className="reading paragraph">{readings[foldType]}</output>
   </li>;
 };

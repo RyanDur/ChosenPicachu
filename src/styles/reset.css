@@ -37,6 +37,8 @@ dialog {
   border: 0;
 }
 
+fieldset { min-inline-size: 0; }
+
 blockquote, q {
   quotes: none;
 }
