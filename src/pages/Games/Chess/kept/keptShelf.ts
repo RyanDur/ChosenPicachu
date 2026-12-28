@@ -30,7 +30,7 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
   const read = (): ShelfRead => keptGames.readFrom(page);
   const shelf = store<ShelfRead, ShelfChange>({slice: {initial: read(), reduce: (_, found) => found.shelf}});
   const isGone = (id: string): boolean => keptGames.holds(page, id).map(not).orElse(false);
-  const keptOn = (id: string): Maybe<KeptGame> => keptGames.oneFrom(page, id);
+  const keptOn = (id: string): Maybe<KeptGame> => keptGames.oneFrom(page, id).orElse(nothing());
   const ownerOf = (id: string): Maybe<string> => keptOn(id).map(kept => maybe(kept.owner)).orElse(signedInAs());
   const lastPlayed = (played: PlayedGame): number => keptOn(played.id)
     .mBind((kept): Maybe<number> => isPlayedOn(kept, played) ? nothing() : some(kept.lastPlayed))
@@ -54,9 +54,10 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
       return written;
     },
     copy: id => {
-      const copied: Result<void, NotKept> = keptOn(id)
-        .map(kept => keptGames.writeTo(page, ownedBy(signedInAs(), {...kept, id: ids.fresh()})))
-        .orElse(failure('removed'));
+      const copied: Result<void, NotKept> = keptGames.oneFrom(page, id).mBind(found => found
+        .map((kept): Result<void, NotKept> =>
+          keptGames.writeTo(page, ownedBy(signedInAs(), {...kept, id: ids.fresh()})))
+        .orElse(failure('removed')));
       readAgain();
       return copied;
     },

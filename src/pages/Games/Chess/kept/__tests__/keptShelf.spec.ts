@@ -264,6 +264,14 @@ describe('the shelf of kept games', () => {
     expect(shelfOn(browser.tab(), 'Ryan_D').copy('one').either(() => 'copied', reason => reason)).toBe('full');
   });
 
+  test('should say the browser blocks a copy, not that the game was removed, when it lets nothing be read', () => {
+    const browser = freshBrowser();
+    keptGames.writeTo(browser.tab(), afterOneMove);
+    const shelf = shelfOn(storageRefused.altogether(browser.tab()), 'Ryan_D');
+
+    expect(shelf.copy('one').either(() => 'copied', reason => reason)).toBe('blocked');
+  });
+
   test('should copy nothing when the game was removed unheard', () => {
     const browser = freshBrowser();
     keptGames.writeTo(browser.tab(), afterOneMove);

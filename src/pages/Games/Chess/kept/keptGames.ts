@@ -1,4 +1,4 @@
-import {maybe, Maybe, nothing, Result, tryCatch} from '@ryandur/sand';
+import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {unions} from '@components/unions';
 import {Clock, TimeLeft} from '../clock';
@@ -130,8 +130,8 @@ const textOf = (browser: Browser, id: string): Result<Maybe<string>, StorageRefu
 const holds = (browser: Browser, id: string): Result<boolean, StorageRefusal> =>
   textOf(browser, id).map(text => text.map(() => true).orElse(false));
 
-const oneFrom = (browser: Browser, id: string): Maybe<KeptGame> =>
-  textOf(browser, id).orElse(nothing()).mBind(text => gameIn(id, text));
+const oneFrom = (browser: Browser, id: string): Result<Maybe<KeptGame>, StorageRefusal> =>
+  textOf(browser, id).map(kept => kept.mBind(text => gameIn(id, text)));
 
 const writeTo = (browser: Browser, {id, ...game}: KeptGame): Result<void, StorageRefusal> =>
   tryCatch(() => browser.localStorage.setItem(keyOf(id), JSON.stringify(writtenFor(game))), storageRefusal.from);

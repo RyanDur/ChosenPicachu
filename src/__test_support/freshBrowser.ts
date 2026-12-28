@@ -20,6 +20,7 @@ export type FreshBrowser = {
   readonly loses: (key: string) => void;
   readonly fillsUp: () => void;
   readonly hasRoomAgain: () => void;
+  readonly blocksStorage: () => void;
 };
 
 type Entries = ReadonlyMap<string, string>;
@@ -95,6 +96,7 @@ const hearsFocusEventsAgain = (): void =>
 
 export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
   const kept = nothingKept();
+  const blocking = store<boolean, boolean>({slice: {initial: false, reduce: (_, next) => next}});
   const heard = store<readonly Hearing[], readonly Hearing[]>({slice: {initial: [], reduce: (_, next) => next}});
 
   const tellsTheTabs = (hears: (tab: symbol) => boolean, event: Event): void => heard.state
@@ -109,11 +111,14 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
       kept.dispatch(new Map([...others, [filler, 'x'.repeat(left)]]));
     },
     hasRoomAgain: () => kept.dispatch(without(kept.state, filler)),
+    blocksStorage: () => blocking.dispatch(true),
     tab: () => {
       const tab = Symbol('tab');
       const address = store<string, string>({slice: {initial: '/', reduce: (_, next) => next}});
       const left = store<readonly string[], string>({slice: {initial: [], reduce: (gone, next) => [...gone, next]}});
       const layout = store<Layout, Layout>({slice: {initial: 'desktop', reduce: (_, next) => next}});
+      const keptHere = storageOver(kept, written => queueMicrotask(() =>
+        tellsTheTabs(other => other !== tab, new StorageEvent('storage', written))));
       const heldWhileAway = store<Element | null, Element | null>({slice: {initial: null, reduce: (_, next) => next}});
       return {
         turnsInto: next => {
@@ -166,8 +171,10 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
           },
           assign: to => left.dispatch(String(to))
         },
-        localStorage: storageOver(kept, written => queueMicrotask(() =>
-          tellsTheTabs(other => other !== tab, new StorageEvent('storage', written)))),
+        get localStorage() {
+          if (blocking.state) throw new DOMException('The operation is insecure.', 'SecurityError');
+          return keptHere;
+        },
         sessionStorage: storageOver(nothingKept()),
         addEventListener: (type: string, listener: EventListenerOrEventListenerObject) =>
           heard.dispatch(joins(heard.state, {tab, type, listener})),

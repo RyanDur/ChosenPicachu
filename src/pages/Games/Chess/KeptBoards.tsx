@@ -35,7 +35,10 @@ export const KeptBoards: FC = () => {
   const copiesTheGame = (id: string): void => {
     const browserRefused = (): void => dispatchCopying(copyings.refused({id}));
     const answersNotKept: Record<NotKept, () => void> = {
-      blocked: browserRefused,
+      blocked: () => {
+        heading.takesTheFocus();
+        browserRefused();
+      },
       full: browserRefused,
       removed: () => {
         heading.takesTheFocus();

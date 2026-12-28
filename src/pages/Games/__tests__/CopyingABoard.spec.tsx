@@ -122,6 +122,19 @@ describe('copying an anonymous board', () => {
     expect(await boardCopy.button()).toHaveFocus();
   });
 
+  test('should say the browser keeps no games, from the Boards heading, once it blocks them all', async () => {
+    const browser = aBrowserHolding(afterOneMove);
+    opensAsRyan(browser);
+    await boardCopy.button();
+    browser.blocksStorage();
+
+    await boardCopy.asksForOne();
+
+    expect(await chessDashboard.says('This browser does not let this site keep games. ' +
+      'You can still play, but a game is gone when you leave it.')).toBeVisible();
+    expect(await chessDashboard.boardsHeading()).toHaveFocus();
+  });
+
   test('should say the game is not kept when another tab has just removed the board', async () => {
     await copiesABoardJustRemoved();
 
