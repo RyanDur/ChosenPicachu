@@ -13,6 +13,13 @@ const typeOrSwipe = property => property.startsWith('overscroll')
   ? 'a scroller that keeps the swipe wears contained; the declaration lives in the vocabulary'
   : `"${property}" is type, which only src/styles/typography.css sets; add the class to the list there that sets it`;
 
+const surface = ['/^background/', '/^border/', '/^outline/', 'box-shadow', '--ring'];
+
+/** @param {string} property */
+const surfaceOrSwipe = property => property.startsWith('overscroll')
+  ? typeOrSwipe(property)
+  : `"${property}" is a surface; set it in src/styles/surface.css, where the others are`;
+
 const structure = [
   'display', '/^grid/', '/^flex/', 'gap', 'row-gap', 'column-gap', 'order',
   'position', 'float', 'clear', '/^inset/', 'top', 'right', 'bottom', 'left', 'z-index', '/^position-/', 'anchor-name',
@@ -91,7 +98,8 @@ module.exports = {
     {files: ['src/styles/**/*.css', 'src/index.css'], rules: {'property-allowed-list': null}},
     {files: ['src/styles/**/*.css'], rules: {'property-disallowed-list': [[...type, swipeKept], {message: typeOrSwipe}]}},
     {files: ['src/styles/surface.css'], rules: {'property-disallowed-list': [type, {message: typeOrSwipe}]}},
-    {files: ['src/styles/{typography,reset}.css'], rules: {'property-disallowed-list': [[swipeKept], {message: typeOrSwipe}]}},
+    {files: ['src/styles/typography.css'], rules: {'property-disallowed-list': [[...surface, swipeKept], {message: surfaceOrSwipe}]}},
+    {files: ['src/styles/reset.css'], rules: {'property-disallowed-list': [[swipeKept], {message: typeOrSwipe}]}},
     {files: ['src/styles/reset.css'], rules: {'selector-max-type': null}},
     {files: motionWithAReason, rules: {'chosen/compositor-motion': null, 'chosen/duration-token': null}}
   ],
