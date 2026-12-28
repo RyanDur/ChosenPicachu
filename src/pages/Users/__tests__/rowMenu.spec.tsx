@@ -12,7 +12,7 @@ describe('the row menu', () => {
     setupUsersResponse([aUser(), aUser()]);
     render(<TestApp at={Paths.users}/>);
 
-    const toggle = await rowMenu.firstToggle();
+    const toggle = await rowMenu.openTheFirst();
 
     expect(rowMenu.actions(toggle)).toEqual(['View', 'Edit', 'Clone']);
     expect(rowMenu.removal(toggle)).toBeInTheDocument();

@@ -204,6 +204,7 @@ describe('the users page', () => {
       await usersTable.roster();
 
       expect(usersTable.resizeHandles('home-city')).toHaveLength(1);
+      expect(usersTable.resizeHandles('age')).toHaveLength(1);
     });
 
     it('a column offers a sort menu only where ranking means something', async () => {
