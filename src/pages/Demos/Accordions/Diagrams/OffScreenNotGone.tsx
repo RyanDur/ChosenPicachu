@@ -1,14 +1,14 @@
 import {FC} from 'react';
-import {Arrow, Box, Diagram, Label, Part} from '../../Recipe/Drawing';
+import {Arrow, Box, Diagram, Part} from '../../Recipe/Drawing';
 
 export const OffScreenNotGone: FC = () =>
   <Diagram lead="Off screen, not gone" height={120}
     says="The box sits past the left edge, so it takes no room and draws nothing, yet Tab still stops on it.">
     <Box x={110} y={20} width={200} height={70} kind="piece"/>
-    <Label x={210} y={36}>the viewport</Label>
+    <text className="drawn-caption" x={210} y={36} textAnchor="middle">the viewport</text>
     <Part x={125} y={48} width={170} height={26} kind="native" name="label, the bar"/>
     <Part x={14} y={48} width={40} height={26} kind="unseen" name="input"/>
-    <Label x={34} y={40}>Tab</Label>
+    <text className="drawn-caption" x={34} y={40} textAnchor="middle">Tab</text>
     <Arrow through={[{x: 310, y: 104}, {x: 54, y: 104}]}/>
-    <Label x={182} y={116}>right: 1000vw</Label>
+    <text className="drawn-caption" x={182} y={116} textAnchor="middle">right: 1000vw</text>
   </Diagram>;

@@ -10,7 +10,7 @@ import {PartTermLink} from './PartTermLink';
 import {ClearfixTray} from './ClearfixTray';
 import {ParentPosition, Position} from '../ReaderSettings';
 import {MeasuredFrom, secondPosition} from './second-position';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {Exhibit, ResultLine} from '../Exhibit';
 import {fillerBoxLook} from './fillerBoxLook';
 import {measuringDotLook} from './measuringDotLook';
 import './ZIndexDemo.css';
@@ -185,16 +185,16 @@ export const WhereSecondGoes: FC = () => {
           {measuredFrom === 'little-page' && <span className="page-ring alarm-ringed" aria-hidden="true"/>}
         </section>
       </section>
-      <Verdict aria-label="where Second went">{words.verdict}</Verdict>
+      <output className="paragraph bold" aria-label="where Second went">{words.verdict}</output>
       <ResultLine className="keyed-to-the-dot badge-before alarm-badge-before" label="Measured from:">
         {words.measuredFromWords}
       </ResultLine>
       <p className="paragraph">{words.stackingContext} Scroll the little page to see fixed and sticky at work.</p>
       {chosenPosition === 'absolute' && <ClearfixTray/>}
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">Where Second goes.</strong> Give Second each position in turn and see where it goes, and
       what First and Third do.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

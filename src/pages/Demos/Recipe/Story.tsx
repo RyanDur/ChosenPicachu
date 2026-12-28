@@ -5,7 +5,7 @@ import {StepTally} from './StepTally';
 import {foldLook} from './foldLook';
 import {foldBarLook} from './foldBarLook';
 import {foldCardLook} from './foldCardLook';
-import './Recipe.css';
+import '../Recipe.css';
 
 type Told = PropsWithChildren<{titleId: string; can: string; soThat: string}>;
 

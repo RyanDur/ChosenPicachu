@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {Reading, useControls} from '../Controls';
+import {useControls} from '../Controls';
 import '../DialRow.css';
 import {dialRowLook} from '../dialRowLook';
 import {FoldMotion} from '../ReaderSettings';
@@ -27,9 +27,9 @@ export const FoldMotionDial: FC = () => {
       choices={foldMotions}
       chosen={foldMotion}
       onChosen={next => change({foldMotion: next})}/>
-    <Reading>
+    <output className="reading paragraph">
       <span className="when-motion-allowed">{motions[foldMotion]}</span> <span className="when-less-motion">
         {lessMotion}</span>
-    </Reading>
+    </output>
   </li>;
 };

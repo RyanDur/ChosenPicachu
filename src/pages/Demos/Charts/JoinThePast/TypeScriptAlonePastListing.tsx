@@ -1,40 +1,40 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, pieceNoteLook} from '../../Recipe';
+import {AnnotatedListing, carve, InkedLines, lines, pieceNoteLook} from '../../Recipe';
 import historySource from '../../Market/coinbase-history.ts?sample';
 import aloneSource from '../../Market/historyWithTypeScriptAlone.ts?sample';
 
 export const TypeScriptAlonePastListing: FC = () => <AnnotatedListing heading="Script · the steps, in order">
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(aloneSource, 'export type Fetched<T>', 'const failed = ')}/>
-    </PieceCode>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(aloneSource, 'export type Fetched<T>', 'const failed = ')}/>
+    </code></pre>
     <p className={pieceNoteLook}>The two tracks.</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(aloneSource, 'const bind = ')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(aloneSource, 'const bind = ')}/></code></pre>
     <p className={pieceNoteLook}>The switch between the tracks.</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(historySource, 'const periodQuery')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(historySource, 'const periodQuery')}/></code></pre>
     <p className={pieceNoteLook}>Ask.</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(aloneSource, 'const periodCandles')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(aloneSource, 'const periodCandles')}/></code></pre>
     <p className={pieceNoteLook}>The chain.</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(aloneSource, 'const requested = ')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(aloneSource, 'const requested = ')}/></code></pre>
     <p className={pieceNoteLook}>Check 1: did the request reach the exchange?</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(aloneSource, 'const answered = ')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(aloneSource, 'const answered = ')}/></code></pre>
     <p className={pieceNoteLook}>Check 2: did the exchange say yes?</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(aloneSource, 'const body = ')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(aloneSource, 'const body = ')}/></code></pre>
     <p className={pieceNoteLook}>Check 3: is the body JSON?</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(aloneSource, 'const rows = '),
       lines.blank,
       ...carve.unit(historySource, 'const CandleFields'),
@@ -42,35 +42,35 @@ export const TypeScriptAlonePastListing: FC = () => <AnnotatedListing heading="S
       ...carve.unit(historySource, 'const HistoryRowDecoder'),
       lines.blank,
       ...carve.unit(historySource, 'const HistoryRowsDecoder')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <p className={pieceNoteLook}>Check 4: is it rows of six numbers?</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(historySource, 'const toCandle = '),
       lines.blank,
       ...carve.unit(historySource, 'const toCandles = ')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <p className={pieceNoteLook}>Name the numbers.</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(aloneSource, 'const stopper = '),
       ...carve.unit(aloneSource, 'void periodCandles(base, product')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <p className={pieceNoteLook}>Use it, or fail.</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(aloneSource, 'return () => stopper.abort();')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(aloneSource, 'return () => stopper.abort();')}/></code></pre>
     <p className={pieceNoteLook}>Stop.</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(aloneSource, 'const first = ', 'first.openedAt;')}/>
-    </PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(aloneSource, 'const first = ', 'first.openedAt;')}/>
+    </code></pre>
     <p className={pieceNoteLook}>The cut: the moment the live candles begin.</p>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(aloneSource, 'return periods.lastOf')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(aloneSource, 'return periods.lastOf')}/></code></pre>
     <p className={pieceNoteLook}>The join.</p>
-  </Piece>
+  </li>
 </AnnotatedListing>;

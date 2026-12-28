@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, Piece, PieceCode, PieceNote} from '../../Recipe';
+import {AnnotatedListing, carve, InkedLines, PieceNote} from '../../Recipe';
 import lineFigureSource from '../DrawTheChart/LineFigure.tsx?sample';
 import barSource from '../Bar.tsx?sample';
 import pieWedgesSource from '../Pie/PieWedges.tsx?sample';
@@ -20,8 +20,8 @@ const turnedWedge = carve.elided(carve.elided(carve.elided(
   carve.between(pieWedgesSource, '<g className="spin"', '</g>'),
   '<svg x={0}', '`${opening}deg`', '…'), '</svg>', '`${closing}deg`', '…'), '</svg>', '</g>', '…');
 
-const LineMarkup: FC = () => <Piece>
-  <PieceCode><InkedLines label="HTML" lines={drawnLine}/></PieceCode>
+const LineMarkup: FC = () => <li className="piece muted-rule-above">
+  <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={drawnLine}/></code></pre>
   <PieceNote when={changesWithTheNewestClose}>The three shapes are part 1’s. <ClassGloss/> Shared
     classes now carry their
     strokes: <code className="monospaced">drawn</code>, <code className="monospaced">drawn-line</code> and <code
@@ -31,19 +31,19 @@ const LineMarkup: FC = () => <Piece>
     className="monospaced">.newest-close</code> set. The dot’s place, which part 1 set with the translate in <code
     className="monospaced">.newest-close</code>, now arrives in its style attribute, from numbers the script works out
     from live trades.</PieceNote>
-</Piece>;
+</li>;
 
-const BarMarkup: FC = () => <Piece>
-  <PieceCode><InkedLines label="HTML" lines={barFace}/></PieceCode>
+const BarMarkup: FC = () => <li className="piece muted-rule-above">
+  <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={barFace}/></code></pre>
   <PieceNote when={changesWithItsBucket}>The rect itself has not changed. Its four properties still arrive in its style
     attribute.</PieceNote>
-</Piece>;
+</li>;
 
-const WedgeMarkup: FC = () => <Piece>
-  <PieceCode><InkedLines label="HTML" lines={turnedWedge}/></PieceCode>
+const WedgeMarkup: FC = () => <li className="piece muted-rule-above">
+  <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={turnedWedge}/></code></pre>
   <PieceNote when={writtenOnEveryTrade}>The shapes have not changed. The turn and the two swings still arrive in each
     element’s style attribute.</PieceNote>
-</Piece>;
+</li>;
 
 export const HtmlSincePartOne: FC = () => <AnnotatedListing heading="HTML · since part 1">
   {useChosenChart().pick({

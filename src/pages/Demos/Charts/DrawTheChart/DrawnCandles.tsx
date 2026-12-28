@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {CandlesFigure} from './CandlesFigure';
-import {AnnotatedListing, InkedLines, listingHeadings, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
-import {ResultNote, Verdict} from '../../Exhibit';
+import {AnnotatedListing, InkedLines, listingHeadings, PieceNote, WorkingCode} from '../../Recipe';
+import {ResultNote} from '../../Exhibit';
 import {barDepth} from '../bar-depth';
 import {sideOf} from '../sides';
 import {handDrawnCandles} from './hand-drawn-candles';
@@ -23,39 +23,39 @@ const HtmlListing: FC = () => {
   const body = {x: first.x, foot: first.bodyTop + first.bodyHeight, width: first.width, height: first.bodyHeight};
   const wick = {x: first.center, foot: first.wickBottom, width: 1, height: first.wickBottom - first.wickTop};
   return <AnnotatedListing heading={listingHeadings.markup}>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '<svg class="candlesticks" aria-hidden="true"',
         `     viewBox="0 0 ${width} ${height}"`,
         '     preserveAspectRatio="none">'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={neverChanges}>The drawing’s own coordinates: {width} across and {height} down, from 0,0 in
         the top left. <code className="monospaced">preserveAspectRatio="none"</code> stretches them to fill the
         drawing’s box. The volume under it is a second drawing, {width} by {volumeHeight}, stretched the same way, so
         each bar sits under its candle. aria-hidden keeps the shapes from a screen reader, since the list beside the
         buttons says the same numbers in words.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         `  <g class="candle ${sideOf[first.direction]}">`
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when="The side class changes when the candle changes direction.">A group for one bucket. It draws
         nothing itself. Its side class colors the body and its wall: buy-side, green, when the bucket closed at or
         above its open, and sell-side, orange, when it closed below. The volume drawing below wears volume-side, which
         colors each bar’s face faded leather and its wall drab. The wick wears drawn, as every line in these
         drawings does.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['    <g>'])}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain(['    <g>'])}/></code></pre>
       <PieceNote when={neverChanges}>The bar’s own group. It holds the wall, the wick and the face, in that order,
         so the face is drawn last and sits in front.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '      <rect class="shape side-wall"',
         '        y="-1" width="1" height="1"',
         ...listingLines.styleAttribute('        ', barDepth.walled(body))
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={changesWithTheBucket}>The unit rect, one unit wide and one tall. <code
         className="monospaced">y="-1"</code> puts its top one unit above zero, so its bottom left corner sits at 0,0.
         Its style attribute carries its place and size as four custom properties, values we name ourselves. <code
@@ -64,34 +64,34 @@ const HtmlListing: FC = () => {
         className="monospaced">--shape-width</code> and <code className="monospaced">--shape-height</code> say how
         many times wider and taller than one unit it is. The wall sits {barDepth.across} further across
         and {barDepth.down} further down than the face.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '      <line class="wick shape drawn"',
         '        y1="-1" y2="0"',
         ...listingLines.styleAttribute('        ', wick)
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={changesWithTheBucket}>The wick: a line one unit tall with its foot at 0,0, stood at the
         bucket’s lowest price and stretched to reach the highest.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '      <rect class="shape side-face"',
         '        y="-1" width="1" height="1"',
         ...listingLines.styleAttribute('        ', body)
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={changesWithTheBucket}>The face: the same rect, at the body’s own place. It is drawn last, so it
         sits in front of the wall and the wick.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '    </g>',
         '  </g>',
         '  …',
         '</svg>'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when="A new group arrives with each new bucket.">One group like this for each bucket.</PieceNote>
-    </Piece>
+    </li>
   </AnnotatedListing>;
 };
 
@@ -117,8 +117,8 @@ export const DrawnCandles: FC = () => {
     <ShapeCssListing/>
     <ResultNote label="Script:">{scriptInTenths}</ResultNote>
     <WorkingCode paths={['src/pages/Demos/Charts/Candles/candle-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
-    <Verdict>{`${buckets.length} buckets, ${buckets.length} candles.`
-      + (allDrawn ? '' : ' Add a bucket, and every candle slides to its new place and size.')}</Verdict>
+    <output className="paragraph bold">{`${buckets.length} buckets, ${buckets.length} candles.`
+      + (allDrawn ? '' : ' Add a bucket, and every candle slides to its new place and size.')}</output>
     <p className="paragraph">All the heights come from one scale, the lowest price of any bucket at the bottom and the
       highest at the top. A body always gets at least one unit of height, so a bucket that closed where it opened
       still shows.</p>

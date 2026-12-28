@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren} from 'react';
+import {FC} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
 import {Label} from './highlight';
 import {Line} from './sample';
@@ -30,9 +30,6 @@ const sourcesOf = (lines: readonly Line[]): Source[] =>
       : [...sources, {path, url, owner, first: line, last: line, fromTheExhibit: kind === 'exhibit'}];
   }).orElse(sources), []);
 
-const FileLink: FC<PropsWithChildren<{href: string}>> = ({href, children}) =>
-  <a className="signpost reachable" href={href} target="_blank" rel="noreferrer">{children}</a>;
-
 const linesOnGitHub = ({url, first, last}: Source): string => `${url}#L${first}-L${last}`;
 
 export const Snippet: FC<Props> = ({label, lines, saysWritten = false}) => {
@@ -40,16 +37,18 @@ export const Snippet: FC<Props> = ({label, lines, saysWritten = false}) => {
   const exhibitFiles = sources.filter(({fromTheExhibit}) => fromTheExhibit);
   const sharedFiles = sources.filter(({fromTheExhibit}) => not(fromTheExhibit));
   return <figure className="sample">
-    <pre className="snippet code-paper-filled code-ink listing rounded-corners monospaced">
+    <pre className="snippet listing rounded-corners monospaced">
       <span className="lang caption uppercase comment-ink" aria-hidden="true">{label}</span>
       <code><InkedLines label={label} lines={lines}/></code>
     </pre>
     {(has(sources) || saysWritten) && <figcaption className="sources caption ink">
-      {exhibitFiles.map(source => <FileLink href={linesOnGitHub(source)} key={source.path}>
-        {fileNames.of(source.path, source.owner)} on GitHub</FileLink>)}
+      {exhibitFiles.map(source => <a key={source.path} className="signpost reachable"
+        href={linesOnGitHub(source)} target="_blank" rel="noreferrer">
+        {fileNames.of(source.path, source.owner)} on GitHub</a>)}
       {has(exhibitFiles) && <p>Taken from the exhibit on this page.</p>}
-      {sharedFiles.map(source => <FileLink href={linesOnGitHub(source)} key={source.path}>
-        {fileNames.of(source.path, source.owner)} on GitHub</FileLink>)}
+      {sharedFiles.map(source => <a key={source.path} className="signpost reachable"
+        href={linesOnGitHub(source)} target="_blank" rel="noreferrer">
+        {fileNames.of(source.path, source.owner)} on GitHub</a>)}
       {not(has(sources)) && writtenForThisPage}
     </figcaption>}
   </figure>;

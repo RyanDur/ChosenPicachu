@@ -1,14 +1,6 @@
 import {FC, ReactNode} from 'react';
 import {
-  AnnotatedListing,
-  carve,
-  InkedLines,
-  lines,
-  Piece,
-  PieceCode,
-  PieceNote,
-  WorkingCode,
-  listingHeadings
+  AnnotatedListing, carve, InkedLines, lines, PieceNote, WorkingCode, listingHeadings
 } from '../../Recipe';
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
@@ -64,12 +56,12 @@ const awakenCalled: Record<World, ReactNode> = {
 const awakenWhen = 'Runs each time the trader focuses or presses a handle, and on every arrow key.';
 
 const sizesTaken: Record<World, ReactNode> = {
-  react: <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  react: <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(selfMeasuresSource, 'const watched = '), lines.blank,
       ...carve.unit(selfMeasuresSource, 'const header = '), lines.blank,
       ...carve.unit(selfMeasuredSource, 'export const useSelfMeasured')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Runs when the part is first drawn, and again each time its size changes.">Each part measures
       itself. A callback ref is a function React calls with the element once it is on the page. <code
       className="monospaced">useSelfMeasured</code> hands one back,
@@ -81,14 +73,14 @@ const sizesTaken: Record<World, ReactNode> = {
       and its handle measure themselves this way, and so do the grip that moves each row and the cell the grip sits in.
       The rows are drawn along with the headers, even while they wait for trades, so every size is in before a link’s
       shares arrive.</PieceNote>
-  </Piece>,
-  vanilla: <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>,
+  vanilla: <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(measuredTableSource, 'const controls = '), lines.blank,
       ...carve.unit(measuredTableSource, 'const firstCellUnder = '), lines.blank,
       ...carve.unit(measuredTableSource, 'const rowGripUnder = '), lines.blank,
       ...carve.unit(measuredTableSource, 'const of = ')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when={'Runs each time the trader focuses or presses a handle, on every arrow key, and when a link ' +
       'brings shares.'}>The script measures the table when it needs the
       sizes. <code className="monospaced">of</code> takes the headers in the order they stand and asks each for its
@@ -96,7 +88,7 @@ const sizesTaken: Record<World, ReactNode> = {
       name. <code className="monospaced">controls</code> tells the two buttons apart by the handle’s <code
         className="monospaced">data-resize-handle</code> attribute. <code className="monospaced">firstCellUnder</code> finds the cell under a header in the first row of the body, and <code className="monospaced">rowGripUnder</code> looks in it for the grip that moves the row. A column without a grip has nothing written for it, and counts 0. The answer has the sizes the arithmetic reads
       from the React world’s measures store, so both worlds share the arithmetic that follows.</PieceNote>
-  </Piece>
+  </li>
 };
 
 const widthsWhen =
@@ -117,13 +109,13 @@ const floorsWhen = 'floors runs each time the trader focuses or presses a handle
 const SharedPieces: FC = () => {
   const {world} = useControls();
   return <>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(ownSizesSource, 'const pixels = '), lines.blank,
         ...carve.unit(ownSizesSource, 'const header = '), lines.blank,
         ...carve.unit(ownSizesSource, 'const width = '), lines.blank,
         ...carve.unit(ownSizesSource, 'const paddingBefore = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when="Runs each time a header, one of its buttons, a row’s grip or the grip’s cell is measured.">What
         each part reports about itself. <code className="monospaced">getBoundingClientRect</code> asks the browser how
         big a box is. <code className="monospaced">header</code> takes the header’s width, and reads its padding and
@@ -131,49 +123,49 @@ const SharedPieces: FC = () => {
         applies. <code className="monospaced">width</code> is how wide one part is, such as a button or a row’s
         grip. <code className="monospaced">paddingBefore</code> is the space a cell keeps before its
         grip.</PieceNote>
-    </Piece>
+    </li>
     {sizesTaken[world]}
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(measuresSource, 'const reportedBy = '), lines.blank,
         ...carve.unit(measuresSource, 'const complete = '), lines.blank,
         ...carve.unit(measuresSource, 'const headerWidth = '), lines.blank,
         ...carve.unit(measuresSource, 'const totalWidth = '), lines.blank,
         ...carve.unit(measuresSource, 'const tableWidth = '), lines.blank,
         ...carve.unit(measuresSource, 'const widths = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={widthsWhen}>The first measurement as
         shares. <code className="monospaced">widths</code> turns each header’s width into a share: a percentage of all
         of them together. Until the store has shares, from here or from a link that carries them, the widths are the
         style sheet’s, and the script knows none of them. A share still fits when the window changes size. Widths in
         pixels would no longer add up to the table. {sizesReported[world]}</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(stateSource, 'const measure = '), lines.blank,
         ...carve.unit(awakenSource[world], 'const awaken = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={awakenWhen}>Keeps the
         measurement. <code className="monospaced">measure</code> puts the shares and the floors, how narrow each
         column may go, into the table’s own small store, the one that holds a drag. {awakenCalled[world]} When the store
         already has shares it keeps them and takes only the new floors, so a second press does not measure over the
         widths the trader has set.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(reducerSource, 'const widths = reducers'), lines.blank,
         ...carve.unit(reducerSource, 'const answering:'), lines.blank,
         ...carve.unit(reducersSource, 'const combined = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when="Runs on every action the table’s store is sent.">The table’s reducer, made of four: <code
         className="monospaced">motion</code>, <code className="monospaced">widths</code>, <code
         className="monospaced">dragging</code> and <code className="monospaced">sorting</code>. <code
         className="monospaced">combined</code> passes each action through all four in turn. Each one answers only the
         actions it cares about, and returns the state untouched for the rest. <code
         className="monospaced">widths</code> answers everything a handle does.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(sharesSource, 'const SLIMMEST'), lines.blank,
         ...carve.unit(measuresSource, 'const controlsWidth = '), lines.blank,
         ...carve.unit(measuresSource, 'const roomForRowGrip = '), lines.blank,
@@ -182,7 +174,7 @@ const SharedPieces: FC = () => {
         ...carve.unit(measuresSource, 'const floors = '), lines.blank,
         ...carve.unit(measuresSource, 'const sharesAndFloors = '), lines.blank,
         ...carve.unit(sharesSource, 'const floorOf = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={floorsWhen}>How narrow a column may go. <code
         className="monospaced">controlsWidth</code> adds up the widths of a header’s buttons. The grip that moves a row
         is a button of its column too, and <code className="monospaced">roomForRowGrip</code> adds its width to the
@@ -196,21 +188,21 @@ const SharedPieces: FC = () => {
         that is used: that share, or 5% of the table when that is
         more. <code className="monospaced">sharesAndFloors</code> gives a handle the shares and the floors together, or
         nothing while a header’s size is still missing.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(sharesSource, 'const traded = '), lines.blank,
         ...carve.unit(sharesSource, 'const neighborOf = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when="Runs on every move of a held handle, and on every arrow key.">The trade. The table keeps its
         width, so a column widens only by taking from a neighbor. <code className="monospaced">given</code> is how much
         changes hands: the amount asked for, cut so that neither column goes under its floor. The column gains it and
         the neighbor gives it up, so the shares still add up to
         100. <code className="monospaced">neighborOf</code> picks the neighbor: the next column, or the one before for
         the last column.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(sharesSource, 'const grippedAt = '), lines.blank,
         ...carve.unit(stateSource, 'const gripFor = '), lines.blank,
         ...carve.unit(stateSource, 'const heldByAnother = '), lines.blank,
@@ -218,7 +210,7 @@ const SharedPieces: FC = () => {
         ...carve.unit(sharesSource, 'const sought = '), lines.blank,
         ...carve.unit(stateSource, 'const gripOf = '), lines.blank,
         ...carve.unit(stateSource, 'const dragHandle = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={'grippedAt and grip run once for each press. sought and dragHandle run on every move of the ' +
         'pointer.'}>The handle, held by a pointer. <code className="monospaced">grippedAt</code> notes where the pointer
         went down and how many pixels one share is: <code className="monospaced">tableWidth</code> over 100. <code
@@ -230,24 +222,24 @@ const SharedPieces: FC = () => {
         drag that returns to where it started leaves the widths as they were. The id is for a second finger: <code
           className="monospaced">heldByAnother</code> turns its press away, and <code
           className="monospaced">gripOf</code> finds no grip for its moves.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.between(sharesSource, 'const step = 2;', 'const step = 2;'), lines.blank,
         ...carve.unit(sharesSource, 'const arrowTrades'), lines.blank,
         ...carve.unit(modifiersSource, 'const leftToTheBrowser = '), lines.blank,
         ...carve.unit(sharesSource, 'const resizeArrows = '), lines.blank,
         ...carve.unit(sharesSource, 'const resizeArrowLifted = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when="Runs on each arrow key, and when it comes up.">The handle, by keyboard. The right arrow trades
         two shares toward the column and the left arrow two away. An arrow pressed with Alt, Control or Command is a
         shortcut of the browser’s, so <code className="monospaced">leftToTheBrowser</code> leaves it alone. <code
         className="monospaced">stopPropagation</code> keeps the key from reaching the header, where the same arrows
         move the column. <code className="monospaced">resizeArrowLifted</code> tells the table when the key comes up,
         which is when a keyed resize ends.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(stateSource, 'const endSizing = '), lines.blank,
         ...carve.between(reportSource, 'const move = (', 'shares.wholePercent(share)}%`,'), lines.blank,
         ...carve.unit(sharesSource, 'const withoutFloatNoise = '), lines.blank,
@@ -255,7 +247,7 @@ const SharedPieces: FC = () => {
         ...carve.unit(stateSource, 'const startedAt = '), lines.blank,
         ...carve.unit(stateSource, 'const namedShare = '), lines.blank,
         ...carve.unit(sharesSource, 'const resizeLabel = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={'endSizing runs when the handle is let go, the key comes up, or the focus leaves. resizeLabel ' +
         'runs each time the handle’s name is written.'}>When a resize ends. <code
           className="monospaced">endSizing</code> compares the share the column has now with the one it started from, as
@@ -265,17 +257,17 @@ const SharedPieces: FC = () => {
         column and its share once it has one: “resize vwap, 19%”. While a resize is under way <code
           className="monospaced">namedShare</code> answers with the share it started from, so the name of the button in
         focus does not change at every step.</PieceNote>
-    </Piece>
+    </li>
   </>;
 };
 
 const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     <SharedPieces/>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.between(handleSource, 'export const ResizeHandle', 'onLostPointerCapture={release}/>;\n};')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={'Drawn once for each header. The listeners run on focus, press, move, release and key, and the ' +
         'check runs each time the columns change places.'}>The
         handle, <code
@@ -300,26 +292,26 @@ const scriptPieces: Record<World, ReactNode> = {
         render, so the effect watches <code className="monospaced">columnsInPlace</code>, the column names joined into
         one string, which changes only when the columns move. Every dispatch goes to
         the table’s own store.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(looksSource, 'const headerNeeds = '), lines.blank,
         ...carve.between(columnSource, "style={{'--share'", "style={{'--share'"), lines.blank,
         ...carve.unit(sharesSource, 'const width = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when="Runs each time the header is drawn.">How a share reaches the page. Once a header has a share it
         gets the class <code className="monospaced">shared</code>, and the share goes onto it as <code
         className="monospaced">--share</code>, written as a percentage. That is a custom property: a value set by name
         on an element and read back in the style sheet. The script sets no width. Before the first measurement there is
         no share, so the header has neither and the style sheet’s own width stands.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(stateSource, 'const resized = '), lines.blank,
         ...carve.unit(resizeDispatchSource, 'const reporting = '), lines.blank,
         ...carve.unit(sharesKeptSource, 'export const useSharesKept'), lines.blank,
         ...carve.unit(stateSource, 'const give = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={'reporting runs on every dispatch from a handle. giveShares runs when the page arrives, when the ' +
         'shares in the address change, and when the reader goes Back or Forward.'}>The page’s answer. <code
           className="monospaced">reporting</code> dispatches to the table’s store, and when that ended a resize with a
@@ -329,15 +321,15 @@ const scriptPieces: Record<World, ReactNode> = {
         raises any column that is under its floor here. If the window narrows later,
         the shares stay as they are. When the address has no shares the store forgets its own, and the style sheet’s
         widths come back.</PieceNote>
-    </Piece>
+    </li>
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     <SharedPieces/>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(frameHandleSource, 'const resizing = '), lines.blank,
         ...carve.unit(frameHandleSource, 'export const resizeHandle = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when="resizing runs once for each handle, when the page’s script starts.">Wires each handle. <code
         className="monospaced">resizeHandle</code> finds the handle’s header and the column it names. <code
         className="monospaced">resizing</code> gives the handle its listeners: measure on <code
@@ -349,14 +341,14 @@ const scriptPieces: Record<World, ReactNode> = {
         no button down ends the resize too: the button came up where the handle could not hear it. Each listener
         dispatches to the table’s own store, and when that gives a new report the script writes it to the
         page.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(frameResizeSource, 'const labelHandle = '), lines.blank,
         ...carve.unit(frameResizeSource, 'const dressColumn = '), lines.blank,
         ...carve.unit(frameResizeSource, 'const undressColumn = '), lines.blank,
         ...carve.unit(frameResizeSource, 'const dress = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when="Runs when the shares change, when a resize begins or ends, and when columns change places.">How
         a share reaches the page. After the store changes, <code className="monospaced">dress</code> goes through the
         columns. <code className="monospaced">dressColumn</code> gives each header the class <code
@@ -366,15 +358,15 @@ const scriptPieces: Record<World, ReactNode> = {
         shares, <code
         className="monospaced">undressColumn</code> takes all of that off, and the style sheet’s own widths
         stand.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(framedSharesSource, 'const sharedWithThePage = '), lines.blank,
         ...carve.unit(stateSource, 'const resized = '), lines.blank,
         ...carve.between(eagerSource, 'hand.subscribe((previous, current) =>\n    tableState.resized',
           'hand.dispatch(tableActions.widthsForgotten()));'), lines.blank,
         ...carve.unit(stateSource, 'const give = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={'Runs when the page sends its choices, when the reader goes Back or Forward, and each time a ' +
         'resize ends with a new share.'}>The frame’s half. When a resize ends with a new report, the frame tells the
         page the shares, and the page writes them into the address, so a copied link opens with the same widths. When
@@ -383,18 +375,18 @@ const scriptPieces: Record<World, ReactNode> = {
           className="monospaced">give</code> first raises any column that is under its floor here. If the window narrows
         later, the shares stay as they are. When the page says the address has none, the store forgets its own, and
         the style sheet’s widths come back.</PieceNote>
-    </Piece>
+    </li>
   </AnnotatedListing>
 };
 
 const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
-  <Piece>
-    <PieceCode><InkedLines label="CSS" lines={[
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
       ...carve.unit(tableCss, '.resize-handle {'), lines.blank,
       ...carve.unit(tableCss, '.fancy-table.apportioned .header-cell.shared {'), lines.blank,
       ...carve.unit(tableCss, '@media (pointer: fine) {\n  .resize-handle {'), lines.blank,
       ...carve.unit(tableCss, '@media (pointer: coarse) {\n  .resize-handle {')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="The rules never change. A column’s width changes when --share does.">The handle, and the width. The
       handle is laid over the end of its header, from top to bottom, and its <code
       className="monospaced">::after</code> is the bar the trader sees. <code
@@ -405,20 +397,20 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       from its header and not from what the cells hold. The script supplied the number and the style sheet lays the
       column out. The two media queries give the handle more room to press: a little for a mouse, and a finger’s reach
       along the bottom of the header for a finger.</PieceNote>
-  </Piece>
+  </li>
 </AnnotatedListing>;
 
 const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
-  <Piece>
-    <PieceCode><InkedLines label="HTML" lines={carve.between(frameHtml,
-      '<button type="button" tabindex="0" data-resize-handle', 'aria-label="resize lookback"></button>')}/></PieceCode>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={carve.between(frameHtml,
+      '<button type="button" tabindex="0" data-resize-handle', 'aria-label="resize lookback"></button>')}/></code></pre>
     <PieceNote when="The markup never changes. The script rewrites the aria-label when the column’s share changes.">What
       this story adds to the HTML: one button at the end of each header. It has no text, so <code
       className="monospaced">aria-label</code> names it. <code className="monospaced">data-resize-handle</code> is how
       the script finds it. <code className="monospaced">held-bar-after</code> draws its bar, and <code
       className="monospaced">focus-ringed</code> shows when it has the keyboard’s focus. Safari’s Tab key passes
       over a button that has no tabindex, so the handle writes one.</PieceNote>
-  </Piece>
+  </li>
 </AnnotatedListing>;
 
 const sharedCode = [

@@ -7,7 +7,7 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
-import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
+import {Exhibit} from '@pages/Demos/Exhibit';
 import {chartsBook} from './charts-book';
 import {chartsBookPlace} from './place-in-the-book';
 import {ChartDesk} from './ChartDesk';
@@ -92,7 +92,7 @@ export const TheWorkspace: FC = () => {
           <LeftOutEntry/>
           <BackLine/>
           <LinkLine/>
-          <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
+          <p className="paragraph"><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</p>
         </Exhibit>
         <DeskListing/>
         <DeskWorkingCode/>

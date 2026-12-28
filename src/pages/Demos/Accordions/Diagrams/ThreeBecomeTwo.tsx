@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Arrow, Box, Diagram, Label, Part} from '../../Recipe/Drawing';
+import {Arrow, Box, Diagram, Part} from '../../Recipe/Drawing';
 
 export const ThreeBecomeTwo: FC = () =>
   <Diagram lead="Three pieces become two" height={130}
@@ -11,5 +11,5 @@ export const ThreeBecomeTwo: FC = () =>
     <Box x={186} y={10} width={124} height={100} kind="native"/>
     <Part x={196} y={20} width={104} height={26} kind="piece" name="summary"/>
     <Part x={196} y={54} width={104} height={46} kind="piece" name="content"/>
-    <Label x={248} y={124}>details</Label>
+    <text className="drawn-caption" x={248} y={124} textAnchor="middle">details</text>
   </Diagram>;

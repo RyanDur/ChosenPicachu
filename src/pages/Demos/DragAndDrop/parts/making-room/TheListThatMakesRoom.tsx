@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
+import {Exhibit, ResultLine} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext, useThreeItems} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
@@ -183,7 +183,7 @@ export const TheListThatMakesRoom: FC = () => {
         <Snippet label="TS" lines={scripts[room]} saysWritten/>
         <WorkingCode
           paths={['src/pages/Demos/DragAndDrop/crossing.ts', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>
-        <Verdict aria-label="what the list does as we drag">{verdict}</Verdict>
+        <output className="paragraph bold" aria-label="what the list does as we drag">{verdict}</output>
         <output aria-label="how the list makes room" className="paragraph">{how}</output>
         {room === 'hover' && <p className="paragraph">Making room as we hover has one more cost. When the list moves
           an item under a pointer that’s holding still, the browser sends <code
@@ -194,9 +194,9 @@ export const TheListThatMakesRoom: FC = () => {
         <FromTheKeyboard/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">The list that makes room.</strong> One list that takes its new order on the drop, or as
       the pointer crosses each neighbor.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

@@ -3,7 +3,7 @@ import {not} from '@ryandur/sand';
 import {PillGlider} from '@components/PillGlider';
 import {classes, useHydrated} from '@components';
 import {inOrder, RaisedCard} from '../ReaderSettings';
-import {Exhibit, ExhibitFoot} from '../Exhibit';
+import {Exhibit} from '../Exhibit';
 import {usePileCards} from './usePileCards';
 import {useRaisedCard} from './useRaisedCard';
 import './ZIndexDemo.css';
@@ -28,8 +28,8 @@ export const NaturalZIndex: FC = () => {
         <li className={pileCardClasses('third')}>Third</li>
       </ol>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">The pile.</strong> Raise a card over the others with the pills above it.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

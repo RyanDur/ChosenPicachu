@@ -2,7 +2,7 @@ import {FC, ReactNode} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {Entrance, Stack} from '@banners';
-import {Codes, Says, Snippet, Step, DialStep, StepHeading, Steps, Story, Want, Words, Tell, lines, carve} from '../Recipe';
+import {Codes, Snippet, Step, DialStep, StepHeading, Story, Words, lines, carve} from '../Recipe';
 import {EntranceDial, StackDial, useControls} from '../Controls';
 import bannersSource from '@banners/Banners.tsx?sample';
 import changeSource from '@banners/bannerChange.ts?sample';
@@ -69,18 +69,18 @@ export const MultipleRecipe: FC = () => {
   return <Story titleId="news-many-story"
     can="The user can have multiple banners"
     soThat="no message waits for another to leave">
-    <Tell>More than one message can be up at once, so the banners stack. A banner arrives in two moves: the stack
-      opens a gap for it while it is still off screen, and then it slides in. Leaving is the same two moves in the
-      other order: the banner slides out, and then the gap closes.</Tell>
-    <Tell>Both moves are transitions. A transition changes a CSS value over a set time instead of at once. A banner
-      that has just been added has no earlier value to change from, so a starting style, written @starting-style,
-      gives it one.</Tell>
-    <Steps>
+    <p className="approach paragraph">More than one message can be up at once, so the banners stack. A banner arrives in
+      two moves: the stack opens a gap for it while it is still off screen, and then it slides in. Leaving is the same
+      two moves in the other order: the banner slides out, and then the gap closes.</p>
+    <p className="approach paragraph">Both moves are transitions. A transition changes a CSS value over a set time
+      instead of at once. A banner that has just been added has no earlier value to change from, so a starting style,
+      written @starting-style, gives it one.</p>
+    <ol className="steps" aria-label="the steps">
       <Step>
         <StepHeading title="Skip a message that is already up"/>
         <Words>
-          <Want>The same message twice tells me nothing new.</Want>
-          <Says>A page raises a banner by
+          <p className="step-want paragraph italic muted-ink">The same message twice tells me nothing new.</p>
+          <p className="step-says paragraph">A page raises a banner by
             dispatching <code className="monospaced">bannerChange.raised(message)</code>. <code className="monospaced">bannerChange.raised</code> is
             an action creator, a function that builds the action, and it gives the new banner its
             id. <DemoLink to={accordionParts.addressOf('the-measured-height')}><code
@@ -93,7 +93,7 @@ export const MultipleRecipe: FC = () => {
             className="monospaced">raised</code>, which takes the news and the action’s <code
             className="monospaced">banner</code>. That case looks for the message among the banners and returns the
             news unchanged when it finds one. Otherwise it adds the new banner. Once a banner has been dismissed and has
-            gone, the same message can be raised again.</Says>
+            gone, the same message can be raised again.</p>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
@@ -106,29 +106,29 @@ export const MultipleRecipe: FC = () => {
       <DialStep>
         <StepHeading title="Open a gap in the stack first"><StackDial name="journey-stack"/></StepHeading>
         <Words>
-          <Want>The banners already up should move apart before the new one is seen. It is still a full screen
-            away.</Want>
-          <Says>A banner is the list item with the class trouble. Each banner is a grid, a layout of rows and
-            columns, with a single row or column, called a track. Here {stackFact[stack]} A track’s size can be given in
-            fr, its share of the grid’s room: at 1fr this one track takes all of it, and at 0fr it takes none. The
-            starting style sets the track to 0fr and the banner’s own rule sets it to 1fr, so the transition opens the
-            gap over 0.3 seconds.</Says>
-          <Says>{axisFact[axisOf(stack)]}</Says>
-          <Says>{marginFact[stack]}</Says>
-          <Says>A track closes only as far as what is inside it can shrink. The paragraph that fills the
-            track, <code className="monospaced">news-item</code>, has a minimum size of 0 in both directions. Its
-            display is flow-root, which keeps the message’s margin inside it. A margin that passed out of the paragraph
-            would sit outside the track and hold the gap open.</Says>
-          <Says>The banner has one transition list, written once for all four stacks: both track sizes over 0.3 seconds,
-            and the slide over 0.6, starting after the gap’s 0.3. The slide in the next step is in this list too. A
-            second transition declaration on the same element replaces the list; it does not add to it. So the arriving
-            banner’s transitions are all in this one list, and the leaving rule in step 4 writes a whole list of its
-            own.</Says>
-          <Says>timing.css names the three values the banner moves
+          <p className="step-want paragraph italic muted-ink">The banners already up should move apart before the new
+            one is seen. It is still a full screen away.</p>
+          <p className="step-says paragraph">A banner is the list item with the class trouble. Each banner is a grid, a
+            layout of rows and columns, with a single row or column, called a track. Here {stackFact[stack]} A track’s
+            size can be given in fr, its share of the grid’s room: at 1fr this one track takes all of it, and at 0fr it
+            takes none. The starting style sets the track to 0fr and the banner’s own rule sets it to 1fr, so the
+            transition opens the gap over 0.3 seconds.</p>
+          <p className="step-says paragraph">{axisFact[axisOf(stack)]}</p>
+          <p className="step-says paragraph">{marginFact[stack]}</p>
+          <p className="step-says paragraph">A track closes only as far as what is inside it can shrink. The paragraph
+            that fills the track, <code className="monospaced">news-item</code>, has a minimum size of 0 in both
+            directions. Its display is flow-root, which keeps the message’s margin inside it. A margin that passed out
+            of the paragraph would sit outside the track and hold the gap open.</p>
+          <p className="step-says paragraph">The banner has one transition list, written once for all four stacks: both
+            track sizes over 0.3 seconds, and the slide over 0.6, starting after the gap’s 0.3. The slide in the next
+            step is in this list too. A second transition declaration on the same element replaces the list; it does not
+            add to it. So the arriving banner’s transitions are all in this one list, and the leaving rule in step 4
+            writes a whole list of its own.</p>
+          <p className="step-says paragraph">timing.css names the three values the banner moves
             by: <code className="monospaced">--slide-curve</code>, <code className="monospaced">--slide-duration</code> at
             0.6 seconds and <code className="monospaced">--fold-duration</code> at 0.3. The slide follows the curve, a
             cubic-bezier, which sets how a move speeds up and slows down. This one starts slowly and eases into place at
-            the end.</Says>
+            the end.</p>
         </Words>
         <Codes>
           <Snippet label="CSS" lines={[
@@ -143,15 +143,15 @@ export const MultipleRecipe: FC = () => {
       <DialStep id={slideInStep}>
         <StepHeading title="Slide in from off screen"><EntranceDial name="journey-entrance"/></StepHeading>
         <Words>
-          <Want>A banner that slides in from just beside its place looks like it popped up. The slide has to start off
-            screen.</Want>
-          <Says><span className="when-motion-allowed">{enterFact[enter]}</span> <span className="when-less-motion">If
+          <p className="step-want paragraph italic muted-ink">A banner that slides in from just beside its place looks
+            like it popped up. The slide has to start off screen.</p>
+          <p className="step-says paragraph"><span className="when-motion-allowed">{enterFact[enter]}</span> <span className="when-less-motion">If
             your system asks for less motion, a new banner appears in place, whichever entrance you
             choose.</span> The distance to the starting place is
             a <DemoLink to={accordionParts.addressOf('the-measured-height')}>custom property</DemoLink>,
             here <code className="monospaced">--arrive</code>: a value named once in the style sheet and read back
             with <code className="monospaced">var()</code> wherever it is needed. The starting style reads it to place
-            the banner before the slide, and the leaving rule reads it again to send the banner back.</Says>
+            the banner before the slide, and the leaving rule reads it again to send the banner back.</p>
         </Words>
         <Codes>
           <Snippet label="CSS" lines={[
@@ -162,11 +162,12 @@ export const MultipleRecipe: FC = () => {
       <Step>
         <StepHeading title="Slide out, then close the gap"/>
         <Words>
-          <Want>A dismissed banner should slide out first, and only then should the others close the gap.</Want>
-          <Says>Dismissing a banner gives it the class leaving. That rule sends the banner back the way it came at
-            once, and holds the track for 0.6 seconds, the time the slide takes, before closing it over 0.3. The code
-            takes the banner out of the list only when the track’s transition has ended. Taken out any sooner, it
-            would leave the others to jump into its place.</Says>
+          <p className="step-want paragraph italic muted-ink">A dismissed banner should slide out first, and only then
+            should the others close the gap.</p>
+          <p className="step-says paragraph">Dismissing a banner gives it the class leaving. That rule sends the banner
+            back the way it came at once, and holds the track for 0.6 seconds, the time the slide takes, before closing
+            it over 0.3. The code takes the banner out of the list only when the track’s transition has ended. Taken out
+            any sooner, it would leave the others to jump into its place.</p>
         </Words>
         <Codes>
           <Snippet label="CSS" lines={[
@@ -178,6 +179,6 @@ export const MultipleRecipe: FC = () => {
           ]}/>
         </Codes>
       </Step>
-    </Steps>
+    </ol>
   </Story>;
 };

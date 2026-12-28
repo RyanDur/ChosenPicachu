@@ -6,7 +6,7 @@ import {classes, useHydrated} from '@components';
 import {popovers} from '@page/popoverClosing';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, ResultNote, Verdict} from '../Exhibit';
+import {Exhibit, ResultLine, ResultNote} from '../Exhibit';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
@@ -354,13 +354,13 @@ export const BannerAtTheWindowsEdge: FC = () => {
         <Snippet label="HTML" lines={markup({lands, from, goes, room})} saysWritten/>
         <Snippet label="CSS" lines={theRules({lands, from, goes, room})}/>
       </section>
-      <Verdict aria-label="what the banner did">The banner
+      <output className="paragraph bold" aria-label="what the banner did">The banner
         opens {chosen.landingOr('in the middle')} of the window{has(from) &&
         <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press
         ×.{chosen.whenStacked(travel =>
         ` Each Save adds a banner ${placedBeside(travel)} the ones already up, until all four are.`)}
       {chosen.whenSlidingIntoItsRoom(timing =>
-        <span className="when-motion-allowed"> {roomOpens[timing]}</span>)}</Verdict>
+        <span className="when-motion-allowed"> {roomOpens[timing]}</span>)}</output>
       {(has(from) || has(goes)) && <p className="paragraph">The times the motion reads, at the top of the style
         sheet, are custom properties named once in the site’s timing.css.</p>}
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
@@ -405,9 +405,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
       <ResultNote label="Compared with:">nothing. The top layer is above every stacking context on the
         page.</ResultNote>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">The banner, at the window’s edge.</strong> Four settings, each empty to start with:
       where the banner lands, where it comes from, where a new banner goes, and when its room opens.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
-import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '@pages/Demos/Exhibit';
+import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
@@ -168,7 +168,7 @@ export const TheNeighborThatSlides: FC = () => {
         <Snippet label="CSS" lines={styles[howItMoves]}/>
         <Snippet label="TS" lines={scripts[room][howItMoves]} saysWritten/>
         <WorkingCode paths={theCodeBehind}/>
-        <Verdict aria-label="what the moved items do">{verdict}</Verdict>
+        <output className="paragraph bold" aria-label="what the moved items do">{verdict}</output>
         <output aria-label="how the moved items move" className="paragraph">{how}</output>
         <ResultNote label="The item we lifted:">it fades where it was, as in the part before, so the picture under the
           pointer reads as the item itself.</ResultNote>
@@ -177,9 +177,9 @@ export const TheNeighborThatSlides: FC = () => {
         <FromTheKeyboard/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">The neighbor that slides.</strong> A change of order that lands in one frame, or one the
       eye can follow, as we hover or on the drop.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

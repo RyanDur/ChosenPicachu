@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
-import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '@pages/Demos/Exhibit';
+import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {HidingList} from '../../HidingList';
 import {letterLook, MoveReport} from '../../items';
 import gripPath from '../../items/Grip.tsx?path';
@@ -65,8 +65,8 @@ export const TheGripThatTakesTheKeys: FC = () => {
       <Snippet label="HTML" lines={markup}/>
       <Snippet label="TS" lines={script} saysWritten/>
       <WorkingCode paths={theCodeBehind}/>
-      <Verdict aria-label="what the keys do">Tab to a grip and press the left or right arrow: the item moves one place,
-        and focus goes with it.</Verdict>
+      <output className="paragraph bold" aria-label="what the keys do">Tab to a grip and press the left or right arrow:
+        the item moves one place, and focus goes with it.</output>
       <output aria-label="how a key moves an item" className="paragraph">The keydown handler turns an arrow into a step
         of one place, the same move a crossing makes. An item at either end stays where it is.</output>
       <ResultNote label="What a screen reader hears:">the line under the items is an output element. Our script writes
@@ -74,9 +74,9 @@ export const TheGripThatTakesTheKeys: FC = () => {
       <ResultNote label="The grip and the pointer:">an item is draggable only while the pointer holds its grip, so the
         text in the item can be selected again.</ResultNote>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">The grip that takes the keys.</strong> A grip the pointer can hold and the keys can
       reach.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

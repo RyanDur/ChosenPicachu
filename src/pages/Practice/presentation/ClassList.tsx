@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren} from 'react';
+import {FC} from 'react';
 import './ClassList.css';
 
 type Run = {
@@ -40,19 +40,16 @@ const placedAlong = (segments: Segment[]): Placed[] =>
     x: edgeSpace + (at > 0 ? lengthOf(segments.slice(0, at)) + runSpacing : 0)
   }));
 
-const Code: FC<Required<PropsWithChildren<{x: number; y: number}>>> = ({x, y, children}) =>
-  <text className="monospaced" x={x} y={y} fontSize={codeSize}>{children}</text>;
-
 const DrawnRun: FC<{run: Run; x: number; y: number}> = ({run: {classes, word, look}, x, y}) => <>
   <rect className={`${look} drawn`} x={x - 2} y={y - 8.5} width={widthOf(classes) + 4} height={12}/>
-  <Code x={x} y={y}>{classes}</Code>
+  <text className="monospaced" x={x} y={y} fontSize={codeSize}>{classes}</text>
   <path className="hollow drawn" d={`M${x} ${y + 8} v4 h${widthOf(classes)} v-4`}/>
   <text x={x + widthOf(classes) / 2} y={y + 22} fontSize={codeSize} textAnchor="middle">{word}</text>
 </>;
 
 const CodeRow: FC<{segments: Segment[]; y: number}> = ({segments, y}) => <>
   {placedAlong(segments).map(({segment, x}) => typeof segment === 'string'
-    ? <Code key={segment} x={x} y={y}>{segment}</Code>
+    ? <text key={segment} className="monospaced" x={x} y={y} fontSize={codeSize}>{segment}</text>
     : <DrawnRun key={segment.word} run={segment} x={x} y={y}/>)}
 </>;
 

@@ -26,7 +26,7 @@ import {tablesBook} from './tables-book';
 import {useTutorialOnThePage} from './useTutorialOnThePage';
 import {WorldDial} from './WorldDial';
 import {tablesBookNeighbors} from './parts-beside';
-import {Exhibit, ExhibitFoot} from '../Exhibit';
+import {Exhibit} from '../Exhibit';
 import {TableTold} from './TableTold';
 import {WidenedColumnsTableInItsWorld} from './WidenedColumnsTableInItsWorld';
 import {WidenedTableTold} from './WidenedTableTold';
@@ -58,8 +58,8 @@ const MovedTable: FC = () =>
     <TableWindow instruction="Drag a header between the first and the last, or focus one and press an arrow key">
       <ArrangedColumnsTableInItsWorld><TableTold/></ArrangedColumnsTableInItsWorld>
     </TableWindow>
-    <ExhibitFoot><strong className="bold">{`${movedName}.`}</strong> The order lives in the store, and the drag works
-      from one set of measurements.</ExhibitFoot>
+    <p className="paragraph"><strong className="bold">{`${movedName}.`}</strong> The order lives in the store, and the
+      drag works from one set of measurements.</p>
   </Exhibit>;
 
 const rowsMovedName = 'A row the trader can put on top';
@@ -70,8 +70,8 @@ const RowsMovedTable: FC = () =>
       `The columns still move, as in part ${tableTutorials.ordinalOf('column')}`}>
       <ArrangedRowsTableInItsWorld><MovedRowsTableTold/></ArrangedRowsTableInItsWorld>
     </TableWindow>
-    <ExhibitFoot><strong className="bold">{`${rowsMovedName}.`}</strong> The rows’ order lives in the store beside the
-      columns’, and every row can move.</ExhibitFoot>
+    <p className="paragraph"><strong className="bold">{`${rowsMovedName}.`}</strong> The rows’ order lives in the store
+      beside the columns’, and every row can move.</p>
   </Exhibit>;
 
 const WidenedTable: FC = () =>
@@ -81,8 +81,8 @@ const WidenedTable: FC = () =>
       `Parts ${tableTutorials.ordinalOf('column')} to ${tableTutorials.ordinalOf('menu')} still work`}>
       <WidenedColumnsTableInItsWorld><WidenedTableTold/></WidenedColumnsTableInItsWorld>
     </TableWindow>
-    <ExhibitFoot><strong className="bold">{`${widenedName}.`}</strong> A width is a share of the table, and a column
-      widens by taking from its neighbor.</ExhibitFoot>
+    <p className="paragraph"><strong className="bold">{`${widenedName}.`}</strong> A width is a share of the table, and
+      a column widens by taking from its neighbor.</p>
   </Exhibit>;
 
 const orderedName = 'A table that keeps its rows in order';
@@ -93,8 +93,8 @@ const OrderedTable: FC = () =>
       `parts ${tableTutorials.ordinalOf('column')} and ${tableTutorials.ordinalOf('row')}`}>
       <OrderedRowsTableInItsWorld><RowsTableTold/></OrderedRowsTableInItsWorld>
     </TableWindow>
-    <ExhibitFoot><strong className="bold">{`${orderedName}.`}</strong> The ordering is one fact in the store, and reset
-      gives the trader’s order back.</ExhibitFoot>
+    <p className="paragraph"><strong className="bold">{`${orderedName}.`}</strong> The ordering is one fact in the
+      store, and reset gives the trader’s order back.</p>
   </Exhibit>;
 
 const tables: Record<Tutorial, FC> = {

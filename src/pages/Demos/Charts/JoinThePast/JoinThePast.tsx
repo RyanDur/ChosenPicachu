@@ -4,7 +4,7 @@ import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
-import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
+import {Exhibit} from '@pages/Demos/Exhibit';
 import {Mdn} from '../../Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {candleDefinedAt} from '../candle-defined';
@@ -63,10 +63,10 @@ const ThePastJoined: FC = () =>
   </section>;
 
 const PastFoot: FC = () => useControls().past === 'fetched'
-  ? <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Fetched candles on the left, live ones after
-    them, and the fetched candles the join dropped at the end, dashed, while their minutes are drawn.</ExhibitFoot>
-  : <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Only live candles, up to the
-    newest {thePast.shown}.</ExhibitFoot>;
+  ? <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> Fetched candles on the left, live
+    ones after them, and the fetched candles the join dropped at the end, dashed, while their minutes are drawn.</p>
+  : <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> Only live candles, up to the
+    newest {thePast.shown}.</p>;
 
 export const JoinThePast: FC = () =>
   <MessagesAtTheStart.Provider value={9}>

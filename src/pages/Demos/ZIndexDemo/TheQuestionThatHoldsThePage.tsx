@@ -4,7 +4,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {Line, lines, Mdn, Snippet, useExhibitStep} from '../Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {Exhibit, ResultLine} from '../Exhibit';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {PartTermLink} from './PartTermLink';
 import {zIndexParts} from './part-pages';
@@ -159,17 +159,17 @@ export const TheQuestionThatHoldsThePage: FC = () => {
         <Snippet label="HTML" lines={markup[way]} saysWritten={way !== 'show'}/>
         {way === 'show' && <Snippet label="TS" lines={showScript} saysWritten/>}
       </section>
-      <Verdict aria-label="what the dialog did">{verdict}</Verdict>
+      <output className="paragraph bold" aria-label="what the dialog did">{verdict}</output>
       <output aria-label="how the way works" className="paragraph">{whatTheWayDid}</output>
       <ResultLine label="Where we meet it:">{whereWeMeetIt}</ResultLine>
       <ResultLine label="Tab order:">{tabOrder}</ResultLine>
       <ResultLine label="Closing:">{closing}</ResultLine>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">The question that holds the page.</strong> One dialog, opened two
       ways. <code className="monospaced">show-modal</code> is short
       for <code className="monospaced">command="show-modal"</code>, which lifts it to the top layer with no script,
       and <code className="monospaced">show()</code> leaves it in the page.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

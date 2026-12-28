@@ -25,7 +25,7 @@ export const PileLines: FC = () => {
     moveLine(card, way);
   };
   return <figure className="sample">
-    <section className="snippet pile-lines code-paper-filled code-ink listing rounded-corners">
+    <section className="snippet pile-lines listing rounded-corners">
       <span className="lang caption uppercase comment-ink" aria-hidden="true">
         HTML · Move a line up or down</span>
       <ol className="lines">

@@ -4,5 +4,4 @@ export {Box} from './Box';
 export {Chevron} from './Chevron';
 export {Circle} from './Circle';
 export {Diagram} from './Diagram';
-export {Label} from './Label';
 export {Part} from './Part';

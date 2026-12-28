@@ -7,7 +7,7 @@ import {DemoButton} from '@pages/Demos/DemoButton';
 import {useControls} from '../Controls';
 import {sortList} from './sortList';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
-import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '../Exhibit';
+import {Exhibit, ResultNote} from '../Exhibit';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
@@ -126,14 +126,14 @@ export const MenuBesideItsButton: FC = () => {
         <Snippet label="HTML" lines={markup} saysWritten/>
         <Snippet label="CSS" lines={rules}/>
       </section>
-      <Verdict aria-label="what the list did">{verdict}</Verdict>
+      <output className="paragraph bold" aria-label="what the list did">{verdict}</output>
       <p className="paragraph">{whyItLandsThere}</p>
       <ResultNote label="Tab order:">the little page, Sort by, then Newest and Oldest while the list is open. The list
         sits after its button in the code. The red numbers count the stops after the little page.</ResultNote>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">The menu, beside its button.</strong> Three steps: a popover, an anchor, and a second
       placement for the edge of your window.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };
