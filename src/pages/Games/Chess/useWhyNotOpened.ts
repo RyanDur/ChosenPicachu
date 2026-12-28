@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {Refused, Unanswered, useFollowedGame} from './Context';
 import {useKeptGames} from './kept';
 import {usePlayer} from './lichess';
@@ -26,17 +26,18 @@ const signInFirst = 'Sign in to open that game.';
 
 export const useWhyNotOpened = () => {
   const asked = useBoardAsked();
-  const {isAnothers, unreadable} = useKeptGames();
+  const {blocked, isAnothers, unreadable} = useKeptGames();
   const {isOnLichess, unanswered, refused} = useFollowedGame();
   const {signedInAs} = usePlayer();
   const isReadable = unreadable.every(id => id !== asked);
   const waitsOnLichess = isReadable && isOnLichess;
-  const said = (): string => {
-    if (waitsOnLichess) return signedInAs()
+  const said = (): Maybe<string> => {
+    if (waitsOnLichess) return some(signedInAs()
       .map(() => maybe(refused).map(why => refusedSaid[why]).orElse(unansweredSaid[unanswered]))
-      .orElse(signInFirst);
-    if (isReadable) return isAnothers(asked) ? anothersSaid : notKeptSaid;
-    return unreadableSaid;
+      .orElse(signInFirst));
+    if (blocked) return nothing();
+    if (isReadable) return some(isAnothers(asked) ? anothersSaid : notKeptSaid);
+    return some(unreadableSaid);
   };
   return {said: said(), waitsOnLichess};
 };
