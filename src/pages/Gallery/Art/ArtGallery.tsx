@@ -1,7 +1,8 @@
-import {FC, useEffect} from 'react';
+import {FC, useContext, useEffect} from 'react';
 import {loadingLook} from '@components/Loading';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/Context';
+import {GalleryLinks} from '@pages/Gallery/Links';
 import {empty, maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {trouble} from '@transport';
@@ -14,6 +15,7 @@ export const ArtGallery: FC = () => {
   const {
     wall, dispatch, 'gallery-page': page, 'gallery-size': size, 'gallery-search': search, 'gallery-tab': museum
   } = useGallery();
+  const {gallery} = useContext(GalleryLinks);
   const dispatchBanner = useBannerDispatch();
 
   useEffect(() => museumReply.ask(
@@ -26,7 +28,9 @@ export const ArtGallery: FC = () => {
     <ul id="art-gallery">
       {wall.type === 'answered' && wall.answer.pieces.map((piece, index) => <li className="frame" key={piece.id}>
         <figure className="hanging">
-          <Image className="piece hung" piece={piece} sizes={pictureSizes.inTheGallery} priority={index === 0} lazy={index >= 6}/>
+          <Image className="piece hung" src={piece.picture?.src} srcSet={piece.picture?.srcSet}
+            sizes={pictureSizes.inTheGallery} alt={piece.altText} title={piece.title} to={`${gallery}${piece.id}`}
+            fetchPriority={index === 0 ? 'high' : 'auto'} loading={index >= 6 ? 'lazy' : undefined}/>
           <figcaption className="placard trim hairline-outline italic caption ink">{piece.title}</figcaption>
         </figure>
       </li>)}

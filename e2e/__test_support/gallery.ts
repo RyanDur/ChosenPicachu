@@ -147,6 +147,7 @@ export const galleryPage = (page: Page) => {
     pictureOf,
     loadingBars: page.getByRole('progressbar', {name: 'loading gallery'}),
     standInOf: (work: Locator): Locator => work.getByRole('img', {name: / would not load$/}),
+    linkOn: (work: Locator): Locator => work.getByRole('link'),
     loadingSignOn: (work: Locator): Locator => work.getByRole('progressbar', {name: 'loading', exact: true}),
     holdEveryPicture: async (): Promise<() => void> => {
       const held: (() => void)[] = [];

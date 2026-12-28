@@ -90,6 +90,15 @@ describe('viewing a piece', () => {
     expect(await piecePage.artistAppears('Unknown')).toBeInTheDocument();
   });
 
+  test('the picture on a piece’s own page is no link', async () => {
+    anyRequestRespondsWith(JSON.stringify(harvardPieceResponse));
+
+    render(<TestApp at={`${Paths.artGallery}${harvardPiece.id}?gallery-tab=${Source.HARVARD}`}/>);
+
+    await waitFor(() => expect(piecePage.picture(harvardPiece.altText)).toBeInTheDocument());
+    expect(piecePage.linkOnTheEaselIfAny()).not.toBeInTheDocument();
+  });
+
   test('shows nothing but an error and says the museum is having trouble', async () => {
     anyRequestRespondsWith(HTTPError.SERVER_ERROR, 500);
     render(<TestApp at={`${Paths.artGallery}1234?gallery-tab=${Source.AIC}`}/>);

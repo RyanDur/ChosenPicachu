@@ -1,49 +1,46 @@
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {GalleryProviders} from '@pages/Gallery/Providers';
 import {render} from '@testing-library/react';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
-import {Source} from '@pages/Gallery/source';
 import {Paths} from '@navigation';
 import {aPiece} from '@pages/Gallery/__test_support/fixtures';
 import {imageOf} from '@pages/Gallery/Image/__test_support';
 
 describe('the image', () => {
-  const piece = aPiece();
-  const image = imageOf(piece);
+  const {id, title, altText: alt, picture} = aPiece();
+  const sizes = pictureSizes.inTheGallery;
+  const itsPiece = `${Paths.artGallery}${id}`;
+  const image = imageOf({title, alt});
 
   test('shows a loading sign while the picture is on its way', () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-tab=aic`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece} sizes={pictureSizes.inTheGallery}/></GalleryProviders></TestApp>);
+    render(<TestApp at={Paths.artGallery}><Image src={picture?.src} sizes={sizes} alt={alt} title={title}/></TestApp>);
 
     expect(image.loading()).toBeInTheDocument();
     expect(image.standInIfAny()).not.toBeInTheDocument();
   });
 
-  test('clicking a picture opens that piece', async () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-tab=aic`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece} sizes={pictureSizes.inTheGallery}/></GalleryProviders></TestApp>);
+  test('a picture given an address opens it, and keeps the reader’s choices', async () => {
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-tab=louvre`}>
+      <Image src={picture?.src} sizes={sizes} alt={alt} title={title} to={itsPiece}/>
+    </TestApp>);
 
     await image.open();
 
-    expect(appAddress.path()).toHaveTextContent(`${Paths.artGallery}${piece.id}`);
+    expect(appAddress.shown()).toBe(`${itsPiece}?gallery-page=3&gallery-tab=louvre`);
   });
 
-  test('a piece carries the address, a museum it does not know included', () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-tab=louvre`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece} sizes={pictureSizes.inTheGallery}/></GalleryProviders></TestApp>);
+  test('a picture given no address is no link', () => {
+    render(<TestApp at={Paths.artGallery}><Image src={picture?.src} sizes={sizes} alt={alt} title={title}/></TestApp>);
 
-    expect(image.link()).toHaveAttribute('href', `${Paths.artGallery}${piece.id}?gallery-page=3&gallery-tab=louvre`);
+    expect(image.picture()).toBeInTheDocument();
+    expect(image.linkIfAny()).not.toBeInTheDocument();
   });
 
-  test('shows a stand-in when the piece has no picture', () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-tab=${Source.AIC}`}><GalleryProviders gallery={Paths.artGallery}><Image piece={{...piece, picture: undefined}} sizes={pictureSizes.inTheGallery}/></GalleryProviders></TestApp>);
+  test('shows a stand-in, with no link, when there is no picture', () => {
+    render(<TestApp at={Paths.artGallery}><Image sizes={sizes} alt={alt} title={title} to={itsPiece}/></TestApp>);
 
     expect(image.nothingToShow()).toBeInTheDocument();
     expect(image.loadingIfAny()).not.toBeInTheDocument();
-    expect(image.pictureIfAny()).not.toBeInTheDocument();
-  });
-
-  test('a picture with its link off offers no way to open the piece', () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-tab=${Source.AIC}`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece} sizes={pictureSizes.onItsOwnPage} linkEnabled={false}/></GalleryProviders></TestApp>);
-
     expect(image.linkIfAny()).not.toBeInTheDocument();
   });
 });
