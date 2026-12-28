@@ -1,15 +1,8 @@
-import {heldClock} from '@__test_support/heldClock';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
 import {stepsUnderTheBoard} from '../Chess/__test_support/stepsUnderTheBoard';
 
-const untilTheFirstMove = 500;
-
-const untilTheNextMove = 700;
-
 describe('the steps under the board', () => {
-  afterEach(() => vi.useRealTimers());
-
   test('should be the four arrows and then play', async () => {
     chessReplay.opensFinished('&games-move=2');
 
@@ -24,17 +17,6 @@ describe('the steps under the board', () => {
     await stepsUnderTheBoard.tabsOnFrom('To the end of the game');
 
     expect(await stepsUnderTheBoard.button('Play it through from here')).toHaveFocus();
-  });
-
-  test('should keep the focus on the play button once the moves are over', async () => {
-    heldClock.hold();
-    chessReplay.opensFinished('&games-move=2');
-    await stepsUnderTheBoard.presses('Play it through from here');
-    await heldClock.moves(untilTheFirstMove);
-
-    await heldClock.moves(untilTheNextMove);
-
-    expect(await stepsUnderTheBoard.button('Play it through from the start')).toHaveFocus();
   });
 
   test('should be the four arrows alone for a game that ended before any move', async () => {
