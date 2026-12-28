@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Ellipse} from './Ellipse';
+import {Ellipse} from './ellipse';
 
 export const Turning: FC<Ellipse> = ({cx, cy, rx, ry, markerEnd}) => <>
   <ellipse className="drawn-line markup-attribute-drawn hollow dotted-drawn" cx={cx} cy={cy} rx={rx * 3} ry={ry * 3}/>

@@ -2,17 +2,17 @@ import {FC} from 'react';
 import {CandlesFigure} from './CandlesFigure';
 import {AnnotatedListing, InkedLines, listingHeadings, PieceNote, WorkingCode} from '../../Recipe';
 import {ResultNote} from '../../Exhibit';
-import {barDepth} from '../bar-depth';
+import {barDepth} from '../barDepth';
 import {sideOf} from '../sides';
-import {handDrawnCandles} from './hand-drawn-candles';
+import {handDrawnCandles} from './handDrawnCandles';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
-import {listingLines} from './listing-lines';
-import {listingNotes} from './listing-notes';
+import {listingLines} from './listingLines';
+import {listingNotes} from './listingNotes';
 import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/part-pages';
 import {ShapeCssListing} from './ShapeCssListing';
-import {scriptInTenths} from './script-in-tenths';
-import {MadeUpBucket} from './made-up-buckets';
+import {scriptInTenths} from './scriptInTenths';
+import {MadeUpBucket} from './madeUpBuckets';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 const {changesWithTheBucket, neverChanges} = listingNotes;
@@ -116,7 +116,7 @@ export const DrawnCandles: FC = () => {
     <HtmlListing/>
     <ShapeCssListing/>
     <ResultNote label="Script:">{scriptInTenths}</ResultNote>
-    <WorkingCode paths={['src/pages/Demos/Charts/Candles/candle-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
+    <WorkingCode paths={['src/pages/Demos/Charts/Candles/candleShapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
     <output className="paragraph bold">{`${buckets.length} buckets, ${buckets.length} candles.`
       + (allDrawn ? '' : ' Add a bucket, and every candle slides to its new place and size.')}</output>
     <p className="paragraph">All the heights come from one scale, the lowest price of any bucket at the bottom and the

@@ -1,0 +1,10 @@
+import {dragExhibit} from './dragExhibit';
+
+const {choose, ...exhibit} = dragExhibit<'is ignored' | 'moves the item', 'When we can read it:' | 'From the keyboard:'>({
+  part: 'The order changes',
+  exhibit: 'The drop that moves an item',
+  verdict: 'what the drop does',
+  how: 'how the list treats the drop'
+});
+
+export const theOrderChanges = {...exhibit, theDrop: choose};

@@ -2,7 +2,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {paragraphOpening} from '@__test_support/paragraph';
 import {Paths} from '@navigation';
 import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
-import {outOfReadingOrder} from '@__test_support/reading-order';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';

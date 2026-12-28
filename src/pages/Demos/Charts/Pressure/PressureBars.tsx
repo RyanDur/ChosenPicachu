@@ -1,7 +1,7 @@
 import {FC, Fragment, useContext} from 'react';
 import {Bar} from '../Bar';
-import {ShapedPressure} from './ShapedPressure';
-import {pressureShapes} from './pressure-shapes';
+import {ShapedPressure} from './shapedPressure';
+import {pressureShapes} from './pressureShapes';
 import './PressureBars.css';
 
 export const PressureBars: FC = () => {

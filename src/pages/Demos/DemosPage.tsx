@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren} from 'react';
 import './DemosPage.css';
 import './Tutorials.css';
-import {DemoTopics} from './demo-topics';
-import {demoTab} from './demo-tab';
+import {DemoTopics} from './demoTopics';
+import {demoTab} from './demoTab';
 import {DemoTabs} from './DemoTabs';
 import {TabLink} from './TabLink';
 import {useShownTopic} from './useShownTopic';

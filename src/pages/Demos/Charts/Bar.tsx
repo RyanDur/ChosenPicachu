@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {PropsWithClassName} from '@components';
 import {shapes} from './shapes';
-import {barDepth} from './bar-depth';
+import {barDepth} from './barDepth';
 import './shape.css';
 
 type Props = PropsWithClassName<{

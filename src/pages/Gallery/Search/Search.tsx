@@ -1,6 +1,6 @@
 import {FC, SubmitEvent, useContext, useId} from 'react';
 import {has, maybe} from '@ryandur/sand';
-import {GalleryLinks} from '@pages/Gallery/Links';
+import {GalleryLinks} from '@pages/Gallery/galleryLinks';
 import {classes, PropsWithClassName} from '@components';
 import {useGallery} from '@pages/Gallery/Context';
 import {useSuggestions} from './useSuggestions';

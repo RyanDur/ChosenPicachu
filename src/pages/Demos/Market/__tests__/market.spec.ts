@@ -1,5 +1,5 @@
 import {Trade} from '../coinbase';
-import {Period} from '../Period';
+import {Period} from '../period';
 import {marketActions, marketReads, marketStore} from '..';
 
 const trade = (id: number, price: number): Trade =>

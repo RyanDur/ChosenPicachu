@@ -1,7 +1,7 @@
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {maybe} from '@ryandur/sand';
-import {stageEnvironment} from './lighthouse/stage-environment.mjs';
+import {stageEnvironment} from './lighthouse/stageEnvironment.mjs';
 
 const port = maybe(process.env.STAGE_PORT).orElse('4520');
 

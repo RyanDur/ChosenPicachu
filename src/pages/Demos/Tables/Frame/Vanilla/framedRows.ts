@@ -1,6 +1,6 @@
 import {not} from '@ryandur/sand';
 import {MarketStore} from '@pages/Demos/Market';
-import {rowsTold} from '../../rows-told';
+import {rowsTold} from '../../rowsTold';
 import {rowsToldMessage} from '../../rowsToldMessage';
 
 const sharedWithThePage = (framed: Window, market: MarketStore): void => {

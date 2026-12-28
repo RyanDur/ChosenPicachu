@@ -3,7 +3,7 @@ import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote} 
 import deskSource from './desk.ts?sample';
 import useDeskSource from './useDesk.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {maybeTaughtAt} from './maybe-taught';
+import {maybeTaughtAt} from './maybeTaught';
 import {pieceRuns} from './pieceRuns';
 import periodMenuSource from './PeriodMenu.tsx?sample';
 import {PartLink} from '@pages/Demos/ZIndexDemo';

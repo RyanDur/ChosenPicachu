@@ -1,1 +1,1 @@
-export {chartsListed} from './charts-listed';
+export {chartsListed} from './chartsListed';

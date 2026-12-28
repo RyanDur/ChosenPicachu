@@ -1,3 +1,3 @@
-import {accordionParts} from './part-pages';
+import {accordionParts} from './partPages';
 
 export const customPropertiesTaughtAt = accordionParts.addressOf('the-measured-height');

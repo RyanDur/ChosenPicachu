@@ -1,6 +1,6 @@
 import {useContext, useMemo} from 'react';
 import {useSearchParams} from 'react-router';
-import {renamedNames} from './renamed-names';
+import {renamedNames} from './renamedNames';
 
 export const useSearchParamsWithNewNames = (): URLSearchParams => {
   const [searchParams] = useSearchParams();

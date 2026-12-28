@@ -2,7 +2,7 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleDescription} from 'dom-accessibility-api';
 import {assumedLinksIn} from './page';
-import {demosNav} from './demos-nav';
+import {demosNav} from './demosNav';
 
 export const demoTabs = {
   names: async (): Promise<string[]> => within(await demosNav.bar()).getAllByRole('link').map(tab => tab.textContent),

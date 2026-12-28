@@ -5,7 +5,7 @@ import {NumbersShown} from '../../../../ReaderSettings';
 import {pressedNumber, PressedNumber} from '../../../pressedNumber';
 import {numberSets} from '../numberSets';
 import {marketSnapshot} from '../snapshot';
-import {Snapshot} from '../table-snapshot';
+import {Snapshot} from '../tableSnapshot';
 
 export type ShownNumbers = {
   readonly market: Snapshot;

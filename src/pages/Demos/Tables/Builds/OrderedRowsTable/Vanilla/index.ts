@@ -1,1 +1,1 @@
-export {orderedRowsFrame} from './ordered-rows-frame';
+export {orderedRowsFrame} from './orderedRowsFrame';

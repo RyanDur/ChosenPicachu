@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {dealtFolds} from './dealt-folds';
+import {dealtFolds} from './dealtFolds';
 import {PlatformExhibit} from './PlatformExhibit';
 import {carve, Mdn, Snippet} from '../Recipe';
 import {RemembersTheFoldLink} from './RemembersTheFoldLink';

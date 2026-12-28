@@ -4,8 +4,8 @@ import {WebSocketClientConnectionProtocol as Client} from '@mswjs/interceptors/W
 import {HISTORY, server} from '@__test_support/server';
 import {paintsAtOnce} from '@page';
 import {tradeFrame} from '@pages/Demos/__test_support/feed';
-import {Period} from '../Period';
-import {periodHistory} from '../period-history';
+import {Period} from '../period';
+import {periodHistory} from '../periodHistory';
 import {FeedTrouble} from '../exchange';
 import {exchange, marketActions, marketReads, marketStore} from '..';
 

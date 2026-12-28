@@ -1,2 +1,2 @@
 export {practiceAddress} from './practiceAddress';
-export {practiceTabListings} from './practice-tab-listings';
+export {practiceTabListings} from './practiceTabListings';

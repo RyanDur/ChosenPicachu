@@ -1,4 +1,4 @@
-export {accordionParts} from './part-pages';
+export {accordionParts} from './partPages';
 export {customPropertiesTaughtAt} from './customPropertiesTaughtAt';
-export type {AccordionPart, BookPart} from './part-pages';
-export {accordionPartListings} from './accordion-part-listings';
+export type {AccordionPart, BookPart} from './partPages';
+export {accordionPartListings} from './accordionPartListings';

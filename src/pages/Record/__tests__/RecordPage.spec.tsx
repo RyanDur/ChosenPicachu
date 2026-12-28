@@ -1,8 +1,8 @@
 import {TestApp} from '@__test_support/TestApp';
-import {itemHeadedBy} from '@__test_support/headed-item';
+import {itemHeadedBy} from '@__test_support/headedItem';
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
-import {outOfReadingOrder} from '@__test_support/reading-order';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {recordPage} from '@pages/Record/__test_support/record';
 import {homePage} from '@pages/Home/__test_support/home';
 import {maybe, not} from '@ryandur/sand';

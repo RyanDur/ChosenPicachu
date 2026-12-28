@@ -8,7 +8,7 @@ import {useControls} from '../Controls';
 import {sortList} from './sortList';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ResultNote} from '../Exhibit';
-import {theBrowsersOwnRule} from './the-browsers-own-rule';
+import {theBrowsersOwnRule} from './theBrowsersOwnRule';
 import sheet from './MenuBesideItsButton.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';

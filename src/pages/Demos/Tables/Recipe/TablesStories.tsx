@@ -1,9 +1,9 @@
 import {FC, useId} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {TablePart, tableParts} from '../part-pages';
-import {tableTutorials, Tutorial} from '../tutorial-pages';
-import {tableStories, TableStory} from './table-stories';
-import {storyLines} from './story-lines';
+import {TablePart, tableParts} from '../partPages';
+import {tableTutorials, Tutorial} from '../tutorialPages';
+import {tableStories, TableStory} from './tableStories';
+import {storyLines} from './storyLines';
 import './TablesStories.css';
 
 type Story = TableStory & {

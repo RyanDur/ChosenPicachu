@@ -1,11 +1,11 @@
 import {FC} from 'react';
 import {PartItself} from '@pages/Demos/PartItself';
-import {ThePart} from '@pages/Demos/the-part';
+import {ThePart} from '@pages/Demos/thePart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit} from '@pages/Demos/Exhibit';
-import {chartsBook} from '../charts-book';
-import {chartsBookPlace} from '../place-in-the-book';
+import {chartsBook} from '../chartsBook';
+import {chartsBookPlace} from '../placeInTheBook';
 import {ChartPartSection} from '../ChartPartSection';
 import {FeedAnnounced, FeedProvider, MessagesAtTheStart} from '../OpenASocket';
 import {DrawnByTheFeed} from './DrawnByTheFeed';

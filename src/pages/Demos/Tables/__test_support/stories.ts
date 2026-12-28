@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {inDocumentOrder} from '@__test_support/reading-order';
+import {inDocumentOrder} from '@__test_support/readingOrder';
 import {storiesHeading} from '@pages/Demos/headings';
 
 const theStories = (): HTMLElement => screen.getByRole('list', {name: 'the stories'});

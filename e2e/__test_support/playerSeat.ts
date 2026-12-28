@@ -1,5 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
-import {standInLichess} from './stand-in-lichess';
+import {standInLichess} from './standInLichess';
 
 type Choice = {readonly keep: boolean};
 

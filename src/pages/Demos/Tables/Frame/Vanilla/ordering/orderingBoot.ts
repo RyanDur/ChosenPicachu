@@ -1,7 +1,7 @@
 import {unconfigured} from '@transport';
 import {arrangements} from '@components/DragSortableTable/model';
 import {exchange, marketActions, marketReads, marketStore} from '@pages/Demos/Market';
-import {dragSortable} from '../Eager';
+import {dragSortable} from '../eager';
 import {framedColumns} from '../framedColumns';
 import {framedMenus} from '../framedMenus';
 import {framedRowOrder} from '../framedRowOrder';

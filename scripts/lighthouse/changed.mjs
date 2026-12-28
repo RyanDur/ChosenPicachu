@@ -3,7 +3,7 @@ import {spawn} from 'node:child_process';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {audited, stage} from './audited.mjs';
-import {pageFiles} from './page-files.mjs';
+import {pageFiles} from './pageFiles.mjs';
 import {pagesToAudit} from './pagesToAudit.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));

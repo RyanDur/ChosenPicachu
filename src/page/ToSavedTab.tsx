@@ -4,7 +4,7 @@ import * as schema from 'schemawax';
 import {useHydrated} from '@components';
 import {maybe} from '@ryandur/sand';
 import {useCarriedAddress, useDecodedSearchParams, usePlaceLeftIn} from '@navigation/search-params';
-import {TabAddresses} from './TabAddresses';
+import {TabAddresses} from './tabAddresses';
 
 const savedTabParam = {tab: schema.string};
 

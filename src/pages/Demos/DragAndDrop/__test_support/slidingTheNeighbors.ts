@@ -1,5 +1,5 @@
 import {screen, within} from '@testing-library/react';
-import {dragExhibit} from './drag-exhibit';
+import {dragExhibit} from './dragExhibit';
 
 type Result = 'The item we lifted:' | 'For a reader who asks for less motion:';
 

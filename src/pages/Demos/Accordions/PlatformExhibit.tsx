@@ -2,8 +2,8 @@ import {FC} from 'react';
 import {useControls} from '../Controls';
 import {Exhibit} from '../Exhibit';
 import {FoldType} from '../ReaderSettings';
-import {Fold} from './accordion-props';
-import {platformBuilds} from './platform-builds';
+import {Fold} from './accordionProps';
+import {platformBuilds} from './platformBuilds';
 
 const exhibitNames: Record<FoldType, string> = {
   inclusive: 'Inclusive accordion using details elements',

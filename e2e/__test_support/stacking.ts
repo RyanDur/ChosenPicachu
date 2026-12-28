@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {not} from '@ryandur/sand';
-import {drawingReads} from './drawing-reads';
+import {drawingReads} from './drawingReads';
 import {pileCards, type Card} from './pileCards';
 import {siteFrame} from './site';
 

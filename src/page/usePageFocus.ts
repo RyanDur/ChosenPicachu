@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {PageFocus} from './PageFocus';
+import {PageFocus} from './pageFocus';
 
 export const usePageFocus = (): (() => boolean) => useContext(PageFocus);

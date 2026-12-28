@@ -1,1 +1,1 @@
-export {accordionsListed} from './accordions-listed';
+export {accordionsListed} from './accordionsListed';

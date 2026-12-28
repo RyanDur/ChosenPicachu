@@ -1,5 +1,5 @@
 import {useContext} from 'react';
-import {DragSort} from './drag-sort';
-import {dragSorting} from './drag-sorting';
+import {DragSort} from './dragSort';
+import {dragSorting} from './dragSorting';
 
 export const useDragSort = (): DragSort => useContext(dragSorting)[0];

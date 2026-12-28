@@ -1,7 +1,7 @@
 import {Maybe, maybe, nothing} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {ChecksWritten, Connection} from '../../ReaderSettings';
-import {MadeUpMessage, madeUpFeed} from './made-up-feed';
+import {MadeUpMessage, madeUpFeed} from './madeUpFeed';
 
 type Counts = {
   arrived: number;

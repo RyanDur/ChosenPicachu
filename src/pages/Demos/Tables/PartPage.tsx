@@ -1,14 +1,14 @@
 import {FC, ReactNode} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
-import {ThePart} from '@pages/Demos/the-part';
+import {ThePart} from '@pages/Demos/thePart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
-import {TablePart, tableParts} from './part-pages';
-import {tablesBook} from './tables-book';
-import {tablesBookNeighbors} from './parts-beside';
+import {TablePart, tableParts} from './partPages';
+import {tablesBook} from './tablesBook';
+import {tablesBookNeighbors} from './partsBeside';
 import {StillTablePart} from './StillTablePart';
 import {LiveTablePart} from './LiveTablePart';
 import {DesignAsk, StartWithTheNeed, TablesStories} from './Recipe';

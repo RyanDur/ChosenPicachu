@@ -1,6 +1,6 @@
 import {has, maybe} from '@ryandur/sand';
 import {Trade} from './coinbase';
-import {Period} from './Period';
+import {Period} from './period';
 import {periods} from './periods';
 
 export type Candle = {

@@ -2,7 +2,7 @@ import {FC, useSyncExternalStore} from 'react';
 import {render} from '@testing-library/react';
 import {createMemoryRouter, DataRouter, Link, Outlet, RouterProvider, useLocation, useNavigate} from 'react-router';
 import {arrival} from '../arrival';
-import {ArrivalDrawn} from '../ArrivalDrawn';
+import {ArrivalDrawn} from '../arrivalDrawn';
 import {useArrivalDrawn} from '../useArrivalDrawn';
 import {arrivingReader} from '../__test_support/reader';
 

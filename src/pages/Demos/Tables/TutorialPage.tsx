@@ -1,14 +1,14 @@
 import {FC} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
-import {ThePart} from '@pages/Demos/the-part';
+import {ThePart} from '@pages/Demos/thePart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {ArrangedColumnsTableInItsWorld} from './ArrangedColumnsTableInItsWorld';
 import {ArrangedRowsTableInItsWorld} from './ArrangedRowsTableInItsWorld';
 import {OrderedRowsTableInItsWorld} from './OrderedRowsTableInItsWorld';
-import {Tutorial, tableTutorials} from './tutorial-pages';
+import {Tutorial, tableTutorials} from './tutorialPages';
 import {
   ColumnListings,
   ColumnOpening,
@@ -21,11 +21,11 @@ import {
   WhatWePutInFrontOfTheTrader
 } from './Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {tableParts} from './part-pages';
-import {tablesBook} from './tables-book';
+import {tableParts} from './partPages';
+import {tablesBook} from './tablesBook';
 import {useTutorialOnThePage} from './useTutorialOnThePage';
 import {WorldDial} from './WorldDial';
-import {tablesBookNeighbors} from './parts-beside';
+import {tablesBookNeighbors} from './partsBeside';
 import {Exhibit} from '../Exhibit';
 import {TableTold} from './TableTold';
 import {WidenedColumnsTableInItsWorld} from './WidenedColumnsTableInItsWorld';

@@ -4,7 +4,7 @@ import {
 } from '../../Recipe';
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
-import {tableTutorials} from '../tutorial-pages';
+import {tableTutorials} from '../tutorialPages';
 import sharesSource from '@components/DragSortableTable/model/shares.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
 import ownSizesSource from '@components/DragSortableTable/measuring/ownSizes.ts?sample';
@@ -15,7 +15,7 @@ import tableMeasuresPath from '@components/DragSortableTable/useTableMeasures.ts
 import sortMenuPath from '@components/DragSortableTable/SortMenu.tsx?path';
 import byNamePath from '../Frame/Vanilla/table/byName.ts?path';
 import measuredTableSource from '../Frame/Vanilla/table/measuredTable.ts?sample';
-import stateSource from '@components/DragSortableTable/model/table-state.ts?sample';
+import stateSource from '@components/DragSortableTable/model/tableState.ts?sample';
 import modifiersSource from '@components/modifiers.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import reducerSource from '@components/DragSortableTable/model/reducer.ts?sample';
@@ -41,7 +41,7 @@ import frameHtml from '../Builds/WidenedColumnsTable/Vanilla/widened-columns-tab
 import frameHandleSource from '../Frame/Vanilla/table/handle.ts?sample';
 import frameResizeSource from '../Frame/Vanilla/table/resize.ts?sample';
 import framePartsPath from '../Frame/Vanilla/table/parts.ts?path';
-import eagerSource from '../Frame/Vanilla/Eager.ts?sample';
+import eagerSource from '../Frame/Vanilla/eager.ts?sample';
 import framedSharesSource from '../Frame/Vanilla/framedShares.ts?sample';
 import tableFramePath from '../Frame/TableFrame.tsx?path';
 

@@ -1,5 +1,5 @@
 import {unions} from '@components/unions';
-import {chartKinds} from './chart-kinds';
+import {chartKinds} from './chartKinds';
 import {LeftOut} from './desk';
 
 const sentenceOf = (omission: LeftOut): string => unions.caseOf(omission, {

@@ -4,8 +4,8 @@ import {useLocation} from 'react-router';
 import {not} from '@ryandur/sand';
 import {classes} from '@components';
 import {crossing} from '../DragAndDrop';
-import {chartTravel} from './chart-travel';
-import {chartTravelChange} from './chart-travel-change';
+import {chartTravel} from './chartTravel';
+import {chartTravelChange} from './chartTravelChange';
 
 type Travel = {
   seats: number;

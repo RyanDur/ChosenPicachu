@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {maybe, not} from '@ryandur/sand';
 import {untilTheTablesTabRenders} from './patience';
-import {inDocumentOrder} from '@__test_support/reading-order';
+import {inDocumentOrder} from '@__test_support/readingOrder';
 import {listingHeadings} from '@pages/Demos/Recipe';
 
 type Headers = {

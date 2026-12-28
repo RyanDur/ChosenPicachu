@@ -1,1 +1,1 @@
-export {widenedColumnsFrame} from './widened-columns-frame';
+export {widenedColumnsFrame} from './widenedColumnsFrame';

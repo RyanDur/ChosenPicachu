@@ -1,4 +1,4 @@
 export {Exhibit} from './Exhibit';
-export {ExhibitRank} from './ExhibitRank';
+export {ExhibitRank} from './exhibitRank';
 export {ResultLine} from './ResultLine';
 export {ResultNote} from './ResultNote';

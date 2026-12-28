@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {DemoTopics} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {TabLink} from '@pages/Demos/TabLink';
-import {tableParts} from '../part-pages';
+import {tableParts} from '../partPages';
 import {DeadZoneFigure} from './DeadZoneFigure';
 
 export const ColumnOpening: FC = () => <>

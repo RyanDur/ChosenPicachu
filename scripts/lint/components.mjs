@@ -1,5 +1,5 @@
 import {empty, has, is, maybe, not} from '@ryandur/sand';
-import {elementAttributes} from './element-attributes.mjs';
+import {elementAttributes} from './elementAttributes.mjs';
 
 const functionTypes = new Set(['ArrowFunctionExpression', 'FunctionExpression', 'FunctionDeclaration']);
 const wrapperTypes = new Set(['TSAsExpression', 'TSSatisfiesExpression', 'TSNonNullExpression', 'ParenthesizedExpression']);

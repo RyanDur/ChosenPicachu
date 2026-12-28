@@ -1,6 +1,6 @@
 import {maybe, Maybe, not} from '@ryandur/sand';
 import {cells, exchange, Exchange, marketActions, marketReads, MarketState, MarketStore, marketStore, Measures} from '../../../../Market';
-import {marketTrouble} from '../../market-trouble';
+import {marketTrouble} from '../../marketTrouble';
 import {numberCell} from '../../../Frame/Vanilla/table';
 import {tradesHeld} from '../../../tradesHeld';
 import {tradesHeldMessage} from '../../../tradesHeldMessage';

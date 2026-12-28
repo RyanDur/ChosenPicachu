@@ -139,7 +139,7 @@ const scripts: Record<MakingRoom, Record<ChangesPlace, Line[]>> = {
 const useChangesPlace = () => useExhibitStep(changesPlaceSetting.key, choices, 'slides');
 
 const theCodeBehind: string[] =
-  ['src/pages/Demos/DragAndDrop/sortable-list.css', 'src/pages/Demos/DragAndDrop/slide-starts.ts'];
+  ['src/pages/Demos/DragAndDrop/sortable-list.css', 'src/pages/Demos/DragAndDrop/slideStarts.ts'];
 
 export const TheNeighborThatSlides: FC = () => {
   const {step: howItMoves, choose} = useChangesPlace();

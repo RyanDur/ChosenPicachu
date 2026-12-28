@@ -4,12 +4,12 @@ import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
-import {tabHeadings} from './tab-headings';
+import {tabHeadings} from './tabHeadings';
 import {useControls} from '../Controls';
 import {Exhibit} from '../Exhibit';
 import {FoldType} from '../ReaderSettings';
 import {carve, Line, lines, Mdn, Snippet} from '../Recipe';
-import {dealtFolds} from './dealt-folds';
+import {dealtFolds} from './dealtFolds';
 import {customPropertiesTaughtAt} from './part-pages';
 import {ExclusiveAccordion} from './ExclusiveAccordion';
 import {InclusiveAccordion} from './InclusiveAccordion';
@@ -21,7 +21,7 @@ import {
   TheRuleMatchesTheBox,
   TwoBordersTurned
 } from './Diagrams';
-import {foldInput} from './fold-input';
+import {foldInput} from './foldInput';
 import exclusiveAccordionSource from './ExclusiveAccordion.tsx?sample';
 import inclusiveAccordionSource from './InclusiveAccordion.tsx?sample';
 import accordionsCss from './Accordions.css?sample';

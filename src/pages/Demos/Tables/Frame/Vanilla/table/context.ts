@@ -1,5 +1,5 @@
 import {Grab, Moving, RowNudge, Carry} from '@components/DragSortableTable/model';
-import {MountedTable} from './table-state';
+import {MountedTable} from './tableState';
 
 export type TableContext = MountedTable & {
   readonly lifted: (carry: Carry, grab: Grab) => void;

@@ -1,3 +1,3 @@
-export {zIndexParts} from './part-pages';
-export type {ZIndexPart} from './part-pages';
-export {zIndexPartListings} from './z-index-part-listings';
+export {zIndexParts} from './partPages';
+export type {ZIndexPart} from './partPages';
+export {zIndexPartListings} from './zIndexPartListings';

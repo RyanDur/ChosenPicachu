@@ -1,5 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
-import {drawingReads, type Pressed} from './drawing-reads';
+import {drawingReads, type Pressed} from './drawingReads';
 import {pillSwitch} from './pills';
 
 export type NestingStep = '1 · The page' | '2 · A context inside' | '3 · The list inside' | '4 · The list outside';

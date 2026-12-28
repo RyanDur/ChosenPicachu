@@ -3,7 +3,7 @@ import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote} 
 import exchangeSource from '../../Market/exchange.ts?sample';
 import coinbaseSource from '../../Market/coinbase.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook} from '../charts-book';
+import {chartsBook} from '../chartsBook';
 import {pieceRuns} from '../pieceRuns';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
 

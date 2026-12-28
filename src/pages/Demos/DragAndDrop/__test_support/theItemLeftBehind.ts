@@ -1,4 +1,4 @@
-import {dragExhibit} from './drag-exhibit';
+import {dragExhibit} from './dragExhibit';
 
 type Result = 'Why it fades and does not go:';
 

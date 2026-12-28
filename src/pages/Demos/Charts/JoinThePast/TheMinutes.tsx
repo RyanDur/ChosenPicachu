@@ -2,7 +2,7 @@ import {FC, useId} from 'react';
 import {classes} from '@components';
 import {useControls} from '../../Controls';
 import {useFeed} from '../OpenASocket';
-import {thePast} from './the-past';
+import {thePast} from './thePast';
 import {minuteLook} from './minuteLook';
 import {minuteWords} from './minuteWords';
 

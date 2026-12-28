@@ -5,7 +5,7 @@ import {addressQuery, DecodedChoices} from '@navigation/search-params';
 import {designHeading, stations, storiesHeading} from '@pages/Demos/headings';
 import {retiring} from '../retiring';
 import type {Mover} from '../movers';
-import {dragSortBook} from './drag-sort-book';
+import {dragSortBook} from './dragSortBook';
 import {listItemThatDragsHeadingId} from './listItemThatDragsHeading';
 import {MakingRoom, makingRoomSetting} from './parts/making-room';
 import {ChangesPlace, changesPlaceSetting} from './parts/sliding-the-neighbors';

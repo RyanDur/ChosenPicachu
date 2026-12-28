@@ -1,12 +1,12 @@
 export {useDecodedSearchParams, type SearchParamDecoders} from './useDecodedSearchParams';
 export {numberParam} from './numberParam';
-export {addressQuery} from './address-query';
+export {addressQuery} from './addressQuery';
 export {choicesAsWritten} from './choicesAsWritten';
 export {decodedChoices, type DecodedChoices} from './decodedChoices';
 export {useCarriedAddress} from './useCarriedAddress';
 export {places, type Place} from './places';
-export {placesKept} from './places-kept';
+export {placesKept} from './placesKept';
 export {usePlaceLeftIn} from './usePlaceLeftIn';
 export {useRenamedAddress} from './useRenamedAddress';
-export {renamedNames} from './renamed-names';
+export {renamedNames} from './renamedNames';
 export type {CarriedAddress} from './useCarriedAddress';

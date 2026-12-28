@@ -2,10 +2,10 @@ import {FC} from 'react';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {useControls} from '../Controls';
-import {foldInput} from './fold-input';
+import {foldInput} from './foldInput';
 import {PartLink} from './PartLink';
 import {HeadingLink} from './HeadingLink';
-import {tabHeadings} from './tab-headings';
+import {tabHeadings} from './tabHeadings';
 
 export const PlatformGivesNowIntroduction: FC = () => {
   const input = foldInput.of(useControls().foldType);

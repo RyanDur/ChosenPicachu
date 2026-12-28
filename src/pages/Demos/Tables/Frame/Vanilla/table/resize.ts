@@ -1,6 +1,6 @@
 import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {shares, tableState} from '@components/DragSortableTable/model';
-import {MountedTable, mountedTable} from './table-state';
+import {MountedTable, mountedTable} from './tableState';
 
 const labelHandle = (header: HTMLElement, column: string, named: Maybe<number>): void => {
   maybe(header.querySelector('[data-resize-handle]')).map(handle =>

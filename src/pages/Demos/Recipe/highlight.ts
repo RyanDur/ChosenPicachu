@@ -1,6 +1,6 @@
 import {has, not} from '@ryandur/sand';
-import {scan} from './type-script-scan';
-import {typeScriptWords} from './type-script-words';
+import {scan} from './typeScriptScan';
+import {typeScriptWords} from './typeScriptWords';
 
 export type Kind = 'plain' | 'keyword' | 'string' | 'number' | 'comment' | 'tag' | 'attribute' | 'type' | 'call';
 

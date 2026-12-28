@@ -17,7 +17,7 @@ import {format} from 'date-fns';
 import {tradeHistoryRefuses} from '@__test_support/server';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {appAddress} from '@__test_support/address';
-import {outOfReadingOrder} from '@__test_support/reading-order';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 
 describe('a list of charts', () => {
   test('the trader starts with one chart', async () => {

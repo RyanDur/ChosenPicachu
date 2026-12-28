@@ -62,4 +62,4 @@ jobs:
           git fetch --quiet origin "$GITHUB_SHA"
           git checkout --detach "$GITHUB_SHA"
           npm ci
-          node scripts/pages-summary.mjs "$RUNNER_TEMP/main" "$RUNNER_TEMP/pull" >> "$GITHUB_STEP_SUMMARY"
+          node scripts/pagesSummary.mjs "$RUNNER_TEMP/main" "$RUNNER_TEMP/pull" >> "$GITHUB_STEP_SUMMARY"

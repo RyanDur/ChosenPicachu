@@ -6,10 +6,10 @@ import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext, useThreeItems} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {dragSortBook} from '../../drag-sort-book';
-import {threeItems} from '../three-items';
+import {dragSortBook} from '../../dragSortBook';
+import {threeItems} from '../threeItems';
 import {Told} from '../told';
-import {payloadDuringTheDrag} from './payload-during-the-drag';
+import {payloadDuringTheDrag} from './payloadDuringTheDrag';
 import {MakingRoom} from './makingRoomSetting';
 import {makingRoomChoices} from './makingRoomChoices';
 import {useMakingRoom} from './useMakingRoom';
@@ -184,7 +184,7 @@ export const TheListThatMakesRoom: FC = () => {
         <Snippet label="CSS" lines={theRow}/>
         <Snippet label="TS" lines={scripts[room]} saysWritten/>
         <WorkingCode
-          paths={['src/pages/Demos/DragAndDrop/crossing.ts', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>
+          paths={['src/pages/Demos/DragAndDrop/crossing.ts', 'src/pages/Demos/DragAndDrop/dragSort.ts']}/>
         <output className="paragraph bold" aria-label="what the list does as we drag">{verdict}</output>
         <output aria-label="how the list makes room" className="paragraph">{how}</output>
         {room === 'hover' && <p className="paragraph">Making room as we hover has one more cost. When the list moves

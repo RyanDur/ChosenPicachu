@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren} from 'react';
 import {useLocation} from 'react-router';
 import {not} from '@ryandur/sand';
-import {DemoTopics} from '@pages/Demos/demo-topics';
-import {demoTab} from '@pages/Demos/demo-tab';
+import {DemoTopics} from '@pages/Demos/demoTopics';
+import {demoTab} from '@pages/Demos/demoTab';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 type Props = PropsWithChildren<{to: DemoTopics; heading?: string}>;

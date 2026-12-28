@@ -1,5 +1,5 @@
 import {candles, Period} from '../../Market';
-import {candleShapes} from '../Candles/candle-shapes';
+import {candleShapes} from '../Candles/candleShapes';
 
 describe('bucketTrades', () => {
   test('no trades bucket to no candles', () => {

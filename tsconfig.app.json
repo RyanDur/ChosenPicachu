@@ -52,9 +52,9 @@
     "backend",
     "@testing-library/jest-dom/vitest",
     "node_modules/vitest/globals.d.ts",
-    "test-setup.ts"
+    "testSetup.ts"
   ],
-  "files": ["test-setup.ts"],
+  "files": ["testSetup.ts"],
   "exclude": [
     "backend/users/worker.ts"
   ]

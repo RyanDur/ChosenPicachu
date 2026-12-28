@@ -1,6 +1,6 @@
 import {Maybe} from '@ryandur/sand';
 import {decodedChoices} from './decodedChoices';
-import {placesKept} from './places-kept';
+import {placesKept} from './placesKept';
 import {useDecodedSearchParams} from './useDecodedSearchParams';
 
 export const usePlaceLeftIn = (tabbedPage: string, ofPlace: (place: string) => Maybe<string>): Maybe<string> => {

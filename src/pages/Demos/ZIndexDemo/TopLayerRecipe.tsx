@@ -4,7 +4,7 @@ import {
 } from '../Recipe';
 import {PartLink} from './PartLink';
 import {PartTermLink} from './PartTermLink';
-import {topLayerStoryTitleId} from './top-layer-story-title-id';
+import {topLayerStoryTitleId} from './topLayerStoryTitleId';
 import bannersSource from '@banners/Banners.tsx?sample';
 import providerSource from '@banners/BannerProvider.tsx?sample';
 import bannersCss from '@banners/Banners.css?sample';

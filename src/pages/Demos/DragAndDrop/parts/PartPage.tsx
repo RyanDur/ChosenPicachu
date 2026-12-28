@@ -1,10 +1,10 @@
 import {FC, PropsWithChildren} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
-import {ThePart} from '@pages/Demos/the-part';
+import {ThePart} from '@pages/Demos/thePart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
-import {dragSortBook} from '../drag-sort-book';
+import {dragSortBook} from '../dragSortBook';
 import {useShownPart} from './useShownPart';
 
 export const PartPage: FC<PropsWithChildren> = ({children}) => useShownPart().whenShown(page => {

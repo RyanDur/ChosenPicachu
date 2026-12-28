@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
-import {dragReads} from './drag-reads';
+import {dragReads} from './dragReads';
 
 const tradeFrame = (id: number, price: number, at: number): string => JSON.stringify({
   type: 'match',

@@ -9,7 +9,7 @@ import whereSecondGoesCss from './WhereSecondGoes.css?sample';
 import {PartTermLink} from './PartTermLink';
 import {ClearfixTray} from './ClearfixTray';
 import {ParentPosition, Position} from '../ReaderSettings';
-import {MeasuredFrom, secondPosition} from './second-position';
+import {MeasuredFrom, secondPosition} from './secondPosition';
 import {Exhibit, ResultLine} from '../Exhibit';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';

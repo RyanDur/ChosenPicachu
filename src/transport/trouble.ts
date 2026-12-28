@@ -1,4 +1,4 @@
-import {HTTPError} from './HTTPError';
+import {HTTPError} from './httpError';
 
 const phrases: Record<HTTPError, string> = {
   [HTTPError.NETWORK_ERROR]: 'could not be reached',

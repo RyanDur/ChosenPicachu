@@ -1,9 +1,9 @@
 import {FC} from 'react';
 import {DragSortIntroduction} from './Introduction';
 import {ListItemThatDrags} from './ListItemThatDrags';
-import {dragSortBook} from './drag-sort-book';
+import {dragSortBook} from './dragSortBook';
 import {listItemThatDragsHeadingId} from './listItemThatDragsHeading';
-import {ThePart} from '../the-part';
+import {ThePart} from '../thePart';
 import {PartSection} from '../PartSection';
 import {PartFoot} from '../PartFoot';
 

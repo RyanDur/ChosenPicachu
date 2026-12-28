@@ -8,7 +8,7 @@ import {usePopoverClosing} from '@page/popoverClosing';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ResultLine} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
-import {theBrowsersOwnRule} from './the-browsers-own-rule';
+import {theBrowsersOwnRule} from './theBrowsersOwnRule';
 import sheet from './MenuInTheTopLayer.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';

@@ -1,5 +1,5 @@
 import {asyncFailure, asyncResult, asyncSuccess, has, maybe, not, Result} from '@ryandur/sand';
-import {HTTPError} from './HTTPError';
+import {HTTPError} from './httpError';
 import type {UnreadBody} from './http';
 
 type BodyLines = {

@@ -3,9 +3,9 @@ import {ConnectionChoice, useFeed} from '../OpenASocket';
 import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../DrawTheChart';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {ResultLine, ResultNote} from '@pages/Demos/Exhibit';
-import {chartsBook} from '../charts-book';
+import {chartsBook} from '../chartsBook';
 import {useChosenChart} from './useChosenChart';
-import {theBuckets} from './the-buckets';
+import {theBuckets} from './theBuckets';
 import {BucketsListing} from './BucketsListing';
 
 const drawingPart = chartsBook.drawTheChart;

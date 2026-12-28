@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
-import {DemoTopics} from '@pages/Demos/demo-topics';
+import {DemoTopics} from '@pages/Demos/demoTopics';
 import {TabLink} from '../TabLink';
 
 describe('a link to a tab', () => {

@@ -1,4 +1,4 @@
-import {HTTPError} from './HTTPError';
+import {HTTPError} from './httpError';
 
 export const refusals: Partial<Record<number, HTTPError>> = {
   400: HTTPError.BAD_REQUEST,

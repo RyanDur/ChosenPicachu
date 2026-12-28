@@ -1,10 +1,10 @@
 import {FC, ReactNode} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
-import {ThePart} from '@pages/Demos/the-part';
+import {ThePart} from '@pages/Demos/thePart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {Beside, PartFoot} from '@pages/Demos/PartFoot';
-import {bookEnds} from '@pages/Demos/book-ends';
+import {bookEnds} from '@pages/Demos/bookEnds';
 import {places} from '@navigation/search-params';
 import {demoTab, DemoTopics} from '@pages/Demos';
 import {useShownPart} from './useShownPart';

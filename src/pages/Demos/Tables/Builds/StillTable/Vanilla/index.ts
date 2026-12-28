@@ -1,2 +1,2 @@
-export {stillTableFrame} from './still-table-frame';
+export {stillTableFrame} from './stillTableFrame';
 export {framedFill} from './framedFill';

@@ -225,7 +225,7 @@ describe('the list that makes room', () => {
 
     expect(await makingRoom.workingCode()).toEqual([
       ['DragAndDrop/crossing.ts', repository.file('src/pages/Demos/DragAndDrop/crossing.ts')],
-      ['DragAndDrop/drag-sort.ts', repository.file('src/pages/Demos/DragAndDrop/drag-sort.ts')]
+      ['DragAndDrop/dragSort.ts', repository.file('src/pages/Demos/DragAndDrop/dragSort.ts')]
     ]);
   });
 

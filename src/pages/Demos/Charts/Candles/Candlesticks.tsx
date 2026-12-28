@@ -3,7 +3,7 @@ import {classes} from '@components';
 import {Bar} from '../Bar';
 import {shapes} from '../shapes';
 import {sideOf} from '../sides';
-import {ShapedCandles} from './ShapedCandles';
+import {ShapedCandles} from './shapedCandles';
 import './Candlesticks.css';
 
 export const Candlesticks: FC = () => {

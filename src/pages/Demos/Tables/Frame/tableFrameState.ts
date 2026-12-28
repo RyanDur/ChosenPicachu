@@ -1,4 +1,4 @@
-import {TableFrameChange} from './table-frame-change';
+import {TableFrameChange} from './tableFrameChange';
 import {reducers} from '@components/store';
 
 export type TableFrameState = {

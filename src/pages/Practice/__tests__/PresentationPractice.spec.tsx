@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
 import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
-import {outOfReadingOrder} from '@__test_support/reading-order';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 
 const whereARuleLives = 'Where a rule lives. The shared words live in src/styles, by concern. A component’s ' +
   'structure lives beside the component. DragSortableTable keeps Table.css, Header.css and RowGrip.css beside its ' +

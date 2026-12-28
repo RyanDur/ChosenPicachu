@@ -1,6 +1,6 @@
 import {not, has} from '@ryandur/sand';
 import {ColumnShove, RowShove, Settling} from '@components/DragSortableTable/model';
-import {MountedTable} from './table-state';
+import {MountedTable} from './tableState';
 
 const columnCells = (mounted: MountedTable, column: string): HTMLTableCellElement[] => {
   const at = mounted.order().indexOf(column);

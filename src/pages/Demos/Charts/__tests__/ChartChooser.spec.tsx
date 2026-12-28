@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
-import {partsFold} from '@pages/Demos/__test_support/parts-fold';
+import {partsFold} from '@pages/Demos/__test_support/partsFold';
 import {chartChooser, drawTheCandles, drawThePie, drawThePressure} from '@pages/Demos/Charts/__test_support';
 
 const drawTheChartsPage = demosAt('charts');

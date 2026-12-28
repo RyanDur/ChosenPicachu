@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useMemo, useReducer} from 'react';
 import {useThreeItemsBehavior} from '../ThreeItemsBehavior';
-import {itemsUnder} from './items-under';
-import {ThreeItemsKept} from './three-items-kept';
+import {itemsUnder} from './itemsUnder';
+import {ThreeItemsKept} from './threeItemsKept';
 
 export const ThreeItemsContext: FC<PropsWithChildren> = ({children}) => {
   const behavior = useThreeItemsBehavior();

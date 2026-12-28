@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {chessGame} from './chessGame';
-import {openAChessGame} from './open-a-chess-game';
+import {openAChessGame} from './openAChessGame';
 import {playerSeat} from './playerSeat';
 import {siteFrame} from './site';
 

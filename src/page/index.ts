@@ -1,13 +1,13 @@
 export {ClosedRoom} from './ClosedRoom';
 export {Header, type Listing} from './Header';
 export {PageError} from './PageError';
-export {PageFocus} from './PageFocus';
-export {PagePaints, type Paints} from './PagePaints';
+export {PageFocus} from './pageFocus';
+export {PagePaints, type Paints} from './pagePaints';
 export {paintsAtOnce} from './paintsAtOnce';
-export {PushedLast} from './PushedLast';
-export {TabAddresses} from './TabAddresses';
+export {PushedLast} from './pushedLast';
+export {TabAddresses} from './tabAddresses';
 export {ToSavedTab} from './ToSavedTab';
 export {usePageFocus} from './usePageFocus';
 export {usePagePaints} from './usePagePaints';
 export {usePushedLast} from './usePushedLast';
-export {closedListings} from './closed-listings';
+export {closedListings} from './closedListings';

@@ -1,6 +1,6 @@
 import {DragEvent} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {Held} from './drag-sort';
+import {Held} from './dragSort';
 
 type Struck = () => void;
 

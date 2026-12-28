@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {Header, Listing, PageError} from '@page';
 import {Concern} from '@pages/Record/concerns';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
-import {practiceTabListings} from './practice-tab-listings';
+import {practiceTabListings} from './practiceTabListings';
 import {PracticePage} from './PracticePage';
 import {useAddressedConcern} from './useAddressedConcern';
 

@@ -246,7 +246,7 @@ describe('the neighbor that slides', () => {
 
     expect(await slidingTheNeighbors.workingCode()).toEqual([
       ['DragAndDrop/sortable-list.css', repository.file('src/pages/Demos/DragAndDrop/sortable-list.css')],
-      ['DragAndDrop/slide-starts.ts', repository.file('src/pages/Demos/DragAndDrop/slide-starts.ts')]
+      ['DragAndDrop/slideStarts.ts', repository.file('src/pages/Demos/DragAndDrop/slideStarts.ts')]
     ]);
   });
 });

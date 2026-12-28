@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
 import {recordAddress} from '@pages/Record';
-import {outOfReadingOrder} from '@__test_support/reading-order';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {repository} from '@navigation';
 
 const oneDirection = /^One direction\./;
@@ -112,7 +112,7 @@ describe('the Behavior practice tab', () => {
 
     expect(outOfReadingOrder([
       practicePage.figure(twoTracks),
-      practicePage.figure('Market/recent-trades.ts on GitHub')
+      practicePage.figure('Market/recentTrades.ts on GitHub')
     ])).toEqual([]);
   });
 

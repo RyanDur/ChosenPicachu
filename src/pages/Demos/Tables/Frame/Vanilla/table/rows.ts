@@ -1,8 +1,8 @@
 import {maybe, not} from '@ryandur/sand';
 import {grip} from '@components/DragSortableTable/model';
 import {cells, Measures} from '@pages/Demos/Market';
-import {numberCell} from './number-cell';
-import {MountedTable} from './table-state';
+import {numberCell} from './numberCell';
+import {MountedTable} from './tableState';
 import {orders} from './orders';
 import {keepingFocus} from './focus';
 import {frameColumns} from './columns';

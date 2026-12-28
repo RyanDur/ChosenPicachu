@@ -5,7 +5,7 @@ import * as schema from 'schemawax';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {RaisedCard} from '../ReaderSettings';
 import {Card, CardLines, pileOrder, Way} from './pileOrder';
-import {raisedCardChoice} from './raised-card-choice';
+import {raisedCardChoice} from './raisedCardChoice';
 
 export type Step = 'block' | 'inline' | 'overlap' | 'z-index';
 

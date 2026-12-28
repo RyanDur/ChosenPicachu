@@ -1,14 +1,14 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {TableColumn, arrangements} from '@components/DragSortableTable/model';
 import {Trade} from './coinbase';
-import {LiveTradesState} from './live-trades';
-import {Period} from './Period';
-import {PeriodHistory} from './period-history';
+import {LiveTradesState} from './liveTrades';
+import {Period} from './period';
+import {PeriodHistory} from './periodHistory';
 import {Measure, Measured, Measures, cells} from './cells';
 import {arrangedView} from './arrangedView';
 import {Delivery, HistoryStatus, MarketState} from './marketSlice';
-import {heldTrades} from './held-trades';
-import {recentTrades} from './recent-trades';
+import {heldTrades} from './heldTrades';
+import {recentTrades} from './recentTrades';
 
 const changed = (was: Measure, now: Measure): boolean => was.display !== now.display || was.ticked !== now.ticked;
 

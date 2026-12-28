@@ -1,6 +1,6 @@
 import * as schema from 'schemawax';
 import {maybe, Maybe} from '@ryandur/sand';
-import {RowsTold} from './rows-told';
+import {RowsTold} from './rowsTold';
 
 type Told = {readonly type: 'rowsTold'; readonly told: RowsTold};
 

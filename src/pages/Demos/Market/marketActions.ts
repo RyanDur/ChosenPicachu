@@ -2,7 +2,7 @@ import {actions} from '@components/store';
 import {ArrangementAction} from '@components/DragSortableTable/model';
 import {Trade} from './coinbase';
 import {Candle} from './candles';
-import {Period} from './Period';
+import {Period} from './period';
 
 export type MarketAction =
   | ArrangementAction

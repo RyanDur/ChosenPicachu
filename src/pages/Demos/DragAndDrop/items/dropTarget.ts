@@ -1,6 +1,6 @@
 import {DragEvent} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {dragSort, Held} from '../drag-sort';
+import {dragSort, Held} from '../dragSort';
 
 type DropTarget = {
   acceptsTheHeld: (held: Maybe<Held>) => (event: DragEvent<HTMLElement>) => void;

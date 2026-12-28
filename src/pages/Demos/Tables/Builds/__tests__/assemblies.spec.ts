@@ -1,9 +1,9 @@
-import {arrangedColumnsAssembly} from '../ArrangedColumnsTable/Vanilla/arranged-columns-assembly';
-import {arrangedRowsAssembly} from '../ArrangedRowsTable/Vanilla/arranged-rows-assembly';
-import {liveTableAssembly} from '../LiveTable/Vanilla/live-table-assembly';
-import {orderedRowsAssembly} from '../OrderedRowsTable/Vanilla/ordered-rows-assembly';
-import {stillFrame} from '../StillTable/Vanilla/still-frame';
-import {widenedColumnsAssembly} from '../WidenedColumnsTable/Vanilla/widened-columns-assembly';
+import {arrangedColumnsAssembly} from '../ArrangedColumnsTable/Vanilla/arrangedColumnsAssembly';
+import {arrangedRowsAssembly} from '../ArrangedRowsTable/Vanilla/arrangedRowsAssembly';
+import {liveTableAssembly} from '../LiveTable/Vanilla/liveTableAssembly';
+import {orderedRowsAssembly} from '../OrderedRowsTable/Vanilla/orderedRowsAssembly';
+import {stillFrame} from '../StillTable/Vanilla/stillFrame';
+import {widenedColumnsAssembly} from '../WidenedColumnsTable/Vanilla/widenedColumnsAssembly';
 import indexCss from '../../../../../index.css?raw';
 
 const styleSheets = import.meta.glob<string>('../../../../../styles/*.css', {query: '?raw', import: 'default', eager: true});

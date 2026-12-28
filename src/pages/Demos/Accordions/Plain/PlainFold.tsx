@@ -2,7 +2,7 @@ import {FC, useEffect, useReducer} from 'react';
 import {asyncResult, has, maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {plainFoldState} from './plainFoldState';
-import {PlainFoldChange, plainFoldChange} from './plain-fold-change';
+import {PlainFoldChange, plainFoldChange} from './plainFoldChange';
 import './PlainFold.css';
 
 const measured = (body: HTMLElement, dispatch: (change: PlainFoldChange) => void): void => {

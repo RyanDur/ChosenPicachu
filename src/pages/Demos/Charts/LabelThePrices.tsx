@@ -7,13 +7,13 @@ import {DemoTopics} from '@pages/Demos';
 import {
   AnnotatedListing, carve, InkedLines, lines, listingHeadings, Mdn, PieceNote
 } from '../Recipe';
-import {maybeTaughtAt} from './maybe-taught';
+import {maybeTaughtAt} from './maybeTaught';
 import {pieceRuns} from './pieceRuns';
-import {pressureDefinedAt} from './pressure-defined';
+import {pressureDefinedAt} from './pressureDefined';
 import priceSource from './PriceChart/PriceChart.tsx?sample';
 import axesSource from './Axes/Axes.tsx?sample';
 import axisExtentSource from './Axes/axisExtent.ts?sample';
-import chartAxesSource from './Axes/ChartAxes.ts?sample';
+import chartAxesSource from './Axes/chartAxes.ts?sample';
 import useChartAxesSource from './Axes/useChartAxes.ts?sample';
 import axesCss from './Axes/Axes.css?sample';
 

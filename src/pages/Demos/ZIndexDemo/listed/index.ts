@@ -1,1 +1,1 @@
-export {zIndexListed} from './z-index-listed';
+export {zIndexListed} from './zIndexListed';

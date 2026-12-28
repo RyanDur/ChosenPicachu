@@ -1,6 +1,6 @@
 import {ReactElement} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {Tutorial} from './tutorial-pages';
+import {Tutorial} from './tutorialPages';
 import {useShownTutorial} from './useShownTutorial';
 
 type ShownTablePage = {

@@ -1,9 +1,9 @@
 import {useLocation} from 'react-router';
 import {useHydrated} from '@components';
 import {empty, maybe} from '@ryandur/sand';
-import {addressQuery} from './address-query';
+import {addressQuery} from './addressQuery';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
-import {placesKept} from './places-kept';
+import {placesKept} from './placesKept';
 
 const carriedWith = (shown: URLSearchParams, own: URLSearchParams): URLSearchParams =>
   new URLSearchParams([...addressQuery.without([...own.keys()], shown), ...own]);

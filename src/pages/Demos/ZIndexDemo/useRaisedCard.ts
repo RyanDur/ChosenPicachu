@@ -1,6 +1,6 @@
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {RaisedCard} from '../ReaderSettings';
-import {raisedCardChoice} from './raised-card-choice';
+import {raisedCardChoice} from './raisedCardChoice';
 
 type RaisedChoice = {
   raised: RaisedCard;

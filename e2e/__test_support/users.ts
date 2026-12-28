@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
-import {dragSortTable} from './drag-sort';
+import {dragSortTable} from './dragSort';
 
 export type Person = {
   readonly firstName: string;

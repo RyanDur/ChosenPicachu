@@ -1,7 +1,7 @@
 import {useContext} from 'react';
 import {NavigateOptions} from 'react-router';
 import {useGallery} from '@pages/Gallery/Context';
-import {GalleryLinks} from '@pages/Gallery/Links';
+import {GalleryLinks} from '@pages/Gallery/galleryLinks';
 
 export const useGalleryAddress = () => {
   const {gallery} = useContext(GalleryLinks);

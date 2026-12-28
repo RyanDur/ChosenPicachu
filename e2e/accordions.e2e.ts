@@ -1,7 +1,7 @@
 import {expect, type Page} from '@playwright/test';
 import {accordions, dialRow, pillSwitch, pressTab, type Part, siteFrame} from './__test_support';
 import {test} from './__test_support/accordionsJourney';
-import {foldJourneys} from './__test_support/fold-journeys';
+import {foldJourneys} from './__test_support/foldJourneys';
 
 test('opening a second details fold closes the first, from the keyboard too', async ({page}) => {
   await page.goto(accordions.showing('the details build'));
