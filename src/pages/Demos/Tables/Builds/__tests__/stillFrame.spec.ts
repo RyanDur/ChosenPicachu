@@ -87,6 +87,18 @@ describe('the still frame', () => {
       expect(pressesTold).toEqual(['hour,vwap']);
     });
 
+    test('should wait for Space when the reader only tabs to it', async () => {
+      await standFilled();
+      stillTable.section().focus();
+
+      await stillTable.tabOn();
+      expect(stillTable.cellAt('this minute', 'trades')).toHaveFocus();
+      expect(pressesTold).toEqual([]);
+
+      await stillTable.pressKeys(' ');
+      await waitFor(() => expect(pressesTold).toEqual(['minute,trades']));
+    });
+
     test('should have nothing said of it while it is a dash', async () => {
       tradeHistoryKeepsQuiet();
       stand();

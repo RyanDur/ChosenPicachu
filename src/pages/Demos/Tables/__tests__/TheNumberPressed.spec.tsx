@@ -1,13 +1,17 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
 import {paragraphOpening} from '@__test_support/paragraph';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
 import {stillTable} from '../Builds/__test_support/stillTable';
+import {numbersChoice} from '../__test_support';
 
 const search = '?demos-world=react&demos-numbers=set-1';
 const thePage = demosAt('tables/the-still-table', search);
 const theLink = demosAt('tables/the-still-table', `${search}&demos-pressed=five-minutes,vwap`);
+
+const asksForANumber = 'A screen reader says: press a number in the table.';
 
 const theLine = (): HTMLElement => paragraphOpening(/^A screen reader says:/);
 
@@ -53,6 +57,117 @@ describe('the number a reader presses in the still table', () => {
     await stillTable.press('last 5 minutes', 'vwap');
 
     expect(stillTable.cellAt('last 5 minutes', 'vwap')).toHaveFocus();
-    expect(theLine()).toHaveTextContent('A screen reader says: press a number in the table.');
+    expect(theLine()).toHaveTextContent(asksForANumber);
+  });
+
+  test('should be written out as a screen reader says it', async () => {
+    await standing(thePage);
+
+    await stillTable.press('last 5 minutes', 'vwap');
+
+    await waitFor(() => expect(theLine())
+      .toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
+  });
+
+  test('should be kept in the address, so the reader can link to it', async () => {
+    await standing(thePage);
+
+    await stillTable.press('last 5 minutes', 'vwap');
+
+    expect(await appAddress.movedOnFrom(thePage)).toBe(theLink);
+  });
+
+  test('should move with the arrow keys, and stop at the edge of the table', async () => {
+    await standing(thePage);
+    await stillTable.press('last 5 minutes', 'vwap');
+
+    await stillTable.pressKeys('{ArrowRight}', '{ArrowRight}', '{ArrowDown}');
+
+    expect(stillTable.cellAt('last 15 minutes', 'change')).toHaveFocus();
+    await waitFor(() => expect(theLine())
+      .toHaveTextContent('A screen reader says: last 15 minutes, change, -$4.02'));
+  });
+
+  test('should wait for Space when the reader only tabs to it', async () => {
+    await standing(thePage);
+    stillTable.section().focus();
+
+    await stillTable.tabOn();
+    expect(stillTable.cellAt('this minute', 'trades')).toHaveFocus();
+    expect(theLine()).toHaveTextContent(asksForANumber);
+
+    await stillTable.pressKeys(' ');
+    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: this minute, trades, 12'));
+  });
+});
+
+describe('going Back past a number pressed in the still table', () => {
+  const pressedAnotherAfterChangingTheNumbers = async (): Promise<void> => {
+    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
+    await numbersChoice.showOtherNumbers();
+    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,421.37'));
+    await stillTable.press('this hour', 'trades');
+    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
+  };
+
+  test('should say the number pressed before it again', async () => {
+    render(<TestApp cameFrom="/" at={theLink}/>);
+    await pressedAnotherAfterChangingTheNumbers();
+
+    await appAddress.back();
+
+    await waitFor(() => expect(theLine())
+      .toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
+    expect(appAddress.shown()).toBe(theLink);
+  });
+
+  test('should let the arrow keys move on from the number pressed before it', async () => {
+    render(<TestApp cameFrom="/" at={theLink}/>);
+    await pressedAnotherAfterChangingTheNumbers();
+
+    await appAddress.back();
+    await waitFor(() => expect(theLine())
+      .toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
+    // a browser's own Back leaves the focus on the cell; the button that stands in for it here takes it
+    stillTable.cellAt('this hour', 'trades').focus();
+    await stillTable.pressKeys('{ArrowDown}');
+
+    expect(stillTable.cellAt('last 15 minutes', 'vwap')).toHaveFocus();
+  });
+
+  test('should ask for a number again when none was pressed before it', async () => {
+    render(<TestApp cameFrom="/" at={thePage}/>);
+    await numbersChoice.showOtherNumbers();
+    await stillTable.press('this hour', 'trades');
+    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
+
+    await appAddress.back();
+
+    await waitFor(() => expect(theLine()).toHaveTextContent(asksForANumber));
+  });
+
+  test('should bring Tab to the first number when none was pressed before it', async () => {
+    render(<TestApp cameFrom="/" at={thePage}/>);
+    await numbersChoice.showOtherNumbers();
+    await stillTable.press('this hour', 'trades');
+    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
+
+    await appAddress.back();
+    await waitFor(() => expect(theLine()).toHaveTextContent(asksForANumber));
+    stillTable.section().focus();
+    await stillTable.tabOn();
+
+    expect(stillTable.cellAt('this minute', 'trades')).toHaveFocus();
+  });
+
+  test('should leave the focus outside the table when the reader has left it', async () => {
+    render(<TestApp cameFrom="/" at={theLink}/>);
+    await pressedAnotherAfterChangingTheNumbers();
+
+    await appAddress.back();
+
+    await waitFor(() => expect(theLine())
+      .toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
+    expect(stillTable.cellsWithFocus()).toEqual([]);
   });
 });

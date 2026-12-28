@@ -6,5 +6,6 @@ const theFoot = (): Promise<HTMLElement> => screen.findByRole('navigation', {nam
 export const pageFoot = {
   leadsOn: async (): Promise<(string | null)[][]> =>
     within(await theFoot()).getAllByRole('link').map(link => [link.textContent, link.getAttribute('href')]),
+  saying: async (words: string): Promise<HTMLElement> => within(await theFoot()).getByText(words),
   follow: async (name: string): Promise<void> => userEvent.click(within(await theFoot()).getByRole('link', {name}))
 };

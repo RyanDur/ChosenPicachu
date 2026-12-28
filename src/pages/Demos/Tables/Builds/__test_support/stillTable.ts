@@ -31,6 +31,11 @@ export const stillTable = {
   arrowLeftWithAlt: async (): Promise<void> => {
     await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
   },
+  pressKeys: async (...keys: string[]): Promise<void> => {
+    for (const key of keys) {
+      await userEvent.keyboard(key);
+    }
+  },
   tabOn: async (): Promise<void> => userEvent.tab(),
   cellsWithFocus: (): HTMLElement[] => within(table()).getAllByRole('cell').filter(cell => cell.matches(':focus')),
   numberAt: (lookback: string, measure: string): string => maybe(cellAt(lookback, measure)).map(textOf).orElse(''),

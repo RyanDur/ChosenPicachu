@@ -77,6 +77,31 @@ describe('the table tutorials, each on its own page', () => {
     expect(tablesTab.scriptShown('Order the rows by a measure')).toBeVisible();
   });
 
+  test('going Back from a tutorial should bring the reader to the list they picked it from', async () => {
+    render(<TestApp cameFrom="/" at={demosAt('tables')}/>);
+    await tablesTab.followPart('Order the rows by a measure');
+    await tablesTab.place();
+
+    await appAddress.back();
+
+    await waitFor(() => expect(appAddress.shown()).toBe(demosAt('tables')));
+    expect(await tablesTab.partLink('Order the rows by a measure')).toBeVisible();
+    expect(tablesTab.scriptsShown()).toHaveLength(0);
+  });
+
+  test('going Forward again should bring the reader to the tutorial they picked', async () => {
+    render(<TestApp cameFrom="/" at={demosAt('tables')}/>);
+    await tablesTab.followPart('Order the rows by a measure');
+    await tablesTab.place();
+    await appAddress.back();
+    await waitFor(() => expect(tablesTab.scriptsShown()).toHaveLength(0));
+
+    await appAddress.forward();
+
+    await waitFor(() => expect(tablesTab.scriptShown('Order the rows by a measure')).toBeVisible());
+    expect(appAddress.shown()).toBe(demosAt('tables/menu'));
+  });
+
   test('the tutorial Move a column’s page should show its script listing', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
@@ -135,6 +160,12 @@ describe('the table tutorials, each on its own page', () => {
     expect(await pageFoot.leadsOn()).toEqual([
       ['Previous: 8. Order the rows by a measure', demosAt('tables/menu', '?demos-world=vanilla')]
     ]);
+  });
+
+  test('the last tutorial’s page should say it is the last part', async () => {
+    render(<TestApp at={demosAt('tables/resize')}/>);
+
+    expect(await pageFoot.saying('This is the last part.')).toBeVisible();
   });
 
   test('the tutorial Order the rows by a measure should link to the part that builds the page’s store, with the build carried',
