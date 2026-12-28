@@ -4,7 +4,9 @@ import {render, waitFor} from '@testing-library/react';
 import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {Paths} from '@navigation';
 import {heldAICAllArtResponse, setupAICEveryPage, galleryWall} from '@pages/Gallery/__test_support';
+import {limits} from '@pages/Gallery/limits';
 import {pageControl} from '@pages/Gallery/PageControl/__test_support';
+import {searchPage} from '@pages/Gallery/Search/__test_support';
 
 describe('The page controls', () => {
   describe('going to a specific page', () => {
@@ -171,6 +173,124 @@ describe('The page controls', () => {
     tenPerPageArrives();
     await waitFor(() => expect(galleryWall.loadingSign()).not.toBeInTheDocument());
     expect(pageControl.pageField()).toHaveValue(200);
+  });
+
+  test('a page is sent from an address whose size the Per page field would refuse', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-size=200`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typePage('3');
+
+    await pageControl.go();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=3(&|$)/));
+  });
+
+  test('a size is sent from an address whose page the page field would refuse', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=0`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typeSize('45');
+
+    await pageControl.go();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-size=45(&|$)/));
+  });
+
+  test('a size is sent from an address whose page is past the last page', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=99999`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typeSize('25');
+
+    await pageControl.go();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-size=25(&|$)/));
+  });
+
+  test('a size is sent from a search that finds nothing', async () => {
+    setupAICEveryPage({
+      ...aicArtResponse,
+      data: [],
+      pagination: {...aicArtResponse.pagination, total: 0, total_pages: 0}
+    });
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=zzzz`}/>);
+    await galleryWall.standIn('the museum answered with nothing');
+    await pageControl.typeSize('10');
+
+    await pageControl.sendSizeWithEnter();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-size=10(&|$)/));
+  });
+
+  test('a page past the end at the size sent with it goes to the last page of that size', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={Paths.artGallery}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typeSize('100');
+    await pageControl.typePage('2000');
+
+    await pageControl.go();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-size=100(&|$)/));
+    expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=10(&|$)/);
+  });
+
+  test('a size that puts the reader\'s page past the end goes to the last page', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=50`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typeSize('100');
+
+    await pageControl.go();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-size=100(&|$)/));
+    expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=10(&|$)/);
+  });
+
+  test('the page field shows the page the pager moved to, after a page sent with Enter', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=2`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typePage('3');
+    await pageControl.sendWithEnter();
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=3(&|$)/));
+
+    await pageControl.nextPage();
+
+    await waitFor(() => expect(pageControl.pageField()).toHaveValue(4));
+  });
+
+  test('the focus stays on the Per page field for a reader who tabs there straight after sending a page with Enter', async () => {
+    setupAICEveryPage(aicArtResponse);
+    const nextPageArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 2});
+    render(<TestApp at={Paths.artGallery}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typePage('2');
+
+    await pageControl.sendWithEnterThenTab();
+
+    await galleryWall.loadingSignAppears();
+    nextPageArrives();
+    await waitFor(() => expect(galleryWall.loadingSign()).not.toBeInTheDocument());
+    expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=2(&|$)/);
+    expect(pageControl.sizeField()).toHaveFocus();
+  });
+
+  test('the focus stays where the reader moved it when the museum\'s answer moves the page sent', async () => {
+    heldAICAllArtResponse(aicArtResponse);
+    const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 99999});
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+    await galleryWall.loadingSignAppears();
+    await pageControl.typePage('99999');
+    await pageControl.sendWithEnter();
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=99999(&|$)/));
+    await searchPage.bar.moveInto();
+
+    wallArrives();
+
+    await waitFor(() => expect(pageControl.pageField()).toHaveValue(aicArtResponse.pagination.total_pages));
+    expect(searchPage.bar.query()).toHaveFocus();
   });
 
   describe('changing the number of elements', () => {

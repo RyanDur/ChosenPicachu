@@ -62,6 +62,16 @@ describe('Gallery Navigation', () => {
     expect(appAddress.shown()).toContain(`gallery-page=${lastPage - 1}`);
   });
 
+  test('the previous page is the last page when the address\'s page is past it', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=99999`}/>);
+    await galleryWall.framesAppear();
+
+    await galleryNav.go('previous page');
+
+    expect(appAddress.search()).toHaveTextContent(new RegExp(`[?&]gallery-page=${lastPage}(&|$)`));
+  });
+
   test('the first page is one jump back from anywhere', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=${lastPage}`}/>);
