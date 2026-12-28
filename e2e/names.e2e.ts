@@ -35,7 +35,7 @@ const listed = {
   ...Object.fromEntries(Object.entries(practiceTabListings).map(([tab, listing]) => [`practice/${tab}/`, listing]))
 };
 
-test('a search engine that runs no script reads each page’s own title and description', async ({request}) => {
+test('a search engine that runs no script reads each page’s own title and description', {tag: '@serverRendered'}, async ({request}) => {
   const read = await Promise.all(Object.keys(listed).map(async route =>
     [route, headOf(await (await request.get(route)).text())]));
 
