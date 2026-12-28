@@ -84,9 +84,8 @@ export const ClearfixTray: FC = () => {
       }}>
       <summary className="tray-opener button primary reachable">{isOpen ? 'Close' : 'Show me the clearfix'}</summary>
       <section className="tray-content">
-        <p className="caption uppercase" aria-hidden="true">The parent that lost its height</p>
         <fieldset>
-          <legend className="off-screen">The parent that lost its height</legend>
+          <legend className="drawn-legend">The parent that lost its height</legend>
           <PillGlider name="clearfix" choices={steps} chosen={step}
             onChosen={next => keep({'demos-clearfix': next})}/>
         </fieldset>

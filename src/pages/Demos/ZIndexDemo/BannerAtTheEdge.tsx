@@ -109,9 +109,8 @@ export const BannerAtTheEdge: FC = () => {
 
   return <Exhibit name="A fixed banner, in a card and on the page">
     <figure className="banner-at-the-edge code-beside-window field">
-      <p className="caption uppercase" aria-hidden="true">Step</p>
       <fieldset>
-        <legend className="off-screen">Step</legend>
+        <legend className="drawn-legend">Step</legend>
         <PillGlider name="banner" choices={numberedSteps} chosen={step} onChosen={chooseStep}/>
       </fieldset>
       <p className="paragraph">{story}</p>

@@ -64,9 +64,8 @@ export const TheListThatTakesADrop: FC = () => {
         such as a textarea, takes a text drop on its own. To accept one, the <code
         className="monospaced">dragover</code> handler calls <code className="monospaced">preventDefault</code>, the
         method that tells the browser not to do what it would by default.</p>
-      <p className="caption uppercase" aria-hidden="true">The items</p>
       <fieldset>
-        <legend className="off-screen">The items</legend>
+        <legend className="drawn-legend">The items</legend>
         <PillGlider name="the-items" choices={choices} chosen={items} onChosen={choose}/>
       </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[items]}>

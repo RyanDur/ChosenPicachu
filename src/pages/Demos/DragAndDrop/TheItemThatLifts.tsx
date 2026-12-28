@@ -57,9 +57,8 @@ export const TheItemThatLifts: FC = () => {
         on the element, and it tells the browser that the element may be lifted. A keyboard can’t lift it. The
         browser’s drag answers only a pointer, so the list this course builds adds its own keys, in <DemoLink
         to={keyboardPart.address}>part {dragSortBook.ordinalOf(keyboardPart)}</DemoLink>.</p>
-      <p className="caption uppercase" aria-hidden="true">Each item is</p>
       <fieldset>
-        <legend className="off-screen">Each item is</legend>
+        <legend className="drawn-legend">Each item is</legend>
         <PillGlider name="each-item" choices={choices} chosen={kindOfItem} onChosen={choose}/>
       </fieldset>
       <figure className="little-window outlined-card">

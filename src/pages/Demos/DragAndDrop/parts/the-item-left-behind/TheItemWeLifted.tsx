@@ -89,9 +89,8 @@ export const TheItemWeLifted: FC = () => {
         and the item are two separate things, so we can restyle the item and the picture keeps its look.</p>
       <p className="paragraph">That leaves a choice. The item can stay as it is, so nothing vanishes while we decide
         where to put it. Or it can fade, so we follow one item and not two.</p>
-      <p className="caption uppercase" aria-hidden="true">The item we lifted</p>
       <fieldset>
-        <legend className="off-screen">The item we lifted</legend>
+        <legend className="drawn-legend">The item we lifted</legend>
         <PillGlider name="left-behind" choices={choices} chosen={whatItDoes}
           onChosen={choose}/>
       </fieldset>
