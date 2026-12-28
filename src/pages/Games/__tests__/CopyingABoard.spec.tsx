@@ -234,4 +234,32 @@ describe('copying an anonymous board', () => {
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move']);
     expect(await removalQuestion.shown()).toBeVisible();
   });
+
+  test('should not go on asking about a removal once the browser blocks a copy, then lets the games be read again', async () => {
+    const browser = aBrowserHoldingTwo();
+    opensAsRyan(browser);
+    await removalQuestion.asksAbout(1);
+    browser.blocksStorage();
+    await boardCopy.asksForTheOneOffered();
+    browser.allowsStorageAgain();
+
+    keptGames.writeTo(browser.tab(), {...afterOneMove, id: 'three', lastPlayed: 3});
+
+    expect(await removalQuestion.askedOn()).toEqual([false, false, false]);
+  });
+
+  test('should leave the focus on the Boards heading when the games can be read again, after a removal the reader turned down', async () => {
+    const browser = aBrowserHoldingTwo();
+    opensAsRyan(browser);
+    await removalQuestion.asksAbout(1);
+    await removalQuestion.keepsIt();
+    browser.blocksStorage();
+    await boardCopy.asksForOne();
+    browser.allowsStorageAgain();
+
+    keptGames.writeTo(browser.tab(), {...afterOneMove, id: 'three', lastPlayed: 3});
+    await boardCopy.button();
+
+    expect(await chessDashboard.boardsHeading()).toHaveFocus();
+  });
 });
