@@ -9,5 +9,5 @@ type TheWaiting = {
 };
 
 export const TheWaiting = createContext<TheWaiting>({
-  held: waiting.initial(''), accepts: () => undefined, declines: () => undefined
+  held: waiting.initial(), accepts: () => undefined, declines: () => undefined
 });

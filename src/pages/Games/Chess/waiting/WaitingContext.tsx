@@ -11,7 +11,7 @@ type Sends = () => Result.Async<void, WhyNotAnswered>;
 
 export const WaitingContext: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, hearsChallenges, acceptsChallenge, declinesChallenge} = usePlayer();
-  const player = signedInAs().orElse('');
+  const player = signedInAs().orElse(undefined);
   const [heard, dispatch] = useReducer(waiting.reduce, player, waiting.initial);
   const held = waiting.about(heard, player);
   const carried = useCarriedAddress().without(chessPlaces.leftAtTheBoard);

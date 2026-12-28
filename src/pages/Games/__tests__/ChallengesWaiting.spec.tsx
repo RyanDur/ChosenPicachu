@@ -103,6 +103,21 @@ describe('a challenge waiting for the player', () => {
 
     await waitFor(() => expect(challengesWaiting.areNone()).toBe(true));
   });
+
+  test('should not be shown to the next player who signs in, whose challenges are listened for once', async () => {
+    const {stream, streams, visit} = await opens();
+    stream.sends(sentChallenges.waiting());
+    await challengesWaiting.card();
+    signIn.signsOutInAnotherTab(visit);
+    await signIn.opener();
+
+    signIn.keptByAnotherTab(visit, 'Grace', 'lio_another');
+    await signIn.player('Grace');
+    await streams.opens(2);
+
+    expect(challengesWaiting.areNone()).toBe(true);
+    expect(streams.tokens).toEqual(['Bearer lio_madeUp', 'Bearer lio_another']);
+  });
 });
 
 describe('hearing that a challenge arrives', () => {

@@ -9,7 +9,7 @@ export type Answer = 'accept' | 'decline';
 type Asked = {readonly id: string; readonly answer: Answer; readonly standing: Standing};
 
 export type Waiting = {
-  readonly player: string;
+  readonly player?: string;
   readonly isHeardInAnotherTab: boolean;
   readonly challenges: readonly IncomingChallenge[];
   readonly arrived?: IncomingChallenge;
@@ -20,11 +20,11 @@ export type Waiting = {
   readonly said: string;
 };
 
-type About = {readonly player: string; readonly challenge: IncomingChallenge};
+type About = {readonly player?: string; readonly challenge: IncomingChallenge};
 
 export type WaitingChange =
-  | {readonly type: 'told'; readonly player: string; readonly news: ChallengesHeard}
-  | {readonly type: 'playerLeft'; readonly player: string}
+  | {readonly type: 'told'; readonly player?: string; readonly news: ChallengesHeard}
+  | {readonly type: 'playerLeft'; readonly player?: string}
   | About & {readonly type: 'asked'; readonly answer: Answer}
   | About & {readonly type: 'accepted'}
   | About & {readonly type: 'declined'; readonly reason?: DeclineReason}
@@ -32,11 +32,11 @@ export type WaitingChange =
 
 const noChallenge: IncomingChallenge = {id: '', color: 'either', isRated: false};
 
-const initial = (player: string): Waiting => ({
+const initial = (player?: string): Waiting => ({
   player, isHeardInAnotherTab: false, challenges: [], triesFailed: 0, asked: [], answered: [], opened: '', said: ''
 });
 
-const about = (held: Waiting, player: string): Waiting => held.player === player ? held : initial(player);
+const about = (held: Waiting, player?: string): Waiting => held.player === player ? held : initial(player);
 
 const nameOf = ({challenger}: IncomingChallenge, withoutOne: string): string => maybe(challenger).orElse(withoutOne);
 
@@ -106,7 +106,7 @@ const declinedSaid = (challenge: IncomingChallenge, reason?: DeclineReason): str
 
 const changed = reducers.from<Waiting, WaitingChange>({
   told: (waiting, {news}): Waiting => hears(waiting, news),
-  playerLeft: (): Waiting => initial(''),
+  playerLeft: (): Waiting => initial(),
   asked: (waiting, {challenge: {id}, answer}): Waiting =>
     ({...asks(waiting, {id, answer, standing: 'asking'}), said: ''}),
   accepted: (waiting, {challenge}): Waiting => opens(waiting, challenge.id),
