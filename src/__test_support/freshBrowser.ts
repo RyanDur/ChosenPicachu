@@ -21,6 +21,7 @@ export type FreshBrowser = {
   readonly fillsUp: () => void;
   readonly hasRoomAgain: () => void;
   readonly blocksStorage: () => void;
+  readonly allowsStorageAgain: () => void;
 };
 
 type Entries = ReadonlyMap<string, string>;
@@ -112,6 +113,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
     },
     hasRoomAgain: () => kept.dispatch(without(kept.state, filler)),
     blocksStorage: () => blocking.dispatch(true),
+    allowsStorageAgain: () => blocking.dispatch(false),
     tab: () => {
       const tab = Symbol('tab');
       const address = store<string, string>({slice: {initial: '/', reduce: (_, next) => next}});

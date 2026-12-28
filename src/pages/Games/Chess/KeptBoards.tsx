@@ -57,7 +57,11 @@ export const KeptBoards: FC = () => {
         heading.takesTheFocus();
         dispatch(removals.removed());
       },
-      () => canBeRead() ? dispatch(removals.refused()) : heading.takesTheFocus()
+      () => {
+        if (canBeRead()) return dispatch(removals.refused());
+        heading.takesTheFocus();
+        dispatch(removals.cleared());
+      }
     ));
   };
   const answers = (event: SubmitEvent<HTMLElement>): void => {

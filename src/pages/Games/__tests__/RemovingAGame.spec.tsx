@@ -192,4 +192,19 @@ describe('removing a kept game', () => {
 
     expect(await chessDashboard.boardsHeading()).toHaveFocus();
   });
+
+  test('should not go on asking about a removal the browser blocked, once it lets the games be read again', async () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    keptGames.writeTo(page, afterOneMove);
+    render(<TestApp at={Paths.games} page={page}/>);
+    await removalQuestion.asksAbout(0);
+    browser.blocksStorage();
+    await removalQuestion.removesIt();
+    browser.allowsStorageAgain();
+
+    keptGames.writeTo(browser.tab(), afterTwoMoves);
+
+    expect(await removalQuestion.askedOn()).toEqual([false, false]);
+  });
 });
