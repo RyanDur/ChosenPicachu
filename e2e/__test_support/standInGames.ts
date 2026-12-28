@@ -1,4 +1,4 @@
-import type {BrowserContext, Page} from '@playwright/test';
+import type {BrowserContext} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {openLines} from './openLines';
 
@@ -6,7 +6,7 @@ type Side = 'white' | 'black';
 
 type Opponent = 'computer' | 'person' | 'longNamed';
 
-type Opened = {readonly side?: Side; readonly id?: string; readonly opponent?: Opponent; readonly minutes?: number};
+type Opened = {readonly side?: Side; readonly opponent?: Opponent; readonly minutes?: number};
 
 const firstGame = 'Xe0KZgVJ';
 
@@ -21,9 +21,8 @@ const longNamed = {id: 'a_name_of_thirty_characters_on', name: 'a_name_of_thirty
 
 const seatOf = {computer, person, longNamed};
 
-// the list of games names the one across the board in its own way, with a null id for the computer
+// the list of games names the one across the board in its own way
 const listed = {
-  computer: {source: 'ai', opponent: {id: null, username: 'Stockfish level 3', ai: computer.aiLevel}},
   person: {source: 'friend', opponent: {id: person.id, username: person.name}},
   longNamed: {source: 'friend', opponent: {id: longNamed.id, username: longNamed.name}}
 };
@@ -82,31 +81,14 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent,
 
 const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
 
-const listsOneGoing = async (context: BrowserContext, against: Opponent = 'computer', minutes?: number): Promise<void> => {
+const listsOneGoing = async (
+  context: BrowserContext, against: keyof typeof listed, minutes?: number
+): Promise<void> => {
   const pace = maybe(minutes).map(each => ({speed: 'rapid', secondsLeft: each * 60})).orElse({speed: 'correspondence'});
   await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: [{
     gameId: firstGame, color: 'white', fen: afterOneMove, variant: {key: 'standard'},
     ...pace, ...listed[against]
   }]}}));
-};
-
-const listsOneFinished = async (context: BrowserContext): Promise<void> => {
-  await context.route('**/lichess/api/games/user/*', route => route.fulfill({
-    contentType: 'application/x-ndjson',
-    body: openLines.lineFor({
-      id: firstGame, source: 'ai', variant: 'standard', status: 'resign', winner: 'black', lastMoveAt: 1,
-      moves: 'e4', lastFen: afterOneMove,
-      players: {white: {user: player}, black: computer}
-    })
-  }));
-};
-
-const askedFrom = (page: Page): readonly string[] => {
-  const asked: string[] = [];
-  page.on('request', request => {
-    if (request.url().includes('/lichess/api/account/playing')) asked.push(request.url());
-  });
-  return asked;
 };
 
 // the lines Lichess's keepAliveStream sends, the challenge first, all at once since a route answers in one piece
@@ -119,25 +101,23 @@ const acceptsAChallenge = async (context: BrowserContext): Promise<void> => {
 };
 
 export const standInGames = {
-  askedFrom,
   acceptsAChallenge,
   listsOneGoing,
-  listsOneFinished,
   address: `games/?games-board=${firstGame}#chess-game`,
-  opensFor: async (context: BrowserContext, {side = 'white', id = firstGame, opponent = 'computer', minutes}: Opened = {}) => {
-    const game = await streamed(context, id, opponent, minutes);
+  opensFor: async (context: BrowserContext, {side = 'white', opponent = 'computer', minutes}: Opened = {}) => {
+    const game = await streamed(context, firstGame, opponent, minutes);
     game.takes(side);
     // `player` in Lichess's answer is whose turn it is, never which side the player has
     await context.route('**/lichess/api/challenge/ai', route =>
-      route.fulfill({status: 201, json: {id, player: 'white'}}));
+      route.fulfill({status: 201, json: {id: firstGame, player: 'white'}}));
     const theirs = side === 'white' ? 'black' : 'white';
-    const chatsAddress = `**/lichess/api/board/game/${id}/chat`;
+    const chatsAddress = `**/lichess/api/board/game/${firstGame}/chat`;
     await context.route(chatsAddress, async route => {
       if (route.request().method() !== 'POST') return route.fulfill({json: game.chat()});
       await route.fulfill({json: {ok: true}});
       return game.hearsThePlayer(new URLSearchParams(route.request().postData() ?? '').get('text') ?? '');
     });
-    const playersMoves = `**/lichess/api/board/game/${id}/move/*`;
+    const playersMoves = `**/lichess/api/board/game/${firstGame}/move/*`;
     return {
       plays: game.plays,
       says: game.says,
@@ -154,33 +134,16 @@ export const standInGames = {
         game.plays(route.request().url().split('/').pop() ?? '');
         game.plays(reply);
       }),
-      answersAMoveWithMate: (mate: string) => context.route(playersMoves, async route => {
-        await route.fulfill({json: {ok: true}});
-        game.plays(route.request().url().split('/').pop() ?? '');
-        game.plays(mate);
-        game.ends('mate', theirs);
-      }),
-      takesAResignation: () => context.route(`**/lichess/api/board/game/${id}/resign`, async route => {
+      takesAResignation: () => context.route(`**/lichess/api/board/game/${firstGame}/resign`, async route => {
         await route.fulfill({json: {ok: true}});
         game.ends('resign', theirs);
       }),
       theirResignation: () => game.ends('resign', side),
       offersADraw: () => game.offersADraw(theirs),
-      declinesTheDraw: () => game.declinesTheDraw(theirs),
-      takesADrawOffer: () => context.route(`**/lichess/api/board/game/${id}/draw/yes`, async route => {
-        await route.fulfill({json: {ok: true}});
-        game.offersADraw(side);
-      }),
-      takesADecline: () => context.route(`**/lichess/api/board/game/${id}/draw/no`, async route => {
+      takesADecline: () => context.route(`**/lichess/api/board/game/${firstGame}/draw/no`, async route => {
         await route.fulfill({json: {ok: true}});
         game.declinesTheDraw(side);
-      }),
-      agreesTheDraw: () => context.route(`**/lichess/api/board/game/${id}/draw/yes`, async route => {
-        await route.fulfill({json: {ok: true}});
-        game.ends('draw');
-      }),
-      turnsMovesAway: () => context.route(playersMoves, route =>
-        route.fulfill({status: 400, json: {error: 'Not your turn, or game already over'}}))
+      })
     };
   }
 };

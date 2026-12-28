@@ -41,11 +41,6 @@ export const playerSeat = {
   signOutButton,
   dialog: (page: Page): Locator => page.getByRole('dialog', {name: 'Sign in'}),
   goesOn,
-  goesToLichess,
   signsIn,
-  signsOut,
-  signsOutThenGoesToLichess: async (page: Page): Promise<void> => {
-    await account(page).click();
-    await page.getByRole('button', {name: 'Sign out, then go to Lichess'}).click();
-  }
+  signsOut
 };

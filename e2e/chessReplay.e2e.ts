@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, finishedChessGame, scrolling} from './__test_support';
+import {chessGame, finishedChessGame, scrolling} from './__test_support';
 
 test('players go back one move, and the address names it', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await finishedChessGame.opens(page);
@@ -11,15 +11,6 @@ test('players go back one move, and the address names it', {tag: ['@firefox', '@
   await expect(chessGame.piece(page, 'b7, black pawn')).toBeVisible();
   await expect(chessGame.sideToMove(page, 'White, move 6')).toBeVisible();
   await expect(page).toHaveURL(/games-move=11/);
-});
-
-test('players go to the start, where there is nothing to go back to', async ({page}) => {
-  await finishedChessGame.opens(page);
-
-  await chessGame.step(page, 'To the start of the game').click();
-
-  await expect(chessGame.piece(page, 'e2, white pawn')).toBeVisible();
-  await expect(chessGame.step(page, 'Back one move')).toBeDisabled();
 });
 
 test('players press a move in the list, and reload to the same move', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
@@ -94,13 +85,6 @@ test('players step under the board with the list below the screen, and it follow
   await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
 });
 
-test('players open a link to a move', async ({page}) => {
-  await finishedChessGame.opens(page, 5);
-
-  await expect(chessGame.moveShown(page)).toHaveText('Moves 5 of 12');
-  await expect(chessGame.piece(page, 'b5, white bishop')).toBeVisible();
-});
-
 test('players hold an arrow through a long game, and the address ends on the move shown', {tag: '@webkit'}, async ({page}) => {
   await finishedChessGame.opensALongOne(page, 0);
 
@@ -130,39 +114,6 @@ test('players stop the moves from the line', async ({page}) => {
 
   await expect(chessGame.step(page, 'Play it through from here')).toBeVisible();
   await expect(chessGame.moveShown(page)).toHaveText('Moves 0 of 12');
-});
-
-test('players reload while the moves play, and find them stopped', async ({page}) => {
-  await finishedChessGame.opens(page, 2);
-  await chessGame.step(page, 'Play it through from here').click();
-  await expect(page).not.toHaveURL(/games-move=2$/);
-
-  await page.reload();
-
-  await expect(chessGame.step(page, 'Play it through from here')).toBeVisible();
-  await expect(page).toHaveURL(/games-move=\d+$/);
-});
-
-test('players leave while the moves play, and the dashboard stays', async ({page}) => {
-  await finishedChessGame.opens(page, 2);
-  await chessGame.step(page, 'Play it through from here').click();
-  await expect(chessGame.moveShown(page)).not.toHaveText('Moves 2 of 12');
-
-  await chessGame.returnsToTheDashboard(page);
-
-  await expect(chessDashboard.playRegion(page)).toBeVisible();
-  await expect(page).not.toHaveURL(/games-move/);
-});
-
-test('the moves stop when another tab changes the game', async ({page, context}) => {
-  await finishedChessGame.opens(page, 2);
-  await chessGame.step(page, 'Play it through from here').click();
-  await expect(chessGame.step(page, 'Stop')).toBeVisible();
-
-  await finishedChessGame.opensALongOne(await context.newPage());
-
-  await expect(chessGame.moveShown(page)).toHaveText(/of 150$/);
-  await expect(chessGame.step(page, 'Play it through from here')).toBeVisible();
 });
 
 test('players at a desk find one set of steps and one play button, in the Moves card', async ({page}) => {

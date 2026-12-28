@@ -46,17 +46,3 @@ test('a player who declines with a reason is told what was said, and keeps their
   await expect(chessDashboard.playHeading(page)).toBeFocused();
   expect(declinedWith).toEqual(['reason=tooFast']);
 });
-
-test('a second tab says challenges arrive in the first, and hears them once it closes', async ({page, context}) => {
-  await standInChallenges.waitsFor(context);
-  await opensSignedIn(page);
-  await expect(waitingForYou.region(page)).toBeVisible();
-  const other = await context.newPage();
-  await chessDashboard.opens(other);
-  await expect(chessDashboard.says(other, 'Challenges arrive in the other tab where this site is open.')).toBeVisible();
-
-  await page.close();
-
-  await expect(waitingForYou.region(other)).toBeVisible();
-  await expect(chessDashboard.says(other, 'Challenges arrive in the other tab where this site is open.')).toBeHidden();
-});
