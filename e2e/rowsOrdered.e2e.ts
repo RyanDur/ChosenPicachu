@@ -171,6 +171,25 @@ test.describe('the part Order the rows by a measure in the vanilla world, opened
     });
   });
 
+test.describe('the part Order the rows by a measure in the vanilla world, past the part Move a row', {tag: '@desktop'}, () => {
+  test('keeps the ordering when a row on Move a row is lifted and put down without moving', async ({page}) => {
+    const ordered = await openedOnTwoTrades(page, tableWorlds.menuPartInVanilla);
+    await ordered.sortBy('volume', 'descending');
+    await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+    await partFoot(page).link('Previous: 7. Move a row').click();
+    await expect(partsPanel(page).partTitled('Move a row')).toBeVisible();
+    const [rowsMove] = tableWorlds.rowPart.filter(({name}) => name === 'vanilla');
+    const moving = dragSortTable(page, rowsMove.holder(page));
+    const hold = await moving.holdRow(1);
+    await hold.drop();
+
+    await partFoot(page).link('Next: 8. Order the rows by a measure').click();
+
+    await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+  });
+});
+
 test.describe('the part Order the rows by a measure in the react world, past the part Move a row', {tag: '@desktop'}, () => {
   test('orders the rows by the address again after a row on Move a row is carried away and home', async ({page}) => {
     const [react] = tableWorlds.menuPart;

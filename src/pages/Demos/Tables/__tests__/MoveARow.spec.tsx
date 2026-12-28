@@ -126,12 +126,11 @@ describe('the order of the rows, as the address holds it on the part Move a row'
   test('should write nothing when a row is lifted and let go where it was', async () => {
     render(<TestApp at={moveARow} cameFrom={theTables}/>);
     await aggregations.arrived();
+    await aggregations.moveRowByKey(3, '{ArrowUp}');
+    const afterTheMove = await appAddress.movedOnFrom(moveARow);
     const hand = aggregations.handOnGrip(3);
     await hand.press();
     await hand.letGo();
-    await aggregations.moveRowByKey(3, '{ArrowUp}');
-    const afterTheMove = `${moveARow}&demos-rows=minute,fifteen-minutes,five-minutes,hour,session`;
-    await waitFor(() => expect(appAddress.shown()).toBe(afterTheMove));
 
     await appAddress.back();
 

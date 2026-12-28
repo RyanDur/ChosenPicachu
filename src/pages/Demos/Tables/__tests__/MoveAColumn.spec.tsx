@@ -7,6 +7,7 @@ import {listeningFeed, broadcast, tradeFrame} from '@pages/Demos/__test_support/
 import {aggregations, storyBuilt} from '../__test_support';
 
 const moveAColumn = demosAt('tables/column', '?demos-world=react');
+const theTables = demosAt('tables', '?demos-world=react');
 
 describe('the story part 6 builds', () => {
   const theStory = 'The trader can move a column';
@@ -231,7 +232,7 @@ describe('the table part 6 builds', () => {
 
   test('should put the columns back as they were when the reader goes back past a move', async () => {
     tradeHistoryKeepsQuiet();
-    render(<TestApp at={moveAColumn} cameFrom={demosAt('tables', '?demos-world=react')}/>);
+    render(<TestApp at={moveAColumn} cameFrom={theTables}/>);
     await aggregations.arrived();
     await aggregations.moveColumnByKey('buys', '{ArrowRight}');
     await appAddress.movedOnFrom(moveAColumn);
@@ -286,15 +287,18 @@ describe('a column the reader holds in part 6', () => {
     expect(appAddress.shown()).toBe(moveAColumn);
   });
 
-  test('should leave the address as it was when it is let go where it was pressed', async () => {
+  test('should write nothing when it is let go where it was pressed', async () => {
     tradeHistoryKeepsQuiet();
-    render(<TestApp at={moveAColumn}/>);
+    render(<TestApp at={moveAColumn} cameFrom={theTables}/>);
     await aggregations.arrived();
+    await aggregations.moveColumnByKey('trades', '{ArrowRight}');
+    const afterTheMove = await appAddress.movedOnFrom(moveAColumn);
     const hand = aggregations.handOn('trades');
     await hand.press();
-
     await hand.letGo();
 
-    expect(appAddress.shown()).toBe(moveAColumn);
+    await appAddress.back();
+
+    expect(await appAddress.movedOnFrom(afterTheMove)).toBe(moveAColumn);
   });
 });
