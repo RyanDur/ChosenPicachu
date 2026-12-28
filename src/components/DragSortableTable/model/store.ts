@@ -1,6 +1,6 @@
 import {Middleware, store, Store} from '@components/store';
 import {TableAction} from './actions';
-import {TableState, tableState} from './table-state';
+import {TableState, tableState} from './tableState';
 import {tableReducer} from './reducer';
 
 export type TableStore = Store<TableState, TableAction>;

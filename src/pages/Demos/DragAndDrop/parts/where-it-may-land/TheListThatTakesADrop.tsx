@@ -8,7 +8,7 @@ import {FromTheKeyboard} from '../FromTheKeyboard';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
-import {threeItems} from '../three-items';
+import {threeItems} from '../threeItems';
 import {Told} from '../told';
 import dropTargetPath from '../../items/dropTarget.ts?path';
 import hidingListPath from '../../HidingList.tsx?path';

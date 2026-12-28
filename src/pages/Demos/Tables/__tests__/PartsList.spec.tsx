@@ -1,10 +1,10 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {outOfReadingOrder} from '@__test_support/reading-order';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
-import {tableTutorials} from '@pages/Demos/Tables/tutorial-pages';
+import {tableTutorials} from '@pages/Demos/Tables/tutorialPages';
 
 describe('the tables parts list', () => {
   test('should list the three parts that find what the trader asked for, each a link to its page', async () => {

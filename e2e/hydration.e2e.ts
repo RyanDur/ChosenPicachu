@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {foldJourneys} from './__test_support/fold-journeys';
+import {foldJourneys} from './__test_support/foldJourneys';
 import {pages} from './pages';
 import {accordions, scrolling, siteFrame} from './__test_support';
 

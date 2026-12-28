@@ -1,4 +1,4 @@
 export {opening} from './opening';
-export {GalleryPaths} from './GalleryPaths';
-export {renamedChoices} from './renamed-choices';
-export {galleryListing} from './gallery-listing';
+export {GalleryPaths} from './galleryPaths';
+export {renamedChoices} from './renamedChoices';
+export {galleryListing} from './galleryListing';

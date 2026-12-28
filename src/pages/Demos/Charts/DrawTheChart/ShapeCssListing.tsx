@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {AnnotatedListing, InkedLines, listingHeadings, PieceNote} from '../../Recipe';
-import {listingLines} from './listing-lines';
-import {listingNotes} from './listing-notes';
+import {listingLines} from './listingLines';
+import {listingNotes} from './listingNotes';
 
 const {neverChanges} = listingNotes;
 

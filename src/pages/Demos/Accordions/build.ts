@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Line} from '../Recipe';
-import {AccordionProps} from './accordion-props';
+import {AccordionProps} from './accordionProps';
 
 export type Build = {
   readonly Accordion: FC<AccordionProps>;

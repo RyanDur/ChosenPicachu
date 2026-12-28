@@ -1,4 +1,4 @@
-import {AllClosed, Closed, Opened} from './fold-change';
+import {AllClosed, Closed, Opened} from './foldChange';
 
 type OpenFolds = readonly string[];
 

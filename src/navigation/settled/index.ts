@@ -1,3 +1,3 @@
 export {settledIn} from './settledIn';
-export {SettledAt} from './SettledAt';
+export {SettledAt} from './settledAt';
 export {useSettledAt} from './useSettledAt';

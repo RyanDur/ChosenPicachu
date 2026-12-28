@@ -97,7 +97,7 @@ describe('the code of the part Move a row', () => {
       ['Vanilla/table/surveyedTable.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/surveyedTable.ts`],
       ['Vanilla/table/grip.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/grip.ts`],
       ['Vanilla/table/carry.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/carry.ts`],
-      ['Vanilla/Eager.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/Eager.ts`],
+      ['Vanilla/eager.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/eager.ts`],
       ['Vanilla/boot.ts', `${onGitHub}/pages/Demos/Tables/Builds/ArrangedRowsTable/Vanilla/boot.ts`],
       ['Vanilla/keyOfLookbackNamed.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/keyOfLookbackNamed.ts`],
       ['Vanilla/table/rows.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/rows.ts`],

@@ -1,10 +1,10 @@
 import {ChangeEvent, FC, useReducer} from 'react';
 import {classes} from '@components';
-import {AccordionProps} from './accordion-props';
+import {AccordionProps} from './accordionProps';
 import {MeasuredPanel} from './MeasuredPanel';
-import {Closed, foldChange, Opened} from './fold-change';
+import {Closed, foldChange, Opened} from './foldChange';
 import {foldRules} from './foldRules';
-import {OpenFolds} from './OpenFolds';
+import {OpenFolds} from './openFolds';
 import './Accordions.css';
 import './OldWayMotion.css';
 

@@ -5,8 +5,8 @@ import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, dials, feedIsSubscribed} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
-import {stillTable} from '../Builds/__test_support/still-table';
-import {tradePath} from '../Builds/__test_support/trade-path';
+import {stillTable} from '../Builds/__test_support/stillTable';
+import {tradePath} from '../Builds/__test_support/tradePath';
 import {ticked} from '../__test_support/ticked';
 import {storyBuilt, tablesTab} from '@pages/Demos/Tables/__test_support';
 

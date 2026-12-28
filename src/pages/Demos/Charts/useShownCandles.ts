@@ -2,7 +2,7 @@ import {Candle, candles, marketReads, Period, PeriodHistory, periodHistory, peri
 import {useMarketRead} from '../Market/Trading';
 import {usePeriodCandles} from './usePeriodCandles';
 import {useDesk} from './useDesk';
-import {PeriodChartKind} from './chart-kinds';
+import {PeriodChartKind} from './chartKinds';
 
 type ShownCandles = {
   period: Period;

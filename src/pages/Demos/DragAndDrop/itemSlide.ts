@@ -1,5 +1,5 @@
 import {CSSProperties} from 'react';
-import {SlideStarts, slideStarts} from './slide-starts';
+import {SlideStarts, slideStarts} from './slideStarts';
 import {slideClasses} from './slideClasses';
 
 type ItemSlide = {

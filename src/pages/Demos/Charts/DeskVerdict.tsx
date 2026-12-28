@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {chartKinds} from './chart-kinds';
+import {chartKinds} from './chartKinds';
 import {useDesk} from './useDesk';
 
 export const DeskVerdict: FC = () => {

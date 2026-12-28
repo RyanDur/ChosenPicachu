@@ -1,1 +1,1 @@
-export {friendsList} from './friends-list';
+export {friendsList} from './friendsList';

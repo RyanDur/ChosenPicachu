@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {useStoryThisPartBuilds} from './useStoryThisPartBuilds';
-import {storyLines} from './story-lines';
+import {storyLines} from './storyLines';
 import './TablesStories.css';
 
 export const StoryThisPartBuilds: FC = () => {

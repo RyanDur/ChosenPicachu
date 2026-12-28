@@ -4,7 +4,7 @@ const testingLibrary = require('eslint-plugin-testing-library');
 const playwright = require('eslint-plugin-playwright');
 const {classes} = require('./scripts/lint/classes.mjs');
 const {structure} = require('./scripts/lint/structure.mjs');
-const {bareInlineCode} = require('./scripts/lint/inline-code.mjs');
+const {bareInlineCode} = require('./scripts/lint/inlineCode.mjs');
 const {wrap} = require('./scripts/lint/wrap.mjs');
 const {page} = require('./scripts/lint/page.mjs');
 const {modules} = require('./scripts/lint/modules.mjs');
@@ -19,14 +19,14 @@ const readByLocators = 'a journey reads the page through locators and web-first 
 const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
   .map(property => ({property, message: lookInAJourney}));
 const readsWithAReason = [
-  'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/drag-reads.ts', 'e2e/__test_support/dragover-heard.ts',
+  'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/dragReads.ts', 'e2e/__test_support/dragoverHeard.ts',
   'e2e/__test_support/focusRing.ts',
   'e2e/__test_support/frameOf.ts',
   'e2e/__test_support/hydration.ts',
   'e2e/__test_support/keyboard.ts',
   'e2e/__test_support/lists.ts',
   'e2e/__test_support/scrolling.ts',
-  'e2e/__test_support/whole-on-top.ts',
+  'e2e/__test_support/wholeOnTop.ts',
   'e2e/arrival.e2e.ts'
 ];
 

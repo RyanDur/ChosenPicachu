@@ -4,7 +4,7 @@ import {columnShares} from '../../__test_support';
 import {tableActions} from '../actions';
 import {Direction} from '../sorting';
 import {tableReducer} from '../reducer';
-import {tableState} from '../table-state';
+import {tableState} from '../tableState';
 import {arrangements} from '../arrangement';
 import {tableReads} from '../reads';
 

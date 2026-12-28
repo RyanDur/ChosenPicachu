@@ -6,9 +6,9 @@ import {pieMeasures, pieShapes, SideWedge} from '../Pie';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {BoughtAndSold} from './BoughtAndSold';
-import {scriptInTenths} from './script-in-tenths';
-import {listingLines} from './listing-lines';
-import {listingNotes} from './listing-notes';
+import {scriptInTenths} from './scriptInTenths';
+import {listingLines} from './listingLines';
+import {listingNotes} from './listingNotes';
 import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/part-pages';
 import {printed} from './printed';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -201,7 +201,7 @@ export const DrawnPie: FC = () => {
     <HtmlListing/>
     <CssListing/>
     <ResultNote label="Script:">{scriptInTenths}</ResultNote>
-    <WorkingCode paths={['src/pages/Demos/Charts/Pie/pie-shapes.ts', 'src/pages/Demos/Charts/Pie/PieWedges.tsx']}/>
+    <WorkingCode paths={['src/pages/Demos/Charts/Pie/pieShapes.ts', 'src/pages/Demos/Charts/Pie/PieWedges.tsx']}/>
     <output className="paragraph bold">{`Bought is ${totals.bought} of the ${totals.bought + totals.sold} bitcoin traded, so its wedge is ${
       sweep(bought)} degrees of the turn.`}</output>
     <p className="paragraph">The first rotation runs from a half turn back, which hides the half disc, to zero, which

@@ -1,5 +1,5 @@
 import {FC, useContext} from 'react';
-import {StepCount} from './StepCount';
+import {StepCount} from './stepCount';
 
 export const StepTally: FC = () => {
   const steps = useContext(StepCount);

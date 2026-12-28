@@ -2,26 +2,26 @@ import {FC, PropsWithChildren} from 'react';
 import {LineFigure} from './LineFigure';
 import {has} from '@ryandur/sand';
 import {PartItself} from '@pages/Demos/PartItself';
-import {ThePart} from '@pages/Demos/the-part';
+import {ThePart} from '@pages/Demos/thePart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {AnnotatedListing, InkedLines, listingHeadings, PieceNote, WorkingCode} from '../../Recipe';
 import {Exhibit, ResultNote} from '../../Exhibit';
-import {chartsBook} from '../charts-book';
-import {chartKinds} from '../chart-kinds';
-import {chartsBookPlace} from '../place-in-the-book';
+import {chartsBook} from '../chartsBook';
+import {chartKinds} from '../chartKinds';
+import {chartsBookPlace} from '../placeInTheBook';
 import {ChartPartSection} from '../ChartPartSection';
-import {Drawing, handDrawn, PrintedPoint} from './hand-drawn';
+import {Drawing, handDrawn, PrintedPoint} from './handDrawn';
 import {sideOf} from '../sides';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
-import {listingLines} from './listing-lines';
-import {listingNotes} from './listing-notes';
+import {listingLines} from './listingLines';
+import {listingNotes} from './listingNotes';
 import {DrawnCandles} from './DrawnCandles';
 import {DrawnPressure} from './DrawnPressure';
 import {DrawnPie} from './DrawnPie';
-import {drawnCharts} from './drawn-charts';
-import {ChartDrawings} from './chart-drawings';
+import {drawnCharts} from './drawnCharts';
+import {ChartDrawings} from './chartDrawings';
 import {useControls} from '@pages/Demos/Controls';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
@@ -222,7 +222,7 @@ const DrawnByHand: FC = () => {
     <ResultNote label="Script:">a few lines work out every number above from the closes, each time a bucket is
       added. The listing shows what they wrote for the buckets drawn now.</ResultNote>
     <WorkingCode paths={[
-      'src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts',
+      'src/pages/Demos/Charts/DrawTheChart/handDrawn.ts',
       'src/pages/Demos/Charts/DrawTheChart/printed.ts',
       'src/pages/Demos/Charts/sparkline.ts'
     ]}/>

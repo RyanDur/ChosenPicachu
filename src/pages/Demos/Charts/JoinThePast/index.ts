@@ -1,2 +1,2 @@
 export {JoinThePast} from './JoinThePast';
-export {thePast} from './the-past';
+export {thePast} from './thePast';

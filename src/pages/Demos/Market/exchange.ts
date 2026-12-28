@@ -4,10 +4,10 @@ import {unions} from '@components/unions';
 import type {Paints} from '@page';
 import {HTTPError} from '@transport';
 import {coinbase} from './coinbase';
-import {coinbaseHistory} from './coinbase-history';
+import {coinbaseHistory} from './coinbaseHistory';
 import {batchedPerFrame} from './frameBatch';
-import {Period} from './Period';
-import {recentTrades} from './recent-trades';
+import {Period} from './period';
+import {recentTrades} from './recentTrades';
 import {MarketAction, marketActions} from './marketActions';
 import {MarketMiddleware} from './marketStore';
 

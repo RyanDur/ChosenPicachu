@@ -1,4 +1,4 @@
-export {dragSortable} from './Eager';
+export {dragSortable} from './eager';
 export {framedColumns} from './framedColumns';
 export {framedRowOrder} from './framedRowOrder';
 export {framedRows} from './framedRows';

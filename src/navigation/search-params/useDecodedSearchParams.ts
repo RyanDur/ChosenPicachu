@@ -4,8 +4,8 @@ import {maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
-import {addressQuery, Choices} from './address-query';
-import {keepingThePlace} from './keeping-the-place';
+import {addressQuery, Choices} from './addressQuery';
+import {keepingThePlace} from './keepingThePlace';
 
 export type DecodedValues = {[name: string]: string | number};
 

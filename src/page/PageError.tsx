@@ -2,7 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {Paths} from '@navigation';
 import {CarriedLink} from '@navigation/carried-link';
 import {useBannerWhileShown} from '@banners';
-import {closedListings} from './closed-listings';
+import {closedListings} from './closedListings';
 
 const closed = 'This room is closed.';
 

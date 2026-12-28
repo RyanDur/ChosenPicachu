@@ -4,14 +4,14 @@ import {maybe, notEmpty} from '@ryandur/sand';
 import {classes} from '@components';
 import {marketReads, money, periodHistory} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
-import {chartCaption} from '../chart-caption';
+import {chartCaption} from '../chartCaption';
 import {useShownCandles} from '../useShownCandles';
 import {PeriodMenu} from '../PeriodMenu';
 import {sparkline} from '../sparkline';
 import {Axes, axisExtent, ChartAxes} from '../Axes';
 import '../chart-card.css';
 import './PriceChart.css';
-import {chartKinds} from '../chart-kinds';
+import {chartKinds} from '../chartKinds';
 import {ChartHeading} from '../ChartHeading';
 import {priceHeadline} from './priceHeadline';
 

@@ -4,7 +4,7 @@ import {OpenASocket} from './OpenASocket';
 import {JoinThePast} from './JoinThePast';
 import {GroupTradesIntoBuckets} from './GroupTradesIntoBuckets';
 import {TheWorkspace} from './TheWorkspace';
-import {ChartPage, chartsBook} from './charts-book';
+import {ChartPage, chartsBook} from './chartsBook';
 import {useShownPart} from './useShownPart';
 
 const pages: Record<ChartPage, ReactElement> = {

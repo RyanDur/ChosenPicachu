@@ -2,8 +2,8 @@ import {ReactNode} from 'react';
 import {maybe, Maybe} from '@ryandur/sand';
 import {useShownPart} from '../useShownPart';
 import {useShownTutorial} from '../useShownTutorial';
-import {tableTutorials} from '../tutorial-pages';
-import {Example, TableStory, tableStories} from './table-stories';
+import {tableTutorials} from '../tutorialPages';
+import {Example, TableStory, tableStories} from './tableStories';
 
 const storyAt = (page: string): Maybe<TableStory> =>
   maybe(Object.entries(tableStories).find(([name]) => name === page)).map(([, story]) => story);

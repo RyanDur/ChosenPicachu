@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {tableTutorials} from '../tutorial-pages';
+import {tableTutorials} from '../tutorialPages';
 
 export const RowOpening: FC = () => <>
   <p className="paragraph">The trader watches some periods more closely than others and wants those on top. The table

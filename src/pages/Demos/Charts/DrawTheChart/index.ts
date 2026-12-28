@@ -1,11 +1,11 @@
 export {DrawTheChart} from './DrawTheChart';
 export {LineFigure} from './LineFigure';
-export {handDrawn} from './hand-drawn';
-export {ChartDrawings} from './chart-drawings';
-export type {Drawings} from './chart-drawings';
+export {handDrawn} from './handDrawn';
+export {ChartDrawings} from './chartDrawings';
+export type {Drawings} from './chartDrawings';
 export {CandlesFigure} from './CandlesFigure';
 export {PressureFigure} from './PressureFigure';
 export {PieFigure} from './PieFigure';
-export {handDrawnCandles} from './hand-drawn-candles';
-export {handDrawnPressure} from './hand-drawn-pressure';
-export {handDrawnPie} from './hand-drawn-pie';
+export {handDrawnCandles} from './handDrawnCandles';
+export {handDrawnPressure} from './handDrawnPressure';
+export {handDrawnPie} from './handDrawnPie';

@@ -3,16 +3,16 @@ import {PressureFigure} from './PressureFigure';
 import {AnnotatedListing, InkedLines, listingHeadings, PieceNote, WorkingCode} from '../../Recipe';
 import {ResultNote} from '../../Exhibit';
 import {pressureShapes} from '../Pressure';
-import {barDepth} from '../bar-depth';
-import {handDrawnPressure} from './hand-drawn-pressure';
+import {barDepth} from '../barDepth';
+import {handDrawnPressure} from './handDrawnPressure';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {BoughtAndSold} from './BoughtAndSold';
-import {listingLines} from './listing-lines';
-import {listingNotes} from './listing-notes';
+import {listingLines} from './listingLines';
+import {listingNotes} from './listingNotes';
 import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/part-pages';
 import {ShapeCssListing} from './ShapeCssListing';
-import {scriptInTenths} from './script-in-tenths';
+import {scriptInTenths} from './scriptInTenths';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 const {changesWithTheBucket, neverChanges} = listingNotes;
@@ -105,7 +105,7 @@ export const DrawnPressure: FC = () => {
     <HtmlListing/>
     <ShapeCssListing/>
     <ResultNote label="Script:">{scriptInTenths}</ResultNote>
-    <WorkingCode paths={['src/pages/Demos/Charts/Pressure/pressure-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
+    <WorkingCode paths={['src/pages/Demos/Charts/Pressure/pressureShapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
     <output className="paragraph bold">{`The tallest side is ${peak} bitcoin, and it reaches half the height.`}</output>
     <p className="paragraph">A bar is placed by its foot. A bought bar stands on the middle line, so its foot is the
       line. A sold bar hangs from the line, so its foot is the line plus its own height.</p>

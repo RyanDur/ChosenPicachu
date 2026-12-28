@@ -1,5 +1,5 @@
 import {reducers} from '@components/store';
-import {PlainFoldChange} from './plain-fold-change';
+import {PlainFoldChange} from './plainFoldChange';
 
 export type PlainFoldState = {
   readonly foldMarkup?: string;

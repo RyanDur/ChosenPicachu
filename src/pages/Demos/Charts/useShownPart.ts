@@ -1,7 +1,7 @@
 import {ReactElement} from 'react';
 import {useLocation} from 'react-router';
 import {Maybe} from '@ryandur/sand';
-import {ChartPage, chartsBook} from './charts-book';
+import {ChartPage, chartsBook} from './chartsBook';
 
 type ShownChartPart = {
   partOrFirst: (pages: Record<ChartPage, ReactElement>, firstPart: ReactElement) => ReactElement;

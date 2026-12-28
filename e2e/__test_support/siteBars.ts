@@ -2,7 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import type {Box} from './box';
 import {boxOf} from './box';
-import {inTheWindow} from './in-the-window';
+import {inTheWindow} from './inTheWindow';
 
 export type BarsEdge = {readonly side: 'top' | 'bottom'; readonly at: number};
 

@@ -402,7 +402,7 @@ describe('the working code', () => {
   const tally = ['Charts/tally.ts', repository.file('src/pages/Demos/Charts/tally.ts')];
   const shapes = ['Charts/shapes.ts', repository.file('src/pages/Demos/Charts/shapes.ts')];
   const bar = ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')];
-  const bucketPlaces = ['Charts/bucket-places.ts', repository.file('src/pages/Demos/Charts/bucket-places.ts')];
+  const bucketPlaces = ['Charts/bucketPlaces.ts', repository.file('src/pages/Demos/Charts/bucketPlaces.ts')];
 
   test('links the files behind the line’s steps to GitHub', async () => {
     render(<TestApp at={theBucketsPage}/>);
@@ -410,7 +410,7 @@ describe('the working code', () => {
     expect(await groupTradesIntoBuckets.workingCode()).toEqual([
       candles,
       ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')],
-      ['DrawTheChart/hand-drawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts')],
+      ['DrawTheChart/handDrawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/handDrawn.ts')],
       ['DrawTheChart/LineFigure.tsx', repository.file('src/pages/Demos/Charts/DrawTheChart/LineFigure.tsx')]
     ]);
   });
@@ -420,7 +420,7 @@ describe('the working code', () => {
 
     expect(await groupTradesIntoBuckets.workingCode()).toEqual([
       candles,
-      ['Candles/candle-shapes.ts', repository.file('src/pages/Demos/Charts/Candles/candle-shapes.ts')],
+      ['Candles/candleShapes.ts', repository.file('src/pages/Demos/Charts/Candles/candleShapes.ts')],
       bucketPlaces,
       shapes,
       bar,
@@ -435,7 +435,7 @@ describe('the working code', () => {
     expect(await groupTradesIntoBuckets.workingCode()).toEqual([
       candles,
       tally,
-      ['Pressure/pressure-shapes.ts', repository.file('src/pages/Demos/Charts/Pressure/pressure-shapes.ts')],
+      ['Pressure/pressureShapes.ts', repository.file('src/pages/Demos/Charts/Pressure/pressureShapes.ts')],
       ['Pressure/Pressure.tsx', repository.file('src/pages/Demos/Charts/Pressure/Pressure.tsx')],
       bucketPlaces,
       shapes,
@@ -450,7 +450,7 @@ describe('the working code', () => {
     expect(await groupTradesIntoBuckets.workingCode()).toEqual([
       candles,
       tally,
-      ['Pie/pie-shapes.ts', repository.file('src/pages/Demos/Charts/Pie/pie-shapes.ts')],
+      ['Pie/pieShapes.ts', repository.file('src/pages/Demos/Charts/Pie/pieShapes.ts')],
       ['Pie/PieWedges.tsx', repository.file('src/pages/Demos/Charts/Pie/PieWedges.tsx')]
     ]);
   });

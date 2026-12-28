@@ -1,10 +1,10 @@
 import type {Locator, Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {boxOf} from './box';
-import {pointerCarry} from './pointer-carry';
+import {pointerCarry} from './pointerCarry';
 import {finger} from './finger';
 import {assertionPatience} from './patience';
-import {nudgeUntilADragoverIsHeard} from './dragover-heard';
+import {nudgeUntilADragoverIsHeard} from './dragoverHeard';
 import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
 import type {Point} from './point';
 import {middleOf} from './middleOf';

@@ -2,7 +2,7 @@ import {actions} from '@components/store';
 import {Maybe} from '@ryandur/sand';
 import {Direction} from './sorting';
 import {ColumnWidths, Grip} from './shares';
-import {Carry, ColumnShove, PointerAt, RowShove, Settling} from './table-state';
+import {Carry, ColumnShove, PointerAt, RowShove, Settling} from './tableState';
 import {Moving} from './travel';
 import {PixelSizes} from './survey';
 import {Grab} from './lift';

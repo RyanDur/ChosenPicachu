@@ -4,9 +4,9 @@ import {Maybe} from '@ryandur/sand';
 import {Header, PageError} from '@page';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {DemosPage} from './DemosPage';
-import {ShownTopic} from './shown-topic';
+import {ShownTopic} from './shownTopic';
 import {Trading} from './Market/Trading';
-import {Demo, demoPages} from './demo-pages';
+import {Demo, demoPages} from './demoPages';
 import {MovesOn} from './MovesOn';
 
 type AddressedDemo = {

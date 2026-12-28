@@ -1,6 +1,6 @@
 import {CSSProperties} from 'react';
 import {has, maybe, Maybe, not} from '@ryandur/sand';
-import {ColumnShove, RowShove, Settling} from './table-state';
+import {ColumnShove, RowShove, Settling} from './tableState';
 import {Drift} from './travel';
 
 const pixels = (length: number): `${number}px` => `${length}px`;

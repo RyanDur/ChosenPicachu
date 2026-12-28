@@ -6,7 +6,7 @@ const {loadEnv} = require('vite');
 const {rolldown} = require('rolldown');
 const {usersServer} = require('./src/pages/Users/usersServer.ts');
 const {practiceDrawings} = require('./src/pages/Practice/drawings/practiceDrawings.ts');
-const {forTheSiteBrowsers} = require('./scripts/frame-css.cjs');
+const {forTheSiteBrowsers} = require('./scripts/frameCss.cjs');
 const {customMedia} = require('./scripts/customMedia.mjs');
 const react = require('@vitejs/plugin-react').default;
 const svgr = require('vite-plugin-svgr');
@@ -269,7 +269,7 @@ module.exports = defineConfig(({mode}) => ({
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: ['./test-setup.ts'],
+    setupFiles: ['./testSetup.ts'],
     slowTestThreshold: 200,
     // dates format in the runner's own zone, so every spec reads one zone unless it stubs another
     env: {TZ: 'UTC'},

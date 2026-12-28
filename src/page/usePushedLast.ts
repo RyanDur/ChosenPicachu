@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {PushedLast} from './PushedLast';
+import {PushedLast} from './pushedLast';
 
 export const usePushedLast = (): boolean => useContext(PushedLast);

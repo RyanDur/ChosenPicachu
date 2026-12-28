@@ -5,7 +5,7 @@ import {Exhibit, ResultNote} from '../Exhibit';
 import '../LittleWindow.css';
 import './DragExhibit.css';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {dragSortBook} from './drag-sort-book';
+import {dragSortBook} from './dragSortBook';
 import hideItemPath from './items/HideItem.tsx?path';
 
 const keyboardPart = dragSortBook.theSameMovesFromTheKeyboard;

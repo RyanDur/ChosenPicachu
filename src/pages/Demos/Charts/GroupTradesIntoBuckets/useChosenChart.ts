@@ -1,6 +1,6 @@
 import {ChartKind} from '../../ReaderSettings';
 import {useControls} from '../../Controls';
-import {chartKinds} from '../chart-kinds';
+import {chartKinds} from '../chartKinds';
 
 type ChosenChart = {
   pick: <Picked>(byChart: Record<ChartKind, () => Picked>) => Picked;

@@ -3,7 +3,7 @@ import {mkdirSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {empty, maybe, not} from '@ryandur/sand';
-import {recordedAddress} from './recorded-address.mjs';
+import {recordedAddress} from './recordedAddress.mjs';
 
 const site = 'https://ryandur.github.io/ChosenPicachu/';
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');

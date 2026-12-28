@@ -4,13 +4,13 @@ import {FC, PropsWithChildren, useId} from 'react';
 import {classes} from '@components';
 import {liveTrades, marketReads} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
-import {pieShapes} from './pie-shapes';
+import {pieShapes} from './pieShapes';
 import {PieWedges} from './PieWedges';
-import {ShapedPie} from './ShapedPie';
+import {ShapedPie} from './shapedPie';
 import '../chart-card.css';
 import './Pie.css';
 import {sideOf} from '../sides';
-import {chartKinds} from '../chart-kinds';
+import {chartKinds} from '../chartKinds';
 import {ChartHeading} from '../ChartHeading';
 
 export const Pie: FC<PropsWithChildren> = ({children}) => {

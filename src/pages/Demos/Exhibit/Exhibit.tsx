@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useContext, useId} from 'react';
-import {ExhibitRank} from './ExhibitRank';
+import {ExhibitRank} from './exhibitRank';
 import './Exhibit.css';
 
 type ExhibitKind = 'Exhibit' | 'Sketch';

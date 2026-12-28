@@ -263,7 +263,7 @@ export const StructurePractice: FC = () =>
         an id, such as a label’s <code className="monospaced">for</code>, must name an element that exists.
       </li>
       <li className="paragraph"><a className="signpost"
-        href={repository.file('src/__test_support/reading-order.ts')}><code
+        href={repository.file('src/__test_support/readingOrder.ts')}><code
           className="monospaced">outOfReadingOrder</code></a> takes a list of elements in the order a reader should meet
         them and returns any that come earlier in the document than the one before; the Home, Record, Practice and
         Demos specs call it wherever an order is a claim.

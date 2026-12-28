@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {useControls} from '../../Controls';
-import {madeUpFeed} from './made-up-feed';
+import {madeUpFeed} from './madeUpFeed';
 import {useFeed} from './useFeed';
 
 export const FeedLog: FC = () => {

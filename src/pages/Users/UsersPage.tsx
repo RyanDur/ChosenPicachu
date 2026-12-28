@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Paths} from '@navigation';
-import {addingLeaves} from './adding-leaves';
+import {addingLeaves} from './addingLeaves';
 import {UsersTable} from './UsersTable';
 import {UsersProvider} from './UsersProvider';
 import {UserInformation} from './UserInformation';

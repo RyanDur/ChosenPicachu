@@ -1,5 +1,5 @@
 import {tableFrameState} from '../tableFrameState';
-import {tableFrameChange} from '../table-frame-change';
+import {tableFrameChange} from '../tableFrameChange';
 
 const frame = document.createElement('iframe');
 const firstBody = document.createElement('body');

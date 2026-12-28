@@ -7,7 +7,7 @@ import {
   Carry,
   TableState,
   tableState
-} from './table-state';
+} from './tableState';
 
 export type TableReducer = Reducer<TableState, Foreign>;
 

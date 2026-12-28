@@ -10,7 +10,7 @@ import {opening} from '@pages/Gallery';
 import {addingLeaves} from '@pages/Users';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {siteNav} from './siteNav';
-import {PageUnknown} from './PageUnknown';
+import {PageUnknown} from './pageUnknown';
 
 type PathLinkProps = PropsWithChildren<{
   readonly id: string;

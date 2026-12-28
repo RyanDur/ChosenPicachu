@@ -1,1 +1,1 @@
-export {homeListing} from './home-listing';
+export {homeListing} from './homeListing';

@@ -81,7 +81,7 @@ describe('drawing the pressure', () => {
     render(<TestApp at={thePressurePage}/>);
 
     expect(await drawThePressure.workingCode()).toEqual([
-      ['Pressure/pressure-shapes.ts', repository.file('src/pages/Demos/Charts/Pressure/pressure-shapes.ts')],
+      ['Pressure/pressureShapes.ts', repository.file('src/pages/Demos/Charts/Pressure/pressureShapes.ts')],
       ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')]
     ]);
   });

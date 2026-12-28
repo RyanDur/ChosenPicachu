@@ -5,9 +5,9 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {gzipSync} from 'node:zlib';
 import {is, maybe, not} from '@ryandur/sand';
 import {WebSocketServer} from 'ws';
-import {pageLoading} from '../page-loading.mjs';
-import {recordedAddress} from './recorded-address.mjs';
-import {stageEnvironment} from './stage-environment.mjs';
+import {pageLoading} from '../pageLoading.mjs';
+import {recordedAddress} from './recordedAddress.mjs';
+import {stageEnvironment} from './stageEnvironment.mjs';
 
 const port = Number(maybe(process.env.STAGE_PORT).orElse(4517));
 const here = dirname(fileURLToPath(import.meta.url));

@@ -3,10 +3,10 @@ import {Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {ChartKind} from '../ReaderSettings';
 import {retiring} from '../retiring';
 import type {Mover} from '../movers';
-import {chartKinds} from './chart-kinds';
-import {chartsBook} from './charts-book';
-import {firstPart} from './first-part';
-import {oldChartPages} from './old-chart-pages';
+import {chartKinds} from './chartKinds';
+import {chartsBook} from './chartsBook';
+import {firstPart} from './firstPart';
+import {oldChartPages} from './oldChartPages';
 
 const oldDeskName = 'charts';
 

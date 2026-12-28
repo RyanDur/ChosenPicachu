@@ -1,1 +1,1 @@
-export {dragSortListed} from './drag-sort-listed';
+export {dragSortListed} from './dragSortListed';

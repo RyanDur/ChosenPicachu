@@ -63,8 +63,8 @@ describe('the request, written', () => {
     render(<TestApp at={writtenAlone}/>);
 
     expect(await joinThePast.workingCode()).toEqual([
-      ['Market/coinbase-history.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbase-history.ts'],
+      ['Market/coinbaseHistory.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbaseHistory.ts'],
       ['Market/historyWithTypeScriptAlone.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/historyWithTypeScriptAlone.ts'],
       ['transport/refusals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/refusals.ts'],

@@ -123,7 +123,7 @@ describe('the code of the part Order the rows by a measure', () => {
       ['Market/marketReads.ts', `${onGitHub}/pages/Demos/Market/marketReads.ts`],
       ['Vanilla/table/menus.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/menus.ts`],
       ['Vanilla/ordering/orderingBoot.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/ordering/orderingBoot.ts`],
-      ['Vanilla/Eager.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/Eager.ts`],
+      ['Vanilla/eager.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/eager.ts`],
       ['Vanilla/table/rows.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/rows.ts`],
       ['Vanilla/ordering/framedOrdering.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/ordering/framedOrdering.ts`],
       ['Tables/orderedByMessage.ts', `${onGitHub}/pages/Demos/Tables/orderedByMessage.ts`],

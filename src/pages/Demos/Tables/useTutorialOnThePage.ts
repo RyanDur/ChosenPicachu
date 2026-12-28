@@ -1,5 +1,5 @@
 import {ReactElement} from 'react';
-import {Tutorial} from './tutorial-pages';
+import {Tutorial} from './tutorialPages';
 import {useShownTutorial} from './useShownTutorial';
 
 export type TutorialOnThePage = {

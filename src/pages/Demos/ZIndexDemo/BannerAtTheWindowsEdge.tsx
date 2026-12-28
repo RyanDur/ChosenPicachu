@@ -8,7 +8,7 @@ import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ResultLine, ResultNote} from '../Exhibit';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {theBrowsersOwnRule} from './the-browsers-own-rule';
+import {theBrowsersOwnRule} from './theBrowsersOwnRule';
 import {EdgeBanner, edgeBanners, Travel} from './edgeBanners';
 import {edgeBannerChange} from './edgeBannerChange';
 import sheet from './BannerAtTheWindowsEdge.css?sample';

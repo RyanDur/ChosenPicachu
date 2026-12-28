@@ -1,5 +1,5 @@
 import {millisecondsInHour, millisecondsInMinute} from 'date-fns/constants';
-import {Period} from '../Period';
+import {Period} from '../period';
 import {periods} from '../periods';
 
 const minutesFrom = (count: number, from: number): {openedAt: number}[] =>

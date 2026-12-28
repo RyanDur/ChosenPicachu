@@ -1,4 +1,4 @@
-import {Minute} from './the-past';
+import {Minute} from './thePast';
 
 export const minuteLook: Record<Minute['kind'], string> = {
   fetched: 'hairline-outline',

@@ -1,3 +1,3 @@
-export {addingLeaves} from './adding-leaves';
-export {renamedChoices} from './renamed-choices';
-export {usersListing} from './users-listing';
+export {addingLeaves} from './addingLeaves';
+export {renamedChoices} from './renamedChoices';
+export {usersListing} from './usersListing';

@@ -1,6 +1,6 @@
 import {isInaccessible, render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {outOfReadingOrder} from '@__test_support/reading-order';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {demosAt, partsIndex} from '@pages/Demos/__test_support';
 
 const filledMarkMeans = 'A filled mark means the part uses that language.';

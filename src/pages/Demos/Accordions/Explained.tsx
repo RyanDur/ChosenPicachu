@@ -12,7 +12,7 @@ import {ExclusiveHtmlAloneAccordion} from './ExclusiveHtmlAlone';
 import {accordionParts} from './part-pages';
 import {PageWithParts} from '../PageWithParts';
 import {FoldTypeDial} from './FoldTypeDial';
-import {tabHeadings} from './tab-headings';
+import {tabHeadings} from './tabHeadings';
 import '../Runs.css';
 import './Explained.css';
 

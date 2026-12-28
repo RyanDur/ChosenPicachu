@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/part-pages';
-import {outOfReadingOrder} from '@__test_support/reading-order';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';

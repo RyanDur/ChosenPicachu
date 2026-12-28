@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useContext} from 'react';
-import {StepHeadingId} from './StepHeadingId';
+import {StepHeadingId} from './stepHeadingId';
 import '../Recipe.css';
 
 type Props = PropsWithChildren<{

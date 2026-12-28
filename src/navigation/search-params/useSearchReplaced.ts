@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
 import {useLocation, useNavigate} from 'react-router';
-import {keepingThePlace} from './keeping-the-place';
+import {keepingThePlace} from './keepingThePlace';
 
 export const useSearchReplaced = (replacing: boolean, search: string): void => {
   const {pathname, hash} = useLocation();

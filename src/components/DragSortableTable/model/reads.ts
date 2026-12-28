@@ -1,7 +1,7 @@
 import {Report} from './report';
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {shares} from './shares';
-import {TableColumn, ColumnDrag, ColumnShove, Labeled, Traces, RowDrag, RowShove, Settling, TableView, tableState} from './table-state';
+import {TableColumn, ColumnDrag, ColumnShove, Labeled, Traces, RowDrag, RowShove, Settling, TableView, tableState} from './tableState';
 import {survey} from './survey';
 import {Drift} from './travel';
 

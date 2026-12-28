@@ -1,4 +1,4 @@
-import {Paths} from './Paths';
+import {Paths} from './paths';
 
 export const repository = {
   file: (path: string): string => `${Paths.repo}/blob/main/${path}`,

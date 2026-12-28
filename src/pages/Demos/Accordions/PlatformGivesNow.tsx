@@ -1,11 +1,11 @@
 import {FC} from 'react';
 import {useControls} from '../Controls';
 import {carve, lines, Mdn, Snippet} from '../Recipe';
-import {dealtFolds} from './dealt-folds';
+import {dealtFolds} from './dealtFolds';
 import {OneJobTwoWays, SizedToTheText, ThreeBecomeTwo} from './Diagrams';
-import {foldInput} from './fold-input';
+import {foldInput} from './foldInput';
 import {PlatformExhibit} from './PlatformExhibit';
-import {platformBuilds} from './platform-builds';
+import {platformBuilds} from './platformBuilds';
 import {RemembersTheFoldLink} from './RemembersTheFoldLink';
 import {customPropertiesTaughtAt} from './part-pages';
 import {DemoLink} from '@pages/Demos/DemoLink';

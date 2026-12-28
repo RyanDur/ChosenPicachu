@@ -3,7 +3,7 @@ import {useControls} from '../../Controls';
 import {ResultNote} from '../../Exhibit';
 import {useFeed} from '../OpenASocket';
 import {RequestWritten} from '../../ReaderSettings';
-import {thePast} from './the-past';
+import {thePast} from './thePast';
 
 const fetchedSays = (arrived: number, requestWritten: RequestWritten): string => {
   const {fetchedCount, liveCount, meetAt} = thePast.joined('fetched', requestWritten, arrived);

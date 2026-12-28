@@ -1,6 +1,6 @@
 import {maybe, not} from '@ryandur/sand';
 import {measures, shares, tableActions, tableState} from '@components/DragSortableTable/model';
-import {MountedTable, mountedTable} from './table-state';
+import {MountedTable, mountedTable} from './tableState';
 import {measuredTable} from './measuredTable';
 
 type Resizing = Pick<MountedTable, 'table' | 'store' | 'order'>;

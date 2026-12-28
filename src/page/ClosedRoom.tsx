@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {closedListings} from './closed-listings';
+import {closedListings} from './closedListings';
 import {Header} from './Header';
 import {PageError} from './PageError';
 

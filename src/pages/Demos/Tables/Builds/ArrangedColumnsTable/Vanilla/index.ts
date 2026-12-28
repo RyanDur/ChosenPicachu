@@ -1,1 +1,1 @@
-export {arrangedColumnsFrame} from './arranged-columns-frame';
+export {arrangedColumnsFrame} from './arrangedColumnsFrame';

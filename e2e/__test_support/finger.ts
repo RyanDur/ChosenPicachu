@@ -1,7 +1,7 @@
 import {maybe, not} from '@ryandur/sand';
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
-import {dragReads} from './drag-reads';
+import {dragReads} from './dragReads';
 import {assertionPatience} from './patience';
 import {scrolling} from './scrolling';
 

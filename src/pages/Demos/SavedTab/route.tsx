@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {TabAddresses, ToSavedTab} from '@page';
-import {demoPages} from '../demo-pages';
-import {demoTab} from '../demo-tab';
+import {demoPages} from '../demoPages';
+import {demoTab} from '../demoTab';
 
 const addresses = {
   of: (tab: string): string => demoTab.address(demoTab.topicOf(tab)),

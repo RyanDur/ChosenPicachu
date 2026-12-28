@@ -82,7 +82,7 @@ describe('the Structure practice tab', () => {
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linkUnder('The styles-off test', 'outOfReadingOrder'))
-      .toHaveAttribute('href', repository.file('src/__test_support/reading-order.ts'));
+      .toHaveAttribute('href', repository.file('src/__test_support/readingOrder.ts'));
   });
 
   test('should send the quotation of stylelint’s message on an obsolete element to stylelint.config.cjs', async () => {

@@ -3,7 +3,7 @@ import {WorkingCode} from '../../Recipe';
 import {useControls} from '../../Controls';
 import {RequestWritten} from '../../ReaderSettings';
 import candlesPath from '../../Market/candles.ts?path';
-import historyPath from '../../Market/coinbase-history.ts?path';
+import historyPath from '../../Market/coinbaseHistory.ts?path';
 import exchangePath from '../../Market/exchange.ts?path';
 import historyWithTypeScriptAlonePath from '../../Market/historyWithTypeScriptAlone.ts?path';
 import periodsPath from '../../Market/periods.ts?path';

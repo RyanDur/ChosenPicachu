@@ -7,7 +7,7 @@ import {
   secondsInMinute
 } from 'date-fns/constants';
 import {maybe} from '@ryandur/sand';
-import {Period} from './Period';
+import {Period} from './period';
 
 type Lengths = {
   readonly bucketSeconds: number;

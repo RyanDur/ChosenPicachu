@@ -3,7 +3,7 @@ import {startOfDay} from 'date-fns';
 import {AvatarGenerator} from 'random-avatar-generator';
 import {Address, NewUser, Person, User} from '@pages/Users/profile';
 import {fibs} from '@components/fibs';
-import {fakePeople} from './fake-people';
+import {fakePeople} from './fakePeople';
 
 const draws = fibs.shared;
 

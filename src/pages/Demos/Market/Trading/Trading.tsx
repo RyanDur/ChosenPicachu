@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useSyncExternalStore} from 'react';
 import {useExchange} from './useExchange';
-import {MarketContext} from './MarketContext';
+import {MarketContext} from './marketContext';
 import {marketSlice} from '../marketSlice';
 
 export const Trading: FC<PropsWithChildren> = ({children}) => {

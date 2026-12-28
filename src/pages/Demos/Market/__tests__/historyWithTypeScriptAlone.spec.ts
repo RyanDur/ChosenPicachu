@@ -5,7 +5,7 @@ import {Candle} from '../candles';
 import {FeedTrouble} from '../exchange';
 import {MarketAction, marketActions} from '../marketActions';
 import {historyWithTypeScriptAlone} from '../historyWithTypeScriptAlone';
-import {Period} from '../Period';
+import {Period} from '../period';
 
 const candlesAt = `${HISTORY}/products/BTC-USD/candles`;
 const historyAnswers = (answer: () => Response): void => {

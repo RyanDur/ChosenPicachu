@@ -3,7 +3,7 @@ import {appAddress} from '@__test_support/address';
 import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {homePage} from '@pages/Home/__test_support/home';
-import {outOfReadingOrder} from '@__test_support/reading-order';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 
 describe('the home page', () => {
   beforeEach(async () => {

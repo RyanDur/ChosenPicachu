@@ -1,5 +1,5 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
-import {EventsSent, eventsSent} from './events-sent';
+import {EventsSent, eventsSent} from './eventsSent';
 import {MovesBy, ThreeItemsBehavior, whatTheListDoes} from './ThreeItemsBehavior';
 
 export type AtTheDrop = {readonly readPayload: () => string; readonly sent: EventsSent};

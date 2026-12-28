@@ -6,7 +6,7 @@ import periodMenuPath from './PeriodMenu.tsx?path';
 import chartDeskPath from './ChartDesk.tsx?path';
 import useChartTravelPath from './useChartTravel.ts?path';
 import axisExtentPath from './Axes/axisExtent.ts?path';
-import chartAxesPath from './Axes/ChartAxes.ts?path';
+import chartAxesPath from './Axes/chartAxes.ts?path';
 import useChartAxesPath from './Axes/useChartAxes.ts?path';
 import axesPath from './Axes/Axes.tsx?path';
 import axesCssPath from './Axes/Axes.css?path';

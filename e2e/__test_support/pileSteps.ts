@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import type {Box} from './box';
-import {drawingReads} from './drawing-reads';
+import {drawingReads} from './drawingReads';
 import {pileCards, type Card} from './pileCards';
 import {pillSwitch} from './pills';
 import {siteFrame} from './site';

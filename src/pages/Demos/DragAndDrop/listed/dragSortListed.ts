@@ -1,0 +1,11 @@
+import {PartsEntry, PartsGroup} from '../../partsListed';
+import {dragSortBook, DragSortGroup, DragSortPart} from '../dragSortBook';
+
+const listed = ({name, says, address}: DragSortPart): PartsEntry => ({to: address, name, says, languages: []});
+
+const groups: readonly DragSortGroup[] = [...new Set(dragSortBook.all.map(({group}) => group))];
+
+export const dragSortListed: readonly PartsGroup[] = groups.map(label => ({
+  label,
+  entries: dragSortBook.all.filter(({group}) => group === label).map(listed)
+}));

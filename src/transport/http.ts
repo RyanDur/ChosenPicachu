@@ -1,5 +1,5 @@
 import {asyncFailure, asyncResult, asyncSuccess, Maybe, maybe, nothing, requesting, Result} from '@ryandur/sand';
-import {HTTPError} from './HTTPError';
+import {HTTPError} from './httpError';
 import {refusals} from './refusals';
 
 export type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';

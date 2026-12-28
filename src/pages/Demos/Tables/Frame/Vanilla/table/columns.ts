@@ -1,6 +1,6 @@
 import {maybe} from '@ryandur/sand';
 import {survey} from '@components/DragSortableTable/model';
-import {MountedTable, mountedTable} from './table-state';
+import {MountedTable, mountedTable} from './tableState';
 import {orders} from './orders';
 import {keepingFocus} from './focus';
 import {columnWidths} from './resize';

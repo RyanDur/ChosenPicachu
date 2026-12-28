@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {FramedTableTold} from './framed-table-told';
+import {FramedTableTold} from './framedTableTold';
 
 export const useFramedTableTold = (): FramedTableTold => useContext(FramedTableTold);

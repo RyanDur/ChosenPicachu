@@ -7,7 +7,7 @@ import {numberPressedMessage} from '../../../numberPressedMessage';
 import {numberSaidMessage} from '../../../numberSaidMessage';
 import {Pressing} from '../../../numberCells';
 import {marketRefusal} from '../..';
-import {Snapshot} from '../table-snapshot';
+import {Snapshot} from '../tableSnapshot';
 import {marketFill} from './fill';
 import {pressedCells} from './pressedCells';
 import {ShownNumbers, ShownNumbersAction, shownNumbers} from './shownNumbers';

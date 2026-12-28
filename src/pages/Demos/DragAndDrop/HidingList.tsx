@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren, useReducer} from 'react';
 import {classes} from '@components';
-import {dragSort} from './drag-sort';
-import {dragSortChange} from './drag-sort-change';
-import {dragSorting} from './drag-sorting';
+import {dragSort} from './dragSort';
+import {dragSortChange} from './dragSortChange';
+import {dragSorting} from './dragSorting';
 import {crossing} from './crossing';
 import {itemSlide} from './itemSlide';
 import {dropTarget, HideItem} from './items';

@@ -5,14 +5,14 @@ import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {dragSortBook} from '../../drag-sort-book';
+import {dragSortBook} from '../../dragSortBook';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
-import {threeItems} from '../three-items';
+import {threeItems} from '../threeItems';
 import {Told} from '../told';
 import {FromTheKeyboard} from '../FromTheKeyboard';
-import dragSortPath from '../../drag-sort.ts?path';
+import dragSortPath from '../../dragSort.ts?path';
 
 const theDrop = ['ignored', 'moves'] as const;
 

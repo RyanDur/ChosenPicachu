@@ -6,8 +6,8 @@ import {demoPage, demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__
 import {contextInside, stackingPile, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 import {site} from '@pages/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
-import {outOfReadingOrder} from '@__test_support/reading-order';
-import {headingsOver} from '@__test_support/headings-over';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {headingsOver} from '@__test_support/headingsOver';
 
 const thirdOnTop = 'z-index/why-third-is-on-top';
 

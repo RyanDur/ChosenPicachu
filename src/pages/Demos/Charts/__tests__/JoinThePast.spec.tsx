@@ -315,8 +315,8 @@ describe('the listing of the fetch and the join', () => {
 
     expect(await joinThePast.workingCode()).toEqual([
       ['Market/candles.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/candles.ts'],
-      ['Market/coinbase-history.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbase-history.ts'],
+      ['Market/coinbaseHistory.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbaseHistory.ts'],
       ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
       ['transport/http.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/http.ts'],
       ['transport/refusals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/refusals.ts'],

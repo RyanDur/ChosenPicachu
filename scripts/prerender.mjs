@@ -1,7 +1,7 @@
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {pageLoading} from './page-loading.mjs';
+import {pageLoading} from './pageLoading.mjs';
 
 const base = '/ChosenPicachu/';
 const client = 'build/client';

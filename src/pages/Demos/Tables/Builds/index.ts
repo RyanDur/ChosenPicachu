@@ -1,2 +1,2 @@
-export {marketRefusal} from './market-refusal';
-export {tradePathSaid} from './trade-path-said';
+export {marketRefusal} from './marketRefusal';
+export {tradePathSaid} from './tradePathSaid';

@@ -4,11 +4,11 @@ import {notEmpty} from '@ryandur/sand';
 import {liveTrades, marketReads, money, periods} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
 import {Axes, axisExtent, ChartAxes} from '../Axes';
-import {pressureShapes} from './pressure-shapes';
+import {pressureShapes} from './pressureShapes';
 import {PressureBars} from './PressureBars';
-import {ShapedPressure} from './ShapedPressure';
+import {ShapedPressure} from './shapedPressure';
 import '../chart-card.css';
-import {chartKinds} from '../chart-kinds';
+import {chartKinds} from '../chartKinds';
 import {ChartHeading} from '../ChartHeading';
 import {useDesk} from '../useDesk';
 

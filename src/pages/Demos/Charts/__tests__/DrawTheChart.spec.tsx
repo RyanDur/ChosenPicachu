@@ -146,7 +146,7 @@ describe('the drawing’s listings', () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
     expect(await drawTheChart.workingCode()).toEqual([
-      ['DrawTheChart/hand-drawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts')],
+      ['DrawTheChart/handDrawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/handDrawn.ts')],
       ['DrawTheChart/printed.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/printed.ts')],
       ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')]
     ]);

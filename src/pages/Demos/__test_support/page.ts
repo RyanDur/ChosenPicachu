@@ -1,8 +1,8 @@
 import userEvent from '@testing-library/user-event';
 import {is, maybe, not} from '@ryandur/sand';
 import {isInaccessible, screen, within} from '@testing-library/react';
-import {DemoTopics} from '@pages/Demos/demo-topics';
-import {demoTab} from '@pages/Demos/demo-tab';
+import {DemoTopics} from '@pages/Demos/demoTopics';
+import {demoTab} from '@pages/Demos/demoTab';
 
 const untilTheTabMounts = {timeout: 5000};
 

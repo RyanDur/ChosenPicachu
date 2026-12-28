@@ -1,0 +1,10 @@
+import {dragExhibit} from './dragExhibit';
+
+const {choose, resultLine, ...exhibit} = dragExhibit<'refuse the drop' | 'accept the drop', 'The drop handler:'>({
+  part: 'Where it may land',
+  exhibit: 'The list that takes a drop',
+  verdict: 'what letting go does',
+  how: 'how the browser treats the drop'
+});
+
+export const whereItMayLand = {...exhibit, theItems: choose, dropHandler: () => resultLine('The drop handler:')};

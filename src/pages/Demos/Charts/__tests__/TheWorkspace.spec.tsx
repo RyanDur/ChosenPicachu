@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
-import {outOfReadingOrder} from '@__test_support/reading-order';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
@@ -27,7 +27,7 @@ describe('the workspace part', () => {
       ['Charts/ChartDesk.tsx', repository.file('src/pages/Demos/Charts/ChartDesk.tsx')],
       ['Charts/useChartTravel.ts', repository.file('src/pages/Demos/Charts/useChartTravel.ts')],
       ['Axes/axisExtent.ts', repository.file('src/pages/Demos/Charts/Axes/axisExtent.ts')],
-      ['Axes/ChartAxes.ts', repository.file('src/pages/Demos/Charts/Axes/ChartAxes.ts')],
+      ['Axes/chartAxes.ts', repository.file('src/pages/Demos/Charts/Axes/chartAxes.ts')],
       ['Axes/useChartAxes.ts', repository.file('src/pages/Demos/Charts/Axes/useChartAxes.ts')],
       ['Axes/Axes.tsx', repository.file('src/pages/Demos/Charts/Axes/Axes.tsx')],
       ['Axes/Axes.css', repository.file('src/pages/Demos/Charts/Axes/Axes.css')],

@@ -3,7 +3,7 @@ import {tableParts} from '@pages/Demos/Tables';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote} from '../../Recipe';
 import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
-import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
+import liveTradesSource from '@pages/Demos/Market/liveTrades.ts?sample';
 import frameBatchSource from '@pages/Demos/Market/frameBatch.ts?sample';
 import {pieceRuns} from '../pieceRuns';
 import {heldTradesHeadingId} from './heldTradesHeadingId';

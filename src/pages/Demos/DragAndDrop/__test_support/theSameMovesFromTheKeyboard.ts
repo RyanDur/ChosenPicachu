@@ -1,6 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {dragExhibit} from './drag-exhibit';
+import {dragExhibit} from './dragExhibit';
 
 type Result = 'What a screen reader hears:' | 'The grip and the pointer:';
 

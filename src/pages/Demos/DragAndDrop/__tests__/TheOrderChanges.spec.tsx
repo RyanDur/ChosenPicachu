@@ -164,7 +164,7 @@ describe('the drop that moves an item', () => {
     render(<TestApp at={demosAt(theOrderChangesAt)}/>);
 
     expect(await theOrderChanges.workingCode()).toEqual([
-      ['DragAndDrop/drag-sort.ts', repository.file('src/pages/Demos/DragAndDrop/drag-sort.ts')]
+      ['DragAndDrop/dragSort.ts', repository.file('src/pages/Demos/DragAndDrop/dragSort.ts')]
     ]);
   });
 

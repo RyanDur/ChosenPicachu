@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Arrow, Diagram, Part} from '../../Recipe/Drawing';
 import {useControls} from '../../Controls';
-import {foldInput} from '../fold-input';
+import {foldInput} from '../foldInput';
 
 export const OneJobTwoWays: FC = () => {
   const input = foldInput.of(useControls().foldType);

@@ -1,3 +1,3 @@
 export {Axes} from './Axes';
-export {ChartAxes} from './ChartAxes';
+export {ChartAxes} from './chartAxes';
 export {axisExtent} from './axisExtent';

@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote} from '../../Recipe';
 import periodSource from '@pages/Demos/Market/periods.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook} from '../charts-book';
+import {chartsBook} from '../chartsBook';
 import {pieceRuns} from '../pieceRuns';
 import {periodsToldHeadingId} from '../periodsToldHeadingId';
 

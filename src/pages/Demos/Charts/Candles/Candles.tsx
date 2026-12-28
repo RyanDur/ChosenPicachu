@@ -1,17 +1,17 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useId} from 'react';
 import {money, periodHistory} from '../../Market';
-import {candleShapes} from './candle-shapes';
-import {chartCaption} from '../chart-caption';
+import {candleShapes} from './candleShapes';
+import {chartCaption} from '../chartCaption';
 import {useShownCandles} from '../useShownCandles';
 import {PeriodMenu} from '../PeriodMenu';
 import {Axes, axisExtent, ChartAxes} from '../Axes';
 import '../chart-card.css';
 import './Candles.css';
-import {chartKinds} from '../chart-kinds';
+import {chartKinds} from '../chartKinds';
 import {ChartHeading} from '../ChartHeading';
 import {Candlesticks} from './Candlesticks';
-import {ShapedCandles} from './ShapedCandles';
+import {ShapedCandles} from './shapedCandles';
 
 const CHART_WIDTH = 240;
 const CANDLE_HEIGHT = 80;

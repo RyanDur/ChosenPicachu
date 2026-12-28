@@ -1,6 +1,6 @@
 import {Decoder} from 'schemawax';
 import {asyncFailure, asyncSuccess, maybe, Result} from '@ryandur/sand';
-import {HTTPError} from './HTTPError';
+import {HTTPError} from './httpError';
 
 type Decoded = {
   by: <T>(schema: Decoder<T>) => (body: unknown) => Result.Async<T, HTTPError>;

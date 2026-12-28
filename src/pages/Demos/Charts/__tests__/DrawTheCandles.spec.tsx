@@ -71,7 +71,7 @@ describe('drawing the candles', () => {
     render(<TestApp at={theCandlesPage}/>);
 
     expect(await drawTheCandles.workingCode()).toEqual([
-      ['Candles/candle-shapes.ts', repository.file('src/pages/Demos/Charts/Candles/candle-shapes.ts')],
+      ['Candles/candleShapes.ts', repository.file('src/pages/Demos/Charts/Candles/candleShapes.ts')],
       ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')]
     ]);
   });

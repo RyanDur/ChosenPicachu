@@ -1,0 +1,50 @@
+import {sparkline} from '../sparkline';
+import {sideOf} from '../sides';
+import {printed} from './printed';
+import {madeUpBuckets} from './madeUpBuckets';
+
+const closes: readonly number[] = madeUpBuckets.map(bucket => bucket.close);
+
+const width = 240;
+const height = 60;
+const fewest = 4;
+const most = closes.length;
+const bucketsOfHeadroom = 2;
+
+export type PrintedPoint = {
+  x: string;
+  y: string;
+};
+
+export type Drawing = {
+  prices: readonly number[];
+  points: readonly PrintedPoint[];
+  first: PrintedPoint;
+  newest: PrintedPoint;
+  newestPrice: number;
+  highest: number;
+  lowest: number;
+  side: typeof sideOf.rising | typeof sideOf.falling;
+};
+
+const ofCloses = (prices: readonly number[]): Drawing => {
+  const points = sparkline.points(prices.map((price, at) => ({at, price})), width, height, bucketsOfHeadroom)
+    .map(({x, y}) => ({x: printed.tenths(x), y: printed.tenths(y)}));
+  const newestPrice = prices[prices.length - 1];
+  return {
+    prices,
+    points,
+    first: points[0],
+    newest: points[points.length - 1],
+    newestPrice,
+    highest: Math.max(...prices),
+    lowest: Math.min(...prices),
+    side: newestPrice >= prices[0] ? sideOf.rising : sideOf.falling
+  };
+};
+
+const ofBuckets = (buckets: number): Drawing => ofCloses(closes.slice(0, buckets));
+
+const pointsText = (points: readonly PrintedPoint[]): string => points.map(({x, y}) => `${x},${y}`).join(' ');
+
+export const handDrawn = {width, height, fewest, most, ofCloses, ofBuckets, pointsText};

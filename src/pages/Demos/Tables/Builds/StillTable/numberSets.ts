@@ -1,6 +1,6 @@
 import {Lookback, Measures, tradeTotals} from '../../../Market';
 import {NumbersShown} from '../../../ReaderSettings';
-import {Snapshot} from './table-snapshot';
+import {Snapshot} from './tableSnapshot';
 
 type FixedSet = Exclude<NumbersShown, 'market'>;
 

@@ -3,10 +3,10 @@ import {empty, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import type {Mover} from '../movers';
 import type {DecodedChoices} from '@navigation/search-params';
 import {stations} from '../headings';
-import {Asked, retiredChoices} from './retired-choices';
-import {tableTutorials, Tutorial} from './tutorial-pages';
-import {TablePart, tableParts} from './part-pages';
-import {livingStories} from './living-stories';
+import {Asked, retiredChoices} from './retiredChoices';
+import {tableTutorials, Tutorial} from './tutorialPages';
+import {TablePart, tableParts} from './partPages';
+import {livingStories} from './livingStories';
 
 const tellers = new Map<string, TablePart>([
   [livingStories.ids.still, 'the-still-table'],

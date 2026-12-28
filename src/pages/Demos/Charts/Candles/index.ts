@@ -1,5 +1,5 @@
 export {Candles} from './Candles';
 export {Candlesticks} from './Candlesticks';
-export {ShapedCandles} from './ShapedCandles';
-export {candleShapes} from './candle-shapes';
-export type {CandleShape, VolumeShape} from './candle-shapes';
+export {ShapedCandles} from './shapedCandles';
+export {candleShapes} from './candleShapes';
+export type {CandleShape, VolumeShape} from './candleShapes';

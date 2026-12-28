@@ -1,7 +1,7 @@
 import {screen} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {asOnADesk, namedSite} from '@pages/__test_support/site';
-import {inDocumentOrder} from '@__test_support/reading-order';
+import {inDocumentOrder} from '@__test_support/readingOrder';
 
 export type Landmark = readonly [role: string, name: string];
 

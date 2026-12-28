@@ -5,7 +5,7 @@ import {FeedbackProvider} from '@feedback';
 import {PageNameProvider} from '@page-name';
 import {useArrivalDrawn} from '@navigation/arrival';
 import {scrollPlace} from '@navigation';
-import {PageUnknown} from './PageUnknown';
+import {PageUnknown} from './pageUnknown';
 import {Rail} from './Rail';
 
 export const Frame: FC<PropsWithChildren<{pageUnknown?: boolean}>> = ({children, pageUnknown = false}) => {
