@@ -171,7 +171,7 @@ describe('the ordering of the rows, as the address holds it on the part Order th
     expect(aggregations.header('volume')).not.toHaveAttribute('aria-sort');
   });
 
-  test('should write nothing when a row is lifted and let go where it was', async () => {
+  test('should keep its ordering, and write nothing, when a row is lifted and let go where it was', async () => {
     render(<TestApp at={byVolume}/>);
     await filled();
     const hand = aggregations.handOnGrip(1);
@@ -179,6 +179,8 @@ describe('the ordering of the rows, as the address holds it on the part Order th
     await hand.press();
     await hand.letGo();
 
+    expect(aggregations.header('volume')).toHaveAttribute('aria-sort', 'descending');
+    expect(aggregations.lookbacks()).toEqual(mostVolumeFirst);
     await aggregations.sort('trades', 'descending');
     expect(await appAddress.movedOnFrom(byVolume)).toBe(byTrades);
   });
