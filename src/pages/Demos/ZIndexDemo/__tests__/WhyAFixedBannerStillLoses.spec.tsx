@@ -228,6 +228,7 @@ describe('the banner exhibit, in why a fixed banner still loses', () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
     expect(await bannerAtTheEdge.tabsFromTheLittlePage(3)).toEqual(['Raise a banner', dismissal, 'Open']);
+    expect(await bannerAtTheEdge.buttonsOnTheLittlePage()).toEqual(['Raise a banner', dismissal, 'Open']);
   });
 
   test('should let Tab reach the banner’s dismiss button last once the banner is moved to the page', async () => {
@@ -258,8 +259,10 @@ describe('which card is on top, in why a fixed banner still loses', () => {
     expect(await whichCardIsOnTop.answer()).toBeVisible();
   });
 
-  test('should read the question, then the answer, then the drawing', async () => {
+  test('should read the question, then the answer, then the drawing, once the reader asks', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
+
+    await whichCardIsOnTop.asks();
 
     expect(outOfReadingOrder([
       await whichCardIsOnTop.question(), await whichCardIsOnTop.answer(), await whichCardIsOnTop.drawing()

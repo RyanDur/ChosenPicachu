@@ -7,6 +7,6 @@ export const whichCardIsOnTop = {
   question: async (): Promise<HTMLElement> => within(await section()).getByText(/Which one paints on top, and\s+why\?$/),
   answer: async (): Promise<HTMLElement> => within(await section()).getByText(/^Card two\. Card one forms a stacking context/),
   drawing: async (): Promise<HTMLElement> =>
-    within(await section()).getByRole('figure', {name: /^Why card two is on top/, hidden: true}),
+    within(await section()).getByRole('figure', {name: /^Why card two is on top/}),
   asks: async (): Promise<void> => userEvent.click(within(await section()).getByText('show the answer'))
 };

@@ -47,6 +47,9 @@ export const stackingPile = {
     const pressesTo = within(pills).getAllByRole('radio').indexOf(await zIndexFor(named));
     await userEvent.keyboard(`{ArrowRight>${pressesTo}/}`);
   },
+  cardsDrawn: async (): Promise<string[]> =>
+    within(within(await exhibit()).getByRole('region', {name: /^What the browser draws/})).getAllByText(/^(First|Second|Third)$/)
+      .map(({textContent}) => textContent),
   verdict: async (): Promise<string> => within(await exhibit()).getByRole('status').textContent,
   hint: async (): Promise<string> => within(await exhibit()).getByText(/^Move a line up or down/).textContent,
   markupIn: exhibitSamples.html,

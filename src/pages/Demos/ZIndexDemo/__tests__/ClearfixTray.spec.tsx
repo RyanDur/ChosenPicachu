@@ -112,6 +112,7 @@ describe('the clearfix tray, in where Second goes', () => {
   test('should say the parent collapses to a line once its children float', async () => {
     render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
     await explanation.part(title);
+    expect(clearfixTray.whatTheParentDid()).toHaveTextContent(/^The parent wraps First and Second\.$/);
 
     await clearfixTray.stepsTo('2 · Float');
 
