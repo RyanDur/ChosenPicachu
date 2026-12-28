@@ -57,19 +57,19 @@ const HtmlListing: FC = () => {
   const {first, points, side} = useBuckets().drawing;
   return <AnnotatedListing heading={listingHeadings.markup}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         `<svg class="hand-drawn-line ${side}"`
       ])}/></code></pre>
       <PieceNote when="Changes when the newest close crosses the first.">hand-drawn-line never changes. buy-side
         while the newest close is at or above the first, sell-side below it.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain(['     aria-hidden="true"'])}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain(['     aria-hidden="true"'])}/></code></pre>
       <PieceNote when={neverChanges}>Hides the drawing from screen readers. The words around it say what it
         shows.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         `     viewBox="0 0 ${handDrawn.width} ${handDrawn.height}"`,
         '     preserveAspectRatio="none">'
       ])}/></code></pre>
@@ -79,7 +79,7 @@ const HtmlListing: FC = () => {
         its box without keeping its shape.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <line class="first-close"',
         `        x1="0" x2="${handDrawn.width}"`,
         `        y1="${first.y}" y2="${first.y}"/>`
@@ -90,7 +90,7 @@ const HtmlListing: FC = () => {
         both the height of the first close, so it runs level. The script sets it from the first close.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <polyline class="trend" fill="none"',
         ...pointsLines(points)
       ])}/></code></pre>
@@ -99,7 +99,7 @@ const HtmlListing: FC = () => {
         filling the shape the line encloses. The script sets the list from the closes.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <line class="newest-close"',
         '        stroke-linecap="round"',
         '        vector-effect="non-scaling-stroke"/>',
@@ -115,7 +115,7 @@ const CssListing: FC = () => {
   const {newest} = useBuckets().drawing;
   return <AnnotatedListing heading={listingHeadings.styleSheet}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.hand-drawn-line {',
         '  overflow: visible;',
         '}'
@@ -125,18 +125,18 @@ const CssListing: FC = () => {
         or bottom shows whole.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.trend {',
         '  stroke: currentColor;'
       ])}/></code></pre>
       <PieceNote when={neverChanges}>Draws the line in the color of the text around it.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain(['  stroke-width: 2px;'])}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain(['  stroke-width: 2px;'])}/></code></pre>
       <PieceNote when={neverChanges}>Draws the line 2 pixels thick.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '  stroke-linejoin: round;',
         '  stroke-linecap: round;'
       ])}/>
@@ -144,7 +144,7 @@ const CssListing: FC = () => {
       <PieceNote when={neverChanges}>Rounds the line’s bends and its two ends.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '  vector-effect: non-scaling-stroke;',
         '}'
       ])}/></code></pre>
@@ -152,7 +152,7 @@ const CssListing: FC = () => {
         stretched.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.first-close {',
         '  stroke: rgb(55, 55, 55);'
       ])}/></code></pre>
@@ -160,7 +160,7 @@ const CssListing: FC = () => {
         line.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '  stroke-width: 1px;',
         '  vector-effect: non-scaling-stroke;'
       ])}/></code></pre>
@@ -168,11 +168,11 @@ const CssListing: FC = () => {
         far the drawing is stretched.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain(['  stroke-dasharray: 4 3;', '}'])}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain(['  stroke-dasharray: 4 3;', '}'])}/></code></pre>
       <PieceNote when={neverChanges}>Draws the line as dashes: 4 pixels of line, then 3 pixels of gap.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.newest-close {',
         '  stroke: currentColor;',
         '  stroke-width: 8px;'
@@ -180,7 +180,7 @@ const CssListing: FC = () => {
       <PieceNote when={neverChanges}>A stroke 8 pixels thick. The round cap makes it a dot 8 pixels wide.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         `  translate: ${newest.x}px ${newest.y}px;`,
         '  transition: translate 300ms ease-out;',
         '}'
@@ -191,12 +191,12 @@ const CssListing: FC = () => {
         close.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain(['.buy-side {', '  color: rgb(81, 99, 86);', '}'])}/>
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain(['.buy-side {', '  color: rgb(81, 99, 86);', '}'])}/>
       </code></pre>
       <PieceNote when={neverChanges}>Green, for a newest close at or above the first.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.sell-side {',
         '  color: rgb(186, 45, 11);',
         '}'

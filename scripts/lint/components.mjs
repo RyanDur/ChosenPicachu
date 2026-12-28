@@ -272,13 +272,22 @@ const stateInAReducer = {
 };
 
 /**
+ * @param {any} statement
+ * @returns {boolean} whether it only gives a name to a value written as it is
+ */
+const namesAsGiven = statement => statement.type === 'VariableDeclaration'
+  && is(statement.declarations.every(({init}) => has(init) && writtenAsGiven(init)));
+
+/**
  * @param {any} declared a function
  * @returns {any} what it returns, when returning it is all it does
  */
 const onlyReturned = ({body}) => {
   if (body.type !== 'BlockStatement') return unwrapped(body);
-  const [first] = body.body;
-  return body.body.length === 1 && first.type === 'ReturnStatement' ? unwrapped(first.argument) : undefined;
+  const last = body.body.at(-1);
+  const named = body.body.slice(0, -1);
+  return has(last) && last.type === 'ReturnStatement' && has(last.argument) && is(named.every(namesAsGiven))
+    ? unwrapped(last.argument) : undefined;
 };
 
 /**
@@ -289,6 +298,10 @@ const writtenAsGiven = node => {
   const value = unwrapped(node);
   if (value.type === 'TemplateLiteral') return value.expressions.every(writtenAsGiven);
   if (value.type === 'Identifier' || is(value.type.endsWith('Literal'))) return true;
+  if (value.type === 'UnaryExpression') return writtenAsGiven(value.argument);
+  if (value.type === 'ObjectExpression') {
+    return value.properties.every(property => property.type === 'Property' && not(property.computed) && writtenAsGiven(property.value));
+  }
   if (value.type === 'MemberExpression') {
     return writtenAsGiven(value.object) && (not(value.computed) || value.property.type.endsWith('Literal'));
   }
@@ -323,12 +336,35 @@ const attributeAsGiven = (attribute, given) => {
 /**
  * @param {any} node
  * @param {ReadonlySet<string>} given the names the component's props come in under
+ * @returns {boolean} whether it is what the component is given, and not a part picked out of it, as user.name is
+ */
+const childAsGiven = (node, given) => {
+  const value = unwrapped(node);
+  if (value.type === 'MemberExpression') return given.size === 1 && value.object.type === 'Identifier' && value.object.name === 'props';
+  return writtenAsGiven(value);
+};
+
+/**
+ * @param {any} child
+ * @returns {boolean} whether it writes anything: not a comment, and not only the space between two lines
+ */
+const isSeen = child => {
+  if (child.type === 'JSXText') return /\S/.test(child.value);
+  if (child.type !== 'JSXExpressionContainer') return true;
+  const {type, value} = child.expression;
+  return type !== 'JSXEmptyExpression' && not(type === 'Literal' && typeof value === 'string' && not(/\S/.test(value)));
+};
+
+/**
+ * @param {any} node
+ * @param {ReadonlySet<string>} given the names the component's props come in under
  * @returns {boolean} whether it is one element of the platform's, around nothing, what it is given or one more like it
  */
 const onlyDressed = (node, given) => {
-  if (node.type === 'JSXExpressionContainer') return writtenAsGiven(node.expression);
+  if (node.type === 'JSXText') return true;
+  if (node.type === 'JSXExpressionContainer') return childAsGiven(node.expression, given);
   if (node.type !== 'JSXElement' || namesAComponent(node.openingElement.name)) return false;
-  const inside = node.children.filter(child => child.type !== 'JSXText' || /\S/.test(child.value));
+  const inside = node.children.filter(isSeen);
   const {attributes} = node.openingElement;
   return is(attributes.every(attribute => attributeAsGiven(attribute, given)))
     && inside.length < 2 && is(inside.every(child => onlyDressed(child, given)));

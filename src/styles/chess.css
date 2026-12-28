@@ -34,11 +34,6 @@
   color: var(--club-ink);
 }
 
-.club-ink-filled {
-  background: var(--club-ink);
-  color: var(--white);
-}
-
 .club-outlined { border: var(--hairline) solid var(--club-rule); }
 
 .club-field {
@@ -47,6 +42,11 @@
   background: var(--card);
   border: var(--hairline) solid var(--club-rule);
   border-radius: var(--radius);
+}
+
+.club-ink-filled {
+  background: var(--club-ink);
+  color: var(--white);
 }
 
 .club-tagged {

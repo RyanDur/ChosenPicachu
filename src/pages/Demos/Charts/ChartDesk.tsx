@@ -17,7 +17,6 @@ import {useDeskReport} from './deskReport';
 import {NextFocused, nextFocus, RemovedBy} from './nextFocus';
 import {useChartTravel} from './useChartTravel';
 import {Grip} from './Grip';
-import {Dismissal} from './Dismissal';
 import {PriceChart} from './PriceChart';
 import {Candles} from './Candles';
 import {Pressure} from './Pressure';
@@ -99,7 +98,8 @@ export const ChartDesk: FC = () => {
           </>}
     </header>
     <ol className="chart-list reorderable" aria-label="charts">{arranged(seats).map(({kind}, at) => {
-      const dismissal = plural && <Dismissal onRemoved={() => removedByPress(at)}/>;
+      const dismissal = plural && <button type="button" className="remove-chart borderless unfilled glyph-icon muted-ink"
+        aria-label="remove chart" tabIndex={-1} onClick={() => removedByPress(at)}>×</button>;
       return <li key={kind}
         className={classes.of('raised-card', dress(at))}
         onAnimationEnd={settled(at)}

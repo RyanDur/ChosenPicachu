@@ -96,7 +96,7 @@ const opening = <>
 const markupPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading="React · under each piece, what it means and when it runs">
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.elided(carve.elided(carve.withoutImports(stillTableSource),
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.elided(carve.elided(carve.withoutImports(stillTableSource),
         'className="buys ', '</tr>', eachMeasureInJsx),
       'cellFor(row, \'buys\')', '</tr>)}', eachMeasureInJsx)}/></code></pre>
       <PieceNote when="Runs each time the page is drawn."><code className="monospaced">StillTable</code> is a
@@ -111,7 +111,7 @@ const markupPieces: Record<World, ReactNode> = {
         the page.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.withoutImports(useNumberCellsSource)}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.withoutImports(useNumberCellsSource)}/></code></pre>
       <PieceNote when="Runs for each number, each time the table is drawn."><code
         className="monospaced">cellFor</code> gives each td its classes, its place in the Tab order and what it does
         when pressed. <code className="monospaced">tabIndex</code> is 0 on one number and -1 on the rest, so Tab stops
@@ -121,7 +121,7 @@ const markupPieces: Record<World, ReactNode> = {
         there. <code className="monospaced">ringed</code> draws the mark around it.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
         ...carve.unit(surfaceCss, '.ruled-heading {'), lines.blank, ...carve.unit(surfaceCss, '.ruled-cell {')
       ]}/></code></pre>
       <PieceNote when="Applied by the browser."><ClassGloss/> Every header cell wears <code
@@ -136,7 +136,7 @@ const markupPieces: Record<World, ReactNode> = {
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={listingHeadings.markup}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={carve.between(stillHtml, '<section aria-label', '<caption')}/>
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={carve.between(stillHtml, '<section aria-label', '<caption')}/>
       </code></pre>
       <PieceNote when={'Its class follows the widths choice, and its aria-busy says whether numbers are still on their '
         + 'way.'}>The table, inside a section the style sheet sizes it by. <ClassGloss/> <code
@@ -148,7 +148,7 @@ const markupPieces: Record<World, ReactNode> = {
         are still on their way.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={carve.elided(carve.between(stillHtml, '<thead>', '</thead>'),
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={carve.elided(carve.between(stillHtml, '<thead>', '</thead>'),
         'class="buys ', '</tr>', eachMeasureInHtml)}/></code></pre>
       <PieceNote when="Never changes.">The head: one header cell for each column. <code
         className="monospaced">scope="col"</code> says the header names every cell under it, so a screen reader can say
@@ -158,7 +158,7 @@ const markupPieces: Record<World, ReactNode> = {
         the end of their column. The two muted classes draw the rule after the cell and the bar below it.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={[
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={[
         ...carve.between(stillHtml, '<tbody class="body">', '>—<'),
         lines.aside(`  ${eachMeasureInHtml}`), lines.plain('</tr>'),
         lines.aside('<!-- … one row for each lookback -->'), lines.plain('</tbody>')
@@ -178,7 +178,7 @@ const markupPieces: Record<World, ReactNode> = {
 
 const sizedStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="CSS"
+    <pre className="snippet listing"><code><InkedLines label="CSS"
       lines={['.still-table {', '  .fancy-table {', '    width: 100%;', '  }', '}'].map(lines.plain)}/></code></pre>
     <PieceNote when="Never changes.">This is not the site’s code. It is what we would have without the layout rule and
       the widths: the browser sizes each column from what is in it, and each new set of numbers moves the
@@ -188,7 +188,7 @@ const sizedStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
 
 const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
       ...carve.between(stillCss, '.still-table {', 'min-width: 60.6rem;'),
       lines.plain('  }'), lines.aside('  /* … the cells and the widths, below */'), lines.plain('}')
     ]}/></code></pre>
@@ -198,7 +198,7 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       section scrolls sideways.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={carve.between(stillCss, '.lookback { width', '.change { width')}/>
+    <pre className="snippet listing"><code><InkedLines label="CSS" lines={carve.between(stillCss, '.lookback { width', '.change { width')}/>
     </code></pre>
     <PieceNote when="Never changes.">The width each column opens at, as a share of the table. The widths are in the
       style sheet because a width is layout, and the HTML holds only the data.
@@ -206,12 +206,12 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       and a handle.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={carve.between(stillCss, '.body .cell {', '}')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="CSS" lines={carve.between(stillCss, '.body .cell {', '}')}/></code></pre>
     <PieceNote when="Never changes.">What a cell does with a number longer than its column: it keeps to one line and
       cuts the number short, with three dots where it was cut.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
       ...carve.between(stillCss, '  .cell {', 'text-align: left;'), lines.plain('}'), lines.blank,
       ...carve.between(stillCss, '.cell.numbers-lined-up {', '}'), lines.blank,
       ...carve.between(stillCss, '.fancy-table .header-cell.numbers-lined-up {', '}'), lines.blank,
@@ -231,12 +231,12 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
 
 const fetchPieces = <>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(recentTradesSource, 'const load =')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(recentTradesSource, 'const load =')}/></code></pre>
     <PieceNote when="Runs once, when the page loads.">One request to the exchange for its last thousand trades. The
       answer is checked against the shape we expect, and each row becomes a trade.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const perLookback =')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const perLookback =')}/></code></pre>
     <PieceNote when="Runs once, when the answer arrives.">Each lookback counts the trades inside it, measured back from
       the newest one, and adds up the buys, sells, volume, vwap and change.</PieceNote>
   </li>
@@ -244,7 +244,7 @@ const fetchPieces = <>
 
 const arrowPieces = <>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(pressedNumberSource, 'const steps'), lines.blank,
       ...carve.unit(pressedNumberSource, 'const keyed ='), lines.blank,
       ...carve.unit(numberCellsSource, 'const keyed =')
@@ -254,7 +254,7 @@ const arrowPieces = <>
       is left to the browser, which has shortcuts of its own.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(pressedNumberSource, 'const saidOf =', '.map(row =>')}/>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(pressedNumberSource, 'const saidOf =', '.map(row =>')}/>
     </code></pre>
     <PieceNote when="Runs whenever the pressed number or the numbers in the table change.">The line is the row’s header,
       the column’s header and the number. A screen reader works from the same three, but their order, and whether it
@@ -267,7 +267,7 @@ const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     {fetchPieces}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(snapshotHookSource, 'export const useMarketSnapshot')}/>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(snapshotHookSource, 'export const useMarketSnapshot')}/>
       </code></pre>
       <PieceNote when="Asks once, when the page loads, and sets the rows when the answer arrives.">The rows start as
         the lookbacks with a dash for each
@@ -278,34 +278,34 @@ const scriptPieces: Record<World, ReactNode> = {
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {fetchPieces}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(fillSource, 'const write =')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(fillSource, 'const write =')}/></code></pre>
       <PieceNote when="Runs whenever the table is shown.">Each row’s cells take their numbers as text.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(fillSource, 'const ask =')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(fillSource, 'const ask =')}/></code></pre>
       <PieceNote when="Runs once, when the frame loads.">It sends the request, then hands on the rows when they
         arrive, or the refusal when the call fails.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const show =')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const show =')}/></code></pre>
       <PieceNote when={'Runs when the market answers or refuses, when the page first sends the reader’s choices, and '
         + 'again at each change of widths and each press of “show other numbers”.'}>The one place that writes the table:
         the rows, <code className="monospaced">aria-busy</code> and the line under it, all from the numbers being
         shown.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const stand =')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const stand =')}/></code></pre>
       <PieceNote when="Runs once, when the frame loads.">It keeps the market’s answer and the reader’s choice of
         numbers in one store, and shows the table again whenever either changes.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const obey =')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const obey =')}/></code></pre>
       <PieceNote when="Runs when the page first sends the reader’s choices, and again at each change.">It acts on the
         page’s message: it puts the sizing class on the table or takes it off, hands the chosen numbers to the store,
         then tells the page it has done so, so the page can show the table.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(pressedCellsSource, 'const mark ='), lines.blank,
         ...carve.unit(pressedCellsSource, 'const listen =')
       ]}/></code></pre>
@@ -315,7 +315,7 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     {arrowPieces}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(framedFillSource, 'const tellTheWords ='), lines.blank,
         ...carve.unit(framedFillSource, 'const pressing ='), lines.blank,
         ...carve.unit(numberSaidByTheFrameSource, 'const hearing ='), lines.blank,

@@ -171,6 +171,9 @@ tester.run('no-list-held', classes.rules['no-list-held'], {
     {name: 'should accept a class read from a record by a state', code: "const clockLook = {out: 'bold'};\nconst p = <p className={classes.of('clock', clockLook[state])}/>;"},
     {name: 'should accept a class name the component is given', code: "const Part = ({className}) => <p className={classes.of('part', className)}/>;"},
     {name: 'should accept a class worked out from a state', code: "const place = open ? 'open' : 'shut';\nconst p = <p className={place}/>;"},
+    {name: 'should accept a constant that holds one class', code: "const place = 'open';\nconst p = <p className={place}/>;"},
+    {name: 'should accept a class picked from what the component is given', code: 'const Row = ({look}) => <p className={look.className}/>;'},
+    {name: 'should accept an imported record read by a state', code: "import {minuteLook} from './minuteLook';\nconst p = <p className={minuteLook[kind]}/>;"},
     {name: 'should accept a class a function answers', code: "import {pieceLook} from './pieceLook';\nconst p = <p className={pieceLook.of(side)}/>;"}
   ],
   invalid: [
@@ -180,6 +183,10 @@ tester.run('no-list-held', classes.rules['no-list-held'], {
     {name: 'should refuse one written as a template', code: 'const card = `card lifted`;\nconst p = <li className={card}/>;', errors: [{messageId: 'held', data: {name: 'card'}}]},
     {name: 'should refuse one worn in one state', code: "const card = 'card lifted';\nconst p = <li className={on ? card : 'flat'}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
     {name: 'should refuse one worn while something holds', code: "const card = 'card lifted';\nconst p = <li className={classes.of('item', on && card)}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
-    {name: 'should refuse one imported', code: "import {itemLook} from './itemLook';\nconst p = <li className={itemLook}/>;", errors: [{messageId: 'held', data: {name: 'itemLook'}}]}
+    {name: 'should refuse one imported', code: "import {itemLook} from './itemLook';\nconst p = <li className={itemLook}/>;", errors: [{messageId: 'held', data: {name: 'itemLook'}}]},
+    {name: 'should refuse one inside a template', code: "const card = 'card lifted';\nconst p = <li className={`item ${card}`}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
+    {name: 'should refuse one worn when nothing else is', code: "const card = 'card lifted';\nconst p = <li className={card || other}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
+    {name: 'should refuse one kept in an object', code: "const looks = {runs: 'runs card'};\nconst p = <ol className={looks.runs}/>;", errors: [{messageId: 'held', data: {name: 'looks.runs'}}]},
+    {name: 'should refuse one kept in an imported object', code: "import {looks} from './looks';\nconst p = <ol className={looks.runs}/>;", errors: [{messageId: 'held', data: {name: 'looks.runs'}}]}
   ]
 });

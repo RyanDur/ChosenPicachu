@@ -4,6 +4,8 @@ import {classes} from '@components';
 import {Kind, Label} from './highlight';
 import {excerpts} from './excerpts';
 import {Line} from './sample';
+import '../NumberMark.css';
+import '../Snippet.css';
 
 type Props = {
   label: Label;
@@ -32,13 +34,13 @@ export const InkedLines: FC<Props> = ({label, lines}) => {
   return <>{lines.map(({dim = false, marked = false, noteNumbers = []}, at) => {
     const {indent} = indented[at];
     const Holder = marked ? 'mark' : 'span';
-    return <Holder className={classes.of('line', dim && inkOf.comment, marked && 'code-marked-filled inverse-ink')}
+    return <Holder className={classes.of('line', dim && 'comment-ink italic', marked && 'code-marked-filled inverse-ink')}
       key={at}>
       {has(indent) && <span className="indent">{indent}</span>}
       {marked ? indented[at].code : inked[at].map(({text: piece, kind}, part) =>
         kind === 'plain' ? piece : <span className={inkOf[kind]} key={part}>{piece}</span>)}
       {has(noteNumbers) && <span className="note-numbers" aria-hidden="true">
-        {noteNumbers.map(number => <span className="number-mark caption inverse-ink hairline-outline pill-cornered" key={number}>{number}</span>)}</span>}
+        {noteNumbers.map(number => <span className="number-mark inked-pill" key={number}>{number}</span>)}</span>}
       {'\n'}
     </Holder>;
   })}</>;

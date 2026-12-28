@@ -8,7 +8,7 @@ const {neverChanges} = listingNotes;
 export const ShapeCssListing: FC = () =>
   <AnnotatedListing heading={listingHeadings.styleSheet}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.shape {',
         '  transform-box: fill-box;',
         '  transform-origin: 0 100%;'
@@ -18,7 +18,7 @@ export const ShapeCssListing: FC = () =>
         className="monospaced">0 100%</code> is its bottom left.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '  transform:',
         '    translate(var(--shape-x),',
         '              var(--shape-foot))',
@@ -29,7 +29,7 @@ export const ShapeCssListing: FC = () =>
         reads the four custom properties each shape carries on its style attribute.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '  transition: transform 300ms ease-out;',
         '}'
       ])}/></code></pre>
@@ -37,7 +37,7 @@ export const ShapeCssListing: FC = () =>
         size over 300 milliseconds.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.side-face { fill: var(--side-face); }',
         '.side-wall { fill: var(--side-wall); }'
       ])}/></code></pre>

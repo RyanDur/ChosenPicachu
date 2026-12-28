@@ -32,7 +32,7 @@ const HtmlListing: FC = () => {
   const middle = size / 2;
   return <AnnotatedListing heading={listingHeadings.markup}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         `<svg class="tilted-pie" aria-hidden="true" viewBox="0 0 ${size} ${size + depth}">`
       ])}/></code></pre>
       <PieceNote when={neverChanges}>The drawing’s own coordinates: a square of {size} for the circle,
@@ -40,7 +40,7 @@ const HtmlListing: FC = () => {
         above and below the drawing say the same split.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <g class="wedge buy-side" …>',
         `    <g class="side-wall" transform="translate(${middle} ${middle + lowering.wall})">…</g>`,
         '  </g>',
@@ -50,7 +50,7 @@ const HtmlListing: FC = () => {
         every face is drawn over every wall.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <g class="wedge buy-side"',
         `     ${pushedOut(bought)}`
       ])}/></code></pre>
@@ -59,21 +59,21 @@ const HtmlListing: FC = () => {
         two <DemoLink to={customPropertiesTaughtAt}>custom properties</DemoLink>.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         `    <g class="side-face" transform="translate(${middle} ${middle + lowering.face})">`
       ])}/></code></pre>
       <PieceNote when={neverChanges}>Moves 0,0 to the center of the circle, so every turn inside it turns about the
         center.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         `      <g class="spin" style="--turn: ${turnedTo(bought)}deg;">`
       ])}/></code></pre>
       <PieceNote when={neverChanges}>The group the CSS turns, to bring the wedge round to the angle it starts at.
         Bought starts at the top, 0.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         `        <svg x="0" y="${-radius}" width="${radius}" height="${2 * radius}"`,
         `             viewBox="0 ${-radius} ${radius} ${2 * radius}">`,
         '          <path class="half"',
@@ -88,7 +88,7 @@ const HtmlListing: FC = () => {
         degrees hides it, and 0 shows all of it.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         `        <svg x="${-radius}" y="${-radius}" width="${radius}" height="${2 * radius}"`,
         `             viewBox="${-radius} ${-radius} ${radius} ${2 * radius}">`,
         `          <path class="half" d="…" style="--swing: ${printed.tenths(closing)}deg;"/>`,
@@ -102,7 +102,7 @@ const HtmlListing: FC = () => {
         rest.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <g class="wedge sell-side"',
         `     ${pushedOut(sold)}`,
         '    …',
@@ -120,7 +120,7 @@ const HtmlListing: FC = () => {
 const CssListing: FC = () =>
   <AnnotatedListing heading={listingHeadings.styleSheet}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '@property --explode-x {', '  syntax: \'<length>\';', '  inherits: true;', '  initial-value: 0px;', '}',
         '@property --explode-y {', '  syntax: \'<length>\';', '  inherits: true;', '  initial-value: 0px;', '}',
         '@property --turn {', '  syntax: \'<angle>\';', '  inherits: true;', '  initial-value: 0deg;', '}',
@@ -132,7 +132,7 @@ const CssListing: FC = () =>
         the center.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.tilted-pie {',
         '  transform: scaleY(0.82);',
         '}'
@@ -141,7 +141,7 @@ const CssListing: FC = () =>
         from us.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.wedge {',
         '  transform: translate(',
         '    var(--explode-x),',
@@ -154,7 +154,7 @@ const CssListing: FC = () =>
         milliseconds.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.spin {',
         '  transform: rotate(var(--turn));',
         '  transition: transform 300ms ease-out;',
@@ -163,7 +163,7 @@ const CssListing: FC = () =>
       <PieceNote when={neverChanges}>Turns the wedge about the center of the circle.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.half {',
         '  transform-box: fill-box;',
         '  transform-origin: left center;',
@@ -177,7 +177,7 @@ const CssListing: FC = () =>
         circle.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.side-face { fill: var(--side-face); }',
         '.side-wall { fill: var(--side-wall); }'
       ])}/></code></pre>

@@ -13,7 +13,7 @@ export const PeriodsTold: FC = () => <section aria-labelledby={periodsToldHeadin
     everything on the chart follows it.</p>
   <AnnotatedListing heading={listingHeadings.script}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(periodSource, 'type Lengths'), lines.blank,
         ...carve.unit(periodSource, 'type Opened')
       ]}/></code></pre>
@@ -22,7 +22,7 @@ export const PeriodsTold: FC = () => <section aria-labelledby={periodsToldHeadin
         className="monospaced">Opened</code> is anything with an opening time, such as a candle.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(periodSource, 'const lengthsByPeriod'), lines.blank,
         ...carve.unit(periodSource, 'const perPeriod'), lines.blank,
         ...carve.unit(periodSource, 'const bucketSeconds'), lines.blank,
@@ -37,7 +37,7 @@ export const PeriodsTold: FC = () => <section aria-labelledby={periodsToldHeadin
         both.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(periodSource, 'const lastOf')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(periodSource, 'const lastOf')}/></code></pre>
       <PieceNote when="Runs each time a chart works out its buckets.">The chart keeps the candles that opened within
         the period’s length of the newest one, so it holds at most the length divided by the bucket: 60 for the hour,
         24 for the day and 28 for the week.</PieceNote>

@@ -204,6 +204,9 @@ tester.run('no-dressed-element', components.rules['no-dressed-element'], {
     {name: 'should accept an attribute chosen from a prop', code: 'const Row = ({last, children}) => <li className={last ? \'last\' : \'row\'}>{children}</li>;'},
     {name: 'should accept several elements that act together', code: 'const Field = ({label, children}) => <label><span>{label}</span>{children}</label>;'},
     {name: 'should accept words of its own beside what it is given', code: 'const Part = ({at}) => <p className="caption">Part {at}</p>;'},
+    {name: 'should accept content picked out of what it is given', code: 'const Name = ({user}) => <h3 className="bold">{user.name}</h3>;'},
+    {name: 'should accept a body that works something out first', code: 'const Price = ({amount}) => {\n  const said = money.said(amount);\n  return <output className="paragraph">{said}</output>;\n};'},
+    {name: 'should accept an attribute worked out inside a style', code: 'const Bar = ({at}) => <span className="bar" style={{width: percent(at)}}/>;'},
     {name: 'should accept a part of a page, which takes no props', code: 'const WhereARuleLives = () => <p className="paragraph">In one place.</p>;'},
     {name: 'should accept a function that is no component', code: 'const rows = names.map(({name}) => <li className="row">{name}</li>);'}
   ],
@@ -247,6 +250,36 @@ tester.run('no-dressed-element', components.rules['no-dressed-element'], {
       name: 'should refuse a dressed element that is memoized',
       code: 'const Says = memo(({children}) => <p className="step-says">{children}</p>);',
       errors: [{messageId: 'dressed', data: {name: 'Says', tag: 'p'}}]
+    },
+    {
+      name: 'should refuse a negative number as a fixed attribute',
+      code: 'const Quiet = ({children}) => <button tabIndex={-1}>{children}</button>;',
+      errors: [{messageId: 'dressed', data: {name: 'Quiet', tag: 'button'}}]
+    },
+    {
+      name: 'should refuse a fixed style',
+      code: 'const Bar = ({children}) => <p style={{margin: 0}}>{children}</p>;',
+      errors: [{messageId: 'dressed', data: {name: 'Bar', tag: 'p'}}]
+    },
+    {
+      name: 'should refuse one with a comment beside its children',
+      code: 'const Says = ({children}) => <p>{/* said */}{children}</p>;',
+      errors: [{messageId: 'dressed', data: {name: 'Says', tag: 'p'}}]
+    },
+    {
+      name: 'should refuse one with a space beside its children',
+      code: "const Says = ({children}) => <p>{children}{' '}</p>;",
+      errors: [{messageId: 'dressed', data: {name: 'Says', tag: 'p'}}]
+    },
+    {
+      name: 'should refuse one that only names a fixed value first',
+      code: "const Says = ({children}) => {\n  const look = 'step-says';\n  return <p className={look}>{children}</p>;\n};",
+      errors: [{messageId: 'dressed', data: {name: 'Says', tag: 'p'}}]
+    },
+    {
+      name: 'should refuse one whose words are fixed and whose handler is the one it is given',
+      code: 'const Dismissal = ({onRemoved}) => <button className="remove" onClick={onRemoved}>×</button>;',
+      errors: [{messageId: 'dressed', data: {name: 'Dismissal', tag: 'button'}}]
     }
   ]
 });

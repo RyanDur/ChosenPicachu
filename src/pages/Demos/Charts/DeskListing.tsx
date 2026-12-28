@@ -17,7 +17,7 @@ const periodMenuRuns = 'Runs when the chart is drawn, and when the reader choose
 export const DeskListing: FC = () =>
   <AnnotatedListing heading={listingHeadings.script}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'export type Seat ='), lines.blank,
         ...carve.unit(deskSource, 'type Omission ='), lines.blank,
         ...carve.unit(deskSource, 'export type LeftOut ='), lines.blank,
@@ -31,7 +31,7 @@ export const DeskListing: FC = () =>
         a seat and the omission its entry earned, if any. A reading is every seat with every omission.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'const seatingOf'), lines.blank,
         ...carve.unit(deskSource, 'const seatedBy'), lines.blank,
         ...carve.unit(deskSource, 'const byTheHour'), lines.blank,
@@ -63,7 +63,7 @@ export const DeskListing: FC = () =>
         it, so a link that names candles three times hears about the repeat once.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'const entryOf'), lines.blank,
         ...carve.unit(deskSource, 'const written')
       ]}/></code></pre>
@@ -72,7 +72,7 @@ export const DeskListing: FC = () =>
         order.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'const added'), lines.blank,
         ...carve.unit(deskSource, 'const without'), lines.blank,
         ...carve.unit(deskSource, 'const seated ='), lines.blank,
@@ -83,18 +83,18 @@ export const DeskListing: FC = () =>
         seats it was given.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(deskSource, 'const absent')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(deskSource, 'const absent')}/></code></pre>
       <PieceNote when={runsOnEveryDraw}>What the + menu offers: the charts that are not on the desk. When every chart
         is on the desk, the page leaves the + button out.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS"
+      <pre className="snippet listing"><code><InkedLines label="TS"
         lines={carve.between(useDeskSource, 'periodOf: (kind', '.orElse(Period.hour),')}/></code></pre>
       <PieceNote when={runsOnEveryDraw}>Which period a chart shows. <code className="monospaced">periodOf</code> finds
         the chart among the seats and reads its period, or gives the hour when the chart is not on the desk.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(useDeskSource, 'choosePeriod: (kind',
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(useDeskSource, 'choosePeriod: (kind',
         'desk.seated(from, to, seats)}, options)')}/></code></pre>
       <PieceNote when={runsOnEveryChange}>Where a change goes. Each of the four writes the next address and does
         nothing else. The page then reads the address again, through <code className="monospaced">dealt</code>, and
@@ -102,13 +102,13 @@ export const DeskListing: FC = () =>
         rewrites the newest address in place, and a drag adds no step for Back.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(periodMenuSource, 'const spoken')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(periodMenuSource, 'const spoken')}/></code></pre>
       <PieceNote when={pieceRuns.once}>What a screen reader calls the chart. <code
         className="monospaced">spoken</code> holds a name for each chart that has a period, for words that stay hidden
         on screen.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(periodMenuSource,
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(periodMenuSource,
         '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();')}/></code></pre>
       <PieceNote when={periodMenuRuns}><code className="monospaced">useDesk()</code> gives the period menu <code
         className="monospaced">periodOf</code>, which reads the chart’s period from the address, and <code
@@ -119,7 +119,7 @@ export const DeskListing: FC = () =>
         then on.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={carve.between(periodMenuSource, '<button', '</Menu>')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={carve.between(periodMenuSource, '<button', '</Menu>')}/></code></pre>
       <PieceNote when={periodMenuRuns}>The period menu is a popover, the kind of menu taught in the z-index
         part <PartLink part="why-the-popover-wins"/>. It is built from one component, a function that writes a
         piece of the page: <code className="monospaced">Menu</code> writes a menu, as the same part teaches. Each choice

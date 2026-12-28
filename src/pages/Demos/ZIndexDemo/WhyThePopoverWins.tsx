@@ -35,7 +35,7 @@ export const WhyThePopoverWins: FC = () => <>
     </li>
     <li className="run">
       <p className="paragraph">The site’s other menus are built from one component, Menu, which writes a menu element.
-        Inside it, each choice is an li, which is one item of a list, holding a button.
+        Inside it, each choice is an li, which is one item of a list, holding a button or a link.
         The period menu in the <DemoLink to={workspace}>Charts tab’s workspace</DemoLink> is built this way,
         so you can press one there. This list is not a Menu, because Menu places its list under the
         button, and this exhibit places its list only against the window.</p>

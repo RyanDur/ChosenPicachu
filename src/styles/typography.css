@@ -53,7 +53,6 @@
   font-size: var(--text-caption);
   line-height: var(--caption-leading);
   color: var(--ink-muted);
-  text-transform: uppercase;
 }
 
 .listing {
@@ -113,7 +112,7 @@
   font-size: var(--base-x-4);
 }
 
-.tab-path, .tabbed {
+.tabbed {
   font-size: var(--text-title);
 
   @media (--narrow-window) {
@@ -157,7 +156,7 @@
   }
 }
 
-.monospaced {
+.monospaced, .listing {
   font-family: 'SF Mono', 'Fira Code', monospace;
 }
 
@@ -216,7 +215,7 @@
 
 .capitalized::first-letter { text-transform: uppercase; }
 
-.uppercase, .uppercase-before::before, .drawn-legend {
+.uppercase, .uppercase-before::before, .drawn-legend, .kicker {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -281,6 +280,11 @@
 
 .broken-anywhere {
   word-break: break-all;
+}
+
+.quietly-said {
+  color: var(--ink-muted);
+  font-style: italic;
 }
 
 .in-brief {

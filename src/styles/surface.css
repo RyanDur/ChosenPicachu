@@ -21,11 +21,6 @@
 .bare { appearance: none; }
 .borderless { border: none; }
 
-.swipe-scrolled {
-  @media (pointer: coarse) {
-    scrollbar-width: none;
-  }
-}
 .unfilled {
   background: none;
 
@@ -46,6 +41,14 @@
     min-inline-size: var(--finger-reach);
     align-content: center;
   }
+}
+
+.inked-pill {
+  font-size: var(--text-caption);
+  line-height: var(--caption-leading);
+  color: var(--ink-inverse);
+  border: var(--hairline) solid currentcolor;
+  border-radius: var(--radius-pill);
 }
 
 .card-pressable {
@@ -296,8 +299,6 @@
 
 .circular { border-radius: 50%; }
 
-.trim-bar-beside { border-inline-start: var(--hairline-x-3) solid var(--trim); }
-
 .muted-bar-beside { border-inline-start: var(--hairline-x-3) solid var(--ink-muted); }
 
 .trim-rule-above { border-block-start: var(--hairline-x-3) solid var(--trim); }
@@ -516,10 +517,6 @@
 }
 
 .hairline-rule-below { border-block-end: var(--hairline) solid currentcolor; }
-
-.muted-rule-after { border-inline-end: var(--hairline) solid var(--ink-muted); }
-
-.muted-bar-below { border-block-end: var(--hairline-x-3) solid var(--ink-muted); }
 
 .ruled-heading {
   border-inline-end: var(--hairline) solid var(--ink-muted);

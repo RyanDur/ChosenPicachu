@@ -24,7 +24,7 @@ const HtmlListing: FC = () => {
   const wick = {x: first.center, foot: first.wickBottom, width: 1, height: first.wickBottom - first.wickTop};
   return <AnnotatedListing heading={listingHeadings.markup}>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '<svg class="candlesticks" aria-hidden="true"',
         `     viewBox="0 0 ${width} ${height}"`,
         '     preserveAspectRatio="none">'
@@ -36,7 +36,7 @@ const HtmlListing: FC = () => {
         buttons says the same numbers in words.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         `  <g class="candle ${sideOf[first.direction]}">`
       ])}/></code></pre>
       <PieceNote when="The side class changes when the candle changes direction.">A group for one bucket. It draws
@@ -46,12 +46,12 @@ const HtmlListing: FC = () => {
         drawings does.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain(['    <g>'])}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain(['    <g>'])}/></code></pre>
       <PieceNote when={neverChanges}>The bar’s own group. It holds the wall, the wick and the face, in that order,
         so the face is drawn last and sits in front.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '      <rect class="shape side-wall"',
         '        y="-1" width="1" height="1"',
         ...listingLines.styleAttribute('        ', barDepth.walled(body))
@@ -66,7 +66,7 @@ const HtmlListing: FC = () => {
         and {barDepth.down} further down than the face.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '      <line class="wick shape drawn"',
         '        y1="-1" y2="0"',
         ...listingLines.styleAttribute('        ', wick)
@@ -75,7 +75,7 @@ const HtmlListing: FC = () => {
         bucket’s lowest price and stretched to reach the highest.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '      <rect class="shape side-face"',
         '        y="-1" width="1" height="1"',
         ...listingLines.styleAttribute('        ', body)
@@ -84,7 +84,7 @@ const HtmlListing: FC = () => {
         sits in front of the wall and the wick.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
+      <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '    </g>',
         '  </g>',
         '  …',

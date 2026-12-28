@@ -87,7 +87,7 @@ const opening = <>
 
 const storePieces = <>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.between(marketActionsSource, "| {readonly type: 'tradesArrived'", 'readonly trades: readonly Trade[]}'),
       lines.blank,
       ...carve.unit(marketActionsSource, 'const action = '),
@@ -102,7 +102,7 @@ const storePieces = <>
       The socket can bring several trades between two paints, so they travel together, in one action.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'const deliver =')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'const deliver =')}/></code></pre>
     <PieceNote when={`Runs before each paint that follows a trade, when ${capWritten} trades are held between paints, as in a hidden tab, and when the feed closes with trades still held.`}>The exchange is <Term
       word="middleware">middleware</Term>. It holds each trade that passes its checks in a small store
       of its own, <code className="monospaced">batch</code>. Before the next paint it reads what the batch holds,
@@ -110,7 +110,7 @@ const storePieces = <>
       one action.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(marketSliceSource,
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(marketSliceSource,
       'const tradesReducer =', "feedFailed: (trades): TradesState => ({...trades, status: 'failed'}),")}/></code></pre>
     <PieceNote when="Runs on every action.">The <Term word="reducer">reducer</Term> takes the trades as they were
       and an action, and returns the trades as they now are. <DemoLink
@@ -119,7 +119,7 @@ const storePieces = <>
       none. The two cases here set the feed’s <code className="monospaced">status</code>.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(marketSliceSource,
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(marketSliceSource,
       '  tradesArrived: (trades, {trades: arrived})', '[...trades.streamed, ...arrived]),')}/></code></pre>
     <PieceNote when="Runs once for each delivery.">New trades join the stream, and the store keeps the last delivery,
       how many trades came and the newest, for the path above the
@@ -127,7 +127,7 @@ const storePieces = <>
       one tally.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(marketSliceSource, 'const withHistory ='), lines.blank,
       ...carve.between(marketSliceSource, '  historyArrived: (trades, {trades: history})', '});')
     ]}/></code></pre>
@@ -136,7 +136,7 @@ const storePieces = <>
       delivery, and the next delivery clears it.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(marketSliceSource, 'export const marketSlice:'), lines.blank,
       ...carve.unit(marketStoreSource, 'export const marketStore =')
     ]}/></code></pre>
@@ -145,7 +145,7 @@ const storePieces = <>
       reducer. The store takes the exchange as middleware, so every action passes through it first.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(heldTradesSource, 'const rows ='), lines.blank,
       ...carve.unit(heldTradesSource, 'const markedAgainstLastShown ='), lines.blank,
       ...carve.unit(heldTradesSource, 'const rowsComparedAgainst ='), lines.blank,
@@ -161,7 +161,7 @@ const storePieces = <>
       showed while it waited.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(marketReadsSource, 'const changed ='), lines.blank,
       ...carve.unit(marketReadsSource, 'const writtenIn ='), lines.blank,
       ...carve.between(marketReadsSource, '  cellsWritten: ({trades})',
@@ -171,16 +171,16 @@ const storePieces = <>
       and the cells whose number or mark differs from the rows last shown.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const lookbacks =')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const lookbacks =')}/></code></pre>
     <PieceNote when="Never changes.">The lookbacks, each with how far back it reaches.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const perLookback =')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const perLookback =')}/></code></pre>
     <PieceNote when="Runs each time the rows are read: each time the table is drawn, once more to mark which numbers moved, and again each time the path counts which cells changed.">Each lookback takes the trades inside it, measured back from the
       newest. The session also counts the trades that aged out of the hour.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(tradeTotalsSource, 'const tallied ='), lines.blank,
       ...carve.unit(tradeTotalsSource, 'const totalsOf =')
     ]}/></code></pre>
@@ -194,7 +194,7 @@ const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     {storePieces}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(tradingSource, 'export const Trading')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(tradingSource, 'export const Trading')}/></code></pre>
       <PieceNote when="Runs when the page arrives, and again each time the state changes.">How React follows the
         store. <code className="monospaced">Trading</code> is a <Term word="provider">provider</Term>. It gets the store
         from <code className="monospaced">useExchange</code>, a <Term word="hook">hook</Term> that builds it once, with
@@ -209,7 +209,7 @@ const scriptPieces: Record<World, ReactNode> = {
         to it differs.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(liveSnapshotSource, 'export const useLiveSnapshot ='), lines.blank,
         ...carve.between(liveTableSource, '<td className="numbers-lined-up cell ruled-cell" data-ticked={row.trades.ticked}>',
           '</td>')
@@ -222,13 +222,13 @@ const scriptPieces: Record<World, ReactNode> = {
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {storePieces}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(numberCellSource, 'const write =')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(numberCellSource, 'const write =')}/></code></pre>
       <PieceNote when="Runs for each cell, each time the state changes.">A cell is written only when its number or
         its mark changed. The mark is <code className="monospaced">data-ticked</code>, and the word a screen reader
         says.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(fillSource, 'const tellThePage ='), lines.blank,
         ...carve.unit(fillSource, 'const toldThePage ='), lines.blank,
         ...carve.unit(fillSource, 'const answeredThePage ='), lines.blank,
@@ -246,7 +246,7 @@ const scriptPieces: Record<World, ReactNode> = {
 
 const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
+    <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
       ...carve.between(surfaceCss, "  [data-ticked='up'] {", 'inset 0 calc(-1 * (var(--hairline-x-2)'),
       lines.plain('}')
     ]}/></code></pre>
