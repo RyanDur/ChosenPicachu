@@ -1,22 +1,13 @@
-import {maybe, not} from '@ryandur/sand';
+import {maybe} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-const gallerySettingsPopover = () =>
-  maybe(screen.getAllByRole('group', {hidden: true})
-    .find(group => not(maybe(within(group).queryByRole('combobox', {name: 'Museum', hidden: true})).isNothing)))
-    .either(popover => within(popover), () => {
-      throw new Error('no gallery settings popover on the page');
-    });
+const settings = (): HTMLElement => screen.getByRole('group', {name: 'gallery settings'});
 
-const pageInSettings = (): HTMLElement =>
-  gallerySettingsPopover().getByRole('spinbutton', {name: 'Page', hidden: true});
-const perPageInSettings = (): HTMLElement =>
-  gallerySettingsPopover().getByRole('spinbutton', {name: 'Per page', hidden: true});
-const searchFieldInSettings = (): HTMLElement =>
-  gallerySettingsPopover().getByRole('combobox', {name: 'Search', hidden: true});
-const museumInSettings = (): HTMLElement =>
-  gallerySettingsPopover().getByRole('combobox', {name: 'Museum', hidden: true});
+const pageInSettings = (): HTMLElement => within(settings()).getByRole('spinbutton', {name: 'Page'});
+const perPageInSettings = (): HTMLElement => within(settings()).getByRole('spinbutton', {name: 'Per page'});
+const searchFieldInSettings = (): HTMLElement => within(settings()).getByRole('combobox', {name: 'Search'});
+const museumInSettings = (): HTMLElement => within(settings()).getByRole('combobox', {name: 'Museum'});
 const settingsButton = (): HTMLElement => screen.getByRole('button', {name: /^Gallery settings/});
 
 export const galleryPage = {
@@ -37,7 +28,7 @@ export const galleryPage = {
   nextPage: (): Promise<void> => userEvent.click(screen.getByRole('link', {name: 'next page'})),
   museumChosen: (): string =>
     within(museumInSettings())
-      .getAllByRole<HTMLOptionElement>('option', {hidden: true})
+      .getAllByRole<HTMLOptionElement>('option')
       .filter(({selected}) => selected)
       .map(({textContent}) => maybe(textContent).orElse(''))
       .join(),
@@ -59,17 +50,18 @@ export const galleryPage = {
     await userEvent.clear(field);
     await userEvent.type(field, `${size}{Enter}`);
   },
-  sizeInSettingsThenMoveToThePage: async (size: number): Promise<void> => {
+  sizeInSettingsThenTab: async (size: number): Promise<void> => {
     const field = perPageInSettings();
     await userEvent.clear(field);
     await userEvent.type(field, String(size));
-    await userEvent.click(pageInSettings());
+    await userEvent.tab();
   },
   settingsButton,
   opensSettings: (): Promise<void> => userEvent.click(settingsButton()),
   closesSettings: (): Promise<void> => userEvent.click(settingsButton()),
+  settings,
   settingsIfOpen: (): HTMLElement | null => screen.queryByRole('group', {name: 'gallery settings'}),
-  buttonsInSettings: (): HTMLElement[] => gallerySettingsPopover().queryAllByRole('button', {hidden: true}),
+  buttonsInSettings: (): HTMLElement[] => within(settings()).queryAllByRole('button'),
   museumInSettings,
   searchFieldInSettings,
   perPageInSettings,
@@ -89,6 +81,6 @@ export const galleryPage = {
     userEvent.selectOptions(museumInSettings(), name),
   museumsOffered: (): string[] =>
     within(museumInSettings())
-      .getAllByRole('option', {hidden: true})
+      .getAllByRole('option')
       .map(({textContent}) => maybe(textContent).orElse(''))
 };

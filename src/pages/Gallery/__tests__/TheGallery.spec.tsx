@@ -168,6 +168,7 @@ describe('The gallery.', () => {
 
     render(<TestApp at={Paths.artGallery}><Boom/></TestApp>, {onCaughtError: () => undefined});
 
+    await galleryPage.opensSettings();
     await waitFor(() => expect(galleryPage.museumsOffered()).toContain('Harvard Art Museums'));
   });
 
@@ -177,6 +178,7 @@ describe('The gallery.', () => {
       throw new Error('boom');
     };
     render(<TestApp at={Paths.artGallery}><Boom/></TestApp>, {onCaughtError: () => undefined});
+    await galleryPage.opensSettings();
     await waitFor(() => expect(galleryPage.museumsOffered()).toContain('Harvard Art Museums'));
 
     expect(galleryPage.museumChosen()).toBe('Choose a museum');
@@ -188,6 +190,7 @@ describe('The gallery.', () => {
       throw new Error('boom');
     };
     render(<TestApp at={`${Paths.artGallery}O9138?gallery-tab=vam&gallery-search=lilies`}><Boom/></TestApp>, {onCaughtError: () => undefined});
+    await galleryPage.opensSettings();
     await waitFor(() => expect(galleryPage.museumsOffered()).toContain('Harvard Art Museums'));
 
     await galleryPage.sendSearchInSettings();
@@ -201,6 +204,7 @@ describe('The gallery.', () => {
       throw new Error('boom');
     };
     render(<TestApp at={`${Paths.artGallery}O9138?gallery-tab=vam&gallery-page=3`}><Boom/></TestApp>, {onCaughtError: () => undefined});
+    await galleryPage.opensSettings();
     await waitFor(() => expect(galleryPage.museumsOffered()).toContain('Harvard Art Museums'));
 
     await galleryPage.searchInSettings('lilies');
@@ -215,6 +219,7 @@ describe('The gallery.', () => {
       throw new Error('boom');
     };
     render(<TestApp at={`${Paths.artGallery}O9138?tab=vam&search=lilies`}><Boom/></TestApp>, {onCaughtError: () => undefined});
+    await galleryPage.opensSettings();
     await waitFor(() => expect(galleryPage.museumsOffered()).toContain('Harvard Art Museums'));
 
     expect(galleryPage.museumChosen()).toBe('The Victoria and Albert Museum');
@@ -290,6 +295,7 @@ describe('The gallery.', () => {
     setupHarvardAllArtResponse(harvardArtResponse);
     heldVAMPictures();
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam&gallery-page=40`}/>);
+    await galleryPage.opensSettings();
 
     await galleryPage.searchInSettings('lilies');
 
@@ -301,6 +307,7 @@ describe('The gallery.', () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => false}/>);
     await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
 
     await galleryPage.typeInSettingsAndLeave('wat');
 
@@ -311,6 +318,7 @@ describe('The gallery.', () => {
     setupHarvardAllArtResponse(harvardArtResponse);
     heldVAMPictures();
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam&gallery-page=40`}/>);
+    await galleryPage.opensSettings();
     await waitFor(() => expect(galleryPage.museumsOffered()).toContain('Harvard Art Museums'));
 
     await galleryPage.chooseMuseum('Harvard Art Museums');
@@ -323,6 +331,7 @@ describe('The gallery.', () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=cat&gallery-page=4`}/>);
     await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
 
     await galleryPage.clearSearchInSettings();
 
@@ -334,6 +343,7 @@ describe('The gallery.', () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
     await galleryPage.sendPageInSettings(4);
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=4(&|$)/));
 
@@ -348,6 +358,7 @@ describe('The gallery.', () => {
     setupHarvardAllArtResponse(harvardArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
     await galleryPage.sendPageInSettings(4);
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=4(&|$)/));
 
@@ -361,8 +372,9 @@ describe('The gallery.', () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=50`} pageHasFocus={() => true}/>);
     await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
 
-    await galleryPage.sizeInSettingsThenMoveToThePage(100);
+    await galleryPage.sizeInSettingsThenTab(100);
 
     await waitFor(() => expect(galleryPage.pageInSettings()).toHaveValue(10));
     expect(galleryPage.pageInSettings()).toHaveFocus();
@@ -372,6 +384,7 @@ describe('The gallery.', () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=50`}/>);
     await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
 
     await galleryPage.sizeInSettings(100);
 
@@ -388,8 +401,10 @@ describe('The gallery.', () => {
     await galleryPage.typePageInSettings('3');
 
     tab.goesThroughHistoryTo(`${Paths.artGallery}?gallery-tab=aic`);
+    await waitFor(() => expect(galleryPage.settingsIfOpen()).not.toBeInTheDocument());
+    await galleryPage.opensSettings();
 
-    await waitFor(() => expect(galleryPage.pageInSettings()).toHaveValue(1));
+    expect(galleryPage.pageInSettings()).toHaveValue(1);
   });
 
   test('the gallery settings show the address\'s museum as chosen while it is still asked', async () => {
@@ -397,6 +412,7 @@ describe('The gallery.', () => {
     heldVAMPictures();
 
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam`}/>);
+    await galleryPage.opensSettings();
     await waitFor(() => expect(galleryPage.museumsOffered()).toContain('Harvard Art Museums'));
 
     expect(galleryPage.museumChosen()).toBe('The Victoria and Albert Museum');
@@ -405,6 +421,7 @@ describe('The gallery.', () => {
   test('should refuse a page in the gallery settings past the highest a field can hold exactly, before the museum answers', async () => {
     heldAICAllArtResponse(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+    await galleryPage.opensSettings();
     await waitFor(() => expect(galleryPage.museumsOffered()).toContain('The Art Institute of Chicago'));
 
     await galleryPage.typePageInSettings('9007199254740993');
@@ -417,6 +434,7 @@ describe('The gallery.', () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await galleryWall.framesAppear();
     heldAICAllArtResponse(aicArtResponse, {limit: 4, page: 1});
+    await galleryPage.opensSettings();
     await galleryPage.sizeInSettings(4);
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=4'));
 
@@ -433,6 +451,7 @@ describe('The gallery.', () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-size=30`}/>);
     await galleryWall.framesAppear();
     heldAICAllArtResponse(threeThousandWorks, {limit: 60, page: 1});
+    await galleryPage.opensSettings();
     await galleryPage.sizeInSettings(60);
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=60'));
 
@@ -473,7 +492,7 @@ describe('The gallery.', () => {
 
     await galleryPage.opensSettings();
 
-    expect(galleryPage.settingsIfOpen()).toBeInTheDocument();
+    expect(galleryPage.settings()).toBeInTheDocument();
     expect(galleryPage.buttonsInSettings()).toEqual([]);
   });
 
@@ -482,13 +501,13 @@ describe('The gallery.', () => {
     setupClevelandAllArtResponse(clevelandArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await galleryWall.framesAppear();
-    await waitFor(() => expect(galleryPage.museumsOffered()).toContain('The Cleveland Museum of Art'));
     await galleryPage.opensSettings();
+    await waitFor(() => expect(galleryPage.museumsOffered()).toContain('The Cleveland Museum of Art'));
 
     await galleryPage.chooseMuseum('The Cleveland Museum of Art');
 
     expect(await galleryWall.pieceAppears(clevelandArtResponse.data[0].title)).toBeInTheDocument();
-    expect(galleryPage.settingsIfOpen()).toBeInTheDocument();
+    expect(galleryPage.settings()).toBeInTheDocument();
     expect(galleryPage.museumInSettings()).toHaveFocus();
   });
 
@@ -501,7 +520,7 @@ describe('The gallery.', () => {
     await galleryPage.searchInSettings('lilies');
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=lilies'));
-    expect(galleryPage.settingsIfOpen()).toBeInTheDocument();
+    expect(galleryPage.settings()).toBeInTheDocument();
     expect(galleryPage.searchFieldInSettings()).toHaveFocus();
   });
 
@@ -511,7 +530,7 @@ describe('The gallery.', () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} page={tab}/>);
     await galleryWall.framesAppear();
     await galleryPage.opensSettings();
-    expect(galleryPage.settingsIfOpen()).toBeInTheDocument();
+    expect(galleryPage.settings()).toBeInTheDocument();
 
     tab.goesThroughHistoryTo(`${Paths.artGallery}?gallery-tab=aic`);
 
@@ -548,7 +567,7 @@ describe('The gallery.', () => {
     await galleryPage.leavesTheField();
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=2(&|$)/));
-    expect(galleryPage.settingsIfOpen()).toBeInTheDocument();
+    expect(galleryPage.settings()).toBeInTheDocument();
   });
 
   test('a page sent with Enter in the gallery settings keeps the focus in the page field', async () => {
@@ -632,8 +651,8 @@ describe('The gallery.', () => {
   test('a page past the last goes back to the last page once the reader leaves the field in the gallery settings, when the museum answered while they were in it', async () => {
     const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 99999});
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=99999`} pageHasFocus={() => true}/>);
-    await waitFor(() => expect(galleryPage.museumsOffered()).toContain('The Art Institute of Chicago'));
     await galleryPage.opensSettings();
+    await waitFor(() => expect(galleryPage.museumsOffered()).toContain('The Art Institute of Chicago'));
     await galleryPage.moveIntoPageInSettings();
     expect(galleryPage.pageInSettings()).toHaveValue(99999);
     wallArrives();
@@ -665,6 +684,7 @@ describe('The gallery.', () => {
     render(<TestApp at={Paths.artGallery}/>);
 
     await waitFor(() => expect(galleryWall.frames()).toHaveLength(limits.record));
+    await galleryPage.opensSettings();
     expect(galleryPage.museumsOffered()).toContain('Harvard Art Museums');
     expect(galleryPage.museumsOffered()).not.toContain('The Art Institute of Chicago');
   });
