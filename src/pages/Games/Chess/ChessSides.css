@@ -38,7 +38,6 @@
 }
 
 .names-around-the-board .chess-side {
-  container-type: inline-size;
   flex-wrap: wrap;
   overflow-wrap: anywhere;
 }
@@ -49,10 +48,6 @@
   align-items: center;
   min-block-size: var(--base-x-2_5);
   gap: var(--base-x-0_5) var(--beside-each);
-
-  @container (width < 19rem) {
-    .side-clock { order: 1; }
-  }
 }
 
 .room-for-the-turn {

@@ -30,9 +30,8 @@ export const ChessSides: FC = () => {
         <span className="chess-side-said">{name}{standing}</span> <SideClock side={side}/></li>;
       return <li key={side} className="chess-side bold">
         <span className="chess-side-said">{name}</span>
-        <span className="chess-side-turn"> <span className="caption muted-ink">{color}</span>{standing} <SideClock side={side}/>{
-          empty(beside) &&
-          <span className="chess-standing club-marked caption room-for-the-turn" data-words={toMove}/>}</span></li>;
+        <span className="chess-side-turn"> <span className="caption muted-ink">{color}</span>{standing}{empty(beside) &&
+          <span className="chess-standing club-marked caption room-for-the-turn" data-words={toMove}/>} <SideClock side={side}/></span></li>;
     })}
   </ul>;
 };
