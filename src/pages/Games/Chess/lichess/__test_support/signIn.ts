@@ -9,6 +9,7 @@ import {freshBrowser, FreshBrowser, Tab} from '@__test_support/freshBrowser';
 import {server} from '@__test_support/server';
 import {storageRefused} from '@__test_support/storageRefused';
 import {TestApp} from '@__test_support/TestApp';
+import {site} from '@pages/__test_support';
 
 type Trip = {readonly address: URL; readonly browser: FreshBrowser; readonly page: Tab};
 
@@ -151,9 +152,7 @@ const answeredAddress = (from: URL, answer: Record<string, string>): string => {
 const comesBack = ({address, browser, page}: Trip, answer: Record<string, string>, varied = asItIs): Visit =>
   visits(answeredAddress(address, answer), browser, varied(page));
 
-// jsdom opens no popover, so the site's menu stays hidden here
-const goesTo = async (page: 'Home' | 'Games'): Promise<void> =>
-  userEvent.click(within(screen.getByLabelText('site')).getByRole('link', {name: page, hidden: true}));
+const goesTo = (page: 'Home' | 'Games'): Promise<void> => site.followRail(page);
 
 const signsIn = async (keep = false) => {
   answers();
@@ -192,9 +191,8 @@ const signsOutInAnotherTab = ({browser}: {readonly browser: FreshBrowser}): void
 const opensTheAccount = async (name = 'Ryan_D'): Promise<void> =>
   userEvent.click(await player(name));
 
-// jsdom opens no popover from its popovertarget button, so the menu stays hidden here; the journeys press it open
 const chooses = async (words: string): Promise<void> =>
-  userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
+  userEvent.click(screen.getByRole('button', {name: words}));
 
 const address = (): string => ['url path', 'url search', 'url fragment']
   .map(part => screen.getByLabelText(part).textContent).join('');

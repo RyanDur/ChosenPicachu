@@ -41,7 +41,8 @@ describe('choosing a clock', () => {
 
   test('should be found by its heading in the menu', async () => {
     signIn.gamesAt(Paths.games);
-    await clockMenu.opener();
+
+    await clockMenu.opens();
 
     expect(clockMenu.title()).toBeInTheDocument();
   });

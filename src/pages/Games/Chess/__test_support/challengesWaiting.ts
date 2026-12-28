@@ -42,7 +42,7 @@ const presses = async (name: string, who?: string): Promise<void> => userEvent.c
 
 const declinesSaying = async (reason: string): Promise<void> => {
   await presses('Decline with a reason');
-  await userEvent.click(within(await card()).getByRole('button', {name: reason, hidden: true}));
+  await userEvent.click(within(await card()).getByRole('button', {name: reason}));
 };
 
 type Stream = {readonly sends: (line: ReturnType<typeof sentChallenges.waiting>) => void};

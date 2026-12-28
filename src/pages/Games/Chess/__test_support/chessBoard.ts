@@ -1,7 +1,7 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {is, maybe, not} from '@ryandur/sand';
+import {has, is, maybe, not} from '@ryandur/sand';
 import {onTestFinished} from 'vitest';
 
 const pressesBeforeGivingUp = 100;
@@ -129,26 +129,29 @@ const pressAndSlideOff = async (name: string): Promise<void> => {
   await userEvent.pointer({keys: '[/MouseLeft]', target: await found()});
 };
 
-const menuOffers = async (): Promise<(string | null)[]> =>
-  within(within(await gameFound()).getByLabelText('Game')).getAllByRole('listitem', {hidden: true})
-    .map(entry => entry.textContent);
-
 const opensTheMenu = async (): Promise<void> =>
   userEvent.click(within(await gameFound()).getByRole('button', {name: 'Game'}));
+
+const gameMenuIfOpen = (): HTMLElement | null => screen.queryByRole('list', {name: 'Game'});
+
+const gameMenu = async (): Promise<HTMLElement> => {
+  if (not(has(gameMenuIfOpen()))) await opensTheMenu();
+  return screen.getByRole('list', {name: 'Game'});
+};
+
+const menuOffers = async (): Promise<(string | null)[]> =>
+  within(await gameMenu()).getAllByRole('listitem').map(entry => entry.textContent);
 
 const menuChoiceOnShow = (choice: string): HTMLElement => screen.getByRole('button', {name: choice});
 
 const menuChoiceOnShowIfAny = (choice: string): HTMLElement | null => screen.queryByRole('button', {name: choice});
 
 const chooseFromTheMenu = async (choice: string): Promise<void> => {
-  await opensTheMenu();
-  const menu = within(within(await gameFound()).getByLabelText('Game'));
-  await userEvent.click(menu.getByRole('button', {name: choice, hidden: true}));
+  await userEvent.click(within(await gameMenu()).getByRole('button', {name: choice}));
 };
 
 const followFromTheMenu = async (choice: string): Promise<void> => {
-  await opensTheMenu();
-  await userEvent.click(within(within(await gameFound()).getByLabelText('Game')).getByRole('link', {name: choice, hidden: true}));
+  await userEvent.click(within(await gameMenu()).getByRole('link', {name: choice}));
 };
 
 const resultSaid = async (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'p'});
