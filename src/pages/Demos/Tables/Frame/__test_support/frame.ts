@@ -5,6 +5,8 @@ import {environment} from '@transport';
 import {Feed} from '@pages/Demos/__test_support/feed';
 import tableHtml from '../../Builds/WidenedColumnsTable/Vanilla/widened-columns-table.html?raw';
 import {orderingBoot} from '../Vanilla/ordering';
+import {Hand, handOnThe} from '../../__test_support/aggregations';
+import {sortMenu} from '../../__test_support/sortMenu';
 import {ticked} from '../../__test_support/ticked';
 
 type Stage = {
@@ -21,8 +23,6 @@ const cell = (lookback: string, column: string): HTMLElement =>
   within(row(lookback)).getAllByRole('cell')[columnOrder().indexOf(column) - 1];
 const columnOrder = (): string[] =>
   screen.getAllByRole('columnheader').map(column => column.getAttribute('aria-label') ?? '');
-const menuItem = (column: string, words: string): HTMLElement =>
-  within(screen.getByLabelText(`sort ${column} by`)).getByRole('button', {name: words, hidden: true});
 const press = async (...keys: string[]): Promise<void> => {
   for (const key of keys) {
     await userEvent.keyboard(key);
@@ -46,10 +46,7 @@ export const vanillaFrame = {
     orderingBoot.into(document);
   }),
   standWithASortChoiceWorded: (column: string, choice: MenuChoice, words: string): void =>
-    standAs(tableHtml, document => {
-      menuItem(column, choice).textContent = words;
-      orderingBoot.into(document);
-    }),
+    standAs(tableHtml.replace(new RegExp(`(popovertarget="sort-${column}"[^>]*value="${choice}">)${choice}`), `$1${words}`), orderingBoot.into),
   table: (): HTMLElement => screen.getByRole('table', {name: 'Live totals by lookback'}),
   controls: (): HTMLElement[] =>
     within(screen.getByRole('table', {name: 'Live totals by lookback'})).queryAllByRole('button', {hidden: true}),
@@ -62,8 +59,8 @@ export const vanillaFrame = {
   columnOrder,
   lookbackNames: (): string[] => screen.getAllByRole('rowheader').map(rowHeader => rowHeader.textContent.trim()),
   moveReport: (): HTMLElement => screen.getByRole('status', {name: 'move report'}),
-  choose: async (column: string, choice: MenuChoice): Promise<void> => userEvent.click(menuItem(column, choice)),
-  chooseWorded: async (column: string, words: string): Promise<void> => userEvent.click(menuItem(column, words)),
+  choose: async (column: string, choice: MenuChoice): Promise<void> => sortMenu.choose(column, choice),
+  chooseWorded: async (column: string, words: string): Promise<void> => sortMenu.choose(column, words),
   liftAndLetGo: async (rowNumber: number): Promise<void> => {
     const held = numberedGrip(rowNumber);
     await userEvent.pointer([{keys: '[MouseLeft>]', target: held}, {keys: '[/MouseLeft]', target: held}]);
@@ -71,6 +68,11 @@ export const vanillaFrame = {
   pressHeader: async (name: string): Promise<void> => {
     await userEvent.pointer({keys: '[MouseLeft>]', target: header(name)});
   },
+  handOn: (column: string): Hand => handOnThe(header(column)),
+  pressSortToggle: async (column: string): Promise<void> =>
+    handOnThe(screen.getByRole('button', {name: `sort ${column}`})).press(),
+  pressSortChoice: async (column: string, choice: MenuChoice): Promise<void> =>
+    handOnThe(await sortMenu.choice(column, choice)).press(),
   focusColumn: (name: string): void => header(name).focus(),
   focusRow: (lookback: string): void => grip(lookback).focus(),
   press,

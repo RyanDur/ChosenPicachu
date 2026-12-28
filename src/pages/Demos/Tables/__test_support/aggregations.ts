@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import {sortableTable} from '@components/DragSortableTable/__test_support';
 import {broadcast, Feed} from '@pages/Demos/__test_support/feed';
 import {feedIsSubscribed} from '@pages/Demos/__test_support/subscription';
+import {sortMenu} from './sortMenu';
 import {ticked} from './ticked';
 import {untilTheTablesTabRenders} from './patience';
 
@@ -33,12 +34,12 @@ const afterItsFirstTrade = async (feed: Feed, trade: string): Promise<void> => {
   });
 };
 
-type Hand = {
+export type Hand = {
   readonly press: () => Promise<void>;
   readonly letGo: () => Promise<void>;
 };
 
-const handOnThe = (target: HTMLElement): Hand => {
+export const handOnThe = (target: HTMLElement): Hand => {
   const hand = userEvent.setup();
   return {
     press: async (): Promise<void> => hand.pointer({keys: '[MouseLeft>]', target}),
@@ -96,6 +97,5 @@ export const aggregations = {
     maybe(within(screen.getByRole('region', {name: exhibit})).getAllByRole('paragraph').find(({textContent}) => maybe(textContent).map(text => text.startsWith(`${label} `)).orElse(false)))
       .map(({textContent}) => String(textContent).slice(label.length + 1)).orElse(''),
   buttons: (): string[] => within(card()).queryAllByRole('button', {hidden: true}).map(button => computeAccessibleName(button)),
-  sort: async (measure: string, direction: 'ascending' | 'descending'): Promise<void> =>
-    userEvent.click(within(within(card()).getByLabelText(`sort ${measure} by`)).getByRole('button', {name: direction, hidden: true}))
+  sort: (measure: string, direction: 'ascending' | 'descending'): Promise<void> => sortMenu.choose(measure, direction)
 };

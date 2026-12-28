@@ -124,7 +124,7 @@ describe('rows by hand', () => {
     expect(liveTable.grip('this minute')).toHaveAttribute('tabindex', '0');
     expect(liveTable.sortToggleIn('trades')).toHaveAttribute('tabindex', '0');
     expect(liveTable.resizeHandleIn('trades')).toHaveAttribute('tabindex', '0');
-    expect(liveTable.menuChoice('trades', 'ascending')).toHaveAttribute('tabindex', '0');
+    expect(await liveTable.menuChoice('trades', 'ascending')).toHaveAttribute('tabindex', '0');
   });
 
   test('the keyboard walks a row down and back up', async () => {
@@ -317,5 +317,62 @@ describe('animated moves', () => {
     await liveTable.press('{ArrowUp}');
     expect(liveTable.lookbackNames()).toEqual(lookbacks);
     expect(liveTable.grip('this minute')).toHaveFocus();
+  });
+});
+
+describe('a press of the mouse', () => {
+  test('on a column keeps the focus there once it is let go, and an arrow moves the column next', async () => {
+    await seat();
+    const hand = aggregations.handOn('trades');
+
+    await hand.press();
+    await hand.letGo();
+    expect(liveTable.header('trades')).toHaveFocus();
+    await liveTable.press('{ArrowRight}');
+
+    expect(liveTable.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+  });
+
+  test('on a row’s grip keeps the focus there once it is let go, and an arrow moves the row next', async () => {
+    await seat();
+    const hand = aggregations.handOnGrip(1);
+
+    await hand.press();
+    await hand.letGo();
+    expect(liveTable.grip('this minute')).toHaveFocus();
+    await liveTable.press('{ArrowDown}');
+
+    expect(liveTable.lookbackNames()).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
+  });
+
+  test('on a column’s sort button picks up no column, so the last move’s report stands', async () => {
+    await seat();
+    liveTable.focusColumn('trades');
+    await liveTable.press('{ArrowRight}');
+
+    await liveTable.pressSortToggle('buys');
+
+    expect(liveTable.announced()).toEqual(['trades moved to column 3 of 7']);
+  });
+
+  test('on a choice in the sort menu picks up no column, so the last move’s report stands', async () => {
+    await seat();
+    liveTable.focusColumn('trades');
+    await liveTable.press('{ArrowRight}');
+
+    await liveTable.pressSortChoice('buys', 'descending');
+
+    expect(liveTable.announced()).toEqual(['trades moved to column 3 of 7']);
+  });
+
+  test('on the first or the last column picks up no column, so the last move’s report stands', async () => {
+    await seat();
+    liveTable.focusColumn('trades');
+    await liveTable.press('{ArrowRight}');
+
+    await liveTable.pressHeader('lookback');
+    await liveTable.pressHeader('change');
+
+    expect(liveTable.announced()).toEqual(['trades moved to column 3 of 7']);
   });
 });

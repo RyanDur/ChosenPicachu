@@ -290,3 +290,49 @@ describe('the frame table', () => {
     expect(vanillaFrame.header('trades')).toHaveAttribute('aria-sort', 'descending');
   });
 });
+
+describe('a press of the mouse in the frame table', () => {
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('on a column keeps the focus there once it is let go, and an arrow moves the column next', async () => {
+    vanillaFrame.stand();
+    const hand = vanillaFrame.handOn('trades');
+
+    await hand.press();
+    await hand.letGo();
+    expect(vanillaFrame.header('trades')).toHaveFocus();
+    await vanillaFrame.press('{ArrowRight}');
+
+    expect(vanillaFrame.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+  });
+
+  it('on a row’s grip keeps the focus there once it is let go, and an arrow moves the row next', async () => {
+    vanillaFrame.stand();
+
+    await vanillaFrame.liftAndLetGo(1);
+    expect(vanillaFrame.grip('this minute')).toHaveFocus();
+    await vanillaFrame.press('{ArrowDown}');
+
+    expect(vanillaFrame.lookbackNames()).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
+  });
+
+  it('on a column’s sort button picks up no column, so the last move’s report stands', async () => {
+    vanillaFrame.stand();
+    await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
+
+    await vanillaFrame.pressSortToggle('buys');
+
+    expect(vanillaFrame.moveReport()).toHaveTextContent('trades moved to column 3 of 7');
+  });
+
+  it('on a choice in the sort menu picks up no column, so the last move’s report stands', async () => {
+    vanillaFrame.stand();
+    await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
+
+    await vanillaFrame.pressSortChoice('buys', 'descending');
+
+    expect(vanillaFrame.moveReport()).toHaveTextContent('trades moved to column 3 of 7');
+  });
+});

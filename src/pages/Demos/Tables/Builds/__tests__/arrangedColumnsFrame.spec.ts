@@ -4,6 +4,8 @@ import {broadcast, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demo
 import {vanillaFrame} from '../../Frame/__test_support';
 import arrangedColumnsHtml from '../ArrangedColumnsTable/Vanilla/arranged-columns-table.html?raw';
 import {arrangedColumnsBoot} from '../ArrangedColumnsTable/Vanilla/boot';
+import {columnsMovedMessage} from '../../columnsMovedMessage';
+import {toldByTheTable} from '../../toldByTheTable';
 
 describe('the arranged columns frame', () => {
   afterEach(() => {
@@ -59,5 +61,73 @@ describe('the arranged columns frame', () => {
 
     await waitFor(() => expect(vanillaFrame.cell('session', 'trades')).toHaveTextContent('2'));
     expect(vanillaFrame.cell('this minute', 'trades')).toHaveTextContent('1');
+  });
+});
+
+describe('a column the reader holds in the arranged columns frame', () => {
+  const firstOrder = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  test('should stay in its place when an arrow key is pressed', async () => {
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
+    const hand = vanillaFrame.handOn('trades');
+    await hand.press();
+
+    await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
+    await hand.letGo();
+
+    expect(vanillaFrame.columnOrder()).toEqual(firstOrder);
+  });
+
+  test('should keep an arrow key from moving any other column', async () => {
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
+    const hand = vanillaFrame.handOn('trades');
+    await hand.press();
+
+    await vanillaFrame.moveColumnByKey('buys', '{ArrowRight}');
+    await hand.letGo();
+
+    expect(vanillaFrame.columnOrder()).toEqual(firstOrder);
+  });
+});
+
+describe('what the arranged columns frame tells its page', () => {
+  const landings: string[] = [];
+  const arrangements: (readonly string[])[] = [];
+  const hearing = ({data}: MessageEvent): void => {
+    columnsMovedMessage.heard(data).map(columns => landings.push(columns));
+    toldByTheTable.heard(data).map(({arrangement}) => arrangements.push(arrangement));
+  };
+
+  beforeEach(() => {
+    landings.length = 0;
+    arrangements.length = 0;
+    window.addEventListener('message', hearing);
+  });
+
+  afterEach(() => {
+    window.removeEventListener('message', hearing);
+    document.body.innerHTML = '';
+  });
+
+  test('should be the columns in their first order as it stands', async () => {
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
+
+    await waitFor(() => expect(arrangements).toEqual([['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']]));
+  });
+
+  test('should be no landing for a column let go where it was pressed', async () => {
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
+    const hand = vanillaFrame.handOn('trades');
+    await hand.press();
+    await hand.letGo();
+
+    await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
+
+    await waitFor(() => expect(landings).toContain('buys,trades,sells,volume,vwap'));
+    expect(landings).not.toContain('trades,buys,sells,volume,vwap');
   });
 });
