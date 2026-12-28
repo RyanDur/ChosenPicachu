@@ -141,7 +141,7 @@
     }
   }
 
-  @media (--short-landscape) and (--moves-beside-the-board) {
+  @media (--moves-beside-in-a-short-window) {
     --narrowest-board: 21.6rem;
     --beside: var(--base-x-2);
     --left-by-the-board: calc(100cqi - var(--base-x-2) * 2 - var(--narrowest-board));
@@ -195,7 +195,7 @@
       margin-block-end: var(--below-the-board);
     }
 
-    @media (--short-landscape) and (--moves-beside-the-board) {
+    @media (--moves-beside-in-a-short-window) {
       --names-row: calc(var(--base-x-2_5) + var(--base-x-1_25));
 
       .chess-sides {

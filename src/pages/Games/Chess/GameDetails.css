@@ -25,7 +25,7 @@
     }
   }
 
-  @media (--short-landscape) and (--moves-beside-the-board) {
+  @media (--moves-beside-in-a-short-window) {
     --chat-share: minmax(66svh, auto);
 
     &:not(:has(> .game-chat)) { --moves-share: minmax(0, 1fr); }
