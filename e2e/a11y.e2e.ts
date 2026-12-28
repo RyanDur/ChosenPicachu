@@ -36,7 +36,7 @@ for (const {name, path, ready, loaded} of pages) {
   });
 }
 
-test('the page of the part Move a column has no accessibility violations before its script runs', async ({page}) => {
+test('the page of the part Move a column has no accessibility violations before its script runs', {tag: '@serverRendered'}, async ({page}) => {
   await hydration(page).holdBack('demos/tables/column/');
   await page.goto('demos/tables/column/');
   await expect(siteFrame(page).readyPart('main')).toBeVisible();
