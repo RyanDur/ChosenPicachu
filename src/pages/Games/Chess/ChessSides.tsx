@@ -28,12 +28,11 @@ export const ChessSides: FC = () => {
         className={classes.of('chess-standing club-marked caption', reading.hasEnded() && 'card-stand-in')}>{beside}</span></>;
       if (empty(color)) return <li key={side} className="chess-side bold">
         <span className="chess-side-said">{name}{standing}</span> <SideClock side={side}/></li>;
-      const roomForTheTurn = empty(beside) &&
-        <span className="chess-standing club-marked caption room-for-the-turn" data-words={toMove}/>;
       return <li key={side} className="chess-side bold">
         <span className="chess-side-said">{name}</span>
         <span className="chess-side-turn"> <span className="caption muted-ink">{color}</span>
-          {standing}{roomForTheTurn} <SideClock side={side}/></span></li>;
+          <span className="room-for-the-standing caption-before"
+            data-words={toMove}>{standing}</span> <SideClock side={side}/></span></li>;
     })}
   </ul>;
 };
