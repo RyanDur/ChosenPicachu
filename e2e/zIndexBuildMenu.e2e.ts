@@ -71,7 +71,7 @@ test.describe('the anchored menu leaves with its button', () => {
   });
 });
 
-test('a menu opened near the bottom of what the reader sees opens above its button, and is gone once its button goes under the site’s bars', {tag: ['@iPhone', '@desktop']}, async ({page}) => {
+test('a menu opened near the bottom of what the reader sees opens above its button, and is gone once its button goes under the site’s bars', {tag: ['@phoneSideways', '@iPhone', '@iPadUpright', '@desktop']}, async ({page}) => {
   const menu = menuBeside(page);
   await page.goto(`${address}?demos-menu=second-placement`);
   await menu.openNearTheBottomOfTheView();
