@@ -188,6 +188,18 @@ test('a reader whose browser text is half again as large chooses a museum from a
   expect(field.y).toBeGreaterThanOrEqual(label.y + label.height);
 });
 
+test('a reader whose browser text is half again as large reads the whole label of the gallery settings’ Per page field in a small window', async ({page}) => {
+  const gallery = galleryPage(page);
+  await page.setViewportSize({width: 240, height: 300});
+  await page.goto('gallery/?gallery-tab=vam');
+  await gallery.openSettings();
+
+  const {height: onOneLine} = await boxOf(gallery.pageLabel, 'the Page field has no label');
+  const perPage = await boxOf(gallery.perPageLabel, 'the Per page field has no label');
+
+  expect(perPage.height).toBeGreaterThan(onOneLine);
+});
+
 test('a reader whose browser text is half again as large, with the parts hidden on an upright phone, scrolls to the chart, and the bar has scrolled away', async ({page}) => {
   await page.setViewportSize({width: 375, height: 667});
   await page.goto('demos/charts/?demos-parts=hidden');
