@@ -15,7 +15,7 @@ How things respond is the Dynamic interaction concern, `src/pages/Practice/behav
 - A component does one job. When a prop or a context only changes how a part of it looks, that part belongs to the caller, who writes the element. The review holds it. Why: Ryan, 2026-12-27, "we don't make swiss army elements".
 - A base element that evens out a browser difference is a component, such as a button that writes the tab stop Safari's plain Tab needs. It takes exactly the interface of the element it wraps, and its fixes are defaults written before the spread, so a caller can override each one. It is for demo controls only: the frame, nav and prose keep plain buttons and links.
 - A function that returns JSX is a component, a spec's helpers included. It is named in PascalCase, typed `FC` or `FC<Props>`, and rendered as `<TabHeader topic={topic}/>`, never called or handed to `.map` by name. ESLint's `components/rendered-as-jsx` refuses the call. Why: React sees a called function as part of its caller, so any hook in it runs as the caller's.
-- Children are typed with `PropsWithChildren<Props>`. ESLint refuses a `children` key in a type.
+- Children are typed with `PropsWithChildren<Props>`, unless the props are an element's own, which carry its children already. ESLint refuses a `children` key in a type.
 
 ## Props
 
