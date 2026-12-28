@@ -1,6 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {has} from '@ryandur/sand';
+import {is} from '@ryandur/sand';
 import {BoardsListed, chessDashboard} from './chessDashboard';
 
 const named = {name: 'Remove this game? It cannot be brought back.'};
@@ -26,10 +26,10 @@ const asksAbout = async (at: number, listed?: BoardsListed): Promise<void> =>
   userEvent.click(await asker(at, listed));
 
 const askedOn = async (listed?: BoardsListed): Promise<boolean[]> =>
-  (await chessDashboard.cards(listed)).map(kept => has(within(kept).queryAllByRole('group', named)));
+  (await chessDashboard.cards(listed)).map(kept => is(within(kept).queryAllByRole('group', named).length));
 
 const leavesAWayInto = async (at: number): Promise<boolean> =>
-  has(within(await card(at)).queryAllByRole('link', {name: 'Continue'}));
+  is(within(await card(at)).queryAllByRole('link', {name: 'Continue'}).length);
 
 const keepsIt = async (): Promise<void> => userEvent.click(await keepButton());
 

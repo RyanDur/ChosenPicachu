@@ -1,7 +1,7 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {has, is, maybe, not} from '@ryandur/sand';
+import {is, maybe, not} from '@ryandur/sand';
 import {onTestFinished} from 'vitest';
 
 const pressesBeforeGivingUp = 100;
@@ -135,7 +135,7 @@ const opensTheMenu = async (): Promise<void> =>
 const gameMenuIfOpen = (): HTMLElement | null => screen.queryByRole('list', {name: 'Game'});
 
 const gameMenu = async (): Promise<HTMLElement> => {
-  if (not(has(gameMenuIfOpen()))) await opensTheMenu();
+  if (not(gameMenuIfOpen())) await opensTheMenu();
   return screen.getByRole('list', {name: 'Game'});
 };
 

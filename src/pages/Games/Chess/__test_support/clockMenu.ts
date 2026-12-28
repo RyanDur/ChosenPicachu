@@ -1,4 +1,4 @@
-import {has, not} from '@ryandur/sand';
+import {not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -11,7 +11,7 @@ const inTheMenu = (role: string, name: string): HTMLElement =>
 
 const opens = async (): Promise<void> => {
   const shut = await opener();
-  if (not(has(menuIfOpen()))) await userEvent.click(shut);
+  if (not(menuIfOpen())) await userEvent.click(shut);
 };
 
 const onceOpen = async (act: () => Promise<void>): Promise<void> => {

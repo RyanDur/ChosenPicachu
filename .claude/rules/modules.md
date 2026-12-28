@@ -34,7 +34,7 @@ What the types allow, how failure travels and what names say are in `scripts/rev
 - A promise a handler starts and does not wait for, such as React Router's `navigate`, is called with `void` in front. oxlint's `typescript/no-floating-promises` refuses one neither awaited nor dropped that way. It isn't wrapped in `asyncResult`, which is for a promise whose result the code reads.
 - Presence is said with `has`, `empty`, `is`, `not` or `maybe` from `@ryandur/sand`, never by comparing to `null` or `undefined`, which ESLint refuses. The same words replace the symbols: `not(x)` for `!x`, `is(x)` for `!!x`, `empty(list)` for `list.length === 0`, and `has(list)` for a length above zero. Code that cannot import sand, inside `page.evaluate` or an init script, uses truthiness, `?.` and `??`. Why: Ryan, 2026-11-08, "these four small function make code a lot more readable".
 - Four traps in sand:
-  - `empty` and `has` look inside, so a list of DOM nodes, animations or empty items reads as empty. Such a list says `not(list.length)` or `is(list.length)`.
+  - `empty` and `has` look inside, so one element, or a list of DOM nodes, animations or empty items, reads as empty. Such a list says `not(list.length)` or `is(list.length)`, and one element is asked for with `is` or `maybe`.
   - `not` narrows no type. A guard that narrows says it positively, `if (row) return row;`, or with `maybe`.
   - `map` keeps whatever its function returns, `undefined` included. A member that may be missing is read with `mBind(({y}) => maybe(y))`, or `orElse` answers `undefined` in place of its fallback.
   - `maybe('')` holds the empty string. Text that may be empty is checked as text.
