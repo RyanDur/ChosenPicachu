@@ -1,3 +1,10 @@
+.listing {
+  --ring: var(--code-ink);
+
+  color: var(--code-ink);
+  background: var(--code-paper);
+}
+
 .field { background: var(--field); }
 
 .card { background: var(--card); }
