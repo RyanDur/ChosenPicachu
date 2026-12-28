@@ -16,6 +16,7 @@ const goesOnAgainstAPerson = async (page: Page, context: BrowserContext) => {
   await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You against iris_mori']);
   await chessDashboard.goesOnWithTheirGame(page);
   await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
+  await expect(chessGame.against(page, 'iris_mori')).toBeFocused();
   return game;
 };
 
