@@ -14,7 +14,7 @@ export type RemovalChange =
   | {readonly type: 'kept'}
   | {readonly type: 'refused'}
   | {readonly type: 'removed'}
-  | {readonly type: 'cleared'};
+  | {readonly type: 'gamesBlocked'};
 
 const initial: Removal = {type: 'notAsked'};
 
@@ -27,7 +27,7 @@ const reduce = reducers.from<Removal, RemovalChange>({
   refused: (removal): Removal =>
     whileAsking(removal, (asking): Removal => ({...asking, refusals: asking.refusals + 1})),
   removed: (): Removal => ({type: 'removed'}),
-  cleared: (): Removal => initial
+  gamesBlocked: (): Removal => initial
 });
 
 const change = actions.creatorsOf<RemovalChange>();
@@ -36,7 +36,7 @@ const asked = change('asked');
 const kept = change('kept');
 const refused = change('refused');
 const removed = change('removed');
-const cleared = change('cleared');
+const gamesBlocked = change('gamesBlocked');
 
 const asksAbout = (removal: Removal, id: string): boolean =>
   unions.someCaseOf(removal, {asking: (asking): boolean => asking.id === id}).orElse(false);
@@ -50,4 +50,6 @@ const refusals = (removal: Removal): number =>
 const said = (removal: Removal): string =>
   unions.someCaseOf(removal, {removed: (): string => 'Game removed.'}).orElse('');
 
-export const removals = {initial, reduce, asked, kept, refused, removed, cleared, asksAbout, wasKept, refusals, said};
+export const removals = {
+  initial, reduce, asked, kept, refused, removed, gamesBlocked, asksAbout, wasKept, refusals, said
+};

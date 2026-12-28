@@ -38,7 +38,7 @@ export const KeptBoards: FC = () => {
       blocked: () => {
         if (canBeRead()) return browserRefused();
         heading.takesTheFocus();
-        dispatchCopying(copyings.cleared());
+        dispatchCopying(copyings.gamesBlocked());
       },
       full: browserRefused,
       removed: () => {
@@ -49,7 +49,7 @@ export const KeptBoards: FC = () => {
     copy(id).either(() => dispatchCopying(copyings.copied({id})), reason => answersNotKept[reason]());
   };
   const removesTheGame = (): void => {
-    dispatchCopying(copyings.cleared());
+    dispatchCopying(copyings.removalConfirmed());
     unions.someCaseOf(removal, {
       asking: ({id}): Result<void, StorageRefusal> => remove(id)
     }).map(result => result.either(
