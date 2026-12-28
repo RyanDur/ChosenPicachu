@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {is, maybe, not} from '@ryandur/sand';
 import {onTestFinished} from 'vitest';
+import {tabbing} from '@__test_support/tabbing';
 
-const pressesBeforeGivingUp = 100;
 const squaresAlongAnEdge = 8;
 
 const found = (): Promise<HTMLElement> => screen.findByRole('group', {name: 'The board'});
@@ -55,14 +55,7 @@ const square = async (name: string): Promise<HTMLElement> =>
 
 const holdsFocus = async (): Promise<boolean> => (await found()).contains(document.activeElement);
 
-const tabbedInto = async (board: HTMLElement, pressesLeft: number): Promise<void> => {
-  if (board.contains(document.activeElement)) return;
-  if (pressesLeft === 0) throw new Error('Tab never reached the board');
-  await userEvent.tab();
-  return tabbedInto(board, pressesLeft - 1);
-};
-
-const tabInto = async (): Promise<void> => tabbedInto(await found(), pressesBeforeGivingUp);
+const tabInto = async (): Promise<void> => tabbing.into(await found());
 
 const step = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): Promise<void> => {
   await userEvent.keyboard(`{${key}}`);

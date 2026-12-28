@@ -1,6 +1,6 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
-import {tabbing} from '@pages/Demos/__test_support/tabTo';
+import {tabbing} from '@__test_support/tabbing';
 import {environment} from '@transport';
 import {challengesWaiting} from '../Chess/__test_support/challengesWaiting';
 import {chessBoard} from '../Chess/__test_support/chessBoard';

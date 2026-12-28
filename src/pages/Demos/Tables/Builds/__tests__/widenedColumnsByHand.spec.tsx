@@ -6,7 +6,7 @@ import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {Column, DragSortable, useDragSortable} from '@components/DragSortableTable';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, Feed, listeningFeed, tradeFrameWith} from '@pages/Demos/__test_support/feed';
-import {tabbing} from '@pages/Demos/__test_support/tabTo';
+import {tabbing} from '@__test_support/tabbing';
 import {Trading} from '@pages/Demos/Market/Trading';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
 import {liveTable} from '../__test_support/table';

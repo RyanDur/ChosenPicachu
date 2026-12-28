@@ -1,7 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {tabbing} from './tabTo';
+import {tabbing} from '@__test_support/tabbing';
 
 const hideParts = (): Promise<HTMLElement> =>
   screen.findByRole('button', {name: 'Hide parts'});
