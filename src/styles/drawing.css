@@ -89,6 +89,11 @@
 .line-shadowed { filter: drop-shadow(0 var(--hairline-x-2) var(--hairline) var(--shadow)); }
 
 .spinning-dots {
+  appearance: none;
+  color: var(--ink);
+  background: none;
+  border: none;
+  border-radius: 50%;
   --dots-trailing: 0 -0.83em 0 -0.4em, -0.377em -0.74em 0 -0.42em, -0.645em -0.522em 0 -0.44em,
     -0.775em -0.297em 0 -0.46em, -0.82em -0.09em 0 -0.477em;
 

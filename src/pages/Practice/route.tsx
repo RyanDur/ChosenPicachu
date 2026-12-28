@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Header, Listing, mainLook, PageError} from '@page';
+import {Header, Listing, PageError} from '@page';
 import {Concern} from '@pages/Record/concerns';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {practiceTabListings} from './practice-tab-listings';
@@ -15,8 +15,8 @@ const listings: Record<Concern, Listing> = {
 const ConcernHeader: FC = () => useAddressedConcern().whenShown(concern =>
   <Header pageName={`Practice ${concern}`} listed={listings[concern]}/>);
 
-export const ErrorBoundary: FC = () => <><ConcernHeader/><main className={mainLook}><PageError/></main></>;
+export const ErrorBoundary: FC = () => <><ConcernHeader/><main className="app-main field in-view"><PageError/></main></>;
 
 export const Room: FC = () => useAddressedConcern().shownOr(
-  () => <><ConcernHeader/><main className={mainLook}><PracticePage/></main></>,
+  () => <><ConcernHeader/><main className="app-main field in-view"><PracticePage/></main></>,
   () => <NoSuchRoom/>);

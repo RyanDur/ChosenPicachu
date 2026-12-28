@@ -244,9 +244,9 @@ export const PresentationPractice: FC = () =>
       is: <code className="monospaced">header-cell</code> and <code className="monospaced">cell</code> name a part of
       the table, and the table’s own style sheet, kept beside it, says how that part is laid out. The needs say what the
       element asks of the
-      design: <code className="monospaced">muted-bar-below</code> and <code className="monospaced">focus-ringed</code> are
-      words from the shared style sheets, each resolved through a token, so the style sheet decides what a muted bar or
-      a focus ring is today and every element that asks for one follows. The states say what is true right now. The
+      design: <code className="monospaced">ruled-heading</code> and <code className="monospaced">focus-ringed</code> are
+      words from the shared style sheets, each resolved through a token, so the style sheet decides what a ruled heading
+      or a focus ring is today and every element that asks for one follows. The states say what is true right now. The
       platform already names most of them, such
       as <code className="monospaced">:hover</code>, <code className="monospaced">:focus</code>, <code className="monospaced">:invalid</code> and <code className="monospaced">:checked</code>,
       so a rule uses those <a className="signpost" href={pseudoClasses.address}>pseudo-classes</a>, and I write no

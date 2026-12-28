@@ -11,7 +11,6 @@ import {useListedFriends} from './friends';
 import {KeptWhere} from './KeptWhere';
 import {ColorAsked} from './lichess';
 import {useNewGameClock} from './newGameClock';
-import {newGameGoLook} from './newGameGoLook';
 import {useAgainst, useNewGameFriend} from './newGameFriend';
 import {SaidOnceSignedIn} from './SaidOnceSignedIn';
 import {StartAComputerGame} from './StartAComputerGame';
@@ -90,7 +89,7 @@ export const NewGame: FC = () => {
     </p>
     {against === 'computer' && <StartAComputerGame/>}
     {against === 'friend' && <ChallengeButton form={friendForm}/>}
-    {against === 'someoneHere' && <CarriedLink className={newGameGoLook} to={chessPlaces.toGame(chessPlaces.newGame)}
+    {against === 'someoneHere' && <CarriedLink className="new-game-go club-pressable smoked-while-disabled" to={chessPlaces.toGame(chessPlaces.newGame)}
       leaving={chessPlaces.leftBeforeTheFirstMove}>Start a game</CarriedLink>}
   </section>;
 };

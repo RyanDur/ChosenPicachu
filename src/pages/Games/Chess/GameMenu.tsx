@@ -53,10 +53,10 @@ export const GameMenu: FC = () => {
     });
   };
   return <>
-    <button type="button" className="chess-menu-opener card hairline-outline rounded-corners paragraph bold attentive reachable"
+    <button type="button" className="chess-menu-opener card-pressable attentive paragraph bold"
       popoverTarget={gameMenuId}>Game<span className="chess-menu-arrow" aria-hidden="true">▾</span></button>
     <Menu key={shown ? 'shown' : 'hidden'} id={gameMenuId} tabIndex={-1} popover="auto"
-      className="card rounded-corners lifted sub-title" aria-label="Game" onToggle={runsTheChoice}>
+      className="raised-card sub-title" aria-label="Game" onToggle={runsTheChoice}>
       {playedHere && reading.canClaimADraw() && <li>
         <button {...closesTheGameMenu} type="button" className="choosable" onClick={chooses({type: 'claimsADraw'})}>Claim
           a draw</button>

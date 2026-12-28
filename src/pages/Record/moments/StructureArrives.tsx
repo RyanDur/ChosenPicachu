@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
-import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 
@@ -12,14 +11,14 @@ const nexusHistory = 'https://worldwideweb.cern.ch/history/';
 
 export const StructureArrives: FC = () =>
   <YearMoment heading={moments.headings.structureArrives}>
-    <p className={momentInBriefLook}>In November 1990 Tim Berners-Lee and Robert Cailliau
+    <p className="moment-summary paragraph in-brief">In November 1990 Tim Berners-Lee and Robert Cailliau
       proposed <a className="signpost" href={worldWideWebProposal}>“WorldWideWeb (or W3)”</a>, and Berners-Lee wrote the
       server and the browser. HTML’s tags came from CERN’s guide to SGML, the markup standard publishers and technical
       writers already used, so they would recognize them. The one tag of his own
       was <a className="signpost" href={htmlTags}>the anchor</a>, an idea hypertext already had; the new thing was what
       his could carry, the address of a document on another machine.</p>
     <FullerStory>
-      <p className="paragraph muted-ink hyphenated">The second proposal came in November 1990, twenty months after the
+      <p className="paragraph in-brief">The second proposal came in November 1990, twenty months after the
         first, and Robert Cailliau wrote it with him. It names the need from the reader’s side: CERN’s information sat
         in systems that could not read each other, and <a className="signpost" href={worldWideWebProposal}>“the current
           incompatibilities of the platforms and tools make it impossible to access existing information through a
@@ -35,7 +34,7 @@ export const StructureArrives: FC = () =>
         it will not do, among it <a className="signpost" href={worldWideWebProposal}>“research into fancy multimedia
           facilities such as sound and video”</a>. Neither this proposal nor the 1989 one mentions a
         language running in the page.</p>
-      <p className="paragraph muted-ink hyphenated">Links inside a document were already for sale; the proposal budgets
+      <p className="paragraph in-brief">Links inside a document were already for sale; the proposal budgets
         licenses for Guide and KMS, two commercial hypertext systems. The new thing fits in one
         line: <a className="signpost" href={worldWideWebProposal}>“Nodes do not need to be on the same machine: links
           may point across machine boundaries.”</a> A link is an address a browser knows how to fetch, so each server
@@ -45,7 +44,7 @@ export const StructureArrives: FC = () =>
         The anchor as first written had three attributes: HREF, NAME, and a TYPE for the relationship a link describes,
         the job rel does today, whose values were to be <a className="signpost" href={htmlTags}>“registered by the W3
           team”</a>.</p>
-      <p className="paragraph muted-ink hyphenated">The protocol was almost nothing. A client
+      <p className="paragraph in-brief">The protocol was almost nothing. A client
         sent <a className="signpost" href={httpAsImplemented}>“a line of ASCII characters terminated by a CR LF”</a>,
         which <a className="signpost" href={httpAsImplemented}>“consists of the word "GET", a space, the document
           address”</a>, and the server answered with the document; <a className="signpost" href={httpAsImplemented}>“the
@@ -53,7 +52,7 @@ export const StructureArrives: FC = () =>
         error came back as another page; the specification says <a className="signpost" href={httpAsImplemented}>“there
           is no way to distinguish an error response from a satisfactory response except for the content of the
           text.”</a> The page that preserves it calls this HTTP 0.9.</p>
-      <p className="paragraph muted-ink hyphenated">The earliest surviving list of tags is short. It has a title, the
+      <p className="paragraph in-brief">The earliest surviving list of tags is short. It has a title, the
         anchor, the paragraph, six levels of heading, an address, a glossary and three kinds of list, with tags for an
         index node, plain text and example sections, and two more, a base address and highlighting, marked not currently
         used. There is no html, head or body, no img, and no tag for an ordered list. The headings were kept as CERN’s

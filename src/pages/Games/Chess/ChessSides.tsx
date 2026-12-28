@@ -6,7 +6,6 @@ import {SideClock} from './SideClock';
 import {gameSetUp} from './gameSetUp';
 import {usePlayer} from './lichess';
 import {Side} from './model';
-import {standingLook} from './standingLook';
 import {useMovesCard} from './useMovesCard';
 import './ChessSides.css';
 
@@ -14,7 +13,6 @@ export const ChessSides: FC = () => {
   const {kind, reading} = useChessGame();
   const {signedInAs} = usePlayer();
   const {shown} = useMovesCard();
-  const besideLook = classes.of(standingLook, reading.hasEnded() && 'card-stand-in');
   const besideTheName = (side: Side): string => {
     if (reading.isToMove(side)) return 'to move';
     if (shown) return '';
@@ -26,7 +24,8 @@ export const ChessSides: FC = () => {
       const beside = besideTheName(side);
       return <li key={side} className="chess-side bold"><span className="chess-side-said">{name}{
         has(color) && <> <span className="caption muted-ink">{color}</span></>}{
-        has(beside) && <> <span className={besideLook}>{beside}</span></>}</span> <SideClock side={side}/></li>;
+        has(beside) && <> <span
+          className={classes.of('chess-standing club-marked caption', reading.hasEnded() && 'card-stand-in')}>{beside}</span></>}</span> <SideClock side={side}/></li>;
     })}
   </ul>;
 };

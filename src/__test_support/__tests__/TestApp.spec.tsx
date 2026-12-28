@@ -4,7 +4,7 @@ import {Route} from 'react-router';
 import * as schema from 'schemawax';
 import {CarriedLink} from '@navigation/carried-link';
 import {useDecodedSearchParams} from '@navigation/search-params';
-import {tabStrip} from '@navigation/Tabs/__test_support/tabStrip';
+import {tabStrip} from '../__test_support/tabStrip';
 import {appAddress} from '@__test_support/address';
 import {appErrors} from '@__test_support/errors';
 import {freshBrowser} from '@__test_support/freshBrowser';

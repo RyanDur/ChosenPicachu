@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
-import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 
@@ -11,13 +10,14 @@ const whatwgFaq = 'https://whatwg.org/faq';
 
 export const BrowsersTakePen: FC = () =>
   <YearMoment heading={moments.headings.browsersTakePen}>
-    <p className={momentInBriefLook}>Mozilla and Opera <a className="signpost" href={whatwgPositionPaper}>put a
-      counter-proposal in writing</a>: evolve HTML, backwards compatible. A straw poll at the W3C’s workshop went
-      against it and the W3C said it did not intend to put any resources into it, so the browser makers founded the
-      WHATWG, their own working group, and wrote the specification they were implementing. The people writing the
-      specification were the people shipping it, and their second principle was that the two must match.</p>
+    <p className="moment-summary paragraph in-brief">Mozilla and
+      Opera <a className="signpost" href={whatwgPositionPaper}>put a counter-proposal in writing</a>: evolve HTML,
+      backwards compatible. A straw poll at the W3C’s workshop went against it and the W3C said it did not intend to put
+      any resources into it, so the browser makers founded the WHATWG, their own working group, and wrote the
+      specification they were implementing. The people writing the specification were the people shipping it, and their
+      second principle was that the two must match.</p>
     <FullerStory>
-      <p className="paragraph muted-ink hyphenated">The Standard’s own history says how HTML had stopped. In
+      <p className="paragraph in-brief">The Standard’s own history says how HTML had stopped. In
         1998 <a className="signpost" href={whatwgHtmlIntroduction}>“the W3C membership decided to stop evolving HTML and
           instead begin work on an XML-based equivalent, called XHTML”</a>, then on
         XHTML2, <a className="signpost" href={whatwgHtmlIntroduction}>“a new language that was not compatible with
@@ -27,7 +27,7 @@ export const BrowsersTakePen: FC = () =>
         RSS, <a className="signpost" href={whatwgHtmlIntroduction}>“rather than as a replacement for existing deployed
           technologies (like HTML)”</a>. The first result was a proof of concept extending HTML4’s forms, a draft under
         Opera’s copyright.</p>
-      <p className="paragraph muted-ink hyphenated">At the W3C’s workshop on web applications in June 2004, Mozilla and
+      <p className="paragraph in-brief">At the W3C’s workshop on web applications in June 2004, Mozilla and
         Opera put the case in a position paper. It warned of <a className="signpost" href={whatwgPositionPaper}>“a
           rising threat of single-vendor solutions”</a>, and asked that browsers ship first
         implementations <a className="signpost" href={whatwgPositionPaper}>“before the end of the year 2004”</a>. Its
@@ -45,7 +45,7 @@ export const BrowsersTakePen: FC = () =>
         profiling, and an <a className="signpost" href={whatwgPositionPaper}>“Open process”</a> in which
         drafts <a className="signpost" href={whatwgPositionPaper}>“should continuously be visible to the
           public”</a>.</p>
-      <p className="paragraph muted-ink hyphenated">The workshop took a straw poll. On the
+      <p className="paragraph in-brief">The workshop took a straw poll. On the
         question <a className="signpost" href={w3cWorkshopSummary}>“Should the W3C develop declarative extension to HTML
           and CSS and to address medium level Web Application requirements”</a>, the summary
         records <a className="signpost" href={w3cWorkshopSummary}>“8 voted Yes. 14 voted No.”</a> It calls the
@@ -60,7 +60,7 @@ export const BrowsersTakePen: FC = () =>
         W3C’s <a className="signpost" href={whatwgFaq}>“apparent disregard for the needs of real-world web
           developers”</a>. The draft moved to the WHATWG’s site, and its copyright passed to the three
         vendors jointly.</p>
-      <p className="paragraph muted-ink hyphenated">The Standard states the WHATWG’s method as three
+      <p className="paragraph in-brief">The Standard states the WHATWG’s method as three
         principles: <a className="signpost" href={whatwgHtmlIntroduction}>“technologies need to be backwards
           compatible”</a>, <a className="signpost" href={whatwgHtmlIntroduction}>“specifications and implementations
             need to match even if this means changing the specification rather than the implementations”</a>,

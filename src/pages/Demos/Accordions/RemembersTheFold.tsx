@@ -15,7 +15,6 @@ import {ExclusiveAccordion} from './ExclusiveAccordion';
 import {InclusiveAccordion} from './InclusiveAccordion';
 import {FocusOnTheBar, OffScreenNotGone, OneNameOneChoice, TheKnownHeight, TheRuleMatchesTheBox, TwoBordersTurned} from './Diagrams';
 import {foldInput} from './fold-input';
-import {looks} from './looks';
 import exclusiveAccordionSource from './ExclusiveAccordion.tsx?sample';
 import inclusiveAccordionSource from './InclusiveAccordion.tsx?sample';
 import accordionsCss from './Accordions.css?sample';
@@ -69,7 +68,7 @@ export const RemembersTheFold: FC = () => {
       <KnownHeight className={foldMotion} folds={dealtFolds.known[foldType]}/>
       <p className="paragraph"><strong className="bold">No script:</strong> HTML and CSS alone.</p>
     </Exhibit>
-    <ol className={looks.runs}>
+    <ol className="runs raised-card padded">
       <li className="run">
         <p className="paragraph">This build is a disclosure: a bar you press to show the text under it.
           Everything below is HTML and CSS: what the elements hold, and what a selector can match.</p>

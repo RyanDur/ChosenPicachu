@@ -3,12 +3,12 @@ import {carve, lines, Mdn, Snippet} from '../Recipe';
 import {WhatCardAWears} from './WhatCardAWears';
 import {PartLink} from './PartLink';
 import zIndexCss from './ZIndexDemo.css?sample';
-import tabsCss from '@navigation/Tabs/Tabs.css?sample';
+import tabsCss from '../../../styles/tabs.css?sample';
 import '../Runs.css';
 
 export const WhatElseFormsAStackingContext: FC = () => <>
   <WhatCardAWears/>
-  <ol className="runs card rounded-corners lifted padded">
+  <ol className="runs raised-card padded">
     <li className="run">
       <p className="paragraph">More properties than z-index form a stacking context. MDN, Mozilla’s web reference,
         keeps <Mdn path="Web/CSS/CSS_positioned_layout/Stacking_context">the whole
@@ -47,7 +47,7 @@ export const WhatElseFormsAStackingContext: FC = () => <>
         className="monospaced">opacity: 0.9</code></Mdn>, <Mdn path="Web/CSS/transform"><code
         className="monospaced">transform: rotate(-1deg)</code></Mdn> and <Mdn path="Web/CSS/isolation"><code
         className="monospaced">isolation: isolate</code></Mdn>. I use isolation on purpose here: the tab’s content
-        wears it, in Tabs.css, so no z-index inside a tab is ever compared with one outside it.</p>
+        wears it, in tabs.css, so no z-index inside a tab is ever compared with one outside it.</p>
       <Snippet label="CSS" lines={lines.fromTheExhibit([
         ...carve.unit(zIndexCss, '.faded {'), lines.blank,
         ...carve.unit(zIndexCss, '.turned {'), lines.blank,

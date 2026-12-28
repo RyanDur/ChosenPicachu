@@ -14,9 +14,9 @@ export const DrawOffer: FC = () => {
       <strong className="bold">{gameSetUp.opponentNamed(kind)}</strong> offers a draw.</p>
     <section className="draw-answers">
       <button type="button" onClick={answers(draw.accepts)}
-        className="draw-answer club-pressable borderless rounded-corners paragraph bold reachable">Accept</button>
+        className="draw-answer club-pressable">Accept</button>
       <button type="button" onClick={answers(draw.declines)}
-        className="draw-answer card hairline-outline rounded-corners paragraph attentive reachable">Decline</button>
+        className="draw-answer card-pressable attentive paragraph">Decline</button>
     </section>
   </section>;
 };

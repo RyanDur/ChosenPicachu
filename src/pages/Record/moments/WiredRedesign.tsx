@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
-import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 
@@ -11,11 +10,11 @@ const cssLookBack = 'https://thehistoryoftheweb.com/look-back-history-css/';
 
 export const WiredRedesign: FC = () =>
   <YearMoment heading={moments.headings.wiredRedesign}>
-    <p className={momentInBriefLook}>On 11 October 2002 Wired News relaunched on XHTML and CSS with no tables for
-      layout. Douglas Bowman designed it. A large daily publisher had bet its pages on the standards, and the bet held.
-      Seven months later the Zen Garden made the same point as art.</p>
+    <p className="moment-summary paragraph in-brief">On 11 October 2002 Wired News relaunched on XHTML and CSS with no
+      tables for layout. Douglas Bowman designed it. A large daily publisher had bet its pages on the standards, and the
+      bet held. Seven months later the Zen Garden made the same point as art.</p>
     <FullerStory>
-      <p className="paragraph muted-ink hyphenated">Eric Meyer wrote it up the day it launched: Wired
+      <p className="paragraph in-brief">Eric Meyer wrote it up the day it launched: Wired
         News <a className="signpost" href={wiredWithStandards}>“has redesigned their site, and not just the front end,
           either”</a>, and did it <a className="signpost" href={wiredWithStandards}>“using no tables to lay out the
             page, but instead applying CSS to XHTML”</a>. XHTML is HTML written to XML’s stricter rules, the form the
@@ -28,7 +27,7 @@ export const WiredRedesign: FC = () =>
         that <a className="signpost" href={wiredWithStandards}>“don’t always validate”</a> because of third-party
         advertisement code and seven years of old pages, and that the Web Standards
         Project <a className="signpost" href={wiredWithStandards}>“calls this a gutsy move”</a>.</p>
-      <p className="paragraph muted-ink hyphenated">Layout had belonged to tables since the browser wars, because tables
+      <p className="paragraph in-brief">Layout had belonged to tables since the browser wars, because tables
         rendered the same everywhere and CSS did not. Bowman had been one of their
         masters, <a className="signpost" href={bowmanInterview}>“nesting them in intricate ways to produce any layout or
           effect that could be imagined”</a>; one Lycos project
@@ -41,7 +40,7 @@ export const WiredRedesign: FC = () =>
         positioned columns over floats so the main column could come first in the markup for browsers that got the
         un-styled page, and took the cost: a footer that could not sit under the longest column, and columns that
         overlap in a narrow window.</p>
-      <p className="paragraph muted-ink hyphenated">Bowman counted what the separation
+      <p className="paragraph in-brief">Bowman counted what the separation
         bought. <a className="signpost" href={bowmanInterview}>“A few changes to the CSS can completely alter the
           presentation of thousands of pages.”</a> A developer rearranged a module in five minutes when he thought it
         would take him an hour or two. A print style sheet set a story in one column. The site
@@ -59,7 +58,7 @@ export const WiredRedesign: FC = () =>
           other large, well-known sites and companies began following suit.”</a> Meyer’s verdict at the
         time: <a className="signpost" href={wiredWithStandards}>“the site is a stunning example of how standards
           can be made to work today”</a>.</p>
-      <p className="paragraph muted-ink hyphenated">Wired showed a business could ship on
+      <p className="paragraph in-brief">Wired showed a business could ship on
         CSS; <a className="signpost" href={cssLookBack}>ESPN followed a few months later</a>, and the Zen Garden, in May
         2003, showed what the separation was for.</p>
     </FullerStory>

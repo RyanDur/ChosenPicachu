@@ -9,8 +9,6 @@ import {NowCell} from './NowCell';
 import {RatingCell} from './RatingCell';
 import {useFriends} from './useFriends';
 
-const headLook = 'friend-cell friends-head card ink-underline caption';
-
 type FriendsTableProps = {readonly headedBy: string};
 
 export const FriendsTable: FC<FriendsTableProps> = ({headedBy}) => {
@@ -21,13 +19,14 @@ export const FriendsTable: FC<FriendsTableProps> = ({headedBy}) => {
     <table className="friends-table paragraph steady-figures" aria-labelledby={headedBy}>
       <thead>
         <tr>
-          <th scope="col" className={headLook}>player</th>
-          <th scope="col" className={headLook}>now</th>
+          <th scope="col" className="friend-cell friends-head club-headed">player</th>
+          <th scope="col" className="friend-cell friends-head club-headed">now</th>
           {not(isPhone) && <>
-            <th scope="col" className={headLook}>rapid</th>
-            <th scope="col" className={headLook}>last played</th>
+            <th scope="col" className="friend-cell friends-head club-headed">rapid</th>
+            <th scope="col" className="friend-cell friends-head club-headed">last played</th>
           </>}
-          <th scope="col" className={headLook}><span className="off-screen">what you can do</span></th>
+          <th scope="col" className="friend-cell friends-head club-headed"><span className="off-screen">what you can
+            do</span></th>
         </tr>
       </thead>
       <tbody className="club-ruled-between">

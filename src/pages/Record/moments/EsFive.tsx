@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
-import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 
@@ -16,12 +15,12 @@ const eichPopularity = 'https://brendaneich.com/2008/04/popularity/';
 
 export const EsFive: FC = () =>
   <YearMoment heading={moments.headings.esFive}>
-    <p className={momentInBriefLook}>Ten years after the third edition, the language’s standard moved. The fourth
-      edition was never published as a standard; a draft of it had already shipped in Flash as ActionScript 3, and the
-      committee set it aside in 2008. The fifth, published on 3 December 2009, was the smaller step: strict mode, JSON,
-      accessor properties. From 2015 an edition has come every year.</p>
+    <p className="moment-summary paragraph in-brief">Ten years after the third edition, the language’s standard moved.
+      The fourth edition was never published as a standard; a draft of it had already shipped in Flash as ActionScript
+      3, and the committee set it aside in 2008. The fifth, published on 3 December 2009, was the smaller step: strict
+      mode, JSON, accessor properties. From 2015 an edition has come every year.</p>
     <FullerStory>
-      <p className="paragraph muted-ink hyphenated">Ecma never published a fourth edition. Its own page records that the
+      <p className="paragraph in-brief">Ecma never published a fourth edition. Its own page records that the
         number <a className="signpost" href={ecma262Editions}>“was reserved but not used in the Ecma publication
           process”</a>, and that <a className="signpost" href={ecma262Editions}>“Therefore ‘ECMA-262 Edition 4’ as an
             Ecma International publication does not exist”</a>. Eich told the es-discuss list in August 2008 what had
@@ -36,7 +35,7 @@ export const EsFive: FC = () =>
               namespaces and early binding.”</a> His reason is one
         sentence: <a className="signpost" href={eichHarmony}>“A split committee is good for no one and
           nothing, least of all any language specs that might come out of it.”</a></p>
-      <p className="paragraph muted-ink hyphenated">The fourth edition did not vanish; a draft of it shipped under
+      <p className="paragraph in-brief">The fourth edition did not vanish; a draft of it shipped under
         another name. Adobe’s ActionScript 3, released in <a className="signpost" href={actionScript}>June 2006</a> with
         Flash Player 9, was a <a className="signpost" href={actionScript}>“Completely conforming implementation of the
           ECMAScript fourth edition draft specification”</a>, and on <a className="signpost" href={tamarinEngine}>7
@@ -53,7 +52,7 @@ export const EsFive: FC = () =>
           2020</a>. Some of the fourth edition’s ideas came back anyway; of its features, Wikipedia
         records, <a className="signpost" href={versionHistory}>“some were incorporated into the sixth
           edition”</a>.</p>
-      <p className="paragraph muted-ink hyphenated">The fifth edition’s own introduction records that the fourth-edition
+      <p className="paragraph in-brief">The fifth edition’s own introduction records that the fourth-edition
         work <a className="signpost" href={fifthEdition}>“was not completed and not published as the fourth edition of
           ECMAScript”</a>, though <a className="signpost" href={fifthEdition}>“it informs continuing evolution of the
             language”</a>. ES3.1 was <a className="signpost" href={versionHistory}>“later renamed to ECMAScript, 5th
@@ -66,7 +65,7 @@ export const EsFive: FC = () =>
               enhanced error checking and program security”</a>. An accessor property is a property that runs
         a function when read or written. JSON is a format for sending objects as text. Strict mode is
         a stricter dialect a script opts into with one line.</p>
-      <p className="paragraph muted-ink hyphenated">The <a className="signpost" href={ecma262Editions}>sixth edition, in
+      <p className="paragraph in-brief">The <a className="signpost" href={ecma262Editions}>sixth edition, in
         June 2015</a>, added classes and modules, defined <a className="signpost" href={versionHistory}>“in the same
           terms as ECMAScript 5 strict mode”</a>, with iterators and generators, arrow functions, let and const,
         promises and template literals. Since then an edition has shipped every year, the seventeenth in 2026. TC39,

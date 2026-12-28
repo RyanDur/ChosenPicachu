@@ -6,7 +6,7 @@ import '../Runs.css';
 
 export const WhyAFixedBannerStillLoses: FC = () => <>
   <BannerAtTheEdge/>
-  <ol className="runs card rounded-corners lifted padded">
+  <ol className="runs raised-card padded">
     <li className="run">
       <p className="paragraph">The banner in the exhibit meets what the list
         in <PartLink part="what-else-forms-a-stacking-context"/> met, at the window’s edge: its 9999 counts only

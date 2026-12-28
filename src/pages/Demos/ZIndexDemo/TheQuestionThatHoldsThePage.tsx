@@ -1,11 +1,9 @@
 import {ComponentProps, FC, ReactNode, useCallback, useId, useRef} from 'react';
 import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {classes} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {Line, lines, Mdn, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ResultLine} from '../Exhibit';
-import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {PartTermLink} from './PartTermLink';
 import {zIndexParts} from './part-pages';
 import {TextOnThePage} from './TextOnThePage';
@@ -140,20 +138,20 @@ export const TheQuestionThatHoldsThePage: FC = () => {
               <header className="words-and-button wrapping-row">
                 <p className="paragraph">Card one</p>
                 <DemoButton type="button" {...opens[way]}
-                  className={classes.of('page-button', badgedLittleButtonLook)}>Delete card</DemoButton>
+                  className="page-button little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Delete card</DemoButton>
               </header>
               <dialog key={way} ref={holdsTheDialog} id={dialogId} aria-labelledby={questionId}
-                className="question veiled plan-mint hairline-outline rounded-corners lifted">
+                className="question veiled mint-raised">
                 <p id={questionId} className="paragraph">Delete this card?</p>
                 <form method="dialog" className="answers">
-                  <DemoButton type="submit" className={badgedLittleButtonLook}>Cancel</DemoButton>
-                  <DemoButton type="submit" className={badgedLittleButtonLook}>Delete</DemoButton>
+                  <DemoButton type="submit" className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Cancel</DemoButton>
+                  <DemoButton type="submit" className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Delete</DemoButton>
                 </form>
               </dialog>
             </section>
             <section className="words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
-              <DemoButton type="button" className={classes.of('page-button', badgedLittleButtonLook)}>Open</DemoButton>
+              <DemoButton type="button" className="page-button little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Open</DemoButton>
             </section>
           </section>
         </section>

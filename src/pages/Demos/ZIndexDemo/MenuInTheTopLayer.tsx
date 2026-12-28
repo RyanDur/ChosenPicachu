@@ -8,7 +8,6 @@ import {usePopoverClosing} from '@page/popoverClosing';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ResultLine} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
-import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuInTheTopLayer.css?sample';
@@ -103,7 +102,6 @@ export const MenuInTheTopLayer: FC = () => {
   const raised = is(cardOneZ);
   const {step: place, choose} = useExhibitStep('demos-list-at', places, 'left-alone');
   const {verdict, howItGotThere, whereWeMeetIt, rules} = placed[place];
-  const listLook = classes.of('sort-list plan-mint hairline-outline rounded-corners lifted', place !== 'left-alone' && place);
   const hydrated = useHydrated();
   const sortById = useId();
   const listId = useId();
@@ -135,20 +133,21 @@ export const MenuInTheTopLayer: FC = () => {
             <TextOnThePage/>
             <section className="one little-card words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
-                className={badgedLittleButtonLook}>Sort by</button>
+                className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Sort
+                by</button>
               <p className="paragraph">Card one</p>
-              <ul id={listId} ref={closing.ref} popover="auto" aria-labelledby={sortById} className={listLook}
+              <ul id={listId} ref={closing.ref} popover="auto" aria-labelledby={sortById} className={classes.of('sort-list mint-raised', place !== 'left-alone' && place)}
                 onBeforeToggle={closing.onBeforeToggle}>
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <button type="button" tabIndex={0} popoverTarget={listId} popoverTargetAction="hide"
-                    className={badgedLittleButtonLook}>{choice}</button>
+                    className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">{choice}</button>
                 </li>)}
               </ul>
             </section>
             <section className="two little-card words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
               <button type="button" tabIndex={0}
-                className={badgedLittleButtonLook}>Open</button>
+                className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Open</button>
             </section>
           </section>
         </section>

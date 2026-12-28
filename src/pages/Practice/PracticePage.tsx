@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {CarriedLink} from '@navigation/carried-link';
-import {tabListLook, tabLook, tabsLook} from '@navigation/Tabs';
 import {Concern, concerns} from '@pages/Record/concerns';
 import {practiceAddress} from './practiceAddress';
 import {useAddressedConcern} from './useAddressedConcern';
@@ -42,9 +41,9 @@ export const PracticePage: FC = () => useAddressedConcern().whenShown(concern =>
           are the three most important things you’ll ever do as a programmer”</a>.</p>
     </header>
     <WhereThePageIsMade/>
-    <nav aria-label="practice" className={tabsLook}>
-      <ul className={tabListLook}>
-        {concerns.inOrder.map(listed => <li key={listed} className={tabLook}>
+    <nav aria-label="practice" className="tabs backdrop-strip">
+      <ul className="tab-list">
+        {concerns.inOrder.map(listed => <li key={listed} className="tab tabbed attentive">
           <CarriedLink className="path" preventScrollReset aria-current={listed === concern ? 'page' : undefined}
             to={practiceAddress.of(listed)}>{listed}</CarriedLink>
         </li>)}

@@ -1,6 +1,4 @@
 import {FC, Fragment, useId} from 'react';
-import {classes} from '@components';
-import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -10,8 +8,6 @@ import './StartWithTheNeed.css';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
 
 const keyboardPart = dragSortBook.theSameMovesFromTheKeyboard.address;
-
-const headingLook = 'caption uppercase';
 
 const needs: [string, string][] = [
   ['the numbers are old', 'The numbers have to stay current by themselves.'],
@@ -28,18 +24,18 @@ export const StartWithTheNeed: FC = () => {
   const buildsOnId = useId();
   return <>
     <section className="what-the-trader-told-us" aria-labelledby={toldId}>
-      <h3 id={toldId} className={headingLook}>What the trader told us</h3>
+      <h3 id={toldId} className="caption uppercase">What the trader told us</h3>
       <p className="paragraph">We asked a trader how they follow the market through a day. This is part of what they
         said.</p>
-      <figure className={quotationLook}>
-        <blockquote><p className={classes.of(quoteLook, 'paragraph')}>I watch the market all day. By the time I refresh
+      <figure className="quotation">
+        <blockquote><p className="quote paragraph">I watch the market all day. By the time I refresh
           the page, the numbers are old. I’m always comparing the same few things, buys against sells, and they are
           never next to each other. What matters most to me changes through the day, and I want it on top without
           hunting for it. Some of the prices are cut off, so I can’t read them to the cent. And when I change
           something, I don’t want to wait for it.</p></blockquote>
-        <figcaption className={attributionLook}>a trader</figcaption>
+        <figcaption className="attribution caption">a trader</figcaption>
       </figure>
-      <h4 className={headingLook}>The needs in it</h4>
+      <h4 className="caption uppercase">The needs in it</h4>
       <dl className="quoted-terms">
         {needs.map(([words, need]) => <Fragment key={words}>
           <dt className="quoted-term paragraph italic">“{words}”</dt>
@@ -49,7 +45,7 @@ export const StartWithTheNeed: FC = () => {
     </section>
     <p className="sub-title">These needs are what we design for. None of them names an element yet.</p>
     <section className="what-this-tab-builds-on" aria-labelledby={buildsOnId}>
-      <h3 id={buildsOnId} className={headingLook}>What this tab builds on</h3>
+      <h3 id={buildsOnId} className="caption uppercase">What this tab builds on</h3>
       <p className="paragraph">Most of what this table needs is already built, so this tab points to it and does not go
         through it again. The live feed and the trades are from the <TabLink to={DemoTopics.charts}>charts
           tab</TabLink>, and Maybe and <code className="monospaced">reducers.fromSome</code> from

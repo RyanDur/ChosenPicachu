@@ -1,19 +1,15 @@
 import {FC, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {BoardDiagram} from '../BoardDiagram';
-import {boardTagLook} from '../boardTagLook';
 import {clocks} from '../clock';
 import type {WhyNotPlayed} from '../lichess';
 import {turnedBoard} from '../turnedBoard';
 import {useFocusHandedOn} from '../useFocusHandedOn';
 import {usePlaceForTheFocus} from '../usePlaceForTheFocus';
-import {declineLook} from './declineLook';
 import {DeclineReasons} from './DeclineReasons';
 import {useChallengeWaiting} from './useChallengeWaiting';
 import {useNextAnswer} from './useNextAnswer';
 import {waiting} from './waiting';
-
-const acceptLook = 'waiting-answer club-dimmable club-pressable borderless rounded-corners paragraph bold reachable';
 
 const yourColorBelow = 'A board set up for a new game, with your color at the bottom';
 
@@ -47,17 +43,17 @@ export const WaitingChallenge: FC = () => {
       : <BoardDiagram className={turnedBoard.withAtTheBottom(color)} aria-label={yourColorBelow}/>}
     <h4 className="board-title paragraph bold" id={whoId}>{waiting.sentBy(challenge)}</h4>
     <ul className="board-tags" aria-label="The game they propose">
-      <li className={boardTagLook}>online</li>
-      <li className={boardTagLook}><span className="off-screen">you play </span>{color}</li>
-      <li className={boardTagLook}>{clocks.said(clock)}</li>
-      {isRated && <li className={boardTagLook}>rated</li>}
+      <li className="board-tag club-tagged">online</li>
+      <li className="board-tag club-tagged"><span className="off-screen">you play </span>{color}</li>
+      <li className="board-tag club-tagged">{clocks.said(clock)}</li>
+      {isRated && <li className="board-tag club-tagged">rated</li>}
     </ul>
     {has(whyNotPlayed) && <p className="not-played-here paragraph">{notPlayedSaid[whyNotPlayed]}</p>}
     <section className="waiting-answers" {...watched}>
       {canBePlayedHere && <button ref={firstAnswer.keeps} type="button" aria-describedby={whoId}
-        aria-disabled={isAcceptHeld} onClick={accepts} className={acceptLook}>Accept</button>}
+        aria-disabled={isAcceptHeld} onClick={accepts} className="waiting-answer club-dimmable club-pressable">Accept</button>}
       <button ref={canBePlayedHere ? undefined : firstAnswer.keeps} type="button" aria-describedby={whoId}
-        aria-disabled={isAsking} onClick={() => declines()} className={declineLook}>Decline</button>
+        aria-disabled={isAsking} onClick={() => declines()} className="waiting-answer club-dimmable card-pressable attentive paragraph">Decline</button>
       <DeclineReasons describedBy={whoId}/>
     </section>
     <output className="waiting-said paragraph muted-ink">{said}</output>

@@ -7,7 +7,6 @@ import {useDragSort} from '../useDragSort';
 import {useDragSortDispatch} from '../useDragSortDispatch';
 import {ItemProps} from './props';
 import {Grip} from './Grip';
-import {useLetterLook} from './useLetterLook';
 import {dropTarget} from './dropTarget';
 import '../Item.css';
 import '../fading.css';
@@ -40,6 +39,6 @@ export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
     onDragEnd={() => dispatch(dragSortChange.released())}
     draggable={grippedHere}>
     <Grip item={item}/>
-    <span className={classes.of('value', useLetterLook())}>{item}</span>
+    <span className="value display-figure">{item}</span>
   </li>;
 };

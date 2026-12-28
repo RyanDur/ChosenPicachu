@@ -9,7 +9,6 @@ import inclusiveHtmlAloneSource from './InclusiveHtmlAlone.tsx?sample';
 import exclusiveHtmlAloneSource from './ExclusiveHtmlAlone.tsx?sample';
 import {InclusiveHtmlAloneAccordion} from './InclusiveHtmlAlone';
 import {ExclusiveHtmlAloneAccordion} from './ExclusiveHtmlAlone';
-import {looks} from './looks';
 import {accordionParts} from './part-pages';
 import {PageWithParts} from '../PageWithParts';
 import {FoldTypeDial} from './FoldTypeDial';
@@ -80,7 +79,7 @@ export const AccordionsExplained: FC = () => {
     </Exhibit>
     <section aria-labelledby={tabHeadings.exhibitSource} className="exhibit-source">
       <h2 id={tabHeadings.exhibitSource} className="sub-title bold">The exhibit’s source</h2>
-      <ol className={looks.runs}>
+      <ol className="runs raised-card padded">
         <li className="run">
           <p className="paragraph">An HTML page is made of elements. Most are a pair of tags, such
             as <code className="monospaced">{'<details>'}</code> and <code className="monospaced">{'</details>'}</code>,
@@ -92,7 +91,7 @@ export const AccordionsExplained: FC = () => {
         <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listedLines}/></code></pre>
         <ol className="notes field-inverse-filled inverse-ink">{notes}</ol>
       </NumberedListing>
-      <ol className={looks.runs}>
+      <ol className="runs raised-card padded">
         <li className="run">
           <p className="paragraph">Press a summary again and the browser hides what it showed. When a details is open,
             the browser marks it with an open attribute. An attribute is a name, often with a value, written inside an

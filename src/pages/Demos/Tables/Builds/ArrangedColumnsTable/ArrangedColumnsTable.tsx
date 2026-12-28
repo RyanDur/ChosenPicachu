@@ -5,7 +5,6 @@ import {cells, marketReads} from '../../../Market';
 import {useMarketRead} from '../../../Market/Trading';
 import {DirectionWord} from '../../DirectionWord';
 import {useColumnsKept} from '../../useColumnsKept';
-import {rowHeaderLook} from '../StillTable';
 import '../still-table.css';
 import '../../ticking.css';
 
@@ -32,7 +31,7 @@ export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
           {rows.map(row => {
             const lookback = row.lookback.key;
             return <Row key={lookback}>
-              <th scope="row" data-column="lookback" className={rowHeaderLook}>{row.lookback.display}</th>
+              <th scope="row" data-column="lookback" className="row-header cell ruled-cell">{row.lookback.display}</th>
               <Cell column="trades" row={lookback} className="numbers-lined-up" data-ticked={row.trades.ticked}>
                 {row.trades.display}<DirectionWord>{row.trades.ticked}</DirectionWord>
               </Cell>

@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {MonthMoment} from './MonthMoment';
-import {momentInBriefLook} from './momentInBriefLook';
 import {moments} from '../calendar';
 
 const htmlCom = 'https://html.com/html5/';
@@ -12,7 +11,7 @@ const htmlSyntax = 'https://html.spec.whatwg.org/multipage/syntax.html';
 
 export const Html5SaysIt: FC = () =>
   <MonthMoment heading={moments.headings.html5SaysIt}>
-    <p className={momentInBriefLook}>The W3C’s HTML working group published
+    <p className="moment-summary paragraph in-brief">The W3C’s HTML working group published
       its <a className="signpost" href={htmlDesignPrinciples}>HTML Design Principles</a> as a working draft on 26
       November 2007, with its priority of constituencies, <a className="signpost" href={htmlDesignPrinciples}>“users
         over authors over implementors over specifiers over theoretical purity”</a>, and HTML5 became a Recommendation
@@ -20,12 +19,12 @@ export const Html5SaysIt: FC = () =>
       objectives: semantic markup, separation of design from content,
       and <a className="signpost" href={htmlCom}>“reducing the overlap between HTML, CSS, and
         JavaScript”</a>.</p>
-    <p className="paragraph muted-ink hyphenated">The objectives, as html.com summarizes them: encouraging semantic
+    <p className="paragraph in-brief">The objectives, as html.com summarizes them: encouraging semantic
       markup; separating design from content; promoting accessibility and responsiveness; reducing the overlap between
       the three languages; and supporting rich media without plugins. html.com gives the reasoning: content is
       read <a className="signpost" href={htmlCom}>“in a lot of different contexts — desktops, laptops, tablets, mobile
         phones, RSS readers”</a>, so provide the meaning and let presentation adapt.</p>
-    <p className="paragraph muted-ink hyphenated">The principles came first, in November 2007, as a W3C working draft,
+    <p className="paragraph in-brief">The principles came first, in November 2007, as a W3C working draft,
       HTML Design Principles, from the working group chartered to work with the WHATWG. Its rule for conflicts is one
       sentence: <a className="signpost" href={htmlDesignPrinciples}>“In case of conflict, consider users over authors
         over implementors over specifiers over theoretical purity.”</a> Its rule for the past, pave the cowpaths, is the
@@ -34,7 +33,7 @@ export const Html5SaysIt: FC = () =>
       is <a className="signpost" href={infoQ}>“widely accepted”</a> instead of inventing anew; degrade gracefully;
       and priority of constituencies: <a className="signpost" href={infoQ}>“users &gt; authors &gt; implementors
         &gt; specifiers &gt; theoretical purity”</a>.</p>
-    <p className="paragraph muted-ink hyphenated">HTML5 itself became a W3C Recommendation
+    <p className="paragraph in-brief">HTML5 itself became a W3C Recommendation
       on <a className="signpost" href={html5Recommendation}>28 October 2014</a>, seven years after the principles. And
       there was a quiet break with the past, which the Standard
       states. <a className="signpost" href={htmlParsing}>“While the HTML syntax described in this specification bears a

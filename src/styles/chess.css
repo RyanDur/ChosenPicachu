@@ -41,6 +41,31 @@
 
 .club-outlined { border: var(--hairline) solid var(--club-rule); }
 
+.club-field {
+  font-size: var(--text-body);
+  line-height: var(--body-leading);
+  background: var(--card);
+  border: var(--hairline) solid var(--club-rule);
+  border-radius: var(--radius);
+}
+
+.club-tagged {
+  font-size: var(--text-caption);
+  line-height: var(--caption-leading);
+  color: var(--ink-faint);
+  background: var(--card);
+  border: var(--hairline) solid var(--club-rule);
+  border-radius: calc(infinity * 1px);
+}
+
+.club-headed {
+  font-size: var(--text-caption);
+  line-height: var(--caption-leading);
+  color: var(--ink-faint);
+  background: var(--card);
+  border-block-end: var(--hairline-x-2) solid var(--ink);
+}
+
 .club-called-out { border: var(--hairline-x-2) solid var(--club); }
 
 .ringed-when-open:has(+ :popover-open) {
@@ -77,7 +102,13 @@
   text-decoration: underline;
 }
 
+:where(.club-pressable) { border: none; }
+
 .club-pressable {
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: var(--body-leading);
+  border-radius: var(--radius);
   background: var(--club);
 
   &,

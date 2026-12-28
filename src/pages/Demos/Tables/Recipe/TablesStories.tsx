@@ -3,9 +3,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {TablePart, tableParts} from '../part-pages';
 import {tableTutorials, Tutorial} from '../tutorial-pages';
 import {tableStories, TableStory} from './table-stories';
-import {kickerLook} from './kickerLook';
 import {storyLines} from './story-lines';
-import {traderSaidLook} from './traderSaidLook';
 import './TablesStories.css';
 
 type Story = TableStory & {
@@ -56,7 +54,7 @@ export const TablesStories: FC = () => {
       reason they want it, and it reminds us to keep talking with them while we build. We write one story for the whole
       feature first.</p>
     <section className="whole-story" aria-labelledby={storyId}>
-      <h3 id={storyId} className={kickerLook}>The story</h3>
+      <h3 id={storyId} className="kicker">The story</h3>
       <p className="sub-title">The trader can watch the live market over periods they arrange, so that what they
         compare sits side by side, and what matters most sits on top.</p>
     </section>
@@ -65,13 +63,13 @@ export const TablesStories: FC = () => {
       CSS and its script. Parts {partsBuildingThem} of this tab build them, one story to a part.</p>
     <ol className="story-cards" aria-label="the stories">
       {stories.map(({can, soThat, said, ordinal, builtAt}, index) =>
-        <li key={can} className="story-card card rounded-corners lifted">
+        <li key={can} className="story-card raised-card">
           <hgroup className="story-title">
-            <p className={kickerLook}>Story {index + 1}</p>
+            <p className="kicker">Story {index + 1}</p>
             <h3 className="large-body bold">{can}</h3>
           </hgroup>
           <p className="paragraph">{storyLines.soThat} {soThat}.</p>
-          <p className="paragraph"><span className={traderSaidLook}>{storyLines.traderSaid}</span> <em
+          <p className="paragraph"><span className="muted-ink">{storyLines.traderSaid}</span> <em
             className="italic">“{said}”</em></p>
           <DemoLink className="paragraph reachable" to={builtAt}>Part {ordinal} builds this story</DemoLink>
         </li>)}

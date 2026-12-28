@@ -1,7 +1,6 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useId} from 'react';
 import {maybe, notEmpty} from '@ryandur/sand';
-import {loadingLook} from '@components/Loading';
 import {classes} from '@components';
 import {marketReads, money, periodHistory} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
@@ -64,7 +63,7 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
         <data className="title bold ink" value={last}>{money.dollarsAndCents(last)}</data>
         <data className="side-ink" value={last - first}>{money.deltaLabel(first, last)}</data>
       </>)}</p>
-      {periodHistory.stillComing(fetchedPast) && <progress className={classes.of('chart-loading', loadingLook)} aria-label="loading"/>}
+      {periodHistory.stillComing(fetchedPast) && <progress className="chart-loading loading spinning-dots" aria-label="loading"/>}
       <figcaption className="chart-caption caption">{chartCaption.of(fetchedPast, candles.length, period)}</figcaption>
     </figure>
     <Explainer>

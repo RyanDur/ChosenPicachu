@@ -15,7 +15,7 @@ import './ZIndexDemo.css';
 
 export const WhyThirdIsOnTop: FC = () => <>
   <NaturalZIndex/>
-  <ol className="runs card rounded-corners lifted padded">
+  <ol className="runs raised-card padded">
     <li className="run">
       <p className="paragraph">The pile is a list of three cards, First, Second and Third, in that order in the
         code. Every card is positioned: its position is set to something other than static, the default, so it

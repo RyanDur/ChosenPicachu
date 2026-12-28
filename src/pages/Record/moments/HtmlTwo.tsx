@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {MonthMoment} from './MonthMoment';
-import {momentInBriefLook} from './momentInBriefLook';
 import {moments} from '../calendar';
 
 const raggettHtmlHistory = 'https://www.w3.org/People/Raggett/book4/ch02.html';
@@ -8,10 +7,11 @@ const rfc1866 = 'https://www.rfc-editor.org/rfc/rfc1866';
 
 export const HtmlTwo: FC = () =>
   <MonthMoment heading={moments.headings.htmlTwo}>
-    <p className={momentInBriefLook}>The first HTML standard was written after the fact. HTML 2.0, published in November
-      1995, is the set of tags the browsers already used, collected and defined. Dave Raggett’s history puts the cause
-      plainly: the browsers had each added their own, and the language was becoming ill-defined.</p>
-    <p className="paragraph muted-ink hyphenated">By 1994 an author could not know what HTML was. Raggett, who wrote
+    <p className="moment-summary paragraph in-brief">The first HTML standard was written after the fact. HTML 2.0,
+      published in November 1995, is the set of tags the browsers already used, collected and defined. Dave Raggett’s
+      history puts the cause plainly: the browsers had each added their own, and the language was becoming
+      ill-defined.</p>
+    <p className="paragraph in-brief">By 1994 an author could not know what HTML was. Raggett, who wrote
       HTML+ and later HTML 3, records that <a className="signpost" href={raggettHtmlHistory}>“During 1993 and early
         1994, lots of browsers had added their own bits to HTML; the language was becoming ill-defined”</a>. Mosaic’s
       IMG tag was one such bit: Andreessen brought it to www-talk while the others were still debating how images should
@@ -21,7 +21,7 @@ export const HtmlTwo: FC = () =>
       titled <a className="signpost" href={raggettHtmlHistory}>“Interoperability: Why Everyone Wins”</a>, on why the web
       needed a proper HTML specification. Raggett notes that at least three of the people given awards that week later
       went against the idea.</p>
-    <p className="paragraph muted-ink hyphenated">The answer was to write down what
+    <p className="paragraph in-brief">The answer was to write down what
       existed. <a className="signpost" href={raggettHtmlHistory}>“Dan Connolly and colleagues collected all the HTML
         tags that were widely used and collated them into a draft document”</a>,
       which <a className="signpost" href={raggettHtmlHistory}>“was then circulated through the Internet community
@@ -31,7 +31,7 @@ export const HtmlTwo: FC = () =>
       line. <a className="signpost" href={raggettHtmlHistory}>“In early 1994, an Internet Engineering Task Force
         working group was set up to deal with HTML.”</a> The IETF is the body that standardizes the internet’s
       protocols, open to any engineer on its mailing list; its documents are RFCs.</p>
-    <p className="paragraph muted-ink hyphenated">The result is <a className="signpost" href={rfc1866}>RFC 1866</a>,
+    <p className="paragraph in-brief">The result is <a className="signpost" href={rfc1866}>RFC 1866</a>,
       dated November 1995, by Berners-Lee and Connolly. Its scope says what it
       is. <a className="signpost" href={rfc1866}>“Previously, informal documentation on HTML has been available from a
         number of sources on the Internet”</a>. This specification <a className="signpost" href={rfc1866}>“brings
@@ -43,7 +43,7 @@ export const HtmlTwo: FC = () =>
       besides link, came in as a level: <a className="signpost" href={rfc1866}>“Form processing is a level 2
         feature”</a>, and a browser without them was <a className="signpost" href={rfc1866}>“minimally
           conforming”</a>.</p>
-    <p className="paragraph muted-ink hyphenated">The browsers kept adding what the document did not have. Netscape,
+    <p className="paragraph in-brief">The browsers kept adding what the document did not have. Netscape,
       formed in November 1994, <a className="signpost" href={raggettHtmlHistory}>“began inventing its own HTML tags as
         it pleased without first openly discussing them with the Web community”</a>;
       it <a className="signpost" href={raggettHtmlHistory}>“rarely made an appearance at the big International WWW

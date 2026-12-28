@@ -15,7 +15,7 @@ export const PromotionChoice: FC<PromotionChoiceProps> = ({id, onClose}) => {
   const {played, dispatch} = useChessGame();
   const piece = classes.of(pieceLook.of(game.turn(played)), 'choice-sized');
   const asked = `${id}-asked`;
-  return <Modal id={id} className="chess-promotion-panel card rounded-corners lifted veiled ink" aria-labelledby={asked}
+  return <Modal id={id} className="chess-promotion-panel raised-card veiled ink" aria-labelledby={asked}
     onClose={onClose}>
     <fieldset className="chess-promotions borderless">
       <legend className="chess-promotions-asked">

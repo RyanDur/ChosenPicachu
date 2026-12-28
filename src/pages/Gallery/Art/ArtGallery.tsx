@@ -1,5 +1,4 @@
 import {FC, useContext, useEffect} from 'react';
-import {loadingLook} from '@components/Loading';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/Context';
 import {GalleryLinks} from '@pages/Gallery/Links';
@@ -9,7 +8,7 @@ import {trouble} from '@transport';
 import {art as artResource, museumReply} from '@pages/Gallery/museums';
 import noImageGallery from '../../../assets/icons/missing-wall.svg?url';
 import './Gallery.css';
-import {standInLook} from '@pages/Gallery/standInLook';
+import '../StandIn.css';
 
 export const ArtGallery: FC = () => {
   const {
@@ -35,9 +34,9 @@ export const ArtGallery: FC = () => {
         </figure>
       </li>)}
     </ul>
-    {museumReply.awaited(wall) && <progress className={loadingLook} aria-label="loading gallery"/>}
+    {museumReply.awaited(wall) && <progress className="loading spinning-dots" aria-label="loading gallery"/>}
     {wall.type === 'answered' && empty(wall.answer.pieces) &&
-        <img className={standInLook} src={noImageGallery} alt="the museum answered with nothing"/>}
-    {wall.type === 'refused' && <img className={standInLook} src={noImageGallery} alt="the museum refused to answer"/>}
+        <img className="stand-in" src={noImageGallery} alt="the museum answered with nothing"/>}
+    {wall.type === 'refused' && <img className="stand-in" src={noImageGallery} alt="the museum refused to answer"/>}
   </>;
 };

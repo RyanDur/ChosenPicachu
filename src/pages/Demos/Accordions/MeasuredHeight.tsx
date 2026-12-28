@@ -8,7 +8,6 @@ import {dealtFolds} from './dealt-folds';
 import {ExclusiveMeasuredAccordion} from './ExclusiveMeasuredAccordion';
 import {InclusiveMeasuredAccordion} from './InclusiveMeasuredAccordion';
 import {foldInput} from './fold-input';
-import {looks} from './looks';
 import {RemembersTheFoldLink} from './RemembersTheFoldLink';
 import {PlainFold} from './Plain';
 import exclusiveMeasuredAccordionSource from './ExclusiveMeasuredAccordion.tsx?sample';
@@ -52,7 +51,7 @@ export const MeasuredHeight: FC = () => {
         one, so the choices the address carries do not reach it.
       </p>
     </Exhibit>
-    <ol className={looks.runs}>
+    <ol className="runs raised-card padded">
       <li className="run">
         <p className="paragraph">Most of us turned next to script. A transition can move a height to a number,
           so the script supplies the number. When a fold opens, the script measures the text’s real height and gives

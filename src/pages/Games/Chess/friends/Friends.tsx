@@ -14,7 +14,7 @@ export const Friends: FC = () => {
   const {needsApproval, isListed, said, opened, found} = useFriends();
   const search = useFriendSearch();
   return <section className="chess-friends">
-    <section className="friends-card card rounded-corners lifted">
+    <section className="friends-card raised-card">
       <section className="friends-top">
         <h3 className="serif sub-title bold" id={headingId}>Who you follow</h3>
         {isListed && <FriendSearch key={search.timesFollowed} describedBy={searchSaidId}/>}

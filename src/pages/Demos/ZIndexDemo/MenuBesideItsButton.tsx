@@ -8,7 +8,6 @@ import {useControls} from '../Controls';
 import {sortList} from './sortList';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ResultNote} from '../Exhibit';
-import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuBesideItsButton.css?sample';
@@ -111,13 +110,14 @@ export const MenuBesideItsButton: FC = () => {
                 onClick={event => {
                   if (anchored) sortList(page).closesOnceItsButtonLeaves(event);
                 }}
-                className={classes.of('sort-by', badgedLittleButtonLook)}>Sort by</DemoButton>
+                className="sort-by little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Sort
+                by</DemoButton>
               <p className="paragraph">Card one</p>
               <ul id={listId} ref={closing.ref} popover="auto" aria-labelledby={sortById} onBeforeToggle={closing.onBeforeToggle}
-                className="sort-list plan-mint hairline-outline rounded-corners lifted">
+                className="sort-list mint-raised">
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <DemoButton type="button" popoverTarget={listId} popoverTargetAction="hide"
-                    className={badgedLittleButtonLook}>{choice}</DemoButton>
+                    className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">{choice}</DemoButton>
                 </li>)}
               </ul>
             </section>

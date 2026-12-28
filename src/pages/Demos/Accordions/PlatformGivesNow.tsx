@@ -4,7 +4,6 @@ import {carve, lines, Mdn, Snippet} from '../Recipe';
 import {dealtFolds} from './dealt-folds';
 import {OneJobTwoWays, SizedToTheText, ThreeBecomeTwo} from './Diagrams';
 import {foldInput} from './fold-input';
-import {looks} from './looks';
 import {PlatformExhibit} from './PlatformExhibit';
 import {platformBuilds} from './platform-builds';
 import {RemembersTheFoldLink} from './RemembersTheFoldLink';
@@ -23,7 +22,7 @@ export const PlatformGivesNow: FC = () => {
   const platform = platformBuilds[foldType];
   return <>
     <PlatformExhibit folds={dealtFolds.platform}/>
-    <ol className={looks.runs}>
+    <ol className="runs raised-card padded">
       <li className="run">
         <p className="paragraph">This build uses details and summary, the two elements from the HTML-alone accordion.
           Each piece of <RemembersTheFoldLink>the {input} build</RemembersTheFoldLink> has a native

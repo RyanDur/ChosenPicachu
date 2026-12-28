@@ -87,7 +87,7 @@ export const ChartDesk: FC = () => {
               popoverTarget="add-chart" disabled={not(hydrated)}
               aria-label="Add a chart">+
             </DemoButton>
-            <Menu id="add-chart" tabIndex={-1} popover="auto" className="card rounded-corners lifted sub-title"
+            <Menu id="add-chart" tabIndex={-1} popover="auto" className="raised-card sub-title"
               aria-label="charts to add">
               {absentKinds.map(kind =>
                 <li key={kind}>
@@ -101,7 +101,7 @@ export const ChartDesk: FC = () => {
     <ol className="chart-list reorderable" aria-label="charts">{arranged(seats).map(({kind}, at) => {
       const dismissal = plural && <Dismissal onRemoved={() => removedByPress(at)}/>;
       return <li key={kind}
-        className={classes.of('card rounded-corners lifted', dress(at))}
+        className={classes.of('raised-card', dress(at))}
         onAnimationEnd={settled(at)}
         draggable={isArmed(at)}
         onDragStart={lift(at)}

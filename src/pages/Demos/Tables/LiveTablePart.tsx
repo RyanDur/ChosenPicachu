@@ -50,14 +50,8 @@ import liveHtmlPath from './Builds/LiveTable/Vanilla/live-table.html?path';
 import tradePathSaidPath from './Builds/trade-path-said.ts?path';
 import tradePathCssPath from './Recipe/TradePath.css?path';
 import tradePathComponentPath from './Recipe/TradePath.tsx?path';
-import tradePathStepLookPath from './Recipe/tradePathStepLook.ts?path';
-import tradePathNameLookPath from './Recipe/tradePathNameLook.ts?path';
-import tradePathSaysLookPath from './Recipe/tradePathSaysLook.ts?path';
 import fillSource from './Builds/LiveTable/Vanilla/fill.ts?sample';
 import numberCellSource from './Frame/Vanilla/table/number-cell.ts?sample';
-import headerCellLookPath from './Builds/StillTable/headerCellLook.ts?path';
-import rowHeaderLookPath from './Builds/StillTable/rowHeaderLook.ts?path';
-import numberCellLookPath from './Builds/StillTable/numberCellLook.ts?path';
 import directionWordPath from './DirectionWord.tsx?path';
 import liveScriptPath from './Builds/LiveTable/Vanilla/live.main.ts?path';
 import stillCssPath from './Builds/still-table.css?path';
@@ -217,7 +211,7 @@ const scriptPieces: Record<World, ReactNode> = {
     <li className="piece muted-rule-above">
       <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(liveSnapshotSource, 'export const useLiveSnapshot ='), lines.blank,
-        ...carve.between(liveTableSource, '<td className={numberCellLook} data-ticked={row.trades.ticked}>',
+        ...carve.between(liveTableSource, '<td className="numbers-lined-up cell ruled-cell" data-ticked={row.trades.ticked}>',
           '</td>')
       ]}/></code></pre>
       <PieceNote when="Runs each time the state changes.">The table reads its rows from the store. Until the recent
@@ -267,12 +261,11 @@ const marketCode = [marketActionsSource.path, exchangePath, frameBatchSource.pat
 
 const tradesHeldCode = [theTradesHeldPath, useTradesHeldPath, tradesHeldPath];
 
-const tradePathCode = [tradePathComponentPath, tradePathStepLookPath, tradePathNameLookPath, tradePathSaysLookPath,
-  tradePathSaidPath];
+const tradePathCode = [tradePathComponentPath, tradePathSaidPath];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [inItsWorldPath, tradesHeldByTheStorePath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
-    ...tradePathCode, tradesHeldSaidPath, headerCellLookPath, rowHeaderLookPath, numberCellLookPath,
+    ...tradePathCode, tradesHeldSaidPath,
     directionWordPath, useTableSnapshotPath, tableSnapshotPath, tradingSource.path, useExchangePath,
     marketContextPath, liveSnapshotSource.path, marketReadPath,
     stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,

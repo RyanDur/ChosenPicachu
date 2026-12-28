@@ -30,7 +30,7 @@ export const ClockChoice: FC = () => {
       <span className="capitalized">{inWords}</span>
       <span className="clock-arrow" aria-hidden="true">▾</span>
     </button>
-    <section id={menuId} ref={closing.ref} popover="auto" className="clock-menu card club-outlined rounded-corners lifted"
+    <section id={menuId} ref={closing.ref} popover="auto" className="clock-menu raised-card club-outlined"
       aria-labelledby={titleId} onBeforeToggle={closing.onBeforeToggle}>
       <h4 className="clock-title serif sub-title bold" id={titleId}>Clock</h4>
       <fieldset className="clock-kinds">
@@ -45,7 +45,7 @@ export const ClockChoice: FC = () => {
       </section>
       <section className="clock-foot club-grounded club-ruled-above">
         <button type="button" popoverTarget={menuId} popoverTargetAction="hide"
-          className="clock-done club-pressable borderless rounded-corners paragraph bold reachable">Done</button>
+          className="clock-done club-pressable">Done</button>
       </section>
     </section>
   </fieldset>;

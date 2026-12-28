@@ -2,7 +2,6 @@ import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
 import {useControls} from '../Controls';
 import '../DialRow.css';
-import {dialRowLook} from '../dialRowLook';
 import {FoldType} from '../ReaderSettings';
 
 const foldTypes = [{words: 'Inclusive', value: 'inclusive'}, {words: 'Exclusive', value: 'exclusive'}] as const;
@@ -14,7 +13,7 @@ const readings: Record<FoldType, string> = {
 
 export const FoldTypeDial: FC = () => {
   const {foldType, change} = useControls();
-  return <li className={dialRowLook}>
+  return <li className="dial-row veiled-rule-below">
     <fieldset className="dial">
       <legend className="drawn-legend">fold type</legend>
       <PillGlider name="fold-type"

@@ -17,7 +17,7 @@ export const UserMenu: FC<{userId: string}> = ({userId}) => {
       <button type="button" className="menu-toggle borderless field three-dotted rounded-corners raisable reachable"
         popoverTarget={id}
         aria-label={`Actions for ${name}`}/>
-      <Menu id={id} tabIndex={-1} popover="auto" className="card rounded-corners lifted sub-title" aria-label={`Actions for ${name}, chosen`}
+      <Menu id={id} tabIndex={-1} popover="auto" className="raised-card sub-title" aria-label={`Actions for ${name}, chosen`}
         onClick={linkClick.closesItsPopover}>
         <li>
           <CarriedLink to={openings.at(user.id, 'view')}

@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
-import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 
@@ -13,12 +12,12 @@ const computerworldInterview = 'https://web.archive.org/web/20191215100745/https
 
 export const EcmaScript: FC = () =>
   <YearMoment heading={moments.headings.ecmaScript}>
-    <p className={momentInBriefLook}>Microsoft shipped its own JavaScript, JScript, in Internet Explorer 3 in August
-      1996, and the two dialects differed enough that pages worked in one browser and not the other. Netscape took the
-      language to Ecma, the European standards body, that November. The first edition of the standard, named ECMAScript,
-      was adopted in June 1997.</p>
+    <p className="moment-summary paragraph in-brief">Microsoft shipped its own JavaScript, JScript, in Internet Explorer
+      3 in August 1996, and the two dialects differed enough that pages worked in one browser and not the other.
+      Netscape took the language to Ecma, the European standards body, that November. The first edition of the standard,
+      named ECMAScript, was adopted in June 1997.</p>
     <FullerStory>
-      <p className="paragraph muted-ink hyphenated">JavaScript had shipped in Navigator 2.0, and Microsoft answered in
+      <p className="paragraph in-brief">JavaScript had shipped in Navigator 2.0, and Microsoft answered in
         kind: <a className="signpost" href={jScriptDialect}>“JScript was first supported in the Internet Explorer 3.0
           browser released in August 1996”</a>. It was, in Eich’s
         words, <a className="signpost" href={computerworldInterview}>“Microsoft’s reverse-engineering of it”</a>, under
@@ -29,7 +28,7 @@ export const EcmaScript: FC = () =>
         wore <a className="signpost" href={javaScriptLanguage}>“best viewed in
           Netscape”</a> and <a className="signpost" href={javaScriptLanguage}>“best viewed in Internet
             Explorer”</a> logos for years.</p>
-      <p className="paragraph muted-ink hyphenated">Netscape’s answer was a standards body that was not the
+      <p className="paragraph in-brief">Netscape’s answer was a standards body that was not the
         W3C: <a className="signpost" href={javaScriptLanguage}>“In November 1996, Netscape submitted JavaScript to Ecma
           International, as the starting point for a standard specification that all browser vendors could conform
           to.”</a> Ecma, founded as the European Computer Manufacturers Association, numbers its standards, and ECMA-262
@@ -39,7 +38,7 @@ export const EcmaScript: FC = () =>
             inventing ECMAScript, which sounds a little like a skin disease”</a>. His reading of the whole episode is
         that the browser war <a className="signpost" href={computerworldInterview}>“forced premature standardization
           after a furious period of innovation”</a>.</p>
-      <p className="paragraph muted-ink hyphenated">The specification tells its own origin.
+      <p className="paragraph in-brief">The specification tells its own origin.
         It <a className="signpost" href={fifthEdition}>“is based on several originating technologies, the most well
           known being JavaScript (Netscape) and JScript
           (Microsoft)”</a>; <a className="signpost" href={fifthEdition}>“The development of this Standard started in
@@ -51,7 +50,7 @@ export const EcmaScript: FC = () =>
           better string handling, new control statements, try/catch exception
           handling”</a>. <a className="signpost" href={ecma262Editions}>Ecma’s own list</a> gives the three: June 1997,
         August 1998, December 1999.</p>
-      <p className="paragraph muted-ink hyphenated">What the standard fixed was the core
+      <p className="paragraph in-brief">What the standard fixed was the core
         language. <a className="signpost" href={computerworldInterview}>“The Ecma standard codifies just the core
           language, not the DOM,”</a> Eich says, <a className="signpost" href={computerworldInterview}>“and many people
             think of the DOM as ‘JavaScript’.”</a> The objects a script uses to reach the page stayed each browser’s

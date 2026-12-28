@@ -3,17 +3,15 @@ import {useLocation} from 'react-router';
 import {DemoTopics} from './demo-topics';
 import {demoTab} from './demo-tab';
 import {TabPager} from './TabPager';
-import {classes} from '@components';
 import {CarriedLink} from '@navigation/carried-link';
-import {tabListLook, tabsLook} from '@navigation/Tabs';
 import {useShownTopic} from './useShownTopic';
 import './DemoTabs.css';
 
 export const DemoTabs: FC = () => {
   const shown = useShownTopic();
   const {pathname} = useLocation();
-  return <nav aria-label="demos" className={classes.of(tabsLook, 'demo-tabs', 'field-before field-after')}>
-    <ol className={tabListLook}>
+  return <nav aria-label="demos" className="demo-tabs tabs backdrop-strip field-before field-after">
+    <ol className="tab-list">
       {Object.values(DemoTopics).map(topic => <li key={topic} className="demo-tab caption field attentive backdrop-underlined">
         <CarriedLink to={demoTab.address(topic)} preventScrollReset aria-describedby={`${topic}-point`}
           aria-current={topic === shown ? demoTab.currentAt(pathname, topic) : undefined}

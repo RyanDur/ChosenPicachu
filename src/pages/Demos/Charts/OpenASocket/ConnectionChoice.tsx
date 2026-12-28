@@ -4,8 +4,6 @@ import {useHydrated} from '@components';
 import {PillGlider} from '@components/PillGlider';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {useControls} from '../../Controls';
-import {littleButtonLook} from '@pages/Demos/littleButtonLook';
-import {controlRowLook} from '@pages/Demos/controlRowLook';
 import '@pages/Demos/ControlRow.css';
 import {feed} from './feed';
 import {useFeed} from './useFeed';
@@ -15,7 +13,7 @@ export const ConnectionChoice: FC = () => {
   const {connection, checksWritten, change} = useControls();
   const [, dispatch] = useFeed();
   const waiting = not(useHydrated());
-  return <fieldset className={controlRowLook}>
+  return <fieldset className="control-row">
     <legend className="off-screen">the socket</legend>
     <fieldset>
       <legend className="drawn-legend">The connection</legend>
@@ -28,7 +26,7 @@ export const ConnectionChoice: FC = () => {
         onChosen={next => change({connection: next})}/>
     </fieldset>
     <DemoButton type="button" onClick={() => dispatch(feed.messageBrought({connection, checksWritten}))} disabled={waiting}
-      className={littleButtonLook}>bring the next
+      className="little-button button card-pressable attentive caption smoked-while-disabled">bring the next
       message</DemoButton>
   </fieldset>;
 };

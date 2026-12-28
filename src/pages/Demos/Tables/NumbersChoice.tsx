@@ -2,18 +2,16 @@ import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {littleButtonLook} from '@pages/Demos/littleButtonLook';
 import {useControls} from '../Controls';
 import {numberSets} from './Builds/StillTable';
-import {controlRowLook} from '@pages/Demos/controlRowLook';
 import '@pages/Demos/ControlRow.css';
 import '@pages/Demos/LittleButton.css';
 
 export const NumbersChoice: FC = () => {
   const {numbers, change} = useControls();
-  return <fieldset className={controlRowLook}>
+  return <fieldset className="control-row">
     <legend className="drawn-legend">The numbers</legend>
-    <DemoButton type="button" disabled={not(useHydrated())} className={littleButtonLook}
+    <DemoButton type="button" disabled={not(useHydrated())} className="little-button button card-pressable attentive caption smoked-while-disabled"
       onClick={() => change({numbers: numberSets.after[numbers]})}>show other numbers</DemoButton>
     <output aria-label="the numbers shown" className="caption">{numberSets.named[numbers]}</output>
   </fieldset>;

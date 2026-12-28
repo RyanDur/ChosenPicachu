@@ -49,6 +49,13 @@
 
 .drawn-legend { margin-block-end: var(--base); }
 
+.kicker {
+  font-size: var(--text-caption);
+  line-height: var(--caption-leading);
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
 .listing {
   --ring: var(--code-ink);
 
@@ -106,7 +113,7 @@
   font-size: var(--base-x-4);
 }
 
-.tab-path {
+.tab-path, .tabbed {
   font-size: var(--text-title);
 
   @media (--narrow-window) {
@@ -177,7 +184,7 @@
   font-size: var(--base-x-10);
 }
 
-.display-figure-sized-to-its-item {
+.figures-sized-to-their-items .display-figure {
   font-size: calc(100cqi / 2);
 }
 
@@ -274,4 +281,9 @@
 
 .broken-anywhere {
   word-break: break-all;
+}
+
+.in-brief {
+  color: var(--ink-muted);
+  hyphens: auto;
 }

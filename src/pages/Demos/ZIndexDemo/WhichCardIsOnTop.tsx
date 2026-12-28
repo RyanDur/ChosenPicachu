@@ -48,7 +48,7 @@ const theirNumbers = [
 export const WhichCardIsOnTop: FC = () =>
   <section aria-labelledby={heading} className="stacking-part">
     <h3 id={heading} className="sub-title bold">Which card is on top?</h3>
-    <ol className="runs card rounded-corners lifted padded">
+    <ol className="runs raised-card padded">
       <li className="run">
         <p className="paragraph">Three cards sit over the same spot. Card one has a z-index of 1, and the list inside it
           has 9999. Card two has 2. Card three has auto and comes last in the code. Which one paints on top, and

@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {MonthMoment} from './MonthMoment';
-import {momentInBriefLook} from './momentInBriefLook';
 import {PeriodSample} from './PeriodSample';
 import {moments} from '../calendar';
 
@@ -14,14 +13,14 @@ const computerworldInterview = 'https://web.archive.org/web/20191215100745/https
 
 export const NeedOutrunsStandards: FC = () =>
   <MonthMoment heading={moments.headings.needOutrunsStandards}>
-    <p className={momentInBriefLook}>Markup carried presentation for years because nothing else could, columns and
-      fonts written as tags, and in the chaotic years of mixed browser
+    <p className="moment-summary paragraph in-brief">Markup carried presentation for years because nothing else could,
+      columns and fonts written as tags, and in the chaotic years of mixed browser
       support <a className="signpost" href={riseOfCss}>designers leaned on tables and spacer gifs</a>: vendor tags on
       every side, and in Navigator 4, which came the next year, CSS itself <a className="signpost" href={cssSaga}>run as
         JavaScript</a>. The same page looked one way in one browser and another in the other.</p>
-    <p className="paragraph muted-ink hyphenated">The markup of the time said it plainly:</p>
+    <p className="paragraph in-brief">The markup of the time said it plainly:</p>
     <PeriodSample name="Netscape’s markup of 1996: columns and a font as tags">{'<MULTICOL COLS="3" GUTTER="25">\n  <P><FONT SIZE="4" COLOR="RED">This would be some font broken up into columns</FONT></P>\n</MULTICOL>'}</PeriodSample>
-    <p className="paragraph muted-ink hyphenated">Layout and paint, written as structure. Netscape, Hoffmann
+    <p className="paragraph in-brief">Layout and paint, written as structure. Netscape, Hoffmann
       writes, <a className="signpost" href={cssLookBack}>“simply extended HTML to include presentational, unstandardized
         HTML tags that could be used to design web pages”</a>, and <a className="signpost" href={cssLookBack}>“it wasn’t
           long before web pages lost all semantic value”</a>. While CSS was still a draft
@@ -32,7 +31,7 @@ export const NeedOutrunsStandards: FC = () =>
       them: <a className="signpost" href={raggettHtmlHistory}>“The BLINK tag was ousted in an HTML ERB meeting.
         Netscape would only abolish it if Microsoft agreed to get rid of MARQUEE; the deal was struck and
         both tags disappeared.”</a></p>
-    <p className="paragraph muted-ink hyphenated">Netscape <a className="signpost" href={cssSaga}>“had been sceptical
+    <p className="paragraph in-brief">Netscape <a className="signpost" href={cssSaga}>“had been sceptical
       towards style sheets”</a>. Lie and Bos read its first implementation, in Navigator
       4, <a className="signpost" href="https://en.wikipedia.org/wiki/Netscape_Communicator">released the next year, in
         June 1997</a>, as <a className="signpost" href={cssSaga}>“a half-hearted attempt to stop Microsoft from claiming
@@ -43,14 +42,14 @@ export const NeedOutrunsStandards: FC = () =>
       Sheets, <a className="signpost" href={cssSaga}>“thereby bypassing CSS entirely”</a>; had it
       succeeded, <a className="signpost" href={cssSaga}>“the Web would have had one more style sheet than
         necessary”</a>.</p>
-    <p className="paragraph muted-ink hyphenated">Designers stopped trusting CSS. The same page looked one way in
+    <p className="paragraph in-brief">Designers stopped trusting CSS. The same page looked one way in
       Internet Explorer and another in Navigator. In <a className="signpost" href={riseOfCss}>“the chaotic years of
         mixed browser support, CSS became pretty unpopular among web designers”</a>,
       who <a className="signpost" href={riseOfCss}>“leaned on HTML data tables (or spacer gifs), which allowed them to
         lay things out to exact dimensions”</a>. Hoffmann’s verdict on the
       era: <a className="signpost" href={riseOfCss}>“at one time, not using CSS was actually a best
         practice.”</a></p>
-    <p className="paragraph muted-ink hyphenated">JavaScript fought the same war under a different flag. Microsoft
+    <p className="paragraph in-brief">JavaScript fought the same war under a different flag. Microsoft
       shipped its own JavaScript, JScript, in Internet Explorer 3 that August, under a different name
       because <a className="signpost" href={infoworldInterview}>“Microsoft couldn’t get a license from Sun”</a>, and the
       two dialects differed. Eich’s reading is that the browser

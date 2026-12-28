@@ -1,12 +1,11 @@
 import {FC, Fragment, useId} from 'react';
 import {classes, PropsWithClassName} from '@components';
 import {edgeBox} from './edgeBox';
-import {edgeLook} from './edgeLook';
-import {plateLook} from './plateLook';
 import {plateFrame} from './plateFrame';
 import {motions} from './motions';
 import {TurnHead} from './TurnHead';
 import {Spot, thePage} from './thePage';
+import './Plate.css';
 
 const sparkRadius = 1.2;
 const besideTheSpark = sparkRadius * 4.4;
@@ -18,8 +17,8 @@ const readsRightward = ({u}: Spot): boolean => u < thePage.plate.across / 2;
 
 export const BehaviorPlate: FC<PropsWithClassName> = ({className}) => {
   const turnHead = useId();
-  return <svg className={classes.of(plateLook, className)} {...plateFrame}>
-    <rect className={classes.of(edgeLook, 'drawn-line drawn')} {...edgeBox}/>
+  return <svg className={classes.of('page-plate', className)} {...plateFrame}>
+    <rect className="paper-filled drawn-line drawn" {...edgeBox}/>
     <TurnHead id={turnHead} markerWidth={turnHeadWidth}/>
     {thePage.events.map(({word, call, spark, motion}) => {
       const rightward = readsRightward(spark);
