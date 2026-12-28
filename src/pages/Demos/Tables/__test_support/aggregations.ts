@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import {sortableTable} from '@components/DragSortableTable/__test_support';
 import {broadcast, Feed} from '@pages/Demos/__test_support/feed';
 import {feedIsSubscribed} from '@pages/Demos/__test_support/subscription';
+import {Hand, hand} from './hand';
 import {sortMenu} from './sortMenu';
 import {ticked} from './ticked';
 import {untilTheTablesTabRenders} from './patience';
@@ -34,21 +35,8 @@ const afterItsFirstTrade = async (feed: Feed, trade: string): Promise<void> => {
   });
 };
 
-export type Hand = {
-  readonly press: () => Promise<void>;
-  readonly letGo: () => Promise<void>;
-};
-
-export const handOnThe = (target: HTMLElement): Hand => {
-  const hand = userEvent.setup();
-  return {
-    press: async (): Promise<void> => hand.pointer({keys: '[MouseLeft>]', target}),
-    letGo: async (): Promise<void> => hand.pointer({keys: '[/MouseLeft]', target})
-  };
-};
-
 const handOn = (measure: string): Hand =>
-  handOnThe(within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}));
+  hand.on(within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}));
 
 const resizeHandle = (measure: string): HTMLElement =>
   within(card()).getByRole('button', {name: new RegExp(`^resize ${measure}`)});
@@ -59,16 +47,16 @@ type HeldArrow = {
 };
 
 const holdArrowOnHandle = async (measure: string, {repeats}: {repeats: number}): Promise<HeldArrow> => {
-  const hand = userEvent.setup();
+  const user = userEvent.setup();
   resizeHandle(measure).focus();
-  await hand.keyboard(`{ArrowRight>${repeats}}`);
+  await user.keyboard(`{ArrowRight>${repeats}}`);
   return {
-    letGo: async (): Promise<void> => hand.keyboard('{/ArrowRight}'),
-    tabAway: async (): Promise<void> => hand.tab()
+    letGo: async (): Promise<void> => user.keyboard('{/ArrowRight}'),
+    tabAway: async (): Promise<void> => user.tab()
   };
 };
 
-const handOnGrip = (row: number): Hand => handOnThe(within(card()).getByRole('button', {name: `move row ${row}`}));
+const handOnGrip = (row: number): Hand => hand.on(within(card()).getByRole('button', {name: `move row ${row}`}));
 
 const columnsWithAButton = (named: RegExp): (string | null)[] => within(card()).getAllByRole('columnheader')
   .filter(header => is(within(header).queryByRole('button', {name: named})))
