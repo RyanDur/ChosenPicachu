@@ -53,7 +53,7 @@ Once it prints `stub ready on 4520`, open http://localhost:4520/ChosenPicachu/de
 To run the Accordions journeys against the server-rendered site, stop `npm run ssr` first, since both build into `build-ssr/`. Then set `STAGE_RENDER=on`, and Playwright builds the site and starts it by itself. Only the journeys tagged `@serverRendered` run this way, and every pull request that changes code runs them in Chromium.
 
 ```shell
-STAGE_RENDER=on npx playwright test e2e/accordions.e2e.ts e2e/accordionParts.e2e.ts
+STAGE_RENDER=on npx playwright test e2e/accordions.e2e.ts e2e/accordionsMeasured.e2e.ts e2e/accordionParts.e2e.ts
 ```
 
 ## Checks
