@@ -18,7 +18,7 @@ import {
   frameRows,
   settle
 } from './table';
-import {tableTold} from '../../table-told';
+import {toldByTheTable} from '../../toldByTheTable';
 
 const columnShoving = (context: MountedTable, name: string, to: number, widths: PixelSizes): void => {
   const current = context.order();
@@ -123,7 +123,7 @@ const lift = (context: MountedTable, carry: Carry, grab: Grab): void => {
 
 const tellThePage = ({order, store, table}: MountedTable): void => {
   maybe(table.ownerDocument.defaultView).map(framed =>
-    framed.parent.postMessage(tableTold.telling(tableTold.of(order(), store.state)), framed.origin));
+    framed.parent.postMessage(toldByTheTable.telling(toldByTheTable.of(order(), store.state)), framed.origin));
 };
 
 const surveyOf = ({drag}: TableState) => maybe(drag).map(held => held.survey).orNull();

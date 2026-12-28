@@ -12,7 +12,7 @@ import {RemembersTheFoldLink} from './RemembersTheFoldLink';
 import {PlainFold} from './Plain';
 import exclusiveMeasuredAccordionSource from './ExclusiveMeasuredAccordion.tsx?sample';
 import inclusiveMeasuredAccordionSource from './InclusiveMeasuredAccordion.tsx?sample';
-import openFoldsSource from './open-folds.ts?sample';
+import foldRulesSource from './foldRules.ts?sample';
 import panelSource from './MeasuredPanel.tsx?sample';
 import foldSource from './Plain/fold.main.ts?sample';
 import accordionsCss from './Accordions.css?sample';
@@ -115,7 +115,7 @@ export const MeasuredHeight: FC = () => {
                 part="why-the-popover-wins"/>, and context in <ZIndexPartLink part="lets-build-this-feature"/>.</p>
               <Snippet label="TS" lines={lines.fromTheExhibit([
                 ...sample, lines.blank,
-                ...carve.unit(openFoldsSource, 'export const openFolds')
+                ...carve.unit(foldRulesSource, 'export const foldRules')
               ])}/>
             </li>
             <li className="run">

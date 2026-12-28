@@ -105,4 +105,4 @@ const heard = (data: unknown): Maybe<TableTold> =>
 
 const telling = (told: TableTold): Told => ({type: 'tableTold', told});
 
-export const tableTold = {of, measured, said, heard, telling};
+export const toldByTheTable = {of, measured, said, heard, telling};

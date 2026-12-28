@@ -1,5 +1,5 @@
 import {actions} from '@components/store';
-import {TableTold} from '../table-told';
+import {TableTold} from '../toldByTheTable';
 import {RowsTold} from '../rows-told';
 import {TradesHeld} from '../tradesHeld';
 import {PressedNumber} from '../pressedNumber';

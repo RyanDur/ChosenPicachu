@@ -1,7 +1,7 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {reducers} from '@components/store';
 import {unions} from '@components/unions';
-import {TableTold} from '../table-told';
+import {TableTold} from '../toldByTheTable';
 import {RowsTold} from '../rows-told';
 import {TradesHeld, tradesHeld} from '../tradesHeld';
 import {PressedNumber} from '../pressedNumber';
