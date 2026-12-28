@@ -130,4 +130,30 @@ describe('what the arranged columns frame tells its page', () => {
     await waitFor(() => expect(landings).toContain('buys,trades,sells,volume,vwap'));
     expect(landings).not.toContain('trades,buys,sells,volume,vwap');
   });
+
+  test('should be no landing for an arrow key pressed on a column being held', async () => {
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
+    const hand = vanillaFrame.handOn('trades');
+    await hand.press();
+    await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
+    await hand.letGo();
+
+    await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
+
+    await waitFor(() => expect(landings).toContain('buys,trades,sells,volume,vwap'));
+    expect(landings).not.toContain('trades,buys,sells,volume,vwap');
+  });
+
+  test('should be no landing for an arrow key pressed on another column while one is held', async () => {
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
+    const hand = vanillaFrame.handOn('trades');
+    await hand.press();
+    await vanillaFrame.moveColumnByKey('buys', '{ArrowRight}');
+    await hand.letGo();
+
+    await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
+
+    await waitFor(() => expect(landings).toContain('buys,trades,sells,volume,vwap'));
+    expect(landings).not.toContain('trades,buys,sells,volume,vwap');
+  });
 });
