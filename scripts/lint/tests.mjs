@@ -197,17 +197,6 @@ const tagsNameARun = {
 
 const skips = new Set(['skip', 'fixme']);
 
-/**
- * @param {any} node
- * @returns {boolean}
- */
-const belongsToATest = node => {
-  const root = rootOf(node);
-  return root.type === 'CallExpression'
-    ? belongsToATest(root.callee)
-    : root.type === 'Identifier' && ['test', 'testInfo'].includes(root.name);
-};
-
 /** @type {import('eslint').Rule.RuleModule} */
 const noSkips = {
   meta: {
@@ -217,8 +206,8 @@ const noSkips = {
     }
   },
   create: context => ({
-    'CallExpression > MemberExpression.callee': callee => {
-      if (skips.has(spelled(callee.property)) && belongsToATest(callee.object)) {
+    'CallExpression > .callee': callee => {
+      if (skips.has(spelled(callee.type === 'MemberExpression' ? callee.property : callee))) {
         context.report({node: callee, messageId: 'skipped'});
       }
     }
