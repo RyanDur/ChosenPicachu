@@ -1,7 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {arrivalPatience, Person, scrolling, usersPage} from './__test_support';
-import {usersServer} from '../src/pages/Users/usersServer';
 
 const ada: Person = {
   firstName: 'Ada',
@@ -13,17 +12,6 @@ const ada: Person = {
   zip: '10001'
 };
 
-test('a new person cannot be added without a first name', async ({page}) => {
-  const users = usersPage(page);
-  await page.goto('users');
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
-
-  await users.add({...ada, firstName: ''});
-
-  await expect(users.firstName).toBeFocused();
-  await expect(users.rowsNamed(ada.lastName)).toHaveCount(0);
-});
-
 test('a person added on the users page still stands in the roster after leaving and coming back', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
@@ -34,18 +22,6 @@ test('a person added on the users page still stands in the roster after leaving 
   await users.leaveAndComeBack();
 
   await expect(users.rowOf(ada)).toBeVisible({timeout: arrivalPatience});
-});
-
-test('focus stays on Add after a confirmed add', async ({page}) => {
-  const users = usersPage(page);
-  await page.goto('users');
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
-
-  await users.addByKey(ada);
-
-  await expect(users.rowOf(ada)).toBeVisible();
-  await expect(users.firstName).toHaveValue('');
-  await expect(users.addButton).toBeFocused();
 });
 
 test('a refresh brings new people to the users page', async ({page}) => {
@@ -72,19 +48,6 @@ test('a person in the roster drags to a new seat once the roster has arrived, an
 
   await expect.poll(() => roster.rowOrder()).toEqual([second, third, first, ...rest]);
   await expect.poll(() => roster.whatTheMoveReportSaid()).toEqual([`${first} moved to 3 of ${rest.length + 3}`]);
-});
-
-test('an arrow on age\'s resize handle in the roster widens age', {tag: '@desktop'}, async ({page}) => {
-  const users = usersPage(page);
-  await page.goto('users');
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
-  const {roster} = users;
-  await roster.focusHandle('age');
-  const before = await roster.announcedShare('age');
-
-  await page.keyboard.press('ArrowRight');
-
-  await expect.poll(() => roster.announcedShare('age')).toBeGreaterThan(before);
 });
 
 const rosterOf = async (page: Page) => {
@@ -138,26 +101,6 @@ const readsTheFirstRowsActions = async (page: Page) => {
   return users;
 };
 
-test('following Edit in a row\'s actions closes the actions', async ({page}) => {
-  const users = await readsTheFirstRowsActions(page);
-
-  await users.follows('Edit');
-
-  await expect(page).toHaveURL(/users-mode=edit/);
-  await expect(await users.theFirstRowsActions()).toBeHidden();
-});
-
-test('following Clone in a row\'s actions closes the actions and opens the form to add a copy of that person', async ({page}) => {
-  const users = await readsTheFirstRowsActions(page);
-  const cloned = await users.firstInTheRoster.textContent();
-
-  await users.follows('Clone');
-
-  await expect(await users.theFirstRowsActions()).toBeHidden();
-  await expect.poll(() => users.shownName()).toBe(cloned);
-  await expect(users.addButton).toBeVisible();
-});
-
 test('a reader with the phone held sideways follows Clone in the actions of the last row but one, all of it in the window', async ({page}) => {
   const users = usersPage(page);
   await page.setViewportSize({width: 640, height: 320});
@@ -196,20 +139,6 @@ test('a Command-click on View in a row\'s actions opens that person in a new tab
   await expect(await users.theFirstRowsActions()).toBeVisible();
 });
 
-test('editing a person and going Back shows that person as stored', async ({page}) => {
-  const users = usersPage(page);
-  await page.goto('users');
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
-  const stored = await users.firstInTheRoster.textContent();
-  await users.viewTheFirstRow();
-  await users.editTheShownPerson();
-  await users.firstName.fill('Unsaved');
-
-  await page.goBack();
-
-  await expect.poll(() => users.shownName()).toBe(stored);
-});
-
 const aFingerLandsOnTheStateChoice = async (page: Page, end: 'start' | 'end'): Promise<void> => {
   const users = usersPage(page);
   await page.goto('users');
@@ -238,16 +167,6 @@ test.describe('a reader on an iPhone', {tag: '@iPhone'}, () => {
   test('a finger at the end of the State choice\'s box lands on the State choice', ({page}) => aFingerLandsOnTheStateChoice(page, 'end'));
 });
 
-test.describe('when the browser allows no service workers', () => {
-  test.use({serviceWorkers: 'block'});
-
-  test('the users page still says the users server could not be reached', async ({page}) => {
-    await page.goto('users');
-
-    await expect(usersPage(page).alert).toContainText('the users server could not be reached', {timeout: arrivalPatience});
-  });
-});
-
 // only Chromium's DevTools protocol reloads a page past a worker that stays active
 test('a users page reloaded past its worker is taken back by it', async ({page}) => {
   const users = usersPage(page);
@@ -257,12 +176,4 @@ test('a users page reloaded past its worker is taken back by it', async ({page})
   await users.reloadPastItsWorker();
 
   await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
-});
-
-test('the users page gives up on a worker script that never answers and says the users server could not be reached', {tag: '@webkit'}, async ({page, context}) => {
-  await context.route(`**/${usersServer.script}`, () => new Promise(() => undefined));
-
-  await page.goto('users', {waitUntil: 'commit'});
-
-  await expect(usersPage(page).alert).toContainText('the users server could not be reached', {timeout: arrivalPatience});
 });

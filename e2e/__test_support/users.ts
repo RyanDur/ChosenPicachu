@@ -48,9 +48,7 @@ export const usersPage = (page: Page) => {
     people: page.getByRole('table'),
     names,
     firstInTheRoster: names.first(),
-    rowsNamed: (lastName: string): Locator => names.filter({hasText: lastName}),
     roster: dragSortTable(page, candidates),
-    alert: page.getByRole('alert'),
     firstRowActions,
     theFirstRowsActions,
     opensTheFirstRowsActions,
@@ -59,7 +57,6 @@ export const usersPage = (page: Page) => {
     opensTheLastRowButOnesActions: (): Promise<void> => lastRowButOneActions.click(),
     cloneInTheOpenActions: page.getByRole('link', {name: 'Clone'}).filter({visible: true}),
     opensTheFirstRowsActionsByKeyboard: (): Promise<void> => firstRowActions.press('Enter'),
-    follows,
     followsByKeyboard: async (choice: RowChoice): Promise<void> => (await inTheFirstRowsActions(choice)).press('Enter'),
     followsInANewTab: async (choice: RowChoice): Promise<void> =>
       (await inTheFirstRowsActions(choice)).click({modifiers: ['ControlOrMeta']}),
@@ -67,7 +64,6 @@ export const usersPage = (page: Page) => {
       await opensTheFirstRowsActions();
       await follows('View');
     },
-    editTheShownPerson: async (): Promise<void> => form.getByRole('link', {name: 'Edit'}).click(),
     shownName: async (): Promise<string> =>
       `${await form.getByLabel('First Name').inputValue()} ${await form.getByLabel('Last Name').inputValue()}`,
     homeState,
@@ -81,14 +77,9 @@ export const usersPage = (page: Page) => {
     scrollSideways: async (): Promise<void> => page.mouse.wheel(3000, 0),
     rowOf: ({firstName, lastName}: Person) => page.getByRole('rowheader', {name: `${firstName} ${lastName}`}),
     firstName: form.getByLabel('First Name'),
-    addButton,
     add: async (person: Person): Promise<void> => {
       await fillOut(person);
       await addButton.click();
-    },
-    addByKey: async (person: Person): Promise<void> => {
-      await fillOut(person);
-      await addButton.press('Enter');
     },
     leaveAndComeBack: async (): Promise<void> => {
       await site.getByRole('link', {name: 'Home'}).click();
