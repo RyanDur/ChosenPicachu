@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {http, HttpResponse} from 'msw';
 import {environment} from '@transport';
 import {server} from '@__test_support/server';
+import {tabbing} from '@__test_support/tabbing';
 import {lichessGame} from '../lichess/__test_support/lichessGame';
 
 const card = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'New game'});
@@ -52,13 +53,6 @@ const lichessHoldsItsAnswer = () => {
 
 const startHere = async (): Promise<HTMLElement> =>
   within(await card()).findByRole('link', {name: 'Start a game'});
-
-const tabbedTo = async (goal: HTMLElement, pressesLeft: number): Promise<void> => {
-  if (goal === document.activeElement) return;
-  if (pressesLeft === 0) throw new Error('Tab never reached Start a game');
-  await userEvent.tab();
-  return tabbedTo(goal, pressesLeft - 1);
-};
 
 const signInToPlay = async (): Promise<HTMLElement> =>
   within(await card()).findByRole('button', {name: 'Sign in to play'});
@@ -111,7 +105,7 @@ export const newGame = {
   startButton,
   starts: async (): Promise<void> => userEvent.click(await startButton()),
   startHere,
-  tabsToStartHere: async (): Promise<void> => tabbedTo(await startHere(), 100),
+  tabsToStartHere: async (): Promise<void> => tabbing.to(await startHere()),
   startHereIfAny: async (): Promise<HTMLElement | null> =>
     within(await card()).queryByRole('link', {name: 'Start a game'}),
   startsHere: async (): Promise<void> => userEvent.click(await startHere()),

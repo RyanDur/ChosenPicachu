@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {exhibitSamples} from '@pages/Demos/__test_support';
-import {tabbing} from '@pages/Demos/__test_support/tabTo';
+import {tabbing} from '@__test_support/tabbing';
 
 type Position = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
 type ParentPillWords = 'position: relative' | 'not positioned';
