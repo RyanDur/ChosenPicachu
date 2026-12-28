@@ -73,6 +73,20 @@ describe('copying an anonymous board', () => {
     expect(await boardCopy.button()).toHaveFocus();
   });
 
+  test('should not say a board is copied to the next player who signs in', async () => {
+    const browser = aBrowserHolding(afterOneMove);
+    opensAsRyan(browser);
+    await boardCopy.asksForOne();
+    expect(chessDashboard.heard()).toEqual([copied]);
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+
+    signIn.keptByAnotherTab({browser}, 'Grace', 'lio_madeUpToo');
+    await boardCopy.button();
+
+    expect(chessDashboard.saysIfAny(copied)).not.toBeInTheDocument();
+  });
+
   test('should describe the button by the game it copies', async () => {
     opensAsRyan(aBrowserHolding(afterOneMove));
 

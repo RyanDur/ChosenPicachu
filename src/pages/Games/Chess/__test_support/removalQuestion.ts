@@ -25,8 +25,8 @@ const removeButton = async (): Promise<HTMLElement> => within(await shown()).get
 const asksAbout = async (at: number, listed?: BoardsListed): Promise<void> =>
   userEvent.click(await asker(at, listed));
 
-const askedOn = async (): Promise<boolean[]> =>
-  (await chessDashboard.cards()).map(kept => has(within(kept).queryAllByRole('group', named)));
+const askedOn = async (listed?: BoardsListed): Promise<boolean[]> =>
+  (await chessDashboard.cards(listed)).map(kept => has(within(kept).queryAllByRole('group', named)));
 
 const leavesAWayInto = async (at: number): Promise<boolean> =>
   has(within(await card(at)).queryAllByRole('link', {name: 'Continue'}));

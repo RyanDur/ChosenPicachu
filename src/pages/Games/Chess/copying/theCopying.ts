@@ -6,4 +6,4 @@ type TheCopying = {
   readonly dispatch: ActionDispatch<[CopyingChange]>;
 };
 
-export const TheCopying = createContext<TheCopying>({copying: copyings.initial, dispatch: () => undefined});
+export const TheCopying = createContext<TheCopying>({copying: copyings.initial(''), dispatch: () => undefined});
