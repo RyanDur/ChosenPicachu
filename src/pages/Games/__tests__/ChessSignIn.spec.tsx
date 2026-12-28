@@ -112,8 +112,13 @@ describe('signing in with Lichess', () => {
     signIn.comesBack(await signIn.leaves(openGame), {error: 'access_denied'});
 
     expect(await signIn.says('You said no on Lichess, so you are still signed out.')).toBeVisible();
-    expect(await signIn.opener()).toBeVisible();
     expect(signIn.address()).toBe(openGame);
+  });
+
+  test('should still offer to sign in once the player has declined', async () => {
+    signIn.comesBack(await signIn.leaves(openGame), {error: 'access_denied'});
+
+    expect(await signIn.opener()).toBeVisible();
   });
 
   test('should say Lichess did not answer', async () => {

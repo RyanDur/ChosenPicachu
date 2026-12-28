@@ -136,8 +136,18 @@ describe('whose a kept chess game is', () => {
 
     await chessDashboard.boardsHeading();
     expect(signIn.address()).toBe(Paths.games);
-    expect(await signIn.opener()).toHaveFocus();
     expect(chessDashboard.saysIfAny(anothersSaid)).toBeNull();
+  });
+
+  test('should put the focus on Sign in when a player signs out of their own game', async () => {
+    opensAs('Ryan_D', aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}), theGame);
+    signIn.accessTaken();
+    await signIn.opensTheAccount();
+
+    await signIn.signsOut();
+
+    await chessDashboard.boardsHeading();
+    expect(await signIn.opener()).toHaveFocus();
   });
 
   test('should stay at a player’s game, and say whose it is, when they go Back to it after signing out on the dashboard', async () => {
