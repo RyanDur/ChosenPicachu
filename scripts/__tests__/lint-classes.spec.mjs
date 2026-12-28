@@ -183,10 +183,10 @@ tester.run('no-list-held', classes.rules['no-list-held'], {
     {name: 'should refuse one written as a template', code: 'const card = `card lifted`;\nconst p = <li className={card}/>;', errors: [{messageId: 'held', data: {name: 'card'}}]},
     {name: 'should refuse one worn in one state', code: "const card = 'card lifted';\nconst p = <li className={on ? card : 'flat'}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
     {name: 'should refuse one worn while something holds', code: "const card = 'card lifted';\nconst p = <li className={classes.of('item', on && card)}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
-    {name: 'should refuse one imported', code: "import {itemLook} from './itemLook';\nconst p = <li className={itemLook}/>;", errors: [{messageId: 'held', data: {name: 'itemLook'}}]},
+    {name: 'should refuse an imported name, saying it cannot see what the name holds', code: "import {itemLook} from './itemLook';\nconst p = <li className={itemLook}/>;", errors: [{messageId: 'unseen', data: {name: 'itemLook'}}]},
     {name: 'should refuse one inside a template', code: "const card = 'card lifted';\nconst p = <li className={`item ${card}`}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
     {name: 'should refuse one worn when nothing else is', code: "const card = 'card lifted';\nconst p = <li className={card || other}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
     {name: 'should refuse one kept in an object', code: "const looks = {runs: 'runs card'};\nconst p = <ol className={looks.runs}/>;", errors: [{messageId: 'held', data: {name: 'looks.runs'}}]},
-    {name: 'should refuse one kept in an imported object', code: "import {looks} from './looks';\nconst p = <ol className={looks.runs}/>;", errors: [{messageId: 'held', data: {name: 'looks.runs'}}]}
+    {name: 'should refuse a name picked from an imported object, saying the same', code: "import {looks} from './looks';\nconst p = <ol className={looks.runs}/>;", errors: [{messageId: 'unseen', data: {name: 'looks.runs'}}]}
   ]
 });

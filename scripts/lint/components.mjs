@@ -388,7 +388,9 @@ const noDressedElement = {
       const name = declaredAs(declared);
       const element = onlyReturned(declared);
       if (empty(declared.params) || not(/^[A-Z]/.test(name)) || empty(element)) return;
-      const given = new Set(context.sourceCode.getDeclaredVariables(declared).map(variable => variable.name));
+      const given = new Set(context.sourceCode.getDeclaredVariables(declared)
+        .filter(({defs}) => defs.some(({type}) => type === 'Parameter'))
+        .map(variable => variable.name));
       if (element.type !== 'JSXElement' || not(onlyDressed(element, given))) return;
       context.report({node: declared, messageId: 'dressed', data: {name, tag: element.openingElement.name.name}});
     };

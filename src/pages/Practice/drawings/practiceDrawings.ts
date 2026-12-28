@@ -54,7 +54,7 @@ const whereARuleLives = ((): Drawing<'wide' | 'stacked'> => {
   const sheet = 'sheet-box hollow drawn';
 
   const tokens = ['reset', 'colors', 'spacing', 'timing'] as const;
-  const vocabulary = ['button', 'typography', 'surface', 'drawing', 'placement', 'glide', 'chess'] as const;
+  const vocabulary = ['button', 'typography', 'surface', 'drawing', 'placement', 'glide', 'tabs', 'loading', 'quotation', 'chess'] as const;
   const parts = ['DraggableColumn.tsx', 'RowGrip.tsx', 'SortMenu.tsx', 'ResizeHandle.tsx'] as const;
   const ownSheets = ['Table.css', 'Header.css', 'RowGrip.css'] as const;
 
@@ -72,10 +72,10 @@ const whereARuleLives = ((): Drawing<'wide' | 'stacked'> => {
     const words: Column = {x: x + 18, y: y + 162, width: 174, look: hollowLine};
     return {
       boxes: [
-        {label: 'src/styles', look: hollowLine, x, y, width: 210, height: 336},
+        {label: 'src/styles', look: hollowLine, x, y, width: 210, height: 408},
         {label: 'the reset and the tokens', look: hollowLine, x: x + 9, y: y + 24, width: 192, height: 114},
         ...column(tokens, {x: x + 18, y: y + 42, width: 174, look: hollowLine}),
-        {label: 'the vocabulary, by concern', look: hollowLine, x: x + 9, y: y + 144, width: 192, height: 186},
+        {label: 'the vocabulary, by concern', look: hollowLine, x: x + 9, y: y + 144, width: 192, height: 258},
         ...column(vocabulary, words)
       ],
       surface: rowOf(vocabulary, 'surface', words)
@@ -89,7 +89,7 @@ const whereARuleLives = ((): Drawing<'wide' | 'stacked'> => {
       : {x: x + 12, y: y + 138, width: 126, look: sheet};
     return {
       boxes: [
-        {label: 'DragSortableTable', look: hollowLine, x, y, width: besideEachOther ? 288 : 222, height: besideEachOther ? 138 : 336},
+        {label: 'DragSortableTable', look: hollowLine, x, y, width: besideEachOther ? 288 : 222, height: besideEachOther ? 138 : 408},
         ...column(parts, files),
         ...column(ownSheets, sheets)
       ],
@@ -97,7 +97,7 @@ const whereARuleLives = ((): Drawing<'wide' | 'stacked'> => {
     };
   };
 
-  const liftedIn = (surface: Box): Point => ({x: surface.x + surface.width - 48, y: surface.y + inset});
+  const wordIn = (surface: Box): Point => ({x: surface.x + surface.width - 66, y: surface.y + inset});
   const rightMiddle = ({x, y, width, height}: Box): Point => ({x: x + width, y: y + height / 2});
   const leftMiddle = ({x, y, height}: Box): Point => ({x, y: y + height / 2});
   const topMiddle = ({x, y, width}: Box): Point => ({x: x + width / 2, y});
@@ -109,17 +109,17 @@ const whereARuleLives = ((): Drawing<'wide' | 'stacked'> => {
     from: rightMiddle(styles.surface), to: leftMiddle(wideComponent.sortMenu),
     word: {x: 218, y: 204}
   };
-  const stackedComponent = component(6, 354, true);
+  const stackedComponent = component(6, 426, true);
   const stacked: Box[] = [...styles.boxes, ...stackedComponent.boxes];
   const stackedWears: Wears = {
     from: rightMiddle(styles.surface), to: topMiddle(stackedComponent.sortMenu),
-    word: {x: 132, y: 343}
+    word: {x: 132, y: 415}
   };
 
   const drawnBox = (box: Box): string =>
     rect(box) +
     caption(box.label, {x: box.x + inset, y: box.y + inset}) +
-    (box.label === styles.surface.label ? caption('lifted', liftedIn(box)) : '');
+    (box.label === styles.surface.label ? caption('raised-card', wordIn(box)) : '');
 
   const frame = (boxes: Box[], {from, to, word}: Wears, siteStyle: string): string => framed('where-a-rule-lives', sizeAround(boxes), siteStyle,
     boxes.map(drawnBox).join('') +
