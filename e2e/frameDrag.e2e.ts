@@ -85,6 +85,7 @@ for (const stage of tableWorlds.stages) {
   });
 }
 
+// only Chromium's DevTools protocol moves a finger through a drag
 const aFingerCarriesTheColumn = async (
   page: Page,
   stage: Stage,

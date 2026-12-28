@@ -102,6 +102,7 @@ test('on the keyboard part, a dragged item says where it landed', {tag: ['@firef
   await expect(list.heard).toHaveText('A moved to 3 of 3');
 });
 
+// only Chromium's DevTools protocol cancels a finger
 test('on the keyboard part, a finger pressed on a grip and taken over by the browser leaves its item at rest', {tag: '@iPhone'}, async ({page}) => {
   await page.goto(keyboardPart);
   const list = sortableList(page);
