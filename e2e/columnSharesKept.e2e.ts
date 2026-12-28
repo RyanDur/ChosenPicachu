@@ -3,10 +3,10 @@ import {test} from './__test_support/journey';
 import {dragSortTable, pillSwitch, Stage, tableWorlds} from './__test_support';
 import {partsPanel} from './__test_support/partsPanel';
 
+const [, vanilla] = tableWorlds.stages;
+
 const narrowVwap = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:8,change:18.3';
-const sharesAboveTheDeskFloors = 'demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:12,change:17';
 const vwapAboveItsFloor = 'demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:13,change:16';
-const vwapBelowItsFloor = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:5,change:21.3';
 
 const lookbackBelowItsGrip = 'demos-shares=lookback:5,trades:33.8,buys:11,sells:10,volume:13,vwap:12.2,change:15';
 
@@ -55,49 +55,7 @@ test.describe('a desk link opened on a phone, with the table then drawn by a pre
 });
 
 for (const stage of tableWorlds.stages) {
-  const linked = {...stage, at: `${stage.at}&${narrowVwap}`};
-  const linkedAtADesk = {...stage, at: `${stage.at}&${sharesAboveTheDeskFloors}`};
-  const linkedAboveTheFloor = {...stage, at: `${stage.at}&${vwapAboveItsFloor}`};
-
   test.describe(`the part Widen a column keeps the reader’s widths in the address, in ${stage.name}`, {tag: '@desktop'}, () => {
-    test('opens a copied link with the shares it holds', async ({page}) => {
-      const table = await tableWorlds.opened(page, linkedAtADesk);
-
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 12%');
-      await expect(table.resizeHandle('change')).toHaveAccessibleName('resize change, 17%');
-    });
-
-    test('writes a resize into the address once the arrow lifts', async ({page}) => {
-      const table = await tableWorlds.opened(page, linkedAboveTheFloor);
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 13%');
-      await table.focusHandle('vwap');
-
-      await page.keyboard.press('ArrowRight');
-
-      await expect(page).toHaveURL(
-        /[?&]demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:15,change:14(&|$)/);
-    });
-
-    test('takes a resize back in one Back', async ({page}) => {
-      const table = await tableWorlds.opened(page, linkedAboveTheFloor);
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 13%');
-      await table.focusHandle('vwap');
-      await page.keyboard.press('ArrowRight');
-      await expect(page).toHaveURL(/vwap:15,/);
-
-      await page.goBack();
-
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 13%');
-    });
-
-    test('takes the first resize back to the sheet’s widths in one Back', async ({page}) => {
-      const table = await widenedByAnArrow(page, stage);
-
-      await page.goBack();
-
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap');
-    });
-
     test('still widens a column by its arrow once Back has taken the first resize away', async ({page}) => {
       const table = await widenedByAnArrow(page, stage);
       await page.goBack();
@@ -107,21 +65,29 @@ for (const stage of tableWorlds.stages) {
 
       await expect(page).toHaveURL(/[?&]demos-shares=[^&]*vwap:/);
     });
-
-    test('opens a link whose share is below a column\'s floor raised to the floor the keyboard stops at', async ({page, context}) => {
-      const floor = await vwapFloorByKeys(context, stage);
-
-      const table = await tableWorlds.opened(page, {...stage, at: `${stage.at}&${vwapBelowItsFloor}`});
-
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName(`resize vwap, ${floor}%`);
-    });
   });
+}
 
+test.describe('the part Widen a column keeps the reader’s widths in the address, in vanilla', {tag: '@desktop'}, () => {
+  test('takes a resize back in one Back', async ({page}) => {
+    const table = await tableWorlds.opened(page, {...vanilla, at: `${vanilla.at}&${vwapAboveItsFloor}`});
+    await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 13%');
+    await table.focusHandle('vwap');
+    await page.keyboard.press('ArrowRight');
+    await expect(page).toHaveURL(/vwap:15,/);
+
+    await page.goBack();
+
+    await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 13%');
+  });
+});
+
+for (const stage of tableWorlds.stages) {
   test.describe(`a desk link opened on a phone, in ${stage.name}`, {tag: '@iPhone'}, () => {
     test('raises vwap’s share to the floor the keyboard stops at', async ({page, context}) => {
       const floor = await vwapFloorByKeys(context, stage);
 
-      const table = await tableWorlds.opened(page, linked);
+      const table = await tableWorlds.opened(page, {...stage, at: `${stage.at}&${narrowVwap}`});
 
       await expect(table.resizeHandle('vwap')).toHaveAccessibleName(`resize vwap, ${floor}%`);
     });

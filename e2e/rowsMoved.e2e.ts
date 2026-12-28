@@ -55,15 +55,16 @@ for (const stage of tableWorlds.rowPart) {
 }
 
 test.describe('the part Move a row in the vanilla world', {tag: '@desktop'}, () => {
-  test('tells the rows in the order the reader moved them to', async ({page}) => {
+  test('tells the rows in the order the reader moves them to, while one is held and once it is let go', async ({page}) => {
     const table = await tableWorlds.opened(page, vanilla);
     const hold = await table.holdRow(5);
+    const told = tableWorlds.movedRowsToldLine(page, 'The arrangement the store holds:');
 
     await hold.carryTo(table.row(/^this minute/));
+    await expect(told).toHaveText(new RegExp(`Rows: ${sessionOnTop.join(', ')}\\.$`));
     await hold.drop();
 
-    await expect(tableWorlds.movedRowsToldLine(page, 'The arrangement the store holds:'))
-      .toHaveText(new RegExp(`Rows: ${sessionOnTop.join(', ')}\\.$`));
+    await expect(told).toHaveText(new RegExp(`Rows: ${sessionOnTop.join(', ')}\\.$`));
   });
 
   test('keeps a move through a reload', async ({page}) => {
