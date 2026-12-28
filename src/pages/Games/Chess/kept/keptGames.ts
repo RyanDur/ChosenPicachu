@@ -80,12 +80,13 @@ const leftOut = {ending, clock, timeLeft, owner: schema.string};
 
 type WithoutAnId = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id'>;
 
+// schemawax reads the fields in this order, so a game of another kind is refused before its moves are read
 const againstTheComputer = schema.object({
-  required: {...played, type: schema.literal('computer'), level: schema.number, side}, optional: leftOut
+  required: {type: schema.literal('computer'), ...played, level: schema.number, side}, optional: leftOut
 }).andThen(({type, level, ...online}): WithoutAnId => ({...online, type: 'online', opponent: {type, level}}));
 
 const againstAPerson = schema.object({
-  required: {...played, type: schema.literal('person'), side}, optional: {...leftOut, name: schema.string}
+  required: {type: schema.literal('person'), ...played, side}, optional: {...leftOut, name: schema.string}
 }).andThen(({type, name, ...online}): WithoutAnId => ({...online, type: 'online', opponent: {type, name}}));
 
 // games kept before there were kinds say none, and were all local
