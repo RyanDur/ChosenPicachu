@@ -1,6 +1,9 @@
 import {RuleTester} from 'eslint';
 import parser from '@babel/eslint-parser';
+import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {afterAll} from 'vitest';
 import {structure} from '../lint/structure.mjs';
 
 const inTheCheckout = path => join(process.cwd(), path);
@@ -55,4 +58,47 @@ tester.run('index-top-level', structure.rules['index-top-level'], {
 tester.run('by-feature', structure.rules['by-feature'], {
   valid: [{name: 'should accept a directory named for a feature', code: 'export const x = 1;', filename: withIndex}],
   invalid: [{name: 'should refuse a directory named for a kind of file', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/utils/Probe.ts'), errors: 1}]
+});
+
+const twins = mkdtempSync(join(tmpdir(), 'twins-'));
+['PlainFold.tsx', 'plainFold.ts', 'fold.ts', 'fold.spec.ts'].forEach(name => writeFileSync(join(twins, name), ''));
+afterAll(() => rmSync(twins, {recursive: true}));
+
+tester.run('file-name-case', structure.rules['file-name-case'], {
+  valid: [
+    {name: 'should accept a module beside its own spec', code: 'export const fold = {};', filename: join(twins, 'fold.ts')},
+    {name: 'should accept a module in a camelCase file', code: 'export const pageFocus = {};', filename: inTheCheckout('src/page/pageFocus.ts')},
+    {name: 'should accept a context in a camelCase file', code: 'export const PageFocus = createContext(true);', filename: inTheCheckout('src/page/pageFocus.ts')},
+    {name: 'should accept a context in a camelCase .tsx file', code: 'export const PageFocus = createContext(true);', filename: inTheCheckout('src/page/pageFocus.tsx')},
+    {name: 'should accept a context exported by name in a camelCase .tsx file', code: 'const PageFocus = createContext(true); export {PageFocus};', filename: inTheCheckout('src/page/pageFocus.tsx')},
+    {name: 'should accept a type-only module in a camelCase file', code: 'export type Ellipse = {x: number};', filename: inTheCheckout('src/pages/Home/plates/ellipse.ts')},
+    {name: 'should accept a hook in a camelCase .tsx file', code: 'export const useShown = () => null;', filename: inTheCheckout('src/page/useShown.tsx')},
+    {name: 'should accept a component in a PascalCase file', code: 'export const Header: FC = () => null;', filename: inTheCheckout('src/page/Header.tsx')},
+    {name: 'should accept a component exported by name in a PascalCase file', code: 'const Header: FC = () => null; export {Header};', filename: inTheCheckout('src/page/Header.tsx')},
+    {name: 'should accept a route module, whose name the router sets', code: 'export const Room: FC = () => null;', filename: inTheCheckout('src/pages/Home/route.tsx')},
+    {name: 'should accept a component declared as a function in a PascalCase file', code: 'export function Header() { return null; }', filename: inTheCheckout('src/page/Header.tsx')},
+    {name: 'should accept a hook beside a type exported on its own in a camelCase .tsx file', code: "export type {Shown} from './shown'; export const useShown = () => null;", filename: inTheCheckout('src/page/useShown.tsx')},
+    {name: 'should accept a hook exported with a type in a camelCase .tsx file', code: 'type Shown = boolean; const useShown = () => null; export {useShown, type Shown};', filename: inTheCheckout('src/page/useShown.tsx')},
+    {name: 'should accept the root, whose name the router sets', code: 'export const Root: FC = () => null;', filename: inTheCheckout('src/root.tsx')},
+    {name: 'should accept an index that exports a component', code: "export {Header} from './Header';", filename: inTheCheckout('src/page/index.tsx')},
+    {name: 'should accept a declaration file, named for what it declares', code: 'declare const x: string;', filename: inTheCheckout('src/vite-env.d.ts')},
+    {name: 'should accept a spec whose name starts with a capital', code: "test('x', () => {});", filename: inTheCheckout('src/page/__tests__/Header.spec.tsx')},
+    {name: 'should accept a journey whose name starts with a small letter', code: "test('x', () => {});", filename: inTheCheckout('e2e/dragSort.e2e.ts')},
+    {name: 'should accept a journey whose name starts with a capital', code: "test('x', () => {});", filename: inTheCheckout('e2e/Header.e2e.ts')},
+    {name: 'should accept a script in camelCase', code: 'export const customMedia = {};', filename: inTheCheckout('scripts/customMedia.mjs')}
+  ],
+  invalid: [
+    {name: 'should refuse a module whose name differs from a component’s only by case', code: 'export const plainFold = {};', filename: join(twins, 'plainFold.ts'), errors: 1},
+    {name: 'should refuse a module in a dashed file', code: 'export const homeListing = {};', filename: inTheCheckout('src/pages/Home/home-listing.ts'), errors: 1},
+    {name: 'should refuse a context in a PascalCase file', code: 'export const PageFocus = createContext(true);', filename: inTheCheckout('src/page/PageFocus.ts'), errors: 1},
+    {name: 'should refuse a context in a PascalCase .tsx file', code: 'export const PageFocus = createContext(true);', filename: inTheCheckout('src/page/PageFocus.tsx'), errors: 1},
+    {name: 'should refuse a component beside a context in a camelCase file', code: 'const Shown = createContext(true); export const Header: FC = () => null;', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
+    {name: 'should refuse a hook in a PascalCase file', code: 'export function useShown() { return null; }', filename: inTheCheckout('src/page/UseShown.tsx'), errors: 1},
+    {name: 'should refuse a component in a camelCase file', code: 'export const Header: FC = () => null;', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
+    {name: 'should refuse a component exported by name in a camelCase file', code: 'const Header: FC = () => null; export {Header};', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
+    {name: 'should refuse a tab.tsx outside the pages', code: 'export const Tab: FC = () => null;', filename: inTheCheckout('src/components/Menu/tab.tsx'), errors: 1},
+    {name: 'should refuse a dashed spec', code: "test('x', () => {});", filename: inTheCheckout('src/pages/Users/__tests__/row-menu.spec.tsx'), errors: 1},
+    {name: 'should refuse a dashed journey', code: "test('x', () => {});", filename: inTheCheckout('e2e/drag-sort.e2e.ts'), errors: 1},
+    {name: 'should refuse a dashed script', code: 'module.exports = {frameCss: {}};', filename: inTheCheckout('scripts/frame-css.cjs'), errors: 1}
+  ]
 });
