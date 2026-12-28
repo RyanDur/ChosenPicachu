@@ -1,7 +1,7 @@
 import {maybe, not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {handOnThe} from '../../__test_support/aggregations';
+import {hand} from '../../__test_support/hand';
 import {sortMenu} from '../../__test_support/sortMenu';
 
 type MenuChoice = 'ascending' | 'descending' | 'reset';
@@ -44,9 +44,9 @@ export const liveTable = {
   menuChoice: (column: string, choice: MenuChoice): Promise<HTMLElement> => sortMenu.choice(column, choice),
   choose: async (column: string, choice: MenuChoice): Promise<void> => sortMenu.choose(column, choice),
   pressSortToggle: async (column: string): Promise<void> =>
-    handOnThe(within(header(column)).getByRole('button', {name: `sort ${column}`})).press(),
+    hand.on(within(header(column)).getByRole('button', {name: `sort ${column}`})).press(),
   pressSortChoice: async (column: string, choice: MenuChoice): Promise<void> =>
-    handOnThe(await sortMenu.choice(column, choice)).press(),
+    hand.on(await sortMenu.choice(column, choice)).press(),
   focusColumn: (name: string): void => header(name).focus(),
   focusRow: (lookback: string): void => grip(lookback).focus(),
   press: async (...keys: string[]): Promise<void> => {
