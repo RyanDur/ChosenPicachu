@@ -128,7 +128,9 @@
   gap: var(--base);
   padding: var(--base);
 
-  @media (--few-words-wide) { grid-template-columns: minmax(0, 1fr); }
+  @media (--few-words-wide) {
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--base-x-10), 100%), 1fr));
+  }
 }
 
 @media (--phone-width-or-height) {
