@@ -5,7 +5,6 @@ import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ResultLine} from '../Exhibit';
-import {TextOnThePage} from './TextOnThePage';
 import sheet from './BannerAtTheEdge.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
@@ -134,12 +133,13 @@ export const BannerAtTheEdge: FC = () => {
                 banner</DemoButton>
               {step === 'written-in-a-card' && <TheBanner/>}
             </section>
-            <TextOnThePage/>
+            <p className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>
             <section className="two little-card words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two · 1</p>
               <DemoButton type="button" className="little-button button badged-pressable attentive">Open</DemoButton>
             </section>
-            {fourTexts.map(text => <TextOnThePage key={text}/>)}
+            {fourTexts.map(text =>
+              <p key={text} className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>)}
             {step !== 'written-in-a-card' && <TheBanner/>}
             {step === 'a-bigger-number-arrives' && <TheHelpButton/>}
           </section>

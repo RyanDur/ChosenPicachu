@@ -5,7 +5,6 @@ import {Line, lines, Snippet} from '../Recipe';
 import {Exhibit} from '../Exhibit';
 import {useControls} from '../Controls';
 import {inOrder, Worn} from '../ReaderSettings';
-import {TheList} from './TheList';
 import './ZIndexDemo.css';
 
 type Wearing = {words: string; story: string; whereWeMeetIt: string; rule: string; wornAs: string};
@@ -96,7 +95,9 @@ export const WhatCardAWears: FC = () => {
           <section className={classes.of('card-a nested-card shorter card rounded-corners plan-blue', wornAs,
             formsAContext ? 'ink-dashed-outline' : 'hairline-edged')}>
             {formsAContext ? 'Card A · a context' : 'Card A · no context'}
-            <TheList/>
+            <ul className="list listed card hairline-edged rounded-corners plan-mint">
+              <li>List · 9999</li>
+            </ul>
           </section>
           <section className="card-b nested-card taller card hairline-edged rounded-corners plan-rose">
             Card B · z-index: 1

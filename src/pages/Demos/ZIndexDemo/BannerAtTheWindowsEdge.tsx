@@ -8,7 +8,6 @@ import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ResultLine, ResultNote} from '../Exhibit';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import {EdgeBanner, edgeBanners, Travel} from './edgeBanners';
 import {edgeBannerChange} from './edgeBannerChange';
@@ -309,7 +308,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
         <p className="little-bar captioned-bar">The window · press Save and ×</p>
         <section className="little-view">
           <section className="little-page tab-stops focus-ringed" aria-label="The banner’s little page" tabIndex={0}>
-            <TextOnThePage/>
+            <p className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
                 ref={edgeBanners.saveIsNext(raised) ? takesTheFocus : undefined}

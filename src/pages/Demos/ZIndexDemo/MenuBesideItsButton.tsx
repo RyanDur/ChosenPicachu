@@ -8,7 +8,6 @@ import {useControls} from '../Controls';
 import {sortList} from './sortList';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ResultNote} from '../Exhibit';
-import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuBesideItsButton.css?sample';
 import './ZIndexDemo.css';
@@ -104,7 +103,8 @@ export const MenuBesideItsButton: FC = () => {
         <section className="little-view">
           <section className={classes.of('little-page tab-stops focus-ringed', anchored && 'anchored', flips && 'flips')}
             aria-label="The little page" tabIndex={0}>
-            {textsAbove.map(text => <TextOnThePage key={text}/>)}
+            {textsAbove.map(text =>
+              <p key={text} className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>)}
             <section key={`${step} ${parts}`} className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" id={sortById} popoverTarget={listId}
                 onClick={event => {
@@ -121,7 +121,8 @@ export const MenuBesideItsButton: FC = () => {
                 </li>)}
               </ul>
             </section>
-            {textsBelow.map(text => <TextOnThePage key={text}/>)}
+            {textsBelow.map(text =>
+              <p key={text} className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>)}
           </section>
         </section>
       </section>
