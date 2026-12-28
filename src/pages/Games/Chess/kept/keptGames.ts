@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 import {Clock, TimeLeft} from '../clock';
 import {keptJson} from '../keptJson';
 import type {Opponent} from '../lichess';
-import {Game, Side, squares} from '../model';
+import {Game, Side, Square, squares} from '../model';
 import {StorageRefusal, storageRefusal} from '../storageRefusal';
 
 export type GameKind = {readonly type: 'local'; readonly clock?: Clock} | {
@@ -36,7 +36,12 @@ const prefix = 'chess-game:';
 
 const keyOf = (id: string): string => `${prefix}${id}`;
 
-const square = schema.literalUnion(...squares.inOrder);
+const noSquare = (named: string): never => {
+  throw new schema.DecoderError(`No board has a square ${named}`);
+};
+
+const square = schema.string.andThen((named): Square =>
+  maybe(squares.inOrder.find(each => each === named)).either(found => found, () => noSquare(named)));
 
 const move = schema.object({
   required: {from: square, to: square},
