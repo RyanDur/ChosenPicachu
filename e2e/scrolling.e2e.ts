@@ -1,7 +1,7 @@
 import {Locator, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {assertionPatience} from './__test_support/patience';
-import {boxOf, demosPage, feedbackOn, recordPage, scrolling, siteFrame, wheel, zIndexTab} from './__test_support';
+import {boxOf, demosPage, feedbackOn, practicePage, recordPage, scrolling, siteFrame, wheel, zIndexTab} from './__test_support';
 
 const topOf = async (part: Locator): Promise<number> => (await boxOf(part)).y;
 const risesAbove = async (part: Locator, mark: number): Promise<void> =>
@@ -47,6 +47,20 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
     await expect(zIndexTab(page).partLink('Why Third is on top')).toBeAttached();
     await scrolling.twoFramesLater(page);
     expect(await topOf(tabs)).toBe(where);
+  });
+
+  test('a reader partway down the Structure tab who presses Behavior keeps their place on the page', async ({page, browserName}) => {
+    test.skip(browserName === 'webkit', 'WebKit cuts the scroll while the size container is laid out short, on main as well (the lead, 2026-12-28)');
+    await page.goto('practice/structure/');
+    await siteFrame(page).hydrated();
+    await practicePage(page).part('From the content to the element').scrollIntoViewIfNeeded();
+    await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
+    const where = await scrolling.documentAtRest(page);
+
+    await scrolling.clickWhereItIs(page, practicePage(page).tab('Behavior'));
+
+    await expect(practicePage(page).title('Behavior')).toBeAttached();
+    expect(await scrolling.documentAtRest(page)).toBe(where);
   });
 
   test('the wheel moves the page, and an open Feedback dialog holds it still', async ({page}) => {
