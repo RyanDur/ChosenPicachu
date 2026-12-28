@@ -28,7 +28,7 @@ const gameToCopy = ({nativeEvent: {submitter}}: SubmitEvent): Maybe<string> =>
 export const KeptBoards: FC = () => {
   const asked = useBoardAsked();
   const {blocked, canBeRead, copy, remove, unreadable, whenRead} = useKeptGames();
-  const {said: whyNotOpened} = useWhyNotOpened();
+  const {saysNotKept} = useWhyNotOpened();
   const {removal, dispatch} = useRemoval();
   const {copying, dispatch: dispatchCopying} = useCopying();
   const heading = usePlaceForTheFocus();
@@ -69,7 +69,7 @@ export const KeptBoards: FC = () => {
     gameToCopy(event).either(copiesTheGame, removesTheGame);
   };
   const foundNoGame = copyings.foundNoGame(copying);
-  const shownForTheAddress = has(asked) && whyNotOpened.map(said => said === notKeptSaid).orElse(false);
+  const shownForTheAddress = has(asked) && saysNotKept();
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
     onSubmit={answers}>
     <h3 ref={heading.keeps} className="serif-heading" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
