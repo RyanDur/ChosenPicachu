@@ -249,6 +249,24 @@ describe('search', () => {
 
       await waitFor(() => expect(searchPage.bar.query()).toHaveValue('lilies'));
     });
+
+    test('the search shows the words before on Back between two searches sent with Enter', async () => {
+      setupAICEveryPage(aicArtResponse);
+      render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+      await galleryWall.framesAppear();
+      await searchPage.bar.type('roses');
+      await searchPage.bar.sendWithEnter();
+      await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=roses'));
+      await searchPage.bar.rubOut();
+      await searchPage.bar.type('tulips');
+      await searchPage.bar.sendWithEnter();
+      await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=tulips'));
+
+      await appAddress.back();
+
+      await waitFor(() => expect(searchPage.bar.query()).toHaveValue('roses'));
+      expect(appAddress.search()).toHaveTextContent('gallery-search=roses');
+    });
   });
 
   describe('with the clock held', () => {

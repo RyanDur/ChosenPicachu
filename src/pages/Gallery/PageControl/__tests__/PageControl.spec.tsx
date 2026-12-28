@@ -120,6 +120,18 @@ describe('The page controls', () => {
     expect(pageControl.pageField()).toHaveValue(9);
   });
 
+  test('a page typed and never sent stays in the page field after the pager moves on', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=3`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typePage('9');
+
+    await pageControl.nextPage();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-page=4'));
+    expect(pageControl.pageField()).toHaveValue(9);
+  });
+
   test('the Per page field shows the address\'s size on Back', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp cameFrom={`${Paths.artGallery}?gallery-size=16`} at={`${Paths.artGallery}?gallery-size=30`}/>);
@@ -259,6 +271,23 @@ describe('The page controls', () => {
     await pageControl.nextPage();
 
     await waitFor(() => expect(pageControl.pageField()).toHaveValue(4));
+  });
+
+  test('the page field shows the page before on Back between two pages sent with Enter', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-page=2`}/>);
+    await galleryWall.framesAppear();
+    await pageControl.typePage('3');
+    await pageControl.sendWithEnter();
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=3(&|$)/));
+    await pageControl.typePage('4');
+    await pageControl.sendWithEnter();
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=4(&|$)/));
+
+    await appAddress.back();
+
+    await waitFor(() => expect(pageControl.pageField()).toHaveValue(3));
+    expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=3(&|$)/);
   });
 
   test('the focus stays on the Per page field for a reader who tabs there straight after sending a page with Enter', async () => {
