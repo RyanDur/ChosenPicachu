@@ -4,9 +4,11 @@ import {Link, Route, useLocation, useNavigate} from 'react-router';
 import {Paths} from '@navigation';
 import {GalleryPaths} from '@pages/Gallery';
 import {appAddress} from '@__test_support/address';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {site} from '@pages/__test_support/site';
 import {GamesPage} from '../GamesPage';
+import {anotherTab} from '../Chess/__test_support/anotherTab';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
@@ -556,6 +558,19 @@ describe('playing a finished game through', () => {
     await heldClock.moves(untilTheNextMove);
 
     expect(await chessReplay.heading()).toBe('Moves 1 of 4');
+  });
+
+  test('should stop when another tab changes the game', async () => {
+    const browser = freshBrowser();
+    chessReplay.opensFinished('&games-move=2', browser);
+    await chessReplay.pressesPlayThrough('Play it through from here');
+
+    anotherTab.changesTheGame(browser, game => ({
+      ...game, moves: [...game.moves, {from: 'f1', to: 'c4'}, {from: 'f8', to: 'c5'}]
+    }));
+
+    expect(await chessReplay.playThrough('Play it through from here')).toBeVisible();
+    expect(await chessReplay.heading()).toBe('Moves 2 of 6');
   });
 
   test('should play on when a player presses a piece', async () => {

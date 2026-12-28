@@ -741,7 +741,7 @@ describe('what Your boards says', () => {
 });
 
 describe('starting a game against the computer', () => {
-  test('should be back at the dashboard one step after the board opens', async () => {
+  test('should be among the player’s boards one step back, with what they chose still chosen', async () => {
     newGame.lichessStarts('Xe0KZgVJ');
     lichessGame.streamsAt(lichess);
     const browser = signIn.siteBrowser();
@@ -753,7 +753,8 @@ describe('starting a game against the computer', () => {
 
     await appAddress.back();
 
-    await waitFor(() => expect(signIn.address()).not.toContain('games-board'));
+    await signIn.reaches(`${Paths.games}?games-players=1`);
+    expect(await chessDashboard.diagrams('Your boards')).toEqual(['A board set up for a new game']);
   });
 });
 

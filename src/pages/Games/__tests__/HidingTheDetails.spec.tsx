@@ -42,6 +42,18 @@ describe('hiding the details of a chess game', () => {
     expect(await movesCardFold.hideButton()).toHaveFocus();
   });
 
+  test('should close an open Game menu when they are hidden from the keyboard', async () => {
+    open('?games-board=new');
+    await chessBoard.opensTheMenu();
+    expect(chessBoard.menuChoiceOnShow('Agree a draw')).toBeVisible();
+
+    await movesCardFold.hidesByKeyboard();
+    await movesCardFold.showsByKeyboard();
+
+    expect(await movesCardFold.hideButton()).toBeVisible();
+    expect(chessBoard.menuChoiceOnShowIfAny('Agree a draw')).toBeNull();
+  });
+
   test('should write the choice to the address', async () => {
     open('?games-board=new');
 

@@ -4,6 +4,7 @@ import type {Page} from '@page/thePage';
 import {appAddress} from '@__test_support/address';
 import {FreshBrowser, freshBrowser} from '@__test_support/freshBrowser';
 import {site} from '@pages/__test_support/site';
+import {anotherTab} from '../Chess/__test_support/anotherTab';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
@@ -101,6 +102,18 @@ describe('keeping a chess game', () => {
     await chessBoard.followFromTheMenu('Back to the dashboard');
 
     expect(await chessDashboard.diagrams()).toEqual(['The board after 1 move']);
+  });
+
+  test('should put a player who continues a game from the keyboard one Tab from its board', async () => {
+    openAChessGame();
+    await chessBoard.whitePlays();
+    await chessBoard.followFromTheMenu('Back to the dashboard');
+
+    await chessDashboard.continuesTheFirstByKeyboard();
+    await waitFor(async () => expect(await chessBoard.gameFound()).toHaveFocus());
+    await chessBoard.tabOut();
+
+    expect(await chessBoard.square('e4')).toHaveFocus();
   });
 
   test('should keep a finished game when the players play again', async () => {
@@ -251,5 +264,35 @@ describe('keeping a chess game', () => {
     expect(afterTheFirst).toBe('White pawn, e2 to e4. Black to move. ' +
       'This browser does not let this site keep games, so this one is gone when you leave it.');
     expect(await chessBoard.heard()).toBe('Black pawn, e7 to e5. White to move');
+  });
+});
+
+describe('a chess game changed in another tab', () => {
+  test('should leave a player on the move in the list they were on', async () => {
+    const browser = freshBrowser();
+    openAChessGame(browser.tab());
+    await chessBoard.whitePlays();
+    await blackAnswers();
+    await chessBoard.tabIntoTheMoves();
+    await chessBoard.moveKey('Home');
+
+    anotherTab.changesTheGame(browser, game => ({...game, moves: [...game.moves, {from: 'g1', to: 'f3'}]}));
+
+    expect(await chessBoard.playedMoveOnceListed('knight to f3, Nf3')).toBeVisible();
+    expect(await chessBoard.playedMove('pawn to e4, e4')).toHaveFocus();
+    await chessBoard.moveKey('ArrowRight');
+    expect(await chessBoard.playedMove('pawn to e5, e5')).toHaveFocus();
+  });
+
+  test('should no longer ask what a pawn becomes once it has ended', async () => {
+    const browser = freshBrowser();
+    openAChessGame(browser.tab());
+    await chessBoard.bringAPawnToTheLastRow();
+    expect(chessBoard.promotionOffers()).toContain('Queen');
+
+    anotherTab.changesTheGame(browser, game => ({...game, ending: {type: 'resigned', side: 'white'}}));
+
+    expect(await chessBoard.resultSaid('White resigned. Black wins.')).toBeVisible();
+    expect(chessBoard.promotionIfAny()).toBeNull();
   });
 });

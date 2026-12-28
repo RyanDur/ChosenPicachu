@@ -1,7 +1,12 @@
 import {waitFor} from '@testing-library/react';
 import {heldClock} from '@__test_support/heldClock';
 import {Paths} from '@navigation';
+import {environment} from '@transport';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {newGame} from '../Chess/__test_support/newGame';
 import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
+import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 
 const openGame = `${Paths.games}?games-board=kept#chess-game`;
@@ -55,6 +60,20 @@ describe('signing in with Lichess', () => {
     await signIn.player('Ryan_D');
 
     expect(signIn.address()).toBe(openGame);
+  });
+
+  test('should open the board of a game whose address asked the player to sign in', async () => {
+    const theirGame = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
+    const streams = lichessGame.streamsAt(environment.lichessDomain);
+    signIn.answers('Ryan_D');
+    const trip = await signIn.leaves(theirGame, false, signIn.siteBrowser(), chessDashboard.asksToSignIn);
+
+    signIn.comesBack(trip, {code: 'given'});
+    (await streams.live()).sends(lichessGame.full('e2e4', {side: 'black'}));
+
+    await waitFor(async () => expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn'));
+    expect(await chessBoard.resultSaid('Your move. You play black.')).toBeVisible();
+    expect(signIn.address()).toBe(theirGame);
   });
 
   test('should end when the tab closes', async () => {
@@ -452,6 +471,20 @@ describe('signing out of Lichess', () => {
     await signIn.signsOut();
 
     expect(await signIn.opener()).toHaveFocus();
+  });
+
+  test('should leave the player where they were when another tab signs in and out', async () => {
+    const browser = signIn.siteBrowser();
+    signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+    const start = await newGame.startHere();
+    start.focus();
+
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    await signIn.player('Ryan_D');
+    signIn.signsOutInAnotherTab({browser});
+
+    expect(await signIn.opener()).toBeVisible();
+    expect(await newGame.startHere()).toHaveFocus();
   });
 
   test('should take this site’s access to the account away', async () => {

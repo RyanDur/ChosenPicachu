@@ -133,9 +133,9 @@ const whatLichessWillAsk = (): HTMLElement | null =>
 const goesOn = async (): Promise<void> =>
   userEvent.click(within(dialog()).getByRole('button', {name: 'Continue with Lichess'}));
 
-const leaves = async (at: string, keep = false, browser = siteBrowser()): Promise<Trip> => {
+const leaves = async (at: string, keep = false, browser = siteBrowser(), asksToSignIn = opens): Promise<Trip> => {
   const {leftFor, closes, page} = gamesAt(at, asItIs, browser);
-  await opens();
+  await asksToSignIn();
   if (keep) await asksToBeKept();
   await goesOn();
   await waitFor(() => expect(leftFor()).toHaveLength(1));
