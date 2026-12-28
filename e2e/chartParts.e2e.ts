@@ -54,7 +54,7 @@ test('a reader on a busy machine follows the buckets part’s foot on to the wor
   await expect(chartsPage(page).region('The workspace')).toContainText('Charts · part 5 of 5', {timeout: 3000});
 });
 
-test('a reader opens the candles doorway on the workspace onto the first part building candles, and comes back to the desk they left', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('a reader opens the candles doorway on the workspace onto the first part building candles, and comes back to the desk they left', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
   await siteFrame(page).hydrated();
 

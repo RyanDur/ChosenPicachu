@@ -37,7 +37,7 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
     await risesAbove(opening, before);
   });
 
-  test('a tab switch keeps the tabs where they were on screen', {tag: ['@chromium', '@webkit']}, async ({page}) => {
+  test('a tab switch keeps the tabs where they were on screen', {tag: '@webkit'}, async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
     await siteFrame(page).hydrated();
     await demosPage(page).section('the live table').scrollIntoViewIfNeeded();

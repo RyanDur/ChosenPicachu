@@ -73,7 +73,7 @@ for (const stage of tableWorlds.menuPart) {
 
 for (const stage of tableWorlds.menuPart) {
   test.describe(`the part Order the rows by a measure, its table, in the ${stage.name} world`, {tag: '@desktop'}, () => {
-    test('puts the row with the most volume on top when the reader orders by volume, largest first', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+    test('puts the row with the most volume on top when the reader orders by volume, largest first', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
       const table = await openedOnTwoTrades(page, stage);
 
       await table.sortBy('volume', 'descending');

@@ -14,7 +14,7 @@ test('a keyboard steps Second through all five positions, and the chosen one is 
   await expect(exhibit.pill('static')).not.toBeChecked();
 });
 
-test('a keyboard reaches the little page and scrolls it', {tag: ['@chromium', '@webkit']}, async ({page}) => {
+test('a keyboard reaches the little page and scrolls it', {tag: '@webkit'}, async ({page}) => {
   const exhibit = positionExhibit(page);
   await page.goto(address);
   await exhibit.stepsByKeyboard(0);

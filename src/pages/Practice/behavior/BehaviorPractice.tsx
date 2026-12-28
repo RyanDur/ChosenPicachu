@@ -245,11 +245,11 @@ export const BehaviorPractice: FC = () =>
         before it can merge.
       </li>
       <li className="paragraph">The journeys test the shell, because it touches the world. They drive the tables by
-        pointer and by key in three browsers, and check the order a reader sees and the move report a screen reader
-        hears. One of the repository’s rules for
+        pointer and by key in Chromium, and where browsers differ in Firefox and WebKit too, and check the order a
+        reader sees and the move report a screen reader hears. One of the repository’s rules for
         journeys reads: <a className="signpost" href={repository.file('.claude/rules/journeys.md')}>“Journeys run as a
-          reader who asks for less motion. None is retried, and none is skipped but those below.”</a> The list below it
-        names every skip.
+          reader who asks for less motion. None is retried, and none is skipped.”</a> Each journey’s tags name the
+        browsers it runs in besides Chromium.
       </li>
       <li className="paragraph">Every pull request that changes code runs <code className="monospaced">tsc
         -b</code> <a className="signpost" href={repository.file('.github/workflows/checks.yml')}>before it can

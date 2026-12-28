@@ -24,7 +24,7 @@ test('a new person cannot be added without a first name', async ({page}) => {
   await expect(users.rowsNamed(ada.lastName)).toHaveCount(0);
 });
 
-test('a person added on the users page still stands in the roster after leaving and coming back', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('a person added on the users page still stands in the roster after leaving and coming back', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
   await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
@@ -117,7 +117,7 @@ test('dragging home city\'s resize handle in the roster draws it narrower, and a
   await expect.poll(() => roster.drawnWidth('Age')).toBeGreaterThan(neighborWidth);
 });
 
-test('following View in a row\'s actions closes the actions and shows that person in the form', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('following View in a row\'s actions closes the actions and shows that person in the form', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
   await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
@@ -261,8 +261,8 @@ test('a users page reloaded past its worker is taken back by it', async ({page})
   await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
 });
 
-test('the users page gives up on a worker script that never answers and says the users server could not be reached', {tag: '@webkit'}, async ({page}) => {
-  await page.route(`**/${usersServer.script}`, () => new Promise(() => undefined));
+test('the users page gives up on a worker script that never answers and says the users server could not be reached', {tag: '@webkit'}, async ({page, context}) => {
+  await context.route(`**/${usersServer.script}`, () => new Promise(() => undefined));
 
   await page.goto('users', {waitUntil: 'commit'});
 

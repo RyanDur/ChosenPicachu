@@ -2,7 +2,7 @@ import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {boxOf, chartsPage, focusRing, hydration, scrolling, siteBars, siteFrame, wheel} from './__test_support';
 
-test('the price period menu stays hidden until the reader asks for it', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('the price period menu stays hidden until the reader asks for it', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const charts = chartsPage(page);
   await page.goto('demos/charts/the-workspace/');
 
@@ -54,7 +54,7 @@ test('removing the first chart leaves the reader where they were on the page, on
   expect(await scrolling.documentAtRest(page)).toBe(before);
 });
 
-test('a reader who removes a chart with the mouse sees no focus ring on the next one', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('a reader who removes a chart with the mouse sees no focus ring on the next one', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const charts = chartsPage(page);
   await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pie');
   await siteFrame(page).hydrated();
@@ -129,7 +129,7 @@ test('a chart moved down by an arrow key is still in view, with the focus on its
   expect(await siteBars(page).cover(charts.doorway('Candles'))).toBe(false);
 });
 
-test('a chart moved up by an arrow key is still in view, with the focus on its link', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('a chart moved up by an arrow key is still in view, with the focus on its link', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const charts = chartsPage(page);
   await fourChartsInAShortWindow(page);
   await charts.doorway('Candles').focus();

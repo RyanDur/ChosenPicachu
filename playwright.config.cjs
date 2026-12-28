@@ -16,11 +16,9 @@ const tagged = tags => `(?=.*@(${tags.join('|')})(?![\\w-]))`;
 /** @param {string[]} tags */
 const untagged = tags => `(?!.*@(${tags.join('|')})(?![\\w-]))`;
 /** @param {BrowserName} engine */
-const inThe = engine => engine === 'chromium' ? `(${tagged([engine])}|${untagged(engines)})` : tagged([engine]);
+const inThe = engine => engine === 'chromium' ? '' : tagged([engine]);
 const onThisSite = rendersOnTheServer ? tagged(['serverRendered']) : '';
 /**
- * A journey runs in the engines and on the devices its tags name: in Chromium when it names no engine, and at
- * Playwright's own size when it names no device.
  * @param {BrowserName} engine
  * @param {string} where
  */

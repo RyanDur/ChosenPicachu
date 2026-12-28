@@ -92,7 +92,7 @@ test('on the keyboard part, a drag carried back to where it started and let go a
   await expect(list.heard).toHaveText('A moved to 1 of 3');
 });
 
-test('on the keyboard part, a dragged item says where it landed', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('on the keyboard part, a dragged item says where it landed', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto(keyboardPart);
   const list = sortableList(page);
 

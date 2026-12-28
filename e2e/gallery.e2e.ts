@@ -704,7 +704,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(page).toHaveURL(/[?&]gallery-size=10(&|$)/);
   });
 
-  test('should see each picture on the wall once it arrives', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+  test('should see each picture on the wall once it arrives', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     await page.goto('gallery/?gallery-tab=vam');
     const gallery = galleryPage(page);
     await expect(gallery.firstPiece).toBeVisible();
@@ -991,7 +991,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.searchField).toHaveValue('lilies');
   });
 
-  test('opens a new search on its first page', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+  test('opens a new search on its first page', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
     await page.goto('gallery/?gallery-tab=vam&gallery-page=40');
@@ -1143,7 +1143,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toHaveValue('2');
   });
 
-  test('lands at the top of the page it goes to from the page field', {tag: ['@chromium', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+  test('lands at the top of the page it goes to from the page field', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.hangPageOneOnEveryPage();
     await page.goto('gallery/?gallery-tab=vam');
