@@ -105,4 +105,25 @@ describe('the part on what else forms a stacking context', () => {
     expect(explanation.linkNamed(part, 'the whole list'))
       .toHaveAttribute('href', 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Stacking_context');
   });
+
+  test('should say card A forms no stacking context while it wears nothing', async () => {
+    render(<TestApp at={demosAt(whatElseForms)}/>);
+
+    const exhibit = await cardAWears.find();
+
+    expect(cardAWears.cardA(exhibit)).toHaveTextContent(/^Card A · no context/);
+    expect(cardAWears.whatWasDrawn(exhibit)).toHaveTextContent(
+      /^The list opens over card B\. Card A forms no stacking context\.$/);
+  });
+
+  test('should say card A forms a stacking context once it puts on opacity: 0.9', async () => {
+    render(<TestApp at={demosAt(whatElseForms)}/>);
+    const exhibit = await cardAWears.find();
+
+    await cardAWears.putOn(exhibit, 'opacity: 0.9');
+
+    expect(cardAWears.cardA(exhibit)).toHaveTextContent(/^Card A · a context/);
+    expect(cardAWears.whatWasDrawn(exhibit)).toHaveTextContent(
+      /^The list drops under card B\. Card A now forms a stacking context\.$/);
+  });
 });

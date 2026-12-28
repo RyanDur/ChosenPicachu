@@ -1,8 +1,11 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
+import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
+import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
+import {NaturalZIndex} from '@pages/Demos/ZIndexDemo/NaturalZIndex';
 import {stackingPile, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const partOne = 'z-index/why-third-is-on-top';
@@ -85,6 +88,44 @@ describe('part one’s stacking pile', () => {
     await appAddress.back();
 
     expect(await zIndexTab.findExpand()).toBeVisible();
+  });
+});
+
+describe('part one’s pile, reached from the tab', () => {
+  test('should hold the card the reader raised in the tab’s pile', async () => {
+    render(<TestApp at={demosAt('z-index')}/>);
+    await stackingPile.stepsTo('4 · Z-index');
+    await stackingPile.givesAZIndexTo('Second');
+
+    await partsIndex.follow('Why Third is on top');
+
+    expect(stackingPile.card(await stackingPile.findCardRaised(), 'Second')).toBeChecked();
+    expect(appAddress.shown()).toBe(demosAt(partOne, '?demos-pile=z-index&demos-raised=second'));
+  });
+
+  test('should hold no raised card once the reader has stepped the tab’s pile back to the overlap', async () => {
+    render(<TestApp at={demosAt('z-index', '?demos-pile=z-index&demos-raised=first')}/>);
+    await stackingPile.stepsTo('3 · Overlap');
+
+    await partsIndex.follow('Why Third is on top');
+
+    expect(stackingPile.card(await stackingPile.findCardRaised(), 'None')).toBeChecked();
+    expect(appAddress.shown()).toBe(demosAt(partOne, '?demos-pile=overlap'));
+  });
+
+  test('should not spread before the page’s script runs', async () => {
+    render(<TestApp at={demosAt(partOne)}><PageBuiltAheadOfTime><NaturalZIndex/></PageBuiltAheadOfTime></TestApp>);
+
+    expect(await zIndexTab.findExpand()).toBeDisabled();
+  });
+
+  test('should spread on the first press once the page’s script runs', async () => {
+    render(<TestApp at={demosAt(partOne)}><PageBuiltAheadOfTime><NaturalZIndex/></PageBuiltAheadOfTime></TestApp>);
+    await pageAheadOfTime.isTakenOver();
+
+    await zIndexTab.expandCards();
+
+    expect(await zIndexTab.findCollapse()).toBeVisible();
   });
 });
 

@@ -1,4 +1,4 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
@@ -230,5 +230,34 @@ describe('how position places a box, on its own page', () => {
     await positionExhibit.choose('sticky');
 
     expect(positionExhibit.whereSecondWent()).toHaveTextContent('Second scrolls with the page, then stays at the top while the rest of its parent scrolls under it. It leaves when its parent does.');
+  });
+
+  test('should move Second through its positions by the arrow keys', async () => {
+    render(<TestApp at={demosAt(howPosition)}/>);
+    await explanation.part(title);
+
+    await positionExhibit.stepsByKeyboard(4);
+
+    expect(positionExhibit.pill('sticky')).toBeChecked();
+    expect(positionExhibit.pill('static')).not.toBeChecked();
+  });
+
+  test('should let Tab reach the little page, so a keyboard can scroll it', async () => {
+    render(<TestApp at={demosAt(howPosition)}/>);
+    await explanation.part(title);
+
+    await positionExhibit.tabsToTheLittlePage();
+
+    expect(positionExhibit.littlePage()).toHaveFocus();
+  });
+
+  test('should keep both chosen positions in the address, for a reload to open with', async () => {
+    render(<TestApp at={demosAt(howPosition)}/>);
+    await explanation.part(title);
+    await positionExhibit.choose('absolute');
+
+    await positionExhibit.chooseParent('not positioned');
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-second-position=absolute&demos-parent-position=not-positioned$/));
   });
 });

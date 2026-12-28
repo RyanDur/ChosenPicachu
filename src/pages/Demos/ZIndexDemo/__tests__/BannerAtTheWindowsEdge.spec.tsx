@@ -1,7 +1,10 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
+import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
+import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
+import {BannerAtTheWindowsEdge} from '@pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge';
 import {bannerAtTheWindowsEdge} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const letsBuild = 'z-index/lets-build-this-feature';
@@ -435,5 +438,152 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.paragraphs()).toContain('popover="manual" makes a popover that stays open ' +
       'until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A ' +
       'banner has to wait for its reader.');
+  });
+
+  test('should add no step for Back to undo when the reader presses the middle while the banner already lands there', async () => {
+    render(<TestApp cameFrom={demosAt('z-index')} at={demosAt(letsBuild)}/>);
+    await bannerAtTheWindowsEdge.landsAt('in the middle');
+
+    await appAddress.back();
+
+    await waitFor(() => expect(appAddress.shown()).toBe(demosAt('z-index')));
+  });
+
+  test('should keep the banner up when the reader presses Save again', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+    await bannerAtTheWindowsEdge.saves();
+
+    await bannerAtTheWindowsEdge.saves();
+
+    expect(await bannerAtTheWindowsEdge.bannersUp()).toEqual(['Saved.']);
+  });
+
+  test('should leave the sides to choose from waiting for the page’s script', async () => {
+    render(<TestApp at={demosAt(letsBuild)}>
+      <PageBuiltAheadOfTime><BannerAtTheWindowsEdge/></PageBuiltAheadOfTime>
+    </TestApp>);
+
+    expect(await bannerAtTheWindowsEdge.side('top')).toBeDisabled();
+    expect(await bannerAtTheWindowsEdge.side('right')).toBeDisabled();
+    expect(await bannerAtTheWindowsEdge.side('bottom')).toBeDisabled();
+    expect(await bannerAtTheWindowsEdge.side('left')).toBeDisabled();
+  });
+
+  test('should take the side the reader presses once the page’s script runs', async () => {
+    render(<TestApp at={demosAt(letsBuild)}>
+      <PageBuiltAheadOfTime><BannerAtTheWindowsEdge/></PageBuiltAheadOfTime>
+    </TestApp>);
+    await pageAheadOfTime.isTakenOver();
+
+    await bannerAtTheWindowsEdge.comesFromThe('left');
+
+    expect(await bannerAtTheWindowsEdge.pressedSides()).toEqual(['left']);
+  });
+
+  test('should add the news in turn at each Save, and no more than four', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=right')}/>);
+
+    for (const _ of [1, 2, 3, 4, 5]) await bannerAtTheWindowsEdge.saves();
+
+    expect(await bannerAtTheWindowsEdge.bannersUp()).toEqual(['Saved.', 'Copied.', 'Sent.', 'Synced.']);
+  });
+
+  test('should close every banner when the reader empties where a new one goes', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+
+    await bannerAtTheWindowsEdge.aNewBannerGoes('below');
+
+    expect(await bannerAtTheWindowsEdge.bannersUp()).toEqual([]);
+  });
+
+  test('should show the single banner at the next Save once where a new one goes is emptied', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.aNewBannerGoes('below');
+
+    await bannerAtTheWindowsEdge.saves();
+
+    expect(await bannerAtTheWindowsEdge.bannersUp()).toEqual(['Saved.']);
+  });
+
+  test('should start the news over when the reader chooses a direction again after emptying it', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.aNewBannerGoes('below');
+    await bannerAtTheWindowsEdge.aNewBannerGoes('below');
+
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+
+    expect(await bannerAtTheWindowsEdge.bannersUp()).toEqual(['Saved.', 'Copied.']);
+  });
+
+  test('should move the focus to the next banner’s × when one is closed by keyboard', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+
+    await bannerAtTheWindowsEdge.dismissesByKeyboardThe('Saved.');
+
+    expect(await bannerAtTheWindowsEdge.dismissalOf('Copied.')).toHaveFocus();
+  });
+
+  test('should move the focus to Save when the last banner open is closed by keyboard', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.dismissesByKeyboardThe('Saved.');
+
+    await bannerAtTheWindowsEdge.dismissesByKeyboardThe('Copied.');
+
+    expect(await bannerAtTheWindowsEdge.save()).toHaveFocus();
+  });
+
+  test('should move the focus back to the banner before when the last in the list is closed by keyboard', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+
+    await bannerAtTheWindowsEdge.dismissesByKeyboardThe('Copied.');
+
+    expect(await bannerAtTheWindowsEdge.dismissalOf('Saved.')).toHaveFocus();
+  });
+
+  test('should move the focus past a closed banner to the next open one', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.dismissesThe('Copied.');
+
+    await bannerAtTheWindowsEdge.dismissesByKeyboardThe('Saved.');
+
+    expect(await bannerAtTheWindowsEdge.dismissalOf('Sent.')).toHaveFocus();
+  });
+
+  test('should let Tab from Save meet the newest banner first with “above” chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=up')}/>);
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+
+    await bannerAtTheWindowsEdge.tabsOnFromSave();
+
+    expect(await bannerAtTheWindowsEdge.dismissalOf('Sent.')).toHaveFocus();
+  });
+
+  test('should let Tab from Save meet the newest banner first with “to the left” chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=left')}/>);
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+    await bannerAtTheWindowsEdge.saves();
+
+    await bannerAtTheWindowsEdge.tabsOnFromSave();
+
+    expect(await bannerAtTheWindowsEdge.dismissalOf('Sent.')).toHaveFocus();
   });
 });

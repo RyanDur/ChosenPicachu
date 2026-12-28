@@ -96,6 +96,25 @@ describe('why 9999 still loses, on its own page', () => {
   });
 });
 
+describe('a context inside a context, in why 9999 still loses', () => {
+  test('should open on the step a copied address names', async () => {
+    render(<TestApp at={demosAt(stillLoses, '?demos-nesting=the-list-outside')}/>);
+
+    expect(await contextInside.step('4 · The list outside')).toBeChecked();
+    expect(await contextInside.whatWasDrawn()).toHaveTextContent(/^The list opens over card B\.$/);
+  });
+
+  test('should go back to the step before on Back', async () => {
+    render(<TestApp cameFrom={demosAt('z-index')} at={demosAt(stillLoses)}/>);
+    await contextInside.stepsTo('2 · A context inside');
+    await waitFor(async () => expect(await contextInside.step('2 · A context inside')).toBeChecked());
+
+    await appAddress.back();
+
+    await waitFor(async () => expect(await contextInside.step('1 · The page')).toBeChecked());
+  });
+});
+
 describe('why 9999 still loses, on the tab', () => {
   test('should link its title to its page, with the raised card carried', async () => {
     render(<TestApp at={demosAt('z-index', '?demos-raised=second')}/>);

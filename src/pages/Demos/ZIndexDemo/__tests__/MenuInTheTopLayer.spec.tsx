@@ -1,7 +1,10 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
+import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
+import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
+import {MenuInTheTopLayer} from '@pages/Demos/ZIndexDemo/MenuInTheTopLayer';
 import {menuInTheTopLayer} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const popoverWins = 'z-index/why-the-popover-wins';
@@ -34,6 +37,27 @@ describe('the menu in the top layer, in why the popover wins', () => {
     await menuInTheTopLayer.togglesCardOne();
 
     expect(await menuInTheTopLayer.comparedWith()).toHaveTextContent('Compared with: nothing. Card two has no z-index, so card one’s 9999 has nothing to be compared with.');
+  });
+});
+
+describe('giving card one z-index 9999, in why the popover wins', () => {
+  test('should wait for the page’s script', async () => {
+    render(<TestApp at={demosAt(popoverWins)}>
+      <PageBuiltAheadOfTime><MenuInTheTopLayer/></PageBuiltAheadOfTime>
+    </TestApp>);
+
+    expect(await menuInTheTopLayer.raiseCardOne()).toBeDisabled();
+  });
+
+  test('should take the reader’s tick once the page’s script runs', async () => {
+    render(<TestApp at={demosAt(popoverWins)}>
+      <PageBuiltAheadOfTime><MenuInTheTopLayer/></PageBuiltAheadOfTime>
+    </TestApp>);
+    await pageAheadOfTime.isTakenOver();
+
+    await menuInTheTopLayer.togglesCardOne();
+
+    await waitFor(async () => expect(await menuInTheTopLayer.raiseCardOne()).toBeChecked());
   });
 });
 
@@ -209,5 +233,14 @@ describe('placing the list, in why the popover wins', () => {
 
     expect(await menuInTheTopLayer.whereWeMeetIt())
       .toHaveTextContent('Where we meet it: A help button’s panel, or a cookie notice.');
+  });
+
+  test('should leave the list alone again once the reader chooses that after another place', async () => {
+    render(<TestApp at={demosAt(popoverWins, '?demos-list-at=bottom-corner')}/>);
+
+    await menuInTheTopLayer.placesTheList('left alone');
+
+    expect(await menuInTheTopLayer.placePill('left alone')).toBeChecked();
+    expect(await menuInTheTopLayer.whatTheListDid()).toHaveTextContent(/It sits in the middle of the window\.$/);
   });
 });

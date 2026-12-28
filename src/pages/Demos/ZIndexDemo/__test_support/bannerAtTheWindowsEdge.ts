@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {computeAccessibleName} from 'dom-accessibility-api';
 import {exhibitSamples, labeledLines} from '@pages/Demos/__test_support';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
@@ -38,6 +39,11 @@ const place = async (named: Place): Promise<HTMLElement> => within(await itLands
 
 const side = async (named: Side): Promise<HTMLElement> => within(await comesFrom()).getByRole('button', {name: named});
 
+const save = async (): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('button', {name: 'Save'});
+
+const dismissalOf = async (news: string): Promise<HTMLElement> =>
+  within(await exhibitRegion()).getByRole('button', {name: `dismiss ${news}`});
+
 const pressesInTheWindow = async (name: string): Promise<void> =>
   userEvent.click(within(await exhibitRegion()).getByRole('button', {name}));
 
@@ -45,6 +51,18 @@ export const bannerAtTheWindowsEdge = {
   place,
   saves: (): Promise<void> => pressesInTheWindow('Save'),
   dismissesThe: (news: string): Promise<void> => pressesInTheWindow(`dismiss ${news}`),
+  save,
+  dismissalOf,
+  dismissesByKeyboardThe: async (news: string): Promise<void> => {
+    (await dismissalOf(news)).focus();
+    await userEvent.keyboard('{Enter}');
+  },
+  tabsOnFromSave: async (): Promise<void> => {
+    (await save()).focus();
+    await userEvent.tab();
+  },
+  bannersUp: async (): Promise<string[]> => within(await exhibitRegion())
+    .queryAllByRole('button', {name: /^dismiss /}).map(dismissal => computeAccessibleName(dismissal).replace('dismiss ', '')),
   places: async (): Promise<string[]> => within(await itLands()).getAllByRole('button')
     .map(cell => cell.getAttribute('aria-label') ?? ''),
   pressedPlaces: async (): Promise<string[]> => within(await itLands()).queryAllByRole('button', {pressed: true})

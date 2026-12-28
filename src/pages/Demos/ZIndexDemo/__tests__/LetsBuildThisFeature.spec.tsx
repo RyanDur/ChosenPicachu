@@ -1,8 +1,12 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
+import {appAddress} from '@__test_support/address';
+import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
+import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {explanation, recipeSteps} from '@pages/Demos/Recipe/__test_support';
-import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
+import {explanation, recipeFolds, recipeSteps} from '@pages/Demos/Recipe/__test_support';
+import {RaiseABanner} from '@pages/Demos/ZIndexDemo/RaiseABanner';
+import {siteBanners, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const buildThisFeature = 'z-index/lets-build-this-feature';
 const title = 'Let’s build this feature';
@@ -69,6 +73,57 @@ describe('let’s build this feature, on its own page', () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
 
     expect(await demoTabs.currentButNotThePage()).toEqual(['Z-index']);
+  });
+});
+
+describe('the site’s banners, raised from let’s build this feature', () => {
+  test('should wait for the page’s script', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}>
+      <PageBuiltAheadOfTime><RaiseABanner/></PageBuiltAheadOfTime>
+    </TestApp>);
+
+    expect(await siteBanners.raiser()).toBeDisabled();
+  });
+
+  test('should show on the first press once the page’s script runs', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}>
+      <PageBuiltAheadOfTime><RaiseABanner/></PageBuiltAheadOfTime>
+    </TestApp>);
+    await pageAheadOfTime.isTakenOver();
+
+    await siteBanners.raisesHere();
+
+    expect(siteBanners.standingIn(await siteBanners.pile())).toHaveLength(1);
+  });
+
+  test('should show after the reader chooses another side for them to come from', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    const stories = await zIndexTab.findFeatureStories();
+    await zIndexTab.choose(stories, 'entrance', 'Left');
+
+    await siteBanners.raise();
+
+    expect(siteBanners.standingIn(await siteBanners.pile())).toHaveLength(1);
+  });
+});
+
+describe('the stories of let’s build this feature', () => {
+  test('should leave the address as it was when the reader opens one', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    const stories = await zIndexTab.findFeatureStories();
+
+    const story = await recipeFolds.press(stories, 'The user can have multiple banners');
+
+    expect(story).toHaveAttribute('open');
+    expect(appAddress.shown()).toBe(demosAt(buildThisFeature));
+  });
+
+  test('should open the one a saved link names by the story’s record', async () => {
+    render(<TestApp at={demosAt(buildThisFeature, '?news=top#news-top-story')}/>);
+
+    const stories = await zIndexTab.findFeatureStories();
+
+    await waitFor(() => expect(recipeFolds.fold(stories, 'The user sees the news over the page')).toHaveAttribute('open'));
   });
 });
 

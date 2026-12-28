@@ -17,6 +17,10 @@ const wayPill = async (way: Way): Promise<HTMLElement> =>
 
 export const questionThatHoldsThePage = {
   wayPill,
+  asks: async (): Promise<void> =>
+    userEvent.click(within(await exhibitRegion()).getByRole('button', {name: 'Delete card'})),
+  questionIfOpen: async (): Promise<HTMLElement | null> =>
+    within(await exhibitRegion()).queryByRole('dialog', {name: 'Delete this card?'}),
   listingsRead: async (): Promise<string[]> => listings.readingOrder(await exhibitRegion()),
   opensWith: async (way: Way): Promise<void> => userEvent.click(await wayPill(way)),
   whatTheDialogDid: async (): Promise<HTMLElement> =>

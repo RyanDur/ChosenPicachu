@@ -89,4 +89,64 @@ describe('the clearfix tray, in where Second goes', () => {
 
     expect(clearfixTray.step('2 · Float')).toBeChecked();
   });
+
+  test('should be offered, with its question, once Second is absolute', async () => {
+    render(<TestApp at={demosAt(howPosition)}/>);
+    await explanation.part(title);
+
+    await positionExhibit.choose('absolute');
+
+    expect(clearfixTray.question()).toBeVisible();
+    expect(clearfixTray.opener()).toBeVisible();
+  });
+
+  test('should not be offered once Second is at any other position', async () => {
+    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute')}/>);
+    await explanation.part(title);
+
+    await positionExhibit.choose('sticky');
+
+    expect(clearfixTray.opener()).not.toBeInTheDocument();
+  });
+
+  test('should say the parent collapses to a line once its children float', async () => {
+    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
+    await explanation.part(title);
+
+    await clearfixTray.stepsTo('2 · Float');
+
+    expect(clearfixTray.whatTheParentDid()).toHaveTextContent(
+      /^The parent collapses to a line\. First and Second hang outside it, and the rest of the page slides up under them\.$/);
+  });
+
+  test('should say the parent holds its floats again once the reader steps to the clearfix', async () => {
+    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=float')}/>);
+    await explanation.part(title);
+
+    await clearfixTray.stepsTo('3 · The clearfix');
+
+    expect(clearfixTray.whatTheParentDid()).toHaveTextContent(
+      /^The parent holds its floats again, with one more rule and an unseen box\.$/);
+  });
+
+  test('should say the parent still holds its floats once the reader steps to what we have now', async () => {
+    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=the-clearfix')}/>);
+    await explanation.part(title);
+
+    await clearfixTray.stepsTo('4 · What we have now');
+
+    expect(clearfixTray.whatTheParentDid()).toHaveTextContent(/^The parent holds its floats, with one declaration\.$/);
+  });
+
+  test('should close from the control that opened it, and leave the focus there', async () => {
+    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute')}/>);
+    await explanation.part(title);
+    await clearfixTray.opens();
+    await waitFor(() => expect(clearfixTray.steps()).toBeVisible());
+
+    await clearfixTray.closes();
+
+    await waitFor(() => expect(clearfixTray.opener()).toHaveFocus());
+    expect(clearfixTray.steps()).not.toBeVisible();
+  });
 });

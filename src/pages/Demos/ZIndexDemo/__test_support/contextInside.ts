@@ -9,6 +9,9 @@ const named = {name: 'A context inside a context'};
 export const contextInside = {
   find: (): Promise<HTMLElement> => screen.findByRole('region', named),
   query: (): HTMLElement | null => screen.queryByRole('region', named),
+  step: async (step: Step): Promise<HTMLElement> =>
+    within(within(await screen.findByRole('region', named)).getByRole('group', {name: 'Step'}))
+      .getByRole('radio', {name: step}),
   stepsTo: async (step: Step): Promise<void> =>
     userEvent.click(within(within(await screen.findByRole('region', named)).getByRole('group', {name: 'Step'}))
       .getByRole('radio', {name: step})),

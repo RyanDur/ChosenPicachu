@@ -15,6 +15,13 @@ export const menuBesideItsButton = {
   tabOrder: async (): Promise<HTMLElement> => labeledLines.shown(await exhibitRegion(), 'Tab order:'),
   step,
   stepsTo: async (named: Step): Promise<void> => userEvent.click(await step(named)),
+  opens: async (): Promise<void> => userEvent.click(within(await exhibitRegion()).getByRole('button', {name: 'Sort by'})),
+  listIfOpen: async (): Promise<HTMLElement | null> =>
+    within(await exhibitRegion()).queryByRole('list', {name: 'Sort by'}),
+  stepsByKeyFrom: async (named: Step, key: 'ArrowLeft' | 'ArrowRight'): Promise<void> => {
+    (await step(named)).focus();
+    await userEvent.keyboard(`{${key}}`);
+  },
   windowBar: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByText(/^The window/),
   whatTheListDid: async (): Promise<HTMLElement> => exhibitReads.whatTheListDid(await exhibitRegion()),
   howItGotThere: (opening: RegExp): HTMLElement => paragraphOpening(opening),

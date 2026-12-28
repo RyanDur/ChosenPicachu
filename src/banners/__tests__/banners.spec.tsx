@@ -1,5 +1,6 @@
 import {render} from '@testing-library/react';
 import {FC} from 'react';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {banners} from '../__test_support/banners';
@@ -38,6 +39,19 @@ describe('the banners', () => {
     await banners.raise();
 
     expect(banners.saying('the feed is down')).toHaveLength(1);
+  });
+
+  test('should stay up through Back, and show one raised after it', async () => {
+    const page = freshBrowser().tab();
+    render(<TestApp page={page}><Trouble message="first trouble"/><Trouble message="second trouble"/></TestApp>);
+    const [first, second] = banners.raisers();
+    await banners.raise(first);
+
+    page.goesThroughHistoryTo('/');
+    await banners.raise(second);
+
+    expect(banners.saying('first trouble')).toHaveLength(1);
+    expect(banners.saying('second trouble')).toHaveLength(1);
   });
 
   test('should show no panel with nothing raised', () => {
