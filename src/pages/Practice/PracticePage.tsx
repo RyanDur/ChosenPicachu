@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {CarriedLink} from '@navigation/carried-link';
-import {tabLook, Tabs} from '@navigation/Tabs';
+import {tabListLook, tabLook, tabsLook} from '@navigation/Tabs';
 import {Concern, concerns} from '@pages/Record/concerns';
 import {practiceAddress} from './practiceAddress';
 import {useAddressedConcern} from './useAddressedConcern';
@@ -42,12 +42,14 @@ export const PracticePage: FC = () => useAddressedConcern().whenShown(concern =>
           are the three most important things you’ll ever do as a programmer”</a>.</p>
     </header>
     <WhereThePageIsMade/>
-    <Tabs label="practice">
-      {concerns.inOrder.map(listed => <li key={listed} className={tabLook}>
-        <CarriedLink className="path" preventScrollReset aria-current={listed === concern ? 'page' : undefined}
-          to={practiceAddress.of(listed)}>{listed}</CarriedLink>
-      </li>)}
-    </Tabs>
+    <nav aria-label="practice" className={tabsLook}>
+      <ul className={tabListLook}>
+        {concerns.inOrder.map(listed => <li key={listed} className={tabLook}>
+          <CarriedLink className="path" preventScrollReset aria-current={listed === concern ? 'page' : undefined}
+            to={practiceAddress.of(listed)}>{listed}</CarriedLink>
+        </li>)}
+      </ul>
+    </nav>
     <section className="practice" aria-labelledby="practice-title">
       <h2 className="sub-title" id="practice-title">how I organize it</h2>
       <Practice/>
