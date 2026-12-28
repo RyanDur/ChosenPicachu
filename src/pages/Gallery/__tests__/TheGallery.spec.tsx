@@ -376,6 +376,7 @@ describe('The gallery.', () => {
 
     await galleryPage.sizeInSettingsThenTab(100);
 
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=100'));
     await waitFor(() => expect(galleryPage.pageInSettings()).toHaveValue(10));
     expect(galleryPage.pageInSettings()).toHaveFocus();
   });
