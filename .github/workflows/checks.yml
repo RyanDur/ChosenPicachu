@@ -503,7 +503,20 @@ jobs:
     needs: [changes, build, lint, test, journeys, journeys_on_a_mac, audited, lighthouse, lighthouse_scores, review]
     if: always()
     runs-on: ubuntu-26.04
+    permissions:
+      actions: read
     steps:
+      # Ryan, 2026-12-28, of the journeys: "they should take up to 5 minutes"
+      - name: Warn of a journey job longer than five minutes
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" -q '.jobs[]
+            | select((.name | startswith("journeys")) and .completed_at != null and .conclusion != "skipped")
+            | ((.completed_at | fromdate) - (.started_at | fromdate)) as $took
+            | select($took > 300)
+            | "::warning title=Slow journeys::\(.name) took \($took / 60 | floor)m \($took % 60)s, and a journey job should take at most five minutes"'
       - name: Every check passed
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
