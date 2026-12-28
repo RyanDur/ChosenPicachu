@@ -15,6 +15,10 @@ const shortHeight = maybe(/@custom-media --narrow-short-window [^;]*\(height <= 
   .map(([, height]) => height).orElse('');
 
 describe('the window queries a script reads', () => {
+  it('should hold the window a few words wide to --few-words-wide', () => {
+    expect(windowQueries.fewWordsWide).toEqual(customMedia('--few-words-wide'));
+  });
+
   it('should hold the upright phone to --phone-width', () => {
     expect(windowQueries.phoneHeldUpright).toEqual(customMedia('--phone-width'));
   });
@@ -39,9 +43,9 @@ describe('the phone query a script reads', () => {
 });
 
 describe('the picture sizes a sizes attribute reads', () => {
-  it('should ask the gallery its narrow short window, its narrow window, then its columns with no gutters, in that order', () => {
+  it('should ask the gallery its window a few words wide, its narrow short window, its narrow window, then its columns with no gutters, in that order', () => {
     expect(pictureSizes.inTheGallery)
-      .toBe('(width <= 68.75em) and (height <= 600px) 50vw, (width <= 68.75em) 100vw, (width <= 96.6875em) 50vw, 25vw');
+      .toBe('(width < 16em) 100vw, (width <= 68.75em) and (height <= 600px) 50vw, (width <= 68.75em) 100vw, (width <= 96.6875em) 50vw, 25vw');
   });
 
   it('should ask a piece on its own page its narrow window', () => {

@@ -25,6 +25,7 @@
 
     .hanging {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: 100cqw auto;
       place-items: end center;
     }
@@ -61,22 +62,12 @@
 @media (--window-without-gutters) {
   #art-gallery {
     grid-template-columns: repeat(2, 1fr);
-    grid-template-areas:
-      'field field'
-      'field field'
-      'field field'
-      'nav nav';
   }
 }
 
 @media (--narrow-window) {
   #art-gallery {
     grid-template-columns: 1fr;
-    grid-template-areas:
-      'field'
-      'field'
-      'field'
-      'nav';
   }
 }
 
@@ -84,10 +75,9 @@
   #art-gallery {
     padding-block-start: var(--base-x-2_5);
     grid-template-columns: repeat(2, 1fr);
-    grid-template-areas:
-      'field field'
-      'field field'
-      'field field'
-      'nav nav';
   }
+}
+
+@media (--few-words-wide) {
+  #art-gallery { grid-template-columns: 1fr; }
 }

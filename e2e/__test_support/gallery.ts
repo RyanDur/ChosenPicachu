@@ -111,6 +111,11 @@ export const galleryPage = (page: Page) => {
       const {contentType, body} = theRecordedWall();
       await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({contentType, body}));
     },
+    titleEveryUntitledWork: async (title: string): Promise<void> => {
+      const {contentType, body} = theRecordedWall();
+      const titled = body.replaceAll('"_primaryTitle":""', `"_primaryTitle":"${title}"`);
+      await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({contentType, body: titled}));
+    },
     answerEverySearchWithTwoPages: async (): Promise<void> => {
       const {contentType, body} = theRecordedWall();
       const {records} = wallOfWorks.forceDecode(JSON.parse(body));
