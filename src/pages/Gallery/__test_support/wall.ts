@@ -1,4 +1,4 @@
-import {has} from '@ryandur/sand';
+import {is} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -6,8 +6,8 @@ const framesAppear = (): Promise<HTMLElement[]> => screen.findAllByRole('figure'
 const loadingSign = {name: 'loading gallery'};
 
 const frameTitled = async (title: string): Promise<HTMLElement> => {
-  const frame = (await framesAppear()).find(figure => has(within(figure).queryByText(title)));
-  if (has(frame)) return frame;
+  const frame = (await framesAppear()).find(figure => is(within(figure).queryByText(title)));
+  if (frame) return frame;
   throw new Error(`no frame titled ${title}`);
 };
 
