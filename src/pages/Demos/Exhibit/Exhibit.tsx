@@ -1,5 +1,4 @@
 import {FC, PropsWithChildren, useContext, useId} from 'react';
-import {classes} from '@components';
 import {ExhibitRank} from './ExhibitRank';
 import './Exhibit.css';
 
@@ -16,7 +15,6 @@ type Exhibited = PropsWithChildren<{
   name: string;
   heading?: string;
   writtenIn?: readonly Language[];
-  className?: string;
 }>;
 
 export const Exhibit: FC<Exhibited> = ({
@@ -24,13 +22,12 @@ export const Exhibit: FC<Exhibited> = ({
   name,
   heading,
   writtenIn,
-  className,
   children
 }) => {
   const generatedId = `exhibit${useId()}`;
   const headingId = heading ?? generatedId;
   const rank = useContext(ExhibitRank);
-  return <section aria-labelledby={headingId} className={classes.of('exhibit raised-card', className)}>
+  return <section aria-labelledby={headingId} className="exhibit raised-card">
     <header className="veiled-rule-below">
       <hgroup>
         <p className="caption uppercase" aria-hidden="true">{kind}</p>
