@@ -1,7 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {LineFigure} from './LineFigure';
 import {has} from '@ryandur/sand';
-import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
@@ -11,6 +10,7 @@ import {Exhibit, ResultNote} from '../../Exhibit';
 import {chartsBook} from '../charts-book';
 import {chartKinds} from '../chart-kinds';
 import {chartsBookPlace} from '../place-in-the-book';
+import {ChartPartSection} from '../ChartPartSection';
 import {Drawing, handDrawn, PrintedPoint} from './hand-drawn';
 import {sideOf} from '../sides';
 import {useBuckets} from './useBuckets';
@@ -22,7 +22,6 @@ import {DrawnPressure} from './DrawnPressure';
 import {DrawnPie} from './DrawnPie';
 import {drawnCharts} from './drawn-charts';
 import {ChartDrawings} from './chart-drawings';
-import {OffersAChart} from '@pages/Demos/OffersAChart';
 import {useControls} from '@pages/Demos/Controls';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
@@ -261,7 +260,7 @@ const BuildingAChart: FC<PropsWithChildren> = ({children}) => {
 export const DrawTheChart: FC = () => {
   const {builds} = useControls();
   const part = chartsBookPlace.partOf(chartsBook.drawTheChart);
-  return <ThePart value={part}><OffersAChart.Provider value={true}><PartSection>
+  return <ThePart value={part}><ChartPartSection>
     <header className="tab-introduction">
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for
         drawings, <code className="monospaced">{'<svg>'}</code>, and the arithmetic that turns a number into a place
@@ -293,5 +292,5 @@ export const DrawTheChart: FC = () => {
       </BuildingAChart>
       <PartFoot/>
     </PartItself>
-  </PartSection></OffersAChart.Provider></ThePart>;
+  </ChartPartSection></ThePart>;
 };

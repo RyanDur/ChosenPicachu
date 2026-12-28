@@ -1,0 +1,31 @@
+import {FC, PropsWithChildren} from 'react';
+import {not} from '@ryandur/sand';
+import {ChartDial, useControls} from '../Controls';
+import {ExhibitRank} from '../Exhibit';
+import {PartsHead} from '../PartsHead';
+import {PartsPanel} from '../PartsPanel';
+import '../PageWithParts.css';
+import '../PartPage.css';
+
+const chartQuestion = 'The chart this tutorial builds';
+
+export const ChartPartSection: FC<PropsWithChildren> = ({children}) => {
+  const shown = useControls().parts === 'shown';
+  return <section className="part-page">
+    <ExhibitRank.Provider value={3}>
+      <PartsHead>
+        {not(shown) && <fieldset className="chart-dial">
+          <legend className="off-screen">{chartQuestion}</legend>
+          <ChartDial/>
+        </fieldset>}
+      </PartsHead>
+      <PartsPanel>
+        {shown && <fieldset className="chart-dial">
+          <legend className="drawn-legend">{chartQuestion}</legend>
+          <ChartDial/>
+        </fieldset>}
+      </PartsPanel>
+      <section className="beside-the-parts">{children}</section>
+    </ExhibitRank.Provider>
+  </section>;
+};
