@@ -123,9 +123,8 @@ export const TheQuestionThatHoldsThePage: FC = () => {
         the button opens the dialog as a modal.</p>
       <p className="paragraph">The other way is a script call, <code className="monospaced">show()</code>, which
         opens the dialog as one more box on the page.</p>
-      <p className="caption uppercase" aria-hidden="true">Open the dialog with</p>
       <fieldset>
-        <legend className="off-screen">Open the dialog with</legend>
+        <legend className="drawn-legend">Open the dialog with</legend>
         <PillGlider name="opens-with" choices={ways} chosen={way} onChosen={choose}/>
       </fieldset>
       <section className="little-window outlined-card">

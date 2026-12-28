@@ -174,9 +174,8 @@ export const TheListThatMakesRoom: FC = () => {
         className="monospaced">dragstart</code>, for the reason <DemoLink
         to={`${dragSortBook.theOrderChanges.address}?demos-the-drop=moves`} heading="when-we-can-read-it">part
           3</DemoLink> gives. So we keep the lifted item’s name in our own script as well.</p>
-      <p className="caption uppercase" aria-hidden="true">The list makes room</p>
       <fieldset>
-        <legend className="off-screen">The list makes room</legend>
+        <legend className="drawn-legend">The list makes room</legend>
         <PillGlider name="makes-room" choices={makingRoomChoices} chosen={room} onChosen={choose}/>
       </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[room]}><ThreeItemsContext>

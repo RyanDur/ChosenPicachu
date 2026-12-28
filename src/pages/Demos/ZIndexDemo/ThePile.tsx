@@ -72,9 +72,8 @@ export const ThePile: FC = () => {
 
   return <Exhibit name="The pile">
     <figure className="the-pile code-beside-drawing field">
-      <p className="caption uppercase" aria-hidden="true">Step</p>
       <fieldset>
-        <legend className="off-screen">Step</legend>
+        <legend className="drawn-legend">Step</legend>
         <PillGlider name="pile" choices={steps} chosen={step} onChosen={chooseStep}/>
       </fieldset>
       <p className="paragraph">{stories[step]}</p>
@@ -110,9 +109,8 @@ export const ThePile: FC = () => {
           <output className="paragraph bold">{said}{verdictOf(step, cardLines, raised)}</output>
         </section>}
       {step === 'z-index' && <>
-        <p className="caption uppercase" aria-hidden="true">Give a z-index to</p>
         <fieldset>
-          <legend className="off-screen">Give a z-index to</legend>
+          <legend className="drawn-legend">Give a z-index to</legend>
           <PillGlider name="pile-raised" choices={cardsToRaise} chosen={chosen}
             onChosen={raise}/>
         </fieldset>

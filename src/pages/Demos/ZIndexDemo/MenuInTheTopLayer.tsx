@@ -119,9 +119,8 @@ export const MenuInTheTopLayer: FC = () => {
         browser’s own <PartTermLink part="why-third-is-on-top">rule</PartTermLink> pins a popover to the window’s edges
         with <code className="monospaced">inset: 0</code>, sizes it to its content, and <code
         className="monospaced">margin: auto</code> centers it between those edges. We can write over any of them.</p>
-      <p className="caption uppercase" aria-hidden="true">Place the list</p>
       <fieldset>
-        <legend className="off-screen">Place the list</legend>
+        <legend className="drawn-legend">Place the list</legend>
         <PillGlider name="list-at" choices={places} chosen={place} onChosen={choose}/>
       </fieldset>
       <section className="little-window outlined-card">
