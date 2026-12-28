@@ -41,7 +41,7 @@ const searchedForLiliesInTheSettings = async (page: Page) => {
   return gallery;
 };
 
-test.describe('a reader on a phone, upright or sideways', {tag: '@iPhone'}, () => {
+test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
   test('reads the search label once the settings are open', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
