@@ -26,7 +26,7 @@ const ownBreakpoints = {
   'src/pages/Demos/Charts/WaysCompared.css': ['17.9em'],
   'src/pages/Demos/DemoTabs.css': ['47.5em'],
   'src/pages/Demos/PageWithParts.css': ['12em', '44em', '22em'],
-  'src/pages/Demos/Recipe/NumberedListing.css': ['760px'],
+  'src/pages/Demos/NumberedListing.css': ['760px'],
   'src/pages/Demos/Tables/Builds/still-table.css': ['700px'],
   'src/pages/Demos/Runs.css': ['92ch'],
   'src/pages/Demos/Snippet.css': ['200px'],

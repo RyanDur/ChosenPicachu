@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useId} from 'react';
 import {has} from '@ryandur/sand';
 import {classes} from '@components';
 import {StepHeadingId} from './StepHeadingId';
-import './Recipe.css';
+import '../Recipe.css';
 
 export type StepProps = PropsWithChildren<{
   id?: string;

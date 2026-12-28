@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {PressureFigure} from './PressureFigure';
-import {AnnotatedListing, InkedLines, listingHeadings, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
-import {ResultNote, Verdict} from '../../Exhibit';
+import {AnnotatedListing, InkedLines, listingHeadings, PieceNote, WorkingCode} from '../../Recipe';
+import {ResultNote} from '../../Exhibit';
 import {pressureShapes} from '../Pressure';
 import {barDepth} from '../bar-depth';
 import {handDrawnPressure} from './hand-drawn-pressure';
@@ -23,35 +23,35 @@ const HtmlListing: FC = () => {
   const middle = height / 2;
   const bought = pressureShapes.boughtPlace(first);
   return <AnnotatedListing heading={listingHeadings.markup}>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '<svg class="pressures" aria-hidden="true"',
         `     viewBox="0 0 ${width} ${height}"`,
         '     preserveAspectRatio="none">'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={neverChanges}>The drawing’s own coordinates: {width} across and {height} down, from 0,0 in
         the top left. <code className="monospaced">preserveAspectRatio="none"</code> stretches them to fill the
         drawing’s box. aria-hidden keeps the shapes from a screen reader, since the list beside the buttons says the
         same numbers in words.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <line class="midline drawn"',
         `        x1="0" y1="${middle}" x2="${width}" y2="${middle}"/>`
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={neverChanges}>The line both sides start from. {middle} is half of {height}.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['  <g class="buy-side">'])}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain(['  <g class="buy-side">'])}/></code></pre>
       <PieceNote when={neverChanges}>What was bought in the first bucket. The group draws nothing itself. Its side
         class colors the bar and its wall green.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '    <rect class="shape side-wall"',
         '      y="-1" width="1" height="1"',
         ...listingLines.styleAttribute('      ', barDepth.walled(bought))
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={changesWithTheBucket}>The unit rect, one unit wide and one tall. <code
         className="monospaced">y="-1"</code> puts its top one unit above zero, so its bottom left corner sits at 0,0.
         Its style attribute carries its place and size as four custom properties, values we name ourselves. <code
@@ -60,19 +60,19 @@ const HtmlListing: FC = () => {
         className="monospaced">--shape-width</code> and <code className="monospaced">--shape-height</code> say how
         many times wider and taller than one unit it is. The wall sits {barDepth.across} further across
         and {barDepth.down} further down than the face.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '    <rect class="shape side-face"',
         '      y="-1" width="1" height="1"',
         ...listingLines.styleAttribute('      ', bought),
         '  </g>'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={changesWithTheBucket}>The face: the same rect, drawn last so it sits in front of the wall. The
         bar stands on the middle line, so its foot is {middle}.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <g class="sell-side">',
         '    <rect class="shape side-wall" …/>',
         '    <rect class="shape side-face"',
@@ -81,11 +81,11 @@ const HtmlListing: FC = () => {
         '  </g>',
         '  …',
         '</svg>'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={changesWithTheBucket}>What was sold in the same bucket: the same rect, under the other side’s
         class. The bar hangs from the middle line, so its foot is {middle} plus its own height. Two groups like these
         for each bucket.</PieceNote>
-    </Piece>
+    </li>
   </AnnotatedListing>;
 };
 
@@ -106,7 +106,7 @@ export const DrawnPressure: FC = () => {
     <ShapeCssListing/>
     <ResultNote label="Script:">{scriptInTenths}</ResultNote>
     <WorkingCode paths={['src/pages/Demos/Charts/Pressure/pressure-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
-    <Verdict>{`The tallest side is ${peak} bitcoin, and it reaches half the height.`}</Verdict>
+    <output className="paragraph bold">{`The tallest side is ${peak} bitcoin, and it reaches half the height.`}</output>
     <p className="paragraph">A bar is placed by its foot. A bought bar stands on the middle line, so its foot is the
       line. A sold bar hangs from the line, so its foot is the line plus its own height.</p>
   </section>;

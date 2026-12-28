@@ -5,7 +5,7 @@ import {ThePart} from '@pages/Demos/the-part';
 import {MessagesAtTheStart} from './messages-at-the-start';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
-import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
+import {Exhibit} from '@pages/Demos/Exhibit';
 import {Mdn} from '../../Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
@@ -59,8 +59,8 @@ export const OpenASocket: FC = () =>
         <section className="part-demo tutorials"><FeedProvider>
           <Exhibit name={exhibitName}>
             <TheFeed/>
-            <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> A connection that stays open, and the
-              three checks every message has to pass.</ExhibitFoot>
+            <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> A connection that stays open,
+              and the three checks every message has to pass.</p>
           </Exhibit>
           <FeedAnnounced/>
           <HeldTrades/>

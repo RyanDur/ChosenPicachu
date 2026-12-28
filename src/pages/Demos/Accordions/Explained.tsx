@@ -3,7 +3,7 @@ import {useControls} from '../Controls';
 import {Exhibit, ExhibitDials} from '../Exhibit';
 import {FoldType} from '../ReaderSettings';
 import {
-  carve, InkedLines, Line, lines, Mdn, NumberedListing, NumberedNote, NumberedNotes, PieceCode, Sample
+  carve, InkedLines, Line, lines, Mdn, NumberedListing, NumberedNote, Sample
 } from '../Recipe';
 import inclusiveHtmlAloneSource from './InclusiveHtmlAlone.tsx?sample';
 import exclusiveHtmlAloneSource from './ExclusiveHtmlAlone.tsx?sample';
@@ -89,8 +89,8 @@ export const AccordionsExplained: FC = () => {
         </li>
       </ol>
       <NumberedListing heading="HTML · the exhibit’s source" source={htmlAloneSource}>
-        <PieceCode><InkedLines label="HTML" lines={listedLines}/></PieceCode>
-        <NumberedNotes>{notes}</NumberedNotes>
+        <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listedLines}/></code></pre>
+        <ol className="notes field-inverse-filled inverse-ink">{notes}</ol>
       </NumberedListing>
       <ol className={looks.runs}>
         <li className="run">

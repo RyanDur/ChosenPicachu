@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useId} from 'react';
 import {BreaksAfter} from '../BreaksAfter';
 import {Sample} from './sample';
 import {fileNames} from './fileNames';
-import './NumberedListing.css';
+import '../NumberedListing.css';
 
 type Props = {
   heading: string;

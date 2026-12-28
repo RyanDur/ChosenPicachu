@@ -6,7 +6,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 
 import {tabHeadings} from './tab-headings';
 import {useControls} from '../Controls';
-import {Exhibit, ExhibitFoot} from '../Exhibit';
+import {Exhibit} from '../Exhibit';
 import {FoldType} from '../ReaderSettings';
 import {carve, Line, lines, Mdn, Snippet} from '../Recipe';
 import {dealtFolds} from './dealt-folds';
@@ -67,7 +67,7 @@ export const RemembersTheFold: FC = () => {
   return <>
     <Exhibit name={exhibitNames[foldType]}>
       <KnownHeight className={foldMotion} folds={dealtFolds.known[foldType]}/>
-      <ExhibitFoot><strong className="bold">No script:</strong> HTML and CSS alone.</ExhibitFoot>
+      <p className="paragraph"><strong className="bold">No script:</strong> HTML and CSS alone.</p>
     </Exhibit>
     <ol className={looks.runs}>
       <li className="run">

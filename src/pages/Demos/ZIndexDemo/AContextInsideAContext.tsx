@@ -2,7 +2,7 @@ import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
-import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
+import {Exhibit} from '../Exhibit';
 import {TheList} from './TheList';
 import sheet from './AContextInsideAContext.css?sample';
 import drawingSheet from './ZIndexDemo.css?sample';
@@ -94,12 +94,12 @@ export const AContextInsideAContext: FC = () => {
           </section>
           {step === 'the-list-outside' && <TheList/>}
         </section>
-        <Verdict aria-label="what the browser drew">{verdict}</Verdict>
+        <output className="paragraph bold" aria-label="what the browser drew">{verdict}</output>
       </section>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">A context inside a context.</strong> Four steps: the page, a context inside it, a list
       written inside, then the same list written outside. The numbers stay the same.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

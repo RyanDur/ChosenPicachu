@@ -4,7 +4,6 @@ import {classes} from '@components';
 import {Kind, Label} from './highlight';
 import {excerpts} from './excerpts';
 import {Line} from './sample';
-import {NumberMark} from './NumberMark';
 
 type Props = {
   label: Label;
@@ -39,7 +38,7 @@ export const InkedLines: FC<Props> = ({label, lines}) => {
       {marked ? indented[at].code : inked[at].map(({text: piece, kind}, part) =>
         kind === 'plain' ? piece : <span className={inkOf[kind]} key={part}>{piece}</span>)}
       {has(noteNumbers) && <span className="note-numbers" aria-hidden="true">
-        {noteNumbers.map(number => <NumberMark key={number}>{number}</NumberMark>)}</span>}
+        {noteNumbers.map(number => <span className="number-mark caption inverse-ink hairline-outline pill-cornered" key={number}>{number}</span>)}</span>}
       {'\n'}
     </Holder>;
   })}</>;

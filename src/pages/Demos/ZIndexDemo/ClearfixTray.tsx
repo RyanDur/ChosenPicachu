@@ -5,7 +5,6 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, exhibitSteps, Line, lines, Snippet} from '../Recipe';
-import {Verdict} from '../Exhibit';
 import sheet from './ClearfixTray.css?sample';
 import './ZIndexDemo.css';
 import './ClearfixTray.css';
@@ -105,7 +104,7 @@ export const ClearfixTray: FC = () => {
             </section>
           </section>
         </section>
-        <Verdict aria-label="what the parent did">{verdict}</Verdict>
+        <output className="paragraph bold" aria-label="what the parent did">{verdict}</output>
         <p className="paragraph">The dashed outline is the parent.</p>
       </section>
     </details>

@@ -2,7 +2,7 @@ import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {Line, lines, Snippet} from '../Recipe';
-import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
+import {Exhibit} from '../Exhibit';
 import {useControls} from '../Controls';
 import {inOrder, Worn} from '../ReaderSettings';
 import {TheList} from './TheList';
@@ -99,14 +99,14 @@ export const WhatCardAWears: FC = () => {
             Card B · z-index: 1
           </section>
         </section>
-        <Verdict aria-label="what the browser drew">{formsAContext
+        <output className="paragraph bold" aria-label="what the browser drew">{formsAContext
           ? 'The list drops under card B. Card A now forms a stacking context.'
-          : 'The list opens over card B. Card A forms no stacking context.'}</Verdict>
+          : 'The list opens over card B. Card A forms no stacking context.'}</output>
       </section>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">What card A wears.</strong> Start with nothing, then give card A one property and see
       where its list opens.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

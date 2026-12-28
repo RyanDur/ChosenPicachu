@@ -4,7 +4,7 @@ import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
-import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
+import {Exhibit} from '@pages/Demos/Exhibit';
 import {OffersAChart} from '@pages/Demos/OffersAChart';
 import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
@@ -24,8 +24,8 @@ export const GroupTradesIntoBuckets: FC = () =>
           <section className="part-demo tutorials"><FeedProvider>
             <Exhibit name={exhibitName}>
               <DrawnByTheFeed/>
-              <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> The chart chosen in the index, drawn
-                from trades as they arrive.</ExhibitFoot>
+              <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> The chart chosen in the
+                index, drawn from trades as they arrive.</p>
             </Exhibit>
             <FeedAnnounced/>
           </FeedProvider></section>

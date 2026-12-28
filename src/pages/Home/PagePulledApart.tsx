@@ -1,4 +1,4 @@
-import {FC, Fragment, PropsWithChildren, useId} from 'react';
+import {FC, Fragment, useId} from 'react';
 import {EventWord, MarkupLines, motions, Region, SheetRegion, Spot, thePage, TurnHead} from './plates';
 import './PagePulledApart.css';
 
@@ -70,19 +70,6 @@ const languages = [
   {word: 'structure', elevation: elevations.structure}
 ];
 
-type Lettering = FC<PropsWithChildren<Point>>;
-
-const RegionName: Lettering = ({x, y, children}) =>
-  <text className="drawn-caption monospaced ink-filled paper-haloed thin-haloed" x={x} y={y}>{children}</text>;
-
-const Call: Lettering = ({x, y, children}) =>
-  <text className="drawn-small-caption monospaced ink-filled paper-haloed" x={x} y={y} dy="1.5em">
-    {children}
-  </text>;
-
-const EventName: Lettering = ({x, y, children}) =>
-  <text className="drawn-caption monospaced markup-attribute-filled paper-haloed" x={x} y={y}>{children}</text>;
-
 export const PagePulledApart: FC = () => {
   const turnHead = useId();
   return <figure className="page-pulled-apart">
@@ -102,7 +89,8 @@ export const PagePulledApart: FC = () => {
       {thePage.regions.map(({name, tint, footprint}) =>
         <polygon key={name} className={`drawn-line drawn ${tint}`} points={regionPoints(footprint, elevations.presentation)}/>)}
       {thePage.regions.map(({name}) =>
-        <RegionName key={name} {...projected(regionNamedAt[name], elevations.presentation)}>{name}</RegionName>)}
+        <text key={name} className="drawn-caption monospaced ink-filled paper-haloed thin-haloed"
+          {...projected(regionNamedAt[name], elevations.presentation)}>{name}</text>)}
       <polygon className="drawn-line drawn paper-filled" points={regionPoints(thePage.plate, elevations.behavior)}/>
       {thePage.events.map(({word, spark, motion}) => {
         const center = projected(spark, elevations.behavior);
@@ -111,7 +99,8 @@ export const PagePulledApart: FC = () => {
           <Moving cx={center.x} cy={center.y} rx={sparkRadius} ry={sparkRadius * ellipseRatio}
             markerEnd={`url(#${turnHead})`}/>
           <circle className="markup-attribute-filled" cx={center.x} cy={center.y} r={sparkRadius}/>
-          <EventName x={nameStartOf(center)} y={nameLineOf(center)}>{word}</EventName>
+          <text className="drawn-caption monospaced markup-attribute-filled paper-haloed"
+            x={nameStartOf(center)} y={nameLineOf(center)}>{word}</text>
         </Fragment>;
       })}
       {thePage.events.map(({word, spark}) => {
@@ -126,7 +115,8 @@ export const PagePulledApart: FC = () => {
       })}
       {thePage.events.map(({word, call, spark}) => {
         const center = projected(spark, elevations.behavior);
-        return <Call key={word} x={nameStartOf(center)} y={nameLineOf(center)}>{call}</Call>;
+        return <text key={word} className="drawn-small-caption monospaced ink-filled paper-haloed"
+          x={nameStartOf(center)} y={nameLineOf(center)} dy="1.5em">{call}</text>;
       })}
       {languages.map(({word, elevation}) => {
         const {x, y} = projected({u: 0, v: thePage.plate.down / 2}, elevation);

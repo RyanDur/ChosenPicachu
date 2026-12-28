@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, Piece, PieceCode, PieceNote} from '../Recipe';
+import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote} from '../Recipe';
 import deskSource from './desk.ts?sample';
 import useDeskSource from './useDesk.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -16,22 +16,22 @@ const periodMenuRuns = 'Runs when the chart is drawn, and when the reader choose
 
 export const DeskListing: FC = () =>
   <AnnotatedListing heading={listingHeadings.script}>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'export type Seat ='), lines.blank,
         ...carve.unit(deskSource, 'type Omission ='), lines.blank,
         ...carve.unit(deskSource, 'export type LeftOut ='), lines.blank,
         ...carve.unit(deskSource, 'type Seating ='), lines.blank,
         ...carve.unit(deskSource, 'type Reading =')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={pieceRuns.never}>The types. A
         seat is one chart on the desk: which chart it is, and how much time it covers. An omission is something in
         the link the page left out, and why: a name it doesn’t know, a chart named again, a period it doesn’t know,
         or a period for a chart that has none. LeftOut adds one more reason: no chart was seated at all. A seating is
         a seat and the omission its entry earned, if any. A reading is every seat with every omission.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'const seatingOf'), lines.blank,
         ...carve.unit(deskSource, 'const seatedBy'), lines.blank,
         ...carve.unit(deskSource, 'const byTheHour'), lines.blank,
@@ -41,7 +41,7 @@ export const DeskListing: FC = () =>
         ...carve.unit(deskSource, 'const sameOmission'), lines.blank,
         ...carve.unit(deskSource, 'const dealt'), lines.blank,
         ...carve.unit(deskSource, 'const leftOut')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={runsOnEveryDraw}>Reads the address. The address is text anyone can type, so we check it before we
         use it. <code className="monospaced">seatingOf</code> hands back a Maybe, which the <DemoLink
         to={maybeTaughtAt}>Open a socket part</DemoLink> explains: an entry that names no chart becomes nothing,
@@ -61,55 +61,55 @@ export const DeskListing: FC = () =>
         className="monospaced">unions.caseOf</code> when a case has no
         function. <code className="monospaced">toldOnce</code> adds an omission only when the list doesn’t already hold
         it, so a link that names candles three times hears about the repeat once.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'const entryOf'), lines.blank,
         ...carve.unit(deskSource, 'const written')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={runsOnEveryChange}>Writes the address. Each seat becomes its chart’s name, with
         the period after a colon when the period is not the hour. The seats are joined with commas, in
         order.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'const added'), lines.blank,
         ...carve.unit(deskSource, 'const without'), lines.blank,
         ...carve.unit(deskSource, 'const seated ='), lines.blank,
         ...carve.unit(deskSource, 'const periodChosen')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={runsOnEveryChange}>The four changes. Each takes the seats as they are and hands back the next
         address as text. A new chart goes first, and a chosen period stays with its chart. None of the four changes the
         seats it was given.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(deskSource, 'const absent')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(deskSource, 'const absent')}/></code></pre>
       <PieceNote when={runsOnEveryDraw}>What the + menu offers: the charts that are not on the desk. When every chart
         is on the desk, the page leaves the + button out.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS"
-        lines={carve.between(useDeskSource, 'periodOf: (kind', '.orElse(Period.hour),')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS"
+        lines={carve.between(useDeskSource, 'periodOf: (kind', '.orElse(Period.hour),')}/></code></pre>
       <PieceNote when={runsOnEveryDraw}>Which period a chart shows. <code className="monospaced">periodOf</code> finds
         the chart among the seats and reads its period, or gives the hour when the chart is not on the desk.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.between(useDeskSource, 'choosePeriod: (kind',
-        'desk.seated(from, to, seats)}, options)')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(useDeskSource, 'choosePeriod: (kind',
+        'desk.seated(from, to, seats)}, options)')}/></code></pre>
       <PieceNote when={runsOnEveryChange}>Where a change goes. Each of the four writes the next address and does
         nothing else. The page then reads the address again, through <code className="monospaced">dealt</code>, and
         draws what it says. A drag writes the address once, when the chart is dropped. It passes replace, so it
         rewrites the newest address in place, and a drag adds no step for Back.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(periodMenuSource, 'const spoken')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(periodMenuSource, 'const spoken')}/></code></pre>
       <PieceNote when={pieceRuns.once}>What a screen reader calls the chart. <code
         className="monospaced">spoken</code> holds a name for each chart that has a period, for words that stay hidden
         on screen.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.between(periodMenuSource,
-        '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(periodMenuSource,
+        '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();')}/></code></pre>
       <PieceNote when={periodMenuRuns}><code className="monospaced">useDesk()</code> gives the period menu <code
         className="monospaced">periodOf</code>, which reads the chart’s period from the address, and <code
         className="monospaced">choosePeriod</code>, the change that picks a new one. When a reader first arrives, the
@@ -117,9 +117,9 @@ export const DeskListing: FC = () =>
         script, so until then the button is disabled: <code
         className="monospaced">useHydrated()</code> answers false until the page’s script first runs, and true from
         then on.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={carve.between(periodMenuSource, '<button', '</Menu>')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={carve.between(periodMenuSource, '<button', '</Menu>')}/></code></pre>
       <PieceNote when={periodMenuRuns}>The period menu is a popover, the kind of menu taught in the z-index
         part <PartLink part="why-the-popover-wins"/>. It is built from one component, a function that writes a
         piece of the page: <code className="monospaced">Menu</code> writes a menu, as the same part teaches. Each choice
@@ -130,5 +130,5 @@ export const DeskListing: FC = () =>
         classes: <code className="monospaced">card</code>, <code
         className="monospaced">rounded-corners</code>, <code className="monospaced">lifted</code> and <code
         className="monospaced">sub-title</code>, which sets the size of every choice’s words.</PieceNote>
-    </Piece>
+    </li>
   </AnnotatedListing>;

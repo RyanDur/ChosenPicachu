@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {
-  AnnotatedListing, carve, InkedLines, lines, listingHeadings, Piece, PieceCode, PieceNote, WorkingCode
+  AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote, WorkingCode
 } from '../../Recipe';
 import candlesSource from '../../Market/candles.ts?sample';
 import sparklineSource from '../sparkline.ts?sample';
@@ -32,30 +32,30 @@ const scaling = carve.between(sparklineSource, '  const prices = ',
   'return series.map(timed => ({x: scaleX(timed.at), y: scaleY(timed.price)}));');
 
 const LinePlaces: FC = () => <>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={scaling}/></PieceCode>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={scaling}/></code></pre>
     <PieceNote when="Runs each time a trade arrives.">Builds the two scales once for each drawing, then runs them for
       every point. The width, the height and the headroom, the room at the right for two more buckets, come in from
       the drawing. The highest price lands at the top and the lowest at the bottom. Across, the buckets sit in order.
       When every price is the same, the line runs across the middle.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(handDrawnSource, 'const pointsText = ')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(handDrawnSource, 'const pointsText = ')}/></code></pre>
     <PieceNote when="Runs each time a trade arrives.">Joins the points into the text the polyline reads. In <DemoLink
       to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> a few
       lines worked that text out from buckets we made up, each time we added one.</PieceNote>
-  </Piece>
+  </li>
 </>;
 
-const BucketsPlaced: FC = () => <Piece>
-  <PieceCode><InkedLines label="TS" lines={carve.unit(bucketPlacesSource, 'const of = (')}/></PieceCode>
+const BucketsPlaced: FC = () => <li className="piece muted-rule-above">
+  <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(bucketPlacesSource, 'const of = (')}/></code></pre>
   <PieceNote when="Runs each time a trade arrives.">Gives every bucket an equal place across the drawing, with one
     empty place after the newest. Every candle body, volume bar and pressure bar is 60% of its place wide and sits in
     the middle of it, so neighbors never touch.</PieceNote>
-</Piece>;
+</li>;
 
-const BarPlaces: FC = () => <Piece>
-  <PieceCode><InkedLines label="TS" lines={carve.unit(shapesSource, 'const placed = ')}/></PieceCode>
+const BarPlaces: FC = () => <li className="piece muted-rule-above">
+  <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(shapesSource, 'const placed = ')}/></code></pre>
   <PieceNote when="Runs for every bar, each time a trade arrives.">Turns a bar’s place and size into the four
     properties the CSS reads. In <DemoLink
     to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those four
@@ -64,68 +64,68 @@ const BarPlaces: FC = () => <Piece>
     className="monospaced">Bar</code> is a component, a function that writes a piece of the page, as taught in the
     z-index part <PartLink part="why-the-popover-wins"/>. It draws the wall first, then
     what the chart puts inside it, such as the candle’s wick, then the face on top.</PieceNote>
-</Piece>;
+</li>;
 
 const contextTaught = <PartTermLink part="lets-build-this-feature">context</PartTermLink>;
 
-const CandlesShaped: FC = () => <Piece>
-  <PieceCode><InkedLines label="TS" lines={[
+const CandlesShaped: FC = () => <li className="piece muted-rule-above">
+  <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
     ...carve.between(candlesChartSource, '<ShapedCandles.Provider value={{', '</ShapedCandles.Provider>'),
     lines.blank,
     ...carve.unit(candlesticksSource, 'const {candles, bodies')
-  ]}/></PieceCode>
+  ]}/></code></pre>
   <PieceNote when="Runs each time the chart draws."><code className="monospaced">Candles</code> works out every shape
     from the trades and hands them to <code className="monospaced">Candlesticks</code> through <code
     className="monospaced">ShapedCandles</code>,
     a {contextTaught}. <code className="monospaced">Candlesticks</code> reads them there
     with <code className="monospaced">useContext</code> and draws.</PieceNote>
-</Piece>;
+</li>;
 
-const PressureShaped: FC = () => <Piece>
-  <PieceCode><InkedLines label="TS" lines={[
+const PressureShaped: FC = () => <li className="piece muted-rule-above">
+  <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
     ...carve.between(pressureChartSource, '<ShapedPressure.Provider value={{', '</ShapedPressure.Provider>'),
     lines.blank,
     ...carve.unit(pressureBarsSource, 'const {pressures, bars')
-  ]}/></PieceCode>
+  ]}/></code></pre>
   <PieceNote when="Runs each time the chart draws."><code className="monospaced">Pressure</code> works out every bar
     from the trades and hands them to <code className="monospaced">PressureBars</code> through <code
     className="monospaced">ShapedPressure</code>,
     a {contextTaught}. <code className="monospaced">PressureBars</code> reads them there
     with <code className="monospaced">useContext</code> and draws.</PieceNote>
-</Piece>;
+</li>;
 
 const CandlesScaled: FC = () => <>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const drawn = (')}/></PieceCode>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const drawn = (')}/></code></pre>
     <PieceNote when="Runs each time the chart draws.">Turns each candle into its shapes in the drawing. The highest high
       lands at the top and the lowest low at the bottom. The body runs from the open to the close, and the wick from
       the high to the low. A body is never less than one unit tall, so a candle that closed where it opened still
       shows. When every price is the same, the candles sit across the middle. A candle’s look comes from the site’s
       shared style sheet. The chart’s own style sheet keeps only what is not a look: the chart’s size and the wick’s
       hairline width.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const volumes = (')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const volumes = (')}/></code></pre>
     <PieceNote when="Runs each time the chart draws.">A price move on little trading and one on heavy trading
       mean different things, and the strip lets the trader read both at once. <code
       className="monospaced">volumes</code> turns each candle’s volume into a bar in the strip below. The bucket
       with the most traded fills the strip, and every other bar is measured against it.</PieceNote>
-  </Piece>
+  </li>
   <BucketsPlaced/>
   <BarPlaces/>
   <CandlesShaped/>
 </>;
 
-const SidesCounted: FC = () => <Piece>
-  <PieceCode><InkedLines label="TS" lines={carve.unit(tallySource, 'const add: ')}/></PieceCode>
+const SidesCounted: FC = () => <li className="piece muted-rule-above">
+  <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(tallySource, 'const add: ')}/></code></pre>
   <PieceNote when="Runs for every trade.">Counts one trade on its side. If the trader who took a waiting order
     was buying, the trade’s size is added to bought. Otherwise it is added to sold.</PieceNote>
-</Piece>;
+</li>;
 
 const PressureCounted: FC = () => <>
   <SidesCounted/>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(pressureSource, 'const fold = '),
       lines.blank,
       ...carve.unit(pressureSource, 'const openedBy = '),
@@ -133,7 +133,7 @@ const PressureCounted: FC = () => <>
       ...carve.unit(pressureSource, 'const buckets = '),
       lines.blank,
       ...carve.unit(pressureChartSource, 'const pressures = periods.lastOf')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Runs each time the chart draws.">The pressure’s own grouping. It goes through the trades in order
       as <code className="monospaced">bucketTrades</code> does, and finds each trade’s bucket with the same <code
       className="monospaced">bucketOpening</code>. Each bucket keeps only what was bought and what was sold. The first
@@ -144,27 +144,27 @@ const PressureCounted: FC = () => <>
       to that bucket, and <code className="monospaced">orElse</code> opens a new one with <code
       className="monospaced">openedBy</code>. The chart keeps only its period’s last buckets, with <code
       className="monospaced">periods.lastOf</code>, which at the hour is up to 60 minutes.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(pressureSource, 'const heaviestSide'),
       lines.blank,
       ...carve.unit(pressureSource, 'const drawn = (')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Runs each time the chart draws.">Turns each bucket into two bars that meet at the middle line.
       What was bought rises from it and what was sold hangs below it. The heaviest side in any bucket reaches the edge,
       and every other bar is measured against it.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(pressureSource, 'const boughtPlace'),
       lines.blank,
       ...carve.unit(pressureSource, 'const soldPlace')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Runs for every bar, each time a trade arrives.">Works out where each bar stands. A bought bar’s
       foot is the middle line, so it rises from it. A sold bar’s foot is its own height below the line, so it hangs
       from it.</PieceNote>
-  </Piece>
+  </li>
   <BucketsPlaced/>
   <BarPlaces/>
   <PressureShaped/>
@@ -172,52 +172,52 @@ const PressureCounted: FC = () => <>
 
 const PieCut: FC = () => <>
   <SidesCounted/>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(pieSource, 'const sideTotals = ')}/></PieceCode>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(pieSource, 'const sideTotals = ')}/></code></pre>
     <PieceNote when="Runs each time a trade arrives.">The pie needs no buckets. <code
       className="monospaced">reduce</code> adds every live trade to one pair of totals, bought and sold.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(pieSource, 'const sweepGates =')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(pieSource, 'const sweepGates =')}/></code></pre>
     <PieceNote when="Runs each time a trade arrives.">How far each half disc swings, worked out from the wedge’s share
       of the turn. In <DemoLink
       to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those angles
       were worked out from buckets we made up, each time we added one.</PieceNote>
-  </Piece>
+  </li>
 </>;
 
 export const BucketsListing: FC = () => {
   const chosenChart = useChosenChart();
   return <><AnnotatedListing heading={listingHeadings.script}>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'export type Candle')}/></PieceCode>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(candlesSource, 'export type Candle')}/></code></pre>
       <PieceNote when={pieceRuns.never}>The type. A
         candle is one bucket of time: the moment it opened, the first, highest, lowest and last price in it, and how
         much was traded.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'const bucketOpening = ')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(candlesSource, 'const bucketOpening = ')}/></code></pre>
       <PieceNote when="Runs for every trade.">Finds a trade’s bucket. Dividing its time by the bucket’s length,
         rounding down and multiplying back gives the moment the bucket opened.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'const openedBy = ')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(candlesSource, 'const openedBy = ')}/></code></pre>
       <PieceNote when="Runs for the first trade in each bucket.">Opens a candle from the first trade in a bucket. With
         one trade, the open, high, low and close are all that trade’s price.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'const fold = ')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(candlesSource, 'const fold = ')}/></code></pre>
       <PieceNote when="Runs for every trade after the first in a bucket.">Adds one trade to a candle that is already
         open. The trade raises the high or lowers the low if it has to, becomes the close, and adds its size to the
         volume.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'const bucketTrades = ')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(candlesSource, 'const bucketTrades = ')}/></code></pre>
       <PieceNote when="Runs each time a trade arrives.">The grouping. <code className="monospaced">reduce</code> goes
         through the trades in order and builds the list of candles. <code className="monospaced">has</code> asks whether
         there is a newest candle yet. If the trade belongs to that candle, the candle is replaced by the folded one. If
         not, the trade opens a new candle.</PieceNote>
-    </Piece>
+    </li>
     {chosenChart.pick({
       price: () => <LinePlaces/>,
       candles: () => <CandlesScaled/>,

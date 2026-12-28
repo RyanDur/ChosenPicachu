@@ -6,8 +6,8 @@ import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
-import {AnnotatedListing, InkedLines, listingHeadings, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
-import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '../../Exhibit';
+import {AnnotatedListing, InkedLines, listingHeadings, PieceNote, WorkingCode} from '../../Recipe';
+import {Exhibit, ResultNote} from '../../Exhibit';
 import {chartsBook} from '../charts-book';
 import {chartKinds} from '../chart-kinds';
 import {chartsBookPlace} from '../place-in-the-book';
@@ -56,154 +56,154 @@ const resultOf = ({prices, newestPrice, side}: Drawing): string =>
 const HtmlListing: FC = () => {
   const {first, points, side} = useBuckets().drawing;
   return <AnnotatedListing heading={listingHeadings.markup}>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         `<svg class="hand-drawn-line ${side}"`
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when="Changes when the newest close crosses the first.">hand-drawn-line never changes. buy-side
         while the newest close is at or above the first, sell-side below it.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['     aria-hidden="true"'])}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain(['     aria-hidden="true"'])}/></code></pre>
       <PieceNote when={neverChanges}>Hides the drawing from screen readers. The words around it say what it
         shows.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         `     viewBox="0 0 ${handDrawn.width} ${handDrawn.height}"`,
         '     preserveAspectRatio="none">'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={neverChanges}><code className="monospaced">viewBox</code> gives the drawing its own
         coordinates: it starts at 0,0 in the top left and is 240 across and 60 down. <code
         className="monospaced">{'preserveAspectRatio="none"'}</code> lets the browser stretch that drawing to fill
         its box without keeping its shape.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <line class="first-close"',
         `        x1="0" x2="${handDrawn.width}"`,
         `        y1="${first.y}" y2="${first.y}"/>`
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when="Changes when the highest or the lowest close changes.">A straight line from one point to
         another. <code className="monospaced">x1</code> and <code className="monospaced">x2</code> take it from the
         left edge to the right. <code className="monospaced">y1</code> and <code className="monospaced">y2</code> are
         both the height of the first close, so it runs level. The script sets it from the first close.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <polyline class="trend" fill="none"',
         ...pointsLines(points)
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when="Changes when a bucket is added or the drawing starts again.">A line through a list of points.
         Each pair is across, then down. <code className="monospaced">{'fill="none"'}</code> stops the browser from
         filling the shape the line encloses. The script sets the list from the closes.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <line class="newest-close"',
         '        stroke-linecap="round"',
         '        vector-effect="non-scaling-stroke"/>',
         '</svg>'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={neverChanges}>A dot: a line with no length, drawn with a round cap. Its stroke keeps its
         width however the drawing stretches, so the dot stays round.</PieceNote>
-    </Piece>
+    </li>
   </AnnotatedListing>;
 };
 
 const CssListing: FC = () => {
   const {newest} = useBuckets().drawing;
   return <AnnotatedListing heading={listingHeadings.styleSheet}>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.hand-drawn-line {',
         '  overflow: visible;',
         '}'
       ])}/>
-      </PieceCode>
+      </code></pre>
       <PieceNote when={neverChanges}>Lets the dot and the line draw past the drawing’s edge, so a close at the top
         or bottom shows whole.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.trend {',
         '  stroke: currentColor;'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={neverChanges}>Draws the line in the color of the text around it.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain(['  stroke-width: 2px;'])}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain(['  stroke-width: 2px;'])}/></code></pre>
       <PieceNote when={neverChanges}>Draws the line 2 pixels thick.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
         '  stroke-linejoin: round;',
         '  stroke-linecap: round;'
       ])}/>
-      </PieceCode>
+      </code></pre>
       <PieceNote when={neverChanges}>Rounds the line’s bends and its two ends.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
         '  vector-effect: non-scaling-stroke;',
         '}'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={neverChanges}>Keeps the line the same thickness however far the drawing is
         stretched.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.first-close {',
         '  stroke: rgb(55, 55, 55);'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={neverChanges}>Draws the first close’s line in charcoal; its dash tells it from the price
         line.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
         '  stroke-width: 1px;',
         '  vector-effect: non-scaling-stroke;'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={neverChanges}>Draws the first close’s line 1 pixel thick, and keeps it 1 pixel thick however
         far the drawing is stretched.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain(['  stroke-dasharray: 4 3;', '}'])}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain(['  stroke-dasharray: 4 3;', '}'])}/></code></pre>
       <PieceNote when={neverChanges}>Draws the line as dashes: 4 pixels of line, then 3 pixels of gap.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.newest-close {',
         '  stroke: currentColor;',
         '  stroke-width: 8px;'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when={neverChanges}>A stroke 8 pixels thick. The round cap makes it a dot 8 pixels wide.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
         `  translate: ${newest.x}px ${newest.y}px;`,
         '  transition: translate 300ms ease-out;',
         '}'
-      ])}/></PieceCode>
+      ])}/></code></pre>
       <PieceNote when="The translate changes when a bucket is added or the drawing starts again."><code
         className="monospaced">translate</code> moves the dot from 0,0 to the newest point: across, then down. When
         it changes, the browser moves the dot there over 300 milliseconds. The script sets the place from the newest
         close.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain(['.buy-side {', '  color: rgb(81, 99, 86);', '}'])}/>
-      </PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain(['.buy-side {', '  color: rgb(81, 99, 86);', '}'])}/>
+      </code></pre>
       <PieceNote when={neverChanges}>Green, for a newest close at or above the first.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={listingLines.plain([
         '.sell-side {',
         '  color: rgb(186, 45, 11);',
         '}'
       ])}/>
-      </PieceCode>
+      </code></pre>
       <PieceNote when={neverChanges}>Orange, for a newest close below the first.</PieceNote>
-    </Piece>
+    </li>
   </AnnotatedListing>;
 };
 
@@ -227,7 +227,7 @@ const DrawnByHand: FC = () => {
       'src/pages/Demos/Charts/DrawTheChart/printed.ts',
       'src/pages/Demos/Charts/sparkline.ts'
     ]}/>
-    <Verdict>{resultOf(drawing)}</Verdict>
+    <output className="paragraph bold">{resultOf(drawing)}</output>
     <p className="paragraph">A close becomes a point by proportion. Its time sets how far across the point is, with
       room left at the right for two more buckets. Its size between the lowest close and the highest sets how far
       down, counted from the top, because SVG counts down.</p>
@@ -252,7 +252,7 @@ const BuildingAChart: FC<PropsWithChildren> = ({children}) => {
     <section className="part-demo tutorials">
       <Exhibit name={exhibitName}>
         {children}
-        <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong>{` ${foot}`}</ExhibitFoot>
+        <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong>{` ${foot}`}</p>
       </Exhibit>
     </section>
   </>;

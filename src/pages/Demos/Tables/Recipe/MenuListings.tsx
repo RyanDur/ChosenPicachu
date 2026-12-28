@@ -3,15 +3,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {
-  AnnotatedListing,
-  carve,
-  InkedLines,
-  lines,
-  Piece,
-  PieceCode,
-  PieceNote,
-  WorkingCode,
-  listingHeadings
+  AnnotatedListing, carve, InkedLines, lines, PieceNote, WorkingCode, listingHeadings
 } from '../../Recipe';
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
@@ -55,8 +47,8 @@ const maybePart = chartsBook.ordinalOf(chartsBook.openASocket);
 const sharedMenuPart = chartsBook.ordinalOf(chartsBook.theWorkspace);
 
 const sharedPieces = <>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.between(sortingSource, 'export type Direction', 'export type Direction'),
       ...carve.between(sortingSource, 'export type Choice', 'export type Choice'), lines.blank,
       ...carve.unit(sortingSource, 'const directionOf = '), lines.blank,
@@ -64,7 +56,7 @@ const sharedPieces = <>
       ...carve.unit(arrangementSource, 'const action = '),
       lines.blank,
       ...carve.unit(arrangementSource, 'const sorted = ')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when={'The types never run. sorted runs each time the trader chooses from a menu, and when the address ' +
       'brings an ordering.'}>The three choices, and the action. Reset is a choice and not a direction, so <code
         className="monospaced">directionOf</code> turns a choice into a Maybe of a direction: some direction for
@@ -72,23 +64,23 @@ const sharedPieces = <>
         part {maybePart}</DemoLink>. The action carries the column and that Maybe,
       and <code className="monospaced">action</code> makes the function that builds it, as in
       part {livePart}.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'const unsorted = '), lines.blank,
       ...carve.between(arrangementSource, 'sorted: (arrangement, {column, direction})', '.orElse(unsorted(arrangement)),')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when={'Runs each time the trader chooses from a menu, and when the address brings an ordering.'}>The
       reducer’s answer. With a direction it writes the ordering into the arrangement as <code
       className="monospaced">sort</code>: the column and the way. With nothing it hands the arrangement back
       without <code className="monospaced">sort</code>. In both cases the rows the trader arranged stay as they
       were.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'const standingOf = ('), lines.blank,
       ...carve.unit(sortingSource, 'const ranked = <')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Runs each time the state changes.">The order to show. With no ordering it is the trader’s rows.
       With one, <code className="monospaced">ranked</code> copies the rows and sorts the copy by each row’s key in the
       chosen column. <code className="monospaced">[...seats]</code> is the copy: <code
@@ -96,52 +88,52 @@ const sharedPieces = <>
       are. Numbers are compared by subtraction and words in the order of the alphabet. A row with no number yet counts
       as the lowest. For descending the comparison is turned round. The rows change places at once, with no slide. A
       slide shows one move, and an ordering can move every row.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(cellsSource, 'const seated = ('), lines.blank,
       ...carve.unit(arrangedViewSource, 'rowsOf: (arrangement, aggregates) =>')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Runs each time the state changes.">Where the numbers to order by come from. In part {livePart} each
       cell got the text it shows and the number behind it. <code className="monospaced">seated</code> gathers those
       numbers for each row, and <code className="monospaced">sortKeyOf</code> looks one up by row and column.
       So $97,386.16 is compared as 97386.16, and the text is never compared. This read runs each time trades arrive, and
       that is what keeps the rows in order as the numbers change.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(arrangedViewSource, 'columnsOf: arrangement =>')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(arrangedViewSource, 'columnsOf: arrangement =>')}/></code></pre>
     <PieceNote when="Runs each time the state changes.">The columns read gains one fact: <code
       className="monospaced">sorted</code>. For the column the rows are ordered by it is the direction, and for every
       other column it is undefined. The header shows it.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'const seatingOf = ('), lines.blank,
       ...carve.unit(arrangementSource, 'const sortEnded = ('), lines.blank,
       ...carve.between(arrangementSource, 'rowMoved: (arrangement, {row, to, standing})', 'rows: movedTo(standing, row, to)')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Runs each time a row changes places.">Part {rowPart}’s row move, with the half we left for
       now. <code className="monospaced">standing</code> is the order on the page, which is the order by the measure when
       there is one. <code className="monospaced">sortEnded</code> takes the ordering out and keeps the order on the page
       as the trader’s rows. Then <code className="monospaced">movedTo</code> moves the row within it. So a row moved by
       hand ends the ordering, and the rest stay where the trader last saw them.</PieceNote>
-  </Piece>
+  </li>
 </>;
 
 const reportPiece =
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (', 'sort reset`)')}/></PieceCode>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (', 'sort reset`)')}/></code></pre>
     <PieceNote when="Runs each time the trader chooses from a menu.">The move report for an ordering is the
       case <code className="monospaced">unions.caseOf</code> runs when the report is about a sort: “volume sorted
       descending”, or “volume sort reset”. It goes into the same output element as the other reports.</PieceNote>
-  </Piece>;
+  </li>;
 
 const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={
-        carve.between(sortMenuSource, 'export const SortMenu', '</>;\n};')}/></PieceCode>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={
+        carve.between(sortMenuSource, 'export const SortMenu', '</>;\n};')}/></code></pre>
       <PieceNote when="Drawn once for each header. The click runs each time the trader chooses.">The menu, <code
         className="monospaced">SortMenu</code>. <code className="monospaced">Menu</code> is the shared menu
         from <DemoLink to={chartsBook.address(chartsBook.theWorkspace)}>Charts part {sharedMenuPart}</DemoLink>,
@@ -157,14 +149,14 @@ const scriptPieces: Record<World, ReactNode> = {
         className="monospaced">popoverTargetAction="hide"</code>. On a click it tells the page through <code
         className="monospaced">onSorted</code>, and records the choice in the table’s own store for the
         report.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.between(orderedRowsTableSource, '<Headers onColumnMoved', 'onSorted={orderingKept.sorted}>'),
         lines.blank,
         ...carve.unit(orderingKeptSource, 'export const useOrderingKept'), lines.blank,
         ...carve.between(draggableColumnSource, 'aria-sort={sorted}', 'aria-sort={sorted}')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={'sorted runs each time the trader chooses. given runs when the page arrives and each time the ' +
         'ordering in the address changes. The header is drawn each time the columns change.'}>The page’s answer, and the
         header’s. When the table says a column was sorted, <code className="monospaced">sorted</code> writes the column
@@ -173,18 +165,18 @@ const scriptPieces: Record<World, ReactNode> = {
         action above to the store that holds the trades. It does the same when the reader goes Back or Forward. The
         header writes the direction the read gave it into <code className="monospaced">aria-sort</code>, the attribute
         that tells a screen reader a column is sorted and which way.</PieceNote>
-    </Piece>
+    </li>
     {reportPiece}
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(frameMenusSource, 'const choose = ('), lines.blank,
         ...carve.unit(frameMenusSource, 'const choosing = ('), lines.blank,
         ...carve.unit(frameMenusSource, 'const keepingTheColumnStill = ('), lines.blank,
         ...carve.unit(frameMenusSource, 'const wire = (')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={'wire runs once for each menu, when the page’s script starts. choose runs each time the trader ' +
         'chooses.'}>Wires each menu. <code className="monospaced">wire</code> finds the header the menu is in and gives
         each of its three buttons a click listener. <code className="monospaced">choosing</code> reads the button’s
@@ -196,15 +188,15 @@ const scriptPieces: Record<World, ReactNode> = {
         listener to open, or to close on a press elsewhere or the Escape key: the browser does that. A frame can’t hear
         Back and Forward, since they move the page and not the frame. So the page tells the frame, and <code
           className="monospaced">framedMenus</code> closes the open menu.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.between(orderingBootSource, "table.addEventListener('sorted'", "table.addEventListener('sorted'"),
         lines.blank,
         ...carve.unit(frameMenusSource, 'const announce = ('), lines.blank,
         ...carve.unit(frameMenusSource, 'const sortOf = ('), lines.blank,
         ...carve.unit(frameMenusSource, 'const announceChanged = (')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={'The listener runs each time the trader chooses. announceChanged runs each time the state ' +
         'changes.'}>The page’s answer, and the header’s. The page listens for <code
           className="monospaced">sorted</code> and dispatches the action above. After the store changes, <code
@@ -213,23 +205,23 @@ const scriptPieces: Record<World, ReactNode> = {
         with the column and the way now. If either changed, <code className="monospaced">announce</code> writes <code
           className="monospaced">aria-sort</code>, the attribute that tells a screen reader a column is sorted and which
         way, on that header and takes it off the others.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(framedOrderingSource, 'const sharedWithThePage')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(framedOrderingSource, 'const sharedWithThePage')}/></code></pre>
       <PieceNote when={'Runs when the page sends its choices or the reader goes Back or Forward, each time the trader ' +
         'chooses, and when a row is carried back to where it began.'}>The frame’s half. When the page sends an ordering,
         the frame orders the rows by it. When the trader chooses, the frame tells the page, and the page writes the
         ordering into the address, or takes it out on a reset. A row carried away and back has still ended the ordering,
         so the frame tells the page the order its rows are in, and the page takes the ordering out of the
         address.</PieceNote>
-    </Piece>
+    </li>
     {reportPiece}
   </AnnotatedListing>
 };
 
 const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
-  <Piece>
-    <PieceCode><InkedLines label="CSS" lines={[
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
       ...carve.unit(headerCss, '.sortable .header-cell .menu-toggle {'), lines.blank,
       ...carve.unit(headerCss, '.sortable .header-cell .menu-toggle::before {'), lines.blank,
       ...carve.unit(headerCss, ".sortable [aria-sort='ascending'] .menu-toggle::before {"), lines.blank,
@@ -237,7 +229,7 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       ...carve.elidedFrom(carve.unit(headerCss, '@media (pointer: coarse) {'), ':has(.resize-handle)',
         `/* … beside the resize handle of part ${resizePart} */`),
       lines.plain('}')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="The rules never change. The picture changes when aria-sort does.">The menu’s button, and its
       picture. The button sits at the end of the header, halfway down. Its picture is a character the style sheet draws:
       two arrows when the rows are not ordered by the column, a triangle pointing up for ascending and down for
@@ -245,14 +237,14 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       script states which way the column is sorted, once, and the picture follows from that. Where the main pointer is a
       finger, the button is at least <code className="monospaced">--finger-reach</code> wide and tall, and sits at the
       bottom of the header.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="CSS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
       ...carve.unit(menuCss, '.menu {'), lines.blank,
       ...carve.unit(placementCss, '@position-try --at-the-foot-of-the-window {'), lines.blank,
       ...carve.unit(placementCss, '@position-try --in-the-middle-of-the-window {'), lines.blank,
       ...carve.unit(menuCss, '@supports not (position-area: block-end)')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Never changes.">Where the menu opens. A popover opens in the middle of the window unless told
       otherwise, and <code className="monospaced">inset: auto</code> clears that. <code
       className="monospaced">position-area</code> places the menu against the button that opened it: below it, reaching
@@ -264,13 +256,13 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       reader scroll to the choices that don’t fit. The <code className="monospaced">@supports</code> block is for a
       browser without <code className="monospaced">position-area</code>: there the menu opens in the middle of the
       window. Where the main pointer is a finger, each choice is as tall as the button.</PieceNote>
-  </Piece>
+  </li>
 </AnnotatedListing>;
 
 const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
-  <Piece>
-    <PieceCode><InkedLines label="HTML" lines={carve.between(frameHtml, '<th scope="col" class="trades', '</th>')}/>
-    </PieceCode>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={carve.between(frameHtml, '<th scope="col" class="trades', '</th>')}/>
+    </code></pre>
     <PieceNote when="The markup never changes. The script writes aria-sort on the header when the ordering changes.">What
       this story adds to the HTML: in each measure’s header, a button and a menu. <code
       className="monospaced">popovertarget</code> on the button holds the menu’s id, and <code
@@ -281,7 +273,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       whose value is the choice. <code className="monospaced">popovertargetaction="hide"</code> closes the menu when one
       is pressed. <code className="monospaced">data-sort-toggle</code> and <code
       className="monospaced">data-sort-menu</code> are how the script finds them.</PieceNote>
-  </Piece>
+  </li>
 </AnnotatedListing>;
 
 const sharedCode = [sortingSource.path, arrangementSource.path, cellsSource.path, arrangedViewSource.path,

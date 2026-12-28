@@ -8,7 +8,7 @@ import {pileCode} from './pile-code';
 import {PileLines} from './PileLines';
 import {Step, usePile} from './usePile';
 import {Flow, pileSteps} from './pile-steps';
-import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
+import {Exhibit} from '../Exhibit';
 import sheet from './ThePile.css?sample';
 import './ZIndexDemo.css';
 import './ThePile.css';
@@ -95,7 +95,7 @@ export const ThePile: FC = () => {
                   {moreOfThePage}</span>
               </>}
           </section>
-          <Verdict>{said}{verdictOf(step, cardLines, raised)}</Verdict>
+          <output className="paragraph bold">{said}{verdictOf(step, cardLines, raised)}</output>
         </section>
         : <section className="beside">
           <p className="caption uppercase" id={drawingName}>What the browser draws · one stacking context</p>
@@ -104,7 +104,7 @@ export const ThePile: FC = () => {
               'piled card hairline-edged rounded-corners floating', raised === card && 'raised')}>
               {names[card]}</p>)}
           </section>
-          <Verdict>{said}{verdictOf(step, cardLines, raised)}</Verdict>
+          <output className="paragraph bold">{said}{verdictOf(step, cardLines, raised)}</output>
         </section>}
       {step === 'z-index' && <>
         <p className="caption uppercase" aria-hidden="true">Give a z-index to</p>
@@ -112,7 +112,7 @@ export const ThePile: FC = () => {
           onChosen={raise}/>
       </>}
     </figure>
-    <ExhibitFoot><strong className="bold">The pile.</strong> Four steps: block, inline, overlap, then a
-      z-index.</ExhibitFoot>
+    <p className="paragraph"><strong className="bold">The pile.</strong> Four steps: block, inline, overlap, then a
+      z-index.</p>
   </Exhibit>;
 };

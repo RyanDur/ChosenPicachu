@@ -3,13 +3,12 @@ import {classes} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
-import {Stories} from '../Recipe';
 import {BannerAtTheWindowsEdge} from './BannerAtTheWindowsEdge';
 import {RaiseABanner} from './RaiseABanner';
 import {MenuBesideItsButton} from './MenuBesideItsButton';
 import {TopLayerRecipe} from './TopLayerRecipe';
 import {MultipleRecipe} from './MultipleRecipe';
-import '../Recipe/Recipe.css';
+import '../Recipe.css';
 import '../Tutorials.css';
 
 export const LetsBuildThisFeature: FC = () => <>
@@ -70,9 +69,9 @@ export const LetsBuildThisFeature: FC = () => <>
   </p>
   <section aria-label="build the banners yourself" className="build-steps">
     <RaiseABanner/>
-    <Stories>
+    <ol className="arcs">
       <TopLayerRecipe/>
       <MultipleRecipe/>
-    </Stories>
+    </ol>
   </section>
 </>;

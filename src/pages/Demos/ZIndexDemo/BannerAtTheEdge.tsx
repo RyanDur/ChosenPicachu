@@ -4,7 +4,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {Exhibit, ResultLine} from '../Exhibit';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import sheet from './BannerAtTheEdge.css?sample';
@@ -142,16 +142,16 @@ export const BannerAtTheEdge: FC = () => {
           </section>
         </section>
       </section>
-      <Verdict aria-label="what the browser drew">{verdict}</Verdict>
+      <output className="paragraph bold" aria-label="what the browser drew">{verdict}</output>
       <ResultLine label="Compared with:">{comparedWith}</ResultLine>
       <ResultLine label="Tab order:">
         {tabOrder} The red numbers in the drawing show it. A screen reader reads the page in the same order.
       </ResultLine>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">A fixed banner, in a card and on the page.</strong> Three steps: the banner written
       inside a card, the same banner written at the page’s level and what that does to the Tab order, and what happens
       there when a bigger number arrives.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

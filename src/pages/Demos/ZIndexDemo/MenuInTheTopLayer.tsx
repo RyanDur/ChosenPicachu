@@ -6,7 +6,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {Exhibit, ResultLine} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
@@ -163,7 +163,7 @@ export const MenuInTheTopLayer: FC = () => {
         <Snippet label="CSS" lines={[...(raised ? [...cardOneRule, lines.blank] : []), ...theBrowsersOwnRule,
           lines.blank, ...rules]}/>
       </section>
-      <Verdict aria-label="what the list did">{raised ? `${verdict} ${cardOneRises}` : verdict}</Verdict>
+      <output className="paragraph bold" aria-label="what the list did">{raised ? `${verdict} ${cardOneRises}` : verdict}</output>
       <p className="paragraph">{howItGotThere}</p>
       <ResultLine label="Where we meet it:">{whereWeMeetIt}</ResultLine>
       <ResultLine label="Compared with:">{raised ? comparedWith.cardOneRaised : comparedWith.cardOneAsItIs}</ResultLine>
@@ -174,9 +174,9 @@ export const MenuInTheTopLayer: FC = () => {
         list with no script, closes it on Escape or a click outside, and gives focus back to the button when focus was
         in the list.</p>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">The menu in the top layer.</strong> The list is a popover. Leave it where the browser
       puts it, or place it in the window with inset, with margin, or with one edge at a time.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

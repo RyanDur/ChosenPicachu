@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
-import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '@pages/Demos/Exhibit';
+import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {FromTheKeyboard} from '../FromTheKeyboard';
@@ -72,16 +72,16 @@ export const TheListThatTakesADrop: FC = () => {
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[items]} saysWritten/>
       <WorkingCode paths={[dropTargetPath, hidingListPath]}/>
-      <Verdict aria-label="what letting go does">{verdict}</Verdict>
+      <output className="paragraph bold" aria-label="what letting go does">{verdict}</output>
       <output aria-label="how the browser treats the drop" className="paragraph">{how}</output>
       {items === 'accept' && <ResultNote label="The drop handler:">it calls preventDefault too. For a dropped link or
         file the browser’s default is to open it as a page. This list accepts whatever is dragged over it, so the call
         matters here: without it, a link or a file let go over an item would open in the tab.</ResultNote>}
       <FromTheKeyboard/>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">The list that takes a drop.</strong> Three draggable items that refuse a drop, then
       accept one.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

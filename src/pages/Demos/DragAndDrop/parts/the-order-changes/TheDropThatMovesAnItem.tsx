@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
-import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '@pages/Demos/Exhibit';
+import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -112,7 +112,7 @@ export const TheDropThatMovesAnItem: FC = () => {
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[drop]} saysWritten/>
       <WorkingCode paths={[dragSortPath]}/>
-      <Verdict aria-label="what the drop does">{verdict}</Verdict>
+      <output className="paragraph bold" aria-label="what the drop does">{verdict}</output>
       <output aria-label="how the list treats the drop" className="paragraph">{how}</output>
       {drop === 'moves' && <ResultNote id="when-we-can-read-it" label="When we can read it:">the specification seals
         the payload, the data a drag carries, from the moment the drag starts until the drop. The events in
@@ -126,9 +126,9 @@ export const TheDropThatMovesAnItem: FC = () => {
         what <code className="monospaced">dragover</code> reads in your browser.</ResultNote>}
       <FromTheKeyboard/>
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">The drop that moves an item.</strong> A drop that is ignored, then a drop that moves
       the lifted item.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

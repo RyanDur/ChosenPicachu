@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import {useControls} from '../Controls';
-import {Exhibit, ExhibitFoot} from '../Exhibit';
+import {Exhibit} from '../Exhibit';
 import {FoldType} from '../ReaderSettings';
 import {carve, Line, lines, Sample, Snippet} from '../Recipe';
 import {dealtFolds} from './dealt-folds';
@@ -47,10 +47,10 @@ export const MeasuredHeight: FC = () => {
       <figure>
         <PlainFold/>
       </figure>
-      <ExhibitFoot>
+      <p className="paragraph">
         <strong className="bold">A fold measured by plain script.</strong> It is a separate page, placed inside this
         one, so the choices the address carries do not reach it.
-      </ExhibitFoot>
+      </p>
     </Exhibit>
     <ol className={looks.runs}>
       <li className="run">
@@ -100,7 +100,8 @@ export const MeasuredHeight: FC = () => {
             browser paints: the first pins where the motion starts, and the second sets where it ends.</p>
           <Exhibit name={exhibitNames[foldType]}>
             <Measured className={foldMotion} folds={dealtFolds.measured[foldType]}/>
-            <ExhibitFoot><strong className="bold">Script:</strong> A few lines measure each fold’s height.</ExhibitFoot>
+            <p className="paragraph"><strong className="bold">Script:</strong> A few lines measure each fold’s
+              height.</p>
           </Exhibit>
           <ol className="runs">
             {foldType === 'exclusive' && <li className="run">

@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {Reading, useControls} from '../Controls';
+import {useControls} from '../Controls';
 import '../DialRow.css';
 import {dialRowLook} from '../dialRowLook';
 import {FoldType} from '../ReaderSettings';
@@ -20,6 +20,6 @@ export const FoldTypeDial: FC = () => {
       choices={foldTypes}
       chosen={foldType}
       onChosen={next => change({foldType: next})}/>
-    <Reading>{readings[foldType]}</Reading>
+    <output className="reading paragraph">{readings[foldType]}</output>
   </li>;
 };

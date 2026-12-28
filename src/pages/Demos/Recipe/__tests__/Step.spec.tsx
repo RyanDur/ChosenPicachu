@@ -1,8 +1,8 @@
 import {render} from '@testing-library/react';
-import {Codes, DialStep, Step, StepHeading, Steps, Words} from '@pages/Demos/Recipe';
+import {Codes, DialStep, Step, StepHeading, Words} from '@pages/Demos/Recipe';
 import {recipeSteps} from '@pages/Demos/Recipe/__test_support';
 
-const twoSteps = <Steps>
+const twoSteps = <ol className="steps" aria-label="the steps">
   <Step>
     <StepHeading title="Open a gap"/>
     <Words><p>the gap opens</p></Words>
@@ -13,7 +13,7 @@ const twoSteps = <Steps>
     <Words><p>the panel slides</p></Words>
     <Codes><p>slide code</p></Codes>
   </DialStep>
-</Steps>;
+</ol>;
 
 describe('a step', () => {
   test('names its words by its heading', () => {

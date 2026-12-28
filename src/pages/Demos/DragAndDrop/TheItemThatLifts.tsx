@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '../Recipe';
-import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '../Exhibit';
+import {Exhibit, ResultNote} from '../Exhibit';
 import '../LittleWindow.css';
 import './DragExhibit.css';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -73,7 +73,7 @@ export const TheItemThatLifts: FC = () => {
       <Snippet label="HTML" lines={markup(kindOfItem)}/>
       <Snippet label="TS" lines={script} saysWritten/>
       <WorkingCode paths={[hideItemPath]}/>
-      <Verdict aria-label="what pressing and pulling does">{verdict}</Verdict>
+      <output className="paragraph bold" aria-label="what pressing and pulling does">{verdict}</output>
       <output aria-label="how the browser treats the item" className="paragraph">{how}</output>
       {lifts && <>
         <ResultNote label="What it costs:">every press and pull on an item now starts a lift, so the text in it can
@@ -82,9 +82,9 @@ export const TheItemThatLifts: FC = () => {
           them.</ResultNote>
       </>}
     </figure>
-    <ExhibitFoot>
+    <p className="paragraph">
       <strong className="bold">The item that lifts.</strong> Three items in a list, with and without the draggable
       attribute.
-    </ExhibitFoot>
+    </p>
   </Exhibit>;
 };

@@ -5,7 +5,7 @@ import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {DemoTopics} from '@pages/Demos';
 import {
-  AnnotatedListing, carve, InkedLines, lines, listingHeadings, Mdn, Piece, PieceCode, PieceNote
+  AnnotatedListing, carve, InkedLines, lines, listingHeadings, Mdn, PieceNote
 } from '../Recipe';
 import {maybeTaughtAt} from './maybe-taught';
 import {pieceRuns} from './pieceRuns';
@@ -29,43 +29,43 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
     its time, places its parts on the chart’s own grid, with a column at the side for the prices. React is the library
     this site’s script is written in, as taught in the z-index part <PartLink part="why-the-popover-wins"/>.</p>
   <AnnotatedListing heading={listingHeadings.script}>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(axisExtentSource, 'type Bounds'), lines.blank,
         ...carve.unit(axisExtentSource, 'export type AxisExtent'), lines.blank,
         ...carve.unit(chartAxesSource, 'export type ChartAxes')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={pieceRuns.never}>The types. <code className="monospaced">Bounds</code> is what the labels are
         drawn from: the high, the low and the times. <code className="monospaced">AxisExtent</code> holds the bounds,
         or nothing before the first candle arrives. <code className="monospaced">ChartAxes</code> is all that <code
         className="monospaced">Axes</code> is told about its chart.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(axisExtentSource, 'const extentOf'), lines.blank,
         ...carve.unit(axisExtentSource, 'const of ='), lines.blank,
         ...carve.unit(axisExtentSource, 'const ofCandles'), lines.blank,
         ...carve.between(priceSource, 'const extent = axisExtent.ofCandles', 'const extent = axisExtent.ofCandles')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={runsOnEveryDraw}>What there is to label. Before the first candle arrives there is nothing. The
         extent holds the times, the high and the low that the labels are drawn from, and <code
         className="monospaced">ofCandles</code> reads them off the candles. The first time can be missing, so the
         extent keeps them in a Maybe, as the <DemoLink to={maybeTaughtAt}>Open a socket part</DemoLink> explains, and
         its <code className="monospaced">labeled</code> writes the labels and the marks only once it holds them. Until
         then it writes nothing.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(chartAxesSource, 'export const ChartAxes')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(chartAxesSource, 'export const ChartAxes')}/></code></pre>
       <PieceNote when={pieceRuns.once}>Where the chart’s details go. <code className="monospaced">ChartAxes</code> is a
         React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, and it holds nothing until a chart
         fills it.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(useChartAxesSource, 'export const useChartAxes'), lines.blank,
         ...carve.elided(carve.between(priceSource, '<ChartAxes.Provider', '</ChartAxes.Provider>'),
           '<svg className="sparkline"', '</Axes>', '{/* …the line */}')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={runsOnEveryDraw}>How the chart tells <code className="monospaced">Axes</code> what to
         label. <code className="monospaced">PriceChart</code>, the workspace’s live price line, hands it over
         through <code className="monospaced">ChartAxes</code>: which chart it is, the extent of the candles, the room
@@ -76,12 +76,12 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
         draw empty axes. <DemoLink to={pressureDefinedAt}>The pressure</DemoLink> hands <code
         className="monospaced">Axes</code> its own label function, <code className="monospaced">money.bitcoin</code>,
         so its scale reads in bitcoin rather than dollars.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.unit(axesSource, 'const placed'), lines.blank,
         ...carve.unit(axesSource, 'export const Axes')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={runsOnEveryDraw}>What <code className="monospaced">Axes</code> writes. At the side it labels the
         highest price, the lowest, and the one midway between them. Along the bottom it marks the time. How far apart
         the time marks sit comes from the period: every ten minutes on the hour chart, every four hours on the day
@@ -90,11 +90,11 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
         clock, at a whole ten minutes, a whole hour or a midnight, whether or not a candle starts there. <code
         className="monospaced">placed</code> works out how far along the axis each mark stands, as a percentage of the
         time shown, with the room after the newest candle counted in.</PieceNote>
-    </Piece>
+    </li>
   </AnnotatedListing>
   <AnnotatedListing heading={listingHeadings.styleSheet}>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={carve.unit(axesCss, '.chart-stage:has(> .y-labels) {')}/></PieceCode>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={carve.unit(axesCss, '.chart-stage:has(> .y-labels) {')}/></code></pre>
       <PieceNote when="Applies while the stage holds price labels.">The stage becomes a grid only when it holds price
         labels: <code className="monospaced">{'.chart-stage:has(> .y-labels)'}</code>. <Mdn path="Web/CSS/:has"><code
         className="monospaced">:has()</code></Mdn>, as the <TabLink to={DemoTopics.accordions}>accordions
@@ -106,6 +106,6 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
         labels and has the time marks still after it. The <code className="monospaced">~</code> is the
         combinator that picks the siblings that come later, as taught in the accordions
         part <RemembersTheFoldCited/>.</PieceNote>
-    </Piece>
+    </li>
   </AnnotatedListing>
 </section>;

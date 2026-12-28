@@ -1,15 +1,6 @@
 import {FC, ReactNode} from 'react';
 import {
-  AnnotatedListing,
-  carve,
-  InkedLines,
-  Line,
-  lines,
-  Piece,
-  PieceCode,
-  PieceNote,
-  WorkingCode,
-  listingHeadings
+  AnnotatedListing, carve, InkedLines, Line, lines, PieceNote, WorkingCode, listingHeadings
 } from '../../Recipe';
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
@@ -74,8 +65,8 @@ const rowPart = tableTutorials.ordinalOf('row');
 const widthPart = tableTutorials.ordinalOf('resize');
 
 const sharedPieces = <>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'export type Arrangement = {'), lines.blank,
       ...carve.elidedFrom(carve.unit(arrangementSource, 'export type ArrangementAction ='),
         '| {readonly type: \'rowMoved\'', '// … the other actions'),
@@ -83,52 +74,52 @@ const sharedPieces = <>
       ...carve.unit(arrangementSource, 'const action = '),
       lines.blank,
       ...carve.unit(arrangementSource, 'const columnMoved = ')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="The types never run. columnMoved runs each time a column changes places.">The arrangement, and
       the action that changes it. The arrangement is the names of the columns and of the rows, each in the trader’s
       order. It holds no numbers. Its sort comes in part {sortMenuPart}. The action says which column moved and the
       place it moved to, and <code className="monospaced">action</code> makes the function that builds it, as in
       part {livePart}.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'const movedTo = '), lines.blank,
       ...carve.between(arrangementSource, 'columnMoved: (arrangement, {column', 'columns: movedTo(arrangement.columns, column, to)')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Runs each time a column changes places.">The reducer’s answer to that action. It hands back a new
       arrangement with the column at its new place, and leaves the rows and the trades as they were. This is the same
       store as part {livePart}, and arrangement is its third piece.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(marketReadsSource, 'columnsAsMoved: ({arrangement})',
-      'rowsInLookbackOrder: ({trades})')}/></PieceCode>
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(marketReadsSource, 'columnsAsMoved: ({arrangement})',
+      'rowsInLookbackOrder: ({trades})')}/></code></pre>
     <PieceNote when="Runs each time the state changes.">The read. The table asks the store for its columns and gets
       them in the trader’s order. A new set of numbers asks the same question and gets the same order, so it cannot put
       a column back. This table has no control that sorts or moves a row, so its reads leave both out: the columns
       keep only their moves, and the rows come in lookback order.</PieceNote>
-  </Piece>
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(liftSource, 'const claim = '), lines.blank,
       ...carve.unit(liftSource, 'const pointerIn = '), lines.blank,
       ...carve.unit(liftSource, 'const column = (')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Runs once for each drag, on pointerdown.">The lift. It runs when the pointer goes down on a
       header. The first and the last column are anchored, so for those it leaves at once. <code
       className="monospaced">setPointerCapture</code> tells the browser to keep sending this header the pointer’s
       moves, wherever the pointer goes. Then it takes the survey, the one set of measurements the drag works
       from, and notes where the header stood and where the pointer was.</PieceNote>
-  </Piece>
+  </li>
 </>;
 
 const surveyTaken: Record<World, ReactNode> = {
-  react: <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  react: <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.between(tableSource, 'onPointerDownCapture={', 'onPointerDownCapture={'), lines.blank,
       ...carve.unit(ownSizesSource, 'const box = '), lines.blank,
       ...carve.unit(measuresSource, 'const columnWidths = '), lines.blank,
       ...carve.unit(measuresSource, 'const surveyed = ')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when={'The table measures itself on every press. surveyed runs once for each drag, inside the lift. '
       + 'columnWidths also runs each time an arrow key moves a column.'}>The
       survey. <code className="monospaced">onPointerDownCapture</code> runs on the way down to whatever was pressed, so
@@ -140,14 +131,14 @@ const surveyTaken: Record<World, ReactNode> = {
       time its size changes, and sends it to the same store, so <code className="monospaced">columnWidths</code> only
       gathers the widths, in the order the columns stand. Part {widthPart} shows how. The rows’ heights come in
       part {rowPart}. The answer is kept with the drag.</PieceNote>
-  </Piece>,
-  vanilla: <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  </li>,
+  vanilla: <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(ownSizesSource, 'const box = '), lines.blank,
       ...carve.unit(byNameSource, 'export const byName = <'), lines.blank,
       ...carve.unit(surveyedTableSource, 'const columnWidths = '), lines.blank,
       ...carve.unit(surveyedTableSource, 'const of = ')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when={'of runs once for each drag, inside the lift. columnWidths also runs each time an arrow key moves '
       + 'a column.'}>The survey. <code
         className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which
@@ -158,7 +149,7 @@ const surveyTaken: Record<World, ReactNode> = {
       a value that holds one thing or nothing, and <code className="monospaced">some</code> makes one that holds the
       size. A name with no part or no size is left out. Part {rowPart} puts the heights to use. The answer is kept with
       the drag.</PieceNote>
-  </Piece>
+  </li>
 };
 
 const seatRead: Record<World, ReactNode> = {
@@ -171,11 +162,11 @@ const seatRead: Record<World, ReactNode> = {
 
 const CrossingPiece: FC = () => {
   const {world} = useControls();
-  return <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
+  return <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
       ...carve.unit(surveySource, 'const deadZone = ('), lines.blank,
       ...carve.between(surveySource, 'const held = deadZone(', ': nothing();')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Runs on every move of the pointer during a drag.">When a neighbor gives way. The
       lines from <code className="monospaced">held</code> on are the end of <code
       className="monospaced">struckPast</code>, which answers with the column the pointer has gone far enough into, or
@@ -186,28 +177,28 @@ const CrossingPiece: FC = () => {
       which is the case when a narrow column passes a much wider one. Without that margin, a narrow column that passed
       a wide one at first touch would leave the wide one under the resting pointer, ready to change places straight
       back.</PieceNote>
-  </Piece>;
+  </li>;
 };
 
 const reportPiece =
-  <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (',
-      'moved to column ${landedAt')}/></PieceCode>
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (',
+      'moved to column ${landedAt')}/></code></pre>
     <PieceNote when="Runs when a move ends in a new place.">The move report. <DemoLink
       to={chartsBook.address(chartsBook.theWorkspace)}><code
         className="monospaced">unions.caseOf</code></DemoLink> reads the report’s <code
       className="monospaced">type</code> and runs the case named for it. When a column lands somewhere new, the
       sentence in <code className="monospaced">column</code> goes into the output element after the table, and a screen
       reader announces it.</PieceNote>
-  </Piece>;
+  </li>;
 
 const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
     {surveyTaken.react}
     <CrossingPiece/>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.between(dragSortableSource, 'const [hand] = useState(', 'const [hand] = useState('), lines.blank,
         ...carve.unit(draggableColumnSource, 'const lift = (grab'),
         ...carve.unit(draggableColumnSource, 'const moved = (held'),
@@ -218,7 +209,7 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.between(draggableColumnSource, 'tabIndex={movable', 'walkedTo(to, widths)) : undefined}'), lines.blank,
         ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
         ...carve.unit(arrowsSource, 'const column: Arrows')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={'The store is built once, when the table first appears. The rest runs on pointerdown, on each '
         + 'move while held and each arrow key, and once more when the move ends.'}>The header that can move, <code
           className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above, with the box the
@@ -240,17 +231,17 @@ const scriptPieces: Record<World, ReactNode> = {
         the page’s order changes while the column is held, as on a Back, the table lets the column go and the release
         hands nothing. While the pointer holds a column, the arrow keys move no column, so only one gesture changes the
         order at a time.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={carve.between(arrangedColumnsTableSource,
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={carve.between(arrangedColumnsTableSource,
         '<Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>',
-        '<Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>')}/></PieceCode>
+        '<Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>')}/></code></pre>
       <PieceNote when="Runs each time a column changes places.">The page’s answer. When the table says a column moved,
         the page passes the move to <code className="monospaced">orderKept.moved</code>. When the move lands, on the
         drop or on the key, it passes the new order to <code className="monospaced">orderKept.landed</code>.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(columnsKeptSource, 'export const useColumnsKept')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(columnsKeptSource, 'export const useColumnsKept')}/></code></pre>
       <PieceNote when={'moved runs each time a column changes places, and landed when a move ends somewhere new. '
         + 'The effect runs each time the address changes, and the listener each time the reader goes Back or Forward.'}>
         The page hands each move to its store, the same one that holds the trades. When a move lands, it writes the new
@@ -261,39 +252,39 @@ const scriptPieces: Record<World, ReactNode> = {
         same before and after, and the <Term word="effect">effect</Term> never runs. So the page also
         listens for the browser’s own Back and Forward and takes the order from the entry the reader lands
         on.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS"
-        lines={carve.unit(orderTraversedSource, 'export const useOrderTraversed')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS"
+        lines={carve.unit(orderTraversedSource, 'export const useOrderTraversed')}/></code></pre>
       <PieceNote when="Runs each time the reader goes Back or Forward.">The browser’s Back and Forward. <code
         className="monospaced">popstate</code> fires on every traversal, even one React never draws, so the page reads
         the order from the entry it lands on.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.between(rowSource, 'const order = useTableRead', 'const order = useTableRead'), lines.blank,
         ...carve.between(rowSource, 'return <tr', '</tr>;'), lines.blank,
         ...carve.between(headersSource, '<tr {...tr}', '<tr {...tr}'), lines.blank,
         ...carve.unit(placingSource, 'const placed = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when="Runs for each row, each time the order changes.">Puts the cells in order, header row
         included. Each <code className="monospaced">Row</code>, and <code className="monospaced">Headers</code> in the
         table’s head, reads the order of the columns and hands its cells to <code className="monospaced">placed</code>,
         which lines them up by the column each one names. Each cell is given its column’s name as its key, so React
         moves the cell that is already on the page and makes no new one.</PieceNote>
-    </Piece>
+    </li>
     {reportPiece}
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
     {surveyTaken.vanilla}
     <CrossingPiece/>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.between(eagerSource, 'mountedTable.columnHeaders(table).forEach(th => {', '});'), lines.blank,
         ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
         ...carve.unit(arrowsSource, 'const column: Arrows')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when="Runs once, when the frame loads. Its listeners run on pointerdown, on each move while held, and on an arrow key.">Every
         header in the table’s head, each given its listeners when the frame loads: pointerdown and keydown, and the four
         the carry adds, which act only while a pointer drags it. The anchored first and last lose only their class and
@@ -306,25 +297,25 @@ const scriptPieces: Record<World, ReactNode> = {
         left and right arrows, with preventDefault, so the page does not scroll and every other key keeps its use. An
         anchored column does not walk, a walk stops short of the anchors, and the column and the one it passes both
         slide into their new seats.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.elided(carve.unit(eagerSource, 'const moved = (context'),
-        'travel.eager(survey.rowUnder', '}', `// … the rows, from part ${rowPart}`)}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.elided(carve.unit(eagerSource, 'const moved = (context'),
+        'travel.eager(survey.rowUnder', '}', `// … the rows, from part ${rowPart}`)}/></code></pre>
       <PieceNote when="Runs on every move of the pointer while a header is held.">Each move of the held
         pointer. It records how far the pointer has drifted, then asks <code
         className="monospaced">survey.columnUnder</code> which column is under it. When a neighbor gives way, <code
         className="monospaced">columnBeside</code> below moves the column. <PartTermLink
         part="lets-build-this-feature"><code className="monospaced">has</code></PartTermLink> is sand’s check that a
         value is there.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.between(eagerSource, 'const hand = tableStore();', 'const hand = tableStore();'), lines.blank,
         ...carve.unit(eagerSource, 'const columnShoving = ('), lines.blank,
         ...carve.unit(eagerSource, 'const columnTo = ('), lines.blank,
         ...carve.unit(eagerSource, 'const columnBeside = ('), lines.blank,
         ...carve.unit(eagerSource, 'const drop = (')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={'The store is built once, when the frame loads. The rest runs each time a column changes '
         + 'places, and once more when the pointer is let go.'}>When a neighbor gives
         way. <code className="monospaced">columnBeside</code> works out the place beside the neighbor and records the
@@ -337,18 +328,18 @@ const scriptPieces: Record<World, ReactNode> = {
         If the page’s order changes while the column is held, the table lets it go and raises nothing. While the pointer
         holds a column, the arrow keys move no column, so only one gesture changes the order at
         a time.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.between(bootSource, "table.addEventListener('column-moved'",
-        "table.addEventListener('column-moved'")}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.between(bootSource, "table.addEventListener('column-moved'",
+        "table.addEventListener('column-moved'")}/></code></pre>
       <PieceNote when="Runs each time a column changes places.">The page’s answer. When the table says a column moved,
         the page dispatches the action above to its own store, the one that holds the trades.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={[
         ...carve.between(bootSource, 'market.subscribe(previous =>', 'market.subscribe(previous =>'), lines.blank,
         ...carve.unit(frameColumnsSource, 'const reconcileColumns = ')
-      ]}/></PieceCode>
+      ]}/></code></pre>
       <PieceNote when={'The listener runs after every action the page’s store is sent. reconcileColumns runs when the '
         + 'store’s order differs from the order on the page.'}>Moves the cells. After each action, the store tells every
         listener four things: the state before the change, how to read the state now, the dispatch, and the action. This
@@ -357,36 +348,36 @@ const scriptPieces: Record<World, ReactNode> = {
           className="monospaced">reconcileColumns</code> puts each cell at the place its column now has in the store’s
         order. <code className="monospaced">insertBefore</code> moves a cell that is already on the page, so nothing is
         made or thrown away. A cell that is already in its place is left alone.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(framedColumnsSource, 'const sharedWithThePage')}/></PieceCode>
+    </li>
+    <li className="piece muted-rule-above">
+      <pre className="snippet listing monospaced"><code><InkedLines label="TS" lines={carve.unit(framedColumnsSource, 'const sharedWithThePage')}/></code></pre>
       <PieceNote when="Runs when the page sends its choices, and each time a move lands.">The frame’s half. When the
         page sends its choices, the frame puts the columns in the order they carry and says it’s ready. When a move
         lands, the frame tells the page the new order, and the page writes it into the address.</PieceNote>
-    </Piece>
+    </li>
     {reportPiece}
   </AnnotatedListing>
 };
 
 const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
-  <Piece>
-    <PieceCode><InkedLines label="CSS" lines={[
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="CSS" lines={[
       ...carve.between(sortableCss, '.sortable {', '}'), lines.blank,
       ...carve.between(sortableCss, '.grabbable {', 'cursor: grabbing;'), lines.plain('}')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Never changes.">How a header that can be carried looks and behaves. The table’s <code
       className="monospaced">user-select: none</code> stops the drag from selecting text, before any script runs. The
       script gives each header that can move the class <code className="monospaced">grabbable</code>, which
       brings <code className="monospaced">touch-action: none</code>, so a finger’s drag doesn’t scroll or zoom, and
       the cursors: an open hand over the header and a closed one while it is pressed.</PieceNote>
-  </Piece>
+  </li>
 </AnnotatedListing>;
 
 const oneLevelIn = (nested: readonly Line[]): Line[] => nested.map(line => ({...line, text: `    ${line.text}`}));
 
 const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
-  <Piece>
-    <PieceCode><InkedLines label="HTML" lines={[
+  <li className="piece muted-rule-above">
+    <pre className="snippet listing monospaced"><code><InkedLines label="HTML" lines={[
       ...carve.between(frameHtml, '<section aria-label', '<section aria-label'),
       ...oneLevelIn([
         ...carve.between(frameHtml, '<table class="sortable', '<table class="sortable'),
@@ -399,7 +390,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
         ...carve.between(frameHtml, '<output class="off-screen"', '<output class="off-screen"')
       ]),
       lines.plain('</section>')
-    ]}/></PieceCode>
+    ]}/></code></pre>
     <PieceNote when="Never changes.">What this story adds to the HTML of part {tableParts.told('the-still-table')
       .ordinal}. The table gets <code className="monospaced">sortable</code>, and <code
       className="monospaced">data-drag-sortable</code>, which tells the script this table’s columns move. <code
@@ -415,7 +406,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       The section’s <code className="monospaced">contained</code> keeps a sideways scroll that reaches the table’s edge
       from moving the page. The output element after the table holds the move report, and its <code
       className="monospaced">for</code> says which table it reports on.</PieceNote>
-  </Piece>
+  </li>
 </AnnotatedListing>;
 
 const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource, travelSource, arrowsSource];
