@@ -41,7 +41,7 @@ export const liveTable = {
   columnsWithoutAResizeHandle: (): string[] => within(table()).getAllByRole('columnheader')
     .map(column => column.getAttribute('aria-label') ?? '')
     .filter(column => not(within(header(column)).queryByRole('button', {name: new RegExp(`resize ${column}`)}))),
-  menuChoice: (column: string, choice: MenuChoice): Promise<HTMLElement> => sortMenu.choice(column, choice),
+  openedMenuChoice: (column: string, choice: MenuChoice): Promise<HTMLElement> => sortMenu.choice(column, choice),
   choose: async (column: string, choice: MenuChoice): Promise<void> => sortMenu.choose(column, choice),
   pressSortToggle: async (column: string): Promise<void> =>
     hand.on(within(header(column)).getByRole('button', {name: `sort ${column}`})).press(),

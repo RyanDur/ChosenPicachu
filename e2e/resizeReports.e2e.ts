@@ -2,8 +2,6 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {tableWorlds} from './__test_support';
 
-const [react, vanilla] = tableWorlds.stages;
-
 const asDealt = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
 
 for (const stage of tableWorlds.stages) {
@@ -55,7 +53,7 @@ for (const stage of tableWorlds.stages) {
 
 test.describe('resizing a column, in vanilla', () => {
   test('an arrow on a handle trades two points with its neighbor either way, says the new share, and never moves the column', async ({page}) => {
-    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(vanilla));
+    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
     await trades.focusHandle('lookback');
     const lookback = await trades.announcedShare('lookback');
     const neighbor = await trades.announcedShare('trades');
@@ -76,7 +74,7 @@ test.describe('resizing a column, in vanilla', () => {
   });
 
   test('a handle whose column was moved past still trades two points a press', async ({page}) => {
-    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(vanilla));
+    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
     await trades.moveColumnByKey('trades', 'ArrowRight');
     await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
     await trades.focusHandle('buys');
@@ -88,7 +86,7 @@ test.describe('resizing a column, in vanilla', () => {
   });
 
   test('an arrow held through its repeats says the share once, when it is let go', async ({page}) => {
-    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(vanilla));
+    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
     await trades.focusHandle('vwap');
     const vwap = await trades.announcedShare('vwap');
     await trades.listenToTheMoveReport();
@@ -103,7 +101,7 @@ test.describe('resizing a column, in vanilla', () => {
   });
 
   test('a keyboard resize ends when the handle loses focus', async ({page}) => {
-    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(vanilla));
+    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
     await trades.focusHandle('lookback');
     const lookback = await trades.announcedShare('lookback');
     await trades.listenToTheMoveReport();
@@ -116,7 +114,7 @@ test.describe('resizing a column, in vanilla', () => {
   });
 
   test('a handle pressed and let go, or dragged away and back, says nothing until a key moves it', async ({page}) => {
-    const trades = await tableWorlds.opened(page, vanilla);
+    const trades = await tableWorlds.opened(page, tableWorlds.resizePartInVanilla);
     await trades.listenToTheMoveReport();
 
     const pressed = await trades.holdHandle('vwap');
@@ -135,7 +133,7 @@ test.describe('resizing a column, in vanilla', () => {
 
 test.describe('resizing a column, in react', () => {
   test('a handle dragged and then left says its share once', async ({page}) => {
-    const trades = await tableWorlds.opened(page, react);
+    const trades = await tableWorlds.opened(page, tableWorlds.resizePartInReact);
     await trades.focusHandle('lookback');
     await trades.listenToTheMoveReport();
 

@@ -2,10 +2,8 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {tableWorlds} from './__test_support';
 
-const [, vanilla] = tableWorlds.stages;
-
 test('the first and last columns hold their posts, in vanilla', async ({page}) => {
-  const trades = await tableWorlds.opened(page, vanilla);
+  const trades = await tableWorlds.opened(page, tableWorlds.resizePartInVanilla);
 
   await trades.dragColumnPast('lookback', 'buys');
   await trades.dragColumnPast('change', 'volume');

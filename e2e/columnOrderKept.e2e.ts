@@ -17,10 +17,10 @@ test.describe('the part Move a column keeps the reader’s order in the address'
 
   test('keeps a copied link’s order in the address once the vanilla frame stands, and tells it', {tag: '@webkit'}, async ({page}) => {
     await tableWorlds.opened(page, {
-      ...tableWorlds.columnPart,
-      at: `${tableWorlds.columnPart.at}&${keptOrder}`
+      ...tableWorlds.columnPartInVanilla,
+      at: `${tableWorlds.columnPartInVanilla.at}&${keptOrder}`
     });
-    await columnHeaders.inOrder(tableWorlds.columnPart.holder(page),
+    await columnHeaders.inOrder(tableWorlds.columnPartInVanilla.holder(page),
       ['lookback', 'vwap', 'trades', 'buys', 'sells', 'volume', 'change']);
 
     await expect(page).toHaveURL(/[?&]demos-columns=vwap,trades,buys,sells,volume(&|$)/);
@@ -28,7 +28,7 @@ test.describe('the part Move a column keeps the reader’s order in the address'
       'The arrangement the store holds: lookback, vwap, trades, buys, sells, volume, change');
   });
 
-  for (const [world, part] of [['React', tableWorlds.columnPartInReact], ['vanilla', tableWorlds.columnPart]] as const) {
+  for (const [world, part] of [['React', tableWorlds.columnPartInReact], ['vanilla', tableWorlds.columnPartInVanilla]] as const) {
     test(`takes a drag past four columns back in one Back in the ${world} world`, {tag: '@webkit'}, async ({page}) => {
       const table = await tableWorlds.opened(page, part);
       await table.dragColumnPast('trades', 'vwap');

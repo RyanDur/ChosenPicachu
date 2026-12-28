@@ -4,8 +4,6 @@ import {tableWorlds} from './__test_support';
 
 const tradersRows = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
 const sessionOnTop = ['session', 'this minute', 'last 5 minutes', 'last 15 minutes', 'this hour'];
-const [, vanilla] = tableWorlds.rowPart;
-
 for (const stage of tableWorlds.rowPart) {
   test.describe(`the part Move a row in the ${stage.name} world`, {tag: '@desktop'}, () => {
     test('puts the bottom row on top when the reader drags it there by its grip', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
@@ -56,7 +54,7 @@ for (const stage of tableWorlds.rowPart) {
 
 test.describe('the part Move a row in the vanilla world', {tag: '@desktop'}, () => {
   test('tells the rows in the order the reader moves them to, while one is held and once it is let go', async ({page}) => {
-    const table = await tableWorlds.opened(page, vanilla);
+    const table = await tableWorlds.opened(page, tableWorlds.rowPartInVanilla);
     const hold = await table.holdRow(5);
     const told = tableWorlds.movedRowsToldLine(page, 'The arrangement the store holds:');
 
@@ -68,7 +66,7 @@ test.describe('the part Move a row in the vanilla world', {tag: '@desktop'}, () 
   });
 
   test('keeps a move through a reload', async ({page}) => {
-    const table = await tableWorlds.opened(page, vanilla);
+    const table = await tableWorlds.opened(page, tableWorlds.rowPartInVanilla);
     await table.moveRowByKey(5, 'ArrowUp');
     await expect(page).toHaveURL(/[?&]demos-rows=/);
 

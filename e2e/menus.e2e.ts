@@ -24,7 +24,7 @@ test('the price period menu opens from the keyboard and closes on Escape', ({pag
   opensFromTheKeyboardClosesOnEscape(page, 'demos/charts/the-workspace/', chartsPage(page).periodToggle, chartsPage(page).periodMenu));
 
 test("a column's sort menu opens from the keyboard and closes on Escape", ({page}) => {
-  const trades = dragSortTable(page, tableWorlds.stages[0].holder(page));
+  const trades = dragSortTable(page, tableWorlds.resizePartInReact.holder(page));
 
   return opensFromTheKeyboardClosesOnEscape(page, 'demos/tables/resize/', trades.sortToggle('trades'), trades.sortMenu('trades'));
 });

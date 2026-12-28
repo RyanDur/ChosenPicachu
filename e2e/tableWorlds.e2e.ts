@@ -14,10 +14,9 @@ test('the world dial swaps the stage, from the react table to the vanilla frame 
 });
 
 test('the vanilla table reads to a screen reader as the react table does: its caption, its headers on both axes and no stray image', async ({page}) => {
-  const [react, vanilla] = tableWorlds.stages;
-  const reactTable = await tableWorlds.opened(page, react);
+  const reactTable = await tableWorlds.opened(page, tableWorlds.resizePartInReact);
   const told = await reactTable.reading();
-  const vanillaTable = await tableWorlds.opened(page, vanilla);
+  const vanillaTable = await tableWorlds.opened(page, tableWorlds.resizePartInVanilla);
 
   expect(await vanillaTable.reading()).toEqual(told);
   expect(told).toContain('- table "Live totals by lookback":');
