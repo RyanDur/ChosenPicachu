@@ -86,7 +86,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   return <th {...th} ref={measuredHeader}
     data-column={column}
     className={classes.of(
-      className, ...looks.headerCell, ...looks.headerNeeds(movable, width),
+      className, 'header-cell cell', ...looks.headerNeeds(movable, width),
       ...looks.motionStates(carried, settlingFrom, shoved))}
     scope="col"
     aria-label={data.label}

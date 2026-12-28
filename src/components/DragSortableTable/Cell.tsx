@@ -19,7 +19,7 @@ export const Cell: FC<ComponentProps<'td'> & {column: string; row: string}> = ({
   const shove = columnShove ?? rowShove;
 
   return <td {...td}
-    className={classes.of('cell', className, ...looks.cellNeeds, ...looks.motionStates(columnCarried || rowCarried, from, shove))}
+    className={classes.of('cell', className, 'ruled-cell', ...looks.motionStates(columnCarried || rowCarried, from, shove))}
     style={looks.placement({seat, drift, settlingFrom: from, shove})}>
     {children}
   </td>;

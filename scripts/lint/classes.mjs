@@ -136,8 +136,9 @@ const classesWritten = node => {
   const value = untyped(node);
   if (value.type === 'Literal' && typeof value.value === 'string') return wordsOf(value.value);
   if (value.type === 'TemplateLiteral') return empty(value.expressions) ? wordsOf(value.quasis[0].value.cooked) : [];
-  if (value.type !== 'CallExpression' || not(joinsClasses(value.callee))) return [];
-  const each = value.arguments.map(classesWritten);
+  if (value.type === 'ArrowFunctionExpression') return empty(value.params) ? classesWritten(value.body) : [];
+  if (value.type !== 'ArrayExpression' && not(value.type === 'CallExpression' && joinsClasses(value.callee))) return [];
+  const each = (value.type === 'ArrayExpression' ? value.elements.filter(Boolean) : value.arguments).map(classesWritten);
   return is(each.every(has)) ? each.flat() : [];
 };
 
@@ -153,6 +154,10 @@ const heldLists = (node, found) => {
       return;
     case 'CallExpression':
       if (joinsClasses(node.callee)) node.arguments.forEach(argument => heldLists(argument, found));
+      else if (node.callee.type === 'Identifier') found(node.callee);
+      return;
+    case 'SpreadElement':
+      heldLists(node.argument, found);
       return;
     case 'LogicalExpression':
       if (node.operator !== '&&') heldLists(node.left, found);
@@ -171,10 +176,17 @@ const variableNamed = (name, scope) => {
 };
 
 /**
+ * @param {any} worn
+ * @returns {boolean} whether it is called, so what it answers is worn and not what it holds
+ */
+const isCalled = worn => worn.parent.type === 'CallExpression' && worn.parent.callee === worn;
+
+/**
  * @param {any} worn a name, or a member picked from one by its own name, as looks.runs is
  * @returns {(definition: any) => boolean} whether a definition of that name holds a list of classes
  */
 const holdsAList = worn => ({type, node}) => {
+  if (type === 'ImportBinding' && isCalled(worn)) return false;
   if (type === 'ImportBinding') return worn.type === 'Identifier' || not(worn.computed);
   if (type !== 'Variable' || node.id.type !== 'Identifier' || empty(node.init)) return false;
   if (worn.type === 'Identifier') return classesWritten(node.init).length > 1;

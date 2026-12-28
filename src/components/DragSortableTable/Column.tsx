@@ -14,7 +14,7 @@ export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, cla
 
   return <th {...th} ref={measuredHeader}
     data-column={column}
-    className={classes.of(className, ...looks.headerCell, ...looks.headerNeeds(false, width))}
+    className={classes.of(className, 'header-cell cell', ...looks.headerNeeds(false, width))}
     scope="col"
     aria-label={data.label}
     aria-sort={sorted}
