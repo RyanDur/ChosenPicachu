@@ -26,7 +26,7 @@
   }
 
   @media (--moves-beside-in-a-short-window) {
-    &:has(.moves-card-away :is(.chess-note:not(:empty), .chess-game > .card-stand-in)) {
+    &:has(.moves-card-away) {
       --beside-the-panel: 0fr;
       --beyond-the-board: 1fr;
     }
