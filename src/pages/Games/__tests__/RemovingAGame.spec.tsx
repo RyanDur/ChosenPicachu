@@ -179,8 +179,15 @@ describe('removing a kept game', () => {
     await removalQuestion.removesTheFirst();
 
     expect(chessDashboard.hasNoBoards()).toBe(true);
-    expect(await chessDashboard.says('None yet.')).toBeVisible();
     expect(await chessDashboard.boardsHeading()).toHaveFocus();
+  });
+
+  test('should say there are no games yet once the last one is removed', async () => {
+    openWithOneGame();
+
+    await removalQuestion.removesTheFirst();
+
+    expect(await chessDashboard.says('None yet.')).toBeVisible();
   });
 
   test('should tell a screen reader the game is removed', async () => {
