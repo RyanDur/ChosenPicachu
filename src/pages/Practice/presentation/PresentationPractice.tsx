@@ -30,7 +30,7 @@ export const PresentationPractice: FC = () =>
       write it for all of its readers. The browser reads it to match each selector against the page, and takes the rule
       the cascade says wins. The designer reads it to change the look, and changes a look in one place or in forty.
       The next developer reads a class list to learn what an element is and needs, before opening any style sheet. A
-      lint reads it on every commit, so a rule that strays fails there and not in front of a reader.</p>
+      lint reads it on every pull request, so a rule that strays fails there and not in front of a reader.</p>
     <p className="paragraph">So five things have to be true of the style sheets. Lints and the import list hold most of
       them, and I keep the naming myself.</p>
     <dl className="needs">
@@ -203,7 +203,7 @@ export const PresentationPractice: FC = () =>
       sheet, prints that the property <a className="signpost" href={stylelintConfig}>“is a look; a component sheet
         holds structure, and a look is a word in src/styles that the element wears as a class”</a>. The rules for a
       number where a token belongs, and for a token nothing declares, name the property. BEM and SMACSS held their lines
-      by convention; this repository holds them by lint rules that fail the commit.</p>
+      by convention; this repository holds them by lint rules that fail the pull request.</p>
     <WhereARuleLives/>
     <p className="paragraph">I use neither <code className="monospaced">@layer</code> for the order
       nor <code className="monospaced">@scope</code> for a rule’s reach, because the import order above gives the
