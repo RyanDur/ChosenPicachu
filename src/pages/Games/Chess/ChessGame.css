@@ -169,9 +169,7 @@
       margin-inline-start: var(--beside);
     }
 
-    .moves-card-away &:has(> :is(.chess-note:not(:empty), .card-stand-in)) {
-      --words-room: calc(var(--beside) + 10rem);
-    }
+    .moves-card-away & { --words-room: calc(var(--beside) + 10rem); }
   }
 
   &.names-around-the-board {
