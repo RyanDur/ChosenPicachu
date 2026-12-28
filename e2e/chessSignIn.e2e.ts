@@ -24,6 +24,16 @@ test('a player with the sign-in dialog open keeps their place when their other t
   await expect(playerSeat.account(page)).toBeFocused();
 });
 
+test('a player who opens Sign in with the mouse and cancels is back on the button', {tag: '@webkit'}, async ({page}) => {
+  await openGames(page);
+  await playerSeat.opener(page).click();
+
+  await playerSeat.cancels(page);
+
+  await expect(playerSeat.dialog(page)).toBeHidden();
+  await expect(playerSeat.opener(page)).toBeFocused();
+});
+
 test('a player in the account menu keeps their place when their other tab signs out', async ({page, context}) => {
   await openGames(page);
   await playerSeat.signsIn(page, {keep: true});

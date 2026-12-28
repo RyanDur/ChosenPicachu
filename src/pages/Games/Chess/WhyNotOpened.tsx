@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {ModalOpener} from '@components/Modal';
 import {signInDialogId, usePlayer} from './lichess';
 import {useWhyNotOpened} from './useWhyNotOpened';
 
@@ -8,9 +9,9 @@ export const WhyNotOpened: FC = () => {
   return whenSaid(why => waitsOnLichess
     ? <>
       <output className="paragraph bold">{why}</output>
-      {whenSignedOut(() => <button type="button" command="show-modal" commandfor={signInDialogId}
+      {whenSignedOut(() => <ModalOpener commandfor={signInDialogId}
         className="board-link sign-in-to-open club-pressable">
-        Sign in</button>)}
+        Sign in</ModalOpener>)}
     </>
     : <p className="paragraph bold">{why}</p>);
 };
