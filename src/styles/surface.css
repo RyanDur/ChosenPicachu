@@ -512,7 +512,6 @@
   border-block-end: var(--hairline) solid var(--ink-muted);
 }
 
-.hairline-rule-below { border-block-end: var(--hairline) solid currentcolor; }
 
 .ruled-heading {
   border-inline-end: var(--hairline) solid var(--ink-muted);

@@ -15,7 +15,7 @@ const missingSaid: Record<WhyLinesMissing, string> = {
 
 type Speaker = Chat['lines'][number]['by'];
 
-const looksOf: Record<Speaker, string> = {
+const speakerLook: Record<Speaker, string> = {
   player: 'by-the-player club-marked',
   opponent: 'club-grounded slightly-rounded'
 };
@@ -43,7 +43,7 @@ export const GameChat: FC = () => {
         className="chat-log club-outlined focus-ringed">
         {not(lines.length || has(missing) || isNotReadYet) && <p className="paragraph muted-ink">Nothing said yet.</p>}
         {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text, learned}) =>
-          <li key={learned} className={classes.of('chat-line', looksOf[by])}>
+          <li key={learned} className={classes.of('chat-line', speakerLook[by])}>
             <p className="caption bold ink">{nameOf[by](opponent)}</p>
             <p className="paragraph">{text}</p>
           </li>)}</ol>}

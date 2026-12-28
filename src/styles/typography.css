@@ -178,10 +178,6 @@
   font-family: 'SF Mono', 'Fira Code', monospace;
 }
 
-.serif {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-}
-
 .chess-type {
   font-family: 'Segoe UI Symbol', 'Noto Sans Symbols2', 'DejaVu Sans', sans-serif;
   font-size: var(--piece-size);

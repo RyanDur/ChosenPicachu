@@ -204,6 +204,7 @@ tester.run('no-dressed-element', components.rules['no-dressed-element'], {
     {name: 'should accept an attribute chosen from a prop', code: 'const Row = ({last, children}) => <li className={last ? \'last\' : \'row\'}>{children}</li>;'},
     {name: 'should accept several elements that act together', code: 'const Field = ({label, children}) => <label><span>{label}</span>{children}</label>;'},
     {name: 'should accept words of its own beside what it is given', code: 'const Part = ({at}) => <p className="caption">Part {at}</p>;'},
+    {name: 'should accept words of its own beside what it is given, in a template', code: 'const Part = ({at}) => <p className="caption">{`Part ${at}`}</p>;'},
     {name: 'should accept content picked out of what it is given', code: 'const Name = ({user}) => <h3 className="bold">{user.name}</h3>;'},
     {name: 'should accept a body that works something out first', code: 'const Price = ({amount}) => {\n  const said = money.said(amount);\n  return <output className="paragraph">{said}</output>;\n};'},
     {name: 'should accept an attribute worked out inside a style', code: 'const Bar = ({at}) => <span className="bar" style={{width: percent(at)}}/>;'},
@@ -245,6 +246,11 @@ tester.run('no-dressed-element', components.rules['no-dressed-element'], {
       name: 'should refuse an attribute that only writes the props out',
       code: 'const Chevron = ({x, y}) => <polyline className="chevron" transform={`translate(${x} ${y})`}/>;',
       errors: [{messageId: 'dressed', data: {name: 'Chevron', tag: 'polyline'}}]
+    },
+    {
+      name: 'should refuse an attribute that adds words to a prop with a plus',
+      code: "const Remover = ({name, onClick}) => <button aria-label={'Remove ' + name} onClick={onClick}>×</button>;",
+      errors: [{messageId: 'dressed', data: {name: 'Remover', tag: 'button'}}]
     },
     {
       name: 'should refuse an element returned from a body that does nothing else',

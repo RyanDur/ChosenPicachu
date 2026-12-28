@@ -33,7 +33,7 @@ export const LetsBuildThisFeature: FC = () => <>
   </p>
   <p className="story walked-through raised-card">
     <span className="can paragraph bold">As a reader who missed the news, I want the banner to raise
-      it,</span> <span className="so-that paragraph italic muted-ink">so that I do not go looking.</span>
+      it,</span> <span className="so-that paragraph quietly-said">so that I do not go looking.</span>
   </p>
   <p className="paragraph pretty-wrapped">
     The user’s words above settled two things. ‘Tell me’ means the banner speaks up on its own: it is an alert, so a

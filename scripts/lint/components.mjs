@@ -297,6 +297,7 @@ const onlyReturned = ({body}) => {
 const writtenAsGiven = node => {
   const value = unwrapped(node);
   if (value.type === 'TemplateLiteral') return value.expressions.every(writtenAsGiven);
+  if (value.type === 'BinaryExpression') return value.operator === '+' && writtenAsGiven(value.left) && writtenAsGiven(value.right);
   if (value.type === 'Identifier' || is(value.type.endsWith('Literal'))) return true;
   if (value.type === 'UnaryExpression') return writtenAsGiven(value.argument);
   if (value.type === 'ObjectExpression') {
@@ -334,6 +335,13 @@ const attributeAsGiven = (attribute, given) => {
 };
 
 /**
+ * @param {any} value
+ * @returns {boolean} whether it writes words of its own beside what it is given, as `Part ${at}` does
+ */
+const addsWords = value => value.type === 'BinaryExpression' || value.type === 'TemplateLiteral' && has(value.expressions)
+  && value.quasis.some(({value: {cooked}}) => /\S/.test(cooked));
+
+/**
  * @param {any} node
  * @param {ReadonlySet<string>} given the names the component's props come in under
  * @returns {boolean} whether it is what the component is given, and not a part picked out of it, as user.name is
@@ -341,7 +349,7 @@ const attributeAsGiven = (attribute, given) => {
 const childAsGiven = (node, given) => {
   const value = unwrapped(node);
   if (value.type === 'MemberExpression') return given.size === 1 && value.object.type === 'Identifier' && value.object.name === 'props';
-  return writtenAsGiven(value);
+  return not(addsWords(value)) && writtenAsGiven(value);
 };
 
 /**

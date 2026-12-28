@@ -7,10 +7,11 @@ const name = 'chosen/sheet-imported';
 const importers = /\.(css|ts|tsx|html)$/;
 // a drawing made at build time names its sheet in a record: sheet: 'src/…'
 const loads = new RegExp([
-  /(?:@?import\s+(?:[\w\s{},*]+\sfrom\s+)?|href=|sheet: )/,
+  /(?:@?import\s+(?:[\w\s{},*]+\sfrom\s+)?|@import\s+url\(|import\(|href=|sheet: )/,
   /["']([^"']+\.css(?:\?(?!sample|path)[^"']*)?)["']/
 ].map(({source}) => source).join(''), 'g');
 const testFolders = /^__test/;
+const comments = /^\s*(?:\/\/.*$|\/\*[\s\S]*?\*\/)/gm;
 const theSite = join(import.meta.dirname, '..', '..', 'src');
 
 const messages = stylelint.utils.ruleMessages(name, {
@@ -44,7 +45,7 @@ const sheetAt = (address, file, site) => {
  * @param {string} site
  * @returns {(file: string) => string[]} the sheets it loads, leaving out one only printed (?sample) or named (?path)
  */
-const sheetsLoadedIn = site => file => [...readFileSync(file, 'utf8').matchAll(loads)]
+const sheetsLoadedIn = site => file => [...readFileSync(file, 'utf8').replace(comments, '').matchAll(loads)]
   .map(([, address]) => sheetAt(address.replace(/\?.*$/, ''), file, site));
 
 /** @type {import('stylelint').Rule} */

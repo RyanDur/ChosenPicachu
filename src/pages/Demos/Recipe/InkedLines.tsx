@@ -17,7 +17,7 @@ const splitIndent = (text: string): {indent: string; code: string} => {
   return {indent: text.slice(0, text.length - code.length), code};
 };
 
-const inkOf: Record<Exclude<Kind, 'plain'>, string> = {
+const inkLook: Record<Exclude<Kind, 'plain'>, string> = {
   keyword: 'keyword-ink bold',
   string: 'string-ink',
   number: 'number-ink',
@@ -38,7 +38,7 @@ export const InkedLines: FC<Props> = ({label, lines}) => {
       key={at}>
       {has(indent) && <span className="indent">{indent}</span>}
       {marked ? indented[at].code : inked[at].map(({text: piece, kind}, part) =>
-        kind === 'plain' ? piece : <span className={inkOf[kind]} key={part}>{piece}</span>)}
+        kind === 'plain' ? piece : <span className={inkLook[kind]} key={part}>{piece}</span>)}
       {has(noteNumbers) && <span className="note-numbers" aria-hidden="true">
         {noteNumbers.map(number => <span className="number-mark inked-pill" key={number}>{number}</span>)}</span>}
       {'\n'}
