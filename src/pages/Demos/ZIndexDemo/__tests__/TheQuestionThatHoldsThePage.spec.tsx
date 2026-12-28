@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt} from '@pages/Demos/__test_support';
+import {demosAt, partsFold} from '@pages/Demos/__test_support';
 import {questionThatHoldsThePage} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const aModal = 'z-index/a-modal-with-the-dialog-element';
@@ -126,5 +126,15 @@ describe('the question that holds the page, in a modal with the dialog element',
     render(<TestApp at={demosAt(aModal, '?demos-opens-with=sideways')}/>);
 
     expect(await questionThatHoldsThePage.wayPill('show-modal')).toBeChecked();
+  });
+
+  test('should leave a dialog opened with show() open when the page changes around it', async () => {
+    render(<TestApp at={demosAt(aModal, '?demos-opens-with=show')}/>);
+    await questionThatHoldsThePage.asks();
+
+    await partsFold.enterOnHideParts();
+
+    await partsFold.offersShowParts();
+    expect(await questionThatHoldsThePage.questionIfOpen()).toBeVisible();
   });
 });

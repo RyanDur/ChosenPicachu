@@ -15,6 +15,9 @@ export const cardAWears = {
   wearsOffered: (exhibit: HTMLElement): string[] =>
     within(wears(exhibit)).getAllByRole('radio').map(choice => computeAccessibleName(choice)),
   wear,
+  cardA: (exhibit: HTMLElement): HTMLElement => within(exhibit).getByText(/^Card A · /),
+  whatWasDrawn: (exhibit: HTMLElement): HTMLElement =>
+    within(exhibit).getByRole('status', {name: 'what the browser drew'}),
   putOn: async (exhibit: HTMLElement, worn: string): Promise<void> => userEvent.click(wear(exhibit, worn)),
   markedWords: (exhibit: HTMLElement): string[] =>
     exhibitSamples.markedWords(exhibitSamples.marksIn(exhibitSamples.css(exhibit)))

@@ -1,13 +1,15 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
-import {bannerAtTheEdge, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
+import {bannerAtTheEdge, whichCardIsOnTop, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const fixedBanner = 'z-index/why-a-fixed-banner-still-loses';
 const title = 'Why a fixed banner still loses';
+const dismissal = 'Dismiss the banner';
 
 describe('why a fixed banner still loses, on its own page', () => {
   test('should mark the CSS once a bigger number arrives, where nothing was marked before', async () => {
@@ -194,6 +196,74 @@ describe('why a fixed banner still loses, on its own page', () => {
     const run = explanation.saying(part, /^The banner in the exhibit meets what the list in/);
 
     expect(explanation.linkNamed(run, 'What else forms a stacking context')).toHaveAttribute('href', demosAt('z-index/what-else-forms-a-stacking-context', '?demos-raised=second'));
+  });
+});
+
+describe('the banner exhibit, in why a fixed banner still loses', () => {
+  test('should keep the step in the address once the banner moves to the page', async () => {
+    render(<TestApp at={demosAt(fixedBanner)}/>);
+
+    await bannerAtTheEdge.stepTo('2 · Moved to the page');
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner=moved-to-the-page$/));
+  });
+
+  test('should keep the step in the address once a bigger number arrives', async () => {
+    render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
+
+    await bannerAtTheEdge.stepTo('3 · A bigger number arrives');
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner=a-bigger-number-arrives$/));
+  });
+
+  test('should take the help button away when the reader steps back from the bigger number', async () => {
+    render(<TestApp at={demosAt(fixedBanner, '?demos-banner=a-bigger-number-arrives')}/>);
+
+    await bannerAtTheEdge.stepTo('2 · Moved to the page');
+
+    expect(await bannerAtTheEdge.helpIfAny()).not.toBeInTheDocument();
+  });
+
+  test('should let Tab reach the banner’s dismiss button between Raise a banner and Open while the banner is written in card one', async () => {
+    render(<TestApp at={demosAt(fixedBanner)}/>);
+
+    expect(await bannerAtTheEdge.tabsFromTheLittlePage(3)).toEqual(['Raise a banner', dismissal, 'Open']);
+  });
+
+  test('should let Tab reach the banner’s dismiss button last once the banner is moved to the page', async () => {
+    render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
+
+    expect(await bannerAtTheEdge.tabsFromTheLittlePage(3)).toEqual(['Raise a banner', 'Open', dismissal]);
+  });
+
+  test('should let Tab reach the help button after the banner’s dismiss button once a bigger number arrives', async () => {
+    render(<TestApp at={demosAt(fixedBanner, '?demos-banner=a-bigger-number-arrives')}/>);
+
+    expect(await bannerAtTheEdge.tabsFromTheLittlePage(4)).toEqual(['Raise a banner', 'Open', dismissal, 'Help · 10000']);
+  });
+});
+
+describe('which card is on top, in why a fixed banner still loses', () => {
+  test('should keep its answer closed until the reader asks', async () => {
+    render(<TestApp at={demosAt(fixedBanner)}/>);
+
+    expect(await whichCardIsOnTop.answer()).not.toBeVisible();
+  });
+
+  test('should show its answer to a reader who asks', async () => {
+    render(<TestApp at={demosAt(fixedBanner)}/>);
+
+    await whichCardIsOnTop.asks();
+
+    expect(await whichCardIsOnTop.answer()).toBeVisible();
+  });
+
+  test('should read the question, then the answer, then the drawing', async () => {
+    render(<TestApp at={demosAt(fixedBanner)}/>);
+
+    expect(outOfReadingOrder([
+      await whichCardIsOnTop.question(), await whichCardIsOnTop.answer(), await whichCardIsOnTop.drawing()
+    ])).toEqual([]);
   });
 });
 

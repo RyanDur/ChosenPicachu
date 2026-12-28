@@ -13,6 +13,12 @@ const marks = (): HTMLElement[] => exhibitSamples.marksIn(exhibitSamples.css(exh
 
 export const clearfixTray = {
   stepsTo: async (step: Step): Promise<void> => userEvent.click(within(steps()).getByRole('radio', {name: step})),
+  question: (): HTMLElement | null => within(exhibit()).queryByText('Has a parent box collapsed on you?'),
+  opener: (): HTMLElement | null => within(exhibit()).queryByText('Show me the clearfix'),
+  opens: async (): Promise<void> => userEvent.click(within(exhibit()).getByText('Show me the clearfix')),
+  closes: async (): Promise<void> => userEvent.click(within(exhibit()).getByText('Close')),
+  steps,
+  whatTheParentDid: (): HTMLElement => within(exhibit()).getByRole('status', {name: 'what the parent did'}),
   step: (step: Step): HTMLElement => within(steps()).getByRole('radio', {name: step}),
   marks: (): HTMLElement[] => marks(),
   markedWords: (): string[] => exhibitSamples.markedWords(marks()),

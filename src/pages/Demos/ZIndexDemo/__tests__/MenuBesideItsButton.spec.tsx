@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt} from '@pages/Demos/__test_support';
+import {demosAt, partsFold} from '@pages/Demos/__test_support';
 import {menuBesideItsButton} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const letsBuild = 'z-index/lets-build-this-feature';
@@ -90,5 +90,38 @@ describe('the menu beside its button, in let’s build this feature', () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-menu=second-placement')}/>);
 
     expect(await menuBesideItsButton.step('3 · A second placement')).toBeChecked();
+  });
+
+  test('should close an open menu when the arrow keys step back to the popover', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-menu=anchor')}/>);
+    await menuBesideItsButton.opens();
+    expect(await menuBesideItsButton.listIfOpen()).toBeInTheDocument();
+
+    await menuBesideItsButton.stepsByKeyFrom('2 · Anchor it', 'ArrowLeft');
+
+    expect(await menuBesideItsButton.step('1 · A popover')).toBeChecked();
+    expect(await menuBesideItsButton.listIfOpen()).not.toBeInTheDocument();
+  });
+
+  test('should close an open menu when the arrow keys step on to the anchor', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+    await menuBesideItsButton.opens();
+    expect(await menuBesideItsButton.listIfOpen()).toBeInTheDocument();
+
+    await menuBesideItsButton.stepsByKeyFrom('1 · A popover', 'ArrowRight');
+
+    expect(await menuBesideItsButton.step('2 · Anchor it')).toBeChecked();
+    expect(await menuBesideItsButton.listIfOpen()).not.toBeInTheDocument();
+  });
+
+  test('should close an open menu when the reader hides the parts by key', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-menu=anchor')}/>);
+    await menuBesideItsButton.opens();
+    expect(await menuBesideItsButton.listIfOpen()).toBeInTheDocument();
+
+    await partsFold.enterOnHideParts();
+
+    await partsFold.offersShowParts();
+    expect(await menuBesideItsButton.listIfOpen()).not.toBeInTheDocument();
   });
 });
