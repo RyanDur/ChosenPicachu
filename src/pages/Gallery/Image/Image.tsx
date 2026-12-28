@@ -9,25 +9,25 @@ import '../StandIn.css';
 
 type Arrival = 'arriving' | 'shown' | 'missing';
 
-type ImageProps = Pick<ComponentProps<'img'>, 'src' | 'srcSet' | 'fetchPriority' | 'loading' | 'className'> & {
+type ImageProps = Pick<ComponentProps<'img'>, 'src' | 'srcSet' | 'fetchPriority' | 'loading'> & {
   sizes: (typeof pictureSizes)[keyof typeof pictureSizes];
   alt: string;
   title: string;
   to?: string;
 };
 
-export const Image: FC<ImageProps> = ({src, srcSet, sizes, alt, title, fetchPriority, loading, className, to}) => {
+export const Image: FC<ImageProps> = ({src, srcSet, sizes, alt, title, fetchPriority, loading, to}) => {
   const [arrival, arrived] = useState<Arrival>('arriving');
 
   if (arrival === 'missing') return <img alt={`${title} would not load`}
-    className="image stand-in"
+    className="stand-in"
     src={noImage}/>;
 
   if (empty(src)) return <img alt={`${title} has nothing to show`}
-    className="image stand-in"
+    className="stand-in"
     src={noImage}/>;
 
-  const picture = <img className={classes.of('image', className, arrival === 'arriving' && 'arriving')}
+  const picture = <img className={classes.of('piece hung', arrival === 'arriving' && 'arriving')}
     referrerPolicy="no-referrer"
     onError={() => arrived('missing')}
     onLoad={() => arrived('shown')}

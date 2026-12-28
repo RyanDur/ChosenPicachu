@@ -36,7 +36,7 @@ export const ArtPiece: FC = () => {
     {museumReply.awaited(easel) && <progress className="loading spinning-dots" aria-label="loading piece"/>}
     {easel.type === 'answered' && <figure className="art-work">
       <Image src={easel.answer.picture?.src} srcSet={easel.answer.picture?.srcSet} sizes={pictureSizes.onItsOwnPage}
-        alt={easel.answer.altText} title={easel.answer.title} className="piece hung"/>
+        alt={easel.answer.altText} title={easel.answer.title}/>
       <figcaption className="artist-display trim hairline-outline italic caption ink">{theArtist(easel.answer).namedOr('Unknown')}</figcaption>
     </figure>}
     {easel.type === 'refused' && <img className="stand-in" src={noImage} alt="the museum refused to answer"/>}
