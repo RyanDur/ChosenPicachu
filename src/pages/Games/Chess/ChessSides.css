@@ -11,6 +11,7 @@
   --clock-room: 8.2rem;
 
   display: flex;
+  flex-wrap: wrap;
   align-items: start;
   gap: var(--base-x-0_5) var(--beside-each);
 
@@ -37,10 +38,7 @@
   padding: var(--hairline) var(--base);
 }
 
-.names-around-the-board .chess-side {
-  flex-wrap: wrap;
-  overflow-wrap: anywhere;
-}
+.names-around-the-board .chess-side { overflow-wrap: anywhere; }
 
 .chess-side-turn {
   display: flex;
@@ -57,7 +55,6 @@
 }
 
 .chess-game:not(.names-around-the-board) .chess-side {
-  flex-wrap: wrap;
   min-inline-size: 0;
 
   &:last-child,
