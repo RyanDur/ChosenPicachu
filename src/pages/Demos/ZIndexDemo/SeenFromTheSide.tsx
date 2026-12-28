@@ -1,7 +1,7 @@
 import {FC, Fragment} from 'react';
 import {Arrow} from '../Recipe/Drawing';
 
-export type Card = {className: string; says: string};
+export type Card = {className: 'drawn-piece' | 'drawn-topmost'; says: string};
 
 export const SeenFromTheSide: FC<{cards: [Card, Card, Card]; under: string}> = ({cards, under}) => <>
   <text className="drawn-caption" x={60} y={14} textAnchor="middle">the reader</text>
