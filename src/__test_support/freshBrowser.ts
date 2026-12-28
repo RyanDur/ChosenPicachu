@@ -8,6 +8,7 @@ type Layout = 'phone' | 'desktop';
 
 export type Tab = Page & Readonly<Record<'sessionStorage', Page['localStorage']>> & {
   readonly arrivesAt: (address: string) => void;
+  readonly cameThrough: () => readonly string[];
   readonly wentTo: () => readonly string[];
   readonly goesThroughHistoryTo: (at: string) => void;
   readonly turnsInto: (layout: Layout) => void;
@@ -117,6 +118,13 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
     tab: () => {
       const tab = Symbol('tab');
       const address = store<string, string>({slice: {initial: '/', reduce: (_, next) => next}});
+      const trail = store<readonly string[], string>({
+        slice: {initial: [], reduce: (past, next) => past[past.length - 1] === next ? past : [...past, next]}
+      });
+      const goesTo = (at: string): void => {
+        address.dispatch(at);
+        trail.dispatch(at);
+      };
       const left = store<readonly string[], string>({slice: {initial: [], reduce: (gone, next) => [...gone, next]}});
       const layout = store<Layout, Layout>({slice: {initial: 'desktop', reduce: (_, next) => next}});
       const keptHere = storageOver(kept, written => queueMicrotask(() =>
@@ -135,10 +143,11 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
           removeEventListener: (type, listener) => heard.dispatch(leaves(heard.state, {tab, type, listener}))
         }),
         listenersFor: asked => heard.state.filter(hearing => hearing.tab === tab && hearing.type === asked).length,
-        arrivesAt: address.dispatch,
+        arrivesAt: goesTo,
+        cameThrough: () => trail.state,
         wentTo: () => left.state,
         goesThroughHistoryTo: at => {
-          address.dispatch(at);
+          goesTo(at);
           queueMicrotask(() => tellsTheTabs(itself => itself === tab, new PopStateEvent('popstate')));
         },
         origin,

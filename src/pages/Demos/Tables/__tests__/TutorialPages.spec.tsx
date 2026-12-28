@@ -1,6 +1,8 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
+import {freshBrowser} from '@__test_support/freshBrowser';
+import {Paths} from '@navigation';
 import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, storyBuilt, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {site} from '@pages/__test_support';
@@ -433,6 +435,16 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(tablesTab.scriptShown('Order the rows by a measure')).toBeVisible();
   });
 
+  test('should return to the page it was followed from on Back', async () => {
+    const old = demosAt('tables', '?tut=menu');
+    render(<TestApp cameFrom={Paths.record} at={old}/>);
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu'));
+
+    await appAddress.back();
+
+    expect(await appAddress.movedOnFrom(demosAt('tables/menu'))).toBe(Paths.record);
+  });
+
   test('should open the first tutorial it names, when it names two', async () => {
     const old = demosAt('tables', '?tut=resize&tut=menu');
     render(<TestApp at={old}/>);
@@ -470,6 +482,17 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await appAddress.movedOnFrom(old))
       .toBe(demosAt('tables/column', '?demos-world=vanilla&gallery-tab=harvard&gallery-page=2'));
   });
+
+  test('a link saved to the retired sort address should land on Move a column in one move, its build under its new name from the start',
+    async () => {
+      const old = demosAt('tables/sort', '?world=vanilla');
+      const page = freshBrowser().tab();
+      render(<TestApp at={old} page={page}/>);
+
+      await waitFor(() => expect(appAddress.shown()).toBe(demosAt('tables/column', '?demos-world=vanilla')));
+
+      expect(page.cameThrough()).toEqual([old, demosAt('tables/column', '?demos-world=vanilla')]);
+    });
 
   test('should keep a fragment that names a place on the tutorial’s page', async () => {
     const old = demosAt('tables', '?tut=menu#menu-heading');
@@ -576,6 +599,15 @@ describe('a link saved to an old tables tutorial address', () => {
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
     expect(appAddress.fragment()).toBe('');
+  });
+
+  test('a link saved to the retired sort address at the row story should land on Move a row, at the story', async () => {
+    const old = `${demosAt('tables/sort')}#sort-row-story`;
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(demosAt('tables/sort'))).toBe(demosAt('tables/row'));
+    const card = await storyBuilt.cardOf('The trader can move a row');
+    await waitFor(() => expect(card).toHaveFocus());
   });
 
   test('a link saved to the retired sort address at the column story should land on Move a column, at its top',

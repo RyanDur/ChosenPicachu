@@ -317,6 +317,15 @@ describe('a link saved to the old Development address', () => {
     expect(site.pageTitle()).toHaveTextContent('Practice Presentation');
   });
 
+  test('should return to the page it was followed from on Back', async () => {
+    render(<TestApp cameFrom={Paths.record} at="/development/?tab=presentation"/>);
+    await practicePage.arrivedOn('Presentation');
+
+    await appAddress.back();
+
+    expect(await appAddress.movedOnFrom(practiceAt('presentation'))).toBe(Paths.record);
+  });
+
   test('should land a former tab name on the tab it became', async () => {
     render(<TestApp at="/development/?tab=dynamic"/>);
 

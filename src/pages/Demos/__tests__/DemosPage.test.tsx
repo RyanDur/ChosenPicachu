@@ -3,6 +3,7 @@ import {demoPage, demosAt, demoTabPager, demoTabs} from '@pages/Demos/__test_sup
 import {expect, test} from 'vitest';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {site} from '@pages/__test_support';
 import {Paths} from '@navigation';
 
@@ -194,6 +195,16 @@ describe('The Demos page', () => {
     render(<TestApp at={from}/>);
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables', '?demos-world=vanilla'));
+  });
+
+  test('an old tables address lands on the Tables tab in one move, its dials under their new names from the start', async () => {
+    const from = `${Paths.demos}?tab=tables&world=vanilla`;
+    const page = freshBrowser().tab();
+    render(<TestApp at={from} page={page}/>);
+
+    await waitFor(() => expect(appAddress.shown()).toBe(demosAt('tables', '?demos-world=vanilla')));
+
+    expect(page.cameThrough()).toEqual([from, demosAt('tables', '?demos-world=vanilla')]);
   });
 
   test('an old drag sort address with its pace lands on Making room, on the drop', async () => {
