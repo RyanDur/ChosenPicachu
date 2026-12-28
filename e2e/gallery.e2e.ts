@@ -1230,8 +1230,7 @@ test.describe('a keyboard reader at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.firstPiece).toBeVisible();
     await gallery.go.focus();
 
-    // Firefox stops on the scrolling main before what it holds
-    await tabsTo(page, gallery.firstDoor, {within: 2});
+    await tabsTo(page, gallery.firstDoor, {within: 1});
 
     await expect(gallery.firstDoor).toBeFocused();
   });

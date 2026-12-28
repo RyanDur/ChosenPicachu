@@ -76,7 +76,8 @@ test('a player typing on a phone when the game ends is at the Chat heading, with
   const {game} = await opensAGameWhereTheOpponentSaidHi(page, context);
   await gameChat.types(page, 'good g');
   await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
-  await expect.poll(() => wheel.towardTheTop(page)).toBe(0);
+  await wheel.toTheTop(page);
+  await expect.poll(() => scrolling.documentY(page)).toBe(0);
 
   game.theirResignation();
 

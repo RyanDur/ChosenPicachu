@@ -26,8 +26,7 @@ const readsWithAReason = [
   'e2e/__test_support/keyboard.ts',
   'e2e/__test_support/lists.ts',
   'e2e/__test_support/scrolling.ts',
-  'e2e/__test_support/wholeOnTop.ts',
-  'e2e/arrival.e2e.ts'
+  'e2e/__test_support/wholeOnTop.ts'
 ];
 
 const shape = {
@@ -127,8 +126,8 @@ const handMade = name => ({
   selector: `:matches(Identifier[name="${name}"], Literal[value="${name}"]):not(${aStandInsMethod})`,
   message: `No ${name} (scripts/review/tests.md): an event only the browser sends is a journey's.`
 });
-// No browser can be made to hand a page's control to its service worker late, except WebKit, by holding the worker
-// script, and that journey waits on Ryan's ruling. So this stand-in container sends its own controllerchange.
+// No browser hands a page's control to its service worker late unless the worker's script is held, so this stand-in
+// container sends its own controllerchange.
 const lateController = 'src/pages/Users/__test_support/workers.ts';
 const specSyntax = sends => ({
   presence: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], ...sends.map(handMade)]},

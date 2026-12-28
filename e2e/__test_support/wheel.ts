@@ -18,17 +18,10 @@ const documentDown = async (page: Page, pixels: number): Promise<number> => {
   return scrolling.documentY(page);
 };
 
-// Firefox moves the page only so far for one turn of the wheel, so a caller asks again until it reads 0
-const towardTheTop = async (page: Page): Promise<number> => {
-  await page.mouse.wheel(0, -3000);
-  return scrolling.documentY(page);
-};
-
-// Firefox scrolls no more than about a page for one turn of the wheel
-const turnsAtMost = 5;
+const toTheTop = (page: Page): Promise<void> => page.mouse.wheel(0, -3000);
 
 const away = async (page: Page, {points, stillToScroll}: Wheel): Promise<void> => {
-  for (let turn = 0; turn < turnsAtMost && Math.abs(await stillToScroll()) > 1; turn++) {
+  if (Math.abs(await stillToScroll()) > 1) {
     await points();
     await turns(page, Math.round(await stillToScroll()), stillToScroll);
   }
@@ -36,4 +29,4 @@ const away = async (page: Page, {points, stillToScroll}: Wheel): Promise<void> =
   if (Math.abs(short) > 1) throw new Error(`the wheel stops ${short}px short`);
 };
 
-export const wheel = {away, documentDown, towardTheTop};
+export const wheel = {away, documentDown, toTheTop};

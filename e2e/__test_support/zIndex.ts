@@ -16,10 +16,6 @@ export const zIndexTab = (page: Page) => {
   const dismisses = (banner: Locator): Promise<void> => banner.getByRole('button', {name: /^dismiss /}).click();
   return {
     partLink,
-    // after content above the view changes size, WebKit can hold its scroll-anchoring correction until the next mouse
-    // hit-test, so the page moves under a press and the click goes to the list around the link; a key press is not
-    // hit-tested
-    followsThePartLinkByKeyboard: (name: string): Promise<void> => partLink(name).press('Enter'),
     partTitle: demosPage(page).partTitle,
     saysPart: (part: number): Locator => page.getByText(`Z-index · part ${part} of 8`, {exact: true}),
     exhibit: demosPage(page).section,
