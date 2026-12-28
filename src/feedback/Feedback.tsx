@@ -1,4 +1,4 @@
-import {FC, KeyboardEvent, ReactNode, MouseEvent, SubmitEvent, useContext} from 'react';
+import {FC, KeyboardEvent, ReactNode, SubmitEvent, useContext} from 'react';
 import {useHref, useLocation, useMatch} from 'react-router';
 import * as schema from 'schemawax';
 import {empty, is, maybe, not} from '@ryandur/sand';
@@ -14,7 +14,7 @@ import {feedbackChange} from './feedbackChange';
 import type {Sending} from './feedbackDraft';
 import {drafting} from './drafting';
 import {classes} from '@components';
-import {Modal} from '@components/Modal';
+import {Modal, ModalOpener} from '@components/Modal';
 import './Feedback.css';
 
 const feedbackDialogId = 'feedback';
@@ -73,8 +73,7 @@ export const Feedback: FC = () => {
   // the discussions on GitHub are titled with each museum's address from before its name became gallery-tab
   const pageThread = maybe(onTheGallery ? museum : undefined).map(museumShown => `${threadPath}?tab=${museumShown}`).orElse(pathname);
 
-  const opening = (event: MouseEvent<HTMLButtonElement>) => {
-    event.currentTarget.focus();
+  const opening = () => {
     const here = {key: pageThread, name: pageName};
     dispatch(feedbackChange.opened({key: pageThread}));
     github.threadFor({endpoint: feedbackEndpoint, token: feedbackToken}, here)
@@ -101,9 +100,9 @@ export const Feedback: FC = () => {
 
   return <>
     <p className={classes.of('feedback-item', 'field', not(hydrated) && 'gap-filled')}>
-      <button type="button" command="show-modal" commandfor={hydrated ? feedbackDialogId : undefined}
+      <ModalOpener commandfor={hydrated ? feedbackDialogId : undefined}
         className="feedback-open path rail-aside bold attentive field borderless reachable"
-        inert={not(hydrated)} onClick={opening}>Feedback</button>
+        inert={not(hydrated)} onClick={opening}>Feedback</ModalOpener>
       <output className="feedback-sent caption"><SentNoteLink/></output>
     </p>
     {hydrated && <Modal key={pageThread} id={feedbackDialogId} aria-labelledby="feedback-title" className="feedback-dialog backdrop veiled ink">

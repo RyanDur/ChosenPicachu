@@ -9,6 +9,8 @@ const account = (page: Page, player = 'Ryan_D'): Locator => page.getByRole('butt
 
 const signOutButton = (page: Page): Locator => page.getByRole('button', {name: 'Sign out', exact: true});
 
+const dialog = (page: Page): Locator => page.getByRole('dialog', {name: 'Sign in'});
+
 const goesOn = (page: Page): Promise<void> => page.getByRole('button', {name: 'Continue with Lichess'}).click();
 
 const goesToLichess = async (page: Page, {keep}: Choice = {keep: false}): Promise<void> => {
@@ -39,7 +41,8 @@ export const playerSeat = {
   openerInTheHeader: (page: Page): Locator => page.getByRole('banner').getByRole('button', {name: 'Sign in'}),
   account,
   signOutButton,
-  dialog: (page: Page): Locator => page.getByRole('dialog', {name: 'Sign in'}),
+  dialog,
+  cancels: (page: Page): Promise<void> => dialog(page).getByRole('button', {name: 'Cancel', exact: true}).click(),
   goesOn,
   signsIn,
   signsOut
