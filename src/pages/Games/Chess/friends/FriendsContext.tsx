@@ -40,7 +40,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const {isShown, page: pageAsked, search: written} = useFriendsAsked();
   const isPhone = useIsPhone();
   const {keep, without} = useDecodedSearchParams(chessPlaces.friendsParams);
-  const player = signedInAs().orElse('');
+  const player = signedInAs().orElse(undefined);
   const [held, dispatch] = useReducer(friendsKnown.reduce, friendsKnown.atFirst(player));
   const known = friendsKnown.about(held, player);
   const listed = friendsKnown.listedIn(known);

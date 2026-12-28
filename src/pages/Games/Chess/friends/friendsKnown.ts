@@ -43,7 +43,7 @@ export type Question = 'whoIsOnline' | 'ratings' | 'lastPlayed';
 type SearchField = {readonly visit: string; readonly unwritten?: string; readonly writing?: string};
 
 export type FriendsKnown = {
-  readonly player: string;
+  readonly player?: string;
   readonly listing: Listing;
   readonly lastPlayed: ReadonlyMap<string, LastPlayed>;
   readonly whyStopped: Maybe<WhyStopped>;
@@ -79,7 +79,7 @@ export type Change =
   | {readonly type: 'searchWritten'; readonly search: string}
   | {readonly type: 'tabLeft'};
 
-export type FriendsChange = {readonly player: string; readonly change: Change};
+export type FriendsChange = {readonly player?: string; readonly change: Change};
 
 const nobody: FriendsListed = {friends: [], isWhole: false};
 
@@ -94,19 +94,22 @@ const nothingSearched = (): Pick<
   FriendsKnown, 'finding' | 'rated' | 'whyNotRated' | 'following' | 'timesFollowed'
 > => ({finding: nothing(), rated: new Map(), whyNotRated: nothing(), following: nobodyFollowed, timesFollowed: 0});
 
-const atFirst = (player: string): FriendsKnown => ({
+const atFirst = (player?: string): FriendsKnown => ({
   player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing(), unanswered: [],
   searchField: {visit: ''},
   ...nobodySeen(), ...nothingSearched()
 });
 
-const about = (held: FriendsKnown, player: string): FriendsKnown =>
+const about = (held: FriendsKnown, player?: string): FriendsKnown =>
   held.player === player ? held : atFirst(player);
 
 const inSmallLetters = (words: string): string => words.toLowerCase();
 
 const isNamed = (name: string) => (other: {readonly name: string}): boolean =>
   lichessIds.of(other.name) === lichessIds.of(name);
+
+const isThePlayer = ({player}: FriendsKnown, name: string): boolean =>
+  maybe(player).map(signedIn => isNamed(signedIn)({name})).orElse(false);
 
 const withTheNewFriend = (known: FriendsKnown, name: string): FriendsKnown => {
   const friend: Friend = maybe(known.rated.get(name)).orElse({name, rapid: 'notKnown'});
@@ -199,16 +202,16 @@ const namesFound = (known: FriendsKnown, search: string): readonly string[] => f
 const notFollowedYet = (known: FriendsKnown, search: string): readonly Friend[] => {
   const {friends} = listedIn(known);
   return namesFound(known, search)
-    .filter(name => not(friends.some(isNamed(name))) && not(isNamed(name)({name: known.player})))
+    .filter(name => not(friends.some(isNamed(name))) && not(isThePlayer(known, name)))
     .map((name): Friend => maybe(known.rated.get(name)).orElse({name, rapid: 'notKnown'}));
 };
 
 const foundThePlayer = (known: FriendsKnown, search: string): boolean =>
-  namesFound(known, search).some(name => isNamed(known.player)({name}));
+  namesFound(known, search).some(name => isThePlayer(known, name));
 
 const onlyFoundThePlayer = (known: FriendsKnown, search: string): boolean => {
   const names = namesFound(known, search);
-  return has(names) && names.every(name => isNamed(known.player)({name}));
+  return has(names) && names.every(name => isThePlayer(known, name));
 };
 
 const ratingOf = (known: FriendsKnown, name: string): Friend => maybe(known.rated.get(name))
@@ -249,7 +252,7 @@ export const friendsKnown = {
   yetToRate,
   nextToAskAbout,
   yetToSee,
-  told: (player: string, friendChange: Change): FriendsChange => ({player, change: friendChange}),
+  told: (player: FriendsKnown['player'], friendChange: Change): FriendsChange => ({player, change: friendChange}),
   asked: change('asked'),
   listed: change('listed'),
   notListed: change('notListed'),
