@@ -3,8 +3,8 @@ import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/partsPanel';
 import {tablesDemo} from './__test_support';
 
-test.describe('a reader of the parts panel', {tag: '@iPhone'}, () => {
-  test('folds the parts list away, and the parts count and Show parts stay', async ({page}) => {
+test.describe('a reader of the parts panel', () => {
+  test('folds the parts list away, and the parts count and Show parts stay', {tag: '@iPhone'}, async ({page}) => {
     const panel = partsPanel(page);
     await panel.openTheSketch();
 
@@ -15,7 +15,7 @@ test.describe('a reader of the parts panel', {tag: '@iPhone'}, () => {
     await expect(panel.showParts).toBeVisible();
   });
 
-  test('brings the parts list back with the part it is on marked', async ({page}) => {
+  test('brings the parts list back with the part it is on marked', {tag: '@iPhone'}, async ({page}) => {
     const panel = partsPanel(page);
     await panel.openTheSketch();
     await panel.hideTheParts();
@@ -26,7 +26,7 @@ test.describe('a reader of the parts panel', {tag: '@iPhone'}, () => {
     await expect(tablesDemo(page).partLink('Sketch a design from the need')).toHaveAttribute('aria-current', 'page');
   });
 
-  test('finds the parts list still folded on the next part and again after Back', {tag: '@desktop'}, async ({page}) => {
+  test('finds the parts list still folded on the next part and again after Back', {tag: ['@iPhone', '@desktop']}, async ({page}) => {
     const panel = partsPanel(page);
     await panel.openTheSketch();
     await panel.hideTheParts();
@@ -44,7 +44,7 @@ test.describe('a reader of the parts panel', {tag: '@iPhone'}, () => {
     await expect(panel.parts).toBeHidden();
   });
 
-  test('folds the parts away on the tab’s own page, and the parts count and Show parts stay', async ({page}) => {
+  test('folds the parts away on the tab’s own page, and the parts count and Show parts stay', {tag: '@iPhone'}, async ({page}) => {
     const panel = partsPanel(page);
     await panel.openTheTab();
 
@@ -55,7 +55,7 @@ test.describe('a reader of the parts panel', {tag: '@iPhone'}, () => {
     await expect(panel.showParts).toBeVisible();
   });
 
-  test('opens a shared link with the parts hidden, and brings them back with Show parts', {tag: '@desktop'}, async ({page}) => {
+  test('opens a shared link with the parts hidden, and brings them back with Show parts', {tag: ['@iPhone', '@desktop']}, async ({page}) => {
     const panel = partsPanel(page);
     await panel.openTheTab('demos/tables/?demos-parts=hidden');
 
@@ -64,7 +64,7 @@ test.describe('a reader of the parts panel', {tag: '@iPhone'}, () => {
     await expect(panel.parts).toBeVisible();
   });
 
-  test('finds the parts still hidden on the tab’s own page after hiding them on a part, and again after Back', async ({page}) => {
+  test('finds the parts still hidden on the tab’s own page after hiding them on a part, and again after Back', {tag: '@iPhone'}, async ({page}) => {
     const panel = partsPanel(page);
     await panel.openTheSketch();
     await panel.hideTheParts();
@@ -80,7 +80,7 @@ test.describe('a reader of the parts panel', {tag: '@iPhone'}, () => {
     await expect(panel.parts).toBeHidden();
   });
 
-  test('keeps the world dial on the page when the parts hide', async ({page}) => {
+  test('keeps the world dial on the page when the parts hide', {tag: '@iPhone'}, async ({page}) => {
     const panel = partsPanel(page);
     await panel.openTheTab('demos/tables/the-still-table/');
 
