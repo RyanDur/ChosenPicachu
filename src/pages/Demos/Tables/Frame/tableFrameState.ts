@@ -19,9 +19,9 @@ const reduce = reducers.from<TableFrameState, TableFrameChange>({
   gaveUpWaiting: (state, {body}): TableFrameState => body === state.body ? {...state, waitingForTheFrame: false} : state
 });
 
-type TableFrameModule = {
+type TableFrameStateModule = {
   initial: TableFrameState;
   reduce: (state: TableFrameState, change: TableFrameChange) => TableFrameState;
 };
 
-export const tableFrame: TableFrameModule = {initial, reduce};
+export const tableFrameState: TableFrameStateModule = {initial, reduce};

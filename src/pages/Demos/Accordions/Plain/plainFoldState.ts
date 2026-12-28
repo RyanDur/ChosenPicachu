@@ -15,9 +15,9 @@ const reduce = reducers.from<PlainFoldState, PlainFoldChange>({
   grown: (state, {height}): PlainFoldState => ({...state, height})
 });
 
-type PlainFoldModule = {
+type PlainFoldStateModule = {
   initial: PlainFoldState;
   reduce: (state: PlainFoldState, change: PlainFoldChange) => PlainFoldState;
 };
 
-export const plainFold: PlainFoldModule = {initial, reduce};
+export const plainFoldState: PlainFoldStateModule = {initial, reduce};

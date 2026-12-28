@@ -1,6 +1,6 @@
 import {Line, lines} from '../Recipe';
 import {RaisedCard} from '../ReaderSettings';
-import {Card} from './pile-lines';
+import {Card} from './pileOrder';
 import {Step} from './usePile';
 
 const names: Record<RaisedCard, string> = {none: 'None', first: 'First', second: 'Second', third: 'Third'};

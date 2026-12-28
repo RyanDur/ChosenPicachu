@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {InkedLines, writtenForThisPage} from '../Recipe';
-import {Card, Way} from './pile-lines';
+import {Card, Way} from './pileOrder';
 import {pileCode} from './pile-code';
 import {usePile} from './usePile';
 import {pileSteps} from './pile-steps';

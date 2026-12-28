@@ -4,13 +4,13 @@ import {classes} from '@components';
 import {useEnvironment} from '@environment';
 import {usePage} from '@page/thePage';
 import {bannerChange, useBannerDispatch} from '@banners';
-import {tableFrame} from './table-frame';
+import {tableFrameState} from './tableFrameState';
 import {TableFrameSource} from './table-frame-source';
 import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import {useFramedTableTold} from './useFramedTableTold';
 import {FrameStood} from './frame-stood';
 import {frameHeardChange} from './frame-heard-change';
-import {tableTold} from '../table-told';
+import {toldByTheTable} from '../toldByTheTable';
 import {rowsToldMessage} from '../rowsToldMessage';
 import {choicesMessage, Chose} from '../choicesMessage';
 import {chosenColumns, ColumnsChosen} from '../chosenColumns';
@@ -56,7 +56,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
   const [{frameMarkup, frame, body, height, waitingForTheFrame}, dispatch] =
-    useReducer(tableFrame.reduce, tableFrame.initial);
+    useReducer(tableFrameState.reduce, tableFrameState.initial);
 
   useEffect(() => assembled({tradeFeed, tradeHistory, tradeProduct})
     .onSuccess(frameMarkup => dispatch(tableFrameChange.assembled({frameMarkup})))
@@ -84,7 +84,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
-        tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told({told})));
+        toldByTheTable.heard(data).map(told => dispatchHeard(frameHeardChange.told({told})));
         rowsToldMessage.heard(data).map(told => dispatchHeard(frameHeardChange.rowsTold({told})));
         columnsMovedMessage.heard(data).map(columns => keepFramedLanding(columnOrder.readKnown(columns)));
         rowsMovedMessage.heard(data).map(rows => keepFramedRows(rowOrder.readKnown(rows)));

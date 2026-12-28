@@ -4,7 +4,7 @@ import {useHydrated} from '@components';
 import * as schema from 'schemawax';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {RaisedCard} from '../ReaderSettings';
-import {Card, CardLines, pileLines, Way} from './pile-lines';
+import {Card, CardLines, pileOrder, Way} from './pileOrder';
 import {raisedCardChoice} from './raised-card-choice';
 
 export type Step = 'block' | 'inline' | 'overlap' | 'z-index';
@@ -33,7 +33,7 @@ export const usePile = (): Pile => {
     },
     raisedCardChoice.defaults);
   const step = pile ?? (chosen === 'none' ? 'block' : 'z-index');
-  const cardLines = pileLines.of(written);
+  const cardLines = pileOrder.of(written);
   const {state} = useLocation();
   const hydrated = useHydrated();
   return {
@@ -49,11 +49,11 @@ export const usePile = (): Pile => {
     },
     raise: card => keep({'demos-pile': 'z-index', 'demos-raised': card}),
     moveLine: (card, way) => {
-      const reordered = pileLines.moved(cardLines, card, way);
+      const reordered = pileOrder.moved(cardLines, card, way);
       const moved = {state: {moved: card}};
-      if (pileLines.written(reordered) === pileLines.written(pileLines.inCode)) {
+      if (pileOrder.written(reordered) === pileOrder.written(pileOrder.inCode)) {
         keep({}, {...moved, without: ['demos-lines']});
-      } else keep({'demos-lines': pileLines.written(reordered)}, moved);
+      } else keep({'demos-lines': pileOrder.written(reordered)}, moved);
     }
   };
 };

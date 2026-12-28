@@ -3,7 +3,7 @@ import {classes} from '@components';
 import {AccordionProps} from './accordion-props';
 import {MeasuredPanel} from './MeasuredPanel';
 import {foldChange} from './fold-change';
-import {openFolds} from './open-folds';
+import {foldRules} from './foldRules';
 import {OpenFolds} from './OpenFolds';
 import './Accordions.css';
 import './OldWayMotion.css';
@@ -14,7 +14,7 @@ export const ExclusiveMeasuredAccordion: FC<AccordionProps> = ({
   className,
   folds
 }) => {
-  const [open, dispatch] = useReducer(openFolds.oneAtATime, []);
+  const [open, dispatch] = useReducer(foldRules.oneAtATime, []);
   return <OpenFolds.Provider value={open}>
     <section className={classes.of('exclusive-accordion', className)}>
       <fieldset>

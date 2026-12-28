@@ -11,14 +11,14 @@ const namesEveryCardOnce = (named: string[]): named is Card[] =>
 
 const offsetOf: Record<Way, number> = {up: -1, down: 1};
 
-type PileLines = {
+type PileOrder = {
   inCode: CardLines;
   of: (written?: string) => CardLines;
   written: (cardLines: CardLines) => string;
   moved: (cardLines: CardLines, card: Card, way: Way) => CardLines;
 };
 
-export const pileLines: PileLines = {
+export const pileOrder: PileOrder = {
   inCode,
   of: (written = '') => {
     const named = written.split(',');

@@ -1,7 +1,7 @@
 import {FC, useEffect, useReducer} from 'react';
 import {asyncResult, has, maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
-import {plainFold} from './plain-fold';
+import {plainFoldState} from './plainFoldState';
 import {PlainFoldChange, plainFoldChange} from './plain-fold-change';
 import './PlainFold.css';
 
@@ -14,7 +14,7 @@ const measured = (body: HTMLElement, dispatch: (change: PlainFoldChange) => void
 
 export const PlainFold: FC = () => {
   const dispatchBanner = useBannerDispatch();
-  const [{foldMarkup, body, height}, dispatch] = useReducer(plainFold.reduce, plainFold.initial);
+  const [{foldMarkup, body, height}, dispatch] = useReducer(plainFoldState.reduce, plainFoldState.initial);
 
   useEffect(() => asyncResult(import('./assemble'))
     .onSuccess(({foldAssembly}) => dispatch(plainFoldChange.assembled({foldMarkup: foldAssembly.markup()})))

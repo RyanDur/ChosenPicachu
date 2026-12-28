@@ -3,7 +3,7 @@ import {classes} from '@components';
 import {AccordionProps} from './accordion-props';
 import {MeasuredPanel} from './MeasuredPanel';
 import {Closed, foldChange, Opened} from './fold-change';
-import {openFolds} from './open-folds';
+import {foldRules} from './foldRules';
 import {OpenFolds} from './OpenFolds';
 import './Accordions.css';
 import './OldWayMotion.css';
@@ -17,7 +17,7 @@ export const InclusiveMeasuredAccordion: FC<AccordionProps> = ({
   className,
   folds
 }) => {
-  const [open, dispatch] = useReducer(openFolds.together, []);
+  const [open, dispatch] = useReducer(foldRules.together, []);
   return <OpenFolds.Provider value={open}>
     <section className={classes.of('inclusive-accordion', className)}>
       <fieldset>

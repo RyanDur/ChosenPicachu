@@ -3,7 +3,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {carve, exhibitSteps, Line, lines, Snippet} from '../Recipe';
 import {inOrder, RaisedCard} from '../ReaderSettings';
-import {Card, CardLines} from './pile-lines';
+import {Card, CardLines} from './pileOrder';
 import {pileCode} from './pile-code';
 import {PileLines} from './PileLines';
 import {Step, usePile} from './usePile';
