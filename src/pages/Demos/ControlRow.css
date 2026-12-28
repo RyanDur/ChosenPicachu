@@ -4,7 +4,7 @@
   align-items: last baseline;
   gap: var(--base);
 
-  .control-row-legend {
+  > .drawn-legend {
     margin-block-end: var(--base-x-0_75);
   }
 }

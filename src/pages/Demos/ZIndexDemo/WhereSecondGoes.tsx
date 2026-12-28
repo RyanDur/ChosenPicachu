@@ -145,12 +145,18 @@ export const WhereSecondGoes: FC = () => {
   return <Exhibit name="Where Second goes">
     <figure className="where-second-goes code-beside-window field">
       <p className="caption uppercase" aria-hidden="true">Second’s position is</p>
-      <PillGlider label="Second’s position is" name="second-position" choices={positionChoices}
-        chosen={chosenPosition} onChosen={next => change({chosenPosition: next})}/>
+      <fieldset>
+        <legend className="off-screen">Second’s position is</legend>
+        <PillGlider name="second-position" choices={positionChoices}
+          chosen={chosenPosition} onChosen={next => change({chosenPosition: next})}/>
+      </fieldset>
       {chosenPosition === 'absolute' && <>
         <p className="caption uppercase" aria-hidden="true">And its parent is</p>
-        <PillGlider label="And its parent is" name="parent-position" choices={parentPositionChoices}
-          chosen={chosenParentPosition} onChosen={next => change({chosenParentPosition: next})}/>
+        <fieldset>
+          <legend className="off-screen">And its parent is</legend>
+          <PillGlider name="parent-position" choices={parentPositionChoices}
+            chosen={chosenParentPosition} onChosen={next => change({chosenParentPosition: next})}/>
+        </fieldset>
       </>}
       <p className="paragraph">{words.story}</p>
       <dl className="where-we-meet-it">

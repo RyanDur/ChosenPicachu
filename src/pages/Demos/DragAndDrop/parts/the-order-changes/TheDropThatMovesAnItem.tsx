@@ -105,7 +105,10 @@ export const TheDropThatMovesAnItem: FC = () => {
       <p className="paragraph">The order is an array in our script, and the list is drawn from it. Moving a name in
         the array redraws the list in the new order.</p>
       <p className="caption uppercase" aria-hidden="true">The drop</p>
-      <PillGlider label="The drop" name="the-drop" choices={choices} chosen={drop} onChosen={choose}/>
+      <fieldset>
+        <legend className="off-screen">The drop</legend>
+        <PillGlider name="the-drop" choices={choices} chosen={drop} onChosen={choose}/>
+      </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[drop]}>
         <ThreeItemsContext><ThreeItemsWindow/></ThreeItemsContext>
       </ThreeItemsBehavior.Provider>

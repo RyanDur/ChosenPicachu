@@ -58,7 +58,10 @@ export const TheItemThatLifts: FC = () => {
         browser’s drag answers only a pointer, so the list this course builds adds its own keys, in <DemoLink
         to={keyboardPart.address}>part {dragSortBook.ordinalOf(keyboardPart)}</DemoLink>.</p>
       <p className="caption uppercase" aria-hidden="true">Each item is</p>
-      <PillGlider label="Each item is" name="each-item" choices={choices} chosen={kindOfItem} onChosen={choose}/>
+      <fieldset>
+        <legend className="off-screen">Each item is</legend>
+        <PillGlider name="each-item" choices={choices} chosen={kindOfItem} onChosen={choose}/>
+      </fieldset>
       <figure className="little-window card hairline-outline rounded-corners">
         <figcaption className="little-bar caption uppercase field hairline-rule-below">
           The window · press an item and pull</figcaption>

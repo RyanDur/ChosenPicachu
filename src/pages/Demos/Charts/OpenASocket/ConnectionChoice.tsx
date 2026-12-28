@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {LegendLook, PillGlider} from '@components/PillGlider';
+import {PillGlider} from '@components/PillGlider';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {useControls} from '../../Controls';
 import {littleButtonLook} from '@pages/Demos/littleButtonLook';
@@ -17,16 +17,16 @@ export const ConnectionChoice: FC = () => {
   const waiting = not(useHydrated());
   return <fieldset className={controlRowLook}>
     <legend className="off-screen">the socket</legend>
-    <LegendLook.Provider value="caption uppercase">
-      <PillGlider label="The connection"
-        name="connection"
+    <fieldset>
+      <legend className="drawn-legend">The connection</legend>
+      <PillGlider name="connection"
         choices={[
           {words: 'open', value: 'open'},
           {words: 'closed', value: 'closed'}
         ]}
         chosen={connection}
         onChosen={next => change({connection: next})}/>
-    </LegendLook.Provider>
+    </fieldset>
     <DemoButton type="button" onClick={() => dispatch(feed.messageBrought({connection, checksWritten}))} disabled={waiting}
       className={littleButtonLook}>bring the next
       message</DemoButton>

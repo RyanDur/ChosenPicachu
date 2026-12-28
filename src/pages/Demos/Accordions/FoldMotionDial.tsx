@@ -22,11 +22,13 @@ const lessMotion = 'If your system asks for less motion, every fold here opens a
 export const FoldMotionDial: FC = () => {
   const {foldMotion, change} = useControls();
   return <li className={dialRowLook}>
-    <PillGlider label="fold motion"
-      name="fold-motion"
-      choices={foldMotions}
-      chosen={foldMotion}
-      onChosen={next => change({foldMotion: next})}/>
+    <fieldset className="dial">
+      <legend className="drawn-legend">fold motion</legend>
+      <PillGlider name="fold-motion"
+        choices={foldMotions}
+        chosen={foldMotion}
+        onChosen={next => change({foldMotion: next})}/>
+    </fieldset>
     <output className="reading paragraph">
       <span className="when-motion-allowed">{motions[foldMotion]}</span> <span className="when-less-motion">
         {lessMotion}</span>

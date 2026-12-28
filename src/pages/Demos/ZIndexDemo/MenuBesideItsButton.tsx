@@ -96,7 +96,10 @@ export const MenuBesideItsButton: FC = () => {
       <p className="paragraph">An anchor does that. An anchor is a box that another box places itself against. We name
         the button as the anchor, and the list follows it.</p>
       <p className="caption uppercase" aria-hidden="true">Build the menu</p>
-      <PillGlider label="Build the menu" name="menu" choices={numberedSteps} chosen={step} onChosen={choose}/>
+      <fieldset>
+        <legend className="off-screen">Build the menu</legend>
+        <PillGlider name="menu" choices={numberedSteps} chosen={step} onChosen={choose}/>
+      </fieldset>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">{windowCaption}</p>
         <section className="little-view">

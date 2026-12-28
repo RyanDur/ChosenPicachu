@@ -73,7 +73,10 @@ export const ThePile: FC = () => {
   return <Exhibit name="The pile">
     <figure className="the-pile code-beside-drawing field">
       <p className="caption uppercase" aria-hidden="true">Step</p>
-      <PillGlider label="Step" name="pile" choices={steps} chosen={step} onChosen={chooseStep}/>
+      <fieldset>
+        <legend className="off-screen">Step</legend>
+        <PillGlider name="pile" choices={steps} chosen={step} onChosen={chooseStep}/>
+      </fieldset>
       <p className="paragraph">{stories[step]}</p>
       <section className="beside">
         <PileLines/>
@@ -108,8 +111,11 @@ export const ThePile: FC = () => {
         </section>}
       {step === 'z-index' && <>
         <p className="caption uppercase" aria-hidden="true">Give a z-index to</p>
-        <PillGlider label="Give a z-index to" name="pile-raised" choices={cardsToRaise} chosen={chosen}
-          onChosen={raise}/>
+        <fieldset>
+          <legend className="off-screen">Give a z-index to</legend>
+          <PillGlider name="pile-raised" choices={cardsToRaise} chosen={chosen}
+            onChosen={raise}/>
+        </fieldset>
       </>}
     </figure>
     <p className="paragraph"><strong className="bold">The pile.</strong> Four steps: block, inline, overlap, then a

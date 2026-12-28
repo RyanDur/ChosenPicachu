@@ -4,12 +4,14 @@ import {useControls} from '../../Controls';
 
 export const WorldGlider: FC = () => {
   const {world, change} = useControls();
-  return <PillGlider label="world"
-    name="table-world"
-    choices={[
-      {words: 'React', value: 'react'},
-      {words: 'Vanilla', value: 'vanilla'}
-    ]}
-    chosen={world}
-    onChosen={next => change({world: next})}/>;
+  return <fieldset>
+    <legend className="off-screen">world</legend>
+    <PillGlider name="table-world"
+      choices={[
+        {words: 'React', value: 'react'},
+        {words: 'Vanilla', value: 'vanilla'}
+      ]}
+      chosen={world}
+      onChosen={next => change({world: next})}/>
+  </fieldset>;
 };

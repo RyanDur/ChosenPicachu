@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
+import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
@@ -157,12 +157,16 @@ export const TheNeighborThatSlides: FC = () => {
       <p className="paragraph">Where it starts is a number of places away, such as 1, -1 or -2, kept in a custom
         property, a value the style sheet can read. <code className="monospaced">--base</code> is the gap between two
         items.</p>
-      <LegendLook.Provider value="caption uppercase">
-        <PillGlider label="The list makes room" name="makes-room" choices={makingRoomChoices} chosen={room}
+      <fieldset className="choice">
+        <legend className="drawn-legend">The list makes room</legend>
+        <PillGlider name="makes-room" choices={makingRoomChoices} chosen={room}
           onChosen={chooseRoom}/>
-        <PillGlider label="An item that changes place" name="changes-place" choices={choices} chosen={howItMoves}
+      </fieldset>
+      <fieldset className="choice">
+        <legend className="drawn-legend">An item that changes place</legend>
+        <PillGlider name="changes-place" choices={choices} chosen={howItMoves}
           onChosen={choose}/>
-      </LegendLook.Provider>
+      </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[room][howItMoves]}><ThreeItemsContext>
         <ThreeItemsWindow/>
         <Snippet label="CSS" lines={styles[howItMoves]}/>

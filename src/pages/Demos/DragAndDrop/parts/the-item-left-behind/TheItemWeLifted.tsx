@@ -90,8 +90,11 @@ export const TheItemWeLifted: FC = () => {
       <p className="paragraph">That leaves a choice. The item can stay as it is, so nothing vanishes while we decide
         where to put it. Or it can fade, so we follow one item and not two.</p>
       <p className="caption uppercase" aria-hidden="true">The item we lifted</p>
-      <PillGlider label="The item we lifted" name="left-behind" choices={choices} chosen={whatItDoes}
-        onChosen={choose}/>
+      <fieldset>
+        <legend className="off-screen">The item we lifted</legend>
+        <PillGlider name="left-behind" choices={choices} chosen={whatItDoes}
+          onChosen={choose}/>
+      </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[whatItDoes]}><ThreeItemsContext>
         <ThreeItemsWindow/>
         <Snippet label="CSS" lines={styles[whatItDoes]}/>

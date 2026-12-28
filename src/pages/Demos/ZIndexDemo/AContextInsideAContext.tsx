@@ -74,7 +74,10 @@ export const AContextInsideAContext: FC = () => {
   return <Exhibit name="A context inside a context">
     <figure className="context-inside code-beside-drawing field">
       <p className="caption uppercase" aria-hidden="true">Step</p>
-      <PillGlider label="Step" name="nesting" choices={numberedSteps} chosen={step} onChosen={chooseStep}/>
+      <fieldset>
+        <legend className="off-screen">Step</legend>
+        <PillGlider name="nesting" choices={numberedSteps} chosen={step} onChosen={chooseStep}/>
+      </fieldset>
       <p className="paragraph">{story}</p>
       <section className="beside">
         <Snippet label="HTML" lines={markup} saysWritten/>

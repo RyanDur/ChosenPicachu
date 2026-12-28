@@ -24,7 +24,7 @@
   }
 }
 
-:root:has(.parts-head > .pill-glider) {
+:root:has(.parts-head > .chart-dial) {
   --parts-dial-rows: 1;
   --parts-dial-reach: calc(var(--base-x-5) * var(--parts-dial-rows));
   --parts-head-reach: calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--base-x-2) + var(--hairline-x-2));
@@ -99,7 +99,7 @@
   }
 }
 
-.parts-head > .pill-glider {
+.parts-head > .chart-dial {
   grid-row: 2;
   justify-self: start;
   margin-block: var(--base);
@@ -111,11 +111,11 @@
   }
 }
 
-.parts-panel > .pill-glider {
+.parts-panel > .chart-dial {
   margin-block-end: var(--base-x-3);
 }
 
-:is(.parts-head.parts-away, .parts-panel) > .pill-glider {
+:is(.parts-head.parts-away, .parts-panel) > .chart-dial {
   @media (width < 44em) {
     .pills {
       display: grid;
@@ -139,7 +139,7 @@
   position: sticky;
   inset-block-start: var(--parts-inset);
 
-  &:has(> .pill-glider) {
+  &:has(> .chart-dial) {
     @media (--few-words-wide), (width < 44em) and (--phone-sideways) {
       position: static;
     }
@@ -178,7 +178,7 @@
   display: none;
 }
 
-.parts-head:has(> .pill-glider) {
+.parts-head:has(> .chart-dial) {
   grid-template-rows: var(--parts-count-reach) auto;
 
   @media (width < 22em) {
@@ -204,7 +204,7 @@
   --bars-reach-start: calc(var(--frame-reach, 0px) + var(--tab-bar-stuck-reach) + var(--parts-head-reach));
 }
 
-:root:has(.parts-head.parts-away > .pill-glider) {
+:root:has(.parts-head.parts-away > .chart-dial) {
   @media (--few-words-wide), (width < 44em) and (--phone-sideways) {
     --bars-reach-start: var(--parts-inset);
   }
@@ -239,7 +239,7 @@
       inline-size: calc(100cqi * 7 / 21);
     }
 
-    & > .pill-glider > .pills {
+    & > .chart-dial > .pills {
       width: auto;
       display: grid;
       grid-template-columns: repeat(2, 1fr);

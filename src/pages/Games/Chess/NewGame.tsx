@@ -1,6 +1,5 @@
 import {FC, useId} from 'react';
-import {classes} from '@components';
-import {Choice, equalPillsLook, LegendLook, PillGlider} from '@components/PillGlider';
+import {Choice, PillGlider} from '@components/PillGlider';
 import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
 import {useChallenge} from './challenging';
@@ -59,18 +58,22 @@ export const NewGame: FC = () => {
     <BoardDiagram className={against === 'someoneHere'
       ? undefined
       : turnedBoard.withAtTheBottom(color === 'black' ? 'black' : 'white')}/>
-    <LegendLook.Provider value="caption">
-      <PillGlider className={classes.of(equalPillsLook, 'new-game-choice new-game-players')}
-        label="Players" name="players"
+    <fieldset className="new-game-choice new-game-players">
+      <legend className="new-game-caption caption">Players</legend>
+      <PillGlider name="players"
         choices={playersOffered} chosen={players} onChosen={choosing(forPlayers)}/>
-      <PillGlider className={classes.of(equalPillsLook, 'new-game-choice new-game-level')}
-        label="Computer level" name="level"
-        choices={levels} chosen={level} onChosen={atLevel} disabled={against !== 'computer'}/>
-      <PillGlider className={classes.of(equalPillsLook, 'new-game-choice new-game-color')}
-        label="You play" name="color"
-        choices={colors} chosen={color} onChosen={playing} disabled={against === 'someoneHere'}/>
-      <ClockChoice/>
-    </LegendLook.Provider>
+    </fieldset>
+    <fieldset className="new-game-choice new-game-level" disabled={against !== 'computer'}>
+      <legend className="new-game-caption caption">Computer level</legend>
+      <PillGlider name="level"
+        choices={levels} chosen={level} onChosen={atLevel}/>
+    </fieldset>
+    <fieldset className="new-game-choice new-game-color" disabled={against === 'someoneHere'}>
+      <legend className="new-game-caption caption">You play</legend>
+      <PillGlider name="color"
+        choices={colors} chosen={color} onChosen={playing}/>
+    </fieldset>
+    <ClockChoice/>
     <FriendField form={friendForm} onEntered={challengesThem}/>
     <p className="new-game-said paragraph muted-ink">
       <output>
