@@ -1,5 +1,6 @@
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
+import {heldClock} from '@__test_support/heldClock';
 import {siteLinks} from '@__test_support/siteLinks';
 import {TestApp} from '@__test_support/TestApp';
 import {
@@ -34,6 +35,8 @@ import {
   setupVAMAllArtResponse,
   galleryWall
 } from '@pages/Gallery/__test_support';
+
+const longerThanAReaderPauses = 2000;
 
 const firstPiece = aicArtResponse.data[0];
 const secondPiece = aicArtResponse.data[1];
@@ -305,13 +308,18 @@ describe('The gallery.', () => {
 
   test('words typed in the gallery settings stay unsent when the page loses focus', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => false}/>);
+    render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => false}/>);
     await galleryWall.framesAppear();
     await galleryPage.opensSettings();
 
+    const beforeTheWords = appAddress.shown();
+
     await galleryPage.typeInSettingsAndLeave('wat');
 
-    expect(appAddress.search()).not.toHaveTextContent('search');
+    await galleryPage.sendPageInSettings(2);
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=2(&|$)/));
+    await appAddress.back();
+    await waitFor(() => expect(appAddress.shown()).toBe(beforeTheWords));
   });
 
   test('a museum chosen in the gallery settings opens on its first page', async () => {
@@ -563,12 +571,40 @@ describe('The gallery.', () => {
     await galleryWall.framesAppear();
     await galleryPage.opensSettings();
     await galleryPage.typePageInSettings('2');
-    expect(appAddress.search()).not.toHaveTextContent('gallery-page');
 
     await galleryPage.leavesTheField();
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=2(&|$)/));
     expect(galleryPage.settings()).toBeInTheDocument();
+  });
+
+  test('a page typed in the gallery settings waits while the reader stays in the field', async () => {
+    heldClock.hold();
+    onTestFinished(() => void vi.useRealTimers());
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+    await galleryPage.typePageInSettings('2');
+
+    await heldClock.moves(longerThanAReaderPauses);
+
+    expect(appAddress.search()).not.toHaveTextContent('gallery-page');
+  });
+
+  test('a page typed in the gallery settings is not sent digit by digit', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+    const beforeThePage = appAddress.shown();
+
+    await galleryPage.typePageInSettings('12');
+
+    await galleryPage.leavesTheField();
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=12(&|$)/));
+    await appAddress.back();
+    await waitFor(() => expect(appAddress.shown()).toBe(beforeThePage));
   });
 
   test('a page sent with Enter in the gallery settings keeps the focus in the page field', async () => {
