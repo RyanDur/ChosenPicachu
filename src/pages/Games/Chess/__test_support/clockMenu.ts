@@ -1,21 +1,34 @@
-import {screen} from '@testing-library/react';
+import {has, not} from '@ryandur/sand';
+import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-
-// jsdom opens no popover, so the menu stays hidden here
-const inTheMenu = (role: string, name: string): HTMLElement => screen.getByRole(role, {name, hidden: true});
 
 const opener = (): Promise<HTMLElement> => screen.findByRole('button', {name: /^The clock: /});
 
+const menuIfOpen = (): HTMLElement | null => screen.queryByRole('region', {name: 'Clock'});
+
+const inTheMenu = (role: string, name: string): HTMLElement =>
+  within(screen.getByRole('region', {name: 'Clock'})).getByRole(role, {name});
+
+const opens = async (): Promise<void> => {
+  const shut = await opener();
+  if (not(has(menuIfOpen()))) await userEvent.click(shut);
+};
+
+const onceOpen = async (act: () => Promise<void>): Promise<void> => {
+  await opens();
+  await act();
+};
+
 const startingWithField = (): HTMLElement => inTheMenu('spinbutton', 'Each player starts with');
 
-const types = async (label: string, typed: string): Promise<void> => {
+const types = (label: string, typed: string): Promise<void> => onceOpen(async () => {
   const field = inTheMenu('spinbutton', label);
   await userEvent.clear(field);
   await userEvent.type(field, typed);
-};
+});
 
 const picks = (label: string, option: string): Promise<void> =>
-  userEvent.selectOptions(inTheMenu('combobox', label), option);
+  onceOpen(() => userEvent.selectOptions(inTheMenu('combobox', label), option));
 
 // a browser's own Back takes no focus from the field, and a button on the page would
 const goesBackWhileTyping = async (): Promise<void> => {
@@ -26,17 +39,16 @@ const goesBackWhileTyping = async (): Promise<void> => {
 
 export const clockMenu = {
   opener,
+  opens,
   title: (): HTMLElement => inTheMenu('heading', 'Clock'),
-  ofKind: async (kind: 'no clock' | 'whole game' | 'each move'): Promise<void> => {
-    await opener();
-    await userEvent.click(inTheMenu('radio', kind));
-  },
+  ofKind: (kind: 'no clock' | 'whole game' | 'each move'): Promise<void> =>
+    onceOpen(() => userEvent.click(inTheMenu('radio', kind))),
   startingWith: (typed: string): Promise<void> => types('Each player starts with', typed),
   startingWithField,
-  empties: (): Promise<void> => userEvent.clear(startingWithField()),
-  deletesADigit: (): Promise<void> => userEvent.type(startingWithField(), '{Backspace}'),
-  typesOn: (typed: string): Promise<void> => userEvent.type(startingWithField(), typed),
-  addsNothing: (): Promise<void> => userEvent.clear(inTheMenu('spinbutton', 'Added after each move')),
+  empties: (): Promise<void> => onceOpen(() => userEvent.clear(startingWithField())),
+  deletesADigit: (): Promise<void> => onceOpen(() => userEvent.type(startingWithField(), '{Backspace}')),
+  typesOn: (typed: string): Promise<void> => onceOpen(() => userEvent.type(startingWithField(), typed)),
+  addsNothing: (): Promise<void> => onceOpen(() => userEvent.clear(inTheMenu('spinbutton', 'Added after each move'))),
   goesBackWhileTyping,
   leavesTheField: (): Promise<void> => userEvent.tab(),
   startingWithSeconds: (seconds: string): Promise<void> => picks('Each player starts with', seconds),
