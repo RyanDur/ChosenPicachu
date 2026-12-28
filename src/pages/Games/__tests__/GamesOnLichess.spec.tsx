@@ -463,6 +463,23 @@ describe('a player’s games on Lichess', () => {
     expect(chessDashboard.hasNoBoards()).toBe(true);
   });
 
+  test('should be asked for once when another player signs in', async () => {
+    const browser = signIn.siteBrowser();
+    listedGames.areAt(lichess, {going: [listedGames.going()]});
+    opensTheDashboard(browser);
+    await firstCard();
+    signIn.signsOutInAnotherTab({browser});
+    await signIn.opener();
+    const sent = listedGames.areAt(lichess, {going: [listedGames.going({id: 'graces01'})]});
+
+    signIn.keptByAnotherTab({browser}, 'Grace', 'lio_another');
+
+    await firstCard();
+    expect(sent.map(({path, authorization}) => [path, authorization])).toEqual([
+      ['/api/account/playing', 'Bearer lio_another'], ['/api/games/user/Grace', 'Bearer lio_another']
+    ]);
+  });
+
   test('should end the sign-in, and say so, when Lichess no longer takes it', async () => {
     listedGames.areRefusedAt(lichess, 401);
 
