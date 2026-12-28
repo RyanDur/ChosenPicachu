@@ -10,7 +10,7 @@ const opensTheClock = async (page: Page): Promise<void> => {
 
 const timeInTheAddress = (page: Page) => new URL(page.url()).searchParams.get('games-time');
 
-test('a player who holds an arrow in the starting time reaches the most it takes', async ({page}) => {
+test('a player who holds an arrow in the starting time reaches the most it takes', {tag: ['@chromium', '@webkit']}, async ({page}) => {
   await opensTheClock(page);
 
   await chessDashboard.startingTime(page).focus();
