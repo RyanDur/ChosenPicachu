@@ -7,6 +7,7 @@ import {tableReducer} from '../reducer';
 import {tableState} from '../tableState';
 import {arrangements} from '../arrangement';
 import {tableReads} from '../reads';
+import {Report} from '../report';
 
 const noFloors = {};
 
@@ -568,5 +569,63 @@ describe('widths a link gives', () => {
       tableActions.widthsForgotten());
 
     expect(tableState.widthsOf(forgotten).isNothing).toBe(true);
+  });
+});
+
+describe('a held column carried onto an end of the table', () => {
+  const order = ['lookback', 'trades', 'buys', 'sells', 'change'];
+  const widths = {lookback: 60, trades: 80, buys: 80, sells: 80, change: 60};
+  const survey = {left: 0, top: 0, width: 360, height: 200, columnWidths: widths, rowHeights: {}};
+  const heldBuys = tableReducer(tableState.resting, tableActions.lifted({
+    carry: {type: 'column', held: 'buys'}, grab: {survey, stoodAt: 140, at: {x: 180, y: 10}}
+  }));
+  const landingOf = (state: typeof tableState.resting): readonly string[] =>
+    tableState.dragOfColumn(state, 'buys').mBind(tableState.landing).orElse([]);
+
+  test('lands beside the first column, which keeps its place', () => {
+    const carried = tableReducer(heldBuys, tableActions.columnMovedBeside({name: 'buys', neighbor: 'lookback', widths, order}));
+
+    expect(landingOf(carried)).toEqual(['lookback', 'buys', 'trades', 'sells', 'change']);
+  });
+
+  test('lands beside the last column, which keeps its place', () => {
+    const carried = tableReducer(heldBuys, tableActions.columnMovedBeside({name: 'buys', neighbor: 'change', widths, order}));
+
+    expect(landingOf(carried)).toEqual(['lookback', 'trades', 'sells', 'buys', 'change']);
+  });
+});
+
+describe('a held row carried past its neighbors', () => {
+  const standing = ['minute', 'hour', 'session'];
+  const heights = {minute: 40, hour: 40, session: 40};
+  const carry = {type: 'row' as const, held: 'session'};
+  const grab = {
+    survey: {left: 0, top: 0, width: 360, height: 120, columnWidths: {}, rowHeights: heights},
+    stoodAt: 80,
+    at: {x: 10, y: 100}
+  };
+
+  test('is reported once, where it is dropped, and not at each row it crosses', () => {
+    const store = tableStore();
+    const reported: Report[] = [];
+    store.subscribe((previous, current) => {
+      const {report} = current();
+      if (report && report !== previous.report) {
+        reported.push(report);
+      }
+    });
+    store.dispatch(tableActions.lifted({carry, grab}));
+
+    store.dispatch(tableActions.rowMovedBeside({row: 'session', label: 'session', neighbor: 'hour', heights, standing}));
+    store.dispatch(tableActions.rowMovedBeside({
+      row: 'session', label: 'session', neighbor: 'minute', heights, standing: ['minute', 'session', 'hour']
+    }));
+    store.dispatch(tableActions.dropped({
+      carry,
+      from: tableState.settlingFromSeat({x: 0, y: 0}),
+      landing: {name: 'session', order: ['session', 'minute', 'hour']}
+    }));
+
+    expect(reported).toEqual([{type: 'row', name: 'session', landedAt: 0, outOf: 3}]);
   });
 });

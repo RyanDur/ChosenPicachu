@@ -1,6 +1,8 @@
 import {maybe, not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {handOnThe} from '../../__test_support/aggregations';
+import {sortMenu} from '../../__test_support/sortMenu';
 
 type MenuChoice = 'ascending' | 'descending' | 'reset';
 
@@ -19,8 +21,6 @@ const header = (name: string): HTMLElement => within(table()).getByRole('columnh
 const wordsIn = (cell: HTMLElement): (string | null)[] =>
   within(cell).queryAllByText(/./, {ignore: 'button'}).map(({textContent}) => textContent);
 const grip = (lookback: string): HTMLElement => within(rowOf(lookback)).getByRole('button', {name: /move row/});
-const menuChoice = (column: string, choice: MenuChoice): HTMLElement =>
-  within(screen.getByLabelText(`sort ${column} by`)).getByRole('button', {name: choice, hidden: true});
 
 export const liveTable = {
   header,
@@ -41,8 +41,12 @@ export const liveTable = {
   columnsWithoutAResizeHandle: (): string[] => within(table()).getAllByRole('columnheader')
     .map(column => column.getAttribute('aria-label') ?? '')
     .filter(column => not(within(header(column)).queryByRole('button', {name: new RegExp(`resize ${column}`)}))),
-  menuChoice,
-  choose: async (column: string, choice: MenuChoice): Promise<void> => userEvent.click(menuChoice(column, choice)),
+  menuChoice: (column: string, choice: MenuChoice): Promise<HTMLElement> => sortMenu.choice(column, choice),
+  choose: async (column: string, choice: MenuChoice): Promise<void> => sortMenu.choose(column, choice),
+  pressSortToggle: async (column: string): Promise<void> =>
+    handOnThe(within(header(column)).getByRole('button', {name: `sort ${column}`})).press(),
+  pressSortChoice: async (column: string, choice: MenuChoice): Promise<void> =>
+    handOnThe(await sortMenu.choice(column, choice)).press(),
   focusColumn: (name: string): void => header(name).focus(),
   focusRow: (lookback: string): void => grip(lookback).focus(),
   press: async (...keys: string[]): Promise<void> => {

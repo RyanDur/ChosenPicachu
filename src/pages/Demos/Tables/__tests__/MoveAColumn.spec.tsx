@@ -254,3 +254,47 @@ describe('the table part 6 builds', () => {
     await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toBe('2 up'));
   });
 });
+
+describe('a column the reader holds in part 6', () => {
+  const firstOrder = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
+
+  test('should stay in its place when an arrow key is pressed', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn}/>);
+    await aggregations.arrived();
+    const hand = aggregations.handOn('trades');
+    await hand.press();
+
+    await aggregations.moveColumnByKey('trades', '{ArrowRight}');
+    await hand.letGo();
+
+    expect(aggregations.columns()).toEqual(firstOrder);
+    expect(appAddress.shown()).toBe(moveAColumn);
+  });
+
+  test('should keep an arrow key from moving any other column', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn}/>);
+    await aggregations.arrived();
+    const hand = aggregations.handOn('trades');
+    await hand.press();
+
+    await aggregations.moveColumnByKey('buys', '{ArrowRight}');
+    await hand.letGo();
+
+    expect(aggregations.columns()).toEqual(firstOrder);
+    expect(appAddress.shown()).toBe(moveAColumn);
+  });
+
+  test('should leave the address as it was when it is let go where it was pressed', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn}/>);
+    await aggregations.arrived();
+    const hand = aggregations.handOn('trades');
+    await hand.press();
+
+    await hand.letGo();
+
+    expect(appAddress.shown()).toBe(moveAColumn);
+  });
+});
