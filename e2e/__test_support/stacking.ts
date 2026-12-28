@@ -10,7 +10,6 @@ export const stackingPile = (page: Page) => {
   const expander = pile.getByRole('button', {name: 'Expand'});
   const drawn = (card: Card): Locator => pile.getByRole('listitem').filter({hasText: card});
   return {
-    expander,
     isOnTop: (card: Card) => (): Promise<boolean> =>
       drawingReads.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
     takesAPress: (card: Card) => (): Promise<boolean> =>

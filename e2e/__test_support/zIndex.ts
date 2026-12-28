@@ -17,7 +17,6 @@ export const zIndexTab = (page: Page) => {
     raiser,
     raisesABanner: (): Promise<void> => raiser.click(),
     storyNamed,
-    storyTitle,
     startingPlaceIn: (story: string): Locator =>
       storyNamed(story).getByRole('paragraph').filter({hasText: 'The distance to the starting place is'}),
     stepIn: (story: string, step: string): Locator => storyNamed(story).getByRole('listitem')

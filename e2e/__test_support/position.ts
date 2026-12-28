@@ -45,7 +45,6 @@ export const positionExhibit = (page: Page) => {
   return {
     chooses: (position: Position): Promise<void> =>
       shownOnceChosen(positionPills.pill(position), () => positionPills.choose(position)),
-    littlePage,
     choosesParent: (position: ParentPosition): Promise<void> =>
       shownOnceChosen(parentPills.pill(position), () => parentPills.choose(position)),
     spotOf,
