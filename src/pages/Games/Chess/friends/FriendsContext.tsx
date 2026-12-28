@@ -42,6 +42,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const {keep, without} = useDecodedSearchParams(chessPlaces.friendsParams);
   const player = signedInAs().orElse(undefined);
   const [held, dispatch] = useReducer(friendsKnown.reduce, friendsKnown.atFirst(player));
+  const tells = (change: Change): void => dispatch(friendsKnown.told(change, player));
   const known = friendsKnown.about(held, player);
   const listed = friendsKnown.listedIn(known);
   const mayRead = friendsPermission('follow:read') === 'given';
@@ -53,7 +54,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const {key: visit} = location;
   const settledAt = useSettledAt();
   const {searchField} = known;
-  if (searchField.visit !== visit) dispatch(friendsKnown.told(friendsKnown.addressChanged({visit, written}), player));
+  if (searchField.visit !== visit) tells(friendsKnown.addressChanged({visit, written}));
   const {unwritten} = searchField;
   const typed = maybe(unwritten).orElse(written);
   const search = typed.trim();
@@ -71,7 +72,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const next = isPhone ? '' : friendsKnown.nextToAskAbout(known, shown).orElse('');
 
   const heardBefore = (leaving: AbortSignal) => (change: Change): void => {
-    if (not(leaving.aborted)) dispatch(friendsKnown.told(change, player));
+    if (not(leaving.aborted)) tells(change);
   };
 
   const asksForTheList = useEffectEvent((leaving: AbortSignal): void => {
@@ -112,8 +113,6 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
       .onSuccess(rated => hears(friendsKnown.rated({rated})))
       .onFailure(why => hears(friendsKnown.notRated({why})));
   });
-
-  const tells = (change: Change): void => dispatch(friendsKnown.told(change, player));
 
   const follow = (name: string): void => {
     if (known.following.type === 'asking') return;
