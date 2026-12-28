@@ -13,11 +13,12 @@ export const rowMenu = {
   ifOpen: (name: string): HTMLElement | null => screen.queryByRole('list', {name: `Actions for ${name}, chosen`}),
   follow: async (name: string, action: string): Promise<void> =>
     userEvent.click(within(menuFor(await toggleFor(name))).getByRole('link', {name: action})),
-  firstToggle: async (): Promise<HTMLElement> => {
+  openTheFirst: async (): Promise<HTMLElement> => {
     const [first] = await screen.findAllByRole('button', {name: /^Actions for /});
+    await userEvent.click(first);
     return first;
   },
   actions: (toggle: HTMLElement): string[] =>
-    within(menuFor(toggle)).getAllByRole('link', {hidden: true}).map(link => computeAccessibleName(link)),
-  removal: (toggle: HTMLElement): HTMLElement => within(menuFor(toggle)).getByRole('button', {name: 'Remove', hidden: true})
+    within(menuFor(toggle)).getAllByRole('link').map(link => computeAccessibleName(link)),
+  removal: (toggle: HTMLElement): HTMLElement => within(menuFor(toggle)).getByRole('button', {name: 'Remove'})
 };

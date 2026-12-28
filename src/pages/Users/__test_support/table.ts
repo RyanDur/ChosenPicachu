@@ -15,8 +15,11 @@ const names = (): string[] => rows().map(row => within(row).getByRole('rowheader
 const worksFromHome = (row: HTMLElement): string =>
   maybe(['Yes', 'No'].find(answer => is(within(row).queryByRole('cell', {name: answer})))).orElse('');
 
-const actionOn = async (name: string, action: string, role: 'link' | 'button'): Promise<void> =>
-  userEvent.click(within(await rowOf(name)).getByRole(role, {name: action, hidden: true}));
+const actionOn = async (name: string, action: string, role: 'link' | 'button'): Promise<void> => {
+  const row = within(await rowOf(name));
+  await userEvent.click(row.getByRole('button', {name: `Actions for ${name}`}));
+  await userEvent.click(row.getByRole(role, {name: action}));
+};
 
 export const usersTable = {
   rowOf,
@@ -52,8 +55,9 @@ export const usersTable = {
   worksFromHomeColumn: (): string[] => rows().map(worksFromHome),
 
   sortWorksFromHome: async (direction: string): Promise<void> => {
+    await userEvent.click(within(table()).getByRole('button', {name: 'sort works-from-home'}));
     const menu = screen.getByLabelText('sort works-from-home by');
-    await userEvent.click(within(menu).getByRole('button', {name: direction, hidden: true}));
+    await userEvent.click(within(menu).getByRole('button', {name: direction}));
   },
 
   clone: (name: string): Promise<void> => actionOn(name, 'Clone', 'link'),
