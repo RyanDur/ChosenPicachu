@@ -135,6 +135,7 @@ test('a player in a small sideways window with the details hidden declines a dra
   await chessGame.hidesTheDetails(page);
   game.offersADraw();
   await expect(chessGame.offerToDeclineBesideTheBoard(page)).toBeInViewport({ratio: 0.99});
+  await expect(chessGame.offerToDeclineTheDraw(page)).toBeHidden();
 
   await chessGame.offerToDeclineBesideTheBoard(page).click();
 
