@@ -49,7 +49,6 @@
 }
 
 .card-pressable {
-  color: var(--ink);
   background: var(--card);
   border: var(--hairline) solid currentcolor;
   border-radius: var(--radius);

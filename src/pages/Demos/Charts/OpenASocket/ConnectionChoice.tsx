@@ -26,7 +26,7 @@ export const ConnectionChoice: FC = () => {
         onChosen={next => change({connection: next})}/>
     </fieldset>
     <DemoButton type="button" onClick={() => dispatch(feed.messageBrought({connection, checksWritten}))} disabled={waiting}
-      className="little-button button card-pressable attentive caption smoked-while-disabled">bring the next
+      className="little-button button card-pressable ink attentive caption smoked-while-disabled">bring the next
       message</DemoButton>
   </fieldset>;
 };
