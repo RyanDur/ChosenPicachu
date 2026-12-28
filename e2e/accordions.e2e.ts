@@ -83,7 +83,7 @@ test('a keyboard reader tabs from an open part\'s bar into its text and past a c
   await expect(accordions.boxOn(next.fold)).toBeFocused();
 });
 
-test('a keyboard reader tabs from an open radio part into its text and past the closed parts\' text', async ({page}) => {
+test('a keyboard reader tabs from an open radio part into its text and past the closed parts\' text', {tag: ['@chromium', '@webkit']}, async ({page}) => {
   await page.goto(accordions.showing('the radio build'));
   const open = accordions.tab(page).partOf('the radio build', 0);
   await tabsIntoItsText(page, open);

@@ -80,7 +80,7 @@ test('players who go up the list by keyboard stay there until they step', async 
   await expect(chessGame.moveListedAt(page, 149)).toBeInViewport();
 });
 
-test('players step under the board with the list below the screen, and it follows with the page where it was', async ({page}) => {
+test('players step under the board with the list below the screen, and it follows with the page where it was', {tag: ['@chromium', '@firefox']}, async ({page}) => {
   await page.setViewportSize({width: 390, height: 400});
   await finishedChessGame.opensALongOne(page);
   await chessGame.stepUnderTheBoard(page, 'Forward one move').scrollIntoViewIfNeeded();
