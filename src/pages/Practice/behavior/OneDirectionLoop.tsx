@@ -14,11 +14,11 @@ const shell: Box = {label: 'shell', x: 354, y: 90, width, height};
 export const OneDirectionLoop: FC = () =>
   <figure className="practice-drawing">
     <svg className="drawing center ink-filled" viewBox="0 0 480 220" width="480" height="220" aria-hidden="true">
-      <DrawnBox box={event} look="hollow drawn"/>
-      <DrawnBox box={reducer} look="hollow drawn"/>
-      <DrawnBox box={state} look="hollow drawn"/>
-      <DrawnBox box={page} look="hollow drawn"/>
-      <DrawnBox box={shell} look="hollow drawn dashed-drawn"/>
+      <DrawnBox box={event}/>
+      <DrawnBox box={reducer}/>
+      <DrawnBox box={state}/>
+      <DrawnBox box={page}/>
+      <g className="dashed-drawn"><DrawnBox box={shell}/></g>
       <DrawnArrow from={edges.rightMiddle(event)} to={edges.leftMiddle(reducer)}/>
       <DrawnArrow from={edges.bottomMiddle(reducer)} to={edges.topMiddle(state)}/>
       <DrawnArrow from={edges.leftMiddle(state)} to={edges.rightMiddle(page)}/>
