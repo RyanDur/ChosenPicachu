@@ -1,3 +1,4 @@
+import {ReactNode} from 'react';
 import {Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {Refused, Unanswered, useFollowedGame} from './Context';
 import {useKeptGames} from './kept';
@@ -24,7 +25,13 @@ const anothersSaid = 'That game is kept for the player who played it. Sign in as
 
 const signInFirst = 'Sign in to open that game.';
 
-export const useWhyNotOpened = () => {
+type WhyNotOpened = {
+  readonly waitsOnLichess: boolean;
+  readonly saysNotKept: () => boolean;
+  readonly whenSaid: (show: (why: string) => ReactNode) => ReactNode;
+};
+
+export const useWhyNotOpened = (): WhyNotOpened => {
   const asked = useBoardAsked();
   const {blocked, isAnothers, unreadable} = useKeptGames();
   const {isOnLichess, unanswered, refused} = useFollowedGame();
@@ -39,5 +46,9 @@ export const useWhyNotOpened = () => {
     if (isReadable) return some(isAnothers(asked) ? anothersSaid : notKeptSaid);
     return some(unreadableSaid);
   };
-  return {said: said(), waitsOnLichess};
+  return {
+    waitsOnLichess,
+    saysNotKept: () => said().map(why => why === notKeptSaid).orElse(false),
+    whenSaid: show => said().map(show).orNull()
+  };
 };
