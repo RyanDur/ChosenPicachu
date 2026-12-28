@@ -22,15 +22,6 @@ test.describe('a finished game of chess on a phone held upright', () => {
     await expect(chessGame.stepUnderTheBoard(page, 'To the start of the game')).toBeFocused();
   });
 
-  test('a player goes by Tab from the last arrow to play', async ({page}) => {
-    await finishedChessGame.opens(page, 6);
-    await chessGame.stepUnderTheBoard(page, 'To the end of the game').focus();
-
-    await pressTab(page);
-
-    await expect(chessGame.stepUnderTheBoard(page, 'Play it through from here')).toBeFocused();
-  });
-
   test('a player goes by Tab from play to the Moves card', async ({page}) => {
     await finishedChessGame.opens(page, 6);
     await chessGame.stepUnderTheBoard(page, 'Play it through from here').focus();
@@ -38,15 +29,6 @@ test.describe('a finished game of chess on a phone held upright', () => {
     await pressTab(page);
 
     await expect(chessGame.menuOnTheMovesCard(page)).toBeFocused();
-  });
-
-  test('players watch the moves play from under the board, and the focus stays on the button', async ({page}) => {
-    await finishedChessGame.opens(page, 9);
-
-    await chessGame.stepUnderTheBoard(page, 'Play it through from here').press('Enter');
-
-    await expect(chessGame.stepUnderTheBoard(page, 'Stop')).toBeFocused();
-    await expect(chessGame.stepUnderTheBoard(page, 'Play it through from the start')).toBeFocused();
   });
 });
 

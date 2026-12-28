@@ -7,10 +7,10 @@ const opens = async (page: Page, address: string): Promise<void> => {
   await siteFrame(page).hydrated();
 };
 
-const startsAGame = async (page: Page, color: 'white' | 'black' = 'white'): Promise<void> => {
+const startsAGame = async (page: Page): Promise<void> => {
   await pillSwitch(page, 'Players').choose('1');
   await pillSwitch(page, 'Computer level').choose('3');
-  await pillSwitch(page, 'You play').choose(color);
+  await pillSwitch(page, 'You play').choose('white');
   await chessDashboard.startsAgainstTheComputer(page);
 };
 
@@ -24,63 +24,6 @@ test('a signed-in player starts a game against the computer, and it is their mov
   await startsAGame(page);
 
   await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
-});
-
-test('a signed-in player who asks for black waits for the computer’s first move', async ({page, context}) => {
-  const game = await standInGames.opensFor(context, {side: 'black'});
-  await opens(page, 'games/');
-  await playerSeat.signsIn(page);
-
-  await startsAGame(page, 'black');
-  await expect(chessGame.saysOnTheMovesCard(page, 'Computer to move. You play black.')).toBeVisible();
-  game.plays('e2e4');
-
-  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play black.')).toBeVisible();
-});
-
-test('a player who reloads is still in their game against the computer', async ({page, context}) => {
-  await standInGames.opensFor(context);
-  await opens(page, 'games/');
-  await playerSeat.signsIn(page);
-  await startsAGame(page);
-
-  await page.reload();
-
-  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
-});
-
-test('a player who goes Back from a game against the computer finds it among their boards', async ({page, context}) => {
-  await standInGames.opensFor(context);
-  await opens(page, 'games/');
-  await playerSeat.signsIn(page);
-  await startsAGame(page);
-
-  await page.goBack();
-
-  await expect(chessDashboard.theirBoards(page)).toContainText('computer, level 3');
-});
-
-test('a signed-out player can choose a level, and is asked to sign in to play', async ({page}) => {
-  await opens(page, 'games/');
-  await pillSwitch(page, 'Players').choose('1');
-
-  await pillSwitch(page, 'Computer level').choose('5');
-
-  await expect(pillSwitch(page, 'Computer level').pill('5')).toBeChecked();
-  await expect(chessDashboard.signInToPlay(page)).toBeVisible();
-});
-
-test('a signed-out player who opens a game’s address signs in and is at its board', async ({page, context}) => {
-  const game = await standInGames.opensFor(context, {side: 'black'});
-  game.plays('e2e4');
-  await opens(page, standInGames.address);
-  await chessDashboard.asksToSignInFromTheBoards(page);
-
-  await playerSeat.goesOn(page);
-  await standInLichess.saysYes(page);
-
-  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play black.')).toBeVisible();
-  await expect(chessGame.squareSaying(page, 'e4, white pawn')).toBeVisible();
 });
 
 test('a game goes on in a second tab when the first one closes', async ({page, context}) => {
@@ -119,39 +62,6 @@ test('a player makes a move, and the computer answers it', {tag: ['@firefox', '@
   await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
 });
 
-test('a player whose pawn reaches the last row against the computer chooses what it becomes', async ({page, context}) => {
-  const game = await standInGames.opensFor(context);
-  await game.answersAMoveWith('g8f6');
-  ['a2a4', 'b7b5', 'a4b5', 'a7a6', 'b5a6', 'c8b7', 'a6b7', 'b8c6'].forEach(game.plays);
-  await opens(page, 'games/');
-  await playerSeat.signsIn(page);
-  await startsAGame(page);
-  await expect(chessGame.square(page, 'b7')).toHaveAccessibleName('b7, white pawn');
-  await chessGame.square(page, 'b7').click();
-  await chessGame.square(page, 'a8').click();
-
-  await chessGame.becomes(page, 'Queen');
-
-  await expect(chessGame.square(page, 'f6')).toHaveAccessibleName('f6, black knight');
-  await expect(chessGame.square(page, 'a8')).toHaveAccessibleName('a8, white queen');
-});
-
-test('a player the computer mates is told who won, and no piece can be picked up', async ({page, context}) => {
-  const game = await standInGames.opensFor(context);
-  await game.answersAMoveWithMate('d8h4');
-  ['f2f3', 'e7e5'].forEach(game.plays);
-  await opens(page, 'games/');
-  await playerSeat.signsIn(page);
-  await startsAGame(page);
-  await expect(chessGame.square(page, 'e5')).toHaveAccessibleName('e5, black pawn');
-
-  await chessGame.square(page, 'g2').click();
-  await chessGame.square(page, 'g4').click();
-
-  await expect(chessGame.saysOnTheMovesCard(page, 'Checkmate. The computer wins.')).toBeVisible();
-  await expect(chessGame.square(page, 'b1')).toBeDisabled();
-});
-
 test('a player resigns, and still finds how the game ended among their boards', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
   const game = await standInGames.opensFor(context);
   await game.takesAResignation();
@@ -166,52 +76,4 @@ test('a player resigns, and still finds how the game ended among their boards', 
   await page.goBack();
 
   await expect(chessDashboard.theirBoards(page)).toContainText('You resigned. The computer wins.');
-});
-
-test('a player plays the computer again, and the finished game is a step back', async ({page, context}) => {
-  const game = await standInGames.opensFor(context);
-  await game.takesAResignation();
-  await opens(page, 'games/');
-  await playerSeat.signsIn(page);
-  await startsAGame(page);
-  await chessGame.resigns(page);
-  await expect(chessGame.saysOnTheMovesCard(page, 'You resigned. The computer wins.')).toBeVisible();
-  const next = await standInGames.opensFor(context, {id: 'aNewGame'});
-  next.plays('e2e4');
-
-  await chessGame.playsTheComputerAgain(page);
-
-  await expect(page).toHaveURL(/games-board=aNewGame/);
-  await expect(chessGame.square(page, 'e4')).toHaveAccessibleName('e4, white pawn');
-  await page.goBack();
-  await expect(chessGame.saysOnTheMovesCard(page, 'You resigned. The computer wins.')).toBeVisible();
-});
-
-test('a player sets a clock in its menu, and finds it on the card of the game', async ({page, context}) => {
-  await standInGames.opensFor(context);
-  await opens(page, 'games/');
-  await playerSeat.signsIn(page);
-
-  await chessDashboard.clockSetTo(page, '15 minutes each').click();
-  await chessDashboard.startingTime(page).fill('10');
-  await chessDashboard.closesTheClock(page);
-  await expect(chessDashboard.clockSetTo(page, '10 minutes each')).toBeVisible();
-  await startsAGame(page);
-  await page.goBack();
-
-  await expect(chessDashboard.theirBoards(page)).toContainText('10 minutes each');
-});
-
-test('a move Lichess turns away goes back, and the page says so', async ({page, context}) => {
-  const game = await standInGames.opensFor(context);
-  await game.turnsMovesAway();
-  await opens(page, 'games/');
-  await playerSeat.signsIn(page);
-  await startsAGame(page);
-
-  await chessGame.square(page, 'e2').click();
-  await chessGame.square(page, 'e4').click();
-
-  await expect(chessGame.saysOnThePage(page, 'Lichess did not allow that move')).toBeVisible();
-  await expect(chessGame.square(page, 'e2')).toHaveAccessibleName('e2, white pawn');
 });

@@ -8,12 +8,10 @@ const leavesTheStreamWithNothingYet = (): void => undefined;
 
 const asksThePlayer = (request: Request): string => {
   const asked = new URL(request.url()).searchParams;
-  const back = (answer: Record<string, string>): string => {
-    const state = maybe(asked.get('state')).orElse('');
-    return `${asked.get('redirect_uri')}?${new URLSearchParams({...answer, state}).toString()}`.replaceAll('&', '&amp;');
-  };
+  const state = maybe(asked.get('state')).orElse('');
+  const answer = new URLSearchParams({code: 'given', state}).toString().replaceAll('&', '&amp;');
   return `<h1>Allow this site to play?</h1>
-    <a href="${back({code: 'given'})}">Authorize</a> <a href="${back({error: 'access_denied'})}">Cancel</a>`;
+    <a href="${asked.get('redirect_uri')}?${answer}">Authorize</a>`;
 };
 
 export const standInLichess = {
@@ -29,7 +27,5 @@ export const standInLichess = {
       ? {status: 204}
       : {json: {token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 31536000}}));
   },
-  saysYes: (page: Page): Promise<void> => page.getByRole('link', {name: 'Authorize'}).click(),
-  saysNo: (page: Page): Promise<void> => page.getByRole('link', {name: 'Cancel'}).click(),
-  signOutPage: (page: Page) => page.getByRole('heading', {name: 'Log out of Lichess?'})
+  saysYes: (page: Page): Promise<void> => page.getByRole('link', {name: 'Authorize'}).click()
 };

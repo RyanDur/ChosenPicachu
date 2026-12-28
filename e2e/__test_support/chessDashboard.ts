@@ -23,10 +23,6 @@ const boards = (page: Page, listed: BoardsListed): Locator =>
 
 const keptGames = (page: Page): Locator => boards(page, 'Anonymous boards on this browser');
 
-const offerToRemoveIt = (page: Page): Locator => keptGames(page).getByRole('button', {name: 'Remove'});
-
-const asksToRemoveIt = (page: Page): Promise<void> => offerToRemoveIt(page).press('Enter');
-
 const offerToCopyIt = (page: Page): Locator => keptGames(page).getByRole('button', {name: 'Copy to my boards'});
 
 const clockSetting = (page: Page): Locator => page.getByRole('button', {name: /^The clock: /});
@@ -36,15 +32,11 @@ const newGame = (page: Page): Locator => page.getByRole('region', {name: 'New ga
 export const chessDashboard = {
   opens,
   newGame,
-  offerToStartAGame,
   startsAGame,
   startsAgainstTheComputer: async (page: Page): Promise<void> => {
     await page.getByRole('button', {name: 'Start a game'}).click();
     await chessGame.board(page).waitFor();
   },
-  signInToPlay: (page: Page): Locator => page.getByRole('button', {name: 'Sign in to play'}),
-  asksToSignInFromTheBoards: (page: Page): Promise<void> =>
-    page.getByRole('region', {name: 'Boards'}).getByRole('button', {name: 'Sign in'}).click(),
   clockSetting,
   clockSetTo: (page: Page, time: string): Locator => page.getByRole('button', {name: `The clock: ${time}`}),
   clockInWords: (page: Page): Locator => clockSetting(page).getByText(/minutes/),
@@ -55,39 +47,15 @@ export const chessDashboard = {
   closesTheClock: (page: Page): Promise<void> => page.getByRole('button', {name: 'Done'}).click(),
   theirBoards: (page: Page): Locator => page.getByRole('list', {name: 'Your boards'}),
   keptGames,
-  goesOnWithTheKeptGame: (page: Page): Promise<void> =>
-    keptGames(page).getByRole('link', {name: 'Continue'}).press('Enter'),
-  replaysTheKeptGame: (page: Page): Promise<void> => keptGames(page).getByRole('link', {name: 'Replay'}).click(),
-  offerToRemoveIt,
-  asksToRemoveIt,
-  removesIt: async (page: Page): Promise<void> => {
-    await asksToRemoveIt(page);
-    await page.getByRole('group', {name: 'Remove this game?'}).getByRole('button', {name: 'Remove'}).press('Enter');
-  },
-  offerToKeepIt: (page: Page): Locator => page.getByRole('button', {name: 'Keep it'}),
-  noGamesKept: (page: Page): Locator => page.getByText('None yet.'),
-  boardsHeading: (page: Page): Locator => page.getByRole('heading', {name: 'Boards', exact: true}),
-  playRegion: (page: Page): Locator => page.getByRole('region', {name: 'Play', exact: true}),
-  playsAGameSignedIn: async (page: Page): Promise<void> => {
-    await opens(page);
-    await playerSeat.signsIn(page);
-    await startsAGame(page);
-    await chessGame.whiteOpens(page);
-  },
   goesOnWithTheirGame: (page: Page): Promise<void> =>
     boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click(),
-  replayOfTheirGame: (page: Page): Locator => boards(page, 'Your boards').getByRole('link', {name: 'Replay'}),
   signsInWithAnAnonymousBoard: async (page: Page): Promise<void> => {
     await openAChessGame(page);
     await chessGame.whiteOpens(page);
     await chessGame.returnsToTheDashboard(page);
     await playerSeat.signsIn(page);
   },
-  offerToCopyIt,
   copiesToTheirBoards: (page: Page): Promise<void> => offerToCopyIt(page).press('Enter'),
-  noBoardsYet: (page: Page): Locator =>
-    page.getByText('None yet. Start a game while you are signed in, and it is listed here.'),
-  boardNamed: (page: Page, name: string): Locator => page.getByRole('heading', {name}),
   playHeading: (page: Page): Locator => page.getByRole('heading', {name: 'Play', exact: true}),
   says: (page: Page, words: string): Locator => page.getByText(words),
   gamesTab: (page: Page, name: string): Locator =>

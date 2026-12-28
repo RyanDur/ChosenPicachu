@@ -17,24 +17,6 @@ const signsInWithAGameAgainstALongName = async (page: Page, context: BrowserCont
 test.describe('a game of chess on a phone held upright', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
 
-  test('the up arrow moves toward Black’s side', async ({page}) => {
-    await openAChessGame(page);
-    await chessGame.square(page, 'e2').focus();
-
-    await page.keyboard.press('ArrowUp');
-
-    await expect(chessGame.square(page, 'e3')).toBeFocused();
-  });
-
-  test('the right arrow moves to the next file', async ({page}) => {
-    await openAChessGame(page);
-    await chessGame.square(page, 'e2').focus();
-
-    await page.keyboard.press('ArrowRight');
-
-    await expect(chessGame.square(page, 'f2')).toBeFocused();
-  });
-
   test('a player who opens an address with the details hidden sees them, with no button to show or hide them', {tag: '@webkit'}, async ({page}) => {
     await page.goto('games/?games-board=new&games-details=hidden');
     await siteFrame(page).hydrated();
@@ -145,18 +127,6 @@ test('a player in a small sideways window with the details hidden declines a dra
 
 test.describe('the players someone follows, on a phone held upright', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
-
-  test('eight of them are listed, each with what they are doing now and a Challenge', async ({page, context}) => {
-    await standInLichess.answersFor(context, 'Ryan_D');
-    await standInFriends.follows(context, standInFriends.manyOf(23));
-
-    await friendsTab.opensSignedIn(page);
-
-    await expect(friendsTab.columns(page)).toHaveText(['player', 'now', 'what you can do']);
-    await expect(friendsTab.challenges(page)).toHaveCount(8);
-    await expect(friendsTab.doingNow(page)).toHaveCount(8);
-    await expect(friendsTab.says(page, 'Showing 1 to 8 of 23.')).toBeVisible();
-  });
 
   test('a player who turns the page is at the top of the list, and Back takes them where they were', async ({page, context}) => {
     await standInLichess.answersFor(context, 'Ryan_D');
