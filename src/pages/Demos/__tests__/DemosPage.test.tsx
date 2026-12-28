@@ -190,13 +190,6 @@ describe('The Demos page', () => {
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions', '?demos-world=vanilla'));
   });
 
-  test('an old tables address with its dials lands on the Tables tab with its dials kept', async () => {
-    const from = `${Paths.demos}?tab=tables&world=vanilla`;
-    render(<TestApp at={from}/>);
-
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables', '?demos-world=vanilla'));
-  });
-
   test('an old tables address lands on the Tables tab in one move, its dials under their new names from the start', async () => {
     const from = `${Paths.demos}?tab=tables&world=vanilla`;
     const page = freshBrowser().tab();
