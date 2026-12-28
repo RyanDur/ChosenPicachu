@@ -14,13 +14,13 @@ export const ChartPartSection: FC<PropsWithChildren> = ({children}) => {
   return <section className="part-page">
     <ExhibitRank.Provider value={3}>
       <PartsHead>
-        {not(shown) && <fieldset className="chart-dial">
+        {not(shown) && <fieldset className="chart-dial dial">
           <legend className="off-screen">{chartQuestion}</legend>
           <ChartDial/>
         </fieldset>}
       </PartsHead>
       <PartsPanel>
-        {shown && <fieldset className="chart-dial">
+        {shown && <fieldset className="chart-dial dial">
           <legend className="drawn-legend">{chartQuestion}</legend>
           <ChartDial/>
         </fieldset>}
