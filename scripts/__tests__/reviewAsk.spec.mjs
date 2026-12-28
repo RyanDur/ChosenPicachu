@@ -65,6 +65,12 @@ describe('what the review is asked', () => {
     expect(onThePull).toContain('A missing list is a concern: put it on the first line the diff adds');
   });
 
+  test('should put a comment about a line outside the change on the nearest line the change touches', () => {
+    const onThePull = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
+
+    expect(onThePull).toContain('GitHub refuses a comment on a line outside the diff');
+  });
+
   test('should leave line comments out of the ask when there is no pull request', () => {
     const onARange = askFor({before: 'abc1234', after: 'def5678', pull: '', reviewers: reviewersIn(two)});
 
