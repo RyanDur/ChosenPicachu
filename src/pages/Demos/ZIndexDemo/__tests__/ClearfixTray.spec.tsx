@@ -106,7 +106,7 @@ describe('the clearfix tray, in where Second goes', () => {
 
     await positionExhibit.choose('sticky');
 
-    expect(clearfixTray.opener()).not.toBeInTheDocument();
+    expect(clearfixTray.openerIfOffered()).not.toBeInTheDocument();
   });
 
   test('should say the parent collapses to a line once its children float', async () => {

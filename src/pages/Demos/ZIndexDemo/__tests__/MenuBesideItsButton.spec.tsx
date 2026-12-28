@@ -95,7 +95,7 @@ describe('the menu beside its button, in let’s build this feature', () => {
   test('should close an open menu when the arrow keys step back to the popover', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-menu=anchor')}/>);
     await menuBesideItsButton.opens();
-    expect(await menuBesideItsButton.listIfOpen()).toBeInTheDocument();
+    expect(await menuBesideItsButton.list()).toBeVisible();
 
     await menuBesideItsButton.stepsByKeyFrom('2 · Anchor it', 'ArrowLeft');
 
@@ -106,7 +106,7 @@ describe('the menu beside its button, in let’s build this feature', () => {
   test('should close an open menu when the arrow keys step on to the anchor', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
     await menuBesideItsButton.opens();
-    expect(await menuBesideItsButton.listIfOpen()).toBeInTheDocument();
+    expect(await menuBesideItsButton.list()).toBeVisible();
 
     await menuBesideItsButton.stepsByKeyFrom('1 · A popover', 'ArrowRight');
 
@@ -117,7 +117,7 @@ describe('the menu beside its button, in let’s build this feature', () => {
   test('should close an open menu when the reader hides the parts by key', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-menu=anchor')}/>);
     await menuBesideItsButton.opens();
-    expect(await menuBesideItsButton.listIfOpen()).toBeInTheDocument();
+    expect(await menuBesideItsButton.list()).toBeVisible();
 
     await partsFold.enterOnHideParts();
 

@@ -1,5 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
@@ -99,11 +100,28 @@ describe('the site’s banners, raised from let’s build this feature', () => {
   test('should show after the reader chooses another side for them to come from', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
     const stories = await zIndexTab.findFeatureStories();
-    await zIndexTab.choose(stories, 'entrance', 'Left');
+    const story = await recipeFolds.press(stories, 'The user can have multiple banners');
+    await zIndexTab.choose(story, 'entrance', 'Left');
 
     await siteBanners.raise();
 
     expect(siteBanners.standingIn(await siteBanners.pile())).toHaveLength(1);
+  });
+
+  test('should stay up when the reader goes to the part before and comes Back, and show one raised after that', async () => {
+    const page = freshBrowser().tab();
+    render(<TestApp at={demosAt(buildThisFeature)} cameFrom={demosAt('z-index')} page={page}/>);
+    await siteBanners.raise();
+    await pageFoot.follow('Previous: 7. A modal with the dialog element');
+    await explanation.part('A modal with the dialog element');
+
+    page.goesThroughHistoryTo(demosAt(buildThisFeature));
+    await appAddress.back();
+
+    await explanation.part(title);
+    expect(siteBanners.standingIn(await siteBanners.pile())).toHaveLength(1);
+    await siteBanners.raise();
+    expect(siteBanners.standingIn(await siteBanners.pile())).toHaveLength(2);
   });
 });
 

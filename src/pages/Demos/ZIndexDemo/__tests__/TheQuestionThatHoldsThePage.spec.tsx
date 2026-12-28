@@ -135,6 +135,6 @@ describe('the question that holds the page, in a modal with the dialog element',
     await partsFold.enterOnHideParts();
 
     await partsFold.offersShowParts();
-    expect(await questionThatHoldsThePage.questionIfOpen()).toBeVisible();
+    expect(await questionThatHoldsThePage.question()).toBeVisible();
   });
 });
