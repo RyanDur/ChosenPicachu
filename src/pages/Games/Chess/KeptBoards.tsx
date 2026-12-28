@@ -60,7 +60,6 @@ export const KeptBoards: FC = () => {
       () => {
         if (canBeRead()) return dispatch(removals.refused());
         heading.takesTheFocus();
-        dispatch(removals.cleared());
       }
     ));
   };
