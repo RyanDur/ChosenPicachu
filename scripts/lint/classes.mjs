@@ -146,11 +146,11 @@ const joinsAnArray = callee =>
 
 /**
  * @param {readonly any[]} given what join is called with
- * @returns {string} what it puts between two pieces, or nothing where the lint cannot read it
+ * @returns {string} what it puts between two pieces, taken for a space where the lint cannot read it
  */
 const separatorIn = ([separator]) => {
   if (empty(separator)) return ',';
-  return separator.type === 'Literal' && typeof separator.value === 'string' ? separator.value : '';
+  return separator.type === 'Literal' && typeof separator.value === 'string' ? separator.value : ' ';
 };
 
 const keepsClassesApart = given => /\s/.test(separatorIn(given));
