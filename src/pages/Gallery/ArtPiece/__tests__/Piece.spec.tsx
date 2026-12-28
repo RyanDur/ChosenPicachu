@@ -48,6 +48,20 @@ describe('viewing a piece', () => {
     expect(appAddress.search()).toHaveTextContent('gallery-page=40');
   });
 
+  test('Enter in the header’s search with nothing to clear keeps the reader on the piece', async () => {
+    const piece = `${Paths.artGallery}${pieceResponse.data.id}`;
+    setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
+    render(<TestApp cameFrom={Paths.home} at={`${piece}?gallery-tab=${Source.AIC}&gallery-page=40`}/>);
+    await waitFor(() => expect(piecePage.title()).toHaveTextContent(pieceResponse.data.title));
+    await searchPage.bar.sendWithEnter();
+
+    await appAddress.back();
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
+    await appAddress.forward();
+    await waitFor(() => expect(appAddress.shown()).toBe(`${piece}?gallery-tab=${Source.AIC}&gallery-page=40`));
+  });
+
   test('a piece opened with no museum in its address is shown from the Art Institute', async () => {
     setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
 

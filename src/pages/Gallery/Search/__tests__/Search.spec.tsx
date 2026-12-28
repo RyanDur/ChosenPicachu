@@ -5,7 +5,15 @@ import {render, waitFor} from '@testing-library/react';
 import {Source} from '@pages/Gallery/source';
 import {faker} from '@faker-js/faker';
 import {Paths} from '@navigation';
-import {galleryWall, heldAICSuggestions, requestsAsked, setupAICEveryPage} from '@pages/Gallery/__test_support';
+import {
+  galleryWall,
+  heldAICSuggestions,
+  requestsAsked,
+  setupAICAllArtResponse,
+  setupAICEveryPage
+} from '@pages/Gallery/__test_support';
+import {limits} from '@pages/Gallery/limits';
+import {galleryNav} from '@pages/Gallery/Nav/__test_support';
 import {searchPage} from '@pages/Gallery/Search/__test_support';
 import {aicArtResponse, aicSuggestionsOf} from '@pages/Gallery/__test_support/fixtures';
 import {HTTPError} from '@transport';
@@ -122,6 +130,125 @@ describe('search', () => {
     await searchPage.bar.reset();
 
     expect(searchPage.bar.query()).toHaveValue('');
+  });
+
+  describe('at a museum that answers every page', () => {
+    const twoPagesFound = {...aicArtResponse, pagination: {...aicArtResponse.pagination, total: 16, total_pages: 2}};
+    const ofAllPages = `of ${aicArtResponse.pagination.total_pages}`;
+
+    test('a search sent with Enter keeps the focus in the search', async () => {
+      setupAICEveryPage(aicArtResponse);
+      setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 1, search: 'lilies'});
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=2`}/>);
+      await galleryWall.framesAppear();
+      await searchPage.bar.type('lilies');
+
+      await searchPage.bar.sendWithEnter();
+
+      await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 1 of 2'));
+      expect(searchPage.bar.query()).toHaveFocus();
+    });
+
+    test('a search emptied and sent with Enter shows every piece again from the first page', async () => {
+      setupAICEveryPage(aicArtResponse);
+      setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 2, search: 'roses'});
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=roses&gallery-page=2`}/>);
+      await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 2 of 2'));
+      await searchPage.bar.rubOut();
+
+      await searchPage.bar.sendWithEnter();
+
+      await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent(`Page 1 ${ofAllPages}`));
+      expect(appAddress.search()).not.toHaveTextContent('gallery-search');
+    });
+
+    test('a search emptied and sent with its button shows every piece again from the first page', async () => {
+      setupAICEveryPage(aicArtResponse);
+      setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 2, search: 'roses'});
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=roses&gallery-page=2`}/>);
+      await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 2 of 2'));
+      await searchPage.bar.rubOut();
+
+      await searchPage.bar.submit();
+
+      await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent(`Page 1 ${ofAllPages}`));
+      expect(appAddress.search()).not.toHaveTextContent('gallery-search');
+    });
+
+    test('an emptied search sent with Enter keeps the focus in the search', async () => {
+      setupAICEveryPage(aicArtResponse);
+      setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 1, search: 'roses'});
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=roses`}/>);
+      await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 1 of 2'));
+      await searchPage.bar.rubOut();
+
+      await searchPage.bar.sendWithEnter();
+
+      await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent(`Page 1 ${ofAllPages}`));
+      expect(searchPage.bar.query()).toHaveFocus();
+    });
+
+    test('the reset button keeps a keyboard reader\'s focus after it clears a search', async () => {
+      setupAICEveryPage(aicArtResponse);
+      setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 1, search: 'lilies'});
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=lilies`}/>);
+      await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 1 of 2'));
+
+      await searchPage.bar.resetByKeyboard();
+
+      await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent(`Page 1 ${ofAllPages}`));
+      expect(searchPage.bar.query()).toHaveValue('');
+      expect(searchPage.bar.resetButton()).toHaveFocus();
+    });
+
+    test('one Back leaves the gallery after a reset over words never sent', async () => {
+      setupAICEveryPage(aicArtResponse);
+      render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=2`}/>);
+      await galleryWall.framesAppear();
+      await searchPage.bar.type('lil');
+      await searchPage.bar.reset();
+
+      await appAddress.back();
+
+      await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
+    });
+
+    test('one Back leaves the gallery after Enter in a search with nothing to clear', async () => {
+      setupAICEveryPage(aicArtResponse);
+      render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
+      await galleryWall.framesAppear();
+      await searchPage.bar.sendWithEnter();
+
+      await appAddress.back();
+
+      await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
+    });
+
+    test('Enter in a search with nothing to clear keeps the reader on their page', async () => {
+      setupAICEveryPage(aicArtResponse);
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
+      await galleryWall.framesAppear();
+
+      await searchPage.bar.sendWithEnter();
+
+      expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=3(&|$)/);
+      expect(galleryNav.pagination()).toHaveTextContent('Page 3 of');
+    });
+
+    test('the search shows the address\'s words on Back and then Forward from a search sent with Enter', async () => {
+      setupAICEveryPage(aicArtResponse);
+      render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+      await galleryWall.framesAppear();
+      await searchPage.bar.type('lilies');
+      await searchPage.bar.sendWithEnter();
+      await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=lilies'));
+
+      await appAddress.back();
+      await waitFor(() => expect(searchPage.bar.query()).toHaveValue(''));
+      await appAddress.forward();
+
+      await waitFor(() => expect(searchPage.bar.query()).toHaveValue('lilies'));
+    });
   });
 
   describe('with the clock held', () => {
