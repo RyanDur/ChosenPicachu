@@ -6,4 +6,9 @@ const changesTheGame = (browser: FreshBrowser, changed: (game: KeptGame) => Kept
   keptGames.readFrom(page).map(({games}) => games.forEach(game => keptGames.writeTo(page, changed(game))));
 };
 
-export const anotherTab = {changesTheGame};
+const removesTheGames = (browser: FreshBrowser): void => {
+  const page = browser.tab();
+  keptGames.readFrom(page).map(({games}) => games.forEach(({id}) => keptGames.removeFrom(page, id)));
+};
+
+export const anotherTab = {changesTheGame, removesTheGames};
