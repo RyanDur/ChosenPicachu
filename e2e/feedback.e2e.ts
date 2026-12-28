@@ -14,7 +14,7 @@ const findsFeedbackWithoutScrolling = async (page: Page, path: string): Promise<
   await expect(feedback.words).toBeFocused();
 };
 
-test.describe('a reader on a desk or an upright phone', {tag: '@iPhone'}, () => {
+test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
   test('finds Feedback on the home page without scrolling and opens it onto the field', ({page}) =>
     findsFeedbackWithoutScrolling(page, ''));
 
@@ -374,9 +374,7 @@ test('a page with no thread yet links its first line to the Discussions page', a
   await expect(feedback.thread).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions');
 });
 
-test.describe('a reader on a phone upright or sideways, an upright iPad or a desk', {
-  tag: '@iPhone'
-}, () => {
+test.describe('a reader on an upright phone, on the accordions demo', {tag: '@iPhone'}, () => {
   test('opens Feedback onto its field, with Send shown', async ({page}) => {
     await github.answers(page);
     const feedback = feedbackOn(page);

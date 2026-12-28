@@ -3,7 +3,7 @@ import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/partsPanel';
 import {tablesDemo} from './__test_support';
 
-test.describe('a reader on a desk or a phone', {tag: '@iPhone'}, () => {
+test.describe('a reader of the parts panel', {tag: '@iPhone'}, () => {
   test('folds the parts list away, and the parts count and Show parts stay', async ({page}) => {
     const panel = partsPanel(page);
     await panel.openTheSketch();

@@ -220,7 +220,7 @@ const aFingerLandsOnTheStateChoice = async (page: Page, end: 'start' | 'end'): P
   await expect(users.homeState).toBeFocused();
 };
 
-test.describe('a reader on an iPhone or an iPad in split view', {tag: '@iPhone'}, () => {
+test.describe('a reader on an iPhone', {tag: '@iPhone'}, () => {
   test('scrolling the roster sideways reaches its last column', async ({page}) => {
     const users = usersPage(page);
     await page.goto('users');

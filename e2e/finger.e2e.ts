@@ -119,9 +119,7 @@ test.describe('a reader on a phone held upright', {tag: '@iPhone'}, () => {
 
     await expect(page).toHaveURL(/users/);
   });
-});
 
-test.describe('a reader on a phone, upright or sideways', {tag: '@iPhone'}, () => {
   test('opens and closes what am I looking at with a finger that lands just off the line', ({page}) => opensAndClosesTheExplainer(page));
 
   test('raises a banner from a finger that lands just off Raise a banner', ({page}) => raisesABanner(page));
