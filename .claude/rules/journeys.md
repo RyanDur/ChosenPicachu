@@ -52,5 +52,5 @@ paths:
   - `@firefox` or `@webkit` takes a difference between the engines that the journey guards: a fault we met, or a feature one engine lacks or does its own way that our code answers. The commit that adds the tag names it. A journey that runs in Chromium as well says `@chromium` too. A fault of the engine's own that we leave in takes no tag, and a comment on the journey says so.
   - A second size takes a behavior that changes with the size, and the two are the sizes on either side of the change.
   - `@serverRendered` is for what happens before the script arrives or as it takes over. One journey for each such thing is enough.
-  - A reader's goal, walked from start to finish, runs in all three engines, on a desktop and a phone, and on the server-rendered site.
+  - A reader's goal, walked from start to finish, runs in all three engines, on a desktop and a phone, and on the server-rendered site. Until its page's pull request joins them into that one journey, the pieces of a goal run in all three engines and on the server-rendered site, at one size.
 - A journey that checks where the focus returns opens the part by keyboard, through its page object, since WebKit on a Mac or an iPhone gives a tapped or clicked button no focus, so there is none to give back. The review holds it (the lead, 2026-12-26, on #1109).
