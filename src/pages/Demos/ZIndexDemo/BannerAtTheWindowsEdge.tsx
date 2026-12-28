@@ -106,7 +106,7 @@ const Choice: FC<PropsWithChildren<ChoiceProps>> = ({name, value, children}) => 
     .filter(([setting]) => not(has(chosen[setting]))));
   const hydrated = useHydrated();
   return <DemoButton type="button" aria-pressed={chosen[name] === value}
-    disabled={not(hydrated)} className="button card-pressable attentive paragraph pressed-filled" onClick={() => chosen[name] === value
+    disabled={not(hydrated)} className="button card-pressable ink attentive paragraph pressed-filled" onClick={() => chosen[name] === value
       ? without([name, ...maybe(emptiedWith[name]).orElse([])])
       : keep({...emptyFills, [name]: value})}>
     {children}
@@ -317,7 +317,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                   if (singleBannerOpen(event, banners)) dispatch(edgeBannerChange.carried());
                   dispatch(edgeBannerChange.openedNext({travel}));
                 })}
-                className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Save</DemoButton>
+                className="little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">Save</DemoButton>
               <p className="paragraph">Card one</p>
               {chosen.whenListed(travel => <ul id={bannerId} popover="manual"
                 className={classes.of(listClasses({lands, from, room}, travel), 'unfilled')}>
@@ -326,7 +326,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                   <p className={foldClasses(room)}>
                     <span className="wrapping-row mint-raised caption">
                       <span>{banner.news}</span>
-                      <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before"
+                      <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className="little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before"
                         ref={edgeBanners.dismissalIsNext(raised, banner) ? takesTheFocus : undefined}
                         onClick={() => closes(banner)}>×</DemoButton>
                     </span>
@@ -335,12 +335,12 @@ export const BannerAtTheWindowsEdge: FC = () => {
               </ul>, () => <p id={bannerId} popover="manual" className={classes.of(bannerClasses({lands, from}), 'wrapping-row mint-raised caption')}>
                 <span>Saved.</span>
                 <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="hide" aria-label="dismiss Saved."
-                  className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">×</DemoButton>
+                  className="little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">×</DemoButton>
               </p>)}
             </section>
             <section className="words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
-              <DemoButton type="button" className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Open</DemoButton>
+              <DemoButton type="button" className="little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">Open</DemoButton>
             </section>
           </section>
         </section>

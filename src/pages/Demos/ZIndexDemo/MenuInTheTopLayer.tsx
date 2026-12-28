@@ -133,21 +133,21 @@ export const MenuInTheTopLayer: FC = () => {
             <TextOnThePage/>
             <section className="one little-card words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
-                className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Sort
+                className="little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">Sort
                 by</button>
               <p className="paragraph">Card one</p>
               <ul id={listId} ref={closing.ref} popover="auto" aria-labelledby={sortById} className={classes.of('sort-list mint-raised', place !== 'left-alone' && place)}
                 onBeforeToggle={closing.onBeforeToggle}>
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <button type="button" tabIndex={0} popoverTarget={listId} popoverTargetAction="hide"
-                    className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">{choice}</button>
+                    className="little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">{choice}</button>
                 </li>)}
               </ul>
             </section>
             <section className="two little-card words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
               <button type="button" tabIndex={0}
-                className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Open</button>
+                className="little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">Open</button>
             </section>
           </section>
         </section>

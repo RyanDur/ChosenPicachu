@@ -110,14 +110,14 @@ export const MenuBesideItsButton: FC = () => {
                 onClick={event => {
                   if (anchored) sortList(page).closesOnceItsButtonLeaves(event);
                 }}
-                className="sort-by little-button button card-pressable attentive paragraph badge-before alarm-badge-before">Sort
+                className="sort-by little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">Sort
                 by</DemoButton>
               <p className="paragraph">Card one</p>
               <ul id={listId} ref={closing.ref} popover="auto" aria-labelledby={sortById} onBeforeToggle={closing.onBeforeToggle}
                 className="sort-list mint-raised">
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <DemoButton type="button" popoverTarget={listId} popoverTargetAction="hide"
-                    className="little-button button card-pressable attentive paragraph badge-before alarm-badge-before">{choice}</DemoButton>
+                    className="little-button button card-pressable ink attentive paragraph badge-before alarm-badge-before">{choice}</DemoButton>
                 </li>)}
               </ul>
             </section>
