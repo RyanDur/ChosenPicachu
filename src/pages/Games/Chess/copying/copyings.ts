@@ -9,19 +9,19 @@ type Answer =
   | ({readonly type: 'refused'} & Answered)
   | {readonly type: 'gone'; readonly times: number};
 
-export type Copying = {readonly player: string} & Answer;
+export type Copying = {readonly player?: string} & Answer;
 
 export type CopyingChange =
   | {readonly type: 'copied'; readonly id: string}
   | {readonly type: 'refused'; readonly id: string}
   | {readonly type: 'gone'}
-  | {readonly type: 'playerChanged'; readonly player: string}
+  | {readonly type: 'playerChanged'; readonly player?: string}
   | {readonly type: 'gamesBlocked'}
   | {readonly type: 'removalAsked'}
   | {readonly type: 'removalConfirmed'}
   | {readonly type: 'removalTurnedDown'};
 
-const initial = (player: string): Copying => ({player, type: 'notCopied'});
+const initial = (player?: string): Copying => ({player, type: 'notCopied'});
 
 const times = (copying: Copying): number => unions.caseOf(copying, {
   notCopied: (): number => 0,
