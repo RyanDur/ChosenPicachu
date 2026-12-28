@@ -28,7 +28,8 @@
         }
     }
 
-    .at-an-end {
+    .line-to-move:first-child > .arrow:first-of-type,
+    .line-to-move:nth-last-child(1 of :has(> .arrow)) > .arrow:last-of-type {
         visibility: hidden;
     }
 
