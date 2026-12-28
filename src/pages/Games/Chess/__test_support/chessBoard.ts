@@ -133,17 +133,22 @@ const menuOffers = async (): Promise<(string | null)[]> =>
   within(within(await gameFound()).getByLabelText('Game')).getAllByRole('listitem', {hidden: true})
     .map(entry => entry.textContent);
 
+const opensTheMenu = async (): Promise<void> =>
+  userEvent.click(within(await gameFound()).getByRole('button', {name: 'Game'}));
+
+const menuChoiceOnShow = (choice: string): HTMLElement => screen.getByRole('button', {name: choice});
+
+const menuChoiceOnShowIfAny = (choice: string): HTMLElement | null => screen.queryByRole('button', {name: choice});
+
 const chooseFromTheMenu = async (choice: string): Promise<void> => {
-  const played = within(await gameFound());
-  await userEvent.click(played.getByRole('button', {name: 'Game'}));
-  const menu = within(played.getByLabelText('Game'));
+  await opensTheMenu();
+  const menu = within(within(await gameFound()).getByLabelText('Game'));
   await userEvent.click(menu.getByRole('button', {name: choice, hidden: true}));
 };
 
 const followFromTheMenu = async (choice: string): Promise<void> => {
-  const played = within(await gameFound());
-  await userEvent.click(played.getByRole('button', {name: 'Game'}));
-  await userEvent.click(within(played.getByLabelText('Game')).getByRole('link', {name: choice, hidden: true}));
+  await opensTheMenu();
+  await userEvent.click(within(within(await gameFound()).getByLabelText('Game')).getByRole('link', {name: choice, hidden: true}));
 };
 
 const resultSaid = async (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'p'});
@@ -165,6 +170,9 @@ const movesHeard = async (): Promise<string[][]> =>
 
 const playedMove = async (name: string): Promise<HTMLElement> =>
   within(await movesCard()).getByRole('button', {name});
+
+const playedMoveOnceListed = async (name: string): Promise<HTMLElement> =>
+  within(await movesCard()).findByRole('button', {name});
 
 const tabIntoTheMoves = async (): Promise<void> => {
   within(await movesCard()).getByRole('button', {name: 'Game'}).focus();
@@ -230,13 +238,13 @@ const tabOut = (): Promise<void> => userEvent.tab();
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessBoard = {
-  found, gameFound, clubFound, clubSays, clubHeading, squareNames, sidesNamed,
-  turnSaid, sidesMarkedToMove, sidesRead, clock, clocksIfAny,
-  whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf, nameWhenFirstShown, saidWhenFirstShown,
-  menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny,
-  promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
-  bringThePositionUpThreeTimes, claimIfAny, saidUnderTheBoard, movesCard, playedMove, focusIsInTheMoves,
-  tabIntoTheMoves, moveKey, pointAtMove, pointAwayFromMove, pressMove, wordsOfTheMove,
-  tabInto, focusesHeard, step, stepToTheEdge, stepHolding, enter, escape, press, pressInTurn,
-  pressAndSlideOff, tabOut, tabBack
+  found, gameFound, clubFound, clubSays, clubHeading, squareNames, sidesNamed, turnSaid, sidesMarkedToMove, sidesRead,
+  clock, clocksIfAny, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf, nameWhenFirstShown,
+  saidWhenFirstShown, menuOffers, opensTheMenu, menuChoiceOnShow, menuChoiceOnShowIfAny,
+  chooseFromTheMenu, followFromTheMenu,
+  resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny, promotionIfAny, promotionOffers, become, takeTheMoveBack,
+  bringAPawnToTheLastRow, makeRoomToCastle, movesHeard, bringThePositionUpThreeTimes, claimIfAny, saidUnderTheBoard,
+  movesCard, playedMove, playedMoveOnceListed, focusIsInTheMoves, tabIntoTheMoves, moveKey, pointAtMove,
+  pointAwayFromMove, pressMove, wordsOfTheMove, tabInto, focusesHeard, step, stepToTheEdge, stepHolding, enter,
+  escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };

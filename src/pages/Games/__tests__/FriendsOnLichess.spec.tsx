@@ -91,6 +91,16 @@ describe('the players someone follows on Lichess', () => {
     expect(list.asked()).toHaveLength(1);
   });
 
+  test('should not ask Lichess for the games the player has going', async () => {
+    const asked = listedGames.areAt(lichess, {});
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+
+    opensAs(both);
+
+    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('never with you'));
+    expect(asked.map(({path}) => path)).not.toContain('/api/account/playing');
+  });
+
   test('should be one part of the page, not two of one name', async () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     opensAs(both);

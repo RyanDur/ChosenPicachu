@@ -1,6 +1,7 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
+import {appAddress} from '@__test_support/address';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {movesCardFold} from '../Chess/__test_support/movesCardFold';
 import {newGame} from '../Chess/__test_support/newGame';
@@ -21,7 +22,7 @@ const opensTheBoardOf = async (game: KeptGame) => {
   const browser = signIn.siteBrowser();
   keptGames.writeTo(browser.tab(), game);
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
-  signIn.gamesAt(boardOf(game.id), signIn.asItIs, browser);
+  signIn.gamesAfter(Paths.games, boardOf(game.id), browser);
   await chessBoard.gameFound();
   return browser;
 };
@@ -44,6 +45,7 @@ describe('playing the computer again', () => {
 
     await waitFor(() => expect(signIn.address()).toBe(boardOf('aNewGame')));
     expect(chessBoard.saidIfAny('You resigned. The computer wins.')).toBeNull();
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
   });
 
   test('should keep the new game beside the finished one', async () => {
@@ -54,6 +56,18 @@ describe('playing the computer again', () => {
 
     await waitFor(() => expect(keptGames.readFrom(browser.tab()).map(({games}) => games.map(({id}) => id)).orElse([]))
       .toEqual(expect.arrayContaining(['Xe0KZgVJ', 'aNewGame'])));
+  });
+
+  test('should leave the finished game one step back', async () => {
+    newGame.lichessStarts('aNewGame');
+    await opensTheBoardOf(finished);
+    await chessBoard.chooseFromTheMenu('Play again');
+    await signIn.reaches(boardOf('aNewGame'));
+
+    await appAddress.back();
+
+    await signIn.reaches(boardOf('Xe0KZgVJ'));
+    expect(await chessBoard.resultSaid('You resigned. The computer wins.')).toBeVisible();
   });
 
   test('should not be offered while the game is on', async () => {

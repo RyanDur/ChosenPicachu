@@ -32,6 +32,11 @@ const linkOfTheFirst = async (): Promise<HTMLElement> => within((await cards())[
 const continuesTheFirst = async (): Promise<void> =>
   userEvent.click(within((await cards())[0]).getByRole('link', {name: 'Continue'}));
 
+const continuesTheFirstByKeyboard = async (): Promise<void> => {
+  within((await cards())[0]).getByRole('link', {name: 'Continue'}).focus();
+  await userEvent.keyboard('{Enter}');
+};
+
 const replaysTheFirst = async (listed: BoardsListed = anonymous): Promise<void> =>
   userEvent.click(within((await cards(listed))[0]).getByRole('link', {name: 'Replay'}));
 
@@ -46,6 +51,9 @@ const boardsHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {
 
 const heard = (): string[] => within(screen.getByRole('region', {name: 'Boards'})).getAllByRole('status')
   .map(({textContent}) => textContent).filter(has);
+
+const asksToSignIn = async (): Promise<void> =>
+  userEvent.click(await within(await part('Boards')).findByRole('button', {name: 'Sign in'}));
 
 const eitherList = /^Your boards$|^Anonymous boards on this browser$/;
 
@@ -80,7 +88,8 @@ const removes = async (card: HTMLElement): Promise<void> =>
 const continues = async (card: HTMLElement): Promise<void> => userEvent.click(continueOf(card));
 
 export const chessDashboard = {
-  part, says, playHeading, showsOnThePage, saysIfAny, headings, starts, cards, diagrams, diagramSaid, continuesTheFirst,
-  replaysTheFirst, tagsOfTheFirst, timeOfTheFirst, linkOfTheFirst, hasNoBoards, boardsHeading, heard, firstOf, wordsOn,
-  headingOf, linkOf, continueOf, replayOf, removeOf, removeOffered, keepItOf, removes, continues
+  part, says, playHeading, showsOnThePage, saysIfAny, headings, starts, cards, diagrams, diagramSaid,
+  continuesTheFirst, continuesTheFirstByKeyboard, asksToSignIn, replaysTheFirst, tagsOfTheFirst, timeOfTheFirst,
+  linkOfTheFirst, hasNoBoards, boardsHeading, heard, firstOf, wordsOn, headingOf, linkOf, continueOf, replayOf,
+  removeOf, removeOffered, keepItOf, removes, continues
 };

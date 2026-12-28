@@ -10,9 +10,20 @@ const hides = async (): Promise<void> => userEvent.click(await hideButton());
 
 const shows = async (): Promise<void> => userEvent.click(await showButton());
 
+const pressesEnterOn = async (button: HTMLElement): Promise<void> => {
+  button.focus();
+  await userEvent.keyboard('{Enter}');
+};
+
+const hidesByKeyboard = async (): Promise<void> => pressesEnterOn(await hideButton());
+
+const showsByKeyboard = async (): Promise<void> => pressesEnterOn(await showButton());
+
 const panelControlled = async (): Promise<HTMLElement | null> =>
   maybe((await hideButton()).getAttribute('aria-controls')).mBind(id => maybe(document.getElementById(id))).orNull();
 
 const offered = (): HTMLElement[] => screen.queryAllByRole('button', {name: /^(Hide|Show) details$/});
 
-export const movesCardFold = {hideButton, showButton, hides, shows, panelControlled, offered};
+export const movesCardFold = {
+  hideButton, showButton, hides, shows, hidesByKeyboard, showsByKeyboard, panelControlled, offered
+};

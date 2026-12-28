@@ -17,18 +17,20 @@ const fourMoves: KeptGame = {
   ending: {type: 'resigned', side: 'white'}
 };
 
-const opens = (address: string, kept: KeptGame, ...rooms: readonly ReactNode[]): void => {
-  const page = freshBrowser().tab();
+const opens = (
+  address: string, kept: KeptGame, browser = freshBrowser(), ...rooms: readonly ReactNode[]
+): void => {
+  const page = browser.tab();
   keptGames.writeTo(page, kept);
   render(createElement(
     TestApp, {at: `${Paths.games}?games-board=${kept.id}${address}`, cameFrom: Paths.home, page}, ...rooms
   ));
 };
 
-const opensFinished = (address = ''): void => opens(address, fourMoves);
+const opensFinished = (address = '', browser = freshBrowser()): void => opens(address, fourMoves, browser);
 
 const opensFinishedAmong = (address: string, ...rooms: readonly ReactNode[]): void =>
-  opens(address, fourMoves, ...rooms);
+  opens(address, fourMoves, freshBrowser(), ...rooms);
 
 const opensUnfinished = (address = ''): void => opens(address, {...fourMoves, ending: undefined});
 
@@ -96,8 +98,8 @@ const followsTheLinkToTheBoard = async (): Promise<void> =>
 const address = (): string | null => screen.getByLabelText('url search').textContent;
 
 export const chessReplay = {
-  opensFinished, opensFinishedAmong, opensUnfinished, opensEndedBeforeAnyMove, opensOneMoveBeforeTheFifthTime,
-  stepsAreStillDuringThePressOf, replacesTheAddressInPlace, followsTheLinkToTheFirstMove, followsTheLinkToTheBoard,
-  heading, arrow, presses, pressesMove, playThrough, playThroughIfAny, pressesPlayThrough, marked, says, slider,
-  controlsIfAny, address
+  opensFinished, opensFinishedAmong, opensUnfinished,
+  opensEndedBeforeAnyMove, opensOneMoveBeforeTheFifthTime, stepsAreStillDuringThePressOf, replacesTheAddressInPlace,
+  followsTheLinkToTheFirstMove, followsTheLinkToTheBoard, heading, arrow, presses, pressesMove, playThrough,
+  playThroughIfAny, pressesPlayThrough, marked, says, slider, controlsIfAny, address
 };
