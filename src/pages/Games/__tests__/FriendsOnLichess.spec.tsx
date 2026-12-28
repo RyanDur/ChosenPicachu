@@ -101,6 +101,19 @@ describe('the players someone follows on Lichess', () => {
     expect(asked.map(({path}) => path)).not.toContain('/api/account/playing');
   });
 
+  test('should not ask Lichess for the games the player has going when the page is reloaded', async () => {
+    const asked = listedGames.areAt(lichess, {});
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    render(<TestApp at={friendsTab.address} page={browserOf(both).tab()}>
+      <PageBuiltAheadOfTime><Room/></PageBuiltAheadOfTime>
+    </TestApp>);
+
+    await pageAheadOfTime.isTakenOver();
+
+    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('never with you'));
+    expect(asked.map(({path}) => path)).not.toContain('/api/account/playing');
+  });
+
   test('should be one part of the page, not two of one name', async () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     opensAs(both);
@@ -584,6 +597,16 @@ describe('the players someone follows, on a phone', () => {
     expect(await friendsTab.challengeLink('iris_mori')).toBeVisible();
     await waitFor(async () => expect(await friendsTab.now('iris_mori')).toBe('online'));
     expect(await friendsTab.columns()).toEqual(['player', 'now', 'what you can do']);
+  });
+
+  test('should show eight at a time, each with what they are doing now and a way to challenge them', async () => {
+    const eight = Array.from({length: 8}, (_, at) => `friend_${at + 1}`);
+    followedPlayers.areAt(followedPlayers.manyOf(23));
+    opensOnAPhone();
+
+    expect(await friendsTab.names()).toEqual(eight);
+    expect(await friendsTab.challengeLinks()).toEqual(eight.map(name => `Challenge ${name}`));
+    await waitFor(async () => expect(await Promise.all(eight.map(friendsTab.now))).toEqual(eight.map(() => 'offline')));
   });
 
   test('should be asked about their last game only once the window is wide enough to show it', async () => {

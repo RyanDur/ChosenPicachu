@@ -20,6 +20,14 @@ describe('hiding the details of a chess game', () => {
     expect(await movesCardFold.hideButton()).toBeVisible();
   });
 
+  test('should lead on by one Tab from that button to e2 on the board', async () => {
+    open('?games-board=new');
+
+    await movesCardFold.tabsOnFromHiding();
+
+    expect(await chessBoard.square('e2')).toHaveFocus();
+  });
+
   test('should say the button controls what holds the Moves card', async () => {
     open('?games-board=new');
 
