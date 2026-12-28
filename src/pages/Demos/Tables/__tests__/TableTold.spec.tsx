@@ -1,6 +1,8 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
+import {tradeHistoryAnswers} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
+import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
 
 const movedColumns = 'A column that moves while the numbers keep arriving';
@@ -266,5 +268,68 @@ describe('what the table tells under it on the part Widen a column', () => {
     await aggregations.handOn('trades').press();
 
     expect(aggregations.told(widenedColumns, readLine)).toMatch(/^the table starts /);
+  });
+});
+
+describe('the rows told under the table once the reader has moved or ordered them', () => {
+  const tradersRows = 'this minute, last 5 minutes, last 15 minutes, this hour, session';
+
+  const filled = async (): Promise<void> => {
+    await aggregations.framedBy(orderedRows);
+    await waitFor(() => expect(aggregations.numbersIn('this hour')[1]).toBe('4'));
+  };
+
+  test('after a row is moved, holds the rows in the order the reader moved them to', async () => {
+    render(<TestApp at={demosAt('tables/row', '?demos-world=react')}/>);
+    await aggregations.framedBy(movedRows);
+
+    await aggregations.moveRowByKey(5, '{ArrowUp}{ArrowUp}{ArrowUp}{ArrowUp}');
+
+    expect(aggregations.told(movedRows, arrangementLine))
+      .toMatch(/\. Rows: session, this minute, last 5 minutes, last 15 minutes, this hour\.$/);
+  });
+
+  test('while a measure orders the rows, still holds the trader’s rows', async () => {
+    tradeHistoryAnswers(recentTradesNewestFirst);
+    render(<TestApp at={demosAt('tables/menu', '?demos-world=react')}/>);
+    await filled();
+
+    await aggregations.sort('volume', 'descending');
+
+    expect(aggregations.told(orderedRows, arrangementLine))
+      .toContain(`Rows: ${tradersRows}. Ordered by: volume, descending.`);
+  });
+
+  test('while a measure orders the rows, hands the table the rows in that measure’s order', async () => {
+    tradeHistoryAnswers(recentTradesNewestFirst);
+    render(<TestApp at={demosAt('tables/menu', '?demos-world=react')}/>);
+    await filled();
+
+    await aggregations.sort('volume', 'descending');
+
+    expect(aggregations.told(orderedRows, handedLine))
+      .toBe('this hour, session, last 15 minutes, last 5 minutes, this minute.');
+  });
+
+  test('once the reader resets the ordering, hands the table the trader’s rows again', async () => {
+    tradeHistoryAnswers(recentTradesNewestFirst);
+    render(<TestApp at={demosAt('tables/menu', '?demos-world=react')}/>);
+    await filled();
+    await aggregations.sort('volume', 'descending');
+
+    await aggregations.resetTheSort('volume');
+
+    expect(aggregations.told(orderedRows, handedLine)).toBe(`${tradersRows}.`);
+  });
+
+  test('once the reader resets the ordering, holds no measure', async () => {
+    tradeHistoryAnswers(recentTradesNewestFirst);
+    render(<TestApp at={demosAt('tables/menu', '?demos-world=react')}/>);
+    await filled();
+    await aggregations.sort('volume', 'descending');
+
+    await aggregations.resetTheSort('volume');
+
+    expect(aggregations.told(orderedRows, arrangementLine)).toMatch(/Ordered by: no measure\.$/);
   });
 });

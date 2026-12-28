@@ -3,6 +3,11 @@ import {broadcast, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demo
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {vanillaFrame} from '../__test_support';
 import {blurFocusOnMoves} from '@__test_support/focus';
+import {rowsMovedMessage} from '../../rowsMovedMessage';
+import {rowsToldMessage} from '../../rowsToldMessage';
+import type {RowsTold} from '../../rowsTold';
+import orderedRowsHtml from '../../Builds/OrderedRowsTable/Vanilla/ordered-rows-table.html?raw';
+import {orderingBoot} from '../Vanilla/ordering';
 
 describe('the frame table', () => {
   it('should show the captioned table with its rows and its move report before its script runs', () => {
@@ -334,5 +339,90 @@ describe('a press of the mouse in the frame table', () => {
     await vanillaFrame.pressSortChoice('buys', 'descending');
 
     expect(vanillaFrame.moveReport()).toHaveTextContent('trades moved to column 3 of 7');
+  });
+});
+
+describe('the rows the reader arranged in the frame table', () => {
+  const now = 1700000000000;
+  const rowsTold: string[] = [];
+  const toldUnderTheTable: RowsTold[] = [];
+  const lastToldUnderTheTable = (): RowsTold => toldUnderTheTable[toldUnderTheTable.length - 1];
+  const hearing = ({data}: MessageEvent): void => {
+    rowsMovedMessage.heard(data).map(rows => rowsTold.push(rows));
+    rowsToldMessage.heard(data).map(told => toldUnderTheTable.push(told));
+  };
+
+  const standTraded = async (): Promise<void> => {
+    const feed = await listeningFeed();
+    vanillaFrame.stand({feed});
+    await feedIsSubscribed(feed);
+    broadcast(feed, [tradeFrame(100, now, '0.25'), tradeFrame(101, now - 1800000, '0.10')]);
+    await waitFor(() => expect(vanillaFrame.numberIn('this hour', 'trades')).toBe('2'));
+  };
+
+  beforeEach(() => {
+    rowsTold.length = 0;
+    toldUnderTheTable.length = 0;
+    window.addEventListener('message', hearing);
+  });
+
+  afterEach(() => {
+    window.removeEventListener('message', hearing);
+    document.body.innerHTML = '';
+    hangUpEveryFeed();
+  });
+
+  it('should come back as the reader left them when the reader resets a sort', async () => {
+    await standTraded();
+    await vanillaFrame.moveRowByKey(5, '{ArrowUp}');
+    await vanillaFrame.choose('volume', 'descending');
+    expect(vanillaFrame.lookbackNames()).toEqual(['session', 'this hour', 'this minute', 'last 5 minutes', 'last 15 minutes']);
+
+    await vanillaFrame.choose('volume', 'reset');
+
+    expect(vanillaFrame.lookbackNames()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour']);
+  });
+
+  it('should be told to the page again, ordered by no measure, when the reader resets a sort', async () => {
+    const tradersRows = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
+    await standTraded();
+    await vanillaFrame.choose('volume', 'descending');
+    await waitFor(() => expect(lastToldUnderTheTable()).toEqual({
+      held: tradersRows,
+      handed: ['this hour', 'session', 'this minute', 'last 5 minutes', 'last 15 minutes'],
+      orderedBy: {column: 'volume', direction: 'descending'}
+    }));
+
+    await vanillaFrame.choose('volume', 'reset');
+
+    await waitFor(() => expect(lastToldUnderTheTable()).toEqual({held: tradersRows, handed: tradersRows}));
+  });
+
+  it('should be told to the page as they were showing, ordered by no measure, when a row of a sorted table moves', async () => {
+    const asTheyNowStand = ['session', 'this hour', 'this minute', 'last 5 minutes', 'last 15 minutes'];
+    await standTraded();
+    await vanillaFrame.choose('volume', 'descending');
+
+    await vanillaFrame.moveRowByKey(1, '{ArrowDown}');
+
+    await waitFor(() => expect(lastToldUnderTheTable()).toEqual({held: asTheyNowStand, handed: asTheyNowStand}));
+  });
+
+  it('should say in part 8’s own markup which measure the reader ordered them by', async () => {
+    vanillaFrame.standAs(orderedRowsHtml, orderingBoot.into);
+
+    await vanillaFrame.choose('volume', 'descending');
+
+    expect(vanillaFrame.moveReport()).toHaveTextContent('volume sorted descending');
+  });
+
+  it('should tell the page no rows when a row of a sorted table is lifted and let go where it was', async () => {
+    vanillaFrame.stand();
+    await vanillaFrame.choose('trades', 'descending');
+
+    await vanillaFrame.liftAndLetGo(1);
+
+    await vanillaFrame.moveRowByKey(1, '{ArrowDown}');
+    await waitFor(() => expect(rowsTold).toEqual(['five-minutes,minute,fifteen-minutes,hour,session']));
   });
 });
