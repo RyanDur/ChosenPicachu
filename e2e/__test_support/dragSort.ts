@@ -133,7 +133,6 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       }
       await touch('touchEnd', pressed.x + by);
     },
-    sortToggles: holder.getByRole('button', {name: /^sort /}),
     sortToggle: (name: string): Locator => holder.getByRole('button', {name: `sort ${name}`}),
     sortMenu: (name: string): Locator => holder.getByLabel(`sort ${name} by`),
     pressBesideEdgeAndDrag: async (name: string, {besideBy, by}: {besideBy: number; by: number}): Promise<void> => {
@@ -159,7 +158,6 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       await siteFrame(page).hydrated();
       await dragReads.centeredInView(grip(row));
     },
-    resizeHandles: holder.getByRole('button', {name: /^resize /}),
     resizeHandle,
     focusHandle: async (name: string): Promise<void> => {
       await siteFrame(page).hydrated();
@@ -224,10 +222,6 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       .map(line => line.trim())
       .filter(line => /^- (table|caption|columnheader|rowheader|img)\b/.test(line)),
     row,
-    gripIn: (name: RegExp, place: number): Locator =>
-      row(name).getByRole('button', {name: `move row ${place}`, exact: true}),
-    tradesIn: (name: RegExp): Promise<string | null> => row(name).getByRole('cell').first().textContent(),
-    columnControls: (): Locator => row(/^lookback/).getByRole('button', {name: /^(sort|resize) /}),
     moveColumnByKey: async (column: string, key: string): Promise<void> => {
       await siteFrame(page).hydrated();
       await columnHeader(column).focus();
