@@ -184,39 +184,35 @@ const byFeature = ruleWith('a directory names a feature, never a kind of file', 
 
 const codeFile = /\.(ts|tsx|mjs|cjs|js)$/;
 
-const namedByTheRouter = /^src\/(pages\/.+\/(route|tab)\.tsx|root\.tsx|routes\.ts|entry\.[^/]+)$/;
+const namedByTheRouter = /^src\/(pages\/.+\/(route|tab)\.tsx|root\.tsx|entry\.[^/]+)$/;
 
 /**
- * @param {any} node
- * @return {string[]}
+ * @param {any} declaration
+ * @return {any[]}
  */
-const valueNamesExportedBy = node => {
-  if (node.exportKind === 'type') return [];
-  if (not(has(node.declaration))) return node.specifiers
-    .filter(specifier => specifier.exportKind !== 'type').map(specifier => specifier.exported.name);
-  if (node.declaration.type === 'VariableDeclaration') return node.declaration.declarations.map(({id}) => id.name);
-  return node.declaration.type === 'FunctionDeclaration' ? [node.declaration.id.name] : [];
-};
+const declarationsIn = declaration =>
+  declaration.type === 'VariableDeclaration' ? declaration.declarations : [declaration];
+
+const functions = ['FunctionDeclaration', 'ArrowFunctionExpression'];
 
 /**
- * @param {any} program
- * @return {string[]}
+ * @param {any} declared
+ * @return {boolean}
  */
-const contextNames = program => program.body
-  .map(statement => statement.type === 'ExportNamedDeclaration' ? statement.declaration : statement)
-  .filter(declaration => declaration?.type === 'VariableDeclaration')
-  .flatMap(({declarations}) => declarations)
-  .filter(({init}) => init?.type === 'CallExpression' && init.callee.name === 'createContext')
-  .map(({id}) => id.name);
+const isAComponent = ({type, id, init}) => /^[A-Z]/.test(id.name) &&
+  (functions.includes(maybe(init).orElse({type}).type) || id.typeAnnotation?.typeAnnotation.typeName?.name === 'FC');
 
 /**
  * @param {any} program
  * @return {boolean}
  */
-const exportsAComponent = program => program.body
-  .filter(({type}) => type === 'ExportNamedDeclaration')
-  .flatMap(valueNamesExportedBy)
-  .some(name => /^[A-Z]/.test(name) && not(contextNames(program).includes(name)));
+const exportsAComponent = program => {
+  const exports = program.body.filter(({type}) => type === 'ExportNamedDeclaration');
+  const names = exports.flatMap(({specifiers}) => specifiers).map(({local}) => local.name);
+  const exportedByName = program.body.flatMap(declarationsIn).filter(({id}) => names.includes(id?.name));
+  const exportedWhereMade = exports.map(({declaration}) => declaration).filter(has).flatMap(declarationsIn);
+  return [...exportedByName, ...exportedWhereMade].some(isAComponent);
+};
 
 /**
  * @param {string} file
