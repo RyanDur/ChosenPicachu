@@ -16,6 +16,7 @@ export const menuBesideItsButton = {
   step,
   stepsTo: async (named: Step): Promise<void> => userEvent.click(await step(named)),
   opens: async (): Promise<void> => userEvent.click(within(await exhibitRegion()).getByRole('button', {name: 'Sort by'})),
+  list: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('list', {name: 'Sort by'}),
   listIfOpen: async (): Promise<HTMLElement | null> =>
     within(await exhibitRegion()).queryByRole('list', {name: 'Sort by'}),
   stepsByKeyFrom: async (named: Step, key: 'ArrowLeft' | 'ArrowRight'): Promise<void> => {
