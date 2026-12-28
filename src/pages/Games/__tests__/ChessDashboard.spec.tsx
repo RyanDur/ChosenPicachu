@@ -74,6 +74,19 @@ describe('the chess dashboard', () => {
     expect(await chessDashboard.headings()).toEqual(['Boards']);
   });
 
+  test('should not say the game a link asks for is not kept when the browser lets nothing be read', async () => {
+    openWithStorageBlocked(`${Paths.games}?games-board=one`);
+    await chessDashboard.boardsHeading();
+
+    expect(chessDashboard.saysIfAny('That game is not kept in this browser.')).toBeNull();
+  });
+
+  test('should still ask for a sign-in to open a game on Lichess when the browser lets nothing be read', async () => {
+    openWithStorageBlocked(`${Paths.games}?games-board=Xe0KZgVJ`);
+
+    expect(await chessDashboard.says('Sign in to open that game.')).toBeVisible();
+  });
+
   test('should list a kept game with whose move it is and how many were played', async () => {
     open(aBrowserHolding(afterOneMove));
 

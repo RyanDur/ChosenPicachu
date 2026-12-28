@@ -1,9 +1,12 @@
 import {FC} from 'react';
+import {not} from '@ryandur/sand';
+import {useKeptGames} from './kept';
 import {signInDialogId, usePlayer} from './lichess';
 import {useWhyNotOpened} from './useWhyNotOpened';
 
 export const WhyNotOpened: FC = () => {
   const {said, waitsOnLichess} = useWhyNotOpened();
+  const {blocked} = useKeptGames();
   const {whenSignedOut} = usePlayer();
   return waitsOnLichess
     ? <>
@@ -12,5 +15,5 @@ export const WhyNotOpened: FC = () => {
         className="board-link sign-in-to-open club-pressable">
         Sign in</button>)}
     </>
-    : <p className="paragraph bold">{said}</p>;
+    : not(blocked) && <p className="paragraph bold">{said}</p>;
 };
