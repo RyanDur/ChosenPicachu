@@ -209,6 +209,7 @@ describe('how a game against the computer ended', () => {
     const {stream} = await opensTheBoard(oneMoveEach);
     stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
     expect(await chessBoard.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessBoard.square('g1')).toHaveAttribute('aria-disabled', 'true');
 
     await chessBoard.press('g1');
 

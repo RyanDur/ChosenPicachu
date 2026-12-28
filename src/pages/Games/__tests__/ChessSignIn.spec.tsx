@@ -112,6 +112,7 @@ describe('signing in with Lichess', () => {
     signIn.comesBack(await signIn.leaves(openGame), {error: 'access_denied'});
 
     expect(await signIn.says('You said no on Lichess, so you are still signed out.')).toBeVisible();
+    expect(await signIn.opener()).toBeVisible();
     expect(signIn.address()).toBe(openGame);
   });
 
@@ -488,10 +489,13 @@ describe('signing out of Lichess', () => {
   });
 
   test('should leave the player where they were when another tab signs in and out', async () => {
+    signIn.accessTaken();
     const browser = signIn.siteBrowser();
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
     signIn.gamesAt(Paths.games, signIn.asItIs, browser);
-    const start = await newGame.startHere();
-    start.focus();
+    await signIn.opensTheAccount();
+    await signIn.signsOut();
+    await newGame.tabsToStartHere();
 
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
     await signIn.player('Ryan_D');
@@ -574,6 +578,19 @@ describe('signing out of Lichess', () => {
     await signIn.opensTheAccount();
 
     await signIn.signsOut();
+
+    expect(await signIn.opener()).toBeVisible();
+  });
+
+  test('should still be signed out on the next visit after going on to Lichess to sign out there', async () => {
+    signIn.accessTaken();
+    const {closes, visitsAgain, leftFor} = await signIn.signsIn(true);
+    await signIn.opensTheAccount();
+    await signIn.signsOutOfBoth();
+    await waitFor(() => expect(leftFor()).toEqual(['https://lichess.test/logout']));
+    closes();
+
+    visitsAgain(Paths.games);
 
     expect(await signIn.opener()).toBeVisible();
   });

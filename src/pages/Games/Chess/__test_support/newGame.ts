@@ -53,6 +53,13 @@ const lichessHoldsItsAnswer = () => {
 const startHere = async (): Promise<HTMLElement> =>
   within(await card()).findByRole('link', {name: 'Start a game'});
 
+const tabbedTo = async (goal: HTMLElement, pressesLeft: number): Promise<void> => {
+  if (goal === document.activeElement) return;
+  if (pressesLeft === 0) throw new Error('Tab never reached Start a game');
+  await userEvent.tab();
+  return tabbedTo(goal, pressesLeft - 1);
+};
+
 const signInToPlay = async (): Promise<HTMLElement> =>
   within(await card()).findByRole('button', {name: 'Sign in to play'});
 
@@ -104,6 +111,7 @@ export const newGame = {
   startButton,
   starts: async (): Promise<void> => userEvent.click(await startButton()),
   startHere,
+  tabsToStartHere: async (): Promise<void> => tabbedTo(await startHere(), 100),
   startHereIfAny: async (): Promise<HTMLElement | null> =>
     within(await card()).queryByRole('link', {name: 'Start a game'}),
   startsHere: async (): Promise<void> => userEvent.click(await startHere()),

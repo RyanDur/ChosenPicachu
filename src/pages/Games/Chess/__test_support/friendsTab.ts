@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {computeAccessibleName} from 'dom-accessibility-api';
 import {has} from '@ryandur/sand';
 import {Paths} from '@navigation';
 
@@ -63,6 +64,8 @@ const followButton = (name: string): Promise<HTMLElement> => screen.findByRole('
 export const friendsTab = {
   challengeLink: async (name: string): Promise<HTMLElement> =>
     within(await row(name)).getByRole('link', {name: `Challenge ${name}`}),
+  challengeLinks: async (): Promise<string[]> =>
+    within(await list()).getAllByRole('link', {name: /^Challenge /}).map(link => computeAccessibleName(link)),
   challenges: async (name: string): Promise<void> =>
     userEvent.click(within(await row(name)).getByRole('link', {name: `Challenge ${name}`})),
   challengesInANewTab: async (name: string): Promise<void> => {
