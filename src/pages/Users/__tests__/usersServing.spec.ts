@@ -104,6 +104,18 @@ describe('reaching the users server', () => {
     expect(outcomes()).toEqual(['unreachable']);
   });
 
+  test('a server whose registering never answers is unreachable after ten seconds', async () => {
+    const container = workersContainer({registering: new Promise(() => undefined)});
+    const {reaching, outcomes} = heard();
+    usersServing.reach(some(container.workers), reaching);
+    await vi.advanceTimersByTimeAsync(9999);
+    expect(outcomes()).toEqual([]);
+
+    await vi.advanceTimersByTimeAsync(1);
+
+    expect(outcomes()).toEqual(['unreachable']);
+  });
+
   test('a wait that is stopped reports nothing', async () => {
     const container = workersContainer();
     const {reaching, outcomes} = heard();
