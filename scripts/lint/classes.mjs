@@ -138,46 +138,57 @@ const variableNamed = (name, scope) => {
 };
 
 /**
+ * @param {any} callee
+ * @returns {boolean} whether it joins an array, as [card, 'lifted'].join(' ') does
+ */
+const joinsAnArray = callee =>
+  callee.type === 'MemberExpression' && not(callee.computed) && callee.property.name === 'join';
+
+/**
  * @param {any} node
  * @param {any} scope
  * @param {readonly any[]} followed the values already read on the way here
- * @returns {number} the most classes it can give an element at once, following a name to what it holds
+ * @returns {string} the most classes it can give an element at once, following a name to what it holds
  */
-const classesHeld = (node, scope, followed = []) => {
+const namesHeld = (node, scope, followed = []) => {
   const value = untyped(node);
-  const held = part => empty(part) ? 0 : classesHeld(part, scope, [...followed, value]);
-  const together = parts => parts.map(held).reduce((sum, count) => sum + count, 0);
-  if (followed.includes(value)) return 0;
-  if (isFunction(value)) return empty(value.params) ? held(value.body) : 0;
+  const held = part => empty(part) ? '' : namesHeld(part, scope, [...followed, value]);
+  const listed = parts => parts.map(held).join(' ');
+  const longer = (one, other) => wordsOf(one).length < wordsOf(other).length ? other : one;
+  if (followed.includes(value)) return '';
+  if (isFunction(value)) return empty(value.params) ? held(value.body) : '';
   switch (value.type) {
     case 'Literal':
-      return typeof value.value === 'string' ? wordsOf(value.value).length : 0;
+      return typeof value.value === 'string' ? value.value : '';
     case 'TemplateLiteral':
-      return wordsOf(value.quasis.map(({value: {cooked}}) => cooked).join(' ')).length + together(value.expressions);
+      return value.quasis.map(({value: {cooked}}, place) => cooked + held(value.expressions[place])).join('');
     case 'BinaryExpression':
-      return value.operator === '+' ? together([value.left, value.right]) : 0;
+      return value.operator === '+' ? held(value.left) + held(value.right) : '';
     case 'ArrayExpression':
-      return together(value.elements);
+      return listed(value.elements);
     case 'SpreadElement':
       return held(value.argument);
     case 'CallExpression':
-      return joinsClasses(value.callee) ? together(value.arguments) : 0;
+      if (joinsAnArray(value.callee)) return held(value.callee.object);
+      return joinsClasses(value.callee) ? listed(value.arguments) : '';
     case 'LogicalExpression':
-      return value.operator === '&&' ? held(value.right) : Math.max(held(value.left), held(value.right));
+      return value.operator === '&&' ? held(value.right) : longer(held(value.left), held(value.right));
     case 'ConditionalExpression':
-      return Math.max(held(value.consequent), held(value.alternate));
+      return longer(held(value.consequent), held(value.alternate));
     case 'BlockStatement':
-      return value.body.length === 1 ? held(value.body[0]) : 0;
+      return value.body.length === 1 ? held(value.body[0]) : '';
     case 'ReturnStatement':
       return held(value.argument);
     case 'Identifier': {
       const [definition] = variableNamed(value.name, scope)?.defs ?? [];
-      return definition?.type === 'Variable' && definition.node.id.type === 'Identifier' ? held(definition.node.init) : 0;
+      return definition?.type === 'Variable' && definition.node.id.type === 'Identifier' ? held(definition.node.init) : '';
     }
     default:
-      return 0;
+      return '';
   }
 };
+
+const holdsSeveral = (node, scope) => wordsOf(namesHeld(node, scope)).length > 1;
 
 const heldLists = (node, found) => {
   if (not(node)) return;
@@ -190,8 +201,17 @@ const heldLists = (node, found) => {
       node.expressions.forEach(expression => heldLists(expression, found));
       return;
     case 'CallExpression':
-      if (joinsClasses(node.callee)) node.arguments.forEach(argument => heldLists(argument, found));
+      if (joinsAnArray(node.callee)) heldLists(node.callee.object, found);
+      else if (joinsClasses(node.callee)) node.arguments.forEach(argument => heldLists(argument, found));
       else if (node.callee.type === 'Identifier') found(node.callee);
+      return;
+    case 'ArrayExpression':
+      node.elements.forEach(element => heldLists(element, found));
+      return;
+    case 'BinaryExpression':
+      if (node.operator !== '+') return;
+      heldLists(node.left, found);
+      heldLists(node.right, found);
       return;
     case 'SpreadElement':
       heldLists(node.argument, found);
@@ -220,13 +240,13 @@ const isCalled = worn => worn.parent.type === 'CallExpression' && worn.parent.ca
 const holdsAList = (worn, scope) => ({type, node}) => {
   if (type === 'ImportBinding' && isCalled(worn)) return false;
   if (type === 'ImportBinding') return worn.type === 'Identifier' || not(worn.computed);
-  if (type === 'FunctionName') return worn.type === 'Identifier' && classesHeld(node, scope) > 1;
+  if (type === 'FunctionName') return worn.type === 'Identifier' && holdsSeveral(node, scope);
   if (type !== 'Variable' || node.id.type !== 'Identifier' || empty(node.init)) return false;
-  if (worn.type === 'Identifier') return classesHeld(node.init, scope) > 1;
+  if (worn.type === 'Identifier') return holdsSeveral(node.init, scope);
   const record = untyped(node.init);
   if (is(worn.computed) || record.type !== 'ObjectExpression') return false;
   return is(record.properties.some(({key, value}) =>
-    has(key) && (key.name ?? key.value) === worn.property.name && classesHeld(value, scope) > 1));
+    has(key) && (key.name ?? key.value) === worn.property.name && holdsSeveral(value, scope)));
 };
 
 const noListHeld = {
