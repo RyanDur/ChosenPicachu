@@ -103,6 +103,7 @@ export const chessGame = {
   },
   acceptsTheDraw: (page: Page): Promise<void> => movesCard(page).getByRole('button', {name: 'Accept'}).click(),
   offerToDeclineTheDraw: (page: Page): Locator => movesCard(page).getByRole('button', {name: 'Decline'}),
+  offerToDeclineBesideTheBoard: (page: Page): Locator => page.getByRole('button', {name: 'Decline'}),
   against: (page: Page, opponent: string): Locator =>
     page.getByRole('region', {name: `A game of chess against ${opponent}`, exact: true}),
   clock: (page: Page, name: string): Locator => page.getByRole('timer', {name}),

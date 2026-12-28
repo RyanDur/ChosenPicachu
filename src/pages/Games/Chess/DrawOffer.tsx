@@ -10,7 +10,7 @@ export const DrawOffer: FC = () => {
     region.takesTheFocus();
   };
   return draw.isOffered && <section className="draw-offer club-outlined club-grounded rounded-corners">
-    <p className="paragraph" role="alert">
+    <p className="draw-offer-said paragraph" role="alert">
       <strong className="bold">{gameSetUp.opponentNamed(kind)}</strong> offers a draw.</p>
     <section className="draw-answers">
       <button type="button" onClick={answers(draw.accepts)}

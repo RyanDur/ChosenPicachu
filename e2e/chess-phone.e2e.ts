@@ -123,6 +123,24 @@ test.describe('a game of chess on a phone held sideways', () => {
   });
 });
 
+test('a player in a small sideways window with the details hidden declines a draw', async ({page, context}) => {
+  await page.setViewportSize({width: 600, height: 500});
+  await standInLichess.answersFor(context, 'Ryan_D');
+  const game = await standInGames.opensFor(context, {opponent: 'person'});
+  await game.takesADecline();
+  await standInGames.listsOneGoing(context, 'person');
+  await chessDashboard.opens(page);
+  await playerSeat.signsIn(page);
+  await chessDashboard.goesOnWithTheirGame(page);
+  await chessGame.hidesTheDetails(page);
+  game.offersADraw();
+  await expect(chessGame.offerToDeclineBesideTheBoard(page)).toBeInViewport({ratio: 0.99});
+
+  await chessGame.offerToDeclineBesideTheBoard(page).click();
+
+  await expect(chessGame.offerToDeclineBesideTheBoard(page)).toBeHidden();
+});
+
 test.describe('the players someone follows, on a phone held upright', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
 
