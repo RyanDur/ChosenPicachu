@@ -159,7 +159,7 @@ const keepsClassesApart = given => /\s/.test(separatorIn(given));
  * @param {any} node
  * @param {any} scope
  * @param {readonly any[]} followed the values already read on the way here
- * @returns {string} the most classes it can give an element at once, following a name to what it holds
+ * @returns {string} the class names it can give an element at once, the longer list where it picks one of two
  */
 const namesHeld = (node, scope, followed = []) => {
   const value = untyped(node);
