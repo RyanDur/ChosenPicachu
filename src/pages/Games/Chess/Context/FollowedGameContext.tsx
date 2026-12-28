@@ -15,7 +15,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const id = useBoardAsked();
   const {gameOn, typeOf, isAnothers} = useKeptGames();
   const {signedInAs, followsGame, readsChatWhileWaiting, saysInTheGame} = usePlayer();
-  const player = signedInAs().orElse('');
+  const player = signedInAs().orElse(undefined);
   const isOnLichess = not(isAnothers(id))
     && typeOf(id).map(type => type === 'online').orElse(lichessGameId.isWrittenLikeOne(id));
   const follows = isOnLichess && has(player);
