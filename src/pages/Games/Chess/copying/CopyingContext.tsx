@@ -6,7 +6,7 @@ import {TheCopying} from './theCopying';
 
 export const CopyingContext: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs} = usePlayer();
-  const player = signedInAs().orElse('');
+  const player = signedInAs().orElse(undefined);
   const [copying, dispatch] = useReducer(copyings.reduce, player, copyings.initial);
   const {blocked} = useKeptGames();
   if (copying.player !== player) dispatch(copyings.playerChanged({player}));
