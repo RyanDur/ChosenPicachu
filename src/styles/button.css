@@ -24,10 +24,7 @@
 
 :where(.button).primary,
 :where(.button).secondary {
-  font-size: var(--text-title);
-  font-weight: bold;
   text-wrap: balance;
-  text-transform: uppercase;
   padding: var(--base-x-0_5) var(--base-x-4);
   border-radius: var(--base-x-5);
   box-shadow: 0 0 var(--base-x-0_5) var(--smoke);

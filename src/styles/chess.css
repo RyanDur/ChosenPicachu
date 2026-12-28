@@ -37,8 +37,6 @@
 .club-outlined { border: var(--hairline) solid var(--club-rule); }
 
 .club-field {
-  font-size: var(--text-body);
-  line-height: var(--body-leading);
   background: var(--card);
   border: var(--hairline) solid var(--club-rule);
   border-radius: var(--radius);
@@ -50,8 +48,6 @@
 }
 
 .club-tagged {
-  font-size: var(--text-caption);
-  line-height: var(--caption-leading);
   color: var(--ink-faint);
   background: var(--card);
   border: var(--hairline) solid var(--club-rule);
@@ -59,8 +55,6 @@
 }
 
 .club-headed {
-  font-size: var(--text-caption);
-  line-height: var(--caption-leading);
   color: var(--ink-faint);
   background: var(--card);
   border-block-end: var(--hairline-x-2) solid var(--ink);
@@ -105,9 +99,6 @@
 :where(.club-pressable) { border: none; }
 
 .club-pressable {
-  font-size: var(--text-body);
-  font-weight: 600;
-  line-height: var(--body-leading);
   border-radius: var(--radius);
   background: var(--club);
 

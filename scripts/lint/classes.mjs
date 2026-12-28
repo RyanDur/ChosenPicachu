@@ -128,6 +128,9 @@ const wordsOf = names => names.split(/\s+/).filter(Boolean);
 
 const untyped = node => typedWrappers.has(node.type) ? untyped(node.expression) : node;
 
+const isFunction = ({type}) =>
+  ['ArrowFunctionExpression', 'FunctionExpression', 'FunctionDeclaration'].includes(type);
+
 /**
  * @param {any} node
  * @returns {string[]} the classes written in it, or none when any part of it is worked out
@@ -136,7 +139,9 @@ const classesWritten = node => {
   const value = untyped(node);
   if (value.type === 'Literal' && typeof value.value === 'string') return wordsOf(value.value);
   if (value.type === 'TemplateLiteral') return empty(value.expressions) ? wordsOf(value.quasis[0].value.cooked) : [];
-  if (value.type === 'ArrowFunctionExpression') return empty(value.params) ? classesWritten(value.body) : [];
+  if (isFunction(value)) return empty(value.params) ? classesWritten(value.body) : [];
+  if (value.type === 'BlockStatement') return value.body.length === 1 ? classesWritten(value.body[0]) : [];
+  if (value.type === 'ReturnStatement') return has(value.argument) ? classesWritten(value.argument) : [];
   if (value.type !== 'ArrayExpression' && not(value.type === 'CallExpression' && joinsClasses(value.callee))) return [];
   const each = (value.type === 'ArrayExpression' ? value.elements.filter(Boolean) : value.arguments).map(classesWritten);
   return is(each.every(has)) ? each.flat() : [];
@@ -188,12 +193,13 @@ const isCalled = worn => worn.parent.type === 'CallExpression' && worn.parent.ca
 const holdsAList = worn => ({type, node}) => {
   if (type === 'ImportBinding' && isCalled(worn)) return false;
   if (type === 'ImportBinding') return worn.type === 'Identifier' || not(worn.computed);
+  if (type === 'FunctionName') return worn.type === 'Identifier' && classesWritten(node).length > 1;
   if (type !== 'Variable' || node.id.type !== 'Identifier' || empty(node.init)) return false;
   if (worn.type === 'Identifier') return classesWritten(node.init).length > 1;
   const record = untyped(node.init);
   if (is(worn.computed) || record.type !== 'ObjectExpression') return false;
   return is(record.properties.some(({key, value}) =>
-    has(key) && key.name === worn.property.name && classesWritten(value).length > 1));
+    has(key) && (key.name ?? key.value) === worn.property.name && classesWritten(value).length > 1));
 };
 
 const noListHeld = {
@@ -204,7 +210,8 @@ const noListHeld = {
   create: context => ({
     JSXAttribute: node => {
       if (node.name.name !== 'className' || empty(node.value) || node.value.type !== 'JSXExpressionContainer') return;
-      heldLists(node.value.expression, worn => {
+      const {expression} = node.value;
+      heldLists(expression.type === 'ArrowFunctionExpression' ? expression.body : expression, worn => {
         const holder = worn.type === 'Identifier' ? worn : worn.object;
         if (holder.type !== 'Identifier') return;
         const variable = variableNamed(holder.name, context.sourceCode.getScope(worn));

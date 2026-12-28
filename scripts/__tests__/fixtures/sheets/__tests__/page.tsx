@@ -1,0 +1,1 @@
+import '../OnlyTested.css';

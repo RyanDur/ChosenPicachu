@@ -1,6 +1,6 @@
 import {not} from '@ryandur/sand';
 import {readdirSync, readFileSync} from 'node:fs';
-import {basename, join} from 'node:path';
+import {basename, dirname, join} from 'node:path';
 import stylelint from 'stylelint';
 
 const name = 'chosen/sheet-imported';
@@ -10,6 +10,7 @@ const loads = new RegExp([
   /(?:@?import\s+(?:[\w\s{},*]+\sfrom\s+)?|href=|sheet: )/,
   /["']([^"']+\.css(?:\?(?!sample|path)[^"']*)?)["']/
 ].map(({source}) => source).join(''), 'g');
+const testFolders = /^__test/;
 const theSite = join(import.meta.dirname, '..', '..', 'src');
 
 const messages = stylelint.utils.ruleMessages(name, {
@@ -23,24 +24,35 @@ const messages = stylelint.utils.ruleMessages(name, {
  * @returns {string[]}
  */
 const filesIn = folder => readdirSync(folder, {withFileTypes: true}).flatMap(entry => {
-  if (entry.isDirectory()) return filesIn(join(folder, entry.name));
+  if (entry.isDirectory()) return testFolders.test(entry.name) ? [] : filesIn(join(folder, entry.name));
   return importers.test(entry.name) ? [join(folder, entry.name)] : [];
 });
 
 /**
+ * @param {string} address by an alias (@pages/…), from the project's root (src/…) or from the file that names it
  * @param {string} file
- * @returns {string[]} the names of the sheets it loads; one imported as ?sample or ?path is only printed or named
+ * @param {string} site
+ * @returns {string}
  */
-const sheetsLoadedBy = file => [...readFileSync(file, 'utf8').matchAll(loads)]
-  .map(([, address]) => basename(address.replace(/\?.*$/, '')));
+const sheetAt = (address, file, site) => {
+  if (address.startsWith('@')) return join(site, address.slice(1));
+  if (address.startsWith('src/')) return join(site, address.slice('src/'.length));
+  return join(dirname(file), address);
+};
+
+/**
+ * @param {string} site
+ * @returns {(file: string) => string[]} the sheets it loads, leaving out one only printed (?sample) or named (?path)
+ */
+const sheetsLoadedIn = site => file => [...readFileSync(file, 'utf8').matchAll(loads)]
+  .map(([, address]) => sheetAt(address.replace(/\?.*$/, ''), file, site));
 
 /** @type {import('stylelint').Rule} */
 const rule = (primary, {importedIn = theSite} = {}) => (root, result) => {
   const file = root.source?.input.file;
   if (primary !== true || typeof file !== 'string') return;
-  const sheet = basename(file);
-  if (not(new Set(filesIn(importedIn).flatMap(sheetsLoadedBy)).has(sheet))) {
-    stylelint.utils.report({ruleName: name, result, node: root, message: messages.dropped(sheet)});
+  if (not(new Set(filesIn(importedIn).flatMap(sheetsLoadedIn(importedIn))).has(file))) {
+    stylelint.utils.report({ruleName: name, result, node: root, message: messages.dropped(basename(file))});
   }
 };
 

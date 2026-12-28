@@ -20,7 +20,7 @@ describe('chosen/sheet-imported', () => {
   });
 
   it('should accept a sheet another sheet imports', async () => {
-    expect(await warningsFor('shared.css')).toEqual([]);
+    expect(await warningsFor('styles/shared.css')).toEqual([]);
   });
 
   it('should accept a sheet a frame loads', async () => {
@@ -28,11 +28,19 @@ describe('chosen/sheet-imported', () => {
   });
 
   it('should accept a sheet a drawing is built with', async () => {
-    expect(await warningsFor('Drawn.css')).toEqual([]);
+    expect(await warningsFor('drawings/Drawn.css')).toEqual([]);
   });
 
   it('should refuse a sheet nothing imports', async () => {
     expect(await warningsFor('Dropped.css')).toHaveLength(1);
+  });
+
+  it('should refuse a sheet left behind under the name of one that is imported', async () => {
+    expect(await warningsFor('moved/Loaded.css')).toHaveLength(1);
+  });
+
+  it('should refuse a sheet only a spec imports', async () => {
+    expect(await warningsFor('OnlyTested.css')).toHaveLength(1);
   });
 
   it('should refuse a sheet that is only printed', async () => {
