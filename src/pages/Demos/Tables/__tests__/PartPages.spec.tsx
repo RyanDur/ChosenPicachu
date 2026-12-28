@@ -2,6 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
 import {listingHeadings} from '@pages/Demos/Recipe';
@@ -804,6 +805,16 @@ describe('a link saved to a story when it was on the tables tab', () => {
 
     expect(await appAddress.movedOnFrom(old)).toBe(theStillTablesPage);
     expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
+  });
+
+  test('should open the part Read the market in a table in one move, without the drag sort tab’s retired pace', async () => {
+    const old = `${demosAt('tables', '?demos-pace=lazy')}#living-still-story`;
+    const page = freshBrowser().tab();
+    render(<TestApp at={old} page={page}/>);
+
+    await waitFor(() => expect(appAddress.shown()).toBe(theStillTablesPage));
+
+    expect(page.cameThrough()).toEqual([old, theStillTablesPage]);
   });
 
   test('should open the part Watch the market live when it names the flow story, in the build the address carries',

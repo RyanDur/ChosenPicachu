@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demosAt, pageFoot} from '@pages/Demos/__test_support';
-import {drawTheChart} from '@pages/Demos/Charts/__test_support';
+import {chartChooser, drawTheChart, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
 import {repository} from '@navigation';
 
 const drawTheChartsPage = demosAt('charts');
@@ -203,4 +203,62 @@ describe('the draw the chart part', () => {
 
     expect(await appAddress.movedOnFrom(drawTheChartsPage)).toBe(chartPageAt('open-a-socket'));
   });
+});
+
+describe('a link saved to an old charts address', () => {
+  test('should open the first part with the price line chosen when it names the old price line page', async () => {
+    const old = chartPageAt('price');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('charts', '?demos-builds=price'));
+    expect(await chartChooser.chosen()).toHaveAccessibleName('the price line');
+  });
+
+  test('should open the first part with candles chosen when it names the old candles page', async () => {
+    const old = chartPageAt('candles');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('charts', '?demos-builds=candles'));
+    expect(await chartChooser.chosen()).toHaveAccessibleName('candles');
+  });
+
+  test('should open the first part with pressure chosen when it names the old pressure page', async () => {
+    const old = chartPageAt('pressure');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('charts', '?demos-builds=pressure'));
+    expect(await chartChooser.chosen()).toHaveAccessibleName('pressure');
+  });
+
+  test('should open the first part with the pie chosen when it names the old pie page', async () => {
+    const old = chartPageAt('pie');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('charts', '?demos-builds=pie'));
+    expect(await chartChooser.chosen()).toHaveAccessibleName('the pie');
+  });
+
+  test('should open the first part at the tab, keeping its choices and its place, when it names the part’s old page', async () => {
+    const old = chartPageAt('draw-the-chart', '?demos-builds=candles');
+    render(<TestApp at={`${old}#draw-the-chart-heading`}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('charts', '?demos-builds=candles'));
+    expect(appAddress.fragment()).toBe('#draw-the-chart-heading');
+  });
+
+  test('should open the workspace with its desk when it names the charts by their old name', async () => {
+    const old = demosAt('charts', '?charts=price,pie');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(chartPageAt('the-workspace', '?demos-charts=price,pie'));
+    expect(await theWorkspacePart.verdict()).toHaveTextContent(/^2 charts on the desk: Price line, Pie\.$/);
+  });
+});
+
+test('a link to the charts tab that names its charts by their new name stays on the first part', async () => {
+  const saved = demosAt('charts', '?demos-charts=price,pie');
+  render(<TestApp at={saved}/>);
+
+  expect(await drawTheChart.result()).toBeInTheDocument();
+  expect(appAddress.shown()).toBe(saved);
 });
