@@ -6,8 +6,8 @@ export const PileFromTheSide: FC = () =>
   <Diagram lead="The pile from the side" height={190}
     says="With no z-index, the browser paints the cards in the order the code lists them, so the last one listed lands on top.">
     <SeenFromTheSide under="later in the code, nearer the reader" cards={[
-      {kind: 'piece', says: 'Third, painted last'},
-      {kind: 'piece', says: 'Second'},
-      {kind: 'piece', says: 'First, painted first'}
+      {className: 'drawn-piece', says: 'Third, painted last'},
+      {className: 'drawn-piece', says: 'Second'},
+      {className: 'drawn-piece', says: 'First, painted first'}
     ]}/>
   </Diagram>;

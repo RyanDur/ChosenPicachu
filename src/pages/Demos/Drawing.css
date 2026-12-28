@@ -3,12 +3,8 @@
   --widest-drawing: var(--base-x-60);
   --largest-drawn-words: 14.2px;
 
-  .topmost,
-  .clip,
   .arrow,
-  .chevron,
-  .ring,
-  .unseen-ring {
+  .chevron {
     stroke-width: var(--hairline-x-2);
     vector-effect: non-scaling-stroke;
   }

@@ -5,6 +5,37 @@
   vector-effect: non-scaling-stroke;
 }
 
+.drawn-piece,
+.drawn-native,
+.drawn-unseen,
+.drawn-clip,
+.drawn-topmost {
+  fill: none;
+  stroke: var(--charcoal);
+  stroke-width: var(--hairline);
+  vector-effect: non-scaling-stroke;
+}
+
+.drawn-piece,
+.drawn-topmost { fill: var(--paper); }
+
+.drawn-native { fill: var(--faded-mint); }
+
+.drawn-ring,
+.drawn-unseen-ring {
+  fill: var(--approach);
+  stroke: var(--ring);
+  vector-effect: non-scaling-stroke;
+}
+
+.drawn-clip,
+.drawn-topmost,
+.drawn-ring,
+.drawn-unseen-ring { stroke-width: var(--hairline-x-2); }
+
+.drawn-unseen,
+.drawn-unseen-ring { stroke-dasharray: 4 3; }
+
 .slab-line {
   stroke-width: var(--hairline-x-3);
   vector-effect: non-scaling-stroke;
@@ -26,10 +57,6 @@
 .faded-mint-filled { fill: var(--faded-mint); }
 
 .drawn-filled { fill: var(--charcoal); }
-
-.approach-filled { fill: var(--approach); }
-
-.ring-drawn { stroke: var(--ring); }
 
 .ink-filled { fill: var(--ink); }
 
