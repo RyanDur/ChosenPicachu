@@ -10,7 +10,6 @@
   --beside-each: var(--base-x-1_25);
   --clock-room: 8.2rem;
 
-  min-inline-size: 0;
   display: flex;
   align-items: start;
   gap: var(--base-x-0_5) var(--beside-each);
@@ -29,6 +28,7 @@
 
 .chess-game:not(.names-around-the-board) .chess-side {
   flex-wrap: wrap;
+  min-inline-size: 0;
 
   &:last-child,
   &:last-child .chess-side-said { flex-direction: row-reverse; }
