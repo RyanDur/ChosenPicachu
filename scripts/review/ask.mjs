@@ -36,6 +36,8 @@ export const askFor = ({before, after, pull, reviewers}) => [
     'Post an inline comment for a violation or a concern only, and begin it with that severity, "Violation:" or',
     '"Concern:", in place of any label the skill would give it. A note goes in the structured output and the',
     'summary, never on a line, because every conversation on a line holds the merge until it is resolved.',
+    'GitHub refuses a comment on a line outside the diff and its words are lost, so put one about such a line on the',
+    'nearest line the diff adds or changes, and after the severity name the file and line it is about.',
     `Read the pull request's own text with "gh pr view ${pull}". Where it says the change works like another page,`,
     'it lists what changes on that page and how the build compares (AGENTS.md). A missing list is a concern:',
     'put it on the first line the diff adds, and say it is about the pull request\'s text.'
