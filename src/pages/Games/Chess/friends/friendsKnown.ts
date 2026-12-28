@@ -252,7 +252,7 @@ export const friendsKnown = {
   yetToRate,
   nextToAskAbout,
   yetToSee,
-  told: (player: FriendsKnown['player'], friendChange: Change): FriendsChange => ({player, change: friendChange}),
+  told: (friendChange: Change, player?: string): FriendsChange => ({player, change: friendChange}),
   asked: change('asked'),
   listed: change('listed'),
   notListed: change('notListed'),
