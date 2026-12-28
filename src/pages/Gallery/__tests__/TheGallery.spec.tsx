@@ -276,6 +276,16 @@ describe('The gallery.', () => {
     expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=1(&|$)/);
   });
 
+  test('the door of the museum shown keeps the reader on their page', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=40`}/>);
+    await galleryWall.framesAppear();
+
+    await galleryPage.enter('The Art Institute of Chicago');
+
+    expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=40(&|$)/);
+  });
+
   test('a search made in the gallery settings opens on its first page', async () => {
     setupHarvardAllArtResponse(harvardArtResponse);
     heldVAMPictures();
@@ -429,6 +439,222 @@ describe('The gallery.', () => {
     await galleryPage.typePageInSettings('150');
 
     expect(galleryPage.pageInSettings()).toBeInvalid();
+  });
+
+  test('the Gallery settings button reads the museum the gallery shows', async () => {
+    setupVAMAllArtResponse(vamArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam`}/>);
+    await galleryWall.framesAppear();
+
+    expect(galleryPage.settingsButton()).toHaveTextContent('The Victoria and Albert Museum');
+  });
+
+  test('the Gallery settings button reads the searched word in quotes', async () => {
+    setupVAMAllArtResponse(vamArtResponse, {limit: limits.record, page: 1, search: '100%'});
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam&gallery-search=100%25`}/>);
+    await galleryWall.framesAppear();
+
+    expect(galleryPage.settingsButton()).toHaveTextContent('“100%”');
+  });
+
+  test('the Gallery settings button is named with the museum and the word it shows', async () => {
+    setupVAMAllArtResponse(vamArtResponse, {limit: limits.record, page: 1, search: '100%'});
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam&gallery-search=100%25`}/>);
+    await galleryWall.framesAppear();
+
+    expect(galleryPage.settingsButton())
+      .toHaveAccessibleName('Gallery settings: The Victoria and Albert Museum, 100%');
+  });
+
+  test('the gallery settings ask for no button to apply them', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+    await galleryWall.framesAppear();
+
+    await galleryPage.opensSettings();
+
+    expect(galleryPage.settingsIfOpen()).toBeInTheDocument();
+    expect(galleryPage.buttonsInSettings()).toEqual([]);
+  });
+
+  test('a museum chosen in the gallery settings hangs its works, with the settings still open on the choice', async () => {
+    setupAICEveryPage(aicArtResponse);
+    setupClevelandAllArtResponse(clevelandArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+    await galleryWall.framesAppear();
+    await waitFor(() => expect(galleryPage.museumsOffered()).toContain('The Cleveland Museum of Art'));
+    await galleryPage.opensSettings();
+
+    await galleryPage.chooseMuseum('The Cleveland Museum of Art');
+
+    expect(await galleryWall.pieceAppears(clevelandArtResponse.data[0].title)).toBeInTheDocument();
+    expect(galleryPage.settingsIfOpen()).toBeInTheDocument();
+    expect(galleryPage.museumInSettings()).toHaveFocus();
+  });
+
+  test('a search sent with Enter in the gallery settings leaves them open on the search', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+
+    await galleryPage.searchInSettings('lilies');
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=lilies'));
+    expect(galleryPage.settingsIfOpen()).toBeInTheDocument();
+    expect(galleryPage.searchFieldInSettings()).toHaveFocus();
+  });
+
+  test('the gallery settings close on Back', async () => {
+    setupAICEveryPage(aicArtResponse);
+    const tab = freshBrowser().tab();
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} page={tab}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+    expect(galleryPage.settingsIfOpen()).toBeInTheDocument();
+
+    tab.goesThroughHistoryTo(`${Paths.artGallery}?gallery-tab=aic`);
+
+    await waitFor(() => expect(galleryPage.settingsIfOpen()).not.toBeInTheDocument());
+  });
+
+  test('the gallery settings open on the address\'s words after Back from a search made there', async () => {
+    setupAICEveryPage(aicArtResponse);
+    const beforeTheSearch = `${Paths.artGallery}?gallery-tab=aic`;
+    const tab = freshBrowser().tab();
+    render(<TestApp cameFrom={Paths.home} at={beforeTheSearch} page={tab}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+    await galleryPage.searchInSettings('lilies');
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=lilies'));
+
+    tab.goesThroughHistoryTo(beforeTheSearch);
+    await appAddress.back();
+    await waitFor(() => expect(galleryPage.settingsIfOpen()).not.toBeInTheDocument());
+    await galleryPage.opensSettings();
+
+    expect(appAddress.search()).not.toHaveTextContent('gallery-search');
+    expect(galleryPage.searchFieldInSettings()).toHaveValue('');
+  });
+
+  test('a page typed in the gallery settings is sent once the reader leaves the field, with the settings still open', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+    await galleryPage.typePageInSettings('2');
+    expect(appAddress.search()).not.toHaveTextContent('gallery-page');
+
+    await galleryPage.leavesTheField();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=2(&|$)/));
+    expect(galleryPage.settingsIfOpen()).toBeInTheDocument();
+  });
+
+  test('a page sent with Enter in the gallery settings keeps the focus in the page field', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+
+    await galleryPage.sendPageInSettings(2);
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=2(&|$)/));
+    expect(galleryPage.pageInSettings()).toHaveFocus();
+  });
+
+  test('the gallery settings open again on the size sent from them with Enter', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-size=30`}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+    await galleryPage.sizeInSettings(10);
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=10'));
+    await galleryPage.closesSettings();
+    expect(galleryPage.settingsIfOpen()).not.toBeInTheDocument();
+
+    await galleryPage.opensSettings();
+
+    expect(galleryPage.perPageInSettings()).toHaveValue(10);
+  });
+
+  test('the gallery settings open again on the page the pager moved to, after a page sent from them with Enter', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+    await galleryPage.sendPageInSettings(2);
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=2(&|$)/));
+    await galleryPage.closesSettings();
+    await galleryPage.nextPage();
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=3(&|$)/));
+
+    await galleryPage.opensSettings();
+
+    expect(galleryPage.pageInSettings()).toHaveValue(3);
+  });
+
+  test('the gallery settings offer the last page when the address\'s page is past it', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=99999`}/>);
+    await galleryWall.framesAppear();
+
+    await galleryPage.opensSettings();
+
+    expect(galleryPage.pageInSettings()).toHaveValue(aicArtResponse.pagination.total_pages);
+  });
+
+  test('Enter on the last page the gallery settings offer goes there, when the address\'s page is past it', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=99999`}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+
+    await galleryPage.sendPageShownInSettings();
+
+    await waitFor(() => expect(appAddress.search())
+      .toHaveTextContent(new RegExp(`(^|[?&])gallery-page=${aicArtResponse.pagination.total_pages}(&|$)`)));
+  });
+
+  test('a page past the last goes back to the page shown once the reader leaves the field in the gallery settings', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`} pageHasFocus={() => true}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+    await galleryPage.typePageInSettings('999999');
+
+    await galleryPage.leavesTheField();
+
+    expect(galleryPage.pageInSettings()).toHaveValue(3);
+    expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=3(&|$)/);
+  });
+
+  test('a page past the last goes back to the last page once the reader leaves the field in the gallery settings, when the museum answered while they were in it', async () => {
+    const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 99999});
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=99999`} pageHasFocus={() => true}/>);
+    await waitFor(() => expect(galleryPage.museumsOffered()).toContain('The Art Institute of Chicago'));
+    await galleryPage.opensSettings();
+    await galleryPage.moveIntoPageInSettings();
+    expect(galleryPage.pageInSettings()).toHaveValue(99999);
+    wallArrives();
+    await galleryWall.framesAppear();
+
+    await galleryPage.leavesTheField();
+
+    expect(galleryPage.pageInSettings()).toHaveValue(aicArtResponse.pagination.total_pages);
+  });
+
+  test('a page refused on Enter in the gallery settings stays in the field, with the gallery where it was', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
+    await galleryWall.framesAppear();
+    await galleryPage.opensSettings();
+
+    await galleryPage.sendPageInSettings(0);
+
+    expect(galleryPage.pageInSettings()).toHaveValue(0);
+    expect(galleryPage.pageInSettings()).toHaveFocus();
+    expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=3(&|$)/);
   });
 
   test('a museum whose pictures are refused is not offered in the gallery settings', async () => {

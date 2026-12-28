@@ -14,6 +14,7 @@ const frameTitled = async (title: string): Promise<HTMLElement> => {
 export const galleryWall = {
   framesAppear,
   openPiece: async (title: string): Promise<void> => userEvent.click(within(await frameTitled(title)).getByRole('img')),
+  pieceAppears: (title: string): Promise<HTMLElement> => screen.findByRole('link', {name: title}),
   pieceStillComing: (): Promise<HTMLElement> => screen.findByRole('heading', {name: 'A piece'}),
   frames: (): HTMLElement[] => screen.queryAllByRole('figure'),
   pictures: async (): Promise<HTMLElement[]> => (await framesAppear()).map(figure => within(figure).getByRole('img')),
