@@ -23,7 +23,7 @@ const commits = {
   phoneNamed: repository.commit('9172ddb472d27453d36a5e531df6a1c9f55aa4fa')
 };
 
-export const HowTheStyleSheetsGotHere: FC = () =>
+export const StyleSheetHistory: FC = () =>
   <>
     <h3 className="paragraph bold">How the style sheets got here</h3>
     <p className="paragraph">The split between structure and looks is from the site’s first two weeks. The lints that

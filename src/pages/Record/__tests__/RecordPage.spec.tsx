@@ -3,10 +3,10 @@ import {itemHeadedBy} from '@__test_support/headedItem';
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
-import {recordPage} from '@pages/Record/__test_support/record';
+import {recordPage} from '@pages/Record/__test_support/recordPage';
 import {homePage} from '@pages/Home/__test_support/home';
 import {maybe, not} from '@ryandur/sand';
-import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
+import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {appAddress} from '@__test_support/address';
 import {Route} from 'react-router';
 import {RecordFooter} from '@pages/Record/RecordFooter';
@@ -1295,7 +1295,7 @@ describe('the research shelf and the Practice page', () => {
 
 describe('the research shelf and the Practice tabs', () => {
   test('should shelve every source the Structure tab links to', async () => {
-    const {unmount} = render(<TestApp at={practiceAt('structure')}/>);
+    const {unmount} = render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
     const linked = practicePage.sourcesLinked();
     unmount();
@@ -1308,7 +1308,7 @@ describe('the research shelf and the Practice tabs', () => {
   });
 
   test('should shelve every source the Presentation tab links to', async () => {
-    const {unmount} = render(<TestApp at={practiceAt('presentation')}/>);
+    const {unmount} = render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
     const linked = practicePage.sourcesLinked();
     unmount();
@@ -1321,7 +1321,7 @@ describe('the research shelf and the Practice tabs', () => {
   });
 
   test('should shelve every source the Behavior tab links to', async () => {
-    const {unmount} = render(<TestApp at={practiceAt('behavior')}/>);
+    const {unmount} = render(<TestApp at={practicePage.address('behavior')}/>);
     await practicePage.arrivedOn('Behavior');
     const linked = practicePage.sourcesLinked();
     unmount();

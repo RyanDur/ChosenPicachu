@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const nextJsAnnouncement = 'https://vercel.com/blog/next';
 const renderingOnTheWeb = 'https://web.dev/rendering-on-the-web/';
@@ -10,7 +10,7 @@ const reactServerComponents = 'https://legacy.reactjs.org/blog/2020/12/21/data-f
 const nextThirteenFour = 'https://nextjs.org/blog/next-13-4';
 
 export const DocumentComesBack: FC = () =>
-  <YearMoment heading={moments.headings.documentComesBack}>
+  <YearMoment heading={calendar.headings.documentComesBack}>
     <p className="moment-summary paragraph in-brief">The question this time was where the page is rendered. In October
       2016 Next.js opened as a framework for server-rendered pages, sending real HTML first and attaching behavior
       after; static generation (pages rendered once, at build time), islands and server components refine it: the

@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Box, DrawnArrow, DrawnBox, edges} from './drawn';
+import {Box, DrawnArrow, DrawnBox, edges} from './shapes';
 import '../PracticeDrawing.css';
 
 const width = 120;

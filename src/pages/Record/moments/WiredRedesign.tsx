@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const wiredWithStandards = 'https://meyerweb.com/eric/thoughts/2002/10/11/wired-with-standards/';
 const bowmanInterview = 'https://web.archive.org/web/2003/http://devedge.netscape.com/viewsource/2002/wired-interview/';
@@ -9,7 +9,7 @@ const wiredTenYearsLater = 'https://stopdesign.com/archive/2012/10/11/ten-years-
 const cssLookBack = 'https://thehistoryoftheweb.com/look-back-history-css/';
 
 export const WiredRedesign: FC = () =>
-  <YearMoment heading={moments.headings.wiredRedesign}>
+  <YearMoment heading={calendar.headings.wiredRedesign}>
     <p className="moment-summary paragraph in-brief">On 11 October 2002 Wired News relaunched on XHTML and CSS with no
       tables for layout. Douglas Bowman designed it. A large daily publisher had bet its pages on the standards, and the
       bet held. Seven months later the Zen Garden made the same point as art.</p>

@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import './ClassList.css';
+import './ClassListDrawing.css';
 
 type Run = {
   readonly classes: string;
@@ -57,19 +57,19 @@ const oneLine: Segment[] = [opening, nouns, needs, states, closing];
 const wideWidth = edgeSpace * 2 + lengthOf(oneLine);
 
 const WideClassList: FC = () =>
-  <svg className="class-list-wide ink-filled" viewBox={`0 0 ${wideWidth} 44`} aria-hidden="true">
+  <svg className="class-list-drawing-wide ink-filled" viewBox={`0 0 ${wideWidth} 44`} aria-hidden="true">
     <CodeRow segments={oneLine} y={14}/>
   </svg>;
 
 const NarrowClassList: FC = () =>
-  <svg className="class-list-narrow center ink-filled" viewBox="0 0 320 112" aria-hidden="true">
+  <svg className="class-list-drawing-narrow center ink-filled" viewBox="0 0 320 112" aria-hidden="true">
     <CodeRow segments={[opening]} y={16}/>
     <CodeRow segments={[nouns, needs]} y={36}/>
     <CodeRow segments={[states, closing]} y={80}/>
   </svg>;
 
-export const ColumnHeaderClassList: FC = () =>
-  <figure className="class-list">
+export const ClassListDrawing: FC = () =>
+  <figure className="class-list-drawing">
     <code className="off-screen monospaced">{tag}</code>
     <WideClassList/>
     <NarrowClassList/>

@@ -8,7 +8,7 @@ import {scrolling} from '@components/__test_support/scrolling';
 import {site} from '../__test_support';
 import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
-import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
+import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {appAddress} from '@__test_support/address';
 import {homePage} from '@pages/Home/__test_support/home';
 import {setupAICAllArtResponse} from '@pages/Gallery/__test_support';
@@ -116,7 +116,7 @@ describe('page error boundaries', () => {
       throw new Error('boom');
     };
     render(
-      <TestApp at={practiceAt('structure')}>
+      <TestApp at={practicePage.address('structure')}>
         <Route path={Paths.practiceTab} element={<Boom/>} ErrorBoundary={PracticeBoundary}/>
       </TestApp>,
       {onCaughtError: () => undefined}
@@ -314,7 +314,7 @@ describe('a link saved to the old Development address', () => {
   test('should land on the Practice page, on the tab it named', async () => {
     render(<TestApp at="/development/?tab=presentation"/>);
 
-    expect(await appAddress.movedOnFrom('/development/?tab=presentation')).toBe(practiceAt('presentation'));
+    expect(await appAddress.movedOnFrom('/development/?tab=presentation')).toBe(practicePage.address('presentation'));
     expect(site.pageTitle()).toHaveTextContent('Practice Presentation');
   });
 
@@ -324,13 +324,13 @@ describe('a link saved to the old Development address', () => {
 
     await appAddress.back();
 
-    expect(await appAddress.movedOnFrom(practiceAt('presentation'))).toBe(Paths.record);
+    expect(await appAddress.movedOnFrom(practicePage.address('presentation'))).toBe(Paths.record);
   });
 
   test('should land a former tab name on the tab it became', async () => {
     render(<TestApp at="/development/?tab=dynamic"/>);
 
-    expect(await appAddress.movedOnFrom('/development/?tab=dynamic')).toBe(practiceAt('behavior'));
+    expect(await appAddress.movedOnFrom('/development/?tab=dynamic')).toBe(practicePage.address('behavior'));
     expect(site.pageTitle()).toHaveTextContent('Practice Behavior');
   });
 });
@@ -360,7 +360,7 @@ describe('the rail goes straight to the first tab', () => {
 
     await site.nav();
 
-    expect(site.railLink('Practice')).toHaveAttribute('href', practiceAt('structure'));
+    expect(site.railLink('Practice')).toHaveAttribute('href', practicePage.address('structure'));
   });
 
   test('should link Gallery to the Art Institute\'s first page of eight works', async () => {
@@ -410,17 +410,17 @@ describe('the rail goes straight to the first tab', () => {
 
 describe('the rail opens each section where the reader left it', () => {
   test('should open Practice on the tab the reader left for the Record', async () => {
-    render(<TestApp at={practiceAt('behavior')}/>);
+    render(<TestApp at={practicePage.address('behavior')}/>);
     await site.followRail('Record');
     await site.arrivedAt('Record');
 
     await site.followRail('Practice');
 
-    await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(practicePage.address('behavior')));
   });
 
   test('should leave the Practice place out of the address once Practice is open again', async () => {
-    render(<TestApp at={practiceAt('behavior')}/>);
+    render(<TestApp at={practicePage.address('behavior')}/>);
     await site.followRail('Record');
     await site.arrivedAt('Record');
 
@@ -465,7 +465,7 @@ describe('the rail opens each section where the reader left it', () => {
 
     await site.nav();
 
-    expect(site.railLink('Practice')).toHaveAttribute('href', practiceAt('structure'));
+    expect(site.railLink('Practice')).toHaveAttribute('href', practicePage.address('structure'));
   });
 
   test('should open the Demos on their first tab from a part that crashed, so the reader can leave it', async () => {
@@ -496,13 +496,13 @@ describe('the rail opens each section where the reader left it', () => {
   });
 
   test('should open Practice from the home page’s door on the tab the reader left', async () => {
-    render(<TestApp at={practiceAt('behavior')}/>);
+    render(<TestApp at={practicePage.address('behavior')}/>);
     await site.followRail('Home');
     await site.arrivedAt('Home');
 
     await homePage.followPageLink('Read the Practice');
 
-    await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(practicePage.address('behavior')));
   });
 
   test('should open Practice on the tab the reader left, after the Demos open on their saved tab', async () => {
@@ -511,7 +511,7 @@ describe('the rail opens each section where the reader left it', () => {
 
     await site.followRail('Practice');
 
-    await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(practicePage.address('behavior')));
   });
 
   test('should open the Demos on the part a link left, at their address typed without its slash', async () => {
@@ -579,7 +579,7 @@ describe('the rail says which page the reader is on', () => {
   });
 
   test('should announce Practice as the current page on a Practice tab, and no other', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
 
     expect(await site.currentPages()).toEqual(['Practice']);
   });
@@ -650,7 +650,7 @@ describe('leaving a page', () => {
   });
 
   test('switching Practice tabs keeps the reader where they were on the page', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
     const landings = scrolling.recordLandings();
 

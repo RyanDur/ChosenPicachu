@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Timeline} from './Timeline';
-import {Stories} from './stories';
+import {ConcernStories} from './stories';
 import {Concert} from './Concert';
 import {Bibliography} from './Bibliography';
 import {RecordFooter} from './RecordFooter';
@@ -29,7 +29,7 @@ export const RecordPage: FC = () =>
       opening on a need and each with its fuller story and its sources. Then the concert, which reads the moments
       together as one method. Then the research, the shelf every quotation on the page comes from. Start with a story,
       or go to a year.</p>
-    <Stories/>
+    <ConcernStories/>
     <Timeline/>
     <Concert/>
     <RecordFooter>

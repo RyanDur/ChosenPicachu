@@ -1,13 +1,13 @@
 import {FC} from 'react';
-import wideFrame from '../drawings/where-a-rule-lives-wide.svg?url&no-inline';
-import stackedFrame from '../drawings/where-a-rule-lives-stacked.svg?url&no-inline';
+import wideFrame from '../../rule-location-wide.svg?url&no-inline';
+import stackedFrame from '../../rule-location-stacked.svg?url&no-inline';
 import {windowQueries} from '@page/thePage';
-import {practiceDrawings} from '../drawings';
-import '../PracticeDrawing.css';
+import {practiceDrawings} from '../../practiceDrawings';
+import '../../PracticeDrawing.css';
 
-const {wide, stacked} = practiceDrawings.byName['where-a-rule-lives'].sizes;
+const {wide, stacked} = practiceDrawings.byName['rule-location'].sizes;
 
-export const WhereARuleLives: FC = () =>
+export const RuleLocationDrawing: FC = () =>
   <figure className="practice-drawing">
     <picture className="center">
       <source media={windowQueries.phoneHeldUpright} srcSet={stackedFrame}

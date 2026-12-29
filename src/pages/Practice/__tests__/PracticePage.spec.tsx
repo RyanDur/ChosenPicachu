@@ -3,7 +3,7 @@ import {appAddress} from '@__test_support/address';
 import {site} from '@pages/__test_support';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
+import {practicePage} from '@pages/Practice/__test_support/practicePage';
 
 const appContinuum = 'https://www.appcontinuum.io/';
 
@@ -13,38 +13,38 @@ describe('the practice page', () => {
 
     expect(await practicePage.arrivedOn('Structure')).toBeInTheDocument();
     expect(practicePage.currentTab()).toBe('Structure');
-    expect(appAddress.shown()).toBe(practiceAt('structure'));
+    expect(appAddress.shown()).toBe(practicePage.address('structure'));
   });
 
   test('should send a link saved as ?tab=structure to that tab\'s own address', async () => {
     render(<TestApp at={`${Paths.practice}?tab=structure`}/>);
 
-    expect(await appAddress.movedOnFrom(`${Paths.practice}?tab=structure`)).toBe(practiceAt('structure'));
+    expect(await appAddress.movedOnFrom(`${Paths.practice}?tab=structure`)).toBe(practicePage.address('structure'));
   });
 
   test('should send a link saved as ?tab=presentation to that tab\'s own address', async () => {
     render(<TestApp at={`${Paths.practice}?tab=presentation`}/>);
 
-    expect(await appAddress.movedOnFrom(`${Paths.practice}?tab=presentation`)).toBe(practiceAt('presentation'));
+    expect(await appAddress.movedOnFrom(`${Paths.practice}?tab=presentation`)).toBe(practicePage.address('presentation'));
   });
 
   test('should send a link saved as ?tab=behavior to that tab\'s own address', async () => {
     render(<TestApp at={`${Paths.practice}?tab=behavior`}/>);
 
-    expect(await appAddress.movedOnFrom(`${Paths.practice}?tab=behavior`)).toBe(practiceAt('behavior'));
+    expect(await appAddress.movedOnFrom(`${Paths.practice}?tab=behavior`)).toBe(practicePage.address('behavior'));
   });
 
   test('should be no such room at a tab the page does not have', async () => {
-    render(<TestApp at={practiceAt('interaction')}/>);
+    render(<TestApp at={practicePage.address('interaction')}/>);
 
     expect(await site.pageTitled()).toHaveTextContent('No such room');
   });
 
   test('should link each tab to its own address', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
-    expect(practicePage.tabAddresses()).toEqual(['structure', 'presentation', 'behavior'].map(practiceAt));
+    expect(practicePage.tabAddresses()).toEqual(['structure', 'presentation', 'behavior'].map(practicePage.address));
   });
 
   test('should open a link saved under the old tab name, dynamic, on the Behavior tab', async () => {
@@ -52,7 +52,7 @@ describe('the practice page', () => {
 
     expect(await practicePage.arrivedOn('Behavior')).toBeInTheDocument();
     expect(practicePage.currentTab()).toBe('Behavior');
-    expect(appAddress.shown()).toBe(practiceAt('behavior'));
+    expect(appAddress.shown()).toBe(practicePage.address('behavior'));
   });
 
   test('should open a link saved under the old tab name, dynamic-interaction, on the Behavior tab', async () => {
@@ -60,7 +60,7 @@ describe('the practice page', () => {
 
     expect(await practicePage.arrivedOn('Behavior')).toBeInTheDocument();
     expect(practicePage.currentTab()).toBe('Behavior');
-    expect(appAddress.shown()).toBe(practiceAt('behavior'));
+    expect(appAddress.shown()).toBe(practicePage.address('behavior'));
   });
 
   test('should open on Structure when the address names constructor, a word every object answers to', async () => {
@@ -68,7 +68,7 @@ describe('the practice page', () => {
 
     expect(await practicePage.arrivedOn('Structure')).toBeInTheDocument();
     expect(practicePage.currentTab()).toBe('Structure');
-    expect(appAddress.shown()).toBe(practiceAt('structure'));
+    expect(appAddress.shown()).toBe(practicePage.address('structure'));
   });
 
   test('should open on Structure when the address names toString, a word every object answers to', async () => {
@@ -76,7 +76,7 @@ describe('the practice page', () => {
 
     expect(await practicePage.arrivedOn('Structure')).toBeInTheDocument();
     expect(practicePage.currentTab()).toBe('Structure');
-    expect(appAddress.shown()).toBe(practiceAt('structure'));
+    expect(appAddress.shown()).toBe(practicePage.address('structure'));
   });
 
   test('should open on Structure when the address names __proto__, a word every object answers to', async () => {
@@ -84,7 +84,7 @@ describe('the practice page', () => {
 
     expect(await practicePage.arrivedOn('Structure')).toBeInTheDocument();
     expect(practicePage.currentTab()).toBe('Structure');
-    expect(appAddress.shown()).toBe(practiceAt('structure'));
+    expect(appAddress.shown()).toBe(practicePage.address('structure'));
   });
 
   test('should open on Structure, marked as the current tab, when an old address names a tab the page does not have', async () => {
@@ -92,7 +92,7 @@ describe('the practice page', () => {
 
     expect(await practicePage.arrivedOn('Structure')).toBeInTheDocument();
     expect(practicePage.currentTab()).toBe('Structure');
-    expect(appAddress.shown()).toBe(practiceAt('structure'));
+    expect(appAddress.shown()).toBe(practicePage.address('structure'));
   });
 
   test('should link the Application Continuum, and the quotation from it, to the Continuum', async () => {
@@ -121,7 +121,7 @@ describe('the practice page', () => {
   });
 
   test('should read Presentation’s practice when the reader picks its tab from Structure', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
 
     await practicePage.pickTab('Presentation');
 
@@ -130,7 +130,7 @@ describe('the practice page', () => {
   });
 
   test('should mark Behavior as the current tab when the reader picks it from Presentation', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
 
     await practicePage.pickTab('Behavior');
 
@@ -139,7 +139,7 @@ describe('the practice page', () => {
   });
 
   test('should read Structure’s practice when the reader picks its tab from Behavior', async () => {
-    render(<TestApp at={practiceAt('behavior')}/>);
+    render(<TestApp at={practicePage.address('behavior')}/>);
 
     await practicePage.pickTab('Structure');
 

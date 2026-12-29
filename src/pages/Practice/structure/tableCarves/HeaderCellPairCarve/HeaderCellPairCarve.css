@@ -1,4 +1,4 @@
-.carves-beside {
+.header-cell-pair {
   display: flex;
   flex-wrap: wrap;
   align-items: start;
@@ -9,7 +9,7 @@
     min-width: 0;
   }
 
-  .carves-caption {
+  .header-cell-pair-caption {
     flex-basis: 100%;
   }
 }

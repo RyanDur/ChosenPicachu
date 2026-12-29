@@ -1,14 +1,14 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
-import {presentation} from '../sources';
+import {calendar} from '../calendar';
+import {presentationSources} from '../sources';
 import {CarriedLink} from '@navigation/carriedLink';
 
-const {resetReasoning, resetReloaded, resetCss, aboutNormalizeCss, normalizeTags} = presentation;
+const {resetReasoning, resetReloaded, resetCss, aboutNormalizeCss, normalizeTags} = presentationSources;
 
 export const DefaultsAgree: FC = () =>
-  <YearMoment heading={moments.headings.defaultsAgree}>
+  <YearMoment heading={calendar.headings.defaultsAgree}>
     <p className="moment-summary paragraph in-brief">Every browser shipped its own defaults for margins, line heights
       and headings, and no two agreed, so the same style sheet drew a different page in each. Authors answered with a
       reset, a style sheet that zeroed the defaults before their own began; the platform answered later, with tests of
@@ -29,7 +29,7 @@ export const DefaultsAgree: FC = () =>
         that would <a className="signpost" href={aboutNormalizeCss.address}>“preserve useful browser defaults rather
           than erasing them”</a> and fix only what differed between browsers.</p>
       <p className="paragraph in-brief">The browsers were tested against one another in the end, which
-        is <CarriedLink className="signpost" to={`#${moments.headings.cssTwoOne.id}`}>the 2011 moment</CarriedLink>:
+        is <CarriedLink className="signpost" to={`#${calendar.headings.cssTwoOne.id}`}>the 2011 moment</CarriedLink>:
         more than nine thousand tests behind CSS 2.1, and the same style sheet drawing the same page. A reset is still
         the first file this site’s style sheets import. The site keeps it for the few defaults that still differ and the
         ones it wants gone.</p>

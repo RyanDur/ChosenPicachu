@@ -1,23 +1,23 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
+import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 
-const whereARuleLives = 'Where a rule lives. The shared words live in src/styles, by concern. A style sheet that ' +
+const ruleLocationCaption = 'Where a rule lives. The shared words live in src/styles, by concern. A style sheet that ' +
   'only one component wears lives in that component’s directory. One that several wear sits above them, as Table.css ' +
   'and Header.css do in DragSortableTable, whose SortMenu wears raised-card, a word from surface.';
 
 describe('the Presentation practice tab', () => {
   test('should open the Presentation tab from its address', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
 
     expect(await practicePage.arrivedOn('Presentation')).toBeInTheDocument();
     expect(practicePage.currentTab()).toBe('Presentation');
   });
 
   test('should send place’s gates to the style sheet lint and the class lint, and its rule to BEM’s folder per block', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksInDefinitionOf('Place')).toEqual([
@@ -28,7 +28,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send value’s gate to the value lint', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksInDefinitionOf('Value')).toEqual([
@@ -37,7 +37,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send name’s gate to the class lint, and where I agree and part to Wathan’s essay and Tailwind’s utility-first page', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksInDefinitionOf('Name')).toEqual([
@@ -48,7 +48,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send selector’s gate to the selector lint, and Hyatt’s key selector to the archived copy of his', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksInDefinitionOf('Selector')).toEqual([
@@ -58,7 +58,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send order’s gate to the import list itself, and the platform’s way to say it to MDN’s @layer', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksInDefinitionOf('Order')).toEqual([
@@ -68,7 +68,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send every method the field put the look in to the page that holds it', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksUnder('What organizing CSS has to solve')).toEqual(expect.arrayContaining([
@@ -90,7 +90,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send each thing the platform has since put in the style sheet to MDN', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksUnder('What organizing CSS has to solve')).toEqual(expect.arrayContaining([
@@ -104,7 +104,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should head the Presentation tab’s eight parts in reading order, closing on the test a class list has to pass', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.partHeadings()).toEqual([
@@ -120,7 +120,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send each of the fourteen shared style sheets walked under where a rule lives to its file in the repository', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksUnder('Where a rule lives')
@@ -143,7 +143,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send the tag rule’s quoted message to stylelint.config.cjs', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linkUnder('Where a rule lives', '“a tag is styled only in src/styles/reset.css; give the element a class”'))
@@ -151,7 +151,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send the look rule’s quoted message to stylelint.config.cjs', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linkUnder('Where a rule lives', '“is a look; a component sheet holds structure, and a look is a word in src/styles that the element wears as a class”'))
@@ -159,25 +159,25 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should draw where a rule lives in the part it names, before what a class is named for', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(outOfReadingOrder([
       practicePage.partHeading('Where a rule lives'),
-      practicePage.figure(whereARuleLives),
+      practicePage.figure(ruleLocationCaption),
       practicePage.partHeading('What a class is named for')
     ])).toEqual([]);
   });
 
   test('should keep the drawing of where a rule lives from a screen reader', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
-    expect(practicePage.imagesHeardIn(whereARuleLives)).toEqual([]);
+    expect(practicePage.imagesHeardIn(ruleLocationCaption)).toEqual([]);
   });
 
   test('should send each change told under how the style sheets got here to its commit in the repository', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksUnder('How the style sheets got here')).toEqual([
@@ -204,7 +204,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send Wathan’s case and Tailwind’s own words to their sources', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.link('Compose a look from a shared set of pieces rather than write it again')).toHaveAttribute('href', 'https://adamwathan.me/css-utility-classes-and-separation-of-concerns/');
@@ -212,7 +212,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send BEM to Yandex’s page, and its beginnings, the independent block and the folder per block to the history page’s archived copy', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksUnder('What this site keeps')).toEqual(expect.arrayContaining([
@@ -225,7 +225,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send what a BEM modifier defines to the history page’s archived copy', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksUnder('What this site keeps')).toEqual(expect.arrayContaining([
@@ -234,7 +234,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send Tailwind’s advice on reuse, and its two quoted lines, to its page on styling with utility classes', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksUnder('What this site keeps')).toEqual(expect.arrayContaining([
@@ -245,7 +245,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send the runtime values’ custom properties to MDN’s guide to using them, and their lesson to the 2013 moment', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksUnder('Where a rule lives')).toEqual(expect.arrayContaining([
@@ -255,28 +255,28 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should send the states the platform already names to MDN’s pseudo-classes', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.link('pseudo-classes')).toHaveAttribute('href', 'https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes');
   });
 
   test('should send the reader’s motion preference to MDN’s prefers-reduced-motion', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.link('prefers-reduced-motion')).toHaveAttribute('href', 'https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion');
   });
 
   test('should send the order a keyboard moves through to WCAG’s meaningful sequence', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.link('the meaningful sequence')).toHaveAttribute('href', 'https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html');
   });
 
   test('should send the customizable select, and its fallback, to MDN’s page on it, and the record’s pattern to the 1996 moment', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksUnder('Where the platform catches up')).toEqual([
@@ -287,7 +287,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should show the trades column’s header in the part on what a class is named for', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     const figure = practicePage.figure('The trades column’s header from the Tables demo, its class list trimmed, read left to right: nouns, then needs, then states.');
@@ -300,7 +300,7 @@ describe('the Presentation practice tab', () => {
   });
 
   test('should keep the drawing of the trades column’s header from a screen reader', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.drawingsSeenIn('The trades column’s header from the Tables demo, its class list trimmed, read left to right: nouns, then needs, then states.')).toEqual([]);

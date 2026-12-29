@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {presentation} from './sources';
+import {presentationSources} from './sources';
 
 export const Bibliography: FC = () =>
   <section className="bibliography" aria-labelledby="the-research">
@@ -218,7 +218,7 @@ export const Bibliography: FC = () =>
       <section className="shelf" aria-label="presentation research">
         <h3 className="shelf-title sub-title">Presentation</h3>
         <ul className="works">
-          {Object.values(presentation).map(({title, address, provenance}) =>
+          {Object.values(presentationSources).map(({title, address, provenance}) =>
             <li key={address}>
               <a className="signpost" href={address}><cite>{title}</cite></a> <span className="provenance caption">{provenance}</span>
             </li>)}

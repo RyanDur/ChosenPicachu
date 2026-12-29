@@ -6,7 +6,7 @@ import {useAddressedConcern} from './useAddressedConcern';
 import {StructurePractice} from './structure';
 import {PresentationPractice} from './presentation';
 import {BehaviorPractice} from './behavior';
-import {WhereThePageIsMade} from './WhereThePageIsMade';
+import {PageRendering} from './PageRendering';
 import './Practice.css';
 
 const appContinuum = 'https://www.appcontinuum.io/';
@@ -40,7 +40,7 @@ export const PracticePage: FC = () => useAddressedConcern().whenShown(concern =>
         plainly: <a className="signpost" href={appContinuum}>“Naming, organizing, and reducing circular dependencies
           are the three most important things you’ll ever do as a programmer”</a>.</p>
     </header>
-    <WhereThePageIsMade/>
+    <PageRendering/>
     <nav aria-label="practice" className="tabs backdrop-strip">
       <ul className="tab-list">
         {concerns.inOrder.map(listed => <li key={listed} className="tab tabbed attentive">

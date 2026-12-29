@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const cssInteroperability = 'https://www.w3.org/2011/05/css-pr.html.en';
 const css3Roadmap = 'https://www.w3.org/TR/2001/WD-css3-roadmap-20010523/';
@@ -11,7 +11,7 @@ const cssNamespaces = 'https://www.w3.org/TR/2011/REC-css3-namespace-20110929/';
 const mediaQueries = 'https://www.w3.org/TR/2012/REC-css3-mediaqueries-20120619/';
 
 export const CssTwoOne: FC = () =>
-  <YearMoment heading={moments.headings.cssTwoOne}>
+  <YearMoment heading={calendar.headings.cssTwoOne}>
     <p className="moment-summary paragraph in-brief">CSS 2.1, the correction of 1998’s CSS 2, became a Recommendation on
       7 June 2011, with more than nine thousand tests behind it, after what the W3C
       called <a className="signpost" href={cssInteroperability}>“many years for implementations and the specification

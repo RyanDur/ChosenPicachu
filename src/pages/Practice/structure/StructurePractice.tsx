@@ -4,7 +4,8 @@ import {MomentLink, recordAddress} from '@pages/Record';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {Mdn} from '@pages/Demos/recipe';
 import {LandmarkMap} from './LandmarkMap';
-import {AttachmentCarve, ColumnBesideCarve, HeaderCellCarve} from './TableCarves';
+import {AttachmentCarve, HeaderCellCarve} from './tableCarves';
+import {HeaderCellPairCarve} from './tableCarves/HeaderCellPairCarve';
 import {practiceAddress} from '@pages/Practice';
 import {structureParts} from './structureParts';
 import {CarriedLink} from '@navigation/carriedLink';
@@ -142,7 +143,7 @@ export const StructurePractice: FC = () =>
         tab</CarriedLink>’s split, and the structure makes it possible: the element says what happened and does not
       decide what to do about it.</p>
     <p className="paragraph">In React, components write the same markup, each one a new element.</p>
-    <ColumnBesideCarve/>
+    <HeaderCellPairCarve/>
     <p className="paragraph">DraggableColumn writes the th and carries a column. RowGrip writes the grip button and
       can be dragged by hand or by key. ResizeHandle writes the resize button, and SortMenu the popover menu. Each
       renders a real element with its role and its keys and adds the one behavior the platform lacks, and both builds

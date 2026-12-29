@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {MonthMoment} from './MonthMoment';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const htmlCom = 'https://html.com/html5/';
 const infoQ = 'https://www.infoq.com/news/2011/05/html5-design/';
@@ -10,7 +10,7 @@ const htmlParsing = 'https://html.spec.whatwg.org/multipage/parsing.html';
 const htmlSyntax = 'https://html.spec.whatwg.org/multipage/syntax.html';
 
 export const Html5SaysIt: FC = () =>
-  <MonthMoment heading={moments.headings.html5SaysIt}>
+  <MonthMoment heading={calendar.headings.html5SaysIt}>
     <p className="moment-summary paragraph in-brief">The W3C’s HTML working group published
       its <a className="signpost" href={htmlDesignPrinciples}>HTML Design Principles</a> as a working draft on 26
       November 2007, with its priority of constituencies, <a className="signpost" href={htmlDesignPrinciples}>“users

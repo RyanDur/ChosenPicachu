@@ -1,6 +1,6 @@
 import {Source} from './source';
 
-export const presentation = {
+export const presentationSources = {
   css1: {title: 'Cascading Style Sheets, level 1', address: 'https://www.w3.org/TR/REC-CSS1-961217', provenance: 'W3C Recommendation, 17 December 1996'},
   css2: {title: 'Cascading Style Sheets, level 2', address: 'https://www.w3.org/TR/1998/REC-CSS2-19980512/', provenance: 'W3C Recommendation, 12 May 1998'},
   cssColor3: {title: 'CSS Color Module Level 3', address: 'https://www.w3.org/TR/2011/REC-css3-color-20110607/', provenance: 'W3C Recommendation, 7 June 2011'},

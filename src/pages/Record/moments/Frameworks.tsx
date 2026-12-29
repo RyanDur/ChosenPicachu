@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const whyAngularJs = 'https://angularjs.org/';
 const angularJsChangelog = 'https://github.com/angular/angular.js/blob/master/CHANGELOG.md';
@@ -11,7 +11,7 @@ const vueFramework = 'https://en.wikipedia.org/wiki/Vue.js';
 const angularFramework = 'https://en.wikipedia.org/wiki/Angular_(web_framework)';
 
 export const Frameworks: FC = () =>
-  <YearMoment heading={moments.headings.frameworks}>
+  <YearMoment heading={calendar.headings.frameworks}>
     <p className="moment-summary paragraph in-brief">After Ajax and jQuery the page was an application, and an
       application needs a shape. AngularJS, released in October 2010 and maintained by Google, bound the model and the
       view to each other in both directions. React, Vue and Angular followed, each with a different answer to the same

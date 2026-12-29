@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const jScriptDialect = 'https://en.wikipedia.org/wiki/JScript';
 const javaScriptLanguage = 'https://en.wikipedia.org/wiki/JavaScript';
@@ -11,7 +11,7 @@ const infoworldInterview = 'https://www.infoworld.com/article/2653798/javascript
 const computerworldInterview = 'https://web.archive.org/web/20191215100745/https://www.computerworld.com/article/3458282/the-a-z-of-programming-languages-javascript.html';
 
 export const EcmaScript: FC = () =>
-  <YearMoment heading={moments.headings.ecmaScript}>
+  <YearMoment heading={calendar.headings.ecmaScript}>
     <p className="moment-summary paragraph in-brief">Microsoft shipped its own JavaScript, JScript, in Internet Explorer
       3 in August 1996, and the two dialects differed enough that pages worked in one browser and not the other.
       Netscape took the language to Ecma, the European standards body, that November. The first edition of the standard,
