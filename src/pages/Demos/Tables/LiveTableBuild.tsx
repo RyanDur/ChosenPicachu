@@ -3,7 +3,7 @@ import {useControls} from '../Controls';
 import {LiveTable, useLiveSnapshot} from './Builds/LiveTable';
 import {TableSnapshot} from './Builds/StillTable';
 import {liveTableFrame} from './Builds/LiveTable/Vanilla';
-import {HearsTheFrame, TableFrame, TableFrameSource, UntilTheFrameStands} from './Frame';
+import {HearsTheFrame, TableFrame, TableFrameSource, FramePending} from './Frame';
 import {TradePath} from './Recipe';
 import {dials} from '../ReaderSettings';
 import {TradesHeldByTheFrame} from './TradesHeldByTheFrame';
@@ -31,7 +31,7 @@ export const LiveTableBuild: FC = () => dials.world(useControls().world, {
       <TradesHeldByTheFrame>
         <TradePath/>
         <TableWindow instruction={theTableIsMarked}>
-          <TableFrame><UntilTheFrameStands><LiveTable/></UntilTheFrameStands></TableFrame>
+          <TableFrame><FramePending><LiveTable/></FramePending></TableFrame>
         </TableWindow>
         <TradesHeldSaid/>
       </TradesHeldByTheFrame>

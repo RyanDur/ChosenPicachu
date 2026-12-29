@@ -4,7 +4,7 @@ import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {OrderedRowsTable} from './Builds/OrderedRowsTable';
 import {orderedRowsFrame} from './Builds/OrderedRowsTable/Vanilla';
-import {AfterTheFrame, HearsTheFrame, TableFrame, TableFrameSource, UntilTheFrameStands} from './Frame';
+import {FrameReady, HearsTheFrame, TableFrame, TableFrameSource, FramePending} from './Frame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
 import {TheReadersChoices} from './theReadersChoices';
@@ -25,8 +25,8 @@ export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
       vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={orderedRowsFrame}>
         <HearsTheFrame>
           <TableFrame>
-            <UntilTheFrameStands><OrderedRowsTable>{children}</OrderedRowsTable></UntilTheFrameStands>
-            <AfterTheFrame>{children}</AfterTheFrame>
+            <FramePending><OrderedRowsTable>{children}</OrderedRowsTable></FramePending>
+            <FrameReady>{children}</FrameReady>
           </TableFrame>
         </HearsTheFrame>
       </TableFrameSource></TheReadersChoices>
