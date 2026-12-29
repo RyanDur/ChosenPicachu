@@ -1,6 +1,6 @@
-import {FC, PropsWithChildren, useContext} from 'react';
-import {StepHeadingIdContext} from './stepHeadingIdContext';
+import {FC, PropsWithChildren} from 'react';
+import {useStepHeadingId} from './useStepHeadingId';
 import '../story-steps.css';
 
 export const StepWords: FC<PropsWithChildren> = ({children}) =>
-  <article className="step-words" aria-labelledby={useContext(StepHeadingIdContext)}>{children}</article>;
+  <article className="step-words" aria-labelledby={useStepHeadingId()}>{children}</article>;

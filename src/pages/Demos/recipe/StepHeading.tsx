@@ -1,5 +1,5 @@
-import {FC, PropsWithChildren, useContext} from 'react';
-import {StepHeadingIdContext} from './stepHeadingIdContext';
+import {FC, PropsWithChildren} from 'react';
+import {useStepHeadingId} from './useStepHeadingId';
 import '../story-steps.css';
 
 type Props = PropsWithChildren<{
@@ -8,6 +8,6 @@ type Props = PropsWithChildren<{
 
 export const StepHeading: FC<Props> = ({title, children}) =>
   <header className="step-heading">
-    <h4 className="sub-title" id={useContext(StepHeadingIdContext)}>{title}</h4>
+    <h4 className="sub-title" id={useStepHeadingId()}>{title}</h4>
     {children}
   </header>;

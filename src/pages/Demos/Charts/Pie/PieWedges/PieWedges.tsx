@@ -1,15 +1,15 @@
-import {FC, useContext} from 'react';
+import {FC} from 'react';
 import {classes} from '@components';
 import {sideOf} from '../../sides';
 import {pieShapes} from '../pieShapes';
 import {pieMeasures} from '../pieMeasures';
-import {ShapedPieContext} from '../shapedPieContext';
+import {useShapedPie} from '../useShapedPie';
 import './PieWedges.css';
 
 const {size, radius, depth, partingGap, halfDisc, dressings, lowering} = pieMeasures;
 
 export const PieWedges: FC = () => {
-  const {cut} = useContext(ShapedPieContext);
+  const {cut} = useShapedPie();
   return <svg className="tilted-pie" aria-hidden="true" viewBox={`0 0 ${size} ${size + depth}`}>
     {dressings.map(dressed => cut.map(wedge => {
       const {dx, dy} = pieShapes.explodedBy(wedge, partingGap);
