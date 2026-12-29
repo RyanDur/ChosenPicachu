@@ -11,7 +11,6 @@ export const practicePage = (page: Page) => {
     tradeLink: (name: string): Locator => page.getByRole('region', {name: 'Where the page is made'}).getByRole('link', {name}),
     part: (name: string): Locator => practice.getByRole('heading', {name, level: 3}),
     figure: (caption: RegExp): Locator => practice.getByRole('figure', {name: caption}),
-    wordIn: (figure: Locator, word: string): Locator => figure.getByText(word, {exact: true}),
     // a drawing is an image the caption speaks for, hidden from a reader's tools, so the count is of what shows
     drawingsShownIn: (figure: Locator): Locator => figure.getByRole('img', {includeHidden: true})
       .or(figure.getByRole('presentation', {includeHidden: true}))

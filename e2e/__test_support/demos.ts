@@ -14,10 +14,6 @@ export const demosPage = (page: Page) => {
     partTitle: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
     section,
     whatTheTabShows: (name: string): Locator => section(name).first(),
-    listingHeading: (heading: string): Locator =>
-      page.getByRole('figure', {name: heading, exact: true}).getByText(heading, {exact: true}),
-    noteUnderItsCode: (opening: RegExp): Locator => page.getByRole('list').getByText(opening),
-    fileOnGitHub: (path: string): Locator => page.getByRole('link', {name: `${path} on GitHub`, exact: true}),
     titleOf: (name: string): Locator => page.getByRole('heading', {level: 1, name: `Demos ${name}`, exact: true}),
     opensTheTablesFromTheRail: async (): Promise<void> => {
       await siteFrame(page).railLink('Demos').click();

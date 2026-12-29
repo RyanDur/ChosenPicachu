@@ -72,4 +72,3 @@ export {friendsTab} from './friendsTab';
 export {standInFriends} from './standInFriends';
 export {readersText} from './readersText';
 export {waysTable} from './waysTable';
-export {madeUpFeed} from './madeUpFeed';
