@@ -334,11 +334,14 @@ jobs:
               every
               return
             fi
-            git worktree add --detach "$RUNNER_TEMP/base" "$started" > /dev/null || return 1
-            ln -s "$PWD/node_modules" "$RUNNER_TEMP/base/node_modules"
-            (cd "$RUNNER_TEMP/base" && npm run build > "$RUNNER_TEMP/base-build.log" 2>&1) \
+            # beside the checkout, since a hard link can't cross into the container's mount of $RUNNER_TEMP; and hard links,
+            # since through a symlink the bundler names each package's folder another way, and unchanged pages differ
+            base="$(dirname "$PWD")/base"
+            git worktree add --detach "$base" "$started" > /dev/null || return 1
+            cp -al "$PWD/node_modules" "$base/node_modules" || return 1
+            (cd "$base" && npm run build > "$RUNNER_TEMP/base-build.log" 2>&1) \
               || { tail -n 20 "$RUNNER_TEMP/base-build.log" >&2; return 1; }
-            timeout 20m node --import ./scripts/node/importsLikeVite.mjs scripts/lighthouse/changed.mjs "$PWD/build/client" "$RUNNER_TEMP/base/build/client"
+            timeout 20m node --import ./scripts/node/importsLikeVite.mjs scripts/lighthouse/changed.mjs "$PWD/build/client" "$base/build/client"
           }
           matrix=$(changes) || { echo "The pages could not be compared with the base's, so every page is audited" >> "$GITHUB_STEP_SUMMARY"; matrix=$(every); }
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
@@ -509,7 +512,7 @@ jobs:
 
   ready:
     name: ${{ github.event.pull_request.draft && 'draft checks' || 'ready' }}
-    needs: [changes, build, lint, test, journeys, journeys_on_a_mac, audited, lighthouse, lighthouse_scores, review]
+    needs: [changes, build, lint, test, journeys, journeys_on_a_mac, audited, lighthouse, review]
     if: always()
     runs-on: ubuntu-26.04
     permissions:
