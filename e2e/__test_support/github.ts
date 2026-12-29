@@ -1,14 +1,13 @@
 import type {Page, Route} from '@playwright/test';
-import {maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
 
-type HowItAnswers = {refuse?: string; answersOnce?: Promise<unknown>};
+type HowItAnswers = {answersOnce?: Promise<unknown>};
 
 export type Posted = {query: string; variables: Record<string, string>};
 
 const postedShape = schema.object({required: {query: schema.unknown, variables: schema.record(schema.unknown)}});
 
-const answers = async (page: Page, {refuse, answersOnce}: HowItAnswers = {}): Promise<Posted[]> => {
+const answers = async (page: Page, {answersOnce}: HowItAnswers = {}): Promise<Posted[]> => {
   const posted: Posted[] = [];
   await page.route('**/feedback-graphql', async (route: Route) => {
     const {query, variables} = postedShape.forceDecode(route.request().postDataJSON());
@@ -22,9 +21,7 @@ const answers = async (page: Page, {refuse, answersOnce}: HowItAnswers = {}): Pr
     }
     posted.push(question);
     await answersOnce;
-    await route.fulfill(maybe(refuse)
-      .map(message => ({status: 401, json: {message}}))
-      .orElse({json: {data: {createDiscussion: {discussion: {id: 'D_9', url: 'https://github.com/RyanDur/ChosenPicachu/discussions/9'}}, addDiscussionComment: {comment: {url: 'x'}}}}}));
+    await route.fulfill({json: {data: {createDiscussion: {discussion: {id: 'D_9', url: 'https://github.com/RyanDur/ChosenPicachu/discussions/9'}}, addDiscussionComment: {comment: {url: 'x'}}}}});
   });
   return posted;
 };
