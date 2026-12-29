@@ -1,7 +1,7 @@
 import {asyncFailure, maybe, Result} from '@ryandur/sand';
 import {http, HTTPError} from '@transport';
-import {bearing} from './bearing';
-import {patience, Requests} from './requestQueue';
+import {bearing} from '../bearing';
+import {patience, Requests} from '../requestQueue';
 
 export type WhyNotAnswered = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'gone';
 

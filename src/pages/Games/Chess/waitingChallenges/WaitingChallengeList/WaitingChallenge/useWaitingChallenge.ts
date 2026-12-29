@@ -1,5 +1,5 @@
 import {useContext} from 'react';
-import type {DeclineReason, IncomingChallenge} from '@components/lichess';
+import type {DeclineReason, IncomingChallenge} from '@components/lichess/challenges';
 import {WaitingChallengeContext} from './waitingChallengeContext';
 import {useWaiting} from '../../useWaiting';
 import {waiting} from '../../waiting';

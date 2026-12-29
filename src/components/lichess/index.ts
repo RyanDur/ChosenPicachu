@@ -1,12 +1,9 @@
-export type {ChallengeNews, WhyNotSent} from './challenge';
 export type {WhyNotStarted, WhyNotTaken} from './onlineGame';
 export {PlayerProvider} from './PlayerProvider';
 export type {
   ChallengesHeard, FriendAsked, FriendsPermission, GameAsked, TripFailed, WhyNotSignedIn, WhySignedOut
 } from './playerSignIn';
 export type {Chat, GameNews} from './gameStream';
-export type {DeclineReason, WhyNotAnswered} from './challengeAnswers';
-export type {IncomingChallenge, WhyNotPlayed} from './challengeLines';
 export {lichessGameId} from './lichessGameId';
 export {lichessIds} from './lichessIds';
 export type {Opponent, Opponents} from './opponents';

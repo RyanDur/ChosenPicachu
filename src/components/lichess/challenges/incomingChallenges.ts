@@ -2,8 +2,8 @@ import {not} from '@ryandur/sand';
 import {reducers, store} from '@components/store';
 import {HTTPError} from '@transport';
 import {challengeLines, IncomingChallenge, Sent} from './challengeLines';
-import {Rest} from './requestQueue';
-import {Heard, openStream, WhyBehind} from './openStream';
+import {Rest} from '../requestQueue';
+import {Heard, openStream, WhyBehind} from '../openStream';
 import {IncomingChallengeChange, incomingChallengeChange} from './incomingChallengeChange';
 
 type ChallengesListed = {

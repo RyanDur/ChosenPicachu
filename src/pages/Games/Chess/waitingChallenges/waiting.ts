@@ -1,6 +1,7 @@
 import {Maybe, maybe, not} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
-import type {ChallengesHeard, DeclineReason, IncomingChallenge, WhyNotAnswered} from '@components/lichess';
+import type {ChallengesHeard} from '@components/lichess';
+import type {DeclineReason, IncomingChallenge, WhyNotAnswered} from '@components/lichess/challenges';
 
 type Standing = 'asking' | 'busy' | 'silent';
 

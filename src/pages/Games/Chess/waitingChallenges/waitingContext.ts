@@ -1,5 +1,5 @@
 import {createContext} from 'react';
-import type {DeclineReason, IncomingChallenge} from '@components/lichess';
+import type {DeclineReason, IncomingChallenge} from '@components/lichess/challenges';
 import {Waiting, waiting} from './waiting';
 
 type HeldWaiting = {
