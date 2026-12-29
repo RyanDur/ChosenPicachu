@@ -1,6 +1,6 @@
 import {FC, ReactNode, useReducer} from 'react';
 import {FancyDateInput, FancyInput, FancyTextarea} from '../FancyFormElements';
-import {classes, PropsWithClassName, useHydrated} from '@components';
+import {classes, PropsWithClassName, useHydration} from '@components';
 import {unions} from '@components/unions';
 import {User} from '../profile';
 import {draftActions, drafts, DraftContext} from './draft';
@@ -15,7 +15,7 @@ import './UserInformation.css';
 
 const FormButtons: FC = () => {
   const open = useOpened();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const addWaits = useUsersSelector(usersSelectors.addWaits);
   const resetButton = <button type="reset" className="reset button secondary" disabled={not(hydrated)}>Reset</button>;
   return unions.caseOf(open, {
@@ -44,7 +44,7 @@ export const UserInformation: FC<PropsWithClassName> = ({className}) =>
 const Draft: FC<PropsWithClassName> = ({className}) => {
   const open = useOpened();
   const usersDispatch = useUsersDispatch();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const confirmedAdds = useUsersSelector(usersSelectors.confirmedAdds);
   const addWaits = useUsersSelector(usersSelectors.addWaits);
   const [draft, dispatch] = useReducer(drafts.reduce, shown(open),

@@ -1,4 +1,4 @@
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 
 const noSearch = new URLSearchParams();
@@ -6,5 +6,5 @@ const noSearch = new URLSearchParams();
 // a page drawn at build time holds no search
 export const useSearchParamsOnceHydrated = (): URLSearchParams => {
   const searchParams = useSearchParamsWithNewNames();
-  return useHydrated() ? searchParams : noSearch;
+  return useHydration() ? searchParams : noSearch;
 };

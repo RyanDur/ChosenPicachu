@@ -1,7 +1,7 @@
 import {FC, useEffect} from 'react';
 import {createPath, Navigate, useLocation} from 'react-router';
 import {Maybe, maybe, not, nothing} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {decodedChoices, useCarriedAddress, useDecodedSearchParams} from '@navigation/searchParams';
 import {movers} from '../movers';
 import {retiredChoices} from './retiredChoices';
@@ -14,7 +14,7 @@ export const RetiredAddressRedirect: FC = () => {
   const decoded = decodedChoices.pickedFrom(retiredChoices.names, retiredInTheAddress);
   const written = useDecodedSearchParams(retiredChoices.asWritten);
   const carried = useCarriedAddress().without(retiredChoices.names);
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const moved = movers
     .reduce((first: Maybe<string>, mover) =>
       first.or(() => mover.movedFrom(pathname, decoded, hash, namesAsWritten).map(createPath)), nothing())

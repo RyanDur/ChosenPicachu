@@ -1,6 +1,6 @@
 import {FC, SubmitEvent, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {useChallenge} from '../challenging';
 import {useListedFriends} from '../friends/knownFriends';
 import {playersOnLichess, usePlayer} from '../lichess';
@@ -19,7 +19,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const {choosesAnotherGame} = useChallenge();
   const {signedInAs} = usePlayer();
   const against = useAgainst();
-  const isHydrated = useHydrated();
+  const isHydrated = useHydration();
   const isSignedIn = isHydrated && signedInAs().map(() => true).orElse(false);
   const isSignedOut = isHydrated && not(isSignedIn);
   const needsSigningIn = isSignedOut && against === 'someoneHere';

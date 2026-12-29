@@ -4,7 +4,7 @@ import * as schema from 'schemawax';
 import {empty, is, maybe, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {usePageName} from '@pageName';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {Paths} from '@navigation';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {trouble} from '@transport';
@@ -56,7 +56,7 @@ const museumParam = {'gallery-tab': schema.string};
 const withItsSlash = (pathname: string): string => pathname.endsWith('/') ? pathname : `${pathname}/`;
 
 export const Feedback: FC = () => {
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const {feedbackToken, feedbackEndpoint} = useEnvironment();
   const location = useLocation();
   const {pathname} = location;

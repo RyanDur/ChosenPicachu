@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {PillGlider} from '@components/PillGlider';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {useControls} from '../../useControls';
@@ -12,7 +12,7 @@ import '@pages/Demos/LittleButton.css';
 export const ConnectionChoice: FC = () => {
   const {connection, checksWritten, change} = useControls();
   const [, dispatch] = useFeed();
-  const waiting = not(useHydrated());
+  const waiting = not(useHydration());
   return <fieldset className="control-row">
     <legend className="off-screen">the socket</legend>
     <fieldset>

@@ -9,7 +9,7 @@ import {CarriedLink} from '@navigation/carriedLink';
 import {RenamingAsWritten} from '@navigation/RenamingAsWritten';
 import {StartedAgainOnceHydrated} from '@navigation/searchParams/__test_support/StartedAgainOnceHydrated';
 import {decodedParams} from '@navigation/searchParams/__test_support/decodedParams';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 
 const Probe: FC = () => {
   const {page, tab} = useDecodedSearchParams({page: numberParam, tab: schema.string}, {page: 1, tab: 'aic'});
@@ -65,7 +65,7 @@ describe('search params change in one step', () => {
 
 const MuseumsDrawnOnceHydrated: FC<{drew: (museum: string) => void}> = ({drew}) => {
   const {'gallery-tab': museum} = useDecodedSearchParams({'gallery-tab': schema.string}, {'gallery-tab': 'aic'});
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   useEffect(() => {
     if (hydrated) drew(museum);
   });

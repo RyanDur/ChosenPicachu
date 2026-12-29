@@ -110,13 +110,13 @@ export const DeskListing: FC = () =>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(periodMenuSource,
-        '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();')}/></code></pre>
+        '  const {periodOf, choosePeriod}', '  const hydrated = useHydration();')}/></code></pre>
       <PieceNote when={periodMenuRuns}><code className="monospaced">useDesk()</code> gives the period menu <code
         className="monospaced">periodOf</code>, which reads the chart’s period from the address, and <code
         className="monospaced">choosePeriod</code>, the change that picks a new one. When a reader first arrives, the
         page is already drawn, made when the site was built, and its script hasn’t run yet. Choosing a period needs the
         script, so until then the button is disabled: <code
-        className="monospaced">useHydrated()</code> answers false until the page’s script first runs, and true from
+        className="monospaced">useHydration()</code> answers false until the page’s script first runs, and true from
         then on.</PieceNote>
     </li>
     <li className="piece muted-rule-above">

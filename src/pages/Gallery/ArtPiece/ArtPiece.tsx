@@ -1,7 +1,7 @@
 import {useParams} from 'react-router';
 import {FC, useEffect} from 'react';
 import {maybe, nothing} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {useEasel} from '@pages/Gallery/ArtPiece/easel';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/wall';
@@ -22,7 +22,7 @@ export const ArtPiece: FC = () => {
   const dispatchBanner = useBannerDispatch();
   const {'gallery-tab': museum} = useGallery();
   const {id} = useParams<{id: string}>();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
 
   useEffect(() => museumReply.ask(
     hydrated

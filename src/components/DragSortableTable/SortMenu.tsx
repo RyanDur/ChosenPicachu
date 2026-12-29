@@ -3,13 +3,13 @@ import {FC} from 'react';
 import {tableActions, sorting} from './model';
 import {useHeaderEvents, useTableDispatch, useSelfMeasured} from './arranging';
 import {maybe, not} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {selfMeasures} from './measuring';
 
 export const SortMenu: FC<{column: string}> = ({column}) => {
   const {onSorted} = useHeaderEvents();
   const dispatch = useTableDispatch();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const measuredToggle = useSelfMeasured(selfMeasures.sortControl, column);
 
   return <>

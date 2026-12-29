@@ -1,7 +1,7 @@
 import {FC, ReactNode, useId} from 'react';
 import * as schema from 'schemawax';
 import {is, not} from '@ryandur/sand';
-import {classes, useHydrated} from '@components';
+import {classes, useHydration} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {usePopoverClosing} from '@page/popoverClosing';
@@ -101,7 +101,7 @@ export const TopLayerExhibit: FC = () => {
   const raised = is(cardOneZ);
   const {step: place, choose} = useExhibitStep('demos-list-at', places, 'left-alone');
   const {verdict, howItGotThere, whereWeMeetIt, rules} = placed[place];
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const sortById = useId();
   const listId = useId();
   const closing = usePopoverClosing();

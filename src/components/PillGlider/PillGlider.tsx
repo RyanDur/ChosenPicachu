@@ -1,4 +1,4 @@
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {not} from '@ryandur/sand';
 import './PillGlider.css';
 
@@ -17,7 +17,7 @@ type Props<T extends string> = {
 export const PillGlider = <T extends string>(
   {name, choices, chosen, onChosen}: Props<T>
 ) => {
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   return <section key={String(hydrated)}
     className="pills rounded-corners ringed hover-veiled choice-filled-before">
     {choices.map(({words, value}) =>

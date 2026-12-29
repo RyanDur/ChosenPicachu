@@ -1,6 +1,6 @@
 import {useLocation} from 'react-router';
 import {maybe, Maybe, nothing} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import * as schema from 'schemawax';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {RaisedCard} from '../../readerSettings';
@@ -35,7 +35,7 @@ export const usePile = (): Pile => {
   const step = pile ?? (chosen === 'none' ? 'block' : 'z-index');
   const cardLines = pileOrder.of(written);
   const {state} = useLocation();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   return {
     step,
     chosen,

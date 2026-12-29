@@ -4,7 +4,7 @@ import {
 import {useHref, useLocation, useNavigate} from 'react-router';
 import {maybe, not} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {unions} from '@components/unions';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
@@ -17,7 +17,7 @@ const signInEnded = 'Your Lichess sign-in has ended. Sign in again.';
 
 export const PlayerProvider: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const {lichessDomain: lichess} = useEnvironment();
   const returnTo = `${page.origin}${useHref(Paths.games)}`;
   const {pathname, search, hash} = useLocation();

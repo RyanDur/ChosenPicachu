@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import Handle from '@components/grip.svg';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {dragSortChange} from '../../dragSortChange';
 import {useDragSortDispatch} from './useDragSortDispatch';
@@ -12,7 +12,7 @@ export const Grip: FC<{item: string}> = ({item}) => {
   const dispatch = useDragSortDispatch();
 
   return <DemoButton type="button"
-    disabled={not(useHydrated())}
+    disabled={not(useHydration())}
     className="grip handle borderless unfilled smoked-while-disabled focus-ringed reachable"
     aria-label={`grip for ${item}`}
     onPointerDown={() => dispatch(dragSortChange.gripped({item}))}
