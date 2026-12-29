@@ -6,7 +6,7 @@ import {measures} from '@components/DragSortableTable/model';
 
 type HeldTableProps = {readonly order: readonly string[]};
 
-const HeadersReported: FC<HeldTableProps> = ({order}) => {
+const HeaderMeasures: FC<HeldTableProps> = ({order}) => {
   const {measure} = useTableMeasures();
   useEffect(() => order.forEach(column =>
     measure(measures.ofHeader({column, size: {width: 100, padded: 20, borders: 0}}))), [order, measure]);
@@ -17,7 +17,7 @@ export const HeldTable: FC<HeldTableProps> = ({order}) => {
   const sortable = useDragSortable(order.map(name => ({name, data: {label: name}})), []);
   const [told, setTold] = useState('');
   return <DragSortable value={sortable}>
-    <HeadersReported order={order}/>
+    <HeaderMeasures order={order}/>
     <table>
       <thead>
         <Headers onColumnResized={({column}) => setTold(column)}>

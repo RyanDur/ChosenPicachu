@@ -23,7 +23,7 @@ const Refusal: FC = () =>
     {useTableSnapshot().refused && marketRefusal}
   </output>;
 
-const SaidFromItsRows: FC = () => {
+const PressedNumberNote: FC = () => {
   const {rows} = useTableSnapshot();
   const said = usePressedNumber().pressed.mBind(number => pressedNumber.saidOf(number, rows));
   return <WordsSaidContext value={wordsSaid.of(said)}><NumberNote/></WordsSaidContext>;
@@ -35,7 +35,7 @@ const ReactStillTable: FC = () => {
     <TableFigure instruction={pressANumber}>
       <StillTable/>
       <Refusal/>
-      <SaidFromItsRows/>
+      <PressedNumberNote/>
     </TableFigure>
   </TableSnapshot>;
 };

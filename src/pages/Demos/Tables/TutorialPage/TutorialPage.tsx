@@ -53,7 +53,7 @@ const widenedName = 'A column the trader can widen';
 
 const movedName = 'A column that moves while the numbers keep arriving';
 
-const MovedTable: FC = () =>
+const ArrangedColumnsExhibit: FC = () =>
   <Exhibit name={movedName}>
     <TableFigure instruction="Drag a header between the first and the last, or focus one and press an arrow key">
       <ArrangedColumnsTableBuild><TableNotes/></ArrangedColumnsTableBuild>
@@ -64,7 +64,7 @@ const MovedTable: FC = () =>
 
 const rowsMovedName = 'A row the trader can put on top';
 
-const RowsMovedTable: FC = () =>
+const ArrangedRowsExhibit: FC = () =>
   <Exhibit name={rowsMovedName}>
     <TableFigure instruction={'Drag a row by its grip, or focus a grip and press the up or down arrow. ' +
       `The columns still move, as in part ${tableTutorials.ordinalOf('column')}`}>
@@ -74,7 +74,7 @@ const RowsMovedTable: FC = () =>
       beside the columns’, and every row can move.</p>
   </Exhibit>;
 
-const WidenedTable: FC = () =>
+const WidenedColumnsExhibit: FC = () =>
   <Exhibit name={widenedName}>
     <TableFigure instruction={'Drag the handle at the end of a header, or focus the handle and press the left or ' +
       'right arrow. ' +
@@ -87,7 +87,7 @@ const WidenedTable: FC = () =>
 
 const orderedName = 'A table that keeps its rows in order';
 
-const OrderedTable: FC = () =>
+const OrderedRowsExhibit: FC = () =>
   <Exhibit name={orderedName}>
     <TableFigure instruction={'Press the button in a header and choose. The rows and the columns still move, as in ' +
       `parts ${tableTutorials.ordinalOf('column')} and ${tableTutorials.ordinalOf('row')}`}>
@@ -98,13 +98,13 @@ const OrderedTable: FC = () =>
   </Exhibit>;
 
 const tables: Record<Tutorial, FC> = {
-  column: MovedTable,
-  row: RowsMovedTable,
-  menu: OrderedTable,
-  resize: WidenedTable
+  column: ArrangedColumnsExhibit,
+  row: ArrangedRowsExhibit,
+  menu: OrderedRowsExhibit,
+  resize: WidenedColumnsExhibit
 };
 
-const StartsWithBothStoresBuilt: FC = () => {
+const BuiltStoresNote: FC = () => {
   const {ordinal, name} = tableParts.told('the-live-table-and-the-store');
   return <p className="paragraph">
     This tutorial starts with two stores already built. Part {ordinal} of the tables tab,
@@ -118,8 +118,8 @@ const StartsWithBothStoresBuilt: FC = () => {
 const openings: Record<Tutorial, FC> = {
   column: ColumnOpening,
   row: RowOpening,
-  menu: StartsWithBothStoresBuilt,
-  resize: StartsWithBothStoresBuilt
+  menu: BuiltStoresNote,
+  resize: BuiltStoresNote
 };
 
 export const TutorialPage: FC = () =>
