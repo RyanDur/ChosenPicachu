@@ -1,5 +1,5 @@
 import {asyncFailure, asyncTryCatch, maybe, Result} from '@ryandur/sand';
-import type {Browser} from './browser';
+import type {Browser} from '../browser';
 
 const bytesInASecret = 32;
 

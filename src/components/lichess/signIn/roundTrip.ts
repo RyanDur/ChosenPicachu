@@ -1,7 +1,7 @@
 import {asyncFailure, asyncSuccess, attempt, has, maybe, Maybe, nothing, Result, some, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {jsonText, StorageRefusal} from '@transport';
-import type {Browser} from './browser';
+import type {Browser} from '../browser';
 import {clientId} from './clientId';
 import {permissions} from './permissions';
 import {proofKey} from './proofKey';

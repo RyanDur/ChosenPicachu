@@ -1,10 +1,10 @@
 import {asyncFailure, asyncSuccess, maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
-import {bearing} from './bearing';
+import {bearing} from '../bearing';
 import {clientId} from './clientId';
-import {patience, Requests} from './requestQueue';
-import {WhyNotKnown, whyNotKnown} from './whyNotKnown';
+import {patience, Requests} from '../requestQueue';
+import {WhyNotKnown, whyNotKnown} from '../whyNotKnown';
 
 export type SignedIn = {
   readonly token: string;
