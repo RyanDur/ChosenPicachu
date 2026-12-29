@@ -1,26 +1,33 @@
 import {describe, expect, test} from 'vitest';
-import {not} from '@ryandur/sand';
 import {pagesToAudit} from '../lighthouse/pagesToAudit.mjs';
 
-describe('the pages a pull request changed', () => {
-  test('should name only the pages whose files differ between the builds', async () => {
-    const differ = new Set(['b', 'd']);
-    expect(await pagesToAudit.differing(['a', 'b', 'c', 'd'], async page => not(differ.has(page)))).toEqual(['b', 'd']);
-  });
-
-  test('should name no page when every page matches', async () => {
-    expect(await pagesToAudit.differing(['a', 'b'], async () => true)).toEqual([]);
-  });
-
-  test('should compare one page at a time, in the order they are audited', async () => {
-    const compared = [];
+describe('the pages a pull request compares', () => {
+  test('should be compared as many at once as asked, and no more', async () => {
+    const underWay = new Set();
+    const seen = [];
     const comparing = async page => {
-      compared.push(`${page} starts`);
-      await Promise.resolve();
-      compared.push(`${page} ends`);
-      return true;
+      underWay.add(page);
+      seen.push(underWay.size);
+      await new Promise(resolve => setTimeout(resolve, 1));
+      underWay.delete(page);
     };
-    await pagesToAudit.differing(['a', 'b'], comparing);
-    expect(compared).toEqual(['a starts', 'a ends', 'b starts', 'b ends']);
+    await pagesToAudit.compared(['a', 'b', 'c', 'd', 'e'], comparing, 2);
+    expect(Math.max(...seen)).toBe(2);
+  });
+
+  test('should be answered in the order they are audited, whichever is done first', async () => {
+    const wait = {a: 10, b: 0, c: 5};
+    const comparing = page => new Promise(resolve => setTimeout(() => resolve(page), wait[page]));
+    expect(await pagesToAudit.compared(['a', 'b', 'c'], comparing, 4)).toEqual(['a', 'b', 'c']);
+  });
+});
+
+describe('the pages a pull request audits', () => {
+  test('should be only the pages whose files differ between the builds', () => {
+    expect(pagesToAudit.changed([{page: 'a', same: true}, {page: 'b', same: false}])).toEqual(['b']);
+  });
+
+  test('should be none when every page matches', () => {
+    expect(pagesToAudit.changed([{page: 'a', same: true}, {page: 'b', same: true}])).toEqual([]);
   });
 });
