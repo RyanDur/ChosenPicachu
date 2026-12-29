@@ -1,7 +1,7 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
-import {useControls} from '../controls';
-import {dials} from '../readerSettings';
+import {useControls} from '../useControls';
+import {worldBuild} from './world';
 import {WidenedColumnsTable} from './builds/WidenedColumnsTable';
 import {widenedColumnsFrame} from './builds/WidenedColumnsTable/vanilla';
 import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';
@@ -24,7 +24,7 @@ export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
     [readerChoices, rows, ordered, shares]);
   useEffect(() => widenedColumnsFrame.prefetch(), []);
   return <>
-    {dials.world(useControls().world, {
+    {worldBuild.of(useControls().world, {
       react: () => <WidenedColumnsTable>{children}</WidenedColumnsTable>,
       vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={widenedColumnsFrame}>
         <FrameHeardProvider>

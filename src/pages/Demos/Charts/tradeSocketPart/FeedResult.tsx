@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {ResultNote} from '../../Exhibit';
 import {feed} from './feed';
 import {useFeed} from './useFeed';

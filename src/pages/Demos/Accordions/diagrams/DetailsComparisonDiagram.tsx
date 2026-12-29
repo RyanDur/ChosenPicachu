@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Arrow, Diagram, LabeledBox} from '../../recipe/drawing';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {foldInput} from '../foldInput';
 
 export const DetailsComparisonDiagram: FC = () => {

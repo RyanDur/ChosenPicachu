@@ -1,7 +1,7 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
-import {useControls} from '../controls';
-import {dials} from '../readerSettings';
+import {useControls} from '../useControls';
+import {worldBuild} from './world';
 import {OrderedRowsTable} from './builds/OrderedRowsTable';
 import {orderedRowsFrame} from './builds/OrderedRowsTable/vanilla';
 import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';
@@ -21,7 +21,7 @@ export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
     [readerChoices, rows, ordered]);
   useEffect(() => orderedRowsFrame.prefetch(), []);
   return <>
-    {dials.world(useControls().world, {
+    {worldBuild.of(useControls().world, {
       react: () => <OrderedRowsTable>{children}</OrderedRowsTable>,
       vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={orderedRowsFrame}>
         <FrameHeardProvider>

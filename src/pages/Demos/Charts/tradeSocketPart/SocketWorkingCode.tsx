@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {WorkingCode} from '../../recipe';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {ChecksWritten} from '../../readerSettings';
 import exchangePath from '@components/market/exchange.ts?path';
 import frameBatchPath from '@components/market/frameBatch.ts?path';

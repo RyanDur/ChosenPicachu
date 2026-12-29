@@ -23,7 +23,7 @@ import {DrawnPressure} from './DrawnPressure';
 import {DrawnPie} from './DrawnPie';
 import {drawnCharts} from './drawnCharts';
 import {ChartDrawingsContext} from './chartDrawingsContext';
-import {useControls} from '@pages/Demos/controls';
+import {useControls} from '@pages/Demos/useControls';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';

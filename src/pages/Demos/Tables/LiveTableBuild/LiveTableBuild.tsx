@@ -1,12 +1,12 @@
 import {FC} from 'react';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {LiveTable} from '../builds/LiveTable';
 import {TableSnapshot} from '../builds/StillTable';
 import {liveTableFrame} from '../builds/LiveTable/vanilla';
 import {FrameHeardProvider, TableFrameSource, PendingFrameGate} from '../frame';
 import {TableFrame} from '../frame/TableFrame';
 import {TradePath} from '../recipe/TradePath';
-import {dials} from '../../readerSettings';
+import {worldBuild} from '../world';
 import {FrameTradesProvider} from '../FrameTradesProvider';
 import {StoreTradesProvider} from '../StoreTradesProvider';
 import {TradesHeldCount} from '../TradesHeldCount';
@@ -20,7 +20,7 @@ const ReactLiveTable: FC = () =>
     <LiveTable/>
   </TableSnapshot>;
 
-export const LiveTableBuild: FC = () => dials.world(useControls().world, {
+export const LiveTableBuild: FC = () => worldBuild.of(useControls().world, {
   react: () => <StoreTradesProvider>
     <TradePath/>
     <TableFigure instruction={theTableIsMarked}>

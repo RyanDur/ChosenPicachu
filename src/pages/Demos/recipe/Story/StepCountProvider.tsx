@@ -1,5 +1,5 @@
 import {Children, FC, isValidElement, PropsWithChildren, ReactNode} from 'react';
-import {Step} from './Step';
+import {Step} from '../Step';
 import {StepCount} from './stepCount';
 
 const stepsIn = (children: ReactNode): number =>

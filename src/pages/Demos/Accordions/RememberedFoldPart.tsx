@@ -5,7 +5,7 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 import {tabHeadings} from './tabHeadings';
-import {useControls} from '../controls';
+import {useControls} from '../useControls';
 import {Exhibit} from '../Exhibit';
 import {FoldType} from '../readerSettings';
 import {carve, Line, lines, Mdn, Snippet} from '../recipe';

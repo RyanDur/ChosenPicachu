@@ -3,7 +3,7 @@ import {AnnotatedListing, Mdn, PieceNote, WorkingCode, carve, lines, listingHead
 import {InkedLines} from '../../recipe/InkedLines';
 import {ClassGloss} from '@pages/Demos/Accordions';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import type {World} from '../../readerSettings';
 import stillTableSource from '../builds/StillTable/StillTable.tsx?sample';
 import useNumberCellsSource from '../builds/StillTable/useNumberCells.ts?sample';

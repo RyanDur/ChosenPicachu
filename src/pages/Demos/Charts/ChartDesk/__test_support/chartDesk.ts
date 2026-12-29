@@ -1,7 +1,7 @@
 import {is, not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {feedStatus} from '@pages/Demos/Charts/__test_support/subscription';
+import {deskFeed} from '@pages/Demos/Charts/ChartDesk/__test_support/deskFeed';
 
 const addMenu = (): HTMLElement | null => screen.queryByLabelText('charts to add');
 
@@ -115,7 +115,7 @@ export const chartDesk = {
   findTitle: (name: string | RegExp, level?: number): Promise<HTMLElement> => screen.findByRole('heading', {name, level}),
   titleIn: (holder: HTMLElement, name: string | RegExp, level?: number): HTMLElement => within(holder).getByRole('heading', {name, level}),
   deskReport: (): HTMLElement => screen.getByRole('status', {name: 'The desk report, which a screen reader announces:'}),
-  feedStatus,
+  feedStatus: deskFeed.status,
   trouble: (told: string): HTMLElement => within(alert()).getByText(told),
   findTrouble: async (told: string): Promise<HTMLElement> => within(await screen.findByRole('alert')).findByText(told),
   priceCard,

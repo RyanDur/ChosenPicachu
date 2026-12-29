@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {AnnotatedListing, carve, lines, PieceNote, WorkingCode, listingHeadings} from '../../recipe';
 import {InkedLines} from '../../recipe/InkedLines';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {World} from '../../readerSettings';
 import {tableTutorials} from '../tutorialPages';
 import sharesSource from '@components/DragSortableTable/model/shares.ts?sample';

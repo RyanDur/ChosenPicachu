@@ -4,8 +4,8 @@ import {Placement, unplaced} from '@banners';
 import {
   Address, ChartKind, ChecksWritten, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
   Position, readerSettings, RequestWritten, Widths, NumbersShown, World, Worn
-} from '../readerSettings';
-import {movers} from '../movers';
+} from './readerSettings';
+import {movers} from './movers';
 
 export type Settings = Placement & {
   world: World;

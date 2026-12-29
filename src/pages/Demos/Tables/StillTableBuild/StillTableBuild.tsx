@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from '../builds/StillTable';
 import {marketRefusal} from '../builds';
 import {stillTableFrame} from '../builds/StillTable/vanilla';
@@ -7,7 +7,7 @@ import {FrameHeardProvider, TableFrameSource, PendingFrameGate} from '../frame';
 import {TableFrame} from '../frame/TableFrame';
 import {useMarketSnapshot} from './useMarketSnapshot';
 import {useChosenForTheTable} from '../useChosenForTheTable';
-import {dials} from '../../readerSettings';
+import {worldBuild} from '../world';
 import {NumberNote} from '../NumberNote';
 import {FrameNumberProvider} from '../FrameNumberProvider';
 import {pressedNumber} from '../pressedNumber';
@@ -40,7 +40,7 @@ const ReactStillTable: FC = () => {
   </TableSnapshot>;
 };
 
-export const StillTableBuild: FC = () => dials.world(useControls().world, {
+export const StillTableBuild: FC = () => worldBuild.of(useControls().world, {
   react: () => <ReactStillTable/>,
   vanilla: () => <TableFrameSource value={stillTableFrame}>
     <FrameHeardProvider>

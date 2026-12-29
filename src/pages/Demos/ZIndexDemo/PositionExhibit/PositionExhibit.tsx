@@ -4,7 +4,7 @@ import {classes} from '@components';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet} from '../../recipe';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import sheet from './PositionExhibit.css?sample';
 import {PartTermLink} from '../PartTermLink';
 import {ClearfixTray} from './ClearfixTray';

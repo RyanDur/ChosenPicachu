@@ -1,4 +1,3 @@
-export {Story} from './Story';
 export {Step} from './Step';
 export {StepHeading} from './StepHeading';
 export {StepWords} from './StepWords';

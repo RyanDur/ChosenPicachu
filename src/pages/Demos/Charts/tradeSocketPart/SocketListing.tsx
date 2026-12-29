@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {MaybeListing} from './MaybeListing';
 import {TypeScriptAloneListing} from './TypeScriptAloneListing';
 

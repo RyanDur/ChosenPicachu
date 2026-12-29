@@ -4,7 +4,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
-import {chartDial} from '../../../controls/ChartDial/__test_support/chartDial';
+import {chartDial} from '../../ChartDial/__test_support/chartDial';
 import {tradeBucketsPart} from '../__test_support/tradeBucketsPart';
 import {listings} from '@pages/Demos/recipe/__test_support';
 import {listingHeadings} from '@pages/Demos/recipe';

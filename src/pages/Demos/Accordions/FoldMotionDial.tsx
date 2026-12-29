@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {useControls} from '../controls';
-import '../DialRow.css';
+import {useControls} from '../useControls';
+import './DialRow.css';
 import {FoldMotion} from '../readerSettings';
 
 const foldMotions = [
