@@ -2,8 +2,7 @@ import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {numberParam} from '@navigation/searchParams';
 import {unions} from '@components/unions';
-import {clockLimits} from './clockLimits';
-import {Clock, ClockUnit} from './clocks';
+import {Clock, clockLimits, ClockUnit} from './clock';
 
 export type ClockKind = 'none' | 'whole' | 'move';
 
