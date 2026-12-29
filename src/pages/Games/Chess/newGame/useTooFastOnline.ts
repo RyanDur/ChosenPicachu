@@ -1,5 +1,6 @@
 import {nothing} from '@ryandur/sand';
-import {clocks} from '../clock';
+import {counted} from '../clock';
+import {fastestGame} from '../lichess';
 import {useNewGameClock} from './newGameClock';
 import {useAgainst} from './newGameFriend';
 
@@ -14,12 +15,13 @@ const tooFastSaid = 'Too fast for an online game.';
 export const useTooFastOnline = (): TooFastOnline => {
   const against = useAgainst();
   const {clock} = useNewGameClock();
-  const enough = against === 'someoneHere' ? nothing() : clocks.enoughOnline(clock);
+  const enough = against === 'someoneHere' ? nothing() : fastestGame.insteadOfTooFast(clock);
   return {
     isTooFast: enough.map(() => true).orElse(false),
     tooFastSaid,
     enoughSaid: enough
-      .map(needed => `${tooFastSaid} Lichess takes 3 minutes each or more here, or ${needed}.`)
+      .map(({amount, unit, secondsAdded}) => `${tooFastSaid} Lichess takes 3 minutes each or more here, ` +
+        `or ${counted.of(amount, unit)} with ${secondsAdded} or more seconds added after each move.`)
       .orElse('')
   };
 };
