@@ -196,22 +196,28 @@ const readThrough = written => ['TSAsExpression', 'TSSatisfiesExpression'].inclu
   : written;
 
 /**
+ * @param {string} word
  * @param {any} value
  * @returns {boolean}
  */
-const saysManual = value => {
-  const written = readThrough(value);
-  if (written?.type === 'Literal') return written.value === 'manual';
+const says = (word, value) => {
+  const written = readThrough(value?.type === 'JSXExpressionContainer' ? value.expression : value);
+  if (written?.type === 'Literal') return written.value === word;
   return written?.type === 'TemplateLiteral' && written.expressions.length === 0 &&
-    written.quasis[0].value.cooked === 'manual';
+    written.quasis[0].value.cooked === word;
 };
+
+/**
+ * @param {any} value
+ * @returns {boolean}
+ */
+const saysManual = value => says('manual', value);
 
 /**
  * @param {any} popover
  * @returns {boolean}
  */
-const staysOpen = popover =>
-  saysManual(popover.value?.type === 'JSXExpressionContainer' ? popover.value.expression : popover.value);
+const staysOpen = popover => saysManual(popover.value);
 
 /**
  * @param {any} node
@@ -260,6 +266,19 @@ const popoverClosesWithHistory = {
   })
 };
 
+const opensThroughModalOpener = {
+  meta: {
+    type: 'problem', schema: [], docs: {description: 'a button that opens a dialog is a ModalOpener'},
+    messages: {unfocused: 'Safari gives a pressed button no focus, so its dialog has nowhere to give the focus back to; write a ModalOpener'}
+  },
+  create: context => ({
+    'JSXOpeningElement[name.name="button"]': node => {
+      const command = attributeOf(node, 'command');
+      if (is(command) && says('show-modal', command.value)) context.report({node, messageId: 'unfocused'});
+    }
+  })
+};
+
 export const elements = {rules: {
   'no-class-lookups': noClassLookups,
   'no-lookups-in-react': noLookupsInReact,
@@ -267,5 +286,6 @@ export const elements = {rules: {
   'step-opens-with-its-heading': stepOpensWithItsHeading,
   'fieldset-opens-with-its-legend': fieldsetOpensWithItsLegend,
   'no-footer-in-a-dialog': noFooterInADialog,
+  'opens-through-modal-opener': opensThroughModalOpener,
   'popover-closes-with-history': popoverClosesWithHistory
 }};

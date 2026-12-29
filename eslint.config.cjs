@@ -589,6 +589,12 @@ module.exports = [
     }
   },
   {
+    files: ['src/**/*.tsx'],
+    ignores: ['src/components/Modal/ModalOpener.tsx'],
+    plugins: {elements},
+    rules: {'elements/opens-through-modal-opener': 'error'}
+  },
+  {
     files: ['src/**/*.ts', 'src/**/*.tsx'],
     plugins: {elements},
     rules: {'elements/popover-closes-with-history': 'error'}

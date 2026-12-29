@@ -223,3 +223,16 @@ typedMarkup.run('popover-closes-with-history, written in TypeScript', elements.r
     {name: 'should refuse props that open a popover from a template it cannot read, with no toggle handler', code: 'export const shown = {popover: `${kind}`};', errors: [{messageId: 'unclosed'}]}
   ]
 });
+
+tester.run('opens-through-modal-opener', elements.rules['opens-through-modal-opener'], {
+  valid: [
+    {name: 'should accept a ModalOpener', code: 'export const b = <ModalOpener commandfor="ask">Sign in</ModalOpener>;'},
+    {name: 'should accept a button that closes a dialog', code: 'export const b = <button type="button" commandfor="ask" command="close">Cancel</button>;'},
+    {name: 'should accept a button that opens nothing', code: 'export const b = <button type="button">Go</button>;'},
+    {name: 'should accept a square that only sometimes opens a dialog, which takes the focus itself', code: 'export const b = <button type="button" command={asks ? \'show-modal\' : undefined}/>;'}
+  ],
+  invalid: [
+    {name: 'should refuse a button that opens a dialog', code: 'export const b = <button type="button" commandfor="ask" command="show-modal">Sign in</button>;', errors: [{messageId: 'unfocused'}]},
+    {name: 'should refuse a button whose command is written in braces', code: 'export const b = <button type="button" commandfor="ask" command={\'show-modal\'}>Sign in</button>;', errors: [{messageId: 'unfocused'}]}
+  ]
+});
