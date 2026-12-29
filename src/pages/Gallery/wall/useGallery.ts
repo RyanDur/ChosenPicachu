@@ -1,10 +1,9 @@
-import {useContext} from 'react';
 import * as schema from 'schemawax';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {addressNumbers} from './addressNumbers';
 import {museumReply, museumParam} from '@pages/Gallery/museums';
 import {opening} from '@pages/Gallery/opening';
-import {WallContext} from './wallContext';
+import {useWall} from './useWall';
 
 const address = {
   'gallery-page': addressNumbers.page,
@@ -15,7 +14,7 @@ const address = {
 const firstShown = {'gallery-page': opening.page, 'gallery-size': opening.size};
 
 export const useGallery = () => {
-  const {wall, dispatch} = useContext(WallContext);
+  const {wall, dispatch} = useWall();
   return {
     ...useDecodedSearchParams(address, firstShown),
     wall,
