@@ -7,8 +7,8 @@ import {turnedBoard} from '../turnedBoard';
 import {useFocusHandedOn} from '../useFocusHandedOn';
 import {usePlaceForTheFocus} from '../usePlaceForTheFocus';
 import {DeclineReasons} from './DeclineReasons';
-import {useChallengeWaiting} from './useChallengeWaiting';
-import {useNextAnswer} from './useNextAnswer';
+import {useWaitingChallenge} from './useWaitingChallenge';
+import {useNextAnswer} from './nextAnswer';
 import {waiting} from './waiting';
 
 const yourColorBelow = 'A board set up for a new game, with your color at the bottom';
@@ -19,7 +19,7 @@ const notPlayedSaid: Readonly<Record<WhyNotPlayed, string>> = {
 };
 
 export const WaitingChallenge: FC = () => {
-  const {challenge, at, isAsking, isAcceptHeld, said, accepts, declines} = useChallengeWaiting();
+  const {challenge, at, isAsking, isAcceptHeld, said, accepts, declines} = useWaitingChallenge();
   const {color, clock, isRated, whyNotPlayed} = challenge;
   const {isOn, goesOnFrom} = useNextAnswer();
   const firstAnswer = usePlaceForTheFocus();

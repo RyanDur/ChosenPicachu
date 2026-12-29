@@ -3,7 +3,7 @@ import {has, is, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useChessGame} from '../game';
 import {Chat, WhyLinesMissing} from '../lichess';
-import {SayToOpponent} from './SayToOpponent';
+import {ChatForm} from './ChatForm';
 import {useGameChat} from './useGameChat';
 import './GameChat.css';
 
@@ -48,6 +48,6 @@ export const GameChat: FC = () => {
             <p className="paragraph">{text}</p>
           </li>)}</ol>}
       </section>
-      {hasAField && <SayToOpponent/>}
+      {hasAField && <ChatForm/>}
     </section>);
 };

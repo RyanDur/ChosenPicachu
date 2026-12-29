@@ -27,7 +27,7 @@ export const useClockChosen = (): ClockChosen => {
   };
   return {
     chosen,
-    clock: clockInTheAddress.clockFrom(chosen).orElse(undefined),
+    clock: clockInTheAddress.from(chosen).orElse(undefined),
     chooses: keeps(false),
     replaces: keeps(true)
   };

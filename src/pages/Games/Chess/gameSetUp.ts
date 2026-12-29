@@ -96,7 +96,7 @@ const mayMove = (kind: GameKind, reading: Reading, hasCaughtUp: boolean): boolea
     online: ({side}): boolean => hasCaughtUp && reading.isToMove(side)
   });
 
-const gameNamed = (kind: GameKind): string => unions.caseOf(kind, {
+const named = (kind: GameKind): string => unions.caseOf(kind, {
   local: (): string => 'A game of chess for two players at this screen',
   online: ({opponent}): string => `A game of chess against ${namesOf(opponent).against}`
 });
@@ -161,5 +161,5 @@ const heard = (kind: GameKind, reading: Reading, drawSaid: string): string => un
 
 export const gameSetUp = {
   online, personAcross, title, tagsBesideTheClock, toMove, isOpponentsMove, clockNamed, removalAsked, isPlayedHere,
-  isAgainstAPerson, mayMove, gameNamed, boardTurned, namesAround, seats, opponentNamed, said, endingSaid, heard
+  isAgainstAPerson, mayMove, named, boardTurned, namesAround, seats, opponentNamed, said, endingSaid, heard
 };

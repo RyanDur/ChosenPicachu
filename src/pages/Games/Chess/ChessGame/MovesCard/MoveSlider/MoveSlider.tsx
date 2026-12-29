@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {useChessGame} from '../../../game';
-import {StepsAndPlay} from '../../StepsAndPlay';
+import {PlaybackControls} from '../../PlaybackControls';
 import {tickScale} from './tickScale';
 import './MoveSlider.css';
 
@@ -16,8 +16,8 @@ export const MoveSlider: FC = () => {
     </p>
     <input type="range" className="move-slider bare club-ticked borderless focus-ringed" aria-label="Move shown"
       aria-valuetext={said} min={0} max={last} step={1} value={moveShown}
-      style={{'--moves-to-mark': Math.max(1, last), '--moves-per-tick': tickScale.movesPerTick(last)}}
+      style={{'--moves-to-mark': Math.max(1, last), '--moves-per-tick': tickScale.movesApart(last)}}
       onChange={({currentTarget}) => slideTo(currentTarget.valueAsNumber)}/>
-    <StepsAndPlay/>
+    <PlaybackControls/>
   </fieldset>;
 };

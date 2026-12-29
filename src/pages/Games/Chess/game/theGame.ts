@@ -25,7 +25,7 @@ type FocusOnTheBoard = {
   readonly on: (square: Square) => FocusOnAnItem;
   readonly stepped: (from: Square, to: Square) => void;
   readonly sends: (square: Square) => void;
-  readonly focusCameIn: () => void;
+  readonly cameIn: () => void;
 };
 
 type TheGame = {
@@ -66,7 +66,7 @@ export const TheGame = createContext<TheGame>({
   },
   focusOnTheBoard: {
     on: square => ({focusKey: () => square, takesTheFocus: () => false}),
-    stepped: () => undefined, sends: () => undefined, focusCameIn: () => undefined
+    stepped: () => undefined, sends: () => undefined, cameIn: () => undefined
   },
   region: {keeps: () => undefined, takesTheFocus: () => undefined},
   chatHeading: {keeps: () => undefined, takesTheFocus: () => undefined},

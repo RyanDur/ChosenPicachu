@@ -8,6 +8,6 @@ describe('the focus sent to a square on the board', () => {
   });
 
   test('should not pull the focus back once it has come in, when the square draws again', () => {
-    expect(boardFocus.on(boardFocus.reduce(sent, boardFocus.focusCameIn()), 'e4').takesTheFocus()).toBe(false);
+    expect(boardFocus.on(boardFocus.reduce(sent, boardFocus.cameIn()), 'e4').takesTheFocus()).toBe(false);
   });
 });

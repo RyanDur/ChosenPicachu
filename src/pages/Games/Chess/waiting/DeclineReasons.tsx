@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {Menu} from '@components/Menu';
 import type {DeclineReason} from '../lichess';
-import {useChallengeWaiting} from './useChallengeWaiting';
+import {useWaitingChallenge} from './useWaitingChallenge';
 
 const reasons: readonly {readonly reason: DeclineReason; readonly said: string}[] = [
   {reason: 'later', said: 'Not now, maybe later'},
@@ -12,7 +12,7 @@ const reasons: readonly {readonly reason: DeclineReason; readonly said: string}[
 type DeclineReasonsProps = {readonly describedBy: string};
 
 export const DeclineReasons: FC<DeclineReasonsProps> = ({describedBy}) => {
-  const {isAsking, declines} = useChallengeWaiting();
+  const {isAsking, declines} = useWaitingChallenge();
   const menuId = useId();
   return <>
     <button type="button" popoverTarget={isAsking ? undefined : menuId} aria-label="Decline with a reason"

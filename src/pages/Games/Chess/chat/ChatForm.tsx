@@ -6,7 +6,7 @@ import {useFocusHandedOn} from '../useFocusHandedOn';
 // Lichess turns a longer line away (Line.textMaxSize, lichess-org/lila)
 const longestLine = 140;
 
-export const SayToOpponent: FC = () => {
+export const ChatForm: FC = () => {
   const id = useId();
   const {chatHeading} = useChessGame();
   const {watched} = useFocusHandedOn(chatHeading.takesTheFocus);

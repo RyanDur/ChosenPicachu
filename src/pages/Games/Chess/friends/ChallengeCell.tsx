@@ -2,12 +2,12 @@ import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {CarriedLink, linkClick} from '@navigation/carriedLink';
 import {chessPlaces} from '../chessPlaces';
-import {useFriendsChallenged} from './challengeOffered';
+import {useChallengeOffer} from './challengeOffer';
 
 type ChallengeCellProps = {readonly friend: string};
 
 export const ChallengeCell: FC<ChallengeCellProps> = ({friend}) => {
-  const {whenOffered} = useFriendsChallenged();
+  const {whenOffered} = useChallengeOffer();
   return <td className="friend-cell friend-choice">
     {whenOffered(onChallenged => <CarriedLink to={chessPlaces.toChallenge(friend)}
       leaving={chessPlaces.leftToChallenge} aria-label={`Challenge ${friend}`}

@@ -1,7 +1,7 @@
 import {createContext, ReactNode} from 'react';
 
-type ChallengeOffered = {
+type ChallengeOffer = {
   readonly whenOffered: (show: (onChallenged: () => void) => ReactNode) => ReactNode;
 };
 
-export const TheFriendsChallenged = createContext<ChallengeOffered>({whenOffered: () => null});
+export const TheChallengeOffer = createContext<ChallengeOffer>({whenOffered: () => null});

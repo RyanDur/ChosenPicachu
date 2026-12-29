@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {NewGameClock, TheNewGameClock} from './theNewGameClock';
+import {TheNewGameClock} from './theNewGameClock';
 
-export const useNewGameClock = (): TheNewGameClock => useContext(NewGameClock);
+export const useNewGameClock = (): TheNewGameClock => useContext(TheNewGameClock);
