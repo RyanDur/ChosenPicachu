@@ -101,6 +101,15 @@ describe('the users page', () => {
     expect(usersPage.alertIfAny()).not.toBeInTheDocument();
   });
 
+  test('a reader who leaves while the server is unreachable should not be told so on the next page', async () => {
+    await aServerStillUnreachableAfterTheWait();
+
+    await site.followRail('Practice');
+    await site.arrivedAt('Practice');
+
+    await waitFor(() => expect(usersPage.alertIfAny()).not.toBeInTheDocument());
+  });
+
   test('a browser without service workers says the users server could not be reached, and Add waits', async () => {
     setupUsersResponse([aUser()]);
 
@@ -117,6 +126,7 @@ describe('the users page', () => {
     });
     usersUnreachable();
     const page = lentLater();
+    page.lend(workersContainer({controlled: true}));
     render(<TestApp at={Paths.users} environment={page.environment}/>);
     await usersPage.says('the users server could not be reached');
     await site.followRail('Practice');
