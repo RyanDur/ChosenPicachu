@@ -93,7 +93,7 @@ const playedOnTheClock = (open: OpenGame, action: GameAction): OpenGame => {
 const readAt = (open: OpenGame, at: number): OpenGame => maybe(open.clock).map((held): OpenGame => {
   const clock = gameClock.readAgain(held, open.played, at);
   const timed = {...open, clock};
-  const endsHere = open.played.judge !== 'lichess' && gameClock.hasRunOut(clock, open.played);
+  const endsHere = open.played.judge !== 'server' && gameClock.hasRunOut(clock, open.played);
   return endsHere ? playedOn(timed, game.ranOutOfTime(open.played)) : timed;
 }).orElse(open);
 
@@ -133,9 +133,9 @@ const openedAt = (open: OpenGame, soFar: SoFar): OpenGame => {
   return {...open, played: {...game.comeBackTo({...soFar, judge}), place}};
 };
 
-const judgedByLichess = (open: OpenGame): OpenGame => open.played.judge === 'lichess'
+const judgedByLichess = (open: OpenGame): OpenGame => open.played.judge === 'server'
   ? open
-  : {...open, played: {...open.played, judge: 'lichess'}};
+  : {...open, played: {...open.played, judge: 'server'}};
 
 const withDraws = (before: OpenGame, open: OpenGame, told: Draws): OpenGame => {
   const heard = draws.news(told, open.played.moves).orElse(undefined);
@@ -233,7 +233,7 @@ const keptNow = (action: OpenGameAction): boolean => unions.someCaseOf(action, {
 }).orElse(false);
 
 const isTimedHere = ({clock, played}: OpenGame): boolean =>
-  has(clock) && played.judge !== 'lichess' && gameClock.isRunning(played);
+  has(clock) && played.judge !== 'server' && gameClock.isRunning(played);
 
 const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction): boolean => {
   const changed = settledMoves(after) !== settledMoves(before) || after.played.ending !== before.played.ending;

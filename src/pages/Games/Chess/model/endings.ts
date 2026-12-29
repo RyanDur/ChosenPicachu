@@ -23,9 +23,8 @@ type CalledOff = {readonly type: 'calledOff'};
 
 type Over = {readonly type: 'over'; readonly winner?: Side};
 
-type ReportedByLichess = Resigned | Checkmated | Stalemated | RanOutOfTime | DrawnWithNoReason | CalledOff | Over;
-
-export type ToldEnding = Resigned | Drawn | DrawClaimed | ReportedByLichess;
+export type ToldEnding =
+  | Resigned | Drawn | DrawClaimed | Checkmated | Stalemated | RanOutOfTime | DrawnWithNoReason | CalledOff | Over;
 
 type TooFewPieces = {readonly type: 'tooFewPieces'};
 
