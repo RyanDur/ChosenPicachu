@@ -11,7 +11,7 @@ import {useShownPart} from './useShownPart';
 import {ZIndexPart, zIndexParts} from './partPages';
 import {PaintOrderPart} from './PaintOrderPart';
 import {PositionExhibit} from './PositionExhibit';
-import {NestedContextPart} from './NestedContextPart';
+import {NestedContextExhibit} from './NestedContextExhibit';
 import {ContextTriggersPart} from './ContextTriggersPart';
 import {TopLayerPart} from './TopLayerPart';
 import {ModalDialogExhibit} from './ModalDialogExhibit';
@@ -42,7 +42,7 @@ const partWritings: Record<ZIndexPart, PartWriting> = {
   },
   'why-9999-still-loses': {
     introduction: <NestedContextIntroduction/>,
-    exhibitAndRuns: <NestedContextPart/>
+    exhibitAndRuns: <NestedContextExhibit/>
   },
   'what-else-forms-a-stacking-context': {
     introduction: <ContextTriggersIntroduction/>,
