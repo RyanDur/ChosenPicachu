@@ -15,12 +15,12 @@ const theExhibit = async (): Promise<HTMLElement> =>
 
 export const draggableItemPart = {
   place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Drag sort · part \d+ of \d+$/),
-  partsIn: async (group: string): Promise<string[]> =>
+  listed: async (group: string): Promise<string[]> =>
     within(await screen.findByRole('list', {name: group})).getAllByRole('link').map(anchor => computeAccessibleName(anchor)),
-  openPart: async (group: string, name: string): Promise<void> =>
+  open: async (group: string, name: string): Promise<void> =>
     userEvent.click(within(await screen.findByRole('list', {name: group})).getByRole('link', {name})),
   exhibit: theExhibit,
-  eachItemIs: async (choice: KindOfItemIs): Promise<void> =>
+  eachIs: async (choice: KindOfItemIs): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: choice})),
   chosen: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('radio', {checked: true}),
   verdict: async (): Promise<HTMLElement> =>

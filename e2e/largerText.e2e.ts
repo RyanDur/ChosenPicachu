@@ -332,14 +332,14 @@ test('a reader whose browser text is half again as large opens the record’s re
 });
 
 test('a reader whose browser text is half again as large sees the last of the three items whole on a small phone', async ({page}) => {
-  const {firstItem, lastItem} = threeItemsFigure(page, 'The list that takes a drop');
+  const items = threeItemsFigure(page, 'The list that takes a drop');
   await page.setViewportSize(smallPhone);
   await page.goto('demos/drag-and-drop/where-it-may-land/');
   await siteFrame(page).hydrated();
 
-  await firstItem.scrollIntoViewIfNeeded();
+  await items.first.scrollIntoViewIfNeeded();
 
-  await expect(lastItem).toBeInViewport({ratio: 0.99});
+  await expect(items.last).toBeInViewport({ratio: 0.99});
 });
 
 test('a reader whose browser text is half again as large reads the whole note under a listing’s code on a small phone', async ({page}) => {

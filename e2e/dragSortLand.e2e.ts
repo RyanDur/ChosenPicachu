@@ -10,7 +10,7 @@ test('a list hears the drop and keeps its order while it accepts, and hears no d
     await (await list.holdOver('A', 'C')).letGo();
 
     await expect.soft(list.eventsSent).toHaveText(/drop on C → dragend$/);
-    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect.soft(list.order).toHaveText(['A', 'B', 'C']);
   });
 
   await test.step('it refuses', async () => {

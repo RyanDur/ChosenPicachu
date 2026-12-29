@@ -27,7 +27,6 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
   const exhibit = page.getByRole('region', {name});
   const theFigure = exhibit.getByRole('figure', {name: /^The window/});
   const items = theFigure.getByRole('listitem');
-  const firstItem = items.first();
   const lastItem = items.last();
   const itemNamed = (name: string): Locator => items.filter({hasText: new RegExp(`^${name}$`)});
   const eventsSent = theFigure.getByRole('paragraph').filter({hasText: /^Events the browser sent/});
@@ -77,10 +76,10 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
     },
     eventsSent,
     payload: exhibit.getByRole('status', {name: 'The payload during the drag:'}),
-    items,
-    firstItem,
-    lastItem,
-    item: itemNamed,
+    order: items,
+    first: items.first(),
+    last: lastItem,
+    named: itemNamed,
     holdAcross,
     holdOver: async (item: string, onto: string): Promise<HeldOver> => {
       const held = await holdAcross(item, onto);

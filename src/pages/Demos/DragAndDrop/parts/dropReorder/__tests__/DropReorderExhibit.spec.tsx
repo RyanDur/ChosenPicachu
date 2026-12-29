@@ -61,7 +61,7 @@ describe('the drop that moves an item', () => {
   test('should keep an ignored drop in the address, so a copied link opens the same way', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    await dropReorderExhibit.theDrop('is ignored');
+    await dropReorderExhibit.choose('is ignored');
 
     expect(appAddress.search()).toHaveTextContent('?demos-the-drop=ignored');
   });
@@ -88,7 +88,7 @@ describe('the drop that moves an item', () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
     const whenMoved = (await dropReorderExhibit.how()).textContent;
 
-    await dropReorderExhibit.theDrop('is ignored');
+    await dropReorderExhibit.choose('is ignored');
 
     expect((await dropReorderExhibit.how()).textContent).not.toBe(whenMoved);
   });

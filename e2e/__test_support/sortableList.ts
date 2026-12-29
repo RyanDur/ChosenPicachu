@@ -34,15 +34,15 @@ export const sortableList = (page: Page) => {
     await grip.waitFor({timeout: assertionPatience});
     return grip;
   };
-  const middleInView = async (target: Locator): Promise<Point> => {
+  const middleInView = async (aimedAt: Locator): Promise<Point> => {
     await list.scrollIntoViewIfNeeded();
-    return middleOf(await boxOf(target, 'the list never stood'));
+    return middleOf(await boxOf(aimedAt, 'the list never stood'));
   };
   // the middle of a seat is where the list decides whether a carried item has passed it, and engines round it either
   // way
-  const pastTheMiddleOf = async (target: Locator, from: Point): Promise<Point> => {
-    const middle = await middleInView(target);
-    const box = await boxOf(target, 'the list never stood');
+  const pastTheMiddleOf = async (aimedAt: Locator, from: Point): Promise<Point> => {
+    const middle = await middleInView(aimedAt);
+    const box = await boxOf(aimedAt, 'the list never stood');
     const along = (start: number, size: number, coming: number, center: number): number =>
       start + size * (coming < center ? 0.8 : 0.2);
     return Math.abs(middle.x - from.x) > Math.abs(middle.y - from.y)
@@ -99,9 +99,10 @@ export const sortableList = (page: Page) => {
       const to = await pastTheMiddleOf(seatOf(onto), from);
       await listenForTheDragEnd();
       await pointerCarry(page, from, to);
-      // CI's WebKit log showed a move onto an element the eager list has just put under the pointer fires dragenter
-      // and no dragover. The nudges go across the carry, not along it: along it, an aim that lands a pixel inside the
-      // edge of the item's letter crosses that edge on every nudge, and each crossing is a dragenter again.
+      // CI's WebKit log showed that when the list makes room as we hover, and so puts an element under the pointer, a
+      // move onto it fires dragenter and no dragover. The nudges go across the carry, not along it: along it, an aim
+      // that lands a pixel inside the edge of the item's letter crosses that edge on every nudge, and each crossing is
+      // a dragenter again.
       const acrossTheCarry = (nudge: number): Point =>
         Math.abs(to.x - from.x) > Math.abs(to.y - from.y) ? {x: to.x, y: to.y + nudge} : {x: to.x + nudge, y: to.y};
       await nudgeUntilADragoverIsHeard(page, list, 'within', [1, 0, 1, 0, 1, 0, 1, 0].map(acrossTheCarry));

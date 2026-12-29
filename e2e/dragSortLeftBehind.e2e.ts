@@ -8,25 +8,25 @@ test('the item we lifted fades or stays where it was as the reader chose, and ke
 
   await test.step('it fades', async () => {
     const held = await list.holdAcross('A', 'B');
-    await expect.soft(list.items).toHaveText(['B', 'A', 'C']);
-    await expect.poll(() => fade.hasFaded(list.item('A'))).toBe(true);
+    await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
+    await expect.poll(() => fade.hasFaded(list.named('A'))).toBe(true);
     await held.letGo();
 
     await expect.soft(list.eventsSent).toContainText('dragend');
-    await expect.soft(list.items).toHaveText(['B', 'A', 'C']);
+    await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
   });
 
   await test.step('it stays', async () => {
     await pillSwitch(page, 'The item we lifted').choose('stays');
-    await expect(list.items).toHaveText(['A', 'B', 'C']);
+    await expect(list.order).toHaveText(['A', 'B', 'C']);
 
     const held = await list.holdAcross('A', 'B');
-    await expect.soft(list.items).toHaveText(['B', 'A', 'C']);
+    await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
     await scrolling.twoFramesLater(page);
-    expect.soft(await fade.hasFaded(list.item('A'))).toBe(false);
+    expect.soft(await fade.hasFaded(list.named('A'))).toBe(false);
     await held.letGo();
 
     await expect.soft(list.eventsSent).toContainText('dragend');
-    await expect.soft(list.items).toHaveText(['B', 'A', 'C']);
+    await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
   });
 });

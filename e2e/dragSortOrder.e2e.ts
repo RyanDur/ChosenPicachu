@@ -9,17 +9,17 @@ test('a drop puts the item where it landed, and leaves the list as it was once t
   await test.step('the drop moves the item', async () => {
     await (await list.holdOver('A', 'C')).letGo();
 
-    await expect.soft(list.items).toHaveText(['B', 'C', 'A']);
+    await expect.soft(list.order).toHaveText(['B', 'C', 'A']);
     await expect.soft(list.eventsSent).toHaveText(/drop on C → dragend$/);
   });
 
   await test.step('the drop is ignored', async () => {
     await pillSwitch(page, 'The drop').choose('is ignored');
-    await expect(list.items).toHaveText(['A', 'B', 'C']);
+    await expect(list.order).toHaveText(['A', 'B', 'C']);
 
     await (await list.holdOver('A', 'C')).letGo();
 
     await expect.soft(list.eventsSent).toHaveText(/drop on C → dragend$/);
-    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect.soft(list.order).toHaveText(['A', 'B', 'C']);
   });
 });
