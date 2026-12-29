@@ -1,7 +1,7 @@
 import {Path} from 'react-router';
 import {Maybe} from '@ryandur/sand';
 import type {DecodedChoices} from '@navigation/searchParams';
-import type {Address} from './readerSettings';
+import type {Address} from '../readerSettings';
 import type {RetiredChoices} from './retiredChoices';
 
 export type OldLinks = {

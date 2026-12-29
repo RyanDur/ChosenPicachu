@@ -1,7 +1,7 @@
 import {matchPath} from 'react-router';
 import {is, maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
-import {renamedChoices as demosRenamed} from '@pages/Demos';
+import {renamedChoices as demosRenamed} from '@pages/Demos/oldLinks';
 import {renamedChoices as galleryRenamed} from '@pages/Gallery';
 import {renamedChoices as usersRenamed} from '@pages/Users';
 
