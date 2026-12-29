@@ -113,6 +113,7 @@ describe('a game against a person', () => {
 
     await chessGame.followFromTheMenu('Back to the dashboard');
 
+    await waitFor(async () => expect(chessDashboard.removeOf(await chessDashboard.firstOf('Your boards'))).toBeVisible());
     const card = await chessDashboard.firstOf('Your boards');
     expect(chessDashboard.wordsOn(card, 'You resigned. iris_mori wins.')).toBeVisible();
   });

@@ -66,7 +66,7 @@ test('a signed-in player challenges a friend to a game of chess, plays and talks
   });
 
   await test.step('leaves for the dashboard, goes on with the game from there, and is answered again', async () => {
-    await standInGames.listsOneGoing(context, 'person', {at: 'afterTwoMoves'});
+    await standInGames.listsOneGoing(context, 'person', {position: 'afterTwoMoves'});
     await chessGame.returnsToTheDashboard(page);
     await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You against iris_mori']);
     await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['Your move']);
@@ -100,13 +100,14 @@ test('a signed-in player challenges a friend to a game of chess, plays and talks
 
   await test.step('finds it once, not twice, after a reload once Lichess lists it', async () => {
     await standInGames.listsOneResigned(context);
-    const listed = page.waitForResponse(/\/lichess\/api\/games\/user\/[^?]*\?(?!.*\bvs=)/);
+    const answered = standInGames.answersForTheFinishedOnes(page);
     await page.reload();
-    await listed;
+    await answered;
 
     await expect(chessDashboard.asksLichessForTheirGames(page)).toBeHidden();
     await expect(chessDashboard.offerToRemoveTheirGame(page)).toBeHidden();
     await expect(chessDashboard.boards(page, 'Your boards')).toHaveCount(1);
     await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You resigned. iris_mori wins.']);
+    await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['4 moves played.']);
   });
 });

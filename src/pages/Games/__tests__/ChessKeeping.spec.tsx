@@ -319,7 +319,7 @@ describe('a chess game the players come back to with Back', () => {
     expect(await chessGame.nameOf('e5')).toBe('e5, black pawn');
   });
 
-  test('should open as it stood, each of two games in turn, with Back and Forward', async () => {
+  test('should open as it stood when they go between two games with Back and Forward', async () => {
     render(<TestApp cameFrom={Paths.home} at={Paths.games} page={freshBrowser().tab()}/>);
     await chessDashboard.starts();
     await chessGame.whitePlays();
