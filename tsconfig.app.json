@@ -10,7 +10,7 @@
       "@frame": ["./src/frame"],
       "@page": ["./src/page"],
       "@page/popoverClosing": ["./src/page/popoverClosing"],
-      "@page/thePage": ["./src/page/thePage"],
+      "@page/pageWindow": ["./src/page/pageWindow"],
       "@pageName": ["./src/pageName"],
       "@environment": ["./src/environment"],
       "@components": ["./src/components"],

@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {usePage} from '@page/thePage';
+import {usePage} from '@page/pageWindow';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {useControls} from '../../useControls';

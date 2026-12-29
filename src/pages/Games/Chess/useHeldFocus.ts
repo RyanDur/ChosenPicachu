@@ -1,5 +1,5 @@
 import {FocusEvent, useState} from 'react';
-import {usePage} from '@page/thePage';
+import {usePage} from '@page/pageWindow';
 
 export type HeldFocus = {
   readonly held: boolean;

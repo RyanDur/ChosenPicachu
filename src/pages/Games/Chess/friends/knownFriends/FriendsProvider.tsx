@@ -4,7 +4,7 @@ import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {useSettledCheck} from '@navigation/settled';
-import {useIsPhone} from '@page/thePage';
+import {useIsPhone} from '@page/pageWindow';
 import {asked} from '../../asked';
 import {chessPlaces} from '../../chessPlaces';
 import {useNewGame} from '../../useNewGame';

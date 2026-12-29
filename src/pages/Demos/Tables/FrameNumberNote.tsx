@@ -1,6 +1,6 @@
 import {FC, useEffect, useEffectEvent} from 'react';
 import {maybe, not} from '@ryandur/sand';
-import {usePage} from '@page/thePage';
+import {usePage} from '@page/pageWindow';
 import {frameHeard, frameHeardChange, useFrameHeard} from './frame';
 import {numberPressedMessage} from './numberPressedMessage';
 import {NumberNote} from './NumberNote';

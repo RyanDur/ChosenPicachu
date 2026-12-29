@@ -2,7 +2,7 @@ import {FC} from 'react';
 import wideFrame from '../../landmark-map-wide.svg?url&no-inline';
 import stackedFrame from '../../landmark-map-stacked.svg?url&no-inline';
 import phoneFrame from '../../landmark-map-phone.svg?url&no-inline';
-import {phoneQuery, windowQueries} from '@page/thePage';
+import {phoneQuery, windowQueries} from '@page/pageWindow';
 import {practiceDrawings} from '../../practiceDrawings';
 import '../../PracticeDrawing.css';
 

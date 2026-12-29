@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
-import type {Page} from '@page/thePage';
+import type {Page} from '@page/pageWindow';
 import {appAddress} from '@__test_support/address';
 import {FreshBrowser, freshBrowser} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';

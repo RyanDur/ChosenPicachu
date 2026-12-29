@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {onTestFinished} from 'vitest';
 import {maybe, not} from '@ryandur/sand';
 import {store} from '@components/store';
-import {type Page, phoneQuery} from '@page/thePage';
+import {type Page, phoneQuery} from '@page/pageWindow';
 import {environment} from '@transport';
 
 type Layout = 'phone' | 'desktop';

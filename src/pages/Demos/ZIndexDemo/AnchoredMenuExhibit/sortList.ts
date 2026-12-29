@@ -1,6 +1,6 @@
 import type {MouseEvent} from 'react';
 import {maybe, not, nothing, some} from '@ryandur/sand';
-import type {Page} from '@page/thePage';
+import type {Page} from '@page/pageWindow';
 
 type PageParts = Pick<Page, 'getComputedStyle' | 'IntersectionObserver' | 'addEventListener' | 'removeEventListener'>;
 

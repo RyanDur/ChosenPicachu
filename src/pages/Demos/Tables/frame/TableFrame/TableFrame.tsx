@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useCallback, useEffect, useEffectEvent, useLayout
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useEnvironment} from '@environment';
-import {usePage} from '@page/thePage';
+import {usePage} from '@page/pageWindow';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {tableFrameState} from './tableFrameState';
 import {useFrameSource} from '../useFrameSource';
