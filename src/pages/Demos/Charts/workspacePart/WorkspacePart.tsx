@@ -5,7 +5,7 @@ import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {TabLink} from '@pages/Demos/TabLink';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {Exhibit} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../chartsBook';
@@ -59,11 +59,11 @@ export const WorkspacePart: FC = () => {
             period, they draw from the same candles, so they can’t disagree.</p>
           <p className="paragraph">We build it from parts the earlier tabs have already built, so this part does not go
             through them again. The + button opens a menu, and we built one in
-            the <TabLink to={DemoTopics.zIndex}>Z-index tab</TabLink>. The price line and the candles each carry a
+            the <TabLink to={Tabs.zIndex}>Z-index tab</TabLink>. The price line and the candles each carry a
             second menu, the period menu, which picks the hour, the day or the week. Delete or Backspace removes the
             chart in focus, unless it is the only one on the desk, and focus moves to the next chart, or to the one
             before it when there is no next. Each chart moves by its grip, as the items in
-            the <TabLink to={DemoTopics.dragAndDrop}>Drag sort tab</TabLink> do. The arrow keys and the report a
+            the <TabLink to={Tabs.dragAndDrop}>Drag sort tab</TabLink> do. The arrow keys and the report a
             screen reader hears are from <DemoLink to={keyboardReorderAddress}>its last part</DemoLink>.</p>
           <p className="paragraph">What is new is where the page keeps the layout. A page has to keep
             its <PartTermLink part="why-the-popover-wins">state</PartTermLink> somewhere: here, which charts are on
@@ -76,7 +76,7 @@ export const WorkspacePart: FC = () => {
             address. A reload opens the same desk. A link sent to someone else opens the desk on their screen as it is
             on ours. A bookmark keeps the desk for another day. Many browsers share bookmarks between the devices we
             sign in on, so the desk follows us to each of them.</p>
-          <p className="paragraph">The <TabLink to={DemoTopics.accordions}>dials</TabLink> on this site are
+          <p className="paragraph">The <TabLink to={Tabs.accordions}>dials</TabLink> on this site are
             kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
           <p className="desk-links paragraph"><MessyDeskLink/>

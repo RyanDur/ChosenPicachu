@@ -1,6 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {accordionPartListings} from './accordionPartListings';
-import {DemoTopics} from '@pages/Demos/demoTopics';
+import {Tabs} from '@pages/Demos/tabs';
 import {demoTab} from '@pages/Demos/demoTab';
 import type {Place} from '@navigation/searchParams';
 import type {Language} from '@pages/Demos/language';
@@ -59,7 +59,7 @@ const htmlAlone: Pick<Listed, 'says' | 'languages'> = {
   languages: ['HTML']
 };
 
-const tabAddress = demoTab.address(DemoTopics.accordions);
+const tabAddress = demoTab.address(Tabs.accordions);
 
 const addressOf = (part: AccordionPart): string => `${tabAddress}${part}/`;
 

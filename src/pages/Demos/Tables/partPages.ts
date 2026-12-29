@@ -1,6 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {tablePartListings} from './tablePartListings';
-import {DemoTopics} from '@pages/Demos/demoTopics';
+import {Tabs} from '@pages/Demos/tabs';
 import {demoTab} from '@pages/Demos/demoTab';
 import {designHeading, needHeading, storiesHeading} from '@pages/Demos/headings';
 import type {Place} from '@navigation/searchParams';
@@ -31,7 +31,7 @@ export type PartPlace = Place & {
   title: string;
 };
 
-const tabAddress = demoTab.address(DemoTopics.tables);
+const tabAddress = demoTab.address(Tabs.tables);
 
 const addressOf = (part: TablePart): string => `${tabAddress}${part}/`;
 

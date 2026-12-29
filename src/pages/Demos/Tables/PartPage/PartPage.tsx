@@ -4,7 +4,7 @@ import {PartBody} from '@pages/Demos/PartBody';
 import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
-import {DemoTopics, demoTab} from '@pages/Demos';
+import {Tabs, demoTab} from '@pages/Demos';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {TablePart, tableParts} from '../partPages';
 import {tablesBook} from '../tablesBook';
@@ -41,7 +41,7 @@ export const PartPage: FC = () => {
   const {name, ordinal} = tableParts.told(part);
   const Part = parts[part];
   const {previous, next} = tablesBookNeighbors.of(part);
-  const place = `${demoTab.names[DemoTopics.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
+  const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
   const headingId = tableParts.headingIdOf(part);
   return <CurrentPartContext value={{heading: name, headingId, place, previous, next}}><PartSection>
     {opensTheTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader

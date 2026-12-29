@@ -1,10 +1,10 @@
 import {FC} from 'react';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {WorkspacePart} from '@pages/Demos/Charts/workspacePart';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
 
 export const PrerenderedWorkspace: FC = () =>
-  <PartBuiltAheadOfTime topic={DemoTopics.charts}>
+  <PartBuiltAheadOfTime tab={Tabs.charts}>
     <LiveMarket><WorkspacePart/></LiveMarket>
   </PartBuiltAheadOfTime>;

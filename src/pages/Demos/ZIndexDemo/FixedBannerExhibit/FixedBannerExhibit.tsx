@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet} from '@components/samples';
 import {useExhibitStep} from '../../recipe';
@@ -56,7 +56,7 @@ const told: Record<Step, Told> = {
   'written-in-a-card': {
     story: <>For years we pinned a banner to the window with <code className="monospaced">position: fixed</code> and
       gave it a big z-index. Here it is written inside card one, the card that raised it. Card one forms a <TabLink
-      to={DemoTopics.zIndex}>stacking context</TabLink>, so the banner’s 9999 counts only inside that card. Plain text
+      to={Tabs.zIndex}>stacking context</TabLink>, so the banner’s 9999 counts only inside that card. Plain text
       passes under the banner, and card two passes over it.</>,
     whereWeMeetIt: 'A notice or a toast written inside the component that raised it.',
     verdict: 'Card two is drawn over the banner.',

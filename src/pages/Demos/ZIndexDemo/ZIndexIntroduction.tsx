@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {TabLink} from '@pages/Demos/TabLink';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {PartLink} from './PartLink';
@@ -17,7 +17,7 @@ export const ZIndexIntroduction: FC = () =>
       menu and this site’s banner the new way.</p>
     <p className="paragraph">By the end you can say why the browser draws one box over another, why 9999 can still
       lose, and how a box gets over everything on the page.</p>
-    <p className="paragraph">This tab assumes what the <TabLink to={DemoTopics.accordions}>accordions
+    <p className="paragraph">This tab assumes what the <TabLink to={Tabs.accordions}>accordions
       tab</TabLink> gives: an element, an
       attribute, <DemoLink to={accordionParts.addressOf('a-box-remembers-the-fold')}>a class</DemoLink>, a
       dial, <DemoLink to={accordionParts.addressOf('the-measured-height')}>a custom

@@ -1,13 +1,13 @@
 import {FC, PropsWithChildren} from 'react';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
-import {DemoTopics} from '@pages/Demos';
-import {ShownTopicContext} from '@pages/Demos/shownTopicContext';
+import {Tabs} from '@pages/Demos';
+import {ShownTabContext} from '@pages/Demos/shownTabContext';
 
 type Props = {
-  topic: DemoTopics;
+  tab: Tabs;
 };
 
-export const PartBuiltAheadOfTime: FC<PropsWithChildren<Props>> = ({topic, children}) =>
+export const PartBuiltAheadOfTime: FC<PropsWithChildren<Props>> = ({tab, children}) =>
   <PageBuiltAheadOfTime>
-    <ShownTopicContext value={topic}>{children}</ShownTopicContext>
+    <ShownTabContext value={tab}>{children}</ShownTabContext>
   </PageBuiltAheadOfTime>;

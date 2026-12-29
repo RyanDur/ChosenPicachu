@@ -4,7 +4,7 @@ import {useMatch} from 'react-router';
 import {Paths} from '@navigation';
 import {CarriedLink, CarriedNavLink, linkClick} from '@navigation/carriedLink';
 import {addressQuery, usePlaceLeftIn} from '@navigation/searchParams';
-import {demoPages, DemoTopics, demoTab} from '@pages/Demos';
+import {demoPages, Tabs, demoTab} from '@pages/Demos';
 import {practiceAddress} from '@pages/Practice';
 import {opening} from '@pages/Gallery';
 import {addingLeaves} from '@pages/Users';
@@ -54,7 +54,7 @@ export const SideNav: FC = () => {
     <PathLink id="navigate-home" to={Paths.home}>Home</PathLink>
     <PathLink id="navigate-record" to={Paths.record}>Record</PathLink>
     <TabbedPageLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}>Practice</TabbedPageLink>
-    <TabbedPageLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}>Demos</TabbedPageLink>
+    <TabbedPageLink id="navigate-demos" page={Paths.demos} to={demoTab.address(Tabs.accordions)}>Demos</TabbedPageLink>
     <PathLink id="navigate-users" to={Paths.users}>Users</PathLink>
     <PathLink id="navigate-form"
       to={`${Paths.artGallery}${addressQuery.fromChoices({

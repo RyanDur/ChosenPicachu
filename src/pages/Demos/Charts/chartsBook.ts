@@ -1,6 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {demoTab} from '@pages/Demos/demoTab';
-import {DemoTopics} from '@pages/Demos/demoTopics';
+import {Tabs} from '@pages/Demos/tabs';
 
 const drawTheChart = 'draw-the-chart' as const;
 const openASocket = 'open-a-socket' as const;
@@ -54,7 +54,7 @@ const ordinalOf = (part: ChartPart): number => all.indexOf(part) + 1;
 
 const numbered = (part: ChartPart): string => `${ordinalOf(part)}. ${names[part]}`;
 
-const tabAddress = demoTab.address(DemoTopics.charts);
+const tabAddress = demoTab.address(Tabs.charts);
 
 const addresses: Record<ChartPart, string> = {
   [drawTheChart]: tabAddress,

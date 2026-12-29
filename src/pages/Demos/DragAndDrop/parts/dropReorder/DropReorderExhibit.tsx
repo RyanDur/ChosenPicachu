@@ -4,7 +4,7 @@ import {Line, lines, Snippet} from '@components/samples';
 import {useExhibitStep, WorkingCode} from '@pages/Demos/recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../../dragSortBook';
 import {ThreeItemsFigure} from '../ThreeItemsFigure';
@@ -100,7 +100,7 @@ export const DropReorderExhibit: FC = () => {
 
   return <Exhibit name="The drop that moves an item">
     <figure className="drag-exhibit code-beside-window field">
-      <p className="paragraph">A drag <TabLink to={DemoTopics.zIndex}>event</TabLink>, a message the browser sends
+      <p className="paragraph">A drag <TabLink to={Tabs.zIndex}>event</TabLink>, a message the browser sends
         when something happens, carries its data in <code className="monospaced">dataTransfer</code>, the object the
         browser hands to every drag handler. We write the lifted item’s name into it when the drag starts, and read
         the name back when the item lands.</p>

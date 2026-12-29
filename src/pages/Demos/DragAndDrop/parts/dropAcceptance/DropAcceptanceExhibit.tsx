@@ -5,7 +5,7 @@ import {useExhibitStep, WorkingCode} from '@pages/Demos/recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {TabLink} from '@pages/Demos/TabLink';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {dragSortBook} from '../../dragSortBook';
 import {CarriedLetterNote} from '../CarriedLetterNote';
 import {KeyboardNote} from '../KeyboardNote';
@@ -62,7 +62,7 @@ export const DropAcceptanceExhibit: FC = () => {
   return <Exhibit name="The list that takes a drop">
     <figure className="drag-exhibit code-beside-window field">
       <p className="paragraph">During a drag the browser keeps telling the page where the pointer is. It does that
-        with <TabLink to={DemoTopics.zIndex}>events</TabLink>, messages it sends when something happens, and <code
+        with <TabLink to={Tabs.zIndex}>events</TabLink>, messages it sends when something happens, and <code
         className="monospaced">dragover</code> is the one it sends, again and again, to whatever the pointer is
         over.</p>
       <p className="paragraph">By default a list item, like most elements, refuses a drop. A field that takes text,

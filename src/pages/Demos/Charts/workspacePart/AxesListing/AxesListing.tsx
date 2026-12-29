@@ -3,7 +3,7 @@ import {RememberedFoldCitation} from '@pages/Demos/Accordions';
 import {TabLink} from '@pages/Demos/TabLink';
 import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {MdnLink} from '@components/MdnLink';
@@ -100,7 +100,7 @@ export const AxesListing: FC = () => <section aria-labelledby={axesHeadingId} cl
       <pre className="snippet listing"><code><InkedLines label="CSS" lines={carve.unit(axesCss, '.chart-stage:has(> .y-labels) {')}/></code></pre>
       <PieceNote when="Applies while the stage holds price labels.">The stage becomes a grid only when it holds price
         labels: <code className="monospaced">{'.chart-stage:has(> .y-labels)'}</code>. <MdnLink path="Web/CSS/:has"><code
-        className="monospaced">:has()</code></MdnLink>, as the <TabLink to={DemoTopics.accordions}>accordions
+        className="monospaced">:has()</code></MdnLink>, as the <TabLink to={Tabs.accordions}>accordions
           tab</TabLink> says, picks an element by what it contains. The <code className="monospaced">{'>'}</code> is
         the <MdnLink path="Web/CSS/Child_combinator">child combinator</MdnLink>, which keeps the match to the stage’s
         own children. Every part starts across both columns. The price labels then take the first column. <MdnLink

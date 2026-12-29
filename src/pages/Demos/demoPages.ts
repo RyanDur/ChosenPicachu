@@ -7,41 +7,41 @@ import {demoTabListings} from './demoTabListings';
 import {dragSortBook, dragSortPartListings} from './DragAndDrop';
 import {tableParts, tablePartListings, tableTutorialListings, tableTutorials} from './Tables';
 import {zIndexPartListings, zIndexParts} from './ZIndexDemo/partPages';
-import {DemoTopics} from './demoTopics';
+import {Tabs} from './tabs';
 import {demoTab} from './demoTab';
 
-export type Demo = {topic: DemoTopics; pageName: string; listed: Listing};
+export type Demo = {tab: Tabs; pageName: string; listed: Listing};
 
-const headingOf = (topic: DemoTopics): string => `Demos ${demoTab.names[topic]}`;
+const headingOf = (tab: Tabs): string => `Demos ${demoTab.names[tab]}`;
 
-const demoWithin = (topic: DemoTopics, name: string, listed: Listing): Demo =>
-  ({topic, pageName: `${headingOf(topic)} · ${name}`, listed});
+const demoWithin = (tab: Tabs, name: string, listed: Listing): Demo =>
+  ({tab, pageName: `${headingOf(tab)} · ${name}`, listed});
 
-const tabOf = (topic: DemoTopics): Demo => ({topic, pageName: headingOf(topic), listed: demoTabListings[topic]});
+const tabOf = (tab: Tabs): Demo => ({tab, pageName: headingOf(tab), listed: demoTabListings[tab]});
 
 const tabDemo = (pathname: string): Maybe<Demo> => demoTab.addressedAt(pathname).map(tabOf);
 
-const tabIn = (pathname: string): Maybe<string> =>
+const segmentIn = (pathname: string): Maybe<string> =>
   maybe(pathname.startsWith(Paths.demos) ? pathname.slice(Paths.demos.length).split('/')[0] : undefined);
 
-const matchTopic = matchOn(Object.values(DemoTopics));
+const matchTab = matchOn(Object.values(Tabs));
 
-const topicIn = (pathname: string): Maybe<DemoTopics> => tabIn(pathname).mBind(demoTab.topicAt);
+const tabIn = (pathname: string): Maybe<Tabs> => segmentIn(pathname).mBind(demoTab.named);
 
-const shownAt = (pathname: string): Maybe<Demo> => topicIn(pathname).mBind(topic => matchTopic(topic, {
-  [DemoTopics.accordions]: (): Maybe<Demo> => accordionParts.shownAt(pathname).map(part =>
-    demoWithin(DemoTopics.accordions, accordionParts.told(part).name, accordionPartListings[part])),
-  [DemoTopics.zIndex]: (): Maybe<Demo> => zIndexParts.shownAt(pathname).map(part =>
-    demoWithin(DemoTopics.zIndex, zIndexParts.told(part).name, zIndexPartListings[part])),
-  [DemoTopics.dragAndDrop]: (): Maybe<Demo> => dragSortBook.shownAt(pathname).map(page =>
-    demoWithin(DemoTopics.dragAndDrop, dragSortBook.pages[page].name, dragSortPartListings[page])),
-  [DemoTopics.charts]: (): Maybe<Demo> => chartsBook.shownAt(pathname)
-    .map(part => demoWithin(DemoTopics.charts, chartsBook.names[part], chartPartListings[part]))
-    .or(() => maybe(oldChartPages.all.find(old => old === pathname)).map(() => tabOf(DemoTopics.charts))),
-  [DemoTopics.tables]: (): Maybe<Demo> => tableTutorials.at(pathname)
-    .map(tutorial => demoWithin(DemoTopics.tables, tableTutorials.nameOf(tutorial), tableTutorialListings[tutorial]))
+const shownAt = (pathname: string): Maybe<Demo> => tabIn(pathname).mBind(tab => matchTab(tab, {
+  [Tabs.accordions]: (): Maybe<Demo> => accordionParts.shownAt(pathname).map(part =>
+    demoWithin(Tabs.accordions, accordionParts.told(part).name, accordionPartListings[part])),
+  [Tabs.zIndex]: (): Maybe<Demo> => zIndexParts.shownAt(pathname).map(part =>
+    demoWithin(Tabs.zIndex, zIndexParts.told(part).name, zIndexPartListings[part])),
+  [Tabs.dragAndDrop]: (): Maybe<Demo> => dragSortBook.shownAt(pathname).map(page =>
+    demoWithin(Tabs.dragAndDrop, dragSortBook.pages[page].name, dragSortPartListings[page])),
+  [Tabs.charts]: (): Maybe<Demo> => chartsBook.shownAt(pathname)
+    .map(part => demoWithin(Tabs.charts, chartsBook.names[part], chartPartListings[part]))
+    .or(() => maybe(oldChartPages.all.find(old => old === pathname)).map(() => tabOf(Tabs.charts))),
+  [Tabs.tables]: (): Maybe<Demo> => tableTutorials.at(pathname)
+    .map(tutorial => demoWithin(Tabs.tables, tableTutorials.nameOf(tutorial), tableTutorialListings[tutorial]))
     .or(() => tableParts.shownAt(pathname)
-      .map(part => demoWithin(DemoTopics.tables, tableParts.told(part).name, tablePartListings[part])))
+      .map(part => demoWithin(Tabs.tables, tableParts.told(part).name, tablePartListings[part])))
 }).mBind(shownWithin => shownWithin.or(() => tabDemo(pathname))));
 
 const addressOfPlace = (place: string): Maybe<string> => shownAt(place).map(() => place);

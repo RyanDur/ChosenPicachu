@@ -1,11 +1,11 @@
 import {FC, PropsWithChildren} from 'react';
 import {useLocation} from 'react-router';
 import {not} from '@ryandur/sand';
-import {DemoTopics} from '@pages/Demos/demoTopics';
+import {Tabs} from '@pages/Demos/tabs';
 import {demoTab} from '@pages/Demos/demoTab';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
-type Props = PropsWithChildren<{to: DemoTopics; heading?: string}>;
+type Props = PropsWithChildren<{to: Tabs; heading?: string}>;
 
 export const TabLink: FC<Props> = ({to, heading, children}) => {
   const address = demoTab.address(to);

@@ -55,7 +55,7 @@ export const roomsOpenedBy = (open: Opener): RouteObject[] => [
   {
     ...open('pages/Demos/route.tsx'),
     children: [
-      ...Object.entries(demoTabs).map(([topic, file]) => ({path: `${Paths.demos}${topic}/`, ...open(file)})),
+      ...Object.entries(demoTabs).map(([tab, file]) => ({path: `${Paths.demos}${tab}/`, ...open(file)})),
       {path: `${Paths.demos}accordions/:part/`, ...open(demoTabs.accordions)},
       {path: `${Paths.demos}z-index/:part/`, ...open(demoTabs['z-index'])},
       ...Object.entries(dragSortParts)

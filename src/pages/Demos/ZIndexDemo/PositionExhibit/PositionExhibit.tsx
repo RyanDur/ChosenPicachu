@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet} from '@components/samples';
 import {useControls} from '../../useControls';
@@ -23,7 +23,7 @@ type Words = {
   stackingContext: ReactNode;
 };
 
-const stackingContextLink = <TabLink to={DemoTopics.zIndex}>stacking context</TabLink>;
+const stackingContextLink = <TabLink to={Tabs.zIndex}>stacking context</TabLink>;
 const positionedLink = <PartTermLink part="why-third-is-on-top">positioned</PartTermLink>;
 const flowLink = <PartTermLink part="why-third-is-on-top">flow</PartTermLink>;
 const transformLink =

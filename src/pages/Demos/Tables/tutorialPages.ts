@@ -1,6 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {tableTutorialListings} from './tableTutorialListings';
-import {DemoTopics} from '@pages/Demos/demoTopics';
+import {Tabs} from '@pages/Demos/tabs';
 import {demoTab} from '@pages/Demos/demoTab';
 import {PartPlace, tableParts} from './partPages';
 
@@ -67,7 +67,7 @@ const heirOf = (slug: string, hash: string, opened: readonly string[]): Maybe<Tu
   maybe(retired.get(slug)).mBind(heirs =>
     telling(heirs, hash).or(() => firstOpened(heirs, opened)).or(() => maybe(heirs[0])));
 
-const addressOf = (slug: string): string => `${demoTab.address(DemoTopics.tables)}${slug}/`;
+const addressOf = (slug: string): string => `${demoTab.address(Tabs.tables)}${slug}/`;
 
 const slugAt = (pathname: string): Maybe<string> =>
   maybe([...inOrder, ...retired.keys()].find(slug => pathname === addressOf(slug)));

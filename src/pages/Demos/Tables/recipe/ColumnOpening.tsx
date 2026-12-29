@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {TabLink} from '@pages/Demos/TabLink';
 import {tableParts} from '../partPages';
@@ -15,7 +15,7 @@ export const ColumnOpening: FC = () => <>
     touches the data. It dispatches one action, “a column moved”, and the table asks the store for its columns
     again.</p>
   <p className="paragraph">The drag is drawn from pointer events, the browser’s events for a mouse, a finger and a pen
-    alike. <TabLink to={DemoTopics.dragAndDrop}>The drag sort tab</TabLink> uses the browser’s own drag and drop, which
+    alike. <TabLink to={Tabs.dragAndDrop}>The drag sort tab</TabLink> uses the browser’s own drag and drop, which
     carries a picture of the item. Here the column itself follows the pointer, and its neighbors give way as it passes,
     so the script reads the pointer’s place and works out the rest.</p>
   <p className="paragraph">When the trader presses the header we keep one set of measurements: where the table starts
