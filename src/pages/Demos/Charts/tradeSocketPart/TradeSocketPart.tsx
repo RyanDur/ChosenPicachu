@@ -27,7 +27,7 @@ import './TradeSocketPart.css';
 const exhibitName = 'The messages, as they arrive';
 const chartDrawn = chartsBook.drawTheChart;
 
-const FeedText: FC = () =>
+const FeedSection: FC = () =>
   <section className="trade-socket-part">
     <p className="paragraph">A page usually asks and the server answers, once. We open a <Mdn
       path="Web/API/WebSocket"><code className="monospaced">WebSocket</code></Mdn> to the exchange, a connection the
@@ -58,7 +58,7 @@ export const TradeSocketPart: FC = () =>
         <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.openASocket].says}</p></PartOpening>
         <section className="part-demo tutorials"><FeedProvider>
           <Exhibit name={exhibitName}>
-            <FeedText/>
+            <FeedSection/>
             <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> A connection that stays open,
               and the three checks every message has to pass.</p>
           </Exhibit>
