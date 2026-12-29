@@ -27,7 +27,7 @@ import {
   setupAICAllArtResponse,
   setupAICArtPieceResponse
 } from '@components/museums/__test_support';
-import {artGallery} from '@pages/Gallery/Art/__test_support';
+import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 
 const described = (): string | null => document.head.querySelector('meta[name="description"]')?.getAttribute('content') ?? null;
 

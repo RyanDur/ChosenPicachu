@@ -7,7 +7,7 @@ import {
   setupAICEveryPage
 } from '@components/museums/__test_support';
 import {Paths} from '@navigation';
-import {artGallery} from '@pages/Gallery/Art/__test_support';
+import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {anyRequestFailsToConnect} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';

@@ -7,7 +7,7 @@ import {bannerChange, useBannerDispatch} from '@banners';
 import {trouble} from '@transport';
 import {collections, museumReply} from '@components/museums';
 import noImageGallery from '../../../assets/icons/missing-wall.svg?url';
-import './Gallery.css';
+import './ArtGallery.css';
 import '../StandIn.css';
 
 export const ArtGallery: FC = () => {

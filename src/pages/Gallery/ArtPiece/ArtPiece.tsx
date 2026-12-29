@@ -10,7 +10,7 @@ import {bannerChange, useBannerDispatch} from '@banners';
 import {trouble} from '@transport';
 import {collections, Art, museumReply} from '@components/museums';
 import noImage from '../../../assets/icons/missing-art.svg?url';
-import './Piece.css';
+import './ArtPiece.css';
 import '../StandIn.css';
 
 const theArtist = ({artistInfo}: Art) => ({

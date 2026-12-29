@@ -4,7 +4,7 @@ import {useHydration} from '@components';
 import {has, maybe, not, notEmpty} from '@ryandur/sand';
 import {CarriedLink} from '@navigation/carriedLink';
 import {unions} from '@components/unions';
-import {ArtGallery} from '@pages/Gallery/Art';
+import {ArtGallery} from '@pages/Gallery/ArtGallery';
 import {Museum} from '@components/museums/museum';
 import {availability, MuseumsAvailability, useMuseumsAvailability} from '@components/museums/availability';
 import missingWall from '../../assets/icons/missing-wall.svg?url';
