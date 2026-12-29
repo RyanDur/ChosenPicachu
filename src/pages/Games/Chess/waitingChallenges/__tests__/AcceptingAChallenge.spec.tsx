@@ -2,12 +2,12 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {tabbing} from '@__test_support/tabbing';
 import {environment} from '@transport';
-import {challengesWaiting} from '../Chess/waitingChallenges/__test_support/challengesWaiting';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {sentChallenges} from '../Chess/lichess/__test_support/sentChallenges';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {challengesWaiting} from '../__test_support/challengesWaiting';
+import {chessGame} from '../../ChessGame/__test_support/chessGame';
+import {chessDashboard} from '../../__test_support/chessDashboard';
+import {lichessGame} from '../../lichess/__test_support/lichessGame';
+import {sentChallenges} from '../../lichess/__test_support/sentChallenges';
+import {signIn} from '../../lichess/seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
 
@@ -38,7 +38,7 @@ const accepts = async () => {
 const isInTheGame = () => waitFor(() => expect(signIn.address()).toContain(marcosGame));
 
 const goesBack = async () => {
-  await chessBoard.followFromTheMenu('Back to the dashboard');
+  await chessGame.followFromTheMenu('Back to the dashboard');
   await waitFor(() => expect(signIn.address()).not.toContain(marcosGame));
 };
 

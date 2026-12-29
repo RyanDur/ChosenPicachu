@@ -1,10 +1,10 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {keptGames} from '../Chess/keptGames';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
 
@@ -23,7 +23,7 @@ const opensTheBoard = async (moves: string, seated: Seated = {}) => {
   signIn.gamesAt(board, signIn.asItIs, browser);
   const stream = await streams.live();
   stream.sends(lichessGame.full(moves, {opponent: lichessGame.person, ...seated}));
-  await chessBoard.gameFound();
+  await chessGame.gameFound();
   return {browser, stream, moving, resigning};
 };
 
@@ -31,25 +31,25 @@ describe('a game against a person', () => {
   test('should say in the club’s header who plays', async () => {
     await opensTheBoard('');
 
-    expect(await chessBoard.clubSays('You against iris_mori')).toBeVisible();
+    expect(await chessGame.clubSays('You against iris_mori')).toBeVisible();
   });
 
   test('should name the person at their side of the board', async () => {
     await opensTheBoard('', {side: 'black'});
 
-    expect(await chessBoard.sidesRead()).toEqual(['iris_mori white to move', 'Ryan_D black']);
+    expect(await chessGame.sidesRead()).toEqual(['iris_mori white to move', 'Ryan_D black']);
   });
 
   test('should say it is the person’s move', async () => {
     await opensTheBoard('e2e4');
 
-    expect(await chessBoard.resultSaid('iris_mori to move. You play white.')).toBeVisible();
+    expect(await chessGame.resultSaid('iris_mori to move. You play white.')).toBeVisible();
   });
 
   test('should send the player’s move to Lichess', async () => {
     const {moving} = await opensTheBoard('');
 
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
 
     await waitFor(() => expect(moving.sent).toEqual(['e2e4']));
   });
@@ -59,7 +59,7 @@ describe('a game against a person', () => {
 
     stream.sends(lichessGame.state(oneMoveEach));
 
-    await waitFor(async () => expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn'));
+    await waitFor(async () => expect(await chessGame.nameOf('e5')).toBe('e5, black pawn'));
   });
 
   test('should say the person’s move to a screen reader', async () => {
@@ -67,17 +67,17 @@ describe('a game against a person', () => {
 
     stream.sends(lichessGame.state(oneMoveEach));
 
-    await waitFor(async () => expect(await chessBoard.heard()).toBe('iris_mori, pawn, e7 to e5. Your move.'));
+    await waitFor(async () => expect(await chessGame.heard()).toBe('iris_mori, pawn, e7 to e5. Your move.'));
   });
 
   test('should step the board back when a move is taken back', async () => {
     const {stream} = await opensTheBoard(oneMoveEach);
-    expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn');
+    expect(await chessGame.nameOf('e5')).toBe('e5, black pawn');
 
     stream.sends(lichessGame.state('e2e4'));
 
-    await waitFor(async () => expect(await chessBoard.nameOf('e7')).toBe('e7, black pawn'));
-    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+    await waitFor(async () => expect(await chessGame.nameOf('e7')).toBe('e7, black pawn'));
+    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
   });
 
   test('should say the person wins', async () => {
@@ -85,13 +85,13 @@ describe('a game against a person', () => {
 
     stream.sends(lichessGame.state('f2f3 e7e5 g2g4 d8h4', 'mate', 'black'));
 
-    expect(await chessBoard.resultSaid('Checkmate. iris_mori wins.')).toBeVisible();
+    expect(await chessGame.resultSaid('Checkmate. iris_mori wins.')).toBeVisible();
   });
 
   test('should send the player’s resignation to Lichess', async () => {
     const {resigning} = await opensTheBoard(oneMoveEach);
 
-    await chessBoard.chooseFromTheMenu('Resign');
+    await chessGame.chooseFromTheMenu('Resign');
 
     await waitFor(() => expect(resigning.sent).toEqual(['Xe0KZgVJ']));
   });
@@ -99,8 +99,8 @@ describe('a game against a person', () => {
   test('should offer no new game once it has ended', async () => {
     await opensTheBoard(oneMoveEach, {status: 'resign', winner: 'white'});
 
-    expect(await chessBoard.resultSaid('iris_mori resigned. You win.')).toBeVisible();
-    expect(await chessBoard.menuOffers()).toEqual(['Back to the dashboard']);
+    expect(await chessGame.resultSaid('iris_mori resigned. You win.')).toBeVisible();
+    expect(await chessGame.menuOffers()).toEqual(['Back to the dashboard']);
   });
 
   test('should be kept in this browser with the person’s name', async () => {
@@ -119,19 +119,19 @@ describe('a game against a person without an account', () => {
   test('should call them another player in the header', async () => {
     await opensTheBoard('', nobodyNamed);
 
-    expect(await chessBoard.clubSays('You against another player')).toBeVisible();
+    expect(await chessGame.clubSays('You against another player')).toBeVisible();
   });
 
   test('should call them another player in the game’s name', async () => {
     await opensTheBoard('', nobodyNamed);
 
-    expect(await chessBoard.gameFound()).toHaveAccessibleName('A game of chess against another player');
+    expect(await chessGame.gameFound()).toHaveAccessibleName('A game of chess against another player');
   });
 
   test('should call them the player’s opponent at the start of a sentence', async () => {
     await opensTheBoard('e2e4', nobodyNamed);
 
-    expect(await chessBoard.resultSaid('Your opponent to move. You play white.')).toBeVisible();
+    expect(await chessGame.resultSaid('Your opponent to move. You play white.')).toBeVisible();
   });
 
   test('should call them the player’s opponent within a sentence', async () => {
@@ -139,7 +139,7 @@ describe('a game against a person without an account', () => {
 
     stream.sends(lichessGame.state(oneMoveEach, 'outoftime'));
 
-    expect(await chessBoard.resultSaid(
+    expect(await chessGame.resultSaid(
       'You ran out of time, and your opponent cannot give checkmate. The game is a draw.')).toBeVisible();
   });
 });

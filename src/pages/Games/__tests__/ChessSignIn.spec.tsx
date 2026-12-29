@@ -2,12 +2,12 @@ import {waitFor} from '@testing-library/react';
 import {heldClock} from '@__test_support/heldClock';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
 
 const openGame = `${Paths.games}?games-board=kept#chess-game`;
 
@@ -65,14 +65,14 @@ describe('signing in with Lichess', () => {
   test('should come back to the move the player made before they left', async () => {
     signIn.answers('Ryan_D');
     const trip = await signIn.leaves(`${Paths.games}?games-board=new`, false, signIn.siteBrowser(), async () => {
-      await chessBoard.whitePlays();
+      await chessGame.whitePlays();
       await signIn.opens();
     });
 
     signIn.comesBack(trip, {code: 'given'});
     await signIn.player('Ryan_D');
 
-    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
     expect(signIn.address()).not.toContain('games-board=new');
   });
 
@@ -85,8 +85,8 @@ describe('signing in with Lichess', () => {
     signIn.comesBack(trip, {code: 'given'});
     (await streams.live()).sends(lichessGame.full('e2e4', {side: 'black'}));
 
-    await waitFor(async () => expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn'));
-    expect(await chessBoard.resultSaid('Your move. You play black.')).toBeVisible();
+    await waitFor(async () => expect(await chessGame.nameOf('e4')).toBe('e4, white pawn'));
+    expect(await chessGame.resultSaid('Your move. You play black.')).toBeVisible();
     expect(signIn.address()).toBe(theirGame);
   });
 

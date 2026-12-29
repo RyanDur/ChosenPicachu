@@ -2,10 +2,10 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
-import {challengesWaiting} from '../Chess/waitingChallenges/__test_support/challengesWaiting';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {sentChallenges} from '../Chess/lichess/__test_support/sentChallenges';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {challengesWaiting} from '../__test_support/challengesWaiting';
+import {chessDashboard} from '../../__test_support/chessDashboard';
+import {sentChallenges} from '../../lichess/__test_support/sentChallenges';
+import {signIn} from '../../lichess/seat/__test_support/signIn';
 
 const aSecond = 1000;
 

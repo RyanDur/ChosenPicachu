@@ -3,11 +3,11 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {FreshBrowser} from '@__test_support/freshBrowser';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 
 // jsdom has no locks, and Node's are the same Web Locks a browser has
@@ -57,17 +57,17 @@ describe('following a game against the computer', () => {
 
     stream.sends(lichessGame.state('e2e4 e7e5'));
 
-    await waitFor(async () => expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn'));
+    await waitFor(async () => expect(await chessGame.nameOf('e5')).toBe('e5, black pawn'));
   });
 
   test('should say whose move it is when the position changes', async () => {
     const streams = lichessGame.streamsAt(lichess);
     opensTheBoardIn(browserOf('Ryan_D', kept));
-    expect(await chessBoard.heard()).toBe('Computer to move.');
+    expect(await chessGame.heard()).toBe('Computer to move.');
 
     (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
 
-    await waitFor(async () => expect(await chessBoard.heard()).toBe('Your move.'));
+    await waitFor(async () => expect(await chessGame.heard()).toBe('Your move.'));
   });
 
   test('should keep each position in this browser', async () => {
@@ -90,7 +90,7 @@ describe('following a game against the computer', () => {
     stream.sends(lichessGame.full('e2e4'));
     stream.breaks();
 
-    expect(await chessBoard.resultSaid(behind)).toBeVisible();
+    expect(await chessGame.resultSaid(behind)).toBeVisible();
     expect(keptIn(browser)).toEqual([kept]);
   });
 
@@ -103,7 +103,7 @@ describe('following a game against the computer', () => {
 
     stream.sends(lichessGame.full('e2e4 e7e5 g1f3 b8c6 f1c4 g8f6'));
 
-    await waitFor(() => expect(chessBoard.noMoreRoomSaidIfAny()).toBeVisible());
+    await waitFor(() => expect(chessGame.noMoreRoomSaidIfAny()).toBeVisible());
   });
 
   test('should say the board may be behind because Lichess is busy when it asks for a wait', async () => {
@@ -115,11 +115,11 @@ describe('following a game against the computer', () => {
     stream.sends(lichessGame.full('e2e4'));
     lichessGame.answersWith(lichess, 429);
     stream.breaks();
-    await chessBoard.resultSaid(behind);
+    await chessGame.resultSaid(behind);
 
     await heldClock.moves(aSecond);
 
-    expect(await chessBoard.resultSaid(busyBehind)).toBeVisible();
+    expect(await chessGame.resultSaid(busyBehind)).toBeVisible();
   });
 
   test('should say the board is up to date again once Lichess answers', async () => {
@@ -130,7 +130,7 @@ describe('following a game against the computer', () => {
     const stream = await streams.live();
     stream.sends(lichessGame.full('e2e4'));
     stream.breaks();
-    expect(await chessBoard.resultSaid(behind)).toBeVisible();
+    expect(await chessGame.resultSaid(behind)).toBeVisible();
 
     await heldClock.moves(aSecond);
     (await streams.live()).sends(lichessGame.full('e2e4'));
@@ -143,7 +143,7 @@ describe('following a game against the computer', () => {
     const browser = browserOf('Ryan_D', kept);
     opensTheBoardIn(browser);
     (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
-    await waitFor(async () => expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn'));
+    await waitFor(async () => expect(await chessGame.nameOf('e5')).toBe('e5, black pawn'));
     signIn.signsOutInAnotherTab({browser});
     await signIn.opener();
 
@@ -166,7 +166,7 @@ describe('following a game against the computer', () => {
       signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_newer');
       lichessGame.refuses(lichess, 'lio_madeUp');
       stream.breaks();
-      await chessBoard.resultSaid(behind);
+      await chessGame.resultSaid(behind);
       await heldClock.moves(aSecond);
       await waitFor(() => expect(streams.tokens).toEqual(['Bearer lio_madeUp', 'Bearer lio_newer']));
       return {streams, visit};
@@ -177,7 +177,7 @@ describe('following a game against the computer', () => {
 
       (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
 
-      await waitFor(async () => expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn'));
+      await waitFor(async () => expect(await chessGame.nameOf('e5')).toBe('e5, black pawn'));
     });
 
     test('should not say the sign-in has ended', async () => {
@@ -185,7 +185,7 @@ describe('following a game against the computer', () => {
 
       (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
 
-      await waitFor(async () => expect(await chessBoard.heard()).toBe('The computer, pawn, e7 to e5. Your move.'));
+      await waitFor(async () => expect(await chessGame.heard()).toBe('The computer, pawn, e7 to e5. Your move.'));
       expect(signIn.saysIfAny(signInEnded)).toBeNull();
     });
 
@@ -223,10 +223,10 @@ describe('two tabs on the same game', () => {
     signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
 
   const boardTakesMoves = () => waitFor(async () =>
-    expect(await chessBoard.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
+    expect(await chessGame.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
 
   const boardWaits = () => waitFor(async () =>
-    expect(await chessBoard.found()).toHaveAccessibleDescription('Arrow keys move between squares.'));
+    expect(await chessGame.found()).toHaveAccessibleDescription('Arrow keys move between squares.'));
 
   const opensTwoTabs = async (moves = 'e2e4 e7e5') => {
     const streams = lichessGame.streamsAt(lichess);
@@ -245,7 +245,7 @@ describe('two tabs on the same game', () => {
   test('should move in the second while the first follows and does nothing', async () => {
     const {streams, sending, followed} = await opensTwoTabs();
 
-    await chessBoard.pressInTurn('d2', 'd4');
+    await chessGame.pressInTurn('d2', 'd4');
 
     expect(await sending.sentInAll(1)).toEqual(['d2d4']);
     expect(await streams.live()).toBe(followed);
@@ -255,12 +255,12 @@ describe('two tabs on the same game', () => {
     const {sending, followed} = await opensTwoTabs();
     const askedToStart = newGame.lichessAnswers(429);
     followed.sends(lichessGame.state('e2e4 e7e5', 'resign', 'black'));
-    expect(await chessBoard.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
 
-    await chessBoard.pressInTurn('d2', 'd4');
+    await chessGame.pressInTurn('d2', 'd4');
 
-    expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
-    await chessBoard.chooseFromTheMenu('Play again');
+    expect(await chessGame.nameOf('d2')).toBe('d2, white pawn');
+    await chessGame.chooseFromTheMenu('Play again');
     await waitFor(() => expect(askedToStart).toHaveLength(1));
     expect(sending.sent).toEqual([]);
   });
@@ -272,12 +272,12 @@ describe('two tabs on the same game', () => {
     const stream = await streams.live();
     await boardWaits();
 
-    await chessBoard.pressInTurn('d2', 'd4');
+    await chessGame.pressInTurn('d2', 'd4');
 
-    expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
+    expect(await chessGame.nameOf('d2')).toBe('d2, white pawn');
     stream.sends(lichessGame.full('e2e4 e7e5'));
     await boardTakesMoves();
-    await chessBoard.pressInTurn('c2', 'c4');
+    await chessGame.pressInTurn('c2', 'c4');
     expect(await sending.sentInAll(1)).toEqual(['c2c4']);
   });
 
@@ -286,25 +286,25 @@ describe('two tabs on the same game', () => {
     first.closes();
     await boardWaits();
 
-    await chessBoard.pressInTurn('d2', 'd4');
+    await chessGame.pressInTurn('d2', 'd4');
 
-    expect(await chessBoard.nameOf('d2')).toBe('d2, white pawn');
+    expect(await chessGame.nameOf('d2')).toBe('d2, white pawn');
     (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
     await boardTakesMoves();
-    await chessBoard.pressInTurn('c2', 'c4');
+    await chessGame.pressInTurn('c2', 'c4');
     expect(await sending.sentInAll(1)).toEqual(['c2c4']);
   });
 
   test('should not ask what a pawn becomes while the second waits for Lichess', async () => {
     const {first} = await opensTwoTabs('a2a4 b7b5 a4b5 a7a6 b5a6 c8b7 a6b7 b8c6');
-    await chessBoard.press('b7');
+    await chessGame.press('b7');
     first.closes();
     await boardWaits();
 
-    await chessBoard.press('a8');
+    await chessGame.press('a8');
 
-    expect(chessBoard.promotionIfAny()).toBeNull();
-    expect(await chessBoard.nameOf('b7')).toBe('b7, white pawn, picked up');
+    expect(chessGame.promotionIfAny()).toBeNull();
+    expect(await chessGame.nameOf('b7')).toBe('b7, white pawn, picked up');
   });
 
   test('should follow in the second when Lichess has no more to send the first, which is still open', async () => {
@@ -336,7 +336,7 @@ describe('the address of a game this browser does not keep', () => {
 
     (await streams.live()).sends(lichessGame.full('e2e4', {side: 'black'}));
 
-    expect(await chessBoard.sidesRead()).toEqual(['Computer white', 'Ryan_D black to move']);
+    expect(await chessGame.sidesRead()).toEqual(['Computer white', 'Ryan_D black to move']);
   });
 
   test('should show the game as Lichess has it from the first board on', async () => {
@@ -345,7 +345,7 @@ describe('the address of a game this browser does not keep', () => {
 
     (await streams.live()).sends(lichessGame.full('e2e4'));
 
-    expect(await chessBoard.nameWhenFirstShown('e4')).toBe('e4, white pawn');
+    expect(await chessGame.nameWhenFirstShown('e4')).toBe('e4, white pawn');
   });
 
   test('should show how an ended game ended from the first board on', async () => {
@@ -354,7 +354,7 @@ describe('the address of a game this browser does not keep', () => {
 
     (await streams.live()).sends(lichessGame.full('e2e4', {status: 'resign', winner: 'black'}));
 
-    expect(await chessBoard.saidWhenFirstShown('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.saidWhenFirstShown('You resigned. The computer wins.')).toBeVisible();
   });
 
   test('should keep the game it opens, a new one included', async () => {
@@ -380,8 +380,8 @@ describe('the address of a game this browser does not keep', () => {
 
     (await streams.live()).sends(lichessGame.full('e2e4'));
 
-    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
-    await waitFor(() => expect(chessBoard.noMoreRoomSaidIfAny()).toBeVisible());
+    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
+    await waitFor(() => expect(chessGame.noMoreRoomSaidIfAny()).toBeVisible());
   });
 
   test('should say it is asking Lichess until the answer comes', async () => {
@@ -518,7 +518,7 @@ describe('the address of a game this browser does not keep', () => {
     const streams = lichessGame.streamsAt(lichess);
     opensTheBoardIn(browserOf('Ryan_D', kept));
     (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
-    await waitFor(async () => expect(await chessBoard.heard()).toBe('Your move.'));
+    await waitFor(async () => expect(await chessGame.heard()).toBe('Your move.'));
     signIn.accessTaken();
     await signIn.opensTheAccount();
 

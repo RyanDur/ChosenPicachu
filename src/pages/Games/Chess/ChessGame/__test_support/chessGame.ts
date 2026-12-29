@@ -233,7 +233,7 @@ const tabOut = (): Promise<void> => userEvent.tab();
 
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
-export const chessBoard = {
+export const chessGame = {
   found, gameFound, clubFound, clubSays, clubHeading, squareNames, sidesNamed, turnSaid, sidesMarkedToMove, sidesRead,
   clock, clocksIfAny, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf, nameWhenFirstShown,
   saidWhenFirstShown, menuOffers, opensTheMenu, menuChoiceOnShow, menuChoiceOnShowIfAny,

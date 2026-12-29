@@ -2,11 +2,11 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {removalQuestion} from '../Chess/boards/RemovalQuestion/__test_support/removalQuestion';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 
 const asWhite: KeptGame = {
@@ -161,19 +161,19 @@ describe('the board of a game against the computer', () => {
   test('should name the computer, then the player, each with their color', async () => {
     opensTheBoardWith(asWhite);
 
-    expect(await chessBoard.sidesRead()).toEqual(['Computer black', 'Ryan_D white to move']);
+    expect(await chessGame.sidesRead()).toEqual(['Computer black', 'Ryan_D white to move']);
   });
 
   test('should say it is the player’s move, and the color they play', async () => {
     opensTheBoardWith(asWhite);
 
-    expect(await chessBoard.resultSaid('Your move. You play white.')).toBeVisible();
+    expect(await chessGame.resultSaid('Your move. You play white.')).toBeVisible();
   });
 
   test('should say it is the computer’s move', async () => {
     opensTheBoardWith({...asWhite, side: 'black'});
 
-    expect(await chessBoard.resultSaid('Computer to move. You play black.')).toBeVisible();
+    expect(await chessGame.resultSaid('Computer to move. You play black.')).toBeVisible();
   });
 
   test('should say the player is in check', async () => {
@@ -181,22 +181,22 @@ describe('the board of a game against the computer', () => {
       {from: 'f2', to: 'f3'}, {from: 'e7', to: 'e5'}, {from: 'a2', to: 'a3'}, {from: 'd8', to: 'h4'}
     ]});
 
-    expect(await chessBoard.resultSaid('Check. Your move. You play white.')).toBeVisible();
+    expect(await chessGame.resultSaid('Check. Your move. You play white.')).toBeVisible();
   });
 
   test('should say who won before Lichess answers when it ended in checkmate and no ending was kept', async () => {
     opensTheBoardWith(matedWithNoEndingKept);
 
-    expect(await chessBoard.resultSaid('Checkmate. The computer wins.')).toBeVisible();
+    expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
   });
 
   test('should go on until Lichess says it is a draw when only this site’s rules would end it', async () => {
     const streams = opensTheBoardWith(samePositionFiveTimes);
-    expect(await chessBoard.resultSaid('Your move. You play white.')).toBeVisible();
+    expect(await chessGame.resultSaid('Your move. You play white.')).toBeVisible();
 
     (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess, {status: 'draw'}));
 
-    expect(await chessBoard.resultSaid('The game is a draw.')).toBeVisible();
+    expect(await chessGame.resultSaid('The game is a draw.')).toBeVisible();
   });
 
   test('should let the player move when Lichess says it goes on and only this site’s rules would end it', async () => {
@@ -204,8 +204,8 @@ describe('the board of a game against the computer', () => {
     const streams = opensTheBoardWith(samePositionFiveTimes);
 
     (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess));
-    await waitFor(async () => expect(await chessBoard.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
-    await chessBoard.whitePlays();
+    await waitFor(async () => expect(await chessGame.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
+    await chessGame.whitePlays();
 
     expect(await sending.sentInAll(1)).toEqual(['e2e4']);
   });
@@ -213,11 +213,11 @@ describe('the board of a game against the computer', () => {
   test('should go on when its board ended in checkmate and Lichess sends other moves and says it goes on', async () => {
     const sending = lichessGame.movesAt(environment.lichessDomain);
     const streams = opensTheBoardWith(matedWithNoEndingKept);
-    expect(await chessBoard.resultSaid('Checkmate. The computer wins.')).toBeVisible();
+    expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
 
     (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess));
-    expect(await chessBoard.resultSaid('Your move. You play white.')).toBeVisible();
-    await chessBoard.whitePlays();
+    expect(await chessGame.resultSaid('Your move. You play white.')).toBeVisible();
+    await chessGame.whitePlays();
 
     expect(await sending.sentInAll(1)).toEqual(['e2e4']);
   });
@@ -225,23 +225,23 @@ describe('the board of a game against the computer', () => {
   test('should tell a screen reader whose move it is', async () => {
     opensTheBoardWith(asWhite);
 
-    expect(await chessBoard.heard()).toBe('Your move.');
+    expect(await chessGame.heard()).toBe('Your move.');
   });
 
   test('should leave a piece where it is when the player presses it on the computer’s move', async () => {
     const streams = opensTheBoardWith({...asWhite, side: 'black'});
     (await streams.live()).sends(lichessGame.full('e2e4 e7e5 g1f3 b8c6', {side: 'black'}));
-    await waitFor(async () => expect(await chessBoard.nameOf('c6')).toBe('c6, black knight'));
+    await waitFor(async () => expect(await chessGame.nameOf('c6')).toBe('c6, black knight'));
 
-    await chessBoard.press('b1');
+    await chessGame.press('b1');
 
-    expect(await chessBoard.nameOf('b1')).toBe('b1, white knight');
+    expect(await chessGame.nameOf('b1')).toBe('b1, white knight');
   });
 
   test('should offer resigning and the way back to the dashboard from its menu', async () => {
     opensTheBoardWith(asWhite);
 
-    expect(await chessBoard.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
+    expect(await chessGame.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
   });
 
   test('should offer no claim of a draw when a position comes up a third time', async () => {
@@ -249,8 +249,8 @@ describe('the board of a game against the computer', () => {
       {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'},
       {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'}
     ]});
-    await chessBoard.gameFound();
+    await chessGame.gameFound();
 
-    expect(chessBoard.claimIfAny()).toBeNull();
+    expect(chessGame.claimIfAny()).toBeNull();
   });
 });
