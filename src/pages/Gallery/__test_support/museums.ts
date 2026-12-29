@@ -2,7 +2,7 @@ import {http, HttpResponse} from 'msw';
 import {has, not} from '@ryandur/sand';
 import {server} from '@__test_support/server';
 import {AICAllArtResponse, AICArtResponse, AICSearchResponse} from '@pages/Gallery/museums/aic/aicSchema';
-import {limits} from '@pages/Gallery/limits';
+import {worksOnAPage} from './fixtures';
 import {environment} from '@transport';
 import {HarvardAllArtResponse} from '@pages/Gallery/museums/harvard/harvardSchema';
 import {VAMAllArtResponse} from '@pages/Gallery/museums/vam/vamSchema';
@@ -39,14 +39,14 @@ const allArtParams = (options: AllArt) => ({
 });
 
 export const setupAICAllArtResponse = (response: AICAllArtResponse, options: AllArt = {
-  limit: limits.record,
+  limit: worksOnAPage,
   page: 1
 }) =>
   server.use(http.get(`${environment.aicDomain}/search`, ({request}) =>
     paramsMatch(request, allArtParams(options)) ? HttpResponse.json(response) : undefined));
 
 export const heldAICAllArtResponse = (response: AICAllArtResponse, options: AllArt = {
-  limit: limits.record,
+  limit: worksOnAPage,
   page: 1
 }): () => void => {
   const {held, release} = holding();
@@ -81,7 +81,7 @@ export const heldAICSuggestions = (word: string, response: AICSearchResponse): H
   return {arrives: release, served};
 };
 
-export const setupHarvardAllArtResponse = (response: HarvardAllArtResponse, limit = limits.record) =>
+export const setupHarvardAllArtResponse = (response: HarvardAllArtResponse, limit = worksOnAPage) =>
   server.use(http.get(environment.harvardDomain, ({request}) =>
     paramsMatch(request, {
       q: 'imagepermissionlevel:0 AND _exists_:primaryimageurl',
@@ -133,7 +133,7 @@ export const heldVAMPictures = (): () => void => {
 
 export const setupClevelandAllArtResponse = (
   response: ClevelandAllArtResponse,
-  {limit, page, search}: AllArt = {limit: limits.record, page: 1}
+  {limit, page, search}: AllArt = {limit: worksOnAPage, page: 1}
 ) =>
   server.use(http.get(`${environment.clevelandDomain}/`, ({request}) =>
     paramsMatch(request, {
@@ -145,7 +145,7 @@ export const setupClevelandAllArtResponse = (
 
 export const setupVAMAllArtResponse = (
   response: VAMAllArtResponse,
-  {limit, page, search}: AllArt = {limit: limits.record, page: 1}
+  {limit, page, search}: AllArt = {limit: worksOnAPage, page: 1}
 ) =>
   server.use(http.get(`${environment.vamDomain}/objects/search`, ({request}) =>
     paramsMatch(request, {
@@ -165,7 +165,7 @@ export const setupVAMOptionsResponse = (
 
 export const heldVAMAllArtResponse = (
   response: VAMAllArtResponse,
-  {limit, page}: AllArt = {limit: limits.record, page: 1}
+  {limit, page}: AllArt = {limit: worksOnAPage, page: 1}
 ): () => void => {
   const {held, release} = holding();
   server.use(http.get(`${environment.vamDomain}/objects/search`, async ({request}) => {
