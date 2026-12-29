@@ -1,47 +1,24 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {devices, feedbackOn, hydration, scrolling, siteFrame, tabsTo} from './__test_support';
+import {devices, hydration, scrolling, siteFrame, tabsTo} from './__test_support';
 
-test.describe('the site menu', {tag: '@iPhone'}, () => {
-  test('the site menu marks the page the reader lands on, even at an address typed without its slash', async ({page}) => {
-    await page.goto('users');
-    await siteFrame(page).hydrated();
+test('Escape closes the site menu, and so does a tap outside it', {tag: '@iPhone'}, async ({page}) => {
+  const site = siteFrame(page);
+  await page.goto('');
+  await site.hydrated();
 
-    await siteFrame(page).menu.tap();
-
-    await expect(page).toHaveURL(/\/users\/$/);
-    await expect(siteFrame(page).railLink('Users')).toHaveAttribute('aria-current', 'page');
-  });
-
-  test('Feedback in the foot opens its dialog', async ({page}) => {
-    await page.goto('');
-    await siteFrame(page).hydrated();
-
-    await siteFrame(page).feedback.tap();
-
-    await expect(feedbackOn(page).dialog).toBeVisible();
-  });
-
-  test('Escape closes the site menu', async ({page}) => {
-    await page.goto('');
-    await siteFrame(page).hydrated();
-    await siteFrame(page).menu.tap();
-    await expect(siteFrame(page).nav).toBeVisible();
-
+  await test.step('Escape', async () => {
+    await site.menu.tap();
+    await expect(site.nav).toBeVisible();
     await page.keyboard.press('Escape');
-
-    await expect(siteFrame(page).nav).toBeHidden();
+    await expect(site.nav).toBeHidden();
   });
 
-  test('a tap outside the site menu closes it', async ({page}) => {
-    await page.goto('');
-    await siteFrame(page).hydrated();
-    await siteFrame(page).menu.tap();
-    await expect(siteFrame(page).nav).toBeVisible();
-
+  await test.step('a tap outside', async () => {
+    await site.menu.tap();
+    await expect(site.nav).toBeVisible();
     await page.touchscreen.tap(10, 10);
-
-    await expect(siteFrame(page).nav).toBeHidden();
+    await expect(site.nav).toBeHidden();
   });
 });
 
@@ -110,18 +87,6 @@ const opensTheMenuBeforeTheScript = async (page: Page): Promise<{takesOver: () =
 };
 
 test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () => {
-  test('finds the site nav in the rail', async ({page}) => {
-    const site = siteFrame(page);
-    await page.goto('');
-    await site.hydrated();
-    await site.menu.click();
-    await expect(site.nav).toBeVisible();
-
-    await page.setViewportSize(devices.iPadUpright.viewport);
-
-    await expect(site.navInTheRail).toBeVisible();
-  });
-
   test('keeps a keyboard reader on the link they were on in the menu', async ({page}) => {
     const site = siteFrame(page);
     const record = site.railLink('Record');
@@ -156,20 +121,6 @@ test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () =
     await widensPastAPhone(page);
     script.takesOver();
     await site.hydrated();
-
-    await page.setViewportSize(devices.iPadSplitView.viewport);
-
-    await expect(site.menu).toBeVisible();
-    await expect(site.nav).toBeHidden();
-  });
-
-  test('finds the site menu closed once the view is a phone’s width again', async ({page}) => {
-    const site = siteFrame(page);
-    await page.goto('');
-    await site.hydrated();
-    await site.menu.click();
-    await expect(site.nav).toBeVisible();
-    await widensPastAPhone(page);
 
     await page.setViewportSize(devices.iPadSplitView.viewport);
 

@@ -83,6 +83,15 @@ describe('the neighbor that slides', () => {
     expect(appAddress.search()).toHaveTextContent('?demos-changes-place=jumps');
   });
 
+  test('should keep the item jumping there in the address of the next part, for a reader who goes on by the foot', async () => {
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
+    await reorderAnimationExhibit.choose('jumps there');
+
+    await partFoot.follow('Next: 7. The same moves from the keyboard');
+
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard', '?demos-changes-place=jumps'));
+  });
+
   test('should open with the item jumping there from a link that chose it', async () => {
     render(<TestApp at={demosAt(reorderAnimationAt, '?demos-changes-place=jumps')}/>);
 

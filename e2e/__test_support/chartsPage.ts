@@ -37,7 +37,6 @@ const scriptedMarket = async (page: Page, prices: number[]): Promise<Trades> => 
 };
 
 export const chartsPage = (page: Page) => {
-  const explainer = page.getByRole('group').filter({has: page.getByText('what am I looking at?', {exact: true})}).first();
   const linkToThisDesk = page.getByRole('paragraph').filter({hasText: 'The link to this desk:'}).getByRole('link');
   const priceCard = page.getByRole('region', {name: 'Price line'});
   const periodMenu = page.getByLabel('price period by');
@@ -123,11 +122,6 @@ export const chartsPage = (page: Page) => {
     dragByTheDrawingOntoTheNext,
     wordsDropped: (): Promise<unknown> => dragReads.drop.wordsDropped(report),
     fingerOnTheGrip,
-    explainer,
-    explainerBar: explainer.getByText('what am I looking at?', {exact: true}),
-    explanation: explainer.getByRole('paragraph', {includeHidden: true}).first(),
-    priceCard,
-    priceShown: (price: string): Locator => priceCard.getByText(price),
     priceCardScope: async (): Promise<string> =>
       `section[aria-labelledby="${await priceCard.getAttribute('aria-labelledby')}"]`,
     priceDelta: priceCard.getByText(/^[+-]\$/),

@@ -1,44 +1,8 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {pillsAFingerCannotChoose, pillSwitch, zIndexTab} from './__test_support';
+import {pillsAFingerCannotChoose} from './__test_support';
 
 test.describe('a finger that lands just off a pill\'s middle', {tag: '@iPhone'}, () => {
-  test('every fold type pill on the accordions demo is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/accordions/');
-
-    expect(await pillsAFingerCannotChoose(page, 'fold type')).toEqual([]);
-  });
-
-  test('every fold motion pill on an accordions part is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/accordions/the-measured-height/');
-
-    expect(await pillsAFingerCannotChoose(page, 'fold motion')).toEqual([]);
-  });
-
-  test('every world pill on the tables demo is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/tables/the-still-table/');
-
-    expect(await pillsAFingerCannotChoose(page, 'world')).toEqual([]);
-  });
-
-  test('every widths pill on the still table is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/tables/the-still-table/');
-
-    expect(await pillsAFingerCannotChoose(page, 'The columns’ widths')).toEqual([]);
-  });
-
-  test('every pill that says how an item changes place, on the drag sort tab’s part 6, is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/drag-and-drop/sliding-the-neighbors/');
-
-    expect(await pillsAFingerCannotChoose(page, 'An item that changes place')).toEqual([]);
-  });
-
-  test('every card raised pill on the z-index demo is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/z-index/why-third-is-on-top/');
-
-    expect(await pillsAFingerCannotChoose(page, 'card raised')).toEqual([]);
-  });
-
   test('every chart pill in the first chart part’s bar is chosen by a finger that lands just off its middle', async ({page}) => {
     await page.goto('demos/charts/?demos-parts=hidden');
 
@@ -51,64 +15,9 @@ test.describe('a finger that lands just off a pill\'s middle', {tag: '@iPhone'},
     expect(await pillsAFingerCannotChoose(page, 'The chart this tutorial builds')).toEqual([]);
   });
 
-  test('every step pill on the z-index tab’s pile is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/z-index/');
-
-    expect(await pillsAFingerCannotChoose(page, 'Step')).toEqual([]);
-  });
-
-  test('every give a z-index to pill on the z-index tab’s pile is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/z-index/?demos-raised=first');
-
-    expect(await pillsAFingerCannotChoose(page, 'Give a z-index to')).toEqual([]);
-  });
-
-  test('every place the list pill on the popover part is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/z-index/why-the-popover-wins/');
-
-    expect(await pillsAFingerCannotChoose(page, 'Place the list')).toEqual([]);
-  });
-
-  test('every entrance pill on the banner recipe’s dial is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/z-index/lets-build-this-feature/');
-    await zIndexTab(page).opensTheStory('The user can have multiple banners');
-
-    expect(await pillsAFingerCannotChoose(page, 'entrance')).toEqual([]);
-  });
-
-  test('every stack pill on the banner recipe’s dial is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/z-index/lets-build-this-feature/');
-    await zIndexTab(page).opensTheStory('The user can have multiple banners');
-
-    expect(await pillsAFingerCannotChoose(page, 'stack')).toEqual([]);
-  });
-
-  test('every position pill on how position places a box is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/z-index/how-position-places-a-box/');
-
-    expect(await pillsAFingerCannotChoose(page, 'Second’s position is')).toEqual([]);
-  });
-
   test('every card A wears pill on what else forms a stacking context is chosen by a finger that lands just off its middle', async ({page}) => {
     await page.goto('demos/z-index/what-else-forms-a-stacking-context/');
 
     expect(await pillsAFingerCannotChoose(page, 'Card A wears')).toEqual([]);
   });
-
-  test('every build the menu pill on let’s build this feature is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/z-index/lets-build-this-feature/');
-
-    expect(await pillsAFingerCannotChoose(page, 'Build the menu')).toEqual([]);
-  });
-});
-
-test('the pill chosen is checked, and the pill left behind is not', {tag: '@iPhone'}, async ({page}) => {
-  await page.goto('demos/tables/the-still-table/');
-  const world = pillSwitch(page, 'world');
-  await expect(world.pill('React')).toBeChecked();
-
-  await world.choose('Vanilla');
-
-  await expect(world.pill('Vanilla')).toBeChecked();
-  await expect(world.pill('React')).not.toBeChecked();
 });

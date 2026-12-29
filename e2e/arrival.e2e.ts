@@ -35,23 +35,13 @@ test.describe('a desk', {tag: '@desktop'}, () => {
     backAndForwardReturnTheReader(page, 'Z-index', zIndexTab(page).partLink('Why Third is on top')));
 });
 
-test('a page opened by its address after another opens at its top, not where the reader left the other', async ({page}) => {
-  await page.goto('record/');
-  await siteFrame(page).hydrated();
-  expect(await wheel.documentDown(page, 3000)).toBeGreaterThan(300);
-
-  await page.goto('demos/tables/');
-  await siteFrame(page).hydrated();
-
-  expect(await scrolling.documentY(page)).toBe(0);
-});
-
-test('a page opened by its address again opens at its top, not where the reader left it', async ({page}) => {
+test('a page opened by its address opens at its top, for the first time after another page or again after the reader left it', async ({page}) => {
   await page.goto('record/');
   await siteFrame(page).hydrated();
   expect(await wheel.documentDown(page, 3000)).toBeGreaterThan(300);
   await page.goto('demos/tables/');
   await siteFrame(page).hydrated();
+  expect(await scrolling.documentAtRest(page)).toBe(0);
 
   await page.goto('record/');
   await siteFrame(page).hydrated();

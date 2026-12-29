@@ -8,7 +8,6 @@ export {clipboard} from './clipboard';
 export {practicePage} from './practicePage';
 export {recordPage} from './recordPage';
 export {galleryPage} from './galleryPage';
-export {homePage} from './homePage';
 export {piecePage} from './piecePage';
 export {dragSortTable, type Hold} from './dragSortTable';
 export {tableWorlds, type Stage} from './tableWorlds';

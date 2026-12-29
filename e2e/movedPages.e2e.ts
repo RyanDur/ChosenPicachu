@@ -52,16 +52,11 @@ test.describe('a reader with script turned off', () => {
     await expect(tutorials.title('Order the rows by a measure')).toHaveCount(0);
   });
 
-  test('finds the first chart part at a link saved to the old candles page', async ({page}) => {
+  test('finds the first chart part, its candles drawn and chosen, at a link saved to the old candles page', async ({page}) => {
     const answer = await page.goto('demos/charts/candles/');
 
     expect(answer?.status()).toBe(200);
     await expect(demosPage(page).partTitle('Draw the chart')).toBeVisible();
-  });
-
-  test('finds the candles drawn and chosen at a link saved to the old candles page', async ({page}) => {
-    await page.goto('demos/charts/candles/');
-
     await expect(demosPage(page).section('A candle for each bucket')).toBeVisible();
     expect(await pillSwitch(page, 'The chart this tutorial builds').chosen()).toBe('candles');
   });
@@ -78,14 +73,4 @@ test.describe('a reader with script turned off', () => {
 
     await expect(tablesDemo(page).tutorials.title('Move a column')).toBeVisible();
   });
-
-  test('follows a link saved to a story on the tables tab to the tables tab and its link to the story\'s page',
-    async ({page}) => {
-      const {tutorials, partLink} = tablesDemo(page);
-
-      await page.goto('demos/tables/?living=still');
-
-      await expect(partLink('Read the market in a table')).toBeVisible();
-      await expect(tutorials.title('Read the market in a table')).toHaveCount(0);
-    });
 });

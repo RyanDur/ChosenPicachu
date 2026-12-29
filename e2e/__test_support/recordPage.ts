@@ -16,7 +16,6 @@ export const recordPage = (page: Page) => ({
   moment: (title: string): Locator => momentOn(page, title),
   titleOfTheMoment: (title: string): Locator => momentOn(page, title).getByRole('heading', {name: title}),
   linkInTheMoment: (title: string, name: string): Locator => momentOn(page, title).getByRole('link', {name}),
-  concertLinkTo: (moment: string): Locator => page.getByRole('region', {name: 'The concert'}).getByRole('link', {name: moment}),
   story: (concern: string): Locator => page.getByRole('region', {name: concern, exact: true}),
   storyLineTo: (concern: string, line: string): Locator => page.getByRole('list', {name: `${concern}, the moments it rests on`}).getByRole('link', {name: line, exact: true}),
   timelineScope: '[aria-label="the timeline"]',
