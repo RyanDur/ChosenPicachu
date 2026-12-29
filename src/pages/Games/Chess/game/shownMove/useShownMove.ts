@@ -7,7 +7,7 @@ import {Game, GoneBack} from '@components/chess';
 import {chessPlaces} from '../../chessAddress';
 import {Visit, visits} from './visits';
 
-type MoveShown = {
+type ShownMove = {
   readonly at: number;
   readonly goneBack?: GoneBack;
   readonly whenJustGoneTo: (said: string) => Maybe<string>;
@@ -24,7 +24,7 @@ const millisecondsUntilStill = 200;
 
 const replacing = {replace: true};
 
-export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): MoveShown => {
+export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): ShownMove => {
   const {'games-move': asked, keep, without} = useDecodedSearchParams(chessPlaces.moveParam);
   const location = useLocation();
   const {key} = location;

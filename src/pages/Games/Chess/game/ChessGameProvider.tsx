@@ -4,9 +4,8 @@ import {useDecodedSearchParams} from '@navigation/searchParams';
 import {game, scoreSheet, SoFar, Square} from '@components/chess';
 import {usePlayer} from '@components/lichess';
 import {clockInTheAddress, useClockChosen, chessPlaces} from '../chessAddress';
-import {useKeptGames} from '../keptGames';
+import {keptGame, useKeptGames} from '../keptGames';
 import {gameSetUp} from '../gameSetUp';
-import {openedGame} from '../openedGame';
 import {usePlaceForTheFocus} from '../keyboardFocus';
 import {draws} from './draws';
 import {WhyBehind, useFollowedGame} from './followedGame';
@@ -15,7 +14,7 @@ import {gameClock, notKept, openGame, openGameChange, useRunningClock, useUnhear
 import {sentences} from './sentences';
 import {ChessGameContext} from './chessGameContext';
 import {useGameKind} from './useGameKind';
-import {useMoveShown} from './shownMove';
+import {useShownMove} from './shownMove';
 
 const behindSaid: Readonly<Record<WhyBehind, string>> = {
   silent: 'Lichess stopped answering, so this board may be behind. Trying again.',
@@ -32,7 +31,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const {clock} = useClockChosen();
   const [kind] = useState(() => kindOr({type: 'local', clock}));
   const [store] = useState(() => openGame({
-    opened: openedGame.from(kind, gameOn(id)
+    opened: keptGame.opened(kind, gameOn(id)
       .map((kept): SoFar => kept)
       .or(() => maybe(position))),
     isKept: keptSoFar,
@@ -72,7 +71,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const {played} = open;
   const sheet = useMemo(() => scoreSheet.of(played.moves), [played.moves]);
   const ended = useMemo(() => game.read(played).hasEnded(), [played]);
-  const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop, slid} = useMoveShown(played, ended);
+  const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop, slid} = useShownMove(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
   const [movesFocused, dispatchMovesFocus] = useReducer(movesFocus.reduce, movesFocus.initial);
   const [boardFocused, dispatchBoardFocus] = useReducer(boardFocus.reduce, boardFocus.initial);

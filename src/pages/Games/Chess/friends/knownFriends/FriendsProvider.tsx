@@ -6,7 +6,7 @@ import {playersOnLichess, usePlayer, WhyNoFriends, WhyNotKnown} from '@component
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {useSettledCheck} from '@navigation/settled';
 import {useIsPhone} from '@page/pageWindow';
-import {asked} from '../../asked';
+import {stoppableRequest} from '../../stoppableRequest';
 import {chessPlaces, useNewGame} from '../../chessAddress';
 import {useWrittenOnceStill} from '../../useWrittenOnceStill';
 import {friendPages} from './friendPages';
@@ -139,15 +139,16 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const clearsTheSearch = useEffectEvent(writes);
 
   useEffect(
-    () => mayAskForTheList ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAskForTheList, isShown]
+    () => mayAskForTheList ? stoppableRequest.untilLeaving(asksForTheList) : undefined,
+    [player, mayAskForTheList, isShown]
   );
   useEffect(() => mayAsk
     ? () => dispatch(friendsKnown.told(friendsKnown.tabLeft(), player))
     : undefined, [player, mayAsk]);
-  useEffect(() => has(term) ? asked.untilLeaving(asksLichessFor) : undefined, [player, term]);
-  useEffect(() => has(namesToSee) ? asked.untilLeaving(asksWhoIsAround) : undefined, [player, namesToSee]);
-  useEffect(() => has(namesToRate) ? asked.untilLeaving(asksForRatings) : undefined, [player, namesToRate]);
-  useEffect(() => has(next) ? asked.untilLeaving(asksWhenTheyPlayed) : undefined, [player, next]);
+  useEffect(() => has(term) ? stoppableRequest.untilLeaving(asksLichessFor) : undefined, [player, term]);
+  useEffect(() => has(namesToSee) ? stoppableRequest.untilLeaving(asksWhoIsAround) : undefined, [player, namesToSee]);
+  useEffect(() => has(namesToRate) ? stoppableRequest.untilLeaving(asksForRatings) : undefined, [player, namesToRate]);
+  useEffect(() => has(next) ? stoppableRequest.untilLeaving(asksWhenTheyPlayed) : undefined, [player, next]);
   useEffect(() => {
     if (known.timesFollowed > 0) clearsTheSearch();
   }, [known.timesFollowed]);
