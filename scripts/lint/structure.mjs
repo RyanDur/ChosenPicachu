@@ -147,8 +147,18 @@ const everyDirectoryHasAnIndex = ruleWith('every directory of code has an index'
   };
 });
 
-// a plain-script frame, or every page, reads these, and the index beside each would bring React or its components along
-const readDirectly = new Set(['src/components/modifiers.ts']);
+// each is left out of the index beside it, for the reason above it
+const readDirectly = new Set([
+  // the plain-script tables read these two, and the components' index would bring React into their frames
+  'src/components/modifiers.ts',
+  'src/components/unions.ts',
+  // a component, and the rail reads the navigation index on every page
+  'src/navigation/RenamingAsWritten.tsx',
+  // two pages read it, and every page reads the searchParams index
+  'src/navigation/searchParams/bounded.ts',
+  // the rail reads it through Practice on every page, and the Record's index would bring the moments along
+  'src/pages/Record/concerns.ts'
+]);
 
 const throughIndex = ruleWith('code outside a directory imports from the directory, never from a file inside it', (file, report) => {
   const at = join(root, file);
