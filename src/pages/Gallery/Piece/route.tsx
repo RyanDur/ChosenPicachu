@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {Header, Listing} from '@page';
-import {useArtPiece} from '@pages/Gallery/ArtPiece/easel';
+import {useEasel} from '@pages/Gallery/ArtPiece/easel';
 import {GalleryProviders} from '@pages/Gallery/Providers';
 import {Search} from '@pages/Gallery/Search';
 import {galleryListing} from '@pages/Gallery';
@@ -16,7 +16,7 @@ const listingOf = ({title, artistInfo}: Art): Listing => ({
 });
 
 const PieceHeader = () => {
-  const {easel} = useArtPiece();
+  const {easel} = useEasel();
   const {title, listed} = easel.type === 'answered'
     ? {title: easel.answer.title, listed: listingOf(easel.answer)}
     : {title: 'A piece', listed: galleryListing};

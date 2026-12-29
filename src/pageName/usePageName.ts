@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {pageNaming} from './pageNaming';
+import {PageNameContext} from './pageNameContext';
 
-export const usePageName = (): string => useContext(pageNaming.Name);
+export const usePageName = (): string => useContext(PageNameContext);

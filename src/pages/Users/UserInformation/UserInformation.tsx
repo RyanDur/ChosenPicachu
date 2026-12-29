@@ -3,7 +3,7 @@ import {FancyDateInput, FancyInput, FancyTextarea} from '../FancyFormElements';
 import {classes, PropsWithClassName, useHydrated} from '@components';
 import {unions} from '@components/unions';
 import {User} from '../profile';
-import {draftActions, drafts, draftContexts} from './draft';
+import {draftActions, drafts, DraftContext} from './draft';
 import {AddressFields} from './AddressFields';
 import {avatars} from './avatars';
 import {CarriedLink} from '@navigation/carriedLink';
@@ -58,7 +58,7 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
 
   if (drafts.sentAddConfirmed(draft, confirmedAdds)) reset();
 
-  return <draftContexts.State.Provider value={{draft, dispatch}}><form aria-labelledby="form-title"
+  return <DraftContext.Provider value={{draft, dispatch}}><form aria-labelledby="form-title"
     className={classes.of('user-information', className)}
     onSubmit={event => {
       event.preventDefault();
@@ -123,5 +123,5 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
 
     <FormButtons/>
 
-  </form></draftContexts.State.Provider>;
+  </form></DraftContext.Provider>;
 };

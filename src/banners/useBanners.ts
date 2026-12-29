@@ -1,5 +1,5 @@
 import {useContext} from 'react';
 import {News} from './bannerNews';
-import {newsContexts} from './newsContexts';
+import {BannerNewsContext} from './bannerNewsContext';
 
-export const useBanners = (): News => useContext(newsContexts.News);
+export const useBanners = (): News => useContext(BannerNewsContext);
