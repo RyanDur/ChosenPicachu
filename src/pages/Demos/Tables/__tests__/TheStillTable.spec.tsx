@@ -252,7 +252,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.howWeWillKnow()).toEqual([
+    expect(await storyBuilt.acceptanceExamples()).toEqual([
       'How we will know it is done',
       'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
         + 'check.',
@@ -297,7 +297,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.whatWePutInFrontOfTheTrader()).toEqual([
+    expect(await storyBuilt.traderPreview()).toEqual([
       'What we put in front of the trader',
       'A table with their periods and their measures, holding numbers that do not move yet. We go through the '
         + 'examples with them. We also ask two things the sketch chose for them: whether these are the measures '

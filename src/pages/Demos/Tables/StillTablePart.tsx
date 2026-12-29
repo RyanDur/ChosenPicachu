@@ -50,7 +50,7 @@ import tradeTotalsSource from '@components/market/tradeTotals.ts?sample';
 import cellsPath from '@components/market/cells.ts?path';
 import {Exhibit} from '../Exhibit';
 import {stillExhibitName} from './stillExhibitName';
-import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
+import {AcceptanceExamples, PartStory, TraderPreview} from './Recipe';
 import {ChosenStillTable} from './ChosenStillTable';
 import '@pages/Demos/ControlRow.css';
 import {ColumnWidthsChoice} from './ColumnWidthsChoice';
@@ -362,8 +362,8 @@ const TheCode: FC = () => {
 };
 
 export const StillTablePart: FC = () => <>
-  <StoryThisPartBuilds/>
-  <HowWeWillKnow/>
+  <PartStory/>
+  <AcceptanceExamples/>
   <Exhibit name={stillExhibitName}>{opening}
     <fieldset className="still-table-choices control-row">
       <legend className="off-screen">the table’s choices</legend>
@@ -375,5 +375,5 @@ export const StillTablePart: FC = () => <>
     <p className="paragraph"><strong className="bold">{`${stillExhibitName}.`}</strong> Headers on both axes, and
       columns sized by what is in them or dealt by the style sheet.</p>
   </Exhibit>
-  <WhatWePutInFrontOfTheTrader/>
+  <TraderPreview/>
 </>;
