@@ -1,9 +1,9 @@
-import {useContext, useLayoutEffect} from 'react';
+import {useLayoutEffect} from 'react';
 import {useLocation} from 'react-router';
-import {ArrivalContext} from './arrivalContext';
+import {useArrival} from './useArrival';
 
 export const useArrivalDrawn = (): void => {
-  const {drawn} = useContext(ArrivalContext);
+  const {drawn} = useArrival();
   const location = useLocation();
   useLayoutEffect(() => drawn(location), [drawn, location]);
 };
