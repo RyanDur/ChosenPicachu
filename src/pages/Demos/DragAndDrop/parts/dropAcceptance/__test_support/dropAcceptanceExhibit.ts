@@ -7,4 +7,4 @@ const {choose, resultLine, ...exhibit} = dragExhibit<'refuse the drop' | 'accept
   how: 'how the browser treats the drop'
 });
 
-export const dropTargetExhibit = {...exhibit, theItems: choose, dropHandler: () => resultLine('The drop handler:')};
+export const dropAcceptanceExhibit = {...exhibit, theItems: choose, dropHandler: () => resultLine('The drop handler:')};

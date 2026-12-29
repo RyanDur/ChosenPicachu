@@ -3,25 +3,25 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
 import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {dropTargetExhibit} from '../__test_support/dropTargetExhibit';
+import {dropAcceptanceExhibit} from '../__test_support/dropAcceptanceExhibit';
 
-const dropTargetAt = 'drag-and-drop/where-it-may-land';
+const dropAcceptanceAt = 'drag-and-drop/where-it-may-land';
 
 describe('the drag sort tab’s second part, where it may land, on its own page', () => {
   test('should say in its head that it is part 2 of 7', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(await dropTargetExhibit.place()).toHaveTextContent('Drag sort · part 2 of 7');
+    expect(await dropAcceptanceExhibit.place()).toHaveTextContent('Drag sort · part 2 of 7');
   });
 
   test('should be the current part in the parts list', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
     expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('Where it may land');
   });
 
   test('should lead back to a list item that drags, on the tab’s page', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
     await pageFoot.follow('Previous: 1. A list item that drags');
 
@@ -29,7 +29,7 @@ describe('the drag sort tab’s second part, where it may land, on its own page'
   });
 
   test('should lead on to the order changes', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
     await pageFoot.follow('Next: 3. The order changes');
 
@@ -39,123 +39,123 @@ describe('the drag sort tab’s second part, where it may land, on its own page'
 
 describe('the list that takes a drop', () => {
   test('should send the reader to the z-index tab, which teaches events', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    await dropTargetExhibit.follow('events');
+    await dropAcceptanceExhibit.follow('events');
 
     expect(appAddress.shown()).toBe(demosAt('z-index'));
   });
 
   test('should lead from its keyboard line on to part 7, the same moves from the keyboard', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    await dropTargetExhibit.follow('Part 7 gives the keyboard the same moves.');
+    await dropAcceptanceExhibit.follow('Part 7 gives the keyboard the same moves.');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
   });
 
   test('should stand in the second part', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(await dropTargetExhibit.inItsPart()).toBeInTheDocument();
+    expect(await dropAcceptanceExhibit.inItsPart()).toBeInTheDocument();
   });
 
   test('should open with the items accepting the drop', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(await dropTargetExhibit.chosen()).toHaveAccessibleName('accept the drop');
+    expect(await dropAcceptanceExhibit.chosen()).toHaveAccessibleName('accept the drop');
   });
 
   test('should keep refusing the drop in the address, so a copied link opens the same way', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    await dropTargetExhibit.theItems('refuse the drop');
+    await dropAcceptanceExhibit.theItems('refuse the drop');
 
     expect(appAddress.search()).toHaveTextContent('?demos-the-items=refuse');
   });
 
   test('should open refusing the drop from a link that chose it', async () => {
-    render(<TestApp at={demosAt(dropTargetAt, '?demos-the-items=refuse')}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt, '?demos-the-items=refuse')}/>);
 
-    expect(await dropTargetExhibit.chosen()).toHaveAccessibleName('refuse the drop');
+    expect(await dropAcceptanceExhibit.chosen()).toHaveAccessibleName('refuse the drop');
   });
 
   test('should say the picture stays down and a drop event arrives, when the items accept the drop', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(await dropTargetExhibit.verdict()).toHaveTextContent(/^Drag an item over another and let go: the picture stays down, and a drop event arrives\. The order does not change yet\.$/);
+    expect(await dropAcceptanceExhibit.verdict()).toHaveTextContent(/^Drag an item over another and let go: the picture stays down, and a drop event arrives\. The order does not change yet\.$/);
   });
 
   test('should say the drag is called off and no drop event arrives, when the items refuse the drop', async () => {
-    render(<TestApp at={demosAt(dropTargetAt, '?demos-the-items=refuse')}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt, '?demos-the-items=refuse')}/>);
 
-    expect(await dropTargetExhibit.verdict()).toHaveTextContent(/^Let go, and the drag is called off: the item stays where it was, and no drop event arrives\.$/);
+    expect(await dropAcceptanceExhibit.verdict()).toHaveTextContent(/^Let go, and the drag is called off: the item stays where it was, and no drop event arrives\.$/);
   });
 
   test('should tell how the browser treats the drop in other words once the items refuse it', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
-    const whenAccepted = (await dropTargetExhibit.how()).textContent;
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
+    const whenAccepted = (await dropAcceptanceExhibit.how()).textContent;
 
-    await dropTargetExhibit.theItems('refuse the drop');
+    await dropAcceptanceExhibit.theItems('refuse the drop');
 
-    expect((await dropTargetExhibit.how()).textContent).not.toBe(whenAccepted);
+    expect((await dropAcceptanceExhibit.how()).textContent).not.toBe(whenAccepted);
   });
 
   test('should keep what the drop handler does out of what a screen reader announces', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    await dropTargetExhibit.verdict();
+    await dropAcceptanceExhibit.verdict();
 
-    expect(await dropTargetExhibit.dropHandler()).not.toHaveRole('status');
+    expect(await dropAcceptanceExhibit.dropHandler()).not.toHaveRole('status');
   });
 
   test('should say what the drop handler does when the items accept the drop', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    await dropTargetExhibit.verdict();
+    await dropAcceptanceExhibit.verdict();
 
-    expect(await dropTargetExhibit.dropHandler()).toBeInTheDocument();
+    expect(await dropAcceptanceExhibit.dropHandler()).toBeInTheDocument();
   });
 
   test('should say nothing of a drop handler when the items refuse the drop', async () => {
-    render(<TestApp at={demosAt(dropTargetAt, '?demos-the-items=refuse')}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt, '?demos-the-items=refuse')}/>);
 
-    await dropTargetExhibit.verdict();
+    await dropAcceptanceExhibit.verdict();
 
-    expect(await dropTargetExhibit.dropHandler()).not.toBeInTheDocument();
+    expect(await dropAcceptanceExhibit.dropHandler()).not.toBeInTheDocument();
   });
 
   test('should say no events have been sent before a drag', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(await dropTargetExhibit.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
+    expect(await dropAcceptanceExhibit.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
   });
 
   test('should mark something in its script when the items accept the drop', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(await dropTargetExhibit.marksInTheScript()).not.toEqual([]);
+    expect(await dropAcceptanceExhibit.marksInTheScript()).not.toEqual([]);
   });
 
   test('should mark nothing in its script when the items refuse the drop', async () => {
-    render(<TestApp at={demosAt(dropTargetAt, '?demos-the-items=refuse')}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt, '?demos-the-items=refuse')}/>);
 
-    expect(await dropTargetExhibit.marksInTheScript()).toEqual([]);
+    expect(await dropAcceptanceExhibit.marksInTheScript()).toEqual([]);
   });
 
   test('should link its working code to the drop target and the list that takes the drop, on GitHub', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(await dropTargetExhibit.workingCode()).toEqual([
+    expect(await dropAcceptanceExhibit.workingCode()).toEqual([
       ['DragAndDrop/items/dropTarget.ts', repository.file('src/pages/Demos/DragAndDrop/items/dropTarget.ts')],
       ['DragAndDrop/SortableList.tsx', repository.file('src/pages/Demos/DragAndDrop/SortableList.tsx')]
     ]);
   });
 
   test('should sum itself up at its foot', async () => {
-    render(<TestApp at={demosAt(dropTargetAt)}/>);
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(await dropTargetExhibit.foot()).toHaveTextContent(
+    expect(await dropAcceptanceExhibit.foot()).toHaveTextContent(
       /^The list that takes a drop\. Three draggable items that refuse a drop, then accept one\.$/);
   });
 });

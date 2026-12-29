@@ -51,7 +51,7 @@ const scripts: Record<DropAcceptance, Line[]> = {
 
 const useDropAcceptance = () => useExhibitStep('demos-the-items', choices, 'accept');
 
-export const DropTargetExhibit: FC = () => {
+export const DropAcceptanceExhibit: FC = () => {
   const {step: acceptance, choose} = useDropAcceptance();
   const {verdict, how} = told[acceptance];
 
