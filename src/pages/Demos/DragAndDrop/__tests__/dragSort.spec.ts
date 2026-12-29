@@ -19,6 +19,15 @@ describe('a drag that ends with no drop', () => {
     dragSortChange.lifted({item: 'A'}), dragSortChange.crossed({at: 1}), dragSortChange.dropped(), dragSortChange.released()
   ].reduce(dragSort.reduce, resting);
 
+  it('should not say the item went back when it was already carried back to where it started', () => {
+    const carriedBack = [
+      dragSortChange.lifted({item: 'A'}), dragSortChange.crossed({at: 1}), dragSortChange.slid({item: 'B'}),
+      dragSortChange.crossed({at: 0}), dragSortChange.released()
+    ].reduce(dragSort.reduce, resting);
+
+    expect(carriedBack.report.orNull()).toEqual({item: 'A', landedAt: 0, outcome: 'moved'});
+  });
+
   it('should leave the next drag free to cross the neighbor it set sliding', () => {
     const canceledPastB = [dragSortChange.lifted({item: 'A'}), dragSortChange.crossed({at: 1}), dragSortChange.released()]
       .reduce(dragSort.reduce, resting);
@@ -65,6 +74,15 @@ describe('a keyboard step', () => {
 
   it('an item stepped past the end of the list stays where it is', () => {
     expect(dragSort.reduce(resting, dragSortChange.stepped({item: 'C', step: 1})).order).toEqual(['A', 'B', 'C']);
+  });
+
+  it('should walk an item back to its old place once the slides have ended', () => {
+    const thereAndBack = [
+      dragSortChange.stepped({item: 'A', step: 1}), dragSortChange.slid({item: 'A'}), dragSortChange.slid({item: 'B'}),
+      dragSortChange.stepped({item: 'A', step: -1})
+    ].reduce(dragSort.reduce, resting);
+
+    expect(thereAndBack.order).toEqual(['A', 'B', 'C']);
   });
 
   it('an item still sliding ignores another step', () => {
