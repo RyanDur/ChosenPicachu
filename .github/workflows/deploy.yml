@@ -119,7 +119,7 @@ jobs:
       actions: read
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.again.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - name: Take the site its checks built
         uses: actions/download-artifact@v7
@@ -153,6 +153,14 @@ jobs:
           exit 1
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      # GitHub can answer deploy-pages with an empty list just after the wait has read the artifact in it
+      - name: Deploy again where the first try failed
+        id: again
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
