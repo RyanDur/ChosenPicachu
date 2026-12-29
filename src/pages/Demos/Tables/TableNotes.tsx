@@ -3,11 +3,11 @@ import {useTableTold} from './useTableTold';
 import {ResultNote} from '../Exhibit';
 import {arrangementLabel} from './arrangementLabel';
 import {ColumnGrabNote} from './ColumnGrabNote';
-import {MoveReported} from './MoveReported';
-import './TableTold.css';
+import {MoveReportNote} from './MoveReportNote';
+import './TableNotes.css';
 
-export const TableTold: FC = () => <>
+export const TableNotes: FC = () => <>
   <ResultNote className="told" label={arrangementLabel}>{useTableTold().arrangement.join(', ')}</ResultNote>
   <ColumnGrabNote/>
-  <MoveReported/>
+  <MoveReportNote/>
 </>;

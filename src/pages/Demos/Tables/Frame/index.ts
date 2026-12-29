@@ -1,6 +1,6 @@
 export {frameScaffold} from './framed';
 export {TableFrameSource} from './tableFrameSource';
-export {HearsTheFrame} from './HearsTheFrame';
+export {FrameHeardProvider} from './FrameHeardProvider';
 export {FrameReady} from './FrameReady';
 export {FramePending} from './FramePending';
 export {useFramedTableTold} from './useFramedTableTold';

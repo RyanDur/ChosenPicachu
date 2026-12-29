@@ -27,10 +27,10 @@ import {useTutorialOnThePage} from './useTutorialOnThePage';
 import {WorldDial} from '../WorldDial';
 import {tablesBookNeighbors} from '../partsBeside';
 import {Exhibit} from '../../Exhibit';
-import {TableTold} from '../TableTold';
+import {TableNotes} from '../TableNotes';
 import {WidenedColumnsTableBuild} from '../WidenedColumnsTableBuild';
-import {WidenedTableTold} from '../WidenedTableTold';
-import {RowsTableTold} from '../RowsTableTold';
+import {WidenedTableNotes} from '../WidenedTableNotes';
+import {RowsNotes} from '../RowsNotes';
 import {MovedRowsNotes} from '../MovedRowsNotes';
 import {TableWindow} from '../TableWindow';
 import '../../Tutorials.css';
@@ -56,7 +56,7 @@ const movedName = 'A column that moves while the numbers keep arriving';
 const MovedTable: FC = () =>
   <Exhibit name={movedName}>
     <TableWindow instruction="Drag a header between the first and the last, or focus one and press an arrow key">
-      <ArrangedColumnsTableBuild><TableTold/></ArrangedColumnsTableBuild>
+      <ArrangedColumnsTableBuild><TableNotes/></ArrangedColumnsTableBuild>
     </TableWindow>
     <p className="paragraph"><strong className="bold">{`${movedName}.`}</strong> The order lives in the store, and the
       drag works from one set of measurements.</p>
@@ -79,7 +79,7 @@ const WidenedTable: FC = () =>
     <TableWindow instruction={'Drag the handle at the end of a header, or focus the handle and press the left or ' +
       'right arrow. ' +
       `Parts ${tableTutorials.ordinalOf('column')} to ${tableTutorials.ordinalOf('menu')} still work`}>
-      <WidenedColumnsTableBuild><WidenedTableTold/></WidenedColumnsTableBuild>
+      <WidenedColumnsTableBuild><WidenedTableNotes/></WidenedColumnsTableBuild>
     </TableWindow>
     <p className="paragraph"><strong className="bold">{`${widenedName}.`}</strong> A width is a share of the table, and
       a column widens by taking from its neighbor.</p>
@@ -91,7 +91,7 @@ const OrderedTable: FC = () =>
   <Exhibit name={orderedName}>
     <TableWindow instruction={'Press the button in a header and choose. The rows and the columns still move, as in ' +
       `parts ${tableTutorials.ordinalOf('column')} and ${tableTutorials.ordinalOf('row')}`}>
-      <OrderedRowsTableBuild><RowsTableTold/></OrderedRowsTableBuild>
+      <OrderedRowsTableBuild><RowsNotes/></OrderedRowsTableBuild>
     </TableWindow>
     <p className="paragraph"><strong className="bold">{`${orderedName}.`}</strong> The ordering is one fact in the
       store, and reset gives the trader’s order back.</p>

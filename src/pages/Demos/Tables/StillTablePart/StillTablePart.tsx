@@ -22,10 +22,10 @@ import numberSetsPath from '../Builds/StillTable/numberSets.ts?path';
 import numberCellsSource from '../numberCells.ts?sample';
 import pressedNumberSource from '../pressedNumber.ts?sample';
 import usePressedNumberPath from '../usePressedNumber.ts?path';
-import numberSaidPath from '../NumberSaid/NumberSaid.tsx?path';
+import numberNotePath from '../NumberNote/NumberNote.tsx?path';
 import wordsSaidPath from '../wordsSaid.ts?path';
-import theWordsSaidPath from '../theWordsSaid.ts?path';
-import useWordsSaidPath from '../NumberSaid/useWordsSaid.ts?path';
+import wordsSaidContextPath from '../wordsSaidContext.ts?path';
+import useWordsSaidPath from '../NumberNote/useWordsSaid.ts?path';
 import frameNumberProviderSource from '../FrameNumberProvider.tsx?sample';
 import numberPressedMessagePath from '../numberPressedMessage.ts?path';
 import numberSaidMessagePath from '../numberSaidMessage.ts?path';
@@ -39,7 +39,7 @@ import stillTableBuildPath from '../StillTableBuild/StillTableBuild.tsx?path';
 import columnWidthsChoicePath from '../ColumnWidthsChoice.tsx?path';
 import numbersChoicePath from '../NumbersChoice.tsx?path';
 import useChosenForTheTablePath from '../useChosenForTheTable.ts?path';
-import theReadersChoicesPath from '../theReadersChoices.ts?path';
+import readerChoicesContextPath from '../readerChoicesContext.ts?path';
 import chosenStillTablePath from '../ChosenStillTable.tsx?path';
 import tableFramePath from '../Frame/TableFrame/TableFrame.tsx?path';
 import stillFramePath from '../Builds/StillTable/Vanilla/stillFrame.ts?path';
@@ -333,18 +333,18 @@ const scriptPieces: Record<World, ReactNode> = {
 
 const fetchCode = [snapshotPath, recentTradesSource.path, tradeTotalsSource.path, cellsPath];
 
-const numberSaidCode = [numberSaidPath, wordsSaidPath, theWordsSaidPath, useWordsSaidPath];
+const numberNoteCode = [numberNotePath, wordsSaidPath, wordsSaidContextPath, useWordsSaidPath];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, useNumberCellsSource.path, numberCellsSource.path, pressedNumberSource.path,
-    usePressedNumberPath, ...numberSaidCode, snapshotHookSource.path, ...fetchCode, numberSetsPath,
-    stillTableBuildPath, marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
+    usePressedNumberPath, ...numberNoteCode, snapshotHookSource.path, ...fetchCode, numberSetsPath,
+    stillTableBuildPath, marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
     chosenStillTablePath, useChosenForTheTablePath, stillCss.path, tableRoomCss.path, stillPartCssPath,
     surfaceCss.path],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
     pressedCellsSource.path, numberCellsSource.path, pressedNumberSource.path, numberPressedMessagePath,
-    numberSaidMessagePath, frameNumberProviderSource.path, usePressedNumberPath, ...numberSaidCode, marketRefusalPath,
-    shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
+    numberSaidMessagePath, frameNumberProviderSource.path, usePressedNumberPath, ...numberNoteCode, marketRefusalPath,
+    shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
     chosenStillTablePath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
     readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, tableRoomCss.path,
     stillPartCssPath, surfaceCss.path]

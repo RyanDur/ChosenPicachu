@@ -4,7 +4,7 @@ import {usePage} from '@page/thePage';
 import {frameHeard, frameHeardChange, useFramedTableTold} from './Frame';
 import {tradesHeldMessage} from './tradesHeldMessage';
 import {tradesAskedMessage} from './tradesAskedMessage';
-import {TheTradesHeld} from './theTradesHeld';
+import {TradesHeldContext} from './tradesHeldContext';
 
 export const FrameTradesProvider: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
@@ -22,5 +22,5 @@ export const FrameTradesProvider: FC<PropsWithChildren> = ({children}) => {
     return () => page.removeEventListener('message', hearing);
   }).orElse(() => undefined), [load, page, dispatch]);
 
-  return <TheTradesHeld value={frameHeard.tradesIn(heard)}>{children}</TheTradesHeld>;
+  return <TradesHeldContext value={frameHeard.tradesIn(heard)}>{children}</TradesHeldContext>;
 };

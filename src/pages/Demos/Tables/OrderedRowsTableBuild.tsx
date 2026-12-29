@@ -4,11 +4,11 @@ import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {OrderedRowsTable} from './Builds/OrderedRowsTable';
 import {orderedRowsFrame} from './Builds/OrderedRowsTable/Vanilla';
-import {FrameReady, HearsTheFrame, TableFrameSource, FramePending} from './Frame';
+import {FrameReady, FrameHeardProvider, TableFrameSource, FramePending} from './Frame';
 import {TableFrame} from './Frame/TableFrame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
-import {TheReadersChoices} from './theReadersChoices';
+import {ReaderChoicesContext} from './readerChoicesContext';
 import {useReadersChoices} from './useReadersChoices';
 import {useOrderedBy} from './useOrderedBy';
 import {useRowOrder} from './useRowOrder';
@@ -23,14 +23,14 @@ export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   return <>
     {dials.world(useControls().world, {
       react: () => <OrderedRowsTable>{children}</OrderedRowsTable>,
-      vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={orderedRowsFrame}>
-        <HearsTheFrame>
+      vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={orderedRowsFrame}>
+        <FrameHeardProvider>
           <TableFrame>
             <FramePending><OrderedRowsTable>{children}</OrderedRowsTable></FramePending>
             <FrameReady>{children}</FrameReady>
           </TableFrame>
-        </HearsTheFrame>
-      </TableFrameSource></TheReadersChoices>
+        </FrameHeardProvider>
+      </TableFrameSource></ReaderChoicesContext>
     })}
     <Explainer>
       The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per

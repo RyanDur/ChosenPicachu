@@ -3,10 +3,10 @@ import {maybe, not} from '@ryandur/sand';
 import {usePage} from '@page/thePage';
 import {frameHeard, frameHeardChange, useFramedTableTold} from './Frame';
 import {numberPressedMessage} from './numberPressedMessage';
-import {NumberSaid} from './NumberSaid';
+import {NumberNote} from './NumberNote';
 import {numberSaidMessage} from './numberSaidMessage';
 import {PressedNumber, pressedNumber} from './pressedNumber';
-import {TheWordsSaid} from './theWordsSaid';
+import {WordsSaidContext} from './wordsSaidContext';
 import {usePressedNumber} from './usePressedNumber';
 import {wordsSaid} from './wordsSaid';
 
@@ -47,6 +47,6 @@ export const FrameNumberProvider: FC<PropsWithChildren> = ({children}) => {
 
   return <>
     {children}
-    <TheWordsSaid value={wordsSaid.of(frameHeard.saidIn(heard))}><NumberSaid/></TheWordsSaid>
+    <WordsSaidContext value={wordsSaid.of(frameHeard.saidIn(heard))}><NumberNote/></WordsSaidContext>
   </>;
 };

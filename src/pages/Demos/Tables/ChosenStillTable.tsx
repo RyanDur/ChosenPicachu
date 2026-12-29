@@ -2,10 +2,10 @@ import {FC, useMemo} from 'react';
 import {some} from '@ryandur/sand';
 import {useControls} from '../Controls';
 import {StillTableBuild} from './StillTableBuild';
-import {TheReadersChoices} from './theReadersChoices';
+import {ReaderChoicesContext} from './readerChoicesContext';
 
 export const ChosenStillTable: FC = () => {
   const {widths, numbers} = useControls();
   const readerChoices = useMemo(() => some({widths, numbers}), [widths, numbers]);
-  return <TheReadersChoices value={readerChoices}><StillTableBuild/></TheReadersChoices>;
+  return <ReaderChoicesContext value={readerChoices}><StillTableBuild/></ReaderChoicesContext>;
 };

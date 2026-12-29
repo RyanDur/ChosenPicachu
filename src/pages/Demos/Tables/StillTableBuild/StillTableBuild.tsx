@@ -3,16 +3,16 @@ import {useControls} from '../../Controls';
 import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from '../Builds/StillTable';
 import {marketRefusal} from '../Builds';
 import {stillTableFrame} from '../Builds/StillTable/Vanilla';
-import {HearsTheFrame, TableFrameSource, FramePending} from '../Frame';
+import {FrameHeardProvider, TableFrameSource, FramePending} from '../Frame';
 import {TableFrame} from '../Frame/TableFrame';
 import {useMarketSnapshot} from './useMarketSnapshot';
 import {useChosenForTheTable} from '../useChosenForTheTable';
 import {dials} from '../../ReaderSettings';
-import {NumberSaid} from '../NumberSaid';
+import {NumberNote} from '../NumberNote';
 import {FrameNumberProvider} from '../FrameNumberProvider';
 import {pressedNumber} from '../pressedNumber';
 import {TableWindow} from '../TableWindow';
-import {TheWordsSaid} from '../theWordsSaid';
+import {WordsSaidContext} from '../wordsSaidContext';
 import {usePressedNumber} from '../usePressedNumber';
 import {wordsSaid} from '../wordsSaid';
 
@@ -26,7 +26,7 @@ const Refusal: FC = () =>
 const SaidFromItsRows: FC = () => {
   const {rows} = useTableSnapshot();
   const said = usePressedNumber().pressed.mBind(number => pressedNumber.saidOf(number, rows));
-  return <TheWordsSaid value={wordsSaid.of(said)}><NumberSaid/></TheWordsSaid>;
+  return <WordsSaidContext value={wordsSaid.of(said)}><NumberNote/></WordsSaidContext>;
 };
 
 const ReactStillTable: FC = () => {
@@ -43,12 +43,12 @@ const ReactStillTable: FC = () => {
 export const StillTableBuild: FC = () => dials.world(useControls().world, {
   react: () => <ReactStillTable/>,
   vanilla: () => <TableFrameSource value={stillTableFrame}>
-    <HearsTheFrame>
+    <FrameHeardProvider>
       <TableWindow instruction={pressANumber}>
         <FrameNumberProvider>
           <TableFrame><FramePending><StillTable/></FramePending></TableFrame>
         </FrameNumberProvider>
       </TableWindow>
-    </HearsTheFrame>
+    </FrameHeardProvider>
   </TableFrameSource>
 });

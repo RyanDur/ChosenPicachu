@@ -2,7 +2,7 @@ import {useContext, useMemo} from 'react';
 import {Maybe} from '@ryandur/sand';
 import {NumbersShown} from '../ReaderSettings';
 import {ReaderChoices} from './choicesMessage';
-import {TheReadersChoices} from './theReadersChoices';
+import {ReaderChoicesContext} from './readerChoicesContext';
 
 type ChosenForTheTable = {
   numbersOr: (fallback: NumbersShown) => NumbersShown;
@@ -19,6 +19,6 @@ const chosenForTheTable = (chosen: Maybe<ReaderChoices>): ChosenForTheTable => (
 });
 
 export const useChosenForTheTable = (): ChosenForTheTable => {
-  const chosen = useContext(TheReadersChoices);
+  const chosen = useContext(ReaderChoicesContext);
   return useMemo(() => chosenForTheTable(chosen), [chosen]);
 };
