@@ -510,6 +510,19 @@ describe('signing out of Lichess', () => {
     expect(await newGame.startHere()).toHaveFocus();
   });
 
+  test('should show nobody signed in when the player comes back to a page after another tab signed out', async () => {
+    const browser = signIn.siteBrowser();
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    const {page} = signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+    await signIn.player('Ryan_D');
+    await page.isLeftForAnotherPage();
+    signIn.signsOutInAnotherTab({browser});
+
+    await page.isBackAsItWasLeft();
+
+    expect(await signIn.opener()).toBeVisible();
+  });
+
   test('should take this site’s access to the account away', async () => {
     const taken = signIn.accessTaken();
     await signIn.signsIn();

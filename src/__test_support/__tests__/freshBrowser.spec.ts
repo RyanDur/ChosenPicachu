@@ -104,6 +104,22 @@ describe('a fresh browser', () => {
     expect(heard).toEqual(['theme']);
   });
 
+  test('should tell a page its reader comes back to that it is back, and not what it missed', async () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    const heard = keysHeardBy(page);
+    const back: boolean[] = [];
+    page.addEventListener('pageshow', ({persisted}) => back.push(persisted));
+    await page.isLeftForAnotherPage();
+    browser.tab().localStorage.setItem('theme', 'dark');
+
+    await page.isBackAsItWasLeft();
+    browser.tab().localStorage.setItem('size', 'large');
+
+    await waitFor(() => expect(heard).toEqual(['size']));
+    expect(back).toEqual([true]);
+  });
+
   test('should tell only the tab that moves through its history', async () => {
     const browser = freshBrowser();
     const page = browser.tab();
