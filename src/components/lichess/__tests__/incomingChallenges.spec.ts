@@ -3,7 +3,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {sentChallenges} from '../__test_support/sentChallenges';
 import {ChallengesNews, incomingChallenges} from '../incomingChallenges';
-import {minuteOfRest} from '../minuteOfRest';
+import {minuteOfRest} from '../requestQueue';
 
 const lichess = 'https://lichess.test';
 const aSecond = 1000;

@@ -3,9 +3,8 @@ import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {bodyLines, http, HTTPError} from '@transport';
 import {bearing} from './bearing';
-import {Rest} from './minuteOfRest';
+import {Rest, patience} from './requestQueue';
 import {OpenStreamChange, openStreamChange} from './openStreamChange';
-import {patience} from './patience';
 
 export type WhyBehind = 'busy' | 'silent';
 

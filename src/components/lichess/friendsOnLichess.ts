@@ -4,8 +4,7 @@ import {store} from '@components/store';
 import {bodyLines, decoded, http, HTTPError, jsonText, refusals} from '@transport';
 import {bearing} from './bearing';
 import {lichessIds} from './lichessIds';
-import {patience} from './patience';
-import {Requests} from './requests';
+import {patience, Requests} from './requestQueue';
 import {WhyNotKnown, whyNotKnown} from './whyNotKnown';
 import {Friend, writtenPlayer} from './writtenPlayer';
 

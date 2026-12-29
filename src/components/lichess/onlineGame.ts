@@ -5,8 +5,7 @@ import {Move, Side} from '@components/chess';
 import {Clock} from '@components/chess/clock';
 import {bearing} from './bearing';
 import {lichessClock} from './lichessClock';
-import {patience} from './patience';
-import {Ask, Requests} from './requests';
+import {patience, Ask, Requests} from './requestQueue';
 import {uciMoves} from './uciMoves';
 
 type AsThePlayer = {

@@ -3,9 +3,8 @@ import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {lichessChat} from '../__test_support/lichessChat';
 import {gameChat} from '../gameChat';
-import {minuteOfRest} from '../minuteOfRest';
+import {minuteOfRest, requests} from '../requestQueue';
 import {onlineGame} from '../onlineGame';
-import {requests} from '../requests';
 
 const lichess = 'https://lichess.test';
 const start = `${lichess}/api/challenge/ai`;

@@ -5,8 +5,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {lichessChallenge} from '../__test_support/lichessChallenge';
 import {challenge, ChallengeNews} from '../challenge';
-import {minuteOfRest} from '../minuteOfRest';
-import {requests} from '../requests';
+import {minuteOfRest, requests} from '../requestQueue';
 
 const lichess = 'https://lichess.test';
 

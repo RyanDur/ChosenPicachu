@@ -1,8 +1,7 @@
 import {asyncFailure, asyncSuccess, maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
-import {patience} from './patience';
-import {Requests} from './requests';
+import {patience, Requests} from './requestQueue';
 import {Friend, writtenPlayer} from './writtenPlayer';
 
 export type WhyNotFound = 'busy' | 'silent';

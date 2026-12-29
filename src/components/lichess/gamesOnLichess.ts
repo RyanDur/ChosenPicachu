@@ -9,9 +9,8 @@ import {bearing} from './bearing';
 import {gamesMissingFor, WhyMissing, WhyNotListed} from './gamesMissingFor';
 import {lichessClock} from './lichessClock';
 import {Opponent, opponents, Opponents} from './opponents';
-import {patience} from './patience';
+import {patience, Requests} from './requestQueue';
 import {reportedEnding} from './reportedEnding';
-import {Requests} from './requests';
 
 export type GameOnLichess = Opponents & {readonly id: string; readonly position: Position};
 
