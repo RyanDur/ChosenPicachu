@@ -1,9 +1,9 @@
 import {Maybe, has, nothing, some} from '@ryandur/sand';
 import {actions, reducers, store} from '@components/store';
-import type {Paints} from '@page';
 import {Trade} from './coinbase';
 import {liveTrades} from './liveTrades';
 import {MarketAction, marketActions} from './marketActions';
+import type {Paints} from './paints';
 
 type Dispatch = (action: MarketAction) => void;
 

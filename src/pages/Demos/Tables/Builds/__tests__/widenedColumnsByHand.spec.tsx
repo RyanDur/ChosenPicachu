@@ -7,7 +7,7 @@ import {Column} from '@components/DragSortableTable';
 import {DragSortable, useDragSortable} from '@components/DragSortableTable/arranging';
 import {feedIsSubscribed, broadcast, Feed, listeningFeed, tradeFrameWith} from '@components/market/__test_support';
 import {tabbing} from '@__test_support/tabbing';
-import {Trading} from '@components/market/Trading';
+import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
 import {liveTable} from '../__test_support/table';
 import {WidenedColumnsTable} from '../WidenedColumnsTable';
@@ -26,7 +26,7 @@ const startingTrades = [
 
 const seat = async (): Promise<void> => {
   tradeHistoryKeepsQuiet();
-  render(<TestApp at="/"><Trading><WidenedColumnsTable/></Trading></TestApp>);
+  render(<TestApp at="/"><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
   await aggregations.arrived();
 };
 
@@ -35,7 +35,7 @@ const tradesInThisMinute = async (count: string): Promise<void> =>
 
 const seatTraded = async (): Promise<Feed> => {
   const feed = await listeningFeed();
-  render(<TestApp at="/" feed={feed}><Trading><WidenedColumnsTable/></Trading></TestApp>);
+  render(<TestApp at="/" feed={feed}><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
   await feedIsSubscribed(feed);
   await aggregations.arrived();
   broadcast(feed, startingTrades);

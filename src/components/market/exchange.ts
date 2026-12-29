@@ -1,11 +1,11 @@
 import {Maybe, has, maybe, streaming} from '@ryandur/sand';
 import {actions, reducers, store} from '@components/store';
 import {unions} from '@components/unions';
-import type {Paints} from '@page';
 import {HTTPError} from '@transport';
 import {coinbase} from './coinbase';
 import {coinbaseHistory} from './coinbaseHistory';
 import {batchedPerFrame} from './frameBatch';
+import type {Paints} from './paints';
 import {Period} from './period';
 import {recentTrades} from './recentTrades';
 import {MarketAction, marketActions} from './marketActions';

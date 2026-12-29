@@ -30,6 +30,7 @@ import stillSnapshotPath from './Builds/StillTable/snapshot.ts?path';
 import tableSnapshotPath from './Builds/StillTable/tableSnapshot.ts?path';
 import useTableSnapshotPath from './Builds/StillTable/useTableSnapshot.ts?path';
 import inItsWorldPath from './LiveTableInItsWorld.tsx?path';
+import liveMarketPath from '../LiveMarket.tsx?path';
 import tradesHeldByTheStorePath from './TradesHeldByTheStore.tsx?path';
 import tradesHeldByTheFramePath from './TradesHeldByTheFrame.tsx?path';
 import theTradesHeldPath from './theTradesHeld.ts?path';
@@ -198,8 +199,11 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceNote when="Runs when the page arrives, and again each time the state changes.">How React follows the
         store. <code className="monospaced">Trading</code> is a <Term word="provider">provider</Term>. It gets the store
         from <code className="monospaced">useExchange</code>, a <Term word="hook">hook</Term> that builds it once, with
-        the exchange as its middleware. The hook asks for the feed once React has taken over the page that was built
-        ahead of time. A trade that arrived any sooner would make React start that first draw again. <code
+        the exchange as its middleware. The page hands both of them <code className="monospaced">needs</code>: the
+        addresses of the live feed and of the past trades, the product to follow, the browser’s calls for the next
+        paint, and a function that tells the reader about trouble. The hook asks for the feed once React has
+        taken over the page that was built ahead of time. A trade that arrived any sooner would make React
+        start that first draw again. <code
         className="monospaced">useSyncExternalStore</code> is React’s own hook for
         reading a store kept outside React. It subscribes to the store, and draws <code
         className="monospaced">Trading</code> again each time the state changes. Its last argument is the state React
@@ -266,8 +270,8 @@ const tradePathCode = [tradePathComponentPath, tradePathSaidPath];
 const workingCode: Record<World, readonly string[]> = {
   react: [inItsWorldPath, tradesHeldByTheStorePath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
     ...tradePathCode, tradesHeldSaidPath,
-    directionWordPath, useTableSnapshotPath, tableSnapshotPath, tradingSource.path, useExchangePath,
-    marketContextPath, liveSnapshotSource.path, marketReadPath,
+    directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveMarketPath, tradingSource.path,
+    useExchangePath, marketContextPath, liveSnapshotSource.path, marketReadPath,
     stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
     tradePathCssPath, surfaceCss.path],
   vanilla: [inItsWorldPath, tradesHeldByTheFramePath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,

@@ -1,14 +1,18 @@
 import {useEffect, useState} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {bannerChange, useBannerDispatch} from '@banners';
-import {useEnvironment} from '@environment';
-import {usePagePaints} from '@page';
 import {trouble} from '@transport';
 import {unions} from '@components/unions';
-import {exchange, FeedTrouble} from '../exchange';
+import {Exchange, exchange, FeedTrouble} from '../exchange';
 import {marketActions} from '../marketActions';
 import {MarketStore, marketStore} from '../marketStore';
+import type {Paints} from '../paints';
+
+export type TradingNeeds = {
+  readonly exchange: Exchange;
+  readonly paints: Paints;
+  readonly onTrouble: (sentence: string) => void;
+};
 
 const said = (feedTrouble: FeedTrouble): string => unions.caseOf(feedTrouble, {
   handshakeRefused: (): string => 'the live feed refused the handshake',
@@ -17,12 +21,9 @@ const said = (feedTrouble: FeedTrouble): string => unions.caseOf(feedTrouble, {
   candlesRefused: ({cause}): string => trouble.with('the candle history')(cause)
 });
 
-export const useExchange = (): MarketStore => {
-  const environment = useEnvironment();
-  const paints = usePagePaints();
-  const dispatchBanner = useBannerDispatch();
+export const useExchange = (needs: TradingNeeds): MarketStore => {
   const [store] = useState(() =>
-    marketStore(exchange(environment, paints, trouble => dispatchBanner(bannerChange.raised(said(trouble))))));
+    marketStore(exchange(needs.exchange, needs.paints, feedTrouble => needs.onTrouble(said(feedTrouble)))));
 
   // a trade that arrives while React takes the page over makes it start that draw again
   const hydrated = useHydrated();
