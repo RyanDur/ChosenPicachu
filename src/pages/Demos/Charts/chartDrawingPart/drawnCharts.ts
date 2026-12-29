@@ -1,5 +1,4 @@
-import {ChartKind} from '../../readerSettings';
-import {chartKinds, Need} from '../chartKinds';
+import {ChartKind, chartKinds, Need} from '../chartKinds';
 import {chartsBook} from '../chartsBook';
 
 type DrawnChart = {

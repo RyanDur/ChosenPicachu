@@ -1,5 +1,5 @@
 import {actions, reducers} from '@components/store';
-import type {ChartKind} from '../../readerSettings';
+import type {ChartKind} from '../chartKinds';
 
 export type HandedOnBy = 'key' | 'press';
 

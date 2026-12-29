@@ -4,7 +4,7 @@ import {CandlesFigure, ChartDrawingsContext, LineFigure, PieFigure, PressureFigu
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {ResultLine, ResultNote} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../../chartsBook';
-import {useChosenChart} from './useChosenChart';
+import {useChosenChart} from '../../useChosenChart';
 import {theBuckets} from './theBuckets';
 import {BucketsListing} from './BucketsListing';
 

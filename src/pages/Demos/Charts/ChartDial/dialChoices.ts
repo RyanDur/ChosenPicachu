@@ -1,4 +1,4 @@
-import {ChartKind, inOrder} from '../../readerSettings';
+import {ChartKind, chartKinds} from '../chartKinds';
 
 const chartWords: Record<ChartKind, string> = {
   price: 'the price line',
@@ -8,5 +8,5 @@ const chartWords: Record<ChartKind, string> = {
 };
 
 export const dialChoices = {
-  builds: inOrder.chartKinds.map(value => ({words: chartWords[value], value}))
+  builds: chartKinds.all.map(value => ({words: chartWords[value], value}))
 } as const;

@@ -16,7 +16,6 @@ export type Widths = 'sized' | 'dealt';
 export type NumbersShown = 'market' | 'set-1' | 'set-2' | 'set-3';
 export type Position = typeof inOrder.positions[number];
 export type ParentPosition = typeof inOrder.parentPositions[number];
-export type ChartKind = typeof inOrder.chartKinds[number];
 
 export type Address = {
   'demos-world': World;
@@ -26,7 +25,6 @@ export type Address = {
   'demos-stack': Stack;
   'demos-wears': Worn;
   'demos-parts': PartsShown;
-  'demos-builds': ChartKind;
   'demos-second-position': Position;
   'demos-parent-position': ParentPosition;
   'demos-connection': Connection;
@@ -45,7 +43,6 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-stack': schema.literalUnion('down', 'up', 'left', 'right'),
   'demos-wears': schema.literalUnion(...inOrder.worn),
   'demos-parts': schema.literalUnion('shown', 'hidden'),
-  'demos-builds': schema.literalUnion(...inOrder.chartKinds),
   'demos-second-position': schema.literalUnion(...inOrder.positions),
   'demos-parent-position': schema.literalUnion(...inOrder.parentPositions),
   'demos-connection': schema.literalUnion('open', 'closed'),

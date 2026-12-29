@@ -3,7 +3,8 @@ import {maybe} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Period} from '@components/market';
 import {desk} from './desk';
-import {ChartKind, readerSettings} from '../readerSettings';
+import {readerSettings} from '../readerSettings';
+import {ChartKind} from './chartKinds';
 
 export const useDesk = () => {
   const {[readerSettings.deskParam]: charts = desk.unwritten, keep} =

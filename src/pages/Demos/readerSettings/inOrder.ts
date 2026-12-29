@@ -2,6 +2,5 @@ export const inOrder = {
   raisedCards: ['none', 'first', 'second', 'third'],
   worn: ['nothing', 'z-index', 'opacity', 'transform', 'isolation'],
   positions: ['static', 'relative', 'absolute', 'fixed', 'sticky'],
-  parentPositions: ['positioned', 'not-positioned'],
-  chartKinds: ['price', 'candles', 'pressure', 'pie']
+  parentPositions: ['positioned', 'not-positioned']
 } as const;

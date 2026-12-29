@@ -5,7 +5,7 @@ import {AnnotatedListing, PieceNote} from '../../../tutorial/AnnotatedListing';
 import lineFigureSource from '../../chartDrawingPart/LineFigure.tsx?sample';
 import barSource from '../../Bar.tsx?sample';
 import pieWedgesSource from '../../Pie/PieWedges/PieWedges.tsx?sample';
-import {useChosenChart} from './useChosenChart';
+import {useChosenChart} from '../../useChosenChart';
 import {ClassGloss} from '@pages/Demos/Accordions';
 
 const writtenOnEveryTrade = 'Written again on every trade.';
