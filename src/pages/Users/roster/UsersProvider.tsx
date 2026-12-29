@@ -9,7 +9,7 @@ import {syncing} from './syncing';
 import {usersActions} from './usersActions';
 import {usersSlice} from './usersSlice';
 import {usersStore} from './usersStore';
-import {usersContexts} from './usersContexts';
+import {UsersContext} from './usersContext';
 import {useAddingPlaces} from './useAddingPlaces';
 
 export const UsersProvider: FC<PropsWithChildren> = ({children}) => {
@@ -44,7 +44,7 @@ export const UsersProvider: FC<PropsWithChildren> = ({children}) => {
     };
   }, [store, dispatchBanner, workers]);
 
-  return <usersContexts.State.Provider value={{state, dispatch: store.dispatch}}>
+  return <UsersContext.Provider value={{state, dispatch: store.dispatch}}>
     {children}
-  </usersContexts.State.Provider>;
+  </UsersContext.Provider>;
 };

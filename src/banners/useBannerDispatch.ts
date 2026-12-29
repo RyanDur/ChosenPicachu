@@ -1,5 +1,5 @@
 import {Dispatch, useContext} from 'react';
 import {BannerChange} from './bannerChange';
-import {newsContexts} from './newsContexts';
+import {BannerDispatchContext} from './bannerDispatchContext';
 
-export const useBannerDispatch = (): Dispatch<BannerChange> => useContext(newsContexts.Raising);
+export const useBannerDispatch = (): Dispatch<BannerChange> => useContext(BannerDispatchContext);

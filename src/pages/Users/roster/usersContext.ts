@@ -2,11 +2,9 @@ import {Dispatch, createContext} from 'react';
 import {UsersAction} from './usersActions';
 import {UsersState, usersSlice} from './usersSlice';
 
-type UsersContext = {
+type HeldUsers = {
   readonly state: UsersState;
   readonly dispatch: Dispatch<UsersAction>;
 };
 
-export const usersContexts = {
-  State: createContext<UsersContext>({state: usersSlice.initial, dispatch: () => undefined})
-};
+export const UsersContext = createContext<HeldUsers>({state: usersSlice.initial, dispatch: () => undefined});

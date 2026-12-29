@@ -4,7 +4,7 @@ import {useDecodedSearchParams} from '@navigation/searchParams';
 import {addressNumbers} from './addressNumbers';
 import {museumReply, museumParam} from '@pages/Gallery/museums';
 import {opening} from '@pages/Gallery/opening';
-import {Wall} from './wall';
+import {WallContext} from './wallContext';
 
 const address = {
   'gallery-page': addressNumbers.page,
@@ -15,7 +15,7 @@ const address = {
 const firstShown = {'gallery-page': opening.page, 'gallery-size': opening.size};
 
 export const useGallery = () => {
-  const {wall, dispatch} = useContext(Wall);
+  const {wall, dispatch} = useContext(WallContext);
   return {
     ...useDecodedSearchParams(address, firstShown),
     wall,

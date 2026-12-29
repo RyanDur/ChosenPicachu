@@ -6,4 +6,4 @@ type Wall = {
   dispatch: Dispatch<ReplyChange<AllArt>>;
 };
 
-export const Wall = createContext<Wall>({wall: museumReply.initial, dispatch: () => undefined});
+export const WallContext = createContext<Wall>({wall: museumReply.initial, dispatch: () => undefined});

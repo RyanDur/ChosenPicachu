@@ -1,2 +1,2 @@
-export {ArtPieceContext} from './ArtPieceContext';
-export {useArtPiece} from './useArtPiece';
+export {EaselProvider} from './EaselProvider';
+export {useEasel} from './useEasel';

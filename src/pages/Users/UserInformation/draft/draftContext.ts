@@ -2,11 +2,11 @@ import {Dispatch, createContext} from 'react';
 import {DraftAction} from './draftActions';
 import {Draft, drafts} from './drafts';
 
-type DraftContext = {
+type HeldDraft = {
   readonly draft: Draft;
   readonly dispatch: Dispatch<DraftAction>;
 };
 
-export const draftContexts = {
-  State: createContext<DraftContext>({draft: drafts.of(drafts.newUser('')), dispatch: () => undefined})
-};
+export const DraftContext = createContext<HeldDraft>({
+  draft: drafts.of(drafts.newUser('')), dispatch: () => undefined
+});

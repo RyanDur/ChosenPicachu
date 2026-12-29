@@ -6,4 +6,4 @@ type Easel = {
   dispatch: Dispatch<ReplyChange<Art>>;
 };
 
-export const Easel = createContext<Easel>({easel: museumReply.initial, dispatch: () => undefined});
+export const EaselContext = createContext<Easel>({easel: museumReply.initial, dispatch: () => undefined});

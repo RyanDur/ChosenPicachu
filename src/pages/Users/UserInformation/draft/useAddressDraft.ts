@@ -1,7 +1,7 @@
 import {useContext} from 'react';
 import {Address} from '../../profile';
 import {AddressName, draftActions} from './draftActions';
-import {draftContexts} from './draftContexts';
+import {DraftContext} from './draftContext';
 import {drafts} from './drafts';
 
 type AddressDraft = {
@@ -11,7 +11,7 @@ type AddressDraft = {
 };
 
 export const useAddressDraft = (name: AddressName): AddressDraft => {
-  const {draft, dispatch} = useContext(draftContexts.State);
+  const {draft, dispatch} = useContext(DraftContext);
   return {
     address: drafts.addressFor(draft, name),
     followsHome: drafts.followsHome(draft, name),

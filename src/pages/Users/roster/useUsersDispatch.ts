@@ -1,5 +1,5 @@
 import {Dispatch, useContext} from 'react';
 import {UsersAction} from './usersActions';
-import {usersContexts} from './usersContexts';
+import {UsersContext} from './usersContext';
 
-export const useUsersDispatch = (): Dispatch<UsersAction> => useContext(usersContexts.State).dispatch;
+export const useUsersDispatch = (): Dispatch<UsersAction> => useContext(UsersContext).dispatch;
