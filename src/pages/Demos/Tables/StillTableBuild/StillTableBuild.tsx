@@ -9,7 +9,7 @@ import {useMarketSnapshot} from './useMarketSnapshot';
 import {useChosenForTheTable} from '../useChosenForTheTable';
 import {worldBuild} from '../world';
 import {NumberNote} from '../NumberNote';
-import {FrameNumberProvider} from '../FrameNumberProvider';
+import {FrameNumberNote} from '../FrameNumberNote';
 import {pressedNumber} from '../pressedNumber';
 import {TableFigure} from '../TableFigure';
 import {WordsSaidContext} from '../wordsSaidContext';
@@ -45,9 +45,8 @@ export const StillTableBuild: FC = () => worldBuild.of(useControls().world, {
   vanilla: () => <FrameSourceContext value={stillTableFrame}>
     <FrameHeardProvider>
       <TableFigure instruction={pressANumber}>
-        <FrameNumberProvider>
-          <TableFrame><PendingFrameGate><StillTable/></PendingFrameGate></TableFrame>
-        </FrameNumberProvider>
+        <TableFrame><PendingFrameGate><StillTable/></PendingFrameGate></TableFrame>
+        <FrameNumberNote/>
       </TableFigure>
     </FrameHeardProvider>
   </FrameSourceContext>

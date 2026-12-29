@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useEffect, useEffectEvent} from 'react';
+import {FC, useEffect, useEffectEvent} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {usePage} from '@page/thePage';
 import {frameHeard, frameHeardChange, useFrameHeard} from './frame';
@@ -10,7 +10,7 @@ import {WordsSaidContext} from './wordsSaidContext';
 import {usePressedNumber} from './usePressedNumber';
 import {wordsSaid} from './wordsSaid';
 
-export const FrameNumberProvider: FC<PropsWithChildren> = ({children}) => {
+export const FrameNumberNote: FC = () => {
   const page = usePage();
   const {heard, dispatch} = useFrameHeard();
   const {pressed, inTheAddress, press} = usePressedNumber();
@@ -45,8 +45,5 @@ export const FrameNumberProvider: FC<PropsWithChildren> = ({children}) => {
     maybe(load).map(({framed}) => tellTheFrame(framed));
   }, [load, pressed]);
 
-  return <>
-    {children}
-    <WordsSaidContext value={wordsSaid.of(frameHeard.saidIn(heard))}><NumberNote/></WordsSaidContext>
-  </>;
+  return <WordsSaidContext value={wordsSaid.of(frameHeard.saidIn(heard))}><NumberNote/></WordsSaidContext>;
 };
