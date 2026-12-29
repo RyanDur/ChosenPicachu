@@ -21,11 +21,8 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {useTutorialOnThePage} from './useTutorialOnThePage';
 import {WorldDial} from '../WorldDial';
 import {Exhibit} from '../../Exhibit';
-import {TableNotes} from '../TableNotes';
+import {TableNotes, WidenedTableNotes, RowsNotes, MovedRowsNotes} from './tableNotes';
 import {WidenedColumnsTableBuild} from '../WidenedColumnsTableBuild';
-import {WidenedTableNotes} from '../WidenedTableNotes';
-import {RowsNotes} from '../RowsNotes';
-import {MovedRowsNotes} from '../MovedRowsNotes';
 import {TableFigure} from '../TableFigure';
 
 const recipes: Record<Tutorial, FC> = {

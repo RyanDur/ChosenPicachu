@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import {ResultNote} from '../Exhibit';
-import {rowsTold} from './rowsTold';
+import {ResultNote} from '../../../Exhibit';
+import {rowsTold} from '../../rowsTold';
 import {useRowsTold} from './useRowsTold';
 
 export const RowOrderNote: FC = () =>

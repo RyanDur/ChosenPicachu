@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import {ResultNote} from '../Exhibit';
-import {toldByTheTable} from './toldByTheTable';
+import {ResultNote} from '../../../Exhibit';
+import {toldByTheTable} from '../../toldByTheTable';
 import {useTableTold} from './useTableTold';
 
 export const ColumnSharesNote: FC = () =>

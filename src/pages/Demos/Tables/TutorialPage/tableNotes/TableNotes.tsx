@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {useTableTold} from './useTableTold';
-import {ResultNote} from '../Exhibit';
+import {ResultNote} from '../../../Exhibit';
 import {arrangementLabel} from './arrangementLabel';
 import {ColumnGrabNote} from './ColumnGrabNote';
 import {MoveReportNote} from './MoveReportNote';
