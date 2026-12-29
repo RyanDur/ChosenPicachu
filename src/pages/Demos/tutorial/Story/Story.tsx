@@ -11,8 +11,8 @@ export const Story: FC<Told> = ({titleId, can, soThat, children}) =>
       <StepCountProvider>
         <summary className="fold-bar sub-title-glyph-before">
           <hgroup className="story raised-card">
-            <h3 className="can paragraph bold pretty-wrapped" id={titleId}>{can}</h3>
-            <p className="so-that paragraph quietly-said pretty-wrapped">so that {soThat}</p>
+            <h3 className="paragraph bold pretty-wrapped" id={titleId}>{can}</h3>
+            <p className="paragraph quietly-said pretty-wrapped">so that {soThat}</p>
             <StepTally/>
           </hgroup>
         </summary>

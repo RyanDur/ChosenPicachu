@@ -10,36 +10,7 @@
   gap: var(--base-x-3);
   justify-items: start;
 
-  .build-steps {
-    justify-self: stretch;
-  }
-
   .verdict {
     margin: 0;
-  }
-
-  .story.walked-through {
-    justify-self: stretch;
-    margin: 0;
-    padding: var(--base-x-2);
-    display: grid;
-    gap: var(--base);
-
-    .can {
-      margin: 0;
-      text-wrap: pretty;
-    }
-
-    .so-that {
-      margin: 0;
-      text-wrap: pretty;
-    }
-  }
-
-  .confirmation {
-    margin: 0;
-    padding-inline-start: var(--base-x-2_5);
-    display: grid;
-    gap: var(--base-x-0_5);
   }
 }

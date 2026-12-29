@@ -1,0 +1,12 @@
+.walked-through {
+  justify-self: stretch;
+  padding: var(--base-x-2);
+  display: grid;
+  gap: var(--base);
+}
+
+.confirmation {
+  padding-inline-start: var(--base-x-2_5);
+  display: grid;
+  gap: var(--base-x-0_5);
+}

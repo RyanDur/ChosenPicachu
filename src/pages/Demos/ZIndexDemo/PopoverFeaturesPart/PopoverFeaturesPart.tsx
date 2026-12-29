@@ -1,13 +1,13 @@
 import {FC} from 'react';
 import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
-import {BannerPlacementExhibit} from './BannerPlacementExhibit';
-import {BannerButton} from './BannerButton';
-import {AnchoredMenuExhibit} from './AnchoredMenuExhibit';
-import {TopLayerRecipe} from './TopLayerRecipe';
-import {BannerStackRecipe} from './BannerStackRecipe';
-import '../StorySteps.css';
-import '../Tutorials.css';
+import {BannerPlacementExhibit} from '../BannerPlacementExhibit';
+import {BannerButton} from '../BannerButton';
+import {AnchoredMenuExhibit} from '../AnchoredMenuExhibit';
+import {TopLayerRecipe} from '../TopLayerRecipe';
+import {BannerStackRecipe} from '../BannerStackRecipe';
+import '../../StorySteps.css';
+import './PopoverFeaturesPart.css';
 
 export const PopoverFeaturesPart: FC = () => <>
   <AnchoredMenuExhibit/>
@@ -31,9 +31,9 @@ export const PopoverFeaturesPart: FC = () => <>
     and why. The conversation settles what the card leaves open. The confirmation says what a reader meets when the
     story is done. Here is the banner’s, walked through once.
   </p>
-  <p className="story walked-through raised-card">
-    <span className="can paragraph bold">As a reader who missed the news, I want the banner to raise
-      it,</span> <span className="so-that paragraph quietly-said">so that I do not go looking.</span>
+  <p className="walked-through raised-card">
+    <span className="paragraph bold pretty-wrapped">As a reader who missed the news, I want the banner to raise
+      it,</span> <span className="paragraph quietly-said pretty-wrapped">so that I do not go looking.</span>
   </p>
   <p className="paragraph pretty-wrapped">
     The user’s words above settled two things. ‘Tell me’ means the banner speaks up on its own: it is an alert, so a
