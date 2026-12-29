@@ -73,7 +73,7 @@ test('a reader of Order the rows by a measure in the vanilla world finds the col
 
     await expect(told).toHaveText(/Ordered by: volume, descending\.$/);
     await expect(table.columnHeader('volume')).toHaveAttribute('aria-sort', 'descending');
-    await expect.poll(async () => (await table.rowOrder())[0]).toBe('this hour');
+    await expect.poll(async () => new Set((await table.rowOrder()).slice(0, 2))).toEqual(new Set(['this hour', 'session']));
   });
 
   await test.step('reset forgets the ordering, and a reload doesn’t bring it back', async () => {

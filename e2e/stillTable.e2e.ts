@@ -35,6 +35,7 @@ test('a reader of the still table in Vanilla keeps the numbers and the pressed c
     await anotherWindow(page).tells(vanilla.shown, {widths: 'dealt', numbers: 'set-3'});
 
     await expect.soft(vanilla.thisHour).toHaveText(theSecondSet);
+    await expect.soft(vanilla.whatAScreenReaderSays).toHaveText(vwapInTheSecondSet);
   });
 
   await test.step('the frame is reloaded', async () => {

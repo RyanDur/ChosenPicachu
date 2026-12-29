@@ -23,7 +23,7 @@ for (const stage of tableWorlds.stages) {
     });
 
     // only Chromium's DevTools protocol moves a pointer whose button was let go elsewhere
-    await test.step('a column whose button is let go outside the page lands where it was', async () => {
+    await test.step('a column whose button is let go outside the page lands where it was carried', async () => {
       await trades.listenToTheMoveReport();
       const hold = await trades.holdColumn('buys');
       await hold.carryTo(trades.columnHeader('vwap'));

@@ -2,7 +2,6 @@ import {expect, Locator} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {tableWorlds} from './__test_support';
 
-const asDealt = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
 const untraded = ['lookback', 'trades', 'buys', 'sells', 'volume'];
 
 type Shares = Readonly<Record<string, number>>;
@@ -18,9 +17,6 @@ const untradedMoved = (before: Shares, after: Shares): number =>
 
 const sharesLabel = 'The shares the table holds: ';
 
-const everyShareAddingUp = new RegExp(
-  `^${sharesLabel}${asDealt.map(name => `${name} \\d+(\\.\\d{1,2})?%`).join(', ')}\\. They add up to 100%\\.$`);
-
 const sharesIn = async (line: Locator): Promise<Shares> =>
   Object.fromEntries(String(await line.textContent()).replace(sharesLabel, '').replace(/\. They add up to \d+%\.$/, '').split(', ')
     .map(namedShare => namedShare.split(' '))
@@ -31,7 +27,7 @@ test.describe('the shares the table holds, in vanilla', {tag: ['@desktop', '@fir
     const table = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
     const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
     await table.dragEdge('vwap', {by: 20, moves: 5});
-    await expect(shares).toHaveText(everyShareAddingUp);
+    await expect(shares).toHaveText(tableWorlds.everyShareAddingUp);
     const before = await sharesIn(shares);
 
     await table.dragEdge('vwap', {by: 40, moves: 5});

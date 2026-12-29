@@ -17,6 +17,7 @@ for (const stage of tableWorlds.stages) {
     await test.step('a finger pressed on a column’s name carries it, and Back brings it home', async () => {
       await table.fingerDragColumn('trades', {by: 240});
       await expect.poll(async () => (await table.columnOrder()).indexOf('trades')).toBeGreaterThan(1);
+      await expect(page).toHaveURL(/[?&]demos-columns=/);
 
       await page.goBack();
       await columnHeaders.inOrder(stage.holder(page), ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
@@ -46,7 +47,9 @@ for (const stage of tableWorlds.stages) {
     });
 
     await test.step('buys stops at the room its sort control needs', async () => {
+      const before = await table.announcedShare('buys');
       await table.dragEdge('buys', {by: -400, moves: 20});
+      await expect.poll(() => table.announcedShare('buys')).toBeLessThan(before);
       const stopped = await table.announcedShare('buys');
       await table.dragEdge('buys', {by: -400, moves: 20});
       await expect.poll(() => table.announcedShare('buys')).toBe(stopped);
@@ -79,7 +82,7 @@ test('a finger, in react, moves a row by the far side of its grip once the phone
   await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
 });
 
-test('a finger, in react, widens a column from just off its edge, and resizes another after a column move took the header it held', {tag: '@iPhone'}, async ({page}) => {
+test('in react on an upright phone, a press just off a column’s edge widens it, and a new finger resizes another column after a move took the header the first one held', {tag: '@iPhone'}, async ({page}) => {
   const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
 
   await test.step('a press just off the edge widens the column, and narrows its neighbor', async () => {

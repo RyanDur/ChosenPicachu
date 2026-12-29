@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {arrivalPatience, columnHeaders, tableWorlds} from './__test_support';
+import {arrivalPatience, columnHeaders, scrolling, tableWorlds} from './__test_support';
 
 test('the first and last columns hold their posts, in vanilla', async ({page}) => {
   const trades = await tableWorlds.opened(page, tableWorlds.resizePartInVanilla);
@@ -39,11 +39,12 @@ for (const stage of tableWorlds.stages) {
       await expect.poll(() => table.drawnWidth('sells')).toBeLessThan(neighborWidth);
     });
 
-    await test.step('the mouse passes over the handle, and no column resizes', async () => {
+    await test.step('the mouse passes over the handle, and its column stays as wide as it was', async () => {
       await movedWhileItsHandleIsHeld('ArrowLeft', asDealt);
       const before = await table.announcedShare('trades');
 
       await table.hoverAcrossHandle('trades', 60);
+      await scrolling.twoFramesLater(page);
 
       await expect(table.resizeHandle('trades')).toHaveAccessibleName(`resize trades, ${before}%`);
     });
