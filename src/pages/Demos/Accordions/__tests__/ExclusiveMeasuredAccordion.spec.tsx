@@ -1,11 +1,11 @@
 import {render} from '@testing-library/react';
 import {ExclusiveMeasuredAccordion} from '../ExclusiveMeasuredAccordion';
-import {accordionFolds, foldTextUnder, regionNamed} from '../__test_support/accordionFolds';
+import {accordionFolds} from '../__test_support/accordionFolds';
 
 const folds = [{heading: 'Alpha', story: 'the first fold'}, {heading: 'Beta', story: 'the second fold'}];
 
 describe('the measured accordion using a radio group', () => {
-  const accordion = accordionFolds('radio');
+  const accordion = accordionFolds.of('radio');
 
   test('should start on the Close bar, with no fold’s radio checked', () => {
     render(<ExclusiveMeasuredAccordion folds={folds}/>);
@@ -39,7 +39,7 @@ describe('the measured accordion using a radio group', () => {
       <section aria-label="one"><ExclusiveMeasuredAccordion folds={folds}/></section>
       <section aria-label="other"><ExclusiveMeasuredAccordion folds={folds}/></section>
     </>);
-    const [one, other] = ['one', 'other'].map(name => accordionFolds('radio', regionNamed(name)));
+    const [one, other] = ['one', 'other'].map(name => accordionFolds.inside('radio', accordionFolds.region(name)));
     await one.press('Alpha');
 
     await other.press('Beta');
@@ -51,7 +51,7 @@ describe('the measured accordion using a radio group', () => {
   test('should name each fold’s text by its bar in the measured radio build', () => {
     render(<ExclusiveMeasuredAccordion folds={folds}/>);
 
-    expect(foldTextUnder('Alpha')).toHaveTextContent('the first fold');
-    expect(foldTextUnder('Beta')).toHaveTextContent('the second fold');
+    expect(accordionFolds.region('Alpha')).toHaveTextContent('the first fold');
+    expect(accordionFolds.region('Beta')).toHaveTextContent('the second fold');
   });
 });

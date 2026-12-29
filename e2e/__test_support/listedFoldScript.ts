@@ -1,9 +1,10 @@
 import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import type {Locator, Page} from '@playwright/test';
 import {transformWithOxc} from 'vite';
 import {accordions, type Fold} from './accordions';
 
-const listing = 'src/pages/Demos/Accordions/plainFoldScript.ts';
+const listing = fileURLToPath(new URL('../../src/pages/Demos/Accordions/plainFoldScript.ts', import.meta.url));
 
 // Firefox reports the end of a transition for a height set with no slide too, after no time.
 const marksEachSlidesEnd = `document.addEventListener('transitionend', ({target, propertyName, elapsedTime}) => {
@@ -21,7 +22,7 @@ export const listedFoldScript = {
 ${marksEachSlidesEnd}
 ${code}
 });`);
-    await page.goto('demos/accordions/the-measured-height/');
+    await page.goto(accordions.showing('the fold measured by script'));
     const fold = accordions.tab(page).foldOf('the fold measured by script', 0);
     return {...fold, panel: fold.whole.getByRole('region', {includeHidden: true})};
   }

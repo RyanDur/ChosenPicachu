@@ -121,7 +121,7 @@ describe('the parts index', () => {
     expect(explanation.saying(entry, accordionParts.listed('html-alone-heading').says)).toBeInTheDocument();
   });
 
-  test('following a box remembers the fold, and a rule reads it opens its page, with the fold choices carried', async () => {
+  test('should open the page of “A box remembers the fold, and a rule reads it” when a reader follows it, with the fold choices carried', async () => {
     const from = demosAt('accordions', '?demos-fold-type=inclusive&demos-fold-motion=drawer');
     render(<TestApp at={from}/>);
 
@@ -138,7 +138,7 @@ describe('the parts index', () => {
     expect(explanation.saying(entry, accordionPartListings['a-box-remembers-the-fold'].description)).toBeInTheDocument();
   });
 
-  test('following the max-height guess opens its page, with the fold choices carried', async () => {
+  test('should open the page of “The max-height guess” when a reader follows it, with the fold choices carried', async () => {
     const from = demosAt('accordions', '?demos-fold-type=inclusive&demos-fold-motion=drawer');
     render(<TestApp at={from}/>);
 
@@ -155,7 +155,7 @@ describe('the parts index', () => {
     expect(explanation.saying(entry, accordionPartListings['the-max-height-guess'].description)).toBeInTheDocument();
   });
 
-  test('following the measured height opens its page, with the fold choices carried', async () => {
+  test('should open the page of “The measured height” when a reader follows it, with the fold choices carried', async () => {
     const from = demosAt('accordions', '?demos-fold-type=inclusive&demos-fold-motion=drawer');
     render(<TestApp at={from}/>);
 
@@ -172,7 +172,7 @@ describe('the parts index', () => {
     expect(explanation.saying(entry, accordionPartListings['the-measured-height'].description)).toBeInTheDocument();
   });
 
-  test('following what the platform gives now opens its page, with the fold choices carried', async () => {
+  test('should open the page of “What the platform gives now” when a reader follows it, with the fold choices carried', async () => {
     const from = demosAt('accordions', '?demos-fold-type=inclusive&demos-fold-motion=drawer');
     render(<TestApp at={from}/>);
 
@@ -189,7 +189,7 @@ describe('the parts index', () => {
     expect(explanation.saying(entry, accordionPartListings['what-the-platform-gives-now'].description)).toBeInTheDocument();
   });
 
-  test('following how a sliding fold moves opens its page, with the fold choices carried', async () => {
+  test('should open the page of “How a sliding fold moves” when a reader follows it, with the fold choices carried', async () => {
     const from = demosAt('accordions', '?demos-fold-type=inclusive&demos-fold-motion=drawer');
     render(<TestApp at={from}/>);
 
