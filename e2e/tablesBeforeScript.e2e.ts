@@ -28,8 +28,11 @@ test('before its script runs, the part Widen a column gives no grip, handle or c
   await test.step('a drag on the handle resizes the column', async () => {
     await trades.focusHandle('volume');
     const before = await trades.announcedShare('volume');
+    const {width, neighborWidth} = await trades.drawnWidths('volume', 'vwap');
     await trades.dragEdge('volume', {by: 60, moves: 10});
     await expect.poll(() => trades.announcedShare('volume')).toBeGreaterThan(before);
+    await expect.poll(() => trades.drawnWidth('volume')).toBeGreaterThan(width);
+    await expect.poll(() => trades.drawnWidth('vwap')).toBeLessThan(neighborWidth);
   });
 
   await test.step('Tab stops on the column, and an arrow moves it', async () => {
