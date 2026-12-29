@@ -6,7 +6,7 @@ import {liveTrades, marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';
 import {pieShapes} from './pieShapes';
 import {PieWedges} from './PieWedges';
-import {ShapedPie} from './shapedPie';
+import {ShapedPieContext} from './shapedPieContext';
 import '../chart-card.css';
 import './Pie.css';
 import {sideOf} from '../sides';
@@ -25,7 +25,7 @@ export const Pie: FC<PropsWithChildren> = ({children}) => {
       {children}
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <ShapedPie.Provider value={{cut}}><PieWedges/></ShapedPie.Provider>
+      <ShapedPieContext.Provider value={{cut}}><PieWedges/></ShapedPieContext.Provider>
       <ul className="legend caption">
         {cut.map((wedge, seat) =>
           <li key={wedge.side} className={classes.of(sideOf[wedge.side], 'side-ink')}>

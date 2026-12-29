@@ -5,13 +5,13 @@ import {candleShapes} from './candleShapes';
 import {chartCaption} from '../chartCaption';
 import {useShownCandles} from '../useShownCandles';
 import {PeriodMenu} from '../PeriodMenu';
-import {Axes, axisExtent, ChartAxes} from '../Axes';
+import {Axes, axisExtent, ChartAxesContext} from '../Axes';
 import '../chart-card.css';
 import './Candles.css';
 import {chartKinds} from '../chartKinds';
 import {ChartHeading} from '../ChartHeading';
 import {Candlesticks} from './Candlesticks';
-import {ShapedCandles} from './shapedCandles';
+import {ShapedCandlesContext} from './shapedCandlesContext';
 
 const CHART_WIDTH = 240;
 const CANDLE_HEIGHT = 80;
@@ -36,14 +36,14 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
       <PeriodMenu id={`${id}-period`} kind="candles"/>
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <ChartAxes.Provider value={{
+      <ChartAxesContext.Provider value={{
         kind: 'candles',
         extent,
         headroomMilliseconds: 2 * bucketMilliseconds,
         scaleText: money.wholeDollars
       }}>
         <Axes>
-          <ShapedCandles.Provider value={{
+          <ShapedCandlesContext.Provider value={{
             candles,
             bodies,
             volumes,
@@ -52,9 +52,9 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
             volumeHeight: VOLUME_HEIGHT
           }}>
             <Candlesticks/>
-          </ShapedCandles.Provider>
+          </ShapedCandlesContext.Provider>
         </Axes>
-      </ChartAxes.Provider>
+      </ChartAxesContext.Provider>
       {periodHistory.stillComing(fetchedPast) && <progress className="chart-loading loading spinning-dots" aria-label="loading"/>}
       <figcaption className="chart-caption caption">{chartCaption.of(fetchedPast, candles.length, period)}</figcaption>
     </figure>

@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {ShapedCandles} from '../Candles';
+import {ShapedCandlesContext} from '../Candles';
 import {Candlesticks} from '../Candles/Candlesticks';
 import {handDrawnCandles} from './handDrawnCandles';
 import {useChartDrawings} from './useChartDrawings';
@@ -13,7 +13,7 @@ export const CandlesFigure: FC = () => {
       · {handDrawnCandles.width} across, {handDrawnCandles.height} down, and the volume under it</figcaption>
     <section className="little-view">
       <p className="caption monospaced">highest: {highest}</p>
-      <ShapedCandles.Provider value={{
+      <ShapedCandlesContext.Provider value={{
         candles,
         bodies,
         volumes,
@@ -22,7 +22,7 @@ export const CandlesFigure: FC = () => {
         volumeHeight: handDrawnCandles.volumeHeight
       }}>
         <Candlesticks/>
-      </ShapedCandles.Provider>
+      </ShapedCandlesContext.Provider>
       <p className="caption monospaced">lowest: {lowest}. Under the candles: how much changed hands in each
         bucket.</p>
     </section>

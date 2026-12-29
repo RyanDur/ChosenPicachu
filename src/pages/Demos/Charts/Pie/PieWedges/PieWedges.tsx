@@ -3,13 +3,13 @@ import {classes} from '@components';
 import {sideOf} from '../../sides';
 import {pieShapes} from '../pieShapes';
 import {pieMeasures} from '../pieMeasures';
-import {ShapedPie} from '../shapedPie';
+import {ShapedPieContext} from '../shapedPieContext';
 import './PieWedges.css';
 
 const {size, radius, depth, partingGap, halfDisc, dressings, lowering} = pieMeasures;
 
 export const PieWedges: FC = () => {
-  const {cut} = useContext(ShapedPie);
+  const {cut} = useContext(ShapedPieContext);
   return <svg className="tilted-pie" aria-hidden="true" viewBox={`0 0 ${size} ${size + depth}`}>
     {dressings.map(dressed => cut.map(wedge => {
       const {dx, dy} = pieShapes.explodedBy(wedge, partingGap);

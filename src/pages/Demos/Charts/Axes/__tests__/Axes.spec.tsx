@@ -1,18 +1,18 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Candle, money} from '@components/market';
-import {Axes, axisExtent, ChartAxes} from '@pages/Demos/Charts/Axes';
+import {Axes, axisExtent, ChartAxesContext} from '@pages/Demos/Charts/Axes';
 import {axes} from '../__test_support/axes';
 
 const candle = (openedAt: number, high: number, low: number): Candle =>
   ({openedAt, open: low, high, low, close: high, volume: 1});
 
 const renderAxesOf = (candles: readonly Candle[]) => render(<TestApp at="/"><section aria-label="a chart">
-  <ChartAxes.Provider value={{
+  <ChartAxesContext.Provider value={{
     kind: 'price', extent: axisExtent.ofCandles(candles), headroomMilliseconds: 0, scaleText: money.wholeDollars
   }}>
     <Axes/>
-  </ChartAxes.Provider>
+  </ChartAxesContext.Provider>
 </section></TestApp>);
 
 describe('the axes of a chart', () => {

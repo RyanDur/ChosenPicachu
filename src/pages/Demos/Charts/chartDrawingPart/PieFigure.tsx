@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {pieMeasures, ShapedPie} from '../Pie';
+import {pieMeasures, ShapedPieContext} from '../Pie';
 import {PieWedges} from '../Pie/PieWedges';
 import {useChartDrawings} from './useChartDrawings';
 import '../../LittleWindow.css';
@@ -12,7 +12,7 @@ export const PieFigure: FC = () => {
       · {pieMeasures.size} across</figcaption>
     <section className="little-view">
       <p className="caption monospaced">{`${boughtPercent}% bought, ${totals.bought} bitcoin`}</p>
-      <ShapedPie.Provider value={{cut}}><PieWedges/></ShapedPie.Provider>
+      <ShapedPieContext.Provider value={{cut}}><PieWedges/></ShapedPieContext.Provider>
       <p className="caption monospaced">{`${soldPercent}% sold, ${totals.sold} bitcoin`}</p>
     </section>
   </figure>;

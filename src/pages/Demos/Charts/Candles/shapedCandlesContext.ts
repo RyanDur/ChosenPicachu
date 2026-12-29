@@ -11,6 +11,6 @@ export type ShapedCandles = {
   volumeHeight: number;
 };
 
-export const ShapedCandles = createContext<ShapedCandles>({
+export const ShapedCandlesContext = createContext<ShapedCandles>({
   candles: [], bodies: [], volumes: [], drawingWidth: 0, candlesHeight: 0, volumeHeight: 0
 });

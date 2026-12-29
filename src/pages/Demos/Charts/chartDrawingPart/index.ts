@@ -1,8 +1,8 @@
 export {ChartDrawingPart} from './ChartDrawingPart';
 export {LineFigure} from './LineFigure';
 export {handDrawn} from './handDrawn';
-export {ChartDrawings} from './chartDrawings';
-export type {Drawings} from './chartDrawings';
+export {ChartDrawingsContext} from './chartDrawingsContext';
+export type {ChartDrawings} from './chartDrawingsContext';
 export {CandlesFigure} from './CandlesFigure';
 export {PressureFigure} from './PressureFigure';
 export {PieFigure} from './PieFigure';

@@ -3,11 +3,11 @@ import {classes} from '@components';
 import {Bar} from '../../Bar';
 import {shapes} from '../../shapes';
 import {sideOf} from '../../sides';
-import {ShapedCandles} from '../shapedCandles';
+import {ShapedCandlesContext} from '../shapedCandlesContext';
 import './Candlesticks.css';
 
 export const Candlesticks: FC = () => {
-  const {candles, bodies, volumes, drawingWidth, candlesHeight, volumeHeight} = useContext(ShapedCandles);
+  const {candles, bodies, volumes, drawingWidth, candlesHeight, volumeHeight} = useContext(ShapedCandlesContext);
   return <>
     <svg className="candlesticks" aria-hidden="true" viewBox={`0 0 ${drawingWidth} ${candlesHeight}`}
       preserveAspectRatio="none">

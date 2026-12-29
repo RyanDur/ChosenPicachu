@@ -9,4 +9,4 @@ export type ChartAxes = {
   scaleText: (value: number) => string;
 };
 
-export const ChartAxes = createContext<ChartAxes | undefined>(undefined);
+export const ChartAxesContext = createContext<ChartAxes | undefined>(undefined);

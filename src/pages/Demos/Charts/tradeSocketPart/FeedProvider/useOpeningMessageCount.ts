@@ -1,8 +1,8 @@
 import {useContext} from 'react';
 import {maybe} from '@ryandur/sand';
-import {OpeningMessageCount} from '../openingMessageCount';
+import {OpeningMessageCountContext} from '../openingMessageCountContext';
 
 export const useOpeningMessageCount = (): number =>
-  maybe(useContext(OpeningMessageCount)).either(start => start, () => {
-    throw new Error('useOpeningMessageCount is read outside OpeningMessageCount');
+  maybe(useContext(OpeningMessageCountContext)).either(start => start, () => {
+    throw new Error('useOpeningMessageCount is read outside OpeningMessageCountContext');
   });

@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useReducer} from 'react';
 import {deskCopy} from './deskCopy';
-import {deskCopying} from './deskCopying';
+import {DeskCopyContext} from './deskCopyContext';
 
 export const DeskCopyProvider: FC<PropsWithChildren> = ({children}) =>
-  <deskCopying.Provider value={useReducer(deskCopy.reduce, deskCopy.unasked)}>{children}</deskCopying.Provider>;
+  <DeskCopyContext.Provider value={useReducer(deskCopy.reduce, deskCopy.unasked)}>{children}</DeskCopyContext.Provider>;

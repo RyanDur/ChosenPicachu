@@ -11,7 +11,7 @@ import {candleDefinedAt} from './candleDefined';
 import {chartsBook} from '../chartsBook';
 import {chartsBookPlace} from '../placeInTheBook';
 import {useControls} from '../../Controls';
-import {ConnectionChoice, FeedAnnouncement, OpeningMessageCount} from '../tradeSocketPart';
+import {ConnectionChoice, FeedAnnouncement, OpeningMessageCountContext} from '../tradeSocketPart';
 import {FeedProvider} from '../tradeSocketPart/FeedProvider';
 import {PastChoice} from './PastChoice';
 import {PastWorkingCode} from './PastWorkingCode';
@@ -70,7 +70,7 @@ const PastFoot: FC = () => useControls().past === 'fetched'
     newest {thePast.shown}.</p>;
 
 export const TradeHistoryPart: FC = () =>
-  <OpeningMessageCount.Provider value={9}>
+  <OpeningMessageCountContext.Provider value={9}>
     <ThePart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
       <PartItself>
         <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
@@ -84,4 +84,4 @@ export const TradeHistoryPart: FC = () =>
         </FeedProvider></section>
         <PartFoot/>
       </PartItself>
-    </PartSection></ThePart></OpeningMessageCount.Provider>;
+    </PartSection></ThePart></OpeningMessageCountContext.Provider>;

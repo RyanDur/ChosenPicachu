@@ -70,26 +70,26 @@ const contextTaught = <PartTermLink part="lets-build-this-feature">context</Part
 
 const CandleShapesPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-    ...carve.between(candlesChartSource, '<ShapedCandles.Provider value={{', '</ShapedCandles.Provider>'),
+    ...carve.between(candlesChartSource, '<ShapedCandlesContext.Provider value={{', '</ShapedCandlesContext.Provider>'),
     lines.blank,
     ...carve.unit(candlesticksSource, 'const {candles, bodies')
   ]}/></code></pre>
   <PieceNote when="Runs each time the chart draws."><code className="monospaced">Candles</code> works out every shape
     from the trades and hands them to <code className="monospaced">Candlesticks</code> through <code
-    className="monospaced">ShapedCandles</code>,
+    className="monospaced">ShapedCandlesContext</code>,
     a {contextTaught}. <code className="monospaced">Candlesticks</code> reads them there
     with <code className="monospaced">useContext</code> and draws.</PieceNote>
 </li>;
 
 const PressureShapesPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-    ...carve.between(pressureChartSource, '<ShapedPressure.Provider value={{', '</ShapedPressure.Provider>'),
+    ...carve.between(pressureChartSource, '<ShapedPressureContext.Provider value={{', '</ShapedPressureContext.Provider>'),
     lines.blank,
     ...carve.unit(pressureBarsSource, 'const {pressures, bars')
   ]}/></code></pre>
   <PieceNote when="Runs each time the chart draws."><code className="monospaced">Pressure</code> works out every bar
     from the trades and hands them to <code className="monospaced">PressureBars</code> through <code
-    className="monospaced">ShapedPressure</code>,
+    className="monospaced">ShapedPressureContext</code>,
     a {contextTaught}. <code className="monospaced">PressureBars</code> reads them there
     with <code className="monospaced">useContext</code> and draws.</PieceNote>
 </li>;
