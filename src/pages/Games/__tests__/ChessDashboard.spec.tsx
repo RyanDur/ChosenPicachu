@@ -5,7 +5,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
-import {KeptGame, keptGames} from '../Chess/kept';
+import {KeptGame, keptGames} from '../Chess/keptGames';
 
 const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 

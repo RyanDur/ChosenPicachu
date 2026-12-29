@@ -10,7 +10,7 @@ import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {removalQuestion} from '../Chess/boards/RemovalQuestion/__test_support/removalQuestion';
 import {listedGames} from '../Chess/lichess/__test_support/listedGames';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
-import {KeptGame, keptGames} from '../Chess/kept';
+import {KeptGame, keptGames} from '../Chess/keptGames';
 
 const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 

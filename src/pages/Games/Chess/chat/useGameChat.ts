@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {useChessGame} from '../game';
-import {useFollowedGame} from '../game/followed';
+import {useFollowedGame} from '../game/followedGame';
 import {gameSetUp} from '../gameSetUp';
 import {Chat} from '../lichess';
 

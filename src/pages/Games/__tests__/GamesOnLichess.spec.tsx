@@ -10,7 +10,7 @@ import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {listedGames} from '../Chess/lichess/__test_support/listedGames';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
-import {KeptGame, keptGames} from '../Chess/kept';
+import {KeptGame, keptGames} from '../Chess/keptGames';
 
 const lichess = environment.lichessDomain;
 

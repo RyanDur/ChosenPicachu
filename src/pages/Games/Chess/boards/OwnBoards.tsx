@@ -1,9 +1,9 @@
 import {FC, useId} from 'react';
 import {empty, has} from '@ryandur/sand';
-import {useKeptGames} from '../kept';
-import {StillGame} from '../game/still';
+import {useKeptGames} from '../keptGames';
+import {StillGame} from '../game/stillGame';
 import {KeptBoard} from './KeptBoard';
-import {useOnlineGames} from '../online';
+import {useOnlineGames} from '../onlineGames';
 import {openedGame} from '../openedGame';
 import {usePlayer} from '../lichess';
 

@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useMemo, useReducer} from 'react';
-import {useKeptGames} from '../../kept';
+import {useKeptGames} from '../../keptGames';
 import {usePlayer} from '../../lichess';
 import {copyings} from './copyings';
 import {TheCopying} from './theCopying';

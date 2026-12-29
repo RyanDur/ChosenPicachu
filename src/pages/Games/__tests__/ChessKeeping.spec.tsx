@@ -12,7 +12,7 @@ import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
 import {openAChessGame} from '../Chess/__test_support/openAChessGame';
 import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
-import {keptGames, KeptGame} from '../Chess/kept';
+import {keptGames, KeptGame} from '../Chess/keptGames';
 
 const keptIn = (page: Page): readonly KeptGame[] =>
   keptGames.readFrom(page).map(({games}) => games).orElse([]);

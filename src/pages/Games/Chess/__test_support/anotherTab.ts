@@ -1,5 +1,5 @@
 import {FreshBrowser} from '@__test_support/freshBrowser';
-import {KeptGame, keptGames} from '../kept';
+import {KeptGame, keptGames} from '../keptGames';
 
 const changesTheGame = (browser: FreshBrowser, changed: (game: KeptGame) => KeptGame): void => {
   const page = browser.tab();

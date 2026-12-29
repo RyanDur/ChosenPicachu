@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren} from 'react';
 import {maybe} from '@ryandur/sand';
-import {useKeptGames} from '../../kept';
+import {useKeptGames} from '../../keptGames';
 import {game} from '../../model';
-import {useOnlineGames} from '../../online';
+import {useOnlineGames} from '../../onlineGames';
 import {openedGame} from '../../openedGame';
 import {TheStillGame} from './theStillGame';
 
