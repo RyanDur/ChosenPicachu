@@ -336,9 +336,10 @@ describe('The page controls', () => {
     });
 
     test('a page size sent hangs that many works', async () => {
-      const [first, second] = aicArtResponse.data;
+      const {pagination, data: [first, second]} = aicArtResponse;
+      const inTwos = {...pagination, limit: 2, total_pages: Math.ceil(pagination.total / 2)};
       setupAICAllArtResponse(aicArtResponse);
-      setupAICAllArtResponse({...aicArtResponse, data: [first, second]}, {limit: 2, page: 1});
+      setupAICAllArtResponse({...aicArtResponse, pagination: inTwos, data: [first, second]}, {limit: 2, page: 1});
       render(<TestApp at={Paths.artGallery}/>);
       await artGallery.framesAppear();
 
