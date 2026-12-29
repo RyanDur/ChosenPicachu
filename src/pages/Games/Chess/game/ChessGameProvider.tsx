@@ -81,8 +81,8 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const ended = useMemo(() => game.read(played).hasEnded(), [played]);
   const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop, slid} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
-  const [list, dispatchList] = useReducer(movesFocus.reduce, movesFocus.initial);
-  const [focus, dispatchFocus] = useReducer(boardFocus.reduce, boardFocus.initial);
+  const [movesFocused, dispatchMovesFocus] = useReducer(movesFocus.reduce, movesFocus.initial);
+  const [boardFocused, dispatchBoardFocus] = useReducer(boardFocus.reduce, boardFocus.initial);
   const region = usePlaceForTheFocus({preventScroll: true});
   const chatHeading = usePlaceForTheFocus({preventScroll: true});
   const mayBeBehind = maybe(ended ? undefined : behind).map(why => behindSaid[why]).orElse('');
@@ -109,16 +109,16 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
       slid();
       store.dispatch(game.slid());
     },
-    listOfMoves: {
-      on: (at: number) => movesFocus.on(list, at),
-      sends: (at: number) => dispatchList(movesFocus.sent({at})),
-      cameIn: () => dispatchList(movesFocus.cameIn())
+    focusInTheMoves: {
+      on: (at: number) => movesFocus.on(movesFocused, at),
+      sends: (at: number) => dispatchMovesFocus(movesFocus.sent({at})),
+      cameIn: () => dispatchMovesFocus(movesFocus.cameIn())
     },
     focusOnTheBoard: {
-      on: (square: Square) => boardFocus.on(focus, square),
-      stepped: (from: Square, to: Square) => dispatchFocus(boardFocus.stepped({from, to})),
-      sends: (square: Square) => dispatchFocus(boardFocus.sent({square})),
-      cameIn: () => dispatchFocus(boardFocus.cameIn())
+      on: (square: Square) => boardFocus.on(boardFocused, square),
+      stepped: (from: Square, to: Square) => dispatchBoardFocus(boardFocus.stepped({from, to})),
+      sends: (square: Square) => dispatchBoardFocus(boardFocus.sent({square})),
+      cameIn: () => dispatchBoardFocus(boardFocus.cameIn())
     },
     region,
     chatHeading,

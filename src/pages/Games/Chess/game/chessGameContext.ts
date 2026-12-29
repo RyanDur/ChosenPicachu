@@ -15,7 +15,7 @@ type Draw = {
   readonly declines: () => void;
 };
 
-type ListOfMoves = {
+type FocusInTheMoves = {
   readonly on: (at: number) => FocusOnAnItem;
   readonly sends: (at: number) => void;
   readonly cameIn: () => void;
@@ -44,7 +44,7 @@ type HeldChessGame = {
   playing: boolean;
   playOrStop: () => void;
   pieceSlid: () => void;
-  listOfMoves: ListOfMoves;
+  focusInTheMoves: FocusInTheMoves;
   focusOnTheBoard: FocusOnTheBoard;
   region: PlaceForTheFocus;
   chatHeading: PlaceForTheFocus;
@@ -60,7 +60,7 @@ export const ChessGameContext = createContext<HeldChessGame>({
   reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '',
   goTo: () => undefined, slideTo: () => undefined, playing: false, playOrStop: () => undefined,
   pieceSlid: () => undefined,
-  listOfMoves: {
+  focusInTheMoves: {
     sends: () => undefined,
     cameIn: () => undefined, on: () => ({focusKey: () => 'move', takesTheFocus: () => false})
   },

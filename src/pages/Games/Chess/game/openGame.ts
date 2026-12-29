@@ -1,4 +1,4 @@
-import {empty, has, maybe, not, Result} from '@ryandur/sand';
+import {has, maybe, not, Result} from '@ryandur/sand';
 import {reducers, Middleware, store, Store} from '@components/store';
 import {unions} from '@components/unions';
 import {game, Game, GameAction, Move, SoFar} from '../model';
@@ -241,7 +241,7 @@ const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction)
     followed: (): boolean => changed || not(before.everKept),
     pageHidden: (): boolean => changed || isTimedHere(after),
     pageLeft: (): boolean => changed || isTimedHere(after)
-  }).orElse(madeHere(action) && not(empty(settledMoves(after))) && changed);
+  }).orElse(madeHere(action) && has(settledMoves(after)) && changed);
 };
 
 const bringsItsOwnTime = (action: OpenGameAction): boolean => unions.someCaseOf(action, {
