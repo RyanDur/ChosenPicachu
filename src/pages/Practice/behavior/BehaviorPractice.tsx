@@ -194,11 +194,11 @@ export const BehaviorPractice: FC = () =>
       browser also provides the back button, scroll restoration and focus order. Rebuilding them in script means
       getting them right a second time, and the <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink> lists
       what that cost when pages rebuilt the back button and scroll restoration by hand.</p>
-    <p className="paragraph">A feature every major browser has shipped gets no fallback. Invoker commands, which open
-      and close the site’s modal dialogs, have been in all of them since December 2025.
+    <p className="paragraph">I give no fallback to a feature every major browser has shipped. Invoker commands, which
+      open and close the site’s modal dialogs, have been in all of them since December 2025.
       The <code className="monospaced">closedby</code> attribute, which closes those dialogs on a click outside, reached
       the last of them in December 2026. An older browser leaves the dialog open, and Escape and the dialog’s own button
-      still close it. Where a feature is newer than that, the page has to work without it.</p>
+      still close it. Where a feature hasn’t reached every major browser yet, the page has to work without it.</p>
     <p className="paragraph">Any other behavior the platform lacks, I attach with script. The plain-script build finds
       the element that needs it by a data attribute, like the tables
       demo’s <code className="monospaced">data-drag-sortable</code>, and React uses a component.</p>
