@@ -133,11 +133,6 @@ const tab = (page: Page) => {
       await siteFrame(page).hydrated();
       await howItIsBuilt.click();
     },
-    goToTheFoldMeasuredByScript: async (): Promise<Fold> => {
-      await page.goto(showing('the fold measured by script'));
-      await siteFrame(page).hydrated();
-      return foldOf('the fold measured by script', 0);
-    },
     opensHowItIsBuilt: (): Promise<void> => howItIsBuilt.click(),
     foldOf,
     htmlAloneFold,

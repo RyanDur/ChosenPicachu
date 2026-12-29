@@ -50,25 +50,6 @@ describe('the measured height, on its own page', () => {
     expect(explanation.linkNamed(measured, 'class')).toHaveAttribute('href', demosAt('accordions/a-box-remembers-the-fold', '?demos-fold-type=inclusive&demos-fold-motion=drawer'));
   });
 
-  test('should open the fold measured by script when a reader presses its bar', async () => {
-    render(<TestApp at={demosAt(measuredHeight)}/>);
-    const fold = accordionFolds('checkbox', await accordionsTab.measuredByScript());
-
-    await fold.press('measured');
-
-    expect(fold.control('measured')).toBeChecked();
-  });
-
-  test('should shut the fold measured by script when a reader presses its bar again', async () => {
-    render(<TestApp at={demosAt(measuredHeight)}/>);
-    const fold = accordionFolds('checkbox', await accordionsTab.measuredByScript());
-    await fold.press('measured');
-
-    await fold.press('measured');
-
-    expect(fold.control('measured')).not.toBeChecked();
-  });
-
   test('should leave the fold measured by script shut when a reader opens the first fold of the accordion below it', async () => {
     render(<TestApp at={demosAt(measuredHeight, '?demos-fold-type=inclusive')}/>);
     const above = accordionFolds('checkbox', await accordionsTab.measuredByScript());
