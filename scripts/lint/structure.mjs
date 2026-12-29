@@ -5,7 +5,7 @@ import {has, maybe, not, nothing, some} from '@ryandur/sand';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const src = join(root, 'src');
-const aliases = {'@components': 'src/components', '@navigation': 'src/navigation', '@banners': 'src/banners', '@feedback': 'src/feedback', '@environment': 'src/environment', '@frame': 'src/frame', '@page': 'src/page', '@pageName': 'src/pageName', '@pages': 'src/pages', '@transport': 'src/transport'};
+const aliases = {'@components': 'src/components', '@navigation': 'src/navigation', '@banners': 'src/banners', '@feedback': 'src/feedback', '@environment': 'src/environment', '@frame': 'src/frame', '@page': 'src/page', '@pageName': 'src/pageName', '@pages': 'src/pages', '@transport': 'src/transport', '@__test_support': 'src/__test_support'};
 const code = /\.(ts|tsx)$/;
 const indexNames = ['index.ts', 'index.tsx'];
 
@@ -194,13 +194,19 @@ const noPageInAComponent = ruleWith('no component imports from a page', (file, r
 
 const inADomain = /^src\/components\/[a-z][^/]*\//;
 
-const openToADomain = ['components', 'transport', '__test_support'].map(place => join(src, place));
+const openToADomain = ['components', 'transport'].map(place => join(src, place));
+const siteTestSupport = join(src, '__test_support');
 
-/** @param {string} path */
-const pastADomain = path => inside(src, path) && not(openToADomain.some(place => inside(place, path)));
+/**
+ * @param {string} file
+ * @return {(path: string) => boolean}
+ */
+const pastADomain = file => path => inside(src, path)
+  && not(openToADomain.some(place => inside(place, path)))
+  && not(isTestPlace(file) && inside(siteTestSupport, path));
 
 const noShellInADomain = ruleWith('a domain imports nothing of the site but its components and its transport', (file, report) =>
-  not(inADomain.test(file)) ? {} : importsWhere(file, pastADomain, (node, specifier) =>
+  not(inADomain.test(file)) ? {} : importsWhere(file, pastADomain(file), (node, specifier) =>
     report(node, `${file} is in a domain, which imports only from src/components and src/transport and takes the rest from the page that uses it, and ${specifier} is neither (.claude/rules/architecture.md)`)));
 
 const indexTopLevel = ruleWith('an index exports only what code outside its directory imports, from its own top level', (file, report) => {
