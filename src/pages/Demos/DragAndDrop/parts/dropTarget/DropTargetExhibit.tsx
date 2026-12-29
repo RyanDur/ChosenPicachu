@@ -7,7 +7,7 @@ import {DemoTopics} from '@pages/Demos';
 import {KeyboardNote} from '../KeyboardNote';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../threeItemsKept';
-import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
+import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {Told} from '../told';
 import dropTargetPath from '../../items/dropTarget.ts?path';

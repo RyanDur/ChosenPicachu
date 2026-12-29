@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useMemo, useReducer} from 'react';
-import {useThreeItemsBehavior} from '../ThreeItemsBehavior';
+import {useThreeItemsBehavior} from '../threeItemsBehavior';
 import {itemsUnder} from './itemsUnder';
 import {ThreeItemsKept} from './threeItemsKept';
 

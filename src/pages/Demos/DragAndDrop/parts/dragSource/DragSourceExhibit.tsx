@@ -5,7 +5,7 @@ import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Re
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../threeItemsKept';
-import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
+import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {Told} from '../told';
 import {KeyboardNote} from '../KeyboardNote';
 import sortableItemPath from '../../items/SortableItem.tsx?path';
