@@ -1,8 +1,8 @@
 import {FC} from 'react';
-import {Reveal, Snippet, lines} from '../Recipe';
+import {Reveal, Snippet, lines} from '../../Recipe';
 import {StackingAnswerDiagram} from './StackingAnswerDiagram';
-import '../Runs.css';
-import './ZIndexDemo.css';
+import '../../Runs.css';
+import './StackingQuestion.css';
 
 const heading = 'which-card-is-on-top-heading';
 
