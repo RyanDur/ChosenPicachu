@@ -1,1 +1,1 @@
-export {tablesOldLinks} from './tablesOldLinks';
+export {};
