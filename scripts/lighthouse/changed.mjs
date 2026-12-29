@@ -1,11 +1,10 @@
 import {chromium} from '@playwright/test';
-import {has, maybe} from '@ryandur/sand';
+import {maybe} from '@ryandur/sand';
 import {spawn} from 'node:child_process';
 import {appendFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {audited, stage} from './audited.mjs';
-import {bothWays} from './bothWays.mjs';
 import {comparisonReport} from './comparisonReport.mjs';
 import {pageFiles} from './pageFiles.mjs';
 import {pageQuiet} from './pageQuiet.mjs';
@@ -65,16 +64,9 @@ const timed = async work => {
   return {found: await work(), milliseconds: performance.now() - started};
 };
 
-const said = ({atOnce, inTurn, disagreed}) => {
-  const summary = comparisonReport.summary({
-    pages: atOnce.found.length,
-    pagesAtOnce,
-    atOnceMilliseconds: atOnce.milliseconds,
-    inTurnMilliseconds: inTurn.milliseconds
-  });
+const said = ({found, milliseconds}) => {
+  const summary = comparisonReport.summary({pages: found.length, pagesAtOnce, milliseconds});
   maybe(process.env.GITHUB_STEP_SUMMARY).map(file => appendFileSync(file, `${summary}\n`));
-  // GitHub reads a warning from stderr as well as stdout
-  if (has(disagreed)) console.error(comparisonReport.warning(disagreed.map(({page}) => page)));
 };
 
 export const changed = async (headClient, baseClient) => {
@@ -89,10 +81,9 @@ export const changed = async (headClient, baseClient) => {
         loadedOn(browser, build, page.url.slice(stage.length))));
       return {page, ...pageFiles.compared(head, base)};
     };
-    const atOnce = await timed(() => pagesToAudit.compared(audited(), compare, pagesAtOnce));
-    const inTurn = await timed(() => pagesToAudit.compared(audited(), compare, 1));
-    said({atOnce, inTurn, disagreed: bothWays.disagreed(atOnce.found, inTurn.found)});
-    return bothWays.changed(atOnce.found, inTurn.found);
+    const comparison = await timed(() => pagesToAudit.compared(audited(), compare, pagesAtOnce));
+    said(comparison);
+    return pagesToAudit.changed(comparison.found);
   } finally {
     await Promise.allSettled([launching.then(browser => browser.close())]);
     (await Promise.allSettled(starting)).forEach(start => start.status === 'fulfilled' && start.value.kill());
