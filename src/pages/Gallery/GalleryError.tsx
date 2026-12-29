@@ -8,7 +8,7 @@ import {opening} from './opening';
 
 export const GalleryError: FC = () =>
   <GalleryProviders gallery={Paths.artGallery}>
-    <MuseumsAvailabilityProvider size={opening.size}>
+    <MuseumsAvailabilityProvider worksOnAWall={opening.size}>
       <GalleryHeader/>
       <main className="app-main field in-view"><PageError/></main>
     </MuseumsAvailabilityProvider>

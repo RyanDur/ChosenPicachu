@@ -19,7 +19,7 @@ describe('art from Cleveland', () => {
     test('turns a Cleveland page of works into art', async () => {
       anyRequestRespondsWith(JSON.stringify(clevelandArtResponse));
 
-      const actual = await collections.getAll({page: 1, size: 8, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).toEqual(fromClevelandArt);
     });
@@ -27,7 +27,7 @@ describe('art from Cleveland', () => {
     test('asks Cleveland for the works after the first page', async () => {
       setupClevelandAllArtResponse(clevelandArtResponse, {limit: 8, page: 2});
 
-      const actual = await collections.getAll({page: 2, size: 8, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.pageOfWorks({page: 2, size: 8, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).toEqual(fromClevelandArt);
     });
@@ -35,7 +35,7 @@ describe('art from Cleveland', () => {
     test('asks Cleveland for the works matching a search term', async () => {
       setupClevelandAllArtResponse(clevelandArtResponse, {limit: 8, page: 1, search: 'rad'});
 
-      const actual = await collections.getAll({page: 1, size: 8, search: 'rad', museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.pageOfWorks({page: 1, size: 8, search: 'rad', museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).toEqual(fromClevelandArt);
     });
@@ -45,7 +45,7 @@ describe('art from Cleveland', () => {
     test('turns a Cleveland piece into art', async () => {
       anyRequestRespondsWith(JSON.stringify(clevelandPieceResponse));
 
-      const actual = await collections.get({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).toEqual(fromClevelandToPiece);
     });
@@ -53,7 +53,7 @@ describe('art from Cleveland', () => {
     test('pictures a piece from its print when Cleveland has no web image', async () => {
       anyRequestRespondsWith(JSON.stringify(clevelandPrintOnlyResponse));
 
-      const actual = await collections.get({id: fromClevelandPrintOnly.id, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.work({id: fromClevelandPrintOnly.id, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).toEqual(fromClevelandPrintOnly);
     });
@@ -62,7 +62,7 @@ describe('art from Cleveland', () => {
       const {tombstone: _, ...untold} = clevelandPieceResponse.data;
       anyRequestRespondsWith(JSON.stringify({data: {...untold, creators: []}}));
 
-      const actual = await collections.get({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).not.toHaveProperty('artistInfo');
     });
@@ -71,7 +71,7 @@ describe('art from Cleveland', () => {
       const creators = [{description: 'Ana'}, {description: ''}, {description: null}, {}, {description: 'Bo'}];
       anyRequestRespondsWith(JSON.stringify({data: {...clevelandPieceResponse.data, creators}}));
 
-      const actual = await collections.get({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).toHaveProperty('artistInfo', 'Ana, Bo');
     });
@@ -81,7 +81,7 @@ describe('art from Cleveland', () => {
       const images = {web: {url, width: ''}, print: {url}};
       anyRequestRespondsWith(JSON.stringify({data: {...clevelandPieceResponse.data, images}}));
 
-      const actual = await collections.get({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).toHaveProperty('picture', {src: url});
     });
@@ -93,7 +93,7 @@ describe('art from Cleveland', () => {
     test("reads the suggestions out of Cleveland's answer", async () => {
       anyRequestRespondsWith(JSON.stringify(clevelandArtOptions));
 
-      const actual = await collections.search({search, count: options.length, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.suggestions({search, count: options.length, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).toEqual(options);
     });

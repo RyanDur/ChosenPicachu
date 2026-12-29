@@ -19,7 +19,7 @@ describe('art from AIC', () => {
     test('turns an AIC page of works into art', async () => {
       setupAICAllArtResponse(aicArtResponse, {limit: 12, page: 1});
 
-      const actual = await collections.getAll({page: 1, size: 12, museum: Museum.AIC}).orNull();
+      const actual = await collections.pageOfWorks({page: 1, size: 12, museum: Museum.AIC}).orNull();
 
       expect(actual).toEqual(fromAICArt);
     });
@@ -27,7 +27,7 @@ describe('art from AIC', () => {
     test('asks AIC for the works matching a search term', async () => {
       setupAICAllArtResponse(aicArtResponse, {limit: 12, page: 1, search: 'rad'});
 
-      const actual = await collections.getAll({page: 1, size: 12, search: 'rad', museum: Museum.AIC}).orNull();
+      const actual = await collections.pageOfWorks({page: 1, size: 12, search: 'rad', museum: Museum.AIC}).orNull();
 
       expect(actual).toEqual(fromAICArt);
     });
@@ -37,7 +37,7 @@ describe('art from AIC', () => {
     test('turns a full AIC piece into art, picture, srcset and alt text', async () => {
       anyRequestRespondsWith(JSON.stringify(pieceResponse));
 
-      const actual = await collections.get({id: String(pieceResponse.data.id), museum: Museum.AIC}).orNull();
+      const actual = await collections.work({id: String(pieceResponse.data.id), museum: Museum.AIC}).orNull();
 
       expect(actual).toEqual(fromAICPiece(pieceResponse));
     });
@@ -46,7 +46,7 @@ describe('art from AIC', () => {
       const withoutImage = anAICPieceResponse({...pieceResponse.data, image_id: null});
       anyRequestRespondsWith(JSON.stringify(withoutImage));
 
-      const actual = await collections.get({id: String(withoutImage.data.id), museum: Museum.AIC}).orNull();
+      const actual = await collections.work({id: String(withoutImage.data.id), museum: Museum.AIC}).orNull();
 
       expect(actual?.picture).toBeUndefined();
     });
@@ -58,7 +58,7 @@ describe('art from AIC', () => {
     test("reads the suggestions out of AIC's autocomplete", async () => {
       anyRequestRespondsWith(JSON.stringify(aicArtOptions));
 
-      const actual = await collections.search({search, count: options.length, museum: Museum.AIC}).orNull();
+      const actual = await collections.suggestions({search, count: options.length, museum: Museum.AIC}).orNull();
 
       expect(actual).toEqual(options);
     });
