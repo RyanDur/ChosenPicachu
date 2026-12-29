@@ -15,9 +15,8 @@
     "backend/users/fakePeople.ts",
     "src/pages/Users/profile.ts",
     "src/pages/Users/server/usersServer.ts",
-    "src/components/fibs/index.ts",
-    "src/components/store",
-    "src/components/keyed.ts"
+    "src/components/fibs.ts",
+    "src/components/store"
   ],
   "exclude": []
 }

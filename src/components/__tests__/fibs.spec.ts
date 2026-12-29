@@ -1,4 +1,4 @@
-import {fibs} from '../index';
+import {fibs} from '../fibs';
 
 describe('a deck', () => {
   it('should never deal the same card twice in a row, even across a reshuffle', () => {
