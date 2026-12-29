@@ -13,7 +13,6 @@ export {lichessGameId} from './lichessGameId';
 export {lichessIds} from './lichessIds';
 export {noneListed} from './noneListed';
 export type {Opponent, Opponents} from './opponents';
-export {PlayerProvider} from './PlayerProvider';
 export {playersOnLichess, type RatedByName, type WhyNotFound} from './playersOnLichess';
 export type {ColorAsked} from './sideToPlay';
 export {signInDialogId} from './signInDialogId';
