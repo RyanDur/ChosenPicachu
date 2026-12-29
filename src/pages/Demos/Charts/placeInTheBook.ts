@@ -1,7 +1,6 @@
-import {Neighbor, NeighborOrEnd, PossibleNeighbor} from '@pages/Demos/part/PartFoot';
-import {neighbors} from '@pages/Demos/part/neighbors';
-import {demoTab, Tabs} from '@pages/Demos/tab';
 import {CurrentPart} from '@pages/Demos/part';
+import {Neighbor, NeighborOrEnd, neighbors, PossibleNeighbor} from '@pages/Demos/part/neighbors';
+import {demoTab, Tabs} from '@pages/Demos/tab';
 import {ChartPart, chartsBook} from './chartsBook';
 
 type PlaceInTheBook = {place: string; previous: PossibleNeighbor; next: NeighborOrEnd};

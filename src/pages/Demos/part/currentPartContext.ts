@@ -1,5 +1,5 @@
 import {createContext} from 'react';
-import type {NeighborOrEnd, PossibleNeighbor} from './PartFoot';
+import type {NeighborOrEnd, PossibleNeighbor} from './neighbors';
 
 export type CurrentPart = {
   readonly heading: string;
