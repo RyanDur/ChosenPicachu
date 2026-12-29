@@ -1,6 +1,6 @@
 import {ReactNode} from 'react';
-import {Outcome, Report} from '../dragSort';
-import {useDragSort} from '../useDragSort';
+import {Outcome, Report} from '../../dragSort';
+import {useDragSort} from '../../useDragSort';
 
 const told: Record<Outcome, string> = {moved: 'moved to', stayed: 'stays at', 'went back': 'went back to'};
 
