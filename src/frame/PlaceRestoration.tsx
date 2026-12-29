@@ -14,12 +14,13 @@ export const PlaceRestoration: FC = () => {
   const [arrivedAt] = useState(key);
   const isWhereTheyArrived = key === arrivedAt;
   const page = usePage();
+  const [fault] = useState(() => typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('fault'));
   const paints = usePagePaints();
   useEffect(() => {
     if (not(isWhereTheyArrived)) return;
     const over = new AbortController();
     const routerTakesOver = (): void => {
-      page.history.scrollRestoration = 'manual';
+      page.history.scrollRestoration = fault === 'out' ? 'auto' : 'manual';
       over.abort();
     };
     const inTwoFrames = (): void => {
@@ -30,12 +31,13 @@ export const PlaceRestoration: FC = () => {
       over.signal.addEventListener('abort', () => paints.cancelAnimationFrame(first));
     };
     page.history.scrollRestoration = 'auto';
+    if (fault === 'early') routerTakesOver();
     if (page.document.readyState === 'complete') inTwoFrames();
     else page.addEventListener('load', inTwoFrames);
     return () => {
       page.removeEventListener('load', inTwoFrames);
       routerTakesOver();
     };
-  }, [isWhereTheyArrived, page, paints]);
+  }, [fault, isWhereTheyArrived, page, paints]);
   return <ScrollRestoration getKey={scrollPlace.named}/>;
 };
