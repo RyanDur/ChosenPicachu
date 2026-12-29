@@ -1,18 +1,18 @@
 import {BannerProvider, Banners} from '@banners';
-import {Outlet} from 'react-router';
+import {NavigationType, Outlet} from 'react-router';
 import {FC, PropsWithChildren} from 'react';
 import './index.css';
 import './BasePage.css';
 import {environment} from '@transport';
 import {Frame, PageRenaming} from '@frame';
-import {closedListings, Header, PageError, usePushedLast} from '@page';
+import {closedListings, Header, PageError, useLastMove} from '@page';
 import {classes} from '@components';
 import {SiteProviders} from './SiteProviders';
 
 const base = import.meta.env.BASE_URL;
 
 export const Layout: FC<PropsWithChildren> = ({children}) => {
-  const pushedLast = usePushedLast();
+  const pushedLast = useLastMove() === NavigationType.Push;
   return <html lang="en">
     <head>
       <meta charSet="UTF-8"/>

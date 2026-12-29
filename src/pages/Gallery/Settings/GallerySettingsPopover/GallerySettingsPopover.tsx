@@ -10,7 +10,7 @@ import {pages} from '@pages/Gallery/pages';
 import {numberField} from '@pages/Gallery/numberField';
 import {useOnTheGallery} from '@pages/Gallery/useOnTheGallery';
 import {limits} from '@pages/Gallery/limits';
-import {SettingsAreLeaving} from './settingsAreLeaving';
+import {SettingsExitContext} from './settingsExitContext';
 import {settingsFields} from './settingsFields';
 import {useLeftForThePage} from './useLeftForThePage';
 import {useGalleryAddress} from './useGalleryAddress';
@@ -161,13 +161,13 @@ export const GallerySettingsPopover: FC<{readonly id: string}> = ({id}) => {
   return <fieldset id={id} ref={closing.ref} popover="auto"
     className="gallery-settings-popover phone-popover backdrop veiled" onBeforeToggle={fillsFromTheAddress}>
     <legend className="off-screen">gallery settings</legend>
-    <SettingsAreLeaving.Provider value={closing.isLeaving}>
+    <SettingsExitContext.Provider value={closing.isLeaving}>
       <Fragment key={drawn}>
         <MuseumRow/>
         <SearchRow/>
         <SizeRow/>
         <PageRow/>
       </Fragment>
-    </SettingsAreLeaving.Provider>
+    </SettingsExitContext.Provider>
   </fieldset>;
 };

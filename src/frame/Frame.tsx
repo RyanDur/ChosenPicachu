@@ -3,16 +3,16 @@ import {BannerProvider, Banners} from '@banners';
 import {FeedbackDraftProvider} from '@feedback';
 import {PageNameProvider} from '@pageName';
 import {useArrivalDrawn} from '@navigation/arrival';
-import {PageUnknown} from './pageUnknown';
+import {UnknownPageContext} from './unknownPageContext';
 import {PlaceRestoration} from './PlaceRestoration';
 import {Rail} from './Rail';
 
 export const Frame: FC<PropsWithChildren<{pageUnknown?: boolean}>> = ({children, pageUnknown = false}) => {
   useArrivalDrawn();
-  return <BannerProvider><PageNameProvider><FeedbackDraftProvider><PageUnknown.Provider value={pageUnknown}>
+  return <BannerProvider><PageNameProvider><FeedbackDraftProvider><UnknownPageContext.Provider value={pageUnknown}>
     <Rail/>
     {children}
     <Banners/>
     <PlaceRestoration/>
-  </PageUnknown.Provider></FeedbackDraftProvider></PageNameProvider></BannerProvider>;
+  </UnknownPageContext.Provider></FeedbackDraftProvider></PageNameProvider></BannerProvider>;
 };

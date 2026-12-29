@@ -2,38 +2,32 @@ import {FC, startTransition, useCallback, useEffect, useMemo, useReducer} from '
 import {createRoot, hydrateRoot} from 'react-dom/client';
 import {DataRouter, NavigationType, RouterProvider} from 'react-router';
 import {actions, reducers} from '@components/store';
-import {Arrival, arrival, ArrivalDrawn} from '@navigation/arrival';
+import {Arrival, arrival, ArrivalContext} from '@navigation/arrival';
 import {SettledAt, settledIn} from '@navigation/settled';
-import {PageFocusContext, PagePaintsContext, PushedLast} from '@page';
+import {LastMoveContext, PageFocusContext, PagePaintsContext} from '@page';
 import {PageContext} from '@page/thePage';
 import {Site} from './Site';
 
 type RoutedSiteProps = {router: DataRouter; arrived: Arrival};
 
-const pushedLastAfter: Readonly<Record<NavigationType, (pushedLast: boolean) => boolean>> = {
-  [NavigationType.Pop]: () => false,
-  [NavigationType.Push]: () => true,
-  [NavigationType.Replace]: pushedLast => pushedLast
-};
-
 type PageMoved = {readonly type: 'moved'; readonly by: NavigationType};
 
 const moved = actions.creatorsOf<PageMoved>()('moved');
 
-const pushedLastReduce = reducers.from<boolean, PageMoved>({
-  moved: (pushedLast, {by}): boolean => pushedLastAfter[by](pushedLast)
+const lastMoveReduce = reducers.from<NavigationType, PageMoved>({
+  moved: (lastMove, {by}): NavigationType => by === NavigationType.Replace ? lastMove : by
 });
 
 const pageHasFocus = (): boolean => document.hasFocus();
 const logError = (error: unknown): void => console.error(error);
 
 const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
-  const [pushedLast, dispatch] = useReducer(pushedLastReduce, false);
+  const [lastMove, dispatch] = useReducer(lastMoveReduce, NavigationType.Pop);
   const settledAt = useMemo(() => settledIn(router), [router]);
   useEffect(() => arrived.follow(router), [arrived, router]);
   const noteTheMove = useCallback(() => dispatch(moved({by: router.state.historyAction})), [router]);
   useEffect(() => router.subscribe(noteTheMove), [router, noteTheMove]);
-  return <PushedLast.Provider value={pushedLast}><Site><ArrivalDrawn.Provider value={arrived.drawn}>
+  return <LastMoveContext.Provider value={lastMove}><Site><ArrivalContext.Provider value={arrived}>
     <PageFocusContext.Provider value={pageHasFocus}>
       <PagePaintsContext.Provider value={window}>
         <PageContext.Provider value={window}>
@@ -45,7 +39,7 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
         </PageContext.Provider>
       </PagePaintsContext.Provider>
     </PageFocusContext.Provider>
-  </ArrivalDrawn.Provider></Site></PushedLast.Provider>;
+  </ArrivalContext.Provider></Site></LastMoveContext.Provider>;
 };
 
 export const hydrateTheSite = {

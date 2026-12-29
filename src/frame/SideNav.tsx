@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useContext} from 'react';
+import {FC, PropsWithChildren} from 'react';
 import {is, Maybe, not} from '@ryandur/sand';
 import {useMatch} from 'react-router';
 import {Paths} from '@navigation';
@@ -10,7 +10,7 @@ import {opening} from '@pages/Gallery';
 import {addingLeaves} from '@pages/Users';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {siteNav} from './siteNav';
-import {PageUnknown} from './pageUnknown';
+import {useUnknownPage} from './useUnknownPage';
 
 type PathLinkProps = PropsWithChildren<{
   readonly id: string;
@@ -19,7 +19,7 @@ type PathLinkProps = PropsWithChildren<{
 
 const leftOnTheWay = (to: string): readonly string[] => to === Paths.users ? addingLeaves : [];
 
-const PathLink: FC<PathLinkProps> = ({id, to, children}) => useContext(PageUnknown)
+const PathLink: FC<PathLinkProps> = ({id, to, children}) => useUnknownPage()
   ? <CarriedLink id={id} className="path rail-path bold attentive field void-dot-before reachable" to={to}
     leaving={leftOnTheWay(to)}>{children}</CarriedLink>
   : <CarriedNavLink id={id} className={() => 'path rail-path bold attentive field void-dot-before reachable'} to={to}
@@ -39,7 +39,7 @@ type TabbedPageLinkProps = PropsWithChildren<{
 }>;
 
 const TabbedPageLink: FC<TabbedPageLinkProps> = ({id, page, to, children}) => {
-  const pageUnknown = useContext(PageUnknown);
+  const pageUnknown = useUnknownPage();
   const onThePage = is(useMatch({path: page, end: false})) && not(pageUnknown);
   const placeLeft = usePlaceLeftIn(page, addressIn[page]);
   return <CarriedLink id={id} className="path rail-path bold attentive field void-dot-before reachable"

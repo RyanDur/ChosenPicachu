@@ -1,7 +1,7 @@
-import {FC, useContext} from 'react';
-import {renamedNames, useRenamedAddress} from '@navigation/searchParams';
+import {FC} from 'react';
+import {useRenamedAddress, useRenamedNames} from '@navigation/searchParams';
 
 export const RenamingAsWritten: FC = () => {
-  useRenamedAddress(useContext(renamedNames.OldToNew));
+  useRenamedAddress(useRenamedNames());
   return null;
 };

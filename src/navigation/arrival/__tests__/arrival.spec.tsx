@@ -2,7 +2,7 @@ import {FC, useSyncExternalStore} from 'react';
 import {render} from '@testing-library/react';
 import {createMemoryRouter, DataRouter, Link, Outlet, RouterProvider, useLocation, useNavigate} from 'react-router';
 import {arrival} from '../arrival';
-import {ArrivalDrawn} from '../arrivalDrawn';
+import {ArrivalContext} from '../arrivalContext';
 import {useArrivalDrawn} from '../useArrivalDrawn';
 import {arrivingReader} from '../__test_support/reader';
 
@@ -91,7 +91,7 @@ const siteFollowed = (opened = '/'): FollowedSite => {
   const later = laterPage();
   const router = site(late, later, opened);
   const arrived = arrival(window);
-  render(<ArrivalDrawn.Provider value={arrived.drawn}><RouterProvider router={router}/></ArrivalDrawn.Provider>);
+  render(<ArrivalContext.Provider value={arrived}><RouterProvider router={router}/></ArrivalContext.Provider>);
   const stopFollowing = arrived.follow(router);
   onTestFinished(stopFollowing);
   return {

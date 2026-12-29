@@ -3,7 +3,7 @@ import {FC, useEffect} from 'react';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import * as schema from 'schemawax';
-import {renamedNames, useDecodedSearchParams} from '@navigation/searchParams';
+import {RenamedNamesContext, useDecodedSearchParams} from '@navigation/searchParams';
 import {numberParam} from '../numberParam';
 import {CarriedLink} from '@navigation/carriedLink';
 import {RenamingAsWritten} from '@navigation/RenamingAsWritten';
@@ -75,20 +75,20 @@ const MuseumsDrawnOnceHydrated: FC<{drew: (museum: string) => void}> = ({drew}) 
 describe('an address saved with an old name', () => {
   it('is read with the new name from the first draw after hydration, so the default is never drawn over it', async () => {
     const drawn = new Set<string>();
-    render(<TestApp at="/?tab=harvard"><renamedNames.OldToNew.Provider value={new Map([['tab', 'gallery-tab']])}>
+    render(<TestApp at="/?tab=harvard"><RenamedNamesContext.Provider value={new Map([['tab', 'gallery-tab']])}>
       <RenamingAsWritten/>
       <MuseumsDrawnOnceHydrated drew={museum => void drawn.add(museum)}/>
-    </renamedNames.OldToNew.Provider></TestApp>);
+    </RenamedNamesContext.Provider></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard$/));
     expect(drawn).toEqual(new Set(['harvard']));
   });
 
   it('drops a choice by its new name, even before the address is renamed', async () => {
-    render(<TestApp at="/?buckets=5"><renamedNames.OldToNew.Provider value={new Map([['buckets', 'demos-buckets']])}>
+    render(<TestApp at="/?buckets=5"><RenamedNamesContext.Provider value={new Map([['buckets', 'demos-buckets']])}>
       <RenamingAsWritten/>
       <StartedAgainOnceHydrated/>
-    </renamedNames.OldToNew.Provider></TestApp>);
+    </RenamedNamesContext.Provider></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
   });
