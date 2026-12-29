@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {useControls} from '../../Controls';
 import {ChecksWritten} from '../../ReaderSettings';
 import {Way, WaysTable} from '../WaysTable';
 
@@ -20,4 +19,4 @@ const socketWays: readonly Way<ChecksWritten>[] = [{
 }];
 
 export const SocketWaysTable: FC = () =>
-  <WaysTable ways={socketWays} chosen={useControls().checksWritten}/>;
+  <WaysTable ways={socketWays} dial="checksWritten"/>;
