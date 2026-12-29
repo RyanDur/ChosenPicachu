@@ -10,6 +10,7 @@ import {PartTermLink} from '../PartTermLink';
 import {zIndexParts} from '../partPages';
 import '../ZIndexDemo.css';
 import '../../LittleWindow.css';
+import '../LittlePage.css';
 import './ModalDialogExhibit.css';
 import '@pages/Demos/LittleButton.css';
 

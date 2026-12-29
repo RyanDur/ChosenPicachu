@@ -13,6 +13,7 @@ import {popoverDefaultRule} from '../popoverDefaultRule';
 import sheet from './AnchoredMenuExhibit.css?sample';
 import '../ZIndexDemo.css';
 import '../../LittleWindow.css';
+import '../LittlePage.css';
 import './AnchoredMenuExhibit.css';
 import '@pages/Demos/LittleButton.css';
 
