@@ -5,7 +5,8 @@ import {dragSortChange} from './dragSortChange';
 import {dragSorting} from './dragSorting';
 import {crossing} from './crossing';
 import {itemSlide} from './itemSlide';
-import {dropTarget, SortableItem} from './items';
+import {dropTarget} from './items';
+import {SortableItem} from './items/SortableItem';
 import './sortable-list.css';
 
 type Props = {

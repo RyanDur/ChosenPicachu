@@ -136,7 +136,7 @@ describe('the item we lifted', () => {
     render(<TestApp at={demosAt(dragSourceAt)}/>);
 
     expect(await dragSourceExhibit.workingCode()).toEqual([
-      ['DragAndDrop/items/SortableItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/SortableItem.tsx')],
+      ['SortableItem/SortableItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/SortableItem/SortableItem.tsx')],
       ['DragAndDrop/fading.css', repository.file('src/pages/Demos/DragAndDrop/fading.css')]
     ]);
   });

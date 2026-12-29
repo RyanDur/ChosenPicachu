@@ -3,7 +3,7 @@ import {lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {SortableList} from '../../SortableList';
 import {MoveReport} from '../../items/MoveReport';
-import gripPath from '../../items/Grip.tsx?path';
+import gripPath from '../../items/SortableItem/Grip.tsx?path';
 import moveReportPath from '../../items/MoveReport/MoveReport.tsx?path';
 import useMoveReportPath from '../../items/MoveReport/useMoveReport.ts?path';
 import '@pages/Demos/LittleWindow.css';

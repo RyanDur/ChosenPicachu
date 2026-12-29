@@ -137,7 +137,7 @@ describe('the grip that takes the keys', () => {
     render(<TestApp at={demosAt(keyboardReorderAt)}/>);
 
     expect(await keyboardReorderExhibit.workingCode()).toEqual([
-      ['DragAndDrop/items/Grip.tsx', repository.file('src/pages/Demos/DragAndDrop/items/Grip.tsx')],
+      ['SortableItem/Grip.tsx', repository.file('src/pages/Demos/DragAndDrop/items/SortableItem/Grip.tsx')],
       ['MoveReport/MoveReport.tsx', repository.file('src/pages/Demos/DragAndDrop/items/MoveReport/MoveReport.tsx')],
       ['MoveReport/useMoveReport.ts', repository.file('src/pages/Demos/DragAndDrop/items/MoveReport/useMoveReport.ts')]
     ]);
