@@ -8,7 +8,6 @@ export {writtenForThisPage} from './writtenForThisPage';
 export {AnnotatedListing} from './AnnotatedListing';
 export {listingHeadings} from './listingHeadings';
 export {PieceNote} from './PieceNote';
-export {ClueOverview} from './ClueOverview';
 export {NumberedListing} from './NumberedListing';
 export {NumberedNote} from './NumberedNote';
 export {WorkingCode} from './WorkingCode';

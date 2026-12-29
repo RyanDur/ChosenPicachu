@@ -1,5 +1,5 @@
 import {FC, Fragment, useId} from 'react';
-import {ClueOverview} from '@pages/Demos/recipe';
+import {PartLink} from '@pages/Demos/ZIndexDemo';
 import './UserRequest.css';
 
 const clues: [string, string][] = [
@@ -13,7 +13,11 @@ export const UserRequest: FC = () => {
   const headingId = useId();
   return <section className="user-request" aria-labelledby={headingId}>
     <h2 id={headingId} className="caption uppercase">What the user asked for</h2>
-    <ClueOverview/>
+    <p className="paragraph pretty-wrapped muted-ink">
+      Before any code, and before any story, someone needs something. Listen for what they say and name each clue, a
+      line of it and what it commits the build to, as taught in the z-index
+      part <PartLink part="lets-build-this-feature"/>. The clues point at the element to build it with.
+    </p>
     <figure className="quotation">
       <blockquote><p className="quote paragraph">These priorities are mine, and the order is mine.
         When something belongs above something else, I want to pick it up and put it there, and see it stay where I
