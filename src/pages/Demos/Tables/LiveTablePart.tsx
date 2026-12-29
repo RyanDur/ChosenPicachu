@@ -29,7 +29,7 @@ import marketTroublePath from './Builds/marketTrouble.ts?path';
 import stillSnapshotPath from './Builds/StillTable/snapshot.ts?path';
 import tableSnapshotPath from './Builds/StillTable/tableSnapshot.ts?path';
 import useTableSnapshotPath from './Builds/StillTable/useTableSnapshot.ts?path';
-import inItsWorldPath from './LiveTableInItsWorld.tsx?path';
+import tableBuildPath from './LiveTableBuild.tsx?path';
 import liveMarketPath from '../LiveMarket.tsx?path';
 import tradesHeldByTheStorePath from './TradesHeldByTheStore.tsx?path';
 import tradesHeldByTheFramePath from './TradesHeldByTheFrame.tsx?path';
@@ -62,7 +62,7 @@ import surfaceCss from '../../../styles/surface.css?sample';
 import {HowWeWillKnow, StoryThisPartBuilds, Term, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
-import {LiveTableInItsWorld} from './LiveTableInItsWorld';
+import {LiveTableBuild} from './LiveTableBuild';
 import {WorldDial} from './WorldDial';
 
 const opensTheSocket = chartsBook.openASocket;
@@ -273,13 +273,13 @@ const tradesHeldCode = [theTradesHeldPath, useTradesHeldPath, tradesHeldPath];
 const tradePathCode = [tradePathComponentPath, tradePathSaidPath];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [inItsWorldPath, tradesHeldByTheStorePath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
+  react: [tableBuildPath, tradesHeldByTheStorePath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
     ...tradePathCode, tradesHeldSaidPath,
     directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveMarketPath, tradingSource.path,
     useExchangeSource.path, marketContextPath, liveSnapshotSource.path, marketReadPath,
     stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
     tradePathCssPath, surfaceCss.path],
-  vanilla: [inItsWorldPath, tradesHeldByTheFramePath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
+  vanilla: [tableBuildPath, tradesHeldByTheFramePath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
     tableFramePath, hearsTheFramePath, frameHeardChangePath, frameHeardPath, tableWindowPath, ...tradePathCode,
     tradesHeldSaidPath, liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
     marketRefusalPath, marketTroublePath, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
@@ -305,7 +305,7 @@ export const LiveTablePart: FC = () => <>
   <HowWeWillKnow/>
   <LiveExhibit>
     {opening}
-    <LiveTableInItsWorld/>
+    <LiveTableBuild/>
     <p className="paragraph">The lookbacks nearest the top change most. A new trade always lands in “this minute”, and
       an old one leaves it, while the session only grows.</p>
     <TheCode/>

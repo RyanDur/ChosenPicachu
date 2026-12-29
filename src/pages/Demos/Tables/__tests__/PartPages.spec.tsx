@@ -491,7 +491,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['components/market/tradeTotals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/tradeTotals.ts'],
         ['components/market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/cells.ts'],
         ['StillTable/numberSets.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberSets.ts'],
-        ['Tables/StillTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableInItsWorld.tsx'],
+        ['Tables/StillTableBuild.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableBuild.tsx'],
         ['Builds/marketRefusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/marketRefusal.ts'],
         ['Tables/ColumnWidthsChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/ColumnWidthsChoice.tsx'],
         ['Tables/NumbersChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/NumbersChoice.tsx'],
@@ -706,7 +706,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=react')}/>);
 
       expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
-        ['Tables/LiveTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/LiveTableInItsWorld.tsx'],
+        ['Tables/LiveTableBuild.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/LiveTableBuild.tsx'],
         ['Tables/TradesHeldByTheStore.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TradesHeldByTheStore.tsx'],
         ['Tables/theTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/theTradesHeld.ts'],
         ['Tables/useTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useTradesHeld.ts'],
@@ -752,7 +752,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
       expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
-        ['Tables/LiveTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/LiveTableInItsWorld.tsx'],
+        ['Tables/LiveTableBuild.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/LiveTableBuild.tsx'],
         ['Tables/TradesHeldByTheFrame.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TradesHeldByTheFrame.tsx'],
         ['Tables/theTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/theTradesHeld.ts'],
         ['Tables/useTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useTradesHeld.ts'],

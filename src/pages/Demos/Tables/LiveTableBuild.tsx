@@ -18,7 +18,7 @@ const ReactLiveTable: FC = () =>
     <LiveTable/>
   </TableSnapshot>;
 
-export const LiveTableInItsWorld: FC = () => dials.world(useControls().world, {
+export const LiveTableBuild: FC = () => dials.world(useControls().world, {
   react: () => <TradesHeldByTheStore>
     <TradePath/>
     <TableWindow instruction={theTableIsMarked}>

@@ -9,7 +9,7 @@ import {TheReadersChoices} from './theReadersChoices';
 import {useReadersChoices} from './useReadersChoices';
 import {useRowOrder} from './useRowOrder';
 
-export const ArrangedRowsTableInItsWorld: FC<PropsWithChildren> = ({children}) => {
+export const ArrangedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
   const readersChoices = useReadersChoices();
   const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows})), [readersChoices, rows]);
