@@ -1,7 +1,9 @@
 import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation} from '@pages/Demos/recipe/__test_support';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
@@ -55,7 +57,7 @@ describe('why a fixed banner still loses, on its own page', () => {
   test('should lead back to part four’s page and on to part six’s page, by number and title, with the raised card carried', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-raised=second')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 4. What else forms a stacking context', demosAt('z-index/what-else-forms-a-stacking-context', '?demos-raised=second')],
       ['Next: 6. Why the popover wins', demosAt('z-index/why-the-popover-wins', '?demos-raised=second')]
     ]);

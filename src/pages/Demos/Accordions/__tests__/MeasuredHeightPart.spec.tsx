@@ -2,7 +2,9 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
-import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
+import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation, recipeFolds} from '@pages/Demos/recipe/__test_support';
 import {accordionFolds} from '@pages/Demos/Accordions/__test_support/accordionFolds';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
@@ -85,7 +87,7 @@ describe('the measured height, on its own page', () => {
   test('should lead back to part three’s page and on to part five’s, by number and title, with the fold choices carried', async () => {
     render(<TestApp at={demosAt(measuredHeight, '?demos-fold-type=inclusive&demos-fold-motion=drawer')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 3. The max-height guess', demosAt('accordions/the-max-height-guess', '?demos-fold-type=inclusive&demos-fold-motion=drawer')],
       ['Next: 5. What the platform gives now', demosAt('accordions/what-the-platform-gives-now', '?demos-fold-type=inclusive&demos-fold-motion=drawer')]
     ]);

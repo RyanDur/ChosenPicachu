@@ -1,7 +1,8 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
-import {demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
 const measuredHeight = 'accordions/the-measured-height';
@@ -48,7 +49,7 @@ describe('the fold motion on a part’s page', () => {
     await accordionsTab.choose('fold motion', 'Drawer');
 
     expect(demoPage.urlSearch()).toHaveTextContent('?demos-fold-type=inclusive&demos-fold-motion=drawer');
-    expect(await pageFoot.leadsOn()).toContainEqual(
+    expect(await partFoot.leadsOn()).toContainEqual(
       ['Next: 5. What the platform gives now', demosAt('accordions/what-the-platform-gives-now', '?demos-fold-type=inclusive&demos-fold-motion=drawer')]);
   });
 

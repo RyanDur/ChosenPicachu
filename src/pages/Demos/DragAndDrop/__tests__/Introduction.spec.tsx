@@ -1,6 +1,7 @@
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {demoPage, demosAt, demoTabs} from '@pages/Demos/__test_support';
+import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {render} from '@testing-library/react';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {draggableItemPart, dragSortTab} from '../__test_support';

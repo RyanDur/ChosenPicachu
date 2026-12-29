@@ -1,7 +1,9 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
+import {demosAt} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation, recipeFolds} from '@pages/Demos/recipe/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
@@ -58,7 +60,7 @@ describe('what the platform gives now, on its own page', () => {
   test('should lead back to part four’s page and on to part six’s, by number and title, with the fold choices carried', async () => {
     render(<TestApp at={demosAt(platformWay, build)}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 4. The measured height', demosAt('accordions/the-measured-height', build)],
       ['Next: 6. How a sliding fold moves', demosAt('accordions/how-a-sliding-fold-moves', build)]
     ]);

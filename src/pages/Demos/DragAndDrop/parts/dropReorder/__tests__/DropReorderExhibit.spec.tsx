@@ -2,7 +2,8 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
-import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {dropReorderExhibit} from '../__test_support/dropReorderExhibit';
 
 const dropReorderAt = 'drag-and-drop/the-order-changes';
@@ -23,7 +24,7 @@ describe('the drag sort tab’s third part, the order changes, on its own page',
   test('should lead back to where it may land', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    await pageFoot.follow('Previous: 2. Where it may land');
+    await partFoot.follow('Previous: 2. Where it may land');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/where-it-may-land'));
   });
@@ -31,7 +32,7 @@ describe('the drag sort tab’s third part, the order changes, on its own page',
   test('should lead on to making room', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    await pageFoot.follow('Next: 4. Making room: as we hover, or on the drop');
+    await partFoot.follow('Next: 4. Making room: as we hover, or on the drop');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/making-room'));
   });

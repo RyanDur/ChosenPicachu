@@ -2,7 +2,9 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
-import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
+import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation, recipeFolds} from '@pages/Demos/recipe/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
@@ -56,7 +58,7 @@ describe('a box remembers the fold, on its own page', () => {
   test('should lead back to part one on the tab and on to part three’s page, by number and title, with the fold choices carried', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=inclusive&demos-fold-motion=drawer')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 1. An accordion in HTML alone', `${demosAt('accordions', '?demos-fold-type=inclusive&demos-fold-motion=drawer')}#html-alone-heading`],
       ['Next: 3. The max-height guess', demosAt('accordions/the-max-height-guess', '?demos-fold-type=inclusive&demos-fold-motion=drawer')]
     ]);

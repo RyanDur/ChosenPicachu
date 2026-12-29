@@ -1,7 +1,7 @@
 import {within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {not} from '@ryandur/sand';
-import {demosNav} from './demosNav';
+import {demosNav} from '../../__test_support/demosNav';
 
 const currentLinks = async (current: 'page' | true): Promise<HTMLElement[]> => {
   const bar = await demosNav.bar();
@@ -9,7 +9,7 @@ const currentLinks = async (current: 'page' | true): Promise<HTMLElement[]> => {
     .filter(link => not(bar.contains(link)));
 };
 
-export const demoTabPager = {
+export const tabPager = {
   previous: async (): Promise<HTMLElement | null> => within(await demosNav.navigation()).queryByRole('link', {name: /^Previous tab/}),
   next: async (): Promise<HTMLElement | null> => within(await demosNav.navigation()).queryByRole('link', {name: /^Next tab/}),
   goPreviousByKeyboard: async (): Promise<void> => {

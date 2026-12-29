@@ -2,7 +2,8 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
-import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {dragSourceExhibit} from '../__test_support/dragSourceExhibit';
 
 const dragSourceAt = 'drag-and-drop/the-item-left-behind';
@@ -24,7 +25,7 @@ describe('the drag sort tab’s fifth part, the item left behind, on its own pag
   test('should lead back to making room', async () => {
     render(<TestApp at={demosAt(dragSourceAt)}/>);
 
-    await pageFoot.follow('Previous: 4. Making room: as we hover, or on the drop');
+    await partFoot.follow('Previous: 4. Making room: as we hover, or on the drop');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/making-room'));
   });
@@ -32,7 +33,7 @@ describe('the drag sort tab’s fifth part, the item left behind, on its own pag
   test('should lead on to sliding the neighbors', async () => {
     render(<TestApp at={demosAt(dragSourceAt)}/>);
 
-    await pageFoot.follow('Next: 6. Sliding the neighbors');
+    await partFoot.follow('Next: 6. Sliding the neighbors');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/sliding-the-neighbors'));
   });

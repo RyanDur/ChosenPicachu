@@ -1,7 +1,9 @@
 import {TestApp} from '@__test_support/TestApp';
 import {paragraphOpening} from '@__test_support/paragraph';
 import {Paths} from '@navigation';
-import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
+import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
@@ -177,7 +179,7 @@ describe('the links to other tabs', () => {
   test('should lead on, from let’s build this feature’s page, to the drag sort tab', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
 
-    await pageFoot.follow('Next tab: Drag sort');
+    await partFoot.follow('Next tab: Drag sort');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
   });

@@ -3,7 +3,8 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {tradeHistoryAnswers} from '@__test_support/server';
-import {demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {demosAt} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {
   feedIsSubscribed, broadcast, listeningFeed, tradeFrame, recentTradesNewestFirst
 } from '@components/market/__test_support';
@@ -207,7 +208,7 @@ describe('the ordering of the rows, as the address holds it on the part Order th
     await filled();
     expect(aggregations.lookbacks()).toEqual(tradersRows);
 
-    await pageFoot.follow('Next: 8. Order the rows by a measure');
+    await partFoot.follow('Next: 8. Order the rows by a measure');
 
     await waitFor(() => expect(aggregations.header('volume')).toHaveAttribute('aria-sort', 'descending'));
     expect(aggregations.lookbacks()).toEqual(mostVolumeFirst);

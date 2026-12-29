@@ -2,7 +2,9 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
-import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {dropReorderExhibit} from '../../dropReorder/__test_support/dropReorderExhibit';
 import {reorderTimingExhibit} from '../__test_support/reorderTimingExhibit';
 
@@ -25,7 +27,7 @@ describe('the drag sort tab’s fourth part, making room, on its own page', () =
   test('should lead back to the order changes', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    await pageFoot.follow('Previous: 3. The order changes');
+    await partFoot.follow('Previous: 3. The order changes');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-order-changes'));
   });
@@ -33,7 +35,7 @@ describe('the drag sort tab’s fourth part, making room, on its own page', () =
   test('should lead on to the item left behind', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    await pageFoot.follow('Next: 5. The item left behind: keep it or hide it');
+    await partFoot.follow('Next: 5. The item left behind: keep it or hide it');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-item-left-behind'));
   });

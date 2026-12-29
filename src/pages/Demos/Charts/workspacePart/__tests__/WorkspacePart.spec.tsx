@@ -5,7 +5,8 @@ import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
-import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
 import {clipboards} from '../__test_support/clipboards';
 import {workspacePart} from '../__test_support/workspacePart';
@@ -624,7 +625,7 @@ describe('a chart part’s foot', () => {
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
     await chartDesk.findTitle('The workspace', 2);
 
-    await pageFoot.follow('Previous: 4. Group trades into buckets, and let the script set the numbers');
+    await partFoot.follow('Previous: 4. Group trades into buckets, and let the script set the numbers');
 
     expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(chartPageAt('group-trades-into-buckets'));
   });
@@ -634,7 +635,7 @@ describe('a chart part’s foot', () => {
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
     await chartDesk.findTitle('The workspace', 2);
 
-    await pageFoot.follow('Next tab: Tables');
+    await partFoot.follow('Next tab: Tables');
 
     expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(demosAt('tables'));
   });

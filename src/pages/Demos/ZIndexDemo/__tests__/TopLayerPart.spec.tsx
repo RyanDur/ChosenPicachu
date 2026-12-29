@@ -1,7 +1,9 @@
 import {render} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation} from '@pages/Demos/recipe/__test_support';
 import {topLayerExhibit} from '@pages/Demos/ZIndexDemo/TopLayerExhibit/__test_support/topLayerExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -60,7 +62,7 @@ describe('why the popover wins, on its own page', () => {
   test('should lead back to part five’s page and on to part seven’s page, by number and title, with the raised card carried', async () => {
     render(<TestApp at={demosAt(popoverWins, '?demos-raised=second')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 5. Why a fixed banner still loses', demosAt('z-index/why-a-fixed-banner-still-loses', '?demos-raised=second')],
       ['Next: 7. A modal with the dialog element', demosAt('z-index/a-modal-with-the-dialog-element', '?demos-raised=second')]
     ]);

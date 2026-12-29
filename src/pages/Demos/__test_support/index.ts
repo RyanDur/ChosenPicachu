@@ -1,9 +1,5 @@
 export {chartPageAt, demosAt} from './demos';
-export {feedIsLive, feedStatus} from './subscription';
-export {demoTabs} from './tabs';
-export {demoTabPager} from './tabPager';
-export {demoPage} from './page';
-export {pageFoot} from './foot';
+export {demoPage} from './demoPage';
 export {partsIndex} from './partsIndex';
 export {partsFold} from './partsFold';
 export {dials} from './dials';

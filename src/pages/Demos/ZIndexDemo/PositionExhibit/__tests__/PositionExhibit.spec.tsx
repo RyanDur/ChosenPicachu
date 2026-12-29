@@ -2,7 +2,8 @@ import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {demosAt} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation} from '@pages/Demos/recipe/__test_support';
 import {positionExhibit} from '@pages/Demos/ZIndexDemo/PositionExhibit/__test_support/positionExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -28,7 +29,7 @@ describe('how position places a box, on its own page', () => {
   test('should lead back to part one’s page and on to part three’s page, by number and title, with the raised card carried', async () => {
     render(<TestApp at={demosAt(howPosition, '?demos-raised=second')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 1. Why Third is on top', demosAt('z-index/why-third-is-on-top', '?demos-raised=second')],
       ['Next: 3. Why 9999 still loses', demosAt('z-index/why-9999-still-loses', '?demos-raised=second')]
     ]);

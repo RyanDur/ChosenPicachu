@@ -2,7 +2,9 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
-import {demoPage, demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {nestedContextExhibit} from '@pages/Demos/ZIndexDemo/NestedContextExhibit/__test_support/nestedContextExhibit';
 import {paintOrderExhibit} from '@pages/Demos/ZIndexDemo/PaintOrderExhibit/__test_support/paintOrderExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -39,7 +41,7 @@ describe('why Third is on top, on its own page', () => {
   test('should lead back to the accordions tab and on to the part after it, by number and title, with the raised card carried', async () => {
     render(<TestApp at={demosAt(thirdOnTop, '?demos-raised=second')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous tab: Accordions', demosAt('accordions', '?demos-raised=second')],
       ['Next: 2. How position places a box', demosAt('z-index/how-position-places-a-box', '?demos-raised=second')]
     ]);
@@ -56,7 +58,7 @@ describe('why Third is on top, on its own page', () => {
   test('should lead back to the accordions tab', async () => {
     render(<TestApp at={demosAt(thirdOnTop)}/>);
 
-    await pageFoot.follow('Previous tab: Accordions');
+    await partFoot.follow('Previous tab: Accordions');
 
     expect(appAddress.shown()).toBe(demosAt('accordions'));
   });

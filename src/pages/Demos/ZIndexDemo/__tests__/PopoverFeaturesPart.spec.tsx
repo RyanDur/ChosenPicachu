@@ -4,7 +4,9 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation, recipeFolds, recipeSteps} from '@pages/Demos/recipe/__test_support';
 import {BannerButton} from '@pages/Demos/ZIndexDemo/BannerButton';
 import {bannerPlacementExhibit} from '@pages/Demos/ZIndexDemo/BannerPlacementExhibit/__test_support/bannerPlacementExhibit';
@@ -59,7 +61,7 @@ describe('let’s build this feature, on its own page', () => {
   test('should lead back to a modal with the dialog element and on to the drag sort tab, with the raised card carried', async () => {
     render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 7. A modal with the dialog element', demosAt('z-index/a-modal-with-the-dialog-element', '?demos-raised=second')],
       ['Next tab: Drag sort', demosAt('drag-and-drop', '?demos-raised=second')]
     ]);
@@ -113,7 +115,7 @@ describe('the site’s banners, raised from let’s build this feature', () => {
     const page = freshBrowser().tab();
     render(<TestApp at={demosAt(buildThisFeature)} cameFrom={demosAt('z-index')} page={page}/>);
     await siteBanners.raise();
-    await pageFoot.follow('Previous: 7. A modal with the dialog element');
+    await partFoot.follow('Previous: 7. A modal with the dialog element');
     await explanation.part('A modal with the dialog element');
 
     page.goesThroughHistoryTo(demosAt(buildThisFeature));
@@ -134,7 +136,7 @@ describe('the stories of let’s build this feature', () => {
     const story = await recipeFolds.press(stories, 'The user can have multiple banners');
 
     expect(story).toHaveAttribute('open');
-    await pageFoot.follow('Previous: 7. A modal with the dialog element');
+    await partFoot.follow('Previous: 7. A modal with the dialog element');
     const thePartBefore = await appAddress.movedOnFrom(demosAt(buildThisFeature));
     await appAddress.back();
     expect(await appAddress.movedOnFrom(thePartBefore)).toBe(demosAt(buildThisFeature));

@@ -1,7 +1,9 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation, listings} from '@pages/Demos/recipe/__test_support';
 import {nestedContextExhibit} from '@pages/Demos/ZIndexDemo/NestedContextExhibit/__test_support/nestedContextExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -78,7 +80,7 @@ describe('why 9999 still loses, on its own page', () => {
   test('should lead back to part two’s page and on to part four’s page, by number and title, with the raised card carried', async () => {
     render(<TestApp at={demosAt(stillLoses, '?demos-raised=second')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 2. How position places a box', demosAt('z-index/how-position-places-a-box', '?demos-raised=second')],
       ['Next: 4. What else forms a stacking context', demosAt('z-index/what-else-forms-a-stacking-context', '?demos-raised=second')]
     ]);

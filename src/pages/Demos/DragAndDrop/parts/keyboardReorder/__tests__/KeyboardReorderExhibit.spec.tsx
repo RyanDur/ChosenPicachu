@@ -3,7 +3,8 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {repository} from '@navigation';
-import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {
   KeyboardReorderExhibit
 } from '@pages/Demos/DragAndDrop/parts/keyboardReorder/KeyboardReorderExhibit';
@@ -28,7 +29,7 @@ describe('the drag sort tab’s seventh part, the same moves from the keyboard, 
   test('should lead back to sliding the neighbors', async () => {
     render(<TestApp at={demosAt(keyboardReorderAt)}/>);
 
-    await pageFoot.follow('Previous: 6. Sliding the neighbors');
+    await partFoot.follow('Previous: 6. Sliding the neighbors');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/sliding-the-neighbors'));
   });
@@ -36,7 +37,7 @@ describe('the drag sort tab’s seventh part, the same moves from the keyboard, 
   test('should lead on to the charts tab', async () => {
     render(<TestApp at={demosAt(keyboardReorderAt)}/>);
 
-    await pageFoot.follow('Next tab: Charts');
+    await partFoot.follow('Next tab: Charts');
 
     expect(appAddress.shown()).toBe(demosAt('charts'));
   });
