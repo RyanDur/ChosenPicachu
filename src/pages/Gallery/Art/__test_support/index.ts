@@ -1,0 +1,1 @@
+export {artGallery} from './artGallery';

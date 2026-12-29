@@ -21,7 +21,8 @@ import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/partPages';
 import {recordPage} from '@pages/Record/__test_support/recordPage';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {aicArtResponse, anAICPieceResponse} from '@pages/Gallery/__test_support/fixtures';
-import {galleryWall, heldAICArtPieceResponse, setupAICAllArtResponse, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
+import {heldAICArtPieceResponse, setupAICAllArtResponse, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
+import {artGallery} from '@pages/Gallery/Art/__test_support';
 
 const described = (): string | null => document.head.querySelector('meta[name="description"]')?.getAttribute('content') ?? null;
 
@@ -302,7 +303,7 @@ describe('each page is named where a search shows it', () => {
       setupAICArtPieceResponse(anAICPieceResponse(piece), piece.id);
       render(<TestApp at={Paths.artGallery}/>);
 
-      await galleryWall.openPiece(piece.title);
+      await artGallery.openPiece(piece.title);
 
       await waitFor(() => expect(document.title).toBe(`${piece.title} · Gallery · Chosen Picachu`));
       expect(described()).toBe(`${piece.title}, by ${piece.artist_display}, from the gallery’s wall.`);
@@ -313,7 +314,7 @@ describe('each page is named where a search shows it', () => {
       setupAICArtPieceResponse(anAICPieceResponse({...piece, artist_display: ''}), piece.id);
       render(<TestApp at={Paths.artGallery}/>);
 
-      await galleryWall.openPiece(piece.title);
+      await artGallery.openPiece(piece.title);
 
       await waitFor(() => expect(document.title).toBe(`${piece.title} · Gallery · Chosen Picachu`));
       expect(described()).toBe(`${piece.title}, from the gallery’s wall.`);
@@ -324,9 +325,9 @@ describe('each page is named where a search shows it', () => {
       const answer = heldAICArtPieceResponse(anAICPieceResponse(piece), piece.id);
       render(<TestApp at={Paths.artGallery}/>);
 
-      await galleryWall.openPiece(piece.title);
+      await artGallery.openPiece(piece.title);
 
-      await galleryWall.pieceStillComing();
+      await artGallery.pieceStillComing();
       expect(document.title).toBe(galleryListing.title);
       expect(described()).toBe(galleryListing.description);
       answer();

@@ -3,17 +3,18 @@ import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
 import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {Paths} from '@navigation';
-import {heldAICAllArtResponse, setupAICEveryPage, galleryWall} from '@pages/Gallery/__test_support';
+import {heldAICAllArtResponse, setupAICEveryPage} from '@pages/Gallery/__test_support';
+import {artGallery} from '@pages/Gallery/Art/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {pageControl} from '@pages/Gallery/PageControl/__test_support';
-import {searchPage} from '@pages/Gallery/Search/__test_support';
+import {search} from '@pages/Gallery/Search/__test_support';
 
 describe('The page controls', () => {
   describe('going to a specific page', () => {
     test('after going to a page, the page field holds that page', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp at={Paths.artGallery}/>);
-      await galleryWall.framesAppear();
+      await artGallery.framesAppear();
 
       await pageControl.typePage('3');
       await pageControl.go();
@@ -25,7 +26,7 @@ describe('The page controls', () => {
     test('changing only the page size keeps the page the nav walked to', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp at={Paths.artGallery}/>);
-      await galleryWall.framesAppear();
+      await artGallery.framesAppear();
       await pageControl.nextPage();
       await pageControl.pageFieldHolds(2);
       await pageControl.nextPage();
@@ -41,7 +42,7 @@ describe('The page controls', () => {
     it('the page field will not go before the first', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp at={Paths.artGallery}/>);
-      await galleryWall.framesAppear();
+      await artGallery.framesAppear();
 
       await pageControl.typePage('0');
 
@@ -51,7 +52,7 @@ describe('The page controls', () => {
     test('should refuse a page past the highest a field can hold exactly', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp at={Paths.artGallery}/>);
-      await galleryWall.framesAppear();
+      await artGallery.framesAppear();
 
       await pageControl.typePage('9007199254740993');
 
@@ -61,7 +62,7 @@ describe('The page controls', () => {
     test('a page typed and then rubbed out leaves the page where the URL has it', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp at={`${Paths.artGallery}?gallery-page=4`}/>);
-      await galleryWall.framesAppear();
+      await artGallery.framesAppear();
 
       await pageControl.typePage('7');
       await pageControl.rubOutPage();
@@ -75,7 +76,7 @@ describe('The page controls', () => {
   test('a page rubbed out and sent a second time shows the address\'s page again', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=4`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.rubOutPage();
     await pageControl.go();
     await waitFor(() => expect(pageControl.pageField()).toHaveValue(4));
@@ -89,7 +90,7 @@ describe('The page controls', () => {
   test('a size rubbed out and sent shows the address\'s size again', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-size=16`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.rubOutSize();
 
     await pageControl.go();
@@ -100,7 +101,7 @@ describe('The page controls', () => {
   test('a page sent with Enter keeps the focus in the page field', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=3`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typePage('5');
     await pageControl.sendWithEnter();
 
@@ -111,7 +112,7 @@ describe('The page controls', () => {
   test('a page typed and never sent stays in the page field on Back', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp cameFrom={`${Paths.artGallery}?gallery-page=2`} at={`${Paths.artGallery}?gallery-page=3`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typePage('9');
 
     await appAddress.back();
@@ -123,7 +124,7 @@ describe('The page controls', () => {
   test('a page typed and never sent stays in the page field after the pager moves on', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=3`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typePage('9');
 
     await pageControl.nextPage();
@@ -135,7 +136,7 @@ describe('The page controls', () => {
   test('the Per page field shows the address\'s size on Back', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp cameFrom={`${Paths.artGallery}?gallery-size=16`} at={`${Paths.artGallery}?gallery-size=30`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     await appAddress.back();
 
@@ -145,7 +146,7 @@ describe('The page controls', () => {
   test('a size sent with Enter keeps the focus in the Per page field', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typeSize('16');
 
     await pageControl.sendSizeWithEnter();
@@ -157,7 +158,7 @@ describe('The page controls', () => {
   test('a page sent from Go by the keyboard keeps the focus on Go', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typePage('3');
     await pageControl.tabToGo();
 
@@ -174,7 +175,7 @@ describe('The page controls', () => {
       {...aicArtResponse, pagination: {...aicArtResponse.pagination, total: 3000, limit: 10, total_pages: 300}},
       {limit: 10, page: 200});
     render(<TestApp at={`${Paths.artGallery}?gallery-size=30`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typeSize('10');
     await pageControl.typePage('200');
 
@@ -183,14 +184,14 @@ describe('The page controls', () => {
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-page=200'));
     expect(pageControl.pageField()).toHaveValue(200);
     tenPerPageArrives();
-    await waitFor(() => expect(galleryWall.loadingSign()).not.toBeInTheDocument());
+    await waitFor(() => expect(artGallery.loadingSign()).not.toBeInTheDocument());
     expect(pageControl.pageField()).toHaveValue(200);
   });
 
   test('a page is sent from an address whose size the Per page field would refuse', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-size=200`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typePage('3');
 
     await pageControl.go();
@@ -201,7 +202,7 @@ describe('The page controls', () => {
   test('a size is sent from an address whose page the page field would refuse', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=0`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typeSize('45');
 
     await pageControl.go();
@@ -212,7 +213,7 @@ describe('The page controls', () => {
   test('a size is sent from an address whose page is past the last page', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=99999`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typeSize('25');
 
     await pageControl.go();
@@ -227,7 +228,7 @@ describe('The page controls', () => {
       pagination: {...aicArtResponse.pagination, total: 0, total_pages: 0}
     });
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=zzzz`}/>);
-    await galleryWall.standIn('the museum answered with nothing');
+    await artGallery.standIn('the museum answered with nothing');
     await pageControl.typeSize('10');
 
     await pageControl.sendSizeWithEnter();
@@ -238,7 +239,7 @@ describe('The page controls', () => {
   test('a page past the end at the size sent with it goes to the last page of that size', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typeSize('100');
     await pageControl.typePage('2000');
 
@@ -251,7 +252,7 @@ describe('The page controls', () => {
   test('a size that puts the reader\'s page past the end goes to the last page', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=50`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typeSize('100');
 
     await pageControl.go();
@@ -263,7 +264,7 @@ describe('The page controls', () => {
   test('the page field shows the page the pager moved to, after a page sent with Enter', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=2`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typePage('3');
     await pageControl.sendWithEnter();
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=3(&|$)/));
@@ -276,7 +277,7 @@ describe('The page controls', () => {
   test('the page field shows the page before on Back between two pages sent with Enter', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-page=2`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typePage('3');
     await pageControl.sendWithEnter();
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=3(&|$)/));
@@ -294,14 +295,14 @@ describe('The page controls', () => {
     setupAICEveryPage(aicArtResponse);
     const nextPageArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 2});
     render(<TestApp at={Paths.artGallery}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await pageControl.typePage('2');
 
     await pageControl.sendWithEnterThenTab();
 
-    await galleryWall.loadingSignAppears();
+    await artGallery.loadingSignAppears();
     nextPageArrives();
-    await waitFor(() => expect(galleryWall.loadingSign()).not.toBeInTheDocument());
+    await waitFor(() => expect(artGallery.loadingSign()).not.toBeInTheDocument());
     expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=2(&|$)/);
     expect(pageControl.sizeField()).toHaveFocus();
   });
@@ -310,23 +311,23 @@ describe('The page controls', () => {
     heldAICAllArtResponse(aicArtResponse);
     const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 99999});
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
-    await galleryWall.loadingSignAppears();
+    await artGallery.loadingSignAppears();
     await pageControl.typePage('99999');
     await pageControl.sendWithEnter();
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=99999(&|$)/));
-    await searchPage.bar.moveInto();
+    await search.bar.moveInto();
 
     wallArrives();
 
     await waitFor(() => expect(pageControl.pageField()).toHaveValue(aicArtResponse.pagination.total_pages));
-    expect(searchPage.bar.query()).toHaveFocus();
+    expect(search.bar.query()).toHaveFocus();
   });
 
   describe('changing the number of elements', () => {
     it('should allow the user to change the elements per page', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp at={Paths.artGallery}/>);
-      await galleryWall.framesAppear();
+      await artGallery.framesAppear();
 
       await pageControl.typeSize('45');
       await pageControl.go();

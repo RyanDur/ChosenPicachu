@@ -1,7 +1,7 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
-import {challengesWaiting} from '../__test_support/challengesWaiting';
+import {waitingChallengeList} from '../__test_support/waitingChallengeList';
 import {chessDashboard} from '../../__test_support/chessDashboard';
 import {sentChallenges} from '../../lichess/__test_support/sentChallenges';
 import {signIn} from '../../lichess/seat/__test_support/signIn';
@@ -45,7 +45,7 @@ describe('challenges with this site open in two tabs', () => {
 
     await waitFor(async () => expect(await streams.live()).not.toBe(heard));
     (await streams.live()).sends(sentChallenges.waiting());
-    expect(await challengesWaiting.names()).toEqual(['marco_egret challenges you']);
+    expect(await waitingChallengeList.names()).toEqual(['marco_egret challenges you']);
     expect(chessDashboard.saysIfAny(elsewhere)).not.toBeInTheDocument();
   });
 });

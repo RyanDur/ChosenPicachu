@@ -2,7 +2,7 @@ import {is, maybe} from '@ryandur/sand';
 import {screen, waitFor, within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import userEvent from '@testing-library/user-event';
-import {sortableTable} from '@components/DragSortableTable/__test_support';
+import {dragSortableTable} from '@components/DragSortableTable/__test_support';
 import {broadcast, Feed, feedIsSubscribed} from '@components/market/__test_support';
 import {Hand, hand} from './hand';
 import {sortMenu} from '@components/DragSortableTable/__test_support/sortMenu';
@@ -16,7 +16,7 @@ const arrived = (): Promise<HTMLElement> => screen.findByRole('region', {name: '
 const rowOf = (lookback: string): HTMLElement => within(card()).getByRole('row', {name: new RegExp(`^${lookback}`)});
 
 const numbersIn = (lookback: string): string[] =>
-  sortableTable.texts(rowOf(lookback)).map(text => ticked.numberIn(text ?? ''));
+  dragSortableTable.texts(rowOf(lookback)).map(text => ticked.numberIn(text ?? ''));
 
 const cellOf = (lookback: string, measure: string): HTMLElement => {
   const measures = within(card()).getAllByRole('columnheader').map(header => header.getAttribute('aria-label'));

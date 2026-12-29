@@ -61,7 +61,7 @@ const leavesTheSearch = async (): Promise<void> => {
 
 const followButton = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Follow ${name}`});
 
-export const friendsTab = {
+export const friends = {
   challengeLink: async (name: string): Promise<HTMLElement> =>
     within(await row(name)).getByRole('link', {name: `Challenge ${name}`}),
   challengeLinks: async (): Promise<string[]> =>

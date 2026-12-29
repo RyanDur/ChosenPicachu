@@ -4,7 +4,7 @@ import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {recordPage} from '@pages/Record/__test_support/recordPage';
-import {homePage} from '@pages/Home/__test_support/home';
+import {homePage} from '@pages/Home/__test_support/homePage';
 import {maybe, not} from '@ryandur/sand';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {appAddress} from '@__test_support/address';

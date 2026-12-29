@@ -3,7 +3,7 @@ import {computeAccessibleName} from 'dom-accessibility-api';
 
 const fileLinks = (): HTMLElement[] => within(screen.getByRole('figure')).queryAllByRole('link');
 
-export const codeSample = {
+export const snippet = {
   fileLink: (name: string): HTMLElement => within(screen.getByRole('figure')).getByRole('link', {name}),
   source: (): string => computeAccessibleName(screen.getByRole('figure')),
   fileNames: (): string[] => fileLinks().map(({textContent}) => textContent ?? ''),

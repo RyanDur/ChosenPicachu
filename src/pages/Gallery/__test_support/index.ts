@@ -18,5 +18,4 @@ export {
   setupVAMAllArtResponse,
   setupVAMOptionsResponse
 } from './museums';
-export {galleryWall} from './wall';
-export {galleryRegions} from './galleryRegions';
+export {galleryHeader} from './galleryHeader';

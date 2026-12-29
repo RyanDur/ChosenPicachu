@@ -1,4 +1,4 @@
-import {galleryRegions} from '@pages/Gallery/__test_support';
+import {galleryHeader} from '@pages/Gallery/__test_support';
 import {within} from '@testing-library/react';
 import {heldClock} from '@__test_support/heldClock';
 import userEvent, {type UserEvent} from '@testing-library/user-event';
@@ -8,9 +8,9 @@ type Hands = Pick<UserEvent, 'type' | 'click' | 'clear' | 'tab'> & {
 };
 
 const searchBarOf = (user: Hands) => {
-  const query = (): HTMLElement => galleryRegions.banner().getByRole('combobox', {name: 'Search'});
-  const submitButton = (): HTMLElement => galleryRegions.banner().getByRole('button', {name: 'submit search'});
-  const resetButton = (): HTMLElement => galleryRegions.banner().getByRole('button', {name: 'reset search'});
+  const query = (): HTMLElement => galleryHeader.region().getByRole('combobox', {name: 'Search'});
+  const submitButton = (): HTMLElement => galleryHeader.region().getByRole('button', {name: 'submit search'});
+  const resetButton = (): HTMLElement => galleryHeader.region().getByRole('button', {name: 'reset search'});
   const suggestions = (): HTMLElement => {
     const field = query();
     if (field instanceof HTMLInputElement && field.list) return field.list;
@@ -37,7 +37,7 @@ const searchBarOf = (user: Hands) => {
   };
 };
 
-export const searchPage = {
+export const search = {
   bar: searchBarOf(userEvent),
   held: () => {
     heldClock.hold();

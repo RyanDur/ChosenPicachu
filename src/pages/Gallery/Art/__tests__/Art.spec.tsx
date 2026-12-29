@@ -9,7 +9,8 @@ import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {test} from 'vitest';
 import {Paths} from '@navigation';
 import {site} from '@pages/__test_support';
-import {heldAICAllArtResponse, requestsAnswered, setupAICAllArtResponse, galleryWall} from '@pages/Gallery/__test_support';
+import {heldAICAllArtResponse, requestsAnswered, setupAICAllArtResponse} from '@pages/Gallery/__test_support';
+import {artGallery} from '@pages/Gallery/Art/__test_support';
 
 describe('The gallery.', () => {
   test('loads the wall exactly once on mount', async () => {
@@ -17,7 +18,7 @@ describe('The gallery.', () => {
     setupAICAllArtResponse(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
 
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     expect(wallsAsked).toHaveLength(1);
   });
@@ -26,7 +27,7 @@ describe('The gallery.', () => {
     setupAICAllArtResponse(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
 
-    const pictures = await galleryWall.pictures();
+    const pictures = await artGallery.pictures();
     expect(pictures.length).toBeGreaterThan(6);
     pictures.slice(0, 6).forEach(img => expect(img).not.toHaveAttribute('loading', 'lazy'));
     pictures.slice(6).forEach(img => expect(img).toHaveAttribute('loading', 'lazy'));
@@ -36,7 +37,7 @@ describe('The gallery.', () => {
     setupAICAllArtResponse(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
 
-    const pictures = await galleryWall.pictures();
+    const pictures = await artGallery.pictures();
     expect(pictures[0]).toHaveAttribute('fetchpriority', 'high');
     pictures.slice(1).forEach(img => expect(img).not.toHaveAttribute('fetchpriority', 'high'));
   });
@@ -45,21 +46,21 @@ describe('The gallery.', () => {
     const artArrives = heldAICAllArtResponse(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
 
-    await galleryWall.loadingSignAppears();
-    expect(galleryWall.frames()).toEqual([]);
+    await artGallery.loadingSignAppears();
+    expect(artGallery.frames()).toEqual([]);
 
     artArrives();
 
-    await waitFor(() => expect(galleryWall.loadingSign()).not.toBeInTheDocument());
+    await waitFor(() => expect(artGallery.loadingSign()).not.toBeInTheDocument());
   });
 
   test('a museum with nothing to show leaves the wall empty', async () => {
     setupAICAllArtResponse({...aicArtResponse, data: []}, {page: 1, search: 'g', limit: 8});
     render(<TestApp at={`${Paths.artGallery}?gallery-page=1&gallery-search=g&gallery-size=8&gallery-tab=${Museum.AIC}`}><GalleryProviders gallery={Paths.artGallery}><ArtGallery/></GalleryProviders></TestApp>);
 
-    expect(await galleryWall.standIn('the museum answered with nothing')).toBeInTheDocument();
-    expect(galleryWall.frames()).toEqual([]);
-    expect(galleryWall.loadingSign()).not.toBeInTheDocument();
+    expect(await artGallery.standIn('the museum answered with nothing')).toBeInTheDocument();
+    expect(artGallery.frames()).toEqual([]);
+    expect(artGallery.loadingSign()).not.toBeInTheDocument();
   });
 
   test('a museum that cannot be reached leaves the wall empty, and says so', async () => {
@@ -67,9 +68,9 @@ describe('The gallery.', () => {
 
     render(<TestApp at={`${Paths.artGallery}?gallery-page=23&gallery-search=g&gallery-size=8&gallery-tab=${Museum.HARVARD}`}><GalleryProviders gallery={Paths.artGallery}><ArtGallery/></GalleryProviders></TestApp>);
 
-    expect(await galleryWall.standIn('the museum refused to answer')).toBeInTheDocument();
-    expect(galleryWall.frames()).toEqual([]);
-    expect(galleryWall.loadingSign()).not.toBeInTheDocument();
+    expect(await artGallery.standIn('the museum refused to answer')).toBeInTheDocument();
+    expect(artGallery.frames()).toEqual([]);
+    expect(artGallery.loadingSign()).not.toBeInTheDocument();
     expect(site.announced('the museum could not be reached')).toBeInTheDocument();
   });
 });

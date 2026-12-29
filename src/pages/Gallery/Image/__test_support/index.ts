@@ -1,1 +1,1 @@
-export {imageOf} from './image';
+export {image} from './image';
