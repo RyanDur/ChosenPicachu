@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useFriends} from './knownFriends';
+import {useFriends} from '../knownFriends';
 
 type RatingCellProps = {readonly friend: string};
 

@@ -6,7 +6,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {followedPlayers, lichessSearch, listedGames} from '@components/lichess/__test_support';
 import {friends} from '../__test_support/friends';
-import {signIn} from '../../seat/__test_support/signIn';
+import {signIn} from '../../../seat/__test_support/signIn';
 
 const twoPermissions = ['board:play', 'follow:read'];
 

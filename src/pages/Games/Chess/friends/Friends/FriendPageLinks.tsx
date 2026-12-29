@@ -3,8 +3,8 @@ import {useHref, useLinkClickHandler} from 'react-router';
 import {CarriedLink} from '@navigation/carriedLink';
 import {useCarriedAddress} from '@navigation/searchParams';
 import {useIsPhone} from '@page/pageWindow';
-import {chessPlaces} from '../chessPlaces';
-import {useFriends} from './knownFriends';
+import {chessPlaces} from '../../chessPlaces';
+import {useFriends} from '../knownFriends';
 
 type PageStepProps = PropsWithChildren<{readonly to: string; readonly isOff: boolean}>;
 
