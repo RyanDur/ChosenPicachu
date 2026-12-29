@@ -18,7 +18,7 @@ describe('art from Harvard', () => {
     test('turns a Harvard page of works into art', async () => {
       anyRequestRespondsWith(JSON.stringify(harvardArtResponse));
 
-      const actual = await collections.getAll({page: 1, size: 12, museum: Museum.HARVARD}).orNull();
+      const actual = await collections.pageOfWorks({page: 1, size: 12, museum: Museum.HARVARD}).orNull();
 
       expect(actual).toEqual(fromHarvardArt);
     });
@@ -30,7 +30,7 @@ describe('art from Harvard', () => {
         return HttpResponse.json(harvardArtResponse);
       }));
 
-      const actual = await collections.getAll({page: 1, size: 12, search: 'rad', museum: Museum.HARVARD}).orNull();
+      const actual = await collections.pageOfWorks({page: 1, size: 12, search: 'rad', museum: Museum.HARVARD}).orNull();
 
       expect(actual).toEqual(fromHarvardArt);
       expect(asked[0]?.searchParams.get('q')).toContain('(rad)');
@@ -41,7 +41,7 @@ describe('art from Harvard', () => {
     test('turns a Harvard piece into art', async () => {
       anyRequestRespondsWith(JSON.stringify(harvardPieceResponse));
 
-      const actual = await collections.get({id: harvardPiece.id, museum: Museum.HARVARD}).orNull();
+      const actual = await collections.work({id: harvardPiece.id, museum: Museum.HARVARD}).orNull();
 
       expect(actual).toEqual(harvardPiece);
     });
@@ -49,7 +49,7 @@ describe('art from Harvard', () => {
     test('names no artist when Harvard credits none', async () => {
       anyRequestRespondsWith(JSON.stringify({...harvardPieceResponse, people: []}));
 
-      const actual = await collections.get({id: harvardPiece.id, museum: Museum.HARVARD}).orNull();
+      const actual = await collections.work({id: harvardPiece.id, museum: Museum.HARVARD}).orNull();
 
       expect(actual).not.toHaveProperty('artistInfo');
     });
@@ -61,7 +61,7 @@ describe('art from Harvard', () => {
     test("reads the suggestions out of Harvard's answer", async () => {
       anyRequestRespondsWith(JSON.stringify(harvardArtOptions));
 
-      const actual = await collections.search({search, count: options.length, museum: Museum.HARVARD}).orNull();
+      const actual = await collections.suggestions({search, count: options.length, museum: Museum.HARVARD}).orNull();
 
       expect(actual).toEqual(options);
     });

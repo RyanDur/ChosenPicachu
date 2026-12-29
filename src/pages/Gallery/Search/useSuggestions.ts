@@ -23,7 +23,7 @@ const draftChange = {
 };
 
 const suggestionsFor = (typed: string, museum: Museum, dispatch: Dispatch<DraftChange>) =>
-  collections.search({search: typed.toLowerCase(), count: limits.search, museum})
+  collections.suggestions({search: typed.toLowerCase(), count: limits.search, museum})
     .onSuccess(found => dispatch(draftChange.suggested(found)))
     .onFailure(() => dispatch(draftChange.suggested([])));
 
