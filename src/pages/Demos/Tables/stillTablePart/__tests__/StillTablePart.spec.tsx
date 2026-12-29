@@ -14,7 +14,7 @@ import {stillTable} from '../../builds/StillTable/__test_support/stillTable';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {columnWidthsChoice, numbersChoice, tablesTab} from '../../__test_support';
 import {partStory} from '@pages/Demos/Tables/recipe/__test_support';
-import {stillFrame} from '../__test_support/stillFrame';
+import {stillFrame} from '../../StillTableBuild/__test_support/stillFrame';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const theCssOf = async (): Promise<HTMLElement> => listings.headed(await tablesTab.region('The table, standing still'),
@@ -76,7 +76,7 @@ describe('the columns’ widths', () => {
   test('should say, sized by what is in them, that the columns are as wide as their numbers and move', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await columnWidthsChoice.note())
+    expect(await columnWidthsChoice.whatTheColumnsDid())
       .toHaveTextContent('The columns are as wide as their numbers, and each new set of numbers moves them.');
   });
 
@@ -108,7 +108,7 @@ describe('the columns’ widths', () => {
 
     await columnWidthsChoice.choose('dealt by the style sheet');
 
-    expect(await columnWidthsChoice.note())
+    expect(await columnWidthsChoice.whatTheColumnsDid())
       .toHaveTextContent('The columns hold still. The numbers change inside them.');
   });
 
@@ -254,7 +254,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await partStory.acceptanceExamples()).toEqual([
+    expect(await partStory.howWeWillKnow()).toEqual([
       'How we will know it is done',
       'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
         + 'check.',
@@ -299,7 +299,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await partStory.traderPreview()).toEqual([
+    expect(await partStory.whatWePutInFrontOfTheTrader()).toEqual([
       'What we put in front of the trader',
       'A table with their periods and their measures, holding numbers that do not move yet. We go through the '
         + 'examples with them. We also ask two things the sketch chose for them: whether these are the measures '

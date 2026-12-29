@@ -4,7 +4,7 @@ import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {WidenedColumnsTable} from './builds/WidenedColumnsTable';
 import {widenedColumnsFrame} from './builds/WidenedColumnsTable/vanilla';
-import {ReadyFrameContent, FrameHeardProvider, TableFrameSource, PendingFrameContent} from './frame';
+import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';
 import {TableFrame} from './frame/TableFrame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
@@ -29,8 +29,8 @@ export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
       vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={widenedColumnsFrame}>
         <FrameHeardProvider>
           <TableFrame>
-            <PendingFrameContent><WidenedColumnsTable>{children}</WidenedColumnsTable></PendingFrameContent>
-            <ReadyFrameContent>{children}</ReadyFrameContent>
+            <PendingFrameGate><WidenedColumnsTable>{children}</WidenedColumnsTable></PendingFrameGate>
+            <ReadyFrameGate>{children}</ReadyFrameGate>
           </TableFrame>
         </FrameHeardProvider>
       </TableFrameSource></ReaderChoicesContext>

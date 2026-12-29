@@ -3,7 +3,7 @@ import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {ArrangedColumnsTable} from './builds/ArrangedColumnsTable';
 import {arrangedColumnsFrame} from './builds/ArrangedColumnsTable/vanilla';
-import {ReadyFrameContent, FrameHeardProvider, TableFrameSource, PendingFrameContent} from './frame';
+import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';
 import {TableFrame} from './frame/TableFrame';
 import {ReaderChoicesContext} from './readerChoicesContext';
 import {useReaderChoices} from './useReaderChoices';
@@ -15,8 +15,8 @@ export const ArrangedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => 
     vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={arrangedColumnsFrame}>
       <FrameHeardProvider>
         <TableFrame>
-          <PendingFrameContent><ArrangedColumnsTable>{children}</ArrangedColumnsTable></PendingFrameContent>
-          <ReadyFrameContent>{children}</ReadyFrameContent>
+          <PendingFrameGate><ArrangedColumnsTable>{children}</ArrangedColumnsTable></PendingFrameGate>
+          <ReadyFrameGate>{children}</ReadyFrameGate>
         </TableFrame>
       </FrameHeardProvider>
     </TableFrameSource></ReaderChoicesContext>
