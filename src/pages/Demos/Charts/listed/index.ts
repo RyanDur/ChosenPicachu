@@ -1,1 +1,0 @@
-export {chartsListed} from './chartsListed';

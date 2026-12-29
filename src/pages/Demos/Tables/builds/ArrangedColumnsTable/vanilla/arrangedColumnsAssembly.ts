@@ -3,7 +3,7 @@ import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import arrangedColumnsJs from './arrangedColumns.main.ts?frame';
 import arrangedColumnsHtml from './arranged-columns-table.html?raw';
-import {Sheet, siteSheets} from '../../../../Stage';
+import {Sheet, siteSheets} from '../../../../cascade';
 import {frameScaffold} from '../../../frame';
 import {movableTableSheets} from '../../../movableTableSheets';
 import {arrangedColumnsFrame} from './arrangedColumnsFrame';

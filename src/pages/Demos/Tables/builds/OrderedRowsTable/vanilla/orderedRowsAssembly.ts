@@ -5,7 +5,7 @@ import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import orderedRowsJs from './orderedRows.main.ts?frame';
 import orderedRowsHtml from './ordered-rows-table.html?raw';
-import {Sheet, siteSheets} from '../../../../Stage';
+import {Sheet, siteSheets} from '../../../../cascade';
 import {frameScaffold} from '../../../frame';
 import {movableTableSheets} from '../../../movableTableSheets';
 import {orderedRowsFrame} from './orderedRowsFrame';
