@@ -5,6 +5,6 @@ import {useRowsTold} from './useRowsTold';
 import {ResultNote} from '../Exhibit';
 import {arrangementLabel} from './arrangementLabel';
 
-export const ArrangementWithRowsHeld: FC = () =>
+export const ArrangementNote: FC = () =>
   <ResultNote className="told" label={arrangementLabel}>{
     rowsTold.arrangementWorded(useTableTold().arrangement)(useRowsTold())}</ResultNote>;

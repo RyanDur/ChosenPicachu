@@ -1,15 +1,15 @@
 import {FC} from 'react';
-import {ArrangementWithRowsHeld} from './ArrangementWithRowsHeld';
+import {ArrangementNote} from './ArrangementNote';
 import {RowsHanded} from './RowsHanded';
 import {SharesHeld} from './SharesHeld';
-import {MeasuredAtAColumnGrab} from './MeasuredAtAColumnGrab';
+import {ColumnGrabNote} from './ColumnGrabNote';
 import {MoveReported} from './MoveReported';
 import './TableTold.css';
 
 export const WidenedTableTold: FC = () => <>
-  <ArrangementWithRowsHeld/>
+  <ArrangementNote/>
   <RowsHanded/>
   <SharesHeld/>
-  <MeasuredAtAColumnGrab/>
+  <ColumnGrabNote/>
   <MoveReported/>
 </>;
