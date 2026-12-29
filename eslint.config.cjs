@@ -485,7 +485,6 @@ module.exports = [
     }
   },
   {
-    // the page says in words that the lifted item fades, and only its opacity shows whether it did (journeys.md)
     files: ['e2e/__test_support/fade.ts'],
     rules: {'no-restricted-globals': 'off'}
   },

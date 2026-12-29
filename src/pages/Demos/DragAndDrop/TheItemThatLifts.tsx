@@ -64,7 +64,7 @@ export const TheItemThatLifts: FC = () => {
       <figure className="little-window outlined-card">
         <figcaption className="little-bar captioned-bar">
           The window · press an item and pull</figcaption>
-        <section className="little-view items-above-events">
+        <section className="little-view filled-by-its-items">
           <ol className="three-items">
             {letters.map(letter =>
               <li className="item-tile claim plan-blue hairline-outline rounded-corners" key={letter}

@@ -2,7 +2,7 @@
   display: grid;
   row-gap: var(--base-x-2);
 
-  .items-above-events {
+  .filled-by-its-items {
     display: grid;
     grid-template-rows: 1fr auto;
   }
@@ -43,11 +43,11 @@
     padding: 0 var(--base-x-2) var(--base-x-2);
   }
 
-  .events-told {
-    min-block-size: 3lh;
+  .filled-by-its-items > .events-sent {
+    grid-template-rows: auto minmax(3lh, auto);
 
     @media (--few-words-wide) {
-      min-block-size: 4lh;
+      grid-template-rows: auto minmax(4lh, auto);
     }
   }
 }

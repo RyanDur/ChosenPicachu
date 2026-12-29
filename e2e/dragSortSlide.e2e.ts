@@ -45,6 +45,7 @@ test('a list that makes room on the drop keeps its order through the hover and m
   await page.goto(slidingTheNeighbors);
   const list = landingList(page, 'The neighbor that slides');
   await pillSwitch(page, 'The list makes room').choose('on the drop');
+  await expect(pillSwitch(page, 'The list makes room').pill('on the drop')).toBeChecked();
 
   await test.step('they slide', async () => {
     const held = await list.holdOver('A', 'C');
