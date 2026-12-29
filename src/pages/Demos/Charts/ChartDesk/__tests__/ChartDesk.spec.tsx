@@ -6,7 +6,7 @@ import {
 import {render, waitFor} from '@testing-library/react';
 import {chartDial} from '../../../Controls/__test_support/chartDial';
 import {chartDesk} from '../__test_support/chartDesk';
-import {workspacePart} from '../../WorkspacePart/__test_support/workspacePart';
+import {workspacePart} from '../../workspacePart/__test_support/workspacePart';
 import {format} from 'date-fns';
 import {tradeHistoryRefuses} from '@__test_support/server';
 import {blurFocusOnMoves} from '@__test_support/focus';

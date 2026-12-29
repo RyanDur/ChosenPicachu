@@ -5,10 +5,10 @@ import {tabbing} from '@__test_support/tabbing';
 import {chartPageAt, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {partsFold} from '@pages/Demos/__test_support/partsFold';
 import {chartDial} from '../__test_support/chartDial';
-import {drawnCandles} from '../../Charts/ChartDrawingPart/__test_support/drawnCandles';
-import {drawnPie} from '../../Charts/ChartDrawingPart/__test_support/drawnPie';
-import {drawnPressure} from '../../Charts/ChartDrawingPart/__test_support/drawnPressure';
-import {tradeSocketPart} from '../../Charts/TradeSocketPart/__test_support/tradeSocketPart';
+import {drawnCandles} from '../../Charts/chartDrawingPart/__test_support/drawnCandles';
+import {drawnPie} from '../../Charts/chartDrawingPart/__test_support/drawnPie';
+import {drawnPressure} from '../../Charts/chartDrawingPart/__test_support/drawnPressure';
+import {tradeSocketPart} from '../../Charts/tradeSocketPart/__test_support/tradeSocketPart';
 
 const chartDrawingPage = demosAt('charts');
 
