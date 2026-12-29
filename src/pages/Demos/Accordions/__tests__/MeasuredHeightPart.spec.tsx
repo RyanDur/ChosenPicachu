@@ -4,6 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
+import {accordionFolds} from '@pages/Demos/Accordions/__test_support/accordionFolds';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
 const measuredHeight = 'accordions/the-measured-height';
@@ -49,12 +50,35 @@ describe('the measured height, on its own page', () => {
     expect(explanation.linkNamed(measured, 'class')).toHaveAttribute('href', demosAt('accordions/a-box-remembers-the-fold', '?demos-fold-type=inclusive&demos-fold-motion=drawer'));
   });
 
-  test('the measured height’s page shows the fold measured by plain script under its title', async () => {
+  test('should open the fold measured by script when a reader presses its bar', async () => {
     render(<TestApp at={demosAt(measuredHeight)}/>);
+    const fold = accordionFolds('checkbox', await accordionsTab.measuredByScript());
 
-    const measured = await explanation.part('The measured height');
+    await fold.press('measured');
 
-    expect(await accordionsTab.foldsOwnPage(measured)).toBeInTheDocument();
+    expect(fold.control('measured')).toBeChecked();
+  });
+
+  test('should shut the fold measured by script when a reader presses its bar again', async () => {
+    render(<TestApp at={demosAt(measuredHeight)}/>);
+    const fold = accordionFolds('checkbox', await accordionsTab.measuredByScript());
+    await fold.press('measured');
+
+    await fold.press('measured');
+
+    expect(fold.control('measured')).not.toBeChecked();
+  });
+
+  test('should leave the fold measured by script shut when a reader opens the first fold of the accordion below it', async () => {
+    render(<TestApp at={demosAt(measuredHeight, '?demos-fold-type=inclusive')}/>);
+    const above = accordionFolds('checkbox', await accordionsTab.measuredByScript());
+    const part = await explanation.part('The measured height');
+    const below = accordionFolds('checkbox', accordionsTab.buildIn(part, 'Accordion using checkboxes and a measured height'));
+
+    await below.pressFirst();
+
+    expect(below.controls()[0]).toBeChecked();
+    expect(above.control('measured')).not.toBeChecked();
   });
 
   test('the measured height’s page builds its fold with the fold type carried to it', async () => {
@@ -63,7 +87,7 @@ describe('the measured height, on its own page', () => {
     const measured = await explanation.part('The measured height');
 
     expect(accordionsTab.exhibitsIn(measured))
-      .toEqual(['A fold measured by plain script', 'Accordion using checkboxes and a measured height']);
+      .toEqual(['A fold measured by script', 'Accordion using checkboxes and a measured height']);
   });
 
   test('a reader who arrives with no fold type in the address can choose exclusive on the page, and gets the exclusive build', async () => {
@@ -73,7 +97,7 @@ describe('the measured height, on its own page', () => {
     await accordionsTab.choose('fold type', 'Exclusive');
 
     expect(accordionsTab.exhibitsIn(measured))
-      .toEqual(['A fold measured by plain script', 'Accordion using a radio group and a measured height']);
+      .toEqual(['A fold measured by script', 'Accordion using a radio group and a measured height']);
   });
 
   test('should lead back to part three’s page and on to part five’s, by number and title, with the fold choices carried', async () => {

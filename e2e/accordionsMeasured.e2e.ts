@@ -1,5 +1,5 @@
 import {expect} from '@playwright/test';
-import {accordions, assertionPatience, type Fold, pillSwitch, siteFrame} from './__test_support';
+import {accordions, assertionPatience, type Fold, pillSwitch} from './__test_support';
 import {test} from './__test_support/journey';
 import {foldText} from './__test_support/foldText';
 
@@ -104,61 +104,43 @@ test('with its script never hearing the press, a fold of the measured radio buil
   await expect(fold.words).toBeHidden();
 });
 
-test.describe('the fold measured by plain script', () => {
-  test('shows all its text once opened and once the window narrows, shuts on a second press, and shows it all again on a third', {tag: '@desktop'}, async ({page}) => {
-    await page.emulateMedia({reducedMotion: 'no-preference'});
-    const fold = accordions.plainFold(page);
-    await fold.goTo();
+test('the fold measured by script shows all its text once opened and once the window narrows, shuts on a second press, and shows it all again on a third', {tag: '@desktop'}, async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  const fold = await accordions.tab(page).goToTheFoldMeasuredByScript();
 
-    await fold.bar.click();
-    await expect(fold.text).toBeVisible();
-    await settlesWithinRounding(fold.textBelowItsPanel);
-    await page.setViewportSize(narrow);
-    await settlesWithinRounding(fold.textBelowItsPanel);
+  await fold.open();
+  await foldText.showsIn(fold);
+  await settlesWithinRounding(() => textBelowItsFold(fold));
+  await page.setViewportSize(narrow);
+  await settlesWithinRounding(() => textBelowItsFold(fold));
 
-    await fold.bar.click();
-    await expect(fold.text).toBeHidden();
+  await fold.close();
+  await expect(fold.words).toBeHidden();
 
-    await fold.bar.click();
-    await expect(fold.text).toBeVisible();
-    await settlesWithinRounding(fold.textBelowItsPanel);
-  });
-
-  test('with its script never hearing the press, still opens and shuts', async ({page}) => {
-    await page.emulateMedia({reducedMotion: 'no-preference'});
-    await page.addInitScript(pressesNeverReachTheScript);
-    const fold = accordions.plainFold(page);
-    await fold.goTo();
-
-    await fold.bar.click();
-    await expect(fold.text).toBeVisible();
-
-    await fold.bar.click();
-    await expect(fold.text).toBeHidden();
-  });
-
-  test('reached by its link on the accordions tab, with its document assembled after the frame first loads, grows to its opened text', async ({page}) => {
-    const assembly = Promise.withResolvers<void>();
-    await page.route(/\/foldAssembly-[^/]*\.js$/, async route => {
-      await assembly.promise;
-      await route.continue();
-    });
-    const fold = accordions.plainFold(page);
-    await page.goto('demos/accordions/');
-    await siteFrame(page).hydrated();
-    await fold.comesByItsLink();
-    assembly.resolve();
-
-    await fold.bar.click();
-
-    await settlesWithinRounding(fold.textBelowTheFrame);
-  });
+  await fold.open();
+  await foldText.showsIn(fold);
+  await settlesWithinRounding(() => textBelowItsFold(fold));
 });
 
-test('the measured height’s page says the plain fold could not be assembled when its script never arrives', async ({page}) => {
-  await page.route('**/assets/foldAssembly-*.js', route => route.abort());
+test('the fold measured by script shows all its text once opened, and shuts on a second press, for a reader who asks for less motion', async ({page}) => {
+  const fold = await accordions.tab(page).goToTheFoldMeasuredByScript();
 
-  await page.goto(accordions.measuredHeightPage);
+  await fold.open();
+  await foldText.showsIn(fold);
+  await settlesWithinRounding(() => textBelowItsFold(fold));
 
-  await expect(accordions.plainFold(page).couldNotBeAssembled).toContainText('the plain fold could not be assembled');
+  await fold.close();
+  await expect(fold.words).toBeHidden();
+});
+
+test('with its script never hearing the press, the fold measured by script still opens and shuts', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await page.addInitScript(pressesNeverReachTheScript);
+  const fold = await accordions.tab(page).goToTheFoldMeasuredByScript();
+
+  await fold.open();
+  await foldText.showsIn(fold);
+
+  await fold.close();
+  await expect(fold.words).toBeHidden();
 });

@@ -43,7 +43,7 @@ export const accordionsTab = {
   writtenInOf: (exhibit: HTMLElement): string[] =>
     within(within(exhibit).getAllByRole('list')[0]).getAllByRole('listitem').map(mark => mark.textContent),
   htmlAlone: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'An accordion in HTML alone'}),
-  measuredByPlainScript: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A fold measured by plain script'}),
+  measuredByScript: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A fold measured by script'}),
   firstFigure: async (): Promise<HTMLElement> =>
     within(await screen.findByRole('region', {name: 'Accordions'})).getAllByRole('figure')[0],
   titlesIn: partsIndex.titlesIn,
@@ -51,6 +51,5 @@ export const accordionsTab = {
     within(index).queryAllByRole('link', {current: 'page'}).map(link => link.textContent),
   titlesUnder: (index: HTMLElement, label: string): string[] =>
     within(within(index).getByRole('list', {name: label})).getAllByRole('link').map(link => link.textContent),
-  entryOf: partsIndex.entryOf,
-  foldsOwnPage: (holder: HTMLElement): Promise<HTMLElement> => within(holder).findByTitle('The fold’s own page')
+  entryOf: partsIndex.entryOf
 };
