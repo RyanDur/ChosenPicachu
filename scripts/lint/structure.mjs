@@ -244,15 +244,65 @@ const kindNames = new Set(['common', 'shared', 'util', 'utils', 'helper', 'helpe
 
 const namedForAContext = /contexts?$/i;
 
-const byFeature = ruleWith('a directory names a feature, never a kind of file or a React context', (file, report) => ({
+const byFeature = ruleWith('a directory names a feature, never a kind of file or a React context, and has no dash', (file, report) => ({
   Program: node => {
     const directories = file.split('/').slice(0, -1);
     directories.filter(part => kindNames.has(part.toLowerCase()))
       .forEach(part => report(node, `${part} names a kind of file; files group by feature or bounded context`));
     directories.filter(part => namedForAContext.test(part))
       .forEach(part => report(node, `${part} names a React mechanism; name the folder for what it holds`));
+    directories.filter(part => part.includes('-'))
+      .forEach(part => report(node, `${part} has a dash; a directory is camelCase, or PascalCase for a component or a page`));
   }
 }));
+
+const uncounted = /^(index\.tsx?|__tests__|__test_support|\..*)$/;
+
+/**
+ * @param {string} directory
+ * @return {string[]}
+ */
+const membersOf = directory => readdirSync(directory, {withFileTypes: true})
+  .filter(({name}) => not(uncounted.test(name)))
+  .filter(member => not(member.isDirectory()) || earnsItsPlace(join(directory, member.name)))
+  .map(({name}) => name);
+
+/**
+ * @param {string} directory
+ * @return {boolean}
+ */
+const earnsItsPlace = directory => {
+  const members = membersOf(directory);
+  return members.length > 1 || members.some(name => routeModules.has(fromRoot(join(directory, name))));
+};
+
+/**
+ * @param {string} directory
+ * @return {string[]} it and the directories above it, up to one that lies directly in src
+ */
+const directoriesUnderSrc = directory => {
+  const above = dirname(directory);
+  return above === directory || basename(directory) === 'src' || basename(above) === 'src' ? []
+    : [directory, ...directoriesUnderSrc(above)];
+};
+
+const directoryEarned = {
+  meta: {
+    type: 'problem',
+    docs: {description: 'two members earn a directory'},
+    schema: [],
+    messages: {
+      broken: '{{name}} holds {{count}} besides its index, its specs and its test support, and two earn a directory (.claude/rules/architecture.md)'
+    }
+  },
+  create: context => ({
+    Program: node => directoriesUnderSrc(dirname(context.filename))
+      .filter(directory => isDirectory(directory) && not(earnsItsPlace(directory)))
+      .forEach(directory => context.report({node, messageId: 'broken', data: {
+        name: basename(directory), count: membersOf(directory).length === 1 ? 'one member' : 'no member'
+      }}))
+  })
+};
 
 const codeFile = /\.(ts|tsx|mjs|cjs|js)$/;
 
@@ -312,6 +362,31 @@ const twinOf = file => {
     name.replace(codeFile, '').toLowerCase() === stem.toLowerCase()) : undefined;
 };
 
+const wordsIn = /[A-Z][a-z0-9]+|[A-Z]+(?![a-z])/g;
+const refusedWords = new Set([
+  'The', 'A', 'An',
+  'What', 'Why', 'How', 'Where', 'When', 'Which', 'Who', 'Whom', 'Whose',
+  'That', 'We', 'You', 'It', 'Once', 'Until', 'To', 'As'
+]);
+
+const componentName = {
+  meta: {
+    type: 'problem',
+    docs: {description: 'a component has a noun for its name, never an article, a question word or a clause'},
+    schema: [],
+    messages: {broken: '{{name}} has {{word}} in it; name a component with the noun for what it is (.claude/rules/components.md)'}
+  },
+  create: context => {
+    /** @param {any} declared */
+    const read = declared => {
+      if (not(has(declared.id)) || declared.id.type !== 'Identifier' || not(isAComponent(declared))) return;
+      const word = (declared.id.name.match(wordsIn) ?? []).find(part => refusedWords.has(part));
+      if (has(word)) context.report({node: declared.id, messageId: 'broken', data: {name: declared.id.name, word}});
+    };
+    return {VariableDeclarator: read, FunctionDeclaration: read};
+  }
+};
+
 const fileNameCase = {
   meta: {
     type: 'problem',
@@ -344,6 +419,8 @@ export const structure = {
     'no-shell-in-a-domain': noShellInADomain,
     'index-top-level': indexTopLevel,
     'by-feature': byFeature,
+    'directory-earned': directoryEarned,
+    'component-name': componentName,
     'file-name-case': fileNameCase
   }
 };

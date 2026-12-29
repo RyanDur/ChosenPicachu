@@ -326,3 +326,18 @@ tester.run('no-dressed-element', components.rules['no-dressed-element'], {
     }
   ]
 });
+
+tester.run('context-through-a-hook', components.rules['context-through-a-hook'], {
+  valid: [
+    {name: 'should accept a component that reads a context through its hook', code: 'import {useMarketRead} from \'@components/market\';\nconst Price = () => <p>{useMarketRead(newest)}</p>;'},
+    {name: 'should accept React\'s other hooks', code: 'import {useId, useState} from \'react\';'},
+    {name: 'should accept another module\'s useContext', code: 'import {useContext} from \'@components/market\';'}
+  ],
+  invalid: [
+    {name: 'should refuse useContext', code: 'import {FC, useContext} from \'react\';', errors: [{messageId: 'read'}]},
+    {name: 'should refuse useContext under another name', code: 'import {useContext as read} from \'react\';', errors: 1},
+    {name: 'should refuse useContext reached through React', code: 'import * as React from \'react\';\nconst Price = () => <p>{React.useContext(MarketContext)}</p>;', errors: 1},
+    {name: 'should refuse use, which reads a context too', code: 'import {FC, use} from \'react\';', errors: [{messageId: 'read'}]},
+    {name: 'should refuse use reached through React', code: 'import * as React from \'react\';\nconst Price = () => <p>{React.use(MarketContext)}</p>;', errors: 1}
+  ]
+});
