@@ -45,7 +45,7 @@ const MuseumRow: FC = () => {
   const {'gallery-tab': museum} = useGallery();
   const address = useGalleryAddress();
   const known = useMuseumsAvailability();
-  const offered = museums.all.filter(({param}) => known[param] === 'open' || param === museum);
+  const offered = museums.all.filter(each => known[each.museum] === 'open' || each.museum === museum);
   const choice = useId();
   const chosen = ({currentTarget}: ChangeEvent<HTMLSelectElement>) =>
     maybe(museumDecoder.decode(currentTarget.value)).map(picked => {
@@ -57,7 +57,7 @@ const MuseumRow: FC = () => {
     <select id={choice} className="settings-field museum-row card ellipsis" value={maybe(museum).orElse('')}
       onChange={chosen}>
       {has(museum) || <option value="" disabled>Choose a museum</option>}
-      {offered.map(({display, param}) => <option key={param} value={param}>{display}</option>)}
+      {offered.map(each => <option key={each.museum} value={each.museum}>{each.display}</option>)}
     </select>
   </>;
 };
