@@ -1,5 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {arrivalPatience} from './patience';
+import {reading} from './reading';
 import {type ReadsWhereItIs, scrolling} from './scrolling';
 
 type Wheel = {points: () => Promise<void>; stillToScroll: ReadsWhereItIs};
@@ -10,7 +11,7 @@ const turns = async (page: Page, pixels: number, whereItIs: ReadsWhereItIs): Pro
   await page.mouse.wheel(0, pixels);
   const message = `a turn of ${pixels}px moves the page from ${from}`;
   await expect.poll(whereItIs, {message, timeout: arrivalPatience}).not.toBe(from);
-  await scrolling.comesToRest(page, whereItIs);
+  await reading.stopsChanging(page, whereItIs);
 };
 
 const documentDown = async (page: Page, pixels: number): Promise<number> => {

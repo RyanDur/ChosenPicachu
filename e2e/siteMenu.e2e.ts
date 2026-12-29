@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {devices, hydration, scrolling, siteFrame, tabsTo} from './__test_support';
+import {devices, hydration, painted, scrolling, siteFrame, tabsTo} from './__test_support';
 
 test('Escape closes the site menu', {tag: '@iPhone'}, async ({page}) => {
   const site = siteFrame(page);
@@ -75,7 +75,7 @@ const widensPastAPhone = async (page: Page): Promise<void> => {
   await page.setViewportSize(devices.iPadUpright.viewport);
   await expect(siteFrame(page).menu).toBeHidden();
   // the browser tells a media query's change in its next rendering step, which a style read doesn't wait for
-  await scrolling.twoFramesLater(page);
+  await painted.twoFrames(page);
 };
 
 const opensTheMenuBeforeTheScript = async (page: Page): Promise<{takesOver: () => void}> => {
@@ -152,7 +152,7 @@ test('the site menu keeps Home in reach on a screen too short to show it whole',
   await siteFrame(page).hydrated();
   await siteFrame(page).menu.tap();
 
-  await scrolling.twoFramesLater(page);
+  await painted.twoFrames(page);
 
   await scrolling.clickWhereItIs(page, siteFrame(page).home);
 

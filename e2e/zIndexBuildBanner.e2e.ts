@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {bannerPlacementExhibit, focusRing, hydration, scrolling, siteFrame} from './__test_support';
+import {bannerPlacementExhibit, focusRing, hydration, painted, scrolling, siteFrame} from './__test_support';
 
 const address = 'demos/z-index/lets-build-this-feature/';
 
@@ -130,7 +130,7 @@ test('closing the last banner with the mouse leaves the page where the reader sc
   await exhibit.dismissesThe('Saved.');
 
   await expect(exhibit.news).toHaveCount(0);
-  await scrolling.twoFramesLater(page);
+  await painted.twoFrames(page);
   expect(await scrolling.documentY(page)).toBe(scrolled);
 });
 

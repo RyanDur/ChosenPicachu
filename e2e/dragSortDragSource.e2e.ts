@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {fade, pillSwitch, scrolling, threeItemsFigure} from './__test_support';
+import {fade, painted, pillSwitch, threeItemsFigure} from './__test_support';
 
 test('the item we lifted fades or stays where it was as the reader chose, and keeps the place it traded for as we hovered', async ({page}) => {
   await page.goto('demos/drag-and-drop/the-item-left-behind/');
@@ -22,7 +22,7 @@ test('the item we lifted fades or stays where it was as the reader chose, and ke
 
     const held = await list.holdAcross('A', 'B');
     await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
-    await scrolling.twoFramesLater(page);
+    await painted.twoFrames(page);
     expect.soft(await fade.hasFaded(list.named('A'))).toBe(false);
     await held.letGo();
 

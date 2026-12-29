@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {demosPage, feedbackOn, github, scrolling, siteFrame, tabsTo} from './__test_support';
+import {demosPage, feedbackOn, github, painted, scrolling, siteFrame, tabsTo} from './__test_support';
 
 test('a reader finds Feedback on the page they are reading, sends what they found, and opens Feedback again to read it on GitHub', {tag: ['@iPhone', '@desktop', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const posted = await github.answers(page);
@@ -31,7 +31,7 @@ test('a reader finds Feedback on the page they are reading, sends what they foun
     await feedback.close.click();
     await expect(feedback.dialog).toBeHidden();
     await expect(feedback.open).toBeFocused();
-    await scrolling.twoFramesLater(page);
+    await painted.twoFrames(page);
 
     await scrolling.clickWhereItIs(page, feedback.open);
 
@@ -138,7 +138,7 @@ test('on a desk, the rail keeps the sent note’s link once Close shuts the dial
 
 test('a reader on a phone reaches the site menu once the sent note’s dialog closes', {tag: '@iPhone'}, async ({page}) => {
   await aNoteSentAndClosed(page);
-  await scrolling.twoFramesLater(page);
+  await painted.twoFrames(page);
 
   await scrolling.clickWhereItIs(page, siteFrame(page).menu);
 

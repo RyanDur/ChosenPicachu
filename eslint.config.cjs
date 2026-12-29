@@ -25,6 +25,7 @@ const readsWithAReason = [
   'e2e/__test_support/frameOf.ts',
   'e2e/__test_support/hydration.ts',
   'e2e/__test_support/keyboard.ts',
+  'e2e/__test_support/painted.ts',
   'e2e/__test_support/scrolling.ts',
   'e2e/__test_support/sortableList.ts',
   'e2e/__test_support/wholeOnTop.ts'
