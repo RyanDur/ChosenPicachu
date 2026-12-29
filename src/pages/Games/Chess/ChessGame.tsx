@@ -12,7 +12,7 @@ import {promotionId} from './promotionId';
 import {StepThroughTheGame} from './StepThroughTheGame';
 import {ChessNote} from './ChessNote';
 import {MovesCard} from './MovesCard';
-import {GameChat} from './GameChat';
+import {GameChat} from './chat';
 import {gameDetailsId} from './gameDetailsId';
 import {chessPlaces} from './chessPlaces';
 import './GameDetails.css';
