@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer} from 'react';
 import {useNavigate} from 'react-router';
 import {useCarriedAddress} from '@navigation/searchParams';
-import {chessPlaces} from '../chessPlaces';
+import {chessPlaces} from '../chessAddress';
 import {starts} from './starts';
 import {StartContext} from './startContext';
 

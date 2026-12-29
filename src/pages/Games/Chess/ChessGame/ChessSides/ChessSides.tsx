@@ -7,7 +7,7 @@ import {usePlayer} from '@components/lichess';
 import {useChessGame} from '../../game';
 import {SideClock} from './SideClock';
 import {gameSetUp} from '../../gameSetUp';
-import {useMovesCard} from '../../useMovesCard';
+import {useMovesCard} from '../../chessAddress';
 import '../../chessStanding.css';
 import './ChessSides.css';
 

@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
 import {useIsPhone} from '@page/pageWindow';
-import {chessPlaces} from '../../chessPlaces';
+import {chessPlaces} from '../../chessAddress';
 import {ChallengeCell} from './ChallengeCell';
 import {FoundPlayers} from './FoundPlayers';
 import {LastPlayedCell} from './LastPlayedCell';

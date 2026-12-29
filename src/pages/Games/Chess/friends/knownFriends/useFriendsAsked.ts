@@ -1,6 +1,6 @@
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {usePlayer} from '@components/lichess';
-import {chessPlaces} from '../../chessPlaces';
+import {chessPlaces} from '../../chessAddress';
 
 type FriendsAsked = {readonly isShown: boolean; readonly page: number; readonly search: string};
 

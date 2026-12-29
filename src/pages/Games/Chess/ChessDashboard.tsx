@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {ChallengeProvider, useChallenge} from './challenging';
-import {chessPlaces} from './chessPlaces';
+import {chessPlaces} from './chessAddress';
 import {ClubTabs} from './ClubTabs';
 import {CopyingProvider} from './boards/copying';
 import {Friends} from './friends/Friends';

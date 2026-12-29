@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useReducer} from 'react';
 import {useLocation} from 'react-router';
 import {maybe} from '@ryandur/sand';
 import {useSettledCheck} from '@navigation/settled';
-import {useNewGame} from '../../useNewGame';
+import {useNewGame} from '../../chessAddress';
 import {useWrittenOnceStill} from '../../useWrittenOnceStill';
 import {friendTyped} from './friendTyped';
 import {NewGameFriendContext} from './newGameFriendContext';

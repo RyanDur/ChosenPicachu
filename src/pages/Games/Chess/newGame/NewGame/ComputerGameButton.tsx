@@ -4,7 +4,7 @@ import {useHeldFocus} from '../../useHeldFocus';
 import {useNewGameClock} from '../newGameClock';
 import {SignInButton} from './SignInButton';
 import {starts, useComputerGame} from '../../starting';
-import {useNewGame} from '../../useNewGame';
+import {useNewGame} from '../../chessAddress';
 import {useTooFastOnline} from './useTooFastOnline';
 
 export const ComputerGameButton: FC = () => {

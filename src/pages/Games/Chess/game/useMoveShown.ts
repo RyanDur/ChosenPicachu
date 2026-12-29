@@ -4,7 +4,7 @@ import {maybe, Maybe, not} from '@ryandur/sand';
 import {useSettledCheck} from '@navigation/settled';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Game, GoneBack} from '@components/chess';
-import {chessPlaces} from '../chessPlaces';
+import {chessPlaces} from '../chessAddress';
 import {Visit, visits} from './visits';
 
 type MoveShown = {

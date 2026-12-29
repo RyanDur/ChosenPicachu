@@ -4,7 +4,7 @@ import {classes, useHydration} from '@components';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {clocks} from '@components/chess/clock';
-import {ClockKind} from '../../../clockInTheAddress';
+import {ClockKind} from '../../../chessAddress';
 import {EachMoveClock} from './EachMoveClock';
 import {useNewGameClock} from '../../newGameClock';
 import {useTooFastOnline} from '../useTooFastOnline';

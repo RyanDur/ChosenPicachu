@@ -3,7 +3,7 @@ import {has, maybe, not} from '@ryandur/sand';
 import {GameNews, lichessGameId, usePlayer} from '@components/lichess';
 import {gameSetUp} from '../../gameSetUp';
 import {useKeptGames} from '../../keptGames';
-import {useBoardAsked} from '../../useBoardAsked';
+import {useBoardAsked} from '../../chessAddress';
 import {following} from './following';
 import {notSaid} from './notSaid';
 import {saying} from './saying';

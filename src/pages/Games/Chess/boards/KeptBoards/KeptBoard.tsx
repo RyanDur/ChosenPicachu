@@ -4,7 +4,7 @@ import {classes} from '@components';
 import {CarriedLink} from '@navigation/carriedLink';
 import {useStillGame} from '../../game/stillGame';
 import {BoardDiagram} from '../../BoardDiagram';
-import {chessPlaces} from '../../chessPlaces';
+import {chessPlaces} from '../../chessAddress';
 import {copyings, useCopying} from '../copying';
 import {BoardCopy} from './BoardCopy';
 import {gameSetUp} from '../../gameSetUp';

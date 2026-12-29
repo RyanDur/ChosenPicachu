@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
 import {useChessGame} from '../game';
 import {DrawOffer} from './DrawOffer';
-import {useMovesCard} from '../useMovesCard';
+import {useMovesCard} from '../chessAddress';
 
 export const CardStandIn: FC = () => {
   const {warned, draw} = useChessGame();

@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {gameDetailsId} from '../gameDetailsId';
-import {useMovesCard} from '../useMovesCard';
+import {useMovesCard} from '../chessAddress';
 
 export const MovesCardFold: FC = () => {
   const {shown, hideOrShow} = useMovesCard();

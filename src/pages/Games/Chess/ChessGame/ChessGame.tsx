@@ -14,7 +14,7 @@ import {ChessNote} from './ChessNote';
 import {MovesCard} from './MovesCard';
 import {GameChat} from '../chat/GameChat';
 import {gameDetailsId} from '../gameDetailsId';
-import {chessPlaces} from '../chessPlaces';
+import {chessPlaces} from '../chessAddress';
 import './GameDetails.css';
 import './ChessGame.css';
 

@@ -3,7 +3,7 @@ import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {ClockUnit} from '@components/chess/clock';
 import {clockLimits} from '@components/lichess';
-import {ClockChoices} from '../../clockInTheAddress';
+import {ClockChoices} from '../../chessAddress';
 
 type LimitOnTime =
   | {readonly type: 'none'}
