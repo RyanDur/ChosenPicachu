@@ -1,9 +1,9 @@
 import {Path} from 'react-router';
 import {empty, Maybe, maybe, nothing, some} from '@ryandur/sand';
-import type {Mover} from '../movers';
+import type {OldLinks} from '../oldLinks';
 import type {DecodedChoices} from '@navigation/searchParams';
 import {stations} from '../headings';
-import {Asked, retiredChoices} from './retiredChoices';
+import {Asked, retiredTableChoices} from './retiredTableChoices';
 import {tableTutorials, Tutorial} from './tutorialPages';
 import {TablePart, tableParts} from './partPages';
 import {livingStories} from './livingStories';
@@ -51,7 +51,7 @@ const pageForNamedStory = (asked: Asked, pathname: string, hash: string): Maybe<
 
 const fromTheTab = (pathname: string, decoded: DecodedChoices, hash: string): Maybe<Path> => {
   if (pathname !== tableParts.tabAddress) return nothing();
-  const asked = retiredChoices.askedIn(decoded);
+  const asked = retiredTableChoices.askedIn(decoded);
   return pageForFragment(hash).map(arrivingAt(''))
     .or(() => pageForNamedTutorial(asked, hash))
     .or(() => placeForStation(hash))
@@ -69,11 +69,11 @@ const toItsOwnAddress = (pathname: string, hash: string): Maybe<Path> => {
 const toTheTopOfItsPart = (pathname: string, hash: string): Maybe<Path> =>
   pageForFragment(hash).mBind(page => page === pathname ? some(arrivingAt('')(page)) : nothing());
 
-export const tablesOldLinks: Mover = {
+export const tablesOldLinks: OldLinks = {
   movedFrom: (pathname, decoded, hash) =>
     fromTheTab(pathname, decoded, hash)
       .or(() => toTheTopOfItsPart(pathname, hash))
       .or(() => toItsOwnAddress(pathname, hash)),
   choicesImpliedAt: () => ({}),
-  retired: retiredChoices
+  retired: retiredTableChoices
 };

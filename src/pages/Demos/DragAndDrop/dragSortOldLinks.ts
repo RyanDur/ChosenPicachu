@@ -3,8 +3,8 @@ import * as schema from 'schemawax';
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {addressQuery, DecodedChoices} from '@navigation/searchParams';
 import {designHeading, stations, storiesHeading} from '@pages/Demos/headings';
-import {retiring} from '../retiring';
-import type {Mover} from '../movers';
+import {retiredChoices} from '../retiredChoices';
+import type {OldLinks} from '../oldLinks';
 import {dragSortBook} from './dragSortBook';
 import {draggableItemHeadingId} from './draggableItemHeadingId';
 import {ReorderTiming, reorderTimingSetting} from './parts/reorderTiming';
@@ -92,7 +92,7 @@ const keptByTheDialsThere = (part: Path, decoded: DecodedChoices): Path =>
 const topOfTheTabFor = (hash: string): Maybe<Path> =>
   placesAtTheTop.includes(hash) ? some(atTheTop(dragSortBook.draggableItemPart.address)) : nothing();
 
-export const dragSortOldLinks: Mover = {
+export const dragSortOldLinks: OldLinks = {
   movedFrom: (pathname, decoded, hash) => {
     if (pathname !== dragSortBook.draggableItemPart.address) return nothing();
     if (namesAPlaceStillHere(hash)) return nothing();
@@ -102,5 +102,5 @@ export const dragSortOldLinks: Mover = {
       .or(() => topOfTheTabFor(hash));
   },
   choicesImpliedAt: () => ({}),
-  retired: retiring({[key]: retiredPace, [motionKey]: retiredMotion, [originKey]: retiredOrigin})
+  retired: retiredChoices.from({[key]: retiredPace, [motionKey]: retiredMotion, [originKey]: retiredOrigin})
 };

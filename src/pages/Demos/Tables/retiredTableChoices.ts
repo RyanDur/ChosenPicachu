@@ -1,7 +1,7 @@
 import * as schema from 'schemawax';
 import {Maybe, maybe} from '@ryandur/sand';
 import type {DecodedChoices} from '@navigation/searchParams';
-import {retiring} from '../retiring';
+import {retiredChoices} from '../retiredChoices';
 import {livingStories} from './livingStories';
 
 const tutorial = 'tut';
@@ -21,6 +21,6 @@ const askedIn = (decoded: DecodedChoices): Asked => ({
   namedStories: listed(decoded[livingStories.param])
 });
 
-export const retiredChoices = {askedIn, ...retiring({
+export const retiredTableChoices = {askedIn, ...retiredChoices.from({
   [tutorial]: schema.string, [openedStories]: schema.string, [livingStories.param]: schema.string
 })};
