@@ -67,6 +67,16 @@ describe('the past, then the live trades', () => {
       .toHaveTextContent(/^3 live candles\. Nothing before them has been fetched\.$/);
   });
 
+  test('leaves only the live minutes, and counts only those, when the reader chooses not to fetch the past', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.choose('not fetched yet');
+
+    expect(await joinThePast.minutes()).toEqual(['09:00 106 live', '09:01 107 live', '09:02 102 live']);
+    expect(await joinThePast.result())
+      .toHaveTextContent(/^3 live candles\. Nothing before them has been fetched\.$/);
+  });
+
   test('says the drawing holds only live candles when the reader chooses not to fetch the past', async () => {
     render(<TestApp at={thePastPage}/>);
 
