@@ -1,6 +1,6 @@
 import * as schema from 'schemawax';
 import {retiredChoices} from '../oldLinks';
-import {tabOldLinks} from '../tabOldLinks';
+import {tabOldLinks} from './tabOldLinks';
 
 export const allRetiredChoices = tabOldLinks.reduce(
   (all, oldLinks) => all.and(oldLinks.retired), retiredChoices.from({

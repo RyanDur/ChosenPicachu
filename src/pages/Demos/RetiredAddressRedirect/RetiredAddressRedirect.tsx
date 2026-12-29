@@ -3,7 +3,7 @@ import {createPath, Navigate, useLocation} from 'react-router';
 import {Maybe, maybe, not, nothing} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {decodedChoices, useCarriedAddress, useDecodedSearchParams} from '@navigation/searchParams';
-import {tabOldLinks} from '../tabOldLinks';
+import {tabOldLinks} from './tabOldLinks';
 import {allRetiredChoices} from './allRetiredChoices';
 import {movedAddress} from './movedAddress';
 
