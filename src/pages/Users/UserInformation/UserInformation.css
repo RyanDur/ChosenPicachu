@@ -56,6 +56,8 @@
     padding: var(--base-x-1_25);
 
     .portrait {
+      /* Safari drops the shape the width and height attributes give once a picture fails to load */
+      aspect-ratio: 264 / 280;
       height: auto;
       width: var(--base-x-19);
       max-inline-size: 100%;
