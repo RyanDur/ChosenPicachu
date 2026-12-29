@@ -8,7 +8,7 @@ import {
 import {environment, queryString} from '@transport';
 import {maybe, Maybe} from '@ryandur/sand';
 import {limits} from '@pages/Gallery/limits';
-import {AllArt, Art, Door, SearchOptions} from '@pages/Gallery/museums/types';
+import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
 import {decoded} from '@transport';
 import {http} from '@transport';
 import {GetAllArtRequest} from '@pages/Gallery/museums/requests';
@@ -39,7 +39,7 @@ export const aic = {
       pieces: data.map(aicToPiece(800))
     })),
 
-  open: () => http.get(`${iiif(aSundayOnLaGrandeJatte)}/info.json`, {cache: 'force-cache'}).map((): Door => 'open'),
+  open: () => http.get(`${iiif(aSundayOnLaGrandeJatte)}/info.json`, {cache: 'force-cache'}).map((): Availability => 'open'),
 
   art: (id: string) => http
     .get(`${environment.aicDomain}/${id}${queryString.from({fields})}`, {cache: 'force-cache'})

@@ -7,7 +7,7 @@ import {
 import {limits} from '@pages/Gallery/limits';
 import {asyncSuccess, has, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {environment, queryString} from '@transport';
-import {AllArt, Art, Door, SearchOptions} from '@pages/Gallery/museums/types';
+import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
 import {decoded} from '@transport';
 import {http} from '@transport';
 import {GetAllArtRequest} from '@pages/Gallery/museums/requests';
@@ -70,7 +70,7 @@ export const vam = {
       pieces: records.map(vamRecordToArt)
     })),
 
-  open: () => http.get(`${environment.vamPictures}/${tipuSultan}/info.json`, {cache: 'force-cache'}).map((): Door => 'open'),
+  open: () => http.get(`${environment.vamPictures}/${tipuSultan}/info.json`, {cache: 'force-cache'}).map((): Availability => 'open'),
 
   art: (id: string) => http
     .get(`${environment.vamDomain}/museumobject/${id}`, {cache: 'force-cache'})

@@ -151,7 +151,7 @@ describe('The gallery.', () => {
     expect(galleryPage.emptyWallIfAny()).not.toBeInTheDocument();
   });
 
-  test('a museum whose pictures are refused has no door', async () => {
+  test('a museum whose pictures are refused has no tab', async () => {
     setupAICAllArtResponse(aicArtResponse);
     refuseAICPictures();
     setupHarvardAllArtResponse(harvardArtResponse);
@@ -284,7 +284,7 @@ describe('The gallery.', () => {
     expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=1(&|$)/);
   });
 
-  test('the door of the museum shown keeps the reader on their page', async () => {
+  test('the tab of the museum shown keeps the reader on their page', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=40`}/>);
     await galleryWall.framesAppear();
@@ -726,7 +726,7 @@ describe('The gallery.', () => {
     expect(galleryPage.museumsOffered()).not.toContain('The Art Institute of Chicago');
   });
 
-  test('a museum whose search finds no works has no door: Harvard', async () => {
+  test('a museum whose search finds no works has no tab: Harvard', async () => {
     setupAICAllArtResponse(aicArtResponse);
     setupHarvardAllArtResponse({...harvardArtResponse, records: []});
 
@@ -737,7 +737,7 @@ describe('The gallery.', () => {
     expect(galleryPage.museumIfAny('Harvard Art Museums')).not.toBeInTheDocument();
   });
 
-  test('a museum whose search finds no works has no door: Cleveland', async () => {
+  test('a museum whose search finds no works has no tab: Cleveland', async () => {
     setupAICAllArtResponse(aicArtResponse);
     setupClevelandAllArtResponse({...clevelandArtResponse, data: []});
 
@@ -748,7 +748,7 @@ describe('The gallery.', () => {
     expect(galleryPage.museumIfAny('The Cleveland Museum of Art')).not.toBeInTheDocument();
   });
 
-  test('the gallery opens at the first museum that answers', async () => {
+  test('the gallery passes over a closed museum and opens at an open one', async () => {
     setupAICAllArtResponse(aicArtResponse);
     refuseAICPictures();
     setupHarvardAllArtResponse(harvardArtResponse);
@@ -759,7 +759,7 @@ describe('The gallery.', () => {
     expect(galleryPage.urlSearch()).toHaveTextContent('gallery-tab=harvard');
   });
 
-  test('a door to a closed museum leads to an open one', async () => {
+  test('an address that names a closed museum leads to an open one', async () => {
     setupAICAllArtResponse(aicArtResponse);
     refuseAICPictures();
     setupHarvardAllArtResponse(harvardArtResponse);
@@ -770,7 +770,7 @@ describe('The gallery.', () => {
     await waitFor(() => expect(galleryWall.frames()).toHaveLength(limits.record));
   });
 
-  test('a door that names no museum leads to the first open one', async () => {
+  test('an address that names no known museum leads to the first open one', async () => {
     setupAICAllArtResponse(aicArtResponse);
 
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=bogus`}/>);
@@ -779,7 +779,7 @@ describe('The gallery.', () => {
     await waitFor(() => expect(galleryWall.frames()).toHaveLength(limits.record));
   });
 
-  test('the first open museum is the door, however quickly the museums answer', async () => {
+  test('the gallery opens at the first open museum, however quickly the museums answer', async () => {
     setupAICAllArtResponse(aicArtResponse);
     const aicAnswers = heldAICPictures();
 
@@ -792,7 +792,7 @@ describe('The gallery.', () => {
     expect(galleryPage.urlSearch()).toHaveTextContent('gallery-tab=aic');
   });
 
-  test('while the museums are asked there are no doors, only the loading sign', async () => {
+  test('while the museums are asked there are no tabs, only the loading sign', async () => {
     setupAICAllArtResponse(aicArtResponse);
     heldAICPictures();
     heldVAMPictures();
@@ -827,7 +827,7 @@ describe('The gallery.', () => {
     await waitFor(() => expect(galleryWall.loadingSign()).not.toBeInTheDocument());
   });
 
-  test('the doors appear once the museums answer', async () => {
+  test('the tabs appear once the museums answer', async () => {
     setupAICAllArtResponse(aicArtResponse);
     const aicAnswers = heldAICPictures();
     const vamAnswers = heldVAMPictures();

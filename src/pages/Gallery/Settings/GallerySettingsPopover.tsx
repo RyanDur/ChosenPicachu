@@ -1,8 +1,9 @@
 import {ChangeEvent, FC, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer} from 'react';
 import {has, maybe, not, nothing, some} from '@ryandur/sand';
 import {usePopoverClosing} from '@page/popoverClosing';
-import {useGallery, useKnownDoors} from '@pages/Gallery/Context';
+import {useGallery} from '@pages/Gallery/Context';
 import {museums, sourceParam} from '@pages/Gallery/museums';
+import {useMuseumsAvailability} from '@pages/Gallery/museums/availability';
 import {useSuggestions} from '@pages/Gallery/Search';
 import {opening} from '@pages/Gallery/opening';
 import {pages} from '@pages/Gallery/pages';
@@ -42,7 +43,7 @@ const refusedGoesBackTo = (shown: number) => (field: HTMLInputElement): boolean 
 const MuseumRow: FC = () => {
   const {'gallery-tab': museum} = useGallery();
   const address = useGalleryAddress();
-  const known = useKnownDoors();
+  const known = useMuseumsAvailability();
   const offered = museums.all.filter(({param}) => known[param] === 'open' || param === museum);
   const choice = useId();
   const chosen = ({currentTarget}: ChangeEvent<HTMLSelectElement>) =>

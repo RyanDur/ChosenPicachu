@@ -3,12 +3,12 @@ import {Paths} from '@navigation';
 import {PageError} from '@page';
 import {GalleryProviders} from './Providers';
 import {GalleryHeader} from './GalleryHeader';
-import {MuseumDoors} from './MuseumDoors';
+import {MuseumsAvailabilityProvider} from './museums/availability';
 
 export const GalleryError: FC = () =>
   <GalleryProviders gallery={Paths.artGallery}>
-    <MuseumDoors>
+    <MuseumsAvailabilityProvider>
       <GalleryHeader/>
       <main className="app-main field in-view"><PageError/></main>
-    </MuseumDoors>
+    </MuseumsAvailabilityProvider>
   </GalleryProviders>;

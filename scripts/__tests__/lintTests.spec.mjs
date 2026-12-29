@@ -121,11 +121,11 @@ tester.run('through-page-objects', tests.rules['through-page-objects'], {
     {name: 'should refuse a journey that reaches into a frame', code: "page.frameLocator('iframe');", errors: [{messageId: 'past'}]},
     {name: 'should refuse a journey that picks the first of what a page object found', code: 'friendsTab.rows(page).first();', errors: [{messageId: 'past'}]},
     {name: 'should refuse a journey that picks the last', code: 'friendsTab.rows(page).last();', errors: [{messageId: 'past'}]},
-    {name: 'should refuse a journey that picks one by its place', code: 'gallery.doors.nth(2);', errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that picks one by its place', code: 'gallery.museumTabs.nth(2);', errors: [{messageId: 'past'}]},
     {name: 'should refuse a journey that takes every one apart', code: 'record.stories.all();', errors: [{messageId: 'past'}]},
-    {name: 'should refuse a journey that narrows by text', code: "gallery.doors.filter({hasText: 'Harvard'});", errors: [{messageId: 'past'}]},
-    {name: 'should refuse a journey that narrows by what it named above', code: 'gallery.doors.filter(harvard);', errors: [{messageId: 'past'}]},
-    {name: 'should refuse a journey that narrows by a second thing found', code: 'gallery.doors.and(gallery.open);', errors: [{messageId: 'past'}]},
-    {name: 'should refuse a journey that takes one of two things found', code: 'gallery.doors.or(gallery.walls);', errors: [{messageId: 'past'}]}
+    {name: 'should refuse a journey that narrows by text', code: "gallery.museumTabs.filter({hasText: 'Harvard'});", errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that narrows by what it named above', code: 'gallery.museumTabs.filter(harvard);', errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that narrows by a second thing found', code: 'gallery.museumTabs.and(gallery.open);', errors: [{messageId: 'past'}]},
+    {name: 'should refuse a journey that takes one of two things found', code: 'gallery.museumTabs.or(gallery.walls);', errors: [{messageId: 'past'}]}
   ]
 });

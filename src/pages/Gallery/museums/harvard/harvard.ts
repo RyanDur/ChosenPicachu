@@ -7,7 +7,7 @@ import {
 import {limits} from '@pages/Gallery/limits';
 import {has, maybe} from '@ryandur/sand';
 import {environment, queryString} from '@transport';
-import {AllArt, Art, Door, SearchOptions} from '@pages/Gallery/museums/types';
+import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
 import {decoded} from '@transport';
 import {http} from '@transport';
 import {GetAllArtRequest} from '@pages/Gallery/museums/requests';
@@ -39,7 +39,7 @@ export const harvard = {
       pieces: records.map(harvardArtToArt)
     })),
 
-  open: () => searched({page: 1}).map(({records}): Door => has(records) ? 'open' : 'closed'),
+  open: () => searched({page: 1}).map(({records}): Availability => has(records) ? 'open' : 'closed'),
 
   art: (id: string) => http
     .get(`${environment.harvardDomain}/${id}${queryString.from(baseQueryString)}`, {cache: 'force-cache'})
