@@ -77,7 +77,7 @@ describe('what a pull request changes', () => {
     expect(decidedFor(['src/pages/Home/__tests__/Home.spec.tsx', 'src/pages/Home/HomePage.tsx']))
       .toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when a journey’s own support changes', () =>
-    expect(decidedFor(['e2e/__test_support/lists.ts'])).toEqual({site: 'true', browsed: 'true'}));
+    expect(decidedFor(['e2e/__test_support/sortableList.ts'])).toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when GitHub names no file', () =>
     expect(decidedFor([''])).toEqual({site: 'true', browsed: 'true'}));
 });

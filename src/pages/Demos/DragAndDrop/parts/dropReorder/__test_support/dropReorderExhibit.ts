@@ -1,4 +1,4 @@
-import {dragExhibit} from './dragExhibit';
+import {dragExhibit} from '../../../__test_support/dragExhibit';
 
 const {choose, ...exhibit} = dragExhibit<'is ignored' | 'moves the item', 'When we can read it:' | 'From the keyboard:'>({
   part: 'The order changes',
@@ -7,4 +7,4 @@ const {choose, ...exhibit} = dragExhibit<'is ignored' | 'moves the item', 'When 
   how: 'how the list treats the drop'
 });
 
-export const dropReorder = {...exhibit, theDrop: choose};
+export const dropReorderExhibit = {...exhibit, theDrop: choose};

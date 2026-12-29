@@ -23,7 +23,7 @@ type ExhibitName =
   | 'The item we lifted'
   | 'The neighbor that slides';
 
-export const landingList = (page: Page, name: ExhibitName) => {
+export const threeItemsWindow = (page: Page, name: ExhibitName) => {
   const exhibit = page.getByRole('region', {name});
   const theWindow = exhibit.getByRole('figure', {name: /^The window/});
   const items = theWindow.getByRole('listitem');

@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
 import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {dropReorder} from '@pages/Demos/DragAndDrop/__test_support';
+import {dropReorderExhibit} from '../__test_support/dropReorderExhibit';
 
 const dropReorderAt = 'drag-and-drop/the-order-changes';
 
@@ -11,7 +11,7 @@ describe('the drag sort tab’s third part, the order changes, on its own page',
   test('should say in its head that it is part 3 of 7', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(await dropReorder.place()).toHaveTextContent('Drag sort · part 3 of 7');
+    expect(await dropReorderExhibit.place()).toHaveTextContent('Drag sort · part 3 of 7');
   });
 
   test('should be the current part in the parts list', async () => {
@@ -41,13 +41,13 @@ describe('the drop that moves an item', () => {
   test('should stand in the third part', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(await dropReorder.exhibitIn()).toBeInTheDocument();
+    expect(await dropReorderExhibit.exhibitIn()).toBeInTheDocument();
   });
 
   test('should send the reader to the z-index tab, which teaches events', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    await dropReorder.follow('event');
+    await dropReorderExhibit.follow('event');
 
     expect(appAddress.shown()).toBe(demosAt('z-index'));
   });
@@ -55,13 +55,13 @@ describe('the drop that moves an item', () => {
   test('should open with the drop moving the item', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(await dropReorder.chosen()).toHaveAccessibleName('moves the item');
+    expect(await dropReorderExhibit.chosen()).toHaveAccessibleName('moves the item');
   });
 
   test('should keep an ignored drop in the address, so a copied link opens the same way', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    await dropReorder.theDrop('is ignored');
+    await dropReorderExhibit.theDrop('is ignored');
 
     expect(appAddress.search()).toHaveTextContent('?demos-the-drop=ignored');
   });
@@ -69,60 +69,60 @@ describe('the drop that moves an item', () => {
   test('should open with the drop ignored from a link that chose it', async () => {
     render(<TestApp at={demosAt(dropReorderAt, '?demos-the-drop=ignored')}/>);
 
-    expect(await dropReorder.chosen()).toHaveAccessibleName('is ignored');
+    expect(await dropReorderExhibit.chosen()).toHaveAccessibleName('is ignored');
   });
 
   test('should say the dropped item takes that place, when the drop moves the item', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(await dropReorder.verdict()).toHaveTextContent(/^Drop an item on another: it takes that place, and the items between shift along\.$/);
+    expect(await dropReorderExhibit.verdict()).toHaveTextContent(/^Drop an item on another: it takes that place, and the items between shift along\.$/);
   });
 
   test('should say the list stays as it was, when the drop is ignored', async () => {
     render(<TestApp at={demosAt(dropReorderAt, '?demos-the-drop=ignored')}/>);
 
-    expect(await dropReorder.verdict()).toHaveTextContent(/^Drop an item on another: the drop arrives, and the list stays as it was\.$/);
+    expect(await dropReorderExhibit.verdict()).toHaveTextContent(/^Drop an item on another: the drop arrives, and the list stays as it was\.$/);
   });
 
   test('should tell how the list treats the drop in other words once the drop is ignored', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
-    const whenMoved = (await dropReorder.how()).textContent;
+    const whenMoved = (await dropReorderExhibit.how()).textContent;
 
-    await dropReorder.theDrop('is ignored');
+    await dropReorderExhibit.theDrop('is ignored');
 
-    expect((await dropReorder.how()).textContent).not.toBe(whenMoved);
+    expect((await dropReorderExhibit.how()).textContent).not.toBe(whenMoved);
   });
 
   test('should keep when the payload can be read and the keyboard line out of what a screen reader announces',
     async () => {
       render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-      await dropReorder.verdict();
+      await dropReorderExhibit.verdict();
 
-      expect(await dropReorder.resultLine('When we can read it:')).not.toHaveRole('status');
-      expect(await dropReorder.resultLine('From the keyboard:')).not.toHaveRole('status');
+      expect(await dropReorderExhibit.resultLine('When we can read it:')).not.toHaveRole('status');
+      expect(await dropReorderExhibit.resultLine('From the keyboard:')).not.toHaveRole('status');
     });
 
   test('should say when the payload can be read, when the drop moves the item', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    await dropReorder.verdict();
+    await dropReorderExhibit.verdict();
 
-    expect(await dropReorder.resultLine('When we can read it:')).toBeInTheDocument();
+    expect(await dropReorderExhibit.resultLine('When we can read it:')).toBeInTheDocument();
   });
 
   test('should say nothing of when the payload can be read, when the drop is ignored', async () => {
     render(<TestApp at={demosAt(dropReorderAt, '?demos-the-drop=ignored')}/>);
 
-    await dropReorder.verdict();
+    await dropReorderExhibit.verdict();
 
-    expect(await dropReorder.resultLine('When we can read it:')).not.toBeInTheDocument();
+    expect(await dropReorderExhibit.resultLine('When we can read it:')).not.toBeInTheDocument();
   });
 
   test('should send the reader to the part that shows what dragover reads', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    await dropReorder.follow('Part 4');
+    await dropReorderExhibit.follow('Part 4');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/making-room'));
   });
@@ -130,14 +130,14 @@ describe('the drop that moves an item', () => {
   test('should say the keyboard has nothing yet, and that part 7 gives it the same moves', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(await dropReorder.resultLine('From the keyboard:')).toHaveTextContent(
+    expect(await dropReorderExhibit.resultLine('From the keyboard:')).toHaveTextContent(
       /^From the keyboard: nothing yet\. Drag and drop has no keyboard events\. Part 7 gives the keyboard the same moves\.$/);
   });
 
   test('should lead from its keyboard line on to part 7, the same moves from the keyboard', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    await dropReorder.follow('Part 7 gives the keyboard the same moves.');
+    await dropReorderExhibit.follow('Part 7 gives the keyboard the same moves.');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
   });
@@ -145,25 +145,25 @@ describe('the drop that moves an item', () => {
   test('should say no events have been sent before a drag', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(await dropReorder.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
+    expect(await dropReorderExhibit.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
   });
 
   test('should mark something in its script when the drop moves the item', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(await dropReorder.marksInTheScript()).not.toEqual([]);
+    expect(await dropReorderExhibit.marksInTheScript()).not.toEqual([]);
   });
 
   test('should mark nothing in its script when the drop is ignored', async () => {
     render(<TestApp at={demosAt(dropReorderAt, '?demos-the-drop=ignored')}/>);
 
-    expect(await dropReorder.marksInTheScript()).toEqual([]);
+    expect(await dropReorderExhibit.marksInTheScript()).toEqual([]);
   });
 
   test('should link its working code to the reducer that moves the item, on GitHub', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(await dropReorder.workingCode()).toEqual([
+    expect(await dropReorderExhibit.workingCode()).toEqual([
       ['DragAndDrop/dragSort.ts', repository.file('src/pages/Demos/DragAndDrop/dragSort.ts')]
     ]);
   });
@@ -171,7 +171,7 @@ describe('the drop that moves an item', () => {
   test('should sum itself up at its foot', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(await dropReorder.foot()).toHaveTextContent(
+    expect(await dropReorderExhibit.foot()).toHaveTextContent(
       /^The drop that moves an item\. A drop that is ignored, then a drop that moves the lifted item\.$/);
   });
 });

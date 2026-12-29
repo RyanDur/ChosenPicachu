@@ -1,4 +1,4 @@
-import {dragExhibit} from './dragExhibit';
+import {dragExhibit} from '../../../__test_support/dragExhibit';
 
 type Result = 'The payload during the drag:';
 
@@ -9,4 +9,4 @@ const {choose, ...exhibit} = dragExhibit<'on the drop' | 'as we hover', Result>(
   how: 'how the list makes room'
 });
 
-export const reorderTiming = {...exhibit, theList: choose};
+export const reorderTimingExhibit = {...exhibit, theList: choose};

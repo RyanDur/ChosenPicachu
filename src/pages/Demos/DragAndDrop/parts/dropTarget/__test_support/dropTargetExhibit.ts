@@ -1,4 +1,4 @@
-import {dragExhibit} from './dragExhibit';
+import {dragExhibit} from '../../../__test_support/dragExhibit';
 
 const {choose, resultLine, ...exhibit} = dragExhibit<'refuse the drop' | 'accept the drop', 'The drop handler:'>({
   part: 'Where it may land',
@@ -7,4 +7,4 @@ const {choose, resultLine, ...exhibit} = dragExhibit<'refuse the drop' | 'accept
   how: 'how the browser treats the drop'
 });
 
-export const dropTarget = {...exhibit, theItems: choose, dropHandler: () => resultLine('The drop handler:')};
+export const dropTargetExhibit = {...exhibit, theItems: choose, dropHandler: () => resultLine('The drop handler:')};
