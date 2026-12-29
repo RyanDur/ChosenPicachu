@@ -1,7 +1,8 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {demosPage, demosAt, dials, partsHead} from '@pages/Demos/__test_support';
+import {demosPage, demosAt, dials} from '@pages/Demos/__test_support';
+import {partsHead} from '@pages/Demos/PartsLayout/PartsHead/__test_support/partsHead';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 
 const readsAs = async (search: RegExp): Promise<void> => {

@@ -1,6 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {chartPageAt, partsPanel} from '@pages/Demos/__test_support';
+import {chartPageAt} from '@pages/Demos/__test_support';
+import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {chartDesk} from '../ChartDesk/__test_support/chartDesk';
 import {site} from '@pages/__test_support';

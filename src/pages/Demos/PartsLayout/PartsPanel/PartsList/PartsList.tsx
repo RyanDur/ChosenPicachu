@@ -1,11 +1,11 @@
 import {FC} from 'react';
 import {maybe} from '@ryandur/sand';
-import {useListedParts} from '../useListedParts';
+import {useListedParts} from '../../useListedParts';
 import {PartsIndexGroup} from './PartsIndexGroup';
 import {PartsIndexLink} from './PartsIndexLink';
 import {PartLanguages} from './PartLanguages';
 import {ListedEntryContext} from './listedEntryContext';
-import {PartsEntry, partsListed} from '../partsListed';
+import {PartsEntry, partsListed} from '../../partsListed';
 import '../PartsIndex.css';
 
 const entryKey = ({to, heading}: Pick<PartsEntry, 'to' | 'heading'>): string => `${to}${maybe(heading).orElse('')}`;

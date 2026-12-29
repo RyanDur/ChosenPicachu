@@ -1,5 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
-import {chartPageAt, demosPage, demosAt, partsPanel} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
+import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {
   feedIsSubscribed, broadcast, hangUp, listeningFeed, nonTradeFrame, tradeFrame, tradeFrameWith

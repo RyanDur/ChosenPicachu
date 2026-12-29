@@ -1,4 +1,4 @@
-import {PartsGroup} from '../../partsListed';
+import {PartsGroup} from '../../PartsLayout';
 import {BookPart, accordionParts} from './accordionParts';
 
 const entryOf = (heading: BookPart) => {

@@ -2,7 +2,7 @@ import {Maybe, maybe} from '@ryandur/sand';
 import {accordionPartListings} from './accordionPartListings';
 import {Tabs, demoTab} from '@pages/Demos/tab';
 import type {Place} from '@navigation/searchParams';
-import type {Language} from '@pages/Demos/language';
+import type {Language} from '@pages/Demos/PartsLayout';
 
 export type AccordionPart = keyof typeof accordionPartListings;
 

@@ -1,4 +1,4 @@
-import {PartsEntry, PartsGroup} from '../partsListed';
+import {PartsEntry, PartsGroup} from '../PartsLayout';
 import {dragSortBook, DragSortGroup, DragSortPart} from './dragSortBook';
 
 const listed = ({name, says, address}: DragSortPart): PartsEntry => ({to: address, name, says, languages: []});

@@ -1,0 +1,1 @@
+export {PartsHead} from './PartsHead';

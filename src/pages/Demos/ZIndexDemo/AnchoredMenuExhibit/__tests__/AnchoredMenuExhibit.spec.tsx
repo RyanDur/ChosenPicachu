@@ -1,7 +1,8 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt, partsHead} from '@pages/Demos/__test_support';
+import {demosAt} from '@pages/Demos/__test_support';
+import {partsHead} from '@pages/Demos/PartsLayout/PartsHead/__test_support/partsHead';
 import {anchoredMenuExhibit} from '@pages/Demos/ZIndexDemo/AnchoredMenuExhibit/__test_support/anchoredMenuExhibit';
 
 const letsBuild = 'z-index/lets-build-this-feature';

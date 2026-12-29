@@ -1,4 +1,4 @@
-import {PartsEntry, partsListed} from '@pages/Demos/partsListed';
+import {PartsEntry, partsListed} from '@pages/Demos/PartsLayout/partsListed';
 
 const anEntry = (to: string): PartsEntry => ({to, name: to, says: '', languages: []});
 
