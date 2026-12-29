@@ -149,7 +149,7 @@ const shapedByTheFramework = ['src/routes.ts', 'src/entry.server.tsx'];
 const noMutation = 'No mutation in src (.claude/rules/modules.md): build a new value, or keep state between events in a store from ' +
   '@components/store';
 const platformFields = 'textContent|value|defaultValue|checked|open|hidden|tabIndex|className|current|' +
-  'effectAllowed|dropEffect';
+  'effectAllowed|dropEffect|scrollRestoration';
 const dateSetters = ['FullYear', 'Month', 'Date', 'Hours', 'Minutes', 'Seconds', 'Milliseconds']
   .flatMap(part => [`set${part}`, `setUTC${part}`]).concat('setTime').join('|');
 const mutators = `push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|delete|add|clear|append|${dateSetters}`;

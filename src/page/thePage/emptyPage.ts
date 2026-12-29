@@ -6,8 +6,9 @@ export const emptyPage: Page = {
   dispatchEvent: () => true,
   origin: '',
   matchMedia: () => ({matches: false, addEventListener: () => undefined, removeEventListener: () => undefined}),
-  document: {activeElement: null, visibilityState: 'visible'},
+  document: {activeElement: null, readyState: 'complete', visibilityState: 'visible'},
   getComputedStyle: () => ({getPropertyValue: () => ''}),
+  history: {scrollRestoration: 'auto'},
   location: {search: '', assign: () => undefined},
   localStorage: {
     length: 0,
