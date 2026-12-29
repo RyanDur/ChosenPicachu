@@ -2,7 +2,7 @@ import {FC, ReactNode} from 'react';
 import {classes} from '@components';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPart} from '@pages/Demos/currentPart';
+import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {Neighbor, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
@@ -75,7 +75,7 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
   const onward = bookEnds.onward(DemoTopics.zIndex, zIndexParts.nextOf(part).map(besidePart));
   const {name, ordinal} = zIndexParts.told(part);
   const place = `${demoTab.names[DemoTopics.zIndex]} · part ${ordinal} of ${zIndexParts.inTheBook}`;
-  return <CurrentPart value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>
+  return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>
     <PartSection>
       <PartBody>
         <PartOpening>{partWritings[part].introduction}</PartOpening>
@@ -83,5 +83,5 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
         <PartFoot/>
       </PartBody>
     </PartSection>
-  </CurrentPart>;
+  </CurrentPartContext>;
 });

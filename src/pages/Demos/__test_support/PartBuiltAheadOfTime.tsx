@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {DemoTopics} from '@pages/Demos';
-import {ShownTopic} from '@pages/Demos/shownTopic';
+import {ShownTopicContext} from '@pages/Demos/shownTopicContext';
 
 type Props = {
   topic: DemoTopics;
@@ -9,5 +9,5 @@ type Props = {
 
 export const PartBuiltAheadOfTime: FC<PropsWithChildren<Props>> = ({topic, children}) =>
   <PageBuiltAheadOfTime>
-    <ShownTopic value={topic}>{children}</ShownTopic>
+    <ShownTopicContext value={topic}>{children}</ShownTopicContext>
   </PageBuiltAheadOfTime>;

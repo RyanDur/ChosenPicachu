@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useContext, useId} from 'react';
-import {ExhibitRank} from './exhibitRank';
+import {ExhibitRankContext} from './exhibitRankContext';
 import './Exhibit.css';
 
 type ExhibitKind = 'Exhibit' | 'Sketch';
@@ -26,7 +26,7 @@ export const Exhibit: FC<Exhibited> = ({
 }) => {
   const generatedId = `exhibit${useId()}`;
   const headingId = heading ?? generatedId;
-  const rank = useContext(ExhibitRank);
+  const rank = useContext(ExhibitRankContext);
   return <section aria-labelledby={headingId} className="exhibit raised-card">
     <header className="veiled-rule-below">
       <hgroup>

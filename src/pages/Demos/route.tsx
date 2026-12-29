@@ -4,7 +4,7 @@ import {Maybe} from '@ryandur/sand';
 import {Header, PageError} from '@page';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {DemosPage} from './DemosPage';
-import {ShownTopic} from './shownTopic';
+import {ShownTopicContext} from './shownTopicContext';
 import {LiveMarket} from './LiveMarket';
 import {Demo, demoPages} from './demoPages';
 import {RetiredAddressRedirect} from './RetiredAddressRedirect';
@@ -28,6 +28,6 @@ export const ErrorBoundary: FC = () => <><DemoHeader/><main className="app-main 
 
 export const Room: FC = () => useAddressedDemo().shownOr(
   ({topic}) => <><RetiredAddressRedirect/><DemoHeader/><main className="app-main field in-view"><LiveMarket>
-    <ShownTopic value={topic}><DemosPage><Outlet/></DemosPage></ShownTopic>
+    <ShownTopicContext value={topic}><DemosPage><Outlet/></DemosPage></ShownTopicContext>
   </LiveMarket></main></>,
   () => <><RetiredAddressRedirect/><NoSuchRoom/></>);

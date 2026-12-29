@@ -2,7 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {LineFigure} from './LineFigure';
 import {has} from '@ryandur/sand';
 import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPart} from '@pages/Demos/currentPart';
+import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {AnnotatedListing, listingHeadings, PieceNote, WorkingCode} from '../../recipe';
@@ -263,7 +263,7 @@ const DrawnChartSection: FC<PropsWithChildren> = ({children}) => {
 export const ChartDrawingPart: FC = () => {
   const {builds} = useControls();
   const part = chartsBookPlace.partOf(chartsBook.drawTheChart);
-  return <CurrentPart value={part}><ChartPartSection>
+  return <CurrentPartContext value={part}><ChartPartSection>
     <header className="tab-introduction">
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for
         drawings, <code className="monospaced">{'<svg>'}</code>, and the arithmetic that turns a number into a place
@@ -296,5 +296,5 @@ export const ChartDrawingPart: FC = () => {
       </DrawnChartSection>
       <PartFoot/>
     </PartBody>
-  </ChartPartSection></CurrentPart>;
+  </ChartPartSection></CurrentPartContext>;
 };
