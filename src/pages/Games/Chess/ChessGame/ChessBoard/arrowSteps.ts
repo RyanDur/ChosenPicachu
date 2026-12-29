@@ -1,5 +1,5 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {Step} from '../../model';
+import {Step} from '@components/chess';
 
 type ArrowSteps = Readonly<Partial<Record<string, Step>>>;
 

@@ -1,7 +1,7 @@
 import {FC, HTMLAttributes} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
-import {pieces, squares} from '../model';
+import {pieces, squares} from '@components/chess';
 import {useStillGame} from '../game/stillGame';
 import {movesCounted} from '../movesCounted';
 import {pieceLook} from '../pieceLook';

@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {ClockUnit} from '../clock';
+import {ClockUnit} from '@components/chess/clock';
 
 const seconds: readonly number[] = [15, 30, 45, 60, 90];
 

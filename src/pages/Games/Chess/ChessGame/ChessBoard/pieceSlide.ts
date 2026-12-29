@@ -1,6 +1,6 @@
 import {Maybe} from '@ryandur/sand';
 import {CSSProperties} from 'react';
-import {Square, squares} from '../../model';
+import {Square, squares} from '@components/chess';
 
 type PieceSlide = {
   readonly className: () => string;

@@ -2,7 +2,7 @@ import {http, HttpResponse} from 'msw';
 import {maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {server} from '@__test_support/server';
-import {Clock, TimeLeft} from '../../clock';
+import {Clock, TimeLeft} from '@components/chess/clock';
 import {heldAnswers} from './heldAnswers';
 import {lichessStreams} from './lichessStreams';
 

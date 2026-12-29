@@ -1,7 +1,7 @@
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {Clock, timeLeft, TimeLeft} from '../clock';
-import {game, Game} from '../model';
+import {Clock, timeLeft, TimeLeft} from '@components/chess/clock';
+import {game, Game} from '@components/chess';
 
 export type GameClock = {
   readonly secondsAdded: number;

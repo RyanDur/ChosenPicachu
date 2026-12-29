@@ -1,5 +1,5 @@
 import type {Page} from '@page/pageWindow';
-import {Side} from '../model';
+import {Side} from '@components/chess';
 
 export type ColorAsked = Side | 'either';
 

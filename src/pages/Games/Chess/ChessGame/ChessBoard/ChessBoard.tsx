@@ -2,7 +2,7 @@ import {FC, KeyboardEvent} from 'react';
 import {not, nothing} from '@ryandur/sand';
 import {classes} from '@components';
 import {modifiers} from '@components/modifiers';
-import {game, Offer, pieces, Square, squares} from '../../model';
+import {game, Offer, pieces, Square, squares} from '@components/chess';
 import {useChessGame} from '../../game';
 import {arrowSteps} from './arrowSteps';
 import {gameSetUp} from '../../gameSetUp';

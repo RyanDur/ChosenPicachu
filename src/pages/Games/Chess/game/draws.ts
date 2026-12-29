@@ -1,5 +1,5 @@
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
-import {Move, Side} from '../model';
+import {Move, Side} from '@components/chess';
 
 type Offered = {readonly by: Side; readonly isPlayers: boolean};
 

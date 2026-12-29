@@ -1,8 +1,8 @@
 import {has, maybe, Maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {jsonText} from '@transport';
-import {Clock} from '../clock';
-import {pieces} from '../model';
+import {Clock} from '@components/chess/clock';
+import {pieces} from '@components/chess';
 import {lichessClock} from './lichessClock';
 import {ColorAsked} from './sideToPlay';
 

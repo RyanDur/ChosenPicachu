@@ -1,5 +1,5 @@
 import {has, maybe, not} from '@ryandur/sand';
-import {pieces, Side, ToldEnding} from '../model';
+import {pieces, Side, ToldEnding} from '@components/chess';
 
 type Report = {readonly status: string; readonly winner?: Side; readonly toMove: Side};
 

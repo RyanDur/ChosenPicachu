@@ -2,9 +2,9 @@ import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {unions} from '@components/unions';
 import {jsonText, StorageRefusal, storageRefusal} from '@transport';
-import {Clock, TimeLeft} from '../clock';
+import {Clock, TimeLeft} from '@components/chess/clock';
+import {Game, Side, Square, squares} from '@components/chess';
 import type {Opponent} from '../lichess';
-import {Game, Side, Square, squares} from '../model';
 
 export type GameKind = {readonly type: 'local'; readonly clock?: Clock} | {
   readonly type: 'online';

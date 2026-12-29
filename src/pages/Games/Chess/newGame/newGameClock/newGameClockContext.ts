@@ -1,5 +1,5 @@
 import {createContext} from 'react';
-import {Clock} from '../../clock';
+import {Clock} from '@components/chess/clock';
 import {ClockChoices, clockInTheAddress} from '../../clockInTheAddress';
 
 export type NewGameClock = ClockChoices & {

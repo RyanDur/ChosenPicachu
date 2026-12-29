@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
-import {game, Game} from '../model';
+import {game, Game} from '@components/chess';
 import {useChessGame} from '../game';
 import {gameSetUp} from '../gameSetUp';
 import {ChessSides} from './ChessSides';

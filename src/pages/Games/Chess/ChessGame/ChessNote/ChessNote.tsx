@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
-import {game} from '../../model';
+import {game} from '@components/chess';
 import {useChessGame} from '../../game';
 import {gameSetUp} from '../../gameSetUp';
 import {useMovesCard} from '../../useMovesCard';

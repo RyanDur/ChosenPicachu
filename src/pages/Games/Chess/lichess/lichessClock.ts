@@ -2,7 +2,7 @@ import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {unions} from '@components/unions';
 import {jsonText} from '@transport';
-import {Clock, clocks} from '../clock';
+import {Clock, clocks} from '@components/chess/clock';
 
 const finished = {
   clock: schema.object({required: {initial: schema.number, increment: schema.number}}), daysPerTurn: schema.number

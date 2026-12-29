@@ -1,7 +1,7 @@
 import {has, success} from '@ryandur/sand';
 import {store} from '@components/store';
-import {TimeLeft} from '../../clock';
-import {game, Square} from '../../model';
+import {TimeLeft} from '@components/chess/clock';
+import {game, Square} from '@components/chess';
 import {openGame} from '../openGame';
 import {openGameChange} from '../openGameChange';
 

@@ -1,5 +1,5 @@
 import {nothing} from '@ryandur/sand';
-import {counted} from '../clock';
+import {counted} from '@components/chess/clock';
 import {fastestGame} from '../lichess';
 import {useNewGameClock} from './newGameClock';
 import {useAgainst} from './newGameFriend';

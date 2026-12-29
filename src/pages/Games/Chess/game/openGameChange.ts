@@ -1,6 +1,6 @@
 import {actions} from '@components/store';
-import {TimeLeft} from '../clock';
-import {Move, SoFar} from '../model';
+import {TimeLeft} from '@components/chess/clock';
+import {Move, SoFar} from '@components/chess';
 import {NotKept} from '../keptGames';
 import {WhyNotTaken} from '../lichess';
 import {DrawAsked, DrawHeard} from './draws';
