@@ -1,8 +1,8 @@
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {jsonText} from '@transport';
-import {TimeLeft} from '../clock';
-import {game, Move, Side, ToldEnding} from '../model';
+import {TimeLeft} from '@components/chess/clock';
+import {game, Move, Side, ToldEnding} from '@components/chess';
 import {lichessClock} from './lichessClock';
 import {opponents, Opponents} from './opponents';
 import {reportedEnding} from './reportedEnding';

@@ -1,6 +1,6 @@
 import {Maybe, not, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {game, Game, SoFar} from './model';
+import {game, Game, SoFar} from '@components/chess';
 import {GameKind, KeptGame} from './keptGames';
 import {GamesListed, noneListed} from './lichess';
 

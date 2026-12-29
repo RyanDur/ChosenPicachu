@@ -1,6 +1,6 @@
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {Clock, clocks, WholeGame} from '../clock';
+import {Clock, clocks, WholeGame} from '@components/chess/clock';
 
 const shortestInSeconds = 180;
 

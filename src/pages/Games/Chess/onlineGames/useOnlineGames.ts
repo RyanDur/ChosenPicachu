@@ -1,10 +1,10 @@
 import {useContext} from 'react';
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {PlayersTimeLeft} from '../clock';
+import {PlayersTimeLeft} from '@components/chess/clock';
+import {StillBoard} from '@components/chess';
 import {GameKind, useKeptGames} from '../keptGames';
 import {GameOnLichess, GamesListed, noneListed, WhyMissing} from '../lichess';
-import {StillBoard} from '../model';
 import {OnlineGamesContext} from './onlineGamesContext';
 
 type OnlineGame = StillBoard & {

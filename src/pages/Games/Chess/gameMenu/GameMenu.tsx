@@ -3,7 +3,7 @@ import {matchOn, not} from '@ryandur/sand';
 import {Menu} from '@components/Menu';
 import {unions} from '@components/unions';
 import {CarriedLink} from '@navigation/carriedLink';
-import {game, pieces} from '../model';
+import {game, pieces} from '@components/chess';
 import {useChessGame} from '../game';
 import {chessPlaces} from '../chessPlaces';
 import {closesTheGameMenu} from './closesTheGameMenu';

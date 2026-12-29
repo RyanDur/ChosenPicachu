@@ -1,4 +1,4 @@
-import {Side} from '../model';
+import {Side} from '@components/chess';
 import {clocks, WholeGame} from './clocks';
 
 export type TimeLeft = Readonly<Record<Side, number>>;

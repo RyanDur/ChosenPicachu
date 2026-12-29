@@ -4,15 +4,15 @@ import {environment} from '@transport';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {TestApp} from '@__test_support/TestApp';
+import {Move} from '@components/chess';
+import {TimeLeft} from '@components/chess/clock';
 import {chessGame} from '../../__test_support/chessGame';
 import {chessDashboard} from '../../../__test_support/chessDashboard';
 import {openAKeptGame} from '../../../__test_support/openAKeptGame';
-import {TimeLeft} from '../../../clock';
 import {KeptGame, keptGames} from '../../../keptGames';
 import {lichessGame} from '../../../lichess/__test_support/lichessGame';
 import {uciMoves} from '../../../lichess/uciMoves';
 import {signIn} from '../../../lichess/seat/__test_support/signIn';
-import {Move} from '../../../model';
 
 const bothMovedOnce: readonly Move[] = [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}];
 

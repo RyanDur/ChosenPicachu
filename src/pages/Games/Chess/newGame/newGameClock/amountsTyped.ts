@@ -1,7 +1,7 @@
 import {has, is, Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
-import {ClockUnit} from '../../clock';
+import {ClockUnit} from '@components/chess/clock';
 import {clockLimits} from '../../lichess';
 import {ClockChoices} from '../../clockInTheAddress';
 

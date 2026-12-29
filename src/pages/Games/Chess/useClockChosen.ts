@@ -1,7 +1,7 @@
 import {not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
+import {Clock} from '@components/chess/clock';
 import {ClockChoices, clockInTheAddress} from './clockInTheAddress';
-import {Clock} from './clock';
 
 type ClockChosen = {
   readonly chosen: ClockChoices;

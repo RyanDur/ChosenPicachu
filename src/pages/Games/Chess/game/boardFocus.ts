@@ -1,5 +1,5 @@
 import {actions, reducers} from '@components/store';
-import {Square} from '../model';
+import {Square} from '@components/chess';
 import {FocusOnAnItem, KeyedFocus, keyedFocus} from './keyedFocus';
 
 export type BoardFocus = KeyedFocus<Square>;

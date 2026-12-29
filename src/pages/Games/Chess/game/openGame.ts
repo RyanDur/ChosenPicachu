@@ -1,8 +1,8 @@
 import {has, maybe, not, Result} from '@ryandur/sand';
 import {reducers, Middleware, store, Store} from '@components/store';
 import {unions} from '@components/unions';
-import {game, Game, GameAction, Move, SoFar} from '../model';
-import {TimeLeft} from '../clock';
+import {game, Game, GameAction, Move, SoFar} from '@components/chess';
+import {TimeLeft} from '@components/chess/clock';
 import {NotKept} from '../keptGames';
 import {WhyNotTaken} from '../lichess';
 import {drawFailures} from './drawFailures';

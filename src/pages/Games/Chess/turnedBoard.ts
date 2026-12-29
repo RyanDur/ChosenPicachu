@@ -1,4 +1,4 @@
-import {Side} from './model';
+import {Side} from '@components/chess';
 
 const looks: Readonly<Record<Side, string>> = {white: 'white-at-the-bottom', black: 'black-at-the-bottom'};
 

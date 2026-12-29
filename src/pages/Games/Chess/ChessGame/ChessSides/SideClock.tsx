@@ -2,10 +2,10 @@ import {FC} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {unions} from '@components/unions';
-import {Clock, TimeLeft, timeLeftWritten} from '../../clock';
+import {Clock, TimeLeft, timeLeftWritten} from '@components/chess/clock';
+import {Side} from '@components/chess';
 import {gameClock, useChessGame} from '../../game';
 import {gameSetUp} from '../../gameSetUp';
-import {Side} from '../../model';
 
 type Standing = 'waiting' | 'running' | 'low' | 'out';
 

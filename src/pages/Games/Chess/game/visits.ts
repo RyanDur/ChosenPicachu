@@ -1,6 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
-import {Game, GoneBack} from '../model';
+import {Game, GoneBack} from '@components/chess';
 
 type Moves = Game['moves'];
 

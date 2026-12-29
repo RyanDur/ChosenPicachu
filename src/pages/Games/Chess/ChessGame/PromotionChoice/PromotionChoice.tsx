@@ -1,7 +1,7 @@
 import {FC, SyntheticEvent} from 'react';
 import {classes} from '@components';
 import {Modal} from '@components/Modal';
-import {game, pieces} from '../../model';
+import {game, pieces} from '@components/chess';
 import {useChessGame} from '../../game';
 import {pieceLook} from '../../pieceLook';
 import './PromotionChoice.css';
