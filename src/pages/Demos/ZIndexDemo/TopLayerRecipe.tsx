@@ -4,7 +4,6 @@ import {
 } from '../Recipe';
 import {PartLink} from './PartLink';
 import {PartTermLink} from './PartTermLink';
-import {topLayerStoryTitleId} from './topLayerStoryTitleId';
 import bannersSource from '@banners/Banners.tsx?sample';
 import providerSource from '@banners/BannerProvider.tsx?sample';
 import bannersCss from '@banners/Banners.css?sample';
@@ -12,7 +11,7 @@ import placementCss from '../../../styles/placement.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
 import typographyCss from '../../../styles/typography.css?sample';
 
-export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
+export const TopLayerRecipe: FC = () => <Story titleId="news-top-story"
   can="The user sees the news over the page"
   soThat="no stacking context can bury the news">
   <p className="approach paragraph">I could give the banner a huge z-index. But a z-index counts only inside its own

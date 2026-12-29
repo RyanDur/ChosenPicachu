@@ -16,7 +16,7 @@ import {practiceTabListings} from '@pages/Practice';
 import {recordListing} from '@pages/Record';
 import {tablePartListings, tableTutorialListings} from '@pages/Demos/Tables';
 import {usersListing} from '@pages/Users';
-import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/part-pages';
+import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/partPages';
 import {recordPage} from '@pages/Record/__test_support/record';
 import {practiceAt} from '@pages/Practice/__test_support/practice';
 import {aicArtResponse, anAICPieceResponse} from '@pages/Gallery/__test_support/fixtures';

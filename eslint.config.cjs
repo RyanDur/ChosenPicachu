@@ -235,7 +235,7 @@ const refsWithAReason = [
   'src/pages/Demos/Accordions/MeasuredPanel.tsx',
   // reasons (1) and (4): its sample calls show(), so its page does too, and it closes the dialog when the page
   // removes it
-  'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx',
+  'src/pages/Demos/ZIndexDemo/ModalDialogExhibit/ModalDialogExhibit.tsx',
   // reason (2): as the move shown changes, the list measures where it, its head and that move's row are; no event
   // hands them over when a game opens at a move or plays through its moves
   'src/pages/Games/Chess/ChessGame/MovesCard/MovesSoFar/useListAtTheMoveShown.ts'

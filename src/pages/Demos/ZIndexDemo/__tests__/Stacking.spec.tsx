@@ -5,7 +5,7 @@ import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
-import {NaturalZIndex} from '@pages/Demos/ZIndexDemo/NaturalZIndex';
+import {PaintOrderExhibit} from '@pages/Demos/ZIndexDemo/PaintOrderExhibit';
 import {stackingPile, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const partOne = 'z-index/why-third-is-on-top';
@@ -114,13 +114,13 @@ describe('part one’s pile, reached from the tab', () => {
   });
 
   test('should not spread before the page’s script runs', async () => {
-    render(<TestApp at={demosAt(partOne)}><PageBuiltAheadOfTime><NaturalZIndex/></PageBuiltAheadOfTime></TestApp>);
+    render(<TestApp at={demosAt(partOne)}><PageBuiltAheadOfTime><PaintOrderExhibit/></PageBuiltAheadOfTime></TestApp>);
 
     expect(await zIndexTab.findExpand()).toBeDisabled();
   });
 
   test('should spread on the first press once the page’s script runs', async () => {
-    render(<TestApp at={demosAt(partOne)}><PageBuiltAheadOfTime><NaturalZIndex/></PageBuiltAheadOfTime></TestApp>);
+    render(<TestApp at={demosAt(partOne)}><PageBuiltAheadOfTime><PaintOrderExhibit/></PageBuiltAheadOfTime></TestApp>);
     await pageAheadOfTime.isTakenOver();
 
     await zIndexTab.expandCards();

@@ -12,7 +12,7 @@ import {recordListing} from '../src/pages/Record/recordListing';
 import {tablePartListings} from '../src/pages/Demos/Tables/tablePartListings';
 import {tableTutorialListings} from '../src/pages/Demos/Tables/tableTutorialListings';
 import {usersListing} from '../src/pages/Users/usersListing';
-import {zIndexPartListings} from '../src/pages/Demos/ZIndexDemo/part-pages/zIndexPartListings';
+import {zIndexPartListings} from '../src/pages/Demos/ZIndexDemo/partPages/zIndexPartListings';
 
 const headOf = (html: string) => ({
   title: html.match(/<title>([^<]*)<\/title>/)?.[1],

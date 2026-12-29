@@ -1,0 +1,1 @@
+export {FixedBannerExhibit} from './FixedBannerExhibit';
