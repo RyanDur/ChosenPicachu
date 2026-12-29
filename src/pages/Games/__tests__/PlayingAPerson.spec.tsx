@@ -2,8 +2,10 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {keptGames} from '../Chess/keptGames';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
+import {listedGames} from '../Chess/lichess/__test_support/listedGames';
 import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
@@ -101,6 +103,18 @@ describe('a game against a person', () => {
 
     expect(await chessGame.resultSaid('iris_mori resigned. You win.')).toBeVisible();
     expect(await chessGame.menuOffers()).toEqual(['Back to the dashboard']);
+  });
+
+  test('should say how it ended among the player’s boards while Lichess has yet to list it', async () => {
+    listedGames.areAt(lichess, {});
+    const {stream} = await opensTheBoard(oneMoveEach);
+    stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
+    await chessGame.resultSaid('You resigned. iris_mori wins.');
+
+    await chessGame.followFromTheMenu('Back to the dashboard');
+
+    const card = await chessDashboard.firstOf('Your boards');
+    expect(chessDashboard.wordsOn(card, 'You resigned. iris_mori wins.')).toBeVisible();
   });
 
   test('should be kept in this browser with the person’s name', async () => {

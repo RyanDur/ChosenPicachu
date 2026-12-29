@@ -97,9 +97,12 @@ const listsOneGoing = async (
   }]}}));
 };
 
+const listsNoneGoing = (context: BrowserContext): Promise<unknown> =>
+  context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: []}}));
+
 // Lichess answers for the games with one friend at the same address, which names them in `vs`
 const listsOneResigned = async (context: BrowserContext): Promise<void> => {
-  await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: []}}));
+  await listsNoneGoing(context);
   await context.route('**/lichess/api/games/user/*', route => new URL(route.request().url()).searchParams.has('vs')
     ? route.fallback()
     : route.fulfill({contentType: 'application/x-ndjson', body: openLines.lineFor({
@@ -121,6 +124,7 @@ const acceptsAChallenge = async (context: BrowserContext): Promise<void> => {
 export const standInGames = {
   acceptsAChallenge,
   listsOneGoing,
+  listsNoneGoing,
   listsOneResigned,
   address: `games/?games-board=${firstGame}#chess-game`,
   opensFor: async (context: BrowserContext, {side = 'white', opponent = 'computer', minutes}: Opened = {}) => {
@@ -136,7 +140,11 @@ export const standInGames = {
       await route.fulfill({json: {ok: true}});
       return game.hearsThePlayer(new URLSearchParams(route.request().postData() ?? '').get('text') ?? '');
     });
-    const playersMoves = `**/lichess/api/board/game/${firstGame}/move/*`;
+    const answersMoves = (replies: readonly string[]): Promise<unknown> =>
+      context.route(`**/lichess/api/board/game/${firstGame}/move/*`, async route => {
+        await route.fulfill({json: {ok: true}});
+        [route.request().url().split('/').pop() ?? '', ...replies].forEach(game.plays);
+      });
     return {
       plays: game.plays,
       movesPlayed: game.movesPlayed,
@@ -149,15 +157,8 @@ export const standInGames = {
         });
         return letIn.resolve;
       },
-      takesEachMove: () => context.route(playersMoves, async route => {
-        await route.fulfill({json: {ok: true}});
-        game.plays(route.request().url().split('/').pop() ?? '');
-      }),
-      answersAMoveWith: (reply: string) => context.route(playersMoves, async route => {
-        await route.fulfill({json: {ok: true}});
-        game.plays(route.request().url().split('/').pop() ?? '');
-        game.plays(reply);
-      }),
+      takesEachMove: () => answersMoves([]),
+      answersAMoveWith: (reply: string) => answersMoves([reply]),
       takesAResignation: () => context.route(`**/lichess/api/board/game/${firstGame}/resign`, async route => {
         await route.fulfill({json: {ok: true}});
         game.ends('resign', theirs);
