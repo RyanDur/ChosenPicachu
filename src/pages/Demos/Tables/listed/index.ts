@@ -1,1 +1,0 @@
-export {tablesListed} from './tablesListed';
