@@ -5,12 +5,12 @@ import {
   anAICPieceResponse,
   fromAICArt,
   fromAICPiece,
-  options
-} from '@pages/Gallery/__test_support/fixtures';
-import {collections} from '@pages/Gallery/museums';
-import {Museum} from '@pages/Gallery/museum';
+  options,
+  setupAICAllArtResponse
+} from '@components/museums/__test_support';
+import {collections} from '@components/museums';
+import {Museum} from '@components/museums/museum';
 import {faker} from '@faker-js/faker';
-import {setupAICAllArtResponse} from '@pages/Gallery/__test_support';
 
 describe('art from AIC', () => {
   const pieceResponse = anAICPieceResponse();

@@ -15,8 +15,12 @@ import {
   githubTakingOneNote
 } from '../__test_support/github';
 import {feedback} from '../__test_support/feedback';
-import {setupAICAllArtResponse, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
-import {aicArtResponse, anAICPieceResponse} from '@pages/Gallery/__test_support/fixtures';
+import {
+  aicArtResponse,
+  anAICPieceResponse,
+  setupAICAllArtResponse,
+  setupAICArtPieceResponse
+} from '@components/museums/__test_support';
 
 describe('Feedback opened and closed by its buttons', () => {
   beforeEach(() => {

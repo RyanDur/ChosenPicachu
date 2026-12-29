@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useMemo, useReducer} from 'react';
-import {Art, museumReply} from '@pages/Gallery/museums';
+import {Art, museumReply} from '@components/museums';
 import {EaselContext} from './easelContext';
 
 export const EaselProvider: FC<PropsWithChildren> = ({children}) => {

@@ -6,7 +6,7 @@ import {GalleryNav} from '@pages/Gallery/Nav';
 import {ArtGalleryPage} from './ArtGalleryPage';
 import {GalleryError} from './GalleryError';
 import {GalleryHeader} from './GalleryHeader';
-import {MuseumsAvailabilityProvider} from './museums/availability';
+import {MuseumsAvailabilityProvider} from '@components/museums/availability';
 import {opening} from './opening';
 
 export const ErrorBoundary = GalleryError;

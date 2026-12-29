@@ -1,12 +1,12 @@
 import {http, HttpResponse} from 'msw';
 import {has, not} from '@ryandur/sand';
 import {server} from '@__test_support/server';
-import {AICAllArtResponse, AICArtResponse, AICSearchResponse} from '@pages/Gallery/museums/aic/aicSchema';
+import {AICAllArtResponse, AICArtResponse, AICSearchResponse} from '@components/museums/aic/aicSchema';
 import {worksOnAPage} from './fixtures';
 import {environment} from '@transport';
-import {HarvardAllArtResponse} from '@pages/Gallery/museums/harvard/harvardSchema';
-import {VAMAllArtResponse} from '@pages/Gallery/museums/vam/vamSchema';
-import {ClevelandAllArtResponse} from '@pages/Gallery/museums/cleveland/clevelandSchema';
+import {HarvardAllArtResponse} from '@components/museums/harvard/harvardSchema';
+import {VAMAllArtResponse} from '@components/museums/vam/vamSchema';
+import {ClevelandAllArtResponse} from '@components/museums/cleveland/clevelandSchema';
 
 const aicFields = 'id,title,image_id,artist_display,term_titles,thumbnail';
 const harvardFields = 'id,title,people,primaryimageurl';

@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useMemo, useReducer} from 'react';
-import {AllArt, museumReply} from '@pages/Gallery/museums';
+import {AllArt, museumReply} from '@components/museums';
 import {WallContext} from './wallContext';
 
 export const WallProvider: FC<PropsWithChildren> = ({children}) => {

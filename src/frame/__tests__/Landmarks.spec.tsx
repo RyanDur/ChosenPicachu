@@ -1,8 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
-import {setupAICAllArtResponse} from '@pages/Gallery/__test_support';
+import {aicArtResponse, setupAICAllArtResponse} from '@components/museums/__test_support';
 import {setupUsersResponse} from '@pages/Users/__test_support';
 import {landmarks} from '../__test_support';
 

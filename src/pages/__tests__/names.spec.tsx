@@ -20,8 +20,13 @@ import {usersListing} from '@pages/Users';
 import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/partPages';
 import {recordPage} from '@pages/Record/__test_support/recordPage';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
-import {aicArtResponse, anAICPieceResponse} from '@pages/Gallery/__test_support/fixtures';
-import {heldAICArtPieceResponse, setupAICAllArtResponse, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
+import {
+  aicArtResponse,
+  anAICPieceResponse,
+  heldAICArtPieceResponse,
+  setupAICAllArtResponse,
+  setupAICArtPieceResponse
+} from '@components/museums/__test_support';
 import {artGallery} from '@pages/Gallery/Art/__test_support';
 
 const described = (): string | null => document.head.querySelector('meta[name="description"]')?.getAttribute('content') ?? null;

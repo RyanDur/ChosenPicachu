@@ -1,5 +1,5 @@
 import {createContext, Dispatch} from 'react';
-import {Art, MuseumReply, museumReply, ReplyChange} from '@pages/Gallery/museums';
+import {Art, MuseumReply, museumReply, ReplyChange} from '@components/museums';
 
 type Easel = {
   easel: MuseumReply<Art>;

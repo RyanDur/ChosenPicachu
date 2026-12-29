@@ -4,14 +4,14 @@ import {
   AICArtResponse,
   AICSearchResponse,
   aicSchema
-} from '@pages/Gallery/museums/aic/aicSchema';
+} from '@components/museums/aic/aicSchema';
 import {environment, queryString} from '@transport';
 import {maybe, Maybe} from '@ryandur/sand';
-import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';
+import {AllArt, Art, Availability, SearchOptions} from '@components/museums/answers';
 import {decoded} from '@transport';
 import {http} from '@transport';
-import {GetAllArtRequest, SearchArtRequest} from '@pages/Gallery/museums/requests';
-import {artFields} from '@pages/Gallery/museums/artFields';
+import {GetAllArtRequest, SearchArtRequest} from '@components/museums/requests';
+import {artFields} from '@components/museums/artFields';
 
 const fields = ['id', 'title', 'image_id', 'artist_display', 'term_titles', 'thumbnail'];
 

@@ -2,15 +2,20 @@ import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {anyRequestRespondsWith, requestsAsked} from '@__test_support/server';
 import {render, waitFor} from '@testing-library/react';
-import {Museum} from '@pages/Gallery/museum';
+import {Museum} from '@components/museums/museum';
 import {faker} from '@faker-js/faker';
 import {Paths} from '@navigation';
-import {heldAICSuggestions, setupAICAllArtResponse, setupAICEveryPage} from '@pages/Gallery/__test_support';
+import {
+  aicArtResponse,
+  aicSuggestionsOf,
+  heldAICSuggestions,
+  setupAICAllArtResponse,
+  setupAICEveryPage
+} from '@components/museums/__test_support';
 import {artGallery} from '@pages/Gallery/Art/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {galleryNav} from '@pages/Gallery/Nav/__test_support';
 import {search} from '@pages/Gallery/Search/__test_support';
-import {aicArtResponse, aicSuggestionsOf} from '@pages/Gallery/__test_support/fixtures';
 import {HTTPError} from '@transport';
 
 describe('search', () => {

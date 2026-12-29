@@ -1,9 +1,13 @@
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
-import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
+import {
+  aicArtResponse,
+  heldAICAllArtResponse,
+  setupAICAllArtResponse,
+  setupAICEveryPage
+} from '@components/museums/__test_support';
 import {Paths} from '@navigation';
-import {heldAICAllArtResponse, setupAICAllArtResponse, setupAICEveryPage} from '@pages/Gallery/__test_support';
 import {artGallery} from '@pages/Gallery/Art/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {pageControl} from '@pages/Gallery/PageControl/__test_support';

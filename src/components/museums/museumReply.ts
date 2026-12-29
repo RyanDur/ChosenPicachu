@@ -1,5 +1,5 @@
 import {Maybe, nothing, Result, some} from '@ryandur/sand';
-import {ReplyChange, replyChange} from '@pages/Gallery/museums/replyChange';
+import {ReplyChange, replyChange} from '@components/museums/replyChange';
 import {reducers} from '@components/store';
 import {unions} from '@components/unions';
 

@@ -1,8 +1,12 @@
 import {TestApp} from '@__test_support/TestApp';
 import {render} from '@testing-library/react';
-import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
+import {
+  aicArtResponse,
+  heldAICAllArtResponse,
+  setupAICAllArtResponse,
+  setupAICEveryPage
+} from '@components/museums/__test_support';
 import {Paths} from '@navigation';
-import {heldAICAllArtResponse, setupAICAllArtResponse, setupAICEveryPage} from '@pages/Gallery/__test_support';
 import {artGallery} from '@pages/Gallery/Art/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {anyRequestFailsToConnect} from '@__test_support/server';

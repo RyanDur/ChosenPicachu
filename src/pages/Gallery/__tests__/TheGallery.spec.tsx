@@ -9,8 +9,22 @@ import {
   anAICPieceResponse,
   clevelandArtResponse,
   harvardArtResponse,
+  harvardNeverAnswers,
+  heldAICAllArtResponse,
+  heldAICArtPieceResponse,
+  heldAICPictures,
+  heldVAMAllArtResponse,
+  heldVAMPictures,
+  refuseAICPictures,
+  refuseVAMPictures,
+  setupAICAllArtResponse,
+  setupAICArtPieceResponse,
+  setupAICEveryPage,
+  setupClevelandAllArtResponse,
+  setupHarvardAllArtResponse,
+  setupVAMAllArtResponse,
   vamArtResponse
-} from '@pages/Gallery/__test_support/fixtures';
+} from '@components/museums/__test_support';
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
@@ -20,22 +34,6 @@ import {artGalleryPage} from '../__test_support/artGalleryPage';
 import {site} from '@pages/__test_support';
 import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
 import {search} from '@pages/Gallery/Search/__test_support';
-import {
-  heldAICAllArtResponse,
-  heldAICArtPieceResponse,
-  heldAICPictures,
-  heldVAMAllArtResponse,
-  heldVAMPictures,
-  harvardNeverAnswers,
-  refuseAICPictures,
-  refuseVAMPictures,
-  setupAICAllArtResponse,
-  setupAICArtPieceResponse,
-  setupAICEveryPage,
-  setupClevelandAllArtResponse,
-  setupHarvardAllArtResponse,
-  setupVAMAllArtResponse
-} from '@pages/Gallery/__test_support';
 import {artGallery} from '@pages/Gallery/Art/__test_support';
 
 const longerThanAReaderPauses = 2000;

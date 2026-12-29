@@ -152,6 +152,8 @@ const readDirectly = new Set([
   // the plain-script tables read these two, and the components' index would bring React into their frames
   'src/components/modifiers.ts',
   'src/components/unions.ts',
+  // the rail reads it through the Gallery's opening on every page, and the museums' index would bring the museums along
+  'src/components/museums/museum.ts',
   // the stand-in users server reads it, and the components' index would bring React into its service worker
   'src/components/fibs.ts',
   // a component, and the rail reads the navigation index on every page

@@ -2,8 +2,8 @@ import {ChangeEvent, FC, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer
 import {has, maybe, not, nothing, some} from '@ryandur/sand';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {useGallery} from '@pages/Gallery/wall';
-import {museums, museumDecoder} from '@pages/Gallery/museums';
-import {useMuseumsAvailability} from '@pages/Gallery/museums/availability';
+import {museums, museumDecoder} from '@components/museums';
+import {useMuseumsAvailability} from '@components/museums/availability';
 import {useSuggestions} from '@pages/Gallery/Search';
 import {opening} from '@pages/Gallery/opening';
 import {pages} from '@pages/Gallery/pages';

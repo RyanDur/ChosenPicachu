@@ -3,9 +3,16 @@ import {anyRequestRespondsWith, requestsAsked} from '@__test_support/server';
 import {render, waitFor} from '@testing-library/react';
 import {environment, HTTPError} from '@transport';
 import {Paths} from '@navigation';
-import {Museum} from '@pages/Gallery/museum';
-import {heldAICArtPieceResponse, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
-import {anAICPieceResponse, fromVAMToPiece, harvardPiece, harvardPieceResponse, vamPieceResponse} from '@pages/Gallery/__test_support/fixtures';
+import {Museum} from '@components/museums/museum';
+import {
+  anAICPieceResponse,
+  fromVAMToPiece,
+  harvardPiece,
+  harvardPieceResponse,
+  heldAICArtPieceResponse,
+  setupAICArtPieceResponse,
+  vamPieceResponse
+} from '@components/museums/__test_support';
 import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
 import {search} from '@pages/Gallery/Search/__test_support';
 import {appAddress} from '@__test_support/address';

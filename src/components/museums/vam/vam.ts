@@ -3,14 +3,14 @@ import {
   VAMArtResponse,
   VAMSearchRecord,
   vamSchema
-} from '@pages/Gallery/museums/vam/vamSchema';
+} from '@components/museums/vam/vamSchema';
 import {asyncSuccess, has, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {environment, queryString} from '@transport';
-import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';
+import {AllArt, Art, Availability, SearchOptions} from '@components/museums/answers';
 import {decoded} from '@transport';
 import {http} from '@transport';
-import {GetAllArtRequest, SearchArtRequest} from '@pages/Gallery/museums/requests';
-import {artFields} from '@pages/Gallery/museums/artFields';
+import {GetAllArtRequest, SearchArtRequest} from '@components/museums/requests';
+import {artFields} from '@components/museums/artFields';
 
 const iiifImage = (base: string, size: number) => `${base}full/!${size},${size}/0/default.jpg`;
 
