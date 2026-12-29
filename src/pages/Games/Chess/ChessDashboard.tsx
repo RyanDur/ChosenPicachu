@@ -3,7 +3,7 @@ import {ChallengeProvider, useChallenge} from './challenging';
 import {chessPlaces} from './chessPlaces';
 import {ClubTabs} from './ClubTabs';
 import {CopyingProvider} from './boards/copying';
-import {Friends} from './friends';
+import {Friends} from './friends/Friends';
 import {ChallengeOfferProvider} from './friends/challengeOffer';
 import {FriendsProvider, useFriendsAsked} from './friends/knownFriends';
 import {KeptBoards} from './boards';

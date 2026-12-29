@@ -1,5 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {Seen, useFriends} from './knownFriends';
+import {Seen, useFriends} from '../knownFriends';
 
 const said: Record<Seen, ReactNode> = {
   playing: <><span className="friend-dot circular club-around"/>playing</>,

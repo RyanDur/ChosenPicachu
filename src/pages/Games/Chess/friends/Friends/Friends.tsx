@@ -1,10 +1,10 @@
 import {FC, useId} from 'react';
 import {has} from '@ryandur/sand';
-import {ApprovalQuestion} from '../seat/ApprovalQuestion';
+import {ApprovalQuestion} from '../../seat/ApprovalQuestion';
 import {FriendPageLinks} from './FriendPageLinks';
 import {FriendSearch} from './FriendSearch';
 import {FriendsTable} from './FriendsTable';
-import {useFriends, useFriendSearch} from './knownFriends';
+import {useFriends, useFriendSearch} from '../knownFriends';
 import './Friends.css';
 
 export const Friends: FC = () => {

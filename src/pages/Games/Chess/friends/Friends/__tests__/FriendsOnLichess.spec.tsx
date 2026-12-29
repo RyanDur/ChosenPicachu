@@ -8,11 +8,11 @@ import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {banners} from '@banners/__test_support/banners';
 import {followedPlayers, lichessGame, listedGames} from '@components/lichess/__test_support';
-import {Room} from '../../../route';
-import {chessGame} from '../../ChessGame/__test_support/chessGame';
-import {chessDashboard} from '../../__test_support/chessDashboard';
+import {Room} from '../../../../route';
+import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {chessDashboard} from '../../../__test_support/chessDashboard';
 import {friends} from '../__test_support/friends';
-import {signIn} from '../../seat/__test_support/signIn';
+import {signIn} from '../../../seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
 
