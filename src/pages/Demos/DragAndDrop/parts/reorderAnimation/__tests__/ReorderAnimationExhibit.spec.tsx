@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
-import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {reorderAnimationExhibit} from '../__test_support/reorderAnimationExhibit';
 
@@ -18,7 +18,7 @@ describe('the drag sort tab’s sixth part, sliding the neighbors, on its own pa
   test('should be the current part in the parts list', async () => {
     render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('Sliding the neighbors');
+    expect(partsPanel.currentIn(await partsPanel.find())).toHaveAccessibleName('Sliding the neighbors');
   });
 
   test('should lead back to the item left behind', async () => {

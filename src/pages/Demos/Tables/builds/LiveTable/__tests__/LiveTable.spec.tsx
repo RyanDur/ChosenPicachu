@@ -4,7 +4,7 @@ import {render, waitFor} from '@testing-library/react';
 import {arrangements} from '@components/DragSortableTable/model';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
-import {demoPage} from '@pages/Demos/__test_support';
+import {demosPage} from '@pages/Demos/__test_support';
 import {
   feedIsSubscribed, broadcast, hangUp, listeningFeed, tradeFrame, recentTradesNewestFirst
 } from '@components/market/__test_support';
@@ -105,8 +105,8 @@ describe('the live table', () => {
 
     hangUp(feed);
 
-    expect(await demoPage.findAlert()).toHaveTextContent('the live feed hung up mid-stream');
-    expect(demoPage.saysIfAny('The feed stopped. Reload to try again.')).not.toBeInTheDocument();
+    expect(await demosPage.findAlert()).toHaveTextContent('the live feed hung up mid-stream');
+    expect(demosPage.saysIfAny('The feed stopped. Reload to try again.')).not.toBeInTheDocument();
   });
 
   test('as the Vanilla frame’s stand-in, keeps part 4’s dashes though the page’s store has the recent past', async () => {

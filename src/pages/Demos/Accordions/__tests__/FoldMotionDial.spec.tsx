@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
@@ -38,7 +38,7 @@ describe('the fold motion on a part’s page', () => {
 
     await accordionsTab.choose('fold motion', 'Drawer');
 
-    expect(demoPage.urlSearch()).toHaveTextContent(/[?&]demos-fold-motion=drawer(&|$)/);
+    expect(demosPage.urlSearch()).toHaveTextContent(/[?&]demos-fold-motion=drawer(&|$)/);
     expect(accordionsTab.pill(motions, 'Drawer')).toBeChecked();
   });
 
@@ -48,7 +48,7 @@ describe('the fold motion on a part’s page', () => {
     await accordionsTab.choose('fold type', 'Inclusive');
     await accordionsTab.choose('fold motion', 'Drawer');
 
-    expect(demoPage.urlSearch()).toHaveTextContent('?demos-fold-type=inclusive&demos-fold-motion=drawer');
+    expect(demosPage.urlSearch()).toHaveTextContent('?demos-fold-type=inclusive&demos-fold-motion=drawer');
     expect(await partFoot.leadsOn()).toContainEqual(
       ['Next: 5. What the platform gives now', demosAt('accordions/what-the-platform-gives-now', '?demos-fold-type=inclusive&demos-fold-motion=drawer')]);
   });

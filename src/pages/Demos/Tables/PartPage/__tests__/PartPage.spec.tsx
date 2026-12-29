@@ -3,7 +3,7 @@ import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
-import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
@@ -139,7 +139,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demoPage.linksToPageIn(tablesTab.buildsOn(), demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
+    expect(demosPage.linksToPageIn(tablesTab.buildsOn(), demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
       .toEqual([['drag sort tab', demosAt('drag-and-drop/the-same-moves-from-the-keyboard')]]);
   });
 
@@ -148,7 +148,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demoPage.linksToTabsIn(tablesTab.buildsOn())).toEqual([
+    expect(demosPage.linksToTabsIn(tablesTab.buildsOn())).toEqual([
       ['charts tab', demosAt('charts')],
       ['z-index tab', demosAt('z-index')],
       ['accordions tab', demosAt('accordions')]
@@ -168,7 +168,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demoPage.linksToPageIn(tablesTab.buildsOn(), demosAt('z-index/lets-build-this-feature')))
+    expect(demosPage.linksToPageIn(tablesTab.buildsOn(), demosAt('z-index/lets-build-this-feature')))
       .toEqual([['Let’s build this feature', demosAt('z-index/lets-build-this-feature')]]);
   });
 
@@ -185,7 +185,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demoPage.linksToPageIn(tablesTab.buildsOn(), demosAt('charts/the-workspace')))
+    expect(demosPage.linksToPageIn(tablesTab.buildsOn(), demosAt('charts/the-workspace')))
       .toEqual([['unions.caseOf', demosAt('charts/the-workspace')]]);
   });
 
@@ -291,7 +291,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the sketch’s page should say, under its name, that each need points to a piece of the design', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
-    expect(await demoPage.findSays('Each need points to a piece of the design.')).toBeVisible();
+    expect(await demosPage.findSays('Each need points to a piece of the design.')).toBeVisible();
   });
 
   test('the sketch’s page should make its seven choices in the board’s order, the table first and moving a column and moving a row in rows of their own',
@@ -460,7 +460,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demoPage.part(theStillTable)).toBeVisible();
+    expect(demosPage.part(theStillTable)).toBeVisible();
   });
 
   test('the part Read the market in a table should show the table, then only that part', async () => {
@@ -469,7 +469,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     await tablesTab.place();
 
     expect(await tablesTab.stillTable()).toBeVisible();
-    expect(demoPage.part(theStillTable)).toBeVisible();
+    expect(demosPage.part(theStillTable)).toBeVisible();
     expect(tablesTab.titleShown(theStory)).not.toBeInTheDocument();
     expect(tablesTab.exhibitShown(theLiveExhibit)).not.toBeInTheDocument();
   });
@@ -581,7 +581,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
-      expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('z-index/why-the-popover-wins')))
+      expect(demosPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('z-index/why-the-popover-wins')))
         .toEqual([['Why the popover wins', demosAt('z-index/why-the-popover-wins')]]);
     });
 
@@ -589,7 +589,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
-      expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+      expect(demosPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
         .toHaveLength(1);
     });
 
@@ -597,7 +597,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
-      expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+      expect(demosPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
         .toHaveLength(1);
     });
 
@@ -607,9 +607,9 @@ describe('the tables tab’s parts, each on its own page', () => {
 
       await tablesTab.place();
 
-      expect(demoPage.signpost('Apple’s guide to tables in VoiceOver'))
+      expect(demosPage.signpost('Apple’s guide to tables in VoiceOver'))
         .toHaveAttribute('href', 'https://support.apple.com/guide/voiceover/webpage-tables-vo27958/mac');
-      expect(demoPage.signpost('Microsoft’s Narrator guide'))
+      expect(demosPage.signpost('Microsoft’s Narrator guide'))
         .toHaveAttribute('href', expect.stringContaining('support.microsoft.com/en-us/windows/complete-guide-to-narrator'));
     });
 
@@ -645,7 +645,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await partFoot.follow('Next: 5. Watch the market live');
 
-    expect(await demoPage.findTitle(theLiveTable)).toBeVisible();
+    expect(await demosPage.findTitle(theLiveTable)).toBeVisible();
     expect(appAddress.shown()).toBe(demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'));
   });
 
@@ -668,7 +668,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demoPage.part(theLiveTable)).toBeVisible();
+    expect(demosPage.part(theLiveTable)).toBeVisible();
   });
 
   test('the part Watch the market live should say its place among the parts', async () => {
@@ -802,7 +802,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(listings.steps(listings.headed(demoPage.part(theLiveTable), listingHeadings.script)))
+    expect(listings.steps(listings.headed(demosPage.part(theLiveTable), listingHeadings.script)))
       .toContainEqual(['How React follows the store', 'Runs when the page arrives, and again each time the state changes.']);
   });
 
@@ -816,7 +816,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       await appAddress.back();
 
       await waitFor(() => expect(appAddress.shown()).toBe(thePart));
-      expect(await demoPage.findTitle(theLiveTable)).toBeVisible();
+      expect(await demosPage.findTitle(theLiveTable)).toBeVisible();
     });
 
   test('should title the part Watch the market live with its tab', async () => {

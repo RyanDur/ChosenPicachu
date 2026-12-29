@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {listingHeadings} from '@pages/Demos/recipe';
 import {listings} from '@pages/Demos/recipe/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
@@ -15,7 +15,7 @@ describe('the code of the part Order the rows by a measure', () => {
 
     await tablesTab.place();
 
-    expect(listings.steps(listings.headed(demoPage.part(orderingTheRows), listingHeadings.script)))
+    expect(listings.steps(listings.headed(demosPage.part(orderingTheRows), listingHeadings.script)))
       .toContainEqual(['The menu, SortMenu', 'Drawn once for each header. The click runs each time the trader chooses.']);
   });
 
@@ -24,7 +24,7 @@ describe('the code of the part Order the rows by a measure', () => {
 
     await tablesTab.place();
 
-    expect(listings.steps(listings.headed(demoPage.part(orderingTheRows), listingHeadings.script)))
+    expect(listings.steps(listings.headed(demosPage.part(orderingTheRows), listingHeadings.script)))
       .toContainEqual(['Wires each menu',
         'wire runs once for each menu, when the page’s script starts. choose runs each time the trader chooses.']);
   });
@@ -34,7 +34,7 @@ describe('the code of the part Order the rows by a measure', () => {
 
     await tablesTab.place();
 
-    expect(listings.headings(demoPage.part(orderingTheRows))).toContain(listingHeadings.markup);
+    expect(listings.headings(demosPage.part(orderingTheRows))).toContain(listingHeadings.markup);
   });
 
   test('shows the reader of the React build no HTML listing', async () => {
@@ -42,7 +42,7 @@ describe('the code of the part Order the rows by a measure', () => {
 
     await tablesTab.place();
 
-    expect(listings.headings(demoPage.part(orderingTheRows))).not.toContain(listingHeadings.markup);
+    expect(listings.headings(demosPage.part(orderingTheRows))).not.toContain(listingHeadings.markup);
   });
 
   test('takes the reader from Maybe to the charts part that teaches it, on the build they chose', async () => {
@@ -86,7 +86,7 @@ describe('the code of the part Order the rows by a measure', () => {
 
     await tablesTab.place();
 
-    expect(listings.workingCode(demoPage.part(orderingTheRows))).toEqual([
+    expect(listings.workingCode(demosPage.part(orderingTheRows))).toEqual([
       ['DragSortableTable/model/sorting.ts', `${onGitHub}/components/DragSortableTable/model/sorting.ts`],
       ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
       ['components/market/cells.ts', `${onGitHub}/components/market/cells.ts`],
@@ -115,7 +115,7 @@ describe('the code of the part Order the rows by a measure', () => {
 
     await tablesTab.place();
 
-    expect(listings.workingCode(demoPage.part(orderingTheRows))).toEqual([
+    expect(listings.workingCode(demosPage.part(orderingTheRows))).toEqual([
       ['DragSortableTable/model/sorting.ts', `${onGitHub}/components/DragSortableTable/model/sorting.ts`],
       ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
       ['components/market/cells.ts', `${onGitHub}/components/market/cells.ts`],

@@ -6,7 +6,7 @@ import {tabbing} from '@__test_support/tabbing';
 const hideParts = (): Promise<HTMLElement> =>
   screen.findByRole('button', {name: 'Hide parts'});
 
-export const partsFold = {
+export const partsHead = {
   offersHideParts: (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Hide parts', expanded: true}),
   offersShowParts: (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Show parts', expanded: false}),
   showParts: async (): Promise<void> =>

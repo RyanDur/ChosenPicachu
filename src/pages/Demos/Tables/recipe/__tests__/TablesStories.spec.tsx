@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt, dials} from '@pages/Demos/__test_support';
+import {demosPage, demosAt, dials} from '@pages/Demos/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {tablesStories} from '@pages/Demos/Tables/recipe/__test_support';
 
@@ -68,7 +68,7 @@ describe('the stories the table is sliced into', () => {
 
       await tablesStories.followToItsPart(1);
 
-      expect(await demoPage.findTitle('Read the market in a table')).toBeVisible();
+      expect(await demosPage.findTitle('Read the market in a table')).toBeVisible();
       expect(await dials.choice('world', 'Vanilla')).toBeChecked();
     });
 
@@ -79,7 +79,7 @@ describe('the stories the table is sliced into', () => {
 
       await tablesStories.followToItsPart(2);
 
-      expect(await demoPage.findTitle('Watch the market live')).toBeVisible();
+      expect(await demosPage.findTitle('Watch the market live')).toBeVisible();
       expect(await dials.choice('world', 'Vanilla')).toBeChecked();
     });
 
@@ -89,7 +89,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesStories.followToItsPart(3);
 
-    expect(await demoPage.findTitle('Move a column')).toBeVisible();
+    expect(await demosPage.findTitle('Move a column')).toBeVisible();
     expect(await dials.choice('world', 'Vanilla')).toBeChecked();
   });
 
@@ -99,7 +99,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesStories.followToItsPart(4);
 
-    expect(await demoPage.findTitle('Move a row')).toBeVisible();
+    expect(await demosPage.findTitle('Move a row')).toBeVisible();
     expect(await dials.choice('world', 'Vanilla')).toBeChecked();
   });
 
@@ -110,7 +110,7 @@ describe('the stories the table is sliced into', () => {
 
       await tablesStories.followToItsPart(5);
 
-      expect(await demoPage.findTitle('Order the rows by a measure')).toBeVisible();
+      expect(await demosPage.findTitle('Order the rows by a measure')).toBeVisible();
       expect(await dials.choice('world', 'Vanilla')).toBeChecked();
     });
 
@@ -120,7 +120,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesStories.followToItsPart(6);
 
-    expect(await demoPage.findTitle('Widen a column')).toBeVisible();
+    expect(await demosPage.findTitle('Widen a column')).toBeVisible();
     expect(await dials.choice('world', 'Vanilla')).toBeChecked();
   });
 
@@ -138,9 +138,9 @@ describe('the stories the table is sliced into', () => {
     render(<TestApp at={theSlicesPage}/>);
     await tablesTab.place();
 
-    await demoPage.followSignpost('story');
+    await demosPage.followSignpost('story');
 
-    expect(await demoPage.findTitle('Let’s build this feature')).toBeVisible();
+    expect(await demosPage.findTitle('Let’s build this feature')).toBeVisible();
   });
 
   test('the slices’ page should open on what a story says', async () => {

@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {tableFrame} from '../__test_support/tableFrame';
 import {TableFrame} from '..';
 
@@ -10,7 +10,7 @@ describe('a frame that was given no table', () => {
   test('says the table could not be assembled', async () => {
     render(<TestApp><TableFrame/></TestApp>);
 
-    expect(await demoPage.findAlert()).toHaveTextContent('the table could not be assembled');
+    expect(await demosPage.findAlert()).toHaveTextContent('the table could not be assembled');
   });
 });
 

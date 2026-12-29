@@ -1,5 +1,5 @@
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {tabPager} from '@pages/Demos/DemoTabs/TabPager/__test_support/tabPager';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {expect, test} from 'vitest';
@@ -46,9 +46,9 @@ describe('The Demos page', () => {
   test('a part’s page should open with the Demos opening above its tabs', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses')}/>);
 
-    await demoPage.findTitle('Why 9999 still loses');
+    await demosPage.findTitle('Why 9999 still loses');
 
-    expect(demoPage.openingAboveTheTabs()).toBeInTheDocument();
+    expect(demosPage.openingAboveTheTabs()).toBeInTheDocument();
   });
 
   test('a tab’s own page should open with the Demos opening above its tabs', async () => {
@@ -56,7 +56,7 @@ describe('The Demos page', () => {
 
     await demoTabs.current();
 
-    expect(demoPage.openingAboveTheTabs()).toBeInTheDocument();
+    expect(demosPage.openingAboveTheTabs()).toBeInTheDocument();
   });
 
   test('the opening should take a reader to the accordions it says to start with', async () => {
@@ -64,7 +64,7 @@ describe('The Demos page', () => {
 
     await demoTabs.current();
 
-    expect(demoPage.linksToTabsIn(demoPage.openingAboveTheTabs())).toEqual([['the accordions', demosAt('accordions')]]);
+    expect(demosPage.linksToTabsIn(demosPage.openingAboveTheTabs())).toEqual([['the accordions', demosAt('accordions')]]);
   });
 
   test('the opening on the Accordions tab should say the accordions in words, with no link to the page the reader is on', async () => {
@@ -72,7 +72,7 @@ describe('The Demos page', () => {
 
     await demoTabs.current();
 
-    expect(demoPage.linksNamedIn(demoPage.openingAboveTheTabs(), 'the accordions')).toEqual([]);
+    expect(demosPage.linksNamedIn(demosPage.openingAboveTheTabs(), 'the accordions')).toEqual([]);
   });
 
   test('the opening on the Accordions tab should still name the accordions', async () => {
@@ -80,16 +80,16 @@ describe('The Demos page', () => {
 
     await demoTabs.current();
 
-    expect(demoPage.openingAboveTheTabs()).toHaveTextContent(/the accordions/);
+    expect(demosPage.openingAboveTheTabs()).toHaveTextContent(/the accordions/);
   });
 
   test('a part’s page should keep the part’s own title as a heading under the page’s', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses')}/>);
 
-    await demoPage.findTitle('Why 9999 still loses');
+    await demosPage.findTitle('Why 9999 still loses');
 
     expect(site.pageTitle()).toHaveAccessibleName('Demos Z-index');
-    expect(demoPage.partTitle('Why 9999 still loses')).toBeInTheDocument();
+    expect(demosPage.partTitle('Why 9999 still loses')).toBeInTheDocument();
   });
 
   test('the tab row on the Z-index tab names the tab the reader is on', async () => {

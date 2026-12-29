@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
-import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosPage, demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {nestedContextExhibit} from '@pages/Demos/ZIndexDemo/NestedContextExhibit/__test_support/nestedContextExhibit';
@@ -52,7 +52,7 @@ describe('why Third is on top, on its own page', () => {
 
     const page = await demoTabs.arrivedOn('Z-index');
 
-    expect(demoPage.linksToTabsIn(page)).toEqual([['accordions tab', `${Paths.demos}accordions/`]]);
+    expect(demosPage.linksToTabsIn(page)).toEqual([['accordions tab', `${Paths.demos}accordions/`]]);
   });
 
   test('should lead back to the accordions tab', async () => {
@@ -68,7 +68,7 @@ describe('why Third is on top, on its own page', () => {
 
     const page = await demoTabs.arrivedOn('Z-index');
 
-    expect(demoPage.linksToPageIn(page, demosAt('accordions/a-box-remembers-the-fold')))
+    expect(demosPage.linksToPageIn(page, demosAt('accordions/a-box-remembers-the-fold')))
       .toContainEqual(['a class', demosAt('accordions/a-box-remembers-the-fold')]);
   });
 
@@ -77,7 +77,7 @@ describe('why Third is on top, on its own page', () => {
 
     const page = await demoTabs.arrivedOn('Z-index');
 
-    expect(demoPage.linksToPageIn(page, demosAt('accordions/a-box-remembers-the-fold')))
+    expect(demosPage.linksToPageIn(page, demosAt('accordions/a-box-remembers-the-fold')))
       .toContainEqual(['A box remembers the fold, and a rule reads it', demosAt('accordions/a-box-remembers-the-fold')]);
   });
 
@@ -86,7 +86,7 @@ describe('why Third is on top, on its own page', () => {
 
     await demoTabs.arrivedOn('Z-index');
 
-    expect(demoPage.signpost('rules'))
+    expect(demosPage.signpost('rules'))
       .toHaveAttribute('href', `${demosAt('accordions', '?demos-raised=second')}#exhibit-source-heading`);
   });
 
@@ -113,9 +113,9 @@ describe('a z-index part’s page', () => {
   test('holds the eight parts beside the part, as the tab does', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses')}/>);
 
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
 
-    expect(partsIndex.titlesIn(index)).toEqual(['Why Third is on top', 'How position places a box',
+    expect(partsPanel.titlesIn(index)).toEqual(['Why Third is on top', 'How position places a box',
       'Why 9999 still loses', 'What else forms a stacking context', 'Why a fixed banner still loses',
       'Why the popover wins', 'A modal with the dialog element', 'Let’s build this feature']);
   });
@@ -123,9 +123,9 @@ describe('a z-index part’s page', () => {
   test('marks the part the reader is on as the current page', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses')}/>);
 
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
 
-    expect(partsIndex.currentIn(index)).toHaveAccessibleName('Why 9999 still loses');
+    expect(partsPanel.currentIn(index)).toHaveAccessibleName('Why 9999 still loses');
   });
 
   test('counts the parts beside the part alone, with no time', async () => {
@@ -137,9 +137,9 @@ describe('a z-index part’s page', () => {
   test('leads from the panel to every part, with the reader’s choices carried', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses', '?demos-raised=second')}/>);
 
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
 
-    expect(partsIndex.addressesIn(index)).toEqual([
+    expect(partsPanel.addressesIn(index)).toEqual([
       demosAt('z-index/why-third-is-on-top', '?demos-raised=second'),
       demosAt('z-index/how-position-places-a-box', '?demos-raised=second'),
       demosAt('z-index/why-9999-still-loses', '?demos-raised=second'),
@@ -157,7 +157,7 @@ describe('a z-index part’s page', () => {
     const page = await explanation.part('Z-index');
     const part = explanation.partIn(page, 'Why 9999 still loses');
     const introduction = explanation.opener(part);
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
     const exhibit = await nestedContextExhibit.find();
 
     expect(outOfReadingOrder([index, introduction, exhibit])).toEqual([]);
@@ -172,9 +172,9 @@ describe('a z-index part’s page', () => {
   test('lists the parts once, beside the part', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses')}/>);
 
-    await partsIndex.find();
+    await partsPanel.find();
 
-    expect(demoPage.entriesLinking(/Why the popover wins$/)).toHaveLength(1);
+    expect(demosPage.entriesLinking(/Why the popover wins$/)).toHaveLength(1);
   });
 });
 
@@ -182,6 +182,6 @@ describe('the z-index tab’s panel', () => {
   test('counts its parts alone, with no time', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    expect(await demoPage.findSays('Eight parts')).toBeInTheDocument();
+    expect(await demosPage.findSays('Eight parts')).toBeInTheDocument();
   });
 });

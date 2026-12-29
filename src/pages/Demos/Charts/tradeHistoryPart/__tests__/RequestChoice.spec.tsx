@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage} from '@pages/Demos/__test_support';
 import {tradeHistoryPart} from '../__test_support/tradeHistoryPart';
 import {listings} from '@pages/Demos/recipe/__test_support';
 
@@ -41,7 +41,7 @@ describe('the request, written', () => {
     render(<TestApp at={writtenAlone}/>);
     await tradeHistoryPart.place();
 
-    expect(listings.steps(listings.headed(demoPage.part('Join the past to the present'), 'Script · the steps, in order'))
+    expect(listings.steps(listings.headed(demosPage.part('Join the past to the present'), 'Script · the steps, in order'))
       .map(([step]) => step)).toEqual([
       'The two tracks',
       'The switch between the tracks',

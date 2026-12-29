@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleDescription} from 'dom-accessibility-api';
-import {assumedLinksIn} from '@pages/Demos/__test_support/demoPage';
+import {assumedLinksIn} from '@pages/Demos/__test_support/demosPage';
 import {demosNav} from './demosNav';
 
 export const demoTabs = {

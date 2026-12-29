@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {repository} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {chartDial} from '../../ChartDial/__test_support/chartDial';
 import {tradeBucketsPart} from '../__test_support/tradeBucketsPart';
@@ -11,10 +11,10 @@ import {listingHeadings} from '@pages/Demos/recipe';
 
 const thePart = 'Group trades into buckets, and let the script set the numbers';
 const theListing = (): HTMLElement =>
-  listings.headed(demoPage.part(thePart), listingHeadings.script);
+  listings.headed(demosPage.part(thePart), listingHeadings.script);
 const theScript = (): string[][] => listings.stepParts(theListing());
 const theHtml = (): string[][] =>
-  listings.stepParts(listings.headed(demoPage.part(thePart), 'HTML · since part 1'));
+  listings.stepParts(listings.headed(demosPage.part(thePart), 'HTML · since part 1'));
 const theChartsSteps = (): string[] => listings.stepsRead(theListing()).slice(groupingSteps);
 const groupingSteps = 5;
 const noted = ['a note', 'when it runs'];
@@ -144,7 +144,7 @@ describe('the group trades into buckets part', () => {
 
     await partFoot.follow('Previous: 3. Join the past to the present');
 
-    expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
+    expect(await demosPage.findTitle('Join the past to the present')).toBeVisible();
   });
 
   test('leads on to the workspace', async () => {
@@ -152,7 +152,7 @@ describe('the group trades into buckets part', () => {
 
     await partFoot.follow('Next: 5. The workspace');
 
-    expect(await demoPage.findTitle('The workspace')).toBeVisible();
+    expect(await demosPage.findTitle('The workspace')).toBeVisible();
   });
 
   test('offers the chart dial, and keeps the chosen chart in the address', async () => {
@@ -280,7 +280,7 @@ describe('the HTML since part 1', () => {
     render(<TestApp at={theBucketsPage}/>);
     await tradeBucketsPart.place();
 
-    expect(listings.headings(demoPage.part(thePart))).toEqual([
+    expect(listings.headings(demosPage.part(thePart))).toEqual([
       'The drawing · 240 across, 60 down',
       listingHeadings.script,
       'HTML · since part 1'
@@ -338,7 +338,7 @@ describe('the listing sends the reader back to part 1', () => {
 
     await tradeBucketsPart.followInTheScript('part 1');
 
-    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
   });
 
   test('from the bars’ places, where their numbers were worked out once', async () => {
@@ -346,7 +346,7 @@ describe('the listing sends the reader back to part 1', () => {
 
     await tradeBucketsPart.followInTheScript('part 1');
 
-    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
   });
 
   test('from the pie’s swings, where their angles were worked out once', async () => {
@@ -354,7 +354,7 @@ describe('the listing sends the reader back to part 1', () => {
 
     await tradeBucketsPart.followInTheScript('part 1');
 
-    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
   });
 });
 
@@ -364,7 +364,7 @@ describe('the pressure’s grouping glosses Maybe', () => {
 
     await tradeBucketsPart.followInTheScript('part 2');
 
-    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+    expect(await demosPage.findTitle('Open a socket')).toBeVisible();
   });
 });
 
@@ -395,7 +395,7 @@ describe('the shapes handed to the drawing gloss context', () => {
 
     await tradeBucketsPart.followInTheScript('context');
 
-    expect(await demoPage.findTitle('Let’s build this feature')).toBeVisible();
+    expect(await demosPage.findTitle('Let’s build this feature')).toBeVisible();
   });
 
   test('with the pressure chosen, sends the reader to the z-index part that teaches it', async () => {
@@ -403,7 +403,7 @@ describe('the shapes handed to the drawing gloss context', () => {
 
     await tradeBucketsPart.followInTheScript('context');
 
-    expect(await demoPage.findTitle('Let’s build this feature')).toBeVisible();
+    expect(await demosPage.findTitle('Let’s build this feature')).toBeVisible();
   });
 });
 
@@ -472,7 +472,7 @@ describe('the parts it builds on', () => {
 
     await tradeBucketsPart.follow('Part 1');
 
-    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
   });
 
   test('links part 3, where the minutes were fetched', async () => {
@@ -480,7 +480,7 @@ describe('the parts it builds on', () => {
 
     await tradeBucketsPart.follow('part 3');
 
-    expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
+    expect(await demosPage.findTitle('Join the past to the present')).toBeVisible();
   });
 });
 

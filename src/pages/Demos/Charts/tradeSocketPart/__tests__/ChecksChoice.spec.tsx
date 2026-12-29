@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/recipe/__test_support';
 import {tradeSocketPart} from '../__test_support/tradeSocketPart';
 
@@ -66,7 +66,7 @@ describe('the three checks, written with TypeScript alone', () => {
     render(<TestApp at={writtenAlone}/>);
     await tradeSocketPart.place();
 
-    expect(listings.steps(listings.headed(demoPage.part('Open a socket'), 'Script · the steps, in order'))
+    expect(listings.steps(listings.headed(demosPage.part('Open a socket'), 'Script · the steps, in order'))
       .map(([step]) => step)).toEqual([
       'The two tracks',
       'The switch between the tracks',

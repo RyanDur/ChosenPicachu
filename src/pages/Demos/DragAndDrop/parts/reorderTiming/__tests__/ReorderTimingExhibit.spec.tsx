@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
-import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {dropReorderExhibit} from '../../dropReorder/__test_support/dropReorderExhibit';
@@ -20,7 +20,7 @@ describe('the drag sort tab’s fourth part, making room, on its own page', () =
   test('should be the current part in the parts list', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(partsIndex.currentIn(await partsIndex.find()))
+    expect(partsPanel.currentIn(await partsPanel.find()))
       .toHaveAccessibleName('Making room: as we hover, or on the drop');
   });
 

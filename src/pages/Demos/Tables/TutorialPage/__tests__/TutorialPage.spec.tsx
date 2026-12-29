@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {Paths} from '@navigation';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
@@ -212,13 +212,13 @@ describe('the table tutorials, each on its own page', () => {
   test('the tutorial Move a column should say it is the third story, built all the way through', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
-    expect(await demoPage.findSays('The third story, built all the way through.')).toBeVisible();
+    expect(await demosPage.findSays('The third story, built all the way through.')).toBeVisible();
   });
 
   test('the tutorial Move a row should say it is the fourth story, built all the way through', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await demoPage.findSays('The fourth story, built all the way through.')).toBeVisible();
+    expect(await demosPage.findSays('The fourth story, built all the way through.')).toBeVisible();
   });
 
   test('the tutorial Move a row should say every row can move, the first and the last included', async () => {

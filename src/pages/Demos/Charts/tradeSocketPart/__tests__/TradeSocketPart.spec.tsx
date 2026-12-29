@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {listings} from '@pages/Demos/recipe/__test_support';
 import {TradeSocketPart} from '@pages/Demos/Charts/tradeSocketPart';
@@ -305,7 +305,7 @@ describe('the listing of the socket’s script', () => {
     render(<TestApp at={theSocketPage}/>);
     await tradeSocketPart.place();
 
-    expect(listings.steps(listings.headed(demoPage.part('The messages, as they arrive'), listingHeadings.script))).toEqual([
+    expect(listings.steps(listings.headed(demosPage.part('The messages, as they arrive'), listingHeadings.script))).toEqual([
       ['Open', 'Runs once, when the page asks for the feed.'],
       ['Subscribe', 'Runs once, when the connection opens.'],
       ['Receive', 'Runs on every message.'],
@@ -332,7 +332,7 @@ describe('the open a socket part', () => {
 
     await partFoot.follow('Previous: 1. Draw the chart');
 
-    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
   });
 
   test('leads on to joining the past to the present', async () => {
@@ -340,7 +340,7 @@ describe('the open a socket part', () => {
 
     await partFoot.follow('Next: 3. Join the past to the present');
 
-    expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
+    expect(await demosPage.findTitle('Join the past to the present')).toBeVisible();
   });
 
   test('sends the reader to the section that explains how a trade is held for the page', async () => {
@@ -398,7 +398,7 @@ describe('the open a socket part', () => {
 
     await tradeSocketPart.follow('part 1');
 
-    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
     expect(appAddress.shown()).toBe(demosAt('charts'));
   });
 

@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {DemoTopics} from '@pages/Demos';
 import {PartsLayout} from '@pages/Demos/PartsLayout';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
-import {demoPage, demosAt, partsFold, partsIndex} from '@pages/Demos/__test_support';
+import {demosPage, demosAt, partsHead, partsPanel} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {headingsOver} from '@__test_support/headingsOver';
@@ -27,7 +27,7 @@ describe('the tables parts panel', () => {
   test('should count the tables tab’s parts alone, with no time', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await demoPage.findSays('Nine parts')).toBeInTheDocument();
+    expect(await demosPage.findSays('Nine parts')).toBeInTheDocument();
   });
 
   test('should count the parts beside a part alone, with no time', async () => {
@@ -39,15 +39,15 @@ describe('the tables parts panel', () => {
   test('should still count the parts when they are hidden', async () => {
     render(<TestApp at={demosAt('tables', '?demos-parts=hidden')}/>);
 
-    await partsFold.offersShowParts();
+    await partsHead.offersShowParts();
 
-    expect(await demoPage.findSays('Nine parts')).toBeInTheDocument();
+    expect(await demosPage.findSays('Nine parts')).toBeInTheDocument();
   });
 
   test('should give an entry its name, with no time beside it', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    const entry = partsIndex.entryOf(await partsIndex.find(), 'Start with the need');
+    const entry = partsPanel.entryOf(await partsPanel.find(), 'Start with the need');
 
     expect(entry).toHaveTextContent(/^Start with the need/);
     expect(entry).not.toHaveTextContent(/\d+ min/);
@@ -56,9 +56,9 @@ describe('the tables parts panel', () => {
   test('should hold the nine parts beside a tutorial, as the tab does', async () => {
     render(<TestApp at={demosAt(sortMenu)}/>);
 
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
 
-    expect(partsIndex.titlesIn(index)).toEqual(['Start with the need',
+    expect(partsPanel.titlesIn(index)).toEqual(['Start with the need',
       'Sketch a design from the need', 'Slice the design into stories', 'Read the market in a table',
       'Watch the market live', 'Move a column', 'Move a row', 'Order the rows by a measure', 'Widen a column']);
   });
@@ -66,25 +66,25 @@ describe('the tables parts panel', () => {
   test('should mark the tutorial the reader is on as the current page', async () => {
     render(<TestApp at={demosAt(sortMenu)}/>);
 
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
 
-    expect(partsIndex.currentIn(index)).toHaveAccessibleName('Order the rows by a measure');
+    expect(partsPanel.currentIn(index)).toHaveAccessibleName('Order the rows by a measure');
   });
 
   test('should mark the part the reader is on as the current page', async () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
 
-    expect(partsIndex.currentIn(index)).toHaveAccessibleName('Slice the design into stories');
+    expect(partsPanel.currentIn(index)).toHaveAccessibleName('Slice the design into stories');
   });
 
   test('should lead beside a part to every part, with the build carried', async () => {
     render(<TestApp at={demosAt(theSlices, '?demos-world=vanilla')}/>);
 
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
 
-    expect(partsIndex.addressesIn(index)).toEqual(everyPart('?demos-world=vanilla'));
+    expect(partsPanel.addressesIn(index)).toEqual(everyPart('?demos-world=vanilla'));
   });
 
   test('should carry the build a reader chooses on a tutorial’s page to every part', async () => {
@@ -92,13 +92,13 @@ describe('the tables parts panel', () => {
 
     await tablesTab.pick('Vanilla');
 
-    expect(partsIndex.addressesIn(await partsIndex.find())).toEqual(everyPart('?demos-world=vanilla'));
+    expect(partsPanel.addressesIn(await partsPanel.find())).toEqual(everyPart('?demos-world=vanilla'));
   });
 
   test('should offer beside a part to hide the parts, said as expanded', async () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
-    expect(await partsFold.offersHideParts()).toBeInTheDocument();
+    expect(await partsHead.offersHideParts()).toBeInTheDocument();
   });
 
   test('should not hide the parts before the page’s script runs', async () => {
@@ -106,31 +106,31 @@ describe('the tables parts panel', () => {
       <PartBuiltAheadOfTime topic={DemoTopics.tables}><PartsLayout/></PartBuiltAheadOfTime>
     </TestApp>);
 
-    expect(await partsFold.offersHideParts()).toBeDisabled();
+    expect(await partsHead.offersHideParts()).toBeDisabled();
   });
 
   test('should say Hide parts controls the panel that holds the parts', async () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
-    const folded = await partsFold.panelControlled();
+    const folded = await partsHead.panelControlled();
 
-    expect(folded).toContainElement(await partsIndex.list());
+    expect(folded).toContainElement(await partsPanel.list());
   });
 
   test('should leave focus on Show parts, said as collapsed, after Enter on Hide parts', async () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
-    await partsFold.enterOnHideParts();
+    await partsHead.enterOnHideParts();
 
-    expect(await partsFold.offersShowParts()).toHaveFocus();
+    expect(await partsHead.offersShowParts()).toHaveFocus();
   });
 
   test('should list the parts once beside a tutorial', async () => {
     render(<TestApp at={demosAt(sortMenu)}/>);
 
-    await partsIndex.find();
+    await partsPanel.find();
 
-    expect(demoPage.entriesLinking(/Widen a column$/)).toHaveLength(1);
+    expect(demosPage.entriesLinking(/Widen a column$/)).toHaveLength(1);
   });
 
   test('should name a part’s page by its one title', async () => {
@@ -153,7 +153,7 @@ describe('the tables parts panel', () => {
     render(<TestApp at={demosAt(theStillTable)}/>);
 
     const [title] = tablesTab.titles('Read the market in a table', 2);
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
     const table = await tablesTab.stillTable();
 
     expect(outOfReadingOrder([index, title, table])).toEqual([]);
@@ -162,7 +162,7 @@ describe('the tables parts panel', () => {
   test('should come before a tutorial’s title and its table', async () => {
     render(<TestApp at={demosAt(sortMenu)}/>);
 
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
     const [title] = tablesTab.titles('Order the rows by a measure', 2);
     const table = await aggregations.framedBy('A table that keeps its rows in order');
 

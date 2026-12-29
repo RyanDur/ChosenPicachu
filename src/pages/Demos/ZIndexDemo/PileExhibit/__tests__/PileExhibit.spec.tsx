@@ -3,7 +3,7 @@ import {appAddress} from '@__test_support/address';
 import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {listings} from '@pages/Demos/recipe/__test_support';
 import {PileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit';
@@ -213,21 +213,21 @@ describe('the tab’s pile', () => {
   test('should say once, under both its listings, that they were written for the page while the pile flows', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    expect(listings.readingOrder(await demoPage.findExhibit('The pile')))
+    expect(listings.readingOrder(await demosPage.findExhibit('The pile')))
       .toEqual(['a listing', 'a listing', 'Written for this page']);
   });
 
   test('should say its markup was written for the page, above the style sheet taken from the site, once the pile stops flowing', async () => {
     render(<TestApp at={demosAt('z-index', '?demos-pile=z-index')}/>);
 
-    expect(listings.readingOrder(await demoPage.findExhibit('The pile')))
+    expect(listings.readingOrder(await demosPage.findExhibit('The pile')))
       .toEqual(['a listing', 'Written for this page', 'a listing from the site']);
   });
 
   test('should show its markup and its style sheet, each found by the word that heads it', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    const pile = await demoPage.findExhibit('The pile');
+    const pile = await demosPage.findExhibit('The pile');
 
     expect(pileExhibit.markupIn(pile)).toHaveLength(1);
     expect(pileExhibit.styleSheetIn(pile)).toHaveLength(1);
@@ -236,31 +236,31 @@ describe('the tab’s pile', () => {
   test('should mark no line on Block', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    expect(pileExhibit.markedIn(await demoPage.findExhibit('The pile'))).toEqual([]);
+    expect(pileExhibit.markedIn(await demosPage.findExhibit('The pile'))).toEqual([]);
   });
 
   test('should mark no line on Inline', async () => {
     render(<TestApp at={demosAt('z-index', '?demos-pile=inline')}/>);
 
-    expect(pileExhibit.markedIn(await demoPage.findExhibit('The pile'))).toEqual([]);
+    expect(pileExhibit.markedIn(await demosPage.findExhibit('The pile'))).toEqual([]);
   });
 
   test('should mark what the step adds on Overlap', async () => {
     render(<TestApp at={demosAt('z-index', '?demos-pile=overlap')}/>);
 
-    expect(pileExhibit.markedIn(await demoPage.findExhibit('The pile'))).not.toEqual([]);
+    expect(pileExhibit.markedIn(await demosPage.findExhibit('The pile'))).not.toEqual([]);
   });
 
   test('should mark no line on Z-index until a card is raised', async () => {
     render(<TestApp at={demosAt('z-index', '?demos-pile=z-index')}/>);
 
-    expect(pileExhibit.markedIn(await demoPage.findExhibit('The pile'))).toEqual([]);
+    expect(pileExhibit.markedIn(await demosPage.findExhibit('The pile'))).toEqual([]);
   });
 
   test('should mark what a raised card adds on Z-index', async () => {
     render(<TestApp at={demosAt('z-index', '?demos-pile=z-index&demos-raised=second')}/>);
 
-    expect(pileExhibit.markedIn(await demoPage.findExhibit('The pile'))).not.toEqual([]);
+    expect(pileExhibit.markedIn(await demosPage.findExhibit('The pile'))).not.toEqual([]);
   });
 });
 

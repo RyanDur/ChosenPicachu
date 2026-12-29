@@ -4,7 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {tabbing} from '@__test_support/tabbing';
 import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
-import {partsFold} from '@pages/Demos/__test_support/partsFold';
+import {partsHead} from '@pages/Demos/__test_support/partsHead';
 import {chartDial} from '../__test_support/chartDial';
 import {drawnCandles} from '../../chartDrawingPart/__test_support/drawnCandles';
 import {drawnPie} from '../../chartDrawingPart/__test_support/drawnPie';
@@ -111,13 +111,13 @@ describe('choosing the chart part 1 draws', () => {
 
     await tabbing.toTheNextStop();
 
-    expect(await partsFold.offersShowParts()).toHaveFocus();
+    expect(await partsHead.offersShowParts()).toHaveFocus();
   });
 
   test('should offer no chart on the parts after the first', async () => {
     render(<TestApp at={chartPageAt('open-a-socket')}/>);
 
-    await partsFold.offersHideParts();
+    await partsHead.offersHideParts();
 
     expect(chartDial.foundNow()).not.toBeInTheDocument();
   });

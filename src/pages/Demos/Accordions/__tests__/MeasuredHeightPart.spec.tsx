@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation, recipeFolds} from '@pages/Demos/recipe/__test_support';
@@ -125,7 +125,7 @@ describe('the measured height, on its own page', () => {
 
     const page = await demoTabs.arrivedOn('Accordions');
 
-    expect(demoPage.linksToTabsIn(page)).toEqual([]);
+    expect(demosPage.linksToTabsIn(page)).toEqual([]);
   });
 
   test('should cite the z-index parts that teach state, context and dispatch, each at its page', async () => {

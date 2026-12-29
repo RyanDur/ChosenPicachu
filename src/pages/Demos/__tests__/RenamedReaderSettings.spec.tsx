@@ -1,11 +1,11 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {demoPage, demosAt, dials, partsFold} from '@pages/Demos/__test_support';
+import {demosPage, demosAt, dials, partsHead} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 
 const readsAs = async (search: RegExp): Promise<void> => {
-  await waitFor(() => expect(demoPage.urlSearch()).toHaveTextContent(search));
+  await waitFor(() => expect(demosPage.urlSearch()).toHaveTextContent(search));
 };
 
 const dragSort = 'drag-and-drop';
@@ -93,8 +93,8 @@ describe('a link saved with the old name of a reader setting', () => {
     render(<TestApp at={demosAt('tables', '?parts=hidden')}/>);
 
     await readsAs(/^\?demos-parts=hidden$/);
-    expect(await partsFold.offersShowParts()).toBeVisible();
-    await partsFold.showParts();
+    expect(await partsHead.offersShowParts()).toBeVisible();
+    await partsHead.showParts();
     await readsAs(/^\?demos-parts=shown$/);
   });
 

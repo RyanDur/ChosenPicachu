@@ -2,7 +2,7 @@ import {is} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {partsIndex} from '@pages/Demos/__test_support';
+import {partsPanel} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/recipe/__test_support';
 
 const choice = (dial: string): Promise<HTMLElement> => screen.findByRole('group', {name: dial});
@@ -35,11 +35,11 @@ export const accordionsTab = {
       .map(region => computeAccessibleName(region))
       .filter(name => is(within(part).queryByRole('heading', {name}))),
   openPart: async (name: string): Promise<void> =>
-    userEvent.click(within(await partsIndex.find()).getByRole('link', {name})),
+    userEvent.click(within(await partsPanel.find()).getByRole('link', {name})),
   followInIntroduction: async (part: string, name: string): Promise<void> =>
     userEvent.click(explanation.linkNamed(explanation.opener(await explanation.part(part)), name)),
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
-  partsIndex: partsIndex.find,
+  partsPanel: partsPanel.find,
   size: (): Promise<HTMLElement> => screen.findByText(/^Six parts$/),
   writtenInOf: (exhibit: HTMLElement): string[] =>
     within(within(exhibit).getAllByRole('list')[0]).getAllByRole('listitem').map(mark => mark.textContent),
@@ -47,10 +47,10 @@ export const accordionsTab = {
   measuredByScript: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A fold measured by script'}),
   firstFigure: async (): Promise<HTMLElement> =>
     within(await screen.findByRole('region', {name: 'Accordions'})).getAllByRole('figure')[0],
-  titlesIn: partsIndex.titlesIn,
+  titlesIn: partsPanel.titlesIn,
   currentPagesIn: (index: HTMLElement): string[] =>
     within(index).queryAllByRole('link', {current: 'page'}).map(link => link.textContent),
   titlesUnder: (index: HTMLElement, label: string): string[] =>
     within(within(index).getByRole('list', {name: label})).getAllByRole('link').map(link => link.textContent),
-  entryOf: partsIndex.entryOf
+  entryOf: partsPanel.entryOf
 };

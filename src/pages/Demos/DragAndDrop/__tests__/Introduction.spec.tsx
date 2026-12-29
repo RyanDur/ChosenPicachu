@@ -1,6 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {render} from '@testing-library/react';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
@@ -37,7 +37,7 @@ describe('the links to other tabs', () => {
 
     const tab = await demoTabs.arrivedOn('Drag sort');
 
-    expect(demoPage.linksToTabsIn(tab)).toEqual([
+    expect(demosPage.linksToTabsIn(tab)).toEqual([
       ['accordions tab', `${Paths.demos}accordions/`],
       ['z-index tab', `${Paths.demos}z-index/`]
     ]);
@@ -48,7 +48,7 @@ describe('the links to other tabs', () => {
 
     const tab = await demoTabs.arrivedOn('Drag sort');
 
-    expect(demoPage.linksToPageIn(tab, `${Paths.demos}z-index/lets-build-this-feature/`)).toEqual([
+    expect(demosPage.linksToPageIn(tab, `${Paths.demos}z-index/lets-build-this-feature/`)).toEqual([
       ['Let’s build this feature', `${Paths.demos}z-index/lets-build-this-feature/`]
     ]);
   });

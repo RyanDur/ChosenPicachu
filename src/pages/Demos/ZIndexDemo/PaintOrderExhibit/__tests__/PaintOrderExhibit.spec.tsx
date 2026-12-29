@@ -3,7 +3,7 @@ import {appAddress} from '@__test_support/address';
 import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosPage, demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {PaintOrderExhibit} from '@pages/Demos/ZIndexDemo/PaintOrderExhibit';
 import {paintOrderExhibit} from '@pages/Demos/ZIndexDemo/PaintOrderExhibit/__test_support/paintOrderExhibit';
 import {pileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit/__test_support/pileExhibit';
@@ -14,9 +14,9 @@ describe('part one’s stacking pile', () => {
   test('should be heard by its name alone, its kind written for the eye', async () => {
     render(<TestApp at={demosAt(partOne)}/>);
 
-    const pile = await demoPage.findExhibit('The pile');
+    const pile = await demosPage.findExhibit('The pile');
 
-    expect(demoPage.kindHeardIn(pile, 'Exhibit')).toBe(false);
+    expect(demosPage.kindHeardIn(pile, 'Exhibit')).toBe(false);
   });
 
   test('should open with no card raised', async () => {
@@ -34,7 +34,7 @@ describe('part one’s stacking pile', () => {
     await paintOrderExhibit.raise(raised, 'Second');
 
     expect(paintOrderExhibit.card(raised, 'Second')).toBeChecked();
-    expect(demoPage.urlSearch()).toHaveTextContent('demos-raised=second');
+    expect(demosPage.urlSearch()).toHaveTextContent('demos-raised=second');
   });
 
   test('should open with the card the address names raised', async () => {
@@ -97,7 +97,7 @@ describe('part one’s pile, reached from the tab', () => {
     await pileExhibit.stepsTo('4 · Z-index');
     await pileExhibit.givesAZIndexTo('Second');
 
-    await partsIndex.follow('Why Third is on top');
+    await partsPanel.follow('Why Third is on top');
 
     expect(paintOrderExhibit.card(await paintOrderExhibit.findCardRaised(), 'Second')).toBeChecked();
     expect(appAddress.shown()).toBe(demosAt(partOne, '?demos-pile=z-index&demos-raised=second'));
@@ -107,7 +107,7 @@ describe('part one’s pile, reached from the tab', () => {
     render(<TestApp at={demosAt('z-index', '?demos-pile=z-index&demos-raised=first')}/>);
     await pileExhibit.stepsTo('3 · Overlap');
 
-    await partsIndex.follow('Why Third is on top');
+    await partsPanel.follow('Why Third is on top');
 
     expect(paintOrderExhibit.card(await paintOrderExhibit.findCardRaised(), 'None')).toBeChecked();
     expect(appAddress.shown()).toBe(demosAt(partOne, '?demos-pile=overlap'));

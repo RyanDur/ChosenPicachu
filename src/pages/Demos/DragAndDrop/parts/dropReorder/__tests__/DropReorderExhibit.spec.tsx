@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
-import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {dropReorderExhibit} from '../__test_support/dropReorderExhibit';
 
@@ -18,7 +18,7 @@ describe('the drag sort tab’s third part, the order changes, on its own page',
   test('should be the current part in the parts list', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('The order changes');
+    expect(partsPanel.currentIn(await partsPanel.find())).toHaveAccessibleName('The order changes');
   });
 
   test('should lead back to where it may land', async () => {
