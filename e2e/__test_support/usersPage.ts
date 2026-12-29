@@ -44,7 +44,6 @@ export const usersPage = (page: Page) => {
     candidates.getByRole('row').filter({has: page.getByRole('rowheader', {name: nameOf(person)})});
   const actionsOpenFor = (person: Person): Locator => page.getByLabel(`Actions for ${nameOf(person)}, chosen`);
   return {
-    sameAsHome: form.getByRole('checkbox', {name: 'Same as Home'}),
     people: page.getByRole('table'),
     names,
     firstInTheRoster: names.first(),

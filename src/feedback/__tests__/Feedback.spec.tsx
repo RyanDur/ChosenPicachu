@@ -1,5 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
+import {tabbing} from '@__test_support/tabbing';
 import {Paths} from '@navigation';
 import {render, waitFor} from '@testing-library/react';
 import {site} from '@pages/__test_support';
@@ -29,6 +30,16 @@ describe('Feedback opened and closed by its buttons', () => {
     await feedback.open();
 
     expect(feedback.dialog()).toBeVisible();
+  });
+
+  test('should be reached by Tab', async () => {
+    render(<TestApp at="/"/>);
+    await site.pageTitled();
+    const opener = await feedback.opener();
+
+    await tabbing.to(opener);
+
+    expect(opener).toHaveFocus();
   });
 
   test('should keep the words a reader wrote after they follow the rail to the gallery', async () => {
