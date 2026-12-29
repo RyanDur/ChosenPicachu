@@ -1,6 +1,7 @@
 import {waitFor} from '@testing-library/react';
-import {broadcast, Feed, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
-import {feedIsSubscribed} from '@pages/Demos/__test_support';
+import {
+  broadcast, Feed, hangUpEveryFeed, listeningFeed, tradeFrame, feedIsSubscribed
+} from '@components/market/__test_support';
 import {vanillaFrame} from '../__test_support';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {orderedByMessage} from '../../orderedByMessage';

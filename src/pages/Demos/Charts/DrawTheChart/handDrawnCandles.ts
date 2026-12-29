@@ -1,4 +1,4 @@
-import {Candle} from '../../Market';
+import {Candle} from '@components/market';
 import {CandleShape, candleShapes, VolumeShape} from '../Candles';
 import {MadeUpBucket, madeUpBuckets} from './madeUpBuckets';
 

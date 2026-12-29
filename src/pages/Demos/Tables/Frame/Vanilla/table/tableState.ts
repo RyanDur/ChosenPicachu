@@ -1,6 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {Labeled, Report, TableColumn, TableStore} from '@components/DragSortableTable/model';
-import {Measures} from '@pages/Demos/Market';
+import {Measures} from '@components/market';
 
 export type MountedTable = {
   store: TableStore;

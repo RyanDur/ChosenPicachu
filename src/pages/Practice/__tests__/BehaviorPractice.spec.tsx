@@ -112,7 +112,7 @@ describe('the Behavior practice tab', () => {
 
     expect(outOfReadingOrder([
       practicePage.figure(twoTracks),
-      practicePage.figure('Market/recentTrades.ts on GitHub')
+      practicePage.figure('components/market/recentTrades.ts on GitHub')
     ])).toEqual([]);
   });
 

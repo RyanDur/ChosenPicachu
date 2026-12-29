@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {maybe} from '@ryandur/sand';
 import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
-import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
+import {recentTradesNewestFirst} from '@components/market/__test_support';
 import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
 import {framedFill} from '../StillTable/Vanilla';
 import {numberPressedMessage} from '../../numberPressedMessage';

@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {AnnotatedListing, carve, InkedLines, lines} from '../../Recipe';
-import tracksSource from '../../Market/tracks.ts?sample';
-import coinbaseWithTypeScriptAloneSource from '../../Market/coinbaseWithTypeScriptAlone.ts?sample';
-import streamSource from '../../Market/streamWithTypeScriptAlone.ts?sample';
+import tracksSource from '@components/market/tracks.ts?sample';
+import coinbaseWithTypeScriptAloneSource from '@components/market/coinbaseWithTypeScriptAlone.ts?sample';
+import streamSource from '@components/market/streamWithTypeScriptAlone.ts?sample';
 
 export const TypeScriptAloneListing: FC = () => <AnnotatedListing heading="Script · the steps, in order">
   <li className="piece muted-rule-above">

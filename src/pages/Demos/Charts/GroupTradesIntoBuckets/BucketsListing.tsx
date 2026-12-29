@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {
   AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote, WorkingCode
 } from '../../Recipe';
-import candlesSource from '../../Market/candles.ts?sample';
+import candlesSource from '@components/market/candles.ts?sample';
 import sparklineSource from '../sparkline.ts?sample';
 import handDrawnSource from '../DrawTheChart/handDrawn.ts?sample';
 import shapesSource from '../shapes.ts?sample';

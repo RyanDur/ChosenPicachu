@@ -3,7 +3,7 @@ import {not} from '@ryandur/sand';
 import {WebSocketClientConnectionProtocol as Client} from '@mswjs/interceptors/WebSocket';
 import {server} from '@__test_support/server';
 import {Paints, paintsAtOnce} from '@page';
-import {tradeFrame} from '@pages/Demos/__test_support/feed';
+import {tradeFrame} from '../__test_support';
 import {FeedTrouble} from '../exchange';
 import {MarketAction} from '../marketActions';
 import {streamWithTypeScriptAlone} from '../streamWithTypeScriptAlone';

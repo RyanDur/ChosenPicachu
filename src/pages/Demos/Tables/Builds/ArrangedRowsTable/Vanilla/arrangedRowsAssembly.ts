@@ -1,5 +1,5 @@
 import rowGripCss from '@components/DragSortableTable/RowHeader/RowGrip/RowGrip.css?frame';
-import {Exchange} from '@pages/Demos/Market';
+import {Exchange} from '@components/market';
 import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import arrangedRowsJs from './arrangedRows.main.ts?frame';

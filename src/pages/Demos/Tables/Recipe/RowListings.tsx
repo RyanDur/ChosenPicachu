@@ -27,8 +27,8 @@ import rowHeaderSource from '@components/DragSortableTable/RowHeader/RowHeader.t
 import tablePath from '@components/DragSortableTable/Table.tsx?path';
 import bodyPath from '@components/DragSortableTable/Body.tsx?path';
 import sortableCssPath from '@components/DragSortableTable/sortable.css?path';
-import marketReadsSource from '../../Market/marketReads.ts?sample';
-import arrangedViewSource from '../../Market/arrangedView.ts?sample';
+import marketReadsSource from '@components/market/marketReads.ts?sample';
+import arrangedViewSource from '@components/market/arrangedView.ts?sample';
 import arrangedRowsTableSource from '../Builds/ArrangedRowsTable/ArrangedRowsTable.tsx?sample';
 import bootSource from '../Builds/ArrangedRowsTable/Vanilla/boot.ts?sample';
 import frameHtml from '../Builds/ArrangedRowsTable/Vanilla/arranged-rows-table.html?sample';

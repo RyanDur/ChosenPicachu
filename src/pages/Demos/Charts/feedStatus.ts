@@ -1,4 +1,4 @@
-import {LiveTradesState} from '../Market';
+import {LiveTradesState} from '@components/market';
 
 const words: Record<LiveTradesState['status'], string> = {
   connecting: 'connecting to the live feed…',

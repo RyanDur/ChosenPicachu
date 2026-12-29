@@ -4,9 +4,8 @@ import {environment} from '@transport';
 import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
-import {feedIsSubscribed} from '@pages/Demos/__test_support';
-import {listeningFeed} from '@pages/Demos/__test_support/feed';
-import {Trading} from '@pages/Demos/Market/Trading';
+import {feedIsSubscribed, listeningFeed} from '../__test_support';
+import {Trading} from '../Trading';
 
 describe('the market a page reads', () => {
   test('should ask for its feed once the page is taken over, and not before', async () => {

@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import coinbaseSource from '@pages/Demos/Market/coinbase.ts?sample';
+import coinbaseSource from '@components/market/coinbase.ts?sample';
 import {Snippet, lines, carve} from '@pages/Demos/Recipe';
 
 export const TradeDecoderCarve: FC = () => <Snippet label="TS" lines={[

@@ -1,4 +1,4 @@
-import {nonTradeFrame, tradeFrame, tradeFrameWith} from '@pages/Demos/__test_support/feed';
+import {nonTradeFrame, tradeFrame, tradeFrameWith} from '../__test_support';
 import {Track} from '../tracks';
 import {coinbase, Trade} from '../coinbase';
 import {coinbaseWithTypeScriptAlone} from '../coinbaseWithTypeScriptAlone';

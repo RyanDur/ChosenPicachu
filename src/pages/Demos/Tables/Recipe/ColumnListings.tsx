@@ -32,7 +32,7 @@ import rowSource from '@components/DragSortableTable/Row.tsx?sample';
 import headersSource from '@components/DragSortableTable/Headers.tsx?sample';
 import placingSource from '@components/DragSortableTable/placing.ts?sample';
 import sortableCss from '@components/DragSortableTable/sortable.css?sample';
-import marketReadsSource from '../../Market/marketReads.ts?sample';
+import marketReadsSource from '@components/market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../Builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
 import columnsKeptSource from '../useColumnsKept.ts?sample';
 import orderTraversedSource from '../useOrderTraversed.ts?sample';

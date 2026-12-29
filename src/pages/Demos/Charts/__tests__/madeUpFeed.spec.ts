@@ -1,4 +1,4 @@
-import {coinbase, coinbaseWithTypeScriptAlone} from '../../Market';
+import {coinbase, coinbaseWithTypeScriptAlone} from '@components/market';
 import {madeUpFeed} from '../OpenASocket/madeUpFeed';
 
 const droppedByDecodeTrade = (at: number): boolean => coinbase.decodeTrade(madeUpFeed.messageAt(at).text).isNothing;

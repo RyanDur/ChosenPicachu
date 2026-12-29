@@ -66,7 +66,7 @@ describe('the code of the part Move a column', () => {
 
     expect(listings.workingCode(demoPage.part(movingAColumn))).toEqual([
       ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
-      ['Market/marketReads.ts', `${onGitHub}/pages/Demos/Market/marketReads.ts`],
+      ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['DragSortableTable/model/lift.ts', `${onGitHub}/components/DragSortableTable/model/lift.ts`],
       ['DragSortableTable/model/survey.ts', `${onGitHub}/components/DragSortableTable/model/survey.ts`],
       ['DragSortableTable/model/travel.ts', `${onGitHub}/components/DragSortableTable/model/travel.ts`],
@@ -108,7 +108,7 @@ describe('the code of the part Move a column', () => {
 
     expect(listings.workingCode(demoPage.part(movingAColumn))).toEqual([
       ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
-      ['Market/marketReads.ts', `${onGitHub}/pages/Demos/Market/marketReads.ts`],
+      ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['DragSortableTable/model/lift.ts', `${onGitHub}/components/DragSortableTable/model/lift.ts`],
       ['DragSortableTable/model/survey.ts', `${onGitHub}/components/DragSortableTable/model/survey.ts`],
       ['DragSortableTable/model/travel.ts', `${onGitHub}/components/DragSortableTable/model/travel.ts`],

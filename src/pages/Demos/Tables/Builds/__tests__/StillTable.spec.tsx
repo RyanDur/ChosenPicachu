@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {MemoryRouter} from 'react-router';
 import {render} from '@testing-library/react';
-import {Lookback} from '@pages/Demos/Market';
+import {Lookback} from '@components/market';
 import {measuresFor} from '../__test_support/measures';
 import {TableSnapshot, StillTable} from '../StillTable';
 import {stillTable} from '../__test_support/stillTable';

@@ -1,6 +1,6 @@
 import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {survey} from '@components/DragSortableTable/model';
-import {cells} from '../Market';
+import {cells} from '@components/market';
 import {addressedOrder} from './addressedOrder';
 
 const columns = cells.measures.map(({name}) => name);

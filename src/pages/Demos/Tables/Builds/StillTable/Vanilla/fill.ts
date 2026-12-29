@@ -1,5 +1,5 @@
 import {has, maybe} from '@ryandur/sand';
-import {cells, Exchange, Measures} from '../../../../Market';
+import {cells, Exchange, Measures} from '@components/market';
 import {marketSnapshot} from '../snapshot';
 
 const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>

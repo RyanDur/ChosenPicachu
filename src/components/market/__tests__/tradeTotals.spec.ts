@@ -1,4 +1,4 @@
-import {tradeTotals} from '@pages/Demos/Market/tradeTotals';
+import {tradeTotals} from '../tradeTotals';
 import {Trade} from '../coinbase';
 
 const trade = (overrides: Partial<Trade>): Trade =>

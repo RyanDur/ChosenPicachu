@@ -2,7 +2,7 @@ import {has} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {environment} from '@transport';
-import {Feed} from '@pages/Demos/__test_support/feed';
+import {Feed} from '@components/market/__test_support';
 import tableHtml from '../../Builds/WidenedColumnsTable/Vanilla/widened-columns-table.html?raw';
 import {orderingBoot} from '../Vanilla/ordering';
 import {Hand, hand} from '../../__test_support/hand';

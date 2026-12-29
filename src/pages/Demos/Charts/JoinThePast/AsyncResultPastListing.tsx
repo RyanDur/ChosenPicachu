@@ -3,9 +3,9 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote} from '../../Recipe';
 import {maybeTaughtAt} from '../maybeTaught';
 import {pieceRuns} from '../pieceRuns';
-import historySource from '../../Market/coinbaseHistory.ts?sample';
-import exchangeSource from '../../Market/exchange.ts?sample';
-import candlesSource from '../../Market/candles.ts?sample';
+import historySource from '@components/market/coinbaseHistory.ts?sample';
+import exchangeSource from '@components/market/exchange.ts?sample';
+import candlesSource from '@components/market/candles.ts?sample';
 import httpSource from '@transport/http.ts?sample';
 import decodedSource from '@transport/decoded.ts?sample';
 

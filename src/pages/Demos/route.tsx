@@ -5,7 +5,7 @@ import {Header, PageError} from '@page';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {DemosPage} from './DemosPage';
 import {ShownTopic} from './shownTopic';
-import {Trading} from './Market/Trading';
+import {Trading} from '@components/market/Trading';
 import {Demo, demoPages} from './demoPages';
 import {MovesOn} from './MovesOn';
 

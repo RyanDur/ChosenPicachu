@@ -1,4 +1,4 @@
-import {Trade} from '../Market';
+import {Trade} from '@components/market';
 
 export type SideTotals = {
   bought: number;

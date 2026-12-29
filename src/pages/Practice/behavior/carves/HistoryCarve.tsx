@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import exchangeSource from '@pages/Demos/Market/exchange.ts?sample';
+import exchangeSource from '@components/market/exchange.ts?sample';
 import {Snippet, carve} from '@pages/Demos/Recipe';
 
 export const HistoryCarve: FC = () =>

@@ -405,11 +405,11 @@ describe('the open a socket part', () => {
     render(<TestApp at={theSocketPage}/>);
 
     expect(await openASocket.workingCode()).toEqual([
-      ['Market/coinbase.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbase.ts'],
-      ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
-      ['Market/frameBatch.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/frameBatch.ts'],
-      ['Market/liveTrades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/liveTrades.ts'],
-      ['Market/marketSlice.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketSlice.ts']
+      ['components/market/coinbase.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/coinbase.ts'],
+      ['components/market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/exchange.ts'],
+      ['components/market/frameBatch.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/frameBatch.ts'],
+      ['components/market/liveTrades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/liveTrades.ts'],
+      ['components/market/marketSlice.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/marketSlice.ts']
     ]);
   });
 });

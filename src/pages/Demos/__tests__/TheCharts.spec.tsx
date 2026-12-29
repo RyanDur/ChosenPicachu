@@ -1,17 +1,10 @@
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
+import {chartPageAt, demoPage, demosAt, demoTabs, feedIsLive, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {
-  chartPageAt, demoPage, demosAt, demoTabs, feedIsLive, feedIsSubscribed, pageFoot, partsIndex
-} from '@pages/Demos/__test_support';
+  feedIsSubscribed, broadcast, hangUp, listeningFeed, nonTradeFrame, tradeFrame, tradeFrameWith
+} from '@components/market/__test_support';
 import {render, waitFor} from '@testing-library/react';
-import {
-  broadcast,
-  hangUp,
-  listeningFeed,
-  nonTradeFrame,
-  tradeFrame,
-  tradeFrameWith
-} from '@pages/Demos/__test_support/feed';
 import {chartChooser, chartsDesk, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
 import {format} from 'date-fns';
 import {tradeHistoryRefuses} from '@__test_support/server';

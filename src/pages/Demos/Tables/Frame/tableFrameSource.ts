@@ -1,6 +1,6 @@
 import {createContext} from 'react';
 import {Result} from '@ryandur/sand';
-import {Exchange} from '@pages/Demos/Market';
+import {Exchange} from '@components/market';
 import {noTableGiven} from './noTableGiven';
 
 export type FrameSource = {

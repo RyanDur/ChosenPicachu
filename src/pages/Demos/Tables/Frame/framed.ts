@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {Exchange} from '@pages/Demos/Market';
+import {Exchange} from '@components/market';
 import scaffold from './frame.html?raw';
 import tableRoomCss from '../table-room.css?frame';
 import {Sheet} from '../../Stage';

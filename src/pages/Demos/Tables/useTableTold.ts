@@ -1,6 +1,6 @@
 import {useTableRead} from '@components/DragSortableTable/arranging';
-import {marketReads, marketSlice} from '../Market';
-import {useMarketRead} from '../Market/Trading';
+import {marketReads, marketSlice} from '@components/market';
+import {useMarketRead} from '@components/market/Trading';
 import {frameHeard} from './Frame';
 import {TableTold, toldByTheTable} from './toldByTheTable';
 import {useStoodFrame} from './useStoodFrame';

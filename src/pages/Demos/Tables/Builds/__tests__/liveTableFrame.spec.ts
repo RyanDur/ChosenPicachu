@@ -1,9 +1,9 @@
 import {waitFor} from '@testing-library/react';
 import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
-import {feedIsSubscribed} from '@pages/Demos/__test_support';
-import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
-import {broadcast, Feed, hangUp, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {
+  feedIsSubscribed, recentTradesNewestFirst, broadcast, Feed, hangUp, hangUpEveryFeed, listeningFeed, tradeFrame
+} from '@components/market/__test_support';
 import liveHtml from '../LiveTable/Vanilla/live-table.html?raw';
 import {liveFill} from '../LiveTable/Vanilla';
 import {stillTable} from '../__test_support/stillTable';

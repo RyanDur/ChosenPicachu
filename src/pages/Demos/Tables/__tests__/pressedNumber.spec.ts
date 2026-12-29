@@ -1,6 +1,6 @@
 import {nothing, some} from '@ryandur/sand';
 import {numberSets} from '../Builds/StillTable';
-import {cells} from '../../Market';
+import {cells} from '@components/market';
 import {pressedNumber} from '../pressedNumber';
 
 const {rows} = numberSets.shown('set-1', {rows: cells.waiting, busy: true, refused: false});

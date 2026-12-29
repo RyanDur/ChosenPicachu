@@ -1,6 +1,6 @@
 import {maybe, Maybe, not} from '@ryandur/sand';
 import {Sort} from '@components/DragSortableTable/model';
-import {MarketStore} from '@pages/Demos/Market';
+import {MarketStore} from '@components/market';
 import {choicesMessage} from '../../../choicesMessage';
 import {framesPage} from '../framesPage';
 import {orderedBy} from '../../../orderedBy';

@@ -4,7 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
-import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
 import {aggregations} from '../__test_support';
 
 const moveARow = demosAt('tables/row', '?demos-world=react');

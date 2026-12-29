@@ -1,5 +1,5 @@
 import {asyncResult, Result} from '@ryandur/sand';
-import {Exchange} from '../../../../Market';
+import {Exchange} from '@components/market';
 
 const assembled = (environment: Exchange): Result.Async<string, unknown> =>
   asyncResult(import('./arrangedColumnsAssembly'))

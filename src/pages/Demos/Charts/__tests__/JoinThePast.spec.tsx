@@ -324,14 +324,14 @@ describe('the listing of the fetch and the join', () => {
     render(<TestApp at={thePastPage}/>);
 
     expect(await joinThePast.workingCode()).toEqual([
-      ['Market/candles.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/candles.ts'],
-      ['Market/coinbaseHistory.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbaseHistory.ts'],
-      ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
+      ['components/market/candles.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/candles.ts'],
+      ['components/market/coinbaseHistory.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/coinbaseHistory.ts'],
+      ['components/market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/exchange.ts'],
       ['transport/http.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/http.ts'],
       ['transport/refusals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/refusals.ts'],
       ['transport/decoded.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/decoded.ts'],
-      ['Market/periods.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/periods.ts']
+      ['components/market/periods.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/periods.ts']
     ]);
   });
 });

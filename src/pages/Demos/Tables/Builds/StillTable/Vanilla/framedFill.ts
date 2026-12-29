@@ -1,6 +1,6 @@
 import {maybe, some} from '@ryandur/sand';
 import {Store, store} from '@components/store';
-import {Exchange} from '../../../../Market';
+import {Exchange} from '@components/market';
 import {ReaderChoices, choicesMessage} from '../../../choicesMessage';
 import {choicesAppliedMessage} from '../../../choicesAppliedMessage';
 import {numberPressedMessage} from '../../../numberPressedMessage';

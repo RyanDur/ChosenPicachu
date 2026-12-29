@@ -9,7 +9,7 @@ import {
   tradeHistoryUnreachable
 } from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
-import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
+import {recentTradesNewestFirst} from '@components/market/__test_support';
 import {stillTable} from '../Builds/__test_support/stillTable';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {numbersChoice, stillFrame, storyBuilt, tablesTab, widthsChoice} from '../__test_support';

@@ -1,7 +1,7 @@
 import {format} from 'date-fns';
 import {millisecondsInHour, millisecondsInMinute} from 'date-fns/constants';
 import {readerZone} from '@__test_support/readerZone';
-import {Period} from '../../Market';
+import {Period} from '@components/market';
 import {periodDisplay} from '../periodDisplay';
 
 const every = (count: number, stepMilliseconds: number, from: string): number[] =>

@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
-import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
+import {recentTradesNewestFirst} from '@components/market/__test_support';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
 
 const movedColumns = 'A column that moves while the numbers keep arriving';

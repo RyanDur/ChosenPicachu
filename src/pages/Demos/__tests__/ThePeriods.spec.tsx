@@ -6,7 +6,7 @@ import {http, HttpResponse} from 'msw';
 import {HISTORY, server} from '@__test_support/server';
 import {format} from 'date-fns';
 import {chartsDesk} from '@pages/Demos/Charts/__test_support';
-import {Period, periods} from '@pages/Demos/Market';
+import {Period, periods} from '@components/market';
 
 const HOUR_ALIGNED = 1699995600;
 
