@@ -349,9 +349,10 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.count).toHaveText(/^Page 1 of /);
   });
 
-  test('lands at the top of the page it goes to from the page field', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+  test('lands at the top of the page it goes to from the page field, in a window so short that the emptied wall still scrolls', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.hangPageOneOnEveryPage();
+    await gallery.answerEveryWallFromTheRecording();
+    await page.setViewportSize({width: 1440, height: 400});
     await page.goto('gallery/?gallery-tab=vam');
     await expect(gallery.firstPiece).toBeVisible();
     await gallery.lastPiece.scrollIntoViewIfNeeded();
@@ -416,6 +417,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 test.describe('a reader on a phone held sideways, partway down the gallery', {tag: '@phoneSideways'}, () => {
   test('following NEXT opens the next page at its top', async ({page}) => {
     const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
     await page.goto('gallery/?gallery-tab=vam');
     await expect(gallery.firstPiece).toBeVisible();
     await gallery.lastPiece.scrollIntoViewIfNeeded();
