@@ -6,18 +6,18 @@ import {tableStories, TableStory} from './tableStories';
 import {storyLines} from './storyLines';
 import './TablesStories.css';
 
-type Story = TableStory & {
+type BuiltStory = TableStory & {
   ordinal: number;
   builtAt: string;
 };
 
-const builtInPart = (part: TablePart): Pick<Story, 'ordinal' | 'builtAt'> =>
+const builtInPart = (part: TablePart): Pick<BuiltStory, 'ordinal' | 'builtAt'> =>
   ({ordinal: tableParts.told(part).ordinal, builtAt: tableParts.addressOf(part)});
 
-const builtInTutorial = (tutorial: Tutorial): Pick<Story, 'ordinal' | 'builtAt'> =>
+const builtInTutorial = (tutorial: Tutorial): Pick<BuiltStory, 'ordinal' | 'builtAt'> =>
   ({ordinal: tableTutorials.ordinalOf(tutorial), builtAt: tableTutorials.addressOf(tutorial)});
 
-const stories: Story[] = [
+const stories: BuiltStory[] = [
   {
     ...tableStories['the-still-table'],
     ...builtInPart('the-still-table')
