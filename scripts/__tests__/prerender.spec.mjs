@@ -53,3 +53,11 @@ describe('a page that sends the reader on to a saved tab', () => {
     warned.mockRestore();
   });
 });
+
+describe('an old chart page, drawn before any script runs', () => {
+  test('should draw the pie at the old pie page', async () => {
+    const {html} = await prerender.page(`${Paths.demos}charts/pie/`);
+
+    expect(html).toContain('One circle, cut with rotations');
+  });
+});
