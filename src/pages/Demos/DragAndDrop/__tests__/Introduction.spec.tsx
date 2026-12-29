@@ -3,13 +3,14 @@ import {Paths} from '@navigation';
 import {demoPage, demosAt, demoTabs} from '@pages/Demos/__test_support';
 import {render} from '@testing-library/react';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
-import {dragSortTab} from '@pages/Demos/DragAndDrop/__test_support';
+import {dragSortTab} from '../__test_support';
+import {userRequest} from '../UserRequest/__test_support/userRequest';
 
 describe('the drag sort tab’s introduction', () => {
   test('should open with three paragraphs, then what the user asked for, before part 1’s exhibit', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    const asked = await dragSortTab.userRequest();
+    const asked = await userRequest.find();
     const opening = dragSortTab.paragraphsStarting([
       /^This tab is about what the browser does when we drag\./,
       /^The browser’s drag and drop API also tells the page what the pointer is over,/,
@@ -17,50 +18,6 @@ describe('the drag sort tab’s introduction', () => {
     ]);
 
     expect(outOfReadingOrder([...opening, asked, await dragSortTab.theExhibit()])).toEqual([]);
-  });
-
-  test('should attribute what the user asked for to a user', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    expect(dragSortTab.quotedBy(await dragSortTab.userRequest(), 'a user')).toBeInTheDocument();
-  });
-
-  test('should close what the user asked for by naming the ordered list as the element built for it', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    expect(dragSortTab.lastParagraphIn(await dragSortTab.userRequest())).toBe('Items whose position is the ' +
-      'meaning are a list, and an ordered list is the element built for it: entries a reader and a screen reader both ' +
-      'walk, in exactly the order the markup says.');
-  });
-
-  test('should name the four clues the user said in what the user asked for', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    expect(dragSortTab.cluesIn(await dragSortTab.userRequest())).toEqual([
-      '“the order is mine”',
-      '“belongs above something else”',
-      '“pick it up and put it there”',
-      '“see it stay where I dropped it”'
-    ]);
-  });
-
-  test('should tell what the user asked for once on the whole tab', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-    await dragSortTab.userRequest();
-
-    expect(dragSortTab.quotes()).toHaveLength(1);
-  });
-
-  test('should name each clue once on the whole tab', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-    await dragSortTab.userRequest();
-
-    expect([
-      '“the order is mine”',
-      '“belongs above something else”',
-      '“pick it up and put it there”',
-      '“see it stay where I dropped it”'
-    ].map(dragSortTab.timesSaid)).toEqual([1, 1, 1, 1]);
   });
 
   test('should say what it assumes from earlier tabs, linking each tab it names', async () => {
