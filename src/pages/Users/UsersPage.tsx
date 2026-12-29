@@ -2,7 +2,8 @@ import {FC} from 'react';
 import {Paths} from '@navigation';
 import {addingLeaves} from './addingLeaves';
 import {UsersTable} from './UsersTable';
-import {UsersProvider, useOpened} from './roster';
+import {LiveRoster} from './LiveRoster';
+import {useOpened} from './useOpened';
 import {UserInformation} from './UserInformation';
 import './UsersPage.css';
 import {CarriedLink} from '@navigation/carriedLink';
@@ -21,6 +22,6 @@ const FormAndRoster: FC = () => {
   </>;
 };
 
-export const UsersPage: FC = () => <UsersProvider>
+export const UsersPage: FC = () => <LiveRoster>
   <FormAndRoster/>
-</UsersProvider>;
+</LiveRoster>;

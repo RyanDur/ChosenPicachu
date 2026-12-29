@@ -10,7 +10,8 @@ import {CarriedLink} from '@navigation/carriedLink';
 import {isValid, parse} from 'date-fns';
 import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {Opened, openings} from '../openings';
-import {useUsersDispatch, usersActions, useOpened, useUsersSelector, usersSelectors} from '../roster';
+import {useUsersDispatch, usersActions, useUsersSelector, usersSelectors} from '../roster';
+import {useOpened} from '../useOpened';
 import './UserInformation.css';
 
 const FormButtons: FC = () => {

@@ -4,7 +4,7 @@ import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {tabbing} from '@__test_support/tabbing';
 import {UserInformation} from '../index';
-import {UsersProvider} from '../../roster';
+import {LiveRoster} from '../../LiveRoster';
 import {userInformation} from '../__test_support';
 import {setupUsersResponse, userAddsHeard, userAddsHeld} from '@pages/Users/__test_support';
 import {Address, NewUser} from '../../profile';
@@ -12,7 +12,7 @@ import {Address, NewUser} from '../../profile';
 const added = (): {form: ReactNode; adds: () => readonly unknown[]} => {
   setupUsersResponse([]);
   return {
-    form: <TestApp at={Paths.users}><UsersProvider><UserInformation/></UsersProvider></TestApp>,
+    form: <TestApp at={Paths.users}><LiveRoster><UserInformation/></LiveRoster></TestApp>,
     adds: userAddsHeard()
   };
 };
