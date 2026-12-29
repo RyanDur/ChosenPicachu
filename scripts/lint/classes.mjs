@@ -342,19 +342,20 @@ export const classesOver = src => {
     return lastRead.reading;
   };
 
-  // a frame imports its sheet as ?frame, and a drawing made at build time names its own in a record: sheet: 'src/…'
   /** @param {string} directory */
-  const sheetsNamedIn = directory => entriesOf(directory)
+  const framedSheetsIn = directory => entriesOf(directory)
     .filter(entry => not(entry.isDirectory())).map(({name}) => name)
     .filter(name => /\.tsx?$/.test(name))
     .map(name => textOf(join(directory, name)))
-    .flatMap(text => [
-      ...[...text.matchAll(/import\s+\w+\s+from\s+'([^']+\.css)\?frame'/g)].map(([, specifier]) =>
-        specifier.startsWith('@components/')
-          ? join(src, 'components', specifier.slice('@components/'.length))
-          : join(directory, specifier)),
-      ...[...text.matchAll(/sheet: 'src\/([^']+\.css)'/g)].map(([, address]) => join(src, address))
-    ]);
+    .flatMap(text => [...text.matchAll(/import\s+\w+\s+from\s+'([^']+\.css)\?frame'/g)].map(([, specifier]) =>
+      specifier.startsWith('@components/')
+        ? join(src, 'components', specifier.slice('@components/'.length))
+        : join(directory, specifier)));
+
+  // a drawing made at build time names its sheet in a record: sheet: 'src/…'
+  /** @param {string} text */
+  const drawnSheetsIn = text =>
+    [...text.matchAll(/sheet: 'src\/([^']+\.css)'/g)].map(([, address]) => join(src, address));
 
   /**
    * @param {string} directory
@@ -363,8 +364,11 @@ export const classesOver = src => {
   const homesOf = directory =>
     directory === src || not(directory.startsWith(src)) ? [src] : [directory, ...homesOf(dirname(directory))];
 
-  /** @param {string} file */
-  const nearbyOf = file => {
+  /**
+   * @param {string} file
+   * @param {string} text
+   */
+  const nearbyOf = (file, text) => {
     const {shared, bySheet} = sheetClasses();
     const page = file.includes('.html/') ? file.slice(0, file.indexOf('.html/') + '.html'.length) : file;
     const directory = dirname(page);
@@ -373,7 +377,7 @@ export const classesOver = src => {
       const home = dirname(sheet);
       if (directory === home || directory.startsWith(home + '/')) names.forEach(name => near.add(name));
     }
-    homesOf(directory).flatMap(sheetsNamedIn)
+    [...homesOf(directory).flatMap(framedSheetsIn), ...drawnSheetsIn(text)]
       .forEach(sheet => maybe(bySheet.get(sheet)).orElse(new Set()).forEach(name => near.add(name)));
     return near;
   };
@@ -384,7 +388,7 @@ export const classesOver = src => {
       unopened: 'no class begins "{{prefix}}"; a class an element wears is one a sheet reads'
     }},
     create: context => {
-      const near = nearbyOf(context.filename);
+      const near = nearbyOf(context.filename, context.sourceCode.text);
       return classPositions(node => wornClasses(node, (at, names, prefixes = []) => {
         names.filter(name => not(near.has(name))).forEach(name => context.report({node: at, messageId: 'undefined', data: {name}}));
         prefixes.filter(prefix => not(opens(near, prefix))).forEach(prefix => context.report({node: at, messageId: 'unopened', data: {prefix}}));
