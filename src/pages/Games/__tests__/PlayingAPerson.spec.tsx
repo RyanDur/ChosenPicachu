@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {keptGames} from '../Chess/kept';
+import {keptGames} from '../Chess/keptGames';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 

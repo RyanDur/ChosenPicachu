@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
-import {useKeptGames} from '../kept';
+import {useKeptGames} from '../keptGames';
 import {usePlayer} from '../lichess';
 
 const inYourBoards = 'Both players share this screen. The game is kept in your boards.';
@@ -8,7 +8,7 @@ const inYourBoards = 'Both players share this screen. The game is kept in your b
 const anonymously = 'Both players share this screen. The game is kept as an anonymous board. ' +
   'Sign in first to keep it as yours.';
 
-export const KeepingNote: FC = () => {
+export const StorageNote: FC = () => {
   const {blocked} = useKeptGames();
   const {whenSignedIn, whenSigningIn, whenSignedOut} = usePlayer();
   return not(blocked) && <>

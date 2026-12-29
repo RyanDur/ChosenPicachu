@@ -1,7 +1,7 @@
 import {ReactNode} from 'react';
 import {Maybe, maybe, nothing, some} from '@ryandur/sand';
-import {Refused, Unanswered, useFollowedGame} from '../game/followed';
-import {useKeptGames} from '../kept';
+import {Refused, Unanswered, useFollowedGame} from '../game/followedGame';
+import {useKeptGames} from '../keptGames';
 import {usePlayer} from '../lichess';
 import {notKeptSaid} from './notKeptSaid';
 import {useBoardAsked} from '../useBoardAsked';

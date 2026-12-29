@@ -5,16 +5,16 @@ import {ClubTabs} from './ClubTabs';
 import {CopyingContext} from './boards/copying';
 import {Friends} from './friends';
 import {ChallengeOfferContext} from './friends/challengeOffer';
-import {FriendsContext, useFriendsAsked} from './friends/known';
+import {FriendsContext, useFriendsAsked} from './friends/knownFriends';
 import {KeptBoards} from './boards';
 import {NewGame} from './newGame';
 import {NewGameClockContext} from './newGame/newGameClock';
 import {NewGameFriendContext} from './newGame/newGameFriend';
-import {OnlineGamesContext} from './online';
+import {OnlineGamesContext} from './onlineGames';
 import {RemovalContext} from './boards/removal';
 import {StartContext} from './starting';
-import {WaitingChallengeList} from './waiting';
-import {NextAnswerContext, useNextAnswer} from './waiting/nextAnswer';
+import {WaitingChallengeList} from './waitingChallenges';
+import {NextAnswerContext, useNextAnswer} from './waitingChallenges/nextAnswer';
 import './ChessDashboard.css';
 
 const Games: FC = () => {

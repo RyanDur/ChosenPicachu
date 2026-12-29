@@ -3,7 +3,7 @@ import {Paths} from '@navigation';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {keptGames} from '../Chess/kept';
+import {keptGames} from '../Chess/keptGames';
 import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 

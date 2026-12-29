@@ -13,7 +13,7 @@ import {lichessChallenge} from '../Chess/lichess/__test_support/lichessChallenge
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {lichessSearch} from '../Chess/lichess/__test_support/lichessSearch';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
-import {keptGames} from '../Chess/kept';
+import {keptGames} from '../Chess/keptGames';
 
 const lichess = environment.lichessDomain;
 

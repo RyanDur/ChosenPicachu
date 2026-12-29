@@ -1,8 +1,8 @@
 import {maybe, some} from '@ryandur/sand';
 import {gameSetUp} from '../gameSetUp';
-import {GameKind, useKeptGames} from '../kept';
+import {GameKind, useKeptGames} from '../keptGames';
 import {openedGame} from '../openedGame';
-import {useFollowedGame} from './followed';
+import {useFollowedGame} from './followedGame';
 
 type KindOfGame = {
   readonly title: string;

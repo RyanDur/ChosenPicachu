@@ -3,7 +3,7 @@ import {reducers, Middleware, store, Store} from '@components/store';
 import {unions} from '@components/unions';
 import {game, Game, GameAction, Move, SoFar} from '../model';
 import {TimeLeft} from '../clock';
-import {NotKept} from '../kept';
+import {NotKept} from '../keptGames';
 import {WhyNotTaken} from '../lichess';
 import {drawFailures} from './drawFailures';
 import {DrawAsked, Draws, draws, Unheard} from './draws';

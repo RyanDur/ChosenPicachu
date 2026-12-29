@@ -8,7 +8,7 @@ import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {openAKeptGame} from '../Chess/__test_support/openAKeptGame';
 import {TimeLeft} from '../Chess/clock';
-import {KeptGame, keptGames} from '../Chess/kept';
+import {KeptGame, keptGames} from '../Chess/keptGames';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {uciMoves} from '../Chess/lichess/uciMoves';
 import {signIn} from '../Chess/lichess/__test_support/signIn';

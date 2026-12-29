@@ -1,7 +1,7 @@
 import {createContext, Dispatch} from 'react';
 import {TimeLeft} from '../clock';
 import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet, Square} from '../model';
-import {GameKind} from '../kept';
+import {GameKind} from '../keptGames';
 import {PlaceForTheFocus} from '../usePlaceForTheFocus';
 import {FocusOnAnItem} from './keyedFocus';
 import {GoTo} from './useMoveShown';

@@ -7,7 +7,7 @@ import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {removalQuestion} from '../Chess/boards/RemovalQuestion/__test_support/removalQuestion';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
-import {KeptGame, keptGames} from '../Chess/kept';
+import {KeptGame, keptGames} from '../Chess/keptGames';
 
 const asWhite: KeptGame = {
   type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',

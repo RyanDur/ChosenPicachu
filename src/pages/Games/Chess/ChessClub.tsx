@@ -4,10 +4,10 @@ import {has, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Paths} from '@navigation';
 import {useCarriedAddress} from '@navigation/searchParams';
-import {KeptGamesContext, useKeptGames} from './kept';
+import {KeptGamesContext, useKeptGames} from './keptGames';
 import {usePlayer} from './lichess';
 import {ChessGameContext, useGameKind} from './game';
-import {FollowedGameContext, useFollowedGame} from './game/followed';
+import {FollowedGameContext, useFollowedGame} from './game/followedGame';
 import {ChessDashboard} from './ChessDashboard';
 import {ChessGame} from './ChessGame';
 import {MovesCardFold} from './MovesCardFold';
@@ -16,7 +16,7 @@ import {StartContext} from './starting';
 import {useBoardAsked} from './useBoardAsked';
 import {useMovesCard} from './useMovesCard';
 import {useNewGameId} from './useNewGameId';
-import {ChallengeArrival, WaitingContext} from './waiting';
+import {ChallengeArrival, WaitingContext} from './waitingChallenges';
 import './ChessClub.css';
 
 const ChessRoom: FC = () => {

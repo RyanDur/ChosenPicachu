@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {unions} from '@components/unions';
 import {lastPlayed} from './lastPlayed';
-import {useFriends} from '../known';
+import {useFriends} from '../knownFriends';
 
 type LastPlayedCellProps = {readonly friend: string};
 

@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
-import {useStillGame} from '../game/still';
+import {useStillGame} from '../game/stillGame';
 import {copyings, useCopying} from './copying';
-import {useKeptGames} from '../kept';
+import {useKeptGames} from '../keptGames';
 import {usePlayer} from '../lichess';
 
 type BoardCopyProps = {readonly 'aria-describedby': string};

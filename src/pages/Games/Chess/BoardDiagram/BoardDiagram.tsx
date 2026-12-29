@@ -2,7 +2,7 @@ import {FC, HTMLAttributes} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {pieces, squares} from '../model';
-import {useStillGame} from '../game/still';
+import {useStillGame} from '../game/stillGame';
 import {movesCounted} from '../movesCounted';
 import {pieceLook} from '../pieceLook';
 import {squareWood} from '../squareWood';
