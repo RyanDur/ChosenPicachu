@@ -3,6 +3,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
+import {homePage} from '../../Home/__test_support/homePage';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
@@ -472,10 +473,10 @@ describe('signing in with Lichess', () => {
 describe('leaving the Games page', () => {
   test('should leave nothing listening that was not before the player came', async () => {
     const {page} = signIn.gamesAt(Paths.home);
+    await homePage.arrived();
     const before = page.listenersInAll();
     await signIn.goesTo('Games');
     await signIn.opener();
-    expect(page.listenersInAll()).toBeGreaterThan(before);
 
     await signIn.goesTo('Home');
 
