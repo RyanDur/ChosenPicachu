@@ -16,16 +16,6 @@ const startsAGame = async (page: Page): Promise<void> => {
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
-test('a signed-in player starts a game against the computer, and it is their move', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
-  await standInGames.opensFor(context);
-  await opens(page, 'games/');
-  await playerSeat.signsIn(page);
-
-  await startsAGame(page);
-
-  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
-});
-
 test('a game goes on in a second tab when the first one closes', async ({page, context}) => {
   const game = await standInGames.opensFor(context);
   await game.answersAMoveWith('g8f6');
@@ -47,12 +37,13 @@ test('a game goes on in a second tab when the first one closes', async ({page, c
   await expect(chessGame.saysOnTheMovesCard(other, 'Your move. You play white.')).toBeVisible();
 });
 
-test('a player makes a move, and the computer answers it', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
+test('a signed-in player starts a game against the computer, makes a move, and is answered', async ({page, context}) => {
   const game = await standInGames.opensFor(context);
   await game.answersAMoveWith('g8f6');
   await opens(page, 'games/');
   await playerSeat.signsIn(page);
   await startsAGame(page);
+  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
 
   await chessGame.square(page, 'e2').click();
   await chessGame.square(page, 'e4').click();
