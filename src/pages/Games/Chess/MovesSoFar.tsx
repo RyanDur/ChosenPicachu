@@ -3,7 +3,7 @@ import {has, maybe, nothing} from '@ryandur/sand';
 import {modifiers} from '@components';
 import {useChessGame} from './Context';
 import {PlayedMove} from './PlayedMove';
-import {useGameChat} from './useGameChat';
+import {useGameChat} from './chat';
 import {useListAtTheMoveShown} from './useListAtTheMoveShown';
 import './MovesSoFar.css';
 
