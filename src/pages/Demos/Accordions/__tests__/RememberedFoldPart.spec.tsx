@@ -46,7 +46,7 @@ describe('a box remembers the fold, on its own page', () => {
     expect(accordionsTab.exhibitsIn(part)).toEqual(['Accordion using a radio group and a known height']);
   });
 
-  test('a reader who arrives with inclusive can choose exclusive on the page, and gets the radio group build', async () => {
+  test('should show the radio group build once a reader who arrives with inclusive chooses exclusive on the page', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=inclusive')}/>);
     const part = await explanation.part(title);
 
