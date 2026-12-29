@@ -1,9 +1,9 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
 import {WaitingChallengeProvider} from './WaitingChallengeProvider';
-import {useWaiting} from './useWaiting';
+import {useWaiting} from '../useWaiting';
 import {WaitingChallenge} from './WaitingChallenge';
-import {waiting} from './waiting';
+import {waiting} from '../waiting';
 import './WaitingChallengeList.css';
 
 const elsewhere = 'Challenges arrive in the other tab where this site is open.';

@@ -2,14 +2,14 @@ import {FC, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {clocks} from '@components/chess/clock';
 import type {WhyNotPlayed} from '@components/lichess';
-import {BoardDiagram} from '../BoardDiagram';
-import {turnedBoard} from '../turnedBoard';
-import {useFocusHandedOn} from '../useFocusHandedOn';
-import {usePlaceForTheFocus} from '../usePlaceForTheFocus';
+import {BoardDiagram} from '../../BoardDiagram';
+import {turnedBoard} from '../../turnedBoard';
+import {useFocusHandedOn} from '../../useFocusHandedOn';
+import {usePlaceForTheFocus} from '../../usePlaceForTheFocus';
 import {DeclineReasons} from './DeclineReasons';
 import {useWaitingChallenge} from './useWaitingChallenge';
-import {useNextAnswer} from './nextAnswer';
-import {waiting} from './waiting';
+import {useNextAnswer} from '../nextAnswer';
+import {waiting} from '../waiting';
 
 const yourColorBelow = 'A board set up for a new game, with your color at the bottom';
 
