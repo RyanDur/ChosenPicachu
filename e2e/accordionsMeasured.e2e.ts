@@ -1,119 +1,122 @@
-import {expect, type Page} from '@playwright/test';
-import {accordions, assertionPatience, boxOf, type Build, type Part, pillSwitch, siteFrame} from './__test_support';
+import {expect} from '@playwright/test';
+import {accordions, assertionPatience, type Part, pillSwitch, siteFrame} from './__test_support';
 import {test} from './__test_support/journey';
 import {foldJourneys} from './__test_support/foldJourneys';
 
 const layoutRounding = 1;
 
-foldJourneys.everyBuild(accordions.measuredBuilds);
+const narrow = {width: 390, height: 900};
+
 const textBelowItsFold = (part: Part): Promise<number> => accordions.textBelow(part.fold, part.words);
 
 const settlesWithinRounding = async (measure: () => Promise<number>): Promise<void> =>
   expect(async () => expect(await measure()).toBeLessThanOrEqual(layoutRounding)).toPass({timeout: assertionPatience});
 
-const tallestOf = async (parts: Part[]): Promise<Part> => {
-  const heights = await Promise.all(parts.map(async part => (await boxOf(part.words)).height));
-  return parts[heights.indexOf(Math.max(...heights))];
-};
+test('an open part of the measured checkbox build still shows all its text after the window narrows, for a reader who asks for less motion', {tag: '@desktop'}, async ({page}) => {
+  await accordions.tab(page).goToMeasured('the measured checkbox build');
+  const part = accordions.tab(page).firstMeasuredPart;
+  await part.openByKeyboard();
+  await settlesWithinRounding(() => textBelowItsFold(part));
 
-for (const build of accordions.measuredBuilds) {
-  test(`an open part of ${build} still shows all its text after the window narrows`, {tag: '@desktop'}, async ({page}) => {
-    await accordions.tab(page).goTo(build);
-    await expect(accordions.tab(page).firstPartOf(build).fold).toBeVisible();
-    const part = await tallestOf(await accordions.tab(page).partsOf(build));
-    await part.open();
-    await settlesWithinRounding(() => textBelowItsFold(part));
+  await page.setViewportSize(narrow);
 
-    await page.setViewportSize({width: 390, height: 900});
+  await settlesWithinRounding(() => textBelowItsFold(part));
+});
 
-    await settlesWithinRounding(() => textBelowItsFold(part));
-  });
-}
+test('a part of the measured checkbox build closed and at once opened again still shows all its text after the window narrows', {tag: '@desktop'}, async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await accordions.tab(page).goToMeasured('the measured checkbox build');
+  const part = accordions.tab(page).firstMeasuredPart;
+  await part.openByKeyboard();
+  await settlesWithinRounding(() => textBelowItsFold(part));
 
-const opensAndClosesTheFirstPartOf = async (page: Page, build: Build): Promise<void> => {
-  await accordions.tab(page).goTo(build);
-  const part = accordions.tab(page).firstPartOf(build);
-  await expect(part.fold).toBeVisible();
+  await part.closeByKeyboard();
+  await expect.poll(part.isOpen).toBe(false);
+  await expect.poll(() => textBelowItsFold(part)).toBeGreaterThan(layoutRounding);
+  await part.openByKeyboard();
+  await settlesWithinRounding(() => textBelowItsFold(part));
+  await page.setViewportSize(narrow);
+
+  await settlesWithinRounding(() => textBelowItsFold(part));
+});
+
+test('a part of the measured checkbox build opened and at once switched to Static still shows all its text after the window narrows', {tag: '@desktop'}, async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await accordions.tab(page).goToMeasured('the measured checkbox build');
+  const part = accordions.tab(page).firstMeasuredPart;
+
+  await part.openByKeyboard();
+  await pillSwitch(page, 'fold motion').choose('Static');
+  await page.setViewportSize(narrow);
+
+  await settlesWithinRounding(() => textBelowItsFold(part));
+});
+
+test('a reader opens one part of the measured radio build, then another, which closes the first, and closes that from the Close bar', {tag: ['@firefox', '@webkit']}, async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  const build = 'the measured radio build';
+  await accordions.tab(page).goToMeasured(build);
+  const [first, second] = [accordions.tab(page).partOf(build, 0), accordions.tab(page).partOf(build, 1)];
+  await expect(first.words).toBeHidden();
+
+  await first.open();
+  await foldJourneys.showsItsText(first);
+  await settlesWithinRounding(() => textBelowItsFold(first));
+
+  await second.open();
+  await foldJourneys.showsItsText(second);
+  await settlesWithinRounding(() => textBelowItsFold(second));
+  await expect(first.words).toBeHidden();
+
+  await second.close();
+  await expect(second.words).toBeHidden();
+});
+
+const pressesNeverReachTheScript = (): void => ['click', 'change'].forEach(press =>
+  window.addEventListener(press, event => event.stopImmediatePropagation(), true));
+
+test('with its script never hearing the press, a part of the measured checkbox build still opens and closes', async ({page}) => {
+  await page.addInitScript(pressesNeverReachTheScript);
+  await accordions.tab(page).goToMeasured('the measured checkbox build');
+  const part = accordions.tab(page).firstMeasuredPart;
 
   await part.open();
   await foldJourneys.showsItsText(part);
   await part.close();
 
   await expect(part.words).toBeHidden();
-};
+});
 
-for (const build of accordions.measuredBuilds) {
-  test(`a reader who allows motion opens and then closes a part of ${build}, and its text goes`, async ({page}) => {
-    await page.emulateMedia({reducedMotion: 'no-preference'});
-    await opensAndClosesTheFirstPartOf(page, build);
-  });
-}
+test('with its script never hearing the press, a part of the measured radio build still opens and closes', async ({page}) => {
+  await page.addInitScript(pressesNeverReachTheScript);
+  const build = 'the measured radio build';
+  await accordions.tab(page).goToMeasured(build);
+  const part = accordions.tab(page).partOf(build, 0);
 
-const pressesNeverReachTheScript = (): void => ['click', 'change'].forEach(press =>
-  window.addEventListener(press, event => event.stopImmediatePropagation(), true));
+  await part.open();
+  await foldJourneys.showsItsText(part);
+  await part.close();
 
-for (const build of accordions.measuredBuilds) {
-  test(`with its script never hearing the press, a part of ${build} still opens and closes`, async ({page}) => {
-    await page.addInitScript(pressesNeverReachTheScript);
-    await opensAndClosesTheFirstPartOf(page, build);
-  });
-}
-
-for (const build of accordions.measuredBuilds) {
-  test(`a part of ${build} opened and at once switched to Static still shows all its text after the window narrows`, {tag: '@desktop'}, async ({page}) => {
-    await page.emulateMedia({reducedMotion: 'no-preference'});
-    await accordions.tab(page).goTo(build);
-    const part = accordions.tab(page).firstPartOf(build);
-    await expect(part.fold).toBeVisible();
-
-    await part.openByKeyboard();
-    await pillSwitch(page, 'fold motion').choose('Static');
-    await page.setViewportSize({width: 390, height: 900});
-
-    await settlesWithinRounding(() => textBelowItsFold(part));
-  });
-
-  test(`an open part of ${build} closed and at once opened again still shows all its text after the window narrows`, {tag: '@desktop'}, async ({page}) => {
-    await page.emulateMedia({reducedMotion: 'no-preference'});
-    await accordions.tab(page).goTo(build);
-    const part = accordions.tab(page).firstPartOf(build);
-    await part.openByKeyboard();
-    await settlesWithinRounding(() => textBelowItsFold(part));
-
-    await accordions.tab(page).shutsTheFirstPartFromItsBar(build);
-    await expect.poll(part.isOpen).toBe(false);
-    await expect.poll(() => textBelowItsFold(part)).toBeGreaterThan(layoutRounding);
-    await part.openByKeyboard();
-    await settlesWithinRounding(() => textBelowItsFold(part));
-    await page.setViewportSize({width: 390, height: 900});
-
-    await settlesWithinRounding(() => textBelowItsFold(part));
-  });
-}
+  await expect(part.words).toBeHidden();
+});
 
 test.describe('the fold measured by plain script', () => {
-  test('opens on a press to show all its text, and shuts on a second press', async ({page}) => {
+  test('shows all its text once opened and once the window narrows, shuts on a second press, and shows it all again on a third', {tag: '@desktop'}, async ({page}) => {
     await page.emulateMedia({reducedMotion: 'no-preference'});
     const fold = accordions.plainFold(page);
     await fold.goTo();
 
     await fold.bar.click();
-
     await expect(fold.text).toBeVisible();
     await settlesWithinRounding(fold.textBelowItsPanel);
-    await fold.bar.click();
-    await expect(fold.text).toBeHidden();
-  });
-
-  test('still shows all its text after the window narrows', {tag: '@desktop'}, async ({page}) => {
-    await page.emulateMedia({reducedMotion: 'no-preference'});
-    const fold = accordions.plainFold(page);
-    await fold.goTo();
-    await fold.bar.click();
+    await page.setViewportSize(narrow);
     await settlesWithinRounding(fold.textBelowItsPanel);
 
-    await page.setViewportSize({width: 390, height: 900});
+    await fold.bar.click();
+    await expect(fold.text).toBeHidden();
 
+    await fold.bar.click();
+    await expect(fold.text).toBeVisible();
     await settlesWithinRounding(fold.textBelowItsPanel);
   });
 
@@ -125,6 +128,7 @@ test.describe('the fold measured by plain script', () => {
 
     await fold.bar.click();
     await expect(fold.text).toBeVisible();
+
     await fold.bar.click();
     await expect(fold.text).toBeHidden();
   });

@@ -5,6 +5,7 @@ import {siteFrame} from './site';
 export const pillSwitch = (page: Page, name: string) => {
   const group = page.getByRole('group', {name, exact: true});
   return {
+    shownName: group.getByText(name, {exact: true}),
     choose: async (pill: string): Promise<void> => {
       await siteFrame(page).hydrated();
       await group.getByText(pill, {exact: true}).click();
