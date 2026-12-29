@@ -125,7 +125,7 @@ describe('the code of the part Move a column', () => {
       ['Tables/choicesAppliedMessage.ts', `${onGitHub}/pages/Demos/Tables/choicesAppliedMessage.ts`],
       ['Tables/columnsMovedMessage.ts', `${onGitHub}/pages/Demos/Tables/columnsMovedMessage.ts`],
       ['Tables/ArrangedColumnsTableBuild.tsx', `${onGitHub}/pages/Demos/Tables/ArrangedColumnsTableBuild.tsx`],
-      ['Frame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/Frame/TableFrame.tsx`],
+      ['TableFrame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/Frame/TableFrame/TableFrame.tsx`],
       ['Tables/useColumnOrder.ts', `${onGitHub}/pages/Demos/Tables/useColumnOrder.ts`],
       ['Tables/landedEntry.ts', `${onGitHub}/pages/Demos/Tables/landedEntry.ts`],
       ['Tables/useOrderTraversed.ts', `${onGitHub}/pages/Demos/Tables/useOrderTraversed.ts`],

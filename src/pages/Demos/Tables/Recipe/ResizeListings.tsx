@@ -43,7 +43,7 @@ import frameResizeSource from '../Frame/Vanilla/table/resize.ts?sample';
 import framePartsPath from '../Frame/Vanilla/table/parts.ts?path';
 import eagerSource from '../Frame/Vanilla/eager.ts?sample';
 import framedSharesSource from '../Frame/Vanilla/framedShares.ts?sample';
-import tableFramePath from '../Frame/TableFrame.tsx?path';
+import tableFramePath from '../Frame/TableFrame/TableFrame.tsx?path';
 
 const awakenSource = {react: stateSource, vanilla: frameHandleSource};
 

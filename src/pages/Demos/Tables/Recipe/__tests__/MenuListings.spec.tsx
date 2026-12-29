@@ -131,7 +131,7 @@ describe('the code of the part Order the rows by a measure', () => {
       ['Tables/historyTraversedMessage.ts', `${onGitHub}/pages/Demos/Tables/historyTraversedMessage.ts`],
       ['Tables/orderedBy.ts', `${onGitHub}/pages/Demos/Tables/orderedBy.ts`],
       ['Tables/OrderedRowsTableBuild.tsx', `${onGitHub}/pages/Demos/Tables/OrderedRowsTableBuild.tsx`],
-      ['Frame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/Frame/TableFrame.tsx`],
+      ['TableFrame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/Frame/TableFrame/TableFrame.tsx`],
       ['Tables/useOrderedBy.ts', `${onGitHub}/pages/Demos/Tables/useOrderedBy.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/Header.css', `${onGitHub}/components/DragSortableTable/Header.css`],

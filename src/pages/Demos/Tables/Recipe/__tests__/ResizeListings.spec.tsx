@@ -116,7 +116,7 @@ describe('the code of the part Widen a column', () => {
       ['Tables/sharesForgottenMessage.ts', `${onGitHub}/pages/Demos/Tables/sharesForgottenMessage.ts`],
       ['Tables/columnShares.ts', `${onGitHub}/pages/Demos/Tables/columnShares.ts`],
       ['Tables/WidenedColumnsTableBuild.tsx', `${onGitHub}/pages/Demos/Tables/WidenedColumnsTableBuild.tsx`],
-      ['Frame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/Frame/TableFrame.tsx`],
+      ['TableFrame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/Frame/TableFrame/TableFrame.tsx`],
       ['Tables/useColumnShares.ts', `${onGitHub}/pages/Demos/Tables/useColumnShares.ts`],
       ['DragSortableTable/Table.css', `${onGitHub}/components/DragSortableTable/Table.css`],
       ['Builds/still-table.css', `${onGitHub}/pages/Demos/Tables/Builds/still-table.css`],
