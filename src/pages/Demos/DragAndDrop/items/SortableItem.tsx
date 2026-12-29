@@ -1,17 +1,21 @@
-import {FC} from 'react';
+import {ComponentProps, DragEventHandler, FC} from 'react';
 import {classes} from '@components';
 import {usePagePaints} from '@page';
 import {dragSort} from '../dragSort';
 import {dragSortChange} from '../dragSortChange';
 import {useDragSort} from '../useDragSort';
 import {useDragSortDispatch} from '../useDragSortDispatch';
-import {ItemProps} from './props';
 import {Grip} from './Grip';
 import {dropTarget} from './dropTarget';
 import './Item.css';
 import '../fading.css';
 
-export const SortableItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) => {
+type Props = Omit<ComponentProps<'li'>, 'onDragOver'> & {
+  item: string;
+  onDragOver?: DragEventHandler<HTMLElement>;
+};
+
+export const SortableItem: FC<Props> = ({item, className, onDragOver, ...li}) => {
   const {held, gripped} = useDragSort();
   const dispatch = useDragSortDispatch();
   const paints = usePagePaints();
