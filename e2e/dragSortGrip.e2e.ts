@@ -14,51 +14,51 @@ test('on the keyboard part, an item pulled by its letter stays, one let go on th
     await list.pressOnItsLetterAndPullOnto('A', 'C');
     await expect.poll(list.atRest).toBe(true);
 
-    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect(list.items).toHaveText(['A', 'B', 'C']);
     await expect.soft(list.heard).toHaveText('nothing yet');
   });
 
   await test.step('let go the moment it crosses', async () => {
     await list.letGoTheMomentItCrosses('A', 'B');
 
-    await expect.soft(list.items).toHaveText(['B', 'A', 'C']);
+    await expect(list.items).toHaveText(['B', 'A', 'C']);
     await expect.soft(list.heard).toHaveText('A moved to 2 of 3');
   });
 
   await test.step('let go in the gap between two items', async () => {
     await expect.poll(list.atRest).toBe(true);
     const carried = await list.carry('B', 'A');
-    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect(list.items).toHaveText(['A', 'B', 'C']);
     await expect.poll(list.atRest).toBe(true);
 
     await carried.letGoInTheGap();
 
-    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect(list.items).toHaveText(['A', 'B', 'C']);
     await expect.soft(list.heard).toHaveText('B moved to 2 of 3');
   });
 
   await test.step('let go away from the list', async () => {
     await expect.poll(list.atRest).toBe(true);
     const carried = await list.carry('A', 'C');
-    await expect.soft(list.items).toHaveText(['B', 'C', 'A']);
+    await expect(list.items).toHaveText(['B', 'C', 'A']);
 
     await carried.letGoAwayFromTheList();
 
-    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect(list.items).toHaveText(['A', 'B', 'C']);
     await expect.soft(list.heard).toHaveText('A went back to 1 of 3');
   });
 
   await test.step('carried back to where it started, then let go away from the list', async () => {
     await expect.poll(list.atRest).toBe(true);
     const carried = await list.carry('A', 'B');
-    await expect.soft(list.heard).toHaveText('A moved to 2 of 3');
+    await expect(list.heard).toHaveText('A moved to 2 of 3');
     await expect.poll(list.atRest).toBe(true);
     await carried.carryBackAcross('B');
-    await expect.soft(list.heard).toHaveText('A moved to 1 of 3');
+    await expect(list.heard).toHaveText('A moved to 1 of 3');
 
     await carried.letGoAwayFromTheList();
 
-    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect(list.items).toHaveText(['A', 'B', 'C']);
     await expect.soft(list.heard).toHaveText('A moved to 1 of 3');
   });
 });
@@ -73,15 +73,23 @@ test('on the keyboard part, a dragged item says where it landed, and the arrow k
   await expect(list.heard).toHaveText('A moved to 3 of 3');
   await expect.poll(list.atRest).toBe(true);
 
-  await list.grip('A').focus();
+  await list.focusTheGripOf('A');
   await page.keyboard.press('ArrowLeft');
   await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
   await expect(list.heard).toHaveText('A moved to 2 of 3');
+  await expect(list.grip('A')).toBeFocused();
   await expect.poll(list.atRest).toBe(true);
 
   await page.keyboard.press('ArrowRight');
   await expect.poll(list.seats).toEqual(['B', 'C', 'A']);
   await expect(list.heard).toHaveText('A moved to 3 of 3');
+  await expect(list.grip('A')).toBeFocused();
+  await expect.poll(list.atRest).toBe(true);
+
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
+  await expect(list.heard).toHaveText('A moved to 2 of 3');
+  await expect(list.grip('A')).toBeFocused();
 });
 
 test('on the keyboard part, an item dropped past its neighbor has carried its name there', async ({page}) => {
