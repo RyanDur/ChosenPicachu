@@ -6,7 +6,7 @@ import {tradesHeldMessage} from './tradesHeldMessage';
 import {tradesAskedMessage} from './tradesAskedMessage';
 import {TheTradesHeld} from './theTradesHeld';
 
-export const TradesHeldByTheFrame: FC<PropsWithChildren> = ({children}) => {
+export const FrameTradesProvider: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
   const {heard, dispatch} = useFramedTableTold();
   const {load} = heard;

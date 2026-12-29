@@ -6,8 +6,8 @@ import {liveTableFrame} from './Builds/LiveTable/Vanilla';
 import {HearsTheFrame, TableFrame, TableFrameSource, FramePending} from './Frame';
 import {TradePath} from './Recipe';
 import {dials} from '../ReaderSettings';
-import {TradesHeldByTheFrame} from './TradesHeldByTheFrame';
-import {TradesHeldByTheStore} from './TradesHeldByTheStore';
+import {FrameTradesProvider} from './FrameTradesProvider';
+import {StoreTradesProvider} from './StoreTradesProvider';
 import {TradesHeldSaid} from './TradesHeldSaid';
 import {TableWindow} from './TableWindow';
 
@@ -19,22 +19,22 @@ const ReactLiveTable: FC = () =>
   </TableSnapshot>;
 
 export const LiveTableBuild: FC = () => dials.world(useControls().world, {
-  react: () => <TradesHeldByTheStore>
+  react: () => <StoreTradesProvider>
     <TradePath/>
     <TableWindow instruction={theTableIsMarked}>
       <ReactLiveTable/>
     </TableWindow>
     <TradesHeldSaid/>
-  </TradesHeldByTheStore>,
+  </StoreTradesProvider>,
   vanilla: () => <TableFrameSource value={liveTableFrame}>
     <HearsTheFrame>
-      <TradesHeldByTheFrame>
+      <FrameTradesProvider>
         <TradePath/>
         <TableWindow instruction={theTableIsMarked}>
           <TableFrame><FramePending><LiveTable/></FramePending></TableFrame>
         </TableWindow>
         <TradesHeldSaid/>
-      </TradesHeldByTheFrame>
+      </FrameTradesProvider>
     </HearsTheFrame>
   </TableFrameSource>
 });
