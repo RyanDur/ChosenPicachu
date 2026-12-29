@@ -1,15 +1,19 @@
 import {FC, PropsWithChildren, ReactNode, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
-import {useHref, useLocation, useNavigate} from 'react-router';
-import {maybe, Maybe, not} from '@ryandur/sand';
+import {Maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {unions} from '@components/unions';
-import {useEnvironment} from '@environment';
-import {Paths} from '@navigation';
-import {storageNews, usePage} from '@page/pageWindow';
+import type {Browser} from './browser';
 import {playerSignIn, type Seat, type TripFailed} from './playerSignIn';
 import {LichessPlayer, PlayerContext} from './playerContext';
 
 type LichessNeeds = {
+  readonly browser: Browser;
+  readonly hearsOfStorage: (tell: () => void) => () => void;
+  readonly lichess: string;
+  readonly returnTo: string;
+  readonly from: string;
+  readonly search: string;
+  readonly goesBackTo: (from?: string) => void;
   readonly onTripFailed: (failed: TripFailed & {readonly isSignedIn: boolean}) => void;
   readonly onSignInEnded: () => void;
 };
@@ -21,14 +25,9 @@ const signedInOnceSettled = (seat: Seat): Maybe<boolean> => unions.someCaseOf(se
 });
 
 export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
-  const page = usePage();
+  const {browser, lichess, returnTo, from, search} = needs;
   const hydrated = useHydration();
-  const {lichessDomain: lichess} = useEnvironment();
-  const returnTo = `${page.origin}${useHref(Paths.games)}`;
-  const {pathname, search, hash} = useLocation();
-  const from = `${pathname}${search}${hash}`;
-  const navigate = useNavigate();
-  const [signIn] = useState(() => playerSignIn(page, tell => storageNews.heardOn(page, tell)));
+  const [signIn] = useState(() => playerSignIn(browser, needs.hearsOfStorage));
   const seat = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
   const signInEnded = useEffectEvent(() => needs.onSignInEnded());
 
@@ -40,7 +39,7 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
 
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
-      void navigate(maybe(back.from).orElse(Paths.games), {replace: true});
+      needs.goesBackTo(back.from);
       back.signedIn.onFailure(tripFailed);
     });
   });
@@ -63,7 +62,7 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
       signedIn: (): ReactNode => not(hydrated) && show({justNow: false})
     }),
     leavesForLichess: keep => signIn.leaves({lichess, returnTo, from, keep})
-      .map(address => page.location.assign(address)),
+      .map(address => browser.location.assign(address)),
     startsComputerGame: asked => signIn.startsComputerGame({...asked, lichess}),
     playsMove: made => signIn.playsMove({...made, lichess}),
     resignsGame: id => signIn.resignsGame({id, lichess}),
@@ -86,8 +85,8 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
     followsPlayer: name => signIn.followsPlayer({lichess, name}),
     signsOut: () => signIn.signsOut(lichess),
     signsOutOfBoth: () => {
-      signIn.signsOutToLeave(lichess).onComplete(() => page.location.assign(`${lichess}/logout`));
+      signIn.signsOutToLeave(lichess).onComplete(() => browser.location.assign(`${lichess}/logout`));
     }
-  }), [from, hydrated, lichess, page, returnTo, seat, signIn]);
+  }), [browser, from, hydrated, lichess, returnTo, seat, signIn]);
   return <PlayerContext.Provider value={lichessPlayer}>{children}</PlayerContext.Provider>;
 };
