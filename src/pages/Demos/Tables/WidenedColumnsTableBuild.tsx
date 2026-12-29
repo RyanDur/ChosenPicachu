@@ -4,11 +4,11 @@ import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {WidenedColumnsTable} from './Builds/WidenedColumnsTable';
 import {widenedColumnsFrame} from './Builds/WidenedColumnsTable/Vanilla';
-import {FrameReady, HearsTheFrame, TableFrameSource, FramePending} from './Frame';
+import {FrameReady, FrameHeardProvider, TableFrameSource, FramePending} from './Frame';
 import {TableFrame} from './Frame/TableFrame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
-import {TheReadersChoices} from './theReadersChoices';
+import {ReaderChoicesContext} from './readerChoicesContext';
 import {useReadersChoices} from './useReadersChoices';
 import {useOrderedBy} from './useOrderedBy';
 import {useRowOrder} from './useRowOrder';
@@ -26,14 +26,14 @@ export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   return <>
     {dials.world(useControls().world, {
       react: () => <WidenedColumnsTable>{children}</WidenedColumnsTable>,
-      vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={widenedColumnsFrame}>
-        <HearsTheFrame>
+      vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={widenedColumnsFrame}>
+        <FrameHeardProvider>
           <TableFrame>
             <FramePending><WidenedColumnsTable>{children}</WidenedColumnsTable></FramePending>
             <FrameReady>{children}</FrameReady>
           </TableFrame>
-        </HearsTheFrame>
-      </TableFrameSource></TheReadersChoices>
+        </FrameHeardProvider>
+      </TableFrameSource></ReaderChoicesContext>
     })}
     <Explainer>
       The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per

@@ -1,11 +1,11 @@
 import {FC} from 'react';
 import {HeldOrderNote} from './HeldOrderNote';
 import {GrabNote} from './GrabNote';
-import {MoveReported} from './MoveReported';
-import './TableTold.css';
+import {MoveReportNote} from './MoveReportNote';
+import './TableNotes.css';
 
 export const MovedRowsNotes: FC = () => <>
   <HeldOrderNote/>
   <GrabNote/>
-  <MoveReported/>
+  <MoveReportNote/>
 </>;

@@ -3,13 +3,13 @@ import {useControls} from '../Controls';
 import {LiveTable, useLiveSnapshot} from './Builds/LiveTable';
 import {TableSnapshot} from './Builds/StillTable';
 import {liveTableFrame} from './Builds/LiveTable/Vanilla';
-import {HearsTheFrame, TableFrameSource, FramePending} from './Frame';
+import {FrameHeardProvider, TableFrameSource, FramePending} from './Frame';
 import {TableFrame} from './Frame/TableFrame';
 import {TradePath} from './Recipe/TradePath';
 import {dials} from '../ReaderSettings';
 import {FrameTradesProvider} from './FrameTradesProvider';
 import {StoreTradesProvider} from './StoreTradesProvider';
-import {TradesHeldSaid} from './TradesHeldSaid';
+import {TradesHeldCount} from './TradesHeldCount';
 import {TableWindow} from './TableWindow';
 
 const theTableIsMarked = 'a number the newest trade raised is green, and one it lowered is orange';
@@ -25,17 +25,17 @@ export const LiveTableBuild: FC = () => dials.world(useControls().world, {
     <TableWindow instruction={theTableIsMarked}>
       <ReactLiveTable/>
     </TableWindow>
-    <TradesHeldSaid/>
+    <TradesHeldCount/>
   </StoreTradesProvider>,
   vanilla: () => <TableFrameSource value={liveTableFrame}>
-    <HearsTheFrame>
+    <FrameHeardProvider>
       <FrameTradesProvider>
         <TradePath/>
         <TableWindow instruction={theTableIsMarked}>
           <TableFrame><FramePending><LiveTable/></FramePending></TableFrame>
         </TableWindow>
-        <TradesHeldSaid/>
+        <TradesHeldCount/>
       </FrameTradesProvider>
-    </HearsTheFrame>
+    </FrameHeardProvider>
   </TableFrameSource>
 });

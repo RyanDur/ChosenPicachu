@@ -1,5 +1,5 @@
 import {useContext} from 'react';
 import {TradesHeld} from './tradesHeld';
-import {TheTradesHeld} from './theTradesHeld';
+import {TradesHeldContext} from './tradesHeldContext';
 
-export const useTradesHeld = (): TradesHeld => useContext(TheTradesHeld);
+export const useTradesHeld = (): TradesHeld => useContext(TradesHeldContext);

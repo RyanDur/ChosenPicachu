@@ -33,18 +33,18 @@ import tableBuildPath from './LiveTableBuild.tsx?path';
 import liveMarketPath from '../LiveMarket.tsx?path';
 import storeTradesProviderPath from './StoreTradesProvider.tsx?path';
 import frameTradesProviderPath from './FrameTradesProvider.tsx?path';
-import theTradesHeldPath from './theTradesHeld.ts?path';
+import tradesHeldContextPath from './tradesHeldContext.ts?path';
 import useTradesHeldPath from './useTradesHeld.ts?path';
 import tradesHeldPath from './tradesHeld.ts?path';
 import tradesHeldMessagePath from './tradesHeldMessage.ts?path';
 import tradesAskedMessagePath from './tradesAskedMessage.ts?path';
 import tableFramePath from './Frame/TableFrame/TableFrame.tsx?path';
-import hearsTheFramePath from './Frame/HearsTheFrame.tsx?path';
+import frameHeardProviderPath from './Frame/FrameHeardProvider.tsx?path';
 import frameHeardChangePath from './Frame/frameHeardChange.ts?path';
 import frameHeardPath from './Frame/frameHeard.ts?path';
 import tableWindowPath from './TableWindow/TableWindow.tsx?path';
 import tableWindowCssPath from './TableWindow/TableWindow.css?path';
-import tradesHeldSaidPath from './TradesHeldSaid.tsx?path';
+import tradesHeldCountPath from './TradesHeldCount.tsx?path';
 import liveTableSource from './Builds/LiveTable/LiveTable.tsx?sample';
 import liveSnapshotSource from './Builds/LiveTable/useLiveSnapshot.ts?sample';
 import liveHtmlPath from './Builds/LiveTable/Vanilla/live-table.html?path';
@@ -268,20 +268,20 @@ const marketCode = [marketActionsSource.path, exchangePath, frameBatchSource.pat
   recentTradesPath, marketSliceSource.path, marketStoreSource.path, heldTradesSource.path, marketReadsSource.path,
   tradeTotalsSource.path, cellsPath, countsPath];
 
-const tradesHeldCode = [theTradesHeldPath, useTradesHeldPath, tradesHeldPath];
+const tradesHeldCode = [tradesHeldContextPath, useTradesHeldPath, tradesHeldPath];
 
 const tradePathCode = [tradePathComponentPath, tradePathSaidPath];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [tableBuildPath, storeTradesProviderPath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
-    ...tradePathCode, tradesHeldSaidPath,
+    ...tradePathCode, tradesHeldCountPath,
     directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveMarketPath, tradingSource.path,
     useExchangeSource.path, marketContextPath, liveSnapshotSource.path, marketReadPath,
     stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
     tradePathCssPath, surfaceCss.path],
   vanilla: [tableBuildPath, frameTradesProviderPath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
-    tableFramePath, hearsTheFramePath, frameHeardChangePath, frameHeardPath, tableWindowPath, ...tradePathCode,
-    tradesHeldSaidPath, liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
+    tableFramePath, frameHeardProviderPath, frameHeardChangePath, frameHeardPath, tableWindowPath, ...tradePathCode,
+    tradesHeldCountPath, liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
     marketRefusalPath, marketTroublePath, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
     tradePathCssPath, surfaceCss.path]
 };
