@@ -77,7 +77,7 @@ describe('the accordions parts panel', () => {
 
     const introduction = explanation.opener(await explanation.part('The measured height'));
     const index = await partsIndex.find();
-    const exhibit = await accordionsTab.measuredByPlainScript();
+    const exhibit = await accordionsTab.measuredByScript();
 
     expect(outOfReadingOrder([index, introduction, exhibit])).toEqual([]);
   });

@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {ExclusiveMeasuredAccordion} from '../ExclusiveMeasuredAccordion';
-import {accordionFolds, foldTextUnder} from '../__test_support/accordionFolds';
+import {accordionFolds, foldTextUnder, regionNamed} from '../__test_support/accordionFolds';
 
 const folds = [{heading: 'Alpha', story: 'the first fold'}, {heading: 'Beta', story: 'the second fold'}];
 
@@ -32,6 +32,20 @@ describe('the measured accordion using a radio group', () => {
 
     expect(accordion.control('Close')).toBeChecked();
     expect(accordion.control('Alpha')).not.toBeChecked();
+  });
+
+  test('should keep one accordion’s fold open when a reader opens a fold of another on the same page', async () => {
+    render(<>
+      <section aria-label="one"><ExclusiveMeasuredAccordion folds={folds}/></section>
+      <section aria-label="other"><ExclusiveMeasuredAccordion folds={folds}/></section>
+    </>);
+    const [one, other] = ['one', 'other'].map(name => accordionFolds('radio', regionNamed(name)));
+    await one.press('Alpha');
+
+    await other.press('Beta');
+
+    expect(one.control('Alpha')).toBeChecked();
+    expect(other.control('Beta')).toBeChecked();
   });
 
   test('should name each fold’s text by its bar in the measured radio build', () => {

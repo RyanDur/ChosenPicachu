@@ -4,17 +4,17 @@ import {useControls} from '../Controls';
 import {Exhibit} from '../Exhibit';
 import {FoldType} from '../ReaderSettings';
 import {carve, Line, lines, Sample, Snippet} from '../Recipe';
+import {Fold} from './accordionProps';
 import {dealtFolds} from './dealtFolds';
 import {ExclusiveMeasuredAccordion} from './ExclusiveMeasuredAccordion';
 import {InclusiveMeasuredAccordion} from './InclusiveMeasuredAccordion';
 import {foldInput} from './foldInput';
 import {RememberedFoldLink} from './RememberedFoldLink';
-import {PlainFold} from './PlainFold';
 import exclusiveMeasuredAccordionSource from './ExclusiveMeasuredAccordion.tsx?sample';
 import inclusiveMeasuredAccordionSource from './InclusiveMeasuredAccordion.tsx?sample';
 import foldRulesSource from './foldRules.ts?sample';
 import panelSource from './MeasuredPanel/MeasuredPanel.tsx?sample';
-import foldSource from './PlainFold/fold.main.ts?sample';
+import plainFoldSource from './plainFoldScript.ts?sample';
 import accordionsCss from './Accordions.css?sample';
 import oldWayMotionCss from './OldWayMotion.css?sample';
 import {AccordionBuild} from './accordionBuild';
@@ -34,21 +34,26 @@ const exhibitNames: Record<FoldType, string> = {
   exclusive: 'Accordion using a radio group and a measured height'
 };
 
+const foldMeasuredByScript: Fold[] = [{
+  heading: 'measured',
+  story: 'This panel is as tall as its text and carries no number: the script sets one only while the panel slides, and takes it away when the slide ends. Narrow the window and the lines wrap and the panel still fits.'
+}];
+
 export const MeasuredHeightPart: FC = () => {
   const {foldType, foldMotion} = useControls();
   const input = foldInput.of(foldType);
   const {Accordion: Measured, sample} = measuredBuilds[foldType];
   return <>
-    <Exhibit name="A fold measured by plain script">
+    <Exhibit name="A fold measured by script">
       <p className="paragraph field">It is one fold, and its text is uncovered from the top down. Press the bar. With
         motion allowed, a script measures the text, and the style sheet slides the panel to that height. A second
         press slides it shut. With less motion asked for, it opens at once.</p>
       <figure>
-        <PlainFold/>
+        <InclusiveMeasuredAccordion className="reveal" folds={foldMeasuredByScript}/>
       </figure>
       <p className="paragraph">
-        <strong className="bold">A fold measured by plain script.</strong> It is a separate page, placed inside this
-        one, so the choices the address carries do not reach it.
+        <strong className="bold">A fold measured by script.</strong> This page draws it with React. The plain script
+        below does the same job without React.
       </p>
     </Exhibit>
     <ol className="runs raised-card padded">
@@ -58,9 +63,9 @@ export const MeasuredHeightPart: FC = () => {
           the panel that height, and the style sheet’s transition moves the panel from 0 to it. Every fold
           moves the same way, short or tall, because the target is the text’s own height. When the motion
           ends, the script takes the number away, and the panel is auto again. A number left in place goes
-          stale: narrow the window, the text wraps onto more lines, and a fixed height cuts it off. The script
-          beside this run is the whole script, with no library.</p>
-        <Snippet label="TS" lines={lines.fromTheExhibit(carve.withoutImports(foldSource))}/>
+          stale: narrow the window, the text wraps onto more lines, and a fixed height cuts it off. The plain
+          script beside this run does the whole job, with no library.</p>
+        <Snippet label="TS" lines={lines.fromTheExhibit(carve.withoutImports(plainFoldSource))}/>
       </li>
       <li className="run">
         <p className="paragraph">The script hands the height to the style sheet as a custom property
@@ -93,10 +98,11 @@ export const MeasuredHeightPart: FC = () => {
       <li className="part-depth">
         <details aria-labelledby="measured-depth">
           <summary id="measured-depth" className="fold-bar bold">How this page builds it</summary>
-          <p className="paragraph">This page builds the same fold in React for its exhibit, and the runs below say what
-            React and state are as they come. What changes is the shape. The plain script listens for the press; the
-            React build redraws the panel from its state, so the measuring runs in two steps React takes before the
-            browser paints: the first pins where the motion starts, and the second sets where it ends.</p>
+          <p className="paragraph">This page builds its measured folds in React, the one at the top of the page and the
+            ones below, and the runs here say what React and state are as they come. What changes from the plain script
+            is the shape. The plain script listens for the press; the React build redraws the panel from its state, so
+            the measuring runs in two steps React takes before the browser paints: the first pins where the motion
+            starts, and the second sets where it ends.</p>
           <Exhibit name={exhibitNames[foldType]}>
             <Measured className={foldMotion} folds={dealtFolds.measured[foldType]}/>
             <p className="paragraph"><strong className="bold">Script:</strong> A few lines measure each fold’s
@@ -174,7 +180,7 @@ export const MeasuredHeightPart: FC = () => {
             </li>
             <li className="run">
               <p className="paragraph">The React build marks the panel <code className="monospaced">sized</code> as
-                the plain one does. While <code className="monospaced">sized</code> is on, the panel’s height
+                the plain script does. While <code className="monospaced">sized</code> is on, the panel’s height
                 reads <code className="monospaced unbroken">--measured-height</code>.</p>
               <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle ~ .info-measured.sized {'))}/>
             </li>
@@ -205,8 +211,14 @@ export const MeasuredHeightPart: FC = () => {
                 pressed radio gets rises from it through the elements around it, which is called bubbling. The list
                 item around the radio handles it by dispatching <code className="monospaced">opened</code> with the bar
                 that names its fold. The accordion’s reducer keeps that one fold open and closes the rest, and each
-                panel reads from the context whether its fold is still the open one.</p>
-              <Snippet label="TS" lines={lines.fromTheExhibit(carve.between(exclusiveMeasuredAccordionSource, '<li className="fold" key={heading} onChange={() => dispatch(', '<MeasuredPanel namedBy={barOf(at)}>'))}/>
+                panel reads from the context whether its fold is still the open one. The radios share one name, which
+                makes them one group. That name comes from <code className="monospaced">useId</code>, a React function
+                that gives an id nothing else on the page has, so a second accordion on the page has a group of its
+                own.</p>
+              <Snippet label="TS" lines={lines.fromTheExhibit([
+                ...carve.between(exclusiveMeasuredAccordionSource, 'const accordionId = useId();', '-radio-label`;'), lines.blank,
+                ...carve.between(exclusiveMeasuredAccordionSource, '<li className="fold" key={heading} onChange={() => dispatch(', '<MeasuredPanel namedBy={barOf(at)}>')
+              ])}/>
             </li>}
           </ol>
         </details>

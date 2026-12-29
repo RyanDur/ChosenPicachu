@@ -121,7 +121,7 @@ tester.run('by-feature', structure.rules['by-feature'], {
 });
 
 const twins = mkdtempSync(join(tmpdir(), 'twins-'));
-['PlainFold.tsx', 'plainFold.ts', 'fold.ts', 'fold.spec.ts'].forEach(name => writeFileSync(join(twins, name), ''));
+['MeasuredPanel.tsx', 'measuredPanel.ts', 'fold.ts', 'fold.spec.ts'].forEach(name => writeFileSync(join(twins, name), ''));
 afterAll(() => rmSync(twins, {recursive: true}));
 
 tester.run('file-name-case', structure.rules['file-name-case'], {
@@ -151,7 +151,7 @@ tester.run('file-name-case', structure.rules['file-name-case'], {
     {name: 'should accept a script in camelCase', code: 'export const customMedia = {};', filename: inTheCheckout('scripts/customMedia.mjs')}
   ],
   invalid: [
-    {name: 'should refuse a module whose name differs from a component’s only by case', code: 'export const plainFold = {};', filename: join(twins, 'plainFold.ts'), errors: 1},
+    {name: 'should refuse a module whose name differs from a component’s only by case', code: 'export const measuredPanel = {};', filename: join(twins, 'measuredPanel.ts'), errors: 1},
     {name: 'should refuse a module in a dashed file', code: 'export const homeListing = {};', filename: inTheCheckout('src/pages/Home/home-listing.ts'), errors: 1},
     {name: 'should refuse a context in a PascalCase file', code: 'export const PageFocus = createContext(true);', filename: inTheCheckout('src/page/PageFocus.ts'), errors: 1},
     {name: 'should refuse a context in a PascalCase .tsx file', code: 'export const PageFocus = createContext(true);', filename: inTheCheckout('src/page/PageFocus.tsx'), errors: 1},

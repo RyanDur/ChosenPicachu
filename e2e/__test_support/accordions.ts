@@ -1,12 +1,12 @@
 import {boxOf} from './box';
 import type {Locator, Page} from '@playwright/test';
 import {pillSwitch} from './pills';
-import {scrolling} from './scrolling';
 import {siteFrame} from './site';
 
-type BuildName = 'the measured checkbox build' | 'the measured radio build' | 'the checkbox build' | 'the radio build' | 'the inclusive details build' | 'the details build';
+type BuildName = 'the fold measured by script' | 'the measured checkbox build' | 'the measured radio build' | 'the checkbox build' | 'the radio build' | 'the inclusive details build' | 'the details build';
 
 const headings: Record<BuildName, string> = {
+  'the fold measured by script': 'A fold measured by script',
   'the measured checkbox build': 'Accordion using checkboxes and a measured height',
   'the measured radio build': 'Accordion using a radio group and a measured height',
   'the checkbox build': 'Accordion using checkboxes and a known height',
@@ -72,6 +72,7 @@ const radioFold = ({page, fold, exhibit, index}: Where): Controls => ({
 });
 
 const foldIn: Record<BuildName, (where: Where) => Controls> = {
+  'the fold measured by script': ({page, fold}) => checkboxFold(page, fold),
   'the measured checkbox build': ({page, fold}) => checkboxFold(page, fold),
   'the measured radio build': where => radioFold(where),
   'the checkbox build': ({page, fold}) => checkboxFold(page, fold),
@@ -89,6 +90,7 @@ const remembersPage = 'demos/accordions/a-box-remembers-the-fold/';
 const platformPage = 'demos/accordions/what-the-platform-gives-now/';
 
 const pageOf: Record<BuildName, string> = {
+  'the fold measured by script': measuredHeightPage,
   'the measured checkbox build': measuredHeightPage,
   'the measured radio build': measuredHeightPage,
   'the checkbox build': remembersPage,
@@ -131,6 +133,11 @@ const tab = (page: Page) => {
       await siteFrame(page).hydrated();
       await howItIsBuilt.click();
     },
+    goToTheFoldMeasuredByScript: async (): Promise<Fold> => {
+      await page.goto(showing('the fold measured by script'));
+      await siteFrame(page).hydrated();
+      return foldOf('the fold measured by script', 0);
+    },
     opensHowItIsBuilt: (): Promise<void> => howItIsBuilt.click(),
     foldOf,
     htmlAloneFold,
@@ -160,40 +167,12 @@ const textBelow = async (around: Locator, inside: Locator): Promise<number> => {
   return inner.y + inner.height - outer.y - outer.height;
 };
 
-const plainFold = (page: Page) => {
-  const frame = page.getByTitle('The fold’s own page');
-  const inside = frame.contentFrame();
-  const bar = inside.getByText('measured', {exact: true});
-  const panel = inside.getByRole('region', {name: 'measured', includeHidden: true});
-  const text = panel.getByRole('paragraph', {includeHidden: true});
-  return {
-    bar,
-    text,
-    couldNotBeAssembled: page.getByRole('alert'),
-    comesByItsLink: async (): Promise<void> => {
-      const attached = page.waitForEvent('frameattached');
-      await tab(page).partLink('The measured height').click();
-      await (await attached).waitForLoadState();
-      await scrolling.twoFramesLater(page);
-    },
-    goTo: async (): Promise<void> => {
-      const filled = page.waitForEvent('framenavigated', moved => moved.url() === 'about:srcdoc');
-      await page.goto(measuredHeightPage);
-      await (await filled).waitForLoadState();
-    },
-    textBelowItsPanel: (): Promise<number> => textBelow(panel, text),
-    textBelowTheFrame: (): Promise<number> => textBelow(frame, text)
-  };
-};
-
 export const accordions = {
-  measuredHeightPage,
   showing,
   nameOn,
   textOf: (fold: Locator): Locator => fold.getByRole('region'),
   boxOn: (fold: Locator): Locator => fold.getByRole('checkbox'),
   tab,
-  plainFold,
   firstRememberedFold,
   rememberedFoldLabels,
   textBelow

@@ -223,7 +223,7 @@ const journeys = Object.fromEntries([
   'valid-describe-callback', 'valid-expect', 'valid-expect-in-promise'
 ].map(rule => [`playwright/${rule}`, 'error']));
 
-const vanilla = ['src/pages/Demos/Tables/Frame/Vanilla/**', 'src/pages/Demos/Accordions/PlainFold/**',
+const vanilla = ['src/pages/Demos/Tables/Frame/Vanilla/**', 'src/pages/Demos/Accordions/plainFoldScript.ts',
   'src/pages/Demos/Tables/Builds/StillTable/Vanilla/**', 'src/pages/Demos/Tables/Builds/LiveTable/Vanilla/**',
   'src/pages/Demos/Tables/Builds/ArrangedColumnsTable/Vanilla/**',
   'src/pages/Demos/Tables/Builds/ArrangedRowsTable/Vanilla/**',
@@ -311,8 +311,8 @@ const linksRestricted = {
 };
 
 const classLookupsWithAReason = [
-  // the plain fold's script is the old way the Accordions tab shows, and the old way finds by class
-  'src/pages/Demos/Accordions/PlainFold/fold.main.ts'
+  // the plain fold's script is the old way the Accordions tab lists, and the old way finds by class
+  'src/pages/Demos/Accordions/plainFoldScript.ts'
 ];
 
 const lookupsWithAReason = [
