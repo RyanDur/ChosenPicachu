@@ -29,7 +29,6 @@ export const galleryPage = (page: Page) => {
   const museumTabs = page.getByRole('navigation', {name: 'museums'}).getByRole('link');
   const wall = page.getByRole('figure');
   const searchField = page.getByRole('combobox', {name: 'Search', exact: true});
-  const museum = page.getByRole('combobox', {name: 'Museum', exact: true});
   const sheet = page.getByRole('group', {name: 'gallery settings'});
   const settingsPanel = page.getByRole('complementary', {name: 'gallery settings'});
   return {
@@ -46,13 +45,7 @@ export const galleryPage = (page: Page) => {
     pageSize: page.getByRole('spinbutton', {name: 'Per page', exact: true}),
     searchInTheHeader: page.getByRole('banner').getByRole('combobox', {name: 'Search', exact: true}),
     pageNumberInThePanel: settingsPanel.getByRole('spinbutton', {name: 'Page', exact: true}),
-    museum,
-    museumLabel: sheet.getByText('Museum', {exact: true}),
-    pageLabel: sheet.getByText('Page', {exact: true}),
-    perPageLabel: sheet.getByText('Per page', {exact: true}),
     settings: page.getByRole('button', {name: /^Gallery settings/}),
-    museumInTheHeader: (name: string): Locator =>
-      page.getByRole('button', {name: /^Gallery settings/}).getByText(name, {exact: true}),
     sheet,
     openSettings: async (): Promise<void> => {
       await siteFrame(page).hydrated();
