@@ -27,6 +27,8 @@ export const SortableItem: FC<Props> = ({item, className, onDragOver, ...li}) =>
       fadedWhileHeld && 'left-behind', className)}
     onDragStart={event => {
       if (event.target === event.currentTarget) {
+        // Safari on a phone ends a drag that carries no data
+        event.dataTransfer.setData('text/plain', item);
         event.dataTransfer.effectAllowed = 'move';
         dispatch(dragSortChange.lifted({item}));
         paints.requestAnimationFrame(() => dispatch(dragSortChange.pictureTaken()));
