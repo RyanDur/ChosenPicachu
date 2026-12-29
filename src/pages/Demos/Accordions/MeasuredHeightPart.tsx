@@ -100,7 +100,7 @@ export const MeasuredHeightPart: FC = () => {
         <details aria-labelledby="measured-depth">
           <summary id="measured-depth" className="fold-bar bold">How this page builds it</summary>
           <p className="paragraph">This page builds its measured folds in React, the one at the top of the page and the
-            ones below, and the runs here say what React and state are as they come. What changes from the plain script
+            ones below, and the runs here say what state is as they come. What changes from the plain script
             is the shape. The plain script listens for the press; the React build redraws the panel from its state, so
             the measuring runs in two steps React takes before the browser paints: the first pins where the motion
             starts, and the second sets where it ends.</p>
