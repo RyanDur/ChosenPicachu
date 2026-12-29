@@ -9,7 +9,7 @@ import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_supp
 import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
 import {clipboards} from '../__test_support/clipboards';
 import {workspacePart} from '../__test_support/workspacePart';
-import {WorkspaceBuiltAheadOfTime} from '../__test_support/WorkspaceBuiltAheadOfTime';
+import {PrerenderedWorkspace} from '../__test_support/PrerenderedWorkspace';
 
 const theWorkspacePage = chartPageAt('the-workspace');
 
@@ -575,13 +575,13 @@ describe('the live charts’ axes', () => {
 
 describe('the workspace before its script runs', () => {
   test('should wait to offer the charts to add', async () => {
-    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
 
     expect(await workspacePart.addButton()).toBeDisabled();
   });
 
   test('should add a chart the reader chooses once the script runs', async () => {
-    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
     await pageAheadOfTime.isTakenOver();
 
     await chartDesk.addChart('Candles');
@@ -590,13 +590,13 @@ describe('the workspace before its script runs', () => {
   });
 
   test('should wait to offer another period', async () => {
-    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
 
     expect(await chartDesk.findPeriodShown('price', 'hour')).toBeDisabled();
   });
 
   test('should show the period the reader chooses once the script runs', async () => {
-    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
     await pageAheadOfTime.isTakenOver();
 
     await chartDesk.choosePeriod('price', 'week');
@@ -605,14 +605,14 @@ describe('the workspace before its script runs', () => {
   });
 
   test('should say the feed is connecting', async () => {
-    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
     await workspacePart.find();
 
     expect(chartDesk.feedStatus()).toHaveTextContent(/^connecting to the live feed…$/);
   });
 
   test('should already show the link to this desk', async () => {
-    render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
+    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
 
     expect(await workspacePart.theDeskLink()).toHaveAccessibleName(theWorkspacePage);
   });

@@ -206,7 +206,7 @@ const CssListing: FC = () => {
   </AnnotatedListing>;
 };
 
-const DrawnByHand: FC = () => {
+const LineDrawingText: FC = () => {
   const {drawing} = useBuckets();
   return <section className="exhibit-telling">
     <p className="paragraph">An svg element is a drawing with its own coordinates. Its <code
@@ -242,7 +242,7 @@ const HandDrawnCharts: FC<PropsWithChildren> = ({children}) => {
   return <ChartDrawings.Provider value={{line: drawing, candles, pressure, pie}}>{children}</ChartDrawings.Provider>;
 };
 
-const BuildingAChart: FC<PropsWithChildren> = ({children}) => {
+const DrawnChartSection: FC<PropsWithChildren> = ({children}) => {
   const {opening, exhibitName, foot} = drawnCharts[useControls().builds];
   return <>
     <PartOpening>
@@ -281,16 +281,16 @@ export const ChartDrawingPart: FC = () => {
         is made.</p>
     </header>
     <PartItself>
-      <BuildingAChart>
+      <DrawnChartSection>
         <HandDrawnCharts>
           {chartKinds.match(builds, {
-            price: () => <DrawnByHand/>,
+            price: () => <LineDrawingText/>,
             candles: () => <DrawnCandles/>,
             pressure: () => <DrawnPressure/>,
             pie: () => <DrawnPie/>
           })}
         </HandDrawnCharts>
-      </BuildingAChart>
+      </DrawnChartSection>
       <PartFoot/>
     </PartItself>
   </ChartPartSection></ThePart>;

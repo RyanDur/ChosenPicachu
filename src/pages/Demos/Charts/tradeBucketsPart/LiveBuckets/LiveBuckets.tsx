@@ -16,7 +16,7 @@ const FeedDrawnCharts: FC<PropsWithChildren> = ({children}) => {
   return <ChartDrawings.Provider value={theBuckets.drawnAfter(arrived)}>{children}</ChartDrawings.Provider>;
 };
 
-const TradesSoFar: FC = () => {
+const TradeCountLine: FC = () => {
   const [{arrived}] = useFeed();
   const {trades, liveBuckets} = theBuckets.countedAfter(arrived);
   return <p className="paragraph bold">{`${trades} trades so far, in ${liveBuckets} live buckets. `
@@ -48,7 +48,7 @@ export const LiveBuckets: FC = () => {
       })}
     </FeedDrawnCharts>
     <BucketsListing/>
-    <TradesSoFar/>
+    <TradeCountLine/>
     <ResultLine label="The CSS:">{chosenChart.pick({
       price: () => cssOfThePriceLine,
       candles: () => cssUnchanged,

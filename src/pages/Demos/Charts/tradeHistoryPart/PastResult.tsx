@@ -18,7 +18,7 @@ const notFetchedSays = (arrived: number, requestWritten: RequestWritten): string
   `${thePast.joined('not-fetched', requestWritten, arrived).liveCount} live candles. Nothing before them has been `
   + 'fetched.';
 
-const WhatTheDrawingShows: FC = () => {
+const PastResultLine: FC = () => {
   const {past, requestWritten} = useControls();
   const [{arrived}] = useFeed();
   return <p className="paragraph bold">{past === 'fetched'
@@ -29,7 +29,7 @@ const WhatTheDrawingShows: FC = () => {
 export const PastResult: FC = () => {
   const pastFetched = useControls().past === 'fetched';
   return <>
-    <WhatTheDrawingShows/>
+    <PastResultLine/>
     <output aria-label="what the drawing shows" className="off-screen">{pastFetched
       ? 'The drawing joins the fetched candles to the live ones.'
       : 'The drawing holds only live candles.'}</output>
