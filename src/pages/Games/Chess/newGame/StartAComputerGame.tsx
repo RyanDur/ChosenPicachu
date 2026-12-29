@@ -1,9 +1,9 @@
 import {FC} from 'react';
-import {useHeldFocus, usePlayer} from './lichess';
+import {useHeldFocus, usePlayer} from '../lichess';
 import {useNewGameClock} from './newGameClock';
 import {SignInToPlay} from './SignInToPlay';
-import {starts, useComputerGame} from './starting';
-import {useNewGame} from './useNewGame';
+import {starts, useComputerGame} from '../starting';
+import {useNewGame} from '../useNewGame';
 import {useTooFastOnline} from './useTooFastOnline';
 
 export const StartAComputerGame: FC = () => {

@@ -3,10 +3,10 @@ import {not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {ClockKind, clocks} from './clock';
+import {ClockKind, clocks} from '../../clock';
 import {EachMoveClock} from './EachMoveClock';
-import {useNewGameClock} from './newGameClock';
-import {useTooFastOnline} from './useTooFastOnline';
+import {useNewGameClock} from '../newGameClock';
+import {useTooFastOnline} from '../useTooFastOnline';
 import {WholeGameClock} from './WholeGameClock';
 import './ClockChoice.css';
 

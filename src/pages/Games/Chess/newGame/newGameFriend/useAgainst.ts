@@ -1,4 +1,4 @@
-import {useNewGame} from '../useNewGame';
+import {useNewGame} from '../../useNewGame';
 import {Against, againstWhom} from './againstWhom';
 import {useNewGameFriend} from './useNewGameFriend';
 

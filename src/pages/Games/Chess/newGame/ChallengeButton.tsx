@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import {useChallenge} from './challenging';
-import {useHeldFocus, usePlayer} from './lichess';
+import {useChallenge} from '../challenging';
+import {useHeldFocus, usePlayer} from '../lichess';
 import {SignInToPlay} from './SignInToPlay';
 import {useTooFastOnline} from './useTooFastOnline';
 

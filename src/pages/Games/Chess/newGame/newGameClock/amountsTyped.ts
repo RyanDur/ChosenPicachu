@@ -1,7 +1,7 @@
 import {has, is, Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
-import {ClockChoices, clockLimits, ClockUnit} from '../clock';
+import {ClockChoices, clockLimits, ClockUnit} from '../../clock';
 
 type LimitOnTime =
   | {readonly type: 'none'}
