@@ -12,6 +12,8 @@ type TooFastOnline = {
 
 const tooFastSaid = 'Too fast for an online game.';
 
+const shortestSaid = counted.of(fastestGame.shortest.amount, fastestGame.shortest.unit);
+
 export const useTooFastOnline = (): TooFastOnline => {
   const against = useAgainst();
   const {clock} = useNewGameClock();
@@ -20,7 +22,7 @@ export const useTooFastOnline = (): TooFastOnline => {
     isTooFast: enough.map(() => true).orElse(false),
     tooFastSaid,
     enoughSaid: enough
-      .map(({amount, unit, secondsAdded}) => `${tooFastSaid} Lichess takes 3 minutes each or more here, ` +
+      .map(({amount, unit, secondsAdded}) => `${tooFastSaid} Lichess takes ${shortestSaid} each or more here, ` +
         `or ${counted.of(amount, unit)} with ${secondsAdded} or more seconds added after each move.`)
       .orElse('')
   };
