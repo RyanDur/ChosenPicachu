@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {useTableTold} from './useTableTold';
-import {rowsTold} from './rowsTold';
+import {rowsTold} from '../../rowsTold';
 import {useRowsTold} from './useRowsTold';
-import {ResultNote} from '../Exhibit';
+import {ResultNote} from '../../../Exhibit';
 import {arrangementLabel} from './arrangementLabel';
 
 export const HeldOrderNote: FC = () =>
