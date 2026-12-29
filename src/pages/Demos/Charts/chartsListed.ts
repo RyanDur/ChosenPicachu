@@ -1,5 +1,5 @@
-import {PartsGroup} from '../../partsListed';
-import {chartsBook} from '../chartsBook';
+import {PartsGroup} from '../partsListed';
+import {chartsBook} from './chartsBook';
 
 export const chartsListed: readonly PartsGroup[] = [
   {

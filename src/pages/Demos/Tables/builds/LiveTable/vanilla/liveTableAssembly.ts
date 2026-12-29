@@ -3,7 +3,7 @@ import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import liveHtml from './live-table.html?raw';
 import liveJs from './live.main.ts?frame';
-import {Sheet, siteSheets} from '../../../../Stage';
+import {Sheet, siteSheets} from '../../../../cascade';
 import {frameScaffold} from '../../../frame';
 import {liveTableFrame} from './liveTableFrame';
 
