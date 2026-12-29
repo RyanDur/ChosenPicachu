@@ -28,7 +28,7 @@ const exhibitName = 'The messages, as they arrive';
 const chartDrawn = chartsBook.drawTheChart;
 
 const TheFeed: FC = () =>
-  <section className="open-a-socket">
+  <section className="trade-socket-part">
     <p className="paragraph">A page usually asks and the server answers, once. We open a <Mdn
       path="Web/API/WebSocket"><code className="monospaced">WebSocket</code></Mdn> to the exchange, a connection the
       server can keep sending on, which <DemoLink

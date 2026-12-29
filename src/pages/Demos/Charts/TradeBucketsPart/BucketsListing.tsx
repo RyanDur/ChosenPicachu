@@ -20,7 +20,7 @@ import lineFigurePath from '../ChartDrawingPart/LineFigure.tsx?path';
 import barPath from '../Bar.tsx?path';
 import pieWedgesPath from '../Pie/PieWedges.tsx?path';
 import {useChosenChart} from './useChosenChart';
-import {MarkupListing} from './MarkupListing';
+import {HtmlListing} from './HtmlListing';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../chartsBook';
 import {maybeTaughtAt} from '../maybeTaught';
@@ -225,7 +225,7 @@ export const BucketsListing: FC = () => {
       pie: () => <PieCut/>
     })}
   </AnnotatedListing>
-  <MarkupListing/>
+  <HtmlListing/>
   {chosenChart.pick({
     price: () =>
       <WorkingCode paths={[candlesSource.path, sparklineSource.path, handDrawnSource.path, lineFigurePath]}/>,
