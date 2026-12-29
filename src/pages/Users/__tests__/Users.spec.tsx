@@ -582,6 +582,21 @@ describe('the users page', () => {
     await waitFor(() => expect(sent()).toMatchObject({work}));
   });
 
+  test('Update sends the backend the birthday and the home address the reader left as they were', async () => {
+    const person = aUser();
+    setupUsersResponse([person]);
+    const sent = setupUserUpdatedResponse(person.id, [person]);
+    render(<TestApp at={openings.at(person.id, 'edit')}/>);
+    await userInformation.showing(person);
+
+    await userInformation.typeInto('Last Name', ' Jr');
+    await userInformation.update();
+
+    await waitFor(() => expect(sent()).toMatchObject({
+      person: {dateOfBirth: person.person.dateOfBirth?.toISOString()}, homeAddress: person.homeAddress
+    }));
+  });
+
   test('an updated user shows their new name in the roster', async () => {
     const user = aUser();
     setupUsersResponse([user]);
