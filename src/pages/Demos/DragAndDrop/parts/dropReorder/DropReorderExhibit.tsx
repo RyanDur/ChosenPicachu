@@ -116,6 +116,9 @@ export const DropReorderExhibit: FC = () => {
       <WorkingCode paths={[dragSortPath]}/>
       <output className="paragraph bold" aria-label="what the drop does">{verdict}</output>
       <output aria-label="how the list treats the drop" className="paragraph">{how}</output>
+      {outcome === 'moves' && <ResultNote label="On an iPhone:">the line with <code
+        className="monospaced">setData</code> also keeps the drag going. Without it, Safari would drop the item as soon
+        as it is lifted.</ResultNote>}
       {outcome === 'moves' && <ResultNote id="when-we-can-read-it" label="When we can read it:">the specification seals
         the payload, the data a drag carries, from the moment the drag starts until the drop. The events in
         between, <code className="monospaced">dragenter</code> when the pointer comes onto an element, <code

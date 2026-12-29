@@ -104,6 +104,21 @@ describe('the drop that moves an item', () => {
       expect(await dropReorderExhibit.resultLine('From the keyboard:')).not.toHaveRole('status');
     });
 
+  test('should say what the line with setData does on an iPhone, when the drop moves the item', async () => {
+    render(<TestApp at={demosAt(dropReorderAt)}/>);
+
+    expect(await dropReorderExhibit.resultLine('On an iPhone:')).toHaveTextContent('On an iPhone: the line with setData ' +
+      'also keeps the drag going. Without it, Safari would drop the item as soon as it is lifted.');
+  });
+
+  test('should say nothing of an iPhone, when the drop is ignored', async () => {
+    render(<TestApp at={demosAt(dropReorderAt, '?demos-the-drop=ignored')}/>);
+
+    await dropReorderExhibit.verdict();
+
+    expect(await dropReorderExhibit.resultLine('On an iPhone:')).not.toBeInTheDocument();
+  });
+
   test('should say when the payload can be read, when the drop moves the item', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
