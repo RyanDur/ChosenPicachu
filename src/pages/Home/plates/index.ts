@@ -1,4 +1,4 @@
-export {thePage, type EventWord, type Region, type SheetRegion, type Spot} from './thePage';
+export {drawnPage, type EventWord, type Region, type SheetRegion, type Spot} from './drawnPage';
 export {MarkupLines} from './MarkupLines';
 export {TurnHead} from './TurnHead';
 export {motions} from './motions';
