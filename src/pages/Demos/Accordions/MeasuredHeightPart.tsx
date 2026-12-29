@@ -52,8 +52,9 @@ export const MeasuredHeightPart: FC = () => {
         <InclusiveMeasuredAccordion className="reveal" folds={foldMeasuredByScript}/>
       </figure>
       <p className="paragraph">
-        <strong className="bold">A fold measured by script.</strong> This page draws it with React. The plain script
-        below does the same job without React.
+        <strong className="bold">A fold measured by script.</strong> This page draws it with React, the library this
+        site’s script is written in. The plain script below does the same job without React. The fold type and fold
+        motion you choose don’t change this fold.
       </p>
     </Exhibit>
     <ol className="runs raised-card padded">
@@ -114,10 +115,10 @@ export const MeasuredHeightPart: FC = () => {
                 whichever is open.</p>
             </li>}
             <li className="run">
-              <p className="paragraph">React, the library this site’s script is written in, keeps which folds are
-                open as the accordion’s state: a value React keeps between draws and draws the page from. The
-                accordion hands that state to every panel inside through a context, and each panel reads from it
-                whether its own fold is open. State is taught in the z-index part <ZIndexPartLink
+              <p className="paragraph">React keeps which folds are open as the accordion’s state: a value React
+                keeps between draws and draws the page from. The accordion hands that state to every panel inside
+                through a context, and each panel reads from it whether its own fold is open. State is taught in the
+                z-index part <ZIndexPartLink
                 part="why-the-popover-wins"/>, and context in <ZIndexPartLink part="lets-build-this-feature"/>.</p>
               <Snippet label="TS" lines={lines.fromTheExhibit([
                 ...sample, lines.blank,
