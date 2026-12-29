@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {usePartStory} from './usePartStory';
-import '../../Tutorials.css';
+import '../../PartPage.css';
 
 export const TraderPreview: FC = () => {
   const headingId = useId();

@@ -17,8 +17,7 @@ import {SocketListing} from './SocketListing';
 import {SocketWorkingCode} from './SocketWorkingCode';
 import {SocketWaysTable} from './SocketWaysTable';
 import {HeldTrades} from './HeldTrades';
-import '../../LittleWindow.css';
-import '../../Tutorials.css';
+import '../../PartPage.css';
 import './TradeSocketPart.css';
 
 const exhibitName = 'The messages, as they arrive';
@@ -53,7 +52,7 @@ export const TradeSocketPart: FC = () =>
     <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.openASocket)}><PartSection>
       <PartBody>
         <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.openASocket].says}</p></PartOpening>
-        <section className="part-demo tutorials"><FeedProvider>
+        <section className="part-demo start-aligned"><FeedProvider>
           <Exhibit name={exhibitName}>
             <FeedSection/>
             <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> A connection that stays open,

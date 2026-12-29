@@ -63,7 +63,7 @@ const partWritings: Record<ZIndexPart, PartWriting> = {
   }
 };
 
-const partWears: Partial<Record<ZIndexPart, string>> = {'lets-build-this-feature': 'tutorials'};
+const partLook: Partial<Record<ZIndexPart, string>> = {'lets-build-this-feature': 'start-aligned'};
 
 export const PartPage: FC = () => useShownPart().whenShown(part => {
   const asNeighbor = (neighbor: ZIndexPart): Neighbor =>
@@ -76,7 +76,7 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
     <PartSection>
       <PartBody>
         <PartOpening>{partWritings[part].introduction}</PartOpening>
-        <section className={classes.of('part-demo', partWears[part])}>{partWritings[part].exhibitAndRuns}</section>
+        <section className={classes.of('part-demo', partLook[part])}>{partWritings[part].exhibitAndRuns}</section>
         <PartFoot/>
       </PartBody>
     </PartSection>

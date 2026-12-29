@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {usePartStory} from './usePartStory';
-import '../../Tutorials.css';
+import '../../PartPage.css';
 import './TablesStories.css';
 
 export const AcceptanceExamples: FC = () => {

@@ -11,7 +11,7 @@ import {LiveTablePart} from '../LiveTablePart';
 import {TablesStories} from '../recipe';
 import {DesignAsk} from '../recipe/DesignAsk';
 import {TraderNeed} from '../recipe/TraderNeed';
-import '../../Tutorials.css';
+import '../../PartPage.css';
 import {useShownTablePart} from './useShownTablePart';
 
 const parts: Record<TablePart, FC> = {
@@ -46,7 +46,7 @@ export const PartPage: FC = () => {
       those needs, and build the story in pieces. After each piece we put the table in front of the trader again.</p>}
     <PartBody>
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
-      <section className="part-demo tutorials">
+      <section className="part-demo start-aligned">
         <Part/>
       </section>
       <PartFoot/>
