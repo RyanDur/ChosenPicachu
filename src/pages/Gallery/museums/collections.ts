@@ -18,7 +18,7 @@ const resources: Record<Museum, ArtResource> = {
 const fromMuseum = <T>(museum: Museum, func: (resource: ArtResource) => Result.Async<T, HTTPError>) =>
   func(resources[museum]);
 
-export const art = {
+export const collections = {
   getAll: ({museum, ...request}: GetAllArt): Result.Async<AllArt, HTTPError> =>
     fromMuseum(museum, resource => resource.allArt(request)),
 

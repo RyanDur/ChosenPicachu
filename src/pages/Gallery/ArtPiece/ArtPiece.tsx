@@ -8,7 +8,7 @@ import {useGallery} from '@pages/Gallery/wall';
 import {opening} from '@pages/Gallery/opening';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {trouble} from '@transport';
-import {art, Art, museumReply} from '@pages/Gallery/museums';
+import {collections, Art, museumReply} from '@pages/Gallery/museums';
 import noImage from '../../../assets/icons/missing-art.svg?url';
 import './Piece.css';
 import '../StandIn.css';
@@ -26,7 +26,7 @@ export const ArtPiece: FC = () => {
 
   useEffect(() => museumReply.ask(
     hydrated
-      ? maybe(id).map(chosen => () => art.get({id: chosen, museum: maybe(museum).orElse(opening.museum)}))
+      ? maybe(id).map(chosen => () => collections.get({id: chosen, museum: maybe(museum).orElse(opening.museum)}))
       : nothing(),
     dispatch,
     error => dispatchBanner(bannerChange.raised(trouble.with('the museum')(error)))

@@ -1,4 +1,4 @@
-export {art} from '@pages/Gallery/museums/art';
+export {collections} from '@pages/Gallery/museums/collections';
 export type {AllArt, Art, Pagination, SearchOptions} from '@pages/Gallery/museums/types';
 export type {MuseumReply} from '@pages/Gallery/museums/reply';
 export {museumReply} from '@pages/Gallery/museums/reply';

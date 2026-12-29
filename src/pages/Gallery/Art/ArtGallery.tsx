@@ -5,7 +5,7 @@ import {useGalleryLinks} from '@pages/Gallery/useGalleryLinks';
 import {empty, maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {trouble} from '@transport';
-import {art as artResource, museumReply} from '@pages/Gallery/museums';
+import {collections, museumReply} from '@pages/Gallery/museums';
 import noImageGallery from '../../../assets/icons/missing-wall.svg?url';
 import './Gallery.css';
 import '../StandIn.css';
@@ -18,7 +18,7 @@ export const ArtGallery: FC = () => {
   const dispatchBanner = useBannerDispatch();
 
   useEffect(() => museumReply.ask(
-    maybe(museum).map(chosen => () => artResource.getAll({page, size, search, museum: chosen})),
+    maybe(museum).map(chosen => () => collections.getAll({page, size, search, museum: chosen})),
     dispatch,
     error => dispatchBanner(bannerChange.raised(trouble.with('the museum')(error)))
   ), [page, search, museum, size, dispatch, dispatchBanner]);
