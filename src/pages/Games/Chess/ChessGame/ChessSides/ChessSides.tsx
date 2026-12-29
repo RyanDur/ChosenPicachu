@@ -8,7 +8,8 @@ import {useChessGame} from '../../game';
 import {SideClock} from './SideClock';
 import {gameSetUp} from '../../gameSetUp';
 import {useMovesCard} from '../../useMovesCard';
-import '../../ChessSides.css';
+import '../../chessStanding.css';
+import './ChessSides.css';
 
 const toMove = 'to move';
 

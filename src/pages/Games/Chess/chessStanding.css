@@ -1,0 +1,4 @@
+.chess-standing,
+.room-for-the-standing::before { padding: var(--hairline) var(--base); }
+
+.chess-standing { flex: none; }

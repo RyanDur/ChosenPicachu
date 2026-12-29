@@ -33,11 +33,6 @@
   text-align: center;
 }
 
-.chess-standing,
-.room-for-the-standing::before { padding: var(--hairline) var(--base); }
-
-.chess-standing { flex: none; }
-
 .names-around-the-board .chess-side { overflow-wrap: anywhere; }
 
 .chess-side-turn {
