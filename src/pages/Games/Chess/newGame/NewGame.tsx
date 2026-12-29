@@ -7,7 +7,7 @@ import {chessPlaces} from '../chessPlaces';
 import {ChallengeButton} from './ChallengeButton';
 import {ClockChoice} from './ClockChoice';
 import {FriendField} from './FriendField';
-import {useListedFriends} from '../friends';
+import {useListedFriends} from '../friends/Context';
 import {KeptWhere} from './KeptWhere';
 import {ColorAsked} from '../lichess';
 import {useNewGameClock} from './newGameClock';
