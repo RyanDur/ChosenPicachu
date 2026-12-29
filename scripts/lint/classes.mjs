@@ -352,7 +352,6 @@ export const classesOver = src => {
         ? join(src, 'components', specifier.slice('@components/'.length))
         : join(directory, specifier)));
 
-  // a drawing made at build time names its sheet in a record: sheet: 'src/…'
   /** @param {string} text */
   const drawnSheetsIn = text =>
     [...text.matchAll(/sheet: 'src\/([^']+\.css)'/g)].map(([, address]) => join(src, address));

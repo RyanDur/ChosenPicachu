@@ -27,7 +27,7 @@ tester.run('class-defined', classes.rules['class-defined'], {
     {name: 'should leave a string constant alone when its name does not end in Look', code: "const heading = 'no-such-word';", filename: fancyField},
     {name: 'should not read a look record\'s keys as classes', code: "const cardLook = {'no-such-word': 'muted-ink'};", filename: fancyField},
     {name: 'should accept a class the frame world imports, in a file inside the frame', code: "cell.classList.add('grabbable');", filename: frameBuild},
-    {name: 'should accept a class a drawing\'s sheet reads, in the file that names the sheet', code: "const drawing = {sheet: 'src/pages/Practice/structure/LandmarkMap/LandmarkMap.css'};\n__htmlClass('landmark-box');", filename: besideTheDrawings}
+    {name: 'should accept a class a drawing\'s sheet reads, in the file that names the sheet', code: "const drawing = {sheet: 'src/pages/Practice/structure/LandmarkMap/LandmarkMap.css'};\nconst partLook = {landmark: 'landmark-box'};", filename: besideTheDrawings}
   ],
   invalid: [
     {name: 'should refuse a class no sheet reads', code: '<p className="no-such-word"/>', filename: fancyField, errors: [unread('no-such-word')]},
