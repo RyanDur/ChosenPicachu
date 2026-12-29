@@ -2,16 +2,16 @@ import {DragEvent, FC} from 'react';
 import {classes} from '@components';
 import {usePagePaints} from '@page';
 import {not, nothing} from '@ryandur/sand';
-import {eventsSent} from './eventsSent';
-import {threeItems} from './threeItems';
-import {useThreeItems} from './threeItemsKept';
-import {useThreeItemsBehavior, whatTheListDoes} from './threeItemsBehavior';
-import {itemSlide} from '../itemSlide';
+import {eventsSent} from '../eventsSent';
+import {threeItems} from '../threeItems';
+import {useThreeItems} from '../threeItemsKept';
+import {useThreeItemsBehavior, whatTheListDoes} from '../threeItemsBehavior';
+import {itemSlide} from '../../itemSlide';
 import {atTheDrop} from './atTheDrop';
 import '@pages/Demos/LittleWindow.css';
-import '../DragExhibit.css';
-import '../fading.css';
-import '../sortable-list.css';
+import '../../DragExhibit.css';
+import '../../fading.css';
+import '../../sortable-list.css';
 
 const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
   const {left, width} = currentTarget.getBoundingClientRect();
