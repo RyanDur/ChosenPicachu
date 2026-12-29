@@ -1,3 +1,3 @@
-import {tableContexts} from './tableContexts';
+import {DragSortableContext} from './dragSortableContext';
 
-export const DragSortableProvider = tableContexts.State.Provider;
+export const DragSortableProvider = DragSortableContext.Provider;

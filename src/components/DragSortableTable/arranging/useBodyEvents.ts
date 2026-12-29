@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {BodyEvents, tableContexts} from './tableContexts';
+import {BodyEvents, BodyEventsContext} from './bodyEventsContext';
 
-export const useBodyEvents = (): BodyEvents => useContext(tableContexts.Body);
+export const useBodyEvents = (): BodyEvents => useContext(BodyEventsContext);
