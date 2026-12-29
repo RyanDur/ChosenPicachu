@@ -319,6 +319,24 @@ describe('a chess game the players come back to with Back', () => {
     expect(await chessGame.nameOf('e5')).toBe('e5, black pawn');
   });
 
+  test('should open as it stood, each of two games in turn, with Back and Forward', async () => {
+    render(<TestApp cameFrom={Paths.home} at={Paths.games} page={freshBrowser().tab()}/>);
+    await chessDashboard.starts();
+    await chessGame.whitePlays();
+    await chessGame.followFromTheMenu('Back to the dashboard');
+    await chessDashboard.starts();
+    await chessGame.press('d2');
+    await chessGame.press('d4');
+
+    await appAddress.back();
+    await appAddress.back();
+    await waitFor(async () => expect(await chessGame.nameOf('e4')).toBe('e4, white pawn'));
+    await appAddress.forward();
+    await appAddress.forward();
+
+    await waitFor(async () => expect(await chessGame.nameOf('d4')).toBe('d4, white pawn'));
+  });
+
   test('should play on in a browser that blocks storage', async () => {
     const page = storageRefused.altogether(freshBrowser().tab());
     openAChessGame(page);
