@@ -3,7 +3,7 @@ import {useNavigate} from 'react-router';
 import {has, Result} from '@ryandur/sand';
 import {useCarriedAddress} from '@navigation/searchParams';
 import {DeclineReason, IncomingChallenge, usePlayer, WhyNotAnswered} from '@components/lichess';
-import {chessPlaces} from '../chessPlaces';
+import {chessPlaces} from '../chessAddress';
 import {WaitingContext} from './waitingContext';
 import {Answer, waiting, WaitingChange} from './waiting';
 

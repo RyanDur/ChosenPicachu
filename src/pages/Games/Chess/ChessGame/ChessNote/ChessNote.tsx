@@ -3,7 +3,7 @@ import {has, not} from '@ryandur/sand';
 import {game} from '@components/chess';
 import {useChessGame} from '../../game';
 import {gameSetUp} from '../../gameSetUp';
-import {useMovesCard} from '../../useMovesCard';
+import {useMovesCard} from '../../chessAddress';
 import './ChessNote.css';
 
 export const ChessNote: FC = () => {

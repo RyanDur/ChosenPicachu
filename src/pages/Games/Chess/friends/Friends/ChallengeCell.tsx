@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {CarriedLink, linkClick} from '@navigation/carriedLink';
-import {chessPlaces} from '../../chessPlaces';
+import {chessPlaces} from '../../chessAddress';
 import {useChallengeOffer} from '../challengeOffer';
 
 type ChallengeCellProps = {readonly friend: string};

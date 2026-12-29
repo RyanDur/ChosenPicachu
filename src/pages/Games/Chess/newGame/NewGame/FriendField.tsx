@@ -5,7 +5,7 @@ import {playersOnLichess, usePlayer} from '@components/lichess';
 import {useChallenge} from '../../challenging';
 import {useListedFriends} from '../../friends/knownFriends';
 import {useAgainst, useNewGameFriend} from '../newGameFriend';
-import {useNewGame} from '../../useNewGame';
+import {useNewGame} from '../../chessAddress';
 
 type FriendFieldProps = {readonly form: string; readonly onEntered: () => void};
 

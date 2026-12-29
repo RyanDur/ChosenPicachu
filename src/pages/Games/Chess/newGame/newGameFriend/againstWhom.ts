@@ -1,5 +1,5 @@
 import {has} from '@ryandur/sand';
-import {PlayerCount} from '../../useNewGame';
+import {PlayerCount} from '../../chessAddress';
 
 export type Against = 'computer' | 'friend' | 'someoneHere';
 

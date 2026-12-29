@@ -6,13 +6,12 @@ import {CarriedLink} from '@navigation/carriedLink';
 import {game, pieces} from '@components/chess';
 import {usePlayer} from '@components/lichess';
 import {useChessGame} from '../../game';
-import {chessPlaces} from '../../chessPlaces';
+import {chessPlaces, useMovesCard} from '../../chessAddress';
 import {closesTheGameMenu} from './closesTheGameMenu';
 import {gameMenuId} from './gameMenuId';
 import {gameSetUp} from '../../gameSetUp';
 import {Chosen, menuChoices, useMenuChoice} from '../menuChoice';
 import {useComputerGame} from '../../starting';
-import {useMovesCard} from '../../useMovesCard';
 import './GameMenu.css';
 
 const toggledTo = matchOn(['open', 'closed']);

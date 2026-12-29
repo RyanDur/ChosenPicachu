@@ -4,7 +4,7 @@ import {ColorAsked} from '@components/lichess';
 import {CarriedLink} from '@navigation/carriedLink';
 import {BoardDiagram} from '../../BoardDiagram';
 import {useChallenge} from '../../challenging';
-import {chessPlaces} from '../../chessPlaces';
+import {chessPlaces, useNewGame} from '../../chessAddress';
 import {ChallengeButton} from './ChallengeButton';
 import {ClockChoice} from './ClockChoice';
 import {FriendField} from './FriendField';
@@ -16,7 +16,6 @@ import {SignInGate} from './SignInGate';
 import {ComputerGameButton} from './ComputerGameButton';
 import {starts, useStart} from '../../starting';
 import {turnedBoard} from '../../turnedBoard';
-import {useNewGame} from '../../useNewGame';
 import {useTooFastOnline} from './useTooFastOnline';
 import './NewGame.css';
 

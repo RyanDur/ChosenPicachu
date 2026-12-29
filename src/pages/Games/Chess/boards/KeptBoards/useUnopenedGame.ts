@@ -4,7 +4,7 @@ import {usePlayer} from '@components/lichess';
 import {Refused, Unanswered, useFollowedGame} from '../../game/followedGame';
 import {useKeptGames} from '../../keptGames';
 import {notKeptSaid} from './notKeptSaid';
-import {useBoardAsked} from '../../useBoardAsked';
+import {useBoardAsked} from '../../chessAddress';
 
 const unreadableSaid = 'That game could not be read.';
 
