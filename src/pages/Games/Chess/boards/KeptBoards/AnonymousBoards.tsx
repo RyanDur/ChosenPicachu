@@ -1,9 +1,9 @@
 import {FC, useId} from 'react';
 import {empty, has} from '@ryandur/sand';
-import {useKeptGames} from '../keptGames';
-import {StillGameProvider} from '../game/stillGame';
+import {useKeptGames} from '../../keptGames';
+import {StillGameProvider} from '../../game/stillGame';
 import {KeptBoard} from './KeptBoard';
-import {openedGame} from '../openedGame';
+import {openedGame} from '../../openedGame';
 
 export const AnonymousBoards: FC = () => {
   const headingId = useId();

@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {ModalOpener} from '@components/Modal';
 import {usePlayer} from '@components/lichess';
-import {signInDialogId} from '../seat';
+import {signInDialogId} from '../../seat';
 import {useUnopenedGame} from './useUnopenedGame';
 
 export const UnopenedGameNote: FC = () => {

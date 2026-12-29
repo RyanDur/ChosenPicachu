@@ -1,6 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {chessDashboard} from '../../__test_support/chessDashboard';
+import {chessDashboard} from '../../../__test_support/chessDashboard';
 
 const named = {name: 'Copy to my boards'};
 

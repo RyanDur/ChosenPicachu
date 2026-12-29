@@ -5,12 +5,12 @@ import {FreshBrowser, freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
 import {TestApp} from '@__test_support/TestApp';
 import {listedGames} from '@components/lichess/__test_support';
-import {chessDashboard} from '../../../__test_support/chessDashboard';
-import {chessReplay} from '../../../ChessGame/MovesCard/__test_support/chessReplay';
-import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
+import {chessDashboard} from '../../../../__test_support/chessDashboard';
+import {chessReplay} from '../../../../ChessGame/MovesCard/__test_support/chessReplay';
+import {newGame} from '../../../../newGame/NewGame/__test_support/newGame';
 import {removalQuestion} from '../__test_support/removalQuestion';
-import {signIn} from '../../../seat/__test_support/signIn';
-import {KeptGame, keptGames} from '../../../keptGames';
+import {signIn} from '../../../../seat/__test_support/signIn';
+import {KeptGame, keptGames} from '../../../../keptGames';
 
 const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
