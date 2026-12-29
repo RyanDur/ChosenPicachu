@@ -1,0 +1,1 @@
+export {RetiredAddressRedirect} from './RetiredAddressRedirect';

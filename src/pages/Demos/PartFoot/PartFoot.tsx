@@ -1,9 +1,9 @@
 import {FC, ReactNode} from 'react';
-import {DemoTopics} from './demoTopics';
-import {demoTab} from './demoTab';
+import {DemoTopics} from '../demoTopics';
+import {demoTab} from '../demoTab';
 import {CarriedLink} from '@navigation/carriedLink';
 import {unions} from '@components/unions';
-import {useThePart} from './useThePart';
+import {useThePart} from '../useThePart';
 import './PartFoot.css';
 
 export type Beside = {type: 'part'; title: string; address: string} | {type: 'tab'; topic: DemoTopics};

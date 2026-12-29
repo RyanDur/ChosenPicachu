@@ -40,7 +40,7 @@ const structure = [
 const ownBreakpoints = {
   'src/pages/Demos/Charts/ChartDesk/ChartDesk.css': ['870px'],
   'src/pages/Demos/Charts/WaysCompared.css': ['17.9em'],
-  'src/pages/Demos/DemoTabs.css': ['47.5em'],
+  'src/pages/Demos/DemoTabs/DemoTabs.css': ['47.5em'],
   'src/pages/Demos/PageWithParts.css': ['12em', '44em', '22em'],
   'src/pages/Demos/NumberedListing.css': ['760px'],
   'src/pages/Demos/Tables/builds/still-table.css': ['700px'],
