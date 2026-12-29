@@ -1,7 +1,7 @@
 import {FC, useEffect} from 'react';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {useControls} from '../Controls';
-import {PageWithParts} from '../PageWithParts';
+import {PartsLayout} from '../PartsLayout';
 import {PileExhibit} from './PileExhibit';
 import {ZIndexIntroduction} from './ZIndexIntroduction';
 import {PartPage} from './PartPage';
@@ -21,7 +21,7 @@ export const Room: FC = () => {
 
   return useShownPart().partOrTab(
     () => <PartPage/>,
-    () => <PageWithParts>
+    () => <PartsLayout>
       <header className="tab-introduction">
         <p className="paragraph">A z-index moves a box in front of the boxes it overlaps, or behind them. A menu
           that should open over a card is the usual reason to reach for one. I wrote this tab for the developer
@@ -29,5 +29,5 @@ export const Room: FC = () => {
       </header>
       <PileExhibit/>
       <ZIndexIntroduction/>
-    </PageWithParts>);
+    </PartsLayout>);
 };

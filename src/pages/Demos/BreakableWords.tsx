@@ -5,6 +5,6 @@ type Props = {
   words: string;
 };
 
-export const BreaksAfter: FC<Props> = ({sign, words}) =>
+export const BreakableWords: FC<Props> = ({sign, words}) =>
   words.split(sign).map((run, place) =>
     <Fragment key={place}>{place > 0 && <>{sign}<wbr/></>}{run}</Fragment>);

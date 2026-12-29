@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren} from 'react';
 import {LineFigure} from './LineFigure';
 import {has} from '@ryandur/sand';
-import {PartItself} from '@pages/Demos/PartItself';
-import {ThePart} from '@pages/Demos/thePart';
+import {PartBody} from '@pages/Demos/PartBody';
+import {CurrentPart} from '@pages/Demos/currentPart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {AnnotatedListing, InkedLines, listingHeadings, PieceNote, WorkingCode} from '../../Recipe';
@@ -262,7 +262,7 @@ const DrawnChartSection: FC<PropsWithChildren> = ({children}) => {
 export const ChartDrawingPart: FC = () => {
   const {builds} = useControls();
   const part = chartsBookPlace.partOf(chartsBook.drawTheChart);
-  return <ThePart value={part}><ChartPartSection>
+  return <CurrentPart value={part}><ChartPartSection>
     <header className="tab-introduction">
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for
         drawings, <code className="monospaced">{'<svg>'}</code>, and the arithmetic that turns a number into a place
@@ -282,7 +282,7 @@ export const ChartDrawingPart: FC = () => {
         that stays open so Coinbase, the exchange where bitcoin is bought and sold, can send each trade the moment it
         is made.</p>
     </header>
-    <PartItself>
+    <PartBody>
       <DrawnChartSection>
         <HandDrawnCharts>
           {chartKinds.match(builds, {
@@ -294,6 +294,6 @@ export const ChartDrawingPart: FC = () => {
         </HandDrawnCharts>
       </DrawnChartSection>
       <PartFoot/>
-    </PartItself>
-  </ChartPartSection></ThePart>;
+    </PartBody>
+  </ChartPartSection></CurrentPart>;
 };

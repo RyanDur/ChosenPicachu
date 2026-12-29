@@ -3,7 +3,7 @@ import {DragSortIntroduction} from './Introduction';
 import {DraggableItemPart} from './DraggableItemPart';
 import {dragSortBook} from './dragSortBook';
 import {draggableItemHeadingId} from './draggableItemHeadingId';
-import {ThePart} from '../thePart';
+import {CurrentPart} from '../currentPart';
 import {PartSection} from '../PartSection';
 import {PartFoot} from '../PartFoot';
 
@@ -17,8 +17,8 @@ const part = {
 };
 
 export const Room: FC = () =>
-  <ThePart value={part}><PartSection>
+  <CurrentPart value={part}><PartSection>
     <DragSortIntroduction/>
     <DraggableItemPart/>
     <PartFoot/>
-  </PartSection></ThePart>;
+  </PartSection></CurrentPart>;

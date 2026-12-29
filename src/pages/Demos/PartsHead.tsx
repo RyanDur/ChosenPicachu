@@ -4,7 +4,7 @@ import {classes, useHydrated} from '@components';
 import {useControls} from './Controls';
 import {PartsCount} from './PartsCount';
 import {partsListId} from './partsListId';
-import './PageWithParts.css';
+import './PartsLayout.css';
 
 export const PartsHead: FC<PropsWithChildren> = ({children}) => {
   const {parts, change} = useControls();

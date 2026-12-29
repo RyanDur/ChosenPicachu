@@ -1,7 +1,7 @@
 import {createContext} from 'react';
 import type {Onward, WayBack} from './PartFoot';
 
-export type Part = {
+export type CurrentPart = {
   readonly heading: string;
   readonly headingId: string;
   readonly place: string;
@@ -9,4 +9,4 @@ export type Part = {
   readonly next: Onward;
 };
 
-export const ThePart = createContext<Part | undefined>(undefined);
+export const CurrentPart = createContext<CurrentPart | undefined>(undefined);

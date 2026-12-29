@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {DemoTopics} from '@pages/Demos';
-import {PageWithParts} from '@pages/Demos/PageWithParts';
+import {PartsLayout} from '@pages/Demos/PartsLayout';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
 import {demoPage, demosAt, partsFold, partsIndex} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
@@ -103,7 +103,7 @@ describe('the tables parts panel', () => {
 
   test('should not hide the parts before the page’s script runs', async () => {
     render(<TestApp at={demosAt(theSlices)}>
-      <PartBuiltAheadOfTime topic={DemoTopics.tables}><PageWithParts/></PartBuiltAheadOfTime>
+      <PartBuiltAheadOfTime topic={DemoTopics.tables}><PartsLayout/></PartBuiltAheadOfTime>
     </TestApp>);
 
     expect(await partsFold.offersHideParts()).toBeDisabled();

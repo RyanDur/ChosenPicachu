@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
-import {PartItself} from '@pages/Demos/PartItself';
-import {ThePart} from '@pages/Demos/thePart';
+import {PartBody} from '@pages/Demos/PartBody';
+import {CurrentPart} from '@pages/Demos/currentPart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {Beside, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
@@ -64,9 +64,9 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
   const onward = bookEnds.onward(DemoTopics.accordions, accordionParts.nextOf(part).map(besidePart));
   const place = `${demoTab.names[DemoTopics.accordions]} · part ${ordinal} of ${accordionParts.inTheBook}`;
   const {introduction, exhibitAndRuns, offersTheFoldDials} = partContents[part];
-  return <ThePart value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>
+  return <CurrentPart value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>
     <PartSection>
-      <PartItself>
+      <PartBody>
         <PartOpening>{introduction}</PartOpening>
         {offersTheFoldDials && <ul>
           <FoldTypeDial/>
@@ -74,7 +74,7 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
         </ul>}
         <section className="part-demo">{exhibitAndRuns}</section>
         <PartFoot/>
-      </PartItself>
+      </PartBody>
     </PartSection>
-  </ThePart>;
+  </CurrentPart>;
 });

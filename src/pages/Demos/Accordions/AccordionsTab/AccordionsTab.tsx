@@ -10,7 +10,7 @@ import exclusiveDetailsSource from '../ExclusiveDetails.tsx?sample';
 import {InclusiveDetails} from '../InclusiveDetails';
 import {ExclusiveDetails} from '../ExclusiveDetails';
 import {accordionParts} from '../partPages';
-import {PageWithParts} from '../../PageWithParts';
+import {PartsLayout} from '../../PartsLayout';
 import {FoldTypeDial} from '../FoldTypeDial';
 import {tabHeadings} from '../tabHeadings';
 import '../../Runs.css';
@@ -55,7 +55,7 @@ const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
 export const AccordionsTab: FC = () => {
   const {foldType} = useControls();
   const {Accordion: HtmlAlone, source: htmlAloneSource, listedLines, notes} = htmlAloneBuilds[foldType];
-  return <PageWithParts>
+  return <PartsLayout>
     <header className="tab-introduction accordions-opening">
       <p className="paragraph">This tab builds an accordion: a list of parts, each with a bar you press to show or hide
         the text under it. This page calls one of them a fold. A web page is written in three languages. HTML says what
@@ -119,5 +119,5 @@ export const AccordionsTab: FC = () => {
         </li>
       </ol>
     </section>
-  </PageWithParts>;
+  </PartsLayout>;
 };

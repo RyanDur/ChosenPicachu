@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren} from 'react';
-import {useThePart} from './useThePart';
+import {useCurrentPart} from './useCurrentPart';
 
 export const PartOpening: FC<PropsWithChildren> = ({children}) => {
-  const {headingId, heading, place} = useThePart();
+  const {headingId, heading, place} = useCurrentPart();
   return <header className="part-opening">
     <hgroup>
       <p className="caption uppercase">{place}</p>

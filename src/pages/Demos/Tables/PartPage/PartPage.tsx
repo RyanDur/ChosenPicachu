@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
-import {PartItself} from '@pages/Demos/PartItself';
-import {ThePart} from '@pages/Demos/thePart';
+import {PartBody} from '@pages/Demos/PartBody';
+import {CurrentPart} from '@pages/Demos/currentPart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
@@ -42,16 +42,17 @@ export const PartPage: FC = () => {
   const Part = parts[part];
   const {previous, next} = tablesBookNeighbors.of(part);
   const place = `${demoTab.names[DemoTopics.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
-  return <ThePart value={{heading: name, headingId: tableParts.headingIdOf(part), place, previous, next}}><PartSection>
+  const headingId = tableParts.headingIdOf(part);
+  return <CurrentPart value={{heading: name, headingId, place, previous, next}}><PartSection>
     {opensTheTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader
       about their day, and they tell us what gets in their way. We find the needs in what they said, write a story from
       those needs, and build the story in pieces. After each piece we put the table in front of the trader again.</p>}
-    <PartItself>
+    <PartBody>
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
       <section className="part-demo tutorials">
         <Part/>
       </section>
       <PartFoot/>
-    </PartItself>
-  </PartSection></ThePart>;
+    </PartBody>
+  </PartSection></CurrentPart>;
 };
