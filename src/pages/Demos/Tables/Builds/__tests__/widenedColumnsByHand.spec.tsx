@@ -31,7 +31,7 @@ const seat = async (): Promise<void> => {
 };
 
 const tradesInThisMinute = async (count: string): Promise<void> =>
-  waitFor(() => expect(aggregations.numbersIn('this minute')[liveTable.columnOrder().indexOf('trades')]).toBe(count));
+  waitFor(() => expect(aggregations.tradesIn('this minute')).toBe(count));
 
 const seatTraded = async (): Promise<Feed> => {
   const feed = await listeningFeed();

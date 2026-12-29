@@ -122,7 +122,7 @@ describe('a column resized by the arrows on its handle', () => {
 
     await aggregations.holdArrowOnHandle('vwap', {repeats: 3});
     broadcast(feed, [tradeFrame(50002, now + 1000)]);
-    await waitFor(() => expect(aggregations.numbersIn('this minute')[1]).toBe('2'));
+    await waitFor(() => expect(aggregations.tradesIn('this minute')).toBe('2'));
 
     expect(aggregations.moveReport()).toBeEmptyDOMElement();
   });

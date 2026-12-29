@@ -3,7 +3,8 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {tradeHistoryAnswers} from '@__test_support/server';
-import {demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {demosAt, feedIsSubscribed, pageFoot} from '@pages/Demos/__test_support';
+import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {aggregations} from '../__test_support';
 
@@ -17,7 +18,7 @@ const mostVolumeFirst = ['this hour', 'session', 'last 15 minutes', 'last 5 minu
 
 const filled = async (): Promise<void> => {
   await aggregations.arrived();
-  await waitFor(() => expect(aggregations.numbersIn('this hour')[1]).toBe('4'));
+  await waitFor(() => expect(aggregations.tradesIn('this hour')).toBe('4'));
 };
 
 describe('the table part 8 builds', () => {
@@ -172,13 +173,17 @@ describe('the ordering of the rows, as the address holds it on the part Order th
   });
 
   test('should keep its ordering, and write nothing, when a row is lifted and let go where it was', async () => {
-    render(<TestApp at={byVolume} cameFrom={theTables}/>);
+    const feed = await listeningFeed();
+    render(<TestApp at={byVolume} cameFrom={theTables} feed={feed}/>);
+    await feedIsSubscribed(feed);
     await filled();
     const hand = aggregations.handOnGrip(1);
 
     await hand.press();
     await hand.letGo();
 
+    broadcast(feed, [tradeFrame(50003, 1700000000000, '0.0001')]);
+    await waitFor(() => expect(aggregations.tradesIn('this hour')).toBe('5'));
     expect(aggregations.header('volume')).toHaveAttribute('aria-sort', 'descending');
     expect(aggregations.lookbacks()).toEqual(mostVolumeFirst);
     await aggregations.sort('trades', 'descending');
