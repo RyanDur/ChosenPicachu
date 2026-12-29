@@ -6,7 +6,7 @@ import {exhibitSamples, labeledLines} from '@pages/Demos/__test_support';
 
 type KindOfItemIs = 'a plain item' | 'draggable';
 
-type ResultLabel = 'What it costs:' | 'What stays the browser’s:';
+type ResultLabel = 'What it costs:' | 'What stays the browser’s:' | 'On an iPhone:';
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A list item that drags'});
 
