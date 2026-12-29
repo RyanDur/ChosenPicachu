@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {hydration} from './hydration';
+import {HydrationContext} from './hydrationContext';
 
-export const useHydrated = (): boolean => useContext(hydration.Taken);
+export const useHydrated = (): boolean => useContext(HydrationContext);

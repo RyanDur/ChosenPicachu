@@ -75,7 +75,7 @@ tester.run('no-forwarded-props', components.rules['no-forwarded-props'], {
     {name: 'should accept a handler handed to the component that fires it', code: 'const UserMenu = ({onRemoved}) => <Item onClick={onRemoved}/>;'},
     {name: 'should accept a prop given to an element', code: 'const Field = ({shown}) => <output value={shown}/>;'},
     {name: 'should leave a lower-case function that returns JSX to rendered-as-jsx', code: 'const rowOf = ({groups}) => <Row groups={groups}/>;'},
-    {name: 'should accept a value given to the context that will hold it', code: 'const Frame = ({pageUnknown, children}) => <PageUnknown.Provider value={pageUnknown}>{children}</PageUnknown.Provider>;'},
+    {name: 'should accept a value given to the context that will hold it', code: 'const Frame = ({pageUnknown, children}) => <UnknownPageContext.Provider value={pageUnknown}>{children}</UnknownPageContext.Provider>;'},
     {name: 'should accept a value given to a provider component', code: 'const SiteProviders = ({environment, children}) => <EnvironmentProvider environment={environment}>{children}</EnvironmentProvider>;'},
     {name: 'should accept a value handed to the control inside', code: 'const Dial = ({value}) => <Pill value={value}/>;'},
     {name: 'should accept open handed to the fold inside', code: 'const Story = ({open}) => <Fold open={open}/>;'},

@@ -1,7 +1,7 @@
-import {FocusEvent, useContext} from 'react';
+import {FocusEvent} from 'react';
 import {not} from '@ryandur/sand';
 import {usePageFocus} from '@page';
-import {SettingsAreLeaving} from './settingsAreLeaving';
+import {useSettingsExit} from './useSettingsExit';
 
 type Sent = (send: (field: HTMLInputElement) => void) => (event: FocusEvent<HTMLInputElement>) => void;
 
@@ -9,7 +9,7 @@ type Sent = (send: (field: HTMLInputElement) => void) => (event: FocusEvent<HTML
 // the settings hide on Back or past a phone, which give the focus back to their button
 export const useLeftForThePage = (): Sent => {
   const pageHasFocus = usePageFocus();
-  const leaving = useContext(SettingsAreLeaving);
+  const leaving = useSettingsExit();
   return send => event => {
     if (pageHasFocus() && not(leaving)) send(event.currentTarget);
   };

@@ -14,7 +14,7 @@ import {
   useState
 } from 'react';
 import {Outlet, Route, RouteObject, RouterProvider, createMemoryRouter, createRoutesFromElements, matchRoutes, useLocation, useNavigate} from 'react-router';
-import {arrival, ArrivalDrawn} from '@navigation/arrival';
+import {arrival, ArrivalContext} from '@navigation/arrival';
 import {SettledAt, settledIn} from '@navigation/settled';
 import {PageFocusContext, PagePaintsContext} from '@page';
 import {PageContext} from '@page/thePage';
@@ -108,7 +108,7 @@ export const TestApp: FC<Props> = ({
       <SiteProviders environment={Object.defineProperties(
         {...environment, ...(has(feed) ? {tradeFeed: feed.url} : {})},
         Object.getOwnPropertyDescriptors(overrides))}>
-        <ArrivalDrawn.Provider value={arrived.drawn}>
+        <ArrivalContext.Provider value={arrived}>
           <PageFocusContext.Provider value={pageHasFocus}>
             <PagePaintsContext.Provider value={window}>
               <PageContext.Provider value={page}>
@@ -118,7 +118,7 @@ export const TestApp: FC<Props> = ({
               </PageContext.Provider>
             </PagePaintsContext.Provider>
           </PageFocusContext.Provider>
-        </ArrivalDrawn.Provider>
+        </ArrivalContext.Provider>
       </SiteProviders>
     </StrictMode>
   </Reported.Provider>;

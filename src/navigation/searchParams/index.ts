@@ -8,5 +8,6 @@ export {places, type Place} from './places';
 export {placesKept} from './placesKept';
 export {usePlaceLeftIn} from './usePlaceLeftIn';
 export {useRenamedAddress} from './useRenamedAddress';
-export {renamedNames} from './renamedNames';
+export {RenamedNamesContext} from './renamedNamesContext';
+export {useRenamedNames} from './useRenamedNames';
 export type {CarriedAddress} from './useCarriedAddress';
