@@ -1,7 +1,7 @@
 import {useEffect, useEffectEvent, useReducer} from 'react';
 import {NavigationType, useLocation, useNavigation, useNavigationType} from 'react-router';
 import {maybe, Maybe, not} from '@ryandur/sand';
-import {useSettledAt} from '@navigation/settled';
+import {useSettledCheck} from '@navigation/settled';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Game, GoneBack} from '../model';
 import {chessPlaces} from '../chessPlaces';
@@ -28,7 +28,7 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
   const {'games-move': asked, keep, without} = useDecodedSearchParams(chessPlaces.moveParam);
   const location = useLocation();
   const {key} = location;
-  const settledAt = useSettledAt();
+  const settledAt = useSettledCheck();
   const cameBy = useNavigationType();
   const idle = useNavigation().state === 'idle';
   const last = moves.length;

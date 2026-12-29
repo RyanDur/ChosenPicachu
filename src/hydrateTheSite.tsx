@@ -3,7 +3,7 @@ import {createRoot, hydrateRoot} from 'react-dom/client';
 import {DataRouter, NavigationType, RouterProvider} from 'react-router';
 import {actions, reducers} from '@components/store';
 import {Arrival, arrival, ArrivalContext} from '@navigation/arrival';
-import {SettledAt, settledIn} from '@navigation/settled';
+import {SettledCheckContext, settledIn} from '@navigation/settled';
 import {LastMoveContext, PageFocusContext, PagePaintsContext} from '@page';
 import {PageContext} from '@page/thePage';
 import {Site} from './Site';
@@ -31,11 +31,11 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
     <PageFocusContext.Provider value={pageHasFocus}>
       <PagePaintsContext.Provider value={window}>
         <PageContext.Provider value={window}>
-          <SettledAt.Provider value={settledAt}>
+          <SettledCheckContext.Provider value={settledAt}>
             {/* every update a live feed sends throws away a move drawn in a transition,
               so a busy page could hold the old one for seconds */}
             <RouterProvider router={router} useTransitions={false} onError={logError}/>
-          </SettledAt.Provider>
+          </SettledCheckContext.Provider>
         </PageContext.Provider>
       </PagePaintsContext.Provider>
     </PageFocusContext.Provider>

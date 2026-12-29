@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useReducer} from 'react';
 import {NavigationType, useLocation, useNavigationType} from 'react-router';
 import {maybe} from '@ryandur/sand';
-import {useSettledAt} from '@navigation/settled';
+import {useSettledCheck} from '@navigation/settled';
 import {ClockChoices, clockInTheAddress, useClockChosen} from '../../clock';
 import {useWrittenOnceStill} from '../../useWrittenOnceStill';
 import {amountsTyped} from './amountsTyped';
@@ -12,7 +12,7 @@ export const NewGameClockProvider: FC<PropsWithChildren> = ({children}) => {
   const location = useLocation();
   const {key: visit} = location;
   const replaced = useNavigationType() === NavigationType.Replace;
-  const settledAt = useSettledAt();
+  const settledAt = useSettledCheck();
   const [amounts, dispatch] = useReducer(amountsTyped.reduce, visit, amountsTyped.initial);
   if (amounts.visit !== visit) dispatch(amountsTyped.addressChanged({visit, shown, replaced}));
   const {unwritten} = amounts;

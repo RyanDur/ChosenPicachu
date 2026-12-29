@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useReducer} from 'react';
 import {useLocation} from 'react-router';
 import {maybe} from '@ryandur/sand';
-import {useSettledAt} from '@navigation/settled';
+import {useSettledCheck} from '@navigation/settled';
 import {useNewGame} from '../../useNewGame';
 import {useWrittenOnceStill} from '../../useWrittenOnceStill';
 import {friendTyped} from './friendTyped';
@@ -11,7 +11,7 @@ export const NewGameFriendProvider: FC<PropsWithChildren> = ({children}) => {
   const {friend: written, forFriend} = useNewGame();
   const location = useLocation();
   const {key: visit} = location;
-  const settledAt = useSettledAt();
+  const settledAt = useSettledCheck();
   const [typed, dispatch] = useReducer(friendTyped.reduce, visit, friendTyped.initial);
   if (typed.visit !== visit) dispatch(friendTyped.addressChanged({visit, written}));
   const {unwritten} = typed;

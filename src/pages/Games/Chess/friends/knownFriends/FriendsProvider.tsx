@@ -3,7 +3,7 @@ import {useLocation} from 'react-router';
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {useSettledAt} from '@navigation/settled';
+import {useSettledCheck} from '@navigation/settled';
 import {useIsPhone} from '@page/thePage';
 import {asked} from '../../asked';
 import {chessPlaces} from '../../chessPlaces';
@@ -52,7 +52,7 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const mayAskForTheList = hydrated && mayRead && (isShown || players === '2');
   const location = useLocation();
   const {key: visit} = location;
-  const settledAt = useSettledAt();
+  const settledAt = useSettledCheck();
   const {searchField} = known;
   if (searchField.visit !== visit) tells(friendsKnown.addressChanged({visit, written}));
   const {unwritten} = searchField;
