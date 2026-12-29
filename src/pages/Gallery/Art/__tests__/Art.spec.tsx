@@ -1,6 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
 import {GalleryProviders} from '@pages/Gallery/GalleryProviders';
-import {anyRequestFailsToConnect} from '@__test_support/server';
+import {anyRequestFailsToConnect, requestsAnswered} from '@__test_support/server';
 import {environment} from '@transport';
 import {render, waitFor} from '@testing-library/react';
 import {ArtGallery} from '@pages/Gallery/Art';
@@ -9,7 +9,7 @@ import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {test} from 'vitest';
 import {Paths} from '@navigation';
 import {site} from '@pages/__test_support';
-import {heldAICAllArtResponse, requestsAnswered, setupAICAllArtResponse} from '@pages/Gallery/__test_support';
+import {heldAICAllArtResponse, setupAICAllArtResponse} from '@pages/Gallery/__test_support';
 import {artGallery} from '@pages/Gallery/Art/__test_support';
 
 describe('The gallery.', () => {

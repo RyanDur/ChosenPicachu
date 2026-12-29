@@ -1,5 +1,7 @@
 import {setupServer} from 'msw/node';
 import {delay, http, HttpResponse, ws} from 'msw';
+import {maybe} from '@ryandur/sand';
+import {onTestFinished} from 'vitest';
 import {environment} from '@transport';
 
 export const FEED = 'wss://feed.test';
@@ -46,3 +48,20 @@ export const tradeHistoryRefuses = (status = 500) =>
 
 export const tradeHistoryUnreachable = () =>
   server.use(http.get(tradeHistory, () => HttpResponse.error()));
+
+type Picked = (request: URL) => string | null;
+
+const notedOn = (moment: 'request:start' | 'response:mocked') => (picked: Picked): readonly string[] => {
+  const notes: string[] = [];
+  const note = ({request}: {request: Request}): void => {
+    maybe(picked(new URL(request.url))).map(pick => notes.push(pick));
+  };
+  server.events.on(moment, note);
+  onTestFinished(() => {
+    server.events.removeListener(moment, note);
+  });
+  return notes;
+};
+
+export const requestsAsked = notedOn('request:start');
+export const requestsAnswered = notedOn('response:mocked');
