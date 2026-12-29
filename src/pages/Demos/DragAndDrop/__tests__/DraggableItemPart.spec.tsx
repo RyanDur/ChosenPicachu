@@ -15,14 +15,14 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
   test('should be listed under what the browser already does', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItemPart.partsIn('What the browser already does'))
+    expect(await draggableItemPart.listed('What the browser already does'))
       .toEqual(['A list item that drags', 'Where it may land', 'The order changes']);
   });
 
   test('should list making room, the item left behind and sliding the neighbors under what we build on it', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItemPart.partsIn('What we build on it'))
+    expect(await draggableItemPart.listed('What we build on it'))
       .toEqual([
         'Making room: as we hover, or on the drop',
         'The item left behind: keep it or hide it',
@@ -33,14 +33,14 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
   test('should list the same moves from the keyboard under the keyboard', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItemPart.partsIn('The keyboard')).toEqual(['The same moves from the keyboard']);
+    expect(await draggableItemPart.listed('The keyboard')).toEqual(['The same moves from the keyboard']);
   });
 
   test('should open at the top of its page, with the reader’s dials kept, when followed from the parts listed',
     async () => {
       render(<TestApp at={`${demosAt('drag-and-drop', '?demos-parts=hidden')}#a-list-item-that-drags-heading`}/>);
 
-      await draggableItemPart.openPart('What the browser already does', 'A list item that drags');
+      await draggableItemPart.open('What the browser already does', 'A list item that drags');
 
       expect(appAddress.shown()).toBe(demosAt('drag-and-drop', '?demos-parts=hidden'));
       expect(appAddress.fragment()).toBe('');
@@ -108,7 +108,7 @@ describe('the item that lifts', () => {
   test('should keep a plain item in the address, so a copied link opens the same way', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    await draggableItemPart.eachItemIs('a plain item');
+    await draggableItemPart.eachIs('a plain item');
 
     expect(appAddress.search()).toHaveTextContent('?demos-each-item=plain');
   });
@@ -137,7 +137,7 @@ describe('the item that lifts', () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
     const whenDraggable = (await draggableItemPart.how()).textContent;
 
-    await draggableItemPart.eachItemIs('a plain item');
+    await draggableItemPart.eachIs('a plain item');
 
     expect((await draggableItemPart.how()).textContent).not.toBe(whenDraggable);
   });
