@@ -40,6 +40,12 @@ test('a reader builds a desk of charts, copies its link, and whoever opens the l
     await expect(charts.verdict).toHaveText('3 charts on the desk: Candles, Pie, Price line.');
   });
 
+  await test.step('removes one of the charts', async () => {
+    await charts.removes('Pie');
+
+    await expect(charts.verdict).toHaveText('2 charts on the desk: Candles, Price line.');
+  });
+
   await test.step('copies the link, which opens the same desk on the same period', async () => {
     await charts.copyLink.click();
     await expect(charts.copyOutcome('link copied')).toBeVisible();
@@ -47,7 +53,7 @@ test('a reader builds a desk of charts, copies its link, and whoever opens the l
     await opened.goto(await clipboard.pasted(context));
     await siteFrame(opened).hydrated();
 
-    await expect(chartsPage(opened).verdict).toHaveText('3 charts on the desk: Candles, Pie, Price line.');
+    await expect(chartsPage(opened).verdict).toHaveText('2 charts on the desk: Candles, Price line.');
     await expect(chartsPage(opened).periodShown('price', 'week')).toBeVisible();
   });
 });

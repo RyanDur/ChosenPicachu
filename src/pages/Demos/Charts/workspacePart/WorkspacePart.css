@@ -9,8 +9,21 @@
   display: inline-block;
 }
 
+.desk-window {
+  container: desk-window / inline-size;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .desk-window > .little-view {
   display: grid;
   gap: var(--base-x-2);
   padding: var(--base-x-2);
+
+  .paragraph {
+    overflow-wrap: anywhere;
+  }
+
+  @container desk-window (width < 18rem) {
+    padding: var(--base);
+  }
 }
