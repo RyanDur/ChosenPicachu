@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {listingHeadings} from '@pages/Demos/Recipe';
-import {connectionChoice} from '../../TradeSocketPart/__test_support/connectionChoice';
+import {connectionChoice} from '../../tradeSocketPart/__test_support/connectionChoice';
 import {labeledLines} from '@pages/Demos/__test_support';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The past, then the live trades'});

@@ -3,12 +3,12 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
 import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
-import {ChartDrawingPart} from '@pages/Demos/Charts/ChartDrawingPart';
+import {ChartDrawingPart} from '@pages/Demos/Charts/chartDrawingPart';
 import {DemoTopics} from '@pages/Demos';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
 import {chartDial} from '../../../Controls/__test_support/chartDial';
 import {chartDrawingPart} from '../__test_support/chartDrawingPart';
-import {workspacePart} from '../../WorkspacePart/__test_support/workspacePart';
+import {workspacePart} from '../../workspacePart/__test_support/workspacePart';
 import {Paths, repository} from '@navigation';
 
 const chartDrawingPage = demosAt('charts');
@@ -161,8 +161,8 @@ describe('the drawing’s listings', () => {
     render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.workingCode()).toEqual([
-      ['ChartDrawingPart/handDrawn.ts', repository.file('src/pages/Demos/Charts/ChartDrawingPart/handDrawn.ts')],
-      ['ChartDrawingPart/printed.ts', repository.file('src/pages/Demos/Charts/ChartDrawingPart/printed.ts')],
+      ['Charts/chartDrawingPart/handDrawn.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/handDrawn.ts')],
+      ['Charts/chartDrawingPart/printed.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/printed.ts')],
       ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')]
     ]);
   });

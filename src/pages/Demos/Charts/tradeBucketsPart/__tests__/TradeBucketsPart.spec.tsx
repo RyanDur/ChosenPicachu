@@ -419,8 +419,8 @@ describe('the working code', () => {
     expect(await tradeBucketsPart.workingCode()).toEqual([
       candles,
       ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')],
-      ['ChartDrawingPart/handDrawn.ts', repository.file('src/pages/Demos/Charts/ChartDrawingPart/handDrawn.ts')],
-      ['ChartDrawingPart/LineFigure.tsx', repository.file('src/pages/Demos/Charts/ChartDrawingPart/LineFigure.tsx')]
+      ['Charts/chartDrawingPart/handDrawn.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/handDrawn.ts')],
+      ['Charts/chartDrawingPart/LineFigure.tsx', repository.file('src/pages/Demos/Charts/chartDrawingPart/LineFigure.tsx')]
     ]);
   });
 

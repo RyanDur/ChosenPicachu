@@ -6,7 +6,7 @@ import {chartPageAt, demoPage, demosAt, partsIndex} from '@pages/Demos/__test_su
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
 import {chartDesk} from '../ChartDesk/__test_support/chartDesk';
-import {chartDrawingPart} from '../ChartDrawingPart/__test_support/chartDrawingPart';
+import {chartDrawingPart} from '../chartDrawingPart/__test_support/chartDrawingPart';
 import {chartsBook} from '@pages/Demos/Charts';
 
 describe('the charts parts list', () => {

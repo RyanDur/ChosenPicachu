@@ -1,9 +1,9 @@
 import {FC, ReactElement} from 'react';
-import {ChartDrawingPart} from './ChartDrawingPart';
-import {TradeSocketPart} from './TradeSocketPart';
-import {TradeHistoryPart} from './TradeHistoryPart';
-import {TradeBucketsPart} from './TradeBucketsPart';
-import {WorkspacePart} from './WorkspacePart';
+import {ChartDrawingPart} from './chartDrawingPart';
+import {TradeSocketPart} from './tradeSocketPart';
+import {TradeHistoryPart} from './tradeHistoryPart';
+import {TradeBucketsPart} from './tradeBucketsPart';
+import {WorkspacePart} from './workspacePart';
 import {ChartPage, chartsBook} from './chartsBook';
 import {useShownPart} from './useShownPart';
 

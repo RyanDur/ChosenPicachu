@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {AnnotatedListing, carve, InkedLines, PieceNote} from '../../Recipe';
-import lineFigureSource from '../ChartDrawingPart/LineFigure.tsx?sample';
+import lineFigureSource from '../chartDrawingPart/LineFigure.tsx?sample';
 import barSource from '../Bar.tsx?sample';
 import pieWedgesSource from '../Pie/PieWedges.tsx?sample';
 import {useChosenChart} from './useChosenChart';

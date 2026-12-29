@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {ResultNote} from '../../Exhibit';
-import {useFeed} from '../TradeSocketPart';
+import {useFeed} from '../tradeSocketPart';
 import {RequestWritten} from '../../ReaderSettings';
 import {thePast} from './thePast';
 

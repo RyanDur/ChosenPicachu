@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
-import {ConnectionChoice, useFeed} from '../TradeSocketPart';
-import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../ChartDrawingPart';
+import {ConnectionChoice, useFeed} from '../tradeSocketPart';
+import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../chartDrawingPart';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {ResultLine, ResultNote} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../chartsBook';
