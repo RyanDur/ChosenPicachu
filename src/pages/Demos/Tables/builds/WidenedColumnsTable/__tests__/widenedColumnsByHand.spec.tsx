@@ -4,7 +4,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {Column} from '@components/DragSortableTable';
-import {DragSortable, useDragSortable} from '@components/DragSortableTable/arranging';
+import {DragSortableProvider, useDragSortable} from '@components/DragSortableTable/arranging';
 import {feedIsSubscribed, broadcast, Feed, listeningFeed, tradeFrameWith} from '@components/market/__test_support';
 import {tabbing} from '@__test_support/tabbing';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
@@ -51,11 +51,11 @@ const aCheapTradeArrives = async (feed: Feed): Promise<void> => {
 describe('a header the table does not know', () => {
   test('stands on its own and wears its own name', () => {
     const Page: FC = () =>
-      <DragSortable value={useDragSortable([{name: 'lookback', data: {label: 'lookback'}}], [])}>
+      <DragSortableProvider value={useDragSortable([{name: 'lookback', data: {label: 'lookback'}}], [])}>
         <table>
           <thead><tr><Column column="ghost"/></tr></thead>
         </table>
-      </DragSortable>;
+      </DragSortableProvider>;
     render(<Page/>);
 
     expect(widenedColumnsTable.header('ghost')).toBeVisible();

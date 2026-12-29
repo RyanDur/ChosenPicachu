@@ -1,7 +1,7 @@
 import {FC, useReducer} from 'react';
 import {Body, Column, Headers, Row, Table} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
-import {DragSortable, useDragSortable} from '@components/DragSortableTable/arranging';
+import {DragSortableProvider, useDragSortable} from '@components/DragSortableTable/arranging';
 import {arrangements, tableReads, tableReports} from '@components/DragSortableTable/model';
 
 const columns = [{name: 'name', data: {label: 'name'}}];
@@ -10,7 +10,7 @@ export const ArrangedTable: FC<{rows: readonly string[]}> = ({rows}) => {
   const [arrangement, dispatch] = useReducer(arrangements.reducer, arrangements.of(['name'], rows));
   const standing = arrangements.reducer(arrangement, arrangements.arrived({keys: rows})).rows;
   const sortable = useDragSortable(columns, standing.map(key => ({key, values: {}})));
-  return <DragSortable value={sortable}>
+  return <DragSortableProvider value={sortable}>
     <Table>
       <thead>
         <Headers><Column column="name"/></Headers>
@@ -20,5 +20,5 @@ export const ArrangedTable: FC<{rows: readonly string[]}> = ({rows}) => {
       </Body>
     </Table>
     <output aria-label="move report">{tableReports.spoken(tableReads.report(sortable))}</output>
-  </DragSortable>;
+  </DragSortableProvider>;
 };

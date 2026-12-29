@@ -1,4 +1,4 @@
-export {DragSortable} from './dragSortable';
+export {DragSortableProvider} from './dragSortableProvider';
 export {tableContexts} from './tableContexts';
 export type {
   BodyEvents, ColumnLanded, ColumnMoved, HeaderEvents, RowCarriedHome, RowLanded, RowMoved, Sorted
