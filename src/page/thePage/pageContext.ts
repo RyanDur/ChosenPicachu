@@ -27,4 +27,4 @@ export type Page = Pick<Window, 'dispatchEvent' | 'origin'> & {
   readonly crypto: Pick<Crypto, 'getRandomValues'> & {readonly subtle?: Pick<SubtleCrypto, 'digest'>};
 };
 
-export const ThePage = createContext<Page>(emptyPage);
+export const PageContext = createContext<Page>(emptyPage);

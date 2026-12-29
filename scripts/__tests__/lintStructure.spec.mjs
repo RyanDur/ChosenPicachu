@@ -91,7 +91,7 @@ tester.run('no-shell-in-a-domain', structure.rules['no-shell-in-a-domain'], {
     {name: 'should refuse a domain that imports a file at the root of src', code: "import {SiteProviders} from '../../SiteProviders';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain that reaches the page by a relative path', code: "import {usePagePaints} from '../../page';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain’s own code that imports the site’s test support', code: "import {server} from '@__test_support/server';", filename: aComponent, errors: reachesTheShell},
-    {name: 'should refuse a domain’s spec that imports the page', code: "import {PagePaints} from '@page';", filename: aComponentSpec, errors: reachesTheShell}
+    {name: 'should refuse a domain’s spec that imports the page', code: "import {PagePaintsContext} from '@page';", filename: aComponentSpec, errors: reachesTheShell}
   ]
 });
 
@@ -128,9 +128,9 @@ tester.run('file-name-case', structure.rules['file-name-case'], {
   valid: [
     {name: 'should accept a module beside its own spec', code: 'export const fold = {};', filename: join(twins, 'fold.ts')},
     {name: 'should accept a module in a camelCase file', code: 'export const pageFocus = {};', filename: inTheCheckout('src/page/pageFocus.ts')},
-    {name: 'should accept a context in a camelCase file', code: 'export const PageFocus = createContext(true);', filename: inTheCheckout('src/page/pageFocus.ts')},
-    {name: 'should accept a context in a camelCase .tsx file', code: 'export const PageFocus = createContext(true);', filename: inTheCheckout('src/page/pageFocus.tsx')},
-    {name: 'should accept a context exported by name in a camelCase .tsx file', code: 'const PageFocus = createContext(true); export {PageFocus};', filename: inTheCheckout('src/page/pageFocus.tsx')},
+    {name: 'should accept a context in a camelCase file', code: 'export const PageFocusContext = createContext(true);', filename: inTheCheckout('src/page/pageFocusContext.ts')},
+    {name: 'should accept a context in a camelCase .tsx file', code: 'export const PageFocusContext = createContext(true);', filename: inTheCheckout('src/page/pageFocusContext.tsx')},
+    {name: 'should accept a context exported by name in a camelCase .tsx file', code: 'const PageFocusContext = createContext(true); export {PageFocusContext};', filename: inTheCheckout('src/page/pageFocusContext.tsx')},
     {name: 'should accept a capitalized list in a camelCase .tsx file', code: 'export const Steps = [1, 2];', filename: inTheCheckout('src/page/steps.tsx')},
     {name: 'should accept a type-only module in a camelCase file', code: 'export type Ellipse = {x: number};', filename: inTheCheckout('src/pages/Home/plates/ellipse.ts')},
     {name: 'should accept a hook in a camelCase .tsx file', code: 'export const useShown = () => null;', filename: inTheCheckout('src/page/useShown.tsx')},
@@ -153,8 +153,8 @@ tester.run('file-name-case', structure.rules['file-name-case'], {
   invalid: [
     {name: 'should refuse a module whose name differs from a component’s only by case', code: 'export const measuredPanel = {};', filename: join(twins, 'measuredPanel.ts'), errors: 1},
     {name: 'should refuse a module in a dashed file', code: 'export const homeListing = {};', filename: inTheCheckout('src/pages/Home/home-listing.ts'), errors: 1},
-    {name: 'should refuse a context in a PascalCase file', code: 'export const PageFocus = createContext(true);', filename: inTheCheckout('src/page/PageFocus.ts'), errors: 1},
-    {name: 'should refuse a context in a PascalCase .tsx file', code: 'export const PageFocus = createContext(true);', filename: inTheCheckout('src/page/PageFocus.tsx'), errors: 1},
+    {name: 'should refuse a context in a PascalCase file', code: 'export const PageFocusContext = createContext(true);', filename: inTheCheckout('src/page/PageFocusContext.ts'), errors: 1},
+    {name: 'should refuse a context in a PascalCase .tsx file', code: 'export const PageFocusContext = createContext(true);', filename: inTheCheckout('src/page/PageFocusContext.tsx'), errors: 1},
     {name: 'should refuse a component beside a context in a camelCase file', code: 'const Shown = createContext(true); export const Header: FC = () => null;', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
     {name: 'should refuse a component typed FC whatever makes it, in a camelCase file', code: 'export const Header: FC<Props> = memo(Plain);', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
     {name: 'should refuse a component with no type in a camelCase file', code: 'export const Header = () => null;', filename: inTheCheckout('src/page/header.tsx'), errors: 1},

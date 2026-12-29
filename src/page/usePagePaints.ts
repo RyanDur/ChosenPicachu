@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {Paints, PagePaints} from './pagePaints';
+import {Paints, PagePaintsContext} from './pagePaintsContext';
 
-export const usePagePaints = (): Paints => useContext(PagePaints);
+export const usePagePaints = (): Paints => useContext(PagePaintsContext);

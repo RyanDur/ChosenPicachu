@@ -1,5 +1,5 @@
 import {useContext} from 'react';
 import type {Environment} from '@transport';
-import {environmentContext} from './environmentContext';
+import {EnvironmentContext} from './environmentContext';
 
-export const useEnvironment = (): Environment => useContext(environmentContext);
+export const useEnvironment = (): Environment => useContext(EnvironmentContext);

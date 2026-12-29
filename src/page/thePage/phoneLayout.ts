@@ -1,5 +1,5 @@
 import {phoneQuery} from './phoneQuery';
-import type {Page} from './thePage';
+import type {Page} from './pageContext';
 
 export const phoneLayout = (media: Pick<Page, 'matchMedia'>) => {
   const phone = media.matchMedia(phoneQuery);

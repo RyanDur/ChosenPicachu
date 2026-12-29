@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {Page, ThePage} from './thePage';
+import {Page, PageContext} from './pageContext';
 
-export const usePage = (): Page => useContext(ThePage);
+export const usePage = (): Page => useContext(PageContext);
