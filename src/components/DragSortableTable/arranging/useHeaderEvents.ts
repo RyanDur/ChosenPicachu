@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {HeaderEvents, tableContexts} from './tableContexts';
+import {HeaderEvents, HeaderEventsContext} from './headerEventsContext';
 
-export const useHeaderEvents = (): HeaderEvents => useContext(tableContexts.Header);
+export const useHeaderEvents = (): HeaderEvents => useContext(HeaderEventsContext);

@@ -1,8 +1,8 @@
 export {DragSortableProvider} from './dragSortableProvider';
-export {tableContexts} from './tableContexts';
-export type {
-  BodyEvents, ColumnLanded, ColumnMoved, HeaderEvents, RowCarriedHome, RowLanded, RowMoved, Sorted
-} from './tableContexts';
+export {BodyEventsContext} from './bodyEventsContext';
+export type {BodyEvents, RowCarriedHome, RowLanded, RowMoved} from './bodyEventsContext';
+export {HeaderEventsContext} from './headerEventsContext';
+export type {ColumnLanded, ColumnMoved, HeaderEvents, Sorted} from './headerEventsContext';
 export {useBodyEvents} from './useBodyEvents';
 export {useDragSortable} from './useDragSortable';
 export {useHeaderEvents} from './useHeaderEvents';

@@ -1,7 +1,7 @@
 import {useContext} from 'react';
-import {TableContext, tableContexts} from './tableContexts';
+import {DragSortable, DragSortableContext} from './dragSortableContext';
 
-export const useTableMeasures = (): Pick<TableContext, 'measure' | 'measured'> => {
-  const {measure, measured} = useContext(tableContexts.State);
+export const useTableMeasures = (): Pick<DragSortable, 'measure' | 'measured'> => {
+  const {measure, measured} = useContext(DragSortableContext);
   return {measure, measured};
 };
