@@ -4,7 +4,7 @@ import {useHydrated} from '@components';
 import {usePage} from '@page/thePage';
 import {usePlayer} from '../lichess';
 import {keptShelf} from './keptShelf';
-import {HeldShelf, ShelfContext} from './shelfContext';
+import {HeldKeptGames, KeptGamesContext} from './keptGamesContext';
 
 export const KeptGamesProvider: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
@@ -12,7 +12,7 @@ export const KeptGamesProvider: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs} = usePlayer();
   const [shelf] = useState(() => keptShelf(page, signedInAs));
   const read = useSyncExternalStore(shelf.subscribe, shelf.now, shelf.now);
-  const heldShelf = useMemo((): HeldShelf => ({
+  const heldKeptGames = useMemo((): HeldKeptGames => ({
     read: hydrated ? some(read) : nothing(),
     canBeRead: shelf.canBeRead,
     keep: shelf.keep,
@@ -20,5 +20,5 @@ export const KeptGamesProvider: FC<PropsWithChildren> = ({children}) => {
     remove: shelf.remove,
     onPlayedElsewhere: shelf.onPlayedElsewhere
   }), [hydrated, read, shelf]);
-  return <ShelfContext.Provider value={heldShelf}>{children}</ShelfContext.Provider>;
+  return <KeptGamesContext.Provider value={heldKeptGames}>{children}</KeptGamesContext.Provider>;
 };

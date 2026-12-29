@@ -4,11 +4,11 @@ import {StorageRefusal} from '../storageRefusal';
 import {Shelf} from './keptGames';
 import {KeptShelf} from './keptShelf';
 
-export type HeldShelf = Pick<KeptShelf, 'canBeRead' | 'keep' | 'copy' | 'remove' | 'onPlayedElsewhere'> & {
+export type HeldKeptGames = Pick<KeptShelf, 'canBeRead' | 'keep' | 'copy' | 'remove' | 'onPlayedElsewhere'> & {
   readonly read: Maybe<Result<Shelf, StorageRefusal>>;
 };
 
-export const ShelfContext = createContext<HeldShelf>({
+export const KeptGamesContext = createContext<HeldKeptGames>({
   read: nothing(),
   canBeRead: () => false,
   keep: () => failure('blocked'),

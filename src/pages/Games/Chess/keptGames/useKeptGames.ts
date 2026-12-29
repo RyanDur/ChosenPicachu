@@ -3,9 +3,9 @@ import {has, Maybe, maybe, not} from '@ryandur/sand';
 import {usePlayer} from '../lichess';
 import {GameKind, KeptGame, Shelf} from './keptGames';
 import {ownership} from './ownership';
-import {HeldShelf, ShelfContext} from './shelfContext';
+import {HeldKeptGames, KeptGamesContext} from './keptGamesContext';
 
-type KeptGames = Pick<HeldShelf, 'canBeRead' | 'keep' | 'copy' | 'remove' | 'onPlayedElsewhere'> & {
+type KeptGames = Pick<HeldKeptGames, 'canBeRead' | 'keep' | 'copy' | 'remove' | 'onPlayedElsewhere'> & {
   readonly yours: readonly KeptGame[];
   readonly anonymous: readonly KeptGame[];
   readonly unreadable: readonly string[];
@@ -22,7 +22,7 @@ type KeptGames = Pick<HeldShelf, 'canBeRead' | 'keep' | 'copy' | 'remove' | 'onP
 const nothingKept: Shelf = {games: [], unreadable: []};
 
 export const useKeptGames = (): KeptGames => {
-  const {read, canBeRead, keep, copy, remove, onPlayedElsewhere} = useContext(ShelfContext);
+  const {read, canBeRead, keep, copy, remove, onPlayedElsewhere} = useContext(KeptGamesContext);
   const {signedInAs} = usePlayer();
   const isSeen = ownership.letsSee(signedInAs());
   const {games, unreadable} = read.map(found => found.orElse(nothingKept)).orElse(nothingKept);
