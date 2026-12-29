@@ -7,7 +7,7 @@ import {
 } from '@pages/Gallery/museums/aic/types';
 import {environment, queryString} from '@transport';
 import {maybe, Maybe} from '@ryandur/sand';
-import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
+import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';
 import {decoded} from '@transport';
 import {http} from '@transport';
 import {GetAllArtRequest, SearchArtRequest} from '@pages/Gallery/museums/requests';

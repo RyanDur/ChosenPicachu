@@ -1,7 +1,7 @@
 import {actions} from '@components/store';
 import {Museum} from '@pages/Gallery/museum';
 import {museums} from '@pages/Gallery/museums/museums';
-import {Availability} from '@pages/Gallery/museums/types';
+import {Availability} from '@pages/Gallery/museums/answers';
 
 export type MuseumsAvailability = Record<Museum, Availability | 'unknown'>;
 

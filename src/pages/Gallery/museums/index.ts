@@ -1,5 +1,5 @@
 export {collections} from '@pages/Gallery/museums/collections';
-export type {AllArt, Art, Pagination, SearchOptions} from '@pages/Gallery/museums/types';
+export type {AllArt, Art, Pagination, SearchOptions} from '@pages/Gallery/museums/answers';
 export type {MuseumReply} from '@pages/Gallery/museums/reply';
 export {museumReply} from '@pages/Gallery/museums/reply';
 export {museumDecoder} from '@pages/Gallery/museums/museumDecoder';
