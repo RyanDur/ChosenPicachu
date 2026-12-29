@@ -6,7 +6,7 @@ import widenedCss from '../widened-columns.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import widenedColumnsJs from './widenedColumns.main.ts?frame';
 import widenedColumnsHtml from './widened-columns-table.html?raw';
-import {Sheet, siteSheets} from '../../../../cascade';
+import {Sheet, siteSheets} from '../../../cascade';
 import {frameScaffold} from '../../../frame';
 import {movableTableSheets} from '../../../movableTableSheets';
 import {widenedColumnsFrame} from './widenedColumnsFrame';

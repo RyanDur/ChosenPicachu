@@ -2,7 +2,7 @@ import {maybe} from '@ryandur/sand';
 import {FeedSettings} from '@components/market';
 import scaffold from './frame.html?raw';
 import tableRoomCss from '../table-room.css?frame';
-import {Sheet} from '../../cascade';
+import {Sheet} from '../cascade';
 
 type FrameScript = {
   environment: FeedSettings;
