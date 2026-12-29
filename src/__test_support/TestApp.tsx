@@ -5,10 +5,8 @@ import {
   PropsWithChildren,
   ReactNode,
   StrictMode,
-  createContext,
   isValidElement,
   startTransition,
-  useContext,
   useEffect,
   useLayoutEffect,
   useState
@@ -23,6 +21,8 @@ import {Opener, RoomModule, roomsOpenedBy, siteHolding} from '../routes';
 import {Environment, environment} from '@transport';
 import {Feed} from '@components/market/__test_support';
 import {freshBrowser, Tab} from './freshBrowser';
+import {ReportedErrorsContext} from './reportedErrorsContext';
+import {useReportedErrors} from './useReportedErrors';
 
 type Props = PropsWithChildren<{
   readonly at?: string;
@@ -33,12 +33,10 @@ type Props = PropsWithChildren<{
   readonly page?: Tab;
 }>;
 
-const Reported = createContext<readonly string[]>([]);
-
 const Probes: FC<{backable: boolean; page: Tab}> = ({backable, page}) => {
   const {pathname, search, hash} = useLocation();
   const navigate = useNavigate();
-  const errors = useContext(Reported);
+  const errors = useReportedErrors();
   useLayoutEffect(() => page.arrivesAt(`${pathname}${search}${hash}`), [page, pathname, search, hash]);
 
   return <>
@@ -103,7 +101,7 @@ export const TestApp: FC<Props> = ({
   const report = (error: unknown): void =>
     startTransition(() => setReported(errors => [...errors, described(error)]));
 
-  return <Reported.Provider value={reported}>
+  return <ReportedErrorsContext.Provider value={reported}>
     <StrictMode>
       <SiteProviders environment={Object.defineProperties(
         {...environment, ...(has(feed) ? {tradeFeed: feed.url} : {})},
@@ -121,5 +119,5 @@ export const TestApp: FC<Props> = ({
         </ArrivalContext.Provider>
       </SiteProviders>
     </StrictMode>
-  </Reported.Provider>;
+  </ReportedErrorsContext.Provider>;
 };
