@@ -21,8 +21,8 @@ import rowGripSource from '@components/DragSortableTable/RowHeader/RowGrip/RowGr
 import rowGripCss from '@components/DragSortableTable/RowHeader/RowGrip/RowGrip.css?sample';
 import ownSizesPath from '@components/DragSortableTable/measuring/ownSizes.ts?path';
 import selfMeasuresSource from '@components/DragSortableTable/measuring/selfMeasures.ts?sample';
-import tableMeasuresPath from '@components/DragSortableTable/Context/useTableMeasures.ts?path';
-import selfMeasuredPath from '@components/DragSortableTable/Context/useSelfMeasured.ts?path';
+import tableMeasuresPath from '@components/DragSortableTable/arranging/useTableMeasures.ts?path';
+import selfMeasuredPath from '@components/DragSortableTable/arranging/useSelfMeasured.ts?path';
 import rowHeaderSource from '@components/DragSortableTable/RowHeader/RowHeader.tsx?sample';
 import tablePath from '@components/DragSortableTable/Table.tsx?path';
 import bodyPath from '@components/DragSortableTable/Body.tsx?path';

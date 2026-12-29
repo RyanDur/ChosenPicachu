@@ -2,7 +2,7 @@ import {FC, PointerEvent, useCallback, useEffectEvent, useLayoutEffect, useState
 import {maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import '../Table.css';
-import {useTableRead, useHeaderEvents, useTableNow, useTableMeasures} from '../Context';
+import {useTableRead, useHeaderEvents, useTableNow, useTableMeasures} from '../arranging';
 import {measures, shares, tableActions, tableReads, tableState} from '../model';
 import {useResizeDispatch} from './useResizeDispatch';
 import {selfMeasures} from '../measuring';

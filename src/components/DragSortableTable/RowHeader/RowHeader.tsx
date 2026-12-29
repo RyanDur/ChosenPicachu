@@ -1,7 +1,7 @@
 import {ComponentProps, FC, useMemo} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
-import {useBodyEvents, useTableDispatch, useTableMeasures, useTableRead, useSelfMeasured} from '../Context';
+import {useBodyEvents, useTableDispatch, useTableMeasures, useTableRead, useSelfMeasured} from '../arranging';
 import {
   Grab, Moving, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState, survey, looks,
   travel, lifting, measures

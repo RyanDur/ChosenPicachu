@@ -4,7 +4,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {Column} from '@components/DragSortableTable';
-import {DragSortable, useDragSortable} from '@components/DragSortableTable/Context';
+import {DragSortable, useDragSortable} from '@components/DragSortableTable/arranging';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, Feed, listeningFeed, tradeFrameWith} from '@pages/Demos/__test_support/feed';
 import {tabbing} from '@__test_support/tabbing';

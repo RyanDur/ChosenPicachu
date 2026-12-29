@@ -1,6 +1,6 @@
 import {classes} from '@components';
 import {ComponentProps, FC} from 'react';
-import {useTableRead} from './Context';
+import {useTableRead} from './arranging';
 import {tableReads} from './model';
 import {placing} from './placing';
 

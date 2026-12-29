@@ -1,6 +1,6 @@
 import {ComponentProps, FC} from 'react';
 import {classes} from '@components';
-import {useTableRead, useSelfMeasured} from './Context';
+import {useTableRead, useSelfMeasured} from './arranging';
 import {selfMeasures} from './measuring';
 import {looks, shares, tableReads} from './model';
 import './Header.css';
