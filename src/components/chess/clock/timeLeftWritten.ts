@@ -1,7 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {secondsInDay, secondsInHour} from 'date-fns/constants';
 import {unions} from '@components/unions';
-import {Side} from '@components/chess';
+import {Side} from '../pieces';
 import {Clock} from './clocks';
 import {counted} from './counted';
 import {PlayersTimeLeft, timeLeft, TimeLeft} from './timeLeft';
