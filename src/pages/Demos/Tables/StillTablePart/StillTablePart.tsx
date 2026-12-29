@@ -41,7 +41,7 @@ import numbersChoicePath from '../NumbersChoice.tsx?path';
 import useChosenForTheTablePath from '../useChosenForTheTable.ts?path';
 import theReadersChoicesPath from '../theReadersChoices.ts?path';
 import chosenStillTablePath from '../ChosenStillTable.tsx?path';
-import tableFramePath from '../Frame/TableFrame.tsx?path';
+import tableFramePath from '../Frame/TableFrame/TableFrame.tsx?path';
 import stillFramePath from '../Builds/StillTable/Vanilla/stillFrame.ts?path';
 import tableSnapshotPath from '../Builds/StillTable/tableSnapshot.ts?path';
 import snapshotHookSource from '../useMarketSnapshot.ts?sample';

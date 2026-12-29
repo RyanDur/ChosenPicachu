@@ -3,7 +3,8 @@ import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {ArrangedColumnsTable} from './Builds/ArrangedColumnsTable';
 import {arrangedColumnsFrame} from './Builds/ArrangedColumnsTable/Vanilla';
-import {FrameReady, HearsTheFrame, TableFrame, TableFrameSource, FramePending} from './Frame';
+import {FrameReady, HearsTheFrame, TableFrameSource, FramePending} from './Frame';
+import {TableFrame} from './Frame/TableFrame';
 import {TheReadersChoices} from './theReadersChoices';
 import {useReadersChoices} from './useReadersChoices';
 

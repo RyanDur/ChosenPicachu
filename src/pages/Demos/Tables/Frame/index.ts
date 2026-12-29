@@ -1,4 +1,3 @@
-export {TableFrame} from './TableFrame';
 export {frameScaffold} from './framed';
 export {TableFrameSource} from './tableFrameSource';
 export {HearsTheFrame} from './HearsTheFrame';

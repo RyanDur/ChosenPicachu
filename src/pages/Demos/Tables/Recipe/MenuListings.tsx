@@ -38,7 +38,7 @@ import frameRowsPath from '../Frame/Vanilla/table/rows.ts?path';
 import eagerPath from '../Frame/Vanilla/eager.ts?path';
 import orderingBootSource from '../Frame/Vanilla/ordering/orderingBoot.ts?sample';
 import framedOrderingSource from '../Frame/Vanilla/ordering/framedOrdering.ts?sample';
-import tableFramePath from '../Frame/TableFrame.tsx?path';
+import tableFramePath from '../Frame/TableFrame/TableFrame.tsx?path';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 const rowPart = tableTutorials.ordinalOf('row');

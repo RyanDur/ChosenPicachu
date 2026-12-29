@@ -38,7 +38,7 @@ import useTradesHeldPath from './useTradesHeld.ts?path';
 import tradesHeldPath from './tradesHeld.ts?path';
 import tradesHeldMessagePath from './tradesHeldMessage.ts?path';
 import tradesAskedMessagePath from './tradesAskedMessage.ts?path';
-import tableFramePath from './Frame/TableFrame.tsx?path';
+import tableFramePath from './Frame/TableFrame/TableFrame.tsx?path';
 import hearsTheFramePath from './Frame/HearsTheFrame.tsx?path';
 import frameHeardChangePath from './Frame/frameHeardChange.ts?path';
 import frameHeardPath from './Frame/frameHeard.ts?path';
