@@ -35,11 +35,11 @@ const next = (tab: Tabs): Maybe<Tabs> => maybe(course[course.indexOf(tab) + 1]);
 
 const formerTabs: ReadonlyMap<string, Tabs> = new Map([['dragAndDrop', Tabs.dragAndDrop]]);
 
-const named = (segment: string): Maybe<Tabs> =>
+const fromSegment = (segment: string): Maybe<Tabs> =>
   maybe(course.find(tab => tab === segment));
 
 const fromSaved = (tab = ''): Tabs =>
-  maybe(formerTabs.get(tab)).either(former => former, () => named(tab).orElse(Tabs.accordions));
+  maybe(formerTabs.get(tab)).either(former => former, () => fromSegment(tab).orElse(Tabs.accordions));
 
 type DemoTab = {
   address: (tab: Tabs) => string;
@@ -49,8 +49,10 @@ type DemoTab = {
   currentAt: (pathname: string, tab: Tabs) => 'page' | 'true';
   names: Record<Tabs, string>;
   points: Record<Tabs, string>;
-  named: (segment: string) => Maybe<Tabs>;
+  fromSegment: (segment: string) => Maybe<Tabs>;
   fromSaved: (tab?: string) => Tabs;
 };
 
-export const demoTab: DemoTab = {address, addressedAt, currentAt, names, next, points, previous, named, fromSaved};
+export const demoTab: DemoTab = {
+  address, addressedAt, currentAt, names, next, points, previous, fromSegment, fromSaved
+};

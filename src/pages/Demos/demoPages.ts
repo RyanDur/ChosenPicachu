@@ -24,7 +24,7 @@ const segmentIn = (pathname: string): Maybe<string> =>
 
 const matchTab = matchOn(Object.values(Tabs));
 
-const tabIn = (pathname: string): Maybe<Tabs> => segmentIn(pathname).mBind(demoTab.named);
+const tabIn = (pathname: string): Maybe<Tabs> => segmentIn(pathname).mBind(demoTab.fromSegment);
 
 const shownAt = (pathname: string): Maybe<Demo> => tabIn(pathname).mBind(tab => matchTab(tab, {
   [Tabs.accordions]: (): Maybe<Demo> => accordionParts.shownAt(pathname).map(part =>
