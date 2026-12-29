@@ -9,7 +9,7 @@ import {CardStandIn} from './CardStandIn';
 import {ChessBoard} from './ChessBoard';
 import {PromotionChoice} from './PromotionChoice';
 import {promotionId} from './promotionId';
-import {StepThroughTheGame} from './StepThroughTheGame';
+import {GameStepper} from './GameStepper';
 import {ChessNote} from './ChessNote';
 import {MovesCard} from './MovesCard';
 import {GameChat} from '../chat';
@@ -33,7 +33,7 @@ export const ChessGame: FC = () => {
     id={chessPlaces.gameRegion} tabIndex={-1} aria-label={gameSetUp.gameNamed(kind)}>
     <ChessSides/>
     <ChessBoard/>
-    <StepThroughTheGame/>
+    <GameStepper/>
     <CardStandIn/>
     <ChessNote/>
     <section id={gameDetailsId} className="game-details">

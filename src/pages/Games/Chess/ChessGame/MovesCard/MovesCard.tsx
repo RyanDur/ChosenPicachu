@@ -1,12 +1,12 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
-import {BackThroughTheGame} from './BackThroughTheGame';
+import {MoveSlider} from './MoveSlider';
 import {useChessGame} from '../../game';
 import {DrawOffer} from '../DrawOffer';
 import {GameMenu} from '../../gameMenu';
 import {gameSetUp} from '../../gameSetUp';
 import {MenuChoiceContext} from '../../gameMenu/menuChoice';
-import {MovesSoFar} from './MovesSoFar';
+import {MoveList} from './MoveList';
 import './MovesCard.css';
 
 export const MovesCard: FC = () => {
@@ -21,7 +21,7 @@ export const MovesCard: FC = () => {
       {has(warned) && <p className="moves-card-said paragraph muted-ink">{warned}</p>}
       <DrawOffer/>
     </header>
-    <MovesSoFar key={movesMadeHere}/>
-    {reading.hasEnded() && <BackThroughTheGame/>}
+    <MoveList key={movesMadeHere}/>
+    {reading.hasEnded() && <MoveSlider/>}
   </section>;
 };

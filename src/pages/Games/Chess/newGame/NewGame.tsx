@@ -12,8 +12,8 @@ import {KeptWhere} from './KeptWhere';
 import {ColorAsked} from '../lichess';
 import {useNewGameClock} from './newGameClock';
 import {useAgainst, useNewGameFriend} from './newGameFriend';
-import {SaidOnceSignedIn} from './SaidOnceSignedIn';
-import {StartAComputerGame} from './StartAComputerGame';
+import {SignInGate} from './SignInGate';
+import {ComputerGameStart} from './ComputerGameStart';
 import {starts, useStart} from '../starting';
 import {turnedBoard} from '../turnedBoard';
 import {useNewGame} from '../useNewGame';
@@ -76,18 +76,18 @@ export const NewGame: FC = () => {
     <FriendField form={friendForm} onEntered={challengesThem}/>
     <p className="new-game-said paragraph muted-ink">
       <output>
-        {against === 'computer' && <SaidOnceSignedIn signInFirst="Lichess’s computer needs you signed in.">
+        {against === 'computer' && <SignInGate signInFirst="Lichess’s computer needs you signed in.">
           {isTooFast ? tooFastSaid : starts.said(start)}
-        </SaidOnceSignedIn>}
-        {against === 'friend' && <SaidOnceSignedIn signInFirst="Playing online needs you signed in.">
+        </SignInGate>}
+        {against === 'friend' && <SignInGate signInFirst="Playing online needs you signed in.">
           {isTooFast ? tooFastSaid : said}
-        </SaidOnceSignedIn>}
+        </SignInGate>}
         {against === 'friend' && whenAccepted(id => <> <CarriedLink className="club-linked reachable"
           to={chessPlaces.toGame(id)} leaving={chessPlaces.leftAtTheBoard}>Go to the game.</CarriedLink></>)}
         {against === 'someoneHere' && <KeptWhere/>}
       </output>
     </p>
-    {against === 'computer' && <StartAComputerGame/>}
+    {against === 'computer' && <ComputerGameStart/>}
     {against === 'friend' && <ChallengeButton form={friendForm}/>}
     {against === 'someoneHere' && <CarriedLink className="new-game-go club-pressable smoked-while-disabled" to={chessPlaces.toGame(chessPlaces.newGame)}
       leaving={chessPlaces.leftBeforeTheFirstMove}>Start a game</CarriedLink>}

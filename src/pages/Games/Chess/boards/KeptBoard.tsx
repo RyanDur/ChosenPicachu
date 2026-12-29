@@ -6,7 +6,7 @@ import {useStillGame} from '../game/still';
 import {BoardDiagram} from '../BoardDiagram';
 import {chessPlaces} from '../chessPlaces';
 import {copyings, useCopying} from './copying';
-import {CopyToYourBoards} from './CopyToYourBoards';
+import {BoardCopy} from './BoardCopy';
 import {gameSetUp} from '../gameSetUp';
 import {useOnlineGames} from '../online';
 import {removals, useRemoval} from './removal';
@@ -45,7 +45,7 @@ export const KeptBoard: FC = () => {
         hasEnded ? 'card hairline-outline attentive' : 'club-pressable')}
       to={chessPlaces.toGame(id)} leaving={chessPlaces.leftAtTheBoard}
       aria-describedby={gameInWords}>{hasEnded ? 'Replay' : 'Continue'}</CarriedLink>
-      <CopyToYourBoards aria-describedby={gameInWords}/>
+      <BoardCopy aria-describedby={gameInWords}/>
       {isRemovable && <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={asksToRemove}
         aria-describedby={gameInWords}
         className="board-remover muted-ink underlined unfilled borderless rounded-corners paragraph attentive reachable">Remove</button>}

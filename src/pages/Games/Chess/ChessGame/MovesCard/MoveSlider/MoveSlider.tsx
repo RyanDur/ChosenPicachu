@@ -2,9 +2,9 @@ import {FC} from 'react';
 import {useChessGame} from '../../../game';
 import {StepsAndPlay} from '../../StepsAndPlay';
 import {tickScale} from './tickScale';
-import './BackThroughTheGame.css';
+import './MoveSlider.css';
 
-export const BackThroughTheGame: FC = () => {
+export const MoveSlider: FC = () => {
   const {played: {moves}, sheet, moveShown, slideTo} = useChessGame();
   const last = moves.length;
   const {who, written, said} = sheet.after(moveShown);
