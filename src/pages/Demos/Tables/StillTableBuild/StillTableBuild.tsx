@@ -1,20 +1,20 @@
 import {FC} from 'react';
-import {useControls} from '../Controls';
-import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from './Builds/StillTable';
-import {marketRefusal} from './Builds';
-import {stillTableFrame} from './Builds/StillTable/Vanilla';
-import {HearsTheFrame, TableFrameSource, FramePending} from './Frame';
-import {TableFrame} from './Frame/TableFrame';
+import {useControls} from '../../Controls';
+import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from '../Builds/StillTable';
+import {marketRefusal} from '../Builds';
+import {stillTableFrame} from '../Builds/StillTable/Vanilla';
+import {HearsTheFrame, TableFrameSource, FramePending} from '../Frame';
+import {TableFrame} from '../Frame/TableFrame';
 import {useMarketSnapshot} from './useMarketSnapshot';
-import {useChosenForTheTable} from './useChosenForTheTable';
-import {dials} from '../ReaderSettings';
-import {NumberSaid} from './NumberSaid';
-import {FrameNumberProvider} from './FrameNumberProvider';
-import {pressedNumber} from './pressedNumber';
-import {TableWindow} from './TableWindow';
-import {TheWordsSaid} from './theWordsSaid';
-import {usePressedNumber} from './usePressedNumber';
-import {wordsSaid} from './wordsSaid';
+import {useChosenForTheTable} from '../useChosenForTheTable';
+import {dials} from '../../ReaderSettings';
+import {NumberSaid} from '../NumberSaid';
+import {FrameNumberProvider} from '../FrameNumberProvider';
+import {pressedNumber} from '../pressedNumber';
+import {TableWindow} from '../TableWindow';
+import {TheWordsSaid} from '../theWordsSaid';
+import {usePressedNumber} from '../usePressedNumber';
+import {wordsSaid} from '../wordsSaid';
 
 const pressANumber = 'press a number to hear it as a screen reader says it';
 

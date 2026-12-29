@@ -5,7 +5,7 @@ import {TableSnapshot} from './Builds/StillTable';
 import {liveTableFrame} from './Builds/LiveTable/Vanilla';
 import {HearsTheFrame, TableFrameSource, FramePending} from './Frame';
 import {TableFrame} from './Frame/TableFrame';
-import {TradePath} from './Recipe';
+import {TradePath} from './Recipe/TradePath';
 import {dials} from '../ReaderSettings';
 import {FrameTradesProvider} from './FrameTradesProvider';
 import {StoreTradesProvider} from './StoreTradesProvider';

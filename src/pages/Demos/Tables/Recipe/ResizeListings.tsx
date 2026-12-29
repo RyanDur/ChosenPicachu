@@ -27,7 +27,7 @@ import columnSource from '@components/DragSortableTable/Column.tsx?sample';
 import tableCss from '@components/DragSortableTable/Table.css?sample';
 import useResizeDispatchPath from '@components/DragSortableTable/resizing/useResizeDispatch.ts?path';
 import draggableColumnPath from '@components/DragSortableTable/DraggableColumn.tsx?path';
-import sharesKeptSource from '../useSharesKept.ts?sample';
+import sharesKeptSource from '../Builds/WidenedColumnsTable/useSharesKept.ts?sample';
 import columnSharesHookPath from '../useColumnShares.ts?path';
 import sharesTraversedPath from '../useSharesTraversed.ts?path';
 import columnSharesPath from '../columnShares.ts?path';

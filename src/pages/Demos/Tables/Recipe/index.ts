@@ -6,7 +6,6 @@ export {MenuListings} from './MenuListings';
 export {ResizeListings} from './ResizeListings';
 export {TablesStories} from './TablesStories';
 export {Term} from './Term';
-export {TradePath} from './TradePath';
 export {PartStory} from './PartStory';
 export {AcceptanceExamples} from './AcceptanceExamples';
 export {TraderPreview} from './TraderPreview';
