@@ -9,7 +9,7 @@ const wears = (exhibit: HTMLElement): HTMLElement => within(exhibit).getByRole('
 
 const wear = (exhibit: HTMLElement, worn: string): HTMLElement => within(wears(exhibit)).getByRole('radio', {name: worn});
 
-export const cardAWears = {
+export const contextTriggersExhibit = {
   find: (): Promise<HTMLElement> => screen.findByRole('region', named),
   query: (): HTMLElement | null => screen.queryByRole('region', named),
   wearsOffered: (exhibit: HTMLElement): string[] =>

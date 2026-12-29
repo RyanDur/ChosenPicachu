@@ -6,7 +6,7 @@ type Step = '1 · The page' | '2 · A context inside' | '3 · The list inside' |
 
 const named = {name: 'A context inside a context'};
 
-export const contextInside = {
+export const nestedContextExhibit = {
   find: (): Promise<HTMLElement> => screen.findByRole('region', named),
   query: (): HTMLElement | null => screen.queryByRole('region', named),
   step: async (step: Step): Promise<HTMLElement> =>

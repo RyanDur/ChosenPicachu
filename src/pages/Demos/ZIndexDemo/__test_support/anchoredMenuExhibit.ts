@@ -11,7 +11,7 @@ const exhibitRegion = (): Promise<HTMLElement> => screen.findByRole('region', {n
 const step = async (named: Step): Promise<HTMLElement> =>
   within(within(await exhibitRegion()).getByRole('group', {name: 'Build the menu'})).getByRole('radio', {name: named});
 
-export const menuBesideItsButton = {
+export const anchoredMenuExhibit = {
   tabOrder: async (): Promise<HTMLElement> => labeledLines.shown(await exhibitRegion(), 'Tab order:'),
   step,
   stepsTo: async (named: Step): Promise<void> => userEvent.click(await step(named)),

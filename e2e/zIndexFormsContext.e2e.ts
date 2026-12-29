@@ -1,13 +1,13 @@
 import {expect} from '@playwright/test';
 import {not} from '@ryandur/sand';
 import {test} from './__test_support/journey';
-import {whatCardAWears, type Worn} from './__test_support';
+import {contextTriggersExhibit, type Worn} from './__test_support';
 
 const address = 'demos/z-index/what-else-forms-a-stacking-context/';
 const formsAContext: Worn[] = ['z-index: 1', 'opacity: 0.9', 'transform: rotate(-1deg)', 'isolation: isolate'];
 
 test('every property card A can wear drops its list under card B', async ({page}) => {
-  const exhibit = whatCardAWears(page);
+  const exhibit = contextTriggersExhibit(page);
   await page.goto(address);
 
   const wentWrong: string[] = [];
@@ -23,7 +23,7 @@ test('every property card A can wear drops its list under card B', async ({page}
 });
 
 test('going back past a choice puts card A back in nothing, its list over card B', async ({page}) => {
-  const exhibit = whatCardAWears(page);
+  const exhibit = contextTriggersExhibit(page);
   await page.goto(address);
   await exhibit.wears('isolation: isolate');
   await expect.poll(exhibit.takesAPressWhereTheyMeet('card B')).toBe(true);

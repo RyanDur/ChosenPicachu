@@ -14,7 +14,7 @@ const aPressInsideTheStrip = 5;
 
 export type MenuStep = '1 · A popover' | '2 · Anchor it' | '3 · A second placement';
 
-export const menuBeside = (page: Page) => {
+export const anchoredMenuExhibit = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The menu, beside its button', exact: true});
   const steps = pillSwitch(page, 'Build the menu');
   const sortBy = exhibit.getByRole('button', {name: 'Sort by', exact: true});

@@ -5,7 +5,7 @@ import {pillSwitch} from './pills';
 type BannerStep = '1 · Written in a card' | '2 · Moved to the page' | '3 · A bigger number arrives';
 type Drawn = 'the banner' | 'card two' | 'the help button';
 
-export const bannerAtTheEdge = (page: Page) => {
+export const fixedBannerExhibit = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'A fixed banner, in a card and on the page', exact: true});
   const littlePage = exhibit.getByRole('region', {name: 'The little page', exact: true});
   const steps = pillSwitch(page, 'Step');

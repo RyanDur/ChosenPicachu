@@ -15,7 +15,7 @@ const scriptSamples = async (): Promise<HTMLElement[]> => exhibitSamples.script(
 const wayPill = async (way: Way): Promise<HTMLElement> =>
   within(within(await exhibitRegion()).getByRole('group', {name: 'Open the dialog with'})).getByRole('radio', {name: way});
 
-export const questionThatHoldsThePage = {
+export const modalDialogExhibit = {
   wayPill,
   asks: async (): Promise<void> =>
     userEvent.click(within(await exhibitRegion()).getByRole('button', {name: 'Delete card'})),

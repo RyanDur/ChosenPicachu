@@ -13,7 +13,7 @@ const raiseCardOne = async (): Promise<HTMLElement> =>
 const placePill = async (place: Place): Promise<HTMLElement> =>
   within(within(await exhibitRegion()).getByRole('group', {name: 'Place the list'})).getByRole('radio', {name: place});
 
-export const menuInTheTopLayer = {
+export const topLayerExhibit = {
   find: exhibitRegion,
   raiseCardOne,
   togglesCardOne: async (): Promise<void> => userEvent.click(await raiseCardOne()),

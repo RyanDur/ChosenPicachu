@@ -5,7 +5,7 @@ import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
-import {bannerAtTheEdge, whichCardIsOnTop, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
+import {fixedBannerExhibit, stackingQuestion, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const fixedBanner = 'z-index/why-a-fixed-banner-still-loses';
 const title = 'Why a fixed banner still loses';
@@ -14,20 +14,20 @@ const dismissal = 'Dismiss the banner';
 describe('why a fixed banner still loses, on its own page', () => {
   test('should mark the CSS once a bigger number arrives, where nothing was marked before', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
-    expect(await bannerAtTheEdge.marksInTheCss()).toHaveLength(0);
+    expect(await fixedBannerExhibit.marksInTheCss()).toHaveLength(0);
 
-    await bannerAtTheEdge.stepTo('3 · A bigger number arrives');
+    await fixedBannerExhibit.stepTo('3 · A bigger number arrives');
 
-    expect(await bannerAtTheEdge.marksInTheCss()).not.toHaveLength(0);
+    expect(await fixedBannerExhibit.marksInTheCss()).not.toHaveLength(0);
   });
 
   test('should mark another part of the HTML once a bigger number arrives', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
-    const before = await bannerAtTheEdge.markedWordsInTheHtml();
+    const before = await fixedBannerExhibit.markedWordsInTheHtml();
 
-    await bannerAtTheEdge.stepTo('3 · A bigger number arrives');
+    await fixedBannerExhibit.stepTo('3 · A bigger number arrives');
 
-    const after = await bannerAtTheEdge.markedWordsInTheHtml();
+    const after = await fixedBannerExhibit.markedWordsInTheHtml();
     expect(after).not.toHaveLength(0);
     expect(after).not.toEqual(before);
   });
@@ -66,13 +66,13 @@ describe('why a fixed banner still loses, on its own page', () => {
   test('should say, with the banner written in a card, that card two is drawn over it', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    expect(await bannerAtTheEdge.verdict()).toHaveTextContent(/^Card two is drawn over the banner\.$/);
+    expect(await fixedBannerExhibit.verdict()).toHaveTextContent(/^Card two is drawn over the banner\.$/);
   });
 
   test('should say, with the banner moved to the page, that it is drawn over card two and its dismiss button is the last stop', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
 
-    expect(await bannerAtTheEdge.verdict()).toHaveTextContent(
+    expect(await fixedBannerExhibit.verdict()).toHaveTextContent(
       /^The banner is drawn over card two, and its dismiss button is now the last stop for the Tab key\.$/);
   });
 
@@ -80,80 +80,80 @@ describe('why a fixed banner still loses, on its own page', () => {
     render(<TestApp at={demosAt(fixedBanner, '?banner=moved-to-the-page')}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner=moved-to-the-page$/));
-    expect(await bannerAtTheEdge.verdict()).toHaveTextContent(
+    expect(await fixedBannerExhibit.verdict()).toHaveTextContent(
       /^The banner is drawn over card two, and its dismiss button is now the last stop for the Tab key\.$/);
   });
 
   test('should say, with the banner written in a card, that it is compared with what else is inside card one', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    expect(await bannerAtTheEdge.line('Compared with:')).toHaveTextContent(
+    expect(await fixedBannerExhibit.line('Compared with:')).toHaveTextContent(
       /^Compared with: what else is inside card one\. Card one, as one box, is then compared with card two\.$/);
   });
 
   test('should say, with the banner moved to the page, that it is compared with everything at the page’s level', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
 
-    expect(await bannerAtTheEdge.line('Compared with:')).toHaveTextContent(
+    expect(await fixedBannerExhibit.line('Compared with:')).toHaveTextContent(
       /^Compared with: everything written at the page’s level, card two included\.$/);
   });
 
   test('should say, with the banner written in a card, that Tab reaches its dismiss button between Raise a banner and Open', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    expect(await bannerAtTheEdge.line('Tab order:')).toHaveTextContent(
+    expect(await fixedBannerExhibit.line('Tab order:')).toHaveTextContent(
       /^Tab order: Raise a banner, then the banner’s dismiss button, then Open\./);
   });
 
   test('should say, with the banner moved to the page, that Tab reaches its dismiss button last', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
 
-    expect(await bannerAtTheEdge.line('Tab order:')).toHaveTextContent(
+    expect(await fixedBannerExhibit.line('Tab order:')).toHaveTextContent(
       /^Tab order: Raise a banner, then Open, then the banner’s dismiss button, last on the page\./);
   });
 
   test('should say, once a bigger number arrives, that the help button is drawn over the banner’s end', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=a-bigger-number-arrives')}/>);
 
-    expect(await bannerAtTheEdge.verdict()).toHaveTextContent(/^The help button is drawn over the banner’s end\.$/);
+    expect(await fixedBannerExhibit.verdict()).toHaveTextContent(/^The help button is drawn over the banner’s end\.$/);
   });
 
   test('should say, once a bigger number arrives, that the banner is compared with the help button too', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=a-bigger-number-arrives')}/>);
 
-    expect(await bannerAtTheEdge.line('Compared with:')).toHaveTextContent(
+    expect(await fixedBannerExhibit.line('Compared with:')).toHaveTextContent(
       /^Compared with: everything written at the page’s level, the help button included\.$/);
   });
 
   test('should say, once a bigger number arrives, that Tab reaches Help after the banner’s dismiss button', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=a-bigger-number-arrives')}/>);
 
-    expect(await bannerAtTheEdge.line('Tab order:')).toHaveTextContent(
+    expect(await fixedBannerExhibit.line('Tab order:')).toHaveTextContent(
       /^Tab order: Raise a banner, then Open, then the banner’s dismiss button, then Help\./);
   });
 
   test('should say somewhere else we meet the banner once a bigger number arrives', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
-    const onThePage = (await bannerAtTheEdge.whereWeMeetIt()).textContent;
+    const onThePage = (await fixedBannerExhibit.whereWeMeetIt()).textContent;
 
-    await bannerAtTheEdge.stepTo('3 · A bigger number arrives');
+    await fixedBannerExhibit.stepTo('3 · A bigger number arrives');
 
-    expect(await bannerAtTheEdge.whereWeMeetIt()).not.toHaveTextContent(onThePage ?? '');
+    expect(await fixedBannerExhibit.whereWeMeetIt()).not.toHaveTextContent(onThePage ?? '');
   });
 
   test('should say somewhere else we meet the banner once it moves to the page', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
-    const inACard = (await bannerAtTheEdge.whereWeMeetIt()).textContent;
+    const inACard = (await fixedBannerExhibit.whereWeMeetIt()).textContent;
 
-    await bannerAtTheEdge.stepTo('2 · Moved to the page');
+    await fixedBannerExhibit.stepTo('2 · Moved to the page');
 
-    expect(await bannerAtTheEdge.whereWeMeetIt()).not.toHaveTextContent(inACard ?? '');
+    expect(await fixedBannerExhibit.whereWeMeetIt()).not.toHaveTextContent(inACard ?? '');
   });
 
   test('should open the banner exhibit on the step a copied address names', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
 
-    expect(await bannerAtTheEdge.step('2 · Moved to the page')).toBeChecked();
+    expect(await fixedBannerExhibit.step('2 · Moved to the page')).toBeChecked();
   });
 
   test('should ask which card is on top', async () => {
@@ -203,7 +203,7 @@ describe('the banner exhibit, in why a fixed banner still loses', () => {
   test('should keep the step in the address once the banner moves to the page', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    await bannerAtTheEdge.stepTo('2 · Moved to the page');
+    await fixedBannerExhibit.stepTo('2 · Moved to the page');
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner=moved-to-the-page$/));
   });
@@ -211,7 +211,7 @@ describe('the banner exhibit, in why a fixed banner still loses', () => {
   test('should keep the step in the address once a bigger number arrives', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
 
-    await bannerAtTheEdge.stepTo('3 · A bigger number arrives');
+    await fixedBannerExhibit.stepTo('3 · A bigger number arrives');
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner=a-bigger-number-arrives$/));
   });
@@ -219,28 +219,28 @@ describe('the banner exhibit, in why a fixed banner still loses', () => {
   test('should take the help button away when the reader steps back from the bigger number', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=a-bigger-number-arrives')}/>);
 
-    await bannerAtTheEdge.stepTo('2 · Moved to the page');
+    await fixedBannerExhibit.stepTo('2 · Moved to the page');
 
-    expect(await bannerAtTheEdge.helpIfAny()).not.toBeInTheDocument();
+    expect(await fixedBannerExhibit.helpIfAny()).not.toBeInTheDocument();
   });
 
   test('should let Tab reach the banner’s dismiss button between Raise a banner and Open while the banner is written in card one', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    expect(await bannerAtTheEdge.tabsFromTheLittlePage(3)).toEqual(['Raise a banner', dismissal, 'Open']);
-    expect(await bannerAtTheEdge.buttonsOnTheLittlePage()).toEqual(['Raise a banner', dismissal, 'Open']);
+    expect(await fixedBannerExhibit.tabsFromTheLittlePage(3)).toEqual(['Raise a banner', dismissal, 'Open']);
+    expect(await fixedBannerExhibit.buttonsOnTheLittlePage()).toEqual(['Raise a banner', dismissal, 'Open']);
   });
 
   test('should let Tab reach the banner’s dismiss button last once the banner is moved to the page', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
 
-    expect(await bannerAtTheEdge.tabsFromTheLittlePage(3)).toEqual(['Raise a banner', 'Open', dismissal]);
+    expect(await fixedBannerExhibit.tabsFromTheLittlePage(3)).toEqual(['Raise a banner', 'Open', dismissal]);
   });
 
   test('should let Tab reach the help button after the banner’s dismiss button once a bigger number arrives', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=a-bigger-number-arrives')}/>);
 
-    expect(await bannerAtTheEdge.tabsFromTheLittlePage(4)).toEqual(['Raise a banner', 'Open', dismissal, 'Help · 10000']);
+    expect(await fixedBannerExhibit.tabsFromTheLittlePage(4)).toEqual(['Raise a banner', 'Open', dismissal, 'Help · 10000']);
   });
 });
 
@@ -248,24 +248,24 @@ describe('which card is on top, in why a fixed banner still loses', () => {
   test('should keep its answer closed until the reader asks', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    expect(await whichCardIsOnTop.answer()).not.toBeVisible();
+    expect(await stackingQuestion.answer()).not.toBeVisible();
   });
 
   test('should show its answer to a reader who asks', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    await whichCardIsOnTop.asks();
+    await stackingQuestion.asks();
 
-    expect(await whichCardIsOnTop.answer()).toBeVisible();
+    expect(await stackingQuestion.answer()).toBeVisible();
   });
 
   test('should read the question, then the answer, then the drawing, once the reader asks', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    await whichCardIsOnTop.asks();
+    await stackingQuestion.asks();
 
     expect(outOfReadingOrder([
-      await whichCardIsOnTop.question(), await whichCardIsOnTop.answer(), await whichCardIsOnTop.drawing()
+      await stackingQuestion.question(), await stackingQuestion.answer(), await stackingQuestion.drawing()
     ])).toEqual([]);
   });
 });

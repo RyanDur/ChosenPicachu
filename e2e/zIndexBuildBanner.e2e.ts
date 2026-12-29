@@ -1,17 +1,17 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {bannerWindowsEdge, focusRing, hydration, scrolling, siteFrame} from './__test_support';
+import {bannerPlacementExhibit, focusRing, hydration, scrolling, siteFrame} from './__test_support';
 
 const address = 'demos/z-index/lets-build-this-feature/';
 
 const savesBeforeTheScriptRuns = async (page: Page): Promise<void> => {
   await hydration(page).holdBack(`${address}?demos-banner-goes=down`);
   await page.goto(`${address}?demos-banner-goes=down`);
-  await bannerWindowsEdge(page).saves();
+  await bannerPlacementExhibit(page).saves();
 };
 
 test('with nothing set, Save opens the banner in the middle of the window', async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await page.goto(address);
 
   await exhibit.saves();
@@ -22,7 +22,7 @@ test('with nothing set, Save opens the banner in the middle of the window', asyn
 
 test('with a side set, Save opens the banner in the middle of the window', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await page.goto(`${address}?demos-banner-from=left`);
   await siteFrame(page).hydrated();
 
@@ -33,7 +33,7 @@ test('with a side set, Save opens the banner in the middle of the window', async
 });
 
 test('with the bottom right place chosen, Save lands the banner at the window’s bottom right corner', async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await page.goto(address);
   await siteFrame(page).hydrated();
 
@@ -45,7 +45,7 @@ test('with the bottom right place chosen, Save lands the banner at the window’
 });
 
 test('the banner stays open through a press elsewhere on the little page', async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await page.goto(address);
   await exhibit.saves();
 
@@ -55,7 +55,7 @@ test('the banner stays open through a press elsewhere on the little page', async
 });
 
 test('the banner closes when its × is pressed', async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await page.goto(address);
   await exhibit.saves();
 
@@ -66,7 +66,7 @@ test('the banner closes when its × is pressed', async ({page}) => {
 
 test('with the side set for a reader who asks for less motion, the exhibit says the banner opens without a slide', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
 
   await page.goto(`${address}?demos-banner-from=left`);
   await siteFrame(page).hydrated();
@@ -76,7 +76,7 @@ test('with the side set for a reader who asks for less motion, the exhibit says 
 });
 
 test('with “below” chosen, closing the only banner leaves no empty list, and Save brings a banner back', async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   await exhibit.saves();
@@ -92,7 +92,7 @@ test('with “below” chosen, closing the only banner leaves no empty list, and
 });
 
 test('with four banners up and “below” chosen, closing the first and pressing Save adds the new banner below the last', async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   for (const _ of [1, 2, 3, 4]) await exhibit.saves();
@@ -105,7 +105,7 @@ test('with four banners up and “below” chosen, closing the first and pressin
 });
 
 test('a reader who closes one banner with the mouse and the next with Enter sees the focus on the one after', {tag: '@firefox'}, async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   for (const _ of [1, 2, 3]) await exhibit.saves();
@@ -119,7 +119,7 @@ test('a reader who closes one banner with the mouse and the next with Enter sees
 });
 
 test('closing the last banner with the mouse leaves the page where the reader scrolled it', async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   await exhibit.saves();
@@ -135,7 +135,7 @@ test('closing the last banner with the mouse leaves the page where the reader sc
 });
 
 test('with “below” in the address and a banner opened before the page’s script ran, the next Save adds a second below it', {tag: '@serverRendered'}, async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await savesBeforeTheScriptRuns(page);
   await hydration(page).release();
   await siteFrame(page).hydrated();
@@ -147,7 +147,7 @@ test('with “below” in the address and a banner opened before the page’s sc
 });
 
 test('with one banner up, choosing “to the left” and pressing Save adds a second banner left of the first, and Tab from Save meets the second first', async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await page.goto(address);
   await siteFrame(page).hydrated();
   await exhibit.saves();
@@ -164,7 +164,7 @@ test('with one banner up, choosing “to the left” and pressing Save adds a se
 });
 
 test('with two banners up, a press in the gap between them reaches the button beneath', async ({page}) => {
-  const exhibit = bannerWindowsEdge(page);
+  const exhibit = bannerPlacementExhibit(page);
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   await exhibit.saves();
