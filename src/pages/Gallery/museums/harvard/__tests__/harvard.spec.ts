@@ -61,7 +61,7 @@ describe('art from Harvard', () => {
     test("reads the suggestions out of Harvard's answer", async () => {
       anyRequestRespondsWith(JSON.stringify(harvardArtOptions));
 
-      const actual = await art.search({search, museum: Museum.HARVARD}).orNull();
+      const actual = await art.search({search, count: options.length, museum: Museum.HARVARD}).orNull();
 
       expect(actual).toEqual(options);
     });

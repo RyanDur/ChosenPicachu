@@ -7,12 +7,13 @@ import {ArtGalleryPage} from './ArtGalleryPage';
 import {GalleryError} from './GalleryError';
 import {GalleryHeader} from './GalleryHeader';
 import {MuseumsAvailabilityProvider} from './museums/availability';
+import {opening} from './opening';
 
 export const ErrorBoundary = GalleryError;
 
 export const Room: FC = () =>
   <GalleryProviders gallery={Paths.artGallery}>
-    <MuseumsAvailabilityProvider>
+    <MuseumsAvailabilityProvider size={opening.size}>
       <GalleryHeader/>
       <GalleryAside/>
       <main className="app-main field in-view"><ArtGalleryPage/></main>

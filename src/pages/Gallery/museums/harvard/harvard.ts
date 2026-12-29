@@ -4,13 +4,12 @@ import {
   HarvardSearchResponse,
   harvardSchema
 } from '@pages/Gallery/museums/harvard/types';
-import {limits} from '@pages/Gallery/limits';
 import {has, maybe} from '@ryandur/sand';
 import {environment, queryString} from '@transport';
 import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
 import {decoded} from '@transport';
 import {http} from '@transport';
-import {GetAllArtRequest} from '@pages/Gallery/museums/requests';
+import {GetAllArtRequest, SearchArtRequest} from '@pages/Gallery/museums/requests';
 import {artFields} from '@pages/Gallery/museums/artFields';
 
 const fields = ['id', 'title', 'people', 'primaryimageurl'].join();
@@ -20,7 +19,7 @@ const baseQueryString = {
 const withImages = (search?: string) =>
   [has(search) && `(${search})`, 'imagepermissionlevel:0', '_exists_:primaryimageurl'].filter(Boolean).join(' AND ');
 
-const searched = ({page, search, size = limits.record}: GetAllArtRequest) => http
+const searched = ({page, search, size}: GetAllArtRequest) => http
   .get(`${environment.harvardDomain}${queryString.from({
     q: withImages(search),
     page,
@@ -39,19 +38,19 @@ export const harvard = {
       pieces: records.map(harvardArtToArt)
     })),
 
-  open: () => searched({page: 1}).map(({records}): Availability => has(records) ? 'open' : 'closed'),
+  open: (size: number) => searched({page: 1, size}).map(({records}): Availability => has(records) ? 'open' : 'closed'),
 
   art: (id: string) => http
     .get(`${environment.harvardDomain}/${id}${queryString.from(baseQueryString)}`, {cache: 'force-cache'})
     .mBind(decoded.by(harvardSchema.art))
     .map(harvardArtToArt),
 
-  searchOptions: (search: string) => http
+  searchOptions: ({search, count}: SearchArtRequest) => http
     .get(`${environment.harvardDomain}${queryString.from({
       title: search,
       fields: 'title',
       apikey: environment.harvardAPIKey,
-      size: limits.search
+      size: count
     })}`, {cache: 'force-cache'})
     .mBind(decoded.by(harvardSchema.search))
     .map(({records}: HarvardSearchResponse): SearchOptions =>

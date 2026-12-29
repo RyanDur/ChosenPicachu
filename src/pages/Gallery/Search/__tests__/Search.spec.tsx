@@ -332,6 +332,17 @@ describe('search', () => {
       expect(suggestionsAsked).toHaveLength(1);
     });
 
+    it('a word asks the museum for five suggestions', async () => {
+      const countsAsked = requestsAsked(({searchParams}) => searchParams.has('query[term][title]') ? searchParams.get('limit') : null);
+      const heldSearch = search.held();
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+
+      await heldSearch.type(searchWord);
+      await heldSearch.pauseEnds();
+
+      await waitFor(() => expect(countsAsked).toEqual(['5']));
+    });
+
     it("the page gives up on an old word's answer, so it cannot land over the new word's suggestions", async () => {
       const wordsAsked = requestsAsked(asked => asked.searchParams.get('query[term][title]'));
       const monk = heldAICSuggestions('mon', aicSuggestionsOf(['MONK']));

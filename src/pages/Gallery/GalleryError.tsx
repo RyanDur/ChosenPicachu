@@ -4,10 +4,11 @@ import {PageError} from '@page';
 import {GalleryProviders} from './GalleryProviders';
 import {GalleryHeader} from './GalleryHeader';
 import {MuseumsAvailabilityProvider} from './museums/availability';
+import {opening} from './opening';
 
 export const GalleryError: FC = () =>
   <GalleryProviders gallery={Paths.artGallery}>
-    <MuseumsAvailabilityProvider>
+    <MuseumsAvailabilityProvider size={opening.size}>
       <GalleryHeader/>
       <main className="app-main field in-view"><PageError/></main>
     </MuseumsAvailabilityProvider>

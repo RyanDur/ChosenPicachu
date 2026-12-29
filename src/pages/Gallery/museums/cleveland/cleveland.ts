@@ -7,10 +7,9 @@ import {
   ClevelandSearchResponse,
   clevelandSchema
 } from './types';
-import {limits} from '@pages/Gallery/limits';
 import {decoded, environment, http, queryString} from '@transport';
 import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
-import {GetAllArtRequest} from '@pages/Gallery/museums/requests';
+import {GetAllArtRequest, SearchArtRequest} from '@pages/Gallery/museums/requests';
 import {artFields} from '@pages/Gallery/museums/artFields';
 
 const clevelandFields = ['id', 'title', 'creators', 'tombstone', 'images'].join();
@@ -36,7 +35,7 @@ const toPiece = (record: ClevelandRecord): Art => ({
   altText: record.title
 });
 
-const searched = ({page, search, size = limits.record}: GetAllArtRequest) => http
+const searched = ({page, search, size}: GetAllArtRequest) => http
   .get(`${environment.clevelandDomain}/${queryString.from({
     q: search,
     skip: (page - 1) * size,
@@ -48,29 +47,26 @@ const searched = ({page, search, size = limits.record}: GetAllArtRequest) => htt
 
 export const cleveland = {
   allArt: (request: GetAllArtRequest) => searched(request)
-    .map(({info, data}: ClevelandAllArtResponse): AllArt => {
-      const size = maybe(request.size).orElse(limits.record);
-      return {
-        pagination: {
-          total: info.total,
-          limit: size,
-          totalPages: Math.ceil(info.total / size)
-        },
-        pieces: data.map(toPiece)
-      };
-    }),
+    .map(({info, data}: ClevelandAllArtResponse): AllArt => ({
+      pagination: {
+        total: info.total,
+        limit: request.size,
+        totalPages: Math.ceil(info.total / request.size)
+      },
+      pieces: data.map(toPiece)
+    })),
 
-  open: () => searched({page: 1}).map(({data}): Availability => has(data) ? 'open' : 'closed'),
+  open: (size: number) => searched({page: 1, size}).map(({data}): Availability => has(data) ? 'open' : 'closed'),
 
   art: (id: string) => http
     .get(`${environment.clevelandDomain}/${id}${queryString.from({fields: clevelandFields})}`, {cache: 'force-cache'})
     .mBind(decoded.by(clevelandSchema.art))
     .map(({data}: ClevelandArtResponse): Art => toPiece(data)),
 
-  searchOptions: (search: string) => http
+  searchOptions: ({search, count}: SearchArtRequest) => http
     .get(`${environment.clevelandDomain}/${queryString.from({
       q: search,
-      limit: limits.search,
+      limit: count,
       has_image: 1,
       fields: 'title'
     })}`, {cache: 'force-cache'})

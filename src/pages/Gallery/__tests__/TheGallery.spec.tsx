@@ -1,6 +1,7 @@
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
+import {anyRequestRespondsWith} from '@__test_support/server';
 import {siteLinks} from '@__test_support/siteLinks';
 import {TestApp} from '@__test_support/TestApp';
 import {
@@ -12,6 +13,7 @@ import {
 } from '@pages/Gallery/__test_support/fixtures';
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
+import {environment} from '@transport';
 import {limits} from '@pages/Gallery/limits';
 import {opening} from '@pages/Gallery/opening';
 import {artGalleryPage} from '../__test_support/artGalleryPage';
@@ -27,6 +29,7 @@ import {
   harvardNeverAnswers,
   refuseAICPictures,
   refuseVAMPictures,
+  requestsAsked,
   setupAICAllArtResponse,
   setupAICArtPieceResponse,
   setupAICEveryPage,
@@ -760,6 +763,26 @@ describe('The gallery.', () => {
 
     expect(artGalleryPage.museum('The Art Institute of Chicago')).toBeInTheDocument();
     expect(artGalleryPage.museumIfAny('The Cleveland Museum of Art')).not.toBeInTheDocument();
+  });
+
+  test('Harvard is asked whether it is open at the address its first wall is asked at, so the browser can answer the second from the first', async () => {
+    const asked = requestsAsked(({href}) => href.startsWith(environment.harvardDomain) ? href : null);
+    anyRequestRespondsWith(JSON.stringify(harvardArtResponse));
+
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=harvard`}/>);
+    await artGallery.framesAppear();
+
+    expect([...new Set(asked)]).toHaveLength(1);
+  });
+
+  test('Cleveland is asked whether it is open at the address its first wall is asked at, so the browser can answer the second from the first', async () => {
+    const asked = requestsAsked(({href}) => href.startsWith(environment.clevelandDomain) ? href : null);
+    anyRequestRespondsWith(JSON.stringify(clevelandArtResponse));
+
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=cleveland`}/>);
+    await artGallery.framesAppear();
+
+    expect([...new Set(asked)]).toHaveLength(1);
   });
 
   test('the gallery passes over a closed museum and opens at an open one', async () => {

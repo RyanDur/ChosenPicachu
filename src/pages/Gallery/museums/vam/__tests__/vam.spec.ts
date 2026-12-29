@@ -245,7 +245,7 @@ describe('art from VAM', () => {
     test("reads the suggestions out of VAM's answer", async () => {
       anyRequestRespondsWith(JSON.stringify(vamArtOptions));
 
-      const actual = await art.search({search, museum: Museum.VAM}).orNull();
+      const actual = await art.search({search, count: options.length, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(options);
     });
@@ -255,15 +255,15 @@ describe('art from VAM', () => {
       const [first, ...others] = vamArtOptions.records;
       anyRequestRespondsWith(JSON.stringify({...vamArtOptions, records: [{...first, _primaryMaker: {}}, ...others]}));
 
-      const actual = await art.search({search, museum: Museum.VAM}).orNull();
+      const actual = await art.search({search, count: options.length, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(options);
     });
 
     test('asks VAM for suggestions among the works with pictures', async () => {
-      setupVAMOptionsResponse(vamArtOptions, search);
+      setupVAMOptionsResponse(vamArtOptions, {search, count: options.length});
 
-      const actual = await art.search({search, museum: Museum.VAM}).orNull();
+      const actual = await art.search({search, count: options.length, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(options);
     });
@@ -273,7 +273,7 @@ describe('art from VAM', () => {
       const [first, ...others] = vamArtOptions.records;
       anyRequestRespondsWith(JSON.stringify({...vamArtOptions, records: [{...first, _primaryTitle: ''}, ...others]}));
 
-      const actual = await art.search({search, museum: Museum.VAM}).orNull();
+      const actual = await art.search({search, count: options.length, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(options.slice(1));
     });
@@ -283,7 +283,7 @@ describe('art from VAM', () => {
       const [first] = vamArtOptions.records;
       anyRequestRespondsWith(JSON.stringify({...vamArtOptions, records: [{...first, _primaryTitle: '\tLeeds'}]}));
 
-      const actual = await art.search({search, museum: Museum.VAM}).orNull();
+      const actual = await art.search({search, count: options.length, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(['Leeds']);
     });
@@ -293,7 +293,7 @@ describe('art from VAM', () => {
       const [first] = vamArtOptions.records;
       anyRequestRespondsWith(JSON.stringify({...vamArtOptions, records: [{...first, _primaryTitle: 'Mr Kemble in <i>Hamlet<i>'}]}));
 
-      const actual = await art.search({search, museum: Museum.VAM}).orNull();
+      const actual = await art.search({search, count: options.length, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(['Mr Kemble in Hamlet']);
     });
