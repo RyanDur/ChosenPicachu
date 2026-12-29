@@ -1,9 +1,9 @@
 import {actions, reducers} from '@components/store';
 import type {ChartKind} from '../../readerSettings';
 
-export type RemovedBy = 'key' | 'press';
+export type HandedOnBy = 'key' | 'press';
 
-export type NextFocused = {readonly kind: ChartKind; readonly removedBy: RemovedBy};
+export type NextFocused = {readonly kind: ChartKind; readonly handedOnBy: HandedOnBy};
 
 type NextFocus = {readonly nextFocused?: NextFocused};
 

@@ -389,6 +389,18 @@ describe('a list of charts', () => {
     expect(await chartDesk.offered()).toEqual(['Pie']);
   });
 
+  test('the last chart added should take the focus, since the add button leaves with it', async () => {
+    const feed = await listeningFeed();
+
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles,pressure')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await chartDesk.findChart('Price line');
+
+    await chartDesk.addChart('Pie');
+
+    expect(chartDesk.doorway('Pie')).toHaveFocus();
+  });
+
   test('a full desk offers no add menu', async () => {
     const feed = await listeningFeed();
 

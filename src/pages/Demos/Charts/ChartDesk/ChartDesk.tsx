@@ -14,7 +14,7 @@ import {useMarketRead} from '@components/market/Trading';
 import {useDesk} from '../useDesk';
 import {desk} from '../desk';
 import {useDeskReport} from '../deskReport';
-import {NextFocused, nextFocus, RemovedBy} from './nextFocus';
+import {HandedOnBy, NextFocused, nextFocus} from './nextFocus';
 import {useChartTravel} from './useChartTravel';
 import {Grip} from './Grip';
 import {PriceChart} from '../PriceChart';
@@ -25,7 +25,7 @@ import './ChartDesk.css';
 import {DemoButton} from '@pages/Demos/DemoButton';
 
 // for a key pressed after a mouse press, Firefox draws no focus ring unless it is asked to
-const focusOptions: Record<RemovedBy, FocusOptions> = {key: {focusVisible: true}, press: {}};
+const focusOptions: Record<HandedOnBy, FocusOptions> = {key: {focusVisible: true}, press: {}};
 
 const doorwayNames: Record<ChartKind, string> = {
   price: 'Draw the price line in part 1',
@@ -43,15 +43,15 @@ export const ChartDesk: FC = () => {
   const hydrated = useHydrated();
   const [{nextFocused}, dispatch] = useReducer(nextFocus.reduce, nextFocus.initial);
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
-  const takesTheFocus = ({removedBy}: NextFocused) => (doorway: HTMLAnchorElement | null): void => {
+  const takesTheFocus = ({handedOnBy}: NextFocused) => (doorway: HTMLAnchorElement | null): void => {
     maybe(doorway).map(drawn => {
-      drawn.focus(focusOptions[removedBy]);
+      drawn.focus(focusOptions[handedOnBy]);
       dispatch(nextFocus.given());
     });
   };
-  const removed = (removedBy: RemovedBy) => (at: number): void => {
+  const removed = (handedOnBy: HandedOnBy) => (at: number): void => {
     desk.atAfterRemoval(at, seats.length)
-      .map(next => dispatch(nextFocus.handedOn({nextFocused: {kind: seats[next].kind, removedBy}})));
+      .map(next => dispatch(nextFocus.handedOn({nextFocused: {kind: seats[next].kind, handedOnBy}})));
     remove(at);
     reported(`${nameAt(at)} removed`, desk.without(at, seats));
   };
@@ -71,6 +71,7 @@ export const ChartDesk: FC = () => {
     });
   const removedByPress = unlessInMotion(removed('press'));
   const added = unlessInMotion((kind: ChartKind): void => {
+    if (absentKinds.length === 1) dispatch(nextFocus.handedOn({nextFocused: {kind, handedOnBy: 'press'}}));
     add(kind);
     reported(`${chartKinds.names[kind]} added`, desk.added(kind, seats));
   });
@@ -88,8 +89,8 @@ export const ChartDesk: FC = () => {
             </DemoButton>
             <Menu id="add-chart" tabIndex={-1} popover="auto" className="raised-card sub-title"
               aria-label="charts to add">
-              {absentKinds.map(kind =>
-                <li key={kind}>
+              {chartKinds.all.map(kind =>
+                <li key={kind} hidden={not(absentKinds.includes(kind))}>
                   <button type="button" className="choosable"
                     popoverTarget="add-chart" popoverTargetAction="hide"
                     onClick={() => added(kind)}>{chartKinds.names[kind]}</button>
