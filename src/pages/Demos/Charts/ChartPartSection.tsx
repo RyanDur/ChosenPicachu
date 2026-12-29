@@ -4,7 +4,7 @@ import {ChartDial, useControls} from '../Controls';
 import {ExhibitRank} from '../Exhibit';
 import {PartsHead} from '../PartsHead';
 import {PartsPanel} from '../PartsPanel';
-import '../PageWithParts.css';
+import '../PartsLayout.css';
 import '../PartPage.css';
 
 const chartQuestion = 'The chart this tutorial builds';

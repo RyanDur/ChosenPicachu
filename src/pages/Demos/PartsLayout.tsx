@@ -1,9 +1,9 @@
 import {FC, PropsWithChildren} from 'react';
 import {PartsHead} from './PartsHead';
 import {PartsPanel} from './PartsPanel';
-import './PageWithParts.css';
+import './PartsLayout.css';
 
-export const PageWithParts: FC<PropsWithChildren> = ({children}) => <>
+export const PartsLayout: FC<PropsWithChildren> = ({children}) => <>
   <PartsHead/>
   <PartsPanel/>
   <section className="beside-the-parts">{children}</section>

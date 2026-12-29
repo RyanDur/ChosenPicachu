@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
-import {PartItself} from '@pages/Demos/PartItself';
-import {ThePart} from '@pages/Demos/thePart';
+import {PartBody} from '@pages/Demos/PartBody';
+import {CurrentPart} from '@pages/Demos/currentPart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {dragSortBook} from '../../dragSortBook';
@@ -9,7 +9,7 @@ import {useShownPart} from './useShownPart';
 
 export const PartPage: FC<PropsWithChildren> = ({children}) => useShownPart().whenShown(page => {
   const part = dragSortBook.pages[page];
-  return <ThePart value={{
+  return <CurrentPart value={{
     heading: part.name,
     headingId: `${page}-heading`,
     place: dragSortBook.placeOf(part),
@@ -17,11 +17,11 @@ export const PartPage: FC<PropsWithChildren> = ({children}) => useShownPart().wh
     next: dragSortBook.nextOf(part)
   }}>
     <PartSection>
-      <PartItself>
+      <PartBody>
         <PartOpening><p className="paragraph">{part.says}</p></PartOpening>
         <section className="part-demo">{children}</section>
         <PartFoot/>
-      </PartItself>
+      </PartBody>
     </PartSection>
-  </ThePart>;
+  </CurrentPart>;
 });

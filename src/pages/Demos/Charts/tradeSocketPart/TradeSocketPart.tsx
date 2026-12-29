@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
-import {PartItself} from '@pages/Demos/PartItself';
-import {ThePart} from '@pages/Demos/thePart';
+import {PartBody} from '@pages/Demos/PartBody';
+import {CurrentPart} from '@pages/Demos/currentPart';
 import {OpeningMessageCountContext} from './openingMessageCountContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
@@ -53,8 +53,8 @@ const FeedSection: FC = () =>
 
 export const TradeSocketPart: FC = () =>
   <OpeningMessageCountContext.Provider value={4}>
-    <ThePart value={chartsBookPlace.partOf(chartsBook.openASocket)}><PartSection>
-      <PartItself>
+    <CurrentPart value={chartsBookPlace.partOf(chartsBook.openASocket)}><PartSection>
+      <PartBody>
         <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.openASocket].says}</p></PartOpening>
         <section className="part-demo tutorials"><FeedProvider>
           <Exhibit name={exhibitName}>
@@ -66,5 +66,5 @@ export const TradeSocketPart: FC = () =>
           <HeldTrades/>
         </FeedProvider></section>
         <PartFoot/>
-      </PartItself>
-    </PartSection></ThePart></OpeningMessageCountContext.Provider>;
+      </PartBody>
+    </PartSection></CurrentPart></OpeningMessageCountContext.Provider>;

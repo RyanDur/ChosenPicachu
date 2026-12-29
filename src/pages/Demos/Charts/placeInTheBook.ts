@@ -1,7 +1,7 @@
 import {Beside, Onward, WayBack} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
 import {demoTab, DemoTopics} from '@pages/Demos';
-import {Part} from '@pages/Demos/thePart';
+import {CurrentPart} from '@pages/Demos/currentPart';
 import {ChartPart, chartsBook} from './chartsBook';
 
 type PlaceInTheBook = {place: string; previous: WayBack; next: Onward};
@@ -15,6 +15,6 @@ const of = (part: ChartPart): PlaceInTheBook => ({
   next: bookEnds.onward(DemoTopics.charts, chartsBook.next(part).map(besidePart))
 });
 
-const partOf = (part: ChartPart): Part => ({heading: chartsBook.names[part], headingId: `${part}-heading`, ...of(part)});
+const partOf = (part: ChartPart): CurrentPart => ({heading: chartsBook.names[part], headingId: `${part}-heading`, ...of(part)});
 
 export const chartsBookPlace = {of, partOf};
