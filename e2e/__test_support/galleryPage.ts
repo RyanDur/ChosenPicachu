@@ -2,6 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import * as schema from 'schemawax';
 import {maybe, not} from '@ryandur/sand';
+import {aSundayOnLaGrandeJatte, theArtInstitutesPictures} from './aSundayOnLaGrandeJatte';
 import {boxOf} from './box';
 import {inTime} from './inTime';
 import {assertionPatience} from './patience';
@@ -10,6 +11,10 @@ import {siteFrame} from './siteFrame';
 const stageAnswers = schema.array(schema.object({
   required: {key: schema.string, contentType: schema.string, body: schema.string}
 }));
+
+const anyRecord = schema.record(schema.unknown);
+const wallAnswer = schema.object({required: {info: anyRecord, records: schema.array(anyRecord)}});
+const pieceAnswer = schema.object({required: {record: anyRecord}});
 
 const wallOfEight = '/vam/objects/search?page=1&page_size=8&images_exist=true';
 
@@ -21,7 +26,17 @@ const theRecordedWall = () => maybe(recordedOnTheStage(wallOfEight)).either(answ
   throw new Error(`the stage has no recording of ${wallOfEight}`);
 });
 
+const recordedPiece = '/vam/museumobject/O9138';
+
+const thePieceRecorded = () => maybe(recordedOnTheStage(recordedPiece)).either(answer => answer, () => {
+  throw new Error(`the stage has no recording of ${recordedPiece}`);
+});
+
 const anyWallOfTheVictoriaAndAlbert = /\/vam\/objects\/search\?/;
+
+const anyPieceOfTheVictoriaAndAlbert = /\/vam\/museumobject\//;
+
+const anyWallOfTheArtInstitute = /\/aic\/search\?/;
 
 const pictureOf = (work: Locator): Locator => work.getByRole('link').getByRole('img');
 
@@ -51,6 +66,14 @@ export const galleryPage = (page: Page) => {
       await siteFrame(page).hydrated();
       if (await searchField.isHidden()) await page.getByRole('button', {name: /^Gallery settings/}).click();
       await searchField.waitFor();
+    },
+    choosesMuseum: async (name: string): Promise<void> => {
+      const choice = page.getByRole('combobox', {name: 'Museum', exact: true});
+      if (await choice.isVisible()) await choice.selectOption(name);
+      else await page.getByRole('navigation', {name: 'museums'}).getByRole('link', {name, exact: true}).click();
+    },
+    leavesTheSettings: async (): Promise<void> => {
+      if (await sheet.isVisible()) await page.touchscreen.tap(10, 10);
     },
     openSettingsByKeyboard: async (): Promise<void> => {
       await siteFrame(page).hydrated();
@@ -96,6 +119,42 @@ export const galleryPage = (page: Page) => {
     answerEveryWallFromTheRecording: async (): Promise<void> => {
       const {contentType, body} = theRecordedWall();
       await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({contentType, body}));
+    },
+    // the Gallery opens on the Art Institute, which the stage has no recording of
+    hangsASundayInTheArtInstitute: async (): Promise<void> => {
+      await page.route(anyWallOfTheArtInstitute, route => route.fulfill({
+        json: {pagination: {total: 1, limit: 8, total_pages: 1}, data: [aSundayOnLaGrandeJatte]}
+      }));
+      await page.route(theArtInstitutesPictures, route => route.fulfill({
+        path: 'scripts/lighthouse/fixtures/assets/vam-0-800.jpg'
+      }));
+    },
+    // the stage has one wall recorded, so it hangs for every search and page, and each work says which it hangs for
+    namesEachWorkForWhatWasAsked: async (): Promise<void> => {
+      const wallRecorded = theRecordedWall();
+      const pieceRecorded = thePieceRecorded();
+      await page.route(anyWallOfTheVictoriaAndAlbert, route => {
+        const asked = new URL(route.request().url()).searchParams;
+        const words = maybe(asked.get('q')).orElse('everything');
+        const pageAsked = maybe(asked.get('page')).orElse('1');
+        const {info, records} = wallAnswer.forceDecode(JSON.parse(wallRecorded.body));
+        return route.fulfill({json: {
+          info,
+          records: records.map((work, index) => ({
+            ...work,
+            systemNumber: `${words}-${pageAsked}-${index + 1}`,
+            _primaryTitle: `${words}, page ${pageAsked}, work ${index + 1}`
+          }))
+        }});
+      });
+      await page.route(anyPieceOfTheVictoriaAndAlbert, route => {
+        const id = maybe(new URL(route.request().url()).pathname.split('/').pop()).orElse('');
+        const [words, pageAsked, place] = id.split('-');
+        const {record} = pieceAnswer.forceDecode(JSON.parse(pieceRecorded.body));
+        return route.fulfill({json: {
+          record: {...record, systemNumber: id, titles: [{title: `${words}, page ${pageAsked}, work ${place}`}]}
+        }});
+      });
     },
     titleEveryUntitledWork: async (title: string): Promise<void> => {
       const {contentType, body} = theRecordedWall();
