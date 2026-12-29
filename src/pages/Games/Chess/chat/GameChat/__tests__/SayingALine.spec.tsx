@@ -5,9 +5,9 @@ import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {lichessChat, lichessGame} from '@components/lichess/__test_support';
-import {chessGame} from '../../ChessGame/__test_support/chessGame';
+import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {gameChat} from '../__test_support/gameChat';
-import {signIn} from '../../seat/__test_support/signIn';
+import {signIn} from '../../../seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
 
