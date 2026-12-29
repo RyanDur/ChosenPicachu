@@ -2,16 +2,16 @@ import {FC, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {CarriedLink} from '@navigation/carried-link';
-import {useStillGame} from './Context';
-import {BoardDiagram} from './BoardDiagram';
-import {chessPlaces} from './chessPlaces';
+import {useStillGame} from '../Context';
+import {BoardDiagram} from '../BoardDiagram';
+import {chessPlaces} from '../chessPlaces';
 import {copyings, useCopying} from './copying';
 import {CopyToYourBoards} from './CopyToYourBoards';
-import {gameSetUp} from './gameSetUp';
-import {useOnlineGames} from './online';
+import {gameSetUp} from '../gameSetUp';
+import {useOnlineGames} from '../online';
 import {removals, useRemoval} from './removal';
 import {RemovalQuestion} from './RemovalQuestion';
-import {movesCounted} from './movesCounted';
+import {movesCounted} from '../movesCounted';
 
 export const KeptBoard: FC = () => {
   const {id, kind, tags, movesPlayed, hasEnded, said, timeLeftSaid} = useStillGame();

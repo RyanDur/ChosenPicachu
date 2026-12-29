@@ -1,10 +1,10 @@
 import {ReactNode} from 'react';
 import {Maybe, maybe, nothing, some} from '@ryandur/sand';
-import {Refused, Unanswered, useFollowedGame} from './Context';
-import {useKeptGames} from './kept';
-import {usePlayer} from './lichess';
+import {Refused, Unanswered, useFollowedGame} from '../Context';
+import {useKeptGames} from '../kept';
+import {usePlayer} from '../lichess';
 import {notKeptSaid} from './notKeptSaid';
-import {useBoardAsked} from './useBoardAsked';
+import {useBoardAsked} from '../useBoardAsked';
 
 const unreadableSaid = 'That game could not be read.';
 
