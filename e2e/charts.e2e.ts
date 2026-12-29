@@ -213,6 +213,34 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
 
     await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
   });
+
+  test('a screen reader is told the seat each chart takes, the second one carried as well as the first', async ({page}) => {
+    await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
+    await siteFrame(page).hydrated();
+    const charts = chartsPage(page);
+
+    await (await charts.carryByTheGrip('Price line')).toHeightsBelowThePress(0.6);
+    await expect(charts.report).toHaveText('Price line moved to 2 of 2');
+    await page.mouse.up();
+    await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
+
+    await (await charts.carryByTheGrip('Pie')).toHeightsBelowThePress(0.6);
+    await expect(charts.report).toHaveText('Pie moved to 2 of 2');
+  });
+
+  test('a chart dropped in its neighbor\'s seat goes back to its own by an arrow key', async ({page}) => {
+    await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
+    await siteFrame(page).hydrated();
+    const charts = chartsPage(page);
+    await (await charts.carryByTheGrip('Price line')).toHeightsBelowThePress(0.6);
+    await page.mouse.up();
+    await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
+
+    await charts.doorway('Price line').press('ArrowUp');
+
+    await expect(charts.verdict).toHaveText('2 charts on the desk: Price line, Pie.');
+    await expect(charts.inTheLastSeat('Pie')).toBeVisible();
+  });
 });
 
 // only Chromium's DevTools protocol cancels a finger
