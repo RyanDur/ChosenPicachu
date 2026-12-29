@@ -1,6 +1,6 @@
 import {FC, useEffect} from 'react';
 import {bannerChange, useBannerDispatch} from '@banners';
-import {useControls} from '../controls';
+import {useControls} from '../useControls';
 import {PartsLayout} from '../PartsLayout';
 import {PileExhibit} from './PileExhibit';
 import {ZIndexIntroduction} from './ZIndexIntroduction';

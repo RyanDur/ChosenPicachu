@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {useControls} from '../useControls';
+import {useControls} from '../../useControls';
 import {dialChoices} from './dialChoices';
 
 export const ChartDial: FC = () => {

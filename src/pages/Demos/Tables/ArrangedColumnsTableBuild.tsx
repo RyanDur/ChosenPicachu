@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
-import {useControls} from '../controls';
-import {dials} from '../readerSettings';
+import {useControls} from '../useControls';
+import {worldBuild} from './world';
 import {ArrangedColumnsTable} from './builds/ArrangedColumnsTable';
 import {arrangedColumnsFrame} from './builds/ArrangedColumnsTable/vanilla';
 import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';
@@ -10,7 +10,7 @@ import {useReaderChoices} from './useReaderChoices';
 
 export const ArrangedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const choices = useReaderChoices();
-  return dials.world(useControls().world, {
+  return worldBuild.of(useControls().world, {
     react: () => <ArrangedColumnsTable>{children}</ArrangedColumnsTable>,
     vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={arrangedColumnsFrame}>
       <FrameHeardProvider>

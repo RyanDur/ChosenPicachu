@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../controls';
+import {useControls} from '../useControls';
 import {foldInput} from './foldInput';
 import {PartLink} from './PartLink';
 

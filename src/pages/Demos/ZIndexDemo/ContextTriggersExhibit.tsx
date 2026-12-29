@@ -3,7 +3,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {Line, lines, Snippet} from '../recipe';
 import {Exhibit} from '../Exhibit';
-import {useControls} from '../controls';
+import {useControls} from '../useControls';
 import {inOrder, Worn} from '../readerSettings';
 import './ZIndexDemo.css';
 

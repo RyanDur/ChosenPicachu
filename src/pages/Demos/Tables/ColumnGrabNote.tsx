@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../controls';
+import {useControls} from '../useControls';
 import {ResultNote} from '../Exhibit';
 import {grabLabels} from './grabLabels';
 import {toldByTheTable} from './toldByTheTable';

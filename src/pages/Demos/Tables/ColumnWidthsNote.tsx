@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../controls';
+import {useControls} from '../useControls';
 import {tableTutorials} from './tutorialPages';
 
 const widenedInPart = tableTutorials.ordinalOf('resize');

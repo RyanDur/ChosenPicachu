@@ -1,5 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {Exhibit} from '../../Exhibit';
 import {FoldType} from '../../readerSettings';
 import {carve, Line, lines, Mdn, NumberedListing, NumberedNote, Sample} from '../../recipe';

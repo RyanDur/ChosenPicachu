@@ -4,7 +4,7 @@ import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {AnnotatedListing, carve, lines, PieceNote, WorkingCode, listingHeadings} from '../../recipe';
 import {InkedLines} from '../../recipe/InkedLines';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {World} from '../../readerSettings';
 import {tableParts} from '../partPages';
 import {tableTutorials} from '../tutorialPages';

@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {useControls} from '../controls';
+import {useControls} from '../useControls';
 
 export const ColumnWidthsChoice: FC = () => {
   const {widths, change} = useControls();

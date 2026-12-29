@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 
 export const PastChoice: FC = () => {
   const {past, change} = useControls();

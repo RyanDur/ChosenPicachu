@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 
 export const RequestChoice: FC = () => {
   const {requestWritten, change} = useControls();

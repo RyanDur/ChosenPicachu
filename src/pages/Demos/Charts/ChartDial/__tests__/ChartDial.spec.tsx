@@ -6,10 +6,10 @@ import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {partsFold} from '@pages/Demos/__test_support/partsFold';
 import {chartDial} from '../__test_support/chartDial';
-import {drawnCandles} from '../../../Charts/chartDrawingPart/__test_support/drawnCandles';
-import {drawnPie} from '../../../Charts/chartDrawingPart/__test_support/drawnPie';
-import {drawnPressure} from '../../../Charts/chartDrawingPart/__test_support/drawnPressure';
-import {tradeSocketPart} from '../../../Charts/tradeSocketPart/__test_support/tradeSocketPart';
+import {drawnCandles} from '../../chartDrawingPart/__test_support/drawnCandles';
+import {drawnPie} from '../../chartDrawingPart/__test_support/drawnPie';
+import {drawnPressure} from '../../chartDrawingPart/__test_support/drawnPressure';
+import {tradeSocketPart} from '../../tradeSocketPart/__test_support/tradeSocketPart';
 
 const chartDrawingPage = demosAt('charts');
 

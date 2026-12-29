@@ -1,5 +1,5 @@
 import {ChartKind} from '../../readerSettings';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {chartKinds} from '../chartKinds';
 
 type ChosenChart = {

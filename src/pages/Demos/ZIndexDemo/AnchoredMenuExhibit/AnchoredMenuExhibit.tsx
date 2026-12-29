@@ -4,7 +4,7 @@ import {classes} from '@components';
 import {usePage} from '@page/thePage';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {sortList} from './sortList';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../../recipe';
 import {Exhibit, ResultNote} from '../../Exhibit';

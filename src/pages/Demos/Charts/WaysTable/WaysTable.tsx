@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {classes} from '@components';
-import {useControls} from '../../controls';
+import {useControls} from '../../useControls';
 import {ChecksWritten, RequestWritten} from '../../readerSettings';
 import './WaysTable.css';
 

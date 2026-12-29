@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {classes} from '@components';
-import {useControls} from '../../../controls';
+import {useControls} from '../../../useControls';
 import {useFeed} from '../../tradeSocketPart';
 import {thePast} from '../thePast';
 import {minuteLook} from './minuteLook';
