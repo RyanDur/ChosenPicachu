@@ -1,6 +1,8 @@
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
 import {dragReads} from './dragReads';
+import {middleOf} from './middleOf';
+import {siteFrame} from './site';
 
 const tradeFrame = (id: number, price: number, at: number): string => JSON.stringify({
   type: 'match',
@@ -52,6 +54,13 @@ export const chartsPage = (page: Page) => {
       }
     };
   };
+  const pressTheMiddleOfTheDrawing = async (region: string, pressedWith: 'a mouse' | 'a finger'): Promise<void> => {
+    await siteFrame(page).hydrated();
+    const drawing = page.getByRole('region', {name: region, exact: true}).getByRole('figure');
+    await dragReads.centeredInView(drawing);
+    const {x, y} = middleOf(await boxOf(drawing, `the ${region} drawing is not shown`));
+    await (pressedWith === 'a finger' ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+  };
   const fingerOnTheGrip = async (region: string): Promise<{canceled: () => Promise<void>}> => {
     const devtools = await page.context().newCDPSession(page);
     const grip = seat(region).getByRole('button', {name: 'move chart', exact: true});
@@ -68,7 +77,7 @@ export const chartsPage = (page: Page) => {
     inTheLastSeat: (region: string): Locator => page.getByRole('list', {name: 'charts', exact: true}).getByRole('listitem')
       .filter({has: page.getByRole('link', {name: /^Draw the .+ in part 1$/})}).last()
       .getByRole('region', {name: region, exact: true}),
-    drawingIn: (region: string): Locator => page.getByRole('region', {name: region, exact: true}).getByRole('figure'),
+    pressTheMiddleOfTheDrawing,
     drawingOfTheClosingPrices: page.getByRole('figure', {name: /^The drawing · /}),
     region: (name: string): Locator => page.getByRole('region', {name}),
     doorway: (chart: string): Locator => page.getByRole('link', {name: `Draw the ${chart.toLowerCase()} in part 1`, exact: true}),
