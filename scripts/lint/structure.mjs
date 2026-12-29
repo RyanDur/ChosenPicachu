@@ -147,13 +147,16 @@ const everyDirectoryHasAnIndex = ruleWith('every directory of code has an index'
   };
 });
 
+// a plain-script frame, or every page, reads these, and the index beside each would bring React or its components along
+const readDirectly = new Set(['src/components/modifiers.ts']);
+
 const throughIndex = ruleWith('code outside a directory imports from the directory, never from a file inside it', (file, report) => {
   const at = join(root, file);
   /** @param {any} node */
   const reach = node => {
     if (not(has(node.source))) return;
     const target = resolved(node.source.value, at);
-    if (not(has(target.file)) || inside(dirname(target.file), at)) return;
+    if (not(has(target.file)) || inside(dirname(target.file), at) || readDirectly.has(fromRoot(target.file))) return;
     report(node, `${node.source.value} reaches past the index of ${fromRoot(dirname(target.file))}; import from the directory`);
   };
   return {ImportDeclaration: reach, ExportNamedDeclaration: reach, ExportAllDeclaration: reach};
