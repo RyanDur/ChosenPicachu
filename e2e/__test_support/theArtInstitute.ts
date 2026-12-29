@@ -1,5 +1,5 @@
 // api.artic.edu/api/v1/artworks/27992, read 2026-12-27
-export const aSundayOnLaGrandeJatte = {
+const aSundayOnLaGrandeJatte = {
   id: 27992,
   title: 'A Sunday on La Grande Jatte — 1884',
   image_id: '2d484387-2509-5e8e-2c43-22f9981972eb',
@@ -8,4 +8,4 @@ export const aSundayOnLaGrandeJatte = {
   thumbnail: {alt_text: 'Large painting of people in a crowded park, brushstrokes are dots.'}
 };
 
-export const theArtInstitutesPictures = /\/aic-image\/[^/]+\/full\//;
+export const theArtInstitute = {aSundayOnLaGrandeJatte, pictures: /\/aic-image\/[^/]+\/full\//};

@@ -2,11 +2,11 @@ import type {Locator, Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import * as schema from 'schemawax';
 import {maybe, not} from '@ryandur/sand';
-import {aSundayOnLaGrandeJatte, theArtInstitutesPictures} from './aSundayOnLaGrandeJatte';
 import {boxOf} from './box';
 import {inTime} from './inTime';
 import {assertionPatience} from './patience';
 import {siteFrame} from './siteFrame';
+import {theArtInstitute} from './theArtInstitute';
 
 const stageAnswers = schema.array(schema.object({
   required: {key: schema.string, contentType: schema.string, body: schema.string}
@@ -112,16 +112,14 @@ export const galleryPage = (page: Page) => {
       const {contentType, body} = theRecordedWall();
       await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({contentType, body}));
     },
-    // the Gallery opens on the Art Institute, which the stage has no recording of
     hangsASundayInTheArtInstitute: async (): Promise<void> => {
       await page.route(anyWallOfTheArtInstitute, route => route.fulfill({
-        json: {pagination: {total: 1, limit: 8, total_pages: 1}, data: [aSundayOnLaGrandeJatte]}
+        json: {pagination: {total: 1, limit: 8, total_pages: 1}, data: [theArtInstitute.aSundayOnLaGrandeJatte]}
       }));
-      await page.route(theArtInstitutesPictures, route => route.fulfill({
+      await page.route(theArtInstitute.pictures, route => route.fulfill({
         path: 'scripts/lighthouse/fixtures/assets/vam-0-800.jpg'
       }));
     },
-    // the stage has one wall recorded, so it hangs for every search and page, and each work says which it hangs for
     namesEachWorkForWhatWasAsked: async (): Promise<void> => {
       const wallRecorded = theRecordedWall();
       const pieceRecorded = thePieceRecorded();
@@ -140,11 +138,11 @@ export const galleryPage = (page: Page) => {
         }});
       });
       await page.route(anyPieceOfTheVictoriaAndAlbert, route => {
-        const id = maybe(new URL(route.request().url()).pathname.split('/').pop()).orElse('');
-        const [words, pageAsked, place] = id.split('-');
+        const id = decodeURIComponent(maybe(new URL(route.request().url()).pathname.split('/').pop()).orElse(''));
+        const [place, pageAsked, ...words] = id.split('-').reverse();
         const {record} = pieceAnswer.forceDecode(JSON.parse(pieceRecorded.body));
         return route.fulfill({json: {
-          record: {...record, systemNumber: id, titles: [{title: `${words}, page ${pageAsked}, work ${place}`}]}
+          record: {...record, systemNumber: id, titles: [{title: `${words.reverse().join('-')}, page ${pageAsked}, work ${place}`}]}
         }});
       });
     },
