@@ -10,17 +10,12 @@ import {openedGame} from '../openedGame';
 import {usePlaceForTheFocus} from '../keyboardFocus';
 import {draws} from './draws';
 import {WhyBehind, useFollowedGame} from './followedGame';
-import {gameClock} from './gameClock';
 import {boardFocus, movesFocus} from './gameFocus';
-import {notKept} from './notKept';
-import {openGame} from './openGame';
-import {openGameChange} from './openGameChange';
+import {gameClock, notKept, openGame, openGameChange, useRunningClock, useUnheardDraw} from './openGame';
 import {sentences} from './sentences';
 import {ChessGameContext} from './chessGameContext';
 import {useGameKind} from './useGameKind';
 import {useMoveShown} from './shownMove';
-import {useRunningClock} from './useRunningClock';
-import {useUnheardDraw} from './useUnheardDraw';
 
 const behindSaid: Readonly<Record<WhyBehind, string>> = {
   silent: 'Lichess stopped answering, so this board may be behind. Trying again.',

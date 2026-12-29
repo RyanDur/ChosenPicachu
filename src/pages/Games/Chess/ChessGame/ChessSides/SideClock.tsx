@@ -4,7 +4,8 @@ import {classes} from '@components';
 import {unions} from '@components/unions';
 import {Clock, TimeLeft, timeLeftWritten} from '@components/chess/clock';
 import {Side} from '@components/chess';
-import {gameClock, useChessGame} from '../../game';
+import {useChessGame} from '../../game';
+import {gameClock} from '../../game/openGame';
 import {gameSetUp} from '../../gameSetUp';
 
 type Standing = 'waiting' | 'running' | 'low' | 'out';

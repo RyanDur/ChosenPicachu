@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {NotKept} from '../keptGames';
+import {NotKept} from '../../keptGames';
 import {OpenGame} from './openGame';
 
 const reasons: Readonly<Record<NotKept, string>> = {

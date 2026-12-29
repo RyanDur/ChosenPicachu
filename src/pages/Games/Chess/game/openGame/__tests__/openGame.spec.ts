@@ -1,7 +1,7 @@
 import {asyncFailure, asyncSuccess, success} from '@ryandur/sand';
 import {store} from '@components/store';
 import {game, Game} from '@components/chess';
-import {draws} from '../draws';
+import {draws} from '../../draws';
 import {openGame} from '../openGame';
 import {openGameChange} from '../openGameChange';
 
