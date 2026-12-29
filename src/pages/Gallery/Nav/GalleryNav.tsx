@@ -1,6 +1,6 @@
 import {useLocation} from 'react-router';
 import {FC} from 'react';
-import {useGallery} from '@pages/Gallery/Context';
+import {useGallery} from '@pages/Gallery/wall';
 import {pages} from '@pages/Gallery/pages';
 import {limits} from '@pages/Gallery/limits';
 import './GalleryNav.css';

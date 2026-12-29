@@ -4,7 +4,7 @@ import {maybe, nothing} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {useArtPiece} from '@pages/Gallery/ArtPiece/Context';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
-import {useGallery} from '@pages/Gallery/Context';
+import {useGallery} from '@pages/Gallery/wall';
 import {opening} from '@pages/Gallery/opening';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {trouble} from '@transport';

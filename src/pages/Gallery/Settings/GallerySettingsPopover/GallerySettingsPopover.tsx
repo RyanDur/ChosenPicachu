@@ -1,7 +1,7 @@
 import {ChangeEvent, FC, Fragment, KeyboardEvent, ToggleEvent, useId, useReducer} from 'react';
 import {has, maybe, not, nothing, some} from '@ryandur/sand';
 import {usePopoverClosing} from '@page/popoverClosing';
-import {useGallery} from '@pages/Gallery/Context';
+import {useGallery} from '@pages/Gallery/wall';
 import {museums, museumParam} from '@pages/Gallery/museums';
 import {useMuseumsAvailability} from '@pages/Gallery/museums/availability';
 import {useSuggestions} from '@pages/Gallery/Search';
