@@ -52,7 +52,7 @@ test('a part of the measured checkbox build opened and at once switched to Stati
   await settlesWithinRounding(() => textBelowItsFold(part));
 });
 
-test('a reader opens one part of the measured radio build, then another, which closes the first, and closes that from the Close bar', {tag: ['@firefox', '@webkit']}, async ({page}) => {
+test('a reader opens one part of the measured radio build, then another from the keyboard, which closes the first, and closes that from the Close bar', {tag: ['@firefox', '@webkit']}, async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   const build = 'the measured radio build';
   await accordions.tab(page).goToMeasured(build);
@@ -63,7 +63,7 @@ test('a reader opens one part of the measured radio build, then another, which c
   await foldJourneys.showsItsText(first);
   await settlesWithinRounding(() => textBelowItsFold(first));
 
-  await second.open();
+  await second.openByKeyboard();
   await foldJourneys.showsItsText(second);
   await settlesWithinRounding(() => textBelowItsFold(second));
   await expect(first.words).toBeHidden();

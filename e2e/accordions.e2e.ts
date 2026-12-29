@@ -23,7 +23,7 @@ test('a reader tries the accordion in HTML alone one fold at a time, picks Inclu
   await test.step('with Inclusive chosen, every fold it opens stays open', async () => {
     await pillSwitch(page, 'fold type').choose('Inclusive');
     await expect(pillSwitch(page, 'fold type').pill('Inclusive')).toBeChecked();
-    await expect(pillSwitch(page, 'fold type').shownName).toBeInViewport();
+    await expect(pillSwitch(page, 'fold type').shownName).toBeInViewport({ratio: 1});
     await foldJourneys.showsItsText(basalt);
     await expect(cinder.words).toBeHidden();
     await cinder.open();
@@ -47,12 +47,19 @@ test('a reader tries the accordion in HTML alone one fold at a time, picks Inclu
     await expect.poll(pillSwitch(page, 'fold type').chosen).toBe('Inclusive');
   });
 
-  await test.step('and so does the next part, where two folds stay open', async () => {
+  await test.step('and shows the name of its second dial', async () => {
+    const {shownName} = pillSwitch(page, 'fold motion');
+    await shownName.scrollIntoViewIfNeeded();
+
+    await expect(shownName).toBeInViewport({ratio: 1});
+  });
+
+  await test.step('the next part has the choice too, where a fold opened from the keyboard leaves the first one open', async () => {
     await partFoot(page).link('Next: 5. What the platform gives now').click();
     const [first, second] = [tab.partOf('the inclusive details build', 0), tab.partOf('the inclusive details build', 1)];
     await expect(tab.titleOf('the inclusive details build')).toBeVisible();
     await first.open();
-    await second.open();
+    await second.openByKeyboard();
 
     await foldJourneys.showsItsText(second);
     await foldJourneys.showsItsText(first);
@@ -103,17 +110,22 @@ test('a keyboard reader tabs from an open part\'s bar into its text and past a c
   await expect(accordions.boxOn(next.fold)).toBeFocused();
 });
 
-test('a reader scrolls the box of an open part to the end of its text, which is longer than the box', async ({page}) => {
+const paddingUnderTheText = 16;
+
+test('in a narrow window, a reader who turns the wheel over an open part reads its text to the last line', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 900});
   await page.goto(accordions.showing('the checkbox build'));
   const part = accordions.tab(page).partOf('the checkbox build', 0);
   const box = accordions.textOf(part.fold);
   const textBelowItsBox = (): Promise<number> => accordions.textBelow(box, part.words);
   await part.open();
   await foldJourneys.showsItsText(part);
-  await expect.poll(textBelowItsBox).toBeGreaterThan(1);
+
+  await expect.poll(textBelowItsBox).toBeGreaterThan(paddingUnderTheText);
 
   await wheel.away(page, {points: () => box.hover(), stillToScroll: textBelowItsBox});
 
+  await expect(box).toBeInViewport({ratio: 1});
   await expect.poll(textBelowItsBox).toBeLessThanOrEqual(1);
 });
 
