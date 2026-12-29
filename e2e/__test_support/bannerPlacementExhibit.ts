@@ -6,7 +6,7 @@ import {wheel} from './wheel';
 
 const boxesOf = async (shown: Locator): Promise<Box[]> => Promise.all((await shown.all()).map(item => boxOf(item)));
 
-export const bannerWindowsEdge = (page: Page) => {
+export const bannerPlacementExhibit = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The banner, at the window’s edge', exact: true});
   const save = exhibit.getByRole('button', {name: 'Save', exact: true});
   const banner = exhibit.getByRole('paragraph').filter({hasText: /^Saved\./});

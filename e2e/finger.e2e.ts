@@ -1,6 +1,6 @@
 import {Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {accordions, chartsPage, finger, galleryPage, popoverExhibit, recordPage, siteFrame, whichCardIsOnTop, zIndexTab} from './__test_support';
+import {accordions, chartsPage, finger, galleryPage, popoverExhibit, recordPage, siteFrame, stackingQuestion, zIndexTab} from './__test_support';
 
 const opensFromAFingerOnItsName = async (page: Page, name: string): Promise<void> => {
   await page.goto('demos/accordions/');
@@ -90,7 +90,7 @@ const opensTheGallerySettings = async (page: Page): Promise<void> => {
 const opensTheAnswer = async (page: Page): Promise<void> => {
   await page.goto('demos/z-index/why-a-fixed-banner-still-loses/');
   await siteFrame(page).hydrated();
-  const asking = whichCardIsOnTop(page);
+  const asking = stackingQuestion(page);
   await expect(asking.answer).toBeHidden();
 
   await finger.tap(page, asking.summary);

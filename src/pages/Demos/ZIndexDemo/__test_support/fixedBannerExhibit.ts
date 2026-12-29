@@ -11,7 +11,7 @@ const find = (): Promise<HTMLElement> =>
 const stepIn = (exhibit: HTMLElement, step: Step): HTMLElement =>
   within(within(exhibit).getByRole('group', {name: 'Step'})).getByRole('radio', {name: step});
 
-export const bannerAtTheEdge = {
+export const fixedBannerExhibit = {
   step: async (step: Step): Promise<HTMLElement> => stepIn(await find(), step),
   tabsFromTheLittlePage: async (presses: number): Promise<string[]> => {
     const shown = within(await find());

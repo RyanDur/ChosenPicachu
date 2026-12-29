@@ -4,7 +4,7 @@ import {pillSwitch} from './pills';
 
 export type Worn = 'nothing' | 'z-index: 1' | 'opacity: 0.9' | 'transform: rotate(-1deg)' | 'isolation: isolate';
 
-export const whatCardAWears = (page: Page) => {
+export const contextTriggersExhibit = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'What card A wears', exact: true});
   const drawing = exhibit.getByRole('region', {name: 'What the browser draws'});
   const wears = pillSwitch(page, 'Card A wears');

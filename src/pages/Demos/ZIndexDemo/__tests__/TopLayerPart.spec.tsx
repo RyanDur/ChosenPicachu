@@ -3,7 +3,7 @@ import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
-import {menuInTheTopLayer, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
+import {topLayerExhibit, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const popoverWins = 'z-index/why-the-popover-wins';
 const title = 'Why the popover wins';
@@ -27,7 +27,7 @@ describe('why the popover wins, on its own page', () => {
   test('should show the menu in the top layer, the exhibit it explains', async () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
 
-    expect(await menuInTheTopLayer.find()).toBeInTheDocument();
+    expect(await topLayerExhibit.find()).toBeInTheDocument();
   });
 
   test('should send the reader from the run on the site’s menus to the Charts tab’s workspace, whose period menu is built the same way', async () => {

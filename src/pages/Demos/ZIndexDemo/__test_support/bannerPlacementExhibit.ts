@@ -47,7 +47,7 @@ const dismissalOf = async (news: string): Promise<HTMLElement> =>
 const pressesInTheWindow = async (name: string): Promise<void> =>
   userEvent.click(within(await exhibitRegion()).getByRole('button', {name}));
 
-export const bannerAtTheWindowsEdge = {
+export const bannerPlacementExhibit = {
   place,
   saves: (): Promise<void> => pressesInTheWindow('Save'),
   dismissesThe: (news: string): Promise<void> => pressesInTheWindow(`dismiss ${news}`),

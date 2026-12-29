@@ -3,7 +3,7 @@ import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
-import {contextInside, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
+import {nestedContextExhibit, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const stillLoses = 'z-index/why-9999-still-loses';
 const title = 'Why 9999 still loses';
@@ -12,17 +12,17 @@ describe('why 9999 still loses, on its own page', () => {
   test('should say its markup was written for the page, above the style sheet taken from the site', async () => {
     render(<TestApp at={demosAt(stillLoses)}/>);
 
-    expect(listings.readingOrder(await contextInside.find()))
+    expect(listings.readingOrder(await nestedContextExhibit.find()))
       .toEqual(['a listing', 'Written for this page', 'a listing from the site']);
   });
 
   test('should leave the sample marked where nothing was marked, once a step changes it', async () => {
     render(<TestApp at={demosAt(stillLoses)}/>);
-    expect(await contextInside.marks()).toHaveLength(0);
+    expect(await nestedContextExhibit.marks()).toHaveLength(0);
 
-    await contextInside.stepsTo('2 · A context inside');
+    await nestedContextExhibit.stepsTo('2 · A context inside');
 
-    expect(await contextInside.marks()).not.toHaveLength(0);
+    expect(await nestedContextExhibit.marks()).not.toHaveLength(0);
   });
 
   test('should say its place in the z-index book', async () => {
@@ -50,20 +50,20 @@ describe('why 9999 still loses, on its own page', () => {
   test('should say, on the exhibit’s first step, that card A forms no context yet', async () => {
     render(<TestApp at={demosAt(stillLoses)}/>);
 
-    expect(await contextInside.whatWasDrawn()).toHaveTextContent(/^Card A forms no context yet\.$/);
+    expect(await nestedContextExhibit.whatWasDrawn()).toHaveTextContent(/^Card A forms no context yet\.$/);
   });
 
   test('should say, on the exhibit’s second step, that card A is now a context inside the page', async () => {
     render(<TestApp at={demosAt(stillLoses, '?demos-nesting=a-context-inside')}/>);
 
-    expect(await contextInside.whatWasDrawn()).toHaveTextContent(/^Card A is now a context inside the page\.$/);
+    expect(await nestedContextExhibit.whatWasDrawn()).toHaveTextContent(/^Card A is now a context inside the page\.$/);
   });
 
   test('an exhibit saved with the old name for its step opens at that step, and reads with the new name', async () => {
     render(<TestApp at={demosAt(stillLoses, '?nesting=a-context-inside')}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-nesting=a-context-inside$/));
-    expect(await contextInside.whatWasDrawn()).toHaveTextContent(/^Card A is now a context inside the page\.$/);
+    expect(await nestedContextExhibit.whatWasDrawn()).toHaveTextContent(/^Card A is now a context inside the page\.$/);
   });
 
   test('should show no menu', async () => {
@@ -100,18 +100,18 @@ describe('a context inside a context, in why 9999 still loses', () => {
   test('should open on the step a copied address names', async () => {
     render(<TestApp at={demosAt(stillLoses, '?demos-nesting=the-list-outside')}/>);
 
-    expect(await contextInside.step('4 · The list outside')).toBeChecked();
-    expect(await contextInside.whatWasDrawn()).toHaveTextContent(/^The list opens over card B\.$/);
+    expect(await nestedContextExhibit.step('4 · The list outside')).toBeChecked();
+    expect(await nestedContextExhibit.whatWasDrawn()).toHaveTextContent(/^The list opens over card B\.$/);
   });
 
   test('should go back to the step before on Back', async () => {
     render(<TestApp cameFrom={demosAt('z-index')} at={demosAt(stillLoses)}/>);
-    await contextInside.stepsTo('2 · A context inside');
-    await waitFor(async () => expect(await contextInside.step('2 · A context inside')).toBeChecked());
+    await nestedContextExhibit.stepsTo('2 · A context inside');
+    await waitFor(async () => expect(await nestedContextExhibit.step('2 · A context inside')).toBeChecked());
 
     await appAddress.back();
 
-    await waitFor(async () => expect(await contextInside.step('1 · The page')).toBeChecked());
+    await waitFor(async () => expect(await nestedContextExhibit.step('1 · The page')).toBeChecked());
   });
 });
 
@@ -128,6 +128,6 @@ describe('why 9999 still loses, on the tab', () => {
     render(<TestApp at={demosAt('z-index')}/>);
     await demoTabs.arrivedOn('Z-index');
 
-    expect(contextInside.query()).not.toBeInTheDocument();
+    expect(nestedContextExhibit.query()).not.toBeInTheDocument();
   });
 });
