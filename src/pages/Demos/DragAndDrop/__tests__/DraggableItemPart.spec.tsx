@@ -100,6 +100,13 @@ describe('the item that lifts', () => {
       .toEqual([['part 7', demosAt('drag-and-drop/the-same-moves-from-the-keyboard')]]);
   });
 
+  test('should send the reader to part 3 for the line that gives a drag something to carry', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    expect(demosPage.linksToPageIn(await draggableItemPart.exhibit(), demosAt('drag-and-drop/the-order-changes')))
+      .toEqual([['part 3', demosAt('drag-and-drop/the-order-changes')]]);
+  });
+
   test('should open with each item draggable', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
@@ -169,6 +176,22 @@ describe('the item that lifts', () => {
 
     expect([await draggableItemPart.resultLine('What it costs:'),
       await draggableItemPart.resultLine('What stays the browser’s:')]).toEqual([null, null]);
+  });
+
+  test('should say what a draggable item does on an iPhone', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    await draggableItemPart.verdict();
+
+    expect(await draggableItemPart.resultLine('On an iPhone:')).toBeInTheDocument();
+  });
+
+  test('should say nothing of an iPhone for a plain item', async () => {
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-each-item=plain')}/>);
+
+    await draggableItemPart.verdict();
+
+    expect(await draggableItemPart.resultLine('On an iPhone:')).toBeNull();
   });
 
   test('should mark something in its HTML when each item is draggable', async () => {
