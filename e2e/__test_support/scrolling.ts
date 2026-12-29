@@ -33,15 +33,17 @@ const clickWhereItIs = async (page: Page, target: Locator): Promise<void> => {
 const twoFramesLater = (page: Page): Promise<unknown> =>
   page.evaluate(() => new Promise(drawn => requestAnimationFrame(() => requestAnimationFrame(drawn))));
 
+type Reading = number | string | null;
+
 const readingsOfAStop = 5;
 
 // a page on its way can pause for a frame, so one reading like the last is not yet a stop; WebKit on Linux draws the
 // menu's page so slowly that the readings alone can take longer than an assertion waits (160801459407)
-const comesToRest = (page: Page, whereItIs: ReadsWhereItIs): Promise<void> => expect(async () => {
-  const resting = await whereItIs();
+const comesToRest = (page: Page, readsIt: () => Promise<Reading>): Promise<void> => expect(async () => {
+  const resting = await readsIt();
   for (let reading = 1; reading < readingsOfAStop; reading++) {
     await twoFramesLater(page);
-    expect(await whereItIs(), 'the page is still moving').toBe(resting);
+    expect(await readsIt(), 'it is still moving').toBe(resting);
   }
 }).toPass({timeout: arrivalPatience, intervals: [50]});
 
