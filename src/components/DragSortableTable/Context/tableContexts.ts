@@ -1,6 +1,6 @@
 import {Dispatch, createContext} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {Direction, MeasureAction, measures, ReportedMeasures, Resized, TableAction, TableState, TableView, tableState} from './model';
+import {Direction, MeasureAction, measures, ReportedMeasures, Resized, TableAction, TableState, TableView, tableState} from '../model';
 
 export type TableContext = TableView & {
   readonly dispatch: Dispatch<TableAction>;

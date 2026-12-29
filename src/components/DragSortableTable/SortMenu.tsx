@@ -1,11 +1,9 @@
 import {Menu} from '@components/Menu';
 import {FC} from 'react';
 import {tableActions, sorting} from './model';
-import {useHeaderEvents} from './useHeaderEvents';
-import {useTableDispatch} from './useTableDispatch';
+import {useHeaderEvents, useTableDispatch, useSelfMeasured} from './Context';
 import {maybe, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {useSelfMeasured} from './useSelfMeasured';
 import {selfMeasures} from './measuring';
 
 export const SortMenu: FC<{column: string}> = ({column}) => {

@@ -1,7 +1,6 @@
 import {ComponentProps, FC} from 'react';
 import {classes} from '@components';
-import {HeaderEvents, tableContexts} from './tableContexts';
-import {useTableRead} from './useTableRead';
+import {HeaderEvents, tableContexts, useTableRead} from './Context';
 import {tableReads} from './model';
 import {placing} from './placing';
 

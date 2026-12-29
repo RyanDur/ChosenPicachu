@@ -1,4 +1,4 @@
-import {useTableRead} from '@components/DragSortableTable';
+import {useTableRead} from '@components/DragSortableTable/Context';
 import {marketReads, marketSlice} from '../Market';
 import {useMarketRead} from '../Market/Trading';
 import {frameHeard} from './Frame';
