@@ -188,14 +188,15 @@ describe('the users page', () => {
       expect(usersTable.grips()).toHaveLength(3);
     });
 
-    it('a person moved down a row is said by name', async () => {
+    it('a person moved down a row stands below their neighbor, and the move is said by name', async () => {
       const kai = aUser();
       setupUsersResponse([kai, aUser(), aUser()]);
       render(<TestApp at={Paths.users}/>);
-      await usersTable.roster();
+      const [first, second, third] = await usersTable.roster();
 
       await usersTable.moveByKey(profile.fullName(kai), '{ArrowDown}');
 
+      expect(usersTable.names()).toEqual([second, first, third]);
       expect(usersTable.moveReport()).toHaveTextContent(`${profile.fullName(kai)} moved to 2 of 3`);
     });
 
