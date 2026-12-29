@@ -2,7 +2,7 @@ export {sortableList} from './list';
 export {dragSortTab} from './tab';
 export {draggableItem} from './draggableItem';
 export {dropTarget} from './dropTarget';
-export {theOrderChanges} from './theOrderChanges';
+export {dropReorder} from './dropReorder';
 export {makingRoom} from './makingRoom';
 export {theItemLeftBehind} from './theItemLeftBehind';
 export {slidingTheNeighbors} from './slidingTheNeighbors';

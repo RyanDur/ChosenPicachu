@@ -7,4 +7,4 @@ const {choose, ...exhibit} = dragExhibit<'is ignored' | 'moves the item', 'When 
   how: 'how the list treats the drop'
 });
 
-export const theOrderChanges = {...exhibit, theDrop: choose};
+export const dropReorder = {...exhibit, theDrop: choose};

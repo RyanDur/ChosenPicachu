@@ -92,7 +92,7 @@ const scripts: Record<TheDrop, Line[]> = {
 
 const useTheDrop = () => useExhibitStep('demos-the-drop', choices, 'moves');
 
-export const TheDropThatMovesAnItem: FC = () => {
+export const DropReorderExhibit: FC = () => {
   const {step: drop, choose} = useTheDrop();
   const {verdict, how} = told[drop];
 

@@ -33,7 +33,7 @@ const dropTarget: DragSortPart = {
   address: `${tabAddress}where-it-may-land/`
 };
 
-const theOrderChanges: DragSortPart = {
+const dropReorder: DragSortPart = {
   group: 'What the browser already does',
   name: 'The order changes',
   says: dragSortPartListings['the-order-changes'].description,
@@ -69,13 +69,13 @@ const theSameMovesFromTheKeyboard: DragSortPart = {
 };
 
 const all: readonly DragSortPart[] = [
-  draggableItem, dropTarget, theOrderChanges, makingRoom, theItemLeftBehind, slidingTheNeighbors,
+  draggableItem, dropTarget, dropReorder, makingRoom, theItemLeftBehind, slidingTheNeighbors,
   theSameMovesFromTheKeyboard
 ];
 
 const pages: Record<DragSortPage, DragSortPart> = {
   'where-it-may-land': dropTarget,
-  'the-order-changes': theOrderChanges,
+  'the-order-changes': dropReorder,
   'making-room': makingRoom,
   'the-item-left-behind': theItemLeftBehind,
   'sliding-the-neighbors': slidingTheNeighbors,
@@ -101,6 +101,6 @@ const shownAt = (pathname: string): Maybe<DragSortPage> =>
   maybe(Object.keys(pages).filter(isPage).find(page => pages[page].address === pathname));
 
 export const dragSortBook = {
-  draggableItem, dropTarget, theOrderChanges, makingRoom, theItemLeftBehind, slidingTheNeighbors,
+  draggableItem, dropTarget, dropReorder, makingRoom, theItemLeftBehind, slidingTheNeighbors,
   theSameMovesFromTheKeyboard, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
 };

@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {makingRoom, theOrderChanges} from '@pages/Demos/DragAndDrop/__test_support';
+import {makingRoom, dropReorder} from '@pages/Demos/DragAndDrop/__test_support';
 
 const makingRoomAt = 'drag-and-drop/making-room';
 
@@ -243,7 +243,7 @@ describe('the list that makes room', () => {
 
     await makingRoom.follow('part 3');
 
-    expect(await theOrderChanges.resultLine('When we can read it:')).toBeInTheDocument();
+    expect(await dropReorder.resultLine('When we can read it:')).toBeInTheDocument();
   });
 
   test('should sum itself up at its foot', async () => {
