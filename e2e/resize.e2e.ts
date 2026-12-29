@@ -2,6 +2,8 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {arrivalPatience, columnHeaders, dragSortTable, finger, tableWorlds} from './__test_support';
 
+const volumePastVwap = /[?&]demos-columns=trades,buys,sells,vwap,volume(&|$)/;
+
 const narrowedToItsGrips = async (table: ReturnType<typeof dragSortTable>): Promise<void> => {
   await table.focusHandle('lookback');
   const before = await table.announcedShare('lookback');
@@ -10,18 +12,8 @@ const narrowedToItsGrips = async (table: ReturnType<typeof dragSortTable>): Prom
 };
 
 for (const stage of tableWorlds.stages) {
-  test(`a finger on an upright phone, in ${stage.name}, carries a column to a new seat, and lands one it had to scroll sideways to reach`, {tag: '@iPhone'}, async ({page}) => {
+  test(`a finger on an upright phone, in ${stage.name}, lands a column it had to scroll sideways to reach, and carries another to a new seat and back`, {tag: '@iPhone'}, async ({page}) => {
     const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
-
-    // only Chromium's DevTools protocol moves a finger through a drag
-    await test.step('a finger pressed on a column’s name carries it, and Back brings it home', async () => {
-      await table.fingerDragColumn('trades', {by: 240});
-      await expect.poll(async () => (await table.columnOrder()).indexOf('trades')).toBeGreaterThan(1);
-      await expect(page).toHaveURL(/[?&]demos-columns=/);
-
-      await page.goBack();
-      await columnHeaders.inOrder(stage.holder(page), ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
-    });
 
     await test.step('a column the table scrolled sideways to reach is dropped past its neighbor', async () => {
       const hold = await table.holdColumn('volume');
@@ -29,6 +21,17 @@ for (const stage of tableWorlds.stages) {
       await hold.drop();
 
       await expect.poll(table.columnOrder).toEqual(['lookback', 'trades', 'buys', 'sells', 'vwap', 'volume', 'change']);
+      await expect(page).toHaveURL(volumePastVwap);
+    });
+
+    // only Chromium's DevTools protocol moves a finger through a drag
+    await test.step('a finger pressed on a column’s name carries it, and Back takes it back to its seat', async () => {
+      await table.fingerDragColumn('trades', {by: 240});
+      await expect.poll(async () => (await table.columnOrder()).indexOf('trades')).toBeGreaterThan(1);
+      await expect(page).not.toHaveURL(volumePastVwap);
+
+      await page.goBack();
+      await columnHeaders.inOrder(stage.holder(page), ['lookback', 'trades', 'buys', 'sells', 'vwap', 'volume', 'change']);
     });
   });
 
@@ -36,13 +39,13 @@ for (const stage of tableWorlds.stages) {
     const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
 
     await test.step('vwap takes the share change gives up, and no menu opens', async () => {
-      await table.dragFromWhereHeadersMeet('vwap', 20);
+      await table.focusHandle('vwap');
       const [vwap, change] = [await table.announcedShare('vwap'), await table.announcedShare('change')];
 
       await table.dragFromWhereHeadersMeet('vwap', 20);
 
       await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(vwap);
-      expect(await table.announcedShare('change')).toBeLessThan(change);
+      await expect.poll(() => table.announcedShare('change')).toBeLessThan(change);
       await expect(table.sortMenu('change')).toBeHidden();
     });
 
@@ -86,7 +89,7 @@ test('in react on an upright phone, a press just off a column’s edge widens it
   const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
 
   await test.step('a press just off the edge widens the column, and narrows its neighbor', async () => {
-    await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.miss, by: 30});
+    await table.focusHandle('vwap');
     const before = await table.announcedShare('vwap');
     const {width, neighborWidth} = await table.drawnWidths('vwap', 'change');
 
