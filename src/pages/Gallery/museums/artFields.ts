@@ -1,5 +1,5 @@
 import {has} from '@ryandur/sand';
-import {Art} from '@pages/Gallery/museums/types';
+import {Art} from '@pages/Gallery/museums/answers';
 
 type MuseumField = string | null | undefined;
 type ArtFields = {

@@ -8,7 +8,7 @@ import {
   clevelandSchema
 } from './types';
 import {decoded, environment, http, queryString} from '@transport';
-import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
+import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';
 import {GetAllArtRequest, SearchArtRequest} from '@pages/Gallery/museums/requests';
 import {artFields} from '@pages/Gallery/museums/artFields';
 

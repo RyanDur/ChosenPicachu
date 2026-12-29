@@ -6,7 +6,7 @@ import {
 } from '@pages/Gallery/museums/harvard/types';
 import {has, maybe} from '@ryandur/sand';
 import {environment, queryString} from '@transport';
-import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
+import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';
 import {decoded} from '@transport';
 import {http} from '@transport';
 import {GetAllArtRequest, SearchArtRequest} from '@pages/Gallery/museums/requests';

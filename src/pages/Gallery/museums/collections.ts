@@ -1,7 +1,7 @@
 import {Result} from '@ryandur/sand';
 import {Museum} from '@pages/Gallery/museum';
 import {GetAllArt, GetArt, SearchArt} from '@pages/Gallery/museums/requests';
-import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
+import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';
 import {HTTPError} from '@transport';
 import {aic} from '@pages/Gallery/museums/aic';
 import {harvard} from '@pages/Gallery/museums/harvard';
