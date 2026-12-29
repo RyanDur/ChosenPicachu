@@ -3,7 +3,7 @@ import {dragSortPartListings} from './dragSortPartListings';
 import {Tabs} from '@pages/Demos/tabs';
 import {demoTab} from '@pages/Demos/demoTab';
 import {Neighbor, NeighborOrEnd, PossibleNeighbor} from '@pages/Demos/PartFoot';
-import {bookEnds} from '@pages/Demos/bookEnds';
+import {neighbors} from '@pages/Demos/neighbors';
 
 export type DragSortPage = keyof typeof dragSortPartListings;
 
@@ -92,9 +92,9 @@ const neighborOf = (part: DragSortPart, step: number): Maybe<Neighbor> =>
       ({type: 'part', title: `${ordinalOf(neighbor)}. ${neighbor.name}`, address: neighbor.address}));
 
 const previousOf = (part: DragSortPart): PossibleNeighbor =>
-  bookEnds.behind(Tabs.dragAndDrop, neighborOf(part, -1));
+  neighbors.before(Tabs.dragAndDrop, neighborOf(part, -1));
 
-const nextOf = (part: DragSortPart): NeighborOrEnd => bookEnds.onward(Tabs.dragAndDrop, neighborOf(part, 1));
+const nextOf = (part: DragSortPart): NeighborOrEnd => neighbors.after(Tabs.dragAndDrop, neighborOf(part, 1));
 
 const placeOf = (part: DragSortPart): string =>
   `${demoTab.names[Tabs.dragAndDrop]} · part ${ordinalOf(part)} of ${all.length}`;
