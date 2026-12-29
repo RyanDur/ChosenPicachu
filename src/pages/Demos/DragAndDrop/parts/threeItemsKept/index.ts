@@ -1,2 +1,2 @@
-export {ThreeItemsContext} from './ThreeItemsContext';
+export {ThreeItemsProvider} from './ThreeItemsProvider';
 export {useThreeItems} from './useThreeItems';

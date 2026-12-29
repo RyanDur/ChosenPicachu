@@ -238,7 +238,7 @@ const LineDrawingSection: FC = () => {
 
 const keyboardReorderAddress = dragSortBook.keyboardReorderPart.address;
 
-const HandDrawnCharts: FC<PropsWithChildren> = ({children}) => {
+const HandDrawingsProvider: FC<PropsWithChildren> = ({children}) => {
   const {drawing, candles, pressure, pie} = useBuckets();
   return <ChartDrawingsContext.Provider value={{line: drawing, candles, pressure, pie}}>
     {children}
@@ -285,14 +285,14 @@ export const ChartDrawingPart: FC = () => {
     </header>
     <PartBody>
       <DrawnChartSection>
-        <HandDrawnCharts>
+        <HandDrawingsProvider>
           {chartKinds.match(builds, {
             price: () => <LineDrawingSection/>,
             candles: () => <DrawnCandles/>,
             pressure: () => <DrawnPressure/>,
             pie: () => <DrawnPie/>
           })}
-        </HandDrawnCharts>
+        </HandDrawingsProvider>
       </DrawnChartSection>
       <PartFoot/>
     </PartBody>

@@ -6,7 +6,7 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {KeyboardNote} from '../KeyboardNote';
 import {ThreeItemsFigure} from '../ThreeItemsFigure';
-import {ThreeItemsContext} from '../threeItemsKept';
+import {ThreeItemsProvider} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {Told} from '../told';
@@ -70,7 +70,7 @@ export const DropAcceptanceExhibit: FC = () => {
         <PillGlider name="the-items" choices={choices} chosen={acceptance} onChosen={choose}/>
       </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[acceptance]}>
-        <ThreeItemsContext><ThreeItemsFigure/></ThreeItemsContext>
+        <ThreeItemsProvider><ThreeItemsFigure/></ThreeItemsProvider>
       </ThreeItemsBehavior.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[acceptance]} saysWritten/>
