@@ -1,20 +1,10 @@
-import {expect, type Page} from '@playwright/test';
+import {expect, type Locator, type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {maybe} from '@ryandur/sand';
+import {aSundayOnLaGrandeJatte, theArtInstitutesPictures} from './aSundayOnLaGrandeJatte';
 import {answeredByAServer} from './answeredByAServer';
 
 const theArtInstitutesPieces = /\/aic\/\d+\?/;
-const theArtInstitutesPictures = /\/aic-image\/[^/]+\/full\//;
-
-// api.artic.edu/api/v1/artworks/27992, read 2026-12-27
-const aSundayOnLaGrandeJatte = {
-  id: 27992,
-  title: 'A Sunday on La Grande Jatte — 1884',
-  image_id: '2d484387-2509-5e8e-2c43-22f9981972eb',
-  artist_display: 'Georges Seurat (French, 1859–1891)',
-  term_titles: ['oil on canvas', 'Pointillism'],
-  thumbnail: {alt_text: 'Large painting of people in a crowded park, brushstrokes are dots.'}
-};
 
 export const piecePage = (page: Page) => {
   const piece = page.getByRole('figure');
@@ -22,6 +12,7 @@ export const piecePage = (page: Page) => {
     maybe(await piece.getByRole('img', {includeHidden: true}).boundingBox()).map(({height}) => height).orElse(0);
   return {
     piece,
+    pictureNamed: (name: string): Locator => piece.getByRole('img', {name, exact: true}),
     opensAPieceWhosePictureStopsHalfway: async (): Promise<void> => {
       const picture = readFileSync('scripts/lighthouse/fixtures/assets/vam-0-800.jpg');
       await page.route(theArtInstitutesPieces, route => route.fulfill({json: {data: aSundayOnLaGrandeJatte}}));
