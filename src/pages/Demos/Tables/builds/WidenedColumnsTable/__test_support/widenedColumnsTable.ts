@@ -2,7 +2,7 @@ import {maybe, not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {hand} from '../../../__test_support/hand';
-import {sortMenu} from '../../../__test_support/sortMenu';
+import {sortMenu} from '@components/DragSortableTable/__test_support/sortMenu';
 
 type MenuChoice = 'ascending' | 'descending' | 'reset';
 

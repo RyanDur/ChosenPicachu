@@ -1,4 +1,4 @@
-import {measuredTable} from '../vanilla/table/measuredTable';
+import {measuredTable} from '../vanilla/tableBehavior/measuredTable';
 
 const tableOf = (row: string): HTMLTableElement => {
   const table = document.createElement('table');

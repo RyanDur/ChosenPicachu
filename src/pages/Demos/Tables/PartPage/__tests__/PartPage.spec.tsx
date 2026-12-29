@@ -501,7 +501,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Tables/useChosenForTheTable.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useChosenForTheTable.ts'],
         ['Tables/builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/still-table.css'],
         ['Tables/table-room.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/table-room.css'],
-        ['Tables/StillTablePart.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTablePart.css'],
+        ['Tables/still-table-sizing.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/still-table-sizing.css'],
         ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
       ]);
     });
@@ -547,7 +547,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['StillTable/tableSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/tableSnapshot.ts'],
         ['Tables/builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/still-table.css'],
         ['Tables/table-room.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/table-room.css'],
-        ['Tables/StillTablePart.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTablePart.css'],
+        ['Tables/still-table-sizing.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/still-table-sizing.css'],
         ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
       ]);
     });
@@ -771,7 +771,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['LiveTable/vanilla/live-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/vanilla/live-table.html'],
         ['LiveTable/vanilla/live.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/vanilla/live.main.ts'],
         ['LiveTable/vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/vanilla/fill.ts'],
-        ['vanilla/table/numberCell.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/vanilla/table/numberCell.ts'],
+        ['vanilla/tableBehavior/numberCell.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/vanilla/tableBehavior/numberCell.ts'],
         ['components/market/marketActions.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/marketActions.ts'],
         ['components/market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/exchange.ts'],
         ['components/market/frameBatch.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/frameBatch.ts'],

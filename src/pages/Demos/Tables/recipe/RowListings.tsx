@@ -11,8 +11,8 @@ import arrangementSource from '@components/DragSortableTable/model/arrangement.t
 import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
-import byNamePath from '../frame/vanilla/table/byName.ts?path';
-import surveyedTableSource from '../frame/vanilla/table/surveyedTable.ts?sample';
+import byNamePath from '../frame/vanilla/tableBehavior/byName.ts?path';
+import surveyedTableSource from '../frame/vanilla/tableBehavior/surveyedTable.ts?sample';
 import gripNameSource from '@components/DragSortableTable/model/grip.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import travelPath from '@components/DragSortableTable/model/travel.ts?path';
@@ -40,10 +40,10 @@ import rowOrderPath from '../rowOrder.ts?path';
 import chosenRowsPath from '../chosenRows.ts?path';
 import rowsMovedPath from '../rowsMovedMessage.ts?path';
 import eagerSource from '../frame/vanilla/eager.ts?sample';
-import frameGripSource from '../frame/vanilla/table/grip.ts?sample';
-import frameRowsSource from '../frame/vanilla/table/rows.ts?sample';
-import focusPath from '../frame/vanilla/table/focus.ts?path';
-import carryPath from '../frame/vanilla/table/carry.ts?path';
+import frameGripSource from '../frame/vanilla/tableBehavior/grip.ts?sample';
+import frameRowsSource from '../frame/vanilla/tableBehavior/rows.ts?sample';
+import focusPath from '../frame/vanilla/tableBehavior/focus.ts?path';
+import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
 import keyOfLookbackPath from '../frame/vanilla/keyOfLookbackNamed.ts?path';
 import framedRowOrderSource from '../frame/vanilla/framedRowOrder.ts?sample';
 

@@ -2,7 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
 import {DragSortable, useDragSortable} from '@components/DragSortableTable/arranging';
-import {ResizeHandle} from '@components/DragSortableTable/resizing';
+import {ResizeHandle} from '@components/DragSortableTable/ResizeHandle';
 import {measures, tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';

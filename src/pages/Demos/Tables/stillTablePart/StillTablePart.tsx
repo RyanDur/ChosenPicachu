@@ -34,7 +34,7 @@ import choicesAppliedMessagePath from '../choicesAppliedMessage.ts?path';
 import storePath from '@components/store/store.ts?path';
 import marketRefusalPath from '../builds/marketRefusal.ts?path';
 import readerSettingsPath from '../../ReaderSettings/readerSettings.ts?path';
-import stillPartCssPath from '../StillTablePart.css?path';
+import tableSizingCssPath from '../still-table-sizing.css?path';
 import stillTableBuildPath from '../StillTableBuild/StillTableBuild.tsx?path';
 import columnWidthsChoicePath from '../ColumnWidthsChoice.tsx?path';
 import numbersChoicePath from '../NumbersChoice.tsx?path';
@@ -60,7 +60,7 @@ import {ColumnWidthsNote} from '../ColumnWidthsNote';
 import {WorldDial} from '../WorldDial';
 import {tableParts} from '../partPages';
 import {tableTutorials} from '../tutorialPages';
-import '../StillTablePart.css';
+import '../still-table-sizing.css';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 
@@ -339,7 +339,7 @@ const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, useNumberCellsSource.path, numberCellsSource.path, pressedNumberSource.path,
     usePressedNumberPath, ...numberNoteCode, snapshotHookSource.path, ...fetchCode, numberSetsPath,
     stillTableBuildPath, marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
-    chosenStillTablePath, useChosenForTheTablePath, stillCss.path, tableRoomCss.path, stillPartCssPath,
+    chosenStillTablePath, useChosenForTheTablePath, stillCss.path, tableRoomCss.path, tableSizingCssPath,
     surfaceCss.path],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
     pressedCellsSource.path, numberCellsSource.path, pressedNumberSource.path, numberPressedMessagePath,
@@ -347,7 +347,7 @@ const workingCode: Record<World, readonly string[]> = {
     shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
     chosenStillTablePath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
     readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, tableRoomCss.path,
-    stillPartCssPath, surfaceCss.path]
+    tableSizingCssPath, surfaceCss.path]
 };
 
 const StillTableListings: FC = () => {

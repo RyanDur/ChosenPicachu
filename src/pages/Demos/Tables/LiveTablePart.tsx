@@ -52,7 +52,7 @@ import tradePathSaidPath from './recipe/TradePath/tradePathSaid.ts?path';
 import tradePathCssPath from './recipe/TradePath/TradePath.css?path';
 import tradePathComponentPath from './recipe/TradePath/TradePath.tsx?path';
 import fillSource from './builds/LiveTable/vanilla/fill.ts?sample';
-import numberCellSource from './frame/vanilla/table/numberCell.ts?sample';
+import numberCellSource from './frame/vanilla/tableBehavior/numberCell.ts?sample';
 import directionWordPath from './DirectionWord.tsx?path';
 import liveScriptPath from './builds/LiveTable/vanilla/live.main.ts?path';
 import stillCssPath from './builds/still-table.css?path';

@@ -17,7 +17,7 @@ import {
   moveReport,
   frameRows,
   settle
-} from './table';
+} from './tableBehavior';
 import {toldByTheTable} from '../../toldByTheTable';
 
 const columnShoving = (context: MountedTable, name: string, to: number, widths: PixelSizes): void => {

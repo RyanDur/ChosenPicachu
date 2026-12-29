@@ -112,7 +112,7 @@ describe('the Structure practice tab', () => {
 
     expect(practicePage.linksUnder('Components, one behavior each')).toEqual(expect.arrayContaining([
       ['RowGrip', `${Paths.repo}/blob/main/src/components/DragSortableTable/RowHeader/RowGrip/RowGrip.tsx`],
-      ['ResizeHandle', `${Paths.repo}/blob/main/src/components/DragSortableTable/resizing/ResizeHandle.tsx`],
+      ['ResizeHandle', `${Paths.repo}/blob/main/src/components/DragSortableTable/ResizeHandle/ResizeHandle.tsx`],
       ['SortMenu', `${Paths.repo}/blob/main/src/components/DragSortableTable/SortMenu.tsx`],
       ['DraggableColumn', `${Paths.repo}/blob/main/src/components/DragSortableTable/DraggableColumn.tsx`],
       ['Why the popover wins', demosAt('z-index/why-the-popover-wins', leftOnStructure)]

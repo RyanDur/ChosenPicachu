@@ -6,7 +6,7 @@ import {Feed} from '@components/market/__test_support';
 import tableHtml from '../../builds/WidenedColumnsTable/vanilla/widened-columns-table.html?raw';
 import {orderingBoot} from '../vanilla/ordering';
 import {Hand, hand} from '../../__test_support/hand';
-import {sortMenu} from '../../__test_support/sortMenu';
+import {sortMenu} from '@components/DragSortableTable/__test_support/sortMenu';
 import {ticked} from '../../__test_support/ticked';
 
 type Stage = {
