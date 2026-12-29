@@ -2,7 +2,7 @@ import {FC, ReactNode} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {Entrance, Stack} from '@banners';
-import {Codes, Snippet, Step, StepHeading, Story, Words, lines, carve} from '../Recipe';
+import {StepCode, Snippet, Step, StepHeading, Story, StepWords, lines, carve} from '../Recipe';
 import {EntranceDial, StackDial, useControls} from '../Controls';
 import bannersSource from '@banners/Banners.tsx?sample';
 import changeSource from '@banners/bannerChange.ts?sample';
@@ -78,7 +78,7 @@ export const BannerStackRecipe: FC = () => {
     <ol className="steps" aria-label="the steps">
       <Step className="shadow-badge-before">
         <StepHeading title="Skip a message that is already up"/>
-        <Words>
+        <StepWords>
           <p className="step-want paragraph quietly-said">The same message twice tells me nothing new.</p>
           <p className="step-says paragraph">A page raises a banner by
             dispatching <code className="monospaced">bannerChange.raised(message)</code>. <code className="monospaced">bannerChange.raised</code> is
@@ -94,18 +94,18 @@ export const BannerStackRecipe: FC = () => {
             className="monospaced">banner</code>. That case looks for the message among the banners and returns the
             news unchanged when it finds one. Otherwise it adds the new banner. Once a banner has been dismissed and has
             gone, the same message can be raised again.</p>
-        </Words>
-        <Codes>
+        </StepWords>
+        <StepCode>
           <Snippet label="TS" lines={[
             ...carve.unit(changeSource, 'const change = '), lines.blank,
             ...carve.unit(changeSource, 'export const bannerChange = {'), lines.blank,
             ...carve.between(newsSource, 'const reduce = ', ': {...news, banners: [...news.banners, banner]},')
           ]}/>
-        </Codes>
+        </StepCode>
       </Step>
       <Step className="mint-badge-before">
         <StepHeading title="Open a gap in the stack first"><StackDial name="journey-stack"/></StepHeading>
-        <Words>
+        <StepWords>
           <p className="step-want paragraph quietly-said">The banners already up should move apart before the new
             one is seen. It is still a full screen away.</p>
           <p className="step-says paragraph">A banner is the list item with the class trouble. Each banner is a grid, a
@@ -129,8 +129,8 @@ export const BannerStackRecipe: FC = () => {
             0.6 seconds and <code className="monospaced">--fold-duration</code> at 0.3. The slide follows the curve, a
             cubic-bezier, which sets how a move speeds up and slows down. This one starts slowly and eases into place at
             the end.</p>
-        </Words>
-        <Codes>
+        </StepWords>
+        <StepCode>
           <Snippet label="CSS" lines={[
             ...carve.between(timingCss, '--slide-curve:', '--fold-duration:'), lines.blank,
             ...carve.unit(bannersCss, '.trouble {'), lines.blank,
@@ -138,11 +138,11 @@ export const BannerStackRecipe: FC = () => {
             ...carve.between(bannersCss, ownedMargin[axisOf(stack)], '}'), lines.blank,
             ...carve.unit(bannersCss, '.news-item {')
           ]}/>
-        </Codes>
+        </StepCode>
       </Step>
       <Step className="mint-badge-before" id={slideInStep}>
         <StepHeading title="Slide in from off screen"><EntranceDial name="journey-entrance"/></StepHeading>
-        <Words>
+        <StepWords>
           <p className="step-want paragraph quietly-said">A banner that slides in from just beside its place looks
             like it popped up. The slide has to start off screen.</p>
           <p className="step-says paragraph"><span className="when-motion-allowed">{enterFact[enter]}</span> <span className="when-less-motion">If
@@ -152,24 +152,24 @@ export const BannerStackRecipe: FC = () => {
             here <code className="monospaced">--arrive</code>: a value named once in the style sheet and read back
             with <code className="monospaced">var()</code> wherever it is needed. The starting style reads it to place
             the banner before the slide, and the leaving rule reads it again to send the banner back.</p>
-        </Words>
-        <Codes>
+        </StepWords>
+        <StepCode>
           <Snippet label="CSS" lines={[
             ...carve.unit(bannersCss, `&.from-${enter} {`)
           ]}/>
-        </Codes>
+        </StepCode>
       </Step>
       <Step className="shadow-badge-before">
         <StepHeading title="Slide out, then close the gap"/>
-        <Words>
+        <StepWords>
           <p className="step-want paragraph quietly-said">A dismissed banner should slide out first, and only then
             should the others close the gap.</p>
           <p className="step-says paragraph">Dismissing a banner gives it the class leaving. That rule sends the banner
             back the way it came at once, and holds the track for 0.6 seconds, the time the slide takes, before closing
             it over 0.3. The code takes the banner out of the list only when the track’s transition has ended. Taken out
             any sooner, it would leave the others to jump into its place.</p>
-        </Words>
-        <Codes>
+        </StepWords>
+        <StepCode>
           <Snippet label="CSS" lines={[
             ...carve.unit(bannersCss, '.trouble.leaving {'), lines.blank,
             ...carve.unit(bannersCss, `${axisSelector[axisOf(stack)]} .trouble.leaving {`)
@@ -177,7 +177,7 @@ export const BannerStackRecipe: FC = () => {
           <Snippet label="TS" lines={[
             ...carve.unit(bannersSource, 'const left = ')
           ]}/>
-        </Codes>
+        </StepCode>
       </Step>
     </ol>
   </Story>;
