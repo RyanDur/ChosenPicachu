@@ -1,7 +1,6 @@
 import {asyncFailure, Maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import {decoded, http} from '@transport';
-import {keptJson} from '../keptJson';
+import {decoded, http, jsonText} from '@transport';
 import {bearing} from './bearing';
 import {patience} from './patience';
 import {Requests} from './requests';
@@ -41,7 +40,7 @@ const read = ({lichessRequests, lichess, token, id, leaving}: Asked): Result.Asy
   }).mBind(decoded.by(saidBefore))).or(error => asyncFailure(whyNotKnown.from(error)));
 
 const saidIn = (line: string): Maybe<Said> =>
-  keptJson.readBy(saidNow)(line).map(({username: name, text}) => ({name, text}));
+  jsonText.readBy(saidNow)(line).map(({username: name, text}) => ({name, text}));
 
 // Lichess names a player by a lower-case id in the lines from before, and as they write it in the ones that arrive
 const isSameName = (one: string, other: string): boolean => one.toLowerCase() === other.toLowerCase();

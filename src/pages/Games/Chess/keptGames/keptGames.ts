@@ -1,9 +1,8 @@
 import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {unions} from '@components/unions';
-import {StorageRefusal, storageRefusal} from '@transport';
+import {jsonText, StorageRefusal, storageRefusal} from '@transport';
 import {Clock, TimeLeft} from '../clock';
-import {keptJson} from '../keptJson';
 import type {Opponent} from '../lichess';
 import {Game, Side, Square, squares} from '../model';
 
@@ -96,7 +95,7 @@ const onThisScreen = schema.object({required: played, optional: {...leftOut, typ
 const written = schema.oneOf(againstTheComputer, againstAPerson, onThisScreen);
 
 const gameIn = (id: string, text: string): Maybe<KeptGame> =>
-  keptJson.readBy(written)(text).map((game): KeptGame => ({...game, id}));
+  jsonText.readBy(written)(text).map((game): KeptGame => ({...game, id}));
 
 type ToWrite = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id' | 'type' | 'opponent'> & Opponent;
 

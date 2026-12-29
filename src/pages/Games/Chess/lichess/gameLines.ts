@@ -1,7 +1,7 @@
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {jsonText} from '@transport';
 import {TimeLeft} from '../clock';
-import {keptJson} from '../keptJson';
 import {game, Move, Side, ToldEnding} from '../model';
 import {lichessClock} from './lichessClock';
 import {opponents, Opponents} from './opponents';
@@ -76,17 +76,17 @@ const standing = ({moves, ...told}: Told): Maybe<Standing> => uciMoves.readFrom(
   };
 });
 
-const isFirst = (line: string): boolean => keptJson.readBy(first)(line).map(() => true).orElse(false);
+const isFirst = (line: string): boolean => jsonText.readBy(first)(line).map(() => true).orElse(false);
 
-const firstIn = (line: string, player: string): Maybe<Opponents & Standing> => keptJson.readBy(full)(line)
+const firstIn = (line: string, player: string): Maybe<Opponents & Standing> => jsonText.readBy(full)(line)
   .mBind(game => opponents.sittingIn(game, player).and(standing(game.state)))
   .map(([playing, stands]) => ({...playing, ...stands, clock: lichessClock.firstIn(line).orElse(undefined)}));
 
-const isNotStandard = (line: string): boolean => keptJson.readBy(setUp)(line)
+const isNotStandard = (line: string): boolean => jsonText.readBy(setUp)(line)
   .map(({variant}) => variant.key !== standardChess)
   .orElse(false);
 
-const isBetweenOthers = (line: string, player: string): boolean => keptJson.readBy(full)(line)
+const isBetweenOthers = (line: string, player: string): boolean => jsonText.readBy(full)(line)
   .map(game => opponents.sittingIn(game, player).map(() => false).orElse(true))
   .orElse(false);
 
@@ -97,11 +97,11 @@ const whyNotOpened = (line: string, player: string): Unopened => {
   return isBetweenOthers(line, player) ? 'notFound' : 'unreadable';
 };
 
-const nextIn = (line: string): Maybe<Standing> => keptJson.readBy(next)(line).mBind(standing);
+const nextIn = (line: string): Maybe<Standing> => jsonText.readBy(next)(line).mBind(standing);
 
 const declining = new Map<string, Side>([['White declines draw', 'white'], ['Black declines draw', 'black']]);
 
 const whoDeclinedIn = (line: string): Maybe<Side> =>
-  keptJson.readBy(said)(line).mBind(({text}) => maybe(declining.get(text)));
+  jsonText.readBy(said)(line).mBind(({text}) => maybe(declining.get(text)));
 
 export const gameLines = {isFirst, firstIn, whyNotOpened, nextIn, whoDeclinedIn};

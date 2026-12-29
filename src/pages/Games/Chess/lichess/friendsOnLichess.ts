@@ -1,8 +1,7 @@
 import {asyncFailure, asyncResult, asyncSuccess, has, maybe, Maybe, not, nothing, Result, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
-import {bodyLines, decoded, http, HTTPError, refusals} from '@transport';
-import {keptJson} from '../keptJson';
+import {bodyLines, decoded, http, HTTPError, jsonText, refusals} from '@transport';
 import {bearing} from './bearing';
 import {lichessIds} from './lichessIds';
 import {patience} from './patience';
@@ -66,7 +65,7 @@ const linesAt = (
 };
 
 const friendIn = (line: string): Maybe<Friend> =>
-  keptJson.readBy(writtenPlayer.shape)(line).map(writtenPlayer.read);
+  jsonText.readBy(writtenPlayer.shape)(line).map(writtenPlayer.read);
 
 const friendsIn = (written: readonly string[]): readonly Friend[] =>
   written.flatMap(line => friendIn(line).map((friend): readonly Friend[] => [friend]).orElse([]));
@@ -89,7 +88,7 @@ const lastPlayedWith = (
     .or(({error}) => asyncFailure<WhyNotKnown, readonly string[]>(whyNotKnown.from(error)))
     .mBind(([game]) => not(has(game))
       ? asyncSuccess<Maybe<number>, WhyNotKnown>(nothing())
-      : keptJson.readBy(played)(game).map(({lastMoveAt}) => asyncSuccess<Maybe<number>, WhyNotKnown>(some(lastMoveAt)))
+      : jsonText.readBy(played)(game).map(({lastMoveAt}) => asyncSuccess<Maybe<number>, WhyNotKnown>(some(lastMoveAt)))
         .orElse(asyncFailure('unreadable')));
 };
 

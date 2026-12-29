@@ -4,6 +4,7 @@ export type {SessionEntries, Environment, SessionEntry, Workers} from './environ
 export {environment} from './environment';
 export {http} from './http';
 export {HTTPError} from './httpError';
+export {jsonText} from './jsonText';
 export {queryString} from './queryString';
 export {refusals} from './refusals';
 export {storageRefusal, type StorageRefusal} from './storageRefusal';
