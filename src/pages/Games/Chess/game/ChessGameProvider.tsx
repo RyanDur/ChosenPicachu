@@ -19,7 +19,7 @@ import {openGameChange} from './openGameChange';
 import {sentences} from './sentences';
 import {ChessGameContext} from './chessGameContext';
 import {useGameKind} from './useGameKind';
-import {useMoveShown} from './useMoveShown';
+import {useMoveShown} from './shownMove';
 import {useRunningClock} from './useRunningClock';
 import {useUnheardDraw} from './useUnheardDraw';
 

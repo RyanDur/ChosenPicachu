@@ -4,7 +4,7 @@ import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet, Square} from '@
 import {GameKind} from '../keptGames';
 import {PlaceForTheFocus} from '../keyboardFocus';
 import {FocusOnAnItem} from './keyedFocus';
-import {GoTo} from './useMoveShown';
+import {GoTo} from './shownMove';
 
 type Draw = {
   readonly isOffered: boolean;
