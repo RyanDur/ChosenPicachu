@@ -11,12 +11,14 @@ import {tablesBook} from '../tablesBook';
 import {tablesBookNeighbors} from '../partsBeside';
 import {StillTablePart} from '../StillTablePart';
 import {LiveTablePart} from '../LiveTablePart';
-import {DesignAsk, StartWithTheNeed, TablesStories} from '../Recipe';
+import {TablesStories} from '../Recipe';
+import {DesignAsk} from '../Recipe/DesignAsk';
+import {TraderNeed} from '../Recipe/TraderNeed';
 import '../../Tutorials.css';
 import {useShownTablePart} from './useShownTablePart';
 
 const parts: Record<TablePart, FC> = {
-  'the-need-and-its-clues': StartWithTheNeed,
+  'the-need-and-its-clues': TraderNeed,
   'the-sketch': DesignAsk,
   'the-slices': TablesStories,
   'the-still-table': StillTablePart,
