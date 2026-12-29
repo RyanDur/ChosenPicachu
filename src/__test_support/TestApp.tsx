@@ -15,7 +15,7 @@ import {
 } from 'react';
 import {Outlet, Route, RouteObject, RouterProvider, createMemoryRouter, createRoutesFromElements, matchRoutes, useLocation, useNavigate} from 'react-router';
 import {arrival, ArrivalContext} from '@navigation/arrival';
-import {SettledAt, settledIn} from '@navigation/settled';
+import {SettledCheckContext, settledIn} from '@navigation/settled';
 import {PageFocusContext, PagePaintsContext} from '@page';
 import {PageContext} from '@page/thePage';
 import {SiteProviders} from '../SiteProviders';
@@ -112,9 +112,9 @@ export const TestApp: FC<Props> = ({
           <PageFocusContext.Provider value={pageHasFocus}>
             <PagePaintsContext.Provider value={window}>
               <PageContext.Provider value={page}>
-                <SettledAt.Provider value={settledAt}>
+                <SettledCheckContext.Provider value={settledAt}>
                   <RouterProvider router={memory} useTransitions={false} onError={report}/>
-                </SettledAt.Provider>
+                </SettledCheckContext.Provider>
               </PageContext.Provider>
             </PagePaintsContext.Provider>
           </PageFocusContext.Provider>
