@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet} from '@components/samples';
-import {useExhibitStep, WorkingCode} from '../recipe';
-import {Exhibit, ResultNote} from '../Exhibit';
+import {WorkingCode} from '../recipe';
+import {Exhibit, ResultNote, useExhibitStep} from '../Exhibit';
 import '../LittleWindow.css';
 import './DragExhibit.css';
 import {DemoLink} from '@pages/Demos/DemoLink';

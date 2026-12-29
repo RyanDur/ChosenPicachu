@@ -8,6 +8,4 @@ export {PieceNote} from './PieceNote';
 export {NumberedListing} from './NumberedListing';
 export {NumberedNote} from './NumberedNote';
 export {WorkingCode} from './WorkingCode';
-export {useExhibitStep} from './useExhibitStep';
-export {exhibitSteps} from './exhibitSteps';
 export {Figure} from './Figure';
