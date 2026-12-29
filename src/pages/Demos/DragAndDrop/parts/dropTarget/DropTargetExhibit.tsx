@@ -50,7 +50,7 @@ const scripts: Record<TheItems, Line[]> = {
 
 const useTheItems = () => useExhibitStep('demos-the-items', choices, 'accept');
 
-export const TheListThatTakesADrop: FC = () => {
+export const DropTargetExhibit: FC = () => {
   const {step: items, choose} = useTheItems();
   const {verdict, how} = told[items];
 
