@@ -6,7 +6,8 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {DemoTopics} from '@pages/Demos';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
-import {AnnotatedListing, listingHeadings, Mdn, PieceNote} from '../../../recipe';
+import {MdnLink} from '@components/MdnLink';
+import {AnnotatedListing, listingHeadings, PieceNote} from '../../../recipe';
 import {maybeTaughtAt} from '../../maybeTaught';
 import {pieceRuns} from '../../pieceRuns';
 import {pressureDefinedAt} from './pressureDefined';
@@ -98,12 +99,12 @@ export const AxesListing: FC = () => <section aria-labelledby={axesHeadingId} cl
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="CSS" lines={carve.unit(axesCss, '.chart-stage:has(> .y-labels) {')}/></code></pre>
       <PieceNote when="Applies while the stage holds price labels.">The stage becomes a grid only when it holds price
-        labels: <code className="monospaced">{'.chart-stage:has(> .y-labels)'}</code>. <Mdn path="Web/CSS/:has"><code
-        className="monospaced">:has()</code></Mdn>, as the <TabLink to={DemoTopics.accordions}>accordions
+        labels: <code className="monospaced">{'.chart-stage:has(> .y-labels)'}</code>. <MdnLink path="Web/CSS/:has"><code
+        className="monospaced">:has()</code></MdnLink>, as the <TabLink to={DemoTopics.accordions}>accordions
           tab</TabLink> says, picks an element by what it contains. The <code className="monospaced">{'>'}</code> is
-        the <Mdn path="Web/CSS/Child_combinator">child combinator</Mdn>, which keeps the match to the stage’s own
-        children. Every part starts across both columns. The price labels then take the first column. <Mdn
-        path="Web/CSS/minmax"><code className="monospaced">minmax()</code></Mdn> gives that column a least width and
+        the <MdnLink path="Web/CSS/Child_combinator">child combinator</MdnLink>, which keeps the match to the stage’s
+        own children. Every part starts across both columns. The price labels then take the first column. <MdnLink
+        path="Web/CSS/minmax"><code className="monospaced">minmax()</code></MdnLink> gives that column a least width and
         a most: at least <code className="monospaced">var(--base-x-8)</code>, and wider only when its labels are. In a
         card wide enough for it, the least width holds the column’s place until the first prices arrive, so the drawing
         doesn’t move when they do. The time marks take the second column, and so does every part between the price

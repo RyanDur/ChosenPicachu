@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {dealtFolds} from './dealtFolds';
 import {PlatformExhibit} from './PlatformExhibit';
 import {carve, Snippet} from '@components/samples';
-import {Mdn} from '../recipe';
+import {MdnLink} from '@components/MdnLink';
 import {RememberedFoldLink} from './RememberedFoldLink';
 import resetCss from '../../../styles/reset.css?sample';
 import '../Runs.css';
@@ -14,13 +14,13 @@ export const SlidingFoldPart: FC = () => <>
       <p className="paragraph">Every fold that slides on this tab’s pages moves by transition, never by animation,
         because a reader may press again before the fold lands. If they do,
         a <RememberedFoldLink>transition</RememberedFoldLink> turns around from wherever it is.
-        An <Mdn path="Web/CSS/CSS_animations">animation</Mdn> plays a set of keyframes, the values a property passes
-        through, on its own clock, whatever the state does.</p>
+        An <MdnLink path="Web/CSS/CSS_animations">animation</MdnLink> plays a set of keyframes, the values a property
+        passes through, on its own clock, whatever the state does.</p>
     </li>
     <li className="run">
       <p className="paragraph">When a reader asks
-        for <Mdn path="Web/CSS/@media/prefers-reduced-motion">less motion</Mdn>, every fold opens with no slide. The
-        reset, the style sheet that sets every element’s defaults, has a reduced-motion block with three rules.
+        for <MdnLink path="Web/CSS/@media/prefers-reduced-motion">less motion</MdnLink>, every fold opens with no slide.
+        The reset, the style sheet that sets every element’s defaults, has a reduced-motion block with three rules.
         The first lists the universal selector, *, which picks every element, and *::before and *::after, which
         reach their before and after. It sets each transition’s duration to zero, cuts each animation to 0.01
         milliseconds, plays each animation once, and turns smooth scrolling into a jump. The second

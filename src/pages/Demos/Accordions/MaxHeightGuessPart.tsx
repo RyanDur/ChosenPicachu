@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {lines, Snippet} from '@components/samples';
-import {Mdn} from '../recipe';
+import {MdnLink} from '@components/MdnLink';
 import {MaxHeightDiagram} from './diagrams';
 import {RememberedFoldLink} from './RememberedFoldLink';
 import '../Runs.css';
@@ -11,7 +11,7 @@ export const MaxHeightGuessPart: FC = () => <>
       <p className="paragraph">When the height isn’t known ahead of time, most of us slid a fold open with a
         guess. A <RememberedFoldLink>transition</RememberedFoldLink> moves a property over a set time, but it
         can’t move a height to auto, the height the text needs, so we moved the
-        panel’s <Mdn path="Web/CSS/max-height">max-height</Mdn> instead,
+        panel’s <MdnLink path="Web/CSS/max-height">max-height</MdnLink> instead,
         from 0 to a number taller than any fold would need, such as 1000px. The panel stopped at its own text, so
         nothing scrolled. The cost was the timing. The transition spent its whole time crossing the guess, so a short
         fold opened in a rush and then sat still, and on closing it waited, unmoving, until the guess fell to its

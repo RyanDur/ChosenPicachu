@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {useControls} from '../useControls';
 import {carve, lines, Snippet} from '@components/samples';
-import {Mdn} from '../recipe';
+import {MdnLink} from '@components/MdnLink';
 import {dealtFolds} from './dealtFolds';
 import {DetailsComparisonDiagram, IntrinsicHeightDiagram, SummaryMergeDiagram} from './diagrams';
 import {foldInput} from './foldInput';
@@ -84,7 +84,7 @@ export const PlatformPart: FC = () => {
             <li className="run">
               <p className="paragraph">A pseudo-element is a part of an element
                 that CSS can style as if it were an element of its
-                own. <Mdn path="Web/CSS/::details-content">::details-content</Mdn> is the part a closed
+                own. <MdnLink path="Web/CSS/::details-content">::details-content</MdnLink> is the part a closed
                 details hides. Here it is a grid, the CSS layout that sets a box out in rows and columns, with
                 one row. The fr is a grid unit for a share of the space. In a grid sized to its content, a row of
                 1fr is exactly as tall as its content needs, and a row of 0fr has no height. The row is 0fr while

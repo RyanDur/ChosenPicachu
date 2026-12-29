@@ -1,7 +1,8 @@
 import {FC, ReactNode} from 'react';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
-import {AnnotatedListing, Mdn, PieceNote, WorkingCode, listingHeadings} from '../../recipe';
+import {MdnLink} from '@components/MdnLink';
+import {AnnotatedListing, PieceNote, WorkingCode, listingHeadings} from '../../recipe';
 import {ClassGloss} from '@pages/Demos/Accordions';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import {useControls} from '../../useControls';
@@ -222,9 +223,9 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
     <PieceNote when="Never changes.">Where the words sit in each cell: the room around them, the height of the header
       row, the lookbacks against the start of their column, and the numbers against the end of theirs, so their digits
       line up. When the box that holds the table is 700px wide or narrower, the cells and the number headers keep less
-      room. <Mdn path="Web/CSS/container"><code className="monospaced">container</code></Mdn> gives that box a
-      name, <code className="monospaced">table-room</code>, and lets a rule ask its width. <Mdn
-      path="Web/CSS/@container"><code className="monospaced">@container</code></Mdn> is the rule that asks. A media
+      room. <MdnLink path="Web/CSS/container"><code className="monospaced">container</code></MdnLink> gives that box a
+      name, <code className="monospaced">table-room</code>, and lets a rule ask its width. <MdnLink
+      path="Web/CSS/@container"><code className="monospaced">@container</code></MdnLink> is the rule that asks. A media
       query would ask the window instead. In React the window around the table wears the class, and in vanilla the
       frame’s body does, so the table reads the same in either world.</PieceNote>
   </li>

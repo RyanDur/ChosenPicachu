@@ -4,7 +4,8 @@ import {Exhibit} from '../../Exhibit';
 import {FoldType} from '../../readerSettings';
 import {carve, Line, lines, Sample} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
-import {Mdn, NumberedListing, NumberedNote} from '../../recipe';
+import {MdnLink} from '@components/MdnLink';
+import {NumberedListing, NumberedNote} from '../../recipe';
 import inclusiveDetailsSource from '../InclusiveDetails.tsx?sample';
 import exclusiveDetailsSource from '../ExclusiveDetails.tsx?sample';
 import {InclusiveDetails} from '../InclusiveDetails';
@@ -25,9 +26,9 @@ type HtmlAloneBuild = {
 
 const listedFolds = (source: Sample): Line[] => carve.between(source, '<ul>', '</ul>');
 
-const theDetailsNote = <NumberedNote value={1}>A <Mdn path="Web/HTML/Element/details"
-  className="inverse-signpost">details</Mdn> element holds a <Mdn path="Web/HTML/Element/summary"
-  className="inverse-signpost">summary</Mdn> and the content it hides.</NumberedNote>;
+const theDetailsNote = <NumberedNote value={1}>A <MdnLink path="Web/HTML/Element/details"
+  className="inverse-signpost">details</MdnLink> element holds a <MdnLink path="Web/HTML/Element/summary"
+  className="inverse-signpost">summary</MdnLink> and the content it hides.</NumberedNote>;
 
 const theSummaryNote = <NumberedNote value={2}>The summary is the bar. Press one and the browser shows the
   rest.</NumberedNote>;
@@ -46,8 +47,8 @@ const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
     listedLines: lines.numbered(lines.numbered(listedFolds(exclusiveDetailsSource), '<details name', [1, 3]),
       '<summary>basalt', [2]),
     notes: <>{theDetailsNote}{theSummaryNote}
-      <NumberedNote value={3}>Details that share a <Mdn path="Web/HTML/Element/details#name"
-        className="inverse-signpost">name</Mdn> close one another. It needs no CSS and no script.</NumberedNote>
+      <NumberedNote value={3}>Details that share a <MdnLink path="Web/HTML/Element/details#name"
+        className="inverse-signpost">name</MdnLink> close one another. It needs no CSS and no script.</NumberedNote>
     </>
   }
 };
