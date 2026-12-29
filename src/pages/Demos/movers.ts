@@ -1,6 +1,6 @@
 import {Path} from 'react-router';
 import {Maybe} from '@ryandur/sand';
-import type {DecodedChoices} from '@navigation/search-params';
+import type {DecodedChoices} from '@navigation/searchParams';
 import type {Address} from './ReaderSettings';
 import {Retiring} from './retiring';
 import {dragSortOldLinks} from './DragAndDrop';

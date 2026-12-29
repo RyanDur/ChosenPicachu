@@ -1,7 +1,7 @@
 import {Path} from 'react-router';
 import * as schema from 'schemawax';
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
-import {addressQuery, DecodedChoices} from '@navigation/search-params';
+import {addressQuery, DecodedChoices} from '@navigation/searchParams';
 import {designHeading, stations, storiesHeading} from '@pages/Demos/headings';
 import {retiring} from '../retiring';
 import type {Mover} from '../movers';

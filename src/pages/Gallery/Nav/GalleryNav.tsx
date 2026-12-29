@@ -4,7 +4,7 @@ import {useGallery} from '@pages/Gallery/wall';
 import {pages} from '@pages/Gallery/pages';
 import {limits} from '@pages/Gallery/limits';
 import './GalleryNav.css';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 
 type Props = {
   id?: string;

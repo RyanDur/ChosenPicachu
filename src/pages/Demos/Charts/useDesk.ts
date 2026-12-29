@@ -1,6 +1,6 @@
 import * as schema from 'schemawax';
 import {maybe} from '@ryandur/sand';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Period} from '@components/market';
 import {desk} from './desk';
 import {ChartKind, readerSettings} from '../ReaderSettings';

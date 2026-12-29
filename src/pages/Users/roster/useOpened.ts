@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Opened, openings} from '../openings';
 import {usersSelectors} from './usersSelectors';
 import {useUsersSelector} from './useUsersSelector';

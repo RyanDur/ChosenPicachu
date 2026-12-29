@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Paths} from '@navigation';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 
 type Door = {heading: string; leadsTo: string; invitation: string; to: Paths};
 

@@ -1,4 +1,4 @@
-import {bounded} from '@navigation/search-params/bounded';
+import {bounded} from '@navigation/searchParams/bounded';
 import {limits} from '@pages/Gallery/limits';
 
 export const addressNumbers = {

@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {useHref, useLinkClickHandler} from 'react-router';
-import {CarriedLink} from '@navigation/carried-link';
-import {useCarriedAddress} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carriedLink';
+import {useCarriedAddress} from '@navigation/searchParams';
 import {useIsPhone} from '@page/thePage';
 import {chessPlaces} from '../chessPlaces';
 import {useFriends} from './known';

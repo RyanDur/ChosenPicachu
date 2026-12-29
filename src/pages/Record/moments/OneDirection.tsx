@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {MonthMoment} from './MonthMoment';
 import {moments} from '../calendar';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 
 const fluxOverview = 'https://facebookarchive.github.io/flux/docs/in-depth-overview';
 const elmArchitecture = 'https://guide.elm-lang.org/architecture/';

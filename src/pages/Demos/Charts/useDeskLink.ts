@@ -2,7 +2,7 @@ import {useHref} from 'react-router';
 import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {useHydrated} from '@components';
-import {useCarriedAddress} from '@navigation/search-params';
+import {useCarriedAddress} from '@navigation/searchParams';
 import {useDeskAddress} from './useDeskAddress';
 
 type DeskLink = {

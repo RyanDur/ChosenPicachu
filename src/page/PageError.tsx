@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {Paths} from '@navigation';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {useBannerWhileShown} from '@banners';
 import {closedListings} from './closedListings';
 

@@ -3,7 +3,7 @@ import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 import {presentation} from '../sources';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 
 const {resetReasoning, resetReloaded, resetCss, aboutNormalizeCss, normalizeTags} = presentation;
 

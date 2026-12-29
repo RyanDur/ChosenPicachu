@@ -1,7 +1,7 @@
 import * as schema from 'schemawax';
 import {maybe} from '@ryandur/sand';
 import {Choice} from '@components/PillGlider';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {exhibitSteps} from './exhibitSteps';
 
 type ExhibitStep<T extends string> = {

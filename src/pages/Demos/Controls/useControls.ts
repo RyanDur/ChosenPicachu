@@ -1,5 +1,5 @@
 import {useLocation} from 'react-router';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Placement, unplaced} from '@banners';
 import {
   Address, ChartKind, ChecksWritten, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,

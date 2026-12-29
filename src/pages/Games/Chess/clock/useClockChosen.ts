@@ -1,5 +1,5 @@
 import {not} from '@ryandur/sand';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {ClockChoices, clockInTheAddress} from './clockInTheAddress';
 import {Clock} from './clocks';
 

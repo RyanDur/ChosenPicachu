@@ -3,12 +3,12 @@ import {FC, useEffect} from 'react';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import * as schema from 'schemawax';
-import {renamedNames, useDecodedSearchParams} from '@navigation/search-params';
+import {renamedNames, useDecodedSearchParams} from '@navigation/searchParams';
 import {numberParam} from '../numberParam';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {RenamingAsWritten} from '@navigation/renaming';
-import {StartedAgainOnceHydrated} from '@navigation/search-params/__test_support/StartedAgainOnceHydrated';
-import {decodedParams} from '@navigation/search-params/__test_support/decodedParams';
+import {StartedAgainOnceHydrated} from '@navigation/searchParams/__test_support/StartedAgainOnceHydrated';
+import {decodedParams} from '@navigation/searchParams/__test_support/decodedParams';
 import {useHydrated} from '@components';
 
 const Probe: FC = () => {

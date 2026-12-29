@@ -11,7 +11,7 @@
       "@page": ["./src/page"],
       "@page/popoverClosing": ["./src/page/popoverClosing"],
       "@page/thePage": ["./src/page/thePage"],
-      "@page-name": ["./src/page-name"],
+      "@pageName": ["./src/pageName"],
       "@environment": ["./src/environment"],
       "@components": ["./src/components"],
       "@components/*": ["./src/components/*"],

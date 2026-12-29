@@ -2,7 +2,7 @@ import {useEffect, useEffectEvent, useReducer} from 'react';
 import {NavigationType, useLocation, useNavigation, useNavigationType} from 'react-router';
 import {maybe, Maybe, not} from '@ryandur/sand';
 import {useSettledAt} from '@navigation/settled';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Game, GoneBack} from '../model';
 import {chessPlaces} from '../chessPlaces';
 import {Visit, visits} from './visits';

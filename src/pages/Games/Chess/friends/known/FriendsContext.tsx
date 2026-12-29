@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'reac
 import {useLocation} from 'react-router';
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {useSettledAt} from '@navigation/settled';
 import {useIsPhone} from '@page/thePage';
 import {asked} from '../../asked';

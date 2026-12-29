@@ -1,4 +1,4 @@
-import {addressQuery} from '@navigation/search-params';
+import {addressQuery} from '@navigation/searchParams';
 
 describe('an address’s query', () => {
   test('should leave a comma plain, so a list reads as written', () => {

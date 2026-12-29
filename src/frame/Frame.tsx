@@ -2,7 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {ScrollRestoration} from 'react-router';
 import {BannerProvider, Banners} from '@banners';
 import {FeedbackProvider} from '@feedback';
-import {PageNameProvider} from '@page-name';
+import {PageNameProvider} from '@pageName';
 import {useArrivalDrawn} from '@navigation/arrival';
 import {scrollPlace} from '@navigation';
 import {PageUnknown} from './pageUnknown';

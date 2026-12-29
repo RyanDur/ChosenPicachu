@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer, useState, useSyncExternalStore} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {game, scoreSheet, SoFar, Square} from '../model';
 import {clockInTheAddress, useClockChosen} from '../clock';
 import {useKeptGames} from '../kept';

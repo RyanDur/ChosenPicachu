@@ -1,7 +1,7 @@
 import {useCallback, useMemo} from 'react';
 import {maybe, Maybe} from '@ryandur/sand';
 import {Sort} from '@components/DragSortableTable/model';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {landedEntry} from './landedEntry';
 import {orderedBy} from './orderedBy';
 

@@ -1,7 +1,7 @@
 import {FC, useEffect, useState} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {numberParam} from '../numberParam';
 
 export const StartedAgainOnceHydrated: FC = () => {

@@ -1,5 +1,5 @@
 import {has} from '@ryandur/sand';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {chessPlaces} from './chessPlaces';
 import {ColorAsked} from './lichess';
 

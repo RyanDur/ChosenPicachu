@@ -1,6 +1,6 @@
 import {useContext} from 'react';
 import * as schema from 'schemawax';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {addressNumbers} from './addressNumbers';
 import {museumReply, museumParam} from '@pages/Gallery/museums';
 import {opening} from '@pages/Gallery/opening';

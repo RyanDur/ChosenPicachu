@@ -3,7 +3,7 @@ import {FC, useId, useReducer} from 'react';
 import {createPath} from 'react-router';
 import {maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {chartKinds} from './chartKinds';
 import {ChartKind} from '../ReaderSettings';
 import {firstPart} from './firstPart';

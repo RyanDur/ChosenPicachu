@@ -1,4 +1,4 @@
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {chessPlaces} from '../../chessPlaces';
 import {usePlayer} from '../../lichess';
 

@@ -1,5 +1,5 @@
 import {Paths} from '@navigation';
-import {CarriedAddress, useCarriedAddress} from '@navigation/search-params';
+import {CarriedAddress, useCarriedAddress} from '@navigation/searchParams';
 import {addingLeaves} from '../addingLeaves';
 
 type AddingPlaces = {

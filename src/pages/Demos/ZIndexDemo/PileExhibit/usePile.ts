@@ -2,7 +2,7 @@ import {useLocation} from 'react-router';
 import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import * as schema from 'schemawax';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {RaisedCard} from '../../ReaderSettings';
 import {Card, CardLines, pileOrder, Way} from './pileOrder';
 import {raisedCardChoice} from '../raisedCardChoice';

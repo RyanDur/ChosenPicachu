@@ -2,7 +2,7 @@ import {FC} from 'react';
 import * as schema from 'schemawax';
 import {screen} from '@testing-library/react';
 import {useHydrated} from '@components';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 
 export const ShownWorld: FC = () => {
   const {world} = useDecodedSearchParams({world: schema.string});

@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 
 const detailsElement = 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details';
 const dialogElement = 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog';

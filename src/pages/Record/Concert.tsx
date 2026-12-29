@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {moments} from './calendar';
 import {concertParagraphs} from './concertParagraphs';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 
 export const Concert: FC = () =>
   <section className="concert trim-rule-above" aria-labelledby="the-concert">

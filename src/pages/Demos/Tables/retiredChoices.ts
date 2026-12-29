@@ -1,6 +1,6 @@
 import * as schema from 'schemawax';
 import {Maybe, maybe} from '@ryandur/sand';
-import type {DecodedChoices} from '@navigation/search-params';
+import type {DecodedChoices} from '@navigation/searchParams';
 import {retiring} from '../retiring';
 import {livingStories} from './livingStories';
 

@@ -1,4 +1,4 @@
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {RaisedCard} from '../../ReaderSettings';
 import {raisedCardChoice} from '../raisedCardChoice';
 

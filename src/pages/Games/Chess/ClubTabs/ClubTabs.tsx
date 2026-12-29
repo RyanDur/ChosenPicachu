@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {empty, not} from '@ryandur/sand';
 import {Paths} from '@navigation';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {chessPlaces} from '../chessPlaces';
 import {useFriendsAsked} from '../friends/known';
 import {usePlayer} from '../lichess';

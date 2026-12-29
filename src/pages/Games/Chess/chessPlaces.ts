@@ -1,7 +1,7 @@
 import * as schema from 'schemawax';
 import {has} from '@ryandur/sand';
 import {Paths} from '@navigation';
-import {addressQuery, numberParam} from '@navigation/search-params';
+import {addressQuery, numberParam} from '@navigation/searchParams';
 import {Clock, clockInTheAddress} from './clock';
 
 const boardParam = {'games-board': schema.string};
