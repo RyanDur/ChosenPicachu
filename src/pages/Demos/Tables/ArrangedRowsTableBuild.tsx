@@ -7,12 +7,12 @@ import {ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate
 import {TableFrame} from './frame/TableFrame';
 import {rowOrder} from './rowOrder';
 import {ReaderChoicesContext} from './readerChoicesContext';
-import {useReaderChoices} from './useReaderChoices';
+import {useAddressedChoices} from './useAddressedChoices';
 import {useRowOrder} from './useRowOrder';
 
 export const ArrangedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
-  const readerChoices = useReaderChoices();
+  const readerChoices = useAddressedChoices();
   const choices = useMemo(() => readerChoices.map(chose => ({...chose, rows})), [readerChoices, rows]);
   return worldBuild.of(useControls().world, {
     react: () => <ArrangedRowsTable>{children}</ArrangedRowsTable>,

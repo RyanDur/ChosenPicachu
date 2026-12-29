@@ -9,14 +9,14 @@ import {TableFrame} from './frame/TableFrame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
 import {ReaderChoicesContext} from './readerChoicesContext';
-import {useReaderChoices} from './useReaderChoices';
+import {useAddressedChoices} from './useAddressedChoices';
 import {useOrderedBy} from './useOrderedBy';
 import {useRowOrder} from './useRowOrder';
 
 export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
   const ordered = useOrderedBy().ordering.map(orderedBy.writtenFrom).orElse(undefined);
-  const readerChoices = useReaderChoices();
+  const readerChoices = useAddressedChoices();
   const choices = useMemo(() => readerChoices.map(chose => ({...chose, rows, ordered})),
     [readerChoices, rows, ordered]);
   useEffect(() => orderedRowsFrame.prefetch(), []);

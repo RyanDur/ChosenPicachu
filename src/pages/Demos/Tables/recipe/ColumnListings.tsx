@@ -45,7 +45,7 @@ import choicesMessagePath from '../choicesMessage.ts?path';
 import choicesAppliedPath from '../choicesAppliedMessage.ts?path';
 import columnsMovedPath from '../columnsMovedMessage.ts?path';
 import tableFramePath from '../frame/TableFrame/TableFrame.tsx?path';
-import readerChoicesPath from '../useReaderChoices.ts?path';
+import addressedChoicesPath from '../useAddressedChoices.ts?path';
 import frameColumnsSource from '../frame/vanilla/tableBehavior/columns.ts?sample';
 import framedColumnsSource from '../frame/vanilla/framedColumns.ts?sample';
 import frameHtml from '../builds/ArrangedColumnsTable/vanilla/arranged-columns-table.html?sample';
@@ -420,7 +420,7 @@ const workingCode: Record<World, readonly string[]> = {
   vanilla: [...[...sharedCode, ownSizesSource, byNameSource, surveyedTableSource].map(({path}) => path),
     eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath,
-    columnOrderHookPath, landedEntryPath, orderTraversedSource.path, readerChoicesPath,
+    columnOrderHookPath, landedEntryPath, orderTraversedSource.path, addressedChoicesPath,
     columnOrderPath, frameColumnsSource.path,
     reportSource.path, sortableCss.path, stillCssPath, tableRoomCssPath, tickingCssPath, frameHtml.path,
     surfaceCssPath]

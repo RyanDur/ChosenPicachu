@@ -16,7 +16,7 @@ import {choicesMessage, Chose} from '../../choicesMessage';
 import {chosenColumns, ColumnsChosen} from '../../chosenColumns';
 import {chosenRows, RowsChosen} from '../../chosenRows';
 import {choicesAppliedMessage} from '../../choicesAppliedMessage';
-import {useChosenForTheTable} from '../../useChosenForTheTable';
+import {useReaderChoices} from '../../useReaderChoices';
 import {columnOrder} from '../../columnOrder';
 import {columnsMovedMessage} from '../../columnsMovedMessage';
 import {useColumnOrder} from '../../useColumnOrder';
@@ -50,7 +50,7 @@ const measured = (body: HTMLElement, dispatch: (change: TableFrameChange) => voi
 };
 
 export const TableFrame: FC<PropsWithChildren> = ({children}) => {
-  const chosenForTheTable = useChosenForTheTable();
+  const readerChoices = useReaderChoices();
   const dispatchHeard = useFrameHeard().dispatch;
   const {title, assembled, movesColumns, movesRows, ordersRows, resizesColumns} = useFrameSource();
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
@@ -113,9 +113,9 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   }, [page, tellTheFrame]);
   const owedTheOrder = useEffectEvent((): boolean => waitingForTheFrame);
   useEffect(() => {
-    chosenForTheTable.whenChosen(chose =>
+    readerChoices.whenChosen(chose =>
       tellTheFrame(choicesMessage.telling(owedTheOrder() ? chose : {widths: chose.widths, numbers: chose.numbers})));
-  }, [chosenForTheTable, tellTheFrame]);
+  }, [readerChoices, tellTheFrame]);
   useOrderTraversed(useCallback(traversed => {
     if (movesColumns) {
       tellTheFrame(chosenColumns.telling(columnOrder.writtenFrom(traversed)));
@@ -139,7 +139,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     }
   }, [tellTheFrame, resizesColumns]));
 
-  const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
+  const stood = is(frame) && readerChoices.settledWhen(not(waitingForTheFrame));
   useLayoutEffect(() => {
     if (stood) {
       dispatchHeard(frameHeardChange.stood());

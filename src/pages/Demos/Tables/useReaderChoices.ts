@@ -1,12 +1,24 @@
-import {useMemo} from 'react';
-import {Maybe, some} from '@ryandur/sand';
-import {useControls} from '../useControls';
+import {useContext, useMemo} from 'react';
+import {Maybe} from '@ryandur/sand';
+import {NumbersShown} from '../readerSettings';
 import {ReaderChoices} from './choicesMessage';
-import {columnOrder} from './columnOrder';
-import {useColumnOrder} from './useColumnOrder';
+import {ReaderChoicesContext} from './readerChoicesContext';
 
-export const useReaderChoices = (): Maybe<ReaderChoices> => {
-  const {widths, numbers} = useControls();
-  const columns = columnOrder.writtenFrom(useColumnOrder().order);
-  return useMemo(() => some({widths, numbers, columns}), [widths, numbers, columns]);
+type HeldReaderChoices = {
+  numbersOr: (fallback: NumbersShown) => NumbersShown;
+  whenChosen: (tell: (choices: ReaderChoices) => void) => void;
+  settledWhen: (doneWaiting: boolean) => boolean;
+};
+
+const heldReaderChoices = (chosen: Maybe<ReaderChoices>): HeldReaderChoices => ({
+  numbersOr: fallback => chosen.map(({numbers}) => numbers).orElse(fallback),
+  whenChosen: tell => {
+    chosen.map(tell);
+  },
+  settledWhen: doneWaiting => chosen.map(() => doneWaiting).orElse(true)
+});
+
+export const useReaderChoices = (): HeldReaderChoices => {
+  const chosen = useContext(ReaderChoicesContext);
+  return useMemo(() => heldReaderChoices(chosen), [chosen]);
 };

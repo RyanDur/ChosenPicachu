@@ -6,10 +6,10 @@ import {arrangedColumnsFrame} from './builds/ArrangedColumnsTable/vanilla';
 import {ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate} from './frame';
 import {TableFrame} from './frame/TableFrame';
 import {ReaderChoicesContext} from './readerChoicesContext';
-import {useReaderChoices} from './useReaderChoices';
+import {useAddressedChoices} from './useAddressedChoices';
 
 export const ArrangedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
-  const choices = useReaderChoices();
+  const choices = useAddressedChoices();
   return worldBuild.of(useControls().world, {
     react: () => <ArrangedColumnsTable>{children}</ArrangedColumnsTable>,
     vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={arrangedColumnsFrame}>
