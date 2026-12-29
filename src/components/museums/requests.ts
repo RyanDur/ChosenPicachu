@@ -17,6 +17,11 @@ export type GetAllArtRequest = Omit<GetAllArt, 'museum'>;
 
 export type SearchArtRequest = Omit<SearchArt, 'museum'>;
 
+export type GetAvailability = {
+  museum: Museum;
+  worksOnAWall: number;
+};
+
 export type GetArt = {
   id: string;
   museum: Museum;

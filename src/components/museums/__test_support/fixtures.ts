@@ -18,7 +18,7 @@ import {
 } from '@components/museums/cleveland/clevelandSchema';
 import {environment} from '@transport';
 
-export const worksOnAPage = 8;
+const worksOnAPage = 8;
 
 const pagination = {
   total: 997,
