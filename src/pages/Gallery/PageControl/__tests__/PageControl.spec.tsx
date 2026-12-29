@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
 import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {Paths} from '@navigation';
-import {heldAICAllArtResponse, setupAICEveryPage} from '@pages/Gallery/__test_support';
+import {heldAICAllArtResponse, setupAICAllArtResponse, setupAICEveryPage} from '@pages/Gallery/__test_support';
 import {artGallery} from '@pages/Gallery/Art/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {pageControl} from '@pages/Gallery/PageControl/__test_support';
@@ -333,6 +333,19 @@ describe('The page controls', () => {
       await pageControl.go();
 
       await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=45'));
+    });
+
+    test('a page size sent hangs that many works', async () => {
+      const [first, second] = aicArtResponse.data;
+      setupAICAllArtResponse(aicArtResponse);
+      setupAICAllArtResponse({...aicArtResponse, data: [first, second]}, {limit: 2, page: 1});
+      render(<TestApp at={Paths.artGallery}/>);
+      await artGallery.framesAppear();
+
+      await pageControl.typeSize('2');
+      await pageControl.go();
+
+      await waitFor(() => expect(artGallery.frames()).toHaveLength(2));
     });
   });
 });
