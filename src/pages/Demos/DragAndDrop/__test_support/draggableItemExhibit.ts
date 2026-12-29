@@ -18,7 +18,7 @@ export const draggableItemExhibit = {
     within(await screen.findByRole('list', {name: group})).getAllByRole('link').map(anchor => computeAccessibleName(anchor)),
   openPart: async (group: string, name: string): Promise<void> =>
     userEvent.click(within(await screen.findByRole('list', {name: group})).getByRole('link', {name})),
-  exhibitIn: async (): Promise<HTMLElement | null> =>
+  inItsPart: async (): Promise<HTMLElement | null> =>
     within(await thePart()).queryByRole('region', {name: 'The item that lifts'}),
   eachItemIs: async (choice: KindOfItemIs): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: choice})),

@@ -41,7 +41,7 @@ describe('the drop that moves an item', () => {
   test('should stand in the third part', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(await dropReorderExhibit.exhibitIn()).toBeInTheDocument();
+    expect(await dropReorderExhibit.inItsPart()).toBeInTheDocument();
   });
 
   test('should send the reader to the z-index tab, which teaches events', async () => {

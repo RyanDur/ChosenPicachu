@@ -88,7 +88,7 @@ describe('the item that lifts', () => {
   test('should stand in the first part', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItemExhibit.exhibitIn()).toBeInTheDocument();
+    expect(await draggableItemExhibit.inItsPart()).toBeInTheDocument();
   });
 
   test('should send the reader to part 7 for the keys the list adds', async () => {

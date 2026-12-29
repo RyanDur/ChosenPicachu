@@ -65,7 +65,7 @@ describe('the neighbor that slides', () => {
   test('should stand in the sixth part', async () => {
     render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await reorderAnimationExhibit.exhibitIn()).toBeInTheDocument();
+    expect(await reorderAnimationExhibit.inItsPart()).toBeInTheDocument();
   });
 
   test('should open with the item sliding there', async () => {

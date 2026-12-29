@@ -57,7 +57,7 @@ describe('the list that takes a drop', () => {
   test('should stand in the second part', async () => {
     render(<TestApp at={demosAt(dropTargetAt)}/>);
 
-    expect(await dropTargetExhibit.exhibitIn()).toBeInTheDocument();
+    expect(await dropTargetExhibit.inItsPart()).toBeInTheDocument();
   });
 
   test('should open with the items accepting the drop', async () => {
