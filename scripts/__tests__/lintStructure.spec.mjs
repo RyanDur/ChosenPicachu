@@ -56,8 +56,17 @@ tester.run('index-top-level', structure.rules['index-top-level'], {
 });
 
 tester.run('by-feature', structure.rules['by-feature'], {
-  valid: [{name: 'should accept a directory named for a feature', code: 'export const x = 1;', filename: withIndex}],
-  invalid: [{name: 'should refuse a directory named for a kind of file', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/utils/Probe.ts'), errors: 1}]
+  valid: [
+    {name: 'should accept a directory named for a feature', code: 'export const x = 1;', filename: withIndex},
+    {name: 'should accept a file named for a context', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/plates/platesContext.ts')},
+    {name: 'should accept a directory whose name only starts with context', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/contextMenu/Probe.ts')}
+  ],
+  invalid: [
+    {name: 'should refuse a directory named for a kind of file', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/utils/Probe.ts'), errors: 1},
+    {name: 'should refuse a directory named Context', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/Context/Probe.ts'), errors: [{message: 'Context names a React mechanism; name the folder for what it holds'}]},
+    {name: 'should refuse a directory named contexts', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/contexts/Probe.ts'), errors: 1},
+    {name: 'should refuse a directory whose name ends in Context', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/PlatesContext/Probe.ts'), errors: 1}
+  ]
 });
 
 const twins = mkdtempSync(join(tmpdir(), 'twins-'));

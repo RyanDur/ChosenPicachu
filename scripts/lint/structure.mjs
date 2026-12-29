@@ -177,9 +177,16 @@ const indexTopLevel = ruleWith('an index exports only what code outside its dire
 
 const kindNames = new Set(['common', 'shared', 'util', 'utils', 'helper', 'helpers', 'misc']);
 
-const byFeature = ruleWith('a directory names a feature, never a kind of file', (file, report) => ({
-  Program: node => file.split('/').slice(0, -1).filter(part => kindNames.has(part.toLowerCase()))
-    .forEach(part => report(node, `${part} names a kind of file; files group by feature or bounded context`))
+const namedForAContext = /contexts?$/i;
+
+const byFeature = ruleWith('a directory names a feature, never a kind of file or a React context', (file, report) => ({
+  Program: node => {
+    const directories = file.split('/').slice(0, -1);
+    directories.filter(part => kindNames.has(part.toLowerCase()))
+      .forEach(part => report(node, `${part} names a kind of file; files group by feature or bounded context`));
+    directories.filter(part => namedForAContext.test(part))
+      .forEach(part => report(node, `${part} names a React mechanism; name the folder for what it holds`));
+  }
 }));
 
 const codeFile = /\.(ts|tsx|mjs|cjs|js)$/;
