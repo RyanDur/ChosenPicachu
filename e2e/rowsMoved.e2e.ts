@@ -5,7 +5,7 @@ import {tableWorlds} from './__test_support';
 const tradersRows = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
 const sessionOnTop = ['session', 'this minute', 'last 5 minutes', 'last 15 minutes', 'this hour'];
 
-test('a reader of Move a row in the vanilla world drags the bottom row to the top, reads what the page tells of it, and finds it there after a reload, until Back takes it back and an arrow key moves it again', {tag: ['@desktop', '@webkit']}, async ({page}) => {
+test('a reader of Move a row in the vanilla world drags the bottom row to the top, reads what the page tells of it, and finds it there after a reload, until Back takes it back and an arrow key moves it again', {tag: ['@desktop', '@firefox', '@webkit']}, async ({page}) => {
   const stage = tableWorlds.rowPartInVanilla;
   const table = await tableWorlds.opened(page, stage);
   const rowsHeld = tableWorlds.movedRowsToldLine(page, 'The arrangement the store holds:');

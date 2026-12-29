@@ -52,11 +52,15 @@ test.describe('a reader on a phone held upright', {tag: '@iPhone'}, () => {
     await siteFrame(page).hydrated();
     const menu = topLayerExhibit(page);
 
-    await finger.tap(page, menu.sortBy);
-    await expect(menu.list).toBeVisible();
+    await test.step('its button', async () => {
+      await finger.tap(page, menu.sortBy);
+      await expect(menu.list).toBeVisible();
+    });
 
-    await finger.tap(page, menu.newest);
-    await expect(menu.list).toBeHidden();
+    await test.step('its choice', async () => {
+      await finger.tap(page, menu.newest);
+      await expect(menu.list).toBeHidden();
+    });
   });
 
   test('gives card one its z-index 9999 from a finger that lands just off the words', async ({page}) => {
@@ -74,10 +78,14 @@ test.describe('a reader on a phone held upright', {tag: '@iPhone'}, () => {
     await siteFrame(page).hydrated();
     const banners = zIndexTab(page);
 
-    await finger.tap(page, banners.raiser);
-    await expect(banners.dismissals).toBeVisible();
+    await test.step('raised', async () => {
+      await finger.tap(page, banners.raiser);
+      await expect(banners.dismissals).toBeVisible();
+    });
 
-    await finger.tap(page, banners.dismissals);
-    await expect(banners.dismissals).toHaveCount(0);
+    await test.step('closed', async () => {
+      await finger.tap(page, banners.dismissals);
+      await expect(banners.dismissals).toHaveCount(0);
+    });
   });
 });
