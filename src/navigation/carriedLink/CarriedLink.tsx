@@ -1,6 +1,6 @@
 import {FC, Ref} from 'react';
 import {Link, LinkProps} from 'react-router';
-import {useCarriedAddress} from '@navigation/search-params';
+import {useCarriedAddress} from '@navigation/searchParams';
 
 type Props = Omit<LinkProps, 'to'> & {to: string; leaving?: readonly string[]; ref?: Ref<HTMLAnchorElement>};
 

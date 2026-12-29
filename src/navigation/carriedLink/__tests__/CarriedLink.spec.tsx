@@ -3,8 +3,8 @@ import {Route} from 'react-router';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {CarriedLink} from '@navigation/carried-link';
-import {carriedLink} from '@navigation/carried-link/__test_support/carriedLink';
+import {CarriedLink} from '@navigation/carriedLink';
+import {carriedLink} from '@navigation/carriedLink/__test_support/carriedLink';
 
 describe('a carried link', () => {
   test('should keep a link within the reader’s own page free of the place they are on', async () => {

@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Paths} from '@navigation';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {useBannerWhileShown} from '@banners';
 
 const noRoom = 'There is no room at this address.';

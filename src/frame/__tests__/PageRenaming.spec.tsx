@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {StartedAgainOnceHydrated} from '@navigation/search-params/__test_support/StartedAgainOnceHydrated';
+import {StartedAgainOnceHydrated} from '@navigation/searchParams/__test_support/StartedAgainOnceHydrated';
 import {ShownWorld, shownWorld} from '../__test_support';
 
 describe('a link saved with an old name', () => {

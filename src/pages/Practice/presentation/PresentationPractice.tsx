@@ -5,7 +5,7 @@ import {presentation} from '@pages/Record/sources';
 import {ColumnHeaderClassList} from './ClassList';
 import {WhereARuleLives} from './WhereARuleLives';
 import {HowTheStyleSheetsGotHere} from './HowTheStyleSheetsGotHere';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 
 const {
   wathan, utilityFirst, bem, bemHistory, stylingWithUtilities, customizableSelect, smacss, resetReloaded, resetCss,

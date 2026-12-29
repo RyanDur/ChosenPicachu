@@ -1,4 +1,4 @@
-import {bounded} from '@navigation/search-params/bounded';
+import {bounded} from '@navigation/searchParams/bounded';
 
 const pages = bounded.addressNumber(1, Infinity);
 const sizes = bounded.addressNumber(1, 100);

@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {classes} from '@components';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {useStillGame} from '../game/still';
 import {BoardDiagram} from '../BoardDiagram';
 import {chessPlaces} from '../chessPlaces';

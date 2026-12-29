@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {useLocation} from 'react-router';
 import {RenamingAsWritten} from '@navigation/renaming';
-import {renamedNames} from '@navigation/search-params';
+import {renamedNames} from '@navigation/searchParams';
 import {renamedOnThePage} from './renamedOnThePage';
 
 export const PageRenaming: FC<PropsWithChildren> = ({children}) =>

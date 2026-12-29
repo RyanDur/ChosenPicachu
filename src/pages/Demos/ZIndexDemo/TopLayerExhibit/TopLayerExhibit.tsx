@@ -3,7 +3,7 @@ import * as schema from 'schemawax';
 import {is, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../../Recipe';
 import {Exhibit, ResultLine} from '../../Exhibit';

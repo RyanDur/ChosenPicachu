@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {practiceAddress} from '@pages/Practice';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 
 export const PresentationStory: FC = () =>
   <>

@@ -7,7 +7,7 @@ import {recordAddress} from '../addresses';
 import {StructureStory} from './StructureStory';
 import {PresentationStory} from './PresentationStory';
 import {BehaviorStory} from './BehaviorStory';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 
 const stories: Record<Concern, FC> = {
   'Structure': StructureStory,

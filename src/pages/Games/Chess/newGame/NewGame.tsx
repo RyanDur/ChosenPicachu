@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {BoardDiagram} from '../BoardDiagram';
 import {useChallenge} from '../challenging';
 import {chessPlaces} from '../chessPlaces';

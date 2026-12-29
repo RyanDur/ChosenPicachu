@@ -1,5 +1,5 @@
 import {useLocation} from 'react-router';
-import {placesKept} from '@navigation/search-params';
+import {placesKept} from '@navigation/searchParams';
 
 type DeskAddress = {
   to: string;

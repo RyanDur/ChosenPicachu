@@ -3,7 +3,7 @@ import * as schema from 'schemawax';
 import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {carve, exhibitSteps, Line, lines, Snippet} from '../../../Recipe';
 import sheet from './ClearfixTray.css?sample';
 import '../../ZIndexDemo.css';

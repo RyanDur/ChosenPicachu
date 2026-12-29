@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {DemoTopics} from './demoTopics';
 import {demoTab} from './demoTab';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {unions} from '@components/unions';
 import {useThePart} from './useThePart';
 import './PartFoot.css';

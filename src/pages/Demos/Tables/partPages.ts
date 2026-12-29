@@ -3,7 +3,7 @@ import {tablePartListings} from './tablePartListings';
 import {DemoTopics} from '@pages/Demos/demoTopics';
 import {demoTab} from '@pages/Demos/demoTab';
 import {designHeading, needHeading, storiesHeading} from '@pages/Demos/headings';
-import type {Place} from '@navigation/search-params';
+import type {Place} from '@navigation/searchParams';
 
 export type TablePart = keyof typeof tablePartListings;
 

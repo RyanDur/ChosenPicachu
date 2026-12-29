@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {ResultNote} from '@pages/Demos/Exhibit';
 import {useDeskLink} from './useDeskLink';
 import {useDeskAddress} from './useDeskAddress';

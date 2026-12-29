@@ -1,6 +1,6 @@
 import {useCallback, useMemo} from 'react';
 import {Maybe, maybe} from '@ryandur/sand';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 import {usePage} from '@page/thePage';
 import {pressedNumber, PressedNumber} from './pressedNumber';
 

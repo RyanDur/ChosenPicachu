@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {Concern, concerns} from '@pages/Record/concerns';
 import {practiceAddress} from './practiceAddress';
 import {useAddressedConcern} from './useAddressedConcern';

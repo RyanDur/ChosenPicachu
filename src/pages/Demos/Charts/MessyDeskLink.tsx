@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {createSearchParams, useLocation} from 'react-router';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {BreaksAfter} from '../BreaksAfter';
 import {readerSettings} from '../ReaderSettings';
 

@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {NavLink, NavLinkProps} from 'react-router';
-import {useCarriedAddress} from '@navigation/search-params';
+import {useCarriedAddress} from '@navigation/searchParams';
 
 type Props = Omit<NavLinkProps, 'to'> & {to: string; leaving?: readonly string[]};
 

@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {choicesAsWritten, SearchParamDecoders} from '@navigation/search-params';
+import {choicesAsWritten, SearchParamDecoders} from '@navigation/searchParams';
 
 export type RetiredDecoders = Readonly<Record<string, schema.Decoder<string>>>;
 

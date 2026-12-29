@@ -6,7 +6,7 @@ import {User} from '../profile';
 import {draftActions, drafts, draftContexts} from './draft';
 import {AddressFields} from './AddressFields';
 import {avatars} from './avatars';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {isValid, parse} from 'date-fns';
 import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {Opened, openings} from '../openings';

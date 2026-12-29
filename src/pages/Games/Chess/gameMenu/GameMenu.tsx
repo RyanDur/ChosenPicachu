@@ -2,7 +2,7 @@ import {FC, ReactNode, ToggleEvent} from 'react';
 import {matchOn, not} from '@ryandur/sand';
 import {Menu} from '@components/Menu';
 import {unions} from '@components/unions';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {game, pieces} from '../model';
 import {useChessGame} from '../game';
 import {chessPlaces} from '../chessPlaces';

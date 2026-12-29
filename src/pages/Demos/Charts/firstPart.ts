@@ -1,5 +1,5 @@
 import {Path} from 'react-router';
-import {addressQuery} from '@navigation/search-params';
+import {addressQuery} from '@navigation/searchParams';
 import {ChartKind, readerSettings} from '../ReaderSettings';
 import {chartsBook} from './chartsBook';
 

@@ -11,7 +11,7 @@ import {appAddress} from '@__test_support/address';
 import {Route} from 'react-router';
 import {RecordFooter} from '@pages/Record/RecordFooter';
 import {demosAt} from '@pages/Demos/__test_support';
-import {carriedLink} from '@navigation/carried-link/__test_support/carriedLink';
+import {carriedLink} from '@navigation/carriedLink/__test_support/carriedLink';
 
 describe('the concert', () => {
   test('the concert’s link to the 1996 moment keeps the reader’s choices', async () => {

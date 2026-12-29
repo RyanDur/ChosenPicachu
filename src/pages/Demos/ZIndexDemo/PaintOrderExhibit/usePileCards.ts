@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {useDecodedSearchParams} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/searchParams';
 
 type PileCards = {
   isCollapsed: boolean;

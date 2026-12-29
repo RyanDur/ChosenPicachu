@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
-import {useNamingThePage} from '@page-name';
+import {useNamingThePage} from '@pageName';
 
 export type Listing = {readonly title: string; readonly description: string};
 

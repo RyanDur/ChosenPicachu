@@ -1,7 +1,7 @@
 import {ComponentProps, FC, useState} from 'react';
 import {empty, has} from '@ryandur/sand';
 import {classes} from '@components';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import noImage from '../../../assets/icons/missing-art.svg?url';
 import './Image.css';
 import {pictureSizes} from './pictureSizes';

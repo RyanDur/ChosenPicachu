@@ -1,6 +1,6 @@
 import {not} from '@ryandur/sand';
-import {useDecodedSearchParams} from '@navigation/search-params';
-import {bounded} from '@navigation/search-params/bounded';
+import {useDecodedSearchParams} from '@navigation/searchParams';
+import {bounded} from '@navigation/searchParams/bounded';
 import {Drawing, handDrawn} from './handDrawn';
 import {CandlesDrawing, handDrawnCandles} from './handDrawnCandles';
 import {handDrawnPressure, PressureDrawing} from './handDrawnPressure';

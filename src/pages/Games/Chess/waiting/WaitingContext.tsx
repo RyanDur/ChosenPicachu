@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {useNavigate} from 'react-router';
 import {has, Result} from '@ryandur/sand';
-import {useCarriedAddress} from '@navigation/search-params';
+import {useCarriedAddress} from '@navigation/searchParams';
 import {chessPlaces} from '../chessPlaces';
 import {DeclineReason, IncomingChallenge, usePlayer, WhyNotAnswered} from '../lichess';
 import {TheWaiting} from './theWaiting';

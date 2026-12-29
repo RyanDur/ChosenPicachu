@@ -1,7 +1,7 @@
 import {Path} from 'react-router';
 import {empty, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import type {Mover} from '../movers';
-import type {DecodedChoices} from '@navigation/search-params';
+import type {DecodedChoices} from '@navigation/searchParams';
 import {stations} from '../headings';
 import {Asked, retiredChoices} from './retiredChoices';
 import {tableTutorials, Tutorial} from './tutorialPages';

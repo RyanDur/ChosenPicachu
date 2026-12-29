@@ -3,7 +3,7 @@ import {useNavigate} from 'react-router';
 import {has, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Paths} from '@navigation';
-import {useCarriedAddress} from '@navigation/search-params';
+import {useCarriedAddress} from '@navigation/searchParams';
 import {KeptGamesContext, useKeptGames} from './kept';
 import {usePlayer} from './lichess';
 import {ChessGameContext, useGameKind} from './game';

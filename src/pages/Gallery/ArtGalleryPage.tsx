@@ -2,7 +2,7 @@ import {FC, ReactElement, useEffect} from 'react';
 import {useLocation} from 'react-router';
 import {useHydrated} from '@components';
 import {has, maybe, not, notEmpty} from '@ryandur/sand';
-import {CarriedLink} from '@navigation/carried-link';
+import {CarriedLink} from '@navigation/carriedLink';
 import {unions} from '@components/unions';
 import {ArtGallery} from '@pages/Gallery/Art';
 import {Museum} from '@pages/Gallery/museum';

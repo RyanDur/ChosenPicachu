@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
-import {CarriedLink, linkClick} from '@navigation/carried-link';
+import {CarriedLink, linkClick} from '@navigation/carriedLink';
 import {chessPlaces} from '../chessPlaces';
 import {useFriendsChallenged} from './challengeOffered';
 
