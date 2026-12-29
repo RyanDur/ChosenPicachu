@@ -3,7 +3,7 @@ import {bannerNews} from './bannerNews';
 import {BannerDispatchContext} from './bannerDispatchContext';
 import {BannerNewsContext} from './bannerNewsContext';
 
-export const BannerProvider: FC<PropsWithChildren> = ({children}) => {
+export const BannerNewsProvider: FC<PropsWithChildren> = ({children}) => {
   const [news, dispatch] = useReducer(bannerNews.reduce, bannerNews.initial);
 
   return <BannerDispatchContext.Provider value={dispatch}>
