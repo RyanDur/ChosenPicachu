@@ -5,7 +5,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {carve, Line, lines, Snippet} from '@components/samples';
-import {exhibitSteps} from '../../../Exhibit';
+import {exhibitSteps} from '../../../exhibitSteps';
 import sheet from './ClearfixTray.css?sample';
 import '../../ZIndexDemo.css';
 import './ClearfixTray.css';
