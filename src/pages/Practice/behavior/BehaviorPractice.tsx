@@ -194,12 +194,11 @@ export const BehaviorPractice: FC = () =>
       browser also provides the back button, scroll restoration and focus order. Rebuilding them in script means
       getting them right a second time, and the <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink> lists
       what that cost when pages rebuilt the back button and scroll restoration by hand.</p>
-    <p className="paragraph">Where the platform is new, I write a small fallback and run it only where a browser lacks
-      the feature. The site has one in script, in <code className="monospaced">Modal</code>, which the site’s own modal
-      dialogs use: its <code className="monospaced">closedby</code> attribute closes the dialog on a click outside, and
-      where a browser lacks that, a click handler closes it too. Every major browser has shipped invoker commands,
-      which open and close the site’s modal dialogs, since December 2025. I write for the browsers that have them, so
-      they get no fallback.</p>
+    <p className="paragraph">Where the platform is new, the page still has to work without it.
+      The <code className="monospaced">closedby</code> attribute closes the site’s modal dialogs on a click outside, and
+      it reached every major browser in December 2026. An older browser leaves the dialog open, and Escape and the
+      dialog’s own button still close it. Every major browser has shipped invoker commands, which open and close those
+      dialogs, since December 2025. I write for the browsers that have them, so they get no fallback.</p>
     <p className="paragraph">Any other behavior the platform lacks, I attach with script. The plain-script build finds
       the element that needs it by a data attribute, like the tables
       demo’s <code className="monospaced">data-drag-sortable</code>, and React uses a component.</p>
@@ -274,7 +273,7 @@ export const BehaviorPractice: FC = () =>
       to writing <code className="monospaced">autofocus</code> on a field in a dialog, to moving a field on when the
       address changes, or to giving the focus its next place when a change takes away the control that held it.
       The feedback dialog needs no ref of its own to open or close: its buttons do both with
-      invoker commands, the fallback above finds it from the click that closes it,
+      invoker commands, <code className="monospaced">closedby</code> closes it on a click outside,
       and <code className="monospaced">Modal</code>’s ref closes it when the page removes it. Its first field has a
       callback ref, which writes the <code className="monospaced">autofocus</code> attribute that React leaves out, so
       the dialog opens on that field.</p>
