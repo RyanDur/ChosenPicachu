@@ -1,11 +1,10 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {ada, arrivalPatience, scrolling, usersPage} from './__test_support';
+import {ada, arrivalPatience, usersPage} from './__test_support';
 
 test('a reader who opens the users page by its address adds a person once its script runs', {tag: '@serverRendered'}, async ({page}) => {
   const users = usersPage(page);
-  await page.goto('users/');
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  await users.opens();
 
   await users.add(ada);
 
@@ -14,8 +13,7 @@ test('a reader who opens the users page by its address adds a person once its sc
 
 test('a refresh brings new people to the users page', async ({page}) => {
   const users = usersPage(page);
-  await page.goto('users');
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  await users.opens();
   const before = await users.names.allTextContents();
 
   await page.reload();
@@ -25,9 +23,9 @@ test('a refresh brings new people to the users page', async ({page}) => {
 });
 
 test('dragging home city\'s resize handle in the roster draws it narrower, and age wider', {tag: ['@desktop', '@webkit']}, async ({page}) => {
-  const {roster, firstInTheRoster} = usersPage(page);
-  await page.goto('users');
-  await expect(firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  const users = usersPage(page);
+  const {roster} = users;
+  await users.opens();
   const held = await roster.holdHandle('home-city');
   const {width, neighborWidth} = await roster.drawnWidths('Home City', 'Age');
 
@@ -41,13 +39,9 @@ test('dragging home city\'s resize handle in the roster draws it narrower, and a
 test('a reader with the phone held sideways follows Clone in the actions of the last row but one, all of it in the window', async ({page}) => {
   const users = usersPage(page);
   await page.setViewportSize({width: 640, height: 320});
-  await page.goto('users/');
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
-  const cloned = await users.lastRowButOneName.textContent();
-  await users.goesToTheFoot();
-  await expect.poll(() => scrolling.leftBelow(page)).toBe(0);
+  await users.opens();
 
-  await users.opensTheLastRowButOnesActions();
+  const cloned = await users.opensTheLastRowButOnesActionsAtTheFoot();
 
   await expect(users.cloneInTheOpenActions).toBeInViewport({ratio: 0.99});
   await users.cloneInTheOpenActions.click();
@@ -56,8 +50,7 @@ test('a reader with the phone held sideways follows Clone in the actions of the 
 
 test('a keyboard reader who follows View in a row\'s actions is back on that row\'s actions button', async ({page}) => {
   const users = usersPage(page);
-  await page.goto('users');
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  await users.opens();
   await users.opensTheFirstRowsActionsByKeyboard();
 
   await users.followsViewByKeyboard();
@@ -68,8 +61,7 @@ test('a keyboard reader who follows View in a row\'s actions is back on that row
 
 test('a Command-click on View in a row\'s actions opens that person in a new tab and leaves the actions open', async ({page, context}) => {
   const users = usersPage(page);
-  await page.goto('users');
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  await users.opens();
   await users.opensTheFirstRowsActions();
   await expect(await users.theFirstRowsActions()).toBeVisible();
   const newTab = context.waitForEvent('page');
@@ -93,8 +85,7 @@ const aFingerLandsOnTheStateChoice = async (page: Page, end: 'start' | 'end'): P
 test.describe('a reader on an iPhone', {tag: '@iPhone'}, () => {
   test('scrolling the roster sideways reaches its last column', async ({page}) => {
     const users = usersPage(page);
-    await page.goto('users');
-    await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+    await users.opens();
 
     await users.pointAtTheRoster();
 
@@ -111,8 +102,7 @@ test.describe('a reader on an iPhone', {tag: '@iPhone'}, () => {
 // only Chromium's DevTools protocol reloads a page past a worker that stays active
 test('a users page reloaded past its worker is taken back by it', async ({page}) => {
   const users = usersPage(page);
-  await page.goto('users');
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  await users.opens();
 
   await users.reloadPastItsWorker();
 

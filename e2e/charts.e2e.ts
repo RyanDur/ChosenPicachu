@@ -187,16 +187,20 @@ test.describe('on a desk with every chart', () => {
   });
 });
 
+const priceLineCarriedPastPie = async (page: Page) => {
+  await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
+  await siteFrame(page).hydrated();
+  const charts = chartsPage(page);
+  const carried = await charts.carryByTheGrip('Price line');
+  await carried.toHeightsBelowThePress(0.6);
+  await expect(charts.inTheLastSeat('Price line')).toBeVisible();
+  await expect.poll(charts.stillSliding).toBe(0);
+  return {charts, carried};
+};
+
 test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, () => {
   test('the chart keeps its neighbor\'s seat when it comes a quarter of its height back, and takes its own again at half', async ({page}) => {
-    await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
-    await siteFrame(page).hydrated();
-    const charts = chartsPage(page);
-    const carried = await charts.carryByTheGrip('Price line');
-
-    await carried.toHeightsBelowThePress(0.6);
-    await expect(charts.inTheLastSeat('Price line')).toBeVisible();
-    await expect.poll(charts.stillSliding).toBe(0);
+    const {charts, carried} = await priceLineCarriedPastPie(page);
 
     await carried.toHeightsBelowThePress(0.6 - 1 / 4);
     await expect.poll(charts.stillSliding).toBe(0);
@@ -206,33 +210,14 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     await expect(charts.inTheLastSeat('Pie')).toBeVisible();
   });
 
-  test('the carried chart takes its neighbor\'s seat in the list at once, and the address only once it is dropped', async ({page}) => {
-    await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
-    await siteFrame(page).hydrated();
-    const charts = chartsPage(page);
-    const carried = await charts.carryByTheGrip('Price line');
-
-    await carried.toHeightsBelowThePress(0.6);
-    await expect(charts.inTheLastSeat('Price line')).toBeVisible();
+  test('a carried chart takes its neighbor\'s seat at once, and the address takes the new order and the drop its name once it is let go', async ({page}) => {
+    const {charts, carried} = await priceLineCarriedPastPie(page);
     await expect(charts.verdict).toHaveText('2 charts on the desk: Price line, Pie.');
-    await page.mouse.up();
 
-    await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
-  });
-
-  test('a chart dropped in its neighbor\'s seat has carried its name there', async ({page}) => {
-    await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
-    await siteFrame(page).hydrated();
-    const charts = chartsPage(page);
-
-    const carried = await charts.carryByTheGrip('Price line');
-
-    await carried.toHeightsBelowThePress(0.6);
-    await expect(charts.inTheLastSeat('Price line')).toBeVisible();
-    await expect.poll(charts.stillSliding).toBe(0);
     await carried.toHeightsBelowThePress(0.7);
     await page.mouse.up();
 
+    await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
     await expect.poll(charts.wordsDropped).toBe('Price line');
   });
 
