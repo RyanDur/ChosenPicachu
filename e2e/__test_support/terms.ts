@@ -10,9 +10,15 @@ export const terms = (page: Page) => {
     await word.scrollIntoViewIfNeeded();
     return {word, definition: scope.getByLabel(term, {exact: true}).first()};
   };
+  const definedOnThePart = (exhibit: string, term: string): Promise<DefinedTerm> =>
+    termIn(page.getByRole('region', {name: exhibit, exact: true}), term);
   return {
-    definedOnThePart: (exhibit: string, term: string): Promise<DefinedTerm> =>
-      termIn(page.getByRole('region', {name: exhibit, exact: true}), term),
+    definedOnThePart,
+    tappedOnThePart: async (exhibit: string, term: string): Promise<DefinedTerm> => {
+      const defined = await definedOnThePart(exhibit, term);
+      await defined.word.tap();
+      return defined;
+    },
     elsewhere: page.getByRole('heading', {level: 2, name: 'Watch the market live', exact: true})
   };
 };

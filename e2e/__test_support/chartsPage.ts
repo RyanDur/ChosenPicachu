@@ -122,6 +122,7 @@ export const chartsPage = (page: Page) => {
     dragByTheDrawingOntoTheNext,
     wordsDropped: (): Promise<unknown> => dragReads.drop.wordsDropped(report),
     fingerOnTheGrip,
+    priceShown: (price: string): Locator => priceCard.getByText(price),
     priceCardScope: async (): Promise<string> =>
       `section[aria-labelledby="${await priceCard.getAttribute('aria-labelledby')}"]`,
     priceDelta: priceCard.getByText(/^[+-]\$/),

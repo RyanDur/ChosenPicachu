@@ -30,8 +30,6 @@ export const accordionsTab = {
     return within(fold).getByRole('paragraph');
   },
   buildIn,
-  foldNamesIn: (part: HTMLElement): string[] =>
-    within(within(part).getByRole('group', {name: 'folds'})).getAllByRole('radio').map(fold => computeAccessibleName(fold)),
   exhibitsIn: (part: HTMLElement): string[] =>
     within(part).getAllByRole('region')
       .map(region => computeAccessibleName(region))
