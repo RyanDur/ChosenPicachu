@@ -1,6 +1,6 @@
 import {expect, type Locator, type Page} from '@playwright/test';
 import {boxOf} from './box';
-import {arrivalPatience} from './patience';
+import {arrivalPatience, assertionPatience} from './patience';
 
 export type ReadsWhereItIs = () => Promise<number>;
 
@@ -16,7 +16,7 @@ const reachesTheFoot = async (page: Page): Promise<void> => {
   await page.waitForFunction(() => {
     const {scrollHeight, clientHeight} = document.documentElement;
     return scrollHeight - clientHeight - window.scrollY === 0;
-  });
+  }, undefined, {timeout: assertionPatience});
 };
 
 const leftBeside = (page: Page): Promise<number> =>
