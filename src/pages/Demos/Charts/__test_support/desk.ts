@@ -1,22 +1,22 @@
-import {is} from '@ryandur/sand';
+import {is, not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {feedStatus} from '@pages/Demos/__test_support';
 
 const addMenu = (): HTMLElement | null => screen.queryByLabelText('charts to add');
 
-const opensTheAddMenu = async (): Promise<HTMLElement> => {
-  await userEvent.click(screen.getByRole('button', {name: 'Add a chart'}));
-  return screen.getByRole('list', {name: 'charts to add'});
+const openedMenu = async (name: string, toggle: string | RegExp): Promise<HTMLElement> => {
+  if (not(screen.queryByRole('list', {name}))) await userEvent.click(screen.getByRole('button', {name: toggle}));
+  return screen.getByRole('list', {name});
 };
+
+const openedAddMenu = (): Promise<HTMLElement> => openedMenu('charts to add', 'Add a chart');
 
 const addChart = async (name: string): Promise<void> =>
-  userEvent.click(within(await opensTheAddMenu()).getByRole('button', {name}));
+  userEvent.click(within(await openedAddMenu()).getByRole('button', {name}));
 
-const opensThePeriods = async (chart: string): Promise<HTMLElement> => {
-  await userEvent.click(screen.getByRole('button', {name: new RegExp(`^${chart} period `)}));
-  return screen.getByRole('list', {name: `${chart} period by`});
-};
+const openedPeriods = (chart: string): Promise<HTMLElement> =>
+  openedMenu(`${chart} period by`, new RegExp(`^${chart} period `));
 
 const doorwayName = (chart: string): string => `Draw the ${chart.toLowerCase()} in part 1`;
 
@@ -79,7 +79,7 @@ export const chartsDesk = {
   addMenu,
   addChart,
   offered: async (): Promise<(string | null)[]> =>
-    within(await opensTheAddMenu()).getAllByRole('button').map(({textContent}) => textContent),
+    within(await openedAddMenu()).getAllByRole('button').map(({textContent}) => textContent),
   doorway,
   place,
   fingerOn,
@@ -89,7 +89,7 @@ export const chartsDesk = {
   removeOnOffer: (): HTMLElement | null => screen.queryByRole('button', {name: 'remove chart'}),
   gripOnOffer: (): HTMLElement | null => screen.queryByRole('button', {name: 'move chart', hidden: true}),
   choosePeriod: async (chart: string, period: string): Promise<void> =>
-    userEvent.click(within(await opensThePeriods(chart)).getByRole('button', {name: period})),
+    userEvent.click(within(await openedPeriods(chart)).getByRole('button', {name: period})),
   findPeriodShown: (chart: string, period: string): Promise<HTMLElement> => screen.findByRole('button', {name: `${chart} period ${period}`}),
   currentPeriod: (chart: string): string =>
     within(screen.getByLabelText(`${chart} period by`)).getByRole('button', {current: true, hidden: true}).textContent,

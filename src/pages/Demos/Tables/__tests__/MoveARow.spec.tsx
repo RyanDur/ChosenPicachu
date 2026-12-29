@@ -46,7 +46,7 @@ describe('the table part 7 builds', () => {
 
     broadcast(feed, [tradeFrame(50002, now + 1000)]);
 
-    await waitFor(() => expect(aggregations.numbersIn('session')[1]).toBe('2'));
+    await waitFor(() => expect(aggregations.tradesIn('session')).toBe('2'));
     expect(aggregations.lookbacks()).toEqual(sessionOverTheHour);
   });
 
