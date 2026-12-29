@@ -1,4 +1,4 @@
-import {WhyNotTaken} from '../lichess';
+import {WhyNotTaken} from '@components/lichess';
 import {DrawAsked, Unheard} from './draws';
 
 const busy = 'Lichess is busy. Try again in a minute.';

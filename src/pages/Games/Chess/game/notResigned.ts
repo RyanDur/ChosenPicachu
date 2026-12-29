@@ -1,4 +1,4 @@
-import {WhyNotTaken} from '../lichess';
+import {WhyNotTaken} from '@components/lichess';
 
 const signInChanged = 'Your sign-in changed before Lichess took your resignation. Resign again.';
 

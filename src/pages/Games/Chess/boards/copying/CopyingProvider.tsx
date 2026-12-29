@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useMemo, useReducer} from 'react';
+import {usePlayer} from '@components/lichess';
 import {useKeptGames} from '../../keptGames';
-import {usePlayer} from '../../lichess';
 import {copyings} from './copyings';
 import {CopyingContext} from './copyingContext';
 

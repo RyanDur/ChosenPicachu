@@ -1,9 +1,9 @@
 import type {ReactNode} from 'react';
 import {maybe, not} from '@ryandur/sand';
+import {Chat} from '@components/lichess';
 import {useChessGame} from '../game';
 import {useFollowedGame} from '../game/followedGame';
 import {gameSetUp} from '../gameSetUp';
-import {Chat} from '../lichess';
 
 type ChatWithOpponent = Chat & {readonly opponent: string};
 

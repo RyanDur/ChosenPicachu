@@ -1,4 +1,4 @@
-import {GameNews} from '../../../lichess';
+import {GameNews} from '@components/lichess';
 import {following} from '../following';
 import {saying} from '../saying';
 

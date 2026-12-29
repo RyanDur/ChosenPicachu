@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {Menu} from '@components/Menu';
-import type {DeclineReason} from '../lichess';
+import type {DeclineReason} from '@components/lichess';
 import {useWaitingChallenge} from './useWaitingChallenge';
 
 const reasons: readonly {readonly reason: DeclineReason; readonly said: string}[] = [

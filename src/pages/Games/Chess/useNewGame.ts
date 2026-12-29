@@ -1,7 +1,7 @@
 import {has} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
+import {ColorAsked} from '@components/lichess';
 import {chessPlaces} from './chessPlaces';
-import {ColorAsked} from './lichess';
 
 export type PlayerCount = '1' | '2';
 

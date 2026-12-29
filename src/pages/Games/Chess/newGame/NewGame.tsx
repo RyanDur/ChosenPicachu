@@ -1,5 +1,6 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
+import {ColorAsked} from '@components/lichess';
 import {CarriedLink} from '@navigation/carriedLink';
 import {BoardDiagram} from '../BoardDiagram';
 import {useChallenge} from '../challenging';
@@ -9,7 +10,6 @@ import {ClockChoice} from './ClockChoice';
 import {FriendField} from './FriendField';
 import {useListedFriends} from '../friends/knownFriends';
 import {StorageNote} from './StorageNote';
-import {ColorAsked} from '../lichess';
 import {useNewGameClock} from './newGameClock';
 import {useAgainst, useNewGameFriend} from './newGameFriend';
 import {SignInGate} from './SignInGate';

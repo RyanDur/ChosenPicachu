@@ -3,15 +3,12 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {heldClock} from '@__test_support/heldClock';
+import {followedPlayers, lichessChallenge, lichessGame, lichessSearch} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {clockChoice} from '../Chess/newGame/ClockChoice/__test_support/clockChoice';
 import {friends} from '../Chess/friends/__test_support/friends';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
-import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
-import {lichessChallenge} from '../Chess/lichess/__test_support/lichessChallenge';
-import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {lichessSearch} from '../Chess/lichess/__test_support/lichessSearch';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {keptGames} from '../Chess/keptGames';
 

@@ -1,7 +1,7 @@
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
-import type {ChallengeNews, WhyNotSent} from '../lichess';
+import type {ChallengeNews, WhyNotSent} from '@components/lichess';
 
 type Ready = {readonly type: 'ready'};
 

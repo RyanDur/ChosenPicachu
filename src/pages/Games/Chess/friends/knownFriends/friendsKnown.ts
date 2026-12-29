@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 import {
   type Friend, type FriendsListed, lichessIds, type Now, type NowByName, type RatedByName, type WhyNoFriends,
   type WhyNotFollowed, type WhyNotFound, type WhyNotKnown, type WhyNotSeen
-} from '../../lichess';
+} from '@components/lichess';
 
 export type WhyMissing = Exclude<WhyNoFriends, 'signInEnded'>;
 

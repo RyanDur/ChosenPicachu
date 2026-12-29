@@ -1,4 +1,4 @@
-import {WhyNotTaken} from '../lichess';
+import {WhyNotTaken} from '@components/lichess';
 
 const signInChanged = 'Your sign-in changed before Lichess took that move, so your piece is back where it was. '
   + 'Make the move again.';

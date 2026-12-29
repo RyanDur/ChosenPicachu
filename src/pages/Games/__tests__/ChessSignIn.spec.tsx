@@ -3,12 +3,11 @@ import {heldClock} from '@__test_support/heldClock';
 import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
+import {followedPlayers, lichessGame} from '@components/lichess/__test_support';
 import {homePage} from '../../Home/__test_support/homePage';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
-import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
-import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 
 const openGame = `${Paths.games}?games-board=kept#chess-game`;

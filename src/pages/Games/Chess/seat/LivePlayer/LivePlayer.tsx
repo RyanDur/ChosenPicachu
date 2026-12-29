@@ -5,8 +5,8 @@ import {bannerChange, useBannerDispatch} from '@banners';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
 import {storageNews, usePage} from '@page/pageWindow';
+import {PlayerProvider} from '@components/lichess';
 import {failedTrip} from './failedTrip';
-import {PlayerProvider} from '../../lichess';
 
 export const LivePlayer: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();

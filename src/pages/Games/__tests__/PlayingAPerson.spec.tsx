@@ -1,11 +1,10 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
+import {lichessGame, listedGames} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {keptGames} from '../Chess/keptGames';
-import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {listedGames} from '../Chess/lichess/__test_support/listedGames';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;

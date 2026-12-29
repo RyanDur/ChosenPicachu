@@ -1,5 +1,5 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import {lichessIds} from '../lichess';
+import {lichessIds} from '@components/lichess';
 import {KeptGame} from './keptGames';
 
 const isSamePlayer = (name: string, other: string): boolean => lichessIds.of(name) === lichessIds.of(other);
