@@ -1,4 +1,6 @@
-import {ChartKind, inOrder} from '../readerSettings';
+const all = ['price', 'candles', 'pressure', 'pie'] as const;
+
+export type ChartKind = typeof all[number];
 
 export type PeriodChartKind = Extract<ChartKind, 'price' | 'candles'>;
 
@@ -10,8 +12,6 @@ const names: Record<ChartKind, string> = {
   pressure: 'Pressure',
   pie: 'Pie'
 };
-
-const all: readonly ChartKind[] = inOrder.chartKinds;
 
 const periodic: readonly PeriodChartKind[] = ['price', 'candles'];
 

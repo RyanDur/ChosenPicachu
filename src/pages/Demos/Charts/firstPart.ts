@@ -1,14 +1,13 @@
 import {Path} from 'react-router';
 import {addressQuery} from '@navigation/searchParams';
-import {ChartKind, readerSettings} from '../readerSettings';
+import {ChartKind} from './chartKinds';
 import {chartsBook} from './chartsBook';
-
-const buildsKey: keyof typeof readerSettings.decoders = 'demos-builds';
+import {chartSetting} from './chartSetting';
 
 export const firstPart = {
   building: (kind: ChartKind): Path => ({
     pathname: chartsBook.address(chartsBook.drawTheChart),
-    search: addressQuery.fromChoices({[buildsKey]: kind}),
+    search: addressQuery.fromChoices({[chartSetting.name]: kind}),
     hash: ''
   })
 };

@@ -1,11 +1,9 @@
-import {useLocation} from 'react-router';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Placement, unplaced} from '@banners';
 import {
-  Address, ChartKind, ChecksWritten, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
+  Address, ChecksWritten, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
   Position, readerSettings, RequestWritten, Widths, NumbersShown, World, Worn
 } from './readerSettings';
-import {tabOldLinks} from './tabOldLinks';
 
 export type Settings = Placement & {
   world: World;
@@ -13,7 +11,6 @@ export type Settings = Placement & {
   foldMotion: FoldMotion;
   wears: Worn;
   parts: PartsShown;
-  builds: ChartKind;
   chosenPosition: Position;
   chosenParentPosition: ParentPosition;
   connection: Connection;
@@ -34,7 +31,6 @@ const defaults: Address = {
   'demos-stack': unplaced.stack,
   'demos-wears': 'nothing',
   'demos-parts': 'shown',
-  'demos-builds': 'price',
   'demos-second-position': 'static',
   'demos-parent-position': 'positioned',
   'demos-connection': 'open',
@@ -53,7 +49,6 @@ const settingsFrom = (address: Address): Settings => ({
   stack: address['demos-stack'],
   wears: address['demos-wears'],
   parts: address['demos-parts'],
-  builds: address['demos-builds'],
   chosenPosition: address['demos-second-position'],
   chosenParentPosition: address['demos-parent-position'],
   connection: address['demos-connection'],
@@ -74,7 +69,6 @@ const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
   'demos-stack': settings.stack,
   'demos-wears': settings.wears,
   'demos-parts': settings.parts,
-  'demos-builds': settings.builds,
   'demos-second-position': settings.chosenPosition,
   'demos-parent-position': settings.chosenParentPosition,
   'demos-connection': settings.connection,
@@ -86,9 +80,6 @@ const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
 });
 
 export const useControls = (): Controls => {
-  const {pathname} = useLocation();
-  const implied = tabOldLinks
-    .reduce((choices, oldLinks) => ({...choices, ...oldLinks.choicesImpliedAt(pathname)}), defaults);
-  const {keep, ...address} = useDecodedSearchParams(readerSettings.decoders, implied);
+  const {keep, ...address} = useDecodedSearchParams(readerSettings.decoders, defaults);
   return {...settingsFrom(address), change: next => keep(addressFrom(next))};
 };

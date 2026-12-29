@@ -1,12 +1,12 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {useControls} from '../../useControls';
+import {useChosenChart} from '../useChosenChart';
 import {dialChoices} from './dialChoices';
 
 export const ChartDial: FC = () => {
-  const {builds, change} = useControls();
+  const {kind, choose} = useChosenChart();
   return <PillGlider name="builds"
     choices={dialChoices.builds}
-    chosen={builds}
-    onChosen={next => change({builds: next})}/>;
+    chosen={kind}
+    onChosen={choose}/>;
 };

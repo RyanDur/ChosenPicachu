@@ -74,6 +74,5 @@ export const tablesOldLinks: OldLinks = {
     fromTheTab(pathname, decoded, hash)
       .or(() => toTheTopOfItsPart(pathname, hash))
       .or(() => toItsOwnAddress(pathname, hash)),
-  choicesImpliedAt: () => ({}),
   retired: retiredTableChoices
 };

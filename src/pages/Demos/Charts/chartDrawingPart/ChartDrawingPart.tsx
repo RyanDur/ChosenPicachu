@@ -8,7 +8,7 @@ import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/Annot
 import {InkedLines} from '@components/samples/InkedLines';
 import {Exhibit, ResultNote} from '../../Exhibit';
 import {chartsBook} from '../chartsBook';
-import {chartKinds} from '../chartKinds';
+import {useChosenChart} from '../useChosenChart';
 import {chartsBookPlace} from '../placeInTheBook';
 import {ChartPartSection} from '../ChartPartSection';
 import {Drawing, handDrawn, PrintedPoint} from './handDrawn';
@@ -22,7 +22,6 @@ import {DrawnPressure} from './DrawnPressure';
 import {DrawnPie} from './DrawnPie';
 import {drawnCharts} from './drawnCharts';
 import {ChartDrawingsContext} from './chartDrawingsContext';
-import {useControls} from '@pages/Demos/useControls';
 import {TabLink} from '@pages/Demos/TabLink';
 import {Tabs} from '@pages/Demos/tab';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
@@ -245,7 +244,7 @@ const HandDrawingsProvider: FC<PropsWithChildren> = ({children}) => {
 };
 
 const DrawnChartSection: FC<PropsWithChildren> = ({children}) => {
-  const {opening, exhibitName, foot} = drawnCharts[useControls().builds];
+  const {opening, exhibitName, foot} = drawnCharts[useChosenChart().kind];
   return <>
     <PartOpening>
       <p className="paragraph">{opening}</p>
@@ -260,7 +259,7 @@ const DrawnChartSection: FC<PropsWithChildren> = ({children}) => {
 };
 
 export const ChartDrawingPart: FC = () => {
-  const {builds} = useControls();
+  const chosenChart = useChosenChart();
   const part = chartsBookPlace.partOf(chartsBook.drawTheChart);
   return <CurrentPartContext value={part}><ChartPartSection>
     <header className="tab-introduction">
@@ -285,7 +284,7 @@ export const ChartDrawingPart: FC = () => {
     <PartBody>
       <DrawnChartSection>
         <HandDrawingsProvider>
-          {chartKinds.match(builds, {
+          {chosenChart.pick({
             price: () => <LineDrawingSection/>,
             candles: () => <DrawnCandles/>,
             pressure: () => <DrawnPressure/>,
