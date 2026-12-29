@@ -1,8 +1,36 @@
 import {http, HttpResponse} from 'msw';
+import {onTestFinished} from 'vitest';
 import {server} from '@__test_support/server';
 
 export const githubFindingNoThread = () =>
   server.use(http.post('https://api.github.com/graphql', () => HttpResponse.json({data: {search: {nodes: []}}})));
+
+export const githubAnsweringThatThePageHasNoThread = (): {answered: Promise<void>} => {
+  let noted: () => void = () => undefined;
+  const answered = new Promise<void>(resolve => {
+    noted = resolve;
+  });
+  server.events.on('response:mocked', noted);
+  onTestFinished(() => {
+    server.events.removeListener('response:mocked', noted);
+  });
+  githubFindingNoThread();
+  return {answered};
+};
+
+export const githubTakingOneNote = () => {
+  const notes: string[] = [];
+  server.use(http.post('https://api.github.com/graphql', async ({request}) => {
+    const asked = await request.text();
+    if (asked.includes('search')) {
+      return HttpResponse.json({data: {search: {nodes: []}}});
+    }
+    notes.push(asked);
+    return notes.length === 1
+      ? HttpResponse.json({data: {createDiscussion: {discussion: {id: 'D_9', url: 'https://github.test/discussions/9'}}}})
+      : HttpResponse.json({message: 'Bad credentials'}, {status: 401});
+  }));
+};
 
 export const githubHoldingItsAnswer = () => {
   let reply: (accepted: boolean) => void = () => undefined;

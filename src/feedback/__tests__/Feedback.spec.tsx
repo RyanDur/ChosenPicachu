@@ -1,14 +1,17 @@
 import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {render, waitFor} from '@testing-library/react';
 import {site} from '@pages/__test_support';
 import {demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {
+  githubAnsweringThatThePageHasNoThread,
   githubFindingNoThread,
   githubHoldingAThread,
   githubHoldingItsAnswer,
-  githubLosingThePageThread
+  githubLosingThePageThread,
+  githubTakingOneNote
 } from '../__test_support/github';
 import {feedback} from '../__test_support/feedback';
 import {setupAICAllArtResponse, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
@@ -216,6 +219,68 @@ describe('Feedback while a note is on its way', () => {
     expect(feedback.note()).toHaveValue('one\ntwo');
     expect(github.notes).toHaveLength(0);
   });
+
+  test('should send nothing while the note is empty, and then only the note the reader writes', async () => {
+    const github = githubHoldingItsAnswer();
+    render(<TestApp at="/"/>);
+    await site.pageTitled();
+    await feedback.open();
+    expect(feedback.note()).toBeRequired();
+    await feedback.send();
+    await feedback.sendFromTheWayToReach();
+
+    await feedback.write('The sort menu hides.');
+    await feedback.send();
+    github.answers();
+
+    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(github.notes).toHaveLength(1);
+    expect(github.notes[0]).toContain('The sort menu hides.');
+  });
+
+  test('should send the note on Enter in the way to reach the reader', async () => {
+    const github = githubHoldingItsAnswer();
+    render(<TestApp at="/"/>);
+    await site.pageTitled();
+    await feedback.open();
+    await feedback.write('The sort menu hides.');
+
+    await feedback.sendFromTheWayToReach();
+    github.answers();
+
+    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(github.notes).toHaveLength(1);
+  });
+
+  test('should send a note once on Enter on Send', async () => {
+    const github = githubHoldingItsAnswer();
+    render(<TestApp at="/"/>);
+    await site.pageTitled();
+    await feedback.open();
+    await feedback.write('The sort menu hides.');
+
+    await feedback.sendFromSend();
+    github.answers();
+
+    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(github.notes).toHaveLength(1);
+  });
+
+  test('should close on Enter on Cancel, and keep the words unsent', async () => {
+    const github = githubHoldingItsAnswer();
+    render(<TestApp at="/"/>);
+    await site.pageTitled();
+    await feedback.open();
+    await feedback.write('The sort menu hides.');
+
+    await feedback.cancelByEnter();
+
+    expect(feedback.dialogIfAny()).not.toBeInTheDocument();
+    await feedback.open();
+    expect(feedback.note()).toHaveValue('The sort menu hides.');
+    expect(feedback.status()).toBeEmptyDOMElement();
+    expect(github.notes).toHaveLength(0);
+  });
 });
 
 describe('Feedback about the page', () => {
@@ -235,6 +300,17 @@ describe('Feedback about the page', () => {
     await feedback.open();
 
     expect(await feedback.says('About: Demos Z-index · Why 9999 still loses')).toBeInTheDocument();
+  });
+
+  test('should link to the Discussions page from a page with no thread yet', async () => {
+    const search = githubAnsweringThatThePageHasNoThread();
+    render(<TestApp at="/record/"/>);
+    await site.pageTitled();
+
+    await feedback.open();
+    await search.answered;
+
+    expect(await feedback.pageThread()).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions');
   });
 
   test('should find the thread a demos tab already has, kept under the tab\'s own address', async () => {
@@ -300,7 +376,7 @@ describe('Feedback when GitHub refuses', () => {
 
     await feedback.open();
 
-    expect(await feedback.says('GitHub turned the request away. Your words are still here.')).toBeInTheDocument();
+    expect(feedback.status()).toHaveTextContent('GitHub turned the request away. Your words are still here.');
     expect(feedback.note()).toHaveValue('The sort menu hides.');
   });
 
@@ -313,8 +389,29 @@ describe('Feedback when GitHub refuses', () => {
     await feedback.write('The sort menu hides.');
     await feedback.send();
 
-    expect(await feedback.says('GitHub has nothing at that address. Your words are still here.')).toBeInTheDocument();
+    await waitFor(() =>
+      expect(feedback.status()).toHaveTextContent('GitHub has nothing at that address. Your words are still here.'));
     expect(feedback.note()).toHaveValue('The sort menu hides.');
+  });
+});
+
+describe('Feedback when GitHub refuses a note after taking one', () => {
+  test('should offer Cancel again, with no link left to the first note', async () => {
+    githubTakingOneNote();
+    render(<TestApp at="/"/>);
+    await site.pageTitled();
+    await feedback.open();
+    await feedback.write('The sort menu hides.');
+    await feedback.send();
+    expect(await feedback.closeControl()).toBeInTheDocument();
+    await feedback.write('It also flickers.');
+
+    await feedback.send();
+
+    await waitFor(() =>
+      expect(feedback.status()).toHaveTextContent('GitHub turned the request away. Your words are still here.'));
+    expect(feedback.cancelControl()).toBeInTheDocument();
+    expect(feedback.noteOnGitHubIfAny()).not.toBeInTheDocument();
   });
 });
 
@@ -341,6 +438,22 @@ describe('Feedback once GitHub has its note', () => {
     await feedback.write('The sort menu hides.');
     await feedback.send();
     await feedback.cancel();
+    github.answers();
+    await feedback.noteOnGitHubBesideFeedback();
+
+    await feedback.open();
+
+    expect(await feedback.noteOnGitHubFromTheDialog()).toHaveAttribute('href', 'https://github.test/discussions/9');
+  });
+
+  test('should say where a note is on GitHub to a reader who went Back while it was sending', async () => {
+    const github = githubHoldingItsAnswer();
+    render(<TestApp at={demosAt('z-index')} cameFrom={demosAt('accordions')}/>);
+    await site.pageTitled();
+    await feedback.open();
+    await feedback.write('The sort menu hides.');
+    await feedback.send();
+    await appAddress.back();
     github.answers();
     await feedback.noteOnGitHubBesideFeedback();
 
