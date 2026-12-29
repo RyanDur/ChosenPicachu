@@ -36,61 +36,6 @@
     }
   }
 
-  .tutorial-table {
-    justify-self: stretch;
-    border-collapse: collapse;
-
-    .tutorial-cell {
-      padding: var(--base-x-1_5) var(--base-x-2);
-      text-align: start;
-      vertical-align: top;
-
-      &:first-child {
-        padding-inline-start: 0;
-      }
-    }
-
-    .cell-heading {
-      display: none;
-    }
-
-    @media (--phone-width) {
-      display: block;
-
-      .tutorial-headings {
-        position: absolute;
-        right: 1000vw;
-      }
-
-      .tutorial-rows,
-      .tutorial-row,
-      .tutorial-cell {
-        display: block;
-      }
-
-      .tutorial-row {
-        padding-block: var(--base-x-1_5);
-      }
-
-      .tutorial-cell {
-        padding: 0;
-      }
-
-      .tutorial-cell + .tutorial-cell {
-        margin-block-start: var(--base-x-0_5);
-      }
-
-      .cell-heading {
-        display: inline;
-        white-space: nowrap;
-      }
-    }
-  }
-
-  .design-list {
-    padding-inline-start: var(--base-x-2_5);
-  }
-
   .confirmation {
     margin: 0;
     padding-inline-start: var(--base-x-2_5);
