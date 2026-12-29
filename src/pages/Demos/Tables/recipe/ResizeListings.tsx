@@ -78,7 +78,7 @@ const sizesTaken: Record<World, ReactNode> = {
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(measuredTableSource, 'const controls = '), lines.blank,
       ...carve.unit(measuredTableSource, 'const firstCellUnder = '), lines.blank,
-      ...carve.unit(measuredTableSource, 'const rowGripUnder = '), lines.blank,
+      ...carve.unit(measuredTableSource, 'const grippedCellUnder = '), lines.blank,
       ...carve.unit(measuredTableSource, 'const of = ')
     ]}/></code></pre>
     <PieceNote when={'Runs each time the trader focuses or presses a handle, on every arrow key, and when a link ' +
@@ -86,7 +86,7 @@ const sizesTaken: Record<World, ReactNode> = {
       sizes. <code className="monospaced">of</code> takes the headers in the order they stand and asks each for its
       sizes: the header and its buttons. <code className="monospaced">byName</code> files each answer under its column’s
       name. <code className="monospaced">controls</code> tells the two buttons apart by the handle’s <code
-        className="monospaced">data-resize-handle</code> attribute. <code className="monospaced">firstCellUnder</code> finds the cell under a header in the first row of the body, and <code className="monospaced">rowGripUnder</code> looks in it for the grip that moves the row. A column without a grip has nothing written for it, and counts 0. The answer has the sizes the arithmetic reads
+        className="monospaced">data-resize-handle</code> attribute. <code className="monospaced">firstCellUnder</code> finds the cell under a header in the first row of the body, and <code className="monospaced">grippedCellUnder</code> looks in it for the grip that moves the row. A column without a grip has nothing written for it, and counts 0. The answer has the sizes the arithmetic reads
       from the React world’s measures store, so both worlds share the arithmetic that follows.</PieceNote>
   </li>
 };
