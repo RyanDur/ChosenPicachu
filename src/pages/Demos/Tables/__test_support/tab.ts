@@ -33,12 +33,12 @@ const designTable = (): HTMLElement => screen.getByRole('table', {name: 'what we
 const choicesIn = (table: HTMLElement): HTMLElement[] =>
   within(table).getAllByRole('row').slice(1).map(row => within(row).getAllByRole('cell')[0]);
 const link = async (name: string | RegExp): Promise<HTMLElement> => {
-  const index = await screen.findByRole('navigation', {name: 'Parts'}, untilTheTablesTabRenders);
+  const panel = await screen.findByRole('navigation', {name: 'Parts'}, untilTheTablesTabRenders);
   const links = await within(await screen.findByRole('region', {name: 'Tables'}, untilTheTablesTabRenders))
     .findAllByRole('link', {name}, untilTheTablesTabRenders);
-  const inTheText = links.filter(found => not(index.contains(found)));
+  const inTheText = links.filter(found => not(panel.contains(found)));
   if (not(inTheText.length)) {
-    throw new Error(`no link named ${String(name)} outside the parts index`);
+    throw new Error(`no link named ${String(name)} outside the parts panel`);
   }
   return inTheText[0];
 };
@@ -62,10 +62,10 @@ export const tablesTab = {
   featuresNamedAboveTheQuote: async (): Promise<string[]> => {
     const tab = await screen.findByRole('region', {name: 'Tables'}, untilTheTablesTabRenders);
     const quote = await within(tab).findByRole('blockquote', {}, untilTheTablesTabRenders);
-    const indexes = within(tab).queryAllByRole('navigation');
+    const panels = within(tab).queryAllByRole('navigation');
     return textsIn(tab)
       .filter(text => comesBefore(text, quote))
-      .filter(text => not(indexes.some(index => index.contains(text))))
+      .filter(text => not(panels.some(panel => panel.contains(text))))
       .map(text => text.data)
       .filter(words => featureWords.test(words));
   },

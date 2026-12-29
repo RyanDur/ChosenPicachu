@@ -15,9 +15,9 @@ describe('the charts parts list', () => {
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    const index = await partsPanel.find();
+    const panel = await partsPanel.find();
 
-    expect(partsPanel.titlesIn(index)).toEqual(
+    expect(partsPanel.titlesIn(panel)).toEqual(
       ['Draw the chart', 'Open a socket', 'Join the past to the present',
         'Group trades into buckets, and let the script set the numbers', 'The workspace']);
   });
@@ -38,9 +38,9 @@ describe('the charts parts list', () => {
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    const index = await partsPanel.list();
+    const panel = await partsPanel.list();
 
-    expect(outOfReadingOrder([await chartDesk.size(), index, await chartDrawingPart.opening()])).toEqual([]);
+    expect(outOfReadingOrder([await chartDesk.size(), panel, await chartDrawingPart.opening()])).toEqual([]);
   });
 
   test('should count its five parts alone on its tab, with no time', async () => {

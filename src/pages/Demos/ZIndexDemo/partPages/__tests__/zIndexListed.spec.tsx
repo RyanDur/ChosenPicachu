@@ -15,15 +15,15 @@ describe('the z-index parts list', () => {
   test('should list the eight parts in order, why Third is on top first', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    const index = await partsPanel.find();
+    const panel = await partsPanel.find();
 
-    expect(partsPanel.titlesIn(index)).toEqual(titles);
+    expect(partsPanel.titlesIn(panel)).toEqual(titles);
   });
 
   test('should file each part under its group’s label, from the order HTML gives to applying it', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
-    const index = await partsPanel.find();
-    const under = (label: string): string[] => partsPanel.titlesIn(partsPanel.groupIn(index, label));
+    const panel = await partsPanel.find();
+    const under = (label: string): string[] => partsPanel.titlesIn(partsPanel.groupIn(panel, label));
 
     expect({
       'The order HTML gives': under('The order HTML gives'),
@@ -41,9 +41,9 @@ describe('the z-index parts list', () => {
   test('should come after the size line, and before the opening and the pile', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    const index = await partsPanel.list();
+    const panel = await partsPanel.list();
 
-    expect(outOfReadingOrder([await zIndexTab.size(), index, await zIndexTab.opening(), await pileExhibit.find()]))
+    expect(outOfReadingOrder([await zIndexTab.size(), panel, await zIndexTab.opening(), await pileExhibit.find()]))
       .toEqual([]);
   });
 

@@ -4,13 +4,13 @@ import {NumbersShown} from '../readerSettings';
 import {ReaderChoices} from './choicesMessage';
 import {ReaderChoicesContext} from './readerChoicesContext';
 
-type HeldReaderChoices = {
+type PossibleReaderChoices = {
   numbersOr: (fallback: NumbersShown) => NumbersShown;
   whenChosen: (tell: (choices: ReaderChoices) => void) => void;
   settledWhen: (doneWaiting: boolean) => boolean;
 };
 
-const heldReaderChoices = (chosen: Maybe<ReaderChoices>): HeldReaderChoices => ({
+const possibleReaderChoices = (chosen: Maybe<ReaderChoices>): PossibleReaderChoices => ({
   numbersOr: fallback => chosen.map(({numbers}) => numbers).orElse(fallback),
   whenChosen: tell => {
     chosen.map(tell);
@@ -18,7 +18,7 @@ const heldReaderChoices = (chosen: Maybe<ReaderChoices>): HeldReaderChoices => (
   settledWhen: doneWaiting => chosen.map(() => doneWaiting).orElse(true)
 });
 
-export const useReaderChoices = (): HeldReaderChoices => {
+export const useReaderChoices = (): PossibleReaderChoices => {
   const chosen = useContext(ReaderChoicesContext);
-  return useMemo(() => heldReaderChoices(chosen), [chosen]);
+  return useMemo(() => possibleReaderChoices(chosen), [chosen]);
 };

@@ -1,4 +1,4 @@
 import {createContext} from 'react';
-import {bannerNews, News} from './bannerNews';
+import {bannerNews, BannerNews} from './bannerNews';
 
-export const BannerNewsContext = createContext<News>(bannerNews.initial);
+export const BannerNewsContext = createContext<BannerNews>(bannerNews.initial);

@@ -33,9 +33,9 @@ describe('the tables parts list', () => {
   test('should come after the size line, and before the tab’s opening', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    const index = await partsPanel.list();
+    const panel = await partsPanel.list();
 
-    expect(outOfReadingOrder([await tablesTab.size(), index, await tablesTab.findTabsOpening()])).toEqual([]);
+    expect(outOfReadingOrder([await tablesTab.size(), panel, await tablesTab.findTabsOpening()])).toEqual([]);
   });
 
   test('should say under the tutorial Order the rows by a measure what its part is about', async () => {

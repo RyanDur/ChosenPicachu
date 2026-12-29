@@ -48,9 +48,9 @@ export const accordionsTab = {
   firstFigure: async (): Promise<HTMLElement> =>
     within(await screen.findByRole('region', {name: 'Accordions'})).getAllByRole('figure')[0],
   titlesIn: partsPanel.titlesIn,
-  currentPagesIn: (index: HTMLElement): string[] =>
-    within(index).queryAllByRole('link', {current: 'page'}).map(link => link.textContent),
-  titlesUnder: (index: HTMLElement, label: string): string[] =>
-    within(within(index).getByRole('list', {name: label})).getAllByRole('link').map(link => link.textContent),
+  currentPagesIn: (panel: HTMLElement): string[] =>
+    within(panel).queryAllByRole('link', {current: 'page'}).map(link => link.textContent),
+  titlesUnder: (panel: HTMLElement, label: string): string[] =>
+    within(within(panel).getByRole('list', {name: label})).getAllByRole('link').map(link => link.textContent),
   entryOf: partsPanel.entryOf
 };
