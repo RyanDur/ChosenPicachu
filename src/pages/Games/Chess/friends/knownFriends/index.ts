@@ -1,4 +1,4 @@
-export {FriendsContext} from './FriendsContext';
+export {FriendsProvider} from './FriendsProvider';
 export type {Seen} from './friendsKnown';
 export {useFriends} from './useFriends';
 export {useFriendsAsked} from './useFriendsAsked';

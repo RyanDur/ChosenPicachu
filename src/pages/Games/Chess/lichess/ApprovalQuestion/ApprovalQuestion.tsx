@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {is} from '@ryandur/sand';
 import {approvalNotGiven} from '../approvalNotGiven';
-import {LeavingContext, leavings, useLeaving} from '../leaving';
+import {LeavingProvider, leavings, useLeaving} from '../leaving';
 import {usePlayer} from '../usePlayer';
 import './ApprovalQuestion.css';
 
@@ -21,4 +21,4 @@ const Question: FC<PropsWithChildren> = ({children}) => {
 };
 
 export const ApprovalQuestion: FC<PropsWithChildren> = ({children}) =>
-  <LeavingContext><Question>{children}</Question></LeavingContext>;
+  <LeavingProvider><Question>{children}</Question></LeavingProvider>;

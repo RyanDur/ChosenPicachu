@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {TheStart} from './theStart';
+import {StartContext} from './startContext';
 
-export const useStart = () => useContext(TheStart);
+export const useStart = () => useContext(StartContext);

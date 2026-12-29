@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {TheRemoval} from './theRemoval';
+import {RemovalContext} from './removalContext';
 
-export const useRemoval = () => useContext(TheRemoval);
+export const useRemoval = () => useContext(RemovalContext);

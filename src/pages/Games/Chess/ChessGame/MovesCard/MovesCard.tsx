@@ -5,7 +5,7 @@ import {useChessGame} from '../../game';
 import {DrawOffer} from '../DrawOffer';
 import {GameMenu} from '../../gameMenu';
 import {gameSetUp} from '../../gameSetUp';
-import {MenuChoiceContext} from '../../gameMenu/menuChoice';
+import {MenuChoiceProvider} from '../../gameMenu/menuChoice';
 import {MoveList} from './MoveList';
 import './MovesCard.css';
 
@@ -16,7 +16,7 @@ export const MovesCard: FC = () => {
     <header className="moves-card-head">
       <h3><span id="chess-moves-name" className="serif-heading">Moves</span>{reading.hasEnded() &&
         <> <span className="paragraph muted-ink">{moveShown} of {played.moves.length}</span></>}</h3>
-      <MenuChoiceContext><GameMenu/></MenuChoiceContext>
+      <MenuChoiceProvider><GameMenu/></MenuChoiceProvider>
       <p className="moves-card-said paragraph muted-ink">{gameSetUp.said(kind, reading, draw.said)}</p>
       {has(warned) && <p className="moves-card-said paragraph muted-ink">{warned}</p>}
       <DrawOffer/>

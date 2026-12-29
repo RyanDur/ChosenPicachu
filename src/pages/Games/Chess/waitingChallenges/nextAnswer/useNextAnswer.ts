@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {TheNextAnswer} from './theNextAnswer';
+import {NextAnswerContext} from './nextAnswerContext';
 
-export const useNextAnswer = () => useContext(TheNextAnswer);
+export const useNextAnswer = () => useContext(NextAnswerContext);

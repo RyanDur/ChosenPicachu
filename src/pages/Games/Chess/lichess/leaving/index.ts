@@ -1,3 +1,3 @@
 export {leavings} from './leavings';
-export {LeavingContext} from './LeavingContext';
+export {LeavingProvider} from './LeavingProvider';
 export {useLeaving} from './useLeaving';

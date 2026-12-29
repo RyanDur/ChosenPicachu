@@ -5,7 +5,7 @@ import {PlayersTimeLeft} from '../clock';
 import {GameKind, useKeptGames} from '../keptGames';
 import {GameOnLichess, GamesListed, noneListed, WhyMissing} from '../lichess';
 import {StillBoard} from '../model';
-import {TheOnlineGames} from './theOnlineGames';
+import {OnlineGamesContext} from './onlineGamesContext';
 
 type OnlineGame = StillBoard & {
   readonly kind: Extract<GameKind, {type: 'online'}>;
@@ -33,7 +33,7 @@ const asIn = (
 ): OnlineGame => ({kind: {type: 'online', opponent, side, clock}, position, ended});
 
 export const useOnlineGames = (): Online => {
-  const online = useContext(TheOnlineGames);
+  const online = useContext(OnlineGamesContext);
   const {yours, isYours} = useKeptGames();
   const {games, askedAt} = unions.someCaseOf(online, {
     listed: (answer): Listed => answer

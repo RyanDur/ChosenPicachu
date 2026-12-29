@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {empty, has} from '@ryandur/sand';
 import {useKeptGames} from '../keptGames';
-import {StillGame} from '../game/stillGame';
+import {StillGameProvider} from '../game/stillGame';
 import {KeptBoard} from './KeptBoard';
 import {useOnlineGames} from '../onlineGames';
 import {openedGame} from '../openedGame';
@@ -21,7 +21,7 @@ export const OwnBoards: FC = () => {
     {areAllHere && empty(boards) && <p className="caption">None yet. Start a game while you are signed in, and it is
       listed here.</p>}
     {has(boards) && <ul className="board-cards kept-boards" aria-labelledby={headingId}>
-      {boards.map(id => <StillGame key={id} id={id}><KeptBoard/></StillGame>)}
+      {boards.map(id => <StillGameProvider key={id} id={id}><KeptBoard/></StillGameProvider>)}
     </ul>}
   </section>);
 };

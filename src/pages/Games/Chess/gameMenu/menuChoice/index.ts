@@ -1,4 +1,4 @@
 export {menuChoices} from './menuChoices';
 export type {Chosen} from './menuChoices';
-export {MenuChoiceContext} from './MenuChoiceContext';
+export {MenuChoiceProvider} from './MenuChoiceProvider';
 export {useMenuChoice} from './useMenuChoice';

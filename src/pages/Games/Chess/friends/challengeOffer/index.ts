@@ -1,2 +1,2 @@
-export {ChallengeOfferContext} from './ChallengeOfferContext';
+export {ChallengeOfferProvider} from './ChallengeOfferProvider';
 export {useChallengeOffer} from './useChallengeOffer';

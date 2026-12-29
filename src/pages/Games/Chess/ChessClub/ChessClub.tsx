@@ -4,19 +4,19 @@ import {has, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Paths} from '@navigation';
 import {useCarriedAddress} from '@navigation/searchParams';
-import {KeptGamesContext, useKeptGames} from '../keptGames';
+import {KeptGamesProvider, useKeptGames} from '../keptGames';
 import {usePlayer} from '../lichess';
-import {ChessGameContext, useGameKind} from '../game';
-import {FollowedGameContext, useFollowedGame} from '../game/followedGame';
+import {ChessGameProvider, useGameKind} from '../game';
+import {FollowedGameProvider, useFollowedGame} from '../game/followedGame';
 import {ChessDashboard} from '../ChessDashboard';
 import {ChessGame} from '../ChessGame';
 import {MovesCardFold} from './MovesCardFold';
 import {chessPlaces} from '../chessPlaces';
-import {StartContext} from '../starting';
+import {StartProvider} from '../starting';
 import {useBoardAsked} from '../useBoardAsked';
 import {useMovesCard} from '../useMovesCard';
 import {useNewGameId} from './useNewGameId';
-import {ChallengeArrival, WaitingContext} from '../waitingChallenges';
+import {ChallengeArrival, WaitingProvider} from '../waitingChallenges';
 import './ChessClub.css';
 
 const ChessRoom: FC = () => {
@@ -43,15 +43,15 @@ const ChessRoom: FC = () => {
       {opens && isOnLichess && <p className="playing-whom paragraph">{title}</p>}
       {opens && <MovesCardFold/>}
     </header>
-    {opens ? <ChessGameContext key={id} id={id}>
-      <StartContext><ChessGame/></StartContext>
-    </ChessGameContext> : <ChessDashboard/>}
+    {opens ? <ChessGameProvider key={id} id={id}>
+      <StartProvider><ChessGame/></StartProvider>
+    </ChessGameProvider> : <ChessDashboard/>}
     <ChallengeArrival/>
   </article>;
 };
 
-export const ChessClub: FC = () => <KeptGamesContext>
-  <FollowedGameContext>
-    <WaitingContext><ChessRoom/></WaitingContext>
-  </FollowedGameContext>
-</KeptGamesContext>;
+export const ChessClub: FC = () => <KeptGamesProvider>
+  <FollowedGameProvider>
+    <WaitingProvider><ChessRoom/></WaitingProvider>
+  </FollowedGameProvider>
+</KeptGamesProvider>;

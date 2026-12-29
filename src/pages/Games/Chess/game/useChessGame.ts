@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {TheGame} from './theGame';
+import {ChessGameContext} from './chessGameContext';
 
-export const useChessGame = () => useContext(TheGame);
+export const useChessGame = () => useContext(ChessGameContext);
