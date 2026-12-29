@@ -3,7 +3,7 @@ import {PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, WorkingCode} from '@pages/Demos/recipe';
 import {Exhibit, ResultLine} from '@pages/Demos/Exhibit';
 import {ThreeItemsFigure} from '../ThreeItemsFigure';
-import {ThreeItemsContext, useThreeItems} from '../threeItemsKept';
+import {ThreeItemsProvider, useThreeItems} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../../dragSortBook';
@@ -178,7 +178,7 @@ export const ReorderTimingExhibit: FC = () => {
         <legend className="drawn-legend">The list makes room</legend>
         <PillGlider name="makes-room" choices={reorderTimingChoices} chosen={timing} onChosen={choose}/>
       </fieldset>
-      <ThreeItemsBehavior.Provider value={behaviors[timing]}><ThreeItemsContext>
+      <ThreeItemsBehavior.Provider value={behaviors[timing]}><ThreeItemsProvider>
         <ThreeItemsFigure/>
         <Snippet label="HTML" lines={threeItems.markupOpenedBy('<ol class="row">')}/>
         <Snippet label="CSS" lines={theRow}/>
@@ -194,7 +194,7 @@ export const ReorderTimingExhibit: FC = () => {
           browser can hand the drop to the page around it, so the list cancels both.</p>}
         <DragPayloadLine/>
         <KeyboardNote/>
-      </ThreeItemsContext></ThreeItemsBehavior.Provider>
+      </ThreeItemsProvider></ThreeItemsBehavior.Provider>
     </figure>
     <p className="paragraph">
       <strong className="bold">The list that makes room.</strong> One list that takes its new order on the drop, or as

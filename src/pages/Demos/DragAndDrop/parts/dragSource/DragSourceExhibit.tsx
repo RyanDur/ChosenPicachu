@@ -4,7 +4,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {ThreeItemsFigure} from '../ThreeItemsFigure';
-import {ThreeItemsContext} from '../threeItemsKept';
+import {ThreeItemsProvider} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {Told} from '../told';
 import {KeyboardNote} from '../KeyboardNote';
@@ -95,7 +95,7 @@ export const DragSourceExhibit: FC = () => {
         <PillGlider name="left-behind" choices={choices} chosen={fading}
           onChosen={choose}/>
       </fieldset>
-      <ThreeItemsBehavior.Provider value={behaviors[fading]}><ThreeItemsContext>
+      <ThreeItemsBehavior.Provider value={behaviors[fading]}><ThreeItemsProvider>
         <ThreeItemsFigure/>
         <Snippet label="CSS" lines={styles[fading]}/>
         <Snippet label="TS" lines={scripts[fading]} saysWritten/>
@@ -104,7 +104,7 @@ export const DragSourceExhibit: FC = () => {
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
         {whyItFades(fading).whenThere(why => <ResultNote label="Why it fades and does not go:">{why}</ResultNote>)}
         <KeyboardNote/>
-      </ThreeItemsContext></ThreeItemsBehavior.Provider>
+      </ThreeItemsProvider></ThreeItemsBehavior.Provider>
     </figure>
     <p className="paragraph">
       <strong className="bold">The item we lifted.</strong> One lifted item, kept in sight or faded where it was.

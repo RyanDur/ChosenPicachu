@@ -11,7 +11,7 @@ import {BucketsListing} from '../BucketsListing';
 const drawingPart = chartsBook.drawTheChart;
 const pastPart = chartsBook.joinThePast;
 
-const FeedDrawnCharts: FC<PropsWithChildren> = ({children}) => {
+const FeedDrawingsProvider: FC<PropsWithChildren> = ({children}) => {
   const [{arrived}] = useFeed();
   return <ChartDrawingsContext.Provider value={theBuckets.drawnAfter(arrived)}>
     {children}
@@ -41,14 +41,14 @@ export const LiveBuckets: FC = () => {
       on every trade, and writes them onto the shapes. The CSS still holds the transitions, so each bar, candle and
       wedge, and the line’s dot, slides to its new place by itself. The line itself is redrawn at once.</p>
     <ConnectionChoice/>
-    <FeedDrawnCharts>
+    <FeedDrawingsProvider>
       {chosenChart.pick({
         price: () => <LineFigure/>,
         candles: () => <CandlesFigure/>,
         pressure: () => <PressureFigure/>,
         pie: () => <PieFigure/>
       })}
-    </FeedDrawnCharts>
+    </FeedDrawingsProvider>
     <BucketsListing/>
     <TradeCountLine/>
     <ResultLine label="The CSS:">{chosenChart.pick({

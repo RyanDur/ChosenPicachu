@@ -3,7 +3,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {ThreeItemsFigure} from '../ThreeItemsFigure';
-import {ThreeItemsContext} from '../threeItemsKept';
+import {ThreeItemsProvider} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {ReorderTiming, reorderTimingChoices, useReorderTiming} from '../reorderTiming';
 import {Told} from '../told';
@@ -167,7 +167,7 @@ export const ReorderAnimationExhibit: FC = () => {
         <PillGlider name="changes-place" choices={choices} chosen={animation}
           onChosen={choose}/>
       </fieldset>
-      <ThreeItemsBehavior.Provider value={behaviors[timing][animation]}><ThreeItemsContext>
+      <ThreeItemsBehavior.Provider value={behaviors[timing][animation]}><ThreeItemsProvider>
         <ThreeItemsFigure/>
         <Snippet label="CSS" lines={styles[animation]}/>
         <Snippet label="TS" lines={scripts[timing][animation]} saysWritten/>
@@ -179,7 +179,7 @@ export const ReorderAnimationExhibit: FC = () => {
         {animation === 'slides' && <ResultNote label="For a reader who asks for less motion:">the site’s reset
           shortens every animation to almost nothing, so the item takes its new place at once.</ResultNote>}
         <KeyboardNote/>
-      </ThreeItemsContext></ThreeItemsBehavior.Provider>
+      </ThreeItemsProvider></ThreeItemsBehavior.Provider>
     </figure>
     <p className="paragraph">
       <strong className="bold">The neighbor that slides.</strong> A change of order that lands in one frame, or one the

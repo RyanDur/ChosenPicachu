@@ -3,7 +3,7 @@ import {useThreeItemsBehavior} from '../threeItemsBehavior';
 import {itemsUnder} from './itemsUnder';
 import {ThreeItemsKept} from './threeItemsKept';
 
-export const ThreeItemsContext: FC<PropsWithChildren> = ({children}) => {
+export const ThreeItemsProvider: FC<PropsWithChildren> = ({children}) => {
   const behavior = useThreeItemsBehavior();
   const [{under, items}, dispatch] = useReducer(itemsUnder.next, behavior, itemsUnder.fresh);
   if (under !== behavior) {
