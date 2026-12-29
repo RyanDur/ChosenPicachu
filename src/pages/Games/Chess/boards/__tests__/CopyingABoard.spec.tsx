@@ -6,7 +6,7 @@ import {chessDashboard} from '../../__test_support/chessDashboard';
 import {newGame} from '../../newGame/__test_support/newGame';
 import {removalQuestion} from '../RemovalQuestion/__test_support/removalQuestion';
 import {listedGames} from '../../lichess/__test_support/listedGames';
-import {signIn} from '../../lichess/seat/__test_support/signIn';
+import {signIn} from '../../seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../../keptGames';
 
 const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};

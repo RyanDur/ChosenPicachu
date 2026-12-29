@@ -5,7 +5,7 @@ import {newGame} from '../__test_support/newGame';
 import {chessGame} from '../../ChessGame/__test_support/chessGame';
 import {keptGames} from '../../keptGames';
 import {followedPlayers} from '../../lichess/__test_support/followedPlayers';
-import {signIn} from '../../lichess/seat/__test_support/signIn';
+import {signIn} from '../../seat/__test_support/signIn';
 
 const onePlayer = `${Paths.games}?games-players=1`;
 

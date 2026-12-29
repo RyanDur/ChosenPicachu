@@ -12,7 +12,7 @@ import {openAKeptGame} from '../../../__test_support/openAKeptGame';
 import {KeptGame, keptGames} from '../../../keptGames';
 import {lichessGame} from '../../../lichess/__test_support/lichessGame';
 import {uciMoves} from '../../../lichess/uciMoves';
-import {signIn} from '../../../lichess/seat/__test_support/signIn';
+import {signIn} from '../../../seat/__test_support/signIn';
 
 const bothMovedOnce: readonly Move[] = [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}];
 

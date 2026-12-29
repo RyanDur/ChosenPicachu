@@ -5,7 +5,7 @@ import {environment} from '@transport';
 import {waitingChallengeList} from '../__test_support/waitingChallengeList';
 import {chessDashboard} from '../../__test_support/chessDashboard';
 import {sentChallenges} from '../../lichess/__test_support/sentChallenges';
-import {signIn} from '../../lichess/seat/__test_support/signIn';
+import {signIn} from '../../seat/__test_support/signIn';
 
 // jsdom has no locks, and Node's are the same Web Locks a browser has
 const {locks} = await vi.importActual<{locks: LockManager}>('node:worker_threads');

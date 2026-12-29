@@ -5,7 +5,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {chessGame} from '../../__test_support/chessGame';
 import {drawOffer} from '../__test_support/drawOffer';
 import {lichessGame} from '../../../lichess/__test_support/lichessGame';
-import {signIn} from '../../../lichess/seat/__test_support/signIn';
+import {signIn} from '../../../seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
 

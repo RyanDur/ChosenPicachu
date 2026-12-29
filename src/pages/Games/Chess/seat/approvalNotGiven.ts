@@ -1,5 +1,4 @@
-import {WhyNotLeft} from './roundTrip';
-import {WhySignedOut} from './playerSignIn';
+import type {WhyNotLeft, WhySignedOut} from '../lichess';
 
 export const approvalNotGiven: Record<Exclude<WhySignedOut, 'declined' | 'signedOutMeanwhile'> | WhyNotLeft, string> = {
   silent: 'Lichess did not answer, so it has not approved this yet. Try again in a minute.',

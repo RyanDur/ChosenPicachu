@@ -1,8 +1,8 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {approvalNotGiven} from '../../approvalNotGiven';
-import type {TripFailed, WhyNotSignedIn, WhySignedOut} from '../../playerSignIn';
-import {signInNotKept} from '../../signInNotKept';
+import {approvalNotGiven} from '../approvalNotGiven';
+import type {TripFailed, WhyNotSignedIn, WhySignedOut} from '../../lichess';
+import {signInNotKept} from '../signInNotKept';
 
 type Failed = TripFailed & {readonly isSignedIn: boolean};
 

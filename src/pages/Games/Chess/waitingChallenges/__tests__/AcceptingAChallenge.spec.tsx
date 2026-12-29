@@ -7,7 +7,7 @@ import {chessGame} from '../../ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../../__test_support/chessDashboard';
 import {lichessGame} from '../../lichess/__test_support/lichessGame';
 import {sentChallenges} from '../../lichess/__test_support/sentChallenges';
-import {signIn} from '../../lichess/seat/__test_support/signIn';
+import {signIn} from '../../seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
 
