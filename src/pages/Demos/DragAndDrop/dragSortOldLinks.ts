@@ -9,7 +9,7 @@ import {dragSortBook} from './dragSortBook';
 import {draggableItemHeadingId} from './draggableItemHeading';
 import {ReorderTiming, reorderTimingSetting} from './parts/reorderTiming';
 import {ChangesPlace, changesPlaceSetting} from './parts/sliding-the-neighbors';
-import {LeftBehind, leftBehindSetting} from './parts/the-item-left-behind';
+import {DragSourceLook, dragSourceSetting} from './parts/dragSource';
 
 const key = 'demos-pace';
 
@@ -25,7 +25,7 @@ const originKey = 'demos-origin';
 
 const retiredOrigin = schema.literalUnion('keep', 'hide');
 
-const leftBehindFor: Record<schema.Output<typeof retiredOrigin>, LeftBehind> = {keep: 'stays', hide: 'fades'};
+const dragSourceLookFor: Record<schema.Output<typeof retiredOrigin>, DragSourceLook> = {keep: 'stays', hide: 'fades'};
 
 const atTheTop = (pathname: string): Path => ({pathname, search: '', hash: ''});
 
@@ -70,21 +70,21 @@ const reorderingOnTheDropIfLazy = (decoded: DecodedChoices): Maybe<Path> =>
 const jumpingThereIfStatic = (decoded: DecodedChoices): Maybe<Path> =>
   staticWasChosen(decoded) ? some(jumpingThere) : nothing();
 
-const theItemLeftBehind = (leftBehind: LeftBehind): Path => ({
-  pathname: dragSortBook.theItemLeftBehind.address,
-  search: addressQuery.fromChoices({[leftBehindSetting.key]: leftBehind}),
+const dragSourceShown = (look: DragSourceLook): Path => ({
+  pathname: dragSortBook.dragSource.address,
+  search: addressQuery.fromChoices({[dragSourceSetting.key]: look}),
   hash: ''
 });
 
-const itemLeftBehindAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
-  maybe(retiredOrigin.decode(decoded[originKey])).map(origin => theItemLeftBehind(leftBehindFor[origin]));
+const dragSourceAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
+  maybe(retiredOrigin.decode(decoded[originKey])).map(origin => dragSourceShown(dragSourceLookFor[origin]));
 
 const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(atTheTop);
 
 const namesAPlaceStillHere = (hash: string): boolean => hash === `#${draggableItemHeadingId}`;
 
 const whereTheDialsLead = (decoded: DecodedChoices): Maybe<Path> =>
-  reorderingOnTheDropIfLazy(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => itemLeftBehindAsSaved(decoded));
+  reorderingOnTheDropIfLazy(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => dragSourceAsSaved(decoded));
 
 const keptByTheDialsThere = (part: Path, decoded: DecodedChoices): Path =>
   whereTheDialsLead(decoded).map(byTheDials => byTheDials.pathname === part.pathname ? byTheDials : part).orElse(part);

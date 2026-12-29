@@ -9,4 +9,4 @@ const {choose, ...exhibit} = dragExhibit<'stays' | 'fades', Result>({
   how: 'how the lifted item looks'
 });
 
-export const theItemLeftBehind = {...exhibit, theItem: choose};
+export const dragSource = {...exhibit, theItem: choose};

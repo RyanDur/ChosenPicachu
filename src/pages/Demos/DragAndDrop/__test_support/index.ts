@@ -4,6 +4,6 @@ export {draggableItem} from './draggableItem';
 export {dropTarget} from './dropTarget';
 export {dropReorder} from './dropReorder';
 export {reorderTiming} from './reorderTiming';
-export {theItemLeftBehind} from './theItemLeftBehind';
+export {dragSource} from './dragSource';
 export {slidingTheNeighbors} from './slidingTheNeighbors';
 export {theSameMovesFromTheKeyboard} from './theSameMovesFromTheKeyboard';

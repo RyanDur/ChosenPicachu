@@ -10,14 +10,14 @@ import {Told} from '../told';
 import {FromTheKeyboard} from '../FromTheKeyboard';
 import hideItemPath from '../../items/HideItem.tsx?path';
 import fadingPath from '../../fading.css?path';
-import {LeftBehind, leftBehindSetting} from './leftBehindSetting';
+import {DragSourceLook, dragSourceSetting} from './dragSourceSetting';
 
-const behaviors: Record<LeftBehind, ThreeItemsBehavior> = {
+const behaviors: Record<DragSourceLook, ThreeItemsBehavior> = {
   stays: 'makes room as we hover, leaving the lifted item as it is',
   fades: 'makes room as we hover, fading the lifted item'
 };
 
-const told: Record<LeftBehind, Told> = {
+const told: Record<DragSourceLook, Told> = {
   stays: {
     words: 'stays',
     verdict: 'Lift an item: it stays where it was, and a second, fainter one follows the pointer.',
@@ -31,15 +31,15 @@ const told: Record<LeftBehind, Told> = {
   }
 };
 
-const choices: Choice<LeftBehind>[] =
-  leftBehindSetting.choices.map(whatItDoes => ({words: told[whatItDoes].words, value: whatItDoes}));
+const choices: Choice<DragSourceLook>[] =
+  dragSourceSetting.choices.map(whatItDoes => ({words: told[whatItDoes].words, value: whatItDoes}));
 
-const styles: Record<LeftBehind, Line[]> = {
+const styles: Record<DragSourceLook, Line[]> = {
   stays: [lines.plain('/* none */')],
   fades: lines.marked([lines.plain('.left-behind {'), lines.plain('  opacity: 0.1%;'), lines.plain('}')])
 };
 
-const scripts: Record<LeftBehind, Line[]> = {
+const scripts: Record<DragSourceLook, Line[]> = {
   stays: [lines.plain('// nothing new')],
   fades: [
     lines.plain('item.ondragstart = (event) => {'),
@@ -58,15 +58,16 @@ const scripts: Record<LeftBehind, Line[]> = {
   ]
 };
 
-const useLeftBehind = () => useExhibitStep(leftBehindSetting.key, choices, 'fades');
+const useDragSourceLook = () => useExhibitStep(dragSourceSetting.key, choices, 'fades');
 
 type Shown<Answer> = {
   whenThere: (shown: (answer: Answer) => ReactNode) => ReactNode;
 };
 
-const shownFor = <Answer,>(answers: Record<LeftBehind, Maybe<Answer>>) => (whatItDoes: LeftBehind): Shown<Answer> => ({
-  whenThere: shown => answers[whatItDoes].map(shown).orElse(null)
-});
+const shownFor = <Answer,>(answers: Record<DragSourceLook, Maybe<Answer>>) =>
+  (whatItDoes: DragSourceLook): Shown<Answer> => ({
+    whenThere: shown => answers[whatItDoes].map(shown).orElse(null)
+  });
 
 const codeBehind = shownFor<readonly string[]>({
   stays: nothing(),
@@ -79,8 +80,8 @@ const whyItFades = shownFor<string>({
     'started from disappears.')
 });
 
-export const TheItemWeLifted: FC = () => {
-  const {step: whatItDoes, choose} = useLeftBehind();
+export const DragSourceExhibit: FC = () => {
+  const {step: whatItDoes, choose} = useDragSourceLook();
   const {verdict, how} = told[whatItDoes];
 
   return <Exhibit name="The item we lifted">

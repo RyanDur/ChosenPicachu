@@ -47,7 +47,7 @@ const reorderTiming: DragSortPart = {
   address: `${tabAddress}making-room/`
 };
 
-const theItemLeftBehind: DragSortPart = {
+const dragSource: DragSortPart = {
   group: 'What we build on it',
   name: 'The item left behind: keep it or hide it',
   says: dragSortPartListings['the-item-left-behind'].description,
@@ -69,7 +69,7 @@ const theSameMovesFromTheKeyboard: DragSortPart = {
 };
 
 const all: readonly DragSortPart[] = [
-  draggableItem, dropTarget, dropReorder, reorderTiming, theItemLeftBehind, slidingTheNeighbors,
+  draggableItem, dropTarget, dropReorder, reorderTiming, dragSource, slidingTheNeighbors,
   theSameMovesFromTheKeyboard
 ];
 
@@ -77,7 +77,7 @@ const pages: Record<DragSortPage, DragSortPart> = {
   'where-it-may-land': dropTarget,
   'the-order-changes': dropReorder,
   'making-room': reorderTiming,
-  'the-item-left-behind': theItemLeftBehind,
+  'the-item-left-behind': dragSource,
   'sliding-the-neighbors': slidingTheNeighbors,
   'the-same-moves-from-the-keyboard': theSameMovesFromTheKeyboard
 };
@@ -101,6 +101,6 @@ const shownAt = (pathname: string): Maybe<DragSortPage> =>
   maybe(Object.keys(pages).filter(isPage).find(page => pages[page].address === pathname));
 
 export const dragSortBook = {
-  draggableItem, dropTarget, dropReorder, reorderTiming, theItemLeftBehind, slidingTheNeighbors,
+  draggableItem, dropTarget, dropReorder, reorderTiming, dragSource, slidingTheNeighbors,
   theSameMovesFromTheKeyboard, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
 };
