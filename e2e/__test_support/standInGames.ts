@@ -1,5 +1,5 @@
-import type {BrowserContext} from '@playwright/test';
-import {maybe} from '@ryandur/sand';
+import type {BrowserContext, Page} from '@playwright/test';
+import {maybe, not} from '@ryandur/sand';
 import {openLines} from './openLines';
 
 type Side = 'white' | 'black';
@@ -80,19 +80,19 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent,
   };
 };
 
-const stands = {
+const positions = {
   afterOneMove: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
   afterTwoMoves: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2'
 };
 
-type Going = {readonly minutes?: number; readonly at?: keyof typeof stands};
+type Going = {readonly minutes?: number; readonly position?: keyof typeof positions};
 
 const listsOneGoing = async (
-  context: BrowserContext, against: keyof typeof listed, {minutes, at = 'afterOneMove'}: Going = {}
+  context: BrowserContext, against: keyof typeof listed, {minutes, position = 'afterOneMove'}: Going = {}
 ): Promise<void> => {
   const pace = maybe(minutes).map(each => ({speed: 'rapid', secondsLeft: each * 60})).orElse({speed: 'correspondence'});
   await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: [{
-    gameId: firstGame, color: 'white', fen: stands[at], variant: {key: 'standard'},
+    gameId: firstGame, color: 'white', fen: positions[position], variant: {key: 'standard'},
     ...pace, ...listed[against]
   }]}}));
 };
@@ -100,14 +100,18 @@ const listsOneGoing = async (
 const listsNoneGoing = (context: BrowserContext): Promise<unknown> =>
   context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: []}}));
 
+const finishedGames = '/lichess/api/games/user/';
+
 // Lichess answers for the games with one friend at the same address, which names them in `vs`
+const isAboutOneFriend = (address: string): boolean => new URL(address).searchParams.has('vs');
+
 const listsOneResigned = async (context: BrowserContext): Promise<void> => {
   await listsNoneGoing(context);
-  await context.route('**/lichess/api/games/user/*', route => new URL(route.request().url()).searchParams.has('vs')
+  await context.route(`**${finishedGames}*`, route => isAboutOneFriend(route.request().url())
     ? route.fallback()
     : route.fulfill({contentType: 'application/x-ndjson', body: openLines.lineFor({
       id: firstGame, variant: 'standard', status: 'resign', winner: 'black', source: 'friend', lastMoveAt: Date.now(),
-      lastFen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', moves: 'e4 e5 Nf3 Nc6',
+      lastFen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 1', moves: 'e4 e5 Nf3 Nc6',
       players: {white: {user: player}, black: {user: person}}
     })}));
 };
@@ -126,6 +130,8 @@ export const standInGames = {
   listsOneGoing,
   listsNoneGoing,
   listsOneResigned,
+  answersForTheFinishedOnes: (page: Page): Promise<unknown> =>
+    page.waitForResponse(answer => answer.url().includes(finishedGames) && not(isAboutOneFriend(answer.url()))),
   address: `games/?games-board=${firstGame}#chess-game`,
   opensFor: async (context: BrowserContext, {side = 'white', opponent = 'computer', minutes}: Opened = {}) => {
     const game = await streamed(context, firstGame, opponent, minutes);
