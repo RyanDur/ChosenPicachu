@@ -6,6 +6,16 @@ const note = (): HTMLElement => screen.getByRole('textbox', {name: 'What did you
 const wayToReach = (): HTMLElement => screen.getByRole('textbox', {name: 'A way to reach you, if you like'});
 const status = (): HTMLElement => within(dialog()).getByRole('status');
 
+const sendControl = (): HTMLElement => within(dialog()).getByRole('button', {name: 'Send'});
+const cancelControl = (): HTMLElement => within(dialog()).getByRole('button', {name: 'Cancel'});
+
+const entersOn = async (control: HTMLElement, tabsFromTheNote: number): Promise<void> => {
+  await userEvent.click(note());
+  await userEvent.keyboard('{Tab}'.repeat(tabsFromTheNote));
+  if (document.activeElement !== control) throw new Error(`Tab has not reached ${control.textContent}`);
+  await userEvent.keyboard('{Enter}');
+};
+
 export const feedback = {
   offeredIfAny: (): HTMLElement | null => screen.queryByRole('button', {name: 'Feedback'}),
   open: async (): Promise<void> => userEvent.click(await screen.findByRole('button', {name: 'Feedback'})),
@@ -28,8 +38,12 @@ export const feedback = {
     await userEvent.type(wayToReach(), address);
   },
   send: async (): Promise<void> => userEvent.type(note(), '{Enter}'),
-  sendControl: (): HTMLElement => within(dialog()).getByRole('button', {name: 'Send'}),
-  cancel: async (): Promise<void> => userEvent.click(within(dialog()).getByRole('button', {name: 'Cancel'})),
+  sendFromTheWayToReach: async (): Promise<void> => userEvent.type(wayToReach(), '{Enter}'),
+  sendFromSend: (): Promise<void> => entersOn(sendControl(), 3),
+  cancelByEnter: (): Promise<void> => entersOn(cancelControl(), 2),
+  sendControl,
+  cancelControl,
+  cancel: async (): Promise<void> => userEvent.click(cancelControl()),
   writeSendCancelAndReopen: async (words: string): Promise<void> => {
     await feedback.write(words);
     await feedback.send();
@@ -43,6 +57,7 @@ export const feedback = {
     if (screen.getByRole('button', {name: 'Send', hidden: true}).hasAttribute('disabled')) throw new Error('GitHub has not answered');
   }),
   noteOnGitHubBesideFeedback: (): Promise<HTMLElement> => screen.findByRole('link', {name: 'Read it on GitHub'}),
+  noteOnGitHubIfAny: (): HTMLElement | null => screen.queryByRole('link', {name: 'Read it on GitHub'}),
   noteOnGitHubFromTheDialog: (): Promise<HTMLElement> =>
     within(status()).findByRole('link', {name: 'Read it on GitHub'})
 };
