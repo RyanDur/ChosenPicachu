@@ -159,18 +159,31 @@ const throughIndex = ruleWith('code outside a directory imports from the directo
   return {ImportDeclaration: reach, ExportNamedDeclaration: reach, ExportAllDeclaration: reach};
 });
 
-const noPageInAComponent = ruleWith('no component imports from a page', (file, report) => {
-  if (not(file.startsWith('src/components/'))) return {};
+/**
+ * @param {string} file
+ * @param {string[]} places directories of src
+ * @param {(node: any, specifier: string) => void} reached
+ */
+const importsReaching = (file, places, reached) => {
   const at = join(root, file);
   /** @param {any} node */
   const reach = node => {
     if (typeof node.source?.value !== 'string') return;
-    const reached = pathNamedBy(node.source.value, at);
-    if (reached === '' || not(inside(join(src, 'pages'), reached))) return;
-    report(node, `${file} is in src/components, which imports nothing from a page, and ${node.source.value} is one (.claude/rules/architecture.md)`);
+    const path = pathNamedBy(node.source.value, at);
+    if (path !== '' && places.some(place => inside(join(src, place), path))) reached(node, node.source.value);
   };
   return {'ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression': reach};
-});
+};
+
+const noPageInAComponent = ruleWith('no component imports from a page', (file, report) =>
+  not(file.startsWith('src/components/')) ? {} : importsReaching(file, ['pages'], (node, specifier) =>
+    report(node, `${file} is in src/components, which imports nothing from a page, and ${specifier} is one (.claude/rules/architecture.md)`)));
+
+const inADomain = /^src\/components\/[a-z][^/]*\//;
+
+const noShellInADomain = ruleWith('no domain imports the page, the environment or the banners', (file, report) =>
+  not(inADomain.test(file)) ? {} : importsReaching(file, ['page', 'environment', 'banners'], (node, specifier) =>
+    report(node, `${file} is in a domain, which takes what it needs of the shell from the page that uses it, and imports nothing of ${specifier} (.claude/rules/architecture.md)`)));
 
 const indexTopLevel = ruleWith('an index exports only what code outside its directory imports, from its own top level', (file, report) => {
   if (not(isIndex(file))) return {};
@@ -298,6 +311,7 @@ export const structure = {
     'has-index': everyDirectoryHasAnIndex,
     'through-index': throughIndex,
     'no-page-in-a-component': noPageInAComponent,
+    'no-shell-in-a-domain': noShellInADomain,
     'index-top-level': indexTopLevel,
     'by-feature': byFeature,
     'file-name-case': fileNameCase

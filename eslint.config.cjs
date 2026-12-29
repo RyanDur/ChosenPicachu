@@ -642,6 +642,10 @@ module.exports = [
   {
     files: ['{src,e2e,scripts,backend}/**/*.{ts,tsx,js,mjs,cjs}', '*.{ts,js,mjs,cjs}'],
     plugins: {structure},
-    rules: {'structure/file-name-case': 'error', 'structure/no-page-in-a-component': 'error'}
+    rules: {
+      'structure/file-name-case': 'error',
+      'structure/no-page-in-a-component': 'error',
+      'structure/no-shell-in-a-domain': 'error'
+    }
   }
 ];

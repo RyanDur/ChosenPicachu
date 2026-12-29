@@ -45,13 +45,14 @@ tester.run('through-index', structure.rules['through-index'], {
 });
 
 const aComponent = inTheCheckout('src/components/market/Probe.ts');
+const aControl = inTheCheckout('src/components/Menu/Probe.ts');
 const aComponentSpec = inTheCheckout('src/components/market/__tests__/Probe.spec.ts');
 const reachesUp = [{message: /^src\/components\/market\/.* is in src\/components, which imports nothing from a page/}];
 
 tester.run('no-page-in-a-component', structure.rules['no-page-in-a-component'], {
   valid: [
     {name: 'should accept a component that imports another component', code: "import {store} from '@components/store';", filename: aComponent},
-    {name: 'should accept a component that imports the shell’s page', code: "import {usePagePaints} from '@page';", filename: aComponent},
+    {name: 'should accept a component that imports the shell’s page', code: "import {usePopoverClosing} from '@page/popoverClosing';", filename: aControl},
     {name: 'should accept a page that imports a page', code: "import {museums} from '@pages/Gallery/museums';", filename: home}
   ],
   invalid: [
@@ -62,6 +63,26 @@ tester.run('no-page-in-a-component', structure.rules['no-page-in-a-component'], 
     {name: 'should refuse a component that loads a page when asked', code: "const page = () => import('@pages/Gallery');", filename: aComponent, errors: reachesUp},
     {name: 'should refuse a component that reads a page’s source', code: "import source from '@pages/Gallery/opening.ts?sample';", filename: aComponent, errors: reachesUp},
     {name: 'should refuse a component’s spec that imports from a page', code: "import {demosAt} from '@pages/Demos/__test_support';", filename: aComponentSpec, errors: reachesUp}
+  ]
+});
+
+const reachesTheShell = [{message: /^src\/components\/market\/.* is in a domain, which takes what it needs of the shell/}];
+
+tester.run('no-shell-in-a-domain', structure.rules['no-shell-in-a-domain'], {
+  valid: [
+    {name: 'should accept a domain that imports the transport', code: "import {HTTPError} from '@transport';", filename: aComponent},
+    {name: 'should accept a domain that imports another component', code: "import {store} from '@components/store';", filename: aComponent},
+    {name: 'should accept a control that imports the page', code: "import {usePopoverClosing} from '@page/popoverClosing';", filename: aControl},
+    {name: 'should accept a loose component that imports the page', code: "import {usePopoverClosing} from '@page/popoverClosing';", filename: inTheCheckout('src/components/Probe.ts')},
+    {name: 'should accept a page that imports the page', code: "import {usePagePaints} from '@page';", filename: home}
+  ],
+  invalid: [
+    {name: 'should refuse a domain that imports the page', code: "import {usePagePaints} from '@page';", filename: aComponent, errors: reachesTheShell},
+    {name: 'should refuse a domain that imports only a type of the page', code: "import type {Paints} from '@page';", filename: aComponent, errors: reachesTheShell},
+    {name: 'should refuse a domain that imports the environment', code: "import {useEnvironment} from '@environment';", filename: aComponent, errors: reachesTheShell},
+    {name: 'should refuse a domain that imports the banners', code: "import {bannerChange} from '@banners';", filename: aComponent, errors: reachesTheShell},
+    {name: 'should refuse a domain that reaches the page by a relative path', code: "import {usePagePaints} from '../../page';", filename: aComponent, errors: reachesTheShell},
+    {name: 'should refuse a domain’s spec that imports the page', code: "import {PagePaints} from '@page';", filename: aComponentSpec, errors: reachesTheShell}
   ]
 });
 
