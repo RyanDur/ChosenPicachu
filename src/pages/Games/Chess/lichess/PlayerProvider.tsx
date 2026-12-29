@@ -8,7 +8,7 @@ import {useHydration} from '@components';
 import {unions} from '@components/unions';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
-import {usePage} from '@page/pageWindow';
+import {storageNews, usePage} from '@page/pageWindow';
 import {failedTrip} from './failedTrip';
 import {playerSignIn} from './playerSignIn';
 import {LichessPlayer, PlayerContext} from './playerContext';
@@ -24,7 +24,7 @@ export const PlayerProvider: FC<PropsWithChildren> = ({children}) => {
   const from = `${pathname}${search}${hash}`;
   const navigate = useNavigate();
   const dispatchBanner = useBannerDispatch();
-  const [signIn] = useState(() => playerSignIn(page));
+  const [signIn] = useState(() => playerSignIn(page, tell => storageNews.heardOn(page, tell)));
   const seat = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
 
   const say = useCallback((sentence: string): void => dispatchBanner(bannerChange.raised(sentence)), [dispatchBanner]);

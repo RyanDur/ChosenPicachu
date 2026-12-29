@@ -1,6 +1,5 @@
 import {maybe, nothing, some} from '@ryandur/sand';
-import type {Page} from '@page/pageWindow';
-import {freshBrowser} from '@__test_support/freshBrowser';
+import {freshBrowser, type Tab} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
 import {proofKey} from '../proofKey';
 import {roundTrip} from '../roundTrip';
@@ -15,7 +14,7 @@ const trip = {
 
 const keepsNothing = storageRefused.altogether(freshBrowser().tab());
 
-const left = async (page: Page): Promise<URLSearchParams> =>
+const left = async (page: Tab): Promise<URLSearchParams> =>
   new URL(await roundTrip.leavingFrom(page, trip).orElse('https://never.left')).searchParams;
 
 const asked = (sent: URLSearchParams, name: string): string => maybe(sent.get(name)).orElse('');
