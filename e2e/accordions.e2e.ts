@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {accordions, dialReading, partFoot, pillSwitch, pressTab, wheel} from './__test_support';
 import {test} from './__test_support/journey';
-import {foldJourneys} from './__test_support/foldJourneys';
+import {foldText} from './__test_support/foldText';
 
 test('a reader tries the accordion in HTML alone one fold at a time, picks Inclusive to keep them all open, and finds the choice kept on the parts they go on to', {tag: ['@iPhone', '@desktop', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto('demos/accordions/');
@@ -9,14 +9,14 @@ test('a reader tries the accordion in HTML alone one fold at a time, picks Inclu
   const [basalt, cinder, meadow] = [tab.htmlAloneFold('basalt'), tab.htmlAloneFold('cinder'), tab.htmlAloneFold('meadow')];
 
   await test.step('it opens on its first fold', async () => {
-    await foldJourneys.showsItsText(basalt);
+    await foldText.showsIn(basalt);
     await expect(cinder.words).toBeHidden();
   });
 
   await test.step('a second fold closes the first', async () => {
     await cinder.open();
 
-    await foldJourneys.showsItsText(cinder);
+    await foldText.showsIn(cinder);
     await expect(basalt.words).toBeHidden();
   });
 
@@ -24,14 +24,14 @@ test('a reader tries the accordion in HTML alone one fold at a time, picks Inclu
     await pillSwitch(page, 'fold type').choose('Inclusive');
     await expect(pillSwitch(page, 'fold type').pill('Inclusive')).toBeChecked();
     await expect(pillSwitch(page, 'fold type').shownName).toBeInViewport({ratio: 1});
-    await foldJourneys.showsItsText(basalt);
+    await foldText.showsIn(basalt);
     await expect(cinder.words).toBeHidden();
     await cinder.open();
     await meadow.open();
 
-    await foldJourneys.showsItsText(meadow);
-    await foldJourneys.showsItsText(cinder);
-    await foldJourneys.showsItsText(basalt);
+    await foldText.showsIn(meadow);
+    await foldText.showsIn(cinder);
+    await foldText.showsIn(basalt);
   });
 
   await test.step('the choice is still there after a reload', async () => {
@@ -71,8 +71,8 @@ test('a reader tries the accordion in HTML alone one fold at a time, picks Inclu
     await first.open();
     await second.openByKeyboard();
 
-    await foldJourneys.showsItsText(second);
-    await foldJourneys.showsItsText(first);
+    await foldText.showsIn(second);
+    await foldText.showsIn(first);
   });
 });
 
@@ -80,11 +80,11 @@ test('opening a second details fold closes the first, from the keyboard too, and
   await page.goto(accordions.showing('the details build'));
   const [first, second] = [accordions.tab(page).partOf('the details build', 0), accordions.tab(page).partOf('the details build', 1)];
   await first.open();
-  await foldJourneys.showsItsText(first);
+  await foldText.showsIn(first);
 
   await second.openByKeyboard();
 
-  await foldJourneys.showsItsText(second);
+  await foldText.showsIn(second);
   await expect(first.words).toBeHidden();
 
   await page.keyboard.press('Enter');
@@ -110,7 +110,7 @@ test('a keyboard reader tabs from an open part\'s bar into its text and past a c
   const tab = accordions.tab(page);
   const [open, closed, next] = [tab.partOf('the checkbox build', 0), tab.partOf('the checkbox build', 1), tab.partOf('the checkbox build', 2)];
   await open.openByKeyboard();
-  await foldJourneys.showsItsText(open);
+  await foldText.showsIn(open);
 
   await pressTab(page);
   await expect(accordions.textOf(open.fold)).toBeFocused();
@@ -129,7 +129,7 @@ test('in a narrow window, a reader who turns the wheel over an open part reads i
   const box = accordions.textOf(part.fold);
   const textBelowItsBox = (): Promise<number> => accordions.textBelow(box, part.words);
   await part.open();
-  await foldJourneys.showsItsText(part);
+  await foldText.showsIn(part);
 
   await expect.poll(textBelowItsBox).toBeGreaterThan(paddingUnderTheText);
 
@@ -146,7 +146,7 @@ test('a keyboard reader opens a radio part, tabs into its text and past the clos
 
   await test.step('Tab goes into the open text, and then past the closed ones', async () => {
     await first.openByKeyboard();
-    await foldJourneys.showsItsText(first);
+    await foldText.showsIn(first);
 
     await pressTab(page);
     await expect(accordions.textOf(first.fold)).toBeFocused();
@@ -157,7 +157,7 @@ test('a keyboard reader opens a radio part, tabs into its text and past the clos
   await test.step('the second part closes the first', async () => {
     await second.openByKeyboard();
 
-    await foldJourneys.showsItsText(second);
+    await foldText.showsIn(second);
     await expect(first.words).toBeHidden();
   });
 });

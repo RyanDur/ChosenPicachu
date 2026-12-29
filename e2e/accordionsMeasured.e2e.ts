@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {accordions, assertionPatience, type Part, pillSwitch, siteFrame} from './__test_support';
 import {test} from './__test_support/journey';
-import {foldJourneys} from './__test_support/foldJourneys';
+import {foldText} from './__test_support/foldText';
 
 const layoutRounding = 1;
 
@@ -23,7 +23,7 @@ test('an open part of the measured checkbox build still shows all its text after
   await settlesWithinRounding(() => textBelowItsFold(part));
 });
 
-test('a part of the measured checkbox build closed and at once opened again still shows all its text after the window narrows', {tag: '@desktop'}, async ({page}) => {
+test('a part of the measured checkbox build closed and at once opened again still shows all its text after the window narrows, and hides it once closed', {tag: '@desktop'}, async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await accordions.tab(page).goToMeasured('the measured checkbox build');
   const part = accordions.tab(page).firstMeasuredPart;
@@ -38,6 +38,10 @@ test('a part of the measured checkbox build closed and at once opened again stil
   await page.setViewportSize(narrow);
 
   await settlesWithinRounding(() => textBelowItsFold(part));
+
+  await part.closeByKeyboard();
+
+  await expect(part.words).toBeHidden();
 });
 
 test('a part of the measured checkbox build opened and at once switched to Static still shows all its text after the window narrows', {tag: '@desktop'}, async ({page}) => {
@@ -60,11 +64,11 @@ test('a reader opens one part of the measured radio build, then another from the
   await expect(first.words).toBeHidden();
 
   await first.open();
-  await foldJourneys.showsItsText(first);
+  await foldText.showsIn(first);
   await settlesWithinRounding(() => textBelowItsFold(first));
 
   await second.openByKeyboard();
-  await foldJourneys.showsItsText(second);
+  await foldText.showsIn(second);
   await settlesWithinRounding(() => textBelowItsFold(second));
   await expect(first.words).toBeHidden();
 
@@ -81,7 +85,7 @@ test('with its script never hearing the press, a part of the measured checkbox b
   const part = accordions.tab(page).firstMeasuredPart;
 
   await part.open();
-  await foldJourneys.showsItsText(part);
+  await foldText.showsIn(part);
   await part.close();
 
   await expect(part.words).toBeHidden();
@@ -94,7 +98,7 @@ test('with its script never hearing the press, a part of the measured radio buil
   const part = accordions.tab(page).partOf(build, 0);
 
   await part.open();
-  await foldJourneys.showsItsText(part);
+  await foldText.showsIn(part);
   await part.close();
 
   await expect(part.words).toBeHidden();
