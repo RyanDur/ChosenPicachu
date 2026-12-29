@@ -81,12 +81,6 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     return centerOf(await boxOf(resizeHandle(name)));
   };
 
-  const rowCarriedPast = async (row: number, past: RegExp, pressedAt: (grip: Box) => Point): Promise<void> => {
-    const pressed = pressedAt(await boxOf(grip(row)));
-    const pastRow = await boxOf(holder.getByRole('row', {name: past}));
-    await dragTo(page, pressed, pressed.x, pastRow.y + pastRow.height * 0.8);
-  };
-
   const arrowed = async (name: string, arrow: 'ArrowLeft' | 'ArrowRight', presses: number): Promise<void> => {
     await siteFrame(page).hydrated();
     await resizeHandle(name).focus();
@@ -238,15 +232,12 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       const start = await pressedOnTheName(columnHeader(column), column);
       await dragTo(page, start, to.x + to.width * (to.x < from.x ? 0.2 : 0.8), start.y);
     },
-    dragRowPast: async (row: number, past: RegExp): Promise<void> => {
-      await holder.getByRole('row', {name: past}).scrollIntoViewIfNeeded();
-      await grip(row).scrollIntoViewIfNeeded();
-      await rowCarriedPast(row, past, centerOf);
-    },
     // scrolling the grip itself into view would scroll the cell that clips it, and uncover the side pressed here
     dragRowPastByTheGripsFarSide: async (row: number, past: RegExp): Promise<void> => {
       await holder.getByRole('rowheader').nth(row - 1).scrollIntoViewIfNeeded();
-      await rowCarriedPast(row, past, farSideOf);
+      const pressed = farSideOf(await boxOf(grip(row)));
+      const pastRow = await boxOf(holder.getByRole('row', {name: past}));
+      await dragTo(page, pressed, pressed.x, pastRow.y + pastRow.height * 0.8);
     },
     listenToTheMoveReport: async (): Promise<void> => {
       await siteFrame(page).hydrated();
