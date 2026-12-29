@@ -22,8 +22,19 @@
   }
 }
 
-@container trade-path (width >= 59.2rem) {
+@container trade-path (width < 62rem) {
+  /* only the action's words take another line as trades arrive, and WebKit then moves the page */
+  .trade-path .trade-path-step:nth-child(2) .trade-path-says {
+    min-block-size: 2lh;
+  }
+}
+
+@container trade-path (width >= 62rem) {
   .trade-path {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    .trade-path-says {
+      min-block-size: 4lh;
+    }
   }
 }
