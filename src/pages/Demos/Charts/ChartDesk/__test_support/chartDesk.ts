@@ -103,7 +103,7 @@ export const chartDesk = {
   ticksOn: (name: string): string[] => within(chart(name)).getAllByRole('time').map(tick => tick.textContent),
   missingChart: (name: string): HTMLElement | null => screen.queryByRole('region', {name}),
   chartsNamed: (name: string): HTMLElement[] => screen.getAllByRole('region', {name}),
-  findDesk: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A desk of charts, kept in the address'}),
+  found: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A desk of charts, kept in the address'}),
   saidIn: (holder: HTMLElement, told: string): HTMLElement => within(holder).getByText(told),
   size: (): Promise<HTMLElement> => screen.findByText(sizeLine),
   findChartList: (): Promise<HTMLElement> => screen.findByRole('list', {name: 'charts'}),

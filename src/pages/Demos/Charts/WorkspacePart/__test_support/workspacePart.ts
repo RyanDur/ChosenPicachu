@@ -56,7 +56,7 @@ const followTheDeskLink = async (): Promise<string> => {
   return shown;
 };
 
-const theDeskWindow = async (): Promise<HTMLElement> => within(await thePart()).getByRole('figure', {
+const theDeskFigure = async (): Promise<HTMLElement> => within(await thePart()).getByRole('figure', {
   name: 'The desk · press +, press ×, drag a grip, or focus a chart and press an arrow key'
 });
 
@@ -88,11 +88,11 @@ export const workspacePart = {
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePart()),
   scriptListing,
   caption: (): Promise<HTMLElement> => saying('paragraph', /^A desk of charts, kept in the address\. Add, move and remove /),
-  chartsInTheWindow: async (): Promise<HTMLElement> =>
-    within(await theDeskWindow()).getByRole('list', {name: 'charts'}),
+  chartsOnTheDesk: async (): Promise<HTMLElement> =>
+    within(await theDeskFigure()).getByRole('list', {name: 'charts'}),
   statusesBesideTheFeedLamp: async (): Promise<HTMLElement[]> =>
     within(await thePart()).getAllByRole('status', {name: name => name !== 'feed'}),
-  reportInTheWindow: async (): Promise<HTMLElement> => within(await theDeskWindow())
+  reportOnTheDesk: async (): Promise<HTMLElement> => within(await theDeskFigure())
     .getByRole('status', {name: 'The desk report, which a screen reader announces:'}),
   addButton: async (): Promise<HTMLElement> => within(await thePart()).findByRole('button', {name: 'Add a chart'}),
   copiesTheLink: async (): Promise<void> => userEvent.click(await copyButton()),

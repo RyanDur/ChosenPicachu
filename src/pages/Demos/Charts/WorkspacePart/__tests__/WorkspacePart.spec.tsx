@@ -4,7 +4,8 @@ import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
-import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
+import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
 import {clipboards} from '../__test_support/clipboards';
 import {workspacePart} from '../__test_support/workspacePart';
@@ -147,13 +148,13 @@ describe('the workspace part', () => {
   test('should hold the desk in a window whose bar says what to do in it', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    expect(await workspacePart.chartsInTheWindow()).toBeInTheDocument();
+    expect(await workspacePart.chartsOnTheDesk()).toBeInTheDocument();
   });
 
   test('should announce nothing until the reader changes the desk', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    expect(await workspacePart.reportInTheWindow()).toBeEmptyDOMElement();
+    expect(await workspacePart.reportOnTheDesk()).toBeEmptyDOMElement();
   });
 
   test('should announce only what answers a press, the copy outcome and the desk report, apart from the feed lamp', async () => {
@@ -162,7 +163,7 @@ describe('the workspace part', () => {
     await workspacePart.lineLabeled('What the page left out:');
     await workspacePart.copiesTheLink();
 
-    const answers = [await workspacePart.copyOutcome('link copied'), await workspacePart.reportInTheWindow()];
+    const answers = [await workspacePart.copyOutcome('link copied'), await workspacePart.reportOnTheDesk()];
 
     expect(await workspacePart.statusesBesideTheFeedLamp()).toEqual(answers);
   });
@@ -179,11 +180,11 @@ describe('the workspace part', () => {
     await chartDesk.findChart('Price line');
     await chartDesk.addChart('Candles');
     await waitFor(async () =>
-      expect(await workspacePart.reportInTheWindow()).toHaveTextContent(/^Candles added$/));
+      expect(await workspacePart.reportOnTheDesk()).toHaveTextContent(/^Candles added$/));
 
     await appAddress.back();
 
-    await waitFor(async () => expect(await workspacePart.reportInTheWindow()).toBeEmptyDOMElement());
+    await waitFor(async () => expect(await workspacePart.reportOnTheDesk()).toBeEmptyDOMElement());
   });
 
   describe('under the desk', () => {
@@ -614,5 +615,81 @@ describe('the workspace before its script runs', () => {
     render(<TestApp at={theWorkspacePage}><WorkspaceBuiltAheadOfTime/></TestApp>);
 
     expect(await workspacePart.theDeskLink()).toHaveAccessibleName(theWorkspacePage);
+  });
+});
+
+describe('a chart part’s foot', () => {
+  test('should lead back from the workspace to grouping trades into buckets', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    await chartDesk.findTitle('The workspace', 2);
+
+    await pageFoot.follow('Previous: 4. Group trades into buckets, and let the script set the numbers');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(chartPageAt('group-trades-into-buckets'));
+  });
+
+  test('should lead on from the workspace, the last part, to the tables tab', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    await chartDesk.findTitle('The workspace', 2);
+
+    await pageFoot.follow('Next tab: Tables');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(demosAt('tables'));
+  });
+});
+
+describe('the workspace’s doorways', () => {
+  test('should take the reader through the price line doorway to the first part, building the price line and carrying the desk', async () => {
+    const feed = await listeningFeed();
+    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
+    render(<TestApp at={desk} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await chartDesk.findChart('Price line');
+
+    await chartDesk.open('Price line');
+
+    expect(await appAddress.movedOnFrom(desk))
+      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=price'));
+  });
+
+  test('should take the reader through the candles doorway to the first part, building the candles and carrying the desk', async () => {
+    const feed = await listeningFeed();
+    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
+    render(<TestApp at={desk} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await chartDesk.findChart('Price line');
+
+    await chartDesk.open('Candles');
+
+    expect(await appAddress.movedOnFrom(desk))
+      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=candles'));
+  });
+
+  test('should take the reader through the pressure doorway to the first part, building the pressure and carrying the desk', async () => {
+    const feed = await listeningFeed();
+    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
+    render(<TestApp at={desk} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await chartDesk.findChart('Price line');
+
+    await chartDesk.open('Pressure');
+
+    expect(await appAddress.movedOnFrom(desk))
+      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=pressure'));
+  });
+
+  test('should take the reader through the pie doorway to the first part, building the pie and carrying the desk', async () => {
+    const feed = await listeningFeed();
+    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
+    render(<TestApp at={desk} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await chartDesk.findChart('Price line');
+
+    await chartDesk.open('Pie');
+
+    expect(await appAddress.movedOnFrom(desk))
+      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=pie'));
   });
 });

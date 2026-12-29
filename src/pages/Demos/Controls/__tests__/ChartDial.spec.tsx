@@ -10,23 +10,23 @@ import {drawnPie} from '../../Charts/ChartDrawingPart/__test_support/drawnPie';
 import {drawnPressure} from '../../Charts/ChartDrawingPart/__test_support/drawnPressure';
 import {tradeSocketPart} from '../../Charts/TradeSocketPart/__test_support/tradeSocketPart';
 
-const drawTheChartsPage = demosAt('charts');
+const chartDrawingPage = demosAt('charts');
 
 describe('choosing the chart part 1 draws', () => {
   test('should offer the charts built so far', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDial.offered()).toEqual(['the price line', 'candles', 'pressure', 'the pie']);
   });
 
   test('should choose the price line until the reader chooses another', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDial.chosen()).toHaveAccessibleName('the price line');
   });
 
-  test('should offer the chooser beside the parts navigation, not among its links', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+  test('should offer the dial beside the parts navigation, not among its links', async () => {
+    render(<TestApp at={chartDrawingPage}/>);
 
     await chartDial.offered();
 
@@ -34,7 +34,7 @@ describe('choosing the chart part 1 draws', () => {
   });
 
   test('should draw a candle for each bucket once the reader chooses candles', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     await chartDial.choose('candles');
 
@@ -42,7 +42,7 @@ describe('choosing the chart part 1 draws', () => {
   });
 
   test('should show the pressure exhibit once the reader chooses pressure', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     await chartDial.choose('pressure');
 
@@ -50,7 +50,7 @@ describe('choosing the chart part 1 draws', () => {
   });
 
   test('should show the pie exhibit once the reader chooses the pie', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     await chartDial.choose('the pie');
 
@@ -58,7 +58,7 @@ describe('choosing the chart part 1 draws', () => {
   });
 
   test('should mark the chart the reader chose', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     await chartDial.choose('candles');
 
@@ -66,11 +66,11 @@ describe('choosing the chart part 1 draws', () => {
   });
 
   test('should keep the chosen chart in the address', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     await chartDial.choose('candles');
 
-    expect(await appAddress.movedOnFrom(drawTheChartsPage)).toBe(`${drawTheChartsPage}?demos-builds=candles`);
+    expect(await appAddress.movedOnFrom(chartDrawingPage)).toBe(`${chartDrawingPage}?demos-builds=candles`);
   });
 
   test('should draw the chart a copied address chose', async () => {
@@ -91,7 +91,7 @@ describe('choosing the chart part 1 draws', () => {
 
     await drawnCandles.startAgain();
 
-    expect(await appAddress.movedOnFrom(candlesAtFive)).toBe(`${drawTheChartsPage}?demos-builds=candles`);
+    expect(await appAddress.movedOnFrom(candlesAtFive)).toBe(`${chartDrawingPage}?demos-builds=candles`);
   });
 
   test('should keep candles drawn for a reader who goes on to the next part and comes back by its foot', async () => {
