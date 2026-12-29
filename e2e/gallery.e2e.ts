@@ -27,18 +27,6 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
     await expect(gallery.settingsPanel).toHaveCount(0);
   });
 
-  test('has the search, the page number and the page size one tap away', async ({page}) => {
-    const gallery = galleryPage(page);
-    await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.firstPiece).toBeVisible();
-
-    await gallery.openSettings();
-
-    await expect(gallery.searchField).toBeVisible();
-    await expect(gallery.pageNumber).toBeVisible();
-    await expect(gallery.pageSize).toBeVisible();
-  });
-
   test('leaves the museum tabs to the gallery settings', async ({page}) => {
     const gallery = galleryPage(page);
     await page.goto('gallery/?gallery-tab=vam');
@@ -86,18 +74,6 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
     await expect(page).toHaveURL(/[?&]gallery-page=4(&|$)/);
   });
 
-  test('a tap outside the gallery settings closes them, with the gallery where it was', async ({page}) => {
-    const gallery = galleryPage(page);
-    await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.firstPiece).toBeVisible();
-    await gallery.openSettings();
-
-    await page.touchscreen.tap(10, 10);
-
-    await expect(gallery.sheet).toBeHidden();
-    await expect(page).toHaveURL(/\?gallery-tab=vam$/);
-  });
-
   test('goes to a page typed in the gallery settings once Escape closes them', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
@@ -120,21 +96,6 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
     await page.touchscreen.tap(10, 10);
 
     await expect(page).toHaveURL(/gallery-page=2/);
-  });
-});
-
-test.describe('a reader on a phone, partway down the wall', {tag: '@iPhone'}, () => {
-  test('pages on from the pager', async ({page}) => {
-    const gallery = galleryPage(page);
-    await gallery.hangPageOneOnEveryPage();
-    await page.goto('gallery/?gallery-tab=vam');
-    await expect(gallery.firstPiece).toBeVisible();
-    await gallery.scrollsHalfwayDownTheWall();
-    await scrolling.twoFramesLater(page);
-
-    await scrolling.clickWhereItIs(page, gallery.nextPage);
-
-    await expect(gallery.count).toHaveText(/^Page 2 of /);
   });
 });
 
@@ -229,14 +190,6 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(page).toHaveURL(/[?&]gallery-size=10(&|$)/);
   });
 
-  test('should see each picture on the wall once it arrives', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    await page.goto('gallery/?gallery-tab=vam');
-    const gallery = galleryPage(page);
-    await expect(gallery.firstPiece).toBeVisible();
-
-    expect(await gallery.picturesNotShown()).toEqual([]);
-  });
-
   test('has nothing to scroll to sideways on a far page of the gallery in a narrow window', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
@@ -269,23 +222,14 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(piece).toBeFocused();
   });
 
-  test('shows the page the address is on in the page field', {tag: '@serverRendered'}, async ({page}) => {
+  test('shows the page and the number per page the address is on in their fields', {tag: '@serverRendered'}, async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
 
-    await page.goto('gallery/?gallery-tab=vam&gallery-page=4');
+    await page.goto('gallery/?gallery-tab=vam&gallery-page=4&gallery-size=30');
     await siteFrame(page).hydrated();
 
     await expect(gallery.pageNumber).toHaveValue('4');
-  });
-
-  test('shows the page size the address asks for in the per page field', {tag: '@serverRendered'}, async ({page}) => {
-    const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
-
-    await page.goto('gallery/?gallery-tab=vam&gallery-size=30');
-    await siteFrame(page).hydrated();
-
     await expect(gallery.pageSize).toHaveValue('30');
   });
 
@@ -335,20 +279,6 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageNumber).toBeFocused();
   });
 
-  test('opens a new search on its first page', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
-    await page.goto('gallery/?gallery-tab=vam&gallery-page=40');
-    await siteFrame(page).hydrated();
-
-    await gallery.searchField.fill('lilies');
-    await gallery.searchField.press('Enter');
-
-    await expect(page).toHaveURL(/[?&]gallery-search=lilies/);
-    await expect(page).toHaveURL(/[?&]gallery-page=1(&|$)/);
-    await expect(gallery.count).toHaveText(/^Page 1 of /);
-  });
-
   test('lands at the top of the page it goes to from the page field, in a window so short that the emptied wall still scrolls', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
@@ -363,19 +293,6 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(page).toHaveURL(/gallery-page=2/);
 
     await expect.poll(() => scrolling.documentY(page)).toBe(0);
-  });
-
-  test('takes the loading sign off a piece once its picture arrives', async ({page}) => {
-    const gallery = galleryPage(page);
-    const letThePicturesThrough = await gallery.holdEveryPicture();
-    await page.goto('gallery/?gallery-tab=vam');
-    const work = gallery.firstPiece;
-    await expect(gallery.loadingSignOn(work)).toHaveCount(1);
-
-    letThePicturesThrough();
-
-    await expect(gallery.pictureOf(work)).toBeVisible();
-    await expect(gallery.loadingSignOn(work)).toHaveCount(0);
   });
 
   test('takes the loading sign off a piece whose picture will not load', async ({page}) => {

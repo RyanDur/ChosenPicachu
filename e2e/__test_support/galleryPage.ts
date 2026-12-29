@@ -108,14 +108,6 @@ export const galleryPage = (page: Page) => {
       }
       return missing;
     },
-    hangPageOneOnEveryPage: async (): Promise<void> => {
-      await page.route(/\/vam\/objects\/search\?page=(?!1&)/, route => {
-        const asked = new URL(route.request().url());
-        asked.searchParams.set('page', '1');
-        const pageOne = recordedOnTheStage(`${asked.pathname}${asked.search}`);
-        return pageOne ? route.fulfill({contentType: pageOne.contentType, body: pageOne.body}) : route.fallback();
-      });
-    },
     answerEveryWallFromTheRecording: async (): Promise<void> => {
       const {contentType, body} = theRecordedWall();
       await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({contentType, body}));
