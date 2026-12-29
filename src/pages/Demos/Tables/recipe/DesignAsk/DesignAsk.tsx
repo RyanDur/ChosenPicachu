@@ -94,20 +94,20 @@ export const DesignAsk: FC = () => {
     <p className="paragraph pretty-wrapped">{designWords.opening}</p>
     <p className="paragraph pretty-wrapped">We choose each piece of the design from a need, by asking what the trader
       is trying to do at that moment.</p>
-    <table className="tutorial-table contained">
+    <table className="design-choices contained">
       <caption className="off-screen">what we choose for each need</caption>
-      <thead className="tutorial-headings">
+      <thead className="choice-headings">
         <tr className="ink-underline">
           {Object.values(heading).map(name =>
-            <th className="tutorial-cell caption uppercase" scope="col" key={name}>{name}</th>)}
+            <th className="choice-cell caption uppercase" scope="col" key={name}>{name}</th>)}
         </tr>
       </thead>
-      <tbody className="tutorial-rows hairline-separated">
+      <tbody className="choice-rows hairline-separated">
         {choices.map(({need, choice, why}) =>
-          <tr className="tutorial-row" key={choice}>
-            <th className="tutorial-cell" scope="row">{need}</th>
-            <td className="tutorial-cell"><span className="cell-heading caption uppercase">{heading.choice}</span>{' '}{choice}</td>
-            <td className="tutorial-cell muted-ink"><span className="cell-heading caption uppercase">{heading.why}</span>{' '}{why}</td>
+          <tr className="choice-row" key={choice}>
+            <th className="choice-cell" scope="row">{need}</th>
+            <td className="choice-cell"><span className="cell-heading caption uppercase">{heading.choice}</span>{' '}{choice}</td>
+            <td className="choice-cell muted-ink"><span className="cell-heading caption uppercase">{heading.why}</span>{' '}{why}</td>
           </tr>)}
       </tbody>
     </table>
