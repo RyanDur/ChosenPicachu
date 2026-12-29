@@ -3,7 +3,7 @@ import {Header, PageError} from '@page';
 import {gamesListing} from './gamesListing';
 import {PlayerContext} from './Chess/lichess';
 import {PlayerSeat} from './Chess/lichess/seat';
-import {ChessClub} from './Chess';
+import {ChessClub} from './Chess/ChessClub';
 import './GamesRoom.css';
 
 export const ErrorBoundary: FC = () => <>

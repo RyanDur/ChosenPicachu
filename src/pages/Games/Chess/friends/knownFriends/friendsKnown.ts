@@ -38,7 +38,7 @@ export type Following =
   | {readonly type: 'followed'; readonly name: string}
   | {readonly type: 'notAdded'; readonly name: string; readonly why: WhyNotAdded};
 
-export type Question = 'whoIsOnline' | 'ratings' | 'lastPlayed';
+export type FriendsQuestion = 'whoIsOnline' | 'ratings' | 'lastPlayed';
 
 type SearchField = {readonly visit: string; readonly unwritten?: string; readonly writing?: string};
 
@@ -49,7 +49,7 @@ export type FriendsKnown = {
   readonly whyStopped: Maybe<WhyStopped>;
   readonly seen: ReadonlyMap<string, Seen>;
   readonly whyNotSeen: Maybe<WhyNotSeen>;
-  readonly unanswered: readonly Question[];
+  readonly unanswered: readonly FriendsQuestion[];
   readonly finding: Maybe<Finding>;
   readonly rated: RatedByName;
   readonly whyNotRated: Maybe<WhyNotFound>;
@@ -83,7 +83,7 @@ export type FriendsChange = {readonly player?: string; readonly change: Change};
 
 const nobody: FriendsListed = {friends: [], isWhole: false};
 
-const newest = ({unanswered}: FriendsKnown, question: Question): readonly Question[] =>
+const newest = ({unanswered}: FriendsKnown, question: FriendsQuestion): readonly FriendsQuestion[] =>
   [...unanswered.filter(asked => asked !== question), question];
 
 const nobodySeen = (): Pick<FriendsKnown, 'seen' | 'whyNotSeen'> => ({seen: new Map(), whyNotSeen: nothing()});

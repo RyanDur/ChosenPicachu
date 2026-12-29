@@ -12,8 +12,8 @@ import {chessPlaces} from '../chessPlaces';
 import {useBoardAsked} from '../useBoardAsked';
 import {usePlaceForTheFocus} from '../usePlaceForTheFocus';
 import {notKeptSaid} from './notKeptSaid';
-import {useOpenFailure} from './useOpenFailure';
-import {OpenFailure} from './OpenFailure';
+import {useUnopenedGame} from './useUnopenedGame';
+import {UnopenedGameNote} from './UnopenedGameNote';
 
 const blockedSaid = 'This browser does not let this site keep games. ' +
   'You can still play, but a game is gone when you leave it.';
@@ -28,7 +28,7 @@ const gameToCopy = ({nativeEvent: {submitter}}: SubmitEvent): Maybe<string> =>
 export const KeptBoards: FC = () => {
   const asked = useBoardAsked();
   const {blocked, canBeRead, copy, remove, unreadable, whenRead} = useKeptGames();
-  const {saysNotKept} = useOpenFailure();
+  const {saysNotKept} = useUnopenedGame();
   const {removal, dispatch} = useRemoval();
   const {copying, dispatch: dispatchCopying} = useCopying();
   const heading = usePlaceForTheFocus();
@@ -71,7 +71,7 @@ export const KeptBoards: FC = () => {
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
     onSubmit={answers}>
     <h3 ref={heading.keeps} className="serif-heading" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
-    {has(asked) && <OpenFailure/>}
+    {has(asked) && <UnopenedGameNote/>}
     <output className={foundNoGame && not(shownForTheAddress) ? 'paragraph bold' : 'off-screen'}>
       {foundNoGame && <span key={copyings.times(copying)}>{notKeptSaid}</span>}
     </output>

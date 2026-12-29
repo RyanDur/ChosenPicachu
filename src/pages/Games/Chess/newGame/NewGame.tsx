@@ -13,7 +13,7 @@ import {ColorAsked} from '../lichess';
 import {useNewGameClock} from './newGameClock';
 import {useAgainst, useNewGameFriend} from './newGameFriend';
 import {SignInGate} from './SignInGate';
-import {ComputerGameStart} from './ComputerGameStart';
+import {ComputerGameButton} from './ComputerGameButton';
 import {starts, useStart} from '../starting';
 import {turnedBoard} from '../turnedBoard';
 import {useNewGame} from '../useNewGame';
@@ -87,7 +87,7 @@ export const NewGame: FC = () => {
         {against === 'someoneHere' && <StorageNote/>}
       </output>
     </p>
-    {against === 'computer' && <ComputerGameStart/>}
+    {against === 'computer' && <ComputerGameButton/>}
     {against === 'friend' && <ChallengeButton form={friendForm}/>}
     {against === 'someoneHere' && <CarriedLink className="new-game-go club-pressable smoked-while-disabled" to={chessPlaces.toGame(chessPlaces.newGame)}
       leaving={chessPlaces.leftBeforeTheFirstMove}>Start a game</CarriedLink>}

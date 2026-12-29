@@ -5,7 +5,7 @@ import {playersOnLichess, WhyNotFound} from '../../lichess';
 import {Following, friendsKnown, FriendsKnown, WhyNotAdded} from './friendsKnown';
 import {TheFriends} from './theFriends';
 
-type FriendSearch = {
+type FriendSearchField = {
   readonly typed: string;
   readonly types: (words: string) => void;
   readonly leavesTheSearch: () => void;
@@ -73,7 +73,7 @@ const searchSaid = (known: FriendsKnown, search: string, isWritten: boolean): st
   })).orElse(isWritten ? 'Searching Lichess.' : list);
 };
 
-export const useFriendSearch = (): FriendSearch => {
+export const useFriendSearch = (): FriendSearchField => {
   const {known, typed, search, isWritten, follow, types, leavesTheSearch} = useContext(TheFriends);
   const {following, timesFollowed} = known;
   return {

@@ -7,7 +7,7 @@ import {starts, useComputerGame} from '../starting';
 import {useNewGame} from '../useNewGame';
 import {useTooFastOnline} from './useTooFastOnline';
 
-export const ComputerGameStart: FC = () => {
+export const ComputerGameButton: FC = () => {
   const {whenSignedIn} = usePlayer();
   const {held, watched} = useHeldFocus();
   const {level, color} = useNewGame();

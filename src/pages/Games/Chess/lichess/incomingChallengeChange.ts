@@ -6,11 +6,11 @@ type Gone = {readonly type: 'gone'; readonly id: string};
 type ListCompleted = {readonly type: 'listCompleted'};
 type Dropped = {readonly type: 'dropped'};
 
-export type WaitingChange = Sent | Gone | ListCompleted | Dropped;
+export type IncomingChallengeChange = Sent | Gone | ListCompleted | Dropped;
 
-const change = actions.creatorsOf<WaitingChange>();
+const change = actions.creatorsOf<IncomingChallengeChange>();
 
-export const waitingChange = {
+export const incomingChallengeChange = {
   sent: change('sent'),
   gone: change('gone'),
   listCompleted: change('listCompleted'),

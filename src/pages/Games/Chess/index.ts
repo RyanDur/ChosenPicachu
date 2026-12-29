@@ -1,1 +1,1 @@
-export {ChessClub} from './ChessClub';
+export {};

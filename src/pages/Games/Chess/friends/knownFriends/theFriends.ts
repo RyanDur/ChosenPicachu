@@ -1,7 +1,7 @@
 import {createContext} from 'react';
 import {FriendsKnown, friendsKnown} from './friendsKnown';
 
-type Friends = {
+type TheFriends = {
   readonly known: FriendsKnown;
   readonly typed: string;
   readonly search: string;
@@ -12,7 +12,7 @@ type Friends = {
   readonly leavesTheSearch: () => void;
 };
 
-export const TheFriends = createContext<Friends>({
+export const TheFriends = createContext<TheFriends>({
   known: friendsKnown.atFirst(), typed: '', search: '', isWritten: true, page: 1,
   follow: () => undefined, types: () => undefined, leavesTheSearch: () => undefined
 });

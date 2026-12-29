@@ -131,4 +131,4 @@ const listen = (
   return letsGo;
 };
 
-export const followedGame = {listen};
+export const gameStream = {listen};

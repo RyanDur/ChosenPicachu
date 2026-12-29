@@ -5,7 +5,7 @@ import {Clock} from '../../clock';
 import {chatLines} from '../__test_support/chatLines';
 import {lichessChat} from '../__test_support/lichessChat';
 import {lichessGame} from '../__test_support/lichessGame';
-import {followedGame, GameNews} from '../followedGame';
+import {gameStream, GameNews} from '../gameStream';
 import {Said} from '../gameChat';
 import {minuteOfRest} from '../minuteOfRest';
 import {requests} from '../requests';
@@ -23,7 +23,7 @@ const notYetAnswered: ReadsChat = () =>
 const follows = (rest = minuteOfRest(), readsChat = notYetAnswered) => {
   const news: GameNews[] = [];
   const asked = {lichess, token: 'lio_madeUp', player: 'Ryan_D', id: 'Xe0KZgVJ', rest, readsChat, shown: () => []};
-  const stops = followedGame.listen(asked, told => void news.push(told));
+  const stops = gameStream.listen(asked, told => void news.push(told));
   onTestFinished(stops);
   return {news, stops};
 };
