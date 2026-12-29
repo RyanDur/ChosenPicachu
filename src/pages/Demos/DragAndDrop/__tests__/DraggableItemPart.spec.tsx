@@ -186,7 +186,7 @@ describe('the item that lifts', () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(await draggableItemPart.workingCode()).toEqual([
-      ['DragAndDrop/items/SortableItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/SortableItem.tsx')]
+      ['SortableItem/SortableItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/SortableItem/SortableItem.tsx')]
     ]);
   });
 

@@ -6,7 +6,7 @@ import '../LittleWindow.css';
 import './DragExhibit.css';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from './dragSortBook';
-import sortableItemPath from './items/SortableItem.tsx?path';
+import sortableItemPath from './items/SortableItem/SortableItem.tsx?path';
 
 const kindsOfItem = ['plain', 'draggable'] as const;
 

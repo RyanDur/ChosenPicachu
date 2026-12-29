@@ -8,7 +8,7 @@ import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {Told} from '../told';
 import {KeyboardNote} from '../KeyboardNote';
-import sortableItemPath from '../../items/SortableItem.tsx?path';
+import sortableItemPath from '../../items/SortableItem/SortableItem.tsx?path';
 import fadingPath from '../../fading.css?path';
 import {DragSourceFading, dragSourceSetting} from './dragSourceSetting';
 

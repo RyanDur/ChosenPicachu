@@ -1,14 +1,14 @@
 import {ComponentProps, DragEventHandler, FC} from 'react';
 import {classes} from '@components';
 import {usePagePaints} from '@page';
-import {dragSort} from '../dragSort';
-import {dragSortChange} from '../dragSortChange';
-import {useDragSort} from '../useDragSort';
-import {useDragSortDispatch} from '../useDragSortDispatch';
+import {dragSort} from '../../dragSort';
+import {dragSortChange} from '../../dragSortChange';
+import {useDragSort} from '../../useDragSort';
+import {useDragSortDispatch} from './useDragSortDispatch';
 import {Grip} from './Grip';
-import {dropTarget} from './dropTarget';
-import './Item.css';
-import '../fading.css';
+import {dropTarget} from '../dropTarget';
+import './SortableItem.css';
+import '../../fading.css';
 
 type Props = Omit<ComponentProps<'li'>, 'onDragOver'> & {
   item: string;
