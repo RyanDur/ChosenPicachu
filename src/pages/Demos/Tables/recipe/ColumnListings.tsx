@@ -37,14 +37,14 @@ import arrangedColumnsTableSource from '../builds/ArrangedColumnsTable/ArrangedC
 import columnsKeptSource from '../useColumnsKept.ts?sample';
 import orderTraversedSource from '../useOrderTraversed.ts?sample';
 import tableBuildPath from '../ArrangedColumnsTableBuild.tsx?path';
-import columnOrderPath from '../columnOrder.ts?path';
+import columnOrderPath from '../columnOrder/columnOrder.ts?path';
 import columnOrderHookPath from '../useColumnOrder.ts?path';
 import landedEntryPath from '../landedEntry.ts?path';
 import readerArrivedPath from '../useReaderArrived.ts?path';
-import chosenColumnsPath from '../chosenColumns.ts?path';
+import chosenColumnsPath from '../columnOrder/chosenColumns.ts?path';
 import choicesMessagePath from '../choicesMessage.ts?path';
 import choicesAppliedPath from '../choicesAppliedMessage.ts?path';
-import columnsMovedPath from '../columnsMovedMessage.ts?path';
+import columnsMovedPath from '../columnOrder/columnsMovedMessage.ts?path';
 import tableFramePath from '../frame/TableFrame/TableFrame.tsx?path';
 import addressedChoicesPath from '../useAddressedChoices.ts?path';
 import frameColumnsSource from '../frame/vanilla/tableBehavior/columns.ts?sample';

@@ -1,5 +1,5 @@
 import {chosenColumns} from '../chosenColumns';
-import {choicesMessage} from '../choicesMessage';
+import {choicesMessage} from '../../choicesMessage';
 
 describe('the column order a frame hears in the reader’s choices', () => {
   test('should be the order the choices carry', () => {

@@ -1,9 +1,7 @@
 import {arrangements} from '@components/DragSortableTable/model';
 import {MarketStore} from '@components/market';
 import {choicesAppliedMessage} from '../../choicesAppliedMessage';
-import {chosenColumns} from '../../chosenColumns';
-import {columnOrder} from '../../columnOrder';
-import {columnsMovedMessage} from '../../columnsMovedMessage';
+import {chosenColumns, columnOrder, columnsMovedMessage} from '../../columnOrder';
 import {framesPage} from './framesPage';
 
 const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
