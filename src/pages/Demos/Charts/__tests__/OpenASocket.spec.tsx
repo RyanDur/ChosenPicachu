@@ -1,12 +1,11 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {OpenASocket} from '@pages/Demos/Charts/OpenASocket';
 import {DemoTopics} from '@pages/Demos';
-import {ShownTopic} from '@pages/Demos/shownTopic';
+import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
 import {openASocket} from '@pages/Demos/Charts/__test_support';
 import {listingHeadings} from '@pages/Demos/Recipe';
 
@@ -25,7 +24,7 @@ afterEach(() => {
 describe('the messages, as they arrive', () => {
   test('are not offered to the reader before the page’s script runs', async () => {
     render(<TestApp at={theSocketPage}>
-      <PageBuiltAheadOfTime><ShownTopic value={DemoTopics.charts}><OpenASocket/></ShownTopic></PageBuiltAheadOfTime>
+      <PartBuiltAheadOfTime topic={DemoTopics.charts}><OpenASocket/></PartBuiltAheadOfTime>
     </TestApp>);
 
     expect(await openASocket.nextMessage()).toBeDisabled();

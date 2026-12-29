@@ -63,7 +63,7 @@ test.describe('a mouse dragging a chart on the desk', {tag: '@desktop'}, () => {
   });
 });
 
-test('before its script runs, the workspace says its feed is connecting and which changes leave an earlier desk', async ({page}) => {
+test('before its script runs, the workspace says its feed is connecting and which changes leave an earlier desk', {tag: '@serverRendered'}, async ({page}) => {
   const desk = 'demos/charts/the-workspace/';
   await hydration(page).holdBack(desk);
 
