@@ -31,7 +31,7 @@ const exhibitName = 'The past, then the live trades';
 
 const socketPart = chartsBook.openASocket;
 
-const ThePastJoined: FC = () =>
+const PastText: FC = () =>
   <section className="trade-history-part">
     <p className="paragraph">The exchange also answers plain requests over <Mdn
       path="Web/API/Fetch_API">HTTP</Mdn>. Trades are grouped into equal buckets of time, and each bucket becomes
@@ -76,7 +76,7 @@ export const TradeHistoryPart: FC = () =>
         <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
         <section className="part-demo tutorials"><FeedProvider>
           <Exhibit name={exhibitName}>
-            <ThePastJoined/>
+            <PastText/>
             <PastFoot/>
           </Exhibit>
           <FeedAnnouncement/>

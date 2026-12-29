@@ -47,7 +47,7 @@ const LinePlaces: FC = () => <>
   </li>
 </>;
 
-const BucketsPlaced: FC = () => <li className="piece muted-rule-above">
+const BucketPlacesPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(bucketPlacesSource, 'const of = (')}/></code></pre>
   <PieceNote when="Runs each time a trade arrives.">Gives every bucket an equal place across the drawing, with one
     empty place after the newest. Every candle body, volume bar and pressure bar is 60% of its place wide and sits in
@@ -68,7 +68,7 @@ const BarPlaces: FC = () => <li className="piece muted-rule-above">
 
 const contextTaught = <PartTermLink part="lets-build-this-feature">context</PartTermLink>;
 
-const CandlesShaped: FC = () => <li className="piece muted-rule-above">
+const CandleShapesPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={[
     ...carve.between(candlesChartSource, '<ShapedCandles.Provider value={{', '</ShapedCandles.Provider>'),
     lines.blank,
@@ -81,7 +81,7 @@ const CandlesShaped: FC = () => <li className="piece muted-rule-above">
     with <code className="monospaced">useContext</code> and draws.</PieceNote>
 </li>;
 
-const PressureShaped: FC = () => <li className="piece muted-rule-above">
+const PressureShapesPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={[
     ...carve.between(pressureChartSource, '<ShapedPressure.Provider value={{', '</ShapedPressure.Provider>'),
     lines.blank,
@@ -94,7 +94,7 @@ const PressureShaped: FC = () => <li className="piece muted-rule-above">
     with <code className="monospaced">useContext</code> and draws.</PieceNote>
 </li>;
 
-const CandlesScaled: FC = () => <>
+const CandleScalePieces: FC = () => <>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const drawn = (')}/></code></pre>
     <PieceNote when="Runs each time the chart draws.">Turns each candle into its shapes in the drawing. The highest high
@@ -111,19 +111,19 @@ const CandlesScaled: FC = () => <>
       className="monospaced">volumes</code> turns each candle’s volume into a bar in the strip below. The bucket
       with the most traded fills the strip, and every other bar is measured against it.</PieceNote>
   </li>
-  <BucketsPlaced/>
+  <BucketPlacesPiece/>
   <BarPlaces/>
-  <CandlesShaped/>
+  <CandleShapesPiece/>
 </>;
 
-const SidesCounted: FC = () => <li className="piece muted-rule-above">
+const SideCountPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(tallySource, 'const add: ')}/></code></pre>
   <PieceNote when="Runs for every trade.">Counts one trade on its side. If the trader who took a waiting order
     was buying, the trade’s size is added to bought. Otherwise it is added to sold.</PieceNote>
 </li>;
 
-const PressureCounted: FC = () => <>
-  <SidesCounted/>
+const PressureCountPieces: FC = () => <>
+  <SideCountPiece/>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(pressureSource, 'const fold = '),
@@ -165,13 +165,13 @@ const PressureCounted: FC = () => <>
       foot is the middle line, so it rises from it. A sold bar’s foot is its own height below the line, so it hangs
       from it.</PieceNote>
   </li>
-  <BucketsPlaced/>
+  <BucketPlacesPiece/>
   <BarPlaces/>
-  <PressureShaped/>
+  <PressureShapesPiece/>
 </>;
 
-const PieCut: FC = () => <>
-  <SidesCounted/>
+const PieWedgePieces: FC = () => <>
+  <SideCountPiece/>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(pieSource, 'const sideTotals = ')}/></code></pre>
     <PieceNote when="Runs each time a trade arrives.">The pie needs no buckets. <code
@@ -220,9 +220,9 @@ export const BucketsListing: FC = () => {
     </li>
     {chosenChart.pick({
       price: () => <LinePlaces/>,
-      candles: () => <CandlesScaled/>,
-      pressure: () => <PressureCounted/>,
-      pie: () => <PieCut/>
+      candles: () => <CandleScalePieces/>,
+      pressure: () => <PressureCountPieces/>,
+      pie: () => <PieWedgePieces/>
     })}
   </AnnotatedListing>
   <HtmlListing/>
