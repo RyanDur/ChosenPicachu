@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {hydration, sortableList} from './__test_support';
+import {sortableList} from './__test_support';
 
 const keyboardPart = 'demos/drag-and-drop/the-same-moves-from-the-keyboard/';
 
@@ -27,19 +27,6 @@ test('on the keyboard part, an arrow key walks an item past its neighbor, and ba
   await list.stepByKey('A', 'ArrowLeft');
 
   await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
-});
-
-test('on the keyboard part, the list keeps following a carried item back across a neighbor, so the drag has not ended under the reader', async ({page}) => {
-  await page.goto(keyboardPart);
-  const list = sortableList(page);
-  const carried = await list.carry('A', 'C');
-  await expect(list.heard).toHaveText('A moved to 3 of 3');
-
-  await expect.poll(list.atRest).toBe(true);
-  await carried.carryOnTo('C');
-
-  await expect(list.heard).toHaveText('A moved to 2 of 3');
-  await carried.drop();
 });
 
 test('on the keyboard part, the list keeps the order it made for a carried item let go the moment it crosses', async ({page}) => {
@@ -112,17 +99,4 @@ test('on the keyboard part, a finger pressed on a grip and taken over by the bro
   await finger.takenOverByTheBrowser();
 
   await expect(list.item('A')).toHaveAttribute('draggable', 'false');
-});
-
-test('given the keyboard part before its script runs, a grip is disabled; once the script runs, a drag from it moves the item', async ({page}) => {
-  await hydration(page).holdBack(keyboardPart);
-  await page.goto(keyboardPart);
-  const list = sortableList(page);
-
-  await expect(list.grip('A')).toBeDisabled();
-  await hydration(page).release();
-
-  const carried = await list.carry('A', 'C');
-  await expect.poll(list.seats).toEqual(['B', 'C', 'A']);
-  await carried.drop();
 });

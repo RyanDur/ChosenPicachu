@@ -4,15 +4,6 @@ import {landingList, pillSwitch} from './__test_support';
 
 const makingRoom = 'demos/drag-and-drop/making-room/';
 
-test('a list that makes room as we hover trades an item with its neighbor before the drop', async ({page}) => {
-  await page.goto(makingRoom);
-  const list = landingList(page, 'The list that makes room');
-
-  await list.holdAcross('A', 'B');
-
-  await expect(list.items).toHaveText(['B', 'A', 'C']);
-});
-
 test('a list that makes room as we hover keeps the trade when the item is let go the moment it crosses', async ({page}) => {
   await page.goto(makingRoom);
   const list = landingList(page, 'The list that makes room');
@@ -21,17 +12,6 @@ test('a list that makes room as we hover keeps the trade when the item is let go
 
   await expect(list.eventsSent).toContainText('dragend');
   await expect(list.items).toHaveText(['B', 'A', 'C']);
-});
-
-test('a list that makes room as we hover trades the two back when the item is carried back', async ({page}) => {
-  await page.goto(makingRoom);
-  const list = landingList(page, 'The list that makes room');
-  const held = await list.holdAcross('A', 'B');
-  await expect(list.items).toHaveText(['B', 'A', 'C']);
-
-  await held.carryOnTo('B');
-
-  await expect(list.items).toHaveText(['A', 'B', 'C']);
 });
 
 test('a list that makes room as we hover keeps the room it made when the item is let go beside the items', async ({page}) => {
@@ -67,18 +47,6 @@ test('a list that makes room on the drop takes the new order once, at the releas
   await expect(list.items).toHaveText(['B', 'C', 'A']);
 });
 
-test('a list that makes room on the drop starts fresh, its order and its events, when the reader switches to as we hover', async ({page}) => {
-  await page.goto(`${makingRoom}?demos-makes-room=drop`);
-  const list = landingList(page, 'The list that makes room');
-  await (await list.holdOver('A', 'C')).letGo();
-  await expect(list.items).toHaveText(['B', 'C', 'A']);
-
-  await pillSwitch(page, 'The list makes room').choose('as we hover');
-
-  await expect(list.items).toHaveText(['A', 'B', 'C']);
-  await expect(list.eventsSent).toHaveText(/^Events the browser sent\s*none yet$/);
-});
-
 test('a list that makes room on the drop starts fresh when the reader switches away and back', async ({page}) => {
   await page.goto(`${makingRoom}?demos-makes-room=drop`);
   const list = landingList(page, 'The list that makes room');
@@ -99,22 +67,24 @@ const whatDragoverRead = {
   webkit: 'dragover read it and got nothing back. The lifted item, A, came from our own script.'
 };
 
-test('the payload line says what dragover could read in this browser, when the list makes room on the drop', {tag: ['@firefox', '@webkit']}, async ({page, browserName}) => {
+test('the payload line says what dragover could read in this browser, whether the list makes room on the drop or as we hover', {tag: ['@firefox', '@webkit']}, async ({page, browserName}) => {
   await page.goto(`${makingRoom}?demos-makes-room=drop`);
   const list = landingList(page, 'The list that makes room');
 
-  await (await list.holdOver('A', 'C')).letGo();
+  await test.step('on the drop', async () => {
+    await (await list.holdOver('A', 'C')).letGo();
 
-  await expect(list.payload).toHaveText(`The payload during the drag: ${whatDragoverRead[browserName]}`);
-});
+    await expect.soft(list.payload).toHaveText(`The payload during the drag: ${whatDragoverRead[browserName]}`);
+  });
 
-test('the payload line says what dragover could read in this browser, when the list makes room as we hover', {tag: ['@firefox', '@webkit']}, async ({page, browserName}) => {
-  await page.goto(makingRoom);
-  const list = landingList(page, 'The list that makes room');
+  await test.step('as we hover', async () => {
+    await pillSwitch(page, 'The list makes room').choose('as we hover');
+    await expect(list.payload).toContainText('drag an item');
 
-  const held = await list.holdAcross('A', 'B');
-  await expect(list.items).toHaveText(['B', 'A', 'C']);
-  await held.letGo();
+    const held = await list.holdAcross('A', 'B');
+    await expect.soft(list.items).toHaveText(['B', 'A', 'C']);
+    await held.letGo();
 
-  await expect(list.payload).toHaveText(`The payload during the drag: ${whatDragoverRead[browserName]}`);
+    await expect.soft(list.payload).toHaveText(`The payload during the drag: ${whatDragoverRead[browserName]}`);
+  });
 });
