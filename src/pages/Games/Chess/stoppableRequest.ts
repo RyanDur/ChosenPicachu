@@ -4,4 +4,4 @@ const untilLeaving = (asks: (leaving: AbortSignal) => void): () => void => {
   return () => leaving.abort();
 };
 
-export const asked = {untilLeaving};
+export const stoppableRequest = {untilLeaving};

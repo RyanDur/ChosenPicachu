@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'reac
 import {maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {gamesMissingFor, usePlayer} from '@components/lichess';
-import {asked} from '../asked';
+import {stoppableRequest} from '../stoppableRequest';
 import {onlineGames, OnlineGamesChange} from './onlineGames';
 import {OnlineGamesContext} from './onlineGamesContext';
 
@@ -26,7 +26,7 @@ export const OnlineGamesProvider: FC<PropsWithChildren> = ({children}) => {
   };
   const asks = useEffectEvent((leaving: AbortSignal): void =>
     maybe(player).either(signedIn => asksFor(signedIn, leaving), () => dispatch(onlineGames.playerLeft())));
-  useEffect(() => asked.untilLeaving(asks), [player, hydrated]);
+  useEffect(() => stoppableRequest.untilLeaving(asks), [player, hydrated]);
   return <OnlineGamesContext.Provider value={onlineGames.about(online, player)}>
     {children}
   </OnlineGamesContext.Provider>;

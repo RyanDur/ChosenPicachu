@@ -1,9 +1,8 @@
 import {FC, useId} from 'react';
 import {empty, has} from '@ryandur/sand';
-import {useKeptGames} from '../../keptGames';
+import {keptGame, useKeptGames} from '../../keptGames';
 import {StillGameProvider} from '../../game/stillGame';
 import {KeptBoard} from './KeptBoard';
-import {openedGame} from '../../openedGame';
 
 export const AnonymousBoards: FC = () => {
   const headingId = useId();
@@ -14,7 +13,7 @@ export const AnonymousBoards: FC = () => {
       play them back and remove them.</p>
     {empty(anonymous) && empty(unreadable) && <p className="caption">None yet.</p>}
     {has(anonymous) && <ul className="board-cards kept-boards" aria-labelledby={headingId}>
-      {openedGame.stillGoingFirst(anonymous).map(id =>
+      {keptGame.stillGoingFirst(anonymous).map(id =>
         <StillGameProvider key={id} id={id}><KeptBoard/></StillGameProvider>)}
     </ul>}
   </section>;

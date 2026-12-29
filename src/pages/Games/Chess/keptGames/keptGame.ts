@@ -9,12 +9,12 @@ const judgeOf = (kind: GameKind, soFar: SoFar): Game['judge'] => unions.caseOf(k
   online: (): Game['judge'] => game.hasAMoveLeft(game.comeBackTo(soFar)) ? 'server' : undefined
 });
 
-const from = (kind: GameKind, found: Maybe<SoFar>): Game => {
+const opened = (kind: GameKind, found: Maybe<SoFar>): Game => {
   const soFar = found.map(({moves, ending}): SoFar => ({moves, ending})).orElse({moves: []});
   return game.comeBackTo({...soFar, judge: judgeOf(kind, soFar)});
 };
 
-const hasEnded = (kept: KeptGame): boolean => game.read(from(kept, some(kept))).hasEnded();
+const hasEnded = (kept: KeptGame): boolean => game.read(opened(kept, some(kept))).hasEnded();
 
 const stillGoingFirst = (
   kept: readonly KeptGame[], {going, finished}: Pick<GamesListed, 'going' | 'finished'> = noneListed
@@ -25,11 +25,11 @@ const stillGoingFirst = (
   return [...going, ...onlyKept.filter(found => not(hasEnded(found))), ...ended].map(({id}) => id);
 };
 
-export const openedGame = {
+export const keptGame = {
   kindOf: (kept: Maybe<GameKind>): GameKind => kept.map(found => unions.caseOf(found, {
     local: ({type, clock}): GameKind => ({type, clock}),
     online: ({type, opponent, side, clock}): GameKind => ({type, opponent, side, clock})
   })).orElse({type: 'local'}),
-  from,
+  opened,
   stillGoingFirst
 };

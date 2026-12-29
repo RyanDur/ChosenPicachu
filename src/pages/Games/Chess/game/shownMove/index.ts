@@ -1,2 +1,2 @@
-export {useMoveShown} from './useMoveShown';
-export type {GoTo} from './useMoveShown';
+export {useShownMove} from './useShownMove';
+export type {GoTo} from './useShownMove';

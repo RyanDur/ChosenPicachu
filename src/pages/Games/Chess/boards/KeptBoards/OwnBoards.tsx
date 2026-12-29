@@ -1,18 +1,17 @@
 import {FC, useId} from 'react';
 import {empty, has} from '@ryandur/sand';
 import {usePlayer} from '@components/lichess';
-import {useKeptGames} from '../../keptGames';
+import {keptGame, useKeptGames} from '../../keptGames';
 import {StillGameProvider} from '../../game/stillGame';
 import {KeptBoard} from './KeptBoard';
 import {useOnlineGames} from '../../onlineGames';
-import {openedGame} from '../../openedGame';
 
 export const OwnBoards: FC = () => {
   const headingId = useId();
   const {yours} = useKeptGames();
   const {going, finished, areAllHere, said} = useOnlineGames();
   const {whenSignedIn} = usePlayer();
-  const boards = openedGame.stillGoingFirst(yours, {going, finished});
+  const boards = keptGame.stillGoingFirst(yours, {going, finished});
   return whenSignedIn(() => <section className="boards-listed" aria-labelledby={headingId}>
     <h4 className="paragraph bold" id={headingId}>Your boards</h4>
     <p className="caption">Games you play while signed in, shown only while you are signed in. This browser keeps games
