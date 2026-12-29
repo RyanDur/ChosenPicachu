@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {Cell, Column, DraggableColumn, Headers, Row, Table} from '@components/DragSortableTable';
-import {DragSortableProvider, useDragSortable} from '@components/DragSortableTable/arranging';
+import {DragSortableProvider, useArrangedTable} from '@components/DragSortableTable/arranging';
 import {tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';
@@ -12,7 +12,7 @@ import '../../ticking.css';
 export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const orderKept = useColumnsKept();
   const rows = useMarketRead(marketReads.rowsInLookbackOrder);
-  const sortable = useDragSortable(useMarketRead(marketReads.columnsAsMoved), cells.seated(rows));
+  const sortable = useArrangedTable(useMarketRead(marketReads.columnsAsMoved), cells.seated(rows));
   return <DragSortableProvider value={sortable}>
     <section aria-label="live aggregations" className="still-table ticking contained focus-ringed" tabIndex={0}>
       <Table id="live-aggregations">

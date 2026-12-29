@@ -4,7 +4,7 @@ export type {BodyEvents, RowCarriedHome, RowLanded, RowMoved} from './bodyEvents
 export {HeaderEventsContext} from './headerEventsContext';
 export type {ColumnLanded, ColumnMoved, HeaderEvents, Sorted} from './headerEventsContext';
 export {useBodyEvents} from './useBodyEvents';
-export {useDragSortable} from './useDragSortable';
+export {useArrangedTable} from './useArrangedTable';
 export {useHeaderEvents} from './useHeaderEvents';
 export {useSelfMeasured} from './useSelfMeasured';
 export {useTableDispatch} from './useTableDispatch';

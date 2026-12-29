@@ -1,13 +1,13 @@
 import {FC, useReducer} from 'react';
 import {Body, Column, DraggableColumn, Headers, Row} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
-import {DragSortableProvider, useDragSortable} from '@components/DragSortableTable/arranging';
+import {DragSortableProvider, useArrangedTable} from '@components/DragSortableTable/arranging';
 
 const columns = ['lookback', 'trades', 'buys', 'sells'].map(name => ({name, data: {label: name}}));
 const rows = ['hour', 'session'].map(key => ({key, values: {}}));
 
 export const PlainTable: FC = () => {
-  const sortable = useDragSortable(columns, rows);
+  const sortable = useArrangedTable(columns, rows);
   const [told, tell] = useReducer((earlier: readonly string[], news: string) => [...earlier, news], []);
   return <DragSortableProvider value={sortable}>
     <table>

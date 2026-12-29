@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
-import {DragSortableProvider, useDragSortable} from '@components/DragSortableTable/arranging';
+import {DragSortableProvider, useArrangedTable} from '@components/DragSortableTable/arranging';
 import {ResizeHandle} from '@components/DragSortableTable/ResizeHandle';
 import {measures, tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '@components/market';
@@ -20,7 +20,7 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const orderKept = useColumnsKept();
   const rowsKept = useRowsKept();
   const rows = useMarketRead(marketReads.rows);
-  const sortable = useDragSortable(useMarketRead(marketReads.columns), cells.seated(rows));
+  const sortable = useArrangedTable(useMarketRead(marketReads.columns), cells.seated(rows));
   const order = tableReads.order(sortable);
   const sharesKept = useSharesKept(sortable.dispatch, () => measures.floors(sortable.measured(), order).orElse({}));
   return <DragSortableProvider value={sortable}>

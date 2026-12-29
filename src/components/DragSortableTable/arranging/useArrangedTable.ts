@@ -2,7 +2,7 @@ import {useEffect, useState, useSyncExternalStore} from 'react';
 import {DragSortable} from './dragSortableContext';
 import {Labeled, measures, Seated, TableColumn, tableActions, tableState, tableStore} from '../model';
 
-export const useDragSortable = <C extends Labeled>(
+export const useArrangedTable = <C extends Labeled>(
   columns: readonly TableColumn<C>[],
   rows: readonly Seated[]
 ): DragSortable => {

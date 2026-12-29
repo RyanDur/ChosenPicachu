@@ -9,7 +9,7 @@ import measuresSource from '@components/DragSortableTable/model/measures.ts?samp
 import ownSizesSource from '@components/DragSortableTable/measuring/ownSizes.ts?sample';
 import selfMeasuresSource from '@components/DragSortableTable/measuring/selfMeasures.ts?sample';
 import selfMeasuredSource from '@components/DragSortableTable/arranging/useSelfMeasured.ts?sample';
-import dragSortablePath from '@components/DragSortableTable/arranging/useDragSortable.ts?path';
+import arrangedTablePath from '@components/DragSortableTable/arranging/useArrangedTable.ts?path';
 import tableMeasuresPath from '@components/DragSortableTable/arranging/useTableMeasures.ts?path';
 import sortMenuPath from '@components/DragSortableTable/SortMenu.tsx?path';
 import byNamePath from '../frame/vanilla/tableBehavior/byName.ts?path';
@@ -419,7 +419,7 @@ const sharedCode = [
 
 const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, handleSource.path, selfMeasuresSource.path, selfMeasuredSource.path, tableMeasuresPath,
-    dragSortablePath,
+    arrangedTablePath,
     sortMenuPath, resizeDispatchSource.path, useResizeDispatchPath, sharesKeptSource.path, columnSharesHookPath,
     sharesTraversedPath, columnSharesPath, widenedColumnsTablePath, tableBuildPath, draggableColumnPath,
     columnSource.path, looksSource.path, tableCss.path, stillCssPath],
