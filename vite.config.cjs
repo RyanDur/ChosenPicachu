@@ -63,6 +63,8 @@ const frameScript = () => queriedImport('frame-script', '.ts?frame', async (cont
   // the frame is bundled outside Vite, which is what fills in import.meta.env, and it runs only in the browser
   const bundle = await rolldown({input: file, resolve: {alias: aliases}, transform: {define: {'import.meta.env.SSR': 'false'}}, logLevel: 'silent'});
   const {output} = await bundle.generate({format: 'esm'});
+  const carriesReact = output[0].moduleIds.some(module => module.includes('/node_modules/react/'));
+  if (carriesReact) context.error(`${file} is a plain-script frame, and its bundle holds React; import past what brings it in`);
   output[0].moduleIds
     .filter(module => not(module.startsWith('\0')))
     .forEach(module => context.addWatchFile(module));

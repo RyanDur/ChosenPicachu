@@ -1,5 +1,5 @@
 import {Maybe, maybe, nothing} from '@ryandur/sand';
-import {modifiers} from '@components';
+import {modifiers} from '@components/modifiers';
 import {pressedNumber, PressedNumber} from './pressedNumber';
 
 type Key = Pick<KeyboardEvent, 'altKey' | 'metaKey' | 'ctrlKey' | 'key' | 'preventDefault'>;
