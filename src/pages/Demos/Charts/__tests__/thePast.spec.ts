@@ -1,4 +1,4 @@
-import {thePast} from '../JoinThePast/thePast';
+import {thePast} from '../TradeHistoryPart/thePast';
 
 const threeMessagesArrived = 3;
 const thirtyMessagesArrived = 30;

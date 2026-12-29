@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
-import {ConnectionChoice, useFeed} from '../OpenASocket';
-import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../DrawTheChart';
+import {ConnectionChoice, useFeed} from '../TradeSocketPart';
+import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../ChartDrawingPart';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {ResultLine, ResultNote} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../chartsBook';
@@ -26,7 +26,7 @@ const TradesSoFar: FC = () => {
 const cssUnchanged = 'the rules from part 1, unchanged.';
 const cssOfThePriceLine = 'the rules from part 1, with the lines’ strokes moved to shared classes and the dot’s translate moved into its style attribute.';
 
-export const DrawnByTheFeed: FC = () => {
+export const LiveBuckets: FC = () => {
   const chosenChart = useChosenChart();
   return <section className="exhibit-telling">
     <p className="paragraph"><code className="monospaced">bucketTrades</code> goes through the live trades in order

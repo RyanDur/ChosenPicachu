@@ -7,7 +7,7 @@ import {movers} from './movers';
 import {retiredChoices} from './retiredChoices';
 import {movedAddress} from './movedAddress';
 
-export const MovesOn: FC = () => {
+export const RetiredAddressRedirect: FC = () => {
   const {pathname, hash, search} = useLocation();
   const namesAsWritten = new Set(new URLSearchParams(search).keys());
   const retiredInTheAddress = useDecodedSearchParams(retiredChoices.decoders);

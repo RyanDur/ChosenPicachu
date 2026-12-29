@@ -1,12 +1,12 @@
 import {FC, useId} from 'react';
 import {classes} from '@components';
 import {useControls} from '../../Controls';
-import {useFeed} from '../OpenASocket';
+import {useFeed} from '../TradeSocketPart';
 import {thePast} from './thePast';
 import {minuteLook} from './minuteLook';
 import {minuteWords} from './minuteWords';
 
-export const TheMinutes: FC = () => {
+export const MinuteBoxes: FC = () => {
   const [{arrived}] = useFeed();
   const {past, requestWritten} = useControls();
   const {minutes} = thePast.joined(past, requestWritten, arrived);

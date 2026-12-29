@@ -1,10 +1,10 @@
 import {maybe} from '@ryandur/sand';
 import {Candle, candles, Period, periods, Trade} from '@components/market';
-import {madeUpFeed} from '../OpenASocket';
-import {thePast} from '../JoinThePast';
+import {madeUpFeed} from '../TradeSocketPart';
+import {thePast} from '../TradeHistoryPart';
 import {PressureBucket, pressureShapes} from '../Pressure';
 import {pieShapes} from '../Pie';
-import {Drawings, handDrawn, handDrawnCandles, handDrawnPie, handDrawnPressure} from '../DrawTheChart';
+import {Drawings, handDrawn, handDrawnCandles, handDrawnPie, handDrawnPressure} from '../ChartDrawingPart';
 
 const shown = 6;
 const bucketMilliseconds = periods.bucketMilliseconds[Period.hour];

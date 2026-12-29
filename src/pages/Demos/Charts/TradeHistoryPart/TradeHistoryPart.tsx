@@ -11,12 +11,12 @@ import {candleDefinedAt} from '../candleDefined';
 import {chartsBook} from '../chartsBook';
 import {chartsBookPlace} from '../placeInTheBook';
 import {useControls} from '../../Controls';
-import {ConnectionChoice, FeedAnnounced, FeedProvider, MessagesAtTheStart} from '../OpenASocket';
+import {ConnectionChoice, FeedAnnounced, FeedProvider, MessagesAtTheStart} from '../TradeSocketPart';
 import {PastChoice} from './PastChoice';
 import {PastWorkingCode} from './PastWorkingCode';
 import {PastWaysCompared} from './PastWaysCompared';
 import {RequestWrittenChoice} from './RequestWrittenChoice';
-import {TheMinutes} from './TheMinutes';
+import {MinuteBoxes} from './MinuteBoxes';
 import {PastResult} from './PastResult';
 import {PastListing} from './PastListing';
 import {thePast} from './thePast';
@@ -24,7 +24,7 @@ import {PeriodsTold} from './PeriodsTold';
 import {periodsToldHeadingId} from '../periodsToldHeadingId';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
-import './JoinThePast.css';
+import './TradeHistoryPart.css';
 
 const exhibitName = 'The past, then the live trades';
 
@@ -55,7 +55,7 @@ const ThePastJoined: FC = () =>
     <ConnectionChoice/>
     <PastChoice/>
     <RequestWrittenChoice/>
-    <TheMinutes/>
+    <MinuteBoxes/>
     <PastWaysCompared/>
     <PastListing/>
     <PastWorkingCode/>
@@ -68,7 +68,7 @@ const PastFoot: FC = () => useControls().past === 'fetched'
   : <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> Only live candles, up to the
     newest {thePast.shown}.</p>;
 
-export const JoinThePast: FC = () =>
+export const TradeHistoryPart: FC = () =>
   <MessagesAtTheStart.Provider value={9}>
     <ThePart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
       <PartItself>

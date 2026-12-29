@@ -4,7 +4,7 @@ import candlesSource from './Candles/Candles.tsx?sample';
 
 const sameAxesHeadingId = 'use-the-same-axes';
 
-export const TheSameAxes: FC = () => <section aria-labelledby={sameAxesHeadingId} className="exhibit-telling">
+export const SharedAxes: FC = () => <section aria-labelledby={sameAxesHeadingId} className="exhibit-telling">
   <h3 id={sameAxesHeadingId} className="sub-title bold">Use the same axes</h3>
   <p className="paragraph">The same <code className="monospaced">Axes</code> wraps the live candles chart. Its prices
     come from the highest high and the lowest low of the candles on show, and its time marks follow the period, as on

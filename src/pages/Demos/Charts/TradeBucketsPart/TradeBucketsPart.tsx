@@ -7,14 +7,14 @@ import {Exhibit} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../chartsBook';
 import {chartsBookPlace} from '../placeInTheBook';
 import {ChartPartSection} from '../ChartPartSection';
-import {FeedAnnounced, FeedProvider, MessagesAtTheStart} from '../OpenASocket';
-import {DrawnByTheFeed} from './DrawnByTheFeed';
+import {FeedAnnounced, FeedProvider, MessagesAtTheStart} from '../TradeSocketPart';
+import {LiveBuckets} from './LiveBuckets';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
 
 const exhibitName = 'The chart, drawn by the feed';
 
-export const GroupTradesIntoBuckets: FC = () =>
+export const TradeBucketsPart: FC = () =>
   <MessagesAtTheStart.Provider value={9}>
     <ThePart value={chartsBookPlace.partOf(chartsBook.groupTradesIntoBuckets)}>
       <ChartPartSection>
@@ -22,7 +22,7 @@ export const GroupTradesIntoBuckets: FC = () =>
           <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.groupTradesIntoBuckets].says}</p></PartOpening>
           <section className="part-demo tutorials"><FeedProvider>
             <Exhibit name={exhibitName}>
-              <DrawnByTheFeed/>
+              <LiveBuckets/>
               <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> The chart chosen in the
                 index, drawn from trades as they arrive.</p>
             </Exhibit>

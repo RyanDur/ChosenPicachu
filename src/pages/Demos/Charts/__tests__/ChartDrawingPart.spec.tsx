@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demosAt, pageFoot} from '@pages/Demos/__test_support';
-import {DrawTheChart} from '@pages/Demos/Charts/DrawTheChart';
+import {ChartDrawingPart} from '@pages/Demos/Charts/ChartDrawingPart';
 import {DemoTopics} from '@pages/Demos';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
 import {chartChooser, drawTheChart, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
@@ -98,7 +98,7 @@ describe('drawing the chart', () => {
 
   test('should offer neither the next bucket nor a fresh start before the page’s script runs', async () => {
     render(<TestApp at={drawTheChartsPage}>
-      <PartBuiltAheadOfTime topic={DemoTopics.charts}><DrawTheChart/></PartBuiltAheadOfTime>
+      <PartBuiltAheadOfTime topic={DemoTopics.charts}><ChartDrawingPart/></PartBuiltAheadOfTime>
     </TestApp>);
 
     expect(await drawTheChart.theNextBucket()).toBeDisabled();
@@ -158,8 +158,8 @@ describe('the drawing’s listings', () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
     expect(await drawTheChart.workingCode()).toEqual([
-      ['DrawTheChart/handDrawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/handDrawn.ts')],
-      ['DrawTheChart/printed.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/printed.ts')],
+      ['ChartDrawingPart/handDrawn.ts', repository.file('src/pages/Demos/Charts/ChartDrawingPart/handDrawn.ts')],
+      ['ChartDrawingPart/printed.ts', repository.file('src/pages/Demos/Charts/ChartDrawingPart/printed.ts')],
       ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')]
     ]);
   });
