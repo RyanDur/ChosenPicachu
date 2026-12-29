@@ -6,8 +6,7 @@ import {AnnotatedListing, PieceNote, listingHeadings} from '../../tutorial/Annot
 import {useControls} from '../../readerSettings/useControls';
 import {World} from '../../readerSettings';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {tableParts} from '../partPages';
-import {tableTutorials} from '../tutorialPages';
+import {tableParts, tableTutorials} from '../partPages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
 import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';

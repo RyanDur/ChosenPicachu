@@ -1,7 +1,6 @@
 import {FC, useId} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {TablePart, tableParts} from '../partPages';
-import {tableTutorials, Tutorial} from '../tutorialPages';
+import {TablePart, tableParts, tableTutorials, Tutorial} from '../partPages';
 import {tableStories, TableStory} from './tableStories';
 import {storyLines} from './storyLines';
 import './TablesStories.css';

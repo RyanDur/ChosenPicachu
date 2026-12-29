@@ -5,7 +5,7 @@ import {accordionPartListings, accordionParts} from './Accordions/partPages';
 import {chartPartListings, chartsBook, oldChartPages} from './Charts';
 import {demoTabListings, Tabs, demoTab} from './tab';
 import {dragSortBook, dragSortPartListings} from './DragAndDrop';
-import {tableParts, tablePartListings, tableTutorialListings, tableTutorials} from './Tables';
+import {tableParts, tablePartListings, tableTutorialListings, tableTutorials} from './Tables/partPages';
 import {zIndexPartListings, zIndexParts} from './ZIndexDemo/partPages';
 
 export type Demo = {tab: Tabs; pageName: string; listed: Listing};

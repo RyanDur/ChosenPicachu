@@ -15,7 +15,7 @@ import {homeListing} from '@pages/Home';
 import {noRoomListing} from '@pages/NoRoom';
 import {practiceTabListings} from '@pages/Practice';
 import {recordListing} from '@pages/Record';
-import {tablePartListings, tableTutorialListings} from '@pages/Demos/Tables';
+import {tablePartListings, tableTutorialListings} from '@pages/Demos/Tables/partPages';
 import {usersListing} from '@pages/Users';
 import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/partPages';
 import {recordPage} from '@pages/Record/__test_support/recordPage';

@@ -1,4 +1,3 @@
-import {TablePart, tableParts} from '../partPages';
-import {useShownPart} from '../useShownPart';
+import {TablePart, tableParts, useShownPart} from '../partPages';
 
 export const useShownTablePart = (): TablePart => useShownPart().orElse(tableParts.inOrder[0]);

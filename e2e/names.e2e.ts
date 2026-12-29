@@ -9,8 +9,8 @@ import {gamesListing} from '../src/pages/Games/gamesListing';
 import {homeListing} from '../src/pages/Home/homeListing';
 import {practiceTabListings} from '../src/pages/Practice/practiceTabListings';
 import {recordListing} from '../src/pages/Record/recordListing';
-import {tablePartListings} from '../src/pages/Demos/Tables/tablePartListings';
-import {tableTutorialListings} from '../src/pages/Demos/Tables/tableTutorialListings';
+import {tablePartListings} from '../src/pages/Demos/Tables/partPages/tablePartListings';
+import {tableTutorialListings} from '../src/pages/Demos/Tables/partPages/tableTutorialListings';
 import {usersListing} from '../src/pages/Users/usersListing';
 import {zIndexPartListings} from '../src/pages/Demos/ZIndexDemo/partPages/zIndexPartListings';
 

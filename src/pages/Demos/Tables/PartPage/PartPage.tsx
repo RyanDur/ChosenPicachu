@@ -3,9 +3,7 @@ import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Dem
 import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Tabs, demoTab} from '@pages/Demos/tab';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
-import {TablePart, tableParts} from '../partPages';
-import {tablesBook} from '../tablesBook';
-import {tablesBookNeighbors} from '../tablesBookNeighbors';
+import {TablePart, tableParts, tablesBook, tablesBookNeighbors} from '../partPages';
 import {StillTablePart} from '../stillTablePart';
 import {LiveTablePart} from '../LiveTablePart';
 import {TablesStories} from '../recipe';
