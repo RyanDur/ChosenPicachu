@@ -2,7 +2,7 @@ import {useParams} from 'react-router';
 import {FC, useEffect} from 'react';
 import {maybe, nothing} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {useArtPiece} from '@pages/Gallery/ArtPiece/Context';
+import {useArtPiece} from '@pages/Gallery/ArtPiece/easel';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/wall';
 import {opening} from '@pages/Gallery/opening';
