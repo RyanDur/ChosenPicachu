@@ -206,7 +206,7 @@ const CssListing: FC = () => {
   </AnnotatedListing>;
 };
 
-const LineDrawingText: FC = () => {
+const LineDrawingSection: FC = () => {
   const {drawing} = useBuckets();
   return <section className="exhibit-telling">
     <p className="paragraph">An svg element is a drawing with its own coordinates. Its <code
@@ -286,7 +286,7 @@ export const ChartDrawingPart: FC = () => {
       <DrawnChartSection>
         <HandDrawnCharts>
           {chartKinds.match(builds, {
-            price: () => <LineDrawingText/>,
+            price: () => <LineDrawingSection/>,
             candles: () => <DrawnCandles/>,
             pressure: () => <DrawnPressure/>,
             pie: () => <DrawnPie/>
