@@ -215,12 +215,19 @@ test('a reader whose browser text is half again as large sees the last of the th
   await expect(list.last).toBeInViewport({ratio: 0.99});
 });
 
-test('a reader whose browser text is half again as large has nothing to scroll to sideways beside the sketch of the table on a small phone, and moves the sketch along with the arrow keys to its last measure', async ({page}) => {
+test('a reader whose browser text is half again as large has nothing to scroll to sideways beside the sketch of the table on a small phone', async ({page}) => {
+  await page.setViewportSize(smallPhone);
+  await page.goto('demos/tables/the-sketch/');
+  await siteFrame(page).hydrated();
+
+  expect(await scrolling.leftBeside(page)).toBe(0);
+});
+
+test('a reader whose browser text is half again as large moves the sketch of the table along with the arrow keys to its last measure on a small phone', async ({page}) => {
   const {sketch, sketchedMeasure} = tablesDemo(page);
   await page.setViewportSize(smallPhone);
   await page.goto('demos/tables/the-sketch/');
   await siteFrame(page).hydrated();
-  expect(await scrolling.leftBeside(page)).toBe(0);
   await sketchedMeasure('trades').scrollIntoViewIfNeeded();
   await expect(sketchedMeasure('change')).not.toBeInViewport();
 

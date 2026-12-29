@@ -47,22 +47,26 @@ test.describe('a reader on a phone held upright', {tag: '@iPhone'}, () => {
     await expect.poll(cinder.isOpen).toBe(true);
   });
 
-  test('sorts from the menu in the top layer and gives card one its z-index 9999, each from a finger that lands just off', async ({page}) => {
+  test('sorts from the menu in the top layer from a finger that lands just off its button, then its choice', async ({page}) => {
     await page.goto('demos/z-index/why-the-popover-wins/');
     await siteFrame(page).hydrated();
     const menu = topLayerExhibit(page);
 
-    await test.step('sorts from the menu', async () => {
-      await finger.tap(page, menu.sortBy);
-      await expect(menu.list).toBeVisible();
-      await finger.tap(page, menu.newest);
-      await expect(menu.list).toBeHidden();
-    });
+    await finger.tap(page, menu.sortBy);
+    await expect(menu.list).toBeVisible();
 
-    await test.step('gives card one its z-index', async () => {
-      await finger.tap(page, menu.nineThousandWords);
-      await expect(menu.nineThousand).toBeChecked();
-    });
+    await finger.tap(page, menu.newest);
+    await expect(menu.list).toBeHidden();
+  });
+
+  test('gives card one its z-index 9999 from a finger that lands just off the words', async ({page}) => {
+    await page.goto('demos/z-index/why-the-popover-wins/');
+    await siteFrame(page).hydrated();
+    const menu = topLayerExhibit(page);
+
+    await finger.tap(page, menu.nineThousandWords);
+
+    await expect(menu.nineThousand).toBeChecked();
   });
 
   test('raises a banner and closes it, each from a finger that lands just off', async ({page}) => {
