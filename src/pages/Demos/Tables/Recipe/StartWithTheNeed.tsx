@@ -7,7 +7,7 @@ import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import './StartWithTheNeed.css';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
 
-const keyboardPart = dragSortBook.keyboardReorder.address;
+const keyboardPart = dragSortBook.keyboardReorderPart.address;
 
 const needs: [string, string][] = [
   ['the numbers are old', 'The numbers have to stay current by themselves.'],

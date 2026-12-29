@@ -7,13 +7,13 @@ import {ThePart} from '../thePart';
 import {PartSection} from '../PartSection';
 import {PartFoot} from '../PartFoot';
 
-const {draggableItem} = dragSortBook;
+const {draggableItemPart} = dragSortBook;
 const part = {
-  heading: draggableItem.name,
+  heading: draggableItemPart.name,
   headingId: draggableItemHeadingId,
-  place: dragSortBook.placeOf(draggableItem),
-  previous: dragSortBook.previousOf(draggableItem),
-  next: dragSortBook.nextOf(draggableItem)
+  place: dragSortBook.placeOf(draggableItemPart),
+  previous: dragSortBook.previousOf(draggableItemPart),
+  next: dragSortBook.nextOf(draggableItemPart)
 };
 
 export const Room: FC = () =>
