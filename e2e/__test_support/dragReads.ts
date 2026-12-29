@@ -1,4 +1,7 @@
 import type {Locator} from '@playwright/test';
+import {slideClasses} from '../../src/pages/Demos/DragAndDrop/slideClasses';
+
+const holdsASlidingItem = `:has(.${slideClasses.first}, .${slideClasses.again})`;
 
 // a carry that runs past the edge of the view scrolls the page under the pointer, which no hand can do, and a finger's
 // tap lands below its target's center, where the view's edge or a stuck bar can be
@@ -22,6 +25,9 @@ const whatWasSaid = (report: Locator): Promise<unknown[]> => report.evaluate(() 
 const stillSliding = (items: Locator): Promise<number> =>
   items.evaluateAll(cards => cards.flatMap(card => card.getAnimations()).length);
 
+const itemsAtRest = (list: Locator): Promise<boolean> =>
+  list.evaluate((holder, sliding) => !holder.matches(sliding), holdsASlidingItem);
+
 // Safari on an iPhone drops a drag that carries nothing, and Playwright can't drag there
 const listenForTheDrop = (onThePage: Locator): Promise<void> => onThePage.evaluate(element => {
   Reflect.deleteProperty(globalThis, 'wordsDropped');
@@ -34,7 +40,7 @@ const wordsDropped = (onThePage: Locator): Promise<unknown> =>
   onThePage.evaluate(() => Reflect.get(globalThis, 'wordsDropped'));
 
 export const dragReads = {
-  centeredInView, selectedText, stillSliding,
+  centeredInView, selectedText, stillSliding, itemsAtRest,
   moveReport: {listenTo, whatWasSaid},
   drop: {listenFor: listenForTheDrop, wordsDropped}
 };
