@@ -29,15 +29,17 @@ for (const stage of tableWorlds.stages) {
       expect(await table.whatTheMoveReportSaid()).toEqual([]);
       expect(await table.announcedShare('lookback')).toBe(before);
       await hold.letGo();
+      await expect.poll(() => table.announcedShare('lookback')).toBeGreaterThan(before);
       const lookback = await table.announcedShare('lookback');
-      expect(lookback).toBeGreaterThan(before);
       await page.keyboard.press('Tab');
 
       await table.focusHandle('lookback');
+      const vwapBefore = await table.announcedShare('vwap');
       const another = await table.holdHandle('vwap');
       await another.carryTo(20);
       await another.letGo();
 
+      await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(vwapBefore);
       const vwap = await table.announcedShare('vwap');
       await expect.poll(table.whatTheMoveReportSaid)
         .toEqual([`lookback resized to ${lookback}%`, `vwap resized to ${vwap}%`]);
@@ -72,8 +74,8 @@ for (const stage of tableWorlds.stages) {
     await test.step('a resize whose finger is canceled stops following the pointer', async () => {
       const before = await table.announcedShare('sells');
       await table.fingerCanceledOnHandle('sells', 40);
+      await expect.poll(() => table.announcedShare('sells')).toBeGreaterThan(before);
       const atCancel = await table.announcedShare('sells');
-      expect(atCancel).not.toBe(before);
 
       await table.hoverAcrossHandle('sells', 60);
       await scrolling.twoFramesLater(page);
@@ -95,9 +97,11 @@ for (const stage of tableWorlds.stages) {
       await carried.carryHome();
       await carried.letGo();
       await table.focusHandle('vwap');
+      const before = await table.announcedShare('vwap');
       const {width, neighborWidth} = await table.drawnWidths('vwap', 'change');
       await page.keyboard.press('ArrowRight');
 
+      await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(before);
       const share = await table.announcedShare('vwap');
       await expect.poll(table.whatTheMoveReportSaid).toEqual([`vwap resized to ${share}%`]);
       await expect.poll(() => table.drawnWidth('vwap')).toBeGreaterThan(width);
