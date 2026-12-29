@@ -2,8 +2,8 @@ import {failure, has, Maybe, maybe, not, nothing, Result, some} from '@ryandur/s
 import {ids} from '@components';
 import {store} from '@components/store';
 import {storageNews, type Page} from '@page/pageWindow';
+import {StorageRefusal} from '@transport';
 import {game} from '../model';
-import {StorageRefusal} from '../storageRefusal';
 import {KeptGame, keptGames, PlayedGame, Shelf} from './keptGames';
 import {ShelfChange, shelfChange} from './shelfChange';
 

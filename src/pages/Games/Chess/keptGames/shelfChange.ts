@@ -1,6 +1,6 @@
 import {actions} from '@components/store';
 import {Result} from '@ryandur/sand';
-import {StorageRefusal} from '../storageRefusal';
+import {StorageRefusal} from '@transport';
 import {Shelf} from './keptGames';
 
 export type ShelfChange = {readonly type: 'found'; readonly shelf: Result<Shelf, StorageRefusal>};
