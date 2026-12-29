@@ -14,7 +14,7 @@ const settlesWithinRounding = async (measure: () => Promise<number>): Promise<vo
 
 test('an open part of the measured checkbox build still shows all its text after the window narrows, for a reader who asks for less motion', {tag: '@desktop'}, async ({page}) => {
   await accordions.tab(page).goToMeasured('the measured checkbox build');
-  const part = accordions.tab(page).firstMeasuredPart;
+  const part = await accordions.tab(page).tallestMeasuredPart();
   await part.openByKeyboard();
   await settlesWithinRounding(() => textBelowItsFold(part));
 
@@ -26,7 +26,7 @@ test('an open part of the measured checkbox build still shows all its text after
 test('a part of the measured checkbox build closed and at once opened again still shows all its text after the window narrows, and hides it once closed', {tag: '@desktop'}, async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await accordions.tab(page).goToMeasured('the measured checkbox build');
-  const part = accordions.tab(page).firstMeasuredPart;
+  const part = await accordions.tab(page).tallestMeasuredPart();
   await part.openByKeyboard();
   await settlesWithinRounding(() => textBelowItsFold(part));
 
@@ -47,7 +47,7 @@ test('a part of the measured checkbox build closed and at once opened again stil
 test('a part of the measured checkbox build opened and at once switched to Static still shows all its text after the window narrows', {tag: '@desktop'}, async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await accordions.tab(page).goToMeasured('the measured checkbox build');
-  const part = accordions.tab(page).firstMeasuredPart;
+  const part = await accordions.tab(page).tallestMeasuredPart();
 
   await part.openByKeyboard();
   await pillSwitch(page, 'fold motion').choose('Static');
@@ -82,7 +82,7 @@ const pressesNeverReachTheScript = (): void => ['click', 'change'].forEach(press
 test('with its script never hearing the press, a part of the measured checkbox build still opens and closes', async ({page}) => {
   await page.addInitScript(pressesNeverReachTheScript);
   await accordions.tab(page).goToMeasured('the measured checkbox build');
-  const part = accordions.tab(page).firstMeasuredPart;
+  const part = accordions.tab(page).partOf('the measured checkbox build', 0);
 
   await part.open();
   await foldText.showsIn(part);
