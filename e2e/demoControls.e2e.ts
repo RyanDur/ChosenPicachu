@@ -37,21 +37,26 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
 });
 
 test.describe('a reader on a phone held sideways', {tag: '@phoneSideways'}, () => {
-  test('clears the search on a piece\'s page and runs another, each from a finger that lands just off its button', async ({page}) => {
+  test('runs a search on a piece\'s page from a finger that lands just off its button', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('gallery/O9138?gallery-tab=vam');
+    await siteFrame(page).hydrated();
+
+    await gallery.searchField.fill('flowers');
+    await finger.tap(page, gallery.submitSearch);
+
+    await expect(page).toHaveURL(/gallery-search=flowers/);
+  });
+
+  test('clears the search on a piece\'s page from a finger that lands just off its button', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
     await page.goto('gallery/O9138?gallery-tab=vam&gallery-search=lilies');
     await siteFrame(page).hydrated();
 
-    await test.step('clears the search', async () => {
-      await finger.tap(page, gallery.resetSearch);
-      await expect(page).not.toHaveURL(/gallery-search=/);
-    });
+    await finger.tap(page, gallery.resetSearch);
 
-    await test.step('runs a search', async () => {
-      await gallery.searchField.fill('flowers');
-      await finger.tap(page, gallery.submitSearch);
-      await expect(page).toHaveURL(/gallery-search=flowers/);
-    });
+    await expect(page).not.toHaveURL(/gallery-search=/);
   });
 });

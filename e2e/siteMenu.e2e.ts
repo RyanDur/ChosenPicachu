@@ -2,24 +2,28 @@ import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {devices, hydration, scrolling, siteFrame, tabsTo} from './__test_support';
 
-test('Escape closes the site menu, and so does a tap outside it', {tag: '@iPhone'}, async ({page}) => {
+test('Escape closes the site menu', {tag: '@iPhone'}, async ({page}) => {
   const site = siteFrame(page);
   await page.goto('');
   await site.hydrated();
+  await site.menu.tap();
+  await expect(site.nav).toBeVisible();
 
-  await test.step('Escape', async () => {
-    await site.menu.tap();
-    await expect(site.nav).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(site.nav).toBeHidden();
-  });
+  await page.keyboard.press('Escape');
 
-  await test.step('a tap outside', async () => {
-    await site.menu.tap();
-    await expect(site.nav).toBeVisible();
-    await page.touchscreen.tap(10, 10);
-    await expect(site.nav).toBeHidden();
-  });
+  await expect(site.nav).toBeHidden();
+});
+
+test('a tap outside the site menu closes it', {tag: '@iPhone'}, async ({page}) => {
+  const site = siteFrame(page);
+  await page.goto('');
+  await site.hydrated();
+  await site.menu.tap();
+  await expect(site.nav).toBeVisible();
+
+  await page.touchscreen.tap(10, 10);
+
+  await expect(site.nav).toBeHidden();
 });
 
 test('before its script runs, a phone\'s page shows Menu and keeps the site\'s pages out of sight', {tag: ['@iPhone', '@serverRendered']}, async ({page}) => {
