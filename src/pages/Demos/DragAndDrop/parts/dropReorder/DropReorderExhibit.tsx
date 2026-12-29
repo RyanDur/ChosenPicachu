@@ -8,7 +8,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../../dragSortBook';
 import {ThreeItemsFigure} from '../ThreeItemsFigure';
 import {ThreeItemsProvider} from '../threeItemsKept';
-import {ThreeItemsBehavior} from '../threeItemsBehavior';
+import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {Told} from '../told';
 import {KeyboardNote} from '../KeyboardNote';
@@ -108,9 +108,9 @@ export const DropReorderExhibit: FC = () => {
         <legend className="drawn-legend">The drop</legend>
         <PillGlider name="the-drop" choices={choices} chosen={outcome} onChosen={choose}/>
       </fieldset>
-      <ThreeItemsBehavior.Provider value={behaviors[outcome]}>
+      <ThreeItemsBehaviorContext.Provider value={behaviors[outcome]}>
         <ThreeItemsProvider><ThreeItemsFigure/></ThreeItemsProvider>
-      </ThreeItemsBehavior.Provider>
+      </ThreeItemsBehaviorContext.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[outcome]} saysWritten/>
       <WorkingCode paths={[dragSortPath]}/>

@@ -1,14 +1,14 @@
-import {FC, PropsWithChildren, useCallback, useContext, useEffect, useEffectEvent, useLayoutEffect, useReducer} from 'react';
+import {FC, PropsWithChildren, useCallback, useEffect, useEffectEvent, useLayoutEffect, useReducer} from 'react';
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useEnvironment} from '@environment';
 import {usePage} from '@page/thePage';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {tableFrameState} from './tableFrameState';
-import {TableFrameSource} from '../tableFrameSource';
+import {useFrameSource} from '../useFrameSource';
 import {TableFrameChange, tableFrameChange} from './tableFrameChange';
-import {useFramedTableTold} from '../useFramedTableTold';
-import {FrameStood} from '../frameStood';
+import {useFrameHeard} from '../useFrameHeard';
+import {FrameReadinessContext} from '../frameReadinessContext';
 import {frameHeardChange} from '../frameHeardChange';
 import {toldByTheTable} from '../../toldByTheTable';
 import {rowsToldMessage} from '../../rowsToldMessage';
@@ -51,8 +51,8 @@ const measured = (body: HTMLElement, dispatch: (change: TableFrameChange) => voi
 
 export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const chosenForTheTable = useChosenForTheTable();
-  const dispatchHeard = useFramedTableTold().dispatch;
-  const {title, assembled, movesColumns, movesRows, ordersRows, resizesColumns} = useContext(TableFrameSource);
+  const dispatchHeard = useFrameHeard().dispatch;
+  const {title, assembled, movesColumns, movesRows, ordersRows, resizesColumns} = useFrameSource();
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
   const [{frameMarkup, frame, body, height, waitingForTheFrame}, dispatch] =
@@ -156,6 +156,6 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
         measured(frameBody, dispatch);
       })}
       srcDoc={frameMarkup}/>}
-    <FrameStood value={stood}>{children}</FrameStood>
+    <FrameReadinessContext value={stood}>{children}</FrameReadinessContext>
   </>;
 };

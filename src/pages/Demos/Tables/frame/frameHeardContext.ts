@@ -2,9 +2,9 @@ import {createContext} from 'react';
 import {FrameHeard, frameHeard} from './frameHeard';
 import {FrameHeardChange} from './frameHeardChange';
 
-export type FramedTableTold = {
+export type HeldFrameHeard = {
   readonly heard: FrameHeard;
   readonly dispatch: (change: FrameHeardChange) => void;
 };
 
-export const FramedTableTold = createContext<FramedTableTold>({heard: frameHeard.initial, dispatch: () => undefined});
+export const FrameHeardContext = createContext<HeldFrameHeard>({heard: frameHeard.initial, dispatch: () => undefined});

@@ -42,7 +42,7 @@ import readerChoicesContextPath from '../readerChoicesContext.ts?path';
 import chosenStillTablePath from '../ChosenStillTable.tsx?path';
 import tableFramePath from '../frame/TableFrame/TableFrame.tsx?path';
 import stillFramePath from '../builds/StillTable/vanilla/stillFrame.ts?path';
-import tableSnapshotPath from '../builds/StillTable/tableSnapshot.ts?path';
+import tableSnapshotContextPath from '../builds/StillTable/tableSnapshotContext.ts?path';
 import snapshotHookSource from '../StillTableBuild/useMarketSnapshot.ts?sample';
 import recentTradesSource from '@components/market/recentTrades.ts?sample';
 import tradeTotalsSource from '@components/market/tradeTotals.ts?sample';
@@ -345,7 +345,7 @@ const workingCode: Record<World, readonly string[]> = {
     numberSaidMessagePath, frameNumberProviderSource.path, usePressedNumberPath, ...numberNoteCode, marketRefusalPath,
     shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
     chosenStillTablePath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
-    readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, tableRoomCss.path,
+    readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotContextPath, stillCss.path, tableRoomCss.path,
     tableSizingCssPath, surfaceCss.path]
 };
 

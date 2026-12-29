@@ -3,7 +3,7 @@ import {MemoryRouter} from 'react-router';
 import {render} from '@testing-library/react';
 import {Lookback} from '@components/market';
 import {measuresFor} from '../__test_support/measures';
-import {TableSnapshot, StillTable} from '..';
+import {TableSnapshotContext, StillTable} from '..';
 import {stillTable} from '../__test_support/stillTable';
 import stillHtml from '../vanilla/still-table.html?raw';
 import {tableShape} from '../../../frame/__test_support';
@@ -13,7 +13,7 @@ const lookbacks = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hou
 const rows = [12, 58, 171, 702, 4118].map((trades, at) => measuresFor(keys[at], lookbacks[at], trades));
 
 const FilledTable: FC = () =>
-  <TableSnapshot value={{rows, busy: false, refused: false}}><StillTable/></TableSnapshot>;
+  <TableSnapshotContext value={{rows, busy: false, refused: false}}><StillTable/></TableSnapshotContext>;
 
 describe('the still table', () => {
   test('heads each column with its measure', () => {

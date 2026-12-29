@@ -1,9 +1,9 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {useControls} from '../useControls';
-import {FrameHeard, frameHeard, useFramedTableTold} from './frame';
+import {FrameHeard, frameHeard, useFrameHeard} from './frame';
 
 export const useStoodFrame = (): Maybe<FrameHeard> => {
   const {world} = useControls();
-  const {heard} = useFramedTableTold();
+  const {heard} = useFrameHeard();
   return world === 'vanilla' && frameHeard.hasStood(heard) ? some(heard) : nothing();
 };

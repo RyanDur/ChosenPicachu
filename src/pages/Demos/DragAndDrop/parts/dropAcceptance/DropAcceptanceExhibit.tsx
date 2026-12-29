@@ -7,7 +7,7 @@ import {DemoTopics} from '@pages/Demos';
 import {KeyboardNote} from '../KeyboardNote';
 import {ThreeItemsFigure} from '../ThreeItemsFigure';
 import {ThreeItemsProvider} from '../threeItemsKept';
-import {ThreeItemsBehavior} from '../threeItemsBehavior';
+import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {Told} from '../told';
 import dropTargetPath from '../../items/dropTarget.ts?path';
@@ -69,9 +69,9 @@ export const DropAcceptanceExhibit: FC = () => {
         <legend className="drawn-legend">The items</legend>
         <PillGlider name="the-items" choices={choices} chosen={acceptance} onChosen={choose}/>
       </fieldset>
-      <ThreeItemsBehavior.Provider value={behaviors[acceptance]}>
+      <ThreeItemsBehaviorContext.Provider value={behaviors[acceptance]}>
         <ThreeItemsProvider><ThreeItemsFigure/></ThreeItemsProvider>
-      </ThreeItemsBehavior.Provider>
+      </ThreeItemsBehaviorContext.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[acceptance]} saysWritten/>
       <WorkingCode paths={[dropTargetPath, sortableListPath]}/>

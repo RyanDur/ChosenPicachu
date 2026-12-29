@@ -4,7 +4,7 @@ import {useControls} from '../useControls';
 import {worldBuild} from './world';
 import {OrderedRowsTable} from './builds/OrderedRowsTable';
 import {orderedRowsFrame} from './builds/OrderedRowsTable/vanilla';
-import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';
+import {ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate} from './frame';
 import {TableFrame} from './frame/TableFrame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
@@ -23,14 +23,14 @@ export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   return <>
     {worldBuild.of(useControls().world, {
       react: () => <OrderedRowsTable>{children}</OrderedRowsTable>,
-      vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={orderedRowsFrame}>
+      vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={orderedRowsFrame}>
         <FrameHeardProvider>
           <TableFrame>
             <PendingFrameGate><OrderedRowsTable>{children}</OrderedRowsTable></PendingFrameGate>
             <ReadyFrameGate>{children}</ReadyFrameGate>
           </TableFrame>
         </FrameHeardProvider>
-      </TableFrameSource></ReaderChoicesContext>
+      </FrameSourceContext></ReaderChoicesContext>
     })}
     <Explainer>
       The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per

@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {Snapshot, TableSnapshot} from './tableSnapshot';
+import {TableSnapshot, TableSnapshotContext} from './tableSnapshotContext';
 
-export const useTableSnapshot = (): Snapshot => useContext(TableSnapshot);
+export const useTableSnapshot = (): TableSnapshot => useContext(TableSnapshotContext);

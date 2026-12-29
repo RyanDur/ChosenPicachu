@@ -1,6 +1,6 @@
 import {Lookback, Measures, tradeTotals} from '@components/market';
 import {NumbersShown} from '../../../readerSettings';
-import {Snapshot} from './tableSnapshot';
+import {TableSnapshot} from './tableSnapshotContext';
 
 type FixedSet = Exclude<NumbersShown, 'market'>;
 
@@ -59,7 +59,7 @@ const named: Readonly<Record<NumbersShown, string>> = {
   'set-3': 'set 3 of 3'
 };
 
-const shown = (numbers: NumbersShown, market: Snapshot): Snapshot =>
+const shown = (numbers: NumbersShown, market: TableSnapshot): TableSnapshot =>
   numbers === 'market' ? market : {rows: rowsOf(written[numbers]), busy: false, refused: false};
 
 export const numberSets = {after, named, shown};

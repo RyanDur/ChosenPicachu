@@ -12,4 +12,4 @@ export type FrameSource = {
   resizesColumns: boolean;
 };
 
-export const TableFrameSource = createContext<FrameSource>(noTableGiven);
+export const FrameSourceContext = createContext<FrameSource>(noTableGiven);

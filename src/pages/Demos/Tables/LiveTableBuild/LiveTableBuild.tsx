@@ -1,9 +1,9 @@
 import {FC} from 'react';
 import {useControls} from '../../useControls';
 import {LiveTable} from '../builds/LiveTable';
-import {TableSnapshot} from '../builds/StillTable';
+import {TableSnapshotContext} from '../builds/StillTable';
 import {liveTableFrame} from '../builds/LiveTable/vanilla';
-import {FrameHeardProvider, TableFrameSource, PendingFrameGate} from '../frame';
+import {FrameHeardProvider, FrameSourceContext, PendingFrameGate} from '../frame';
 import {TableFrame} from '../frame/TableFrame';
 import {TradePath} from '../recipe/TradePath';
 import {worldBuild} from '../world';
@@ -16,9 +16,9 @@ import {useLiveSnapshot} from './useLiveSnapshot';
 const theTableIsMarked = 'a number the newest trade raised is green, and one it lowered is orange';
 
 const ReactLiveTable: FC = () =>
-  <TableSnapshot value={useLiveSnapshot()}>
+  <TableSnapshotContext value={useLiveSnapshot()}>
     <LiveTable/>
-  </TableSnapshot>;
+  </TableSnapshotContext>;
 
 export const LiveTableBuild: FC = () => worldBuild.of(useControls().world, {
   react: () => <StoreTradesProvider>
@@ -28,7 +28,7 @@ export const LiveTableBuild: FC = () => worldBuild.of(useControls().world, {
     </TableFigure>
     <TradesHeldCount/>
   </StoreTradesProvider>,
-  vanilla: () => <TableFrameSource value={liveTableFrame}>
+  vanilla: () => <FrameSourceContext value={liveTableFrame}>
     <FrameHeardProvider>
       <FrameTradesProvider>
         <TradePath/>
@@ -38,5 +38,5 @@ export const LiveTableBuild: FC = () => worldBuild.of(useControls().world, {
         <TradesHeldCount/>
       </FrameTradesProvider>
     </FrameHeardProvider>
-  </TableFrameSource>
+  </FrameSourceContext>
 });
