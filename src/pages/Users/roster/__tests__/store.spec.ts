@@ -1,4 +1,4 @@
-import {usersApi} from '../server/usersApi';
+import {usersApi} from '../../server/usersApi';
 import {
   setupUserAddedResponse,
   setupUserRemovedResponse,
@@ -13,7 +13,7 @@ import {usersActions} from '../usersActions';
 import {usersSelectors} from '../usersSelectors';
 import {usersStore} from '../usersStore';
 import {arrangements} from '@components/DragSortableTable/model';
-import {User} from '../profile';
+import {User} from '../../profile';
 
 describe('the users store', () => {
   const [first, second, third] = someUsers;

@@ -7,10 +7,7 @@ import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
 import {DragSortable, useDragSortable} from '@components/DragSortableTable/Context';
 import {ResizeHandle} from '@components/DragSortableTable/resizing';
-import {useUsersDispatch} from '../useUsersDispatch';
-import {useUsersSelector} from '../useUsersSelector';
-import {usersSelectors} from '../usersSelectors';
-import {userColumns} from '../columns';
+import {useUsersDispatch, useUsersSelector, usersSelectors, userColumns} from '../roster';
 import {arrangements, tableReports, tableReads} from '@components/DragSortableTable/model';
 import {profile} from '../profile';
 

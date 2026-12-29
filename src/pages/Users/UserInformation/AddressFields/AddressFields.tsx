@@ -4,7 +4,7 @@ import {classes, PropsWithClassName} from '@components';
 import {stateAbbreviations} from './states';
 import {AddressName} from '../draftActions';
 import {useAddressDraft} from '../useAddressDraft';
-import {useOpened} from '../../useOpened';
+import {useOpened} from '../../roster';
 import {not} from '@ryandur/sand';
 import './AddressFields.css';
 
