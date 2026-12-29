@@ -158,6 +158,9 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
       # GitHub can answer deploy-pages with an empty list just after the wait has read the artifact in it
+      - name: Give the list time to catch up
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
       - name: Deploy again where the first try failed
         id: again
         if: steps.deployment.outcome == 'failure'
