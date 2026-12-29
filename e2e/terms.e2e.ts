@@ -1,6 +1,6 @@
 import {Locator, Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {pressTab, terms} from './__test_support';
+import {market, pressTab, terms} from './__test_support';
 
 const aTapShows = async ({word, definition}: {word: Locator; definition: Locator}): Promise<void> => {
   await word.tap();
@@ -74,6 +74,23 @@ test.describe('opening a definition', {tag: '@desktop'}, () => {
 
     await page.mouse.move(0, 0);
     await expect(definition).toBeHidden();
+  });
+
+  test('a term stays under a resting mouse as trades arrive, and its definition shows when the reader clicks there', {tag: '@webkit'}, async ({page}) => {
+    const live = market(page);
+    const trades = await live.sendsTradesWhenTold();
+    await page.goto('demos/tables/the-live-table-and-the-store/');
+    const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
+    await word.hover();
+
+    await trades.arrive(3);
+    await expect(live.heldThisHour(3)).toBeAttached();
+    await trades.arrive(1);
+    await expect(live.heldThisHour(4)).toBeAttached();
+    await page.mouse.down();
+    await page.mouse.up();
+
+    await expect(definition).toBeVisible();
   });
 
   test('a click on a term the mouse has just reached, then Escape, leaves its definition closed', async ({page}) => {
