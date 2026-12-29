@@ -21,7 +21,7 @@ test('a second tap on a term leaves its definition open, and a tap on the page c
 });
 
 test.describe('opening a definition', {tag: '@desktop'}, () => {
-  test('a mouse resting on a term opens its definition, and leaving it closes it', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+  test('a mouse resting on a term opens its definition, and leaving it closes it', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
     const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
 

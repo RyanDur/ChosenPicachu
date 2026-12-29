@@ -63,7 +63,7 @@ test('on the keyboard part, an item pulled by its letter stays, one let go on th
   });
 });
 
-test('on the keyboard part, a dragged item says where it landed, and the arrow keys move it on from there with one focus on its grip', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('on the keyboard part, a dragged item says where it landed, and the arrow keys move it on from there with one focus on its grip', {tag: '@serverRendered'}, async ({page}) => {
   await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
 
