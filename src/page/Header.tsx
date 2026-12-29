@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
-import {useNamingThePage} from '@pageName';
+import {usePageNaming} from '@pageName';
 
 export type Listing = {readonly title: string; readonly description: string};
 
@@ -10,7 +10,7 @@ type Props = {
 };
 
 export const Header: FC<PropsWithChildren<Props>> = ({pageName, heading, listed, children}) => {
-  useNamingThePage(pageName);
+  usePageNaming(pageName);
   return <>
     <title>{listed.title}</title>
     <meta name="description" content={listed.description}/>
