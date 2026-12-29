@@ -11,6 +11,7 @@ const option = (holder: HTMLElement, name: string): HTMLElement => within(holder
 
 export const accordionsTab = {
   choice,
+  choiceOffered: (dial: string): HTMLElement | null => screen.queryByRole('group', {name: dial}),
   choiceIn: (holder: HTMLElement, dial: string): HTMLElement => within(holder).getByRole('group', {name: dial}),
   choiceRow: async (dial: string): Promise<HTMLElement> => {
     await choice(dial);
@@ -19,6 +20,7 @@ export const accordionsTab = {
   },
   option,
   choose: async (dial: string, name: string): Promise<void> => userEvent.click(option(await choice(dial), name)),
+  timesNamed: (row: HTMLElement, dial: string): number => within(row).getAllByText(dial, {exact: true}).length,
   readingIn: (row: HTMLElement): HTMLElement => within(row).getByRole('status'),
   openFold: (fold: HTMLElement): Promise<void> => userEvent.click(within(fold).getByText(computeAccessibleName(fold))),
   openFirstFoldIn: async (part: HTMLElement, name: string): Promise<HTMLElement> => {

@@ -52,6 +52,13 @@ describe('the accordions tab', () => {
     expect(accordionsTab.option(types, 'Inclusive')).toBeChecked();
   });
 
+  test('should offer no fold motion, which its accordion would not follow', async () => {
+    render(<TestApp at={demosAt('accordions')}/>);
+
+    await accordionsTab.choice('fold type');
+
+    expect(accordionsTab.choiceOffered('fold motion')).not.toBeInTheDocument();
+  });
 });
 
 describe('the fold type in the exhibit’s foot', () => {
@@ -65,6 +72,22 @@ describe('the fold type in the exhibit’s foot', () => {
     await accordionsTab.choose('fold type', 'Inclusive');
 
     expect(accordionsTab.readingIn(row)).toHaveTextContent('Opening one fold leaves the others as they are.');
+  });
+
+  test('should have its name written once in its row', async () => {
+    render(<TestApp at={demosAt('accordions')}/>);
+
+    const row = await accordionsTab.choiceRow('fold type');
+
+    expect(accordionsTab.timesNamed(row, 'fold type')).toBe(1);
+  });
+
+  test('should hold its pills before its reading, so a screen reader meets the choice first', async () => {
+    render(<TestApp at={demosAt('accordions')}/>);
+
+    const row = await accordionsTab.choiceRow('fold type');
+
+    expect(outOfReadingOrder([accordionsTab.choiceIn(row, 'fold type'), accordionsTab.readingIn(row)])).toEqual([]);
   });
 
   test('should sit in the exhibit, after its folds', async () => {

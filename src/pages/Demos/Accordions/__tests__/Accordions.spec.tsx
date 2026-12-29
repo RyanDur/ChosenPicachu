@@ -22,6 +22,25 @@ describe('the accordion using checkboxes', () => {
     expect(accordion.articles()).toHaveLength(0);
     expect(accordion.items()).toHaveLength(folds.length);
   });
+
+  test('should keep the first fold’s box checked when a reader presses a second bar', async () => {
+    render(<InclusiveAccordion folds={folds}/>);
+
+    await accordion.press('Alpha');
+    await accordion.press('Beta');
+
+    expect(accordion.control('Alpha')).toBeChecked();
+    expect(accordion.control('Beta')).toBeChecked();
+  });
+
+  test('should uncheck a fold’s box when a reader presses its bar again', async () => {
+    render(<InclusiveAccordion folds={folds}/>);
+    await accordion.press('Alpha');
+
+    await accordion.press('Alpha');
+
+    expect(accordion.control('Alpha')).not.toBeChecked();
+  });
 });
 
 describe('the accordion using a radio group', () => {
@@ -38,6 +57,87 @@ describe('the accordion using a radio group', () => {
 
     expect(accordion.articles()).toHaveLength(0);
     expect(accordion.items()).toHaveLength(folds.length + 1);
+  });
+
+  test('should start on the Close bar, with no fold’s radio checked', () => {
+    render(<ExclusiveAccordion folds={folds}/>);
+
+    expect(accordion.control('Close')).toBeChecked();
+    expect(accordion.control('Alpha')).not.toBeChecked();
+  });
+
+  test('should uncheck the first fold’s radio when a reader presses a second bar', async () => {
+    render(<ExclusiveAccordion folds={folds}/>);
+    await accordion.press('Alpha');
+
+    await accordion.press('Beta');
+
+    expect(accordion.control('Beta')).toBeChecked();
+    expect(accordion.control('Alpha')).not.toBeChecked();
+  });
+
+  test('should uncheck the open fold’s radio when a reader presses the Close bar', async () => {
+    render(<ExclusiveAccordion folds={folds}/>);
+    await accordion.press('Alpha');
+
+    await accordion.press('Close');
+
+    expect(accordion.control('Close')).toBeChecked();
+    expect(accordion.control('Alpha')).not.toBeChecked();
+  });
+});
+
+describe('the measured accordion using checkboxes', () => {
+  const accordion = accordionFolds('checkbox');
+
+  test('should keep the first fold’s box checked when a reader presses a second bar', async () => {
+    render(<InclusiveMeasuredAccordion folds={folds}/>);
+
+    await accordion.press('Alpha');
+    await accordion.press('Beta');
+
+    expect(accordion.control('Alpha')).toBeChecked();
+    expect(accordion.control('Beta')).toBeChecked();
+  });
+
+  test('should uncheck a fold’s box when a reader presses its bar again', async () => {
+    render(<InclusiveMeasuredAccordion folds={folds}/>);
+    await accordion.press('Alpha');
+
+    await accordion.press('Alpha');
+
+    expect(accordion.control('Alpha')).not.toBeChecked();
+  });
+});
+
+describe('the measured accordion using a radio group', () => {
+  const accordion = accordionFolds('radio');
+
+  test('should start on the Close bar, with no fold’s radio checked', () => {
+    render(<ExclusiveMeasuredAccordion folds={folds}/>);
+
+    expect(accordion.control('Close')).toBeChecked();
+    expect(accordion.control('Alpha')).not.toBeChecked();
+  });
+
+  test('should uncheck the first fold’s radio when a reader presses a second bar', async () => {
+    render(<ExclusiveMeasuredAccordion folds={folds}/>);
+    await accordion.press('Alpha');
+
+    await accordion.press('Beta');
+
+    expect(accordion.control('Beta')).toBeChecked();
+    expect(accordion.control('Alpha')).not.toBeChecked();
+  });
+
+  test('should uncheck the open fold’s radio when a reader presses the Close bar', async () => {
+    render(<ExclusiveMeasuredAccordion folds={folds}/>);
+    await accordion.press('Alpha');
+
+    await accordion.press('Close');
+
+    expect(accordion.control('Close')).toBeChecked();
+    expect(accordion.control('Alpha')).not.toBeChecked();
   });
 });
 
