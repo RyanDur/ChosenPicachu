@@ -1,8 +1,8 @@
 import {FC} from 'react';
-import {useStillGame} from '../../game/stillGame';
-import {copyings, useCopying} from '../copying';
-import {gameSetUp} from '../../gameSetUp';
-import {removals, useRemoval} from '../removal';
+import {useStillGame} from '../../../game/stillGame';
+import {copyings, useCopying} from '../../copying';
+import {gameSetUp} from '../../../gameSetUp';
+import {removals, useRemoval} from '../../removal';
 import './RemovalQuestion.css';
 
 export const RemovalQuestion: FC = () => {
