@@ -1,4 +1,4 @@
-import {aUser} from '@pages/Users/__test_support';
+import {aUser} from '@components/roster/__test_support';
 import {draftActions} from '../draftActions';
 import {drafts} from '../drafts';
 

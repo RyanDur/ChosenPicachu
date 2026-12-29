@@ -2,7 +2,6 @@ import {FC, ReactNode, useReducer} from 'react';
 import {FancyDateInput, FancyInput, FancyTextarea} from '../fancyFields';
 import {classes, PropsWithClassName, useHydration} from '@components';
 import {unions} from '@components/unions';
-import {User} from '../profile';
 import {draftActions, drafts, DraftContext} from './draft';
 import {AddressFields} from './AddressFields';
 import {avatars} from './avatars';
@@ -10,7 +9,7 @@ import {CarriedLink} from '@navigation/carriedLink';
 import {isValid, parse} from 'date-fns';
 import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {Opened, openings} from '../openings';
-import {useUsersDispatch, usersActions, useUsersSelector, usersSelectors} from '../roster';
+import {User, useUsersDispatch, usersActions, useUsersSelector, usersSelectors} from '@components/roster';
 import {useOpened} from '../useOpened';
 import './UserInformation.css';
 

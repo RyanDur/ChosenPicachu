@@ -1,4 +1,4 @@
-import {Address, NewUser, User} from '../../profile';
+import {Address, NewUser, User} from '@components/roster';
 import {maybe} from '@ryandur/sand';
 import {reducers} from '@components/store';
 import {AddressName, DraftAction} from './draftActions';

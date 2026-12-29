@@ -1,6 +1,6 @@
 import {ReactElement} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {User} from '../profile';
+import {User} from './profile';
 import {usersSelectors} from './usersSelectors';
 import {useUsersSelector} from './useUsersSelector';
 

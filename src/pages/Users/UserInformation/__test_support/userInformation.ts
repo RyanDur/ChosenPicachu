@@ -1,6 +1,6 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {Address, NewUser, User} from '../../profile';
+import {Address, NewUser, User} from '@components/roster';
 import {format} from 'date-fns';
 import {has, not} from '@ryandur/sand';
 

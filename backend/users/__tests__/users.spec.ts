@@ -1,4 +1,4 @@
-import {User} from '@pages/Users/profile';
+import {User} from '@components/roster/profile';
 import {maybe, not} from '@ryandur/sand';
 import {createPerson, createUser} from '../core';
 import {api, respond} from '../respond';

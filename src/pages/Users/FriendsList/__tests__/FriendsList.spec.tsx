@@ -1,8 +1,8 @@
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
-import {profile, User} from '../../profile';
-import {aUser, setupUsersResponse, setupUserUpdatedResponse, userUpdatePending} from '@pages/Users/__test_support';
+import {profile, User} from '@components/roster';
+import {aUser, setupUsersResponse, setupUserUpdatedResponse, userUpdatePending} from '@components/roster/__test_support';
 import {usersTable} from '@pages/Users/UsersTable/__test_support';
 import {friendsList} from '../__test_support';
 

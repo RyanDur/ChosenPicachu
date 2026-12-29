@@ -6,8 +6,8 @@ import {tabbing} from '@__test_support/tabbing';
 import {UserInformation} from '../index';
 import {LiveRoster} from '../../LiveRoster';
 import {userInformation} from '../__test_support';
-import {setupUsersResponse, userAddsHeard, userAddsHeld} from '@pages/Users/__test_support';
-import {Address, NewUser} from '../../profile';
+import {setupUsersResponse, userAddsHeard, userAddsHeld} from '@components/roster/__test_support';
+import {Address, NewUser} from '@components/roster';
 
 const added = (): {form: ReactNode; adds: () => readonly unknown[]} => {
   setupUsersResponse([]);

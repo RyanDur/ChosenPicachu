@@ -1,3 +1,4 @@
+export {type Address, type NewUser, type User, profile} from './profile';
 export {type Membership, memberships} from './memberships';
 export {userColumns} from './columns';
 export {usersActions} from './usersActions';

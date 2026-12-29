@@ -1,6 +1,6 @@
 import {actions} from '@components/store';
 import {ArrangementAction} from '@components/DragSortableTable/model';
-import {NewUser, User, UserEdit} from '../profile';
+import {NewUser, User, UserEdit} from './profile';
 
 export type UsersAction =
   | ArrangementAction
