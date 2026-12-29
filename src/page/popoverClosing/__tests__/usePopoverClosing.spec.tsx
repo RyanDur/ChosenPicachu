@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
-import {ClosingPopovers, closingPopovers} from '../__test_support/closingPopover';
+import {ClosingPopovers, closingPopovers} from '../__test_support/closingPopovers';
 
 describe('a popover that closes on Back and past a phone', () => {
   test('should close on Back while it is open', async () => {
