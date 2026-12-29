@@ -4,8 +4,7 @@ import {classes} from '@components';
 import {pieces, squares} from '@components/chess';
 import {useStillGame} from '../game/stillGame';
 import {movesCounted} from '../movesCounted';
-import {pieceLook} from '../pieceLook';
-import {squareWood} from '../squareWood';
+import {pieceLook, squareWood} from '../boardLook';
 import './BoardDiagram.css';
 
 const boardSaid = (movesPlayed: number): string =>

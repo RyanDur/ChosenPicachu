@@ -3,7 +3,7 @@ import {unions} from '@components/unions';
 import {Ending, endings, pieces, Players, Reading, Side, Voice} from '@components/chess';
 import {Opponent, Opponents} from '@components/lichess';
 import {GameKind} from './keptGames';
-import {turnedBoard} from './turnedBoard';
+import {turnedBoard} from './boardLook';
 
 type Seated = {readonly side: Side; readonly name: string; readonly color?: Side};
 

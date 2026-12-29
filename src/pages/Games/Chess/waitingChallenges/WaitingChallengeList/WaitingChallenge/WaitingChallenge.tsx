@@ -3,7 +3,7 @@ import {has, not} from '@ryandur/sand';
 import {clocks} from '@components/chess/clock';
 import type {WhyNotPlayed} from '@components/lichess';
 import {BoardDiagram} from '../../../BoardDiagram';
-import {turnedBoard} from '../../../turnedBoard';
+import {turnedBoard} from '../../../boardLook';
 import {useFocusHandedOn, usePlaceForTheFocus} from '../../../keyboardFocus';
 import {DeclineReasons} from './DeclineReasons';
 import {useWaitingChallenge} from './useWaitingChallenge';

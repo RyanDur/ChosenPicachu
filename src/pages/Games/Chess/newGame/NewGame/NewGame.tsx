@@ -15,7 +15,7 @@ import {useAgainst, useNewGameFriend} from '../newGameFriend';
 import {SignInGate} from './SignInGate';
 import {ComputerGameButton} from './ComputerGameButton';
 import {starts, useStart} from '../../starting';
-import {turnedBoard} from '../../turnedBoard';
+import {turnedBoard} from '../../boardLook';
 import {useTooFastOnline} from './useTooFastOnline';
 import './NewGame.css';
 

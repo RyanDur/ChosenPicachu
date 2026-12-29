@@ -3,7 +3,7 @@ import {classes} from '@components';
 import {Modal} from '@components/Modal';
 import {game, pieces} from '@components/chess';
 import {useChessGame} from '../../game';
-import {pieceLook} from '../../pieceLook';
+import {pieceLook} from '../../boardLook';
 import './PromotionChoice.css';
 
 type PromotionChoiceProps = {
