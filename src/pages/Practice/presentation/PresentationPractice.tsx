@@ -35,7 +35,7 @@ export const PresentationPractice: FC = () =>
       them, and I keep the naming myself.</p>
     <dl className="needs">
       <dt className="need paragraph bold">Place</dt>
-      <dd className="paragraph">Structure beside the component, looks in the shared style sheets.
+      <dd className="paragraph">Structure in the component’s own directory, looks in the shared style sheets.
         The <a className="signpost" href={stylelintConfig}>style sheet lint</a> holds it, refusing a look in a component
         style sheet, and the <a className="signpost" href={classLint}>class lint</a> holds its other side, reading a
         class only from a style sheet in the element’s own directory or one above it, or from the shared style sheets.

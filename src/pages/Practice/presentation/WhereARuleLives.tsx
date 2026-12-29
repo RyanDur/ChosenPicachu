@@ -15,9 +15,9 @@ export const WhereARuleLives: FC = () =>
       <img className="drawing" src={wideFrame} width={wide.width} height={wide.height} alt=""/>
     </picture>
     <figcaption className="caption"><strong className="bold">Where a rule lives.</strong> The shared words live
-      in <code className="monospaced">src/styles</code>, by concern. A component’s structure lives beside the
-      component. <code className="monospaced">DragSortableTable</code> keeps <code className="monospaced">Table.css</code>, <code
-      className="monospaced">Header.css</code> and <code className="monospaced">RowGrip.css</code> beside its parts,
+      in <code className="monospaced">src/styles</code>, by concern. A component’s structure lives in the
+      component’s own directory. <code className="monospaced">DragSortableTable</code> keeps <code
+      className="monospaced">Table.css</code> and <code className="monospaced">Header.css</code> with its parts,
       and its <code className="monospaced">SortMenu</code> wears <code className="monospaced">raised-card</code>,
       a word from <code className="monospaced">surface</code>.
     </figcaption>
