@@ -2,7 +2,7 @@ import {Dispatch, createContext} from 'react';
 import {DraftAction} from './draftActions';
 import {Draft, drafts} from './drafts';
 
-type HeldDraft = {
+export type HeldDraft = {
   readonly draft: Draft;
   readonly dispatch: Dispatch<DraftAction>;
 };
