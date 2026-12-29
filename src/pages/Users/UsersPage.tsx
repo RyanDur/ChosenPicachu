@@ -2,9 +2,8 @@ import {FC} from 'react';
 import {Paths} from '@navigation';
 import {addingLeaves} from './addingLeaves';
 import {UsersTable} from './UsersTable';
-import {UsersProvider} from './UsersProvider';
+import {UsersProvider, useOpened} from './roster';
 import {UserInformation} from './UserInformation';
-import {useOpened} from './useOpened';
 import './UsersPage.css';
 import {CarriedLink} from '@navigation/carried-link';
 

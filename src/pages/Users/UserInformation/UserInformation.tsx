@@ -12,11 +12,7 @@ import {CarriedLink} from '@navigation/carried-link';
 import {isValid, parse} from 'date-fns';
 import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {Opened, openings} from '../openings';
-import {useUsersDispatch} from '../useUsersDispatch';
-import {usersActions} from '../usersActions';
-import {useOpened} from '../useOpened';
-import {useUsersSelector} from '../useUsersSelector';
-import {usersSelectors} from '../usersSelectors';
+import {useUsersDispatch, usersActions, useOpened, useUsersSelector, usersSelectors} from '../roster';
 import './UserInformation.css';
 
 const FormButtons: FC = () => {
