@@ -89,6 +89,15 @@ test('on the keyboard part, a dragged item says where it landed', {tag: ['@firef
   await expect(list.heard).toHaveText('A moved to 3 of 3');
 });
 
+test('on the keyboard part, an item dropped past its neighbor has carried its name there', async ({page}) => {
+  await page.goto(keyboardReorderAddress);
+  const list = sortableList(page);
+
+  await (await list.carry('A', 'B')).drop();
+
+  await expect.poll(list.wordsDropped).toBe('A');
+});
+
 // only Chromium's DevTools protocol cancels a finger
 test('on the keyboard part, a finger pressed on a grip and taken over by the browser leaves its item at rest', {tag: '@iPhone'}, async ({page}) => {
   await page.goto(keyboardReorderAddress);
