@@ -16,7 +16,7 @@ const piecesOf = (listing: HTMLElement): HTMLElement[] =>
 const theNextBucket = async (): Promise<HTMLElement> =>
   within(await theExhibit()).getByRole('button', {name: 'add the next bucket'});
 
-const startsAgain = async (): Promise<HTMLElement> =>
+const startAgainButton = async (): Promise<HTMLElement> =>
   within(await theExhibit()).getByRole('button', {name: 'start again'});
 
 const theCandles = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A candle for each bucket'});
@@ -32,8 +32,8 @@ const theChartChooser = (): Promise<HTMLElement> =>
 export const drawTheChart = {
   addTheNextBucket: async (): Promise<void> => userEvent.click(await theNextBucket()),
   theNextBucket,
-  startsAgain,
-  startAgain: async (): Promise<void> => userEvent.click(await startsAgain()),
+  startAgainButton,
+  startAgain: async (): Promise<void> => userEvent.click(await startAgainButton()),
   closingPrices: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^closing prices: /),
   highestClose: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^highest close: /),
   lowestClose: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^lowest close: /),

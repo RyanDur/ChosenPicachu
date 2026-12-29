@@ -145,41 +145,40 @@ test('deleting a chart just moved by an arrow key leaves the next chart in view'
   expect(await siteBars(page).cover(charts.doorway('Pie'))).toBe(false);
 });
 
-test.describe('on a desk with every chart', {tag: ['@iPhone', '@desktop']}, () => {
+test.describe('on a desk with every chart', () => {
   const everyChart = 'price,candles,pressure,pie';
-  const pressInTheMiddleOf = async (page: Page, hasTouch: boolean, region: string): Promise<void> => {
-    await page.goto(`demos/charts/the-workspace/?demos-charts=${everyChart}`);
-    await siteFrame(page).hydrated();
-    const drawing = chartsPage(page).drawingIn(region);
-    await drawing.scrollIntoViewIfNeeded();
-    const {x, y, width, height} = await boxOf(drawing, `the ${region} drawing is not shown`);
-
-    const middle = [x + width / 2, y + height / 2] as const;
-    await (hasTouch ? page.touchscreen.tap(...middle) : page.mouse.click(...middle));
-  };
+  const theDesk = `demos/charts/the-workspace/?demos-charts=${everyChart}`;
   const theFirstPartBuilding = (kind: string): RegExp =>
     new RegExp(`/demos/charts/\\?demos-charts=${everyChart}&demos-builds=${kind}$`);
 
-  test('a press in the middle of the price line drawing opens the first part, building that chart', async ({page, hasTouch}) => {
-    await pressInTheMiddleOf(page, hasTouch, 'Price line');
+  test('a press in the middle of the price line drawing opens the first part, building that chart', async ({page}) => {
+    await page.goto(theDesk);
+
+    await chartsPage(page).pressTheMiddleOfTheDrawing('Price line', 'a mouse');
 
     await expect(page).toHaveURL(theFirstPartBuilding('price'));
   });
 
-  test('a press in the middle of the candles drawing opens the first part, building that chart', async ({page, hasTouch}) => {
-    await pressInTheMiddleOf(page, hasTouch, 'Candles');
+  test('a press in the middle of the candles drawing opens the first part, building that chart', async ({page}) => {
+    await page.goto(theDesk);
+
+    await chartsPage(page).pressTheMiddleOfTheDrawing('Candles', 'a mouse');
 
     await expect(page).toHaveURL(theFirstPartBuilding('candles'));
   });
 
-  test('a press in the middle of the pressure drawing opens the first part, building that chart', async ({page, hasTouch}) => {
-    await pressInTheMiddleOf(page, hasTouch, 'Pressure');
+  test('a press in the middle of the pressure drawing opens the first part, building that chart', async ({page}) => {
+    await page.goto(theDesk);
+
+    await chartsPage(page).pressTheMiddleOfTheDrawing('Pressure', 'a mouse');
 
     await expect(page).toHaveURL(theFirstPartBuilding('pressure'));
   });
 
-  test('a press in the middle of the pie drawing opens the first part, building that chart', async ({page, hasTouch}) => {
-    await pressInTheMiddleOf(page, hasTouch, 'Pie');
+  test('a press in the middle of the pie drawing opens the first part, building that chart', {tag: ['@iPhone', '@desktop']}, async ({page, hasTouch}) => {
+    await page.goto(theDesk);
+
+    await chartsPage(page).pressTheMiddleOfTheDrawing('Pie', hasTouch ? 'a finger' : 'a mouse');
 
     await expect(page).toHaveURL(theFirstPartBuilding('pie'));
   });

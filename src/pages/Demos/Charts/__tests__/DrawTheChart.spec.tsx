@@ -102,7 +102,7 @@ describe('drawing the chart', () => {
     </TestApp>);
 
     expect(await drawTheChart.theNextBucket()).toBeDisabled();
-    expect(await drawTheChart.startsAgain()).toBeDisabled();
+    expect(await drawTheChart.startAgainButton()).toBeDisabled();
   });
 
   test('should stop offering the next bucket once the seventh is drawn', async () => {
