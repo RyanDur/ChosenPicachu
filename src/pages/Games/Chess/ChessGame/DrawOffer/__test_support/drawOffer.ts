@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {not} from '@ryandur/sand';
-import {chessBoard} from './chessBoard';
+import {chessBoard} from '../../../__test_support/chessBoard';
 
 const offersIn = (place: HTMLElement): HTMLElement[] =>
   within(place).queryAllByRole('alert').filter(({textContent}) => textContent?.includes('offers a draw'));

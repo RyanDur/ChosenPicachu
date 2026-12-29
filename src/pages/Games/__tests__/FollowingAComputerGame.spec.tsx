@@ -5,7 +5,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {newGame} from '../Chess/__test_support/newGame';
+import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/kept';

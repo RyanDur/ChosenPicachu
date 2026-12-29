@@ -10,7 +10,7 @@ import {banners} from '@banners/__test_support/banners';
 import {Room} from '../route';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {friendsTab} from '../Chess/__test_support/friendsTab';
+import {friendsTab} from '../Chess/friends/__test_support/friendsTab';
 import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {listedGames} from '../Chess/lichess/__test_support/listedGames';

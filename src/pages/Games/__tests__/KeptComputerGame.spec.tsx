@@ -4,7 +4,7 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {removalQuestion} from '../Chess/__test_support/removalQuestion';
+import {removalQuestion} from '../Chess/boards/RemovalQuestion/__test_support/removalQuestion';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/kept';

@@ -9,7 +9,7 @@ import {site} from '@pages/__test_support/site';
 import {anotherTab} from '../Chess/__test_support/anotherTab';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {chessReplay} from '../Chess/__test_support/chessReplay';
+import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
 import {openAChessGame} from '../Chess/__test_support/openAChessGame';
 import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
 import {keptGames, KeptGame} from '../Chess/kept';
