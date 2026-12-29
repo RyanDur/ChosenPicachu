@@ -435,6 +435,7 @@ describe('the working code', () => {
       shapes,
       bar,
       ['Candles/Candles.tsx', repository.file('src/pages/Demos/Charts/Candles/Candles.tsx')],
+      ['Candles/useShapedCandles.ts', repository.file('src/pages/Demos/Charts/Candles/useShapedCandles.ts')],
       ['Candlesticks/Candlesticks.tsx', repository.file('src/pages/Demos/Charts/Candles/Candlesticks/Candlesticks.tsx')]
     ]);
   });
@@ -450,6 +451,7 @@ describe('the working code', () => {
       bucketPlaces,
       shapes,
       bar,
+      ['Pressure/useShapedPressure.ts', repository.file('src/pages/Demos/Charts/Pressure/useShapedPressure.ts')],
       ['PressureBars/PressureBars.tsx', repository.file('src/pages/Demos/Charts/Pressure/PressureBars/PressureBars.tsx')]
     ]);
   });
