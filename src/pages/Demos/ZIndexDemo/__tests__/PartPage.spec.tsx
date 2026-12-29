@@ -113,9 +113,9 @@ describe('a z-index part’s page', () => {
   test('holds the eight parts beside the part, as the tab does', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses')}/>);
 
-    const index = await partsPanel.find();
+    const panel = await partsPanel.find();
 
-    expect(partsPanel.titlesIn(index)).toEqual(['Why Third is on top', 'How position places a box',
+    expect(partsPanel.titlesIn(panel)).toEqual(['Why Third is on top', 'How position places a box',
       'Why 9999 still loses', 'What else forms a stacking context', 'Why a fixed banner still loses',
       'Why the popover wins', 'A modal with the dialog element', 'Let’s build this feature']);
   });
@@ -123,9 +123,9 @@ describe('a z-index part’s page', () => {
   test('marks the part the reader is on as the current page', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses')}/>);
 
-    const index = await partsPanel.find();
+    const panel = await partsPanel.find();
 
-    expect(partsPanel.currentIn(index)).toHaveAccessibleName('Why 9999 still loses');
+    expect(partsPanel.currentIn(panel)).toHaveAccessibleName('Why 9999 still loses');
   });
 
   test('counts the parts beside the part alone, with no time', async () => {
@@ -137,9 +137,9 @@ describe('a z-index part’s page', () => {
   test('leads from the panel to every part, with the reader’s choices carried', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses', '?demos-raised=second')}/>);
 
-    const index = await partsPanel.find();
+    const panel = await partsPanel.find();
 
-    expect(partsPanel.addressesIn(index)).toEqual([
+    expect(partsPanel.addressesIn(panel)).toEqual([
       demosAt('z-index/why-third-is-on-top', '?demos-raised=second'),
       demosAt('z-index/how-position-places-a-box', '?demos-raised=second'),
       demosAt('z-index/why-9999-still-loses', '?demos-raised=second'),
@@ -157,10 +157,10 @@ describe('a z-index part’s page', () => {
     const page = await explanation.part('Z-index');
     const part = explanation.partIn(page, 'Why 9999 still loses');
     const introduction = explanation.opener(part);
-    const index = await partsPanel.find();
+    const panel = await partsPanel.find();
     const exhibit = await nestedContextExhibit.find();
 
-    expect(outOfReadingOrder([index, introduction, exhibit])).toEqual([]);
+    expect(outOfReadingOrder([panel, introduction, exhibit])).toEqual([]);
   });
 
   test('leaves the part’s first exhibit under the part’s own title, not under the parts', async () => {

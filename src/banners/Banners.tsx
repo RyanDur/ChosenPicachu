@@ -1,6 +1,6 @@
 import {FC, TransitionEvent} from 'react';
 import {classes} from '@components';
-import {useBanners} from './useBanners';
+import {useBannerNews} from './useBannerNews';
 import {useBannerDispatch} from './useBannerDispatch';
 import {Banner, bannerChange} from './bannerChange';
 import {has, maybe} from '@ryandur/sand';
@@ -11,7 +11,7 @@ const raisedOverThePage = (banner: HTMLElement | null) => {
 };
 
 export const Banners: FC = () => {
-  const {banners, placement: {enter, stack}} = useBanners();
+  const {banners, placement: {enter, stack}} = useBannerNews();
   const dispatchBanner = useBannerDispatch();
 
   const left = ({id, leaving}: Banner) => (event: TransitionEvent<HTMLLIElement>) => {

@@ -23,9 +23,9 @@ describe('a chart part’s page', () => {
   test('should mark the part the reader is on as the current page', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    const index = await partsPanel.find();
+    const panel = await partsPanel.find();
 
-    expect(partsPanel.currentIn(index)).toHaveAccessibleName('The workspace');
+    expect(partsPanel.currentIn(panel)).toHaveAccessibleName('The workspace');
   });
 
   test('should count the parts on the part’s page alone, with no time', async () => {

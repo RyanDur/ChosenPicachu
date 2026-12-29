@@ -61,7 +61,7 @@ describe('the accordions tab', () => {
   });
 });
 
-describe('the parts index', () => {
+describe('the parts panel', () => {
   test('should list the six parts in order, the accordion in HTML alone first', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
