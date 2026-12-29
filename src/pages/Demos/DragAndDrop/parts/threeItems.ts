@@ -1,6 +1,6 @@
 import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
-import {Line, lines} from '@pages/Demos/recipe';
+import {Line, lines} from '@components/samples';
 import {EventsSent, eventsSent} from './eventsSent';
 import {crossing, PointerInBox} from '../crossing';
 import {SlideStarts, slideStarts} from '../slideStarts';

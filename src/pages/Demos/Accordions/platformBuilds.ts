@@ -1,5 +1,5 @@
 import {FoldType} from '../readerSettings';
-import {carve} from '../recipe';
+import {carve} from '@components/samples';
 import {AccordionBuild} from './accordionBuild';
 import {ExclusiveToggleAccordion} from './ExclusiveToggleAccordion';
 import {InclusiveToggleAccordion} from './InclusiveToggleAccordion';

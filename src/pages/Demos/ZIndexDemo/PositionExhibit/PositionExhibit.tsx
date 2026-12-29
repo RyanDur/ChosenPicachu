@@ -3,7 +3,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
-import {carve, Line, lines, Snippet} from '../../recipe';
+import {carve, Line, lines, Snippet} from '@components/samples';
 import {useControls} from '../../useControls';
 import sheet from './PositionExhibit.css?sample';
 import {PartTermLink} from '../PartTermLink';

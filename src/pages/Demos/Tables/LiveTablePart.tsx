@@ -1,6 +1,7 @@
 import {FC, ReactNode} from 'react';
-import {AnnotatedListing, PieceNote, WorkingCode, carve, lines, listingHeadings} from '../recipe';
-import {InkedLines} from '../recipe/InkedLines';
+import {carve, lines} from '@components/samples';
+import {InkedLines} from '@components/samples/InkedLines';
+import {AnnotatedListing, PieceNote, WorkingCode, listingHeadings} from '../recipe';
 import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {capWritten} from '@components/market';

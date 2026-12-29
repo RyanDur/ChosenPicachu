@@ -3,6 +3,7 @@ paths:
   - "src/pages/Demos/**"
   - "src/pages/Practice/**"
   - "src/components/market/**"
+  - "src/components/samples/**"
   - "scripts/review/tutorials.md"
 ---
 

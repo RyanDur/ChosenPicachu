@@ -1,4 +1,4 @@
-import {Line, lines} from '../recipe';
+import {Line, lines} from '@components/samples';
 
 export const popoverDefaultRule: Line[] = [
   '/* the browser’s own rule */',

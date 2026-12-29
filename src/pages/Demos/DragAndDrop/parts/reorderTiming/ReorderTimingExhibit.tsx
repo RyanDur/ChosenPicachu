@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {Line, lines, Snippet, WorkingCode} from '@pages/Demos/recipe';
+import {Line, lines, Snippet} from '@components/samples';
+import {WorkingCode} from '@pages/Demos/recipe';
 import {Exhibit, ResultLine} from '@pages/Demos/Exhibit';
 import {ThreeItemsFigure} from '../ThreeItemsFigure';
 import {ThreeItemsProvider, useThreeItems} from '../threeItemsKept';

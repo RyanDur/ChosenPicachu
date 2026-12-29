@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {carve, lines, Mdn, Snippet} from '../recipe';
+import {carve, lines, Snippet} from '@components/samples';
+import {Mdn} from '../recipe';
 import {ContextTriggersExhibit} from './ContextTriggersExhibit';
 import {PartLink} from './PartLink';
 import zIndexCss from './ZIndexDemo.css?sample';

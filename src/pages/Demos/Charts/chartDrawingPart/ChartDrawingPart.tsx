@@ -6,7 +6,7 @@ import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {AnnotatedListing, listingHeadings, PieceNote, WorkingCode} from '../../recipe';
-import {InkedLines} from '../../recipe/InkedLines';
+import {InkedLines} from '@components/samples/InkedLines';
 import {Exhibit, ResultNote} from '../../Exhibit';
 import {chartsBook} from '../chartsBook';
 import {chartKinds} from '../chartKinds';

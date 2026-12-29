@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import exchangeSource from '@components/market/exchange.ts?sample';
 import frameBatchSource from '@components/market/frameBatch.ts?sample';
-import {carve, lines, Snippet} from '@pages/Demos/recipe';
+import {carve, lines, Snippet} from '@components/samples';
 
 const theTradesArrive = 'dispatch(marketActions.tradesArrived({trades}));';
 const theCandlesFail = 'dispatch(marketActions.candlesRefused({period}));';

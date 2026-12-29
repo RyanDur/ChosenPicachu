@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import tableSource from '@pages/Demos/Tables/builds/WidenedColumnsTable/vanilla/widened-columns-table.html?sample';
-import {Snippet, lines, carve} from '@pages/Demos/recipe';
+import {Snippet, lines, carve} from '@components/samples';
 
 const tableTag = carve.between(tableSource, '<table class="sortable fancy-table', '<table class="sortable fancy-table');
 const tradesHeader = carve.between(tableSource, '<th scope="col" class="trades header-cell cell', '</th>');

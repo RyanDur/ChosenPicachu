@@ -5,7 +5,7 @@ import {has, maybe, not} from '@ryandur/sand';
 import {classes, useHydration} from '@components';
 import {popovers} from '@page/popoverClosing';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {carve, Line, lines, Snippet} from '../../recipe';
+import {carve, Line, lines, Snippet} from '@components/samples';
 import {Exhibit, ResultLine, ResultNote} from '../../Exhibit';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {popoverDefaultRule} from '../popoverDefaultRule';

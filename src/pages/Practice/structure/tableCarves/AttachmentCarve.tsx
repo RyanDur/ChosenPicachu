@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import bootSource from '@pages/Demos/Tables/frame/vanilla/ordering/orderingBoot.ts?sample';
-import {carve, lines, Snippet} from '@pages/Demos/recipe';
+import {carve, lines, Snippet} from '@components/samples';
 
 const tablesFound = carve.between(bootSource, "[...document.querySelectorAll('table[data-drag-sortable]')]", "querySelectorAll('table[data-drag-sortable]')");
 const reportsHeard = carve.between(bootSource, "table.addEventListener('column-moved'", "table.addEventListener('sorted'");
