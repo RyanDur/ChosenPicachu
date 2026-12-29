@@ -1,5 +1,5 @@
 import {Result} from '@ryandur/sand';
-import {Source} from '@pages/Gallery/source';
+import {Museum} from '@pages/Gallery/museum';
 import {GetAllArt, GetArt, SearchArt} from '@pages/Gallery/museums/requests';
 import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
 import {HTTPError} from '@transport';
@@ -9,25 +9,25 @@ import {vam} from '@pages/Gallery/museums/vam';
 import {cleveland} from '@pages/Gallery/museums/cleveland';
 
 type ArtResource = typeof aic | typeof harvard | typeof vam | typeof cleveland;
-const resources: Record<Source, ArtResource> = {
-  [Source.AIC]: aic,
-  [Source.HARVARD]: harvard,
-  [Source.VAM]: vam,
-  [Source.CLEVELAND]: cleveland
+const resources: Record<Museum, ArtResource> = {
+  [Museum.AIC]: aic,
+  [Museum.HARVARD]: harvard,
+  [Museum.VAM]: vam,
+  [Museum.CLEVELAND]: cleveland
 };
-const fromSource = <T>(source: Source, func: (resource: ArtResource) => Result.Async<T, HTTPError>) =>
-  func(resources[source]);
+const fromMuseum = <T>(museum: Museum, func: (resource: ArtResource) => Result.Async<T, HTTPError>) =>
+  func(resources[museum]);
 
 export const art = {
-  getAll: ({source, ...request}: GetAllArt): Result.Async<AllArt, HTTPError> =>
-    fromSource(source, resource => resource.allArt(request)),
+  getAll: ({museum, ...request}: GetAllArt): Result.Async<AllArt, HTTPError> =>
+    fromMuseum(museum, resource => resource.allArt(request)),
 
-  get: ({source, id}: GetArt): Result.Async<Art, HTTPError> =>
-    fromSource(source, resource => resource.art(id)),
+  get: ({museum, id}: GetArt): Result.Async<Art, HTTPError> =>
+    fromMuseum(museum, resource => resource.art(id)),
 
-  open: (source: Source): Result.Async<Availability, HTTPError> =>
-    fromSource(source, resource => resource.open()),
+  open: (museum: Museum): Result.Async<Availability, HTTPError> =>
+    fromMuseum(museum, resource => resource.open()),
 
-  search: ({source, search}: SearchArt): Result.Async<SearchOptions, HTTPError> =>
-    fromSource(source, resource => resource.searchOptions(search))
+  search: ({museum, search}: SearchArt): Result.Async<SearchOptions, HTTPError> =>
+    fromMuseum(museum, resource => resource.searchOptions(search))
 };

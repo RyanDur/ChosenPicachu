@@ -8,18 +8,18 @@ import {
   options
 } from '@pages/Gallery/__test_support/fixtures';
 import {art} from '@pages/Gallery/museums';
-import {Source} from '@pages/Gallery/source';
+import {Museum} from '@pages/Gallery/museum';
 import {faker} from '@faker-js/faker';
 import {setupAICAllArtResponse} from '@pages/Gallery/__test_support';
 
-describe('AIC as a source of art', () => {
+describe('art from AIC', () => {
   const pieceResponse = anAICPieceResponse();
 
   describe('a page of works', () => {
     test('turns an AIC page of works into art', async () => {
       setupAICAllArtResponse(aicArtResponse, {limit: 12, page: 1});
 
-      const actual = await art.getAll({page: 1, size: 12, source: Source.AIC}).orNull();
+      const actual = await art.getAll({page: 1, size: 12, museum: Museum.AIC}).orNull();
 
       expect(actual).toEqual(fromAICArt);
     });
@@ -27,7 +27,7 @@ describe('AIC as a source of art', () => {
     test('asks AIC for the works matching a search term', async () => {
       setupAICAllArtResponse(aicArtResponse, {limit: 12, page: 1, search: 'rad'});
 
-      const actual = await art.getAll({page: 1, size: 12, search: 'rad', source: Source.AIC}).orNull();
+      const actual = await art.getAll({page: 1, size: 12, search: 'rad', museum: Museum.AIC}).orNull();
 
       expect(actual).toEqual(fromAICArt);
     });
@@ -37,7 +37,7 @@ describe('AIC as a source of art', () => {
     test('turns a full AIC piece into art, picture, srcset and alt text', async () => {
       anyRequestRespondsWith(JSON.stringify(pieceResponse));
 
-      const actual = await art.get({id: String(pieceResponse.data.id), source: Source.AIC}).orNull();
+      const actual = await art.get({id: String(pieceResponse.data.id), museum: Museum.AIC}).orNull();
 
       expect(actual).toEqual(fromAICPiece(pieceResponse));
     });
@@ -46,7 +46,7 @@ describe('AIC as a source of art', () => {
       const withoutImage = anAICPieceResponse({...pieceResponse.data, image_id: null});
       anyRequestRespondsWith(JSON.stringify(withoutImage));
 
-      const actual = await art.get({id: String(withoutImage.data.id), source: Source.AIC}).orNull();
+      const actual = await art.get({id: String(withoutImage.data.id), museum: Museum.AIC}).orNull();
 
       expect(actual?.picture).toBeUndefined();
     });
@@ -58,7 +58,7 @@ describe('AIC as a source of art', () => {
     test("reads the suggestions out of AIC's autocomplete", async () => {
       anyRequestRespondsWith(JSON.stringify(aicArtOptions));
 
-      const actual = await art.search({search, source: Source.AIC}).orNull();
+      const actual = await art.search({search, museum: Museum.AIC}).orNull();
 
       expect(actual).toEqual(options);
     });

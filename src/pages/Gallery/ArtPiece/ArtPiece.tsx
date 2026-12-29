@@ -26,7 +26,7 @@ export const ArtPiece: FC = () => {
 
   useEffect(() => museumReply.ask(
     hydrated
-      ? maybe(id).map(chosen => () => art.get({id: chosen, source: maybe(museum).orElse(opening.museum)}))
+      ? maybe(id).map(chosen => () => art.get({id: chosen, museum: maybe(museum).orElse(opening.museum)}))
       : nothing(),
     dispatch,
     error => dispatchBanner(bannerChange.raised(trouble.with('the museum')(error)))

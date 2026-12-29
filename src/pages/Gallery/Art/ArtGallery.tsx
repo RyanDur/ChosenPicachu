@@ -18,7 +18,7 @@ export const ArtGallery: FC = () => {
   const dispatchBanner = useBannerDispatch();
 
   useEffect(() => museumReply.ask(
-    maybe(museum).map(source => () => artResource.getAll({page, size, search, source})),
+    maybe(museum).map(chosen => () => artResource.getAll({page, size, search, museum: chosen})),
     dispatch,
     error => dispatchBanner(bannerChange.raised(trouble.with('the museum')(error)))
   ), [page, search, museum, size, dispatch, dispatchBanner]);
