@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 
 export const dragSortTab = {
-  theItemThatLifts: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The item that lifts'}),
+  theExhibit: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The item that lifts'}),
   whatTheUserAskedFor: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'What the user asked for'}),
   paragraphsStarting: (starts: RegExp[]): HTMLElement[] => starts.map(start => screen.getByText(start)),
   lastParagraphIn: (holder: HTMLElement): string => {

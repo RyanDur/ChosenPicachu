@@ -1,24 +1,24 @@
 import {FC} from 'react';
 import {DragSortIntroduction} from './Introduction';
-import {ListItemThatDrags} from './ListItemThatDrags';
+import {DraggableItemPart} from './DraggableItemPart';
 import {dragSortBook} from './dragSortBook';
-import {listItemThatDragsHeadingId} from './listItemThatDragsHeading';
+import {draggableItemHeadingId} from './draggableItemHeading';
 import {ThePart} from '../thePart';
 import {PartSection} from '../PartSection';
 import {PartFoot} from '../PartFoot';
 
-const {listItemThatDrags} = dragSortBook;
+const {draggableItem} = dragSortBook;
 const part = {
-  heading: listItemThatDrags.name,
-  headingId: listItemThatDragsHeadingId,
-  place: dragSortBook.placeOf(listItemThatDrags),
-  previous: dragSortBook.previousOf(listItemThatDrags),
-  next: dragSortBook.nextOf(listItemThatDrags)
+  heading: draggableItem.name,
+  headingId: draggableItemHeadingId,
+  place: dragSortBook.placeOf(draggableItem),
+  previous: dragSortBook.previousOf(draggableItem),
+  next: dragSortBook.nextOf(draggableItem)
 };
 
 export const Room: FC = () =>
   <ThePart value={part}><PartSection>
     <DragSortIntroduction/>
-    <ListItemThatDrags/>
+    <DraggableItemPart/>
     <PartFoot/>
   </PartSection></ThePart>;

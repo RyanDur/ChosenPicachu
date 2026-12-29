@@ -1,6 +1,6 @@
 export {sortableList} from './list';
 export {dragSortTab} from './tab';
-export {listItemThatDrags} from './listItemThatDrags';
+export {draggableItem} from './draggableItem';
 export {whereItMayLand} from './whereItMayLand';
 export {theOrderChanges} from './theOrderChanges';
 export {makingRoom} from './makingRoom';

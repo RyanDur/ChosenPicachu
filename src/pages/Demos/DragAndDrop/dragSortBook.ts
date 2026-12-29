@@ -18,7 +18,7 @@ export type DragSortPart = {
 
 const tabAddress = demoTab.address(DemoTopics.dragAndDrop);
 
-const listItemThatDrags: DragSortPart = {
+const draggableItem: DragSortPart = {
   group: 'What the browser already does',
   name: 'A list item that drags',
   says: 'One attribute lets the browser lift an item. This part shows what the browser does with it before we write ' +
@@ -69,7 +69,7 @@ const theSameMovesFromTheKeyboard: DragSortPart = {
 };
 
 const all: readonly DragSortPart[] = [
-  listItemThatDrags, whereItMayLand, theOrderChanges, makingRoom, theItemLeftBehind, slidingTheNeighbors,
+  draggableItem, whereItMayLand, theOrderChanges, makingRoom, theItemLeftBehind, slidingTheNeighbors,
   theSameMovesFromTheKeyboard
 ];
 
@@ -101,6 +101,6 @@ const shownAt = (pathname: string): Maybe<DragSortPage> =>
   maybe(Object.keys(pages).filter(isPage).find(page => pages[page].address === pathname));
 
 export const dragSortBook = {
-  listItemThatDrags, whereItMayLand, theOrderChanges, makingRoom, theItemLeftBehind, slidingTheNeighbors,
+  draggableItem, whereItMayLand, theOrderChanges, makingRoom, theItemLeftBehind, slidingTheNeighbors,
   theSameMovesFromTheKeyboard, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
 };
