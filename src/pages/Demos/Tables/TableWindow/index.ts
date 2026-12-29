@@ -1,1 +1,0 @@
-export {TableWindow} from './TableWindow';

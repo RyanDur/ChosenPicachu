@@ -42,8 +42,8 @@ import tableFramePath from './Frame/TableFrame/TableFrame.tsx?path';
 import frameHeardProviderPath from './Frame/FrameHeardProvider.tsx?path';
 import frameHeardChangePath from './Frame/frameHeardChange.ts?path';
 import frameHeardPath from './Frame/frameHeard.ts?path';
-import tableWindowPath from './TableWindow/TableWindow.tsx?path';
-import tableWindowCssPath from './TableWindow/TableWindow.css?path';
+import tableFigurePath from './TableFigure/TableFigure.tsx?path';
+import tableFigureCssPath from './TableFigure/TableFigure.css?path';
 import tradesHeldCountPath from './TradesHeldCount.tsx?path';
 import liveTableSource from './Builds/LiveTable/LiveTable.tsx?sample';
 import liveSnapshotSource from './Builds/LiveTable/useLiveSnapshot.ts?sample';
@@ -273,16 +273,16 @@ const tradesHeldCode = [tradesHeldContextPath, useTradesHeldPath, tradesHeldPath
 const tradePathCode = [tradePathComponentPath, tradePathSaidPath];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [tableBuildPath, storeTradesProviderPath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
+  react: [tableBuildPath, storeTradesProviderPath, ...tradesHeldCode, tableFigurePath, liveTableSource.path,
     ...tradePathCode, tradesHeldCountPath,
     directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveMarketPath, tradingSource.path,
     useExchangeSource.path, marketContextPath, liveSnapshotSource.path, marketReadPath,
-    stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
+    stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableFigureCssPath,
     tradePathCssPath, surfaceCss.path],
   vanilla: [tableBuildPath, frameTradesProviderPath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
-    tableFramePath, frameHeardProviderPath, frameHeardChangePath, frameHeardPath, tableWindowPath, ...tradePathCode,
+    tableFramePath, frameHeardProviderPath, frameHeardChangePath, frameHeardPath, tableFigurePath, ...tradePathCode,
     tradesHeldCountPath, liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
-    marketRefusalPath, marketTroublePath, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
+    marketRefusalPath, marketTroublePath, stillCssPath, tableRoomCssPath, tickingCssPath, tableFigureCssPath,
     tradePathCssPath, surfaceCss.path]
 };
 

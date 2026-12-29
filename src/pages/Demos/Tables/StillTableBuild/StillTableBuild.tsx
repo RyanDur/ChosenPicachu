@@ -11,7 +11,7 @@ import {dials} from '../../ReaderSettings';
 import {NumberNote} from '../NumberNote';
 import {FrameNumberProvider} from '../FrameNumberProvider';
 import {pressedNumber} from '../pressedNumber';
-import {TableWindow} from '../TableWindow';
+import {TableFigure} from '../TableFigure';
 import {WordsSaidContext} from '../wordsSaidContext';
 import {usePressedNumber} from '../usePressedNumber';
 import {wordsSaid} from '../wordsSaid';
@@ -32,11 +32,11 @@ const SaidFromItsRows: FC = () => {
 const ReactStillTable: FC = () => {
   const numbers = useChosenForTheTable().numbersOr('market');
   return <TableSnapshot value={numberSets.shown(numbers, useMarketSnapshot())}>
-    <TableWindow instruction={pressANumber}>
+    <TableFigure instruction={pressANumber}>
       <StillTable/>
       <Refusal/>
       <SaidFromItsRows/>
-    </TableWindow>
+    </TableFigure>
   </TableSnapshot>;
 };
 
@@ -44,11 +44,11 @@ export const StillTableBuild: FC = () => dials.world(useControls().world, {
   react: () => <ReactStillTable/>,
   vanilla: () => <TableFrameSource value={stillTableFrame}>
     <FrameHeardProvider>
-      <TableWindow instruction={pressANumber}>
+      <TableFigure instruction={pressANumber}>
         <FrameNumberProvider>
           <TableFrame><FramePending><StillTable/></FramePending></TableFrame>
         </FrameNumberProvider>
-      </TableWindow>
+      </TableFigure>
     </FrameHeardProvider>
   </TableFrameSource>
 });

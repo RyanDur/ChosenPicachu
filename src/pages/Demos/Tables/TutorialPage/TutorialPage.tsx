@@ -32,7 +32,7 @@ import {WidenedColumnsTableBuild} from '../WidenedColumnsTableBuild';
 import {WidenedTableNotes} from '../WidenedTableNotes';
 import {RowsNotes} from '../RowsNotes';
 import {MovedRowsNotes} from '../MovedRowsNotes';
-import {TableWindow} from '../TableWindow';
+import {TableFigure} from '../TableFigure';
 import '../../Tutorials.css';
 
 const recipes: Record<Tutorial, FC> = {
@@ -55,9 +55,9 @@ const movedName = 'A column that moves while the numbers keep arriving';
 
 const MovedTable: FC = () =>
   <Exhibit name={movedName}>
-    <TableWindow instruction="Drag a header between the first and the last, or focus one and press an arrow key">
+    <TableFigure instruction="Drag a header between the first and the last, or focus one and press an arrow key">
       <ArrangedColumnsTableBuild><TableNotes/></ArrangedColumnsTableBuild>
-    </TableWindow>
+    </TableFigure>
     <p className="paragraph"><strong className="bold">{`${movedName}.`}</strong> The order lives in the store, and the
       drag works from one set of measurements.</p>
   </Exhibit>;
@@ -66,21 +66,21 @@ const rowsMovedName = 'A row the trader can put on top';
 
 const RowsMovedTable: FC = () =>
   <Exhibit name={rowsMovedName}>
-    <TableWindow instruction={'Drag a row by its grip, or focus a grip and press the up or down arrow. ' +
+    <TableFigure instruction={'Drag a row by its grip, or focus a grip and press the up or down arrow. ' +
       `The columns still move, as in part ${tableTutorials.ordinalOf('column')}`}>
       <ArrangedRowsTableBuild><MovedRowsNotes/></ArrangedRowsTableBuild>
-    </TableWindow>
+    </TableFigure>
     <p className="paragraph"><strong className="bold">{`${rowsMovedName}.`}</strong> The rows’ order lives in the store
       beside the columns’, and every row can move.</p>
   </Exhibit>;
 
 const WidenedTable: FC = () =>
   <Exhibit name={widenedName}>
-    <TableWindow instruction={'Drag the handle at the end of a header, or focus the handle and press the left or ' +
+    <TableFigure instruction={'Drag the handle at the end of a header, or focus the handle and press the left or ' +
       'right arrow. ' +
       `Parts ${tableTutorials.ordinalOf('column')} to ${tableTutorials.ordinalOf('menu')} still work`}>
       <WidenedColumnsTableBuild><WidenedTableNotes/></WidenedColumnsTableBuild>
-    </TableWindow>
+    </TableFigure>
     <p className="paragraph"><strong className="bold">{`${widenedName}.`}</strong> A width is a share of the table, and
       a column widens by taking from its neighbor.</p>
   </Exhibit>;
@@ -89,10 +89,10 @@ const orderedName = 'A table that keeps its rows in order';
 
 const OrderedTable: FC = () =>
   <Exhibit name={orderedName}>
-    <TableWindow instruction={'Press the button in a header and choose. The rows and the columns still move, as in ' +
+    <TableFigure instruction={'Press the button in a header and choose. The rows and the columns still move, as in ' +
       `parts ${tableTutorials.ordinalOf('column')} and ${tableTutorials.ordinalOf('row')}`}>
       <OrderedRowsTableBuild><RowsNotes/></OrderedRowsTableBuild>
-    </TableWindow>
+    </TableFigure>
     <p className="paragraph"><strong className="bold">{`${orderedName}.`}</strong> The ordering is one fact in the
       store, and reset gives the trader’s order back.</p>
   </Exhibit>;

@@ -38,7 +38,7 @@ describe('the table tutorials, each on its own page', () => {
   test('should tell the reader how to move a column, in the window over the table on Move a column', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
-    expect(await tablesTab.sayingInTheWindow('A column that moves while the numbers keep arriving',
+    expect(await tablesTab.sayingInTheFigure('A column that moves while the numbers keep arriving',
       'The table · Drag a header between the first and the last, or focus one and press an arrow key'))
       .toBeInTheDocument();
   });
@@ -46,7 +46,7 @@ describe('the table tutorials, each on its own page', () => {
   test('should tell the reader how to move a row, and that the columns of part 6 still move, on Move a row', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await tablesTab.sayingInTheWindow('A row the trader can put on top',
+    expect(await tablesTab.sayingInTheFigure('A row the trader can put on top',
       'The table · Drag a row by its grip, or focus a grip and press the up or down arrow. ' +
         'The columns still move, as in part 6')).toBeInTheDocument();
   });
@@ -55,7 +55,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/menu')}/>);
 
-      expect(await tablesTab.sayingInTheWindow('A table that keeps its rows in order',
+      expect(await tablesTab.sayingInTheFigure('A table that keeps its rows in order',
         'The table · Press the button in a header and choose. ' +
           'The rows and the columns still move, as in parts 6 and 7')).toBeInTheDocument();
     });
@@ -63,7 +63,7 @@ describe('the table tutorials, each on its own page', () => {
   test('should tell the reader how to resize a column, and that parts 6 to 8 still work, on Widen a column', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
-    expect(await tablesTab.sayingInTheWindow('A column the trader can widen',
+    expect(await tablesTab.sayingInTheFigure('A column the trader can widen',
       'The table · Drag the handle at the end of a header, or focus the handle and press the left or right ' +
         'arrow. Parts 6 to 8 still work')).toBeInTheDocument();
   });

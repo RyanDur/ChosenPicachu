@@ -1,4 +1,4 @@
-:is(.exhibit, .table-window) {
+:is(.exhibit, .table-figure) {
   > .told:has(+ .told) {
     padding-block-end: 0;
   }

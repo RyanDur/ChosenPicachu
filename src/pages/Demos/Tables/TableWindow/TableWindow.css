@@ -1,3 +1,0 @@
-.table-window > :not(.little-bar, .full-bleed, :empty) {
-    padding: var(--edge-room);
-}
