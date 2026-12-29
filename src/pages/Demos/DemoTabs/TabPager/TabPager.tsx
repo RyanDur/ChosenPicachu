@@ -12,16 +12,16 @@ export const TabPager: FC = () => {
   const currentSlot = next.either(() => previous.either(() => 'current', () => 'previous'), () => 'next');
 
   return <>
-    {previous.map(previousTopic =>
-      <CarriedLink key="previous" to={demoTab.address(previousTopic)} className="tab-pager previous icon-button borderless field attentive reachable">
-        <span className="off-screen">Previous tab: {demoTab.names[previousTopic]}</span>
+    {previous.map(previousTab =>
+      <CarriedLink key="previous" to={demoTab.address(previousTab)} className="tab-pager previous icon-button borderless field attentive reachable">
+        <span className="off-screen">Previous tab: {demoTab.names[previousTab]}</span>
       </CarriedLink>).orNull()}
     <CarriedLink key={currentSlot} to={demoTab.address(tab)} aria-current={ariaCurrent} className="tab-pager current path field attentive bold reachable">
       {demoTab.names[tab]}
     </CarriedLink>
-    {next.map(nextTopic =>
-      <CarriedLink key="next" to={demoTab.address(nextTopic)} className="tab-pager next icon-button borderless field attentive reachable">
-        <span className="off-screen">Next tab: {demoTab.names[nextTopic]}</span>
+    {next.map(nextTab =>
+      <CarriedLink key="next" to={demoTab.address(nextTab)} className="tab-pager next icon-button borderless field attentive reachable">
+        <span className="off-screen">Next tab: {demoTab.names[nextTab]}</span>
       </CarriedLink>).orNull()}
   </>;
 };
