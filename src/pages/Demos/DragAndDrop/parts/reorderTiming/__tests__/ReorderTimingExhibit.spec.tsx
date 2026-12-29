@@ -119,7 +119,7 @@ describe('the list that makes room', () => {
   test('should stand in the fourth part', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTimingExhibit.exhibitIn()).toBeInTheDocument();
+    expect(await reorderTimingExhibit.inItsPart()).toBeInTheDocument();
   });
 
   test('should open with the list making room as we hover', async () => {

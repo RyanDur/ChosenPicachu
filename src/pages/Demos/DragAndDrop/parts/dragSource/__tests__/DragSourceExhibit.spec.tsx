@@ -42,7 +42,7 @@ describe('the item we lifted', () => {
   test('should stand in the fifth part', async () => {
     render(<TestApp at={demosAt(dragSourceAt)}/>);
 
-    expect(await dragSourceExhibit.exhibitIn()).toBeInTheDocument();
+    expect(await dragSourceExhibit.inItsPart()).toBeInTheDocument();
   });
 
   test('should open with the lifted item fading', async () => {

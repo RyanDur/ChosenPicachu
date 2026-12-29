@@ -18,7 +18,7 @@ export const dragExhibit = <Choice extends string, Result extends string>({part,
 
   return {
     place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Drag sort · part \d+ of \d+$/),
-    exhibitIn: async (): Promise<HTMLElement | null> => within(await thePart()).queryByRole('region', {name: exhibit}),
+    inItsPart: async (): Promise<HTMLElement | null> => within(await thePart()).queryByRole('region', {name: exhibit}),
     choose: async (choice: Choice): Promise<void> =>
       userEvent.click(within(await theExhibit()).getByRole('radio', {name: choice})),
     chosen: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('radio', {checked: true}),
