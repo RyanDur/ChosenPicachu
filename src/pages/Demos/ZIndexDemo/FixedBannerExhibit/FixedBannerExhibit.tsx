@@ -9,6 +9,7 @@ import {useExhibitStep} from '../../exhibitSteps';
 import sheet from './FixedBannerExhibit.css?sample';
 import '../ZIndexDemo.css';
 import '../../LittleWindow.css';
+import '../LittlePage.css';
 import './FixedBannerExhibit.css';
 import '@pages/Demos/LittleButton.css';
 

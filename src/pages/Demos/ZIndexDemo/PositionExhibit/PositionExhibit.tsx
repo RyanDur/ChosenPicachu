@@ -13,6 +13,7 @@ import {MeasuredFrom, secondPosition} from './secondPosition';
 import {Exhibit, ResultLine} from '../../Exhibit';
 import '../ZIndexDemo.css';
 import '../../LittleWindow.css';
+import '../LittlePage.css';
 import './PositionExhibit.css';
 
 type Words = {
