@@ -1,9 +1,9 @@
 import {FC} from 'react';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
-import {useControls} from '../Controls';
+import {useControls} from '../controls';
 import {Exhibit} from '../Exhibit';
-import {FoldType} from '../ReaderSettings';
-import {carve, Line, lines, Sample, Snippet} from '../Recipe';
+import {FoldType} from '../readerSettings';
+import {carve, Line, lines, Sample, Snippet} from '../recipe';
 import {Fold} from './accordionProps';
 import {dealtFolds} from './dealtFolds';
 import {ExclusiveMeasuredAccordion} from './ExclusiveMeasuredAccordion';

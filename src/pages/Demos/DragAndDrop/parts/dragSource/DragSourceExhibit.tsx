@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
+import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {ThreeItemsFigure} from '../ThreeItemsFigure';
 import {ThreeItemsContext} from '../threeItemsKept';

@@ -4,7 +4,7 @@ import {Maybe, maybe, not, nothing} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {decodedChoices, useCarriedAddress, useDecodedSearchParams} from '@navigation/searchParams';
 import {movers} from '../movers';
-import {retiredChoices} from '../retiredChoices';
+import {retiredChoices} from './retiredChoices';
 import {movedAddress} from './movedAddress';
 
 export const RetiredAddressRedirect: FC = () => {

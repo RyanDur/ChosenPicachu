@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {createSearchParams, useLocation} from 'react-router';
 import {CarriedLink} from '@navigation/carriedLink';
 import {BreakableWords} from '../BreakableWords';
-import {readerSettings} from '../ReaderSettings';
+import {readerSettings} from '../readerSettings';
 
 const messyDesk = 'pie,bogus,pie,candles:day';
 

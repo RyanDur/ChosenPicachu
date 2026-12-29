@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {Reveal, Snippet, lines} from '../../Recipe';
+import {Snippet, lines} from '../../recipe';
+import {Reveal} from '../../recipe/Reveal';
 import {StackingAnswerDiagram} from './StackingAnswerDiagram';
 import '../../Runs.css';
 import './StackingQuestion.css';

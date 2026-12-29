@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import feedbackSource from '@feedback/Feedback.tsx?sample';
-import {carve, Snippet} from '@pages/Demos/Recipe';
+import {carve, Snippet} from '@pages/Demos/recipe';
 
 const enterCondition = "if (event.key === 'Enter' && not(event.shiftKey) && not(event.nativeEvent.isComposing))";
 

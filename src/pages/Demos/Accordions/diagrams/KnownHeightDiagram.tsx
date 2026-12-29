@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Diagram} from '../../Recipe/Drawing';
+import {Diagram} from '../../recipe/drawing';
 
 export const KnownHeightDiagram: FC = () =>
   <Diagram lead="The known height" height={150}

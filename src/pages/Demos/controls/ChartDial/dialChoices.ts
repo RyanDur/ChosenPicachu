@@ -1,4 +1,4 @@
-import {ChartKind, inOrder} from '../ReaderSettings';
+import {ChartKind, inOrder} from '../../readerSettings';
 
 const chartWords: Record<ChartKind, string> = {
   price: 'the price line',

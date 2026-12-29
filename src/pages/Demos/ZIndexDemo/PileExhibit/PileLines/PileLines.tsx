@@ -1,7 +1,8 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {InkedLines, writtenForThisPage} from '../../../Recipe';
+import {writtenForThisPage} from '../../../recipe';
+import {InkedLines} from '../../../recipe/InkedLines';
 import {Card, Way} from '../pileOrder';
 import {pileCode} from '../pileCode';
 import {usePile} from '../usePile';

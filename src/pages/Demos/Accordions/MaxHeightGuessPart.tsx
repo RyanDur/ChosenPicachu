@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {lines, Mdn, Snippet} from '../Recipe';
+import {lines, Mdn, Snippet} from '../recipe';
 import {MaxHeightDiagram} from './diagrams';
 import {RememberedFoldLink} from './RememberedFoldLink';
 import '../Runs.css';

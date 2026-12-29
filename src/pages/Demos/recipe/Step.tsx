@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useId} from 'react';
 import {has} from '@ryandur/sand';
 import {classes} from '@components';
 import {StepHeadingId} from './stepHeadingId';
-import '../Recipe.css';
+import '../story-steps.css';
 
 type Props = PropsWithChildren<{
   className: 'shadow-badge-before' | 'mint-badge-before';

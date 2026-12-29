@@ -1,6 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {not} from '@ryandur/sand';
-import {ChartDial, useControls} from '../Controls';
+import {useControls} from '../controls';
+import {ChartDial} from '../controls/ChartDial';
 import {ExhibitRank} from '../Exhibit';
 import {PartsHead} from '../PartsHead';
 import {PartsPanel} from '../PartsPanel';

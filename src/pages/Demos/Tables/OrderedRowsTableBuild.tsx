@@ -1,7 +1,7 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
-import {useControls} from '../Controls';
-import {dials} from '../ReaderSettings';
+import {useControls} from '../controls';
+import {dials} from '../readerSettings';
 import {OrderedRowsTable} from './builds/OrderedRowsTable';
 import {orderedRowsFrame} from './builds/OrderedRowsTable/vanilla';
 import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';

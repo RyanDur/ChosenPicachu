@@ -1,10 +1,10 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {Line, lines, Snippet} from '../Recipe';
+import {Line, lines, Snippet} from '../recipe';
 import {Exhibit} from '../Exhibit';
-import {useControls} from '../Controls';
-import {inOrder, Worn} from '../ReaderSettings';
+import {useControls} from '../controls';
+import {inOrder, Worn} from '../readerSettings';
 import './ZIndexDemo.css';
 
 type Wearing = {words: string; story: string; whereWeMeetIt: string; rule: string; wornAs: string};

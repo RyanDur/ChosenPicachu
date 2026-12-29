@@ -1,5 +1,5 @@
 import {FC, Fragment, useId} from 'react';
-import {ClueOverview} from '@pages/Demos/Recipe';
+import {ClueOverview} from '@pages/Demos/recipe';
 import './UserRequest.css';
 
 const clues: [string, string][] = [

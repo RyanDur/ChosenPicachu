@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import reducerSource from '@components/DragSortableTable/model/reducer.ts?sample';
-import {carve, Snippet} from '@pages/Demos/Recipe';
+import {carve, Snippet} from '@pages/Demos/recipe';
 
 const tableReducer = carve.between(reducerSource, 'const answering', 'tableActions.recognizes(action) ? answering');
 

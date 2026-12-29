@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {useControls} from '../../Controls';
+import {useControls} from '../../controls';
 
 export const WorldGlider: FC = () => {
   const {world, change} = useControls();

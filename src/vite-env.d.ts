@@ -6,7 +6,7 @@ declare module '*?frame' {
 }
 
 declare module '*?sample' {
-  import type {Sample} from '@pages/Demos/Recipe/sample';
+  import type {Sample} from '@pages/Demos/recipe/sample';
   const sample: Sample;
   export default sample;
 }

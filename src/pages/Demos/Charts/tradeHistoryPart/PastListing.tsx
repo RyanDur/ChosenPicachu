@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../../Controls';
+import {useControls} from '../../controls';
 import {AsyncResultPastListing} from './AsyncResultPastListing';
 import {TypeScriptAlonePastListing} from './TypeScriptAlonePastListing';
 

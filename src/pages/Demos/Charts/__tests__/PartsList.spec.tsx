@@ -4,7 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {chartPageAt, demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
-import {explanation} from '@pages/Demos/Recipe/__test_support';
+import {explanation} from '@pages/Demos/recipe/__test_support';
 import {chartDesk} from '../ChartDesk/__test_support/chartDesk';
 import {chartDrawingPart} from '../chartDrawingPart/__test_support/chartDrawingPart';
 import {chartsBook} from '@pages/Demos/Charts';

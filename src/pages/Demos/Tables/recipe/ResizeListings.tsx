@@ -1,9 +1,8 @@
 import {FC, ReactNode} from 'react';
-import {
-  AnnotatedListing, carve, InkedLines, lines, PieceNote, WorkingCode, listingHeadings
-} from '../../Recipe';
-import {useControls} from '../../Controls';
-import {World} from '../../ReaderSettings';
+import {AnnotatedListing, carve, lines, PieceNote, WorkingCode, listingHeadings} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
+import {useControls} from '../../controls';
+import {World} from '../../readerSettings';
 import {tableTutorials} from '../tutorialPages';
 import sharesSource from '@components/DragSortableTable/model/shares.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';

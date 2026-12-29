@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {RequestWritten} from '../../ReaderSettings';
+import {RequestWritten} from '../../readerSettings';
 import {Way, WaysTable} from '../WaysTable';
 
 const pastWays: readonly Way<RequestWritten>[] = [{

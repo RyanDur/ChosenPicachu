@@ -1,8 +1,8 @@
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {render, waitFor} from '@testing-library/react';
-import {Step, StepHeading, Story} from '@pages/Demos/Recipe';
-import {recipeFolds} from '@pages/Demos/Recipe/__test_support';
+import {Step, StepHeading, Story} from '@pages/Demos/recipe';
+import {recipeFolds} from '@pages/Demos/recipe/__test_support';
 
 const card = (title: string): HTMLElement => recipeFolds.fold(document.body, title);
 

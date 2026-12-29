@@ -5,7 +5,7 @@ import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {explanation, recipeFolds, recipeSteps} from '@pages/Demos/Recipe/__test_support';
+import {explanation, recipeFolds, recipeSteps} from '@pages/Demos/recipe/__test_support';
 import {BannerButton} from '@pages/Demos/ZIndexDemo/BannerButton';
 import {bannerPlacementExhibit} from '@pages/Demos/ZIndexDemo/BannerPlacementExhibit/__test_support/bannerPlacementExhibit';
 import {siteBanners, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';

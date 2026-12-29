@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {useControls} from '../../../Controls';
+import {useControls} from '../../../controls';
 import {feed} from '../feed';
 import {FeedContext} from '../feedContext';
 import {useOpeningMessageCount} from './useOpeningMessageCount';

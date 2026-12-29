@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {PieFigure} from './PieFigure';
-import {AnnotatedListing, InkedLines, listingHeadings, PieceNote, WorkingCode} from '../../Recipe';
+import {AnnotatedListing, listingHeadings, PieceNote, WorkingCode} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
 import {ResultNote} from '../../Exhibit';
 import {pieMeasures, pieShapes, SideWedge} from '../Pie';
 import {useBuckets} from './useBuckets';

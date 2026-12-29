@@ -1,13 +1,12 @@
 import {FC, ReactNode} from 'react';
-import {
-  AnnotatedListing, InkedLines, PieceNote, WorkingCode, carve, lines, listingHeadings
-} from '../Recipe';
+import {AnnotatedListing, PieceNote, WorkingCode, carve, lines, listingHeadings} from '../recipe';
+import {InkedLines} from '../recipe/InkedLines';
 import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {capWritten} from '@components/market';
 import {chartsBook} from '@pages/Demos/Charts';
-import {useControls} from '../Controls';
-import type {World} from '../ReaderSettings';
+import {useControls} from '../controls';
+import type {World} from '../readerSettings';
 import marketActionsSource from '@components/market/marketActions.ts?sample';
 import exchangePath from '@components/market/exchange.ts?path';
 import frameBatchSource from '@components/market/frameBatch.ts?sample';

@@ -1,6 +1,6 @@
 import {Path} from 'react-router';
 import {addressQuery} from '@navigation/searchParams';
-import {ChartKind, readerSettings} from '../ReaderSettings';
+import {ChartKind, readerSettings} from '../readerSettings';
 import {chartsBook} from './chartsBook';
 
 const buildsKey: keyof typeof readerSettings.decoders = 'demos-builds';

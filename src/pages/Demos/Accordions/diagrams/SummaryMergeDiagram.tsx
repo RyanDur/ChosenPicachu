@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Arrow, Diagram, LabeledBox} from '../../Recipe/Drawing';
+import {Arrow, Diagram, LabeledBox} from '../../recipe/drawing';
 
 export const SummaryMergeDiagram: FC = () =>
   <Diagram lead="Three pieces become two" height={130}

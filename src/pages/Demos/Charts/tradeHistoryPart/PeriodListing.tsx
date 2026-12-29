@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote} from '../../Recipe';
+import {AnnotatedListing, carve, lines, listingHeadings, PieceNote} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
 import periodSource from '@components/market/periods.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../chartsBook';

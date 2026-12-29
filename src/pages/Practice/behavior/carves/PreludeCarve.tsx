@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Snippet, lines, Line, CodeFile} from '@pages/Demos/Recipe';
+import {Snippet, lines, Line, CodeFile} from '@pages/Demos/recipe';
 
 // sand ships only its built files; carved from the commit sand 10.0.0 was built from
 const sandUtil: CodeFile = {

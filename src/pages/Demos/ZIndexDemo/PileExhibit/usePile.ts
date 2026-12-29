@@ -3,7 +3,7 @@ import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import * as schema from 'schemawax';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {RaisedCard} from '../../ReaderSettings';
+import {RaisedCard} from '../../readerSettings';
 import {Card, CardLines, pileOrder, Way} from './pileOrder';
 import {raisedCardChoice} from '../raisedCardChoice';
 

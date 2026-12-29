@@ -1,5 +1,5 @@
 import {FC, Fragment} from 'react';
-import {Arrow} from '../Recipe/Drawing';
+import {Arrow} from '../recipe/drawing';
 
 export type Card = {className: 'drawn-piece' | 'drawn-topmost'; says: string};
 

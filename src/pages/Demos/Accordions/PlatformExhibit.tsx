@@ -1,7 +1,7 @@
 import {FC} from 'react';
-import {useControls} from '../Controls';
+import {useControls} from '../controls';
 import {Exhibit} from '../Exhibit';
-import {FoldType} from '../ReaderSettings';
+import {FoldType} from '../readerSettings';
 import {Fold} from './accordionProps';
 import {platformBuilds} from './platformBuilds';
 

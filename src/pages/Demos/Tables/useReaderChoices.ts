@@ -1,6 +1,6 @@
 import {useMemo} from 'react';
 import {Maybe, some} from '@ryandur/sand';
-import {useControls} from '../Controls';
+import {useControls} from '../controls';
 import {ReaderChoices} from './choicesMessage';
 import {columnOrder} from './columnOrder';
 import {useColumnOrder} from './useColumnOrder';

@@ -1,4 +1,4 @@
-import {ChartKind, inOrder} from '../ReaderSettings';
+import {ChartKind, inOrder} from '../readerSettings';
 
 export type PeriodChartKind = Extract<ChartKind, 'price' | 'candles'>;
 

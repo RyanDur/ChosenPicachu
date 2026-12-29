@@ -1,6 +1,6 @@
 import {is, maybe, Maybe, not} from '@ryandur/sand';
-import {highlight, Label, Token} from './highlight';
-import {Line} from './sample';
+import {highlight, Label, Token} from '../highlight';
+import {Line} from '../sample';
 
 const followsInItsFile = (previous: Line, line: Line): boolean => maybe(previous.from)
   .map(before => maybe(line.from)

@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {PillGlider} from '@components/PillGlider';
 import {classes, useHydrated} from '@components';
-import {inOrder, RaisedCard} from '../../ReaderSettings';
+import {inOrder, RaisedCard} from '../../readerSettings';
 import {Exhibit} from '../../Exhibit';
 import {usePileCards} from './usePileCards';
 import {useRaisedCard} from './useRaisedCard';

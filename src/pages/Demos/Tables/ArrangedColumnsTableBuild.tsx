@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
-import {useControls} from '../Controls';
-import {dials} from '../ReaderSettings';
+import {useControls} from '../controls';
+import {dials} from '../readerSettings';
 import {ArrangedColumnsTable} from './builds/ArrangedColumnsTable';
 import {arrangedColumnsFrame} from './builds/ArrangedColumnsTable/vanilla';
 import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';

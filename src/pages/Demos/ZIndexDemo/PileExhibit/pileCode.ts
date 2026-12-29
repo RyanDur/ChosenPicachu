@@ -1,5 +1,5 @@
-import {Line, lines} from '../../Recipe';
-import {RaisedCard} from '../../ReaderSettings';
+import {Line, lines} from '../../recipe';
+import {RaisedCard} from '../../readerSettings';
 import {Card} from './pileOrder';
 import {Step} from './usePile';
 

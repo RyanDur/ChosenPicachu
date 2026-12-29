@@ -1,12 +1,12 @@
 import {FC} from 'react';
-import {useControls} from '../../Controls';
+import {useControls} from '../../controls';
 import {LiveTable} from '../builds/LiveTable';
 import {TableSnapshot} from '../builds/StillTable';
 import {liveTableFrame} from '../builds/LiveTable/vanilla';
 import {FrameHeardProvider, TableFrameSource, PendingFrameGate} from '../frame';
 import {TableFrame} from '../frame/TableFrame';
 import {TradePath} from '../recipe/TradePath';
-import {dials} from '../../ReaderSettings';
+import {dials} from '../../readerSettings';
 import {FrameTradesProvider} from '../FrameTradesProvider';
 import {StoreTradesProvider} from '../StoreTradesProvider';
 import {TradesHeldCount} from '../TradesHeldCount';

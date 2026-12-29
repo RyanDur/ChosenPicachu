@@ -1,10 +1,9 @@
 import {FC, ReactNode} from 'react';
-import {useControls} from '../../Controls';
+import {useControls} from '../../controls';
 import {Exhibit} from '../../Exhibit';
-import {FoldType} from '../../ReaderSettings';
-import {
-  carve, InkedLines, Line, lines, Mdn, NumberedListing, NumberedNote, Sample
-} from '../../Recipe';
+import {FoldType} from '../../readerSettings';
+import {carve, Line, lines, Mdn, NumberedListing, NumberedNote, Sample} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
 import inclusiveDetailsSource from '../InclusiveDetails.tsx?sample';
 import exclusiveDetailsSource from '../ExclusiveDetails.tsx?sample';
 import {InclusiveDetails} from '../InclusiveDetails';

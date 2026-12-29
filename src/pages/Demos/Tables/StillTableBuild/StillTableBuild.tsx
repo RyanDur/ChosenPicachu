@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../../Controls';
+import {useControls} from '../../controls';
 import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from '../builds/StillTable';
 import {marketRefusal} from '../builds';
 import {stillTableFrame} from '../builds/StillTable/vanilla';
@@ -7,7 +7,7 @@ import {FrameHeardProvider, TableFrameSource, PendingFrameGate} from '../frame';
 import {TableFrame} from '../frame/TableFrame';
 import {useMarketSnapshot} from './useMarketSnapshot';
 import {useChosenForTheTable} from '../useChosenForTheTable';
-import {dials} from '../../ReaderSettings';
+import {dials} from '../../readerSettings';
 import {NumberNote} from '../NumberNote';
 import {FrameNumberProvider} from '../FrameNumberProvider';
 import {pressedNumber} from '../pressedNumber';

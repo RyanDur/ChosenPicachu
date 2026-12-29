@@ -4,9 +4,8 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {DemoTopics} from '@pages/Demos';
-import {
-  AnnotatedListing, carve, InkedLines, lines, listingHeadings, Mdn, PieceNote
-} from '../../Recipe';
+import {AnnotatedListing, carve, lines, listingHeadings, Mdn, PieceNote} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
 import {maybeTaughtAt} from '../maybeTaught';
 import {pieceRuns} from '../pieceRuns';
 import {pressureDefinedAt} from './pressureDefined';

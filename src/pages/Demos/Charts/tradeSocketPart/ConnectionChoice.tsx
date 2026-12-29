@@ -3,7 +3,7 @@ import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {PillGlider} from '@components/PillGlider';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {useControls} from '../../Controls';
+import {useControls} from '../../controls';
 import '@pages/Demos/ControlRow.css';
 import {feed} from './feed';
 import {useFeed} from './useFeed';

@@ -2,12 +2,12 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
-import {listings} from '@pages/Demos/Recipe/__test_support';
+import {listings} from '@pages/Demos/recipe/__test_support';
 import {TradeSocketPart} from '@pages/Demos/Charts/tradeSocketPart';
 import {DemoTopics} from '@pages/Demos';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
 import {tradeSocketPart} from '../__test_support/tradeSocketPart';
-import {listingHeadings} from '@pages/Demos/Recipe';
+import {listingHeadings} from '@pages/Demos/recipe';
 
 const theSocketPage = chartPageAt('open-a-socket');
 const whileClosed = chartPageAt('open-a-socket', '?demos-connection=closed');

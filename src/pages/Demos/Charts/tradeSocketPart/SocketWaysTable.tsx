@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {ChecksWritten} from '../../ReaderSettings';
+import {ChecksWritten} from '../../readerSettings';
 import {Way, WaysTable} from '../WaysTable';
 
 const socketWays: readonly Way<ChecksWritten>[] = [{

@@ -6,8 +6,8 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {tablesStories} from '@pages/Demos/Tables/recipe/__test_support';
-import {listingHeadings} from '@pages/Demos/Recipe';
-import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/recipe';
+import {explanation, listings} from '@pages/Demos/recipe/__test_support';
 import {headingsOver} from '@__test_support/headingsOver';
 
 const theNeed = 'Start with the need';
@@ -538,7 +538,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['TableFrame/TableFrame.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/TableFrame/TableFrame.tsx'],
         ['Tables/choicesMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/choicesMessage.ts'],
         ['Tables/choicesAppliedMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/choicesAppliedMessage.ts'],
-        ['ReaderSettings/readerSettings.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/ReaderSettings/readerSettings.ts'],
+        ['Demos/readerSettings/readerSettings.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/readerSettings/readerSettings.ts'],
         ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/snapshot.ts'],
         ['components/market/recentTrades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/recentTrades.ts'],
         ['components/market/tradeTotals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/tradeTotals.ts'],
