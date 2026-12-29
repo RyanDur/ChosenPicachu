@@ -1,11 +1,11 @@
-import {PartsGroup, PartsEntry} from '../PartsLayout';
+import {ListedParts, PartsEntry} from '../PartsLayout';
 import {TablePart, tableParts} from './partPages';
 import {tableTutorials} from './tutorialPages';
 
 const entryOf = (part: TablePart): PartsEntry =>
   ({to: tableParts.addressOf(part), ...tableParts.told(part), languages: []});
 
-export const tablesListed: readonly PartsGroup[] = [
+export const tablesListed: ListedParts = [
   {
     label: 'What the trader asked for',
     entries: tableParts.askedFor.map(entryOf)
