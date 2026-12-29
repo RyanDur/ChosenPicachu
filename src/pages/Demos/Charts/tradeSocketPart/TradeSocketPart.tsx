@@ -1,10 +1,7 @@
 import {FC} from 'react';
-import {PartSection} from '@pages/Demos/PartSection';
-import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPartContext} from '@pages/Demos/currentPartContext';
+import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
 import {OpeningMessageCountContext} from './openingMessageCountContext';
-import {PartOpening} from '@pages/Demos/PartOpening';
-import {PartFoot} from '@pages/Demos/PartFoot';
+import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Exhibit} from '@pages/Demos/Exhibit';
 import {MdnLink} from '@components/MdnLink';
 import {DemoLink} from '@pages/Demos/DemoLink';

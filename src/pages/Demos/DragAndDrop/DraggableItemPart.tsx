@@ -1,6 +1,5 @@
 import {FC} from 'react';
-import {PartBody} from '@pages/Demos/PartBody';
-import {PartOpening} from '@pages/Demos/PartOpening';
+import {PartBody, PartOpening} from '@pages/Demos/part';
 import {DraggableItemExhibit} from './DraggableItemExhibit';
 import {dragSortBook} from './dragSortBook';
 

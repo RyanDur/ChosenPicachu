@@ -3,7 +3,7 @@ import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosPage, demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {explanation} from '@pages/Demos/recipe/__test_support';
 import {topLayerExhibit} from '@pages/Demos/ZIndexDemo/TopLayerExhibit/__test_support/topLayerExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';

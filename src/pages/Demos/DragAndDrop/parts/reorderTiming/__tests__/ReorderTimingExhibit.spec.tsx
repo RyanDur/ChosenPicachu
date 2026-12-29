@@ -4,7 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
 import {demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {dropReorderExhibit} from '../../dropReorder/__test_support/dropReorderExhibit';
 import {reorderTimingExhibit} from '../__test_support/reorderTimingExhibit';
 

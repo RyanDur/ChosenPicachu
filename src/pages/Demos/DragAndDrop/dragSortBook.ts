@@ -1,8 +1,8 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {dragSortPartListings} from './dragSortPartListings';
 import {Tabs, demoTab} from '@pages/Demos/tab';
-import {Neighbor, NeighborOrEnd, PossibleNeighbor} from '@pages/Demos/PartFoot';
-import {neighbors} from '@pages/Demos/neighbors';
+import {Neighbor, NeighborOrEnd, PossibleNeighbor} from '@pages/Demos/part/PartFoot';
+import {neighbors} from '@pages/Demos/part/neighbors';
 
 export type DragSortPage = keyof typeof dragSortPartListings;
 

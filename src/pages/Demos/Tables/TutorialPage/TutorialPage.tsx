@@ -1,9 +1,6 @@
 import {FC} from 'react';
-import {PartSection} from '@pages/Demos/PartSection';
-import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPartContext} from '@pages/Demos/currentPartContext';
-import {PartOpening} from '@pages/Demos/PartOpening';
-import {PartFoot} from '@pages/Demos/PartFoot';
+import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
+import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Tabs, demoTab} from '@pages/Demos/tab';
 import {ArrangedColumnsTableBuild} from '../ArrangedColumnsTableBuild';
 import {ArrangedRowsTableBuild} from '../ArrangedRowsTableBuild';

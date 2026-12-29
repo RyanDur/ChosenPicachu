@@ -3,9 +3,8 @@ import {DragSortIntroduction} from './Introduction';
 import {DraggableItemPart} from './DraggableItemPart';
 import {dragSortBook} from './dragSortBook';
 import {draggableItemHeadingId} from './draggableItemHeadingId';
-import {CurrentPartContext} from '../currentPartContext';
-import {PartSection} from '../PartSection';
-import {PartFoot} from '../PartFoot';
+import {CurrentPartContext, PartSection} from '../part';
+import {PartFoot} from '../part/PartFoot';
 
 const {draggableItemPart} = dragSortBook;
 const part = {

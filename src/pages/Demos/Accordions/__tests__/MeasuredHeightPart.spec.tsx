@@ -4,7 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {explanation, recipeFolds} from '@pages/Demos/recipe/__test_support';
 import {accordionFolds} from '@pages/Demos/Accordions/__test_support/accordionFolds';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';

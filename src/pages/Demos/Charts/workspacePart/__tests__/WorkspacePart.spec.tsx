@@ -6,7 +6,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
 import {clipboards} from '../__test_support/clipboards';
 import {workspacePart} from '../__test_support/workspacePart';

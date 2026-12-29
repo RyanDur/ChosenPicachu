@@ -4,7 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {demosPage, demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {nestedContextExhibit} from '@pages/Demos/ZIndexDemo/NestedContextExhibit/__test_support/nestedContextExhibit';
 import {paintOrderExhibit} from '@pages/Demos/ZIndexDemo/PaintOrderExhibit/__test_support/paintOrderExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';

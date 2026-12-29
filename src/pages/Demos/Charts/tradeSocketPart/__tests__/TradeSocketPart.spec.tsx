@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {listings} from '@pages/Demos/recipe/__test_support';
 import {TradeSocketPart} from '@pages/Demos/Charts/tradeSocketPart';
 import {Tabs} from '@pages/Demos/tab';

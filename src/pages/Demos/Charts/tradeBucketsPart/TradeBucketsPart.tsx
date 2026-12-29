@@ -1,8 +1,6 @@
 import {FC} from 'react';
-import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPartContext} from '@pages/Demos/currentPartContext';
-import {PartOpening} from '@pages/Demos/PartOpening';
-import {PartFoot} from '@pages/Demos/PartFoot';
+import {PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
+import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Exhibit} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../chartsBook';
 import {chartsBookPlace} from '../placeInTheBook';
