@@ -164,29 +164,34 @@ const throughIndex = ruleWith('code outside a directory imports from the directo
 
 /**
  * @param {string} file
- * @param {string[]} places directories of src
+ * @param {(path: string) => boolean} refused says whether the file may not import that path
  * @param {(node: any, specifier: string) => void} reached
  */
-const importsReaching = (file, places, reached) => {
+const importsWhere = (file, refused, reached) => {
   const at = join(root, file);
   /** @param {any} node */
   const reach = node => {
     if (typeof node.source?.value !== 'string') return;
     const path = pathNamedBy(node.source.value, at);
-    if (path !== '' && places.some(place => inside(join(src, place), path))) reached(node, node.source.value);
+    if (path !== '' && refused(path)) reached(node, node.source.value);
   };
   return {'ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression': reach};
 };
 
 const noPageInAComponent = ruleWith('no component imports from a page', (file, report) =>
-  not(file.startsWith('src/components/')) ? {} : importsReaching(file, ['pages'], (node, specifier) =>
+  not(file.startsWith('src/components/')) ? {} : importsWhere(file, path => inside(join(src, 'pages'), path), (node, specifier) =>
     report(node, `${file} is in src/components, which imports nothing from a page, and ${specifier} is one (.claude/rules/architecture.md)`)));
 
 const inADomain = /^src\/components\/[a-z][^/]*\//;
 
-const noShellInADomain = ruleWith('no domain imports the page, the environment or the banners', (file, report) =>
-  not(inADomain.test(file)) ? {} : importsReaching(file, ['page', 'environment', 'banners'], (node, specifier) =>
-    report(node, `${file} is in a domain, which takes what it needs of the shell from the page that uses it, and imports nothing of ${specifier} (.claude/rules/architecture.md)`)));
+const openToADomain = ['components', 'transport', '__test_support'].map(place => join(src, place));
+
+/** @param {string} path */
+const pastADomain = path => inside(src, path) && not(openToADomain.some(place => inside(place, path)));
+
+const noShellInADomain = ruleWith('a domain imports nothing of the site but its components and its transport', (file, report) =>
+  not(inADomain.test(file)) ? {} : importsWhere(file, pastADomain, (node, specifier) =>
+    report(node, `${file} is in a domain, which imports only from src/components and src/transport and takes the rest from the page that uses it, and ${specifier} is neither (.claude/rules/architecture.md)`)));
 
 const indexTopLevel = ruleWith('an index exports only what code outside its directory imports, from its own top level', (file, report) => {
   if (not(isIndex(file))) return {};
