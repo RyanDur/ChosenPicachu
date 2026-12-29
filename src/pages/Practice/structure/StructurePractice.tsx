@@ -163,9 +163,9 @@ export const StructurePractice: FC = () =>
       props and does whatever they say is a div under a longer name: nothing about it says what it is, and every caller
       has to know all of it. One component, one new behavior, named for it, the way
       one class is one look. The drag-sortable table is not one component but parts that each do one
-      thing: <a className="signpost" href={repository.file('src/components/DragSortableTable/RowGrip.tsx')}>RowGrip</a> can
+      thing: <a className="signpost" href={repository.file('src/components/DragSortableTable/RowHeader/RowGrip.tsx')}>RowGrip</a> can
       be dragged by hand or by key, <a className="signpost"
-      href={repository.file('src/components/DragSortableTable/ResizeHandle.tsx')}>ResizeHandle</a> resizes, <a className="signpost"
+      href={repository.file('src/components/DragSortableTable/resizing/ResizeHandle.tsx')}>ResizeHandle</a> resizes, <a className="signpost"
       href={repository.file('src/components/DragSortableTable/SortMenu.tsx')}>SortMenu</a> sorts, <a className="signpost"
       href={repository.file('src/components/DragSortableTable/DraggableColumn.tsx')}>DraggableColumn</a> carries
       a column. The menu has one component, Menu, which writes a menu and closes it when the reader goes

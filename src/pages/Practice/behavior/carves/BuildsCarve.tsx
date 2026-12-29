@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import useDragSortableSource from '@components/DragSortableTable/useDragSortable.ts?sample';
+import useDragSortableSource from '@components/DragSortableTable/Context/useDragSortable.ts?sample';
 import buildSource from '@pages/Demos/Tables/Frame/Vanilla/eager.ts?sample';
 import {carve, Snippet} from '@pages/Demos/Recipe';
 

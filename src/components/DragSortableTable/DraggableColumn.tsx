@@ -1,12 +1,9 @@
 import {ComponentProps, FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
-import {useHeaderEvents} from './useHeaderEvents';
-import {useTableDispatch} from './useTableDispatch';
-import {useTableMeasures} from './useTableMeasures';
-import {useTableNow} from './useTableNow';
-import {useTableRead} from './useTableRead';
-import {useSelfMeasured} from './useSelfMeasured';
+import {
+  useHeaderEvents, useTableDispatch, useTableMeasures, useTableNow, useTableRead, useSelfMeasured
+} from './Context';
 import {selfMeasures} from './measuring';
 import {
   arrangements,

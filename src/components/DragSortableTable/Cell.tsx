@@ -1,6 +1,6 @@
 import {ComponentProps, FC} from 'react';
 import {classes} from '@components';
-import {useTableRead} from './useTableRead';
+import {useTableRead} from './Context';
 import {tableReads, looks} from './model';
 import './motion.css';
 

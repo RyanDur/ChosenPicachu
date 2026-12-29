@@ -1,6 +1,6 @@
 import {Dispatch} from 'react';
 import {maybe} from '@ryandur/sand';
-import {Resized, TableAction, TableState, tableState} from './model';
+import {Resized, TableAction, TableState, tableState} from '../model';
 
 const reporting = (
   dispatchToTable: Dispatch<TableAction>,

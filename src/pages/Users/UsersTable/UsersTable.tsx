@@ -3,10 +3,10 @@ import {maybe} from '@ryandur/sand';
 import {age} from '../age';
 import {FriendsList} from '../FriendsList';
 import {UserMenu} from './UserMenu';
-import {
-  Body, Cell, Column, DraggableColumn, DragSortable, Headers, ResizeHandle, Row, RowHeader, SortMenu, Table,
-  useDragSortable
-} from '@components/DragSortableTable';
+import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from '@components/DragSortableTable';
+import {RowHeader} from '@components/DragSortableTable/RowHeader';
+import {DragSortable, useDragSortable} from '@components/DragSortableTable/Context';
+import {ResizeHandle} from '@components/DragSortableTable/resizing';
 import {useUsersDispatch} from '../useUsersDispatch';
 import {useUsersSelector} from '../useUsersSelector';
 import {usersSelectors} from '../usersSelectors';

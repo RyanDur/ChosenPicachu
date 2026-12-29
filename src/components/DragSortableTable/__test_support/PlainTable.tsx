@@ -1,5 +1,7 @@
 import {FC, useReducer} from 'react';
-import {Body, Column, DraggableColumn, DragSortable, Headers, Row, RowHeader, useDragSortable} from '@components/DragSortableTable';
+import {Body, Column, DraggableColumn, Headers, Row} from '@components/DragSortableTable';
+import {RowHeader} from '@components/DragSortableTable/RowHeader';
+import {DragSortable, useDragSortable} from '@components/DragSortableTable/Context';
 
 const columns = ['lookback', 'trades', 'buys', 'sells'].map(name => ({name, data: {label: name}}));
 const rows = ['hour', 'session'].map(key => ({key, values: {}}));
