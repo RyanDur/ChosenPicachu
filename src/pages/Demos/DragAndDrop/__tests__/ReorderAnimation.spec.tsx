@@ -3,25 +3,25 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
 import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {slidingTheNeighbors} from '@pages/Demos/DragAndDrop/__test_support';
+import {reorderAnimation} from '@pages/Demos/DragAndDrop/__test_support';
 
-const slidingTheNeighborsAt = 'drag-and-drop/sliding-the-neighbors';
+const reorderAnimationAt = 'drag-and-drop/sliding-the-neighbors';
 
 describe('the drag sort tab’s sixth part, sliding the neighbors, on its own page', () => {
   test('should say in its head that it is part 6 of 7', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await slidingTheNeighbors.place()).toHaveTextContent('Drag sort · part 6 of 7');
+    expect(await reorderAnimation.place()).toHaveTextContent('Drag sort · part 6 of 7');
   });
 
   test('should be the current part in the parts list', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
     expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('Sliding the neighbors');
   });
 
   test('should lead back to the item left behind', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
     await pageFoot.follow('Previous: 5. The item left behind: keep it or hide it');
 
@@ -29,7 +29,7 @@ describe('the drag sort tab’s sixth part, sliding the neighbors, on its own pa
   });
 
   test('should lead on to the same moves from the keyboard', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
     await pageFoot.follow('Next: 7. The same moves from the keyboard');
 
@@ -49,7 +49,7 @@ describe('a link that chose the tab’s motion dial, which has moved to this par
     const from = demosAt('drag-and-drop', '?demos-motion=static');
     render(<TestApp at={from}/>);
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(slidingTheNeighborsAt, '?demos-changes-place=jumps'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(reorderAnimationAt, '?demos-changes-place=jumps'));
   });
 
   test('should keep the live dials of a link that chose the motion, dropping only the motion', async () => {
@@ -57,47 +57,47 @@ describe('a link that chose the tab’s motion dial, which has moved to this par
     render(<TestApp at={from}/>);
 
     expect(await appAddress.movedOnFrom(from))
-      .toBe(demosAt(slidingTheNeighborsAt, '?demos-parts=hidden&demos-changes-place=jumps'));
+      .toBe(demosAt(reorderAnimationAt, '?demos-parts=hidden&demos-changes-place=jumps'));
   });
 });
 
 describe('the neighbor that slides', () => {
   test('should stand in the sixth part', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await slidingTheNeighbors.exhibitIn()).toBeInTheDocument();
+    expect(await reorderAnimation.exhibitIn()).toBeInTheDocument();
   });
 
   test('should open with the item sliding there', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await slidingTheNeighbors.chosenIn('An item that changes place')).toHaveAccessibleName('slides there');
+    expect(await reorderAnimation.chosenIn('An item that changes place')).toHaveAccessibleName('slides there');
   });
 
   test('should keep the item jumping there in the address, so a copied link opens the same way', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    await slidingTheNeighbors.choose('jumps there');
+    await reorderAnimation.choose('jumps there');
 
     expect(appAddress.search()).toHaveTextContent('?demos-changes-place=jumps');
   });
 
   test('should open with the item jumping there from a link that chose it', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-changes-place=jumps')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-changes-place=jumps')}/>);
 
-    expect(await slidingTheNeighbors.chosenIn('An item that changes place')).toHaveAccessibleName('jumps there');
+    expect(await reorderAnimation.chosenIn('An item that changes place')).toHaveAccessibleName('jumps there');
   });
 
   test('should open with the list making room as we hover', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await slidingTheNeighbors.chosenIn('The list makes room')).toHaveAccessibleName('as we hover');
+    expect(await reorderAnimation.chosenIn('The list makes room')).toHaveAccessibleName('as we hover');
   });
 
   test('should keep the list making room on the drop in the address, so a copied link opens the same way', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    await slidingTheNeighbors.choose('on the drop');
+    await reorderAnimation.choose('on the drop');
 
     expect(appAddress.search()).toHaveTextContent('?demos-makes-room=drop');
   });
@@ -107,144 +107,144 @@ describe('the neighbor that slides', () => {
 
     await pageFoot.follow('Next: 6. Sliding the neighbors');
 
-    expect(await slidingTheNeighbors.chosenIn('The list makes room')).toHaveAccessibleName('on the drop');
+    expect(await reorderAnimation.chosenIn('The list makes room')).toHaveAccessibleName('on the drop');
   });
 
   test('should say every item whose place changed slides there together, when the list slides on the drop', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-makes-room=drop')}/>);
 
-    expect(await slidingTheNeighbors.verdict())
+    expect(await reorderAnimation.verdict())
       .toHaveTextContent(/^Drop an item on another: every item whose place changed slides there together\.$/);
   });
 
   test('should say the new order is there on the next frame, when the list jumps on the drop', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop&demos-changes-place=jumps')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-makes-room=drop&demos-changes-place=jumps')}/>);
 
-    expect(await slidingTheNeighbors.verdict())
+    expect(await reorderAnimation.verdict())
       .toHaveTextContent(/^Drop an item on another: the new order is there on the next frame\.$/);
   });
 
   test('should tell how the items move in other words once the list slides on the drop', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
-    const asWeHover = (await slidingTheNeighbors.how()).textContent;
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
+    const asWeHover = (await reorderAnimation.how()).textContent;
 
-    await slidingTheNeighbors.choose('on the drop');
+    await reorderAnimation.choose('on the drop');
 
-    expect((await slidingTheNeighbors.how()).textContent).not.toBe(asWeHover);
+    expect((await reorderAnimation.how()).textContent).not.toBe(asWeHover);
   });
 
   test('should keep the lifted item and less motion lines out of what a screen reader announces', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-makes-room=drop')}/>);
 
-    expect(await slidingTheNeighbors.resultLine('The item we lifted:')).not.toHaveRole('status');
-    expect(await slidingTheNeighbors.resultLine('For a reader who asks for less motion:')).not.toHaveRole('status');
+    expect(await reorderAnimation.resultLine('The item we lifted:')).not.toHaveRole('status');
+    expect(await reorderAnimation.resultLine('For a reader who asks for less motion:')).not.toHaveRole('status');
   });
 
   test('should say what a reader who asks for less motion sees, when the list slides on the drop', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-makes-room=drop')}/>);
 
-    expect(await slidingTheNeighbors.resultLine('For a reader who asks for less motion:')).toBeInTheDocument();
+    expect(await reorderAnimation.resultLine('For a reader who asks for less motion:')).toBeInTheDocument();
   });
 
   test('should say nothing of less motion, when the list jumps on the drop', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop&demos-changes-place=jumps')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-makes-room=drop&demos-changes-place=jumps')}/>);
 
-    await slidingTheNeighbors.verdict();
+    await reorderAnimation.verdict();
 
-    expect(await slidingTheNeighbors.resultLine('For a reader who asks for less motion:')).not.toBeInTheDocument();
+    expect(await reorderAnimation.resultLine('For a reader who asks for less motion:')).not.toBeInTheDocument();
   });
 
   test('should mark what sliding on the drop adds to the script', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-makes-room=drop')}/>);
 
-    expect(await slidingTheNeighbors.marksInTheScript()).not.toEqual([]);
+    expect(await reorderAnimation.marksInTheScript()).not.toEqual([]);
   });
 
   test('should mark nothing in the script when the list jumps on the drop', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop&demos-changes-place=jumps')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-makes-room=drop&demos-changes-place=jumps')}/>);
 
-    expect(await slidingTheNeighbors.marksInTheScript()).toEqual([]);
+    expect(await reorderAnimation.marksInTheScript()).toEqual([]);
   });
 
   test('should say the neighbor slides into the place we left, when it slides', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await slidingTheNeighbors.verdict())
+    expect(await reorderAnimation.verdict())
       .toHaveTextContent(/^Drag an item across a neighbor: the neighbor slides into the place we left\.$/);
   });
 
   test('should say the neighbor is in its new place on the next frame, when it jumps', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-changes-place=jumps')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-changes-place=jumps')}/>);
 
-    expect(await slidingTheNeighbors.verdict())
+    expect(await reorderAnimation.verdict())
       .toHaveTextContent(/^Drag an item across a neighbor: the neighbor is in its new place on the next frame\.$/);
   });
 
   test('should tell how the neighbor moves in other words once it jumps', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
-    const sliding = (await slidingTheNeighbors.how()).textContent;
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
+    const sliding = (await reorderAnimation.how()).textContent;
 
-    await slidingTheNeighbors.choose('jumps there');
+    await reorderAnimation.choose('jumps there');
 
-    expect((await slidingTheNeighbors.how()).textContent).not.toBe(sliding);
+    expect((await reorderAnimation.how()).textContent).not.toBe(sliding);
   });
 
   test('should say the lifted item fades, when the neighbor slides', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await slidingTheNeighbors.resultLine('The item we lifted:')).toHaveTextContent(/^The item we lifted: it fades where it was, as in the part before, so the picture under the pointer reads as the item itself\.$/);
+    expect(await reorderAnimation.resultLine('The item we lifted:')).toHaveTextContent(/^The item we lifted: it fades where it was, as in the part before, so the picture under the pointer reads as the item itself\.$/);
   });
 
   test('should say the lifted item fades, when the neighbor jumps', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-changes-place=jumps')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-changes-place=jumps')}/>);
 
-    expect(await slidingTheNeighbors.resultLine('The item we lifted:')).toHaveTextContent(/^The item we lifted: it fades where it was, as in the part before, so the picture under the pointer reads as the item itself\.$/);
+    expect(await reorderAnimation.resultLine('The item we lifted:')).toHaveTextContent(/^The item we lifted: it fades where it was, as in the part before, so the picture under the pointer reads as the item itself\.$/);
   });
 
   test('should say what a reader who asks for less motion sees, when the neighbor slides', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await slidingTheNeighbors.resultLine('For a reader who asks for less motion:')).toHaveTextContent(/^For a reader who asks for less motion: the site’s reset shortens every animation to almost nothing, so the item takes its new place at once\.$/);
+    expect(await reorderAnimation.resultLine('For a reader who asks for less motion:')).toHaveTextContent(/^For a reader who asks for less motion: the site’s reset shortens every animation to almost nothing, so the item takes its new place at once\.$/);
   });
 
   test('should say nothing of less motion, when the neighbor jumps', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-changes-place=jumps')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-changes-place=jumps')}/>);
 
-    await slidingTheNeighbors.verdict();
+    await reorderAnimation.verdict();
 
-    expect(await slidingTheNeighbors.resultLine('For a reader who asks for less motion:')).not.toBeInTheDocument();
+    expect(await reorderAnimation.resultLine('For a reader who asks for less motion:')).not.toBeInTheDocument();
   });
 
   test('should lead from its keyboard line on to part 7, the same moves from the keyboard', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    await slidingTheNeighbors.follow('Part 7 gives the keyboard the same moves.');
+    await reorderAnimation.follow('Part 7 gives the keyboard the same moves.');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
   });
 
   test('should tell the events the browser sent, none before a drag', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await slidingTheNeighbors.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
+    expect(await reorderAnimation.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
   });
 
   test('should mark what sliding adds to the script', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await slidingTheNeighbors.marksInTheScript()).not.toEqual([]);
+    expect(await reorderAnimation.marksInTheScript()).not.toEqual([]);
   });
 
   test('should mark nothing in the script when the neighbor jumps, since jumping adds nothing', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-changes-place=jumps')}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt, '?demos-changes-place=jumps')}/>);
 
-    expect(await slidingTheNeighbors.marksInTheScript()).toEqual([]);
+    expect(await reorderAnimation.marksInTheScript()).toEqual([]);
   });
 
   test('should link its working code to the slide’s sheet and its starts, on GitHub', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await slidingTheNeighbors.workingCode()).toEqual([
+    expect(await reorderAnimation.workingCode()).toEqual([
       ['DragAndDrop/sortable-list.css', repository.file('src/pages/Demos/DragAndDrop/sortable-list.css')],
       ['DragAndDrop/slideStarts.ts', repository.file('src/pages/Demos/DragAndDrop/slideStarts.ts')]
     ]);

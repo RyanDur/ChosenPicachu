@@ -2,10 +2,10 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {landingList, pillSwitch} from './__test_support';
 
-const slidingTheNeighbors = 'demos/drag-and-drop/sliding-the-neighbors/';
+const reorderAnimation = 'demos/drag-and-drop/sliding-the-neighbors/';
 
 test('a list that makes room as we hover keeps the trade once the item is let go, whether the crossed neighbor slides or jumps', async ({page}) => {
-  await page.goto(slidingTheNeighbors);
+  await page.goto(reorderAnimation);
   const list = landingList(page, 'The neighbor that slides');
 
   await test.step('it slides, the slide ending at once for a reader who asks for less motion', async () => {
@@ -31,7 +31,7 @@ test('a list that makes room as we hover keeps the trade once the item is let go
 });
 
 test('for a reader who asks for less motion, carrying the held item back across the neighbor it traded with trades again', async ({page}) => {
-  await page.goto(slidingTheNeighbors);
+  await page.goto(reorderAnimation);
   const list = landingList(page, 'The neighbor that slides');
   const held = await list.holdAcross('A', 'B');
   await expect(list.items).toHaveText(['B', 'A', 'C']);
@@ -42,7 +42,7 @@ test('for a reader who asks for less motion, carrying the held item back across 
 });
 
 test('a list that makes room on the drop keeps its order through the hover and moves the item at the drop, whether the moved items slide or jump', async ({page}) => {
-  await page.goto(slidingTheNeighbors);
+  await page.goto(reorderAnimation);
   const list = landingList(page, 'The neighbor that slides');
   await pillSwitch(page, 'The list makes room').choose('on the drop');
   await expect(pillSwitch(page, 'The list makes room').pill('on the drop')).toBeChecked();

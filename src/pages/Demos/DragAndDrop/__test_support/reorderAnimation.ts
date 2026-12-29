@@ -18,4 +18,4 @@ const chosenIn = async (group: Group): Promise<HTMLElement> =>
   within(within(await screen.findByRole('region', {name: 'The neighbor that slides'})).getByRole('group', {name: group}))
     .getByRole('radio', {checked: true});
 
-export const slidingTheNeighbors = {...exhibit, choose, chosenIn};
+export const reorderAnimation = {...exhibit, choose, chosenIn};

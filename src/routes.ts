@@ -37,7 +37,7 @@ const dragSortParts: Record<keyof typeof dragSortPartListings, string> = {
   'the-order-changes': 'pages/Demos/DragAndDrop/parts/dropReorder/route.tsx',
   'making-room': 'pages/Demos/DragAndDrop/parts/reorderTiming/route.tsx',
   'the-item-left-behind': 'pages/Demos/DragAndDrop/parts/dragSource/route.tsx',
-  'sliding-the-neighbors': 'pages/Demos/DragAndDrop/parts/sliding-the-neighbors/route.tsx',
+  'sliding-the-neighbors': 'pages/Demos/DragAndDrop/parts/reorderAnimation/route.tsx',
   'the-same-moves-from-the-keyboard': 'pages/Demos/DragAndDrop/parts/the-same-moves-from-the-keyboard/route.tsx'
 };
 
