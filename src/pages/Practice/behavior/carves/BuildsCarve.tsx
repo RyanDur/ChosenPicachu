@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import useDragSortableSource from '@components/DragSortableTable/arranging/useDragSortable.ts?sample';
-import buildSource from '@pages/Demos/Tables/Frame/Vanilla/eager.ts?sample';
+import buildSource from '@pages/Demos/Tables/frame/vanilla/eager.ts?sample';
 import {carve, Snippet} from '@pages/Demos/Recipe';
 
 const reactHand = 'const [hand] = useState(() => tableStore());';

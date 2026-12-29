@@ -223,12 +223,12 @@ const journeys = Object.fromEntries([
   'valid-describe-callback', 'valid-expect', 'valid-expect-in-promise'
 ].map(rule => [`playwright/${rule}`, 'error']));
 
-const vanilla = ['src/pages/Demos/Tables/Frame/Vanilla/**', 'src/pages/Demos/Accordions/plainFoldScript.ts',
-  'src/pages/Demos/Tables/Builds/StillTable/Vanilla/**', 'src/pages/Demos/Tables/Builds/LiveTable/Vanilla/**',
-  'src/pages/Demos/Tables/Builds/ArrangedColumnsTable/Vanilla/**',
-  'src/pages/Demos/Tables/Builds/ArrangedRowsTable/Vanilla/**',
-  'src/pages/Demos/Tables/Builds/OrderedRowsTable/Vanilla/**',
-  'src/pages/Demos/Tables/Builds/WidenedColumnsTable/Vanilla/**'];
+const vanilla = ['src/pages/Demos/Tables/frame/vanilla/**', 'src/pages/Demos/Accordions/plainFoldScript.ts',
+  'src/pages/Demos/Tables/builds/StillTable/vanilla/**', 'src/pages/Demos/Tables/builds/LiveTable/vanilla/**',
+  'src/pages/Demos/Tables/builds/ArrangedColumnsTable/vanilla/**',
+  'src/pages/Demos/Tables/builds/ArrangedRowsTable/vanilla/**',
+  'src/pages/Demos/Tables/builds/OrderedRowsTable/vanilla/**',
+  'src/pages/Demos/Tables/builds/WidenedColumnsTable/vanilla/**'];
 
 const refsWithAReason = [
   // reason (2): reads the height its panel stands at, which no event gives

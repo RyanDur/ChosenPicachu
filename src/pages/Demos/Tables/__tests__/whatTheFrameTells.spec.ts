@@ -1,4 +1,4 @@
-import {tradePathSaid} from '../Builds';
+import {tradePathSaid} from '../builds';
 import {TradesHeld, tradesHeld} from '../tradesHeld';
 import {tradesHeldMessage} from '../tradesHeldMessage';
 

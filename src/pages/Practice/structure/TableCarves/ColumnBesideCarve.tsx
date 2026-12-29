@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import tableSource from '@pages/Demos/Tables/Builds/WidenedColumnsTable/Vanilla/widened-columns-table.html?sample';
-import widenedColumnsTableSource from '@pages/Demos/Tables/Builds/WidenedColumnsTable/WidenedColumnsTable.tsx?sample';
+import tableSource from '@pages/Demos/Tables/builds/WidenedColumnsTable/vanilla/widened-columns-table.html?sample';
+import widenedColumnsTableSource from '@pages/Demos/Tables/builds/WidenedColumnsTable/WidenedColumnsTable.tsx?sample';
 import {Snippet, lines, carve} from '@pages/Demos/Recipe';
 import './ColumnBesideCarve.css';
 

@@ -3,7 +3,7 @@ import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {useControls} from '../Controls';
-import {numberSets} from './Builds/StillTable';
+import {numberSets} from './builds/StillTable';
 import '@pages/Demos/ControlRow.css';
 import '@pages/Demos/LittleButton.css';
 

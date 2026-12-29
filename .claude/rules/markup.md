@@ -2,7 +2,7 @@
 paths:
   - "src/**/*.tsx"
   - "src/**/*.html"
-  - "src/**/{Vanilla,Plain}/**/*.ts"
+  - "src/**/vanilla/**/*.ts"
   - "src/page/**/*.ts"
 ---
 # Markup and the frame

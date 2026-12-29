@@ -1,6 +1,6 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {useControls} from '../Controls';
-import {FrameHeard, frameHeard, useFramedTableTold} from './Frame';
+import {FrameHeard, frameHeard, useFramedTableTold} from './frame';
 
 export const useStoodFrame = (): Maybe<FrameHeard> => {
   const {world} = useControls();

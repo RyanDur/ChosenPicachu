@@ -5,7 +5,7 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {Paths} from '@navigation';
 import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
-import {partStory} from '@pages/Demos/Tables/Recipe/__test_support';
+import {partStory} from '@pages/Demos/Tables/recipe/__test_support';
 import {site} from '@pages/__test_support';
 
 describe('the table tutorials, each on its own page', () => {
