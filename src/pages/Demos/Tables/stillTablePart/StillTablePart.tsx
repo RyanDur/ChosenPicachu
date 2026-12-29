@@ -350,7 +350,7 @@ const workingCode: Record<World, readonly string[]> = {
     stillPartCssPath, surfaceCss.path]
 };
 
-const TheCode: FC = () => {
+const StillTableListings: FC = () => {
   const {world, widths} = useControls();
   return <>
     <WorldDial/>
@@ -370,7 +370,7 @@ export const StillTablePart: FC = () => <>
       <ColumnWidthsChoice/>
       <NumbersChoice/>
     </fieldset>
-    <ChosenStillTable/><TheCode/>
+    <ChosenStillTable/><StillTableListings/>
     <ColumnWidthsNote/>
     <p className="paragraph"><strong className="bold">{`${stillExhibitName}.`}</strong> Headers on both axes, and
       columns sized by what is in them or dealt by the style sheet.</p>

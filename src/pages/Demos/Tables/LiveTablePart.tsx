@@ -286,7 +286,7 @@ const workingCode: Record<World, readonly string[]> = {
     tradePathCssPath, surfaceCss.path]
 };
 
-const TheCode: FC = () => {
+const LiveTableListings: FC = () => {
   const {world} = useControls();
   return <>
     <WorldDial/>
@@ -308,7 +308,7 @@ export const LiveTablePart: FC = () => <>
     <LiveTableBuild/>
     <p className="paragraph">The lookbacks nearest the top change most. A new trade always lands in “this minute”, and
       an old one leaves it, while the session only grows.</p>
-    <TheCode/>
+    <LiveTableListings/>
   </LiveExhibit>
   <TraderPreview/>
 </>;
