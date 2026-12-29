@@ -290,7 +290,7 @@ describe('a move Lichess does not take', () => {
 
     await sending.refuses(401);
 
-    await waitFor(() => expect(browser.tab().localStorage.getItem('lichess-sign-in')).toBeNull());
+    await waitFor(() => expect(signIn.isKeptIn(browser)).toBe(false));
     await signIn.goesTo('Games');
     await signIn.opener();
     expect(signIn.saysIfAny('Your Lichess sign-in has ended. Sign in again.')).toBeNull();

@@ -112,7 +112,7 @@ describe('signing in with Lichess', () => {
     })]);
   });
 
-  test('should go Back to the page before, not to Lichess’s answer', async () => {
+  test('should leave Lichess’s answer out of the tab’s history', async () => {
     signIn.answers();
     signIn.comesBackAfter(Paths.home, await signIn.leaves(Paths.games), {code: 'given'});
     await signIn.player('Ryan_D');
