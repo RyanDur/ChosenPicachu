@@ -111,6 +111,19 @@ describe('starting a game against the computer', () => {
     expect(keptIn(browser)).toEqual(asked.map(({color}) => expect.objectContaining({side: color})));
   });
 
+  test('should ask Lichess for the side the browser draws when either will do', async () => {
+    const asked = newGame.lichessStarts('Xe0KZgVJ');
+    const {browser, closes} = await signIn.signsIn(true);
+    closes();
+    const {draws, drawing} = signIn.drawsBlack();
+    signIn.gamesAt(onePlayer, drawing, browser);
+
+    await newGame.starts();
+
+    await waitFor(() => expect(asked).toEqual([expect.objectContaining({color: 'black'})]));
+    expect(draws).toEqual(['black']);
+  });
+
   test('should ask Lichess once, however often the player presses before it answers', async () => {
     const {asked, starts} = newGame.lichessHoldsItsAnswer();
     await signedIn();

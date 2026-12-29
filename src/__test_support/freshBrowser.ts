@@ -14,6 +14,7 @@ export type Tab = Page & Readonly<Record<'sessionStorage', Page['localStorage']>
   readonly goesThroughHistoryTo: (at: string) => void;
   readonly turnsInto: (layout: Layout) => void;
   readonly listenersFor: (type: string) => number;
+  readonly listenersInAll: () => number;
   readonly losesTheReaderToAnotherWindow: () => void;
   readonly isLeftForAnotherPage: () => Promise<void>;
   readonly isBackAsItWasLeft: () => Promise<void>;
@@ -152,6 +153,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
           removeEventListener: (type, listener) => heard.dispatch(leaves(heard.state, {tab, type, listener}))
         }),
         listenersFor: asked => heard.state.filter(hearing => hearing.tab === tab && hearing.type === asked).length,
+        listenersInAll: () => heard.state.filter(hearing => hearing.tab === tab).length,
         arrivesAt: goesTo,
         cameThrough: () => trail.state,
         wentTo: () => sentTo.state,

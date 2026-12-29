@@ -37,6 +37,21 @@ const onAPhone: Varied = page => {
   return page;
 };
 
+const drawsBlack = () => {
+  const draws: string[] = [];
+  const drawing: Varied = page => ({
+    ...page, crypto: {
+      subtle: page.crypto.subtle,
+      getRandomValues: bytes => {
+        if (bytes instanceof Uint8Array) bytes.fill(1);
+        draws.push('black');
+        return bytes;
+      }
+    }
+  });
+  return {draws, drawing};
+};
+
 const siteBrowser = (): FreshBrowser => freshBrowser('https://site.test');
 
 const visits = (at: string, browser: FreshBrowser, page: Tab, cameFrom?: string): Visit => {
@@ -64,11 +79,21 @@ const gamesAfter = (cameFrom: string, at: string, browser: FreshBrowser): Visit 
 
 const player = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Account, ${name}`});
 
+const accessGiven = () => HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 3600});
+
 const answers = (name = 'Ryan_D'): void => server.use(
-  http.post(`${environment.lichessDomain}/api/token`, () =>
-    HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 3600})),
+  http.post(`${environment.lichessDomain}/api/token`, accessGiven),
   http.get(`${environment.lichessDomain}/api/account`, () => HttpResponse.json({username: name}))
 );
+
+const accessAskedFor = (): Record<string, string>[] => {
+  const asked: Record<string, string>[] = [];
+  server.use(http.post(`${environment.lichessDomain}/api/token`, async ({request}) => {
+    asked.push(Object.fromEntries(new URLSearchParams(await request.text())));
+    return accessGiven();
+  }));
+  return asked;
+};
 
 const answersWith = (status: number): void =>
   server.use(http.post(`${environment.lichessDomain}/api/token`, () => new HttpResponse(null, {status})));
@@ -86,7 +111,7 @@ const holdsItsAnswer = (name = 'Ryan_D') => {
   answers(name);
   server.use(http.post(`${environment.lichessDomain}/api/token`, async () => (await held)()));
   return {lets: {
-    answer: (): void => lets(() => Response.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 3600})),
+    answer: (): void => lets(accessGiven),
     refuse: (): void => lets(() => new Response(null, {status: 400})),
     beBusy: (): void => lets(() => new Response(null, {status: 429})),
     beOutOfReach: (): void => lets(() => Response.error())
@@ -144,6 +169,16 @@ const leaves = async (at: string, keep = false, browser = siteBrowser(), asksToS
   return {address: new URL(leftFor()[0]), browser, page};
 };
 
+const leftBeforeThePublish = (from: string): Trip => {
+  const browser = siteBrowser();
+  const page = browser.tab();
+  page.sessionStorage.setItem('lichess-round-trip', JSON.stringify({
+    secret: 'kept-in-the-tab', state: 'asked-before', from, keep: true, wasSignedIn: false,
+    permissions: ['board:play', 'follow:read', 'follow:write']
+  }));
+  return {address: new URL('https://lichess.test/oauth?state=asked-before'), browser, page};
+};
+
 const answeredAddress = (from: URL, answer: Record<string, string>): string => {
   const state = maybe(from.searchParams.get('state')).orElse('');
   return `${Paths.games}?${new URLSearchParams({state, ...answer}).toString()}`;
@@ -151,6 +186,9 @@ const answeredAddress = (from: URL, answer: Record<string, string>): string => {
 
 const comesBack = ({address, browser, page}: Trip, answer: Record<string, string>, varied = asItIs): Visit =>
   visits(answeredAddress(address, answer), browser, varied(page));
+
+const comesBackAfter = (cameFrom: string, {address, browser, page}: Trip, answer: Record<string, string>): Visit =>
+  visits(answeredAddress(address, answer), browser, page, cameFrom);
 
 const goesTo = (page: 'Home' | 'Games'): Promise<void> => site.followRail(page);
 
@@ -200,12 +238,13 @@ const address = (): string => ['url path', 'url search', 'url fragment']
 const reaches = (at: string): Promise<void> => waitFor(() => expect(address()).toBe(at));
 
 export const signIn = {
-  siteBrowser, gamesAt, gamesAfter, asItIs, notSecure, onAPhone,
+  siteBrowser, gamesAt, gamesAfter, asItIs, notSecure, onAPhone, drawsBlack,
   keepsNothing: storageRefused.altogether,
   keepsOnlyForTheTab: storageRefused.onTheComputer, keepsNothingMore: storageRefused.whenWriting,
   forgetsNothing: storageRefused.whenRemoving,
-  answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
-  isOutOfReach, opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, comesBack, goesTo, holdsItsAnswer,
+  answers, accessAskedFor, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
+  isOutOfReach, opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, leftBeforeThePublish,
+  comesBack, comesBackAfter, goesTo, holdsItsAnswer,
   asksToBeKept, asksNotToBeKept, cancels, whatLichessWillAsk,
   signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab, signsOutInAnotherTab,
   opensTheAccount,

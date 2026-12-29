@@ -286,6 +286,20 @@ describe('challenging a friend from the New game card', () => {
     }]));
   });
 
+  test('should ask Lichess for the side the browser draws when either will do', async () => {
+    const asked = lichessChallenge.refusedAt(lichess, 429);
+    const {browser, closes} = await signIn.signsIn(true);
+    closes();
+    const {draws, drawing} = signIn.drawsBlack();
+    signIn.gamesAt(Paths.games, drawing, browser);
+    await newGame.forFriend('iris_mori');
+
+    await newGame.challenges();
+
+    await waitFor(() => expect(asked.map(({fields}) => fields.color)).toEqual(['black']));
+    expect(draws).toEqual(['black']);
+  });
+
   test('should send nothing with a clock too fast for Lichess', async () => {
     const asked = lichessChallenge.refusedAt(lichess, 429);
     await signedInAt(`${Paths.games}?games-friend=iris_mori&games-clock=whole&games-time=1&games-added=0`);
