@@ -52,7 +52,7 @@ const told: Record<ReorderTiming, Record<ReorderAnimation, Pick<Told, 'verdict' 
 };
 
 const choices: Choice<ReorderAnimation>[] =
-  reorderAnimationSetting.choices.map(howItMoves => ({words: reorderAnimationWords[howItMoves], value: howItMoves}));
+  reorderAnimationSetting.choices.map(animation => ({words: reorderAnimationWords[animation], value: animation}));
 
 const theFade: Line[] = [lines.plain('.left-behind {'), lines.plain('  opacity: 0.1%;'), lines.plain('}')];
 
@@ -142,9 +142,9 @@ const theCodeBehind: string[] =
   ['src/pages/Demos/DragAndDrop/sortable-list.css', 'src/pages/Demos/DragAndDrop/slideStarts.ts'];
 
 export const ReorderAnimationExhibit: FC = () => {
-  const {step: howItMoves, choose} = useReorderAnimation();
+  const {step: animation, choose} = useReorderAnimation();
   const {step: timing, choose: chooseTiming} = useReorderTiming();
-  const {verdict, how} = told[timing][howItMoves];
+  const {verdict, how} = told[timing][animation];
 
   return <Exhibit name="The neighbor that slides">
     <figure className="drag-exhibit code-beside-window field two-choices">
@@ -164,19 +164,19 @@ export const ReorderAnimationExhibit: FC = () => {
       </fieldset>
       <fieldset className="choice">
         <legend className="drawn-legend">An item that changes place</legend>
-        <PillGlider name="changes-place" choices={choices} chosen={howItMoves}
+        <PillGlider name="changes-place" choices={choices} chosen={animation}
           onChosen={choose}/>
       </fieldset>
-      <ThreeItemsBehavior.Provider value={behaviors[timing][howItMoves]}><ThreeItemsContext>
+      <ThreeItemsBehavior.Provider value={behaviors[timing][animation]}><ThreeItemsContext>
         <ThreeItemsFigure/>
-        <Snippet label="CSS" lines={styles[howItMoves]}/>
-        <Snippet label="TS" lines={scripts[timing][howItMoves]} saysWritten/>
+        <Snippet label="CSS" lines={styles[animation]}/>
+        <Snippet label="TS" lines={scripts[timing][animation]} saysWritten/>
         <WorkingCode paths={theCodeBehind}/>
         <output className="paragraph bold" aria-label="what the moved items do">{verdict}</output>
         <output aria-label="how the moved items move" className="paragraph">{how}</output>
         <ResultNote label="The item we lifted:">it fades where it was, as in the part before, so the picture under the
           pointer reads as the item itself.</ResultNote>
-        {howItMoves === 'slides' && <ResultNote label="For a reader who asks for less motion:">the site’s reset
+        {animation === 'slides' && <ResultNote label="For a reader who asks for less motion:">the site’s reset
           shortens every animation to almost nothing, so the item takes its new place at once.</ResultNote>}
         <KeyboardNote/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>

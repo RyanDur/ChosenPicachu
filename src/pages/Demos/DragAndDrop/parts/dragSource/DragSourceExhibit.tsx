@@ -32,7 +32,7 @@ const told: Record<DragSourceFading, Told> = {
 };
 
 const choices: Choice<DragSourceFading>[] =
-  dragSourceSetting.choices.map(whatItDoes => ({words: told[whatItDoes].words, value: whatItDoes}));
+  dragSourceSetting.choices.map(fading => ({words: told[fading].words, value: fading}));
 
 const styles: Record<DragSourceFading, Line[]> = {
   stays: [lines.plain('/* none */')],
@@ -65,8 +65,8 @@ type Shown<Answer> = {
 };
 
 const shownFor = <Answer,>(answers: Record<DragSourceFading, Maybe<Answer>>) =>
-  (whatItDoes: DragSourceFading): Shown<Answer> => ({
-    whenThere: shown => answers[whatItDoes].map(shown).orElse(null)
+  (fading: DragSourceFading): Shown<Answer> => ({
+    whenThere: shown => answers[fading].map(shown).orElse(null)
   });
 
 const codeBehind = shownFor<readonly string[]>({
@@ -81,8 +81,8 @@ const whyItFades = shownFor<string>({
 });
 
 export const DragSourceExhibit: FC = () => {
-  const {step: whatItDoes, choose} = useDragSourceFading();
-  const {verdict, how} = told[whatItDoes];
+  const {step: fading, choose} = useDragSourceFading();
+  const {verdict, how} = told[fading];
 
   return <Exhibit name="The item we lifted">
     <figure className="drag-exhibit code-beside-window field">
@@ -92,17 +92,17 @@ export const DragSourceExhibit: FC = () => {
         where to put it. Or it can fade, so we follow one item and not two.</p>
       <fieldset>
         <legend className="drawn-legend">The item we lifted</legend>
-        <PillGlider name="left-behind" choices={choices} chosen={whatItDoes}
+        <PillGlider name="left-behind" choices={choices} chosen={fading}
           onChosen={choose}/>
       </fieldset>
-      <ThreeItemsBehavior.Provider value={behaviors[whatItDoes]}><ThreeItemsContext>
+      <ThreeItemsBehavior.Provider value={behaviors[fading]}><ThreeItemsContext>
         <ThreeItemsFigure/>
-        <Snippet label="CSS" lines={styles[whatItDoes]}/>
-        <Snippet label="TS" lines={scripts[whatItDoes]} saysWritten/>
-        {codeBehind(whatItDoes).whenThere(paths => <WorkingCode paths={paths}/>)}
+        <Snippet label="CSS" lines={styles[fading]}/>
+        <Snippet label="TS" lines={scripts[fading]} saysWritten/>
+        {codeBehind(fading).whenThere(paths => <WorkingCode paths={paths}/>)}
         <output className="paragraph bold" aria-label="what the lifted item does">{verdict}</output>
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
-        {whyItFades(whatItDoes).whenThere(why => <ResultNote label="Why it fades and does not go:">{why}</ResultNote>)}
+        {whyItFades(fading).whenThere(why => <ResultNote label="Why it fades and does not go:">{why}</ResultNote>)}
         <KeyboardNote/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>

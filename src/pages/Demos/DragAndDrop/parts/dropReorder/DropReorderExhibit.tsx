@@ -14,13 +14,13 @@ import {Told} from '../told';
 import {KeyboardNote} from '../KeyboardNote';
 import dragSortPath from '../../dragSort.ts?path';
 
-const theDrop = ['ignored', 'moves'] as const;
+const dropOutcomes = ['ignored', 'moves'] as const;
 
-type TheDrop = typeof theDrop[number];
+type DropOutcome = typeof dropOutcomes[number];
 
-const behaviors: Record<TheDrop, ThreeItemsBehavior> = {ignored: 'takes the drop', moves: 'moves on the drop'};
+const behaviors: Record<DropOutcome, ThreeItemsBehavior> = {ignored: 'takes the drop', moves: 'moves on the drop'};
 
-const told: Record<TheDrop, Told> = {
+const told: Record<DropOutcome, Told> = {
   ignored: {
     words: 'is ignored',
     verdict: 'Drop an item on another: the drop arrives, and the list stays as it was.',
@@ -34,7 +34,7 @@ const told: Record<TheDrop, Told> = {
   }
 };
 
-const choices: Choice<TheDrop>[] = theDrop.map(drop => ({words: told[drop].words, value: drop}));
+const choices: Choice<DropOutcome>[] = dropOutcomes.map(outcome => ({words: told[outcome].words, value: outcome}));
 
 const theOrder: Line[] = [
   lines.plain('const list = document.querySelector(\'ol\');'),
@@ -85,16 +85,16 @@ const theDrawing: Line[] = [
   lines.plain('draw();')
 ];
 
-const scripts: Record<TheDrop, Line[]> = {
+const scripts: Record<DropOutcome, Line[]> = {
   ignored: [...theOrder, ...drawingAnItem, ...theLanding, ...theDrawing],
   moves: [...theOrder, ...theMove, lines.blank, ...drawingAnItem, ...theLift, ...theLanding, ...theRead, ...theDrawing]
 };
 
-const useTheDrop = () => useExhibitStep('demos-the-drop', choices, 'moves');
+const useDropOutcome = () => useExhibitStep('demos-the-drop', choices, 'moves');
 
 export const DropReorderExhibit: FC = () => {
-  const {step: drop, choose} = useTheDrop();
-  const {verdict, how} = told[drop];
+  const {step: outcome, choose} = useDropOutcome();
+  const {verdict, how} = told[outcome];
 
   return <Exhibit name="The drop that moves an item">
     <figure className="drag-exhibit code-beside-window field">
@@ -106,17 +106,17 @@ export const DropReorderExhibit: FC = () => {
         the array redraws the list in the new order.</p>
       <fieldset>
         <legend className="drawn-legend">The drop</legend>
-        <PillGlider name="the-drop" choices={choices} chosen={drop} onChosen={choose}/>
+        <PillGlider name="the-drop" choices={choices} chosen={outcome} onChosen={choose}/>
       </fieldset>
-      <ThreeItemsBehavior.Provider value={behaviors[drop]}>
+      <ThreeItemsBehavior.Provider value={behaviors[outcome]}>
         <ThreeItemsContext><ThreeItemsFigure/></ThreeItemsContext>
       </ThreeItemsBehavior.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
-      <Snippet label="TS" lines={scripts[drop]} saysWritten/>
+      <Snippet label="TS" lines={scripts[outcome]} saysWritten/>
       <WorkingCode paths={[dragSortPath]}/>
       <output className="paragraph bold" aria-label="what the drop does">{verdict}</output>
       <output aria-label="how the list treats the drop" className="paragraph">{how}</output>
-      {drop === 'moves' && <ResultNote id="when-we-can-read-it" label="When we can read it:">the specification seals
+      {outcome === 'moves' && <ResultNote id="when-we-can-read-it" label="When we can read it:">the specification seals
         the payload, the data a drag carries, from the moment the drag starts until the drop. The events in
         between, <code className="monospaced">dragenter</code> when the pointer comes onto an element, <code
         className="monospaced">dragover</code> while it is over one, and <code
