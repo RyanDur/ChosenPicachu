@@ -3,7 +3,8 @@ import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
-import {clearfixTray, positionExhibit} from '@pages/Demos/ZIndexDemo/__test_support';
+import {clearfixTray} from '@pages/Demos/ZIndexDemo/PositionExhibit/ClearfixTray/__test_support/clearfixTray';
+import {positionExhibit} from '@pages/Demos/ZIndexDemo/PositionExhibit/__test_support/positionExhibit';
 
 const howPosition = 'z-index/how-position-places-a-box';
 const title = 'How position places a box';

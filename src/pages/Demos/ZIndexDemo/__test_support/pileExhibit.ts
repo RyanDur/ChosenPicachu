@@ -18,8 +18,6 @@ const step = async (named: Step): Promise<HTMLElement> =>
 const zIndexFor = async (named: Card | 'None'): Promise<HTMLElement> =>
   within(within(await exhibit()).getByRole('group', {name: 'Give a z-index to'})).getByRole('radio', {name: named});
 
-const card = (raised: HTMLElement, name: string): HTMLElement => within(raised).getByRole('radio', {name});
-
 const arrowsOffAt = async (named: Step): Promise<string[]> => {
   await userEvent.click(await step(named));
   const pile = within(await exhibit());
@@ -28,10 +26,8 @@ const arrowsOffAt = async (named: Step): Promise<string[]> => {
     .map(name => `${named}: ${name}`);
 };
 
-export const stackingPile = {
+export const pileExhibit = {
   arrowsOffAt,
-  findCardRaised: (): Promise<HTMLElement> => screen.findByRole('group', {name: 'card raised'}),
-  card,
   arrow,
   step,
   stepsTo: async (named: Step): Promise<void> => userEvent.click(await step(named)),
@@ -55,6 +51,5 @@ export const stackingPile = {
   markupIn: exhibitSamples.html,
   styleSheetIn: exhibitSamples.css,
   markedIn: (pile: HTMLElement): string[] =>
-    within(pile).queryAllByRole('mark').map(({textContent}) => textContent.trim()),
-  raise: async (raised: HTMLElement, name: string): Promise<void> => userEvent.click(card(raised, name))
+    within(pile).queryAllByRole('mark').map(({textContent}) => textContent.trim())
 };

@@ -2,7 +2,7 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {paragraphOpening} from '@__test_support/paragraph';
 import {exhibitSamples, labeledLines} from '@pages/Demos/__test_support';
-import {exhibitReads} from './exhibitReads';
+import {exhibitReads} from '../../__test_support/exhibitReads';
 
 type Step = '1 · A popover' | '2 · Anchor it' | '3 · A second placement';
 

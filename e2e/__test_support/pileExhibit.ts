@@ -15,7 +15,7 @@ const howTheySit = (boxes: Box[]): HowTheCardsSit => {
   return 'neither';
 };
 
-export const pileSteps = (page: Page) => {
+export const pileExhibit = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The pile', exact: true});
   const drawn = (card: Card): Locator =>
     exhibit.getByRole('region', {name: /^What the browser draws/}).getByText(card, {exact: true});

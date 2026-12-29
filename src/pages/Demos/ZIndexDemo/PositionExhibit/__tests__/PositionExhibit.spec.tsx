@@ -4,7 +4,8 @@ import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
-import {positionExhibit, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
+import {positionExhibit} from '@pages/Demos/ZIndexDemo/PositionExhibit/__test_support/positionExhibit';
+import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const howPosition = 'z-index/how-position-places-a-box';
 const title = 'How position places a box';
