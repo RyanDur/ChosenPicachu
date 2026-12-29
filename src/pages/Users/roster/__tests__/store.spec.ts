@@ -1,4 +1,4 @@
-import {usersApi} from '../../server/usersApi';
+import {usersApi} from '../../server';
 import {
   setupUserAddedResponse,
   setupUserRemovedResponse,

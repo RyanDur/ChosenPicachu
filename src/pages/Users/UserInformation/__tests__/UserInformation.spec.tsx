@@ -3,7 +3,7 @@ import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {UserInformation} from '../index';
-import {UsersProvider} from '../../roster/UsersProvider';
+import {UsersProvider} from '../../roster';
 import {userForm} from '../__test_support';
 import {setupUsersResponse, userAddsHeard, userAddsHeld} from '@pages/Users/__test_support';
 import {Address, NewUser} from '../../profile';
