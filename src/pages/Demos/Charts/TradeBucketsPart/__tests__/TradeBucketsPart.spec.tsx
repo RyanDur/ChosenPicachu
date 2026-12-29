@@ -154,7 +154,7 @@ describe('the group trades into buckets part', () => {
     expect(await demoPage.findTitle('The workspace')).toBeVisible();
   });
 
-  test('offers the chart chooser, and keeps the chosen chart in the address', async () => {
+  test('offers the chart dial, and keeps the chosen chart in the address', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
     await chartDial.choose('candles');

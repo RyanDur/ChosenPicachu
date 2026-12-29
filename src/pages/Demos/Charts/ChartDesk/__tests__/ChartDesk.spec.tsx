@@ -1,13 +1,12 @@
 import {TestApp} from '@__test_support/TestApp';
-import {Paths} from '@navigation';
-import {chartPageAt, demoPage, demosAt, demoTabs, feedIsLive, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt, demoTabs, feedIsLive, partsIndex} from '@pages/Demos/__test_support';
 import {
   feedIsSubscribed, broadcast, hangUp, listeningFeed, nonTradeFrame, tradeFrame, tradeFrameWith
 } from '@components/market/__test_support';
 import {render, waitFor} from '@testing-library/react';
-import {chartDial} from '../Controls/__test_support/chartDial';
-import {chartDesk} from '../Charts/ChartDesk/__test_support/chartDesk';
-import {workspacePart} from '../Charts/WorkspacePart/__test_support/workspacePart';
+import {chartDial} from '../../../Controls/__test_support/chartDial';
+import {chartDesk} from '../__test_support/chartDesk';
+import {workspacePart} from '../../WorkspacePart/__test_support/workspacePart';
 import {format} from 'date-fns';
 import {tradeHistoryRefuses} from '@__test_support/server';
 import {blurFocusOnMoves} from '@__test_support/focus';
@@ -479,192 +478,190 @@ describe('a list of charts', () => {
 
 });
 
-describe('the demos page', () => {
-  describe('live trades', () => {
-    test('the user watches the latest trades stream in, newest last, measured from the first minute’s close', async () => {
-      const feed = await listeningFeed();
+describe('live trades', () => {
+  test('the user watches the latest trades stream in, newest last, measured from the first minute’s close', async () => {
+    const feed = await listeningFeed();
 
-      render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-      await feedIsLive(feed);
-      broadcast(feed, [
-        tradeFrame(50000),
-        tradeFrame(50001, 1700000000500),
-        ...[50002, 50003, 50004, 50005].map(price => tradeFrame(price, 1700000060000))
-      ]);
-      expect(await chartDesk.findOnPriceCard('$50,005.00')).toBeVisible();
-      expect(chartDesk.onPriceCard('+$4.00')).toBeVisible();
-    });
+    await feedIsLive(feed);
+    broadcast(feed, [
+      tradeFrame(50000),
+      tradeFrame(50001, 1700000000500),
+      ...[50002, 50003, 50004, 50005].map(price => tradeFrame(price, 1700000060000))
+    ]);
+    expect(await chartDesk.findOnPriceCard('$50,005.00')).toBeVisible();
+    expect(chartDesk.onPriceCard('+$4.00')).toBeVisible();
+  });
 
-    test('trades gathered before the user opens the workspace are already waiting', async () => {
-      const feed = await listeningFeed();
+  test('trades gathered before the user opens the workspace are already waiting', async () => {
+    const feed = await listeningFeed();
 
-      render(<TestApp at={demosAt('accordions')} feed={feed}/>);
+    render(<TestApp at={demosAt('accordions')} feed={feed}/>);
 
-      await feedIsSubscribed(feed);
-      broadcast(feed, [tradeFrame(50001)]);
-      await demoTabs.open('Charts');
-      await partsIndex.follow('The workspace');
-      expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
-    });
+    await feedIsSubscribed(feed);
+    broadcast(feed, [tradeFrame(50001)]);
+    await demoTabs.open('Charts');
+    await partsIndex.follow('The workspace');
+    expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
+  });
 
-    test('leaving the charts tab and returning to the workspace keeps the stream alive', async () => {
-      const feed = await listeningFeed();
+  test('leaving the charts tab and returning to the workspace keeps the stream alive', async () => {
+    const feed = await listeningFeed();
 
-      render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-      await feedIsLive(feed);
-      broadcast(feed, [tradeFrame(50001)]);
-      expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
-      const opened = feed.connections();
-      await demoTabs.open('Accordions');
-      await demoTabs.open('Charts');
-      await partsIndex.follow('The workspace');
-      expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
-      expect(feed.connections()).toBe(opened);
-    });
+    await feedIsLive(feed);
+    broadcast(feed, [tradeFrame(50001)]);
+    expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
+    const opened = feed.connections();
+    await demoTabs.open('Accordions');
+    await demoTabs.open('Charts');
+    await partsIndex.follow('The workspace');
+    expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
+    expect(feed.connections()).toBe(opened);
+  });
 
-    test('a connected feed tells the user the stream is live', async () => {
-      const feed = await listeningFeed();
+  test('a connected feed tells the user the stream is live', async () => {
+    const feed = await listeningFeed();
 
-      render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
-      await feedIsSubscribed(feed);
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    await feedIsSubscribed(feed);
 
-      await waitFor(() => expect(chartDesk.feedStatus()).toHaveTextContent(/^live$/));
-    });
+    await waitFor(() => expect(chartDesk.feedStatus()).toHaveTextContent(/^live$/));
+  });
 
-    test('frames that are not trades never reach the user', async () => {
-      const feed = await listeningFeed();
+  test('frames that are not trades never reach the user', async () => {
+    const feed = await listeningFeed();
 
-      render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-      await feedIsLive(feed);
-      broadcast(feed, ['not even json', nonTradeFrame(99999), tradeFrame(50001)]);
-      expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
-      expect(chartDesk.onPriceCard('+$0.00')).toBeVisible();
-    });
+    await feedIsLive(feed);
+    broadcast(feed, ['not even json', nonTradeFrame(99999), tradeFrame(50001)]);
+    expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
+    expect(chartDesk.onPriceCard('+$0.00')).toBeVisible();
+  });
 
-    test('a refused feed tells the user the stream is unavailable', async () => {
-      const feed = await listeningFeed(true);
+  test('a refused feed tells the user the stream is unavailable', async () => {
+    const feed = await listeningFeed(true);
 
-      render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-      await waitFor(() =>
-        expect(chartDesk.feedStatus()).toHaveTextContent('live feed unavailable'));
-      expect(chartDesk.trouble('the live feed refused the handshake')).toBeInTheDocument();
-    });
+    await waitFor(() =>
+      expect(chartDesk.feedStatus()).toHaveTextContent('live feed unavailable'));
+    expect(chartDesk.trouble('the live feed refused the handshake')).toBeInTheDocument();
+  });
 
-    test('a trade history that cannot be loaded tells the user', async () => {
-      tradeHistoryRefuses();
-      const feed = await listeningFeed();
+  test('a trade history that cannot be loaded tells the user', async () => {
+    tradeHistoryRefuses();
+    const feed = await listeningFeed();
 
-      render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-      expect(await chartDesk.findTrouble('the trade history is having trouble')).toBeInTheDocument();
-    });
+    expect(await chartDesk.findTrouble('the trade history is having trouble')).toBeInTheDocument();
+  });
 
-    test('the user sees the price trend drawn from every recent minute', async () => {
-      const feed = await listeningFeed();
+  test('the user sees the price trend drawn from every recent minute', async () => {
+    const feed = await listeningFeed();
 
-      render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-      await feedIsLive(feed);
-      broadcast(feed, [50001, 50002, 50003, 50004, 50005]
-        .map((price, minute) => tradeFrame(price, 1700000000000 + minute * 60000)));
-      await waitFor(() => expect(chartDesk.drawnPoints()).toBe(5));
-    });
+    await feedIsLive(feed);
+    broadcast(feed, [50001, 50002, 50003, 50004, 50005]
+      .map((price, minute) => tradeFrame(price, 1700000000000 + minute * 60000)));
+    await waitFor(() => expect(chartDesk.drawnPoints()).toBe(5));
+  });
 
-    test('the charts explain what they show', async () => {
-      const feed = await listeningFeed();
+  test('the charts explain what they show', async () => {
+    const feed = await listeningFeed();
 
-      render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles')} feed={feed}/>);
-      await feedIsSubscribed(feed);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles')} feed={feed}/>);
+    await feedIsSubscribed(feed);
 
-      await chartDesk.findChart('Candles');
-      const price = chartDesk.explanationOf('Price line');
-      const candles = chartDesk.explanationOf('Candles');
-      expect(price).not.toBeVisible();
-      expect(candles).not.toBeVisible();
+    await chartDesk.findChart('Candles');
+    const price = chartDesk.explanationOf('Price line');
+    const candles = chartDesk.explanationOf('Candles');
+    expect(price).not.toBeVisible();
+    expect(candles).not.toBeVisible();
 
-      await chartDesk.explain('Price line');
-      await chartDesk.explain('Candles');
+    await chartDesk.explain('Price line');
+    await chartDesk.explain('Candles');
 
-      expect(price).toBeVisible();
-      expect(candles).toBeVisible();
-    });
+    expect(price).toBeVisible();
+    expect(candles).toBeVisible();
+  });
 
-    test('the trades in a minute become one candle', async () => {
-      const feed = await listeningFeed();
-      const bucketStart = 1700000000000;
+  test('the trades in a minute become one candle', async () => {
+    const feed = await listeningFeed();
+    const bucketStart = 1700000000000;
 
-      render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles')} feed={feed}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles')} feed={feed}/>);
 
-      await feedIsLive(feed);
-      broadcast(feed, [
-        tradeFrame(50001, bucketStart, '0.01'),
-        tradeFrame(50003, bucketStart + 1000, '0.02'),
-        tradeFrame(50002, bucketStart + 2000, '0.01'),
-        tradeFrame(50004, bucketStart + 60000, '0.03'),
-        tradeFrame(50000, bucketStart + 61000, '0.01')
-      ]);
-      await waitFor(() => expect(chartDesk.drawnCandles()).toBe(2));
-    });
+    await feedIsLive(feed);
+    broadcast(feed, [
+      tradeFrame(50001, bucketStart, '0.01'),
+      tradeFrame(50003, bucketStart + 1000, '0.02'),
+      tradeFrame(50002, bucketStart + 2000, '0.01'),
+      tradeFrame(50004, bucketStart + 60000, '0.03'),
+      tradeFrame(50000, bucketStart + 61000, '0.01')
+    ]);
+    await waitFor(() => expect(chartDesk.drawnCandles()).toBe(2));
+  });
 
-    test('the chart tells the user its price and time range', async () => {
-      const feed = await listeningFeed();
-      const tenMinutes = 600000;
-      const firstTradedAt = Math.ceil(1700000000000 / tenMinutes) * tenMinutes;
+  test('the chart tells the user its price and time range', async () => {
+    const feed = await listeningFeed();
+    const tenMinutes = 600000;
+    const firstTradedAt = Math.ceil(1700000000000 / tenMinutes) * tenMinutes;
 
-      render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-      await feedIsLive(feed);
-      broadcast(feed, [50001, 50002, 50003, 50004, 50005]
-        .map((price, index) => tradeFrame(price, firstTradedAt + index * tenMinutes)));
-      expect(await chartDesk.findOnPriceCard('$50,005')).toBeVisible();
-      expect(chartDesk.onPriceCard('$50,003')).toBeVisible();
-      expect(chartDesk.onPriceCard('$50,001')).toBeVisible();
-      expect(chartDesk.onPriceCard('5 candles · 1m each')).toBeVisible();
-      const ticks = chartDesk.priceTicks();
-      expect(ticks.map(tick => tick.textContent))
-        .toEqual([0, 1, 2, 3, 4].map(step => format(firstTradedAt + step * tenMinutes, 'HH:mm')));
-    });
+    await feedIsLive(feed);
+    broadcast(feed, [50001, 50002, 50003, 50004, 50005]
+      .map((price, index) => tradeFrame(price, firstTradedAt + index * tenMinutes)));
+    expect(await chartDesk.findOnPriceCard('$50,005')).toBeVisible();
+    expect(chartDesk.onPriceCard('$50,003')).toBeVisible();
+    expect(chartDesk.onPriceCard('$50,001')).toBeVisible();
+    expect(chartDesk.onPriceCard('5 candles · 1m each')).toBeVisible();
+    const ticks = chartDesk.priceTicks();
+    expect(ticks.map(tick => tick.textContent))
+      .toEqual([0, 1, 2, 3, 4].map(step => format(firstTradedAt + step * tenMinutes, 'HH:mm')));
+  });
 
-    test('a feed that dies mid-stream tells the user, keeping the last trades', async () => {
-      const feed = await listeningFeed();
+  test('a feed that dies mid-stream tells the user, keeping the last trades', async () => {
+    const feed = await listeningFeed();
 
-      render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-      await feedIsLive(feed);
-      broadcast(feed, [tradeFrame(50001)]);
-      expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
-      hangUp(feed);
-      await waitFor(() =>
-        expect(chartDesk.feedStatus()).toHaveTextContent('live feed unavailable'));
-      expect(chartDesk.onPriceCard('$50,001.00')).toBeVisible();
-      expect(chartDesk.trouble('the live feed hung up mid-stream')).toBeInTheDocument();
-    });
+    await feedIsLive(feed);
+    broadcast(feed, [tradeFrame(50001)]);
+    expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
+    hangUp(feed);
+    await waitFor(() =>
+      expect(chartDesk.feedStatus()).toHaveTextContent('live feed unavailable'));
+    expect(chartDesk.onPriceCard('$50,001.00')).toBeVisible();
+    expect(chartDesk.trouble('the live feed hung up mid-stream')).toBeInTheDocument();
+  });
 
-    test('a trade whose price is not a number never reaches the user', async () => {
-      const feed = await listeningFeed();
+  test('a trade whose price is not a number never reaches the user', async () => {
+    const feed = await listeningFeed();
 
-      render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-      await feedIsLive(feed);
-      broadcast(feed, [tradeFrameWith({price: 'not a number', id: 900042}), tradeFrame(50001)]);
-      expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
-      expect(chartDesk.onPriceCard('+$0.00')).toBeVisible();
-    });
+    await feedIsLive(feed);
+    broadcast(feed, [tradeFrameWith({price: 'not a number', id: 900042}), tradeFrame(50001)]);
+    expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
+    expect(chartDesk.onPriceCard('+$0.00')).toBeVisible();
+  });
 
-    test('leaving the page closes the socket', async () => {
-      const feed = await listeningFeed();
+  test('leaving the page closes the socket', async () => {
+    const feed = await listeningFeed();
 
-      const {unmount} = render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    const {unmount} = render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-      await feedIsLive(feed);
-      await waitFor(() => expect(feed.clients.size).toBe(1));
-      unmount();
-      await waitFor(() => expect(feed.clients.size).toBe(0));
-    });
+    await feedIsLive(feed);
+    await waitFor(() => expect(feed.clients.size).toBe(1));
+    unmount();
+    await waitFor(() => expect(feed.clients.size).toBe(0));
   });
 });
 
@@ -682,110 +679,6 @@ describe('the charts’ headings', () => {
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(chartDesk.saidIn(await chartDesk.findDesk(), 'Bitcoin, live: every BTC-USD trade on Coinbase')).toBeInTheDocument();
+    expect(chartDesk.saidIn(await chartDesk.found(), 'Bitcoin, live: every BTC-USD trade on Coinbase')).toBeInTheDocument();
   });
-});
-
-describe('the charts tab’s introduction', () => {
-  test('should say what it assumes from earlier tabs, linking each tab it names', async () => {
-    render(<TestApp at={demosAt('charts')}/>);
-
-    expect(await demoTabs.assumedLinks('Charts')).toEqual([
-      ['accordions tab', `${Paths.demos}accordions/`],
-      ['z-index tab', `${Paths.demos}z-index/`],
-      ['drag sort tab', `${Paths.demos}drag-and-drop/the-same-moves-from-the-keyboard/`]
-    ]);
-  });
-});
-
-describe('a chart part’s foot', () => {
-  test('should lead back from the workspace to grouping trades into buckets', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
-    await chartDesk.findTitle('The workspace', 2);
-
-    await pageFoot.follow('Previous: 4. Group trades into buckets, and let the script set the numbers');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(chartPageAt('group-trades-into-buckets'));
-  });
-
-  test('should lead on from the workspace, the last part, to the tables tab', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
-    await chartDesk.findTitle('The workspace', 2);
-
-    await pageFoot.follow('Next tab: Tables');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(demosAt('tables'));
-  });
-});
-
-describe('the workspace’s doorways', () => {
-  test('should take the reader through the price line doorway to the first part, building the price line and carrying the desk', async () => {
-    const feed = await listeningFeed();
-    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
-    render(<TestApp at={desk} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await chartDesk.findChart('Price line');
-
-    await chartDesk.open('Price line');
-
-    expect(await appAddress.movedOnFrom(desk))
-      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=price'));
-  });
-
-  test('should take the reader through the candles doorway to the first part, building the candles and carrying the desk', async () => {
-    const feed = await listeningFeed();
-    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
-    render(<TestApp at={desk} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await chartDesk.findChart('Price line');
-
-    await chartDesk.open('Candles');
-
-    expect(await appAddress.movedOnFrom(desk))
-      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=candles'));
-  });
-
-  test('should take the reader through the pressure doorway to the first part, building the pressure and carrying the desk', async () => {
-    const feed = await listeningFeed();
-    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
-    render(<TestApp at={desk} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await chartDesk.findChart('Price line');
-
-    await chartDesk.open('Pressure');
-
-    expect(await appAddress.movedOnFrom(desk))
-      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=pressure'));
-  });
-
-  test('should take the reader through the pie doorway to the first part, building the pie and carrying the desk', async () => {
-    const feed = await listeningFeed();
-    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
-    render(<TestApp at={desk} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await chartDesk.findChart('Price line');
-
-    await chartDesk.open('Pie');
-
-    expect(await appAddress.movedOnFrom(desk))
-      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=pie'));
-  });
-});
-
-describe('the links to other tabs', () => {
-  test('should link each tab it names to that tab', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('charts')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    const tab = await demoTabs.arrivedOn('Charts');
-
-    expect(demoPage.linksToTabsIn(tab)).toEqual([
-      ['accordions tab', `${Paths.demos}accordions/`],
-      ['z-index tab', `${Paths.demos}z-index/`]
-    ]);
-  });
-
 });

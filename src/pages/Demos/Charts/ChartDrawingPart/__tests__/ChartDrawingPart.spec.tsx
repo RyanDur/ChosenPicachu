@@ -1,32 +1,33 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
+import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {ChartDrawingPart} from '@pages/Demos/Charts/ChartDrawingPart';
 import {DemoTopics} from '@pages/Demos';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
 import {chartDial} from '../../../Controls/__test_support/chartDial';
 import {chartDrawingPart} from '../__test_support/chartDrawingPart';
 import {workspacePart} from '../../WorkspacePart/__test_support/workspacePart';
-import {repository} from '@navigation';
+import {Paths, repository} from '@navigation';
 
-const drawTheChartsPage = demosAt('charts');
+const chartDrawingPage = demosAt('charts');
 
 describe('drawing the chart', () => {
   test('should keep what the script does out of what a screen reader announces', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.script()).not.toHaveRole('status');
   });
 
   test('should list the four made-up buckets’ closing prices beside the buttons', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104$/);
   });
 
   test('should say over and under the drawing the highest and the lowest of the four closes', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.highestClose()).toHaveTextContent(/^highest close: 106$/);
     expect(await chartDrawingPart.lowestClose()).toHaveTextContent(
@@ -34,14 +35,14 @@ describe('drawing the chart', () => {
   });
 
   test('should say the newest close is at or above the first, so the line is green', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.result()).toHaveTextContent(
       /^4 closing prices, one line\. The newest close is 104, at or above the first, so the line is green\.$/);
   });
 
   test('should add the next bucket’s close to the list', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     await chartDrawingPart.addTheNextBucket();
 
@@ -49,7 +50,7 @@ describe('drawing the chart', () => {
   });
 
   test('should say under the drawing when the next bucket’s close is the lowest', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     await chartDrawingPart.addTheNextBucket();
 
@@ -57,7 +58,7 @@ describe('drawing the chart', () => {
   });
 
   test('should say the newest close is below the first, so the line is orange', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     await chartDrawingPart.addTheNextBucket();
 
@@ -66,11 +67,11 @@ describe('drawing the chart', () => {
   });
 
   test('should keep the number of buckets in the address', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     await chartDrawingPart.addTheNextBucket();
 
-    expect(await appAddress.movedOnFrom(drawTheChartsPage)).toBe(`${drawTheChartsPage}?demos-buckets=5`);
+    expect(await appAddress.movedOnFrom(chartDrawingPage)).toBe(`${chartDrawingPage}?demos-buckets=5`);
   });
 
   test('a drawing saved with the old name for its buckets draws that many, and reads with the new name', async () => {
@@ -99,7 +100,7 @@ describe('drawing the chart', () => {
   });
 
   test('should offer neither the next bucket nor a fresh start before the page’s script runs', async () => {
-    render(<TestApp at={drawTheChartsPage}>
+    render(<TestApp at={chartDrawingPage}>
       <PartBuiltAheadOfTime topic={DemoTopics.charts}><ChartDrawingPart/></PartBuiltAheadOfTime>
     </TestApp>);
 
@@ -138,26 +139,26 @@ describe('drawing the chart', () => {
 
     await chartDrawingPart.startAgain();
 
-    expect(await appAddress.movedOnFrom(sixBuckets)).toBe(drawTheChartsPage);
+    expect(await appAddress.movedOnFrom(sixBuckets)).toBe(chartDrawingPage);
   });
 });
 
 describe('the drawing’s listings', () => {
   test('should give each line of the HTML a note on what it means and a line under it on when we change it', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(chartDrawingPart.linesUnderEachPiece(await chartDrawingPart.htmlListing())).toEqual([2, 2, 2, 2, 2, 2]);
   });
 
   test('should give each piece of the CSS a note on what it means and a line under it on when we change it', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(chartDrawingPart.linesUnderEachPiece(await chartDrawingPart.cssListing()))
       .toEqual([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]);
   });
 
   test('should link the working code on the site', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.workingCode()).toEqual([
       ['ChartDrawingPart/handDrawn.ts', repository.file('src/pages/Demos/Charts/ChartDrawingPart/handDrawn.ts')],
@@ -169,33 +170,33 @@ describe('the drawing’s listings', () => {
 
 describe('the draw the chart part', () => {
   test('should be the first of the five chart parts', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.place()).toHaveTextContent('Charts · part 1 of 5');
   });
 
   test('should open on what the part says in the parts list', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.opening())
       .toHaveTextContent(/^A few closing prices become a line you read at a glance, with no charting library\.$/);
   });
 
   test('should name the bucket buttons the trades, in buckets of time', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.buckets()).toHaveAccessibleName('The trades, in buckets of time');
   });
 
   test('should name the drawing by its window’s title, its size 240 across and 60 down', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.figureNamed('The drawing · 240 across, 60 down')).toContainElement(
       await chartDrawingPart.highestClose());
   });
 
   test('should say nothing is measured, and the browser stretches the drawing to its width', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.howItStretches()).toHaveTextContent(new RegExp(
       '^Nothing on the page is measured\\. The points are worked out in the drawing’s own 240 by 60, ' +
@@ -203,19 +204,19 @@ describe('the draw the chart part', () => {
   });
 
   test('should lead back to the drag sort tab', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     await pageFoot.follow('Previous tab: Drag sort');
 
-    expect(await appAddress.movedOnFrom(drawTheChartsPage)).toBe(demosAt('drag-and-drop'));
+    expect(await appAddress.movedOnFrom(chartDrawingPage)).toBe(demosAt('drag-and-drop'));
   });
 
   test('should lead on to opening a socket', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
+    render(<TestApp at={chartDrawingPage}/>);
 
     await pageFoot.follow('Next: 2. Open a socket');
 
-    expect(await appAddress.movedOnFrom(drawTheChartsPage)).toBe(chartPageAt('open-a-socket'));
+    expect(await appAddress.movedOnFrom(chartDrawingPage)).toBe(chartPageAt('open-a-socket'));
   });
 });
 
@@ -275,4 +276,31 @@ test('a link to the charts tab that names its charts by their new name stays on 
 
   expect(await chartDrawingPart.result()).toBeInTheDocument();
   expect(appAddress.shown()).toBe(saved);
+});
+
+describe('the charts tab’s introduction', () => {
+  test('should say what it assumes from earlier tabs, linking each tab it names', async () => {
+    render(<TestApp at={demosAt('charts')}/>);
+
+    expect(await demoTabs.assumedLinks('Charts')).toEqual([
+      ['accordions tab', `${Paths.demos}accordions/`],
+      ['z-index tab', `${Paths.demos}z-index/`],
+      ['drag sort tab', `${Paths.demos}drag-and-drop/the-same-moves-from-the-keyboard/`]
+    ]);
+  });
+});
+
+describe('the links to other tabs', () => {
+  test('should link each tab it names to that tab', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={demosAt('charts')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+
+    const tab = await demoTabs.arrivedOn('Charts');
+
+    expect(demoPage.linksToTabsIn(tab)).toEqual([
+      ['accordions tab', `${Paths.demos}accordions/`],
+      ['z-index tab', `${Paths.demos}z-index/`]
+    ]);
+  });
 });
