@@ -4,7 +4,7 @@ import {
 } from '@components/market/__test_support';
 import {vanillaFrame} from '../__test_support';
 import {blurFocusOnMoves} from '@__test_support/focus';
-import {orderedByMessage} from '../../orderedByMessage';
+import {orderedByMessage} from '../../ordering';
 import {rowsMovedMessage} from '../../rowOrder';
 import {rowsToldMessage} from '../../rowsToldMessage';
 import type {RowsTold} from '../../rowsTold';

@@ -6,7 +6,7 @@ import {OrderedRowsTable} from './builds/OrderedRowsTable';
 import {orderedRowsFrame} from './builds/OrderedRowsTable/vanilla';
 import {ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate} from './frame';
 import {TableFrame} from './frame/TableFrame';
-import {orderedBy} from './orderedBy';
+import {orderedBy} from './ordering';
 import {rowOrder} from './rowOrder';
 import {ReaderChoicesContext} from './readerChoicesContext';
 import {useAddressedChoices} from './useAddressedChoices';

@@ -21,7 +21,7 @@ import {useColumnOrder} from '../../useColumnOrder';
 import {useRowOrder} from '../../useRowOrder';
 import {useOrderTraversed} from '../../useOrderTraversed';
 import {useRowsTraversed} from '../../useRowsTraversed';
-import {orderedByMessage, OrderedBy} from '../../orderedByMessage';
+import {orderedByMessage, OrderedBy} from '../../ordering';
 import {useOrderedBy} from '../../useOrderedBy';
 import {useOrderingTraversed} from '../../useOrderingTraversed';
 import {columnShares} from '../../columnShares';
