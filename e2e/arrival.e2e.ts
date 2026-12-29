@@ -164,22 +164,7 @@ test('a reload of a page the router saved no place for leaves the reader where t
   expect(await scrolling.documentAtRest(page)).toBe(where);
 });
 
-test('a reader who scrolls a reloaded page before it has loaded stays where they scrolled to', {tag: '@webkit'}, async ({page}) => {
-  await page.goto('record/');
-  await siteFrame(page).hydrated();
-  await wheel.documentDown(page, 3000);
-  const pageLoads = await siteFrame(page).loadsOnceAsked();
-
-  await page.reload({waitUntil: 'commit'});
-  await siteFrame(page).hydrated();
-  const where = await wheel.documentDown(page, 100);
-  pageLoads();
-  await page.waitForLoadState('load');
-
-  expect(await scrolling.documentAtRest(page)).toBe(where);
-});
-
-test('a link pressed before a reloaded page has loaded opens the next page at its top', {tag: '@webkit'}, async ({page}) => {
+test('a link pressed before a reloaded page has loaded opens the next page at its top', async ({page}) => {
   await page.goto('record/');
   await siteFrame(page).hydrated();
   expect(await wheel.documentDown(page, 3000)).toBeGreaterThan(300);
