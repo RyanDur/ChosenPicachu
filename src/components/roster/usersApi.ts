@@ -8,7 +8,6 @@ import {NewUser, User} from './profile';
 
 export type UsersAPI = {
   getAll: () => Result.Async<User[], HTTPError>;
-  get: (id: string) => Result.Async<User, HTTPError>;
   add: (user: NewUser) => Result.Async<User[], HTTPError>;
   update: (user: User) => Result.Async<User[], HTTPError>;
   delete: (user: User) => Result.Async<User[], HTTPError>;
@@ -42,7 +41,6 @@ const getAll = (): Result.Async<User[], HTTPError> =>
 
 export const usersApi: UsersAPI = {
   getAll,
-  get: id => http.get(`${usersDomain}/${id}`).mBind(decoded.by(UserDecoder)),
   add: user => http.post(usersDomain, user).mBind(decoded.by(schema.array(UserDecoder))),
   update: user => http.put(`${usersDomain}/${user.id}`, user).mBind(getAll),
   delete: user => http.delete(`${usersDomain}/${user.id}`).mBind(getAll)
