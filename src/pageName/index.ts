@@ -1,3 +1,3 @@
 export {PageNameProvider} from './PageNameProvider';
-export {useNamingThePage} from './useNamingThePage';
+export {usePageNaming} from './usePageNaming';
 export {usePageName} from './usePageName';
