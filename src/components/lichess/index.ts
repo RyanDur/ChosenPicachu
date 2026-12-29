@@ -8,5 +8,4 @@ export {lichessIds} from './lichessIds';
 export type {Opponent, Opponents} from './opponents';
 export type {ColorAsked} from './sideToPlay';
 export {usePlayer} from './usePlayer';
-export type {WhyNotLeft} from './roundTrip';
 export type {WhyNotKnown} from './whyNotKnown';

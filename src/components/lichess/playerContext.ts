@@ -7,13 +7,11 @@ import {
   FriendsListed, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen, RatedByName, WhyNotFound
 } from './otherPlayers';
 import {WhyNotListed, GamesListed} from './listedGames';
-import {KeptSignIn} from './keptSignIn';
+import {KeptSignIn, Permission, WhyNotLeft} from './signIn';
 import {
   ChallengesHeard, ChatAsked, FriendAsked, FriendsPermission, GameAsked, GameFollowed, LineSaid, MoveMade,
   PlayersGame
 } from './playerSignIn';
-import {Permission} from './permissions';
-import {WhyNotLeft} from './roundTrip';
 import {WhyNotKnown} from './whyNotKnown';
 
 type Who = Pick<KeptSignIn, 'name' | 'kept'>;

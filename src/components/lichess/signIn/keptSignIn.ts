@@ -2,7 +2,7 @@ import {attempt, maybe, Maybe, not, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {jsonText, StorageRefusal, storageRefusal} from '@transport';
 import {SignedIn} from './account';
-import type {Browser} from './browser';
+import type {Browser} from '../browser';
 import {permissions} from './permissions';
 
 type Shelves = Pick<Browser, 'sessionStorage' | 'localStorage'>;

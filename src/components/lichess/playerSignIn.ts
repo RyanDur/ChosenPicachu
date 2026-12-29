@@ -5,7 +5,9 @@ import {StorageRefusal} from '@transport';
 import {Clock} from '@components/chess/clock';
 import {Move} from '@components/chess';
 import type {Browser} from './browser';
-import {account, NotSignedIn, SignedIn} from './account';
+import {
+  account, NotSignedIn, SignedIn, KeptSignIn, keptSignIn, Permission, permissions, Back, roundTrip, WhyNotLeft
+} from './signIn';
 import {
   challenge, ChallengeNews, challengeAnswers, DeclineReason, WhyNotAnswered, ChallengesNews, incomingChallenges
 } from './challenges';
@@ -16,11 +18,8 @@ import {
   WhyNotFound
 } from './otherPlayers';
 import {WhyNotListed, gamesOnLichess, GamesListed} from './listedGames';
-import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {minuteOfRest, requests} from './requestQueue';
 import {oneTab} from './oneTab';
-import {Permission, permissions} from './permissions';
-import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 import {ColorAsked, sideToPlay} from './sideToPlay';
 import {WhyNotKnown} from './whyNotKnown';
