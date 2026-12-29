@@ -8,6 +8,10 @@ import {dropAcceptanceExhibit} from '../__test_support/dropAcceptanceExhibit';
 
 const dropAcceptanceAt = 'drag-and-drop/where-it-may-land';
 
+const whyTheItemsLiftOnAnIPhone = 'On an iPhone: the items in this window carry their letter, so you can drag them ' +
+  'here. The code above doesn’t do that yet, so in your own page Safari would drop the item as soon as it is lifted. ' +
+  'In part 3 we write the line that does.';
+
 describe('the drag sort tab’s second part, where it may land, on its own page', () => {
   test('should say in its head that it is part 2 of 7', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
@@ -124,6 +128,26 @@ describe('the list that takes a drop', () => {
     await dropAcceptanceExhibit.verdict();
 
     expect(await dropAcceptanceExhibit.dropHandler()).not.toBeInTheDocument();
+  });
+
+  test('should say why the items can be dragged on an iPhone when they accept the drop', async () => {
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
+
+    expect(await dropAcceptanceExhibit.onAnIPhone()).toHaveTextContent(whyTheItemsLiftOnAnIPhone);
+  });
+
+  test('should say why the items can be dragged on an iPhone when they refuse the drop', async () => {
+    render(<TestApp at={demosAt(dropAcceptanceAt, '?demos-the-items=refuse')}/>);
+
+    expect(await dropAcceptanceExhibit.onAnIPhone()).toHaveTextContent(whyTheItemsLiftOnAnIPhone);
+  });
+
+  test('should lead from its iPhone line to part 3, which writes the line that gives a drag something to carry', async () => {
+    render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
+
+    await dropAcceptanceExhibit.follow('part 3');
+
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-order-changes'));
   });
 
   test('should say no events have been sent before a drag', async () => {

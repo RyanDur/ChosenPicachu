@@ -111,12 +111,12 @@ describe('the drop that moves an item', () => {
       'also keeps the drag going. Without it, Safari would drop the item as soon as it is lifted.');
   });
 
-  test('should say nothing of an iPhone, when the drop is ignored', async () => {
+  test('should say why the items can be dragged on an iPhone, when the drop is ignored', async () => {
     render(<TestApp at={demosAt(dropReorderAt, '?demos-the-drop=ignored')}/>);
 
-    await dropReorderExhibit.verdict();
-
-    expect(await dropReorderExhibit.resultLine('On an iPhone:')).not.toBeInTheDocument();
+    expect(await dropReorderExhibit.resultLine('On an iPhone:')).toHaveTextContent('On an iPhone: the items in this ' +
+      'window carry their letter, so you can drag them here. The code above doesn’t do that yet, so in your own page ' +
+      'Safari would drop the item as soon as it is lifted. Choose “moves the item” to see the line that does.');
   });
 
   test('should say when the payload can be read, when the drop moves the item', async () => {

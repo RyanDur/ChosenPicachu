@@ -11,6 +11,7 @@ import {ThreeItemsProvider} from '../threeItemsKept';
 import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {Told} from '../told';
+import {CarriedLetterNote} from '../CarriedLetterNote';
 import {KeyboardNote} from '../KeyboardNote';
 import dragSortPath from '../../dragSort.ts?path';
 
@@ -116,6 +117,8 @@ export const DropReorderExhibit: FC = () => {
       <WorkingCode paths={[dragSortPath]}/>
       <output className="paragraph bold" aria-label="what the drop does">{verdict}</output>
       <output aria-label="how the list treats the drop" className="paragraph">{how}</output>
+      {outcome === 'ignored' &&
+        <CarriedLetterNote>Choose “moves the item” to see the line that does.</CarriedLetterNote>}
       {outcome === 'moves' && <ResultNote label="On an iPhone:">the line with <code
         className="monospaced">setData</code> also keeps the drag going. Without it, Safari would drop the item as soon
         as it is lifted.</ResultNote>}

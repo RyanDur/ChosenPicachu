@@ -2,8 +2,11 @@ import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
+import {DemoLink} from '@pages/Demos/DemoLink';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
+import {dragSortBook} from '../../dragSortBook';
+import {CarriedLetterNote} from '../CarriedLetterNote';
 import {KeyboardNote} from '../KeyboardNote';
 import {ThreeItemsFigure} from '../ThreeItemsFigure';
 import {ThreeItemsProvider} from '../threeItemsKept';
@@ -77,6 +80,9 @@ export const DropAcceptanceExhibit: FC = () => {
       <WorkingCode paths={[dropTargetPath, sortableListPath]}/>
       <output className="paragraph bold" aria-label="what letting go does">{verdict}</output>
       <output aria-label="how the browser treats the drop" className="paragraph">{how}</output>
+      <CarriedLetterNote>In <DemoLink to={dragSortBook.dropReorderPart.address}>part {
+        dragSortBook.ordinalOf(dragSortBook.dropReorderPart)}</DemoLink> we write the line that
+        does.</CarriedLetterNote>
       {acceptance === 'accept' && <ResultNote label="The drop handler:">it calls preventDefault too. For a dropped
         link or file the browser’s default is to open it as a page. This list accepts whatever is dragged over it, so
         the call matters here: without it, a link or a file let go over an item would open in the tab.</ResultNote>}
