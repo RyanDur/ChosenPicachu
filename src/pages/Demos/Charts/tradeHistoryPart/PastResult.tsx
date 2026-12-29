@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import {ResultNote} from '../../Exhibit';
 import {useFeed} from '../tradeSocketPart';
 import {RequestWritten} from '../../readerSettings';

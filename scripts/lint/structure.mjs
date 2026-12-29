@@ -166,6 +166,8 @@ const readDirectly = new Set([
   'src/pages/Record/concerns.ts',
   // the rail reads it through Drag sort's book on every page, and the part's index exports components
   'src/pages/Demos/part/neighbors.ts',
+  // the plain-script tables read the settings' index, and this hook would bring React into their frames
+  'src/pages/Demos/readerSettings/useControls.ts',
   // the parts panel reads these, and every page loads what each tab's index exports, for the routes
   'src/pages/Demos/Charts/chartsListed.ts',
   'src/pages/Demos/DragAndDrop/dragSortListed.ts',

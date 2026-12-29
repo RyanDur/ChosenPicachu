@@ -5,7 +5,7 @@ import {Entrance, Stack} from '@banners';
 import {Snippet, lines, carve} from '@components/samples';
 import {StepCode, Step, StepHeading, StepWords} from '../../tutorial';
 import {Story} from '../../tutorial/Story';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import bannersSource from '@banners/Banners.tsx?sample';
 import changeSource from '@banners/bannerChange.ts?sample';
 import newsSource from '@banners/bannerNews.ts?sample';

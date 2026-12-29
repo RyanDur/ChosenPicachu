@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import {LiveTable} from '../builds/LiveTable';
 import {TableSnapshotContext} from '../builds/StillTable';
 import {liveTableFrame} from '../builds/LiveTable/vanilla';

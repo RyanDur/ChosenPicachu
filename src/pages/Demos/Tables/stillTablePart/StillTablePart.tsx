@@ -6,7 +6,7 @@ import {WorkingCode} from '../../tutorial';
 import {AnnotatedListing, PieceNote, listingHeadings} from '../../tutorial/AnnotatedListing';
 import {ClassGloss} from '@pages/Demos/Accordions';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import type {World} from '../../readerSettings';
 import stillTableSource from '../builds/StillTable/StillTable.tsx?sample';
 import useNumberCellsSource from '../builds/StillTable/useNumberCells.ts?sample';

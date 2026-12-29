@@ -7,7 +7,7 @@ import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {capWritten} from '@components/market';
 import {chartsBook} from '@pages/Demos/Charts';
-import {useControls} from '../useControls';
+import {useControls} from '../readerSettings/useControls';
 import type {World} from '../readerSettings';
 import marketActionsSource from '@components/market/marketActions.ts?sample';
 import exchangePath from '@components/market/exchange.ts?path';

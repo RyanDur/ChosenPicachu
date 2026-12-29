@@ -6,7 +6,7 @@ import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {WorkingCode} from '../../tutorial';
 import {AnnotatedListing, PieceNote, listingHeadings} from '../../tutorial/AnnotatedListing';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import {World} from '../../readerSettings';
 import {tableParts} from '../partPages';
 import {tableTutorials} from '../tutorialPages';

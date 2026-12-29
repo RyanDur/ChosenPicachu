@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 
 export const StackDial: FC<{name: string}> = ({name}) => {
   const {stack, change} = useControls();

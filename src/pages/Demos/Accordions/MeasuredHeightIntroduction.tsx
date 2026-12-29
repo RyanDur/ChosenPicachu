@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../useControls';
+import {useControls} from '../readerSettings/useControls';
 import {foldInput} from './foldInput';
 import {PartLink} from './PartLink';
 
