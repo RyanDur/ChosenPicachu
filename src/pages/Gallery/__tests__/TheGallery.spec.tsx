@@ -578,6 +578,20 @@ describe('The gallery.', () => {
     expect(artGalleryPage.settings()).toBeInTheDocument();
   });
 
+  test('a page field entered and left as it was in the gallery settings sends nothing', async () => {
+    setupAICEveryPage(aicArtResponse);
+    render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
+    await artGallery.framesAppear();
+    await artGalleryPage.opensSettings();
+    await artGalleryPage.moveIntoPageInSettings();
+
+    await artGalleryPage.leavesTheField();
+
+    expect(artGalleryPage.pageInSettings()).not.toHaveFocus();
+    await appAddress.back();
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.home}$`)));
+  });
+
   test('a page typed in the gallery settings waits while the reader stays in the field', async () => {
     heldClock.hold();
     onTestFinished(() => void vi.useRealTimers());

@@ -105,6 +105,16 @@ describe('search', () => {
     expect(appAddress.search()).toHaveTextContent('gallery-tab=aic');
   });
 
+  test('a new search opens on its first page', async () => {
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=40`}/>);
+
+    await search.bar.type('lilies');
+    await search.bar.submit();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=lilies'));
+    expect(appAddress.search()).toHaveTextContent(/gallery-page=1(&|$)/);
+  });
+
   it('should be able to reset the query', async () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-search=cat&gallery-tab=aic`}/>);
 
