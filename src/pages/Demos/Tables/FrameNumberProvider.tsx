@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {usePage} from '@page/thePage';
-import {frameHeard, frameHeardChange, useFramedTableTold} from './frame';
+import {frameHeard, frameHeardChange, useFrameHeard} from './frame';
 import {numberPressedMessage} from './numberPressedMessage';
 import {NumberNote} from './NumberNote';
 import {numberSaidMessage} from './numberSaidMessage';
@@ -12,7 +12,7 @@ import {wordsSaid} from './wordsSaid';
 
 export const FrameNumberProvider: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
-  const {heard, dispatch} = useFramedTableTold();
+  const {heard, dispatch} = useFrameHeard();
   const {pressed, inTheAddress, press} = usePressedNumber();
   const {load} = heard;
 

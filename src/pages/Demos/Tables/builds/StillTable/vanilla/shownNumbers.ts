@@ -5,10 +5,10 @@ import {NumbersShown} from '../../../../readerSettings';
 import {pressedNumber, PressedNumber} from '../../../pressedNumber';
 import {numberSets} from '../numberSets';
 import {marketSnapshot} from '../snapshot';
-import {Snapshot} from '../tableSnapshot';
+import {TableSnapshot} from '../tableSnapshotContext';
 
 export type ShownNumbers = {
-  readonly market: Snapshot;
+  readonly market: TableSnapshot;
   readonly numbers: NumbersShown;
   readonly pressed?: PressedNumber;
 };
@@ -32,7 +32,7 @@ const reduce = reducers.from<ShownNumbers, ShownNumbersAction>({
   numberPressed: (shown, {pressed}): ShownNumbers => ({...shown, pressed})
 });
 
-const snapshotOf = ({market, numbers}: ShownNumbers): Snapshot => numberSets.shown(numbers, market);
+const snapshotOf = ({market, numbers}: ShownNumbers): TableSnapshot => numberSets.shown(numbers, market);
 
 const pressedIn = ({pressed}: ShownNumbers): Maybe<PressedNumber> => maybe(pressed);
 

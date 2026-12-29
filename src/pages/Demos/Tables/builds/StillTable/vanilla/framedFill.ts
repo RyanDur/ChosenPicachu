@@ -7,7 +7,7 @@ import {numberPressedMessage} from '../../../numberPressedMessage';
 import {numberSaidMessage} from '../../../numberSaidMessage';
 import {Pressing} from '../../../numberCells';
 import {marketRefusal} from '../..';
-import {Snapshot} from '../tableSnapshot';
+import {TableSnapshot} from '../tableSnapshotContext';
 import {marketFill} from './fill';
 import {pressedCells} from './pressedCells';
 import {ShownNumbers, ShownNumbersAction, shownNumbers} from './shownNumbers';
@@ -16,7 +16,7 @@ type Shown = Store<ShownNumbers, ShownNumbersAction>;
 
 type Framed = {readonly framed: Window; readonly table: HTMLTableElement; readonly status: Element};
 
-const show = ({table, status}: Framed, {rows, busy, refused}: Snapshot): void => {
+const show = ({table, status}: Framed, {rows, busy, refused}: TableSnapshot): void => {
   marketFill.write(table, rows);
   table.setAttribute('aria-busy', String(busy));
   status.textContent = refused ? marketRefusal : '';

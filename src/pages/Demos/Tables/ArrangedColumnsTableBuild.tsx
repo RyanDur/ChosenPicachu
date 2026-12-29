@@ -3,7 +3,7 @@ import {useControls} from '../useControls';
 import {worldBuild} from './world';
 import {ArrangedColumnsTable} from './builds/ArrangedColumnsTable';
 import {arrangedColumnsFrame} from './builds/ArrangedColumnsTable/vanilla';
-import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';
+import {ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate} from './frame';
 import {TableFrame} from './frame/TableFrame';
 import {ReaderChoicesContext} from './readerChoicesContext';
 import {useReaderChoices} from './useReaderChoices';
@@ -12,13 +12,13 @@ export const ArrangedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => 
   const choices = useReaderChoices();
   return worldBuild.of(useControls().world, {
     react: () => <ArrangedColumnsTable>{children}</ArrangedColumnsTable>,
-    vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={arrangedColumnsFrame}>
+    vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={arrangedColumnsFrame}>
       <FrameHeardProvider>
         <TableFrame>
           <PendingFrameGate><ArrangedColumnsTable>{children}</ArrangedColumnsTable></PendingFrameGate>
           <ReadyFrameGate>{children}</ReadyFrameGate>
         </TableFrame>
       </FrameHeardProvider>
-    </TableFrameSource></ReaderChoicesContext>
+    </FrameSourceContext></ReaderChoicesContext>
   });
 };

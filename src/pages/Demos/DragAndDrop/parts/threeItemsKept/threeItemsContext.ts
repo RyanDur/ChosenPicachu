@@ -6,4 +6,4 @@ export type ThreeItemsKept = {
   dispatch: Dispatch<Happened>;
 };
 
-export const ThreeItemsKept = createContext<ThreeItemsKept | undefined>(undefined);
+export const ThreeItemsContext = createContext<ThreeItemsKept | undefined>(undefined);

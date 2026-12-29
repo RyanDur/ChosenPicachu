@@ -26,7 +26,7 @@ import marketReadPath from '@components/market/Trading/useMarketRead.ts?path';
 import marketRefusalPath from './builds/marketRefusal.ts?path';
 import marketTroublePath from './builds/marketTrouble.ts?path';
 import stillSnapshotPath from './builds/StillTable/snapshot.ts?path';
-import tableSnapshotPath from './builds/StillTable/tableSnapshot.ts?path';
+import tableSnapshotContextPath from './builds/StillTable/tableSnapshotContext.ts?path';
 import useTableSnapshotPath from './builds/StillTable/useTableSnapshot.ts?path';
 import tableBuildPath from './LiveTableBuild/LiveTableBuild.tsx?path';
 import liveMarketPath from '../LiveMarket.tsx?path';
@@ -274,7 +274,7 @@ const tradePathCode = [tradePathComponentPath, tradePathSaidPath];
 const workingCode: Record<World, readonly string[]> = {
   react: [tableBuildPath, storeTradesProviderPath, ...tradesHeldCode, tableFigurePath, liveTableSource.path,
     ...tradePathCode, tradesHeldCountPath,
-    directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveMarketPath, tradingSource.path,
+    directionWordPath, useTableSnapshotPath, tableSnapshotContextPath, liveMarketPath, tradingSource.path,
     useExchangeSource.path, marketContextPath, liveSnapshotSource.path, marketReadPath,
     stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableFigureCssPath,
     tradePathCssPath, surfaceCss.path],

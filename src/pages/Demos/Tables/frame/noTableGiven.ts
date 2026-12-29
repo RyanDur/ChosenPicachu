@@ -1,5 +1,5 @@
 import {asyncFailure} from '@ryandur/sand';
-import type {FrameSource} from './tableFrameSource';
+import type {FrameSource} from './frameSourceContext';
 
 export const noTableGiven: FrameSource = {
   title: '',

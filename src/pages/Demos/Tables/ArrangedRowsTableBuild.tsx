@@ -3,7 +3,7 @@ import {useControls} from '../useControls';
 import {worldBuild} from './world';
 import {ArrangedRowsTable} from './builds/ArrangedRowsTable';
 import {arrangedRowsFrame} from './builds/ArrangedRowsTable/vanilla';
-import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';
+import {ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate} from './frame';
 import {TableFrame} from './frame/TableFrame';
 import {rowOrder} from './rowOrder';
 import {ReaderChoicesContext} from './readerChoicesContext';
@@ -16,13 +16,13 @@ export const ArrangedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const choices = useMemo(() => readerChoices.map(chose => ({...chose, rows})), [readerChoices, rows]);
   return worldBuild.of(useControls().world, {
     react: () => <ArrangedRowsTable>{children}</ArrangedRowsTable>,
-    vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={arrangedRowsFrame}>
+    vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={arrangedRowsFrame}>
       <FrameHeardProvider>
         <TableFrame>
           <PendingFrameGate><ArrangedRowsTable>{children}</ArrangedRowsTable></PendingFrameGate>
           <ReadyFrameGate>{children}</ReadyFrameGate>
         </TableFrame>
       </FrameHeardProvider>
-    </TableFrameSource></ReaderChoicesContext>
+    </FrameSourceContext></ReaderChoicesContext>
   });
 };

@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useReducer} from 'react';
 import {classes} from '@components';
 import {dragSort} from './dragSort';
 import {dragSortChange} from './dragSortChange';
-import {dragSorting} from './dragSorting';
+import {DragSortContext} from './dragSortContext';
 import {crossing} from './crossing';
 import {itemSlide} from './itemSlide';
 import {dropTarget} from './items';
@@ -16,7 +16,7 @@ type Props = {
 export const SortableList: FC<PropsWithChildren<Props>> = ({list, children}) => {
   const [sort, dispatch] = useReducer(dragSort.reduce, {items: list}, dragSort.initial);
 
-  return <dragSorting.Provider value={[sort, dispatch]}>
+  return <DragSortContext.Provider value={[sort, dispatch]}>
     <ol aria-label="sortable list"
       onDragEnter={dropTarget.acceptsTheHeld(sort.held)}
       onDragOver={dropTarget.acceptsTheHeld(sort.held)}
@@ -38,5 +38,5 @@ export const SortableList: FC<PropsWithChildren<Props>> = ({list, children}) => 
         })
       }</ol>
     {children}
-  </dragSorting.Provider>;
+  </DragSortContext.Provider>;
 };

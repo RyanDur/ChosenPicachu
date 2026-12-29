@@ -1,9 +1,9 @@
 import {FC} from 'react';
 import {useControls} from '../../useControls';
-import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from '../builds/StillTable';
+import {numberSets, TableSnapshotContext, StillTable, useTableSnapshot} from '../builds/StillTable';
 import {marketRefusal} from '../builds';
 import {stillTableFrame} from '../builds/StillTable/vanilla';
-import {FrameHeardProvider, TableFrameSource, PendingFrameGate} from '../frame';
+import {FrameHeardProvider, FrameSourceContext, PendingFrameGate} from '../frame';
 import {TableFrame} from '../frame/TableFrame';
 import {useMarketSnapshot} from './useMarketSnapshot';
 import {useChosenForTheTable} from '../useChosenForTheTable';
@@ -31,18 +31,18 @@ const PressedNumberNote: FC = () => {
 
 const ReactStillTable: FC = () => {
   const numbers = useChosenForTheTable().numbersOr('market');
-  return <TableSnapshot value={numberSets.shown(numbers, useMarketSnapshot())}>
+  return <TableSnapshotContext value={numberSets.shown(numbers, useMarketSnapshot())}>
     <TableFigure instruction={pressANumber}>
       <StillTable/>
       <Refusal/>
       <PressedNumberNote/>
     </TableFigure>
-  </TableSnapshot>;
+  </TableSnapshotContext>;
 };
 
 export const StillTableBuild: FC = () => worldBuild.of(useControls().world, {
   react: () => <ReactStillTable/>,
-  vanilla: () => <TableFrameSource value={stillTableFrame}>
+  vanilla: () => <FrameSourceContext value={stillTableFrame}>
     <FrameHeardProvider>
       <TableFigure instruction={pressANumber}>
         <FrameNumberProvider>
@@ -50,5 +50,5 @@ export const StillTableBuild: FC = () => worldBuild.of(useControls().world, {
         </FrameNumberProvider>
       </TableFigure>
     </FrameHeardProvider>
-  </TableFrameSource>
+  </FrameSourceContext>
 });

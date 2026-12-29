@@ -4,7 +4,7 @@ import {useControls} from '../useControls';
 import {worldBuild} from './world';
 import {WidenedColumnsTable} from './builds/WidenedColumnsTable';
 import {widenedColumnsFrame} from './builds/WidenedColumnsTable/vanilla';
-import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';
+import {ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate} from './frame';
 import {TableFrame} from './frame/TableFrame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
@@ -26,14 +26,14 @@ export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   return <>
     {worldBuild.of(useControls().world, {
       react: () => <WidenedColumnsTable>{children}</WidenedColumnsTable>,
-      vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={widenedColumnsFrame}>
+      vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={widenedColumnsFrame}>
         <FrameHeardProvider>
           <TableFrame>
             <PendingFrameGate><WidenedColumnsTable>{children}</WidenedColumnsTable></PendingFrameGate>
             <ReadyFrameGate>{children}</ReadyFrameGate>
           </TableFrame>
         </FrameHeardProvider>
-      </TableFrameSource></ReaderChoicesContext>
+      </FrameSourceContext></ReaderChoicesContext>
     })}
     <Explainer>
       The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per

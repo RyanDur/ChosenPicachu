@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useContext} from 'react';
-import {FrameStood} from './frameStood';
+import {FC, PropsWithChildren} from 'react';
+import {useFrameReadiness} from './useFrameReadiness';
 
-export const ReadyFrameGate: FC<PropsWithChildren> = ({children}) => useContext(FrameStood) && children;
+export const ReadyFrameGate: FC<PropsWithChildren> = ({children}) => useFrameReadiness() && children;

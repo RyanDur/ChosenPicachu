@@ -1,13 +1,13 @@
 import {useEffect, useState} from 'react';
 import {has, maybe} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
-import {marketSnapshot, Snapshot} from '../builds/StillTable';
+import {marketSnapshot, TableSnapshot} from '../builds/StillTable';
 
-const waiting = (busy: boolean): Snapshot => ({rows: marketSnapshot.waitingRows, busy, refused: false});
+const waiting = (busy: boolean): TableSnapshot => ({rows: marketSnapshot.waitingRows, busy, refused: false});
 
-const refusedAnswer: Snapshot = {rows: marketSnapshot.waitingRows, busy: false, refused: true};
+const refusedAnswer: TableSnapshot = {rows: marketSnapshot.waitingRows, busy: false, refused: true};
 
-export const useMarketSnapshot = (): Snapshot => {
+export const useMarketSnapshot = (): TableSnapshot => {
   const {tradeHistory, tradeProduct} = useEnvironment();
   const [snapshot, setSnapshot] = useState(() => waiting(has(tradeHistory)));
 
