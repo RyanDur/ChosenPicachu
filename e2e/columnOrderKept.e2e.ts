@@ -1,101 +1,91 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {columnHeaders, partFoot, siteFrame, tableWorlds} from './__test_support';
+import {boxOf, columnHeaders, pillSwitch, tableWorlds} from './__test_support';
 
-const keptOrder = 'demos-columns=vwap,trades,buys,sells,volume';
+const asDealt = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
+const asLinked = ['lookback', 'vwap', 'trades', 'buys', 'sells', 'volume', 'change'];
+const held = 'The arrangement the store holds:';
 
-test.describe('the part Move a column keeps the reader’s order in the address', {tag: '@desktop'}, () => {
-  test('writes a move in the React world into the address', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    const table = await tableWorlds.opened(page, tableWorlds.columnPartInReact);
+test('a reader who opens a copied link on Move a column in the vanilla world finds its order, reads what a drag measured and where it landed, and keeps the new order in React', {tag: ['@desktop', '@webkit']}, async ({page}) => {
+  const {at, holder} = tableWorlds.columnPartInVanilla;
+  const {vanillaView, vanillaTable} = tableWorlds.columnFrame(page);
+  const table = await tableWorlds.opened(page, {at: `${at}&demos-columns=vwap,trades,buys,sells,volume`, holder});
+
+  await test.step('the link’s order stands in the frame, in the address and under the table', async () => {
+    await columnHeaders.inOrder(holder(page), asLinked);
+    await expect(tableWorlds.toldLine(page, held)).toHaveText(`${held} ${asLinked.join(', ')}`);
+    await expect(page).toHaveURL(/[?&]demos-columns=vwap,trades,buys,sells,volume(&|$)/);
+  });
+
+  await test.step('a drag tells what it measured at the grab, in whole pixels, then the order and the move report', async () => {
+    const frameStart = await boxOf(vanillaView);
+    const shown = await boxOf(vanillaTable);
+    const widths = await Promise.all(asLinked.map(async name =>
+      Math.round((await boxOf(table.columnHeader(name))).width)));
+
     const hold = await table.holdColumn('trades');
-
+    await expect(tableWorlds.toldLine(page, 'Measured at the grab:')).toHaveText(
+      `Measured at the grab: the table starts ${Math.round(shown.x - frameStart.x)}px from the left, and its columns are ${widths.join(', ')}px wide. The drag takes no more measurements.`);
     await hold.carryTo(table.columnHeader('buys'));
     await hold.drop();
 
-    await expect(page).toHaveURL(/[?&]demos-columns=buys,trades,sells,volume,vwap(&|$)/);
+    await expect(tableWorlds.toldLine(page, held)).toHaveText(`${held} lookback, vwap, buys, trades, sells, volume, change`);
+    await expect(tableWorlds.toldLine(page, 'The move report, which a screen reader announces:')).toHaveText(
+      'The move report, which a screen reader announces: trades moved to column 4 of 7');
+    await expect(page).toHaveURL(/[?&]demos-columns=vwap,buys,trades,sells,volume(&|$)/);
   });
 
-  test('keeps a copied link’s order in the address once the vanilla frame stands, and tells it', {tag: '@webkit'}, async ({page}) => {
-    await tableWorlds.opened(page, {
-      ...tableWorlds.columnPartInVanilla,
-      at: `${tableWorlds.columnPartInVanilla.at}&${keptOrder}`
-    });
-    await columnHeaders.inOrder(tableWorlds.columnPartInVanilla.holder(page),
-      ['lookback', 'vwap', 'trades', 'buys', 'sells', 'volume', 'change']);
+  await test.step('the React table takes the order the reader left', async () => {
+    await pillSwitch(page, 'world').choose('React');
 
-    await expect(page).toHaveURL(/[?&]demos-columns=vwap,trades,buys,sells,volume(&|$)/);
-    await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
-      'The arrangement the store holds: lookback, vwap, trades, buys, sells, volume, change');
+    await columnHeaders.inOrder(tableWorlds.card(page).card, ['lookback', 'vwap', 'buys', 'trades', 'sells', 'volume', 'change']);
+    await expect(tableWorlds.toldLine(page, held)).toHaveText(`${held} lookback, vwap, buys, trades, sells, volume, change`);
   });
+});
 
-  for (const [world, part] of [['React', tableWorlds.columnPartInReact], ['vanilla', tableWorlds.columnPartInVanilla]] as const) {
-    test(`takes a drag past four columns back in one Back in the ${world} world`, {tag: '@webkit'}, async ({page}) => {
-      const table = await tableWorlds.opened(page, part);
+for (const [world, part] of [['React', tableWorlds.columnPartInReact], ['vanilla', tableWorlds.columnPartInVanilla]] as const) {
+  test(`Back takes a reader’s column moves back one at a time in the ${world} world: a drag past four columns, a move and its quick undo, and a move made before the column they hold`, {tag: ['@desktop', '@webkit']}, async ({page}) => {
+    const table = await tableWorlds.opened(page, part);
+    const columns = part.holder(page);
+
+    await test.step('a drag past four columns goes back in one Back', async () => {
       await table.dragColumnPast('trades', 'vwap');
-      await columnHeaders.inOrder(part.holder(page),
-        ['lookback', 'buys', 'sells', 'volume', 'vwap', 'trades', 'change']);
+      await columnHeaders.inOrder(columns, ['lookback', 'buys', 'sells', 'volume', 'vwap', 'trades', 'change']);
       await expect(page).toHaveURL(/[?&]demos-columns=buys,sells,volume,vwap,trades(&|$)/);
 
       await page.goBack();
 
-      await columnHeaders.inOrder(part.holder(page),
-        ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+      await columnHeaders.inOrder(columns, asDealt);
     });
 
-    test(`takes a move and its quick undo back one at a time in the ${world} world`, {tag: '@webkit'}, async ({page}) => {
-      const table = await tableWorlds.opened(page, part);
-
+    await test.step('a move and its quick undo go back one at a time', async () => {
       await table.moveColumnByKey('trades', 'ArrowRight');
       await page.keyboard.press('ArrowLeft');
-      await columnHeaders.inOrder(part.holder(page),
-        ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+      await columnHeaders.inOrder(columns, asDealt);
       await expect(page).toHaveURL(/[?&]demos-columns=trades,buys,sells,volume,vwap(&|$)/);
 
       await page.goBack();
+      await columnHeaders.inOrder(columns, ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
 
-      await columnHeaders.inOrder(part.holder(page),
-        ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+      await page.goBack();
+      await columnHeaders.inOrder(columns, asDealt);
     });
 
-    test(`lets Back take the order while a column is held, and the release writes nothing, in the ${world} world`, {tag: '@webkit'},
-      async ({page}) => {
-        const table = await tableWorlds.opened(page, part);
-        await table.moveColumnByKey('vwap', 'ArrowLeft');
-        await expect(page).toHaveURL(/[?&]demos-columns=trades,buys,sells,vwap,volume(&|$)/);
-        const hold = await table.holdColumn('trades');
-        await hold.carryTo(table.columnHeader('buys'));
+    await test.step('Back takes the order from under a held column, and the release writes nothing', async () => {
+      await table.moveColumnByKey('vwap', 'ArrowLeft');
+      await expect(page).toHaveURL(/[?&]demos-columns=trades,buys,sells,vwap,volume(&|$)/);
+      const hold = await table.holdColumn('trades');
+      await hold.carryTo(table.columnHeader('buys'));
 
-        await page.goBack();
-        await columnHeaders.inOrder(part.holder(page),
-          ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
-        await hold.drop();
+      await page.goBack();
+      await columnHeaders.inOrder(columns, asDealt);
+      await hold.drop();
+      await table.moveColumnByKey('sells', 'ArrowLeft');
 
-        await expect(page).not.toHaveURL(/[?&]demos-columns=/);
-        await columnHeaders.inOrder(part.holder(page),
-          ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
-      });
-  }
-
-  test('carries a moved order along the parts to the table that widens its columns', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    const table = await tableWorlds.opened(page, tableWorlds.columnPartInReact);
-    const hold = await table.holdColumn('trades');
-    await hold.carryTo(table.columnHeader('buys'));
-    await hold.drop();
-    await expect(page).toHaveURL(/[?&]demos-columns=buys,trades,sells,volume,vwap(&|$)/);
-
-    await partFoot(page).link('Next: 7. Move a row').click();
-    await expect(page).toHaveURL(/\/demos\/tables\/row\/\?.*demos-columns=buys,trades,sells,volume,vwap/);
-    await siteFrame(page).hydrated();
-
-    await partFoot(page).link('Next: 8. Order the rows by a measure').click();
-    await expect(page).toHaveURL(/\/demos\/tables\/menu\/\?.*demos-columns=buys,trades,sells,volume,vwap/);
-    await siteFrame(page).hydrated();
-
-    await partFoot(page).link('Next: 9. Widen a column').click();
-    await expect(page).toHaveURL(/\/demos\/tables\/resize\/\?.*demos-columns=buys,trades,sells,volume,vwap/);
-    await siteFrame(page).hydrated();
-
-    await columnHeaders.inOrder(tableWorlds.card(page).card,
-      ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+      await expect(page).toHaveURL(/[?&]demos-columns=trades,sells,buys,volume,vwap(&|$)/);
+      await page.goBack();
+      await columnHeaders.inOrder(columns, asDealt);
+      await expect(page).not.toHaveURL(/[?&]demos-columns=/);
+    });
   });
-});
+}

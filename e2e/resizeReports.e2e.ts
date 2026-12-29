@@ -3,146 +3,199 @@ import {test} from './__test_support/journey';
 import {tableWorlds} from './__test_support';
 
 const asDealt = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
+const everyShareAddingUp = new RegExp(
+  `^The shares the table holds: ${asDealt.map(name => `${name} \\d+(\\.\\d{1,2})?%`).join(', ')}\\. They add up to 100%\\.$`);
 
 for (const stage of tableWorlds.stages) {
-  test.describe(`resizing a column, in ${stage.name}`, () => {
-    test('a handle dragged through several shares says nothing on the way, keeps its name, and says where it lands', async ({page}) => {
-      const trades = await tableWorlds.opened(page, stage);
-      await trades.listenToTheMoveReport();
+  test(`a mouse in ${stage.name} resizes columns: each drag says its share once, a flick doesn’t hold the next press back, a column widens past its neighbor’s whole name, and a canceled finger stops`, {tag: '@desktop'}, async ({page}) => {
+    const table = await tableWorlds.opened(page, stage);
+    const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
 
-      const hold = await trades.holdHandle('lookback');
-      const before = await trades.announcedShare('lookback');
-      await hold.carryTo(40);
-      expect(await trades.whatTheMoveReportSaid()).toEqual([]);
-      expect(await trades.announcedShare('lookback')).toBe(before);
-      await hold.letGo();
+    await test.step('the shares are the style sheet’s until a handle is focused, and then every column’s', async () => {
+      await expect(table.resizeHandle('lookback')).toHaveAccessibleName('resize lookback');
+      await expect(shares).toHaveText(/none yet\. The widths are the style sheet’s until a handle is focused or pressed\.$/);
 
-      const after = await trades.announcedShare('lookback');
-      expect(after).toBeGreaterThan(before);
-      await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`lookback resized to ${after}%`]);
+      await table.focusHandle('lookback');
+
+      await expect.soft(shares).toHaveText(everyShareAddingUp);
     });
 
-    test('a handle dragged while another holds focus says only its own share', async ({page}) => {
-      const trades = await tableWorlds.opened(page, stage);
-      await trades.focusHandle('lookback');
-      await trades.listenToTheMoveReport();
-
-      const hold = await trades.holdHandle('trades');
+    await test.step('a drag says nothing on the way, and its share once when it lands, even as the focus leaves or stays on another handle', async () => {
+      await table.listenToTheMoveReport();
+      const before = await table.announcedShare('lookback');
+      const hold = await table.holdHandle('lookback');
       await hold.carryTo(40);
+      expect(await table.whatTheMoveReportSaid()).toEqual([]);
+      expect(await table.announcedShare('lookback')).toBe(before);
       await hold.letGo();
+      const lookback = await table.announcedShare('lookback');
+      expect(lookback).toBeGreaterThan(before);
+      await page.keyboard.press('Tab');
 
-      const share = await trades.announcedShare('trades');
-      await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`trades resized to ${share}%`]);
+      await table.focusHandle('lookback');
+      const another = await table.holdHandle('trades');
+      await another.carryTo(20);
+      await another.letGo();
+
+      const trades = await table.announcedShare('trades');
+      await expect.poll(table.whatTheMoveReportSaid)
+        .toEqual([`lookback resized to ${lookback}%`, `trades resized to ${trades}%`]);
+    });
+
+    await test.step('trades keeps widening as buys, beside it, narrows past its whole name', async () => {
+      const before = await table.announcedShare('trades');
+      await table.dragEdge('trades', {by: 30, moves: 8});
+      await expect.poll(() => table.announcedShare('trades')).toBeGreaterThan(before);
+      const wider = await table.announcedShare('trades');
+
+      await table.dragEdge('trades', {by: 170, moves: 20});
+
+      await expect.poll(() => table.announcedShare('trades')).toBeGreaterThan(wider);
+    });
+
+    await test.step('after a flick, the next press on the same handle starts a new resize', async () => {
+      const before = await table.announcedShare('trades');
+      await table.dragEdge('trades', {by: -120, moves: 1});
+      await expect.poll(() => table.announcedShare('trades')).toBeLessThan(before);
+      const flicked = await table.announcedShare('trades');
+
+      await table.dragEdge('trades', {by: 40, moves: 5});
+
+      await expect.poll(() => table.announcedShare('trades')).toBeGreaterThan(flicked);
     });
 
     // only Chromium's DevTools protocol cancels a finger
-    test('a resize whose finger is canceled stops following the pointer', async ({page}) => {
-      const trades = await tableWorlds.opened(page, stage);
-      await trades.focusHandle('lookback');
-      const before = await trades.announcedShare('lookback');
-
-      await trades.fingerCanceledOnHandle('lookback', 40);
-
-      const atCancel = await trades.announcedShare('lookback');
-      await trades.hoverAcrossHandle('lookback', 60);
-      expect(await trades.announcedShare('lookback')).toBe(atCancel);
+    await test.step('a resize whose finger is canceled stops following the pointer', async () => {
+      const before = await table.announcedShare('sells');
+      await table.fingerCanceledOnHandle('sells', 40);
+      const atCancel = await table.announcedShare('sells');
       expect(atCancel).not.toBe(before);
+
+      await table.hoverAcrossHandle('sells', 60);
+
+      expect.soft(await table.announcedShare('sells')).toBe(atCancel);
+    });
+  });
+
+  test(`a reader in ${stage.name} presses a handle and hears nothing until a key moves it, goes Back through their resizes to the widths the page opened with, widens again by key, and narrows a column while its sort menu is open`, {tag: '@desktop'}, async ({page}) => {
+    const table = await tableWorlds.opened(page, stage);
+    const vwap = table.resizeHandle('vwap');
+    const {width, neighborWidth} = await table.drawnWidths('vwap', 'change');
+
+    await test.step('a handle pressed and let go, or dragged away and back, says nothing until a key moves it', async () => {
+      await table.listenToTheMoveReport();
+      const pressed = await table.holdHandle('vwap');
+      await pressed.letGo();
+      const carried = await table.holdHandle('vwap');
+      await carried.carryTo(40);
+      await carried.carryHome();
+      await carried.letGo();
+      await table.focusHandle('vwap');
+      await page.keyboard.press('ArrowRight');
+
+      const share = await table.announcedShare('vwap');
+      await expect.poll(table.whatTheMoveReportSaid).toEqual([`vwap resized to ${share}%`]);
+      await expect.poll(() => table.drawnWidth('vwap')).toBeGreaterThan(width);
+      await expect.poll(() => table.drawnWidth('change')).toBeLessThan(neighborWidth);
+    });
+
+    await test.step('one Back takes the last resize, and the next takes the first', async () => {
+      await expect(page).toHaveURL(/demos-shares=/);
+      const first = await table.announcedShare('vwap');
+      const addressed = page.url();
+      await page.keyboard.press('ArrowRight');
+      await expect(vwap).toHaveAccessibleName(`resize vwap, ${first + 2}%`);
+      await expect(page).not.toHaveURL(addressed);
+
+      await page.goBack();
+      await expect(vwap).toHaveAccessibleName(`resize vwap, ${first}%`);
+
+      await page.goBack();
+      await expect(vwap).toHaveAccessibleName('resize vwap');
+      await expect.poll(() => table.drawnWidth('vwap')).toBeCloseTo(width, 0);
+    });
+
+    await test.step('an arrow still widens it from there', async () => {
+      await page.keyboard.press('ArrowRight');
+
+      await expect(page).toHaveURL(/[?&]demos-shares=[^&]*vwap:/);
+    });
+
+    await test.step('an arrow narrows a column whose sort menu is open', async () => {
+      await table.sortToggle('trades').click();
+      await table.focusHandle('trades');
+      const before = await table.announcedShare('trades');
+      await expect(table.sortMenu('trades')).toBeVisible();
+
+      await page.keyboard.press('ArrowLeft');
+
+      await expect.poll(() => table.announcedShare('trades')).toBeLessThan(before);
     });
   });
 }
 
-test.describe('resizing a column, in vanilla', () => {
-  test('an arrow on a handle trades two points with its neighbor either way, says the new share, and never moves the column', async ({page}) => {
-    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
-    await trades.focusHandle('lookback');
-    const lookback = await trades.announcedShare('lookback');
-    const neighbor = await trades.announcedShare('trades');
-    await trades.listenToTheMoveReport();
+test('a keyboard in vanilla resizes columns by two points a press, and says each share once, when the arrow is let go or the focus leaves', {tag: '@desktop'}, async ({page}) => {
+  const table = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
+
+  await test.step('an arrow trades two points with the neighbor either way, draws them so, and moves no column', async () => {
+    await table.focusHandle('lookback');
+    const lookback = await table.announcedShare('lookback');
+    const neighbor = await table.announcedShare('trades');
+    const {width, neighborWidth} = await table.drawnWidths('lookback', 'trades');
+    await table.listenToTheMoveReport();
 
     await page.keyboard.press('ArrowRight');
 
-    await expect.poll(() => trades.announcedShare('lookback')).toBe(lookback + 2);
-    await expect.poll(() => trades.announcedShare('trades')).toBe(neighbor - 2);
-    await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`lookback resized to ${lookback + 2}%`]);
-    expect(await trades.columnOrder()).toEqual(asDealt);
+    await expect.poll(() => table.announcedShare('lookback')).toBe(lookback + 2);
+    await expect.poll(() => table.announcedShare('trades')).toBe(neighbor - 2);
+    await expect.poll(() => table.drawnWidth('lookback')).toBeGreaterThan(width);
+    await expect.poll(() => table.drawnWidth('trades')).toBeLessThan(neighborWidth);
+    await expect.poll(table.whatTheMoveReportSaid).toEqual([`lookback resized to ${lookback + 2}%`]);
 
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
 
-    await expect.poll(() => trades.announcedShare('lookback')).toBe(lookback - 2);
-    await expect.poll(() => trades.announcedShare('trades')).toBe(neighbor + 2);
+    await expect.poll(() => table.announcedShare('lookback')).toBe(lookback - 2);
+    await expect.poll(() => table.announcedShare('trades')).toBe(neighbor + 2);
+    expect(await table.columnOrder()).toEqual(asDealt);
   });
 
-  test('a handle whose column was moved past still trades two points a press', async ({page}) => {
-    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
-    await trades.moveColumnByKey('trades', 'ArrowRight');
-    await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
-    await trades.focusHandle('buys');
-    const share = await trades.announcedShare('buys');
-
-    await page.keyboard.press('ArrowRight');
-
-    await expect.poll(() => trades.announcedShare('buys')).toBe(share + 2);
-  });
-
-  test('an arrow held through its repeats says the share once, when it is let go', async ({page}) => {
-    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
-    await trades.focusHandle('vwap');
-    const vwap = await trades.announcedShare('vwap');
-    await trades.listenToTheMoveReport();
+  await test.step('an arrow held through its repeats says the share once, when it is let go', async () => {
+    await table.focusHandle('vwap');
+    const vwap = await table.announcedShare('vwap');
+    const {width} = await table.drawnWidths('vwap', 'change');
+    await table.listenToTheMoveReport();
 
     await page.keyboard.down('ArrowRight');
     await page.keyboard.down('ArrowRight');
     await page.keyboard.down('ArrowRight');
-    expect(await trades.whatTheMoveReportSaid()).toEqual([]);
+    await expect.poll(() => table.drawnWidth('vwap')).toBeGreaterThan(width);
+    expect(await table.whatTheMoveReportSaid()).toEqual([]);
     await page.keyboard.up('ArrowRight');
 
-    await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`vwap resized to ${vwap + 6}%`]);
+    await expect.poll(table.whatTheMoveReportSaid).toEqual([`vwap resized to ${vwap + 6}%`]);
   });
 
-  test('a keyboard resize ends when the handle loses focus', async ({page}) => {
-    const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
-    await trades.focusHandle('lookback');
-    const lookback = await trades.announcedShare('lookback');
-    await trades.listenToTheMoveReport();
+  await test.step('an arrow still held as the focus leaves says the share then', async () => {
+    await table.focusHandle('lookback');
+    const lookback = await table.announcedShare('lookback');
+    await table.listenToTheMoveReport();
 
     await page.keyboard.down('ArrowRight');
     await page.keyboard.press('Tab');
 
-    await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`lookback resized to ${lookback + 2}%`]);
+    await expect.poll(table.whatTheMoveReportSaid).toEqual([`lookback resized to ${lookback + 2}%`]);
     await page.keyboard.up('ArrowRight');
   });
 
-  test('a handle pressed and let go, or dragged away and back, says nothing until a key moves it', async ({page}) => {
-    const trades = await tableWorlds.opened(page, tableWorlds.resizePartInVanilla);
-    await trades.listenToTheMoveReport();
+  await test.step('a handle whose column was moved past still trades two points a press', async () => {
+    await table.moveColumnByKey('trades', 'ArrowRight');
+    await expect.poll(table.columnOrder).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+    await table.focusHandle('buys');
+    const share = await table.announcedShare('buys');
 
-    const pressed = await trades.holdHandle('vwap');
-    await pressed.letGo();
-    const carried = await trades.holdHandle('vwap');
-    await carried.carryTo(40);
-    await carried.carryHome();
-    await carried.letGo();
-    await trades.focusHandle('vwap');
-    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowLeft');
 
-    const share = await trades.announcedShare('vwap');
-    await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`vwap resized to ${share}%`]);
-  });
-});
-
-test.describe('resizing a column, in react', () => {
-  test('a handle dragged and then left says its share once', async ({page}) => {
-    const trades = await tableWorlds.opened(page, tableWorlds.resizePartInReact);
-    await trades.focusHandle('lookback');
-    await trades.listenToTheMoveReport();
-
-    const hold = await trades.holdHandle('lookback');
-    await hold.carryTo(40);
-    await hold.letGo();
-    const share = await trades.announcedShare('lookback');
-    await page.keyboard.press('Tab');
-
-    await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`lookback resized to ${share}%`]);
+    await expect.poll(() => table.announcedShare('buys')).toBe(share - 2);
   });
 });

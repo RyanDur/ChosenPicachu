@@ -1,26 +1,20 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {pillSwitch, tableWorlds} from './__test_support';
+import {dragSortTable, pillSwitch, tableWorlds} from './__test_support';
 
-test('the world dial swaps the stage, from the react table to the vanilla frame on the page', async ({page}) => {
+test('the world dial takes the react table away and puts the vanilla frame in its place, which reads to a screen reader the same: its caption, its headers on both axes and no stray image', async ({page}) => {
   const tables = tableWorlds.card(page);
-  await page.goto('demos/tables/resize/');
-  await expect(tables.ownTables).toBeVisible();
+  const reactTable = await tableWorlds.opened(page, tableWorlds.resizePartInReact);
+  const told = await reactTable.reading();
+  expect(told).toContain('- table "Live totals by lookback":');
+  expect(told.filter(line => line.startsWith('- img'))).toEqual([]);
 
   await pillSwitch(page, 'world').choose('Vanilla');
 
   await expect(tables.vanillaTable).toBeVisible();
   await expect(tables.ownTables).toHaveCount(0);
-});
-
-test('the vanilla table reads to a screen reader as the react table does: its caption, its headers on both axes and no stray image', async ({page}) => {
-  const reactTable = await tableWorlds.opened(page, tableWorlds.resizePartInReact);
-  const told = await reactTable.reading();
-  const vanillaTable = await tableWorlds.opened(page, tableWorlds.resizePartInVanilla);
-
-  expect(await vanillaTable.reading()).toEqual(told);
-  expect(told).toContain('- table "Live totals by lookback":');
-  expect(told.filter(line => line.startsWith('- img'))).toEqual([]);
+  const vanillaTable = dragSortTable(page, tableWorlds.resizePartInVanilla.holder(page));
+  await expect.poll(vanillaTable.reading).toEqual(told);
 });
 
 test('the part Widen a column says the table could not be assembled when its script never arrives', async ({page}) => {

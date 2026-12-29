@@ -1,20 +1,10 @@
-import {BrowserContext, expect, Page} from '@playwright/test';
+import {BrowserContext, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {dragSortTable, pillSwitch, Stage, tableWorlds} from './__test_support';
 import {partsPanel} from './__test_support/partsPanel';
 
 const narrowVwap = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:8,change:18.3';
-const vwapAboveItsFloor = 'demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:13,change:16';
-
 const lookbackBelowItsGrip = 'demos-shares=lookback:5,trades:33.8,buys:11,sells:10,volume:13,vwap:12.2,change:15';
-
-const widenedByAnArrow = async (page: Page, stage: Stage) => {
-  const table = await tableWorlds.opened(page, stage);
-  await table.focusHandle('vwap');
-  await page.keyboard.press('ArrowRight');
-  await expect(page).toHaveURL(/demos-shares=/);
-  return table;
-};
 
 const vwapFloorByKeys = async (context: BrowserContext, stage: Stage): Promise<number> => {
   const keyed = await tableWorlds.opened(await context.newPage(), stage);
@@ -49,34 +39,6 @@ test.describe('a desk link opened on a phone, with the table then drawn by a pre
     await table.dragRowPastByTheGripsFarSide(1, /^last 5 minutes/);
 
     await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
-  });
-});
-
-for (const stage of tableWorlds.stages) {
-  test.describe(`the part Widen a column keeps the reader’s widths in the address, in ${stage.name}`, {tag: '@desktop'}, () => {
-    test('still widens a column by its arrow once Back has taken the first resize away', async ({page}) => {
-      const table = await widenedByAnArrow(page, stage);
-      await page.goBack();
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap');
-
-      await page.keyboard.press('ArrowRight');
-
-      await expect(page).toHaveURL(/[?&]demos-shares=[^&]*vwap:/);
-    });
-  });
-}
-
-test.describe('the part Widen a column keeps the reader’s widths in the address, in vanilla', {tag: '@desktop'}, () => {
-  test('takes a resize back in one Back', async ({page}) => {
-    const table = await tableWorlds.opened(page, {...tableWorlds.resizePartInVanilla, at: `${tableWorlds.resizePartInVanilla.at}&${vwapAboveItsFloor}`});
-    await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 13%');
-    await table.focusHandle('vwap');
-    await page.keyboard.press('ArrowRight');
-    await expect(page).toHaveURL(/vwap:15,/);
-
-    await page.goBack();
-
-    await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 13%');
   });
 });
 
