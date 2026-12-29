@@ -1,8 +1,8 @@
 import type {Page} from '@playwright/test';
 import {boxOf} from './box';
 import {inTheWindow} from './inTheWindow';
-import {pillSwitch} from './pills';
-import {siteFrame} from './site';
+import {pillSwitch} from './pillSwitch';
+import {siteFrame} from './siteFrame';
 import type {BarsEdge} from './siteBars';
 import {siteBars} from './siteBars';
 import {scrolling} from './scrolling';

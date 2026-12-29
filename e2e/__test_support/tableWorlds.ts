@@ -1,7 +1,7 @@
 import type {FrameLocator, Locator, Page} from '@playwright/test';
-import {dragSortTable} from './dragSort';
+import {dragSortTable} from './dragSortTable';
 import {assertionPatience} from './patience';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 import {boxOf} from './box';
 
 export type Stage = {name: string; at: string; holder: (page: Page) => Locator | FrameLocator};

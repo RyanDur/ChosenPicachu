@@ -2,7 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
 import {dragReads} from './dragReads';
 import {middleOf} from './middleOf';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 
 const tradeFrame = (id: number, price: number, at: number): string => JSON.stringify({
   type: 'match',

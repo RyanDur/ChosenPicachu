@@ -1,5 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 
 export const demosPage = (page: Page) => {
   const tabs = page.getByRole('navigation', {name: 'demos', exact: true});

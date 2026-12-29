@@ -5,7 +5,7 @@ import {maybe, not} from '@ryandur/sand';
 import {boxOf} from './box';
 import {inTime} from './inTime';
 import {assertionPatience} from './patience';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 
 const stageAnswers = schema.array(schema.object({
   required: {key: schema.string, contentType: schema.string, body: schema.string}

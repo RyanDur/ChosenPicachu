@@ -2,8 +2,8 @@ import {type FrameLocator, type Locator, type Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {market} from './market';
 import {frameOf} from './frameOf';
-import {siteFrame} from './site';
-import {pillSwitch} from './pills';
+import {siteFrame} from './siteFrame';
+import {pillSwitch} from './pillSwitch';
 
 const measures = ['trades', 'buys', 'sells', 'volume', 'vwap', 'change'] as const;
 type Measure = typeof measures[number];

@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {assertionPatience} from './patience';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 
 export const zIndexTab = (page: Page) => {
   const partsNavigation = page.getByRole('navigation', {name: 'Parts', exact: true});

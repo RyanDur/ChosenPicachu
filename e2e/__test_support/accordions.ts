@@ -1,7 +1,7 @@
 import {boxOf} from './box';
 import type {Locator, Page} from '@playwright/test';
-import {pillSwitch} from './pills';
-import {siteFrame} from './site';
+import {pillSwitch} from './pillSwitch';
+import {siteFrame} from './siteFrame';
 
 type BuildName = 'the fold measured by script' | 'the measured checkbox build' | 'the measured radio build' | 'the checkbox build' | 'the radio build' | 'the inclusive details build' | 'the details build';
 

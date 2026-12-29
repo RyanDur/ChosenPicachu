@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {playerSeat} from './playerSeat';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 import {standInFriends} from './standInFriends';
 
 const pages = (page: Page): Locator => page.getByRole('navigation', {name: 'Pages of your list'});
