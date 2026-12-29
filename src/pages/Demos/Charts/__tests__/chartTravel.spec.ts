@@ -1,5 +1,5 @@
-import {chartTravelChange} from '../chartTravelChange';
-import {chartTravel} from '../chartTravel';
+import {chartTravelChange} from '../ChartDesk/chartTravelChange';
+import {chartTravel} from '../ChartDesk/chartTravel';
 
 const deskBeforeTheDrop = 'price,pie,candles';
 

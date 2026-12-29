@@ -1,9 +1,9 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {useControls} from '../../Controls';
-import {feed} from './feed';
-import {feeding} from './feeding';
+import {useControls} from '../../../Controls';
+import {feed} from '../feed';
+import {feeding} from '../feeding';
 import {useMessagesAtTheStart} from './useMessagesAtTheStart';
 
 export const FeedProvider: FC<PropsWithChildren> = ({children}) => {

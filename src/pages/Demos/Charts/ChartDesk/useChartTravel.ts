@@ -3,7 +3,7 @@ import {flushSync} from 'react-dom';
 import {useLocation} from 'react-router';
 import {not} from '@ryandur/sand';
 import {classes} from '@components';
-import {crossing} from '../DragAndDrop';
+import {crossing} from '../../DragAndDrop';
 import {chartTravel} from './chartTravel';
 import {chartTravelChange} from './chartTravelChange';
 
