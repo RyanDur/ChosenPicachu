@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {feedIsSubscribed, broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
-import {Trading} from '@components/market/Trading';
+import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {pieShapes} from '@pages/Demos/Charts/Pie/pieShapes';
 import {Pie} from '@pages/Demos/Charts/Pie';
 import {bought, chartsDesk, sold} from '@pages/Demos/Charts/__test_support';
@@ -64,7 +64,7 @@ describe('the pie', () => {
 
   test('the card cuts the session into a bought and a sold wedge, and says each share', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at="/" feed={feed}><Trading><Pie/></Trading></TestApp>);
+    render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
     await feedIsSubscribed(feed);
 
     broadcast(feed, [tradeFrame(65001, now, '3', 'bought'), tradeFrame(65002, now, '1', 'sold')]);
@@ -74,7 +74,7 @@ describe('the pie', () => {
 
   test('the card says it counts up to the last 1,500 trades', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at="/" feed={feed}><Trading><Pie/></Trading></TestApp>);
+    render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
     await feedIsSubscribed(feed);
 
     broadcast(feed, [tradeFrame(65001, now, '3', 'bought')]);
@@ -88,7 +88,7 @@ describe('the pie', () => {
 
   test('the card reads a one-sided session as all bought', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at="/" feed={feed}><Trading><Pie/></Trading></TestApp>);
+    render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
     await feedIsSubscribed(feed);
 
     broadcast(feed, [tradeFrame(65001, now, '2', 'bought')]);
@@ -100,7 +100,7 @@ describe('the pie', () => {
 
   test('an empty stream leaves the card waiting, not broken', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at="/" feed={feed}><Trading><Pie/></Trading></TestApp>);
+    render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
     await feedIsSubscribed(feed);
 
     const card = chartsDesk.chart('Pie');

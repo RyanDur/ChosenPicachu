@@ -1,20 +1,23 @@
 import {render} from '@testing-library/react';
-import {EnvironmentProvider} from '@environment';
-import {environment} from '@transport';
 import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
-import {TestApp} from '@__test_support/TestApp';
-import {feedIsSubscribed, listeningFeed} from '../__test_support';
+import {Feed, feedIsSubscribed, listeningFeed, paintsAtOnce} from '../__test_support';
 import {Trading} from '../Trading';
+
+const needsOf = (feed: Feed) => ({
+  exchange: {tradeFeed: feed.url, tradeHistory: '', tradeProduct: 'BTC-USD'},
+  paints: paintsAtOnce,
+  onTrouble: () => undefined
+});
 
 describe('the market a page reads', () => {
   test('should ask for its feed once the page is taken over, and not before', async () => {
     const waiting = await listeningFeed();
     const open = await listeningFeed();
-    render(<TestApp at="/" feed={waiting}>
-      <PageBuiltAheadOfTime><Trading/></PageBuiltAheadOfTime>
-      <EnvironmentProvider environment={{...environment, tradeFeed: open.url}}><Trading/></EnvironmentProvider>
-    </TestApp>);
+    render(<>
+      <PageBuiltAheadOfTime><Trading needs={needsOf(waiting)}/></PageBuiltAheadOfTime>
+      <Trading needs={needsOf(open)}/>
+    </>);
     await feedIsSubscribed(open);
     expect(waiting.connections()).toBe(0);
 

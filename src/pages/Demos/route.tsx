@@ -5,7 +5,7 @@ import {Header, PageError} from '@page';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {DemosPage} from './DemosPage';
 import {ShownTopic} from './shownTopic';
-import {Trading} from '@components/market/Trading';
+import {LiveMarket} from './LiveMarket';
 import {Demo, demoPages} from './demoPages';
 import {MovesOn} from './MovesOn';
 
@@ -27,7 +27,7 @@ const DemoHeader: FC = () => useAddressedDemo().whenShown(({topic, pageName, lis
 export const ErrorBoundary: FC = () => <><DemoHeader/><main className="app-main field in-view"><PageError/></main></>;
 
 export const Room: FC = () => useAddressedDemo().shownOr(
-  ({topic}) => <><MovesOn/><DemoHeader/><main className="app-main field in-view"><Trading>
+  ({topic}) => <><MovesOn/><DemoHeader/><main className="app-main field in-view"><LiveMarket>
     <ShownTopic value={topic}><DemosPage><Outlet/></DemosPage></ShownTopic>
-  </Trading></main></>,
+  </LiveMarket></main></>,
   () => <><MovesOn/><NoSuchRoom/></>);

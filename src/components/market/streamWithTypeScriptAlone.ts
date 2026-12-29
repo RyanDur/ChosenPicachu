@@ -1,11 +1,11 @@
 import {store} from '@components/store';
-import type {Paints} from '@page';
 import {Track, tracks} from './tracks';
 import {coinbase} from './coinbase';
 import {coinbaseWithTypeScriptAlone} from './coinbaseWithTypeScriptAlone';
 import {FeedTrouble, Subscription} from './exchange';
 import {batchedPerFrame} from './frameBatch';
 import {MarketAction, marketActions} from './marketActions';
+import type {Paints} from './paints';
 
 type SocketState = 'opening' | 'open' | 'stopped';
 

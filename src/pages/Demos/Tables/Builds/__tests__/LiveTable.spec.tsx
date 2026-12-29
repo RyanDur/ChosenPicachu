@@ -8,7 +8,8 @@ import {demoPage} from '@pages/Demos/__test_support';
 import {
   feedIsSubscribed, broadcast, hangUp, listeningFeed, tradeFrame, recentTradesNewestFirst
 } from '@components/market/__test_support';
-import {Trading, useMarketDispatch} from '@components/market/Trading';
+import {useMarketDispatch} from '@components/market/Trading';
+import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {ticked} from '../../__test_support/ticked';
 import {LiveTable} from '../LiveTable';
 import {LiveTableInItsWorld} from '../../LiveTableInItsWorld';
@@ -20,7 +21,7 @@ const now = 1700000000000;
 
 const theLiveTableStreaming = async (environment: {tradeHistory?: string} = {}) => {
   const feed = await listeningFeed();
-  render(<TestApp at="/" feed={feed} environment={environment}><Trading><LiveTableInItsWorld/></Trading></TestApp>);
+  render(<TestApp at="/" feed={feed} environment={environment}><LiveMarket><LiveTableInItsWorld/></LiveMarket></TestApp>);
   await feedIsSubscribed(feed);
   return feed;
 };
@@ -92,7 +93,7 @@ describe('the live table', () => {
       useEffect(() => dispatch(arrangements.rowMoved({row: 'session', to: 0, standing: ['minute', 'five-minutes', 'fifteen-minutes', 'hour', 'session']})), [dispatch]);
       return null;
     };
-    render(<TestApp at="/"><Trading><MovesTheSession/><LiveTableInItsWorld/></Trading></TestApp>);
+    render(<TestApp at="/"><LiveMarket><MovesTheSession/><LiveTableInItsWorld/></LiveMarket></TestApp>);
     await waitFor(() => expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false'));
 
     expect(stillTable.rowNames()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session']);
@@ -110,7 +111,7 @@ describe('the live table', () => {
 
   test('as the Vanilla frame’s stand-in, keeps part 4’s dashes though the page’s store has the recent past', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
-    render(<TestApp at="/"><Trading><LiveTableInItsWorld/><LiveTable/></Trading></TestApp>);
+    render(<TestApp at="/"><LiveMarket><LiveTableInItsWorld/><LiveTable/></LiveMarket></TestApp>);
     const [fed, standIn] = stillTable.everyOne();
     await waitFor(() => expect(fed).toHaveAttribute('aria-busy', 'false'));
 
@@ -120,7 +121,7 @@ describe('the live table', () => {
 
   test('while it waits, Vanilla stands the same table React renders', async () => {
     tradeHistoryKeepsQuiet();
-    const {unmount} = render(<TestApp at="/"><Trading><LiveTable/></Trading></TestApp>);
+    const {unmount} = render(<TestApp at="/"><LiveMarket><LiveTable/></LiveMarket></TestApp>);
     await stillTable.found();
     const react = tableShape.read(document.body);
     unmount();

@@ -719,6 +719,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Tables/DirectionWord.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/DirectionWord.tsx'],
         ['StillTable/useTableSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/useTableSnapshot.ts'],
         ['StillTable/tableSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/tableSnapshot.ts'],
+        ['Demos/LiveMarket.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/LiveMarket.tsx'],
         ['Trading/Trading.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/Trading/Trading.tsx'],
         ['Trading/useExchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/Trading/useExchange.ts'],
         ['Trading/marketContext.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/Trading/marketContext.ts'],

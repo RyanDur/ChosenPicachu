@@ -4,7 +4,7 @@ import {render, screen} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {hangUpEveryFeed} from '@components/market/__test_support';
-import {Trading} from '@components/market/Trading';
+import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {tableShape} from './tableShape';
 import {vanillaFrame} from './frame';
 
@@ -22,7 +22,7 @@ const shapesOf = async (
     hangUpEveryFeed();
   });
   tradeHistoryKeepsQuiet();
-  const {unmount} = render(<TestApp at="/"><Trading>{build}</Trading></TestApp>);
+  const {unmount} = render(<TestApp at="/"><LiveMarket>{build}</LiveMarket></TestApp>);
   const react = tableShape.read(await screen.findByRole('region', liveAggregations));
   unmount();
 

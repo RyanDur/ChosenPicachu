@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {
   feedIsSubscribed, broadcast, hangUpEveryFeed, listeningFeed, tradeFrame
 } from '@components/market/__test_support';
-import {Trading} from '@components/market/Trading';
+import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
 import {bothWorlds, vanillaFrame} from '../../Frame/__test_support';
 import {WidenedColumnsTable} from '../WidenedColumnsTable';
@@ -26,7 +26,7 @@ describe('the two worlds of part 9 deal the same table', () => {
     const first = tradeFrame(100);
     const second = tradeFrame(101, 1700000001000);
     const reactFeed = await listeningFeed();
-    const {unmount} = render(<TestApp at="/" feed={reactFeed}><Trading><WidenedColumnsTable/></Trading></TestApp>);
+    const {unmount} = render(<TestApp at="/" feed={reactFeed}><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
     await aggregations.afterItsFirstTrade(reactFeed, first);
     broadcast(reactFeed, [second]);
     await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toBe('2 up'));
