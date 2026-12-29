@@ -4,22 +4,27 @@ import {market, stoppedClock, terms} from './__test_support';
 
 const theLiveExhibit = 'The table, kept current by a store';
 
-test('a second tap on a term leaves its definition open, and a tap on the page closes it', {tag: ['@iPhone', '@firefox', '@webkit']}, async ({page}) => {
-  await page.clock.install();
-  await page.goto('demos/tables/the-live-table-and-the-store/');
-  const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
-  await word.tap();
-  await expect(definition).toBeVisible();
+test.describe('with a definition open', {tag: ['@iPhone', '@firefox', '@webkit']}, () => {
+  test('a second tap on the term leaves its definition open', async ({page}) => {
+    await page.clock.install();
+    await page.goto('demos/tables/the-live-table-and-the-store/');
+    const {word, definition} = await terms(page).tappedOnThePart(theLiveExhibit, 'middleware');
+    await expect(definition).toBeVisible();
 
-  await test.step('a second tap on the term', async () => {
     await word.tap();
+
     await expect(definition).toBeVisible();
     await page.clock.runFor(1000);
     await expect(definition).toBeVisible();
   });
 
-  await test.step('a tap on the page', async () => {
+  test('a tap on the page closes it', async ({page}) => {
+    await page.goto('demos/tables/the-live-table-and-the-store/');
+    const {definition} = await terms(page).tappedOnThePart(theLiveExhibit, 'middleware');
+    await expect(definition).toBeVisible();
+
     await terms(page).elsewhere.tap();
+
     await expect(definition).toBeHidden();
   });
 });
