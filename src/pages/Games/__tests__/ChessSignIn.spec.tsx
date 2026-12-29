@@ -471,12 +471,14 @@ describe('signing in with Lichess', () => {
 });
 
 describe('leaving the Games page', () => {
-  test('should leave nothing listening that was not before the player came', async () => {
+  test('should listen only while the player is there', async () => {
     const {page} = signIn.gamesAt(Paths.home);
     await homePage.arrived();
     const before = page.listenersInAll();
+
     await signIn.goesTo('Games');
     await signIn.opener();
+    expect(page.listenersInAll()).toBeGreaterThan(before);
 
     await signIn.goesTo('Home');
 
