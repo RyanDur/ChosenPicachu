@@ -8,8 +8,6 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from './dragSortBook';
 import sortableItemPath from './items/SortableItem.tsx?path';
 
-const keyboardPart = dragSortBook.keyboardReorderPart;
-
 const kindsOfItem = ['plain', 'draggable'] as const;
 
 type KindOfItem = typeof kindsOfItem[number];
@@ -56,7 +54,8 @@ export const DraggableItemExhibit: FC = () => {
         be dragged we need no script. <code className="monospaced">draggable</code> is an attribute, a setting written
         on the element, and it tells the browser that the element may be lifted. A keyboard can’t lift it. The
         browser’s drag answers only a pointer, so the list this course builds adds its own keys, in <DemoLink
-        to={keyboardPart.address}>part {dragSortBook.ordinalOf(keyboardPart)}</DemoLink>.</p>
+        to={dragSortBook.keyboardReorderPart.address}>part {
+          dragSortBook.ordinalOf(dragSortBook.keyboardReorderPart)}</DemoLink>.</p>
       <fieldset>
         <legend className="drawn-legend">Each item is</legend>
         <PillGlider name="each-item" choices={choices} chosen={kindOfItem} onChosen={choose}/>

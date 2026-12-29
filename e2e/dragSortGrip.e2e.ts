@@ -2,10 +2,10 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {sortableList} from './__test_support';
 
-const keyboardPart = 'demos/drag-and-drop/the-same-moves-from-the-keyboard/';
+const keyboardReorderAddress = 'demos/drag-and-drop/the-same-moves-from-the-keyboard/';
 
 test('on the keyboard part, an item pressed on its letter, off its grip, and pulled across its neighbors stays where it was', async ({page}) => {
-  await page.goto(keyboardPart);
+  await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
   await expect(list.grip('A')).toBeEnabled();
 
@@ -17,7 +17,7 @@ test('on the keyboard part, an item pressed on its letter, off its grip, and pul
 });
 
 test('on the keyboard part, an arrow key walks an item past its neighbor, and back', async ({page}) => {
-  await page.goto(keyboardPart);
+  await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
 
   await list.stepByKey('A', 'ArrowRight');
@@ -30,7 +30,7 @@ test('on the keyboard part, an arrow key walks an item past its neighbor, and ba
 });
 
 test('on the keyboard part, the list keeps the order it made for a carried item let go the moment it crosses', async ({page}) => {
-  await page.goto(keyboardPart);
+  await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
 
   await list.letGoTheMomentItCrosses('A', 'B');
@@ -40,7 +40,7 @@ test('on the keyboard part, the list keeps the order it made for a carried item 
 });
 
 test('on the keyboard part, the list keeps the order it made for a carried item let go in the gap between two items, and says where it landed', async ({page}) => {
-  await page.goto(keyboardPart);
+  await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
   const carried = await list.carry('A', 'B');
   await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
@@ -53,7 +53,7 @@ test('on the keyboard part, the list keeps the order it made for a carried item 
 });
 
 test('on the keyboard part, a drag let go away from the list puts the item back where it started, and says so', async ({page}) => {
-  await page.goto(keyboardPart);
+  await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
   const carried = await list.carry('A', 'C');
   await expect.poll(list.seats).toEqual(['B', 'C', 'A']);
@@ -65,7 +65,7 @@ test('on the keyboard part, a drag let go away from the list puts the item back 
 });
 
 test('on the keyboard part, a drag carried back to where it started and let go away from the list does not say the item went back', async ({page}) => {
-  await page.goto(keyboardPart);
+  await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
   const carried = await list.carry('A', 'B');
   await expect(list.heard).toHaveText('A moved to 2 of 3');
@@ -80,7 +80,7 @@ test('on the keyboard part, a drag carried back to where it started and let go a
 });
 
 test('on the keyboard part, a dragged item says where it landed', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-  await page.goto(keyboardPart);
+  await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
 
   await (await list.carry('A', 'C')).drop();
@@ -91,7 +91,7 @@ test('on the keyboard part, a dragged item says where it landed', {tag: ['@firef
 
 // only Chromium's DevTools protocol cancels a finger
 test('on the keyboard part, a finger pressed on a grip and taken over by the browser leaves its item at rest', {tag: '@iPhone'}, async ({page}) => {
-  await page.goto(keyboardPart);
+  await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
   const finger = await list.fingerOnTheGrip('A');
   await expect(list.item('A')).toHaveAttribute('draggable', 'true');
