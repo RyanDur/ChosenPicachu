@@ -10,14 +10,14 @@ const storyAt = (page: string): Maybe<TableStory> =>
 
 type StoryCardLanding = {id: string; tabIndex?: -1};
 
-type PartStory = {
+type ShownStory = {
   drawn: (draw: (story: TableStory) => ReactNode) => ReactNode;
   examplesDrawn: (draw: (examples: readonly Example[]) => ReactNode) => ReactNode;
   shownToTheTraderDrawn: (draw: (shown: string) => ReactNode) => ReactNode;
   landingOr: (ownId: string) => StoryCardLanding;
 };
 
-export const usePartStory = (): PartStory => {
+export const usePartStory = (): ShownStory => {
   const tutorial = useShownTutorial();
   const story = useShownPart().mBind(storyAt).or(() => tutorial.mBind(storyAt));
   return {
