@@ -2,11 +2,12 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
+import {tabFromBeforeThePublish} from '@__test_support/tabFromBeforeThePublish';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {drawOffer} from '../Chess/ChessGame/DrawOffer/__test_support/drawOffer';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
-import {keptGames} from '../Chess/keptGames';
+import {KeptGame, keptGames} from '../Chess/keptGames';
 
 // jsdom has no locks, and Node's are the same Web Locks a browser has
 const {locks} = await vi.importActual<{locks: LockManager}>('node:worker_threads');
@@ -28,6 +29,11 @@ const waiting = 'You offered a draw. Waiting for them. Your move. You play white
 const notPassedOn = 'Lichess may not have passed on your draw offer. It takes one every ten moves.';
 
 const behind = 'Lichess stopped answering, so this board may be behind. Trying again.';
+
+const keptAfterOneMoveEach: KeptGame = {
+  type: 'online', opponent: {type: 'person', name: 'iris_mori'}, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1,
+  owner: 'Ryan_D', moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]
+};
 
 type Seated = Parameters<typeof lichessGame.full>[1];
 
@@ -91,10 +97,7 @@ describe('the menu of a game against a person', () => {
   test('should offer no draw in a second tab, which would not hear the answer', async () => {
     const browser = signIn.siteBrowser();
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
-    keptGames.writeTo(browser.tab(), {
-      type: 'online', opponent: {type: 'person', name: 'iris_mori'}, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1,
-      owner: 'Ryan_D', moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]
-    });
+    keptGames.writeTo(browser.tab(), keptAfterOneMoveEach);
     const opensATab = () => signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
     const streams = lichessGame.streamsAt(lichess);
     const first = opensATab();
@@ -107,6 +110,18 @@ describe('the menu of a game against a person', () => {
     await waitFor(async () =>
       expect(await chessGame.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
     expect(await chessGame.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
+  });
+
+  test('should let the player move while a tab open since before the site was published follows the game', async () => {
+    await tabFromBeforeThePublish.holds(locks, 'chess-game:Xe0KZgVJ');
+    const browser = signIn.siteBrowser();
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    keptGames.writeTo(browser.tab(), keptAfterOneMoveEach);
+
+    signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
+
+    await waitFor(async () =>
+      expect(await chessGame.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
   });
 
   test('should offer no draw while the player waits for an answer', async () => {

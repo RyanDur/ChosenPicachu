@@ -1,5 +1,6 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
+import {tabFromBeforeThePublish} from '@__test_support/tabFromBeforeThePublish';
 import {environment} from '@transport';
 import {waitingChallengeList} from '../__test_support/waitingChallengeList';
 import {chessDashboard} from '../../__test_support/chessDashboard';
@@ -31,6 +32,16 @@ describe('challenges with this site open in two tabs', () => {
 
     expect(await chessDashboard.says(elsewhere)).toBeVisible();
     expect(streams.timesOpened()).toBe(1);
+  });
+
+  test('should leave them to a tab open since before the site was published', async () => {
+    await tabFromBeforeThePublish.holds(locks, 'chess-challenges:ryan_d');
+    const {streams, opensATab} = signedIn();
+
+    opensATab();
+
+    expect(await chessDashboard.says(elsewhere)).toBeVisible();
+    expect(streams.timesOpened()).toBe(0);
   });
 
   test('should arrive in the second tab once the first closes', async () => {

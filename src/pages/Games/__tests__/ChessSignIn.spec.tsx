@@ -1,5 +1,6 @@
 import {waitFor} from '@testing-library/react';
 import {heldClock} from '@__test_support/heldClock';
+import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
@@ -88,6 +89,37 @@ describe('signing in with Lichess', () => {
     await waitFor(async () => expect(await chessGame.nameOf('e4')).toBe('e4, white pawn'));
     expect(await chessGame.resultSaid('Your move. You play black.')).toBeVisible();
     expect(signIn.address()).toBe(theirGame);
+  });
+
+  test('should sign in a player who was at Lichess when the site was published, back where they left', async () => {
+    signIn.answers();
+
+    signIn.comesBack(signIn.leftBeforeThePublish(openGame), {code: 'given'});
+    await signIn.player('Ryan_D');
+
+    expect(signIn.address()).toBe(openGame);
+  });
+
+  test('should ask Lichess for access with the secret from before, and the address Lichess was to send the player to', async () => {
+    signIn.answers();
+    const asked = signIn.accessAskedFor();
+
+    signIn.comesBack(signIn.leftBeforeThePublish(Paths.games), {code: 'given'});
+    await signIn.player('Ryan_D');
+
+    expect(asked).toEqual([expect.objectContaining({
+      code: 'given', code_verifier: 'kept-in-the-tab', redirect_uri: 'https://site.test/games/'
+    })]);
+  });
+
+  test('should go Back to the page before, not to Lichess’s answer', async () => {
+    signIn.answers();
+    signIn.comesBackAfter(Paths.home, await signIn.leaves(Paths.games), {code: 'given'});
+    await signIn.player('Ryan_D');
+
+    await appAddress.back();
+
+    expect(signIn.address()).toBe(Paths.home);
   });
 
   test('should end when the tab closes', async () => {
@@ -434,6 +466,20 @@ describe('signing in with Lichess', () => {
     expect(await signIn.saysInTheDialog(
       'This browser does not let this site keep your sign-in, so it cannot sign you in.')).toBeVisible();
     expect(leftFor()).toEqual([]);
+  });
+});
+
+describe('leaving the Games page', () => {
+  test('should leave nothing listening that was not before the player came', async () => {
+    const {page} = signIn.gamesAt(Paths.home);
+    const before = page.listenersInAll();
+    await signIn.goesTo('Games');
+    await signIn.opener();
+    expect(page.listenersInAll()).toBeGreaterThan(before);
+
+    await signIn.goesTo('Home');
+
+    await waitFor(() => expect(page.listenersInAll()).toBe(before));
   });
 });
 

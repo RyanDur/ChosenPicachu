@@ -282,6 +282,20 @@ describe('a move Lichess does not take', () => {
     expect(await chessGame.resultSaid('Lichess is busy. Try again in a minute.')).toBeVisible();
   });
 
+  test('should not say the sign-in has ended when it ends after the player left the page', async () => {
+    const {sending, browser} = await opensTheBoard();
+    await chessGame.whitePlays();
+    await sending.sentInAll(1);
+    await signIn.goesTo('Home');
+
+    await sending.refuses(401);
+
+    await waitFor(() => expect(browser.tab().localStorage.getItem('lichess-sign-in')).toBeNull());
+    await signIn.goesTo('Games');
+    await signIn.opener();
+    expect(signIn.saysIfAny('Your Lichess sign-in has ended. Sign in again.')).toBeNull();
+  });
+
   test('should say the sign-in has ended when Lichess no longer takes it', async () => {
     const {sending} = await opensTheBoard();
     await chessGame.whitePlays();
