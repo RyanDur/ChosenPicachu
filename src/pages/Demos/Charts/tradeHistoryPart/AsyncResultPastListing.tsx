@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote} from '../../Recipe';
+import {AnnotatedListing, carve, lines, listingHeadings, PieceNote} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
 import {maybeTaughtAt} from '../maybeTaught';
 import {pieceRuns} from '../pieceRuns';
 import historySource from '@components/market/coinbaseHistory.ts?sample';

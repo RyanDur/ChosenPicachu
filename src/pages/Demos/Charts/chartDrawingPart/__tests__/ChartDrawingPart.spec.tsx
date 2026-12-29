@@ -6,7 +6,7 @@ import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/_
 import {ChartDrawingPart} from '@pages/Demos/Charts/chartDrawingPart';
 import {DemoTopics} from '@pages/Demos';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
-import {chartDial} from '../../../Controls/__test_support/chartDial';
+import {chartDial} from '../../../controls/ChartDial/__test_support/chartDial';
 import {chartDrawingPart} from '../__test_support/chartDrawingPart';
 import {workspacePart} from '../../workspacePart/__test_support/workspacePart';
 import {Paths, repository} from '@navigation';

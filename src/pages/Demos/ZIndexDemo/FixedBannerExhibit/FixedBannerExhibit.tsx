@@ -3,7 +3,7 @@ import {DemoButton} from '@pages/Demos/DemoButton';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
-import {carve, Line, lines, Snippet, useExhibitStep} from '../../Recipe';
+import {carve, Line, lines, Snippet, useExhibitStep} from '../../recipe';
 import {Exhibit, ResultLine} from '../../Exhibit';
 import sheet from './FixedBannerExhibit.css?sample';
 import '../ZIndexDemo.css';

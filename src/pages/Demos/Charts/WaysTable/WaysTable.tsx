@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {classes} from '@components';
-import {useControls} from '../../Controls';
-import {ChecksWritten, RequestWritten} from '../../ReaderSettings';
+import {useControls} from '../../controls';
+import {ChecksWritten, RequestWritten} from '../../readerSettings';
 import './WaysTable.css';
 
 export type Way<Written extends string> = {written: Written; way: string; gives: string; expect: string};

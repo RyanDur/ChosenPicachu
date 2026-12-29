@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {useControls} from '../Controls';
+import {useControls} from '../controls';
 import {numberSets} from './builds/StillTable';
 import '@pages/Demos/ControlRow.css';
 import '@pages/Demos/LittleButton.css';

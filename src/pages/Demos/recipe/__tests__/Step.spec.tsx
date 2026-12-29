@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
-import {StepCode, Step, StepHeading, StepWords} from '@pages/Demos/Recipe';
-import {recipeSteps} from '@pages/Demos/Recipe/__test_support';
+import {StepCode, Step, StepHeading, StepWords} from '@pages/Demos/recipe';
+import {recipeSteps} from '@pages/Demos/recipe/__test_support';
 
 const twoSteps = <ol className="steps" aria-label="the steps">
   <Step className="shadow-badge-before">

@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {listings} from '@pages/Demos/Recipe/__test_support';
-import {listingHeadings} from '@pages/Demos/Recipe';
+import {listings} from '@pages/Demos/recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/recipe';
 import {labeledLines} from '@pages/Demos/__test_support';
 import {chartDrawingPart} from './chartDrawingPart';
 

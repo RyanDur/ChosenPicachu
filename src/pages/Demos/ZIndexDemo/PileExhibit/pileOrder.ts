@@ -1,4 +1,4 @@
-import {RaisedCard} from '../../ReaderSettings';
+import {RaisedCard} from '../../readerSettings';
 
 export type Card = Exclude<RaisedCard, 'none'>;
 export type CardLines = readonly Card[];

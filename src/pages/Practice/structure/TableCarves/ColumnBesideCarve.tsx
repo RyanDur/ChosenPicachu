@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import tableSource from '@pages/Demos/Tables/builds/WidenedColumnsTable/vanilla/widened-columns-table.html?sample';
 import widenedColumnsTableSource from '@pages/Demos/Tables/builds/WidenedColumnsTable/WidenedColumnsTable.tsx?sample';
-import {Snippet, lines, carve} from '@pages/Demos/Recipe';
+import {Snippet, lines, carve} from '@pages/Demos/recipe';
 import './ColumnBesideCarve.css';
 
 const tradesHeader = [

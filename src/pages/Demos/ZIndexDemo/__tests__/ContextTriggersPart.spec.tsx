@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {explanation} from '@pages/Demos/Recipe/__test_support';
+import {explanation} from '@pages/Demos/recipe/__test_support';
 import {contextTriggersExhibit, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const whatElseForms = 'z-index/what-else-forms-a-stacking-context';

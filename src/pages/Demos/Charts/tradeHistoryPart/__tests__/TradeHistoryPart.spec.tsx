@@ -3,8 +3,8 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {tradeHistoryPart} from '../__test_support/tradeHistoryPart';
-import {listings} from '@pages/Demos/Recipe/__test_support';
-import {listingHeadings} from '@pages/Demos/Recipe';
+import {listings} from '@pages/Demos/recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/recipe';
 
 const thePastPage = chartPageAt('join-the-past');
 const notFetchedYet = chartPageAt('join-the-past', '?demos-past=not-fetched');

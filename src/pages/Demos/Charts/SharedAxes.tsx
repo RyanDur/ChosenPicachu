@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {carve, lines, Snippet} from '../Recipe';
+import {carve, lines, Snippet} from '../recipe';
 import candlesSource from './Candles/Candles.tsx?sample';
 
 const sameAxesHeadingId = 'use-the-same-axes';

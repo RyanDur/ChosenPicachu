@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote} from '../Recipe';
+import {AnnotatedListing, carve, lines, listingHeadings, PieceNote} from '../recipe';
+import {InkedLines} from '../recipe/InkedLines';
 import deskSource from './desk.ts?sample';
 import useDeskSource from './useDesk.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';

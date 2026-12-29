@@ -1,8 +1,8 @@
 import {FC} from 'react';
-import {useControls} from '../../Controls';
+import {useControls} from '../../controls';
 import {ResultNote} from '../../Exhibit';
 import {useFeed} from '../tradeSocketPart';
-import {RequestWritten} from '../../ReaderSettings';
+import {RequestWritten} from '../../readerSettings';
 import {thePast} from './thePast';
 
 const fetchedSays = (arrived: number, requestWritten: RequestWritten): string => {

@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {CandlesFigure} from './CandlesFigure';
-import {AnnotatedListing, InkedLines, listingHeadings, PieceNote, WorkingCode} from '../../Recipe';
+import {AnnotatedListing, listingHeadings, PieceNote, WorkingCode} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
 import {ResultNote} from '../../Exhibit';
 import {barDepth} from '../barDepth';
 import {sideOf} from '../sides';

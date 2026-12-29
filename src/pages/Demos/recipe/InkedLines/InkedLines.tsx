@@ -1,11 +1,11 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
 import {classes} from '@components';
-import {Kind, Label} from './highlight';
+import {Kind, Label} from '../highlight';
 import {excerpts} from './excerpts';
-import {Line} from './sample';
-import '../NumberMark.css';
-import '../Snippet.css';
+import {Line} from '../sample';
+import '../../NumberMark.css';
+import '../../Snippet.css';
 
 type Props = {
   label: Label;

@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import {useControls} from '../Controls';
-import {carve, lines, Mdn, Snippet} from '../Recipe';
+import {useControls} from '../controls';
+import {carve, lines, Mdn, Snippet} from '../recipe';
 import {dealtFolds} from './dealtFolds';
 import {DetailsComparisonDiagram, IntrinsicHeightDiagram, SummaryMergeDiagram} from './diagrams';
 import {foldInput} from './foldInput';

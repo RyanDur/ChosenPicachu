@@ -1,7 +1,8 @@
 import {FC} from 'react';
 import {tableParts} from '@pages/Demos/Tables';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote} from '../../Recipe';
+import {AnnotatedListing, carve, lines, listingHeadings, PieceNote} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
 import marketSliceSource from '@components/market/marketSlice.ts?sample';
 import liveTradesSource from '@components/market/liveTrades.ts?sample';
 import frameBatchSource from '@components/market/frameBatch.ts?sample';

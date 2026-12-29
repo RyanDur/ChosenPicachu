@@ -1,8 +1,8 @@
 import {FC, Fragment, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {carve, exhibitSteps, Line, lines, Snippet} from '../../Recipe';
-import {inOrder, RaisedCard} from '../../ReaderSettings';
+import {carve, exhibitSteps, Line, lines, Snippet} from '../../recipe';
+import {inOrder, RaisedCard} from '../../readerSettings';
 import {Card, CardLines} from './pileOrder';
 import {pileCode} from './pileCode';
 import {PileLines} from './PileLines';

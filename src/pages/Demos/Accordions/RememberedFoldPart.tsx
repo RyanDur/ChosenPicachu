@@ -5,10 +5,10 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 import {tabHeadings} from './tabHeadings';
-import {useControls} from '../Controls';
+import {useControls} from '../controls';
 import {Exhibit} from '../Exhibit';
-import {FoldType} from '../ReaderSettings';
-import {carve, Line, lines, Mdn, Snippet} from '../Recipe';
+import {FoldType} from '../readerSettings';
+import {carve, Line, lines, Mdn, Snippet} from '../recipe';
 import {dealtFolds} from './dealtFolds';
 import {customPropertiesTaughtAt} from './partPages';
 import {ExclusiveAccordion} from './ExclusiveAccordion';

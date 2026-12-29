@@ -1,6 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import type {SessionEntries, SessionEntry} from '@transport';
-import {readerSettings} from '../../ReaderSettings';
+import {readerSettings} from '../../readerSettings';
 import {desk} from '../desk';
 
 const addressOf = ({url}: SessionEntry): Maybe<URL> => maybe(url).map(address => new URL(address));

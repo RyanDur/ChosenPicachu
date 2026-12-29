@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Arrow, Diagram, LabeledBox} from '../../Recipe/Drawing';
+import {Arrow, Diagram, LabeledBox} from '../../recipe/drawing';
 
 export const OffScreenInputDiagram: FC = () =>
   <Diagram lead="Off screen, not gone" height={120}

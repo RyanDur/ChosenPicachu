@@ -1,4 +1,4 @@
-import {inOrder, ParentPosition, Position} from '../../ReaderSettings';
+import {inOrder, ParentPosition, Position} from '../../readerSettings';
 
 const all = inOrder.positions;
 

@@ -5,7 +5,7 @@ import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
-import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
+import {explanation, recipeFolds} from '@pages/Demos/recipe/__test_support';
 import {paintOrderExhibit} from '@pages/Demos/ZIndexDemo/PaintOrderExhibit/__test_support/paintOrderExhibit';
 import {bannerPlacementExhibit} from '@pages/Demos/ZIndexDemo/BannerPlacementExhibit/__test_support/bannerPlacementExhibit';
 import {pileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit/__test_support/pileExhibit';

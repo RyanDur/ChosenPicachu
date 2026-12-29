@@ -1,4 +1,4 @@
-import {useExhibitStep} from '@pages/Demos/Recipe';
+import {useExhibitStep} from '@pages/Demos/recipe';
 import {reorderTimingSetting} from './reorderTimingSetting';
 import {reorderTimingChoices} from './reorderTimingChoices';
 

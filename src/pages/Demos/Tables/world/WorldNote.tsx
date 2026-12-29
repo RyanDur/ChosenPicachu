@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import type {World} from '../../ReaderSettings';
-import {useControls} from '../../Controls';
+import type {World} from '../../readerSettings';
+import {useControls} from '../../controls';
 
 const worldCopy: Record<World, string> = {
   react: 'React builds and rebuilds this table; the page you read is its render.',

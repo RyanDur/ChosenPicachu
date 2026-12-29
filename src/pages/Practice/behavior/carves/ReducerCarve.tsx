@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import reducersSource from '@components/store/reducers.ts?sample';
-import {carve, lines, Snippet} from '@pages/Demos/Recipe';
+import {carve, lines, Snippet} from '@pages/Demos/recipe';
 
 const reducerType = [
   ...carve.unit(reducersSource, 'export type Reducer'), lines.blank,

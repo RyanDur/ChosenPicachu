@@ -1,6 +1,6 @@
 import {generatePath} from 'react-router';
 import {Paths} from '@navigation';
-import {ChartKind} from '../ReaderSettings';
+import {ChartKind} from '../readerSettings';
 import {chartKinds} from './chartKinds';
 
 const oldPageOf = (slug: string): string => `${generatePath(Paths.chartTutorial, {part: slug})}/`;

@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {StepCountProvider} from './StepCountProvider';
 import {StepTally} from './StepTally';
-import '../Recipe.css';
+import '../story-steps.css';
 
 type Told = PropsWithChildren<{titleId: string; can: string; soThat: string}>;
 

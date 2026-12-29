@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {PressureFigure} from './PressureFigure';
-import {AnnotatedListing, InkedLines, listingHeadings, PieceNote, WorkingCode} from '../../Recipe';
+import {AnnotatedListing, listingHeadings, PieceNote, WorkingCode} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
 import {ResultNote} from '../../Exhibit';
 import {pressureShapes} from '../Pressure';
 import {barDepth} from '../barDepth';

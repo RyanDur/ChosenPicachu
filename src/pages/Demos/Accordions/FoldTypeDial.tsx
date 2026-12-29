@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {useControls} from '../Controls';
+import {useControls} from '../controls';
 import '../DialRow.css';
-import {FoldType} from '../ReaderSettings';
+import {FoldType} from '../readerSettings';
 
 const foldTypes = [{words: 'Inclusive', value: 'inclusive'}, {words: 'Exclusive', value: 'exclusive'}] as const;
 

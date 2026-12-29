@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {repository} from '@navigation';
 import {MomentLink, recordAddress} from '@pages/Record';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
-import {Mdn} from '@pages/Demos/Recipe';
+import {Mdn} from '@pages/Demos/recipe';
 import {LandmarkMap} from './LandmarkMap';
 import {AttachmentCarve, ColumnBesideCarve, HeaderCellCarve} from './TableCarves';
 import {practiceAddress} from '@pages/Practice';

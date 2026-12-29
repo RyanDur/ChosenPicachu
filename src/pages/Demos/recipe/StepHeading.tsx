@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useContext} from 'react';
 import {StepHeadingId} from './stepHeadingId';
-import '../Recipe.css';
+import '../story-steps.css';
 
 type Props = PropsWithChildren<{
   title: string;

@@ -1,5 +1,5 @@
 import {actions, reducers} from '@components/store';
-import type {ChartKind} from '../../ReaderSettings';
+import type {ChartKind} from '../../readerSettings';
 
 export type RemovedBy = 'key' | 'press';
 

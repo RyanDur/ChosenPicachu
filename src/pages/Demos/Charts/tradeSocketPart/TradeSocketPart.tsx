@@ -6,7 +6,7 @@ import {OpeningMessageCountContext} from './openingMessageCountContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit} from '@pages/Demos/Exhibit';
-import {Mdn} from '../../Recipe';
+import {Mdn} from '../../recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../chartsBook';
 import {chartsBookPlace} from '../placeInTheBook';

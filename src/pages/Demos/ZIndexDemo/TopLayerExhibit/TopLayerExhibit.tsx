@@ -5,7 +5,7 @@ import {classes, useHydrated} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {usePopoverClosing} from '@page/popoverClosing';
-import {carve, Line, lines, Snippet, useExhibitStep} from '../../Recipe';
+import {carve, Line, lines, Snippet, useExhibitStep} from '../../recipe';
 import {Exhibit, ResultLine} from '../../Exhibit';
 import {PartTermLink} from '../PartTermLink';
 import {popoverDefaultRule} from '../popoverDefaultRule';

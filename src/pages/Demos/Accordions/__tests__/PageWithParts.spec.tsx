@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
-import {explanation} from '@pages/Demos/Recipe/__test_support';
+import {explanation} from '@pages/Demos/recipe/__test_support';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {headingsOver} from '@__test_support/headingsOver';
 

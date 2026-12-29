@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Figure} from '../../../Recipe';
+import {Figure} from '../../../recipe';
 import './DeadZoneFigure.css';
 
 export const DeadZoneFigure: FC = () =>

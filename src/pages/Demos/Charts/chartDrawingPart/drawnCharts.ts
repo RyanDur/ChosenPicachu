@@ -1,4 +1,4 @@
-import {ChartKind} from '../../ReaderSettings';
+import {ChartKind} from '../../readerSettings';
 import {chartKinds, Need} from '../chartKinds';
 import {chartsBook} from '../chartsBook';
 

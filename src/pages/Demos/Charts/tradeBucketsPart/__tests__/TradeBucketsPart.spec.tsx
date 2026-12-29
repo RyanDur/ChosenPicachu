@@ -3,10 +3,10 @@ import {repository} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
-import {chartDial} from '../../../Controls/__test_support/chartDial';
+import {chartDial} from '../../../controls/ChartDial/__test_support/chartDial';
 import {tradeBucketsPart} from '../__test_support/tradeBucketsPart';
-import {listings} from '@pages/Demos/Recipe/__test_support';
-import {listingHeadings} from '@pages/Demos/Recipe';
+import {listings} from '@pages/Demos/recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/recipe';
 
 const thePart = 'Group trades into buckets, and let the script set the numbers';
 const theListing = (): HTMLElement =>

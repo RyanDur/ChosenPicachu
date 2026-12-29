@@ -4,7 +4,7 @@ import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {carve, exhibitSteps, Line, lines, Snippet} from '../../../Recipe';
+import {carve, exhibitSteps, Line, lines, Snippet} from '../../../recipe';
 import sheet from './ClearfixTray.css?sample';
 import '../../ZIndexDemo.css';
 import './ClearfixTray.css';

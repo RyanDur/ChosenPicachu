@@ -1,11 +1,10 @@
 import {FC, ReactNode} from 'react';
-import {
-  AnnotatedListing, InkedLines, Mdn, PieceNote, WorkingCode, carve, lines, listingHeadings
-} from '../../Recipe';
+import {AnnotatedListing, Mdn, PieceNote, WorkingCode, carve, lines, listingHeadings} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
 import {ClassGloss} from '@pages/Demos/Accordions';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
-import {useControls} from '../../Controls';
-import type {World} from '../../ReaderSettings';
+import {useControls} from '../../controls';
+import type {World} from '../../readerSettings';
 import stillTableSource from '../builds/StillTable/StillTable.tsx?sample';
 import useNumberCellsSource from '../builds/StillTable/useNumberCells.ts?sample';
 import stillHtml from '../builds/StillTable/vanilla/still-table.html?sample';
@@ -33,7 +32,7 @@ import choicesMessagePath from '../choicesMessage.ts?path';
 import choicesAppliedMessagePath from '../choicesAppliedMessage.ts?path';
 import storePath from '@components/store/store.ts?path';
 import marketRefusalPath from '../builds/marketRefusal.ts?path';
-import readerSettingsPath from '../../ReaderSettings/readerSettings.ts?path';
+import readerSettingsPath from '../../readerSettings/readerSettings.ts?path';
 import tableSizingCssPath from '../still-table-sizing.css?path';
 import stillTableBuildPath from '../StillTableBuild/StillTableBuild.tsx?path';
 import columnWidthsChoicePath from '../ColumnWidthsChoice.tsx?path';

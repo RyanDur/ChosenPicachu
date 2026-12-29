@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, lines} from '../../Recipe';
+import {AnnotatedListing, carve, lines} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
 import historySource from '@components/market/coinbaseHistory.ts?sample';
 import aloneSource from '@components/market/historyWithTypeScriptAlone.ts?sample';
 

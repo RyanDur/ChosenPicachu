@@ -4,7 +4,7 @@ import {
   feedIsSubscribed, broadcast, hangUp, listeningFeed, nonTradeFrame, tradeFrame, tradeFrameWith
 } from '@components/market/__test_support';
 import {render, waitFor} from '@testing-library/react';
-import {chartDial} from '../../../Controls/__test_support/chartDial';
+import {chartDial} from '../../../controls/ChartDial/__test_support/chartDial';
 import {chartDesk} from '../__test_support/chartDesk';
 import {workspacePart} from '../../workspacePart/__test_support/workspacePart';
 import {format} from 'date-fns';

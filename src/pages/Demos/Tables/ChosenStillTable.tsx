@@ -1,6 +1,6 @@
 import {FC, useMemo} from 'react';
 import {some} from '@ryandur/sand';
-import {useControls} from '../Controls';
+import {useControls} from '../controls';
 import {StillTableBuild} from './StillTableBuild';
 import {ReaderChoicesContext} from './readerChoicesContext';
 

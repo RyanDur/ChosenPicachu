@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {explanation} from '@pages/Demos/Recipe/__test_support';
+import {explanation} from '@pages/Demos/recipe/__test_support';
 import {topLayerExhibit} from '@pages/Demos/ZIndexDemo/TopLayerExhibit/__test_support/topLayerExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 

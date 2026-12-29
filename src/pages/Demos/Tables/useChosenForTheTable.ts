@@ -1,6 +1,6 @@
 import {useContext, useMemo} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {NumbersShown} from '../ReaderSettings';
+import {NumbersShown} from '../readerSettings';
 import {ReaderChoices} from './choicesMessage';
 import {ReaderChoicesContext} from './readerChoicesContext';
 

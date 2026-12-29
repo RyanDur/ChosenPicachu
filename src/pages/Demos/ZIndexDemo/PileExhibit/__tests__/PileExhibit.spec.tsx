@@ -4,7 +4,7 @@ import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
-import {listings} from '@pages/Demos/Recipe/__test_support';
+import {listings} from '@pages/Demos/recipe/__test_support';
 import {PileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit';
 import {pileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit/__test_support/pileExhibit';
 

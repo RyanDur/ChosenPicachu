@@ -1,4 +1,4 @@
-import {RaisedCard} from '../ReaderSettings';
+import {RaisedCard} from '../readerSettings';
 import {raisedCardParam} from './raisedCardParam';
 
 const defaults: {'demos-raised': RaisedCard} = {'demos-raised': 'none'};

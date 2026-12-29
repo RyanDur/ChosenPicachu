@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, pageFoot, partsFold} from '@pages/Demos/__test_support';
-import {explanation} from '@pages/Demos/Recipe/__test_support';
+import {explanation} from '@pages/Demos/recipe/__test_support';
 import {modalDialogExhibit} from '@pages/Demos/ZIndexDemo/ModalDialogExhibit/__test_support/modalDialogExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 

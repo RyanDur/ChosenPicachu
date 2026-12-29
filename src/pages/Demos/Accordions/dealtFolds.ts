@@ -1,5 +1,5 @@
 import {fibs} from '@components/fibs';
-import {FoldType} from '../ReaderSettings';
+import {FoldType} from '../readerSettings';
 import {Fold} from './accordionProps';
 
 const draws = fibs.seeded('the accordion exhibits');

@@ -1,4 +1,4 @@
-import {FoldType} from '../ReaderSettings';
+import {FoldType} from '../readerSettings';
 
 export type FoldInput = 'checkbox' | 'radio';
 

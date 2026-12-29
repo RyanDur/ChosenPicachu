@@ -1,5 +1,5 @@
 import {FC, useId} from 'react';
-import {lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
+import {lines, Snippet, WorkingCode} from '@pages/Demos/recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {SortableList} from '../../SortableList';
 import {MoveReport} from '../../items/MoveReport';

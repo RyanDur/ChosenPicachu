@@ -1,6 +1,6 @@
 import {Maybe, maybe, nothing} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
-import {ChecksWritten, Connection} from '../../ReaderSettings';
+import {ChecksWritten, Connection} from '../../readerSettings';
 import {MadeUpMessage, madeUpFeed} from './madeUpFeed';
 
 type Counts = {

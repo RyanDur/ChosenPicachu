@@ -1,6 +1,6 @@
 import {Path} from 'react-router';
 import {Maybe, maybe, nothing, some} from '@ryandur/sand';
-import {ChartKind} from '../ReaderSettings';
+import {ChartKind} from '../readerSettings';
 import {retiring} from '../retiring';
 import type {Mover} from '../movers';
 import {chartKinds} from './chartKinds';
