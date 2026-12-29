@@ -4,7 +4,7 @@ import {AccordionProps} from './accordionProps';
 import {MeasuredPanel} from './MeasuredPanel';
 import {Closed, foldChange, Opened} from './foldChange';
 import {foldRules} from './foldRules';
-import {OpenFolds} from './openFolds';
+import {OpenFoldsContext} from './openFoldsContext';
 import './Accordions.css';
 import './OldWayMotion.css';
 
@@ -18,7 +18,7 @@ export const InclusiveMeasuredAccordion: FC<AccordionProps> = ({
   const accordionId = useId();
   const barOf = (at: number): string => `${accordionId}-fold-${at}-checkbox-label`;
   const [open, dispatch] = useReducer(foldRules.together, []);
-  return <OpenFolds.Provider value={open}>
+  return <OpenFoldsContext.Provider value={open}>
     <section className={classes.of('inclusive-accordion', className)}>
       <fieldset>
         <legend className="off-screen">folds</legend>
@@ -37,5 +37,5 @@ export const InclusiveMeasuredAccordion: FC<AccordionProps> = ({
         </ul>
       </fieldset>
     </section>
-  </OpenFolds.Provider>;
+  </OpenFoldsContext.Provider>;
 };

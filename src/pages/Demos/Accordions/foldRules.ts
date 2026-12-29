@@ -1,6 +1,6 @@
 import {AllClosed, Closed, Opened} from './foldChange';
 
-type OpenFolds = readonly string[];
+export type OpenFolds = readonly string[];
 
 export const foldRules = {
   together: (open: OpenFolds, change: Opened | Closed): OpenFolds =>

@@ -4,7 +4,7 @@ import {AccordionProps} from './accordionProps';
 import {MeasuredPanel} from './MeasuredPanel';
 import {foldChange} from './foldChange';
 import {foldRules} from './foldRules';
-import {OpenFolds} from './openFolds';
+import {OpenFoldsContext} from './openFoldsContext';
 import './Accordions.css';
 import './OldWayMotion.css';
 
@@ -15,7 +15,7 @@ export const ExclusiveMeasuredAccordion: FC<AccordionProps> = ({
   const accordionId = useId();
   const barOf = (at: number): string => `${accordionId}-fold-${at}-radio-label`;
   const [open, dispatch] = useReducer(foldRules.oneAtATime, []);
-  return <OpenFolds.Provider value={open}>
+  return <OpenFoldsContext.Provider value={open}>
     <section className={classes.of('exclusive-accordion', className)}>
       <fieldset>
         <legend className="off-screen">folds</legend>
@@ -40,5 +40,5 @@ export const ExclusiveMeasuredAccordion: FC<AccordionProps> = ({
         </ul>
       </fieldset>
     </section>
-  </OpenFolds.Provider>;
+  </OpenFoldsContext.Provider>;
 };
