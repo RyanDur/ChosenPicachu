@@ -39,14 +39,18 @@ test('a page opened by its address opens at its top, for the first time after an
   await page.goto('record/');
   await siteFrame(page).hydrated();
   expect(await wheel.documentDown(page, 3000)).toBeGreaterThan(300);
-  await page.goto('demos/tables/');
-  await siteFrame(page).hydrated();
-  expect(await scrolling.documentAtRest(page)).toBe(0);
 
-  await page.goto('record/');
-  await siteFrame(page).hydrated();
+  await test.step('another page, for the first time', async () => {
+    await page.goto('demos/tables/');
+    await siteFrame(page).hydrated();
+    expect.soft(await scrolling.documentAtRest(page)).toBe(0);
+  });
 
-  expect(await scrolling.documentAtRest(page)).toBe(0);
+  await test.step('the page the reader left, again', async () => {
+    await page.goto('record/');
+    await siteFrame(page).hydrated();
+    expect(await scrolling.documentAtRest(page)).toBe(0);
+  });
 });
 
 test('Back into a page that had to load again returns the reader to where they were, not where they were on another page', async ({page}) => {

@@ -16,12 +16,16 @@ test('a followed link lands at the top of the next page, and going back shows th
   await away.scrollIntoViewIfNeeded();
   await expect(recordPage(page).timelineStory(1)).not.toBeInViewport();
 
-  await away.click();
-  await expect(demosPage(page).tabs).toBeVisible();
-  await expect.poll(() => scrolling.documentY(page)).toBe(0);
+  await test.step('the link followed', async () => {
+    await away.click();
+    await expect(demosPage(page).tabs).toBeVisible();
+    expect.soft(await scrolling.documentAtRest(page)).toBe(0);
+  });
 
-  await page.goBack();
-  await expect(recordPage(page).linkToTheDemos).toBeInViewport();
+  await test.step('Back', async () => {
+    await page.goBack();
+    await expect(recordPage(page).linkToTheDemos).toBeInViewport();
+  });
 });
 
 test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
@@ -93,13 +97,17 @@ test('a chess player signed in, in a window too short for either tab, keeps thei
   const downFriends = await wheel.documentDown(page, 100);
   expect(downFriends).toBeGreaterThan(0);
 
-  await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Games'));
-  await expect(chessDashboard.newGame(page)).toBeAttached();
-  expect(await scrolling.documentAtRest(page)).toBe(downFriends);
+  await test.step('from Friends to Games', async () => {
+    await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Games'));
+    await expect(chessDashboard.newGame(page)).toBeAttached();
+    expect(await scrolling.documentAtRest(page)).toBe(downFriends);
+  });
 
-  const downGames = await wheel.documentDown(page, 50);
-  expect(downGames).toBeGreaterThan(downFriends);
-  await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Friends'));
-  await expect(friendsTab.list(page)).toBeAttached();
-  expect(await scrolling.documentAtRest(page)).toBe(downGames);
+  await test.step('from Games back to Friends', async () => {
+    const downGames = await wheel.documentDown(page, 50);
+    expect(downGames).toBeGreaterThan(downFriends);
+    await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Friends'));
+    await expect(friendsTab.list(page)).toBeAttached();
+    expect(await scrolling.documentAtRest(page)).toBe(downGames);
+  });
 });

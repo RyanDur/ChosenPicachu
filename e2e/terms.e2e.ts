@@ -11,13 +11,17 @@ test('a second tap on a term leaves its definition open, and a tap on the page c
   await word.tap();
   await expect(definition).toBeVisible();
 
-  await word.tap();
-  await expect(definition).toBeVisible();
-  await page.clock.runFor(1000);
-  await expect(definition).toBeVisible();
+  await test.step('a second tap on the term', async () => {
+    await word.tap();
+    await expect(definition).toBeVisible();
+    await page.clock.runFor(1000);
+    await expect(definition).toBeVisible();
+  });
 
-  await terms(page).elsewhere.tap();
-  await expect(definition).toBeHidden();
+  await test.step('a tap on the page', async () => {
+    await terms(page).elsewhere.tap();
+    await expect(definition).toBeHidden();
+  });
 });
 
 test.describe('opening a definition', {tag: '@desktop'}, () => {
@@ -25,11 +29,15 @@ test.describe('opening a definition', {tag: '@desktop'}, () => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
     const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
 
-    await word.hover();
-    await expect(definition).toBeVisible();
+    await test.step('resting on the term', async () => {
+      await word.hover();
+      await expect(definition).toBeVisible();
+    });
 
-    await page.mouse.move(0, 0);
-    await expect(definition).toBeHidden();
+    await test.step('leaving it', async () => {
+      await page.mouse.move(0, 0);
+      await expect(definition).toBeHidden();
+    });
   });
 
   test('a term stays under a resting mouse as trades arrive, and its definition shows when the reader clicks there', {tag: '@webkit'}, async ({page}) => {

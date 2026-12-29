@@ -46,15 +46,22 @@ test('a reader whose browser text is half again as large writes a note in Feedba
   await feedback.open.tap();
   await feedback.reach.tap();
 
-  await feedback.words.tap();
-  await expect(feedback.words).toBeFocused();
-  await page.keyboard.type('The sort menu hides behind the header.');
-  await expect(feedback.words).toHaveValue('The sort menu hides behind the header.');
+  await test.step('writes a note', async () => {
+    await feedback.words.tap();
+    await expect(feedback.words).toBeFocused();
+    await page.keyboard.type('The sort menu hides behind the header.');
+    await expect(feedback.words).toHaveValue('The sort menu hides behind the header.');
+  });
 
-  await feedback.scrollsToTheFoot();
-  await expect(feedback.send).toBeInViewport({ratio: 1});
-  await feedback.send.tap();
-  await expect(feedback.noteOnGitHub).toBeVisible();
+  await test.step('scrolls down to Send', async () => {
+    await feedback.scrollsToTheFoot();
+    await expect.soft(feedback.send).toBeInViewport({ratio: 1});
+  });
+
+  await test.step('sends it', async () => {
+    await feedback.send.tap();
+    await expect(feedback.noteOnGitHub).toBeVisible();
+  });
 });
 
 test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone held sideways, and sends a note', async ({page}) => {
