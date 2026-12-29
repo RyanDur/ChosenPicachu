@@ -183,6 +183,13 @@ describe('the Structure practice tab', () => {
     ]));
   });
 
+  test('should draw the page’s table of contents once, under its caption', async () => {
+    render(<TestApp at={practicePage.address('structure')}/>);
+    await practicePage.arrivedOn('Structure');
+
+    expect(practicePage.drawingsIn(tableOfContents)).toHaveLength(1);
+  });
+
   test('should keep the table of contents’ drawing from a screen reader', async () => {
     render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');

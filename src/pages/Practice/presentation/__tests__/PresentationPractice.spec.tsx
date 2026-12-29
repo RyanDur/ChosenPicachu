@@ -169,6 +169,13 @@ describe('the Presentation practice tab', () => {
     ])).toEqual([]);
   });
 
+  test('should draw where a rule lives once, under its caption', async () => {
+    render(<TestApp at={practicePage.address('presentation')}/>);
+    await practicePage.arrivedOn('Presentation');
+
+    expect(practicePage.drawingsIn(ruleLocationCaption)).toHaveLength(1);
+  });
+
   test('should keep the drawing of where a rule lives from a screen reader', async () => {
     render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');

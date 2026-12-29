@@ -10,7 +10,7 @@ const concert = (): HTMLElement => screen.getByRole('region', {name: 'The concer
 const story = (name: string): HTMLElement => screen.getByRole('region', {name});
 const epigraphOf = (name: string): HTMLElement => within(story(name)).getByRole('figure');
 const storyMoments = (name: string): HTMLElement => within(story(name)).getByRole('list', {name: `${name}, the moments it rests on`});
-const openFullerStory = async (title: string): Promise<void> =>
+const pressFullerStory = async (title: string): Promise<void> =>
   userEvent.click(within(itemHeadedBy('the timeline', title)).getByText('the fuller story'));
 const timeline = (): HTMLElement => screen.getByRole('list', {name: 'the timeline'});
 const shelvedWorks = (): HTMLElement[] => within(research()).getAllByRole('listitem', {hidden: true});
@@ -39,6 +39,10 @@ export const recordPage = {
   storyMomentsHeading: (name: string): HTMLElement => within(story(name)).getByRole('heading', {level: 3, name: 'the moments it rests on'}),
   storyMomentLines: (name: string): (string | null)[] => within(storyMoments(name)).getAllByRole('link').map(line => line.textContent),
   storyMomentLine: (name: string, line: string): HTMLElement => within(storyMoments(name)).getByRole('link', {name: line}),
+  followStoryLine: (name: string, line: string): Promise<void> =>
+    userEvent.click(within(storyMoments(name)).getByRole('link', {name: line})),
+  followStoryLink: (name: string, link: string): Promise<void> =>
+    userEvent.click(within(story(name)).getByRole('link', {name: link})),
   concert,
   concertLinks: (): (string | null)[][] => within(concert()).getAllByRole('link')
     .map(link => [link.textContent, link.getAttribute('href')]),
@@ -65,17 +69,18 @@ export const recordPage = {
       .map(link => maybe(link.getAttribute('href')).orElse(''))
       .filter(siteLinks.leadsAway);
   },
-  openFullerStory,
+  openFullerStory: pressFullerStory,
+  closeFullerStory: pressFullerStory,
   momentLink: (title: string, name: string): HTMLElement => momentLinkUnder('the timeline', title, name),
   momentLinkUnder,
   momentLinksUnder: (heading: string, title: string, name: string): HTMLElement[] =>
     within(itemHeadedBy(heading, title)).getAllByRole('link', {name, hidden: true}),
   followFromMoment: async (title: string, name: string): Promise<void> => {
-    await openFullerStory(title);
+    await pressFullerStory(title);
     await userEvent.click(within(itemHeadedBy('the timeline', title)).getByRole('link', {name}));
   },
   followFromMomentInYear: async (year: string, title: string, name: string): Promise<void> => {
-    await openFullerStory(year);
+    await pressFullerStory(year);
     await userEvent.click(within(itemHeadedBy('the timeline', title)).getByRole('link', {name}));
   },
   momentsOf: (year: string): (string | null)[][] => within(screen.getByRole('list', {name: year})).getAllByRole('listitem').map(moment => [

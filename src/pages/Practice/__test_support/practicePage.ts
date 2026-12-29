@@ -99,5 +99,8 @@ export const practicePage = {
     .map(text => text.textContent),
   imagesHeardIn: (caption: string): HTMLElement[] =>
     within(within(practice()).getByRole('figure', {name: caption})).queryAllByRole('img'),
-  link: (name: string | RegExp): HTMLElement => within(practice()).getByRole('link', {name})
+  drawingsIn: (caption: string): HTMLElement[] =>
+    within(within(practice()).getByRole('figure', {name: caption})).getAllByRole('presentation', {hidden: true}),
+  link: (name: string | RegExp): HTMLElement => within(practice()).getByRole('link', {name}),
+  follow: (name: string): Promise<void> => userEvent.click(within(practice()).getByRole('link', {name}))
 };

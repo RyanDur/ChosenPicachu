@@ -1,5 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
+import {demosAt, dials} from '@pages/Demos/__test_support';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {recordAddress} from '@pages/Record';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
@@ -9,6 +11,27 @@ const oneDirection = /^One direction\./;
 const twoTracks = /^Two tracks\./;
 
 describe('the Behavior practice tab', () => {
+  test('should send the reader who follows the tables demo to where both builds can be chosen', async () => {
+    render(<TestApp at={practicePage.address('behavior')}/>);
+    await practicePage.arrivedOn('Behavior');
+
+    await practicePage.follow('tables demo');
+
+    expect(await dials.choice('world', 'React')).toBeVisible();
+    expect(await dials.choice('world', 'Vanilla')).toBeVisible();
+    expect(appAddress.shown()).toBe(demosAt('tables/resize', '?practice-place=behavior'));
+  });
+
+  test('should keep the build a reader chose when they follow the tables demo', async () => {
+    render(<TestApp at={`${practicePage.address('behavior')}?demos-world=vanilla`}/>);
+    await practicePage.arrivedOn('Behavior');
+
+    await practicePage.follow('tables demo');
+
+    expect(await dials.choice('world', 'Vanilla')).toBeChecked();
+    expect(appAddress.shown()).toBe(demosAt('tables/resize', '?demos-world=vanilla&practice-place=behavior'));
+  });
+
   test('should send the one direction to the July 2014 moment', async () => {
     render(<TestApp at={practicePage.address('behavior')}/>);
     await practicePage.arrivedOn('Behavior');
