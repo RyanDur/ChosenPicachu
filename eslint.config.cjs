@@ -333,7 +333,7 @@ const lookupsWithAReason = [
   'src/pages/Demos/Tables/numberCells.ts',
   // a send from the settings that moves the page writes it into the Page field the reader may have typed in, reached
   // through the popover's fieldset, since the rows share no form (the lead, 2026-12-26, on #1109)
-  'src/pages/Gallery/Settings/GallerySettingsPopover/GallerySettingsPopover.tsx'
+  'src/pages/Gallery/Settings/GallerySettings/GallerySettingsPopover/GallerySettingsPopover.tsx'
 ];
 
 const oldWayExhibits = [

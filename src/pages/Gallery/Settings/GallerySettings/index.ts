@@ -1,0 +1,1 @@
+export {GallerySettings} from './GallerySettings';

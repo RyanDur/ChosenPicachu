@@ -3,11 +3,6 @@
 }
 
 @media (--phone) {
-  #root .filter.settings-standing,
-  .search.settings-standing {
-    display: none;
-  }
-
   #root .app-header .gallery-readout {
     display: block;
     justify-self: stretch;
