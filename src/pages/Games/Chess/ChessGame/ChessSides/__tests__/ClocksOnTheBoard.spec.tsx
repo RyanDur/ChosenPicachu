@@ -11,7 +11,6 @@ import {chessDashboard} from '../../../__test_support/chessDashboard';
 import {openAKeptGame} from '../../../__test_support/openAKeptGame';
 import {KeptGame, keptGames} from '../../../keptGames';
 import {lichessGame} from '../../../lichess/__test_support/lichessGame';
-import {uciMoves} from '../../../lichess/uciMoves';
 import {signIn} from '../../../seat/__test_support/signIn';
 
 const bothMovedOnce: readonly Move[] = [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}];
@@ -23,10 +22,16 @@ const tenMinutes: KeptGame = {
 
 const aSecond = 1000;
 
-const blackHasOnlyAKing = uciMoves.readFrom(
-  'e2e3 a7a6 f1a6 h7h5 a6b7 d7d5 b7d5 e7e6 d5e6 g8f6 d1h5 f8b4 h5h8 f6g8 h8g7 d8d5 e6f7 e8e7 ' +
-  'f7g8 d5f7 g7f7 e7d8 f7c7 d8e8 c7c8 e8e7 c8b8 a8a3 b8b4 e7f6 b4a3 f6f5'
-).orElse([]);
+const blackHasOnlyAKing: readonly Move[] = [
+  {from: 'e2', to: 'e3'}, {from: 'a7', to: 'a6'}, {from: 'f1', to: 'a6'}, {from: 'h7', to: 'h5'},
+  {from: 'a6', to: 'b7'}, {from: 'd7', to: 'd5'}, {from: 'b7', to: 'd5'}, {from: 'e7', to: 'e6'},
+  {from: 'd5', to: 'e6'}, {from: 'g8', to: 'f6'}, {from: 'd1', to: 'h5'}, {from: 'f8', to: 'b4'},
+  {from: 'h5', to: 'h8'}, {from: 'f6', to: 'g8'}, {from: 'h8', to: 'g7'}, {from: 'd8', to: 'd5'},
+  {from: 'e6', to: 'f7'}, {from: 'e8', to: 'e7'}, {from: 'f7', to: 'g8'}, {from: 'd5', to: 'f7'},
+  {from: 'g7', to: 'f7'}, {from: 'e7', to: 'd8'}, {from: 'f7', to: 'c7'}, {from: 'd8', to: 'e8'},
+  {from: 'c7', to: 'c8'}, {from: 'e8', to: 'e7'}, {from: 'c8', to: 'b8'}, {from: 'a8', to: 'a3'},
+  {from: 'b8', to: 'b4'}, {from: 'e7', to: 'f6'}, {from: 'b4', to: 'a3'}, {from: 'f6', to: 'f5'}
+];
 
 describe('the clocks beside the names', () => {
   beforeEach(() => heldClock.holdWithTheDate());
