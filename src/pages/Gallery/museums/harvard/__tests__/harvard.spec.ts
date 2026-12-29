@@ -1,4 +1,4 @@
-import {anyRequestRespondsWith, server} from '@__test_support/server';
+import {anyRequestRespondsWith, server, requestsAsked} from '@__test_support/server';
 import {http, HttpResponse} from 'msw';
 import {
   fromHarvardArt,
@@ -64,6 +64,15 @@ describe('art from Harvard', () => {
       const actual = await collections.suggestions({search, count: options.length, museum: Museum.HARVARD}).orNull();
 
       expect(actual).toEqual(options);
+    });
+
+    test('asks Harvard for as many suggestions as it was told', async () => {
+      const countsAsked = requestsAsked(({searchParams}) => searchParams.get('size'));
+      anyRequestRespondsWith(JSON.stringify(harvardArtOptions));
+
+      await collections.suggestions({search, count: 3, museum: Museum.HARVARD}).orNull();
+
+      expect(countsAsked).toEqual(['3']);
     });
   });
 });

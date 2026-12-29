@@ -1,4 +1,4 @@
-import {anyRequestRespondsWith} from '@__test_support/server';
+import {anyRequestRespondsWith, requestsAsked} from '@__test_support/server';
 import {
   clevelandArtOptions,
   clevelandArtResponse,
@@ -96,6 +96,15 @@ describe('art from Cleveland', () => {
       const actual = await collections.suggestions({search, count: options.length, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).toEqual(options);
+    });
+
+    test('asks Cleveland for as many suggestions as it was told', async () => {
+      const countsAsked = requestsAsked(({searchParams}) => searchParams.get('limit'));
+      anyRequestRespondsWith(JSON.stringify(clevelandArtOptions));
+
+      await collections.suggestions({search, count: 3, museum: Museum.CLEVELAND}).orNull();
+
+      expect(countsAsked).toEqual(['3']);
     });
   });
 });
