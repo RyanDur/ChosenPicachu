@@ -6,7 +6,10 @@ import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
-import {paintOrderExhibit, siteBanners, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
+import {paintOrderExhibit} from '@pages/Demos/ZIndexDemo/PaintOrderExhibit/__test_support/paintOrderExhibit';
+import {bannerPlacementExhibit} from '@pages/Demos/ZIndexDemo/BannerPlacementExhibit/__test_support/bannerPlacementExhibit';
+import {pileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit/__test_support/pileExhibit';
+import {siteBanners, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const buildThisFeature = 'z-index/lets-build-this-feature';
 
@@ -51,21 +54,21 @@ describe('the top layer', () => {
     render(<TestApp at={demosAt('accordions')}/>);
     await demoTabs.open('Z-index');
 
-    expect(await zIndexTab.findStep('1 · Block')).toBeChecked();
+    expect(await pileExhibit.step('1 · Block')).toBeChecked();
   });
 
   test('the tab’s pile saved with the old name for its step opens at that step, and reads with the new name', async () => {
     render(<TestApp at={demosAt('z-index', '?pile=overlap')}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-pile=overlap$/));
-    expect(await zIndexTab.pileVerdict()).toHaveTextContent(/^Third is on top\. It comes last in the code\.$/);
+    expect(await pileExhibit.verdict()).toMatch(/^Third is on top\. It comes last in the code\.$/);
   });
 
   test('the tab’s pile saved with the old name for its lines opens with the lines in that order, and reads with the new name', async () => {
     render(<TestApp at={demosAt('z-index', '?demos-pile=overlap&lines=third,first,second')}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-pile=overlap&demos-lines=third,first,second$/));
-    expect(await zIndexTab.pileVerdict()).toHaveTextContent(/^Second is on top\. It comes last in the code\.$/);
+    expect(await pileExhibit.verdict()).toMatch(/^Second is on top\. It comes last in the code\.$/);
   });
 
   test('the button on part one’s pile spreads the cards and offers to collapse them', async () => {
@@ -94,7 +97,7 @@ describe('the banner tutorial’s walked-through story', () => {
     const tutorial = await arriveAtTheTutorial();
 
     expect(outOfReadingOrder([
-      await zIndexTab.findBannerExhibit(),
+      await bannerPlacementExhibit.find(),
       recipeFolds.fold(tutorial, 'The user sees the news over the page')
     ])).toEqual([]);
   });

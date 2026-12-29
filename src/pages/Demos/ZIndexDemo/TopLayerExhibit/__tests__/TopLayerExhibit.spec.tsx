@@ -5,7 +5,7 @@ import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {TopLayerExhibit} from '@pages/Demos/ZIndexDemo/TopLayerExhibit';
-import {topLayerExhibit} from '@pages/Demos/ZIndexDemo/__test_support';
+import {topLayerExhibit} from '@pages/Demos/ZIndexDemo/TopLayerExhibit/__test_support/topLayerExhibit';
 
 const popoverWins = 'z-index/why-the-popover-wins';
 

@@ -6,7 +6,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {PileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit';
-import {pileExhibit} from '@pages/Demos/ZIndexDemo/__test_support';
+import {pileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit/__test_support/pileExhibit';
 
 describe('the steps of the tab’s pile', () => {
   test('should be on the step a copied address names', async () => {

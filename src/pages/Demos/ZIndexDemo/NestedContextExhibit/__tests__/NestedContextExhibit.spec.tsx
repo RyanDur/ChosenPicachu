@@ -3,7 +3,8 @@ import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
-import {nestedContextExhibit, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
+import {nestedContextExhibit} from '@pages/Demos/ZIndexDemo/NestedContextExhibit/__test_support/nestedContextExhibit';
+import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const stillLoses = 'z-index/why-9999-still-loses';
 const title = 'Why 9999 still loses';

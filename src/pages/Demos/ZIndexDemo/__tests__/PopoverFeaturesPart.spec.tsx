@@ -7,6 +7,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {explanation, recipeFolds, recipeSteps} from '@pages/Demos/Recipe/__test_support';
 import {BannerButton} from '@pages/Demos/ZIndexDemo/BannerButton';
+import {bannerPlacementExhibit} from '@pages/Demos/ZIndexDemo/BannerPlacementExhibit/__test_support/bannerPlacementExhibit';
 import {siteBanners, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const buildThisFeature = 'z-index/lets-build-this-feature';
@@ -52,7 +53,7 @@ describe('let’s build this feature, on its own page', () => {
   test('should show the banner it builds', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
 
-    expect(await zIndexTab.findBannerExhibit()).toBeInTheDocument();
+    expect(await bannerPlacementExhibit.find()).toBeInTheDocument();
   });
 
   test('should lead back to a modal with the dialog element and on to the drag sort tab, with the raised card carried', async () => {

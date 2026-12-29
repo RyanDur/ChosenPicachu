@@ -4,6 +4,7 @@ import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/partPages';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
+import {pileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit/__test_support/pileExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const titles = ['Why Third is on top', 'How position places a box', 'Why 9999 still loses',
@@ -42,7 +43,7 @@ describe('the z-index parts list', () => {
 
     const index = await partsIndex.list();
 
-    expect(outOfReadingOrder([await zIndexTab.size(), index, await zIndexTab.opening(), await zIndexTab.pile()]))
+    expect(outOfReadingOrder([await zIndexTab.size(), index, await zIndexTab.opening(), await pileExhibit.find()]))
       .toEqual([]);
   });
 
