@@ -220,6 +220,22 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
   });
 
+  test('a chart dropped in its neighbor\'s seat has carried its name there', async ({page}) => {
+    await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
+    await siteFrame(page).hydrated();
+    const charts = chartsPage(page);
+
+    const carried = await charts.carryByTheGrip('Price line');
+
+    await carried.toHeightsBelowThePress(0.6);
+    await expect(charts.inTheLastSeat('Price line')).toBeVisible();
+    await expect.poll(charts.stillSliding).toBe(0);
+    await carried.toHeightsBelowThePress(0.7);
+    await page.mouse.up();
+
+    await expect.poll(charts.wordsDropped).toBe('Price line');
+  });
+
   test('a screen reader is told the seat each chart takes, the second one carried as well as the first', async ({page}) => {
     await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
     await siteFrame(page).hydrated();

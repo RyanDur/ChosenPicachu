@@ -64,11 +64,13 @@ export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced
     pushed[at] === 'up' && 'upward',
     pushed[at] === 'down' && 'downward');
 
-  const lift = (at: number) => (event: DragEvent<HTMLElement>) => {
+  const lift = (at: number, name: string) => (event: DragEvent<HTMLElement>) => {
     if (chartTravel.inMotion(carry, charts)) {
       event.preventDefault();
       return;
     }
+    // Safari on a phone ends a drag that carries no data
+    event.dataTransfer.setData('text/plain', name);
     event.dataTransfer.effectAllowed = 'move';
     const {height} = event.currentTarget.getBoundingClientRect();
     dispatch(chartTravelChange.lifted({at, pointer: event.pageY, height, charts}));
