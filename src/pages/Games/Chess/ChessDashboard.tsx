@@ -4,7 +4,7 @@ import {chessPlaces} from './chessPlaces';
 import {ClubTabs} from './ClubTabs';
 import {CopyingContext} from './boards/copying';
 import {Friends} from './friends';
-import {FriendsChallenged, FriendsContext, useFriendsAsked} from './friends/Context';
+import {FriendsChallenged, FriendsContext, useFriendsAsked} from './friends/known';
 import {KeptBoards} from './boards';
 import {NewGame} from './newGame';
 import {NewGameClockContext} from './newGame/newGameClock';

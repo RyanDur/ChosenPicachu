@@ -4,7 +4,7 @@ import {CarriedLink} from '@navigation/carried-link';
 import {useCarriedAddress} from '@navigation/search-params';
 import {useIsPhone} from '@page/thePage';
 import {chessPlaces} from '../chessPlaces';
-import {useFriends} from './Context';
+import {useFriends} from './known';
 
 type PageStepProps = PropsWithChildren<{readonly to: string; readonly isOff: boolean}>;
 

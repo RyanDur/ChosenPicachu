@@ -3,7 +3,7 @@ import {empty, not} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {CarriedLink} from '@navigation/carried-link';
 import {chessPlaces} from '../chessPlaces';
-import {useFriendsAsked} from '../friends/Context';
+import {useFriendsAsked} from '../friends/known';
 import {usePlayer} from '../lichess';
 import {useWaiting, waiting} from '../waiting';
 import './ClubTabs.css';
