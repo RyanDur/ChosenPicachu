@@ -1,12 +1,12 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, lines, listingHeadings, PieceNote} from '../recipe';
-import {InkedLines} from '../recipe/InkedLines';
-import deskSource from './desk.ts?sample';
-import useDeskSource from './useDesk.ts?sample';
+import {AnnotatedListing, carve, lines, listingHeadings, PieceNote} from '../../recipe';
+import {InkedLines} from '../../recipe/InkedLines';
+import deskSource from '../desk.ts?sample';
+import useDeskSource from '../useDesk.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {maybeTaughtAt} from './maybeTaught';
-import {pieceRuns} from './pieceRuns';
-import periodMenuSource from './PeriodMenu.tsx?sample';
+import {maybeTaughtAt} from '../maybeTaught';
+import {pieceRuns} from '../pieceRuns';
+import periodMenuSource from '../PeriodMenu.tsx?sample';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {ClassGloss} from '@pages/Demos/Accordions';
 

@@ -4,17 +4,17 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {DemoTopics} from '@pages/Demos';
-import {AnnotatedListing, carve, lines, listingHeadings, Mdn, PieceNote} from '../../recipe';
-import {InkedLines} from '../../recipe/InkedLines';
-import {maybeTaughtAt} from '../maybeTaught';
-import {pieceRuns} from '../pieceRuns';
+import {AnnotatedListing, carve, lines, listingHeadings, Mdn, PieceNote} from '../../../recipe';
+import {InkedLines} from '../../../recipe/InkedLines';
+import {maybeTaughtAt} from '../../maybeTaught';
+import {pieceRuns} from '../../pieceRuns';
 import {pressureDefinedAt} from './pressureDefined';
-import priceSource from '../PriceChart/PriceChart.tsx?sample';
-import axesSource from '../Axes/Axes.tsx?sample';
-import axisExtentSource from '../Axes/axisExtent.ts?sample';
-import chartAxesContextSource from '../Axes/chartAxesContext.ts?sample';
-import useChartAxesSource from '../Axes/useChartAxes.ts?sample';
-import axesCss from '../Axes/Axes.css?sample';
+import priceSource from '../../PriceChart/PriceChart.tsx?sample';
+import axesSource from '../../Axes/Axes.tsx?sample';
+import axisExtentSource from '../../Axes/axisExtent.ts?sample';
+import chartAxesContextSource from '../../Axes/chartAxesContext.ts?sample';
+import useChartAxesSource from '../../Axes/useChartAxes.ts?sample';
+import axesCss from '../../Axes/Axes.css?sample';
 
 const axesHeadingId = 'label-the-prices-and-the-time';
 

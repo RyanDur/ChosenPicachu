@@ -1,6 +1,6 @@
 import {unions} from '@components/unions';
-import {chartKinds} from '../chartKinds';
-import {LeftOut} from '../desk';
+import {chartKinds} from '../../chartKinds';
+import {LeftOut} from '../../desk';
 
 const sentenceOf = (omission: LeftOut): string => unions.caseOf(omission, {
   unknown: ({entry}): string => `“${entry}” isn’t a chart.`,
