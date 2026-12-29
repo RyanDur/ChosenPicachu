@@ -59,7 +59,9 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   const inset = 6;
 
   const tokens = ['reset', 'colors', 'spacing', 'timing'] as const;
-  const vocabulary = ['button', 'typography', 'surface', 'drawing', 'placement', 'glide', 'tabs', 'loading', 'quotation', 'chess'] as const;
+  const vocabulary = [
+    'button', 'typography', 'surface', 'drawing', 'placement', 'glide', 'tabs', 'loading', 'quotation', 'sample', 'chess'
+  ] as const;
   const parts = ['DraggableColumn.tsx', 'Headers.tsx', 'SortMenu.tsx', 'Row.tsx'] as const;
   const ownSheets = ['Table.css', 'Header.css'] as const;
 
@@ -77,10 +79,10 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
     const words: Column = {x: x + 18, y: y + 162, width: 174, kind: 'outline'};
     return {
       boxes: [
-        {label: 'src/styles', kind: 'outline', x, y, width: 210, height: 408},
+        {label: 'src/styles', kind: 'outline', x, y, width: 210, height: 432},
         {label: 'the reset and the tokens', kind: 'outline', x: x + 9, y: y + 24, width: 192, height: 114},
         ...column(tokens, {x: x + 18, y: y + 42, width: 174, kind: 'outline'}),
-        {label: 'the vocabulary, by concern', kind: 'outline', x: x + 9, y: y + 144, width: 192, height: 258},
+        {label: 'the vocabulary, by concern', kind: 'outline', x: x + 9, y: y + 144, width: 192, height: 282},
         ...column(vocabulary, words)
       ],
       surface: rowOf(vocabulary, 'surface', words)
@@ -94,7 +96,7 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
       : {x: x + 12, y: y + 138, width: 126, kind: 'sheet'};
     return {
       boxes: [
-        {label: 'DragSortableTable', kind: 'outline', x, y, width: besideEachOther ? 288 : 222, height: besideEachOther ? 138 : 408},
+        {label: 'DragSortableTable', kind: 'outline', x, y, width: besideEachOther ? 288 : 222, height: besideEachOther ? 138 : 432},
         ...column(parts, files),
         ...column(ownSheets, sheets)
       ],
@@ -114,11 +116,11 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
     from: rightMiddle(styles.surface), to: leftMiddle(wideComponent.sortMenu),
     word: {x: 218, y: 204}
   };
-  const stackedComponent = component(6, 426, true);
+  const stackedComponent = component(6, 450, true);
   const stacked: Box[] = [...styles.boxes, ...stackedComponent.boxes];
   const stackedWears: Wears = {
     from: rightMiddle(styles.surface), to: topMiddle(stackedComponent.sortMenu),
-    word: {x: 132, y: 415}
+    word: {x: 132, y: 439}
   };
 
   const drawnBox = (box: Box): string =>

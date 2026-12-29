@@ -5,7 +5,6 @@ import {Line} from './sample';
 import {InkedLines} from './InkedLines';
 import {fileNames} from './fileNames';
 import {writtenForThisPage} from './writtenForThisPage';
-import '../Snippet.css';
 
 type Props = {
   label: Label;

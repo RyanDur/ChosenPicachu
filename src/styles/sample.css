@@ -13,27 +13,6 @@
     margin-block-start: calc(var(--base) - var(--padding-block));
     margin-inline: var(--base) calc(var(--base-x-1_5) - var(--padding-inline));
   }
-
-  .line {
-    --hanging: 2ch;
-
-    display: block;
-    white-space: pre-wrap;
-    padding-inline-start: var(--hanging);
-    text-indent: calc(-1 * var(--hanging));
-  }
-
-  .indent {
-    white-space: pre;
-
-    @container snippet (width < 20rem) {
-      display: inline-block;
-      max-inline-size: 50%;
-      overflow: clip;
-      vertical-align: top;
-      text-indent: 0;
-    }
-  }
 }
 
 .sample {
@@ -47,4 +26,11 @@
     justify-items: start;
     overflow-wrap: anywhere;
   }
+}
+
+.number-mark {
+  display: inline-block;
+  margin-inline-start: var(--base);
+  padding-inline: var(--base-x-0_75);
+  text-indent: 0;
 }
