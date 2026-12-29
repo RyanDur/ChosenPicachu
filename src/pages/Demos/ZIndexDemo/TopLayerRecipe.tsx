@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {
-  carve, Codes, lines, Mdn, Snippet, Step, StepHeading, Story, Words
+  carve, StepCode, lines, Mdn, Snippet, Step, StepHeading, Story, StepWords
 } from '../Recipe';
 import {PartLink} from './PartLink';
 import {PartTermLink} from './PartTermLink';
@@ -26,7 +26,7 @@ export const TopLayerRecipe: FC = () => <Story titleId="news-top-story"
   <ol className="steps" aria-label="the steps">
     <Step className="shadow-badge-before">
       <StepHeading title="Make the panel a popover"/>
-      <Words>
+      <StepWords>
         <p className="step-want paragraph quietly-said">A bigger number does not get the banner out of a stacking
           context. The banner has to sit above every context on the page, in the top layer.</p>
         <p className="step-says paragraph">The panel is a section written once, at the root of the site. Its role
@@ -38,17 +38,17 @@ export const TopLayerRecipe: FC = () => <Story titleId="news-top-story"
           page take no clicks, the banner included. So while a modal is open, the panel is hidden, and it shows again
           when the dialog closes. <code className="monospaced">:modal</code> matches a dialog shown as a modal,
           and <code className="monospaced">:root:has(:modal)</code> matches the page while it holds one.</p>
-      </Words>
-      <Codes>
+      </StepWords>
+      <StepCode>
         <Snippet label="HTML" lines={[
           ...carve.markup(bannersSource, '<section id="banners"', '</section>')
         ]}/>
         <Snippet label="CSS" lines={carve.unit(bannersCss, ':root:has(:modal) .banners {')}/>
-      </Codes>
+      </StepCode>
     </Step>
     <Step className="shadow-badge-before">
       <StepHeading title="Show it when there is news"/>
-      <Words>
+      <StepWords>
         <p className="step-want paragraph quietly-said">The panel should be there when news arrives, and gone when
           the last of it is dismissed.</p>
         <p className="step-says paragraph">The site keeps its banners in
@@ -63,18 +63,18 @@ export const TopLayerRecipe: FC = () => <Story titleId="news-top-story"
         <p className="step-says paragraph"><code className="monospaced">has</code> comes from sand, a small library of
           helpers the site uses for values that may be missing. Given the list of banners, it answers whether the list
           holds any.</p>
-      </Words>
-      <Codes>
+      </StepWords>
+      <StepCode>
         <Snippet label="TS" lines={[
           ...carve.unit(providerSource, 'export const BannerProvider'), lines.blank,
           ...carve.unit(bannersSource, 'const raisedOverThePage'), lines.blank,
           ...carve.between(bannersSource, 'return has(banners)', "className={classes.of('banners unfilled top center'")
         ]}/>
-      </Codes>
+      </StepCode>
     </Step>
     <Step className="shadow-badge-before">
       <StepHeading title="Place the panel with two class names"/>
-      <Words>
+      <StepWords>
         <p className="step-want paragraph quietly-said">The panel at the top of the window, centered, with no
           arithmetic: auto margins put it there.</p>
         <p className="step-says paragraph">The browser’s own rule for a popover gives it a fixed position, inset: 0 and
@@ -90,8 +90,8 @@ export const TopLayerRecipe: FC = () => <Story titleId="news-top-story"
         <p className="step-says paragraph">The sample is the component’s line: it writes the two class names, top and
           center, itself. The class unfilled clears the background the browser gives a popover. overflow: visible undoes
           the popover’s own overflow: auto, so a banner can slide in from past the panel’s edge.</p>
-      </Words>
-      <Codes>
+      </StepWords>
+      <StepCode>
         <Snippet label="HTML"
           lines={carve.between(bannersSource, '<section id="banners"', "className={classes.of('banners unfilled top center'")}/>
         <Snippet label="CSS" lines={[
@@ -109,11 +109,11 @@ export const TopLayerRecipe: FC = () => <Story titleId="news-top-story"
           ...carve.unit(bannersCss, '.top {'), lines.blank,
           ...carve.unit(placementCss, '.center {')
         ]}/>
-      </Codes>
+      </StepCode>
     </Step>
     <Step className="shadow-badge-before">
       <StepHeading title="Style each banner"/>
-      <Words>
+      <StepWords>
         <p className="step-want paragraph quietly-said">A banner is read at a glance, by someone busy with something
           else.</p>
         <p className="step-says paragraph">Each message sits in a paragraph with the class news. Its look comes from
@@ -122,8 +122,8 @@ export const TopLayerRecipe: FC = () => <Story titleId="news-top-story"
           of fixed size that does not shrink when the message is long. Its look is shared classes too: borderless and
           unfilled take off the browser’s own button border and ground, glyph-icon sets the × at the size the site’s
           icons are drawn, and muted-ink grays it.</p>
-      </Words>
-      <Codes>
+      </StepWords>
+      <StepCode>
         <Snippet label="CSS" lines={[
           ...carve.unit(bannersCss, '.news {'), lines.blank,
           ...carve.unit(surfaceCss, '.field {'), lines.blank,
@@ -137,7 +137,7 @@ export const TopLayerRecipe: FC = () => <Story titleId="news-top-story"
           ...carve.unit(typographyCss, '.glyph-icon {'), lines.blank,
           ...carve.unit(surfaceCss, '.muted-ink {')
         ]}/>
-      </Codes>
+      </StepCode>
     </Step>
   </ol>
 </Story>;

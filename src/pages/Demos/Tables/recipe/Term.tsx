@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, ReactNode} from 'react';
-import {Defined} from '@pages/Demos/Recipe';
+import {DefinedTerm} from '@pages/Demos/Recipe';
 
 export type Word =
   | 'store' | 'slice' | 'action' | 'reducer' | 'read' | 'middleware'
@@ -18,4 +18,4 @@ const definitions: Record<Word, ReactNode> = {
 };
 
 export const Term: FC<PropsWithChildren<{word: Word}>> = ({word, children}) =>
-  <Defined term={word} definition={definitions[word]}>{children ?? word}</Defined>;
+  <DefinedTerm term={word} definition={definitions[word]}>{children ?? word}</DefinedTerm>;

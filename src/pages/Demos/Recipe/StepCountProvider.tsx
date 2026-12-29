@@ -10,5 +10,5 @@ const stepsIn = (children: ReactNode): number =>
     return count;
   }, 0);
 
-export const CountedSteps: FC<PropsWithChildren> = ({children}) =>
+export const StepCountProvider: FC<PropsWithChildren> = ({children}) =>
   <StepCount value={stepsIn(children)}>{children}</StepCount>;

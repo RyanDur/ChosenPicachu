@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
-import {CountedSteps} from './CountedSteps';
+import {StepCountProvider} from './StepCountProvider';
 import {StepTally} from './StepTally';
 import '../Recipe.css';
 
@@ -8,7 +8,7 @@ type Told = PropsWithChildren<{titleId: string; can: string; soThat: string}>;
 export const Story: FC<Told> = ({titleId, can, soThat, children}) =>
   <li tabIndex={-1}>
     <details className="arc" aria-labelledby={titleId}>
-      <CountedSteps>
+      <StepCountProvider>
         <summary className="fold-bar sub-title-glyph-before">
           <hgroup className="story raised-card">
             <h3 className="can paragraph bold pretty-wrapped" id={titleId}>{can}</h3>
@@ -17,6 +17,6 @@ export const Story: FC<Told> = ({titleId, can, soThat, children}) =>
           </hgroup>
         </summary>
         {children}
-      </CountedSteps>
+      </StepCountProvider>
     </details>
   </li>;

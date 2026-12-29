@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Arrow, Diagram, Part} from '../../Recipe/Drawing';
+import {Arrow, Diagram, LabeledBox} from '../../Recipe/Drawing';
 import {useControls} from '../../Controls';
 import {foldInput} from '../foldInput';
 
@@ -10,14 +10,14 @@ export const DetailsComparisonDiagram: FC = () => {
     <text className="drawn-caption" x={80} y={14} textAnchor="middle">natively</text>
     <rect className="drawn-native" x={10} y={22} width={140} height={116}/>
     <text className="drawn-caption" x={80} y={38} textAnchor="middle">details</text>
-    <Part className="drawn-piece" x={22} y={46} width={116} height={26} name="summary"/>
-    <Part className="drawn-piece" x={22} y={80} width={116} height={46} name="content"/>
+    <LabeledBox className="drawn-piece" x={22} y={46} width={116} height={26} name="summary"/>
+    <LabeledBox className="drawn-piece" x={22} y={80} width={116} height={46} name="content"/>
     <text className="drawn-caption" x={240} y={14} textAnchor="middle">by trick</text>
     <rect className="drawn-clip" x={170} y={22} width={140} height={116}/>
     <text className="drawn-caption" x={240} y={38} textAnchor="middle">li</text>
-    <Part className="drawn-piece" x={182} y={46} width={40} height={26} name="input"/>
-    <Part className="drawn-piece" x={242} y={46} width={56} height={26} name="label"/>
-    <Part className="drawn-piece" x={182} y={80} width={116} height={46} name="p"/>
+    <LabeledBox className="drawn-piece" x={182} y={46} width={40} height={26} name="input"/>
+    <LabeledBox className="drawn-piece" x={242} y={46} width={56} height={26} name="label"/>
+    <LabeledBox className="drawn-piece" x={182} y={80} width={116} height={46} name="p"/>
     <Arrow through={[{x: 242, y: 59}, {x: 224, y: 59}]}/>
   </Diagram>;
 };
