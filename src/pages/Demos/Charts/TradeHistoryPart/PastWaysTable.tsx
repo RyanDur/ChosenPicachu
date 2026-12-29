@@ -1,13 +1,9 @@
-import {classes} from '@components';
 import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {RequestWritten} from '../../ReaderSettings';
-import {WaysTable} from '../WaysTable';
-import {wayHeads} from '../wayHeads';
+import {Way, WaysTable} from '../WaysTable';
 
-type Way = {written: RequestWritten; way: string; gives: string; expect: string};
-
-const pastWays: readonly Way[] = [{
+const pastWays: readonly Way<RequestWritten>[] = [{
   written: 'async-result',
   way: 'With AsyncResult',
   gives: 'The request and its four checks read top to bottom as one chain. A failure carries its reason past every ' +
@@ -22,16 +18,5 @@ const pastWays: readonly Way[] = [{
     'stop from a refusal.'
 }];
 
-export const PastWaysTable: FC = () => {
-  const {requestWritten} = useControls();
-  return <WaysTable>
-    {pastWays.map(({written, way, gives, expect}) => {
-      const isChosen = written === requestWritten;
-      return <tr key={written} className={classes.of('way muted-rule-above', isChosen && 'field')} aria-current={isChosen || undefined}>
-        <th scope="row" className={classes.of('way-cell paragraph bold', isChosen && 'muted-bar-beside')}>{way}</th>
-        <td className="way-cell way-told paragraph caption-before uppercase-before" data-head={wayHeads.gives}>{gives}</td>
-        <td className="way-cell way-told paragraph caption-before uppercase-before" data-head={wayHeads.expect}>{expect}</td>
-      </tr>;
-    })}
-  </WaysTable>;
-};
+export const PastWaysTable: FC = () =>
+  <WaysTable ways={pastWays} chosen={useControls().requestWritten}/>;

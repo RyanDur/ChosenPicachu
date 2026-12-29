@@ -1,13 +1,9 @@
-import {classes} from '@components';
 import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {ChecksWritten} from '../../ReaderSettings';
-import {WaysTable} from '../WaysTable';
-import {wayHeads} from '../wayHeads';
+import {Way, WaysTable} from '../WaysTable';
 
-type Way = {written: ChecksWritten; way: string; gives: string; expect: string};
-
-const socketWays: readonly Way[] = [{
+const socketWays: readonly Way<ChecksWritten>[] = [{
   written: 'maybe',
   way: 'With Maybe',
   gives: 'The checks read top to bottom as one chain. The first starts the Maybe, and each check after it reaches the ' +
@@ -23,16 +19,5 @@ const socketWays: readonly Way[] = [{
     'the connection opens or closes.'
 }];
 
-export const SocketWaysTable: FC = () => {
-  const {checksWritten} = useControls();
-  return <WaysTable>
-    {socketWays.map(({written, way, gives, expect}) => {
-      const isChosen = written === checksWritten;
-      return <tr key={written} className={classes.of('way muted-rule-above', isChosen && 'field')} aria-current={isChosen || undefined}>
-        <th scope="row" className={classes.of('way-cell paragraph bold', isChosen && 'muted-bar-beside')}>{way}</th>
-        <td className="way-cell way-told paragraph caption-before uppercase-before" data-head={wayHeads.gives}>{gives}</td>
-        <td className="way-cell way-told paragraph caption-before uppercase-before" data-head={wayHeads.expect}>{expect}</td>
-      </tr>;
-    })}
-  </WaysTable>;
-};
+export const SocketWaysTable: FC = () =>
+  <WaysTable ways={socketWays} chosen={useControls().checksWritten}/>;
