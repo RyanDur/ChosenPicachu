@@ -6,7 +6,6 @@ import {assertionPatience} from './patience';
 export const siteFrame = (page: Page) => {
   const nav = page.getByRole('navigation', {name: 'site', includeHidden: true});
   const title = page.getByRole('heading', {level: 1});
-  const rail = page.getByRole('region', {name: 'pages and feedback', exact: true});
   const railLink = (name: string) => nav.getByRole('link', {name, exact: true});
   const menu = page.getByRole('button', {name: 'Menu', exact: true});
   const feedbackDialog = page.getByRole('dialog', {name: 'Feedback', includeHidden: true});
@@ -18,14 +17,6 @@ export const siteFrame = (page: Page) => {
     railLink,
     pageLinks: nav.getByRole('link'),
     linkInTheClosedMenu: (name: string): Locator => nav.getByRole('link', {name, exact: true, includeHidden: true}),
-    navInTheRail: rail.getByRole('navigation', {name: 'site', exact: true}),
-    feedbackInTheRail: rail.getByRole('button', {name: 'Feedback', exact: true}),
-    menuInTheRail: rail.getByRole('button', {name: 'Menu', exact: true}),
-    opensInANewTab: async (name: string): Promise<Page> => {
-      const opened = page.context().waitForEvent('page');
-      await railLink(name).click({modifiers: ['ControlOrMeta']});
-      return opened;
-    },
     readyPart: (role: Parameters<Page['getByRole']>[0]): Locator => page.getByRole(role).first(),
     home: nav.getByRole('link', {name: 'Home', exact: true}),
     menu,

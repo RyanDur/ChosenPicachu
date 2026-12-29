@@ -1,6 +1,5 @@
 import {boxOf} from './box';
 import type {Locator, Page} from '@playwright/test';
-import {pillSwitch} from './pillSwitch';
 import {siteFrame} from './siteFrame';
 
 type BuildName = 'the fold measured by script' | 'the measured checkbox build' | 'the measured radio build' | 'the checkbox build' | 'the radio build' | 'the inclusive details build' | 'the details build';
@@ -152,11 +151,6 @@ const tab = (page: Page) => {
   };
 };
 
-const firstRememberedFold = (page: Page): Locator =>
-  page.getByRole('region', {name: /and a known height$/}).getByRole('radio').first();
-
-const rememberedFoldLabels = (page: Page): Promise<string[]> => pillSwitch(page, 'folds').names();
-
 const textBelow = async (around: Locator, inside: Locator): Promise<number> => {
   const [outer, inner] = await Promise.all([boxOf(around), boxOf(inside)]);
   return inner.y + inner.height - outer.y - outer.height;
@@ -168,7 +162,5 @@ export const accordions = {
   textOf: (fold: Locator): Locator => fold.getByRole('region'),
   boxOn: (fold: Locator): Locator => fold.getByRole('checkbox'),
   tab,
-  firstRememberedFold,
-  rememberedFoldLabels,
   textBelow
 };

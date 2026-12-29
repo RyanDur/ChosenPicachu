@@ -55,6 +55,18 @@ describe('a box remembers the fold, on its own page', () => {
     expect(accordionsTab.exhibitsIn(part)).toEqual(['Accordion using a radio group and a known height']);
   });
 
+  test('should name its folds as it did before, for a reader who has been to the charts and back', async () => {
+    render(<TestApp at={demosAt(remembers)}/>);
+    const names = accordionsTab.foldNamesIn(await explanation.part(title));
+    await demoTabs.open('Charts');
+    await demoTabs.arrivedOn('Charts');
+
+    await demoTabs.open('Accordions');
+    await accordionsTab.openPart(title);
+
+    expect(accordionsTab.foldNamesIn(await explanation.part(title))).toEqual(names);
+  });
+
   test('should lead back to part one on the tab and on to part three’s page, by number and title, with the fold choices carried', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=inclusive&demos-fold-motion=drawer')}/>);
 

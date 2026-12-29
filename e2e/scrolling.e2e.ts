@@ -10,9 +10,7 @@ const topOf = async (part: Locator): Promise<number> => (await boxOf(part)).y;
 const risesAbove = async (part: Locator, mark: number): Promise<void> =>
   expect(async () => expect(await topOf(part)).toBeLessThan(mark)).toPass({timeout: assertionPatience});
 
-test('going back shows the link the reader left from', {
-  tag: '@desktop'
-}, async ({page}) => {
+test('a followed link lands at the top of the next page, and going back shows the link the reader left from', {tag: '@desktop'}, async ({page}) => {
   await page.goto('record/');
   const away = recordPage(page).linkToTheDemos;
   await away.scrollIntoViewIfNeeded();
@@ -20,8 +18,9 @@ test('going back shows the link the reader left from', {
 
   await away.click();
   await expect(demosPage(page).tabs).toBeVisible();
-  await page.goBack();
+  await expect.poll(() => scrolling.documentY(page)).toBe(0);
 
+  await page.goBack();
   await expect(recordPage(page).linkToTheDemos).toBeInViewport();
 });
 
@@ -85,34 +84,22 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
 });
 
 // WebKit cuts the scroll while the size container is laid out short, so its readers lose their place
-test.describe('a chess player signed in, in a window too short for either tab', {tag: '@desktop'}, () => {
-  test.beforeEach(async ({page, context}) => {
-    await page.setViewportSize({width: 390, height: 600});
-    await standInLichess.answersFor(context, 'Ryan_D');
-    await standInFriends.follows(context, standInFriends.manyOf(23));
-    await friendsTab.opensSignedIn(page);
-    await expect(friendsTab.list(page)).toBeVisible();
-  });
+test('a chess player signed in, in a window too short for either tab, keeps their place on the page from Friends to Games and back', {tag: '@desktop'}, async ({page, context}) => {
+  await page.setViewportSize({width: 390, height: 600});
+  await standInLichess.answersFor(context, 'Ryan_D');
+  await standInFriends.follows(context, standInFriends.manyOf(23));
+  await friendsTab.opensSignedIn(page);
+  await expect(friendsTab.list(page)).toBeVisible();
+  const downFriends = await wheel.documentDown(page, 100);
+  expect(downFriends).toBeGreaterThan(0);
 
-  test('keeps their place on the page when they press Games partway down Friends', async ({page}) => {
-    const where = await wheel.documentDown(page, 100);
-    expect(where).toBeGreaterThan(0);
+  await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Games'));
+  await expect(chessDashboard.newGame(page)).toBeAttached();
+  expect(await scrolling.documentAtRest(page)).toBe(downFriends);
 
-    await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Games'));
-
-    await expect(chessDashboard.newGame(page)).toBeAttached();
-    expect(await scrolling.documentAtRest(page)).toBe(where);
-  });
-
-  test('keeps their place on the page when they press Friends partway down Games', async ({page}) => {
-    await friendsTab.tab(page, 'Games').click();
-    await expect(chessDashboard.newGame(page)).toBeAttached();
-    const where = await wheel.documentDown(page, 100);
-    expect(where).toBeGreaterThan(0);
-
-    await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Friends'));
-
-    await expect(friendsTab.list(page)).toBeAttached();
-    expect(await scrolling.documentAtRest(page)).toBe(where);
-  });
+  const downGames = await wheel.documentDown(page, 50);
+  expect(downGames).toBeGreaterThan(downFriends);
+  await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Friends'));
+  await expect(friendsTab.list(page)).toBeAttached();
+  expect(await scrolling.documentAtRest(page)).toBe(downGames);
 });

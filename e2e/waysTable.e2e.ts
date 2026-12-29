@@ -15,7 +15,7 @@ test('a reader of Open a socket in a narrow window finds each way’s sentences 
     .toBeGreaterThanOrEqual(await table.nameEnds('With TypeScript alone'));
 });
 
-test('a reader of Join the past in a narrow window finds each way’s sentences under its name', async ({page}) => {
+test('a reader of Join the past in a narrow window finds each way’s sentences under its name, and nothing to scroll to sideways', async ({page}) => {
   const table = waysTable(page);
   await page.setViewportSize(narrowWindow);
   await page.goto('demos/charts/join-the-past/');
@@ -24,12 +24,5 @@ test('a reader of Join the past in a narrow window finds each way’s sentences 
   expect(await table.sentencesStart('With AsyncResult')).toBeGreaterThanOrEqual(await table.nameEnds('With AsyncResult'));
   expect(await table.sentencesStart('With TypeScript alone'))
     .toBeGreaterThanOrEqual(await table.nameEnds('With TypeScript alone'));
-});
-
-test('a reader of Join the past in a narrow window has nothing to scroll to sideways', async ({page}) => {
-  await page.setViewportSize(narrowWindow);
-  await page.goto('demos/charts/join-the-past/');
-  await siteFrame(page).hydrated();
-
   expect(await scrolling.leftBeside(page)).toBe(0);
 });

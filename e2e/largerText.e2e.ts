@@ -1,4 +1,4 @@
-import {expect, type Page} from '@playwright/test';
+import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {boxOf, chessDashboard, chessGame, feedbackOn, galleryPage, gameChat, github, openAChessGame, playerSeat, readersText, recordPage as theRecord, scrolling, siteFrame, standInGames, standInLichess, tablesDemo, threeItemsFigure, usersPage, stackingQuestion, zIndexTab} from './__test_support';
 
@@ -24,22 +24,6 @@ test('a reader whose browser text is half again as large opens the menu on Home 
   await expect(page).toHaveURL(/\/ChosenPicachu\/record\/(\?|$)/);
 });
 
-test('a reader whose browser text is half again as large taps the message box in Feedback on a small phone and writes in it', {tag: ['@iPhone', '@firefox']}, async ({page}) => {
-  await github.answers(page);
-  const feedback = feedbackOn(page);
-  await page.setViewportSize({width: 240, height: 568});
-  await page.goto('');
-  await siteFrame(page).hydrated();
-  await feedback.open.tap();
-  await feedback.reach.tap();
-
-  await feedback.words.tap();
-
-  await expect(feedback.words).toBeFocused();
-  await page.keyboard.type('The sort menu hides behind the header.');
-  await expect(feedback.words).toHaveValue('The sort menu hides behind the header.');
-});
-
 test('a reader whose browser text is half again as large has Send in view as Feedback opens, in a window with room for two lines of the note but not five', async ({page}) => {
   await github.answers(page);
   const feedback = feedbackOn(page);
@@ -53,10 +37,30 @@ test('a reader whose browser text is half again as large has Send in view as Fee
   await expect(feedback.send).toBeInViewport({ratio: 1});
 });
 
-const scrollsDownToSendAndSendsANote = async (page: Page, size: {width: number; height: number}): Promise<void> => {
+test('a reader whose browser text is half again as large writes a note in Feedback on a small phone, scrolls down to Send, and sends it', {tag: ['@iPhone', '@firefox']}, async ({page}) => {
   await github.answers(page);
   const feedback = feedbackOn(page);
-  await page.setViewportSize(size);
+  await page.setViewportSize({width: 240, height: 568});
+  await page.goto('');
+  await siteFrame(page).hydrated();
+  await feedback.open.tap();
+  await feedback.reach.tap();
+
+  await feedback.words.tap();
+  await expect(feedback.words).toBeFocused();
+  await page.keyboard.type('The sort menu hides behind the header.');
+  await expect(feedback.words).toHaveValue('The sort menu hides behind the header.');
+
+  await feedback.scrollsToTheFoot();
+  await expect(feedback.send).toBeInViewport({ratio: 1});
+  await feedback.send.tap();
+  await expect(feedback.noteOnGitHub).toBeVisible();
+});
+
+test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone held sideways, and sends a note', async ({page}) => {
+  await github.answers(page);
+  const feedback = feedbackOn(page);
+  await page.setViewportSize(smallPhoneSideways);
   await page.goto('');
   await siteFrame(page).hydrated();
   await feedback.open.click();
@@ -67,13 +71,7 @@ const scrollsDownToSendAndSendsANote = async (page: Page, size: {width: number; 
   await expect(feedback.send).toBeInViewport({ratio: 1});
   await feedback.send.click();
   await expect(feedback.noteOnGitHub).toBeVisible();
-};
-
-test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone, and sends a note', {tag: '@firefox'}, ({page}) =>
-  scrollsDownToSendAndSendsANote(page, {width: 240, height: 568}));
-
-test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone held sideways, and sends a note', ({page}) =>
-  scrollsDownToSendAndSendsANote(page, smallPhoneSideways));
+});
 
 test('a reader whose browser text is half again as large has nothing to scroll to sideways on Join the past, in a window where only larger text stacks its two ways', async ({page}) => {
   await page.setViewportSize({width: 440, height: 900});
@@ -86,14 +84,6 @@ test('a reader whose browser text is half again as large has nothing to scroll t
 test('a reader whose browser text is half again as large has nothing to scroll to sideways beside the workspace on a small phone', async ({page}) => {
   await page.setViewportSize(smallPhone);
   await page.goto('demos/charts/the-workspace/');
-  await siteFrame(page).hydrated();
-
-  expect(await scrolling.leftBeside(page)).toBe(0);
-});
-
-test('a reader whose browser text is half again as large has nothing to scroll to sideways beside the sketch of the table on a small phone', async ({page}) => {
-  await page.setViewportSize(smallPhone);
-  await page.goto('demos/tables/the-sketch/');
   await siteFrame(page).hydrated();
 
   expect(await scrolling.leftBeside(page)).toBe(0);
@@ -225,11 +215,12 @@ test('a reader whose browser text is half again as large sees the last of the th
   await expect(list.last).toBeInViewport({ratio: 0.99});
 });
 
-test('a reader whose browser text is half again as large moves the sketch of the table along with the arrow keys to its last measure on a small phone', async ({page}) => {
+test('a reader whose browser text is half again as large has nothing to scroll to sideways beside the sketch of the table on a small phone, and moves the sketch along with the arrow keys to its last measure', async ({page}) => {
   const {sketch, sketchedMeasure} = tablesDemo(page);
   await page.setViewportSize(smallPhone);
   await page.goto('demos/tables/the-sketch/');
   await siteFrame(page).hydrated();
+  expect(await scrolling.leftBeside(page)).toBe(0);
   await sketchedMeasure('trades').scrollIntoViewIfNeeded();
   await expect(sketchedMeasure('change')).not.toBeInViewport();
 

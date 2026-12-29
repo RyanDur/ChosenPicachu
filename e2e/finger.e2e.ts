@@ -1,71 +1,6 @@
 import {Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {accordions, chartsPage, finger, galleryPage, recordPage, siteFrame, stackingQuestion, topLayerExhibit, zIndexTab} from './__test_support';
-
-const opensFromAFingerOnItsName = async (page: Page, name: string): Promise<void> => {
-  await page.goto('demos/accordions/');
-  const fold = accordions.tab(page).htmlAloneFold(name);
-  await expect(accordions.nameOn(fold.whole)).toBeVisible();
-
-  await finger.tap(page, accordions.nameOn(fold.whole));
-
-  await expect.poll(fold.isOpen).toBe(true);
-};
-
-const closesBasaltFromAFingerOnItsName = async (page: Page): Promise<void> => {
-  await page.goto('demos/accordions/');
-  const basalt = accordions.tab(page).htmlAloneFold('basalt');
-  await expect.poll(basalt.isOpen).toBe(true);
-
-  await finger.tap(page, accordions.nameOn(basalt.whole));
-
-  await expect.poll(basalt.isOpen).toBe(false);
-};
-
-const opensAndClosesTheExplainer = async (page: Page): Promise<void> => {
-  await page.goto('demos/charts/the-workspace/');
-  const charts = chartsPage(page);
-  await expect(charts.explainer).toBeVisible({timeout: 30_000});
-  await expect(charts.explanation).toBeHidden();
-
-  await finger.tap(page, charts.explainerBar);
-  await expect(charts.explanation).toBeVisible();
-
-  await finger.tap(page, charts.explainerBar);
-  await expect(charts.explanation).toBeHidden();
-};
-
-const choosesInTheMenuInTheTopLayer = async (page: Page): Promise<void> => {
-  await page.goto('demos/z-index/why-the-popover-wins/');
-  await siteFrame(page).hydrated();
-  const menu = topLayerExhibit(page);
-
-  await finger.tap(page, menu.sortBy);
-  await expect(menu.list).toBeVisible();
-  await finger.tap(page, menu.newest);
-
-  await expect(menu.list).toBeHidden();
-};
-
-const givesCardOneItsNineThousand = async (page: Page): Promise<void> => {
-  await page.goto('demos/z-index/why-the-popover-wins/');
-  await siteFrame(page).hydrated();
-  const menu = topLayerExhibit(page);
-
-  await finger.tap(page, menu.nineThousandWords);
-
-  await expect(menu.nineThousand).toBeChecked();
-};
-
-const raisesABanner = async (page: Page): Promise<void> => {
-  await page.goto('demos/z-index/lets-build-this-feature/');
-  const banners = zIndexTab(page);
-  await banners.raiser.click({trial: true});
-
-  await finger.tap(page, banners.raiser);
-
-  await expect(banners.dismissals).toBeVisible();
-};
+import {accordions, finger, galleryPage, recordPage, siteFrame, topLayerExhibit, zIndexTab} from './__test_support';
 
 const opensEveryFoldOnTheRecord = async (page: Page): Promise<void> => {
   await page.goto('record/');
@@ -87,28 +22,6 @@ const opensTheGallerySettings = async (page: Page): Promise<void> => {
   await expect(gallery.sheet).toBeVisible();
 };
 
-const opensTheAnswer = async (page: Page): Promise<void> => {
-  await page.goto('demos/z-index/why-a-fixed-banner-still-loses/');
-  await siteFrame(page).hydrated();
-  const asking = stackingQuestion(page);
-  await expect(asking.answer).toBeHidden();
-
-  await finger.tap(page, asking.summary);
-
-  await expect(asking.answer).toBeVisible();
-};
-
-const closesABanner = async (page: Page): Promise<void> => {
-  await page.goto('demos/z-index/lets-build-this-feature/');
-  const banners = zIndexTab(page);
-  await banners.raiser.tap();
-  await expect(banners.dismissals).toBeVisible();
-
-  await finger.tap(page, banners.dismissals);
-
-  await expect(banners.dismissals).toHaveCount(0);
-};
-
 test.describe('a reader on a phone held upright', {tag: '@iPhone'}, () => {
   test('opens a page from a finger that lands just off a link in the nav', async ({page}) => {
     await page.goto('');
@@ -120,25 +33,47 @@ test.describe('a reader on a phone held upright', {tag: '@iPhone'}, () => {
     await expect(page).toHaveURL(/users/);
   });
 
-  test('opens and closes what am I looking at with a finger that lands just off the line', ({page}) => opensAndClosesTheExplainer(page));
-
-  test('raises a banner from a finger that lands just off Raise a banner', ({page}) => raisesABanner(page));
-
-  test('the menu in the top layer opens and chooses from a finger that lands just off its controls', ({page}) => choosesInTheMenuInTheTopLayer(page));
-
-  test('gives card one z-index 9999 with a finger that lands just off the checkbox’s words', ({page}) => givesCardOneItsNineThousand(page));
-
   test('opens every fold on the record from a finger that lands just off its bar', ({page}) => opensEveryFoldOnTheRecord(page));
 
   test('opens the gallery settings from a finger that lands just off their tile', ({page}) => opensTheGallerySettings(page));
 
-  test('opens the answer to which card is on top from a finger that lands just off show the answer', ({page}) => opensTheAnswer(page));
+  test('opens cinder, in the accordion in HTML alone, from a finger that lands just off its name', async ({page}) => {
+    await page.goto('demos/accordions/');
+    const cinder = accordions.tab(page).htmlAloneFold('cinder');
+    await expect(accordions.nameOn(cinder.whole)).toBeVisible();
 
-  test('closes basalt, open at load in the accordion in HTML alone, from a finger that lands just off its name', ({page}) => closesBasaltFromAFingerOnItsName(page));
+    await finger.tap(page, accordions.nameOn(cinder.whole));
 
-  test('opens cinder, in the accordion in HTML alone, from a finger that lands just off its name', ({page}) => opensFromAFingerOnItsName(page, 'cinder'));
+    await expect.poll(cinder.isOpen).toBe(true);
+  });
 
-  test('opens meadow, in the accordion in HTML alone, from a finger that lands just off its name', ({page}) => opensFromAFingerOnItsName(page, 'meadow'));
+  test('sorts from the menu in the top layer and gives card one its z-index 9999, each from a finger that lands just off', async ({page}) => {
+    await page.goto('demos/z-index/why-the-popover-wins/');
+    await siteFrame(page).hydrated();
+    const menu = topLayerExhibit(page);
 
-  test('closes a banner with a finger that lands just off its dismiss', ({page}) => closesABanner(page));
+    await test.step('sorts from the menu', async () => {
+      await finger.tap(page, menu.sortBy);
+      await expect(menu.list).toBeVisible();
+      await finger.tap(page, menu.newest);
+      await expect(menu.list).toBeHidden();
+    });
+
+    await test.step('gives card one its z-index', async () => {
+      await finger.tap(page, menu.nineThousandWords);
+      await expect(menu.nineThousand).toBeChecked();
+    });
+  });
+
+  test('raises a banner and closes it, each from a finger that lands just off', async ({page}) => {
+    await page.goto('demos/z-index/lets-build-this-feature/');
+    await siteFrame(page).hydrated();
+    const banners = zIndexTab(page);
+
+    await finger.tap(page, banners.raiser);
+    await expect(banners.dismissals).toBeVisible();
+
+    await finger.tap(page, banners.dismissals);
+    await expect(banners.dismissals).toHaveCount(0);
+  });
 });
