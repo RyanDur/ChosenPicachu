@@ -110,6 +110,7 @@ describe('keeping a chess game', () => {
     openAChessGame();
     await chessGame.whitePlays();
     await chessGame.followFromTheMenu('Back to the dashboard');
+    await waitFor(() => expect(chessDashboard.playHeading()).toHaveFocus());
 
     await chessDashboard.continuesTheFirstByKeyboard();
     await waitFor(async () => expect(await chessGame.gameFound()).toHaveFocus());
