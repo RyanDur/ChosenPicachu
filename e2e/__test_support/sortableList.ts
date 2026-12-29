@@ -14,7 +14,7 @@ import {slideClasses} from '../../src/pages/Demos/DragAndDrop/slideClasses';
 const holdsASlidingItem = `:has(.${slideClasses.first}, .${slideClasses.again})`;
 
 type Carried = {
-  readonly carryOnTo: (onto: string) => Promise<void>;
+  readonly carryBackAcross: (neighbor: string) => Promise<void>;
   readonly drop: () => Promise<void>;
   readonly letGoInTheGap: () => Promise<void>;
   readonly letGoAwayFromTheList: () => Promise<void>;
@@ -74,10 +74,6 @@ export const sortableList = (page: Page) => {
     heard: page.getByRole('status', {name: 'What a screen reader hears', exact: true}),
     wordsDropped: (): Promise<unknown> => dragReads.drop.wordsDropped(list),
     atRest: (): Promise<boolean> => list.evaluate((holder, sliding) => !holder.matches(sliding), holdsASlidingItem),
-    stepByKey: async (item: string, key: 'ArrowLeft' | 'ArrowRight'): Promise<void> => {
-      await (await pressable(gripFor(item))).focus();
-      await page.keyboard.press(key);
-    },
     pressBesideAGripAndDropOnItsNeighbor: async (): Promise<void> => {
       const grip = await pressable(items.first().getByRole('button', {name: /^grip for/, disabled: false}));
       const box = await boxOf(grip, 'the grip never stood');
@@ -111,10 +107,10 @@ export const sortableList = (page: Page) => {
       await nudgeUntilADragoverIsHeard(page, list, 'within', [1, 0, 1, 0, 1, 0, 1, 0].map(acrossTheCarry));
       let pointer = acrossTheCarry(1);
       return {
-        carryOnTo: async (next: string): Promise<void> => {
-          const there = await pastTheMiddleOf(seatOf(next), pointer);
-          await page.mouse.move(there.x, there.y, {steps: 12});
-          pointer = there;
+        carryBackAcross: async (neighbor: string): Promise<void> => {
+          const past = await pastTheMiddleOf(seatOf(neighbor), pointer);
+          await page.mouse.move(past.x, past.y, {steps: 12});
+          pointer = past;
         },
         drop: letGoUntilTheDragEnds,
         letGoInTheGap: async (): Promise<void> => {

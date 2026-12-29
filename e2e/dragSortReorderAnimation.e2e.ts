@@ -4,17 +4,27 @@ import {pillSwitch, threeItemsFigure} from './__test_support';
 
 const reorderAnimationAddress = 'demos/drag-and-drop/sliding-the-neighbors/';
 
-test('a list that makes room as we hover keeps the trade once the item is let go, whether the crossed neighbor slides or jumps', async ({page}) => {
+test('a list that makes room as we hover keeps the trade once the item is let go, whether the crossed neighbor slides or jumps, and trades again when the item is carried back', async ({page}) => {
   await page.goto(reorderAnimationAddress);
   const list = threeItemsFigure(page, 'The neighbor that slides');
 
-  await test.step('it slides, the slide ending at once for a reader who asks for less motion', async () => {
+  await test.step('it slides', async () => {
     const held = await list.holdAcross('A', 'B');
     await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
     await held.letGo();
 
     await expect.soft(list.eventsSent).toContainText('dragend');
     await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
+  });
+
+  await test.step('carried back across the neighbor it traded with, for a reader who asks for less motion', async () => {
+    const held = await list.holdAcross('B', 'A');
+    await expect.soft(list.order).toHaveText(['A', 'B', 'C']);
+    await held.carryBack();
+
+    await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
+    await held.letGo();
+    await expect.soft(list.eventsSent).toContainText('dragend');
   });
 
   await test.step('it jumps', async () => {
@@ -28,17 +38,6 @@ test('a list that makes room as we hover keeps the trade once the item is let go
     await expect.soft(list.eventsSent).toContainText('dragend');
     await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
   });
-});
-
-test('for a reader who asks for less motion, carrying the held item back across the neighbor it traded with trades again', async ({page}) => {
-  await page.goto(reorderAnimationAddress);
-  const list = threeItemsFigure(page, 'The neighbor that slides');
-  const held = await list.holdAcross('A', 'B');
-  await expect(list.order).toHaveText(['B', 'A', 'C']);
-
-  await held.carryBack();
-
-  await expect(list.order).toHaveText(['A', 'B', 'C']);
 });
 
 test('a list that makes room on the drop keeps its order through the hover and moves the item at the drop, whether the moved items slide or jump', async ({page}) => {
