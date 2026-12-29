@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Header, PageError} from '@page';
 import {gamesListing} from './gamesListing';
-import {PlayerSeat} from './Chess/seat';
+import {PlayerSeat} from './Chess/seat/PlayerSeat';
 import {LivePlayer} from './Chess/seat/LivePlayer';
 import {ChessClub} from './Chess/ChessClub';
 import './GamesRoom.css';
