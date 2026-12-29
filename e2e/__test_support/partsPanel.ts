@@ -3,18 +3,12 @@ import {partFoot} from './partFoot';
 import {siteFrame} from './siteFrame';
 
 export const partsPanel = (page: Page) => ({
-  openTheSketch: async (): Promise<void> => {
-    await page.goto('demos/tables/the-sketch/');
-    await siteFrame(page).hydrated();
-  },
-  openTheTab: async (address = 'demos/tables/'): Promise<void> => {
+  openTheTab: async (address: string): Promise<void> => {
     await page.goto(address);
     await siteFrame(page).hydrated();
   },
-  goToTheTab: async (): Promise<void> => {
-    await page.getByRole('navigation', {name: 'demos', exact: true}).getByRole('link', {name: 'Tables', exact: true}).click();
-    await page.waitForURL(/demos\/tables\/\?demos-parts=hidden$/);
-  },
+  goToTheTab: (): Promise<void> =>
+    page.getByRole('navigation', {name: 'demos', exact: true}).getByRole('link', {name: 'Tables', exact: true}).click(),
   hideTheParts: async (): Promise<void> => {
     await page.getByRole('button', {name: 'Hide parts'}).click();
     await page.getByRole('button', {name: 'Show parts'}).waitFor();

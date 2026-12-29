@@ -1,11 +1,14 @@
+import {maybe} from '@ryandur/sand';
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
+import type {Finding} from './__test_support/axe';
 import {
-  chartsPage, chessDashboard, chessGame, devices, friendsTab, gameChat, hydration, playerSeat, recordPage, scrolling,
-  siteFrame, standInChallenges, standInFriends, standInGames, standInLichess, violationsOf, waitingForYou, wheel
+  arrivalPatience, chartsPage, chessDashboard, chessGame, devices, friendsTab, gameChat, hydration, playerSeat,
+  recordPage, scrolling, siteFrame, standInChallenges, standInFriends, standInGames, standInLichess, violationsOf,
+  waitingForYou, wheel
 } from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -24,51 +27,79 @@ const validator = new HtmlValidate({
   }
 });
 
+type Scope = {readonly within?: string};
+
+const violations = async (page: Page, {within}: Scope = {}): Promise<Finding[]> => {
+  const axe = new AxeBuilder({page}).withTags(standards);
+  return violationsOf(await maybe(within).map(scope => axe.include(scope)).orElse(axe).analyze());
+};
+
+const htmlFaults = async (page: Page): Promise<string[]> => {
+  const {results} = await validator.validateString(await page.content());
+  return results.flatMap(({messages}) =>
+    messages.map(({ruleId, message, selector}) => `${ruleId}: ${message} [${selector}]`));
+};
+
 for (const {name, path, ready, loaded} of pages) {
-  test(`the ${name} page has no accessibility violations`, async ({page}) => {
+  test(`the ${name} page is taken over by its script without an error, is conforming html and has no accessibility violations`, async ({page}) => {
     await page.goto(path);
-    await expect(siteFrame(page).readyPart(ready)).toBeVisible({timeout: 30_000});
-    if (loaded) await expect(loaded(page)).toBeVisible({timeout: 30_000});
+    await expect(siteFrame(page).readyPart(ready)).toBeVisible({timeout: arrivalPatience});
+    await expect(siteFrame(page).feedbackDialog, 'the script takes over the page').toBeAttached({timeout: arrivalPatience});
+    if (loaded) await expect(loaded(page)).toBeVisible({timeout: arrivalPatience});
 
-    const results = await new AxeBuilder({page}).withTags(standards).analyze();
-
-    expect(violationsOf(results)).toEqual([]);
+    expect.soft(await htmlFaults(page), 'the html is conforming').toEqual([]);
+    expect.soft(await violations(page), 'the page has no accessibility violations').toEqual([]);
   });
 }
 
-test('the page of the part Move a column has no accessibility violations before its script runs', {tag: '@serverRendered'}, async ({page}) => {
+test('the page of the part Move a column has no accessibility violations before its script runs', async ({page}) => {
   await hydration(page).holdBack('demos/tables/column/');
   await page.goto('demos/tables/column/');
   await expect(siteFrame(page).readyPart('main')).toBeVisible();
 
-  const results = await new AxeBuilder({page}).withTags(standards).analyze();
-
-  expect(violationsOf(results)).toEqual([]);
+  expect(await violations(page)).toEqual([]);
 });
 
-test('signing in and out with Lichess has no accessibility violations', async ({page, context}) => {
+test('a player signs in with Lichess, looks at the reasons to decline a challenge and signs out, with no accessibility violations on the way', async ({page, context}) => {
   await standInLichess.answersFor(context, 'Ryan_D');
+  await standInChallenges.waitsFor(context);
   await chessDashboard.opens(page);
-  await playerSeat.opener(page).click();
-  await expect(playerSeat.dialog(page)).toBeVisible();
 
-  const dialog = await new AxeBuilder({page}).withTags(standards).analyze();
+  await test.step('opens the sign-in dialog', async () => {
+    await playerSeat.opener(page).click();
+    await expect(playerSeat.dialog(page)).toBeVisible();
 
-  await playerSeat.goesOn(page);
-  await standInLichess.saysYes(page);
-  await playerSeat.account(page).click();
-  await expect(playerSeat.signOutButton(page)).toBeVisible();
+    expect.soft(await violations(page)).toEqual([]);
+  });
 
-  const menu = await new AxeBuilder({page}).withTags(standards).analyze();
+  await test.step('comes back signed in to a challenge waiting', async () => {
+    await playerSeat.goesOn(page);
+    await standInLichess.saysYes(page);
+    await expect(waitingForYou.region(page)).toBeVisible();
 
-  await playerSeat.signOutButton(page).click();
-  await expect(playerSeat.opener(page)).toBeFocused();
+    expect.soft(await violations(page)).toEqual([]);
+  });
 
-  const signedOut = await new AxeBuilder({page}).withTags(standards).analyze();
+  await test.step('opens the reasons to decline it', async () => {
+    await waitingForYou.withAReason(page).click();
+    await expect(waitingForYou.reason(page, 'Not now, maybe later')).toBeVisible();
 
-  expect(violationsOf(dialog)).toEqual([]);
-  expect(violationsOf(menu)).toEqual([]);
-  expect(violationsOf(signedOut)).toEqual([]);
+    expect.soft(await violations(page)).toEqual([]);
+  });
+
+  await test.step('opens the account menu', async () => {
+    await playerSeat.account(page).click();
+    await expect(playerSeat.signOutButton(page)).toBeVisible();
+
+    expect.soft(await violations(page)).toEqual([]);
+  });
+
+  await test.step('signs out', async () => {
+    await playerSeat.signOutButton(page).click();
+    await expect(playerSeat.opener(page)).toBeFocused();
+
+    expect.soft(await violations(page)).toEqual([]);
+  });
 });
 
 test('a player’s own boards and the anonymous ones have no accessibility violations', async ({page, context}) => {
@@ -80,91 +111,65 @@ test('a player’s own boards and the anonymous ones have no accessibility viola
   await wheel.toTheTop(page);
   await expect.poll(() => scrolling.documentY(page)).toBe(0);
 
-  const results = await new AxeBuilder({page}).withTags(standards).analyze();
-
-  expect(violationsOf(results)).toEqual([]);
+  expect(await violations(page)).toEqual([]);
 });
 
-test('the players someone follows have no accessibility violations', async ({page, context}) => {
+test('a player lets the site read who they follow, reads the list in a wide window and a narrow one, and finds someone new, with no accessibility violations on the way', async ({page, context}) => {
   await standInLichess.answersFor(context, 'Ryan_D');
   await standInFriends.mayNotBeRead(context);
   await friendsTab.opensSignedIn(page);
-  await expect(friendsTab.approval(page)).toBeVisible();
 
-  const asking = await new AxeBuilder({page}).withTags(standards).analyze();
+  await test.step('is asked to let the site read the list', async () => {
+    await expect(friendsTab.approval(page)).toBeVisible();
 
-  await standInFriends.follows(context, standInFriends.manyOf(23));
-  await friendsTab.approval(page).click();
-  await standInLichess.saysYes(page);
-  await expect(friendsTab.row(page, 'dara_lynch')).toContainText('last year');
-
-  const listed = await new AxeBuilder({page}).withTags(standards).analyze();
-
-  expect(violationsOf(asking)).toEqual([]);
-  expect(violationsOf(listed)).toEqual([]);
-});
-
-test('the players someone follows have no accessibility violations on a phone', async ({page, context}) => {
-  await page.setViewportSize(devices.iPhone.viewport);
-  await standInLichess.answersFor(context, 'Ryan_D');
-  await standInFriends.follows(context, standInFriends.manyOf(23));
-  await friendsTab.opensSignedIn(page);
-  await expect(friendsTab.row(page, 'marco_egret')).toContainText('playing');
-
-  const results = await new AxeBuilder({page}).withTags(standards).analyze();
-
-  expect(violationsOf(results)).toEqual([]);
-});
-
-test('players found on Lichess have no accessibility violations', async ({page, context}) => {
-  await standInLichess.answersFor(context, 'Ryan_D');
-  await standInFriends.follows(context, standInFriends.manyOf(23));
-  await standInFriends.canFind(context, [{name: 'iris_moreau', rapid: 1552}]);
-  await friendsTab.opensSignedIn(page);
-  await friendsTab.field(page).fill('iris');
-  await expect(friendsTab.row(page, 'iris_moreau')).toContainText('1552');
-
-  const found = await new AxeBuilder({page}).withTags(standards).analyze();
-
-  expect(violationsOf(found)).toEqual([]);
-});
-
-test('a challenge waiting, and the reasons to decline it, have no accessibility violations',
-  async ({page, context}) => {
-    await standInLichess.answersFor(context, 'Ryan_D');
-    await standInChallenges.waitsFor(context);
-    await chessDashboard.opens(page);
-    await playerSeat.signsIn(page);
-    await expect(waitingForYou.region(page)).toBeVisible();
-
-    const waiting = await new AxeBuilder({page}).withTags(standards).analyze();
-
-    await waitingForYou.withAReason(page).click();
-    await expect(waitingForYou.reason(page, 'Not now, maybe later')).toBeVisible();
-
-    const reasons = await new AxeBuilder({page}).withTags(standards).analyze();
-
-    expect(violationsOf(waiting)).toEqual([]);
-    expect(violationsOf(reasons)).toEqual([]);
+    expect.soft(await violations(page)).toEqual([]);
   });
 
-test('a game against the computer has no accessibility violations', async ({page, context}) => {
+  await test.step('reads the list', async () => {
+    await standInFriends.follows(context, standInFriends.manyOf(23));
+    await standInFriends.canFind(context, [{name: 'iris_moreau', rapid: 1552}]);
+    await friendsTab.approval(page).click();
+    await standInLichess.saysYes(page);
+    await expect(friendsTab.row(page, 'dara_lynch')).toContainText('last year');
+
+    expect.soft(await violations(page)).toEqual([]);
+  });
+
+  await test.step('reads it in a window as narrow as a phone', async () => {
+    await page.setViewportSize(devices.iPhone.viewport);
+    await expect(friendsTab.row(page, 'marco_egret')).toContainText('playing');
+
+    expect.soft(await violations(page)).toEqual([]);
+  });
+
+  await test.step('finds a player on Lichess, in a wide window again', async () => {
+    await page.setViewportSize(devices.desktop.viewport);
+    await friendsTab.field(page).fill('iris');
+    await expect(friendsTab.row(page, 'iris_moreau')).toContainText('1552');
+
+    expect.soft(await violations(page)).toEqual([]);
+  });
+});
+
+test('a player signs in to open a game against the computer, with no accessibility violations before it opens or once it has', async ({page, context}) => {
   await standInLichess.answersFor(context, 'Ryan_D');
   await standInGames.opensFor(context);
   await page.goto(standInGames.address);
-  await expect(chessGame.asksToSignIn(page)).toBeVisible();
 
-  const signedOut = await new AxeBuilder({page}).withTags(standards).analyze();
+  await test.step('is asked to sign in', async () => {
+    await expect(chessGame.asksToSignIn(page)).toBeVisible();
 
-  await playerSeat.openerInTheHeader(page).click();
-  await playerSeat.goesOn(page);
-  await standInLichess.saysYes(page);
-  await expect(chessGame.board(page)).toBeVisible();
+    expect.soft(await violations(page)).toEqual([]);
+  });
 
-  const open = await new AxeBuilder({page}).withTags(standards).analyze();
+  await test.step('signs in, and the game opens', async () => {
+    await playerSeat.openerInTheHeader(page).click();
+    await playerSeat.goesOn(page);
+    await standInLichess.saysYes(page);
+    await expect(chessGame.board(page)).toBeVisible();
 
-  expect(violationsOf(signedOut)).toEqual([]);
-  expect(violationsOf(open)).toEqual([]);
+    expect.soft(await violations(page)).toEqual([]);
+  });
 });
 
 test('a game against a person has no accessibility violations with lines in its chat', async ({page, context}) => {
@@ -178,9 +183,7 @@ test('a game against a person has no accessibility violations with lines in its 
   await chessDashboard.goesOnWithTheirGame(page);
   await expect(gameChat.linesWith(page, 'iris_mori')).toHaveCount(2);
 
-  const results = await new AxeBuilder({page}).withTags(standards).analyze();
-
-  expect(violationsOf(results)).toEqual([]);
+  expect(await violations(page)).toEqual([]);
 });
 
 test('the record has no accessibility violations with its folds open', async ({page}) => {
@@ -189,44 +192,30 @@ test('the record has no accessibility violations with its folds open', async ({p
   await expect(record.lastTimelineStory).toBeVisible();
   await record.opensTheResearch();
 
-  const found = violationsOf(await new AxeBuilder({page}).withTags(standards).analyze());
+  const found = await violations(page);
   for (const story of await record.everyTimelineStory()) {
     await record.fullerStoryOf(story).click();
-    found.push(...violationsOf(
-      await new AxeBuilder({page}).include(record.timelineScope).withTags(standards).analyze()
-    ));
+    found.push(...await violations(page, {within: record.timelineScope}));
   }
 
   expect(found).toEqual([]);
 });
 
-for (const {name, path, ready, loaded} of pages) {
-  test(`the ${name} page is conforming html`, async ({page}) => {
-    await page.goto(path);
-    await expect(siteFrame(page).readyPart(ready)).toBeVisible({timeout: 30_000});
-    if (loaded) await expect(loaded(page)).toBeVisible({timeout: 30_000});
-
-    const report = await validator.validateString(await page.content());
-
-    expect(report.results.flatMap(result => result.messages.map(message =>
-      `${message.ruleId}: ${message.message} [${message.selector}]`
-    ))).toEqual([]);
-  });
-}
-
-const thePriceCardHasNoViolations = async (page: Page, prices: number[], sign: RegExp): Promise<void> => {
+test('the price card has no accessibility violations as the price rises, or once it falls', async ({page}) => {
   const charts = chartsPage(page);
-  await charts.scriptedMarket(prices);
+  const trades = await charts.scriptedMarket([50000, 50100]);
   await page.goto('demos/charts/the-workspace/');
 
-  await expect(charts.priceDelta).toBeVisible({timeout: 30_000});
-  await expect(charts.priceDelta).toHaveText(sign);
+  await test.step('the price rises', async () => {
+    await expect(charts.priceDelta).toHaveText(/^\+/, {timeout: arrivalPatience});
 
-  const results = await new AxeBuilder({page}).include(await charts.priceCardScope()).withTags(standards).analyze();
+    expect.soft(await violations(page, {within: await charts.priceCardScope()})).toEqual([]);
+  });
 
-  expect(violationsOf(results)).toEqual([]);
-};
+  await test.step('the price falls', async () => {
+    await trades.thenOneAt(49900);
+    await expect(charts.priceDelta).toHaveText(/^-/);
 
-test('the rising price card has no accessibility violations', ({page}) => thePriceCardHasNoViolations(page, [50000, 50100], /^\+/));
-
-test('the falling price card has no accessibility violations', ({page}) => thePriceCardHasNoViolations(page, [50100, 50000], /^-/));
+    expect.soft(await violations(page, {within: await charts.priceCardScope()})).toEqual([]);
+  });
+});

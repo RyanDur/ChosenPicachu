@@ -9,6 +9,7 @@ export const siteFrame = (page: Page) => {
   const rail = page.getByRole('region', {name: 'pages and feedback', exact: true});
   const railLink = (name: string) => nav.getByRole('link', {name, exact: true});
   const menu = page.getByRole('button', {name: 'Menu', exact: true});
+  const feedbackDialog = page.getByRole('dialog', {name: 'Feedback', includeHidden: true});
   return {
     nav,
     pageWords: page.getByRole('main'),
@@ -53,6 +54,7 @@ export const siteFrame = (page: Page) => {
       });
       return ask;
     },
-    hydrated: (): Promise<void> => page.getByRole('dialog', {name: 'Feedback', includeHidden: true}).waitFor({state: 'attached'})
+    feedbackDialog,
+    hydrated: (): Promise<void> => feedbackDialog.waitFor({state: 'attached'})
   };
 };

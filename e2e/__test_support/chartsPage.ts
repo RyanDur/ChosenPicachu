@@ -16,12 +16,24 @@ const tradeFrame = (id: number, price: number, at: number): string => JSON.strin
 const aMinuteApartEndingNow = (prices: number[]): string[] =>
   prices.map((price, id) => tradeFrame(id, price, Date.now() - (prices.length - 1 - id) * 60_000));
 
-const scriptedMarket = async (page: Page, prices: number[]): Promise<void> => {
+type Trades = {readonly thenOneAt: (price: number) => Promise<void>};
+
+const scriptedMarket = async (page: Page, prices: number[]): Promise<Trades> => {
+  const {promise: sendsToThePage, resolve: feedOpened} = Promise.withResolvers<(frame: string) => void>();
   await page.route(/\/products\/.*\/candles/, route =>
     route.fulfill({json: [], headers: {'access-control-allow-origin': '*'}}));
   await page.routeWebSocket(/ws-feed/, socket => {
-    socket.onMessage(() => aMinuteApartEndingNow(prices).forEach(frame => socket.send(frame)));
+    socket.onMessage(() => {
+      aMinuteApartEndingNow(prices).forEach(frame => socket.send(frame));
+      feedOpened(frame => socket.send(frame));
+    });
   });
+  return {
+    thenOneAt: async (price: number): Promise<void> => {
+      const sends = await sendsToThePage;
+      sends(tradeFrame(prices.length, price, Date.now()));
+    }
+  };
 };
 
 export const chartsPage = (page: Page) => {
@@ -91,7 +103,7 @@ export const chartsPage = (page: Page) => {
     }};
   };
   return {
-    scriptedMarket: (prices: number[]): Promise<void> => scriptedMarket(page, prices),
+    scriptedMarket: (prices: number[]): Promise<Trades> => scriptedMarket(page, prices),
     seat,
     inTheLastSeat: (region: string): Locator => page.getByRole('list', {name: 'charts', exact: true}).getByRole('listitem')
       .filter({has: page.getByRole('link', {name: /^Draw the .+ in part 1$/})}).last()
