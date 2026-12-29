@@ -2,7 +2,8 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'reac
 import {useLocation} from 'react-router';
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydration} from '@components';
-import {playersOnLichess, usePlayer, WhyNoFriends, WhyNotKnown} from '@components/lichess';
+import {usePlayer, WhyNotKnown} from '@components/lichess';
+import {playersOnLichess, WhyNoFriends} from '@components/lichess/otherPlayers';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {useSettledCheck} from '@navigation/settled';
 import {useIsPhone} from '@page/pageWindow';

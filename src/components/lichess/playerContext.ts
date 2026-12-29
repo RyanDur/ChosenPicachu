@@ -4,7 +4,9 @@ import {ChallengeNews} from './challenge';
 import {DeclineReason, WhyNotAnswered} from './challengeAnswers';
 import {WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {GameNews} from './gameStream';
-import {FriendsListed, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen} from './friendsOnLichess';
+import {
+  FriendsListed, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen, RatedByName, WhyNotFound
+} from './otherPlayers';
 import {WhyNotListed} from './gamesMissingFor';
 import {GamesListed} from './gamesOnLichess';
 import {KeptSignIn} from './keptSignIn';
@@ -13,7 +15,6 @@ import {
   PlayersGame
 } from './playerSignIn';
 import {Permission} from './permissions';
-import {RatedByName, WhyNotFound} from './playersOnLichess';
 import {WhyNotLeft} from './roundTrip';
 import {WhyNotKnown} from './whyNotKnown';
 
