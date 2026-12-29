@@ -1,6 +1,6 @@
 import {endings} from '../endings';
 import {Piece} from '../pieces';
-import {Placement} from '../placement';
+import {Placement} from '../rules';
 import {Square} from '../squares';
 
 const kings: readonly (readonly [Square, Piece])[] = [

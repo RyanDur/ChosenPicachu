@@ -1,6 +1,6 @@
 import {game, Game, Offer} from '../game';
 import {Move} from '../move';
-import {placement} from '../placement';
+import {placement} from '../rules';
 import {Square, squares} from '../squares';
 
 const pressedIn = (played: Game, ...pressed: readonly Square[]): Game =>

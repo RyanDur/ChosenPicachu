@@ -9,7 +9,5 @@ export {game} from './game';
 export type {Position} from './fen';
 export {fen} from './fen';
 export {pieces} from './pieces';
-export type {OnASquare} from './placement';
-export {placement} from './placement';
 export type {ScoreSheet} from './scoreSheet';
 export {scoreSheet} from './scoreSheet';

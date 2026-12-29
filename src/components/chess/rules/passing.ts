@@ -1,6 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {Square, squares} from './squares';
-import {Move} from './move';
+import {Square, squares} from '../squares';
+import {Move} from '../move';
 import {Placement, placement} from './placement';
 import {reach} from './reach';
 

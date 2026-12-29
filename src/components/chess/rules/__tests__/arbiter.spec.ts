@@ -1,9 +1,9 @@
 import {Result} from '@ryandur/sand';
 import {arbiter, GameStanding, Refusal, Standing} from '../arbiter';
-import {Piece} from '../pieces';
-import {Move} from '../move';
+import {Piece} from '../../pieces';
+import {Move} from '../../move';
 import {Placement, placement} from '../placement';
-import {Square, squares} from '../squares';
+import {Square, squares} from '../../squares';
 
 const whiteToMove: GameStanding = {placed: placement.starting, moves: [], turn: 'white', over: false};
 const blackToMove: GameStanding = {...whiteToMove, turn: 'black'};
