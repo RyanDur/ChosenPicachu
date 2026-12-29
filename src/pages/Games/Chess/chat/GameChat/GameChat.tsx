@@ -2,9 +2,9 @@ import {FC} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Chat, WhyLinesMissing} from '@components/lichess';
-import {useChessGame} from '../game';
+import {useChessGame} from '../../game';
 import {ChatForm} from './ChatForm';
-import {useGameChat} from './useGameChat';
+import {useGameChat} from '../useGameChat';
 import './GameChat.css';
 
 const missingSaid: Record<WhyLinesMissing, string> = {
