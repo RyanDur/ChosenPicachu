@@ -596,6 +596,7 @@ describe('playing a finished game through', () => {
     chessReplay.opensFinished('&games-move=1', browser);
     await chessReplay.pressesPlayThrough('Play it through from here');
     await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(longerThanAStepSettles);
     const whenRemoved = chessReplay.address();
 
     anotherTab.removesTheGames(browser);
