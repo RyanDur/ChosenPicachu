@@ -1,6 +1,7 @@
 export type {ChallengeNews, WhyNotSent} from './challenge';
 export type {WhyNotStarted, WhyNotTaken} from './onlineGame';
 export {fastestGame} from './fastestGame';
+export {clockLimits} from './clockLimits';
 export type {FriendsListed, Now, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen} from './friendsOnLichess';
 export type {ChallengesHeard, FriendAsked, FriendsPermission, GameAsked} from './playerSignIn';
 export type {Chat, GameNews} from './gameStream';
