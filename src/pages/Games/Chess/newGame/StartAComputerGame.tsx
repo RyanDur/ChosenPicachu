@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {useHeldFocus, usePlayer} from '../lichess';
+import {useHeldFocus} from '../useHeldFocus';
+import {usePlayer} from '../lichess';
 import {useNewGameClock} from './newGameClock';
 import {SignInToPlay} from './SignInToPlay';
 import {starts, useComputerGame} from '../starting';

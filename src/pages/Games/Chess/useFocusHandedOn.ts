@@ -1,5 +1,5 @@
 import {useEffect, useEffectEvent} from 'react';
-import {HeldFocus, useHeldFocus} from './lichess';
+import {HeldFocus, useHeldFocus} from './useHeldFocus';
 
 export const useFocusHandedOn = (to: () => void): Pick<HeldFocus, 'holds' | 'watched'> => {
   const {held, holds, watched} = useHeldFocus();

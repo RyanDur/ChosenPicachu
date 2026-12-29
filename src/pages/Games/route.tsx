@@ -1,7 +1,8 @@
 import {FC} from 'react';
 import {Header, PageError} from '@page';
 import {gamesListing} from './gamesListing';
-import {PlayerContext, PlayerSeat} from './Chess/lichess';
+import {PlayerContext} from './Chess/lichess';
+import {PlayerSeat} from './Chess/lichess/seat';
 import {GamesPage} from './GamesPage';
 import './GamesRoom.css';
 
