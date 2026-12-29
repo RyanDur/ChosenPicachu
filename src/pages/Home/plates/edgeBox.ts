@@ -1,10 +1,10 @@
-import {thePage} from './thePage';
+import {drawnPage} from './drawnPage';
 
 const rim = 4;
 
 export const edgeBox = {
   x: -rim,
   y: -rim,
-  width: thePage.plate.across + 2 * rim,
-  height: thePage.plate.down + 2 * rim
+  width: drawnPage.plate.across + 2 * rim,
+  height: drawnPage.plate.down + 2 * rim
 };

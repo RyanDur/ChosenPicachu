@@ -67,6 +67,6 @@ const events: readonly {word: EventWord; call: string; spark: Spot; motion: Moti
   {word: 'click', call: 'rows.sort(by(column))', spark: {u: 66, v: 42}, motion: 'rippling'}
 ];
 
-export const thePage = {
+export const drawnPage = {
   plate, markupLines, letterSize, baselineOf, letterAt, startOf, lengthOf, widthOf, regions, events
 };

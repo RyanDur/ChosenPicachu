@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Ink, markup} from './markup';
-import {thePage} from './thePage';
+import {drawnPage} from './drawnPage';
 
 const inkClasses: Record<Ink, string> = {
   bracket: 'markup-bracket-filled',
@@ -10,9 +10,9 @@ const inkClasses: Record<Ink, string> = {
 };
 
 export const MarkupLines: FC = () =>
-  <g className="monospaced" fontSize={thePage.letterSize}>
-    {thePage.markupLines.map((line, row) =>
-      <text key={row} x={thePage.startOf(line)} y={thePage.baselineOf(row)} textLength={thePage.lengthOf(line)}
+  <g className="monospaced" fontSize={drawnPage.letterSize}>
+    {drawnPage.markupLines.map((line, row) =>
+      <text key={row} x={drawnPage.startOf(line)} y={drawnPage.baselineOf(row)} textLength={drawnPage.lengthOf(line)}
         lengthAdjust="spacingAndGlyphs">
         {markup.tokensOf(line).map(({ink, text}, at) => <tspan key={at} className={inkClasses[ink]}>{text}</tspan>)}
       </text>)}

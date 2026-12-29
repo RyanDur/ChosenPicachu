@@ -1,5 +1,5 @@
 import {FC, Fragment, useId} from 'react';
-import {EventWord, MarkupLines, motions, Region, SheetRegion, Spot, thePage, TurnHead} from './plates';
+import {EventWord, MarkupLines, motions, Region, SheetRegion, Spot, drawnPage, TurnHead} from './plates';
 import './PagePulledApart.css';
 
 type Point = {readonly x: number; readonly y: number};
@@ -45,10 +45,10 @@ const ellipseRatio = 0.5;
 const turnHeadWidth = 5;
 
 const ellipsisInside = (tag: string): Spot => {
-  const row = thePage.markupLines.findIndex(written => written.trimStart().startsWith(`<${tag}`));
-  const column = thePage.markupLines[row].indexOf('…');
+  const row = drawnPage.markupLines.findIndex(written => written.trimStart().startsWith(`<${tag}`));
+  const column = drawnPage.markupLines[row].indexOf('…');
   if (column < 0) throw new Error(`The slab's <${tag}> line has no ellipsis for its wire to land on`);
-  return thePage.letterAt(row, column);
+  return drawnPage.letterAt(row, column);
 };
 
 const landings: Record<EventWord, Spot> = {toggle: ellipsisInside('nav'), click: ellipsisInside('table')};
@@ -78,21 +78,21 @@ export const PagePulledApart: FC = () => {
       height={258 * unitsPerStep} aria-hidden="true">
       <TurnHead id={turnHead} markerWidth={turnHeadWidth}/>
       <polygon className="slab-line drawn paper-filled"
-        points={face({u: 0, v: thePage.plate.down}, {u: thePage.plate.across, v: thePage.plate.down})}/>
+        points={face({u: 0, v: drawnPage.plate.down}, {u: drawnPage.plate.across, v: drawnPage.plate.down})}/>
       <polygon className="slab-line drawn paper-filled"
-        points={face({u: thePage.plate.across, v: 0}, {u: thePage.plate.across, v: thePage.plate.down})}/>
-      <polygon className="slab-line drawn paper-filled" points={regionPoints(thePage.plate, elevations.structure)}/>
+        points={face({u: drawnPage.plate.across, v: 0}, {u: drawnPage.plate.across, v: drawnPage.plate.down})}/>
+      <polygon className="slab-line drawn paper-filled" points={regionPoints(drawnPage.plate, elevations.structure)}/>
       <g transform={`matrix(${onThePlateAt(elevations.structure)})`}>
         <MarkupLines/>
       </g>
-      <polygon className="drawn-line drawn paper-filled" points={regionPoints(thePage.plate, elevations.presentation)}/>
-      {thePage.regions.map(({name, tint, footprint}) =>
+      <polygon className="drawn-line drawn paper-filled" points={regionPoints(drawnPage.plate, elevations.presentation)}/>
+      {drawnPage.regions.map(({name, tint, footprint}) =>
         <polygon key={name} className={`drawn-line drawn ${tint}`} points={regionPoints(footprint, elevations.presentation)}/>)}
-      {thePage.regions.map(({name}) =>
+      {drawnPage.regions.map(({name}) =>
         <text key={name} className="drawn-caption monospaced ink-filled paper-haloed thin-haloed"
           {...projected(regionNamedAt[name], elevations.presentation)}>{name}</text>)}
-      <polygon className="drawn-line drawn paper-filled" points={regionPoints(thePage.plate, elevations.behavior)}/>
-      {thePage.events.map(({word, spark, motion}) => {
+      <polygon className="drawn-line drawn paper-filled" points={regionPoints(drawnPage.plate, elevations.behavior)}/>
+      {drawnPage.events.map(({word, spark, motion}) => {
         const center = projected(spark, elevations.behavior);
         const Moving = motions[motion];
         return <Fragment key={word}>
@@ -103,7 +103,7 @@ export const PagePulledApart: FC = () => {
             x={nameStartOf(center)} y={nameLineOf(center)}>{word}</text>
         </Fragment>;
       })}
-      {thePage.events.map(({word, spark}) => {
+      {drawnPage.events.map(({word, spark}) => {
         const above = projected(spark, elevations.behavior);
         const onTheSheet = projected(spark, elevations.presentation);
         const onTheSlab = projected(landings[word], elevations.structure);
@@ -113,13 +113,13 @@ export const PagePulledApart: FC = () => {
           <circle className="drawn-filled" cx={onTheSheet.x} cy={onTheSheet.y} r={0.9 * unitsPerStep}/>
         </Fragment>;
       })}
-      {thePage.events.map(({word, call, spark}) => {
+      {drawnPage.events.map(({word, call, spark}) => {
         const center = projected(spark, elevations.behavior);
         return <text key={word} className="drawn-small-caption monospaced ink-filled paper-haloed"
           x={nameStartOf(center)} y={nameLineOf(center)} dy="1.5em">{call}</text>;
       })}
       {languages.map(({word, elevation}) => {
-        const {x, y} = projected({u: 0, v: thePage.plate.down / 2}, elevation);
+        const {x, y} = projected({u: 0, v: drawnPage.plate.down / 2}, elevation);
         return <text key={word} className="drawn-caption uppercase ink-filled paper-haloed" x={x - 6 * unitsPerStep}
           y={y + 2 * unitsPerStep} textAnchor="end">{word}</text>;
       })}

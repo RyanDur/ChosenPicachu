@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Ellipse} from './ellipse';
-import {MotionKind} from './thePage';
+import {MotionKind} from './drawnPage';
 import {Rippling} from './Rippling';
 import {Turning} from './Turning';
 
