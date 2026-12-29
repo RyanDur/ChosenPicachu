@@ -4,13 +4,12 @@ import {bannerChange, useBannerDispatch} from '@banners';
 import {HTTPError, trouble} from '@transport';
 import {useEnvironment} from '@environment';
 import {maybe} from '@ryandur/sand';
-import {usersApi} from './usersApi';
+import {usersApi, usersServing} from './server';
 import {syncing} from './syncing';
 import {usersActions} from './usersActions';
 import {usersSlice} from './usersSlice';
 import {usersStore} from './usersStore';
 import {usersContexts} from './usersContexts';
-import {usersServing} from './usersServing';
 import {useAddingPlaces} from './useAddingPlaces';
 
 export const UsersProvider: FC<PropsWithChildren> = ({children}) => {
