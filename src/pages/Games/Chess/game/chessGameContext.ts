@@ -18,7 +18,7 @@ type Draw = {
 type ListOfMoves = {
   readonly on: (at: number) => FocusOnAnItem;
   readonly sends: (at: number) => void;
-  readonly focusCameIn: () => void;
+  readonly cameIn: () => void;
 };
 
 type FocusOnTheBoard = {
@@ -62,7 +62,7 @@ export const ChessGameContext = createContext<HeldChessGame>({
   pieceSlid: () => undefined,
   listOfMoves: {
     sends: () => undefined,
-    focusCameIn: () => undefined, on: () => ({focusKey: () => 'move', takesTheFocus: () => false})
+    cameIn: () => undefined, on: () => ({focusKey: () => 'move', takesTheFocus: () => false})
   },
   focusOnTheBoard: {
     on: square => ({focusKey: () => square, takesTheFocus: () => false}),
