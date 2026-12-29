@@ -1,5 +1,5 @@
 import {has} from '@ryandur/sand';
-import {Players} from '../useNewGame';
+import {Players} from '../../useNewGame';
 
 export type Against = 'computer' | 'friend' | 'someoneHere';
 

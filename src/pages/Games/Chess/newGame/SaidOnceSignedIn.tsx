@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {useHydrated} from '@components';
-import {usePlayer} from './lichess';
+import {usePlayer} from '../lichess';
 
 type SaidOnceSignedInProps = PropsWithChildren<{readonly signInFirst: string}>;
 

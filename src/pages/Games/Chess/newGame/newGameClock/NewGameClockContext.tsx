@@ -2,8 +2,8 @@ import {FC, PropsWithChildren, useReducer} from 'react';
 import {NavigationType, useLocation, useNavigationType} from 'react-router';
 import {maybe} from '@ryandur/sand';
 import {useSettledAt} from '@navigation/settled';
-import {ClockChoices, clockInTheAddress, useClockChosen} from '../clock';
-import {useWrittenOnceStill} from '../useWrittenOnceStill';
+import {ClockChoices, clockInTheAddress, useClockChosen} from '../../clock';
+import {useWrittenOnceStill} from '../../useWrittenOnceStill';
 import {amountsTyped} from './amountsTyped';
 import {NewGameClock, TheNewGameClock} from './theNewGameClock';
 

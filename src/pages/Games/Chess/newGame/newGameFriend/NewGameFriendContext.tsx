@@ -2,8 +2,8 @@ import {FC, PropsWithChildren, useReducer} from 'react';
 import {useLocation} from 'react-router';
 import {maybe} from '@ryandur/sand';
 import {useSettledAt} from '@navigation/settled';
-import {useNewGame} from '../useNewGame';
-import {useWrittenOnceStill} from '../useWrittenOnceStill';
+import {useNewGame} from '../../useNewGame';
+import {useWrittenOnceStill} from '../../useWrittenOnceStill';
 import {friendTyped} from './friendTyped';
 import {NewGameFriend} from './theNewGameFriend';
 

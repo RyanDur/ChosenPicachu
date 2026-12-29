@@ -1,5 +1,5 @@
 import {nothing} from '@ryandur/sand';
-import {clocks} from './clock';
+import {clocks} from '../clock';
 import {useNewGameClock} from './newGameClock';
 import {useAgainst} from './newGameFriend';
 

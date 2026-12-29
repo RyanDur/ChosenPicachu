@@ -2,9 +2,9 @@ import {ChangeEvent, FC, useId} from 'react';
 import {maybe, Maybe, notEmpty} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {AmountField} from './AmountField';
-import {clockLimits} from './clock';
-import {useNewGameClock} from './newGameClock';
-import {useTooFastOnline} from './useTooFastOnline';
+import {clockLimits} from '../../clock';
+import {useNewGameClock} from '../newGameClock';
+import {useTooFastOnline} from '../useTooFastOnline';
 
 const amountsAtFirst = {seconds: 30, minutes: 15, hours: 1};
 

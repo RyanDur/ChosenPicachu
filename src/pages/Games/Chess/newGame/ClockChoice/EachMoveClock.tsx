@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
-import {clockLimits} from './clock';
-import {useNewGameClock} from './newGameClock';
+import {clockLimits} from '../../clock';
+import {useNewGameClock} from '../newGameClock';
 
 export const EachMoveClock: FC = () => {
   const {'games-days': daysChosen, chooses} = useNewGameClock();
