@@ -1,5 +1,5 @@
 import {asyncFailure, asyncTryCatch, maybe, Result} from '@ryandur/sand';
-import type {Page} from '@page/thePage';
+import type {Page} from '@page/pageWindow';
 
 const bytesInASecret = 32;
 

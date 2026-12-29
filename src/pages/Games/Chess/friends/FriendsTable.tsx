@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
-import {useIsPhone} from '@page/thePage';
+import {useIsPhone} from '@page/pageWindow';
 import {chessPlaces} from '../chessPlaces';
 import {ChallengeCell} from './ChallengeCell';
 import {FoundPlayers} from './FoundPlayers';

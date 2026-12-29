@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import wideFrame from '../../rule-location-wide.svg?url&no-inline';
 import stackedFrame from '../../rule-location-stacked.svg?url&no-inline';
-import {windowQueries} from '@page/thePage';
+import {windowQueries} from '@page/pageWindow';
 import {practiceDrawings} from '../../practiceDrawings';
 import '../../PracticeDrawing.css';
 

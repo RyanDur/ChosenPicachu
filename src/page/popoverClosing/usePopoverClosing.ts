@@ -1,6 +1,6 @@
 import {RefCallback, ToggleEvent, useCallback, useEffect, useEffectEvent, useReducer} from 'react';
 import {maybe, not} from '@ryandur/sand';
-import {phoneLayout, usePage} from '../thePage';
+import {phoneLayout, usePage} from '../pageWindow';
 import {popoverStanding} from './popoverStanding';
 import {popovers} from './popovers';
 

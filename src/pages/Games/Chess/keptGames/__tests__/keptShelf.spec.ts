@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {maybe} from '@ryandur/sand';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
-import type {Page} from '@page/thePage';
+import type {Page} from '@page/pageWindow';
 import {KeptGame, keptGames} from '..';
 import {keptShelf} from '../keptShelf';
 

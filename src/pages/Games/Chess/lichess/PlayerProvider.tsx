@@ -8,7 +8,7 @@ import {useHydration} from '@components';
 import {unions} from '@components/unions';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
-import {usePage} from '@page/thePage';
+import {usePage} from '@page/pageWindow';
 import {failedTrip} from './failedTrip';
 import {playerSignIn} from './playerSignIn';
 import {LichessPlayer, PlayerContext} from './playerContext';

@@ -1,4 +1,4 @@
-import {windowQueries} from '@page/thePage';
+import {windowQueries} from '@page/pageWindow';
 
 const fewWordsWide = `${windowQueries.fewWordsWide} 100vw` as const;
 const narrowAndShort = `${windowQueries.narrow} and ${windowQueries.short} 50vw` as const;

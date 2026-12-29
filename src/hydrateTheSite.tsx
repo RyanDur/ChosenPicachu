@@ -5,7 +5,7 @@ import {actions, reducers} from '@components/store';
 import {Arrival, arrival, ArrivalContext} from '@navigation/arrival';
 import {SettledCheckContext, settledIn} from '@navigation/settled';
 import {LastMoveContext, PageFocusContext, PagePaintsContext} from '@page';
-import {PageContext} from '@page/thePage';
+import {PageContext} from '@page/pageWindow';
 import {Site} from './Site';
 
 type RoutedSiteProps = {router: DataRouter; arrived: Arrival};

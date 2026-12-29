@@ -1,6 +1,6 @@
 import {useEffect, useEffectEvent} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {usePage} from '@page/thePage';
+import {usePage} from '@page/pageWindow';
 import {ColumnWidths} from '@components/DragSortableTable/model';
 import {columnShares} from './columnShares';
 

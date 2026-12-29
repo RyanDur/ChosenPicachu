@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
-import {useIsPhone} from '@page/thePage';
+import {useIsPhone} from '@page/pageWindow';
 import {NowCell} from './NowCell';
 import {RatingCell} from './RatingCell';
 import {useFriends, useFriendSearch} from './knownFriends';

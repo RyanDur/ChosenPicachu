@@ -1,7 +1,7 @@
 import {asyncFailure, asyncSuccess, has, maybe, Maybe, not, Result} from '@ryandur/sand';
 import {reducers, store} from '@components/store';
 import {unions} from '@components/unions';
-import {storageNews, type Page} from '@page/thePage';
+import {storageNews, type Page} from '@page/pageWindow';
 import {Clock} from '../clock';
 import {Move} from '../model';
 import {StorageRefusal} from '../storageRefusal';

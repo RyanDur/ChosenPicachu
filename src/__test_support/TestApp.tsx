@@ -15,7 +15,7 @@ import {Outlet, Route, RouteObject, RouterProvider, createMemoryRouter, createRo
 import {arrival, ArrivalContext} from '@navigation/arrival';
 import {SettledCheckContext, settledIn} from '@navigation/settled';
 import {PageFocusContext, PagePaintsContext} from '@page';
-import {PageContext} from '@page/thePage';
+import {PageContext} from '@page/pageWindow';
 import {SiteProviders} from '../SiteProviders';
 import {Opener, RoomModule, roomsOpenedBy, siteHolding} from '../routes';
 import {Environment, environment} from '@transport';

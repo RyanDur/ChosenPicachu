@@ -1,4 +1,4 @@
-import type {Page} from '@page/thePage';
+import type {Page} from '@page/pageWindow';
 
 type Locks = NonNullable<Page['navigator']['locks']>;
 

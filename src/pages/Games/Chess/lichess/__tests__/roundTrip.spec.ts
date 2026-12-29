@@ -1,5 +1,5 @@
 import {maybe, nothing, some} from '@ryandur/sand';
-import type {Page} from '@page/thePage';
+import type {Page} from '@page/pageWindow';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
 import {proofKey} from '../proofKey';
