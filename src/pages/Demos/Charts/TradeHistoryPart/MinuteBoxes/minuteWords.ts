@@ -1,4 +1,4 @@
-import {Minute} from './thePast';
+import {Minute} from '../thePast';
 
 export const minuteWords: Record<Minute['kind'], string> = {
   fetched: 'fetched',

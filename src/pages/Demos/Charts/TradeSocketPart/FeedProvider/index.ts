@@ -1,0 +1,1 @@
+export {FeedProvider} from './FeedProvider';
