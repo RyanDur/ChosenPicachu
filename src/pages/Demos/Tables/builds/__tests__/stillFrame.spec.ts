@@ -5,9 +5,7 @@ import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '
 import {recentTradesNewestFirst} from '@components/market/__test_support';
 import stillHtml from '../StillTable/vanilla/still-table.html?raw';
 import {framedFill} from '../StillTable/vanilla';
-import {numberPressedMessage} from '../../numberPressedMessage';
-import {numberSaidMessage} from '../../numberSaidMessage';
-import {pressedNumber} from '../../pressedNumber';
+import {numberPressedMessage, numberSaidMessage, pressedNumber} from '../../pressedNumber';
 import {stillTable} from '../StillTable/__test_support/stillTable';
 
 const aWindowOfItsOwn = (): Window => {

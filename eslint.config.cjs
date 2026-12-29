@@ -330,7 +330,7 @@ const lookupsWithAReason = [
   'src/pages/Gallery/settings/PageControl/PageControl.tsx',
   // an arrow key moves the focus between number cells, and no attribute moves the focus to a cell; the walk stays
   // inside the table the key was pressed in
-  'src/pages/Demos/Tables/numberCells.ts',
+  'src/pages/Demos/Tables/pressedNumber/numberCells.ts',
   // a send from the settings that moves the page writes it into the Page field the reader may have typed in, reached
   // through the popover's fieldset, since the rows share no form (the lead, 2026-12-26, on #1109)
   'src/pages/Gallery/settings/GallerySettings/GallerySettingsPopover/GallerySettingsPopover.tsx'

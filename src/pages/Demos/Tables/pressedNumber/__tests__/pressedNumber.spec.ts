@@ -1,5 +1,5 @@
 import {nothing, some} from '@ryandur/sand';
-import {numberSets} from '../builds/StillTable';
+import {numberSets} from '../../builds/StillTable';
 import {cells} from '@components/market';
 import {pressedNumber} from '../pressedNumber';
 
