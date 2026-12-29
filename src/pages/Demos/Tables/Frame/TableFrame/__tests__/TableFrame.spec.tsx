@@ -3,8 +3,8 @@ import {TestApp} from '@__test_support/TestApp';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
-import {menuFrame} from '../../__test_support';
-import {TableFrame} from '../TableFrame';
+import {tableFrame} from '../__test_support/tableFrame';
+import {TableFrame} from '..';
 
 describe('a frame that was given no table', () => {
   test('says the table could not be assembled', async () => {
@@ -19,7 +19,7 @@ describe('a frame on a page the reader moves back through', () => {
     tradeHistoryKeepsQuiet();
     const tab = freshBrowser().tab();
     render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla&demos-ordered=trades,descending')} page={tab}/>);
-    const heard = menuFrame.heardBy(await menuFrame.found());
+    const heard = tableFrame.heardBy(await tableFrame.found());
     await waitFor(() => expect(heard.choices()).toBe(1));
 
     tab.goesThroughHistoryTo(demosAt('tables/menu', '?demos-world=vanilla'));

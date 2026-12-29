@@ -12,7 +12,7 @@ const linesOf = (card: HTMLElement): string[] => [
   within(card).getByRole('link')
 ].sort(inDocumentOrder).map(line => line.textContent ?? '');
 
-export const tableStories = {
+export const tablesStories = {
   cards: (): string[][] => within(theStories()).getAllByRole('listitem').map(linesOf),
   headings: (): string[] => within(theStories()).getAllByRole('heading', {level: 3}).map(heading => heading.textContent ?? ''),
   paragraphsOf: (story: number): string[] => within(within(theStories()).getAllByRole('listitem')[story - 1])
@@ -28,5 +28,5 @@ export const tableStories = {
     userEvent.click(within(within(theStories()).getAllByRole('listitem')[story - 1]).getByRole('link')),
   wholeStory: (): HTMLElement => screen.getByRole('region', {name: 'The story'}),
   wholeStoryAndCardsInOrder: (): string[] =>
-    [theStories(), tableStories.wholeStory()].sort(inDocumentOrder).map(element => computeAccessibleName(element))
+    [theStories(), tablesStories.wholeStory()].sort(inDocumentOrder).map(element => computeAccessibleName(element))
 };

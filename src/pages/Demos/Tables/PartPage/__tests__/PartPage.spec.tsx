@@ -4,7 +4,8 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
-import {aggregations, tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
+import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
+import {tablesStories} from '@pages/Demos/Tables/Recipe/__test_support';
 import {listingHeadings} from '@pages/Demos/Recipe';
 import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
 import {headingsOver} from '@__test_support/headingsOver';
@@ -382,7 +383,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(theSlicesPage);
     expect(await tablesTab.place()).toBeVisible();
-    expect(tableStories.wholeStory()).toBeVisible();
+    expect(tablesStories.wholeStory()).toBeVisible();
   });
 
   test('the slices’ page should show no table, only the stories', async () => {
@@ -391,7 +392,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     await tablesTab.place();
 
     expect(aggregations.shown()).not.toBeInTheDocument();
-    expect(tableStories.wholeStory()).toBeVisible();
+    expect(tablesStories.wholeStory()).toBeVisible();
     expect(tablesTab.titleShown(unanswered)).not.toBeInTheDocument();
   });
 

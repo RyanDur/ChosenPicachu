@@ -1,3 +1,3 @@
 export {bothWorlds} from './bothWorlds';
-export {vanillaFrame} from './frame';
+export {vanillaFrame} from './vanillaFrame';
 export {tableShape} from './tableShape';

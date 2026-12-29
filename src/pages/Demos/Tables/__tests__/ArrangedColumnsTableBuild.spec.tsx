@@ -4,7 +4,8 @@ import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {listeningFeed, broadcast, tradeFrame} from '@components/market/__test_support';
-import {aggregations, storyBuilt} from '../__test_support';
+import {aggregations} from '../__test_support';
+import {partStory} from '@pages/Demos/Tables/Recipe/__test_support';
 
 const moveAColumn = demosAt('tables/column', '?demos-world=react');
 const theTables = demosAt('tables', '?demos-world=react');
@@ -16,14 +17,14 @@ describe('the story part 6 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
-    expect(await storyBuilt.firstUnderThePartHead('Move a column')).toBe(theStory);
+    expect(await partStory.firstUnderThePartHead('Move a column')).toBe(theStory);
   });
 
   test('should name the card by the story, with the trader’s words', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
-    expect(await storyBuilt.card(theStory)).toEqual([
+    expect(await partStory.card(theStory)).toEqual([
       'The story this part builds',
       theStory,
       'so that the measures they compare sit beside each other.',
@@ -35,7 +36,7 @@ describe('the story part 6 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
-    expect(await storyBuilt.acceptanceExamples()).toEqual([
+    expect(await partStory.acceptanceExamples()).toEqual([
       'How we will know it is done',
       'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
         + 'check.',
@@ -47,7 +48,7 @@ describe('the story part 6 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
-    await storyBuilt.followFromTheExamples('examples');
+    await partStory.followFromTheExamples('examples');
 
     expect(await appAddress.movedOnFrom(moveAColumn))
       .toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
@@ -57,7 +58,7 @@ describe('the story part 6 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
-    expect(await storyBuilt.examples()).toEqual([
+    expect(await partStory.examples()).toEqual([
       [
         'Given the trader presses the header of a column',
         'When they drag it past the column beside it',
@@ -90,7 +91,7 @@ describe('the story part 6 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
-    expect(await storyBuilt.traderPreview()).toEqual([
+    expect(await partStory.traderPreview()).toEqual([
       'What we put in front of the trader',
       'The live table, with columns they can move. We go through the examples with them. We also ask '
         + 'something the sketch left open: whether their arrangement should still be there the next time they open '
@@ -102,7 +103,7 @@ describe('the story part 6 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
-    expect(await storyBuilt.lastInThePart('Move a column')).toBe('What we put in front of the trader');
+    expect(await partStory.lastInThePart('Move a column')).toBe('What we put in front of the trader');
   });
 
   test('should put the story and its examples before the table, and what we put in front of the trader after it',
@@ -110,7 +111,7 @@ describe('the story part 6 builds', () => {
       tradeHistoryKeepsQuiet();
       render(<TestApp at={moveAColumn}/>);
 
-      expect(await storyBuilt.inOrderAround('A column that moves while the numbers keep arriving', theStory)).toEqual([
+      expect(await partStory.inOrderAround('A column that moves while the numbers keep arriving', theStory)).toEqual([
         theStory,
         'How we will know it is done',
         'A column that moves while the numbers keep arriving',

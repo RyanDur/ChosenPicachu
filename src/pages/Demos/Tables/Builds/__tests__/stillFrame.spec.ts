@@ -8,7 +8,7 @@ import {framedFill} from '../StillTable/Vanilla';
 import {numberPressedMessage} from '../../numberPressedMessage';
 import {numberSaidMessage} from '../../numberSaidMessage';
 import {pressedNumber} from '../../pressedNumber';
-import {stillTable} from '../__test_support/stillTable';
+import {stillTable} from '../StillTable/__test_support/stillTable';
 
 const aWindowOfItsOwn = (): Window => {
   const frame = document.createElement('iframe');

@@ -1,7 +1,8 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt, dials} from '@pages/Demos/__test_support';
-import {tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
+import {tablesTab} from '@pages/Demos/Tables/__test_support';
+import {tablesStories} from '@pages/Demos/Tables/Recipe/__test_support';
 
 const theSlicesPage = demosAt('tables/the-slices', '?demos-world=vanilla');
 
@@ -12,7 +13,7 @@ describe('the stories the table is sliced into', () => {
 
       await tablesTab.place();
 
-      expect(tableStories.cards()).toEqual([
+      expect(tablesStories.cards()).toEqual([
         ['Story 1', 'The trader can read the market in a table',
           'so that the measures they compare, for each period they look back over, are in one place.',
           'The trader said: “always comparing the same few things”', 'Part 4 builds this story'],
@@ -40,7 +41,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesTab.place();
 
-    expect(tableStories.headings()).toEqual([
+    expect(tablesStories.headings()).toEqual([
       'The trader can read the market in a table',
       'The trader can watch the market live, one period beside another',
       'The trader can move a column',
@@ -55,7 +56,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesTab.place();
 
-    expect(tableStories.paragraphsOf(1)).toEqual(['Story 1',
+    expect(tablesStories.paragraphsOf(1)).toEqual(['Story 1',
       'so that the measures they compare, for each period they look back over, are in one place.',
       'The trader said: “always comparing the same few things”']);
   });
@@ -65,7 +66,7 @@ describe('the stories the table is sliced into', () => {
       render(<TestApp at={theSlicesPage}/>);
       await tablesTab.place();
 
-      await tableStories.followToItsPart(1);
+      await tablesStories.followToItsPart(1);
 
       expect(await demoPage.findTitle('Read the market in a table')).toBeVisible();
       expect(await dials.choice('world', 'Vanilla')).toBeChecked();
@@ -76,7 +77,7 @@ describe('the stories the table is sliced into', () => {
       render(<TestApp at={theSlicesPage}/>);
       await tablesTab.place();
 
-      await tableStories.followToItsPart(2);
+      await tablesStories.followToItsPart(2);
 
       expect(await demoPage.findTitle('Watch the market live')).toBeVisible();
       expect(await dials.choice('world', 'Vanilla')).toBeChecked();
@@ -86,7 +87,7 @@ describe('the stories the table is sliced into', () => {
     render(<TestApp at={theSlicesPage}/>);
     await tablesTab.place();
 
-    await tableStories.followToItsPart(3);
+    await tablesStories.followToItsPart(3);
 
     expect(await demoPage.findTitle('Move a column')).toBeVisible();
     expect(await dials.choice('world', 'Vanilla')).toBeChecked();
@@ -96,7 +97,7 @@ describe('the stories the table is sliced into', () => {
     render(<TestApp at={theSlicesPage}/>);
     await tablesTab.place();
 
-    await tableStories.followToItsPart(4);
+    await tablesStories.followToItsPart(4);
 
     expect(await demoPage.findTitle('Move a row')).toBeVisible();
     expect(await dials.choice('world', 'Vanilla')).toBeChecked();
@@ -107,7 +108,7 @@ describe('the stories the table is sliced into', () => {
       render(<TestApp at={theSlicesPage}/>);
       await tablesTab.place();
 
-      await tableStories.followToItsPart(5);
+      await tablesStories.followToItsPart(5);
 
       expect(await demoPage.findTitle('Order the rows by a measure')).toBeVisible();
       expect(await dials.choice('world', 'Vanilla')).toBeChecked();
@@ -117,7 +118,7 @@ describe('the stories the table is sliced into', () => {
     render(<TestApp at={theSlicesPage}/>);
     await tablesTab.place();
 
-    await tableStories.followToItsPart(6);
+    await tablesStories.followToItsPart(6);
 
     expect(await demoPage.findTitle('Widen a column')).toBeVisible();
     expect(await dials.choice('world', 'Vanilla')).toBeChecked();
@@ -128,9 +129,9 @@ describe('the stories the table is sliced into', () => {
 
     await tablesTab.place();
 
-    expect(tableStories.wholeStory()).toHaveTextContent('The trader can watch the live market over periods they '
+    expect(tablesStories.wholeStory()).toHaveTextContent('The trader can watch the live market over periods they '
       + 'arrange, so that what they compare sits side by side, and what matters most sits on top.');
-    expect(tableStories.wholeStoryAndCardsInOrder()).toEqual(['The story', 'the stories']);
+    expect(tablesStories.wholeStoryAndCardsInOrder()).toEqual(['The story', 'the stories']);
   });
 
   test('the word story should take the reader to the z-index part that teaches it', async () => {
@@ -147,7 +148,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesTab.place();
 
-    expect(tableStories.paragraphs()).toContain('A story says what a person will be able to do, and why they want it.');
+    expect(tablesStories.paragraphs()).toContain('A story says what a person will be able to do, and why they want it.');
   });
 
   test('before the cards, the slices’ page should name the parts that build the six stories', async () => {
@@ -155,7 +156,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesTab.place();
 
-    expect(tableStories.paragraphs()).toContainEqual(
+    expect(tablesStories.paragraphs()).toContainEqual(
       expect.stringMatching(/ Parts 4 to 9 of this tab build them, one story to a part\.$/));
   });
 
@@ -164,7 +165,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesTab.place();
 
-    expect(tableStories.paragraphs()).toContainEqual(
+    expect(tablesStories.paragraphs()).toContainEqual(
       expect.stringMatching(/ The table that parts 4 to 9 build is my interpretation of it, /));
   });
 
@@ -173,7 +174,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesTab.place();
 
-    expect(tableStories.paragraphs()).toContainEqual(
+    expect(tablesStories.paragraphs()).toContainEqual(
       expect.stringMatching(/^Stories 4 and 5 answer the same need: what matters most on top\. /));
   });
 
@@ -183,7 +184,7 @@ describe('the stories the table is sliced into', () => {
 
       await tablesTab.place();
 
-      expect(tableStories.paragraphs()).toContainEqual('Each story ends the same way. We put the table in front of the '
+      expect(tablesStories.paragraphs()).toContainEqual('Each story ends the same way. We put the table in front of the '
         + 'trader, and what they say confirms the story or changes the next one.');
     });
 
@@ -192,7 +193,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesTab.place();
 
-    expect(tableStories.paragraphs().pop())
+    expect(tablesStories.paragraphs().pop())
       .toMatch(/^If you want the exercise, stop here and build the story yourself first\. /);
   });
 });

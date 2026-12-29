@@ -3,10 +3,10 @@ import {MemoryRouter} from 'react-router';
 import {render} from '@testing-library/react';
 import {Lookback} from '@components/market';
 import {measuresFor} from '../__test_support/measures';
-import {TableSnapshot, StillTable} from '../StillTable';
+import {TableSnapshot, StillTable} from '..';
 import {stillTable} from '../__test_support/stillTable';
-import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
-import {tableShape} from '../../Frame/__test_support';
+import stillHtml from '../Vanilla/still-table.html?raw';
+import {tableShape} from '../../../Frame/__test_support';
 
 const keys: readonly Lookback[] = ['minute', 'five-minutes', 'fifteen-minutes', 'hour', 'session'];
 const lookbacks = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];

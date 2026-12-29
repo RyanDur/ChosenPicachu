@@ -6,7 +6,7 @@ import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {hangUpEveryFeed} from '@components/market/__test_support';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {tableShape} from './tableShape';
-import {vanillaFrame} from './frame';
+import {vanillaFrame} from './vanillaFrame';
 
 type Shape = ReturnType<typeof tableShape.read>;
 
