@@ -5,8 +5,7 @@ import {choicesMessage} from '../../../choicesMessage';
 import {framesPage} from '../framesPage';
 import {orderedBy} from '../../../orderedBy';
 import {orderedByMessage} from '../../../orderedByMessage';
-import {rowOrder} from '../../../rowOrder';
-import {rowsMovedMessage} from '../../../rowsMovedMessage';
+import {rowOrder, rowsMovedMessage} from '../../../rowOrder';
 
 const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
   const given = (ordering: Maybe<Sort>): void => {
