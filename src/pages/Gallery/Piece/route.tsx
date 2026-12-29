@@ -6,7 +6,7 @@ import {useEasel} from '@pages/Gallery/ArtPiece/easel';
 import {GalleryProviders} from '@pages/Gallery/GalleryProviders';
 import {Search} from '@pages/Gallery/Search';
 import {galleryListing} from '@pages/Gallery';
-import {ArtGalleryPiecePage} from '../ArtGalleryPiecePage';
+import {ArtPiece} from '@pages/Gallery/ArtPiece';
 import {GalleryError} from '../GalleryError';
 import {Art} from '@components/museums';
 
@@ -30,5 +30,5 @@ export const ErrorBoundary = GalleryError;
 export const Room: FC = () =>
   <GalleryProviders gallery={Paths.artGallery}>
     <PieceHeader/>
-    <main className="app-main field in-view"><ArtGalleryPiecePage/></main>
+    <main className="app-main field in-view"><ArtPiece/></main>
   </GalleryProviders>;
