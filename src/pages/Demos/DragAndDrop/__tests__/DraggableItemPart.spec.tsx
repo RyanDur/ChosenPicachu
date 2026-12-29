@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {appAddress} from '@__test_support/address';
 import {demosPage, demosAt, partsPanel} from '@pages/Demos/__test_support';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {draggableItemPart} from '@pages/Demos/DragAndDrop/__test_support';
 
 describe('the drag sort tab’s first part, a list item that drags', () => {

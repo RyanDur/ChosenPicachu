@@ -4,7 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {tradeHistoryAnswers} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {
   feedIsSubscribed, broadcast, listeningFeed, tradeFrame, recentTradesNewestFirst
 } from '@components/market/__test_support';

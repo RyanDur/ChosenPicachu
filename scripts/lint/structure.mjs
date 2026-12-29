@@ -164,6 +164,8 @@ const readDirectly = new Set([
   'src/navigation/searchParams/bounded.ts',
   // the rail reads it through Practice on every page, and the Record's index would bring the moments along
   'src/pages/Record/concerns.ts',
+  // the rail reads it through Drag sort's book on every page, and the part's index exports components
+  'src/pages/Demos/part/neighbors.ts',
   // the parts panel reads these, and every page loads what each tab's index exports, for the routes
   'src/pages/Demos/Charts/chartsListed.ts',
   'src/pages/Demos/DragAndDrop/dragSortListed.ts',

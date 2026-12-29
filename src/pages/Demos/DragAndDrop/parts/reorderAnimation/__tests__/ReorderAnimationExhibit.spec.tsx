@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
 import {demosAt, partsPanel} from '@pages/Demos/__test_support';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {reorderAnimationExhibit} from '../__test_support/reorderAnimationExhibit';
 
 const reorderAnimationAt = 'drag-and-drop/sliding-the-neighbors';

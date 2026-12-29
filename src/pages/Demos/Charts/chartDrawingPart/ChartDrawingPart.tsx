@@ -1,10 +1,8 @@
 import {FC, PropsWithChildren} from 'react';
 import {LineFigure} from './LineFigure';
 import {has} from '@ryandur/sand';
-import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPartContext} from '@pages/Demos/currentPartContext';
-import {PartOpening} from '@pages/Demos/PartOpening';
-import {PartFoot} from '@pages/Demos/PartFoot';
+import {PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
+import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {AnnotatedListing, listingHeadings, PieceNote, WorkingCode} from '../../recipe';
 import {InkedLines} from '@components/samples/InkedLines';
 import {Exhibit, ResultNote} from '../../Exhibit';

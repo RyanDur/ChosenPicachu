@@ -1,11 +1,8 @@
 import {FC, ReactNode} from 'react';
 import {classes} from '@components';
-import {PartSection} from '@pages/Demos/PartSection';
-import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPartContext} from '@pages/Demos/currentPartContext';
-import {PartOpening} from '@pages/Demos/PartOpening';
-import {Neighbor, PartFoot} from '@pages/Demos/PartFoot';
-import {neighbors} from '@pages/Demos/neighbors';
+import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
+import {Neighbor, PartFoot} from '@pages/Demos/part/PartFoot';
+import {neighbors} from '@pages/Demos/part/neighbors';
 import {demoTab, Tabs} from '@pages/Demos/tab';
 import {useShownPart} from './useShownPart';
 import {ZIndexPart, zIndexParts} from './partPages';

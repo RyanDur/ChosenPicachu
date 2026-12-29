@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
 import {demosAt, partsPanel} from '@pages/Demos/__test_support';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {dropReorderExhibit} from '../__test_support/dropReorderExhibit';
 
 const dropReorderAt = 'drag-and-drop/the-order-changes';

@@ -4,7 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {repository} from '@navigation';
 import {demosAt, partsPanel} from '@pages/Demos/__test_support';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {
   KeyboardReorderExhibit
 } from '@pages/Demos/DragAndDrop/parts/keyboardReorder/KeyboardReorderExhibit';

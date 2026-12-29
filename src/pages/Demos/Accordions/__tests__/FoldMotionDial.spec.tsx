@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
-import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
+import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
 const measuredHeight = 'accordions/the-measured-height';

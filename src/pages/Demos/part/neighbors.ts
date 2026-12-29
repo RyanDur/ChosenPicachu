@@ -1,5 +1,5 @@
 import {Maybe} from '@ryandur/sand';
-import {Tabs, demoTab} from './tab';
+import {Tabs, demoTab} from '../tab';
 import type {Neighbor, NeighborOrEnd, PossibleNeighbor} from './PartFoot';
 
 const before = (tab: Tabs, partBefore: Maybe<Neighbor>): PossibleNeighbor => {
