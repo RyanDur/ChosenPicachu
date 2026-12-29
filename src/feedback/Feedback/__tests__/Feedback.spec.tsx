@@ -13,7 +13,7 @@ import {
   githubHoldingItsAnswer,
   githubLosingThePageThread,
   githubTakingOneNote
-} from '../__test_support/github';
+} from '../../__test_support/github';
 import {feedback} from '../__test_support/feedback';
 import {
   aicArtResponse,
