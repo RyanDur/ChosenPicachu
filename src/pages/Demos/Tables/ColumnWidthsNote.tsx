@@ -4,7 +4,7 @@ import {tableTutorials} from './tutorialPages';
 
 const widenedInPart = tableTutorials.ordinalOf('resize');
 
-export const WhatTheColumnsDid: FC = () => {
+export const ColumnWidthsNote: FC = () => {
   const {widths} = useControls();
   return widths === 'dealt'
     ? <>

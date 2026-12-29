@@ -31,7 +31,7 @@ import {TableTold} from './TableTold';
 import {WidenedColumnsTableBuild} from './WidenedColumnsTableBuild';
 import {WidenedTableTold} from './WidenedTableTold';
 import {RowsTableTold} from './RowsTableTold';
-import {MovedRowsTableTold} from './MovedRowsTableTold';
+import {MovedRowsNotes} from './MovedRowsNotes';
 import {TableWindow} from './TableWindow';
 import '../Tutorials.css';
 
@@ -68,7 +68,7 @@ const RowsMovedTable: FC = () =>
   <Exhibit name={rowsMovedName}>
     <TableWindow instruction={'Drag a row by its grip, or focus a grip and press the up or down arrow. ' +
       `The columns still move, as in part ${tableTutorials.ordinalOf('column')}`}>
-      <ArrangedRowsTableBuild><MovedRowsTableTold/></ArrangedRowsTableBuild>
+      <ArrangedRowsTableBuild><MovedRowsNotes/></ArrangedRowsTableBuild>
     </TableWindow>
     <p className="paragraph"><strong className="bold">{`${rowsMovedName}.`}</strong> The rows’ order lives in the store
       beside the columns’, and every row can move.</p>

@@ -56,7 +56,7 @@ import '@pages/Demos/ControlRow.css';
 import {ColumnWidthsChoice} from './ColumnWidthsChoice';
 import {NumbersChoice} from './NumbersChoice';
 import './StillTableChoices.css';
-import {WhatTheColumnsDid} from './WhatTheColumnsDid';
+import {ColumnWidthsNote} from './ColumnWidthsNote';
 import {WorldDial} from './WorldDial';
 import {tableParts} from './partPages';
 import {tableTutorials} from './tutorialPages';
@@ -371,7 +371,7 @@ export const StillTablePart: FC = () => <>
       <NumbersChoice/>
     </fieldset>
     <ChosenStillTable/><TheCode/>
-    <WhatTheColumnsDid/>
+    <ColumnWidthsNote/>
     <p className="paragraph"><strong className="bold">{`${stillExhibitName}.`}</strong> Headers on both axes, and
       columns sized by what is in them or dealt by the style sheet.</p>
   </Exhibit>

@@ -1,13 +1,13 @@
 import {FC} from 'react';
-import {ArrangementWithRowsHeld} from './ArrangementWithRowsHeld';
+import {ArrangementNote} from './ArrangementNote';
 import {RowsHanded} from './RowsHanded';
-import {MeasuredAtAnyGrab} from './MeasuredAtAnyGrab';
+import {GrabNote} from './GrabNote';
 import {MoveReported} from './MoveReported';
 import './TableTold.css';
 
 export const RowsTableTold: FC = () => <>
-  <ArrangementWithRowsHeld/>
+  <ArrangementNote/>
   <RowsHanded/>
-  <MeasuredAtAnyGrab/>
+  <GrabNote/>
   <MoveReported/>
 </>;

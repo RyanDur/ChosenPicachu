@@ -74,7 +74,7 @@ describe('the columns’ widths', () => {
   test('should say, sized by what is in them, that the columns are as wide as their numbers and move', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await widthsChoice.whatTheColumnsDid())
+    expect(await widthsChoice.columnWidthsNote())
       .toHaveTextContent('The columns are as wide as their numbers, and each new set of numbers moves them.');
   });
 
@@ -106,7 +106,7 @@ describe('the columns’ widths', () => {
 
     await widthsChoice.choose('dealt by the style sheet');
 
-    expect(await widthsChoice.whatTheColumnsDid())
+    expect(await widthsChoice.columnWidthsNote())
       .toHaveTextContent('The columns hold still. The numbers change inside them.');
   });
 
