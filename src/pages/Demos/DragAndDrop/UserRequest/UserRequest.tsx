@@ -1,6 +1,6 @@
 import {FC, Fragment, useId} from 'react';
-import {ClueOverview} from '../Recipe';
-import './WhatTheUserAskedFor.css';
+import {ClueOverview} from '@pages/Demos/Recipe';
+import './UserRequest.css';
 
 const clues: [string, string][] = [
   ['the order is mine', 'The order belongs to the user, not us. Nothing reorders on its own.'],
@@ -9,9 +9,9 @@ const clues: [string, string][] = [
   ['see it stay where I dropped it', 'The drop ends the move, and the item has to stay visible where it lands.']
 ];
 
-export const WhatTheUserAskedFor: FC = () => {
+export const UserRequest: FC = () => {
   const headingId = useId();
-  return <section className="what-the-user-asked-for" aria-labelledby={headingId}>
+  return <section className="user-request" aria-labelledby={headingId}>
     <h2 id={headingId} className="caption uppercase">What the user asked for</h2>
     <ClueOverview/>
     <figure className="quotation">
