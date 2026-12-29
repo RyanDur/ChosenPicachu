@@ -40,7 +40,7 @@ import columnWidthsChoicePath from './ColumnWidthsChoice.tsx?path';
 import numbersChoicePath from './NumbersChoice.tsx?path';
 import useChosenForTheTablePath from './useChosenForTheTable.ts?path';
 import theReadersChoicesPath from './theReadersChoices.ts?path';
-import stillTableAsChosenPath from './StillTableAsChosen.tsx?path';
+import chosenStillTablePath from './ChosenStillTable.tsx?path';
 import tableFramePath from './Frame/TableFrame.tsx?path';
 import stillFramePath from './Builds/StillTable/Vanilla/stillFrame.ts?path';
 import tableSnapshotPath from './Builds/StillTable/tableSnapshot.ts?path';
@@ -51,7 +51,7 @@ import cellsPath from '@components/market/cells.ts?path';
 import {Exhibit} from '../Exhibit';
 import {stillExhibitName} from './stillExhibitName';
 import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
-import {StillTableAsChosen} from './StillTableAsChosen';
+import {ChosenStillTable} from './ChosenStillTable';
 import '@pages/Demos/ControlRow.css';
 import {ColumnWidthsChoice} from './ColumnWidthsChoice';
 import {NumbersChoice} from './NumbersChoice';
@@ -339,13 +339,13 @@ const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, useNumberCellsSource.path, numberCellsSource.path, pressedNumberSource.path,
     usePressedNumberPath, ...numberSaidCode, snapshotHookSource.path, ...fetchCode, numberSetsPath,
     stillTableBuildPath, marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
-    stillTableAsChosenPath, useChosenForTheTablePath, stillCss.path, tableRoomCss.path, stillPartCssPath,
+    chosenStillTablePath, useChosenForTheTablePath, stillCss.path, tableRoomCss.path, stillPartCssPath,
     surfaceCss.path],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
     pressedCellsSource.path, numberCellsSource.path, pressedNumberSource.path, numberPressedMessagePath,
     numberSaidMessagePath, numberSaidByTheFrameSource.path, usePressedNumberPath, ...numberSaidCode, marketRefusalPath,
     shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
-    stillTableAsChosenPath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
+    chosenStillTablePath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
     readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, tableRoomCss.path,
     stillPartCssPath, surfaceCss.path]
 };
@@ -370,7 +370,7 @@ export const StillTablePart: FC = () => <>
       <ColumnWidthsChoice/>
       <NumbersChoice/>
     </fieldset>
-    <StillTableAsChosen/><TheCode/>
+    <ChosenStillTable/><TheCode/>
     <WhatTheColumnsDid/>
     <p className="paragraph"><strong className="bold">{`${stillExhibitName}.`}</strong> Headers on both axes, and
       columns sized by what is in them or dealt by the style sheet.</p>
