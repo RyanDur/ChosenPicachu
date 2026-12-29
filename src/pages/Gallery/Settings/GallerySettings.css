@@ -46,39 +46,6 @@
       padding-inline-end: var(--base-x-0_25);
     }
   }
-
-  .gallery-settings-popover:popover-open {
-    margin: 0;
-    grid-template-columns: 1fr 2fr;
-    --shortest-row: var(--pointer-reach);
-    grid-auto-rows: max-content;
-    padding-block: var(--base) 0;
-
-    @media (pointer: coarse) {
-      --shortest-row: var(--finger-reach);
-    }
-
-    .settings-label {
-      display: flex;
-      align-items: center;
-      min-block-size: var(--shortest-row);
-      padding-inline: var(--base-x-2);
-    }
-
-    .settings-field {
-      min-width: 0;
-      padding-inline: var(--base-x-2);
-    }
-
-    @media (--few-words-wide) {
-      .museum-row { grid-column: 1 / -1; }
-
-      .settings-field { padding-inline: var(--base-x-0_25); }
-
-      /* no label shares the select's row here to hold it open, and WebKit gives a select no min-block-size */
-      .settings-field.museum-row { block-size: var(--shortest-row); }
-    }
-  }
 }
 
 @media (--narrow-short-window) {
