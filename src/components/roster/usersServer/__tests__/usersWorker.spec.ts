@@ -1,7 +1,7 @@
 import {nothing, some} from '@ryandur/sand';
 import {usersServer} from '../usersServer';
 import {usersWorker} from '../usersWorker';
-import {workersContainer} from '../__test_support';
+import {workersContainer} from '../../__test_support';
 
 const heard = () => {
   const outcomes: string[] = [];

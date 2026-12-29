@@ -14,7 +14,7 @@
     "backend/users/respond.ts",
     "backend/users/fakePeople.ts",
     "src/components/roster/profile.ts",
-    "src/components/roster/usersServer.ts",
+    "src/components/roster/usersServer/usersServer.ts",
     "src/components/fibs.ts",
     "src/components/store"
   ],

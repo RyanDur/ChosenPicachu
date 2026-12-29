@@ -4,7 +4,7 @@ import {Result} from '@ryandur/sand';
 import {environment, http} from '@transport';
 import {decoded} from '@transport';
 import {HTTPError} from '@transport';
-import {NewUser, User} from './profile';
+import {NewUser, User} from '../profile';
 
 export type UsersAPI = {
   getAll: () => Result.Async<User[], HTTPError>;
