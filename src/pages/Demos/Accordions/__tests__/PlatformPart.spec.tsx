@@ -48,7 +48,7 @@ describe('what the platform gives now, on its own page', () => {
     expect(await appAddress.movedOnFrom(from)).toBe(remembers);
   });
 
-  test('a reader who arrives with inclusive can choose exclusive on the page, and gets the exclusive details build', async () => {
+  test('should show the exclusive details build once a reader who arrives with inclusive chooses exclusive on the page', async () => {
     render(<TestApp at={demosAt(platformWay, '?demos-fold-type=inclusive')}/>);
     const part = await explanation.part(title);
 
