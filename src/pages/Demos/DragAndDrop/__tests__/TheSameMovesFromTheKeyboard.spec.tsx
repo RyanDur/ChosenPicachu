@@ -1,8 +1,12 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
+import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {repository} from '@navigation';
 import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {
+  TheGripThatTakesTheKeys
+} from '@pages/Demos/DragAndDrop/parts/the-same-moves-from-the-keyboard/TheGripThatTakesTheKeys';
 import {sortableList, theSameMovesFromTheKeyboard} from '@pages/Demos/DragAndDrop/__test_support';
 
 const fromTheKeyboardAt = 'drag-and-drop/the-same-moves-from-the-keyboard';
@@ -74,6 +78,14 @@ describe('the grip that takes the keys', () => {
     expect(await theSameMovesFromTheKeyboard.seats()).toEqual(['B', 'A', 'C']);
   });
 
+  test('should move C one place back when its grip has the focus and the left arrow is pressed', async () => {
+    render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
+
+    await theSameMovesFromTheKeyboard.press('C', '{ArrowLeft}');
+
+    expect(await theSameMovesFromTheKeyboard.seats()).toEqual(['A', 'C', 'B']);
+  });
+
   test('should keep the focus on the grip of the item that moved', async () => {
     render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
 
@@ -137,6 +149,14 @@ describe('the grip that takes the keys', () => {
     await theSameMovesFromTheKeyboard.press('A', '{ArrowRight}');
 
     expect(await theSameMovesFromTheKeyboard.heard()).toHaveTextContent(/^A stays at 2 of 3$/);
+  });
+
+  test('should not take the keys or the pointer before the page’s script runs', async () => {
+    render(<TestApp at={demosAt(fromTheKeyboardAt)}>
+      <PageBuiltAheadOfTime><TheGripThatTakesTheKeys/></PageBuiltAheadOfTime>
+    </TestApp>);
+
+    expect(await theSameMovesFromTheKeyboard.grip('A')).toBeDisabled();
   });
 
   test('should ready an item to be dragged when a finger presses its grip', async () => {
