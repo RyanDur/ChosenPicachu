@@ -1,7 +1,7 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {tableTutorialListings} from './tableTutorialListings';
 import {Tabs, demoTab} from '@pages/Demos/tab';
-import {PartPlace, tableParts} from './partPages';
+import {PartPlace, tableParts} from './tableParts';
 
 export type Tutorial = keyof typeof tableTutorialListings;
 

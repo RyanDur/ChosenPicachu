@@ -1,8 +1,6 @@
 import {ReactNode} from 'react';
 import {maybe, Maybe} from '@ryandur/sand';
-import {useShownPart} from '../useShownPart';
-import {useShownTutorial} from '../useShownTutorial';
-import {tableTutorials} from '../tutorialPages';
+import {useShownPart, useShownTutorial, tableTutorials} from '../partPages';
 import {Example, TableStory, tableStories} from './tableStories';
 
 const storyAt = (page: string): Maybe<TableStory> =>

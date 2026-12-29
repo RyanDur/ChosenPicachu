@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {tableParts} from '@pages/Demos/Tables';
+import {tableParts} from '@pages/Demos/Tables/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';

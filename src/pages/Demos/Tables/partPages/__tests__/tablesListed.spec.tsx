@@ -5,7 +5,7 @@ import {demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
 import {explanation} from '@pages/Demos/tutorial/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
-import {tableTutorials} from '@pages/Demos/Tables/tutorialPages';
+import {tableTutorials} from '@pages/Demos/Tables/partPages';
 
 describe('the tables parts list', () => {
   test('should list the three parts that find what the trader asked for, each a link to its page', async () => {

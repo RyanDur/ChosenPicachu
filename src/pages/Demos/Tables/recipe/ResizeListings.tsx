@@ -5,7 +5,7 @@ import {WorkingCode} from '../../tutorial';
 import {AnnotatedListing, PieceNote, listingHeadings} from '../../tutorial/AnnotatedListing';
 import {useControls} from '../../readerSettings/useControls';
 import {World} from '../../readerSettings';
-import {tableTutorials} from '../tutorialPages';
+import {tableTutorials} from '../partPages';
 import sharesSource from '@components/DragSortableTable/model/shares.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
 import ownSizesSource from '@components/DragSortableTable/measuring/ownSizes.ts?sample';

@@ -1,6 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import {PartPlace, TablePart, tableParts} from './partPages';
-import {Tutorial, tableTutorials} from './tutorialPages';
+import {PartPlace, TablePart, tableParts} from './tableParts';
+import {Tutorial, tableTutorials} from './tableTutorials';
 
 export type BookPart = TablePart | Tutorial;
 

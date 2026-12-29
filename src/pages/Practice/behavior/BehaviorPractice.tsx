@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {repository} from '@navigation';
 import {MomentLink} from '@pages/Record';
-import {tableTutorials} from '@pages/Demos/Tables';
+import {tableTutorials} from '@pages/Demos/Tables/partPages';
 import {
   BuildsCarve,
   CarryCarve,

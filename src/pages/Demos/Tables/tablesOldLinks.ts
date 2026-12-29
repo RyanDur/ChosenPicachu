@@ -4,8 +4,7 @@ import type {OldLinks} from '../oldLinks';
 import type {DecodedChoices} from '@navigation/searchParams';
 import {stations} from '../headings';
 import {Asked, retiredTableChoices} from './retiredTableChoices';
-import {tableTutorials, Tutorial} from './tutorialPages';
-import {TablePart, tableParts} from './partPages';
+import {tableTutorials, Tutorial, TablePart, tableParts} from './partPages';
 import {livingStories} from './livingStories';
 
 const tellers = new Map<string, TablePart>([

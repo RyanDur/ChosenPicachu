@@ -1,6 +1,6 @@
-import {ListedParts, PartsEntry} from '../PartsLayout';
-import {TablePart, tableParts} from './partPages';
-import {tableTutorials} from './tutorialPages';
+import {ListedParts, PartsEntry} from '../../PartsLayout';
+import {TablePart, tableParts} from './tableParts';
+import {tableTutorials} from './tableTutorials';
 
 const entryOf = (part: TablePart): PartsEntry =>
   ({to: tableParts.addressOf(part), ...tableParts.told(part), languages: []});

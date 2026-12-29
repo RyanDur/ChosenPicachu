@@ -5,7 +5,7 @@ import {Tabs, demoTab} from '@pages/Demos/tab';
 import {ArrangedColumnsTableBuild} from '../ArrangedColumnsTableBuild';
 import {ArrangedRowsTableBuild} from '../ArrangedRowsTableBuild';
 import {OrderedRowsTableBuild} from '../OrderedRowsTableBuild';
-import {Tutorial, tableTutorials} from '../tutorialPages';
+import {Tutorial, tableTutorials, tableParts, tablesBook, tablesBookNeighbors} from '../partPages';
 import {
   ColumnListings,
   ColumnOpening,
@@ -18,11 +18,8 @@ import {
   TraderPreview
 } from '../recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {tableParts} from '../partPages';
-import {tablesBook} from '../tablesBook';
 import {useTutorialOnThePage} from './useTutorialOnThePage';
 import {WorldDial} from '../WorldDial';
-import {tablesBookNeighbors} from '../tablesBookNeighbors';
 import {Exhibit} from '../../Exhibit';
 import {TableNotes} from '../TableNotes';
 import {WidenedColumnsTableBuild} from '../WidenedColumnsTableBuild';

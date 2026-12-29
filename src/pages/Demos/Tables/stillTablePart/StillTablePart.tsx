@@ -60,8 +60,7 @@ import {NumbersChoice} from '../NumbersChoice';
 import './StillTableChoices.css';
 import {ColumnWidthsNote} from '../ColumnWidthsNote';
 import {WorldDial} from '../WorldDial';
-import {tableParts} from '../partPages';
-import {tableTutorials} from '../tutorialPages';
+import {tableParts, tableTutorials} from '../partPages';
 import '../still-table-sizing.css';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;

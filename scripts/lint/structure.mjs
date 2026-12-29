@@ -173,10 +173,10 @@ const readDirectly = new Set([
   'src/pages/Demos/part/neighbors.ts',
   // the plain-script tables read the settings' index, and this hook would bring React into their frames
   'src/pages/Demos/readerSettings/useControls.ts',
-  // the Demos' route reads these, and every page loads what each tab's index exports, for the routes
+  // the Demos' route reads these, and the index beside each one loads on every page
   'src/pages/Demos/Charts/chartsListed.ts',
   'src/pages/Demos/DragAndDrop/dragSortListed.ts',
-  'src/pages/Demos/Tables/tablesListed.ts'
+  'src/pages/Demos/Tables/partPages/tablesListed.ts'
 ]);
 
 const throughIndex = ruleWith('code outside a directory imports from the directory, never from a file inside it', (file, report) => {
