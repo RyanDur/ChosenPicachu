@@ -2,7 +2,8 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {appAddress} from '@__test_support/address';
-import {demoPage, demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {draggableItemPart} from '@pages/Demos/DragAndDrop/__test_support';
 
 describe('the drag sort tab’s first part, a list item that drags', () => {
@@ -70,7 +71,7 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
   test('should lead back to the z-index tab', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    await pageFoot.follow('Previous tab: Z-index');
+    await partFoot.follow('Previous tab: Z-index');
 
     expect(appAddress.shown()).toBe(demosAt('z-index'));
   });
@@ -78,7 +79,7 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
   test('should lead on to where it may land', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    await pageFoot.follow('Next: 2. Where it may land');
+    await partFoot.follow('Next: 2. Where it may land');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/where-it-may-land'));
   });

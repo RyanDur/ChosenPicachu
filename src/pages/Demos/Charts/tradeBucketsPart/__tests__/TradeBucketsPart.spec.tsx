@@ -2,7 +2,8 @@ import {render} from '@testing-library/react';
 import {repository} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {chartDial} from '../../../controls/ChartDial/__test_support/chartDial';
 import {tradeBucketsPart} from '../__test_support/tradeBucketsPart';
 import {listings} from '@pages/Demos/recipe/__test_support';
@@ -141,7 +142,7 @@ describe('the group trades into buckets part', () => {
   test('leads back to joining the past to the present', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
-    await pageFoot.follow('Previous: 3. Join the past to the present');
+    await partFoot.follow('Previous: 3. Join the past to the present');
 
     expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
   });
@@ -149,7 +150,7 @@ describe('the group trades into buckets part', () => {
   test('leads on to the workspace', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
-    await pageFoot.follow('Next: 5. The workspace');
+    await partFoot.follow('Next: 5. The workspace');
 
     expect(await demoPage.findTitle('The workspace')).toBeVisible();
   });

@@ -1,7 +1,8 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {tradeHistoryPart} from '../__test_support/tradeHistoryPart';
 import {listings} from '@pages/Demos/recipe/__test_support';
 import {listingHeadings} from '@pages/Demos/recipe';
@@ -406,7 +407,7 @@ describe('the join the past part', () => {
   test('leads back to opening a socket', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    await pageFoot.follow('Previous: 2. Open a socket');
+    await partFoot.follow('Previous: 2. Open a socket');
 
     expect(await demoPage.findTitle('Open a socket')).toBeVisible();
   });
@@ -414,7 +415,7 @@ describe('the join the past part', () => {
   test('leads on to grouping trades into buckets', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    await pageFoot.follow('Next: 4. Group trades into buckets, and let the script set the numbers');
+    await partFoot.follow('Next: 4. Group trades into buckets, and let the script set the numbers');
 
     expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
   });

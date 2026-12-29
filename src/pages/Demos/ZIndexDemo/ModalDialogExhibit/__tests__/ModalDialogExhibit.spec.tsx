@@ -1,7 +1,8 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt, pageFoot, partsFold} from '@pages/Demos/__test_support';
+import {demosAt, partsFold} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation} from '@pages/Demos/recipe/__test_support';
 import {modalDialogExhibit} from '@pages/Demos/ZIndexDemo/ModalDialogExhibit/__test_support/modalDialogExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -168,7 +169,7 @@ describe('a modal with the dialog element, on its own page', () => {
   test('should lead back to part six’s page and on to part eight’s page, by number and title, with the raised card carried', async () => {
     render(<TestApp at={demosAt(aModal, '?demos-raised=second')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 6. Why the popover wins', demosAt('z-index/why-the-popover-wins', '?demos-raised=second')],
       ['Next: 8. Let’s build this feature', demosAt('z-index/lets-build-this-feature', '?demos-raised=second')]
     ]);

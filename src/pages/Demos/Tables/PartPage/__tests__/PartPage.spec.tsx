@@ -3,7 +3,9 @@ import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
-import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {tablesStories} from '@pages/Demos/Tables/recipe/__test_support';
 import {listingHeadings} from '@pages/Demos/recipe';
@@ -199,7 +201,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla')}/>);
 
-      expect(await pageFoot.leadsOn()).toEqual([
+      expect(await partFoot.leadsOn()).toEqual([
         ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
         ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
       ]);
@@ -356,7 +358,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-sketch', '?demos-world=vanilla')}/>);
 
-      expect(await pageFoot.leadsOn()).toEqual([
+      expect(await partFoot.leadsOn()).toEqual([
         ['Previous: 1. Start with the need', demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla')],
         ['Next: 3. Slice the design into stories', demosAt('tables/the-slices', '?demos-world=vanilla')]
       ]);
@@ -423,7 +425,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-slices', '?demos-world=vanilla')}/>);
 
-      expect(await pageFoot.leadsOn()).toEqual([
+      expect(await partFoot.leadsOn()).toEqual([
         ['Previous: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')],
         ['Next: 4. Read the market in a table', demosAt('tables/the-still-table', '?demos-world=vanilla')]
       ]);
@@ -630,7 +632,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
-      expect(await pageFoot.leadsOn()).toEqual([
+      expect(await partFoot.leadsOn()).toEqual([
         ['Previous: 3. Slice the design into stories', demosAt('tables/the-slices', '?demos-world=vanilla')],
         ['Next: 5. Watch the market live', demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')]
       ]);
@@ -641,7 +643,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     await tablesTab.pick('Vanilla');
     await waitFor(() => expect(appAddress.shown()).toBe(demosAt('tables/the-still-table', '?demos-world=vanilla')));
 
-    await pageFoot.follow('Next: 5. Watch the market live');
+    await partFoot.follow('Next: 5. Watch the market live');
 
     expect(await demoPage.findTitle(theLiveTable)).toBeVisible();
     expect(appAddress.shown()).toBe(demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'));
@@ -688,7 +690,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
-      expect(await pageFoot.leadsOn()).toEqual([
+      expect(await partFoot.leadsOn()).toEqual([
         ['Previous: 4. Read the market in a table', demosAt('tables/the-still-table', '?demos-world=vanilla')],
         ['Next: 6. Move a column', demosAt('tables/column', '?demos-world=vanilla')]
       ]);
@@ -977,7 +979,7 @@ describe('a part page reached by a link saved with a story or a tutorial in its 
     async () => {
       render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&living=still')}/>);
 
-      expect(await pageFoot.leadsOn()).toEqual([
+      expect(await partFoot.leadsOn()).toEqual([
         ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
         ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
       ]);
@@ -986,7 +988,7 @@ describe('a part page reached by a link saved with a story or a tutorial in its 
   test('should lead on with everything the address holds, the gallery’s choices too', async () => {
     render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&gallery-tab=harvard&gallery-page=2')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla&gallery-tab=harvard&gallery-page=2')],
       ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla&gallery-tab=harvard&gallery-page=2')]
     ]);
@@ -996,7 +998,7 @@ describe('a part page reached by a link saved with a story or a tutorial in its 
     async () => {
       render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&tut=menu')}/>);
 
-      expect(await pageFoot.leadsOn()).toEqual([
+      expect(await partFoot.leadsOn()).toEqual([
         ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
         ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
       ]);

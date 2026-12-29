@@ -1,7 +1,7 @@
 import {is, not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {feedStatus} from '@pages/Demos/__test_support';
+import {feedStatus} from '@pages/Demos/Charts/__test_support/subscription';
 
 const addMenu = (): HTMLElement | null => screen.queryByLabelText('charts to add');
 

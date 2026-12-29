@@ -1,5 +1,7 @@
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt, demoTabPager, demoTabs} from '@pages/Demos/__test_support';
+import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {tabPager} from '@pages/Demos/DemoTabs/TabPager/__test_support/tabPager';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {expect, test} from 'vitest';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
@@ -93,76 +95,76 @@ describe('The Demos page', () => {
   test('the tab row on the Z-index tab names the tab the reader is on', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    expect(await demoTabPager.current()).toEqual(['Z-index']);
+    expect(await tabPager.current()).toEqual(['Z-index']);
   });
 
   test('the tab row on a part page of the Z-index tab leads back to the Z-index tab', async () => {
     render(<TestApp at={demosAt('z-index/why-third-is-on-top')}/>);
 
-    expect(await demoTabPager.currentTabButNotThePage()).toHaveAttribute('href', demosAt('z-index'));
+    expect(await tabPager.currentTabButNotThePage()).toHaveAttribute('href', demosAt('z-index'));
   });
 
   test('the tab row on the Z-index tab offers Accordions as the tab before it', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    expect(await demoTabPager.previous()).toHaveAccessibleName('Previous tab: Accordions');
+    expect(await tabPager.previous()).toHaveAccessibleName('Previous tab: Accordions');
   });
 
   test('the tab row on the Z-index tab leads back to the Accordions tab', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    expect(await demoTabPager.previous()).toHaveAttribute('href', demosAt('accordions'));
+    expect(await tabPager.previous()).toHaveAttribute('href', demosAt('accordions'));
   });
 
   test('the tab row on the Z-index tab offers Drag sort as the tab after it', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    expect(await demoTabPager.next()).toHaveAccessibleName('Next tab: Drag sort');
+    expect(await tabPager.next()).toHaveAccessibleName('Next tab: Drag sort');
   });
 
   test('the tab row on the Z-index tab leads on to the Drag sort tab', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    expect(await demoTabPager.next()).toHaveAttribute('href', demosAt('drag-and-drop'));
+    expect(await tabPager.next()).toHaveAttribute('href', demosAt('drag-and-drop'));
   });
 
   test('the tab row keeps a keyboard reader on its next tab after they press it', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    await demoTabPager.goNextByKeyboard();
+    await tabPager.goNextByKeyboard();
 
-    await waitFor(async () => expect(await demoTabPager.next()).toHaveAccessibleName('Next tab: Charts'));
-    expect(await demoTabPager.next()).toHaveFocus();
+    await waitFor(async () => expect(await tabPager.next()).toHaveAccessibleName('Next tab: Charts'));
+    expect(await tabPager.next()).toHaveFocus();
   });
 
   test('the tab row keeps a keyboard reader on the name of the last tab after they press their way onto it', async () => {
     render(<TestApp at={demosAt('charts')}/>);
 
-    await demoTabPager.goNextByKeyboard();
+    await tabPager.goNextByKeyboard();
 
-    await waitFor(async () => expect(await demoTabPager.current()).toEqual(['Tables']));
-    expect(await demoTabPager.currentTab()).toHaveFocus();
+    await waitFor(async () => expect(await tabPager.current()).toEqual(['Tables']));
+    expect(await tabPager.currentTab()).toHaveFocus();
   });
 
   test('the tab row keeps a keyboard reader on the name of the first tab after they press their way back onto it', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    await demoTabPager.goPreviousByKeyboard();
+    await tabPager.goPreviousByKeyboard();
 
-    await waitFor(async () => expect(await demoTabPager.current()).toEqual(['Accordions']));
-    expect(await demoTabPager.currentTab()).toHaveFocus();
+    await waitFor(async () => expect(await tabPager.current()).toEqual(['Accordions']));
+    expect(await tabPager.currentTab()).toHaveFocus();
   });
 
   test('the tab row on the first tab, Accordions, offers no tab before it', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    expect(await demoTabPager.previous()).not.toBeInTheDocument();
+    expect(await tabPager.previous()).not.toBeInTheDocument();
   });
 
   test('the tab row on the last tab, Tables, offers no tab after it', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await demoTabPager.next()).not.toBeInTheDocument();
+    expect(await tabPager.next()).not.toBeInTheDocument();
   });
 
   test('the charts a reader set up come back when they return to the charts tab', async () => {

@@ -1,7 +1,8 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {demoPage, demosAt, demoTabs, dials, partsFold} from '@pages/Demos/__test_support';
+import {demoPage, demosAt, dials, partsFold} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 
 const readsAs = async (search: RegExp): Promise<void> => {
   await waitFor(() => expect(demoPage.urlSearch()).toHaveTextContent(search));

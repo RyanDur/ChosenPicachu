@@ -2,7 +2,8 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
-import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {dropAcceptanceExhibit} from '../__test_support/dropAcceptanceExhibit';
 
 const dropAcceptanceAt = 'drag-and-drop/where-it-may-land';
@@ -23,7 +24,7 @@ describe('the drag sort tab’s second part, where it may land, on its own page'
   test('should lead back to a list item that drags, on the tab’s page', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    await pageFoot.follow('Previous: 1. A list item that drags');
+    await partFoot.follow('Previous: 1. A list item that drags');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
   });
@@ -31,7 +32,7 @@ describe('the drag sort tab’s second part, where it may land, on its own page'
   test('should lead on to the order changes', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    await pageFoot.follow('Next: 3. The order changes');
+    await partFoot.follow('Next: 3. The order changes');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-order-changes'));
   });

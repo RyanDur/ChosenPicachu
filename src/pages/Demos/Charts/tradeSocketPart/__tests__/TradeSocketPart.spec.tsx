@@ -1,7 +1,8 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {listings} from '@pages/Demos/recipe/__test_support';
 import {TradeSocketPart} from '@pages/Demos/Charts/tradeSocketPart';
 import {DemoTopics} from '@pages/Demos';
@@ -201,7 +202,7 @@ describe('what a screen reader hears', () => {
   test('nothing, when the reader arrives from drawing the chart', async () => {
     render(<TestApp at={demosAt('charts')}/>);
 
-    await pageFoot.follow('Next: 2. Open a socket');
+    await partFoot.follow('Next: 2. Open a socket');
     await tradeSocketPart.result();
 
     expect(await tradeSocketPart.announced()).toBeEmptyDOMElement();
@@ -329,7 +330,7 @@ describe('the open a socket part', () => {
   test('leads back to drawing the chart', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await pageFoot.follow('Previous: 1. Draw the chart');
+    await partFoot.follow('Previous: 1. Draw the chart');
 
     expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
   });
@@ -337,7 +338,7 @@ describe('the open a socket part', () => {
   test('leads on to joining the past to the present', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await pageFoot.follow('Next: 3. Join the past to the present');
+    await partFoot.follow('Next: 3. Join the past to the present');
 
     expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
   });

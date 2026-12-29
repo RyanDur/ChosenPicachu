@@ -2,7 +2,8 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
-import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {reorderAnimationExhibit} from '../__test_support/reorderAnimationExhibit';
 
 const reorderAnimationAt = 'drag-and-drop/sliding-the-neighbors';
@@ -23,7 +24,7 @@ describe('the drag sort tab’s sixth part, sliding the neighbors, on its own pa
   test('should lead back to the item left behind', async () => {
     render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    await pageFoot.follow('Previous: 5. The item left behind: keep it or hide it');
+    await partFoot.follow('Previous: 5. The item left behind: keep it or hide it');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-item-left-behind'));
   });
@@ -31,7 +32,7 @@ describe('the drag sort tab’s sixth part, sliding the neighbors, on its own pa
   test('should lead on to the same moves from the keyboard', async () => {
     render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    await pageFoot.follow('Next: 7. The same moves from the keyboard');
+    await partFoot.follow('Next: 7. The same moves from the keyboard');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
   });
@@ -105,7 +106,7 @@ describe('the neighbor that slides', () => {
   test('should open with the list making room on the drop when the reader chose it in an earlier part', async () => {
     render(<TestApp at={demosAt('drag-and-drop/the-item-left-behind', '?demos-makes-room=drop')}/>);
 
-    await pageFoot.follow('Next: 6. Sliding the neighbors');
+    await partFoot.follow('Next: 6. Sliding the neighbors');
 
     expect(await reorderAnimationExhibit.chosenIn('The list makes room')).toHaveAccessibleName('on the drop');
   });

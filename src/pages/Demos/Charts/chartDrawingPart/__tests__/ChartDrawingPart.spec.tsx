@@ -2,7 +2,9 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
-import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {ChartDrawingPart} from '@pages/Demos/Charts/chartDrawingPart';
 import {DemoTopics} from '@pages/Demos';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
@@ -206,7 +208,7 @@ describe('the draw the chart part', () => {
   test('should lead back to the drag sort tab', async () => {
     render(<TestApp at={chartDrawingPage}/>);
 
-    await pageFoot.follow('Previous tab: Drag sort');
+    await partFoot.follow('Previous tab: Drag sort');
 
     expect(await appAddress.movedOnFrom(chartDrawingPage)).toBe(demosAt('drag-and-drop'));
   });
@@ -214,7 +216,7 @@ describe('the draw the chart part', () => {
   test('should lead on to opening a socket', async () => {
     render(<TestApp at={chartDrawingPage}/>);
 
-    await pageFoot.follow('Next: 2. Open a socket');
+    await partFoot.follow('Next: 2. Open a socket');
 
     expect(await appAddress.movedOnFrom(chartDrawingPage)).toBe(chartPageAt('open-a-socket'));
   });

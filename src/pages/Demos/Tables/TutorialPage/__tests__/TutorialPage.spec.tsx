@@ -3,7 +3,9 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {Paths} from '@navigation';
-import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
+import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {partStory} from '@pages/Demos/Tables/recipe/__test_support';
 import {site} from '@pages/__test_support';
@@ -140,7 +142,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
 
-      expect(await pageFoot.leadsOn()).toEqual([
+      expect(await partFoot.leadsOn()).toEqual([
         ['Previous: 5. Watch the market live', demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')],
         ['Next: 7. Move a row', demosAt('tables/row', '?demos-world=vanilla')]
       ]);
@@ -149,7 +151,7 @@ describe('the table tutorials, each on its own page', () => {
   test('a tutorial’s page should lead back to the tutorial before it and on to the one after it', async () => {
     render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 7. Move a row', demosAt('tables/row', '?demos-world=vanilla')],
       ['Next: 9. Widen a column', demosAt('tables/resize', '?demos-world=vanilla')]
     ]);
@@ -158,7 +160,7 @@ describe('the table tutorials, each on its own page', () => {
   test('the last tutorial’s page should lead back and nowhere on, since tables is the last tab', async () => {
     render(<TestApp at={demosAt('tables/resize', '?demos-world=vanilla')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 8. Order the rows by a measure', demosAt('tables/menu', '?demos-world=vanilla')]
     ]);
   });
@@ -166,7 +168,7 @@ describe('the table tutorials, each on its own page', () => {
   test('the last tutorial’s page should say it is the last part', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
-    expect(await pageFoot.saying('This is the last part.')).toBeVisible();
+    expect(await partFoot.saying('This is the last part.')).toBeVisible();
   });
 
   test('the tutorial Order the rows by a measure should link to the part that builds the page’s store, with the build carried',

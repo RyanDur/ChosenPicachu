@@ -2,7 +2,8 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {tabbing} from '@__test_support/tabbing';
-import {chartPageAt, demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {partsFold} from '@pages/Demos/__test_support/partsFold';
 import {chartDial} from '../__test_support/chartDial';
 import {drawnCandles} from '../../../Charts/chartDrawingPart/__test_support/drawnCandles';
@@ -96,10 +97,10 @@ describe('choosing the chart part 1 draws', () => {
 
   test('should keep candles drawn for a reader who goes on to the next part and comes back by its foot', async () => {
     render(<TestApp at={demosAt('charts', '?demos-builds=candles')}/>);
-    await pageFoot.follow('Next: 2. Open a socket');
+    await partFoot.follow('Next: 2. Open a socket');
     await tradeSocketPart.place();
 
-    await pageFoot.follow('Previous: 1. Draw the chart');
+    await partFoot.follow('Previous: 1. Draw the chart');
 
     expect(await drawnCandles.theExhibit()).toBeInTheDocument();
   });

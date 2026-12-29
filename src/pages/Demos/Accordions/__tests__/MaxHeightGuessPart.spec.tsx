@@ -1,7 +1,9 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
+import {demosAt} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
+import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation} from '@pages/Demos/recipe/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
@@ -53,7 +55,7 @@ describe('the max-height guess, on its own page', () => {
   test('should lead back to part two’s page and on to part four’s, by number and title, with the fold choices carried', async () => {
     render(<TestApp at={demosAt(guess, build)}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
+    expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 2. A box remembers the fold, and a rule reads it', demosAt('accordions/a-box-remembers-the-fold', build)],
       ['Next: 4. The measured height', demosAt('accordions/the-measured-height', build)]
     ]);
