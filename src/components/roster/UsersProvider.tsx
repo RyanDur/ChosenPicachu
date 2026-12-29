@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useState, useSyncExter
 import {HTTPError, trouble, Workers} from '@transport';
 import {maybe} from '@ryandur/sand';
 import {usersApi} from './usersApi';
-import {usersServing} from './usersServing';
+import {usersWorker} from './usersWorker';
 import {syncing} from './syncing';
 import {usersActions} from './usersActions';
 import {usersSlice} from './usersSlice';
@@ -36,7 +36,7 @@ export const UsersProvider: FC<UsersProviderProps> = ({needs, children}) => {
 
   useEffect(() => {
     const unreachable = unreachableNotice();
-    const stopWatching = usersServing.reach(maybe(workers), {
+    const stopWatching = usersWorker.reach(maybe(workers), {
       reached: () => {
         unreachable.withdrawAllAlike();
         store.dispatch(usersActions.opened());

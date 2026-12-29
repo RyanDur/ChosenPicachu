@@ -2,12 +2,12 @@ import {reducers, Slice} from '@components/store';
 import {Arrangement, arrangements} from '@components/DragSortableTable/model';
 import {User} from './profile';
 import {UsersAction} from './usersActions';
-import {userColumns} from './columns';
-import {Membership} from './memberships';
+import {userColumns} from './userColumns';
+import {FriendChange} from './friendChanges';
 
 export type RosterRequest = 'waiting' | 'arrived' | 'refused' | 'unreachable';
 
-export type FriendsReports = Readonly<Partial<Record<string, Membership>>>;
+export type FriendsReports = Readonly<Partial<Record<string, FriendChange>>>;
 
 export type UsersState = {
   readonly users: readonly User[];

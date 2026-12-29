@@ -1,16 +1,16 @@
 import {ChangeEvent, FC} from 'react';
 import {has, Maybe, maybe, not} from '@ryandur/sand';
 import {
-  Membership, memberships, profile, User, usersActions, usersSelectors, useUsersDispatch, useUsersSelector, useUser
+  FriendChange, friendChanges, profile, User, usersActions, usersSelectors, useUsersDispatch, useUsersSelector, useUser
 } from '@components/roster';
 import cancelIcon from '../../../assets/icons/cancel.svg?url';
 import './friends-list.css';
 
-const toldFor = (user: User, users: readonly User[], report: Maybe<Membership>): string =>
+const toldFor = (user: User, users: readonly User[], report: Maybe<FriendChange>): string =>
   report
-    .mBind(membership => maybe(membership, asked => memberships.reached(user.friends, asked)))
-    .mBind(membership => maybe(users.find(({id}) => id === membership.friendId))
-      .map(friend => memberships.told(profile.fullName(friend), membership)))
+    .mBind(friendChange => maybe(friendChange, asked => friendChanges.reached(user.friends, asked)))
+    .mBind(friendChange => maybe(users.find(({id}) => id === friendChange.friendId))
+      .map(friend => friendChanges.told(profile.fullName(friend), friendChange)))
     .orElse('');
 
 export const FriendsList: FC<{userId: string}> = ({userId}) => {

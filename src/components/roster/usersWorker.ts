@@ -7,7 +7,7 @@ export type Reaching = {
   readonly unreachable: () => void;
 };
 
-type UsersServing = {
+type UsersWorker = {
   reach: (workers: Maybe<Workers>, reaching: Reaching) => () => void;
 };
 
@@ -55,7 +55,7 @@ const unreachableAtOnce = ({unreachable}: Reaching): () => void => {
   return unwatched;
 };
 
-export const usersServing: UsersServing = {
+export const usersWorker: UsersWorker = {
   reach: (workers, reaching) => workers.either(
     container => maybe(container.controller)
       .either(() => reachedAtOnce(reaching), () => watchedForControl(container, reaching)),
