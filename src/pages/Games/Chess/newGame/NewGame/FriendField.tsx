@@ -2,10 +2,10 @@ import {FC, SubmitEvent, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {playersOnLichess, usePlayer} from '@components/lichess';
-import {useChallenge} from '../challenging';
-import {useListedFriends} from '../friends/knownFriends';
-import {useAgainst, useNewGameFriend} from './newGameFriend';
-import {useNewGame} from '../useNewGame';
+import {useChallenge} from '../../challenging';
+import {useListedFriends} from '../../friends/knownFriends';
+import {useAgainst, useNewGameFriend} from '../newGameFriend';
+import {useNewGame} from '../../useNewGame';
 
 type FriendFieldProps = {readonly form: string; readonly onEntered: () => void};
 

@@ -7,7 +7,7 @@ import {Friends} from './friends/Friends';
 import {ChallengeOfferProvider} from './friends/challengeOffer';
 import {FriendsProvider, useFriendsAsked} from './friends/knownFriends';
 import {KeptBoards} from './boards';
-import {NewGame} from './newGame';
+import {NewGame} from './newGame/NewGame';
 import {NewGameClockProvider} from './newGame/newGameClock';
 import {NewGameFriendProvider} from './newGame/newGameFriend';
 import {OnlineGamesProvider} from './onlineGames';

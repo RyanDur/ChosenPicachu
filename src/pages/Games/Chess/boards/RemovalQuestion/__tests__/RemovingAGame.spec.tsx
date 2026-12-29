@@ -7,7 +7,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {listedGames} from '@components/lichess/__test_support';
 import {chessDashboard} from '../../../__test_support/chessDashboard';
 import {chessReplay} from '../../../ChessGame/MovesCard/__test_support/chessReplay';
-import {newGame} from '../../../newGame/__test_support/newGame';
+import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
 import {removalQuestion} from '../__test_support/removalQuestion';
 import {signIn} from '../../../seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../../../keptGames';

@@ -3,9 +3,9 @@ import {Paths} from '@navigation';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {followedPlayers} from '@components/lichess/__test_support';
 import {newGame} from '../__test_support/newGame';
-import {chessGame} from '../../ChessGame/__test_support/chessGame';
-import {keptGames} from '../../keptGames';
-import {signIn} from '../../seat/__test_support/signIn';
+import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {keptGames} from '../../../keptGames';
+import {signIn} from '../../../seat/__test_support/signIn';
 
 const onePlayer = `${Paths.games}?games-players=1`;
 

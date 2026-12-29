@@ -3,7 +3,7 @@ import {maybe, Maybe, notEmpty} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {clockLimits} from '@components/lichess';
 import {AmountField} from './AmountField';
-import {useNewGameClock} from '../newGameClock';
+import {useNewGameClock} from '../../newGameClock';
 import {useTooFastOnline} from '../useTooFastOnline';
 
 const amountsAtFirst = {seconds: 30, minutes: 15, hours: 1};

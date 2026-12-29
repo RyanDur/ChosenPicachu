@@ -255,7 +255,7 @@ const stateWithAReason = [
   'src/pages/Gallery/Image/Image.tsx',
   // unfinished typing: while the field is empty the player is between one amount and the next, and the clock already
   // has one
-  'src/pages/Games/Chess/newGame/ClockChoice/AmountField.tsx',
+  'src/pages/Games/Chess/newGame/NewGame/ClockChoice/AmountField.tsx',
   // the element reports which move last held the focus
   'src/pages/Games/Chess/ChessGame/MovesCard/MoveList/MoveList.tsx',
   // the element reports whether it holds the focus

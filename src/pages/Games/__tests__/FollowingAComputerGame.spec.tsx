@@ -6,7 +6,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {newGame} from '../Chess/newGame/__test_support/newGame';
+import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 

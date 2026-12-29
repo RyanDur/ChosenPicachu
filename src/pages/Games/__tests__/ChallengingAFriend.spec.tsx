@@ -6,9 +6,9 @@ import {heldClock} from '@__test_support/heldClock';
 import {followedPlayers, lichessChallenge, lichessGame, lichessSearch} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {clockChoice} from '../Chess/newGame/ClockChoice/__test_support/clockChoice';
+import {clockChoice} from '../Chess/newGame/NewGame/ClockChoice/__test_support/clockChoice';
 import {friends} from '../Chess/friends/Friends/__test_support/friends';
-import {newGame} from '../Chess/newGame/__test_support/newGame';
+import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {keptGames} from '../Chess/keptGames';
 
