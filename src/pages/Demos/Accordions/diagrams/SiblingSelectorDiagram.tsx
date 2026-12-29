@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Arrow, Diagram, Part} from '../../Recipe/Drawing';
 
-export const TheRuleMatchesTheBox: FC = () =>
+export const SiblingSelectorDiagram: FC = () =>
   <Diagram lead="The rule matches the box" height={110}
     says="The rule matches an unchecked box, then reaches forward to the text after it and collapses it. Nothing before the box can be reached.">
     <text className="drawn-caption" x={160} y={18} textAnchor="middle">.info-toggle:not(:checked) ~ .info</text>

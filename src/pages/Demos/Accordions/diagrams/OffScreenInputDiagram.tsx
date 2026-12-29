@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Arrow, Diagram, Part} from '../../Recipe/Drawing';
 
-export const OffScreenNotGone: FC = () =>
+export const OffScreenInputDiagram: FC = () =>
   <Diagram lead="Off screen, not gone" height={120}
     says="The box sits past the left edge, so it takes no room and draws nothing, yet Tab still stops on it.">
     <rect className="drawn-piece" x={110} y={20} width={200} height={70}/>

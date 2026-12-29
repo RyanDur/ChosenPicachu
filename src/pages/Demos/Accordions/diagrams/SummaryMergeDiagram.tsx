@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Arrow, Diagram, Part} from '../../Recipe/Drawing';
 
-export const ThreeBecomeTwo: FC = () =>
+export const SummaryMergeDiagram: FC = () =>
   <Diagram lead="Three pieces become two" height={130}
     says="Summary is the bar and the control at once, so the box and its label fold into it, and the text becomes the details’ content.">
     <Part className="drawn-unseen" x={10} y={20} width={50} height={26} name="input"/>

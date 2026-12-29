@@ -8,13 +8,13 @@ import {dealtFolds} from './dealtFolds';
 import {ExclusiveMeasuredAccordion} from './ExclusiveMeasuredAccordion';
 import {InclusiveMeasuredAccordion} from './InclusiveMeasuredAccordion';
 import {foldInput} from './foldInput';
-import {RemembersTheFoldLink} from './RemembersTheFoldLink';
-import {PlainFold} from './Plain';
+import {RememberedFoldLink} from './RememberedFoldLink';
+import {PlainFold} from './PlainFold';
 import exclusiveMeasuredAccordionSource from './ExclusiveMeasuredAccordion.tsx?sample';
 import inclusiveMeasuredAccordionSource from './InclusiveMeasuredAccordion.tsx?sample';
 import foldRulesSource from './foldRules.ts?sample';
-import panelSource from './MeasuredPanel.tsx?sample';
-import foldSource from './Plain/fold.main.ts?sample';
+import panelSource from './MeasuredPanel/MeasuredPanel.tsx?sample';
+import foldSource from './PlainFold/fold.main.ts?sample';
 import accordionsCss from './Accordions.css?sample';
 import oldWayMotionCss from './OldWayMotion.css?sample';
 import {Build} from './build';
@@ -34,7 +34,7 @@ const exhibitNames: Record<FoldType, string> = {
   exclusive: 'Accordion using a radio group and a measured height'
 };
 
-export const MeasuredHeight: FC = () => {
+export const MeasuredHeightPart: FC = () => {
   const {foldType, foldMotion} = useControls();
   const input = foldInput.of(foldType);
   const {Accordion: Measured, sample} = measuredBuilds[foldType];
@@ -66,7 +66,7 @@ export const MeasuredHeight: FC = () => {
         <p className="paragraph">The script hands the height to the style sheet as a custom property
           named <code className="monospaced unbroken">--measured-height</code>. A custom property is a value the
           style sheet can read. The script also marks the panel with
-          a <RemembersTheFoldLink>class</RemembersTheFoldLink>, a name a rule picks it out
+          a <RememberedFoldLink>class</RememberedFoldLink>, a name a rule picks it out
           by: <code className="monospaced">sized</code>. While <code className="monospaced">sized</code> is on, a rule
           reads the number.</p>
         <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle ~ .info-measured.sized {'))}/>

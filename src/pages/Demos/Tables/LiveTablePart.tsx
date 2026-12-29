@@ -2,7 +2,7 @@ import {FC, ReactNode} from 'react';
 import {
   AnnotatedListing, InkedLines, PieceNote, WorkingCode, carve, lines, listingHeadings
 } from '../Recipe';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
+import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {capWritten} from '@components/market';
 import {chartsBook} from '@pages/Demos/Charts';

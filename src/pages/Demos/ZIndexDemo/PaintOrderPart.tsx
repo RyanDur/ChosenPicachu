@@ -2,7 +2,7 @@ import {ClassGloss} from '@pages/Demos/Accordions';
 import {FC} from 'react';
 import {Snippet, lines, carve} from '../Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/part-pages';
+import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
 
 import {PaintOrderExhibit} from './PaintOrderExhibit';
 import {RaisedCardDiagram} from './RaisedCardDiagram';

@@ -3,7 +3,7 @@ import {Arrow, Diagram, Part} from '../../Recipe/Drawing';
 import {useControls} from '../../Controls';
 import {foldInput} from '../foldInput';
 
-export const OneJobTwoWays: FC = () => {
+export const DetailsComparisonDiagram: FC = () => {
   const input = foldInput.of(useControls().foldType);
   return <Diagram lead="One job, two ways" height={150}
     says={`Details holds its summary and its content, where the trick needs a ${input}, a label that presses it through for, and the text, in that order.`}>

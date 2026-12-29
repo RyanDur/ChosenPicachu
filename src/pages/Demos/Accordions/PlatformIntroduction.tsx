@@ -7,7 +7,7 @@ import {PartLink} from './PartLink';
 import {HeadingLink} from './HeadingLink';
 import {tabHeadings} from './tabHeadings';
 
-export const PlatformGivesNowIntroduction: FC = () => {
+export const PlatformIntroduction: FC = () => {
   const input = foldInput.of(useControls().foldType);
   return <p className="paragraph">This part builds on “<HeadingLink heading="html-alone-heading"/>”, with
     “<TabLink to={DemoTopics.accordions} heading={tabHeadings.exhibitSource}>The exhibit’s source</TabLink>” under

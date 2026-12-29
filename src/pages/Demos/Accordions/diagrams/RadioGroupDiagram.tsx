@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Diagram} from '../../Recipe/Drawing';
 
-export const OneNameOneChoice: FC = () =>
+export const RadioGroupDiagram: FC = () =>
   <Diagram lead="One name, one choice" height={150}
     says="Radios that share a name make one group, so choosing one fold unchooses the last, and Close is the choice that shows nothing.">
     {['Close', 'first fold', 'second fold', 'third fold'].map((fold, at) =>

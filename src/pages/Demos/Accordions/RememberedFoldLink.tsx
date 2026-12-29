@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts} from './part-pages';
+import {accordionParts} from './partPages';
 
-export const RemembersTheFoldLink: FC<PropsWithChildren> = ({children}) =>
+export const RememberedFoldLink: FC<PropsWithChildren> = ({children}) =>
   <DemoLink to={accordionParts.addressOf('a-box-remembers-the-fold')}>{children}</DemoLink>;

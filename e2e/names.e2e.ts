@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {accordionPartListings} from '../src/pages/Demos/Accordions/part-pages/accordionPartListings';
+import {accordionPartListings} from '../src/pages/Demos/Accordions/partPages/accordionPartListings';
 import {chartPartListings} from '../src/pages/Demos/Charts/chartPartListings';
 import {demoTabListings} from '../src/pages/Demos/demoTabListings';
 import {dragSortPartListings} from '../src/pages/Demos/DragAndDrop/dragSortPartListings';

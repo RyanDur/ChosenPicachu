@@ -10,17 +10,17 @@ import {Exhibit} from '../Exhibit';
 import {FoldType} from '../ReaderSettings';
 import {carve, Line, lines, Mdn, Snippet} from '../Recipe';
 import {dealtFolds} from './dealtFolds';
-import {customPropertiesTaughtAt} from './part-pages';
+import {customPropertiesTaughtAt} from './partPages';
 import {ExclusiveAccordion} from './ExclusiveAccordion';
 import {InclusiveAccordion} from './InclusiveAccordion';
 import {
-  FocusOnTheBar,
-  OffScreenNotGone,
-  OneNameOneChoice,
-  TheKnownHeight,
-  TheRuleMatchesTheBox,
-  TwoBordersTurned
-} from './Diagrams';
+  FocusRingDiagram,
+  OffScreenInputDiagram,
+  RadioGroupDiagram,
+  KnownHeightDiagram,
+  SiblingSelectorDiagram,
+  ChevronDiagram
+} from './diagrams';
 import {foldInput} from './foldInput';
 import exclusiveAccordionSource from './ExclusiveAccordion.tsx?sample';
 import inclusiveAccordionSource from './InclusiveAccordion.tsx?sample';
@@ -66,7 +66,7 @@ const theArrowsTurn = [
   ...lines.fromTheExhibit(carve.unit(accordionsCss, ':is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {'))
 ];
 
-export const RemembersTheFold: FC = () => {
+export const RememberedFoldPart: FC = () => {
   const {foldType, foldMotion} = useControls();
   const input = foldInput.of(foldType);
   const {Accordion: KnownHeight, sample} = knownHeightBuilds[foldType];
@@ -113,7 +113,7 @@ export const RemembersTheFold: FC = () => {
           the {input}.
           While it is not checked, this rule collapses the text.</p>
         <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle:not(:checked) ~ .info {'))}/>
-        <TheRuleMatchesTheBox/>
+        <SiblingSelectorDiagram/>
       </li>
       <li className="run">
         <p className="paragraph">A transition is CSS moving a property from its old value to its new one over a set
@@ -121,7 +121,7 @@ export const RemembersTheFold: FC = () => {
           to has to be a number, and the simplest is one known ahead of time. Here every panel is the same height, so
           every fold travels the same distance, and a short fold moves like a tall one. The cost is that a short fold
           leaves room under its text, and a tall one makes you scroll.</p>
-        <TheKnownHeight/>
+        <KnownHeightDiagram/>
       </li>
       <li className="part-depth">
         <details aria-labelledby="known-depth">
@@ -147,7 +147,7 @@ export const RemembersTheFold: FC = () => {
                 takes focus, still answers the space bar, and
                 is still named by its label.</p>
               <Snippet label="CSS" lines={carve.unit(placementCss, '.off-screen {')}/>
-              <OffScreenNotGone/>
+              <OffScreenInputDiagram/>
             </li>
             <li className="run">
               <p className="paragraph">The bar wears the dark look the built accordions on this tab wear, so I keep that
@@ -194,7 +194,7 @@ export const RemembersTheFold: FC = () => {
                 ...foldMotion === 'static' ? [] : theArrowsTurn
               ]}/>
               <Snippet label="CSS" lines={carve.unit(surfaceCss, '.corner-after::after {')}/>
-              <TwoBordersTurned/>
+              <ChevronDiagram/>
             </li>
             <li className="run">
               <p className="paragraph">A keyboard user needs to see which bar they are on. Here the {input} has the
@@ -210,7 +210,7 @@ export const RemembersTheFold: FC = () => {
                 ...carve.unit(surfaceCss, '@media (hover: hover) {\n  :hover ~ .prior-approached'), lines.blank,
                 ...carve.unit(surfaceCss, ':focus-visible ~ .prior-approached {')
               ]}/>
-              <FocusOnTheBar/>
+              <FocusRingDiagram/>
             </li>
             <li className="run">
               <p className="paragraph">You want the text to slide open, not appear at once. Each fold’s panel is ten
@@ -272,7 +272,7 @@ export const RemembersTheFold: FC = () => {
               <p className="paragraph">Every radio in the build has the name group, so checking a fold unchecks the
                 last one, and the rule that collapses unchecked text closes it. The arrow keys move the
                 choice within a group, so a keyboard opens each fold it passes.</p>
-              <OneNameOneChoice/>
+              <RadioGroupDiagram/>
             </li>}
             {foldType === 'exclusive' && <li className="run">
               <p className="paragraph">A checked radio stays checked when you press it again, so a fold cannot close

@@ -2,7 +2,7 @@ import {ReactNode} from 'react';
 import {renderToReadableStream} from 'react-dom/server';
 import {createStaticHandler, createStaticRouter, RouteObject, StaticRouterProvider} from 'react-router';
 import {Paths} from '@navigation';
-import {accordionPartListings} from '@pages/Demos/Accordions/part-pages';
+import {accordionPartListings} from '@pages/Demos/Accordions/partPages';
 import {chartPartListings, oldChartPages} from '@pages/Demos/Charts';
 import {demoTabListings} from '@pages/Demos';
 import {dragSortPartListings} from '@pages/Demos/DragAndDrop';

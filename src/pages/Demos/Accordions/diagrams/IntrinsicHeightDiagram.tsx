@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Diagram, Part} from '../../Recipe/Drawing';
 
-export const SizedToTheText: FC = () =>
+export const IntrinsicHeightDiagram: FC = () =>
   <Diagram lead="Sized to the text" height={146}
     says="Closed, the part a details hides has no height, and open, it takes exactly its text’s height.">
     <Part className="drawn-piece" x={20} y={20} width={120} height={26} name="summary"/>

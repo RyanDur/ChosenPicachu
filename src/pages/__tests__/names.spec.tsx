@@ -4,7 +4,7 @@ import {renderCrashedFrame} from '@__test_support/crashedFrame';
 import {chartPageAt, demosAt, demoTabs} from '@pages/Demos/__test_support';
 import {Route} from 'react-router';
 import {Paths} from '@navigation';
-import {accordionPartListings} from '@pages/Demos/Accordions/part-pages';
+import {accordionPartListings} from '@pages/Demos/Accordions/partPages';
 import {chartPartListings} from '@pages/Demos/Charts';
 import {closedListings} from '@page';
 import {demoTabListings} from '@pages/Demos';
