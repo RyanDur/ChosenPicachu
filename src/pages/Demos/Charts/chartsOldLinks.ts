@@ -1,8 +1,8 @@
 import {Path} from 'react-router';
 import {Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {ChartKind} from '../readerSettings';
-import {retiring} from '../retiring';
-import type {Mover} from '../movers';
+import {retiredChoices} from '../retiredChoices';
+import type {OldLinks} from '../oldLinks';
 import {chartKinds} from './chartKinds';
 import {chartsBook} from './chartsBook';
 import {firstPart} from './firstPart';
@@ -18,10 +18,10 @@ const deskAtTheTab = (pathname: string, namesAsWritten: ReadonlySet<string>): Ma
 const oldChartPage = (pathname: string): Maybe<ChartKind> =>
   maybe(chartKinds.all.find(kind => pathname === oldChartPages.of(kind)));
 
-export const chartsOldLinks: Mover = {
+export const chartsOldLinks: OldLinks = {
   movedFrom: (pathname, _decoded, hash, namesAsWritten) => pathname === oldChartPages.drawTheChart
     ? some({pathname: chartsBook.address(chartsBook.drawTheChart), search: '', hash})
     : oldChartPage(pathname).map(firstPart.building).or(() => deskAtTheTab(pathname, namesAsWritten)),
   choicesImpliedAt: pathname => oldChartPage(pathname).map(kind => ({'demos-builds': kind})).orElse({}),
-  retired: retiring({})
+  retired: retiredChoices.from({})
 };

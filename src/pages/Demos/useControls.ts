@@ -5,7 +5,7 @@ import {
   Address, ChartKind, ChecksWritten, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
   Position, readerSettings, RequestWritten, Widths, NumbersShown, World, Worn
 } from './readerSettings';
-import {movers} from './movers';
+import {tabOldLinks} from './tabOldLinks';
 
 export type Settings = Placement & {
   world: World;
@@ -87,7 +87,8 @@ const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
 
 export const useControls = (): Controls => {
   const {pathname} = useLocation();
-  const implied = movers.reduce((choices, mover) => ({...choices, ...mover.choicesImpliedAt(pathname)}), defaults);
+  const implied = tabOldLinks
+    .reduce((choices, oldLinks) => ({...choices, ...oldLinks.choicesImpliedAt(pathname)}), defaults);
   const {keep, ...address} = useDecodedSearchParams(readerSettings.decoders, implied);
   return {...settingsFrom(address), change: next => keep(addressFrom(next))};
 };
