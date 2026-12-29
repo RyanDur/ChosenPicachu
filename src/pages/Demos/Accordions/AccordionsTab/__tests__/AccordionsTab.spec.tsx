@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {accordionPartListings, accordionParts} from '@pages/Demos/Accordions/partPages';
 import {appAddress} from '@__test_support/address';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {explanation, listings} from '@pages/Demos/recipe/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
@@ -48,7 +48,7 @@ describe('the accordions tab', () => {
 
     await accordionsTab.choose('fold type', 'Inclusive');
 
-    expect(demoPage.urlSearch()).toHaveTextContent(/[?&]demos-fold-type=inclusive(&|$)/);
+    expect(demosPage.urlSearch()).toHaveTextContent(/[?&]demos-fold-type=inclusive(&|$)/);
     expect(accordionsTab.pill(types, 'Inclusive')).toBeChecked();
   });
 
@@ -65,49 +65,49 @@ describe('the parts index', () => {
   test('should list the six parts in order, the accordion in HTML alone first', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const partsIndex = await accordionsTab.partsIndex();
+    const partsPanel = await accordionsTab.partsPanel();
 
-    expect(accordionsTab.titlesIn(partsIndex)).toEqual(titles);
+    expect(accordionsTab.titlesIn(partsPanel)).toEqual(titles);
   });
 
   test('should list the three old ways under how we used to build a fold', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const partsIndex = await accordionsTab.partsIndex();
+    const partsPanel = await accordionsTab.partsPanel();
 
-    expect(accordionsTab.titlesUnder(partsIndex, 'How we used to build a fold')).toEqual(titles.slice(1, 4));
+    expect(accordionsTab.titlesUnder(partsPanel, 'How we used to build a fold')).toEqual(titles.slice(1, 4));
   });
 
   test('should list the platform and how a sliding fold moves under what the platform gives now', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const partsIndex = await accordionsTab.partsIndex();
+    const partsPanel = await accordionsTab.partsPanel();
 
-    expect(accordionsTab.titlesUnder(partsIndex, 'What the platform gives now')).toEqual(titles.slice(4));
+    expect(accordionsTab.titlesUnder(partsPanel, 'What the platform gives now')).toEqual(titles.slice(4));
   });
 
   test('should come before the accordion in HTML alone and the exhibit’s source', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const partsIndex = await accordionsTab.partsIndex();
+    const partsPanel = await accordionsTab.partsPanel();
     const accordion = await accordionsTab.htmlAlone();
     const itsSource = await explanation.part(source);
 
-    expect(outOfReadingOrder([partsIndex, accordion, itsSource])).toEqual([]);
+    expect(outOfReadingOrder([partsPanel, accordion, itsSource])).toEqual([]);
   });
 
   test('should mark no part as the current page on the tab, though the accordion in HTML alone stands on it', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const partsIndex = await accordionsTab.partsIndex();
+    const partsPanel = await accordionsTab.partsPanel();
 
-    expect(accordionsTab.currentPagesIn(partsIndex)).toEqual([]);
+    expect(accordionsTab.currentPagesIn(partsPanel)).toEqual([]);
   });
 
   test('should give the measured height its name, with no time beside it', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'The measured height');
+    const entry = accordionsTab.entryOf(await accordionsTab.partsPanel(), 'The measured height');
 
     expect(entry).toHaveTextContent(/^The measured height/);
     expect(entry).not.toHaveTextContent(/\d+ min/);
@@ -116,7 +116,7 @@ describe('the parts index', () => {
   test('should say what the part “An accordion in HTML alone” does, under its title, on a one-column page', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), htmlAlone);
+    const entry = accordionsTab.entryOf(await accordionsTab.partsPanel(), htmlAlone);
 
     expect(explanation.saying(entry, accordionParts.listed('html-alone-heading').says)).toBeInTheDocument();
   });
@@ -133,7 +133,7 @@ describe('the parts index', () => {
   test('should say what the part “A box remembers the fold, and a rule reads it” does, under its title, on a one-column page', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'A box remembers the fold, and a rule reads it');
+    const entry = accordionsTab.entryOf(await accordionsTab.partsPanel(), 'A box remembers the fold, and a rule reads it');
 
     expect(explanation.saying(entry, accordionPartListings['a-box-remembers-the-fold'].description)).toBeInTheDocument();
   });
@@ -150,7 +150,7 @@ describe('the parts index', () => {
   test('should say what the part “The max-height guess” does, under its title, on a one-column page', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'The max-height guess');
+    const entry = accordionsTab.entryOf(await accordionsTab.partsPanel(), 'The max-height guess');
 
     expect(explanation.saying(entry, accordionPartListings['the-max-height-guess'].description)).toBeInTheDocument();
   });
@@ -167,7 +167,7 @@ describe('the parts index', () => {
   test('should say what the part “The measured height” does, under its title, on a one-column page', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'The measured height');
+    const entry = accordionsTab.entryOf(await accordionsTab.partsPanel(), 'The measured height');
 
     expect(explanation.saying(entry, accordionPartListings['the-measured-height'].description)).toBeInTheDocument();
   });
@@ -184,7 +184,7 @@ describe('the parts index', () => {
   test('should say what the part “What the platform gives now” does, under its title, on a one-column page', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'What the platform gives now');
+    const entry = accordionsTab.entryOf(await accordionsTab.partsPanel(), 'What the platform gives now');
 
     expect(explanation.saying(entry, accordionPartListings['what-the-platform-gives-now'].description)).toBeInTheDocument();
   });
@@ -201,7 +201,7 @@ describe('the parts index', () => {
   test('should say what the part “How a sliding fold moves” does, under its title, on a one-column page', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'How a sliding fold moves');
+    const entry = accordionsTab.entryOf(await accordionsTab.partsPanel(), 'How a sliding fold moves');
 
     expect(explanation.saying(entry, accordionPartListings['how-a-sliding-fold-moves'].description)).toBeInTheDocument();
   });

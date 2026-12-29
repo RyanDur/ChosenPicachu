@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
-import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {dragSourceExhibit} from '../__test_support/dragSourceExhibit';
 
@@ -18,7 +18,7 @@ describe('the drag sort tab’s fifth part, the item left behind, on its own pag
   test('should be the current part in the parts list', async () => {
     render(<TestApp at={demosAt(dragSourceAt)}/>);
 
-    expect(partsIndex.currentIn(await partsIndex.find()))
+    expect(partsPanel.currentIn(await partsPanel.find()))
       .toHaveAccessibleName('The item left behind: keep it or hide it');
   });
 

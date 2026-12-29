@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
-import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {dropAcceptanceExhibit} from '../__test_support/dropAcceptanceExhibit';
 
@@ -18,7 +18,7 @@ describe('the drag sort tab’s second part, where it may land, on its own page'
   test('should be the current part in the parts list', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('Where it may land');
+    expect(partsPanel.currentIn(await partsPanel.find())).toHaveAccessibleName('Where it may land');
   });
 
   test('should lead back to a list item that drags, on the tab’s page', async () => {

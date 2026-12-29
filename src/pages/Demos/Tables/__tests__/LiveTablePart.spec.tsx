@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt, dials} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt, dials} from '@pages/Demos/__test_support';
 import {
   feedIsSubscribed, recentTradesNewestFirst, broadcast, listeningFeed, tradeFrame
 } from '@components/market/__test_support';
@@ -83,12 +83,12 @@ describe('the live table on its part', () => {
       const feed = await theLivePartStreaming();
       await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
       broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
-      await demoPage.findSays(/^1 trade held/);
+      await demosPage.findSays(/^1 trade held/);
 
       await dials.choose('world', 'Vanilla');
 
       expect(await tradePath.step('2 · an action')).toHaveTextContent('waiting for the first trade');
-      expect(await demoPage.findSays('No trades held in the last hour.')).toBeVisible();
+      expect(await demosPage.findSays('No trades held in the last hour.')).toBeVisible();
     });
 
   test('should fill its numbers from the market’s recent trades', async () => {
@@ -104,8 +104,8 @@ describe('the live table on its part', () => {
     tradeHistoryRefuses();
     render(<TestApp at={theLivePart}/>);
 
-    expect(await demoPage.findAlert()).toHaveTextContent(/the trade history/);
-    expect(demoPage.saysIfAny(refusal)).not.toBeInTheDocument();
+    expect(await demosPage.findAlert()).toHaveTextContent(/the trade history/);
+    expect(demosPage.saysIfAny(refusal)).not.toBeInTheDocument();
   });
 
   test('should name the five steps of a trade’s path, in order', async () => {
@@ -187,7 +187,7 @@ describe('the live table on its part', () => {
 
     broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-    expect(await demoPage.findSays('2 trades held. The last write changed 30 of 30 cells.')).toBeVisible();
+    expect(await demosPage.findSays('2 trades held. The last write changed 30 of 30 cells.')).toBeVisible();
   });
 
   test('should count a lone trade held as one', async () => {
@@ -196,7 +196,7 @@ describe('the live table on its part', () => {
 
     broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
 
-    expect(await demoPage.findSays('1 trade held. The last write changed 25 of 30 cells.')).toBeVisible();
+    expect(await demosPage.findSays('1 trade held. The last write changed 25 of 30 cells.')).toBeVisible();
   });
 
   test('while the recent past is still on its way, should say how many trades the store holds, and nothing of a write',
@@ -208,7 +208,7 @@ describe('the live table on its part', () => {
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-      expect(await demoPage.findSays('2 trades held.')).toBeVisible();
+      expect(await demosPage.findSays('2 trades held.')).toBeVisible();
     });
 
   test('before the first trade, should say the store holds none in the last hour, and nothing of a write', async () => {
@@ -216,7 +216,7 @@ describe('the live table on its part', () => {
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
 
-    expect(demoPage.says('No trades held in the last hour.')).toBeVisible();
+    expect(demosPage.says('No trades held in the last hour.')).toBeVisible();
   });
 
   test('should keep the number the trader is reading in its row and column when a trade arrives that does not count toward it',
@@ -238,7 +238,7 @@ describe('the live table on its part', () => {
 
     await tablesTab.follow('Charts part 2');
 
-    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+    expect(await demosPage.findTitle('Open a socket')).toBeVisible();
     expect(appAddress.shown()).toBe(chartPageAt('open-a-socket', '?demos-world=react'));
   });
 });

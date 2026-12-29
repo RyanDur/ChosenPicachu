@@ -1,7 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
-import {chartPageAt, demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
-import {deskFeed} from '@pages/Demos/Charts/ChartDesk/__test_support/deskFeed';
 import {
   feedIsSubscribed, broadcast, hangUp, listeningFeed, nonTradeFrame, tradeFrame, tradeFrameWith
 } from '@components/market/__test_support';
@@ -190,7 +189,7 @@ describe('a list of charts', () => {
     await chartDesk.keys('Price line', 'ArrowDown');
 
     expect(await chartDesk.findPeriodShown('price', 'day')).toBeInTheDocument();
-    expect(demoPage.urlSearch()).toHaveTextContent(/^\?demos-charts=candles,price:day$/);
+    expect(demosPage.urlSearch()).toHaveTextContent(/^\?demos-charts=candles,price:day$/);
   });
 
   test('Back after an add should show the desk as it was', async () => {
@@ -352,7 +351,7 @@ describe('a list of charts', () => {
 
     await chartDesk.open('Price line');
 
-    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
     expect(await chartDial.chosen()).toHaveAccessibleName('the price line');
   });
 
@@ -365,7 +364,7 @@ describe('a list of charts', () => {
 
     await chartDesk.keys('Candles', 'Enter');
 
-    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
     expect(await chartDial.chosen()).toHaveAccessibleName('candles');
   });
 
@@ -390,7 +389,7 @@ describe('a list of charts', () => {
 
     await chartDesk.open('Pressure');
 
-    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
     expect(await chartDial.chosen()).toHaveAccessibleName('pressure');
   });
 
@@ -443,7 +442,7 @@ describe('a list of charts', () => {
     const feed = await listeningFeed();
 
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
-    await deskFeed.isLive(feed);
+    await chartDesk.feedIsLive(feed);
     broadcast(feed, [tradeFrame(50000, 1700000000000, '0.01', 'bought'), tradeFrame(50001, 1700000000500, '0.03', 'sold')]);
     await chartDesk.findOnPriceCard('$50,001.00');
 
@@ -523,7 +522,7 @@ describe('live trades', () => {
 
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-    await deskFeed.isLive(feed);
+    await chartDesk.feedIsLive(feed);
     broadcast(feed, [
       tradeFrame(50000),
       tradeFrame(50001, 1700000000500),
@@ -541,7 +540,7 @@ describe('live trades', () => {
     await feedIsSubscribed(feed);
     broadcast(feed, [tradeFrame(50001)]);
     await demoTabs.open('Charts');
-    await partsIndex.follow('The workspace');
+    await partsPanel.follow('The workspace');
     expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
   });
 
@@ -550,13 +549,13 @@ describe('live trades', () => {
 
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-    await deskFeed.isLive(feed);
+    await chartDesk.feedIsLive(feed);
     broadcast(feed, [tradeFrame(50001)]);
     expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
     const opened = feed.connections();
     await demoTabs.open('Accordions');
     await demoTabs.open('Charts');
-    await partsIndex.follow('The workspace');
+    await partsPanel.follow('The workspace');
     expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
     expect(feed.connections()).toBe(opened);
   });
@@ -575,7 +574,7 @@ describe('live trades', () => {
 
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-    await deskFeed.isLive(feed);
+    await chartDesk.feedIsLive(feed);
     broadcast(feed, ['not even json', nonTradeFrame(99999), tradeFrame(50001)]);
     expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
     expect(chartDesk.onPriceCard('+$0.00')).toBeVisible();
@@ -605,7 +604,7 @@ describe('live trades', () => {
 
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-    await deskFeed.isLive(feed);
+    await chartDesk.feedIsLive(feed);
     broadcast(feed, [50001, 50002, 50003, 50004, 50005]
       .map((price, minute) => tradeFrame(price, 1700000000000 + minute * 60000)));
     await waitFor(() => expect(chartDesk.drawnPoints()).toBe(5));
@@ -636,7 +635,7 @@ describe('live trades', () => {
 
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles')} feed={feed}/>);
 
-    await deskFeed.isLive(feed);
+    await chartDesk.feedIsLive(feed);
     broadcast(feed, [
       tradeFrame(50001, bucketStart, '0.01'),
       tradeFrame(50003, bucketStart + 1000, '0.02'),
@@ -654,7 +653,7 @@ describe('live trades', () => {
 
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-    await deskFeed.isLive(feed);
+    await chartDesk.feedIsLive(feed);
     broadcast(feed, [50001, 50002, 50003, 50004, 50005]
       .map((price, index) => tradeFrame(price, firstTradedAt + index * tenMinutes)));
     expect(await chartDesk.findOnPriceCard('$50,005')).toBeVisible();
@@ -671,7 +670,7 @@ describe('live trades', () => {
 
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-    await deskFeed.isLive(feed);
+    await chartDesk.feedIsLive(feed);
     broadcast(feed, [tradeFrame(50001)]);
     expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
     hangUp(feed);
@@ -686,7 +685,7 @@ describe('live trades', () => {
 
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-    await deskFeed.isLive(feed);
+    await chartDesk.feedIsLive(feed);
     broadcast(feed, [tradeFrameWith({price: 'not a number', id: 900042}), tradeFrame(50001)]);
     expect(await chartDesk.findOnPriceCard('$50,001.00')).toBeVisible();
     expect(chartDesk.onPriceCard('+$0.00')).toBeVisible();
@@ -697,7 +696,7 @@ describe('live trades', () => {
 
     const {unmount} = render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
-    await deskFeed.isLive(feed);
+    await chartDesk.feedIsLive(feed);
     await waitFor(() => expect(feed.clients.size).toBe(1));
     unmount();
     await waitFor(() => expect(feed.clients.size).toBe(0));

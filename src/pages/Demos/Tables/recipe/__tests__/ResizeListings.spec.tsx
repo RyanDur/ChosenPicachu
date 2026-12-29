@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {listingHeadings} from '@pages/Demos/recipe';
 import {listings} from '@pages/Demos/recipe/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
@@ -14,7 +14,7 @@ describe('the code of the part Widen a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.steps(listings.headed(demoPage.part(wideningAColumn), listingHeadings.script)))
+    expect(listings.steps(listings.headed(demosPage.part(wideningAColumn), listingHeadings.script)))
       .toContainEqual(['The handle, ResizeHandle',
         'Drawn once for each header. The listeners run on focus, press, move, release and key, and the check runs ' +
         'each time the columns change places.']);
@@ -25,7 +25,7 @@ describe('the code of the part Widen a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.steps(listings.headed(demoPage.part(wideningAColumn), listingHeadings.script)))
+    expect(listings.steps(listings.headed(demosPage.part(wideningAColumn), listingHeadings.script)))
       .toContainEqual(['Wires each handle', 'resizing runs once for each handle, when the page’s script starts.']);
   });
 
@@ -34,7 +34,7 @@ describe('the code of the part Widen a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.headings(demoPage.part(wideningAColumn))).toContain(listingHeadings.markup);
+    expect(listings.headings(demosPage.part(wideningAColumn))).toContain(listingHeadings.markup);
   });
 
   test('says the table’s reducer is made of four, and when it runs', async () => {
@@ -42,7 +42,7 @@ describe('the code of the part Widen a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.steps(listings.headed(demoPage.part(wideningAColumn), listingHeadings.script)))
+    expect(listings.steps(listings.headed(demosPage.part(wideningAColumn), listingHeadings.script)))
       .toContainEqual(['The table’s reducer, made of four', 'Runs on every action the table’s store is sent.']);
   });
 
@@ -51,7 +51,7 @@ describe('the code of the part Widen a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.headings(demoPage.part(wideningAColumn))).not.toContain(listingHeadings.markup);
+    expect(listings.headings(demosPage.part(wideningAColumn))).not.toContain(listingHeadings.markup);
   });
 
   test('links the React build’s working code to its files on GitHub', async () => {
@@ -59,7 +59,7 @@ describe('the code of the part Widen a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.workingCode(demoPage.part(wideningAColumn))).toEqual([
+    expect(listings.workingCode(demosPage.part(wideningAColumn))).toEqual([
       ['DragSortableTable/model/shares.ts', `${onGitHub}/components/DragSortableTable/model/shares.ts`],
       ['DragSortableTable/model/measures.ts', `${onGitHub}/components/DragSortableTable/model/measures.ts`],
       ['DragSortableTable/measuring/ownSizes.ts', `${onGitHub}/components/DragSortableTable/measuring/ownSizes.ts`],
@@ -95,7 +95,7 @@ describe('the code of the part Widen a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.workingCode(demoPage.part(wideningAColumn))).toEqual([
+    expect(listings.workingCode(demosPage.part(wideningAColumn))).toEqual([
       ['DragSortableTable/model/shares.ts', `${onGitHub}/components/DragSortableTable/model/shares.ts`],
       ['DragSortableTable/model/measures.ts', `${onGitHub}/components/DragSortableTable/model/measures.ts`],
       ['DragSortableTable/measuring/ownSizes.ts', `${onGitHub}/components/DragSortableTable/measuring/ownSizes.ts`],

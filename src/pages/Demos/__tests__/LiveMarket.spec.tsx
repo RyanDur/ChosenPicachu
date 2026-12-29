@@ -1,5 +1,5 @@
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
 import {recentTradesNewestFirst} from '@components/market/__test_support';
 import {render, waitFor} from '@testing-library/react';
@@ -28,6 +28,6 @@ describe('the lookbacks hydrate from history', () => {
     const sessionRow = await aggregations.findRow('session');
     expect(sessionRow).toBeVisible();
     expect(sessionRow).toHaveTextContent('0');
-    expect(await demoPage.alertSaying('the trade history could not be reached')).toBeInTheDocument();
+    expect(await demosPage.alertSaying('the trade history could not be reached')).toBeInTheDocument();
   });
 });

@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {tradeHistoryPart} from '../__test_support/tradeHistoryPart';
 import {listings} from '@pages/Demos/recipe/__test_support';
@@ -302,7 +302,7 @@ describe('the listing of the fetch and the join', () => {
     render(<TestApp at={thePastPage}/>);
     await tradeHistoryPart.place();
 
-    expect(listings.steps(listings.headed(demoPage.part('The past, then the live trades'),
+    expect(listings.steps(listings.headed(demosPage.part('The past, then the live trades'),
       listingHeadings.script))).toEqual([
       ['Ask', 'Runs when the page’s script starts, and again each time the reader chooses a period.'],
       ['The chain', 'Runs when the page’s script starts, and again each time the reader chooses a period.'],
@@ -355,9 +355,9 @@ describe('the join the past part', () => {
   test('sends the reader from where the trader picks the period to the workspace, which tells the menu', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    await demoPage.followIn(await tradeHistoryPart.periodListing(), 'picks the period');
+    await demosPage.followIn(await tradeHistoryPart.periodListing(), 'picks the period');
 
-    expect(await demoPage.findTitle('The workspace')).toBeInTheDocument();
+    expect(await demosPage.findTitle('The workspace')).toBeInTheDocument();
     expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
   });
 
@@ -377,7 +377,7 @@ describe('the join the past part', () => {
 
     await tradeHistoryPart.follow('candle');
 
-    expect(await demoPage.findSays(/^A candle is one mark that carries four numbers for a bucket of time/)).toBeVisible();
+    expect(await demosPage.findSays(/^A candle is one mark that carries four numbers for a bucket of time/)).toBeVisible();
     expect(appAddress.shown()).toBe(demosAt('charts', '?demos-builds=candles'));
   });
 
@@ -386,7 +386,7 @@ describe('the join the past part', () => {
 
     await tradeHistoryPart.follow('part 2');
 
-    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+    expect(await demosPage.findTitle('Open a socket')).toBeVisible();
   });
 
   test('links maybe in the listing to part 2, where Maybe is taught', async () => {
@@ -394,7 +394,7 @@ describe('the join the past part', () => {
 
     await tradeHistoryPart.follow('maybe');
 
-    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+    expect(await demosPage.findTitle('Open a socket')).toBeVisible();
     expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
   });
 
@@ -409,7 +409,7 @@ describe('the join the past part', () => {
 
     await partFoot.follow('Previous: 2. Open a socket');
 
-    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+    expect(await demosPage.findTitle('Open a socket')).toBeVisible();
   });
 
   test('leads on to grouping trades into buckets', async () => {
@@ -417,6 +417,6 @@ describe('the join the past part', () => {
 
     await partFoot.follow('Next: 4. Group trades into buckets, and let the script set the numbers');
 
-    expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
+    expect(await demosPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
   });
 });

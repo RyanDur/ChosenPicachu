@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation} from '@pages/Demos/recipe/__test_support';
@@ -89,7 +89,7 @@ describe('why a fixed banner still loses, on the tab', () => {
   test('should link its title to its page, with the raised card carried', async () => {
     render(<TestApp at={demosAt('z-index', '?demos-raised=second')}/>);
 
-    const listing = partsIndex.entryOf(await partsIndex.find(), title);
+    const listing = partsPanel.entryOf(await partsPanel.find(), title);
 
     expect(explanation.linkNamed(listing, title)).toHaveAttribute('href', demosAt(fixedBanner, '?demos-raised=second'));
   });

@@ -49,7 +49,7 @@ const linksOffTheRail = (): HTMLElement[] => {
 export const assumedLinksIn = (holder: HTMLElement): (string | null)[][] =>
   within(within(holder).getByText(/^This tab assumes/)).getAllByRole('link').map(link => [link.textContent, link.getAttribute('href')]);
 
-export const demoPage = {
+export const demosPage = {
   part: (name: string): HTMLElement => screen.getByRole('region', {name}),
   findExhibit: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTabMounts),
   kindHeardIn: (exhibit: HTMLElement, kind: string): boolean => not(isInaccessible(within(exhibit).getByText(kind))),

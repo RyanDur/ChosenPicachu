@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/recipe/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 
@@ -15,7 +15,7 @@ describe('the code of the part Move a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.headings(demoPage.part(movingAColumn))).toContain(htmlListing);
+    expect(listings.headings(demosPage.part(movingAColumn))).toContain(htmlListing);
   });
 
   test('takes the React reader from Maybe to the charts’ open a socket part, where it is taught', async () => {
@@ -48,7 +48,7 @@ describe('the code of the part Move a column', () => {
 
     await tablesTab.follow('has');
 
-    expect(await demoPage.findTitle('Let’s build this feature')).toBeVisible();
+    expect(await demosPage.findTitle('Let’s build this feature')).toBeVisible();
   });
 
   test('shows the reader of the React build no HTML listing', async () => {
@@ -56,7 +56,7 @@ describe('the code of the part Move a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.headings(demoPage.part(movingAColumn))).not.toContain(htmlListing);
+    expect(listings.headings(demosPage.part(movingAColumn))).not.toContain(htmlListing);
   });
 
   test('links the React build’s working code to its files on GitHub', async () => {
@@ -64,7 +64,7 @@ describe('the code of the part Move a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.workingCode(demoPage.part(movingAColumn))).toEqual([
+    expect(listings.workingCode(demosPage.part(movingAColumn))).toEqual([
       ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['DragSortableTable/model/lift.ts', `${onGitHub}/components/DragSortableTable/model/lift.ts`],
@@ -106,7 +106,7 @@ describe('the code of the part Move a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.workingCode(demoPage.part(movingAColumn))).toEqual([
+    expect(listings.workingCode(demosPage.part(movingAColumn))).toEqual([
       ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['DragSortableTable/model/lift.ts', `${onGitHub}/components/DragSortableTable/model/lift.ts`],

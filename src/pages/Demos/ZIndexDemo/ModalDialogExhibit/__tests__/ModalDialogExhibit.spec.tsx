@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt, partsFold} from '@pages/Demos/__test_support';
+import {demosAt, partsHead} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation} from '@pages/Demos/recipe/__test_support';
 import {modalDialogExhibit} from '@pages/Demos/ZIndexDemo/ModalDialogExhibit/__test_support/modalDialogExhibit';
@@ -136,9 +136,9 @@ describe('the question that holds the page, in a modal with the dialog element',
     render(<TestApp at={demosAt(aModal, '?demos-opens-with=show')}/>);
     await modalDialogExhibit.asks();
 
-    await partsFold.enterOnHideParts();
+    await partsHead.enterOnHideParts();
 
-    await partsFold.offersShowParts();
+    await partsHead.offersShowParts();
     expect(await modalDialogExhibit.question()).toBeVisible();
   });
 });

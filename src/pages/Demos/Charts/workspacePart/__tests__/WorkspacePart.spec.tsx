@@ -5,7 +5,7 @@ import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
-import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
 import {clipboards} from '../__test_support/clipboards';
@@ -47,7 +47,7 @@ describe('the workspace part', () => {
 
     await workspacePart.followInListing('Open a socket part');
 
-    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+    expect(await demosPage.findTitle('Open a socket')).toBeVisible();
     expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
   });
 
@@ -70,7 +70,7 @@ describe('the workspace part', () => {
   test('should link the z-index tab, where the reader built a menu', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    expect(demoPage.linksToTabsIn(await workspacePart.find())).toContainEqual(['Z-index tab', demosAt('z-index')]);
+    expect(demosPage.linksToTabsIn(await workspacePart.find())).toContainEqual(['Z-index tab', demosAt('z-index')]);
   });
 
   describe('how a chart moves', () => {
@@ -94,7 +94,7 @@ describe('the workspace part', () => {
 
       await workspacePart.followInMovesTelling('Drag sort tab');
 
-      expect(await demoPage.findTitle('A list item that drags')).toBeVisible();
+      expect(await demosPage.findTitle('A list item that drags')).toBeVisible();
       expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
     });
 
@@ -103,7 +103,7 @@ describe('the workspace part', () => {
 
       await workspacePart.followInMovesTelling('its last part');
 
-      expect(await demoPage.findTitle('The same moves from the keyboard')).toBeVisible();
+      expect(await demosPage.findTitle('The same moves from the keyboard')).toBeVisible();
       expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
     });
 
@@ -120,7 +120,7 @@ describe('the workspace part', () => {
 
     const whyThePopoverWins = demosAt('z-index/why-the-popover-wins');
 
-    expect(demoPage.linksToPageIn(await workspacePart.find(), whyThePopoverWins))
+    expect(demosPage.linksToPageIn(await workspacePart.find(), whyThePopoverWins))
       .toContainEqual(['state', whyThePopoverWins]);
   });
 
@@ -143,7 +143,7 @@ describe('the workspace part', () => {
   test('should link the dials it glosses to the accordions tab, which teaches them', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    expect(demoPage.linksToTabsIn(await workspacePart.find())).toContainEqual(['dials', demosAt('accordions')]);
+    expect(demosPage.linksToTabsIn(await workspacePart.find())).toContainEqual(['dials', demosAt('accordions')]);
   });
 
   test('should hold the desk in a window whose bar says what to do in it', async () => {
@@ -512,7 +512,7 @@ describe('the live charts’ axes', () => {
   test('should name the price axes’ telling as a part of the page, by its heading', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    expect(await demoPage.findExhibit('Label the prices and the time')).toBeInTheDocument();
+    expect(await demosPage.findExhibit('Label the prices and the time')).toBeInTheDocument();
   });
 
   test('should say under each piece of the axes’ script what it means, and when it runs', async () => {
@@ -538,7 +538,7 @@ describe('the live charts’ axes', () => {
   test('should name the candles’ telling as a part of the page, by its heading', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    expect(await demoPage.findExhibit('Use the same axes')).toBeInTheDocument();
+    expect(await demosPage.findExhibit('Use the same axes')).toBeInTheDocument();
   });
 
   test('should link where it names the later-siblings combinator to the accordions part that teaches it', async () => {

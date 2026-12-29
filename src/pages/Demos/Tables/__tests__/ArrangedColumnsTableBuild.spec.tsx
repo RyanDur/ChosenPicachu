@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {listeningFeed, broadcast, tradeFrame} from '@components/market/__test_support';
 import {aggregations} from '../__test_support';
 import {partStory} from '@pages/Demos/Tables/recipe/__test_support';
@@ -132,7 +132,7 @@ describe('the table part 6 builds', () => {
       await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toMatch(/^1/));
       await aggregations.sort('trades', 'descending');
 
-      await demoPage.followFirst('Move a column');
+      await demosPage.followFirst('Move a column');
       await aggregations.arrived();
 
       expect(aggregations.lookbacks()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session']);

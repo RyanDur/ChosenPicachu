@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt, partsFold} from '@pages/Demos/__test_support';
+import {demosAt, partsHead} from '@pages/Demos/__test_support';
 import {anchoredMenuExhibit} from '@pages/Demos/ZIndexDemo/AnchoredMenuExhibit/__test_support/anchoredMenuExhibit';
 
 const letsBuild = 'z-index/lets-build-this-feature';
@@ -119,9 +119,9 @@ describe('the menu beside its button, in let’s build this feature', () => {
     await anchoredMenuExhibit.opens();
     expect(await anchoredMenuExhibit.list()).toBeVisible();
 
-    await partsFold.enterOnHideParts();
+    await partsHead.enterOnHideParts();
 
-    await partsFold.offersShowParts();
+    await partsHead.offersShowParts();
     expect(await anchoredMenuExhibit.listIfOpen()).not.toBeInTheDocument();
   });
 });

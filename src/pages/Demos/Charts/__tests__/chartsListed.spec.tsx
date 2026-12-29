@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
-import {chartPageAt, demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
 import {explanation} from '@pages/Demos/recipe/__test_support';
 import {chartDesk} from '../ChartDesk/__test_support/chartDesk';
@@ -15,9 +15,9 @@ describe('the charts parts list', () => {
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
 
-    expect(partsIndex.titlesIn(index)).toEqual(
+    expect(partsPanel.titlesIn(index)).toEqual(
       ['Draw the chart', 'Open a socket', 'Join the past to the present',
         'Group trades into buckets, and let the script set the numbers', 'The workspace']);
   });
@@ -27,9 +27,9 @@ describe('the charts parts list', () => {
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    await partsIndex.follow('Open a socket');
+    await partsPanel.follow('Open a socket');
 
-    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+    expect(await demosPage.findTitle('Open a socket')).toBeVisible();
     expect(await appAddress.movedOnFrom(demosAt('charts'))).toBe(chartPageAt('open-a-socket'));
   });
 
@@ -38,7 +38,7 @@ describe('the charts parts list', () => {
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    const index = await partsIndex.list();
+    const index = await partsPanel.list();
 
     expect(outOfReadingOrder([await chartDesk.size(), index, await chartDrawingPart.opening()])).toEqual([]);
   });
@@ -48,7 +48,7 @@ describe('the charts parts list', () => {
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(await demoPage.findSays('Five parts')).toBeInTheDocument();
+    expect(await demosPage.findSays('Five parts')).toBeInTheDocument();
   });
 
   test('should give the workspace its name, with no time beside it', async () => {
@@ -56,7 +56,7 @@ describe('the charts parts list', () => {
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    const entry = partsIndex.entryOf(await partsIndex.find(), 'The workspace');
+    const entry = partsPanel.entryOf(await partsPanel.find(), 'The workspace');
 
     expect(entry).toHaveTextContent(/^The workspace/);
     expect(entry).not.toHaveTextContent(/\d+ min/);
@@ -67,7 +67,7 @@ describe('the charts parts list', () => {
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    const entry = partsIndex.entryOf(await partsIndex.find(), 'Group trades into buckets, and let the script set the numbers');
+    const entry = partsPanel.entryOf(await partsPanel.find(), 'Group trades into buckets, and let the script set the numbers');
 
     expect(explanation.saying(entry, chartsBook.told[chartsBook.groupTradesIntoBuckets].says)).toBeInTheDocument();
   });

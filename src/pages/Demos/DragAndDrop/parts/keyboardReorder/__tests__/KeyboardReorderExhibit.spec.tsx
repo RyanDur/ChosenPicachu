@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {repository} from '@navigation';
-import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {
   KeyboardReorderExhibit
@@ -23,7 +23,7 @@ describe('the drag sort tab’s seventh part, the same moves from the keyboard, 
   test('should be the current part in the parts list', async () => {
     render(<TestApp at={demosAt(keyboardReorderAt)}/>);
 
-    expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('The same moves from the keyboard');
+    expect(partsPanel.currentIn(await partsPanel.find())).toHaveAccessibleName('The same moves from the keyboard');
   });
 
   test('should lead back to sliding the neighbors', async () => {

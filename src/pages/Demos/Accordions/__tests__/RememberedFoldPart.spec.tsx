@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation, recipeFolds} from '@pages/Demos/recipe/__test_support';
@@ -90,7 +90,7 @@ describe('a box remembers the fold, on its own page', () => {
 
     const page = await demoTabs.arrivedOn('Accordions');
 
-    expect(demoPage.linksToPageIn(page, `${Paths.demos}z-index/why-the-popover-wins/`)).toEqual([
+    expect(demosPage.linksToPageIn(page, `${Paths.demos}z-index/why-the-popover-wins/`)).toEqual([
       ['React', `${Paths.demos}z-index/why-the-popover-wins/`]
     ]);
   });

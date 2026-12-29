@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {contextTriggersExhibit} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const whatElseForms = 'z-index/what-else-forms-a-stacking-context';
@@ -19,7 +19,7 @@ describe('the part on what else forms a stacking context', () => {
   test('should write the wear into the address, and bring it back from there', async () => {
     const {unmount} = render(<TestApp at={demosAt(whatElseForms)}/>);
     await contextTriggersExhibit.putOn(await contextTriggersExhibit.find(), 'transform: rotate(-1deg)');
-    expect(demoPage.urlSearch()).toHaveTextContent(/[?&]demos-wears=transform(&|$)/);
+    expect(demosPage.urlSearch()).toHaveTextContent(/[?&]demos-wears=transform(&|$)/);
     unmount();
 
     render(<TestApp at={demosAt(whatElseForms, '?demos-wears=transform')}/>);

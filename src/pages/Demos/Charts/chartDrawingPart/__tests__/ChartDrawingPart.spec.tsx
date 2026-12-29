@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
-import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {ChartDrawingPart} from '@pages/Demos/Charts/chartDrawingPart';
@@ -300,7 +300,7 @@ describe('the links to other tabs', () => {
 
     const tab = await demoTabs.arrivedOn('Charts');
 
-    expect(demoPage.linksToTabsIn(tab)).toEqual([
+    expect(demosPage.linksToTabsIn(tab)).toEqual([
       ['accordions tab', `${Paths.demos}accordions/`],
       ['z-index tab', `${Paths.demos}z-index/`]
     ]);

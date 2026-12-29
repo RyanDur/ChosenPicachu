@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {appAddress} from '@__test_support/address';
-import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosPage, demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {draggableItemPart} from '@pages/Demos/DragAndDrop/__test_support';
 
@@ -50,19 +50,19 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
   test('should be the current part in the parts list', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('A list item that drags');
+    expect(partsPanel.currentIn(await partsPanel.find())).toHaveAccessibleName('A list item that drags');
   });
 
   test('should count its seven parts alone on its tab, with no time', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await demoPage.findSays('Seven parts')).toBeInTheDocument();
+    expect(await demosPage.findSays('Seven parts')).toBeInTheDocument();
   });
 
   test('should give a list item that drags its name, with no time beside it', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    const entry = partsIndex.entryOf(await partsIndex.find(), 'A list item that drags');
+    const entry = partsPanel.entryOf(await partsPanel.find(), 'A list item that drags');
 
     expect(entry).toHaveTextContent(/^A list item that drags/);
     expect(entry).not.toHaveTextContent(/\d+ min/);
@@ -95,7 +95,7 @@ describe('the item that lifts', () => {
   test('should send the reader to part 7 for the keys the list adds', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(demoPage.linksToPageIn(await draggableItemPart.exhibit(),
+    expect(demosPage.linksToPageIn(await draggableItemPart.exhibit(),
       demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
       .toEqual([['part 7', demosAt('drag-and-drop/the-same-moves-from-the-keyboard')]]);
   });

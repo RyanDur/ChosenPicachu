@@ -7,7 +7,7 @@ import {paragraphOpening} from '@__test_support/paragraph';
 import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosPage, demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation, recipeFolds, recipeSteps} from '@pages/Demos/recipe/__test_support';
@@ -170,7 +170,7 @@ describe('the stories of let’s build this feature', () => {
   test('should head a story The user can have multiple banners', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
 
-    expect(await demoPage.findTitle('The user can have multiple banners')).toBeVisible();
+    expect(await demosPage.findTitle('The user can have multiple banners')).toBeVisible();
   });
 
   test('should link the first story up to Why 9999 still loses, Why a fixed banner still loses and What else forms a stacking context', async () => {
@@ -240,7 +240,7 @@ describe('let’s build this feature, on the tab', () => {
   test('should link its title to its page, with the raised card carried', async () => {
     render(<TestApp at={demosAt('z-index', '?demos-raised=second')}/>);
 
-    const listing = partsIndex.entryOf(await partsIndex.find(), title);
+    const listing = partsPanel.entryOf(await partsPanel.find(), title);
 
     expect(explanation.linkNamed(listing, title)).toHaveAttribute('href', demosAt(buildThisFeature, '?demos-raised=second'));
   });
@@ -270,7 +270,7 @@ describe('the links let’s build this feature gives to other tabs', () => {
 
     const tab = await demoTabs.arrivedOn('Z-index');
 
-    expect(demoPage.linksToTabsIn(tab)).toEqual([['dials', `${Paths.demos}accordions/`]]);
+    expect(demosPage.linksToTabsIn(tab)).toEqual([['dials', `${Paths.demos}accordions/`]]);
   });
 
   test('should link custom property, where the banner’s steps gloss it, to the accordions part that defines it', async () => {
@@ -278,7 +278,7 @@ describe('the links let’s build this feature gives to other tabs', () => {
 
     const tab = await demoTabs.arrivedOn('Z-index');
 
-    expect(demoPage.linksToPageIn(tab, demosAt('accordions/the-measured-height')))
+    expect(demosPage.linksToPageIn(tab, demosAt('accordions/the-measured-height')))
       .toContainEqual(['custom property', demosAt('accordions/the-measured-height')]);
   });
 

@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {chartPageAt, partsIndex} from '@pages/Demos/__test_support';
+import {chartPageAt, partsPanel} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {chartDesk} from '../ChartDesk/__test_support/chartDesk';
 import {site} from '@pages/__test_support';
@@ -23,9 +23,9 @@ describe('a chart part’s page', () => {
   test('should mark the part the reader is on as the current page', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    const index = await partsIndex.find();
+    const index = await partsPanel.find();
 
-    expect(partsIndex.currentIn(index)).toHaveAccessibleName('The workspace');
+    expect(partsPanel.currentIn(index)).toHaveAccessibleName('The workspace');
   });
 
   test('should count the parts on the part’s page alone, with no time', async () => {

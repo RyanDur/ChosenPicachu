@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
@@ -43,7 +43,7 @@ describe('the z-index tab’s links to other tabs', () => {
 
     const tab = await demoTabs.arrivedOn('Z-index');
 
-    expect(demoPage.linksToTabsIn(tab)).toEqual([
+    expect(demosPage.linksToTabsIn(tab)).toEqual([
       ['accordions tab', `${Paths.demos}accordions/`]
     ]);
   });
