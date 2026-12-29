@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {tradePathSaid} from '../../builds';
+import {tradePathSaid} from './tradePathSaid';
 import {useTradesHeld} from '../../useTradesHeld';
 import './TradePath.css';
 

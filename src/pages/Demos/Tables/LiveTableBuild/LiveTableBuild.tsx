@@ -1,16 +1,17 @@
 import {FC} from 'react';
-import {useControls} from '../Controls';
-import {LiveTable, useLiveSnapshot} from './builds/LiveTable';
-import {TableSnapshot} from './builds/StillTable';
-import {liveTableFrame} from './builds/LiveTable/vanilla';
-import {FrameHeardProvider, TableFrameSource, FramePending} from './frame';
-import {TableFrame} from './frame/TableFrame';
-import {TradePath} from './recipe/TradePath';
-import {dials} from '../ReaderSettings';
-import {FrameTradesProvider} from './FrameTradesProvider';
-import {StoreTradesProvider} from './StoreTradesProvider';
-import {TradesHeldCount} from './TradesHeldCount';
-import {TableFigure} from './TableFigure';
+import {useControls} from '../../Controls';
+import {LiveTable} from '../builds/LiveTable';
+import {TableSnapshot} from '../builds/StillTable';
+import {liveTableFrame} from '../builds/LiveTable/vanilla';
+import {FrameHeardProvider, TableFrameSource, FramePending} from '../frame';
+import {TableFrame} from '../frame/TableFrame';
+import {TradePath} from '../recipe/TradePath';
+import {dials} from '../../ReaderSettings';
+import {FrameTradesProvider} from '../FrameTradesProvider';
+import {StoreTradesProvider} from '../StoreTradesProvider';
+import {TradesHeldCount} from '../TradesHeldCount';
+import {TableFigure} from '../TableFigure';
+import {useLiveSnapshot} from './useLiveSnapshot';
 
 const theTableIsMarked = 'a number the newest trade raised is green, and one it lowered is orange';
 

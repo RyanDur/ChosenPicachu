@@ -1,6 +1,6 @@
 import {marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';
-import {marketSnapshot, Snapshot} from '../StillTable';
+import {marketSnapshot, Snapshot} from '../builds/StillTable';
 
 export const useLiveSnapshot = (): Snapshot => {
   const rows = useMarketRead(marketReads.lookbackRows);
