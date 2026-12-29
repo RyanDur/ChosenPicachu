@@ -12,12 +12,9 @@ export type Person = {
   readonly zip: string;
 };
 
-type RowChoice = 'View' | 'Edit' | 'Clone';
-
 export const usersPage = (page: Page) => {
   const form = page.getByRole('form', {name: 'User Information'});
   const home = form.getByRole('group', {name: /^home address$/i});
-  const site = page.getByRole('navigation', {name: 'site'});
   const names = page.getByRole('table').getByRole('rowheader');
   const candidates = page.getByRole('region', {name: 'User Candidates'});
   const columns = candidates.getByRole('columnheader');
@@ -26,10 +23,8 @@ export const usersPage = (page: Page) => {
   const lastRowButOneActions = page.getByRole('button', {name: /^Actions for /}).nth(-2);
   const theFirstRowsActions = async (): Promise<Locator> =>
     page.getByLabel(`${await firstRowActions.getAttribute('aria-label')}, chosen`);
-  const inTheFirstRowsActions = async (choice: RowChoice): Promise<Locator> =>
-    (await theFirstRowsActions()).getByRole('link', {name: choice});
-  const opensTheFirstRowsActions = (): Promise<void> => firstRowActions.click();
-  const follows = async (choice: RowChoice): Promise<void> => (await inTheFirstRowsActions(choice)).click();
+  const viewInTheFirstRowsActions = async (): Promise<Locator> =>
+    (await theFirstRowsActions()).getByRole('link', {name: 'View'});
   const homeState = home.getByLabel(/^State/);
   const addButton = form.getByRole('button', {name: 'Add'});
   const fillOut = async ({firstName, lastName, born, street, city, state, zip}: Person): Promise<void> => {
@@ -54,19 +49,15 @@ export const usersPage = (page: Page) => {
     roster: dragSortTable(page, candidates),
     firstRowActions,
     theFirstRowsActions,
-    opensTheFirstRowsActions,
     lastRowButOneName,
     goesToTheFoot: (): Promise<void> => page.keyboard.press('End'),
     opensTheLastRowButOnesActions: (): Promise<void> => lastRowButOneActions.click(),
     cloneInTheOpenActions: page.getByRole('link', {name: 'Clone'}).filter({visible: true}),
     opensTheFirstRowsActionsByKeyboard: (): Promise<void> => firstRowActions.press('Enter'),
-    followsByKeyboard: async (choice: RowChoice): Promise<void> => (await inTheFirstRowsActions(choice)).press('Enter'),
-    followsInANewTab: async (choice: RowChoice): Promise<void> =>
-      (await inTheFirstRowsActions(choice)).click({modifiers: ['ControlOrMeta']}),
-    viewTheFirstRow: async (): Promise<void> => {
-      await opensTheFirstRowsActions();
-      await follows('View');
-    },
+    opensTheFirstRowsActions: (): Promise<void> => firstRowActions.click(),
+    followsViewByKeyboard: async (): Promise<void> => (await viewInTheFirstRowsActions()).press('Enter'),
+    followsViewInANewTab: async (): Promise<void> =>
+      (await viewInTheFirstRowsActions()).click({modifiers: ['ControlOrMeta']}),
     shownName: async (): Promise<string> =>
       `${await form.getByLabel('First Name').inputValue()} ${await form.getByLabel('Last Name').inputValue()}`,
     homeState,
@@ -95,11 +86,6 @@ export const usersPage = (page: Page) => {
     add: async (person: Person): Promise<void> => {
       await fillOut(person);
       await addButton.click();
-    },
-    leaveAndComeBack: async (): Promise<void> => {
-      await site.getByRole('link', {name: 'Home'}).click();
-      await page.waitForURL(/\/ChosenPicachu\/$/);
-      await site.getByRole('link', {name: 'Users'}).click();
     },
     reloadPastItsWorker: async (): Promise<void> => {
       const devtools = await page.context().newCDPSession(page);
