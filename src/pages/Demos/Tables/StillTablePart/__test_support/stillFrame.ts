@@ -1,7 +1,7 @@
 import {ReaderChoices, choicesMessage} from '../../choicesMessage';
-import {vanillaFrame} from '../../Frame/TableFrame/__test_support/vanillaFrame';
+import {titledFrame} from '../../Frame/__test_support/titledFrame';
 
-const found = (): Promise<HTMLIFrameElement> => vanillaFrame.found('the still table, in vanilla');
+const found = (): Promise<HTMLIFrameElement> => titledFrame.found('the still table, in vanilla');
 
 const choicesHeardBy = (frame: HTMLIFrameElement): ReaderChoices[] => {
   const heard: ReaderChoices[] = [];

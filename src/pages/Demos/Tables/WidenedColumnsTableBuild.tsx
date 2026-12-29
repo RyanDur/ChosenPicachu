@@ -9,7 +9,7 @@ import {TableFrame} from './Frame/TableFrame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
 import {ReaderChoicesContext} from './readerChoicesContext';
-import {useReadersChoices} from './useReadersChoices';
+import {useReaderChoices} from './useReaderChoices';
 import {useOrderedBy} from './useOrderedBy';
 import {useRowOrder} from './useRowOrder';
 import {columnShares} from './columnShares';
@@ -19,9 +19,9 @@ export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
   const ordered = useOrderedBy().ordering.map(orderedBy.writtenFrom).orElse(undefined);
   const shares = useColumnShares().given.map(columnShares.writtenFrom).orElse(undefined);
-  const readersChoices = useReadersChoices();
-  const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows, ordered, shares})),
-    [readersChoices, rows, ordered, shares]);
+  const readerChoices = useReaderChoices();
+  const choices = useMemo(() => readerChoices.map(chose => ({...chose, rows, ordered, shares})),
+    [readerChoices, rows, ordered, shares]);
   useEffect(() => widenedColumnsFrame.prefetch(), []);
   return <>
     {dials.world(useControls().world, {

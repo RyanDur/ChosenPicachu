@@ -285,7 +285,7 @@ describe('the table tutorials, each on its own page', () => {
   test('the tutorial Move a row should end the part on what we put in front of the trader', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await partStory.lastInThePart('Move a row')).toBe('What we put in front of the trader');
+    expect(await partStory.lastBeforeTheFoot('Move a row')).toBe('What we put in front of the trader');
   });
 
   test('the tutorial Order the rows by a measure should write five examples, each a given, a when and a then, in the board’s words',
@@ -338,7 +338,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/menu')}/>);
 
-      expect(await partStory.lastInThePart('Order the rows by a measure')).toBe('What we put in front of the trader');
+      expect(await partStory.lastBeforeTheFoot('Order the rows by a measure')).toBe('What we put in front of the trader');
     });
 
   test('the tutorial Order the rows by a measure should open on its story card, with the trader’s words', async () => {
@@ -403,7 +403,7 @@ describe('the table tutorials, each on its own page', () => {
   test('the tutorial Widen a column should end the part on what we put in front of the trader', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
-    expect(await partStory.lastInThePart('Widen a column')).toBe('What we put in front of the trader');
+    expect(await partStory.lastBeforeTheFoot('Widen a column')).toBe('What we put in front of the trader');
   });
 
   test('the tutorial Widen a column should open on its story card, with the trader’s words', async () => {

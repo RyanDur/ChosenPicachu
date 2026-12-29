@@ -9,16 +9,16 @@ import {TableFrame} from './Frame/TableFrame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
 import {ReaderChoicesContext} from './readerChoicesContext';
-import {useReadersChoices} from './useReadersChoices';
+import {useReaderChoices} from './useReaderChoices';
 import {useOrderedBy} from './useOrderedBy';
 import {useRowOrder} from './useRowOrder';
 
 export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
   const ordered = useOrderedBy().ordering.map(orderedBy.writtenFrom).orElse(undefined);
-  const readersChoices = useReadersChoices();
-  const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows, ordered})),
-    [readersChoices, rows, ordered]);
+  const readerChoices = useReaderChoices();
+  const choices = useMemo(() => readerChoices.map(chose => ({...chose, rows, ordered})),
+    [readerChoices, rows, ordered]);
   useEffect(() => orderedRowsFrame.prefetch(), []);
   return <>
     {dials.world(useControls().world, {

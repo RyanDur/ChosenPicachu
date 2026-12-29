@@ -5,10 +5,10 @@ import {useEnvironment} from '@environment';
 import {usePagePaints} from '@page';
 
 export const LiveMarket: FC<PropsWithChildren> = ({children}) => {
-  const feed = useEnvironment();
+  const environment = useEnvironment();
   const paints = usePagePaints();
   const dispatchBanner = useBannerDispatch();
   const onTrouble = (sentence: string): void => dispatchBanner(bannerChange.raised(sentence));
 
-  return <Trading needs={{feed, paints, onTrouble}}>{children}</Trading>;
+  return <Trading needs={{feed: environment, paints, onTrouble}}>{children}</Trading>;
 };

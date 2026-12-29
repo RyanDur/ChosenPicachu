@@ -4,8 +4,8 @@ import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {Feed, feedIsSubscribed, listeningFeed, paintsAtOnce} from '../__test_support';
 import {Trading} from '../Trading';
 
-const needsOf = (feed: Feed) => ({
-  feed: {tradeFeed: feed.url, tradeHistory: '', tradeProduct: 'BTC-USD'},
+const needsOf = ({url}: Feed) => ({
+  feed: {tradeFeed: url, tradeHistory: '', tradeProduct: 'BTC-USD'},
   paints: paintsAtOnce,
   onTrouble: () => undefined
 });
