@@ -21,6 +21,6 @@ export const availability = {
   answered: change('answered'),
   reduce: (known: MuseumsAvailability, {museum, availability}: MuseumAnswered): MuseumsAvailability =>
     ({...known, [museum]: availability}),
-  openMuseums: (known: MuseumsAvailability) => museums.all.filter(({param}) => known[param] === 'open'),
-  allAnswered: (known: MuseumsAvailability): boolean => museums.all.every(({param}) => known[param] !== 'unknown')
+  openMuseums: (known: MuseumsAvailability) => museums.all.filter(({museum}) => known[museum] === 'open'),
+  allAnswered: (known: MuseumsAvailability): boolean => museums.all.every(({museum}) => known[museum] !== 'unknown')
 };

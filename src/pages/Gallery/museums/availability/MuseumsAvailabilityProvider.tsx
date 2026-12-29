@@ -8,8 +8,8 @@ export const MuseumsAvailabilityProvider: FC<PropsWithChildren<{readonly size: n
   const [known, dispatch] = useReducer(availability.reduce, availability.initial);
 
   useEffect(() => {
-    const asked = museums.all.map(({param}) => art.open(param, size)
-      .onComplete(answer => dispatch(availability.answered({museum: param, availability: answer.orElse('closed')}))));
+    const asked = museums.all.map(({museum}) => art.open(museum, size)
+      .onComplete(answer => dispatch(availability.answered({museum, availability: answer.orElse('closed')}))));
     return () => asked.forEach(asked => asked.cancel());
   }, [size]);
 

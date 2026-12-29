@@ -8,11 +8,11 @@ const names: Record<Museum, string> = {
 };
 
 type Museums = {
-  readonly all: readonly {display: string; param: Museum}[];
+  readonly all: readonly {display: string; museum: Museum}[];
   readonly named: (museum: Museum) => string;
 };
 
 export const museums: Museums = {
-  all: Object.values(Museum).map(param => ({display: names[param], param})),
+  all: Object.values(Museum).map(museum => ({display: names[museum], museum})),
   named: museum => names[museum]
 };

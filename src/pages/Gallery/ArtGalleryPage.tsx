@@ -21,10 +21,10 @@ type Shown =
 
 const shownFor = (known: MuseumsAvailability, museum?: Museum): Shown => {
   const open = availability.openMuseums(known);
-  if (open.some(({param}) => param === museum)) return {type: 'wall'};
+  if (open.some(offered => offered.museum === museum)) return {type: 'wall'};
   if (not(availability.allAnswered(known))) return {type: 'loading'};
   return maybe(open[0])
-    .map(({param}): Shown => ({type: 'movingToAnOpenMuseum', museum: param}))
+    .map((first): Shown => ({type: 'movingToAnOpenMuseum', museum: first.museum}))
     .orElse<Shown>({type: 'noMuseumOpen'});
 };
 
@@ -45,12 +45,12 @@ export const ArtGalleryPage: FC = () => {
   return <>
     {notEmpty(open) && <nav aria-label="museums" className="museum-tabs tabs backdrop-strip">
       <ul className="tab-list">
-        {open.map(({param, display}) => <li key={param} className="tab tabbed attentive">
-          <CarriedLink className="path" preventScrollReset aria-current={param === museum ? 'page' : undefined}
+        {open.map(offered => <li key={offered.museum} className="tab tabbed attentive">
+          <CarriedLink className="path" preventScrollReset aria-current={offered.museum === museum ? 'page' : undefined}
             to={addressWith({
-              'gallery-tab': param,
-              'gallery-page': param === museum ? undefined : opening.page
-            }, pathname)}>{display}</CarriedLink>
+              'gallery-tab': offered.museum,
+              'gallery-page': offered.museum === museum ? undefined : opening.page
+            }, pathname)}>{offered.display}</CarriedLink>
         </li>)}
       </ul>
     </nav>}
