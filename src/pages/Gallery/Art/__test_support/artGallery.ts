@@ -11,7 +11,7 @@ const frameTitled = async (title: string): Promise<HTMLElement> => {
   throw new Error(`no frame titled ${title}`);
 };
 
-export const galleryWall = {
+export const artGallery = {
   framesAppear,
   openPiece: async (title: string): Promise<void> => userEvent.click(within(await frameTitled(title)).getByRole('img')),
   pieceAppears: (title: string): Promise<HTMLElement> => screen.findByRole('link', {name: title}),

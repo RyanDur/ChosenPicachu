@@ -10,7 +10,7 @@ import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {appAddress} from '@__test_support/address';
-import {homePage} from '@pages/Home/__test_support/home';
+import {homePage} from '@pages/Home/__test_support/homePage';
 import {setupAICAllArtResponse} from '@pages/Gallery/__test_support';
 import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {ErrorBoundary as DemosLayoutBoundary, Room as DemosLayout} from '@pages/Demos/route';

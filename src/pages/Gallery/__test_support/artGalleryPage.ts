@@ -10,7 +10,7 @@ const searchFieldInSettings = (): HTMLElement => within(settings()).getByRole('c
 const museumInSettings = (): HTMLElement => within(settings()).getByRole('combobox', {name: 'Museum'});
 const settingsButton = (): HTMLElement => screen.getByRole('button', {name: /^Gallery settings/});
 
-export const galleryPage = {
+export const artGalleryPage = {
   headerShows: (title: string): Promise<HTMLElement> => within(screen.getByRole('banner')).findByText(title),
   museumsAppear: (): Promise<HTMLElement> => screen.findByRole('navigation', {name: 'museums'}),
   museumsIfAny: (): HTMLElement | null => screen.queryByRole('navigation', {name: 'museums'}),

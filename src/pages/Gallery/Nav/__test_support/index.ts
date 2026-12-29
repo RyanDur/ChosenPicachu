@@ -1,1 +1,1 @@
-export {galleryNav} from './nav';
+export {galleryNav} from './galleryNav';

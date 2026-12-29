@@ -5,7 +5,7 @@ type Shown = {title: string; alt: string};
 
 const loading = {name: 'loading'};
 
-export const imageOf = ({title, alt}: Shown) => ({
+export const image = ({title, alt}: Shown) => ({
   loading: (): HTMLElement => screen.getByRole('progressbar', loading),
   loadingIfAny: (): HTMLElement | null => screen.queryByRole('progressbar', loading),
   picture: (): HTMLElement => screen.getByAltText(alt),

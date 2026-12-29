@@ -1,10 +1,10 @@
 import {screen, waitFor} from '@testing-library/react';
-import {galleryRegions} from '@pages/Gallery/__test_support';
+import {galleryAside} from '@pages/Gallery/Settings/__test_support';
 import userEvent from '@testing-library/user-event';
 
-const pageField = (): HTMLElement => galleryRegions.settings().getByRole('spinbutton', {name: 'Page'});
-const sizeField = (): HTMLElement => galleryRegions.settings().getByRole('spinbutton', {name: 'Per page'});
-const goButton = (): HTMLElement => galleryRegions.settings().getByRole('button', {name: 'Go'});
+const pageField = (): HTMLElement => galleryAside.region().getByRole('spinbutton', {name: 'Page'});
+const sizeField = (): HTMLElement => galleryAside.region().getByRole('spinbutton', {name: 'Per page'});
+const goButton = (): HTMLElement => galleryAside.region().getByRole('button', {name: 'Go'});
 
 const typedOver = async (field: HTMLElement, words: string): Promise<void> => {
   await userEvent.clear(field);

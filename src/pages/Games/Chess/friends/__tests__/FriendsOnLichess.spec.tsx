@@ -10,7 +10,7 @@ import {banners} from '@banners/__test_support/banners';
 import {Room} from '../../../route';
 import {chessGame} from '../../ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../../__test_support/chessDashboard';
-import {friendsTab} from '../__test_support/friendsTab';
+import {friends} from '../__test_support/friends';
 import {followedPlayers} from '../../lichess/__test_support/followedPlayers';
 import {lichessGame} from '../../lichess/__test_support/lichessGame';
 import {listedGames} from '../../lichess/__test_support/listedGames';
@@ -26,7 +26,7 @@ const browserOf = (permissions: readonly string[]): FreshBrowser => {
   return browser;
 };
 
-const opensAs = (permissions: readonly string[], at = friendsTab.address) =>
+const opensAs = (permissions: readonly string[], at = friends.address) =>
   signIn.gamesAt(at, signIn.asItIs, browserOf(permissions));
 
 describe('the players someone follows on Lichess', () => {
@@ -39,19 +39,19 @@ describe('the players someone follows on Lichess', () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret', 1611), followedPlayers.someone('Iris_Mori', 1498)]);
     opensAs(both, Paths.games);
 
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
 
-    expect(await friendsTab.names()).toEqual(['marco_egret', 'Iris_Mori']);
-    expect(appAddress.shown()).toBe(friendsTab.address);
-    expect(await friendsTab.saysBeside('Iris_Mori', '1498')).toBeVisible();
+    expect(await friends.names()).toEqual(['marco_egret', 'Iris_Mori']);
+    expect(appAddress.shown()).toBe(friends.address);
+    expect(await friends.saysBeside('Iris_Mori', '1498')).toBeVisible();
   });
 
   describe('when someone else signs in after the player signs out', () => {
     const changesPlayers = async () => {
       const browser = browserOf(both);
       followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
-      signIn.gamesAt(friendsTab.address, signIn.asItIs, browser);
-      await friendsTab.row('marco_egret');
+      signIn.gamesAt(friends.address, signIn.asItIs, browser);
+      await friends.row('marco_egret');
       signIn.signsOutInAnotherTab({browser});
       await signIn.opener();
       const list = followedPlayers.areHeld();
@@ -63,7 +63,7 @@ describe('the players someone follows on Lichess', () => {
     test('should not be shown to them', async () => {
       await changesPlayers();
 
-      expect(friendsTab.listIfAny()).toBeNull();
+      expect(friends.listIfAny()).toBeNull();
     });
 
     test('should be the ones they follow, asked for once', async () => {
@@ -71,14 +71,14 @@ describe('the players someone follows on Lichess', () => {
 
       first.lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori')]));
 
-      expect(await friendsTab.names()).toEqual(['iris_mori']);
+      expect(await friends.names()).toEqual(['iris_mori']);
       expect(list.asked()).toHaveLength(1);
     });
   });
 
   test('should be asked for once when their tab is opened by its link', async () => {
     const list = followedPlayers.areHeld();
-    render(<TestApp at={friendsTab.address} page={browserOf(both).tab()}>
+    render(<TestApp at={friends.address} page={browserOf(both).tab()}>
       <PageBuiltAheadOfTime><Room/></PageBuiltAheadOfTime>
     </TestApp>);
 
@@ -87,7 +87,7 @@ describe('the players someone follows on Lichess', () => {
     const first = await list.next();
     expect(first.isDropped()).toBe(false);
     first.lets(followedPlayers.linesOf([followedPlayers.someone('marco_egret')]));
-    expect(await friendsTab.names()).toEqual(['marco_egret']);
+    expect(await friends.names()).toEqual(['marco_egret']);
     expect(list.asked()).toHaveLength(1);
   });
 
@@ -97,20 +97,20 @@ describe('the players someone follows on Lichess', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('never with you'));
+    await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('never with you'));
     expect(asked.map(({path}) => path)).not.toContain('/api/account/playing');
   });
 
   test('should not ask Lichess for the games the player has going when the page is reloaded', async () => {
     const asked = listedGames.areAt(lichess, {});
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
-    render(<TestApp at={friendsTab.address} page={browserOf(both).tab()}>
+    render(<TestApp at={friends.address} page={browserOf(both).tab()}>
       <PageBuiltAheadOfTime><Room/></PageBuiltAheadOfTime>
     </TestApp>);
 
     await pageAheadOfTime.isTakenOver();
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('never with you'));
+    await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('never with you'));
     expect(asked.map(({path}) => path)).not.toContain('/api/account/playing');
   });
 
@@ -118,9 +118,9 @@ describe('the players someone follows on Lichess', () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     opensAs(both);
 
-    await friendsTab.list();
+    await friends.list();
 
-    expect(friendsTab.parts()).toHaveLength(1);
+    expect(friends.parts()).toHaveLength(1);
   });
 
   test('should say when one has no rapid games', async () => {
@@ -128,7 +128,7 @@ describe('the players someone follows on Lichess', () => {
 
     opensAs(both);
 
-    expect(await friendsTab.saysBeside('vera_petrov', 'no rapid games')).toBeVisible();
+    expect(await friends.saysBeside('vera_petrov', 'no rapid games')).toBeVisible();
   });
 
   test('should say Lichess is being asked until it answers', async () => {
@@ -180,43 +180,43 @@ describe('the players someone follows on Lichess', () => {
   });
 
   test('should not be offered to someone signed out', async () => {
-    signIn.gamesAt(friendsTab.address);
+    signIn.gamesAt(friends.address);
 
     expect(await chessDashboard.part('Play')).toBeVisible();
-    expect(friendsTab.tabsIfAny()).toBeNull();
+    expect(friends.tabsIfAny()).toBeNull();
   });
 
   test('should mark Friends as the current tab while the player is on it', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(9));
     opensAs(both);
 
-    expect(await friendsTab.current()).toEqual(['Friends']);
+    expect(await friends.current()).toEqual(['Friends']);
   });
 
   test('should mark Games as the current tab when the player goes back to their games', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(9));
     opensAs(both);
 
-    await friendsTab.opens('Games');
+    await friends.opens('Games');
 
     expect(await chessDashboard.part('Play')).toBeVisible();
-    expect(await friendsTab.current()).toEqual(['Games']);
+    expect(await friends.current()).toEqual(['Games']);
   });
 
   test('should open the list at its first page when the player presses Friends from a later one', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(9));
-    opensAs(both, `${friendsTab.address}&games-friends-page=2`);
+    opensAs(both, `${friends.address}&games-friends-page=2`);
 
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
 
-    await waitFor(() => expect(appAddress.shown()).toBe(friendsTab.address));
+    await waitFor(() => expect(appAddress.shown()).toBe(friends.address));
   });
 
   test('should leave the plain address when the player goes back to their games', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(9));
-    opensAs(both, `${friendsTab.address}&games-friends-page=2`);
+    opensAs(both, `${friends.address}&games-friends-page=2`);
 
-    await friendsTab.opens('Games');
+    await friends.opens('Games');
 
     expect(await chessDashboard.part('Play')).toBeVisible();
     expect(appAddress.shown()).toBe(Paths.games);
@@ -234,51 +234,51 @@ describe('the pages of the players someone follows', () => {
     opensAs(both);
     expect(await signIn.says('Showing 1 to 8 of 23.')).toBeVisible();
 
-    await friendsTab.turnsTo('Page 2');
+    await friends.turnsTo('Page 2');
 
     expect(await signIn.says('Showing 9 to 16 of 23.')).toBeVisible();
-    expect(`${appAddress.shown()}${appAddress.fragment()}`).toBe(`${friendsTab.address}&games-friends-page=2`);
-    expect(friendsTab.page('Page 2')).toHaveAttribute('aria-current', 'page');
+    expect(`${appAddress.shown()}${appAddress.fragment()}`).toBe(`${friends.address}&games-friends-page=2`);
+    expect(friends.page('Page 2')).toHaveAttribute('aria-current', 'page');
   });
 
   test('should leave the number out of the address on the first page', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(9));
-    opensAs(both, `${friendsTab.address}&games-friends-page=2`);
-    await friendsTab.list();
+    opensAs(both, `${friends.address}&games-friends-page=2`);
+    await friends.list();
 
-    await friendsTab.turnsTo('Previous');
+    await friends.turnsTo('Previous');
 
-    expect(appAddress.shown()).toBe(friendsTab.address);
+    expect(appAddress.shown()).toBe(friends.address);
   });
 
   test('should keep the keyboard on Next when there is no page after', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(9));
     opensAs(both);
-    await friendsTab.list();
+    await friends.list();
 
-    await friendsTab.turnsTo('Next');
+    await friends.turnsTo('Next');
 
-    await waitFor(() => expect(friendsTab.page('Next')).toHaveAttribute('aria-disabled', 'true'));
-    expect(friendsTab.page('Next')).toHaveFocus();
+    await waitFor(() => expect(friends.page('Next')).toHaveAttribute('aria-disabled', 'true'));
+    expect(friends.page('Next')).toHaveFocus();
   });
 
   test('should show the last page when the address asks for one past it', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(9));
 
-    opensAs(both, `${friendsTab.address}&games-friends-page=7`);
+    opensAs(both, `${friends.address}&games-friends-page=7`);
 
     expect(await signIn.says('Showing 9 to 9 of 9.')).toBeVisible();
   });
 
   test('should go on past the last number shown', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(400));
-    opensAs(both, `${friendsTab.address}&games-friends-page=3`);
-    await friendsTab.list();
+    opensAs(both, `${friends.address}&games-friends-page=3`);
+    await friends.list();
 
-    await friendsTab.turnsTo('Next');
+    await friends.turnsTo('Next');
 
-    await waitFor(() => expect(appAddress.shown()).toBe(`${friendsTab.address}&games-friends-page=4`));
-    expect(friendsTab.page('Page 5')).toBeVisible();
+    await waitFor(() => expect(appAddress.shown()).toBe(`${friends.address}&games-friends-page=4`));
+    expect(friends.page('Page 5')).toBeVisible();
   });
 
   test('should not be there when one page holds them all', async () => {
@@ -286,8 +286,8 @@ describe('the pages of the players someone follows', () => {
 
     opensAs(both);
 
-    await friendsTab.list();
-    expect(friendsTab.pagesIfAny()).toBeNull();
+    await friends.list();
+    expect(friends.pagesIfAny()).toBeNull();
   });
 });
 
@@ -305,7 +305,7 @@ describe('which of the players someone follows are around', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.now('Iris_Mori')).toBe('online'));
+    await waitFor(async () => expect(await friends.now('Iris_Mori')).toBe('online'));
   });
 
   test('should be playing for a friend in a game', async () => {
@@ -314,7 +314,7 @@ describe('which of the players someone follows are around', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.now('marco_egret')).toBe('playing'));
+    await waitFor(async () => expect(await friends.now('marco_egret')).toBe('playing'));
   });
 
   test('should be offline for a friend who is away', async () => {
@@ -323,7 +323,7 @@ describe('which of the players someone follows are around', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.now('vera_petrov')).toBe('offline'));
+    await waitFor(async () => expect(await friends.now('vera_petrov')).toBe('offline'));
   });
 
   test('should not be known of a friend Lichess leaves out', async () => {
@@ -332,8 +332,8 @@ describe('which of the players someone follows are around', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.now('gone_away')).toBe('not known'));
-    expect(await friendsTab.now('marco_egret')).toBe('offline');
+    await waitFor(async () => expect(await friends.now('gone_away')).toBe('not known'));
+    expect(await friends.now('marco_egret')).toBe('offline');
   });
 
   test('should be asked once for everyone on show', async () => {
@@ -342,7 +342,7 @@ describe('which of the players someone follows are around', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('friend_8')).toBe('never with you'));
+    await waitFor(async () => expect(await friends.lastPlayed('friend_8')).toBe('never with you'));
     expect(asked).toEqual([Array.from({length: 8}, (_, at) => `friend_${at + 1}`)]);
   });
 
@@ -354,35 +354,35 @@ describe('which of the players someone follows are around', () => {
     opensAs(both);
 
     await games.next();
-    expect(await friendsTab.now('marco_egret')).toBe('online');
-    expect(await friendsTab.lastPlayed('marco_egret')).toBe('');
+    expect(await friends.now('marco_egret')).toBe('online');
+    expect(await friends.lastPlayed('marco_egret')).toBe('');
   });
 
   test('should be asked afresh when the tab is opened again', async () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     followedPlayers.areAround({marco_egret: 'online'});
     opensAs(both);
-    await waitFor(async () => expect(await friendsTab.now('marco_egret')).toBe('online'));
-    await friendsTab.opens('Games');
+    await waitFor(async () => expect(await friends.now('marco_egret')).toBe('online'));
+    await friends.opens('Games');
     followedPlayers.areAround({marco_egret: 'playing'});
 
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
 
-    await waitFor(async () => expect(await friendsTab.now('marco_egret')).toBe('playing'));
+    await waitFor(async () => expect(await friends.now('marco_egret')).toBe('playing'));
   });
 
   test('should stay as it was on a page the player turns back to', async () => {
     followedPlayers.areAt(followedPlayers.manyOf(9));
     const asked = followedPlayers.areAround({});
     opensAs(both);
-    await waitFor(async () => expect(await friendsTab.now('friend_1')).toBe('offline'));
-    await friendsTab.turnsTo('Next');
-    await waitFor(async () => expect(await friendsTab.now('friend_9')).toBe('offline'));
+    await waitFor(async () => expect(await friends.now('friend_1')).toBe('offline'));
+    await friends.turnsTo('Next');
+    await waitFor(async () => expect(await friends.now('friend_9')).toBe('offline'));
 
-    await friendsTab.turnsTo('Previous');
+    await friends.turnsTo('Previous');
 
-    expect(await friendsTab.now('friend_1')).toBe('offline');
-    await waitFor(async () => expect(await friendsTab.lastPlayed('friend_8')).toBe('never with you'));
+    expect(await friends.now('friend_1')).toBe('offline');
+    await waitFor(async () => expect(await friends.lastPlayed('friend_8')).toBe('never with you'));
     expect(asked).toHaveLength(2);
   });
 
@@ -393,8 +393,8 @@ describe('which of the players someone follows are around', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
-    expect(await friendsTab.now('marco_egret')).toBe('not known');
+    await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('today'));
+    expect(await friends.now('marco_egret')).toBe('not known');
     expect(await signIn.says(`Lichess did not answer, so who is online may be missing here. ${inAMinute}`))
       .toBeVisible();
   });
@@ -406,7 +406,7 @@ describe('which of the players someone follows are around', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
+    await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('today'));
     expect(await signIn.says(`Lichess sent something unreadable, so who is online may be missing here. ${inAMinute}`))
       .toBeVisible();
   });
@@ -418,7 +418,7 @@ describe('which of the players someone follows are around', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
+    await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('today'));
     expect(await signIn.says(`Lichess sent something unreadable, so who is online may be missing here. ${inAMinute}`))
       .toBeVisible();
   });
@@ -443,7 +443,7 @@ describe('which of the players someone follows are around', () => {
       .toBeVisible();
     followedPlayers.areNotSeen(429);
 
-    await friendsTab.turnsTo('Next');
+    await friends.turnsTo('Next');
 
     expect(await signIn.says(
       `Lichess is busy, so who is online and when you last played may be missing here. ${inAMinute}`
@@ -479,8 +479,8 @@ describe('when someone last played a player they follow', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
-    await waitFor(async () => expect(await friendsTab.lastPlayed('iris_mori')).toBe('never with you'));
+    await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('today'));
+    await waitFor(async () => expect(await friends.lastPlayed('iris_mori')).toBe('never with you'));
   });
 
   test('should be asked only about the players on show', async () => {
@@ -489,7 +489,7 @@ describe('when someone last played a player they follow', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('friend_8')).toBe('never with you'));
+    await waitFor(async () => expect(await friends.lastPlayed('friend_8')).toBe('never with you'));
     expect(asked).not.toContain('friend_9');
   });
 
@@ -497,12 +497,12 @@ describe('when someone last played a player they follow', () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     const asked = followedPlayers.playedAt({marco_egret: Date.now()});
     opensAs(both);
-    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
-    await friendsTab.opens('Games');
+    await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('today'));
+    await friends.opens('Games');
 
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
 
-    expect(await friendsTab.lastPlayed('marco_egret')).toBe('today');
+    expect(await friends.lastPlayed('marco_egret')).toBe('today');
     expect(asked).toEqual(['marco_egret']);
   });
 
@@ -511,13 +511,13 @@ describe('when someone last played a player they follow', () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     followedPlayers.playedAt({marco_egret: Date.now()});
     opensAs(both);
-    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
-    await friendsTab.opens('Games');
+    await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('today'));
+    await friends.opens('Games');
     vi.setSystemTime(new Date(2026, 11, 20, 0, 1));
 
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
 
-    expect(await friendsTab.lastPlayed('marco_egret')).toBe('yesterday');
+    expect(await friends.lastPlayed('marco_egret')).toBe('yesterday');
   });
 
   test('should not be asked about the next player when Lichess is busy', async () => {
@@ -526,7 +526,7 @@ describe('when someone last played a player they follow', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('iris_mori')).toBe('not known'));
+    await waitFor(async () => expect(await friends.lastPlayed('iris_mori')).toBe('not known'));
     expect(asked).toEqual(['marco_egret']);
   });
 
@@ -561,7 +561,7 @@ describe('when someone last played a player they follow', () => {
 
     signIn.keptByAnotherTab(visit, 'Ryan_D', 'lio_newer', both);
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
+    await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('today'));
   });
 
   test('should leave the word to a list that was cut short', async () => {
@@ -570,7 +570,7 @@ describe('when someone last played a player they follow', () => {
 
     opensAs(both);
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('not known'));
+    await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('not known'));
     expect(await signIn.says('Lichess stopped before the end of your list, so some players may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
     expect(signIn.saysIfAny(
@@ -586,7 +586,7 @@ describe('the players someone follows, on a phone', () => {
     followedPlayers.areAt([followedPlayers.someone('iris_mori', 1498)]);
   });
 
-  const opensOnAPhone = () => signIn.gamesAt(friendsTab.address, signIn.onAPhone, browserOf(both));
+  const opensOnAPhone = () => signIn.gamesAt(friends.address, signIn.onAPhone, browserOf(both));
 
   const missing = 'Lichess is busy, so when you last played may be missing here. ' +
     'Reload the page in a minute to ask again.';
@@ -594,9 +594,9 @@ describe('the players someone follows, on a phone', () => {
   test('should each have what they are doing now and a way to challenge them, and no more', async () => {
     opensOnAPhone();
 
-    expect(await friendsTab.challengeLink('iris_mori')).toBeVisible();
-    await waitFor(async () => expect(await friendsTab.now('iris_mori')).toBe('online'));
-    expect(await friendsTab.columns()).toEqual(['player', 'now', 'what you can do']);
+    expect(await friends.challengeLink('iris_mori')).toBeVisible();
+    await waitFor(async () => expect(await friends.now('iris_mori')).toBe('online'));
+    expect(await friends.columns()).toEqual(['player', 'now', 'what you can do']);
   });
 
   test('should show eight at a time, each with what they are doing now and a way to challenge them', async () => {
@@ -604,20 +604,20 @@ describe('the players someone follows, on a phone', () => {
     followedPlayers.areAt(followedPlayers.manyOf(23));
     opensOnAPhone();
 
-    expect(await friendsTab.names()).toEqual(eight);
-    expect(await friendsTab.challengeLinks()).toEqual(eight.map(name => `Challenge ${name}`));
-    await waitFor(async () => expect(await Promise.all(eight.map(friendsTab.now))).toEqual(eight.map(() => 'offline')));
+    expect(await friends.names()).toEqual(eight);
+    expect(await friends.challengeLinks()).toEqual(eight.map(name => `Challenge ${name}`));
+    await waitFor(async () => expect(await Promise.all(eight.map(friends.now))).toEqual(eight.map(() => 'offline')));
   });
 
   test('should be asked about their last game only once the window is wide enough to show it', async () => {
     const asked = followedPlayers.playedAt({});
     const {page} = opensOnAPhone();
-    await waitFor(async () => expect(await friendsTab.now('iris_mori')).toBe('online'));
+    await waitFor(async () => expect(await friends.now('iris_mori')).toBe('online'));
     expect(asked).toEqual([]);
 
     page.turnsInto('desktop');
 
-    await waitFor(async () => expect(await friendsTab.lastPlayed('iris_mori')).toBe('never with you'));
+    await waitFor(async () => expect(await friends.lastPlayed('iris_mori')).toBe('never with you'));
     expect(asked).toEqual(['iris_mori']);
   });
 
@@ -635,12 +635,12 @@ describe('the players someone follows, on a phone', () => {
     followedPlayers.areAt(followedPlayers.manyOf(9));
     followedPlayers.areAround({});
     opensOnAPhone();
-    await friendsTab.list();
+    await friends.list();
 
-    await friendsTab.turnsTo('Next');
+    await friends.turnsTo('Next');
 
     expect(await signIn.says('Showing 9 to 9 of 9.')).toBeVisible();
-    await waitFor(async () => expect(await friendsTab.landing()).toHaveFocus());
+    await waitFor(async () => expect(await friends.landing()).toHaveFocus());
   });
 
   test('should still say who is online may be missing', async () => {
@@ -664,7 +664,7 @@ describe('leaving the players someone follows before Lichess has answered', () =
     opensAs(both);
     const first = await games.next();
 
-    await friendsTab.turnsTo('Next');
+    await friends.turnsTo('Next');
 
     expect((await games.next(2)).friend).toBe('friend_9');
     expect(first.isDropped()).toBe(true);
@@ -677,7 +677,7 @@ describe('leaving the players someone follows before Lichess has answered', () =
     signIn.gamesAfter(Paths.home, `${Paths.games}?games-board=Xe0KZgVJ#chess-game`, browserOf(both));
     (await streams.live()).sends(lichessGame.full(''));
     await chessGame.followFromTheMenu('Back to the dashboard');
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
     const list = await held.next(3);
 
     await appAddress.back();
@@ -691,7 +691,7 @@ describe('leaving the players someone follows before Lichess has answered', () =
     await appAddress.forward();
     await appAddress.forward();
     (await held.next(6)).lets(followedPlayers.linesOf([followedPlayers.someone('marco_egret')]));
-    expect(await friendsTab.names()).toEqual(['marco_egret']);
+    expect(await friends.names()).toEqual(['marco_egret']);
   });
 });
 
@@ -710,8 +710,8 @@ describe('asking Lichess for leave to read who a player follows', () => {
   const leavesToApprove = async (keep = true) => {
     const browser = signIn.siteBrowser();
     if (keep) signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_before', onlyTheGames);
-    const visit = signIn.gamesAt(friendsTab.address, signIn.asItIs, browser);
-    await friendsTab.asksLichess();
+    const visit = signIn.gamesAt(friends.address, signIn.asItIs, browser);
+    await friends.asksLichess();
     await waitFor(() => expect(visit.leftFor()).toHaveLength(1));
     visit.closes();
     return {address: new URL(visit.leftFor()[0]), browser, page: visit.page};
@@ -720,9 +720,9 @@ describe('asking Lichess for leave to read who a player follows', () => {
   test('should wait for the player to press', async () => {
     const {leftFor} = opensAs(onlyTheGames);
 
-    expect(await friendsTab.approval()).toBeVisible();
+    expect(await friends.approval()).toBeVisible();
     expect(leftFor()).toEqual([]);
-    expect(friendsTab.listIfAny()).toBeNull();
+    expect(friends.listIfAny()).toBeNull();
   });
 
   test('should ask Lichess for the player who is signed in here', async () => {
@@ -738,17 +738,17 @@ describe('asking Lichess for leave to read who a player follows', () => {
 
     const {closes, visitsInANewTab} = signIn.comesBack(await leavesToApprove(), {code: 'given'});
 
-    expect(await friendsTab.names()).toEqual(['marco_egret']);
-    expect(appAddress.shown()).toBe(friendsTab.address);
+    expect(await friends.names()).toEqual(['marco_egret']);
+    expect(appAddress.shown()).toBe(friends.address);
     closes();
-    visitsInANewTab(friendsTab.address);
-    expect(await friendsTab.names()).toEqual(['marco_egret']);
+    visitsInANewTab(friends.address);
+    expect(await friends.names()).toEqual(['marco_egret']);
   });
 
   test('should leave the player signed in and say nothing when they decline', async () => {
     signIn.comesBack(await leavesToApprove(), {error: 'access_denied'});
 
-    expect(await friendsTab.approval()).toBeVisible();
+    expect(await friends.approval()).toBeVisible();
     expect(await signIn.player('Ryan_D')).toBeVisible();
     expect(signIn.saysIfAny('You said no on Lichess, so you are still signed out.')).toBeNull();
   });
@@ -790,9 +790,9 @@ describe('asking Lichess for leave to read who a player follows', () => {
     signIn.comesBack(await leavesToApprove(), {code: 'given'});
 
     expect(await signIn.says('Asking Lichess who you follow.')).toBeVisible();
-    expect(friendsTab.approvalIfAny()).toBeNull();
+    expect(friends.approvalIfAny()).toBeNull();
     lets.answer();
-    expect(await friendsTab.names()).toEqual(['marco_egret']);
+    expect(await friends.names()).toEqual(['marco_egret']);
   });
 
   test('should not ask again when another tab keeps a game while Lichess is being told yes', async () => {
@@ -804,13 +804,13 @@ describe('asking Lichess for leave to read who a player follows', () => {
     await signIn.says('Asking Lichess who you follow.');
 
     left.browser.tab().localStorage.setItem('chess-games', '[]');
-    await friendsTab.opens('Games');
-    await friendsTab.opens('Friends');
+    await friends.opens('Games');
+    await friends.opens('Friends');
 
     expect(await signIn.says('Asking Lichess who you follow.')).toBeVisible();
-    expect(friendsTab.approvalIfAny()).toBeNull();
+    expect(friends.approvalIfAny()).toBeNull();
     lets.answer();
-    expect(await friendsTab.names()).toEqual(['marco_egret']);
+    expect(await friends.names()).toEqual(['marco_egret']);
   });
 
   test('should say the approval did not come, and leave the player signed in', async () => {
@@ -831,10 +831,10 @@ describe('asking Lichess for leave to read who a player follows', () => {
     expect(await signIn.says('You approved this on Lichess as another player, so nothing has changed here. ' +
       'Try again with the account you use here.')).toBeVisible();
     expect(await signIn.player('Ryan_D')).toBeVisible();
-    expect(await friendsTab.approval()).toBeVisible();
+    expect(await friends.approval()).toBeVisible();
     expect(taken).toEqual(['Bearer lio_madeUp']);
     closes();
-    visitsInANewTab(friendsTab.address);
+    visitsInANewTab(friends.address);
     expect(await signIn.player('Ryan_D')).toBeVisible();
   });
 
@@ -963,7 +963,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
     listedGames.areRefusedAt(lichess, 401);
     followedPlayers.areAt([]);
 
-    await friendsTab.opens('Games');
+    await friends.opens('Games');
 
     expect(await signIn.says('Signing in…')).toBeVisible();
     expect(signIn.openerIfAny()).toBeNull();
@@ -1002,6 +1002,6 @@ describe('asking Lichess for leave to read who a player follows', () => {
 
     opensAs(both);
 
-    expect(await friendsTab.approval()).toBeVisible();
+    expect(await friends.approval()).toBeVisible();
   });
 });

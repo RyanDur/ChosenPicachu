@@ -37,7 +37,7 @@ const goesBackWhileTyping = async (): Promise<void> => {
   await userEvent.click(back);
 };
 
-export const clockMenu = {
+export const clockChoice = {
   opener,
   opens,
   title: (): HTMLElement => inTheMenu('heading', 'Clock'),

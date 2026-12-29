@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
-import {challengesWaiting} from '../__test_support/challengesWaiting';
+import {waitingChallengeList} from '../__test_support/waitingChallengeList';
 import {chessDashboard} from '../../__test_support/chessDashboard';
 import {sentChallenges} from '../../lichess/__test_support/sentChallenges';
 import {signIn} from '../../lichess/seat/__test_support/signIn';
@@ -33,9 +33,9 @@ describe('a challenge waiting for the player', () => {
 
     stream.sends(sentChallenges.waiting());
 
-    expect(await challengesWaiting.tags('marco_egret'))
+    expect(await waitingChallengeList.tags('marco_egret'))
       .toEqual(['online', 'you play black', '10 minutes each, plus 5 seconds a move']);
-    expect(await challengesWaiting.board()).toBe('A board set up for a new game, with your color at the bottom');
+    expect(await waitingChallengeList.board()).toBe('A board set up for a new game, with your color at the bottom');
   });
 
   test('should be counted on the Games tab', async () => {
@@ -43,7 +43,7 @@ describe('a challenge waiting for the player', () => {
 
     stream.sends(sentChallenges.waiting());
 
-    expect(await challengesWaiting.gamesTab('Games, 1 challenge waiting')).toBeVisible();
+    expect(await waitingChallengeList.gamesTab('Games, 1 challenge waiting')).toBeVisible();
   });
 
   test('should stand with the others in the order they came', async () => {
@@ -52,8 +52,8 @@ describe('a challenge waiting for the player', () => {
     stream.sends(sentChallenges.waiting());
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
 
-    expect(await challengesWaiting.gamesTab('Games, 2 challenges waiting')).toBeVisible();
-    expect(await challengesWaiting.names()).toEqual(['marco_egret challenges you', 'iris_mori challenges you']);
+    expect(await waitingChallengeList.gamesTab('Games, 2 challenges waiting')).toBeVisible();
+    expect(await waitingChallengeList.names()).toEqual(['marco_egret challenges you', 'iris_mori challenges you']);
   });
 
   test('should say a rated game is rated', async () => {
@@ -61,7 +61,7 @@ describe('a challenge waiting for the player', () => {
 
     stream.sends(sentChallenges.waiting({isRated: true}));
 
-    expect(await challengesWaiting.tags()).toContain('rated');
+    expect(await waitingChallengeList.tags()).toContain('rated');
   });
 
   test('should not give away the color Lichess drew', async () => {
@@ -69,8 +69,8 @@ describe('a challenge waiting for the player', () => {
 
     stream.sends(sentChallenges.waiting({isDrawn: true}));
 
-    expect(await challengesWaiting.tags()).toContain('you play either');
-    expect(await challengesWaiting.board()).toBe('A board set up for a new game');
+    expect(await waitingChallengeList.tags()).toContain('you play either');
+    expect(await waitingChallengeList.board()).toBe('A board set up for a new game');
   });
 
   test('should be from another player when they have no account', async () => {
@@ -78,36 +78,36 @@ describe('a challenge waiting for the player', () => {
 
     stream.sends(sentChallenges.fromSomeoneWithoutAnAccount());
 
-    expect(await challengesWaiting.names()).toEqual(['Another player challenges you']);
+    expect(await waitingChallengeList.names()).toEqual(['Another player challenges you']);
   });
 
   test('should leave when the other player cancels it', async () => {
     const {stream} = await opens();
     stream.sends(sentChallenges.waiting());
-    await challengesWaiting.card();
+    await waitingChallengeList.card();
 
     stream.sends(sentChallenges.canceled());
 
-    await waitFor(() => expect(challengesWaiting.areNone()).toBe(true));
-    expect(await challengesWaiting.gamesTab('Games')).toBeVisible();
+    await waitFor(() => expect(waitingChallengeList.areNone()).toBe(true));
+    expect(await waitingChallengeList.gamesTab('Games')).toBeVisible();
   });
 
   test('should leave when the player signs out', async () => {
     const {stream} = await opens();
     stream.sends(sentChallenges.waiting());
-    await challengesWaiting.card();
+    await waitingChallengeList.card();
     signIn.accessTaken();
 
     await signIn.opensTheAccount();
     await signIn.signsOut();
 
-    await waitFor(() => expect(challengesWaiting.areNone()).toBe(true));
+    await waitFor(() => expect(waitingChallengeList.areNone()).toBe(true));
   });
 
   test('should not be shown to the next player who signs in, whose challenges are listened for once', async () => {
     const {stream, streams, visit} = await opens();
     stream.sends(sentChallenges.waiting());
-    await challengesWaiting.card();
+    await waitingChallengeList.card();
     signIn.signsOutInAnotherTab(visit);
     await signIn.opener();
 
@@ -115,7 +115,7 @@ describe('a challenge waiting for the player', () => {
     await signIn.player('Grace');
     await streams.opens(2);
 
-    expect(challengesWaiting.areNone()).toBe(true);
+    expect(waitingChallengeList.areNone()).toBe(true);
     expect(streams.tokens).toEqual(['Bearer lio_madeUp', 'Bearer lio_another']);
   });
 });
@@ -126,18 +126,18 @@ describe('hearing that a challenge arrives', () => {
 
     stream.sends(sentChallenges.arriving());
 
-    expect(await challengesWaiting.arrival('marco_egret challenges you.')).toBeInTheDocument();
+    expect(await waitingChallengeList.arrival('marco_egret challenges you.')).toBeInTheDocument();
   });
 
   test('should be said again when the same player sends another', async () => {
     const {stream} = await opens();
     stream.sends(sentChallenges.arriving());
-    const firstSaid = await challengesWaiting.arrival('marco_egret challenges you.');
+    const firstSaid = await waitingChallengeList.arrival('marco_egret challenges you.');
 
     stream.sends(sentChallenges.arriving({id: 'bbbbbbbb'}));
 
-    expect(await challengesWaiting.gamesTab('Games, 2 challenges waiting')).toBeVisible();
-    expect(await challengesWaiting.arrival('marco_egret challenges you.')).not.toBe(firstSaid);
+    expect(await waitingChallengeList.gamesTab('Games, 2 challenges waiting')).toBeVisible();
+    expect(await waitingChallengeList.arrival('marco_egret challenges you.')).not.toBe(firstSaid);
   });
 
   test('should not be said of one that was waiting already', async () => {
@@ -145,8 +145,8 @@ describe('hearing that a challenge arrives', () => {
 
     stream.sends(sentChallenges.waiting());
 
-    await challengesWaiting.card();
-    expect(challengesWaiting.arrivalIfAny('marco_egret challenges you.')).not.toBeInTheDocument();
+    await waitingChallengeList.card();
+    expect(waitingChallengeList.arrivalIfAny('marco_egret challenges you.')).not.toBeInTheDocument();
   });
 });
 
@@ -156,7 +156,7 @@ describe('challenges when Lichess stops answering', () => {
     onTestFinished(() => void vi.useRealTimers());
     const opened = await opens();
     opened.stream.sends(sentChallenges.waiting());
-    await challengesWaiting.card();
+    await waitingChallengeList.card();
     opened.stream.breaks();
     const second = await openedAgain(opened.streams, 2, aSecond);
     expect(chessDashboard.saysIfAny(behind)).not.toBeInTheDocument();
@@ -168,7 +168,7 @@ describe('challenges when Lichess stops answering', () => {
   test('should stay, and the page say some may be missing, once a second try fails', async () => {
     await losesTheStreamTwice();
 
-    expect(await challengesWaiting.card()).toBeVisible();
+    expect(await waitingChallengeList.card()).toBeVisible();
   });
 
   test('should no longer say so once Lichess answers', async () => {

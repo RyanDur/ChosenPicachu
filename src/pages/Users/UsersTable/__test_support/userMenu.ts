@@ -7,7 +7,7 @@ const menuFor = (toggle: HTMLElement): HTMLElement =>
 
 const toggleFor = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Actions for ${name}`});
 
-export const rowMenu = {
+export const userMenu = {
   open: async (name: string): Promise<void> => userEvent.click(await toggleFor(name)),
   opened: (name: string): HTMLElement => screen.getByRole('list', {name: `Actions for ${name}, chosen`}),
   ifOpen: (name: string): HTMLElement | null => screen.queryByRole('list', {name: `Actions for ${name}, chosen`}),

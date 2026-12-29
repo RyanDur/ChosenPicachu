@@ -3,7 +3,7 @@ import {screen, within} from '@testing-library/react';
 const refusal = 'the museum refused to answer';
 const loading = {name: 'loading piece'};
 
-export const piecePage = {
+export const artPiece = {
   loadingAppears: (): Promise<HTMLElement> => screen.findByRole('progressbar', loading),
   loadingIfAny: (): HTMLElement | null => screen.queryByRole('progressbar', loading),
   title: (): HTMLElement => screen.getByRole('heading', {level: 1}),

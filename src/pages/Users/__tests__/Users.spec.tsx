@@ -28,9 +28,10 @@ import {
   rosterRefused,
   workersContainer
 } from '@pages/Users/__test_support';
-import {userForm} from '../UserInformation/__test_support';
+import {userInformation} from '../UserInformation/__test_support';
 import {friendsList} from '../FriendsList/__test_support';
-import {usersPage, usersTable} from '../__test_support';
+import {usersPage} from '../__test_support';
+import {usersTable} from '@pages/Users/UsersTable/__test_support';
 import {openings} from '../openings';
 
 const aServerStillUnreachableAfterTheWait = async () => {
@@ -52,10 +53,10 @@ const aCloneTypedIntoWhileAnotherAddIsHeld = async () => {
   setupUsersResponse([kai]);
   const adds = userAddsHeld([kai, aiko]);
   render(<TestApp at={Paths.users}/>);
-  await userForm.addWhoWorksFromHome(aiko);
+  await userInformation.addWhoWorksFromHome(aiko);
   await usersTable.clone(profile.fullName(kai));
-  await userForm.showing(kai);
-  await userForm.typeInto('First Name', ' typed');
+  await userInformation.showing(kai);
+  await userInformation.typeInto('First Name', ' typed');
   return {kai, aiko, adds};
 };
 
@@ -106,7 +107,7 @@ describe('the users page', () => {
     render(<TestApp at={Paths.users} environment={noWorkersOnThePage}/>);
 
     expect(await usersPage.says('the users server could not be reached')).toBeInTheDocument();
-    expect(userForm.addButton()).toHaveAttribute('aria-disabled', 'true');
+    expect(userInformation.addButton()).toHaveAttribute('aria-disabled', 'true');
   });
 
   test('a request that could not reach the server leaves no such banner once the server takes control', async () => {
@@ -227,7 +228,7 @@ describe('the users page', () => {
       render(<TestApp at={Paths.users} environment={lentToThePage(container)}/>);
       await waitFor(() => expect(container.registered()).toBe(1));
 
-      expect(userForm.addButton()).toHaveAttribute('aria-disabled', 'true');
+      expect(userInformation.addButton()).toHaveAttribute('aria-disabled', 'true');
     });
 
     it('an Add pressed before the roster arrives sends nothing', async () => {
@@ -236,7 +237,7 @@ describe('the users page', () => {
       const adds = userAddsHeard();
       render(<TestApp at={Paths.users} environment={lentToThePage(container)}/>);
       await waitFor(() => expect(container.registered()).toBe(1));
-      await userForm.addWhoWorksFromHome(aUser({work: 'home'}));
+      await userInformation.addWhoWorksFromHome(aUser({work: 'home'}));
 
       container.takeControl();
       await usersTable.roster();
@@ -250,7 +251,7 @@ describe('the users page', () => {
       render(<TestApp at={Paths.users}/>);
       await usersPage.says('the users server is having trouble');
 
-      await userForm.addWhoWorksFromHome(aUser({work: 'home'}));
+      await userInformation.addWhoWorksFromHome(aUser({work: 'home'}));
 
       await waitFor(() => expect(adds()).toHaveLength(1));
     });
@@ -261,8 +262,8 @@ describe('the users page', () => {
       render(<TestApp at={openings.at('nobody', 'edit')}/>);
       await usersTable.roster();
 
-      expect(userForm.addButton()).toBeVisible();
-      expect(userForm.updateButtonIfAny()).not.toBeInTheDocument();
+      expect(userInformation.addButton()).toBeVisible();
+      expect(userInformation.updateButtonIfAny()).not.toBeInTheDocument();
     });
 
     it('Clone from a person open to edit opens the form to add a copy, not to edit', async () => {
@@ -274,8 +275,8 @@ describe('the users page', () => {
 
       await usersTable.clone(profile.fullName(aiko));
 
-      expect(userForm.addButton()).toBeVisible();
-      expect(userForm.field('First Name')).toHaveDisplayValue(aiko.person.firstName);
+      expect(userInformation.addButton()).toBeVisible();
+      expect(userInformation.field('First Name')).toHaveDisplayValue(aiko.person.firstName);
     });
 
     it('Clone keeps everything else the address holds, and names no mode', async () => {
@@ -318,7 +319,7 @@ describe('the users page', () => {
       render(<TestApp at={`${Paths.users}?${createSearchParams({id: kai.id, mode: 'edit'})}`}/>);
       await usersTable.roster();
 
-      expect(userForm.updateButtonIfAny()).toBeVisible();
+      expect(userInformation.updateButtonIfAny()).toBeVisible();
     });
 
     it('Add New User from a person open to view opens an empty form to add', async () => {
@@ -329,8 +330,8 @@ describe('the users page', () => {
 
       await usersTable.startANewUser();
 
-      expect(userForm.addButton()).toBeVisible();
-      expect(userForm.field('First Name')).toHaveDisplayValue('');
+      expect(userInformation.addButton()).toBeVisible();
+      expect(userInformation.field('First Name')).toHaveDisplayValue('');
     });
 
     it('Clone opens the form to add a copy of the person', async () => {
@@ -341,8 +342,8 @@ describe('the users page', () => {
 
       await usersTable.clone(profile.fullName(kai));
 
-      expect(userForm.addButton()).toBeVisible();
-      expect(userForm.field('First Name')).toHaveDisplayValue(kai.person.firstName);
+      expect(userInformation.addButton()).toBeVisible();
+      expect(userInformation.field('First Name')).toHaveDisplayValue(kai.person.firstName);
     });
 
     it('adding a user who works from home sends the backend home as their work', async () => {
@@ -351,7 +352,7 @@ describe('the users page', () => {
       const sent = setupUserAddedResponse([]);
       render(<TestApp at={Paths.users}/>);
 
-      await userForm.addWhoWorksFromHome(aiko);
+      await userInformation.addWhoWorksFromHome(aiko);
 
       await waitFor(() => expect(sent()).toMatchObject({work: 'home'}));
     });
@@ -363,7 +364,7 @@ describe('the users page', () => {
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
 
-      await userForm.addWhoWorksFromHome(aUser({work: 'home'}));
+      await userInformation.addWhoWorksFromHome(aUser({work: 'home'}));
 
       expect(await usersPage.says('the users server is having trouble')).toBeInTheDocument();
       expect(usersTable.names()).toEqual([profile.fullName(standing)]);
@@ -376,10 +377,10 @@ describe('the users page', () => {
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
 
-      await userForm.addWhoWorksFromHome(aiko);
+      await userInformation.addWhoWorksFromHome(aiko);
 
       expect(await usersPage.says('the users server is having trouble')).toBeInTheDocument();
-      expect(userForm.field('First Name')).toHaveDisplayValue(aiko.person.firstName);
+      expect(userInformation.field('First Name')).toHaveDisplayValue(aiko.person.firstName);
     });
 
     it('after a refused add, Add sends the user again', async () => {
@@ -387,11 +388,11 @@ describe('the users page', () => {
       setupUsersResponse([]);
       userAddRefused();
       render(<TestApp at={Paths.users}/>);
-      await userForm.addWhoWorksFromHome(aiko);
+      await userInformation.addWhoWorksFromHome(aiko);
       await usersPage.says('the users server is having trouble');
       setupUserAddedResponse([aiko]);
 
-      await userForm.add();
+      await userInformation.add();
 
       expect(await usersTable.rowOf(profile.fullName(aiko))).toBeInTheDocument();
     });
@@ -402,15 +403,15 @@ describe('the users page', () => {
       setupUsersResponse([kai]);
       const adds = userAddsHeld([kai, aiko]);
       render(<TestApp at={Paths.users}/>);
-      await userForm.addWhoWorksFromHome(aiko);
+      await userInformation.addWhoWorksFromHome(aiko);
       await usersTable.edit(profile.fullName(kai));
-      await userForm.showing(kai);
-      await userForm.typeInto('First Name', ' typed');
+      await userInformation.showing(kai);
+      await userInformation.typeInto('First Name', ' typed');
 
       adds.answer();
 
       await usersTable.rowOf(profile.fullName(aiko));
-      expect(userForm.field('First Name')).toHaveDisplayValue(`${kai.person.firstName} typed`);
+      expect(userInformation.field('First Name')).toHaveDisplayValue(`${kai.person.firstName} typed`);
     });
 
     it('a clone under way survives another user\'s confirmed add', async () => {
@@ -419,28 +420,28 @@ describe('the users page', () => {
       adds.answer();
 
       await usersTable.rowOf(profile.fullName(aiko));
-      expect(userForm.field('First Name')).toHaveDisplayValue(`${kai.person.firstName} typed`);
+      expect(userInformation.field('First Name')).toHaveDisplayValue(`${kai.person.firstName} typed`);
     });
 
     it('a clone added while another add is in flight keeps what the reader typed', async () => {
       const {kai, aiko, adds} = await aCloneTypedIntoWhileAnotherAddIsHeld();
-      await userForm.add();
+      await userInformation.add();
 
       adds.answer();
 
       await usersTable.rowOf(profile.fullName(aiko));
-      expect(userForm.field('First Name')).toHaveDisplayValue(`${kai.person.firstName} typed`);
+      expect(userInformation.field('First Name')).toHaveDisplayValue(`${kai.person.firstName} typed`);
     });
 
     it('a reader who follows the Users link while adding keeps what they typed', async () => {
       setupUsersResponse([aUser()]);
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
-      await userForm.typeInto('First Name', 'Aiko');
+      await userInformation.typeInto('First Name', 'Aiko');
 
       await site.followRail('Users');
 
-      expect(userForm.field('First Name')).toHaveDisplayValue('Aiko');
+      expect(userInformation.field('First Name')).toHaveDisplayValue('Aiko');
     });
   });
 
@@ -450,33 +451,33 @@ describe('the users page', () => {
     beforeEach(async () => {
       setupUsersResponse([jo]);
       render(<TestApp at={openings.at(jo.id, 'view')}/>);
-      await userForm.showing(jo);
+      await userInformation.showing(jo);
     });
 
     test('viewing a user shows their details in the form', () => {
-      expect(userForm.field('Last Name')).toHaveDisplayValue(jo.person.lastName);
+      expect(userInformation.field('Last Name')).toHaveDisplayValue(jo.person.lastName);
     });
 
     test('a user born on a day shows that day', () => {
-      expect(userForm.field('Date Of Birth')).toHaveDisplayValue('1984-06-02');
+      expect(userInformation.field('Date Of Birth')).toHaveDisplayValue('1984-06-02');
     });
 
     test('the form cannot be typed into', () => {
-      expect(userForm.field('First Name')).toHaveAttribute('readonly');
+      expect(userInformation.field('First Name')).toHaveAttribute('readonly');
     });
 
     test('the date of birth reads as text that cannot be changed', () => {
-      expect(userForm.field('Date Of Birth')).toHaveAttribute('type', 'text');
-      expect(userForm.field('Date Of Birth')).toHaveAttribute('readonly');
+      expect(userInformation.field('Date Of Birth')).toHaveAttribute('type', 'text');
+      expect(userInformation.field('Date Of Birth')).toHaveAttribute('readonly');
     });
 
     test('the state reads as a field that cannot be chosen', () => {
-      expect(userForm.addressField('home', 'State')).toHaveRole('textbox');
-      expect(userForm.addressField('home', 'State')).toHaveAttribute('readonly');
+      expect(userInformation.addressField('home', 'State')).toHaveRole('textbox');
+      expect(userInformation.addressField('home', 'State')).toHaveAttribute('readonly');
     });
 
     test('the avatar cannot be rerolled', () => {
-      expect(userForm.avatar()).toBeDisabled();
+      expect(userInformation.avatar()).toBeDisabled();
     });
 
     it('viewing a user offers a door to add another', () => {
@@ -484,7 +485,7 @@ describe('the users page', () => {
     });
 
     it('viewing a user offers a door to edit them', () => {
-      expect(userForm.editLink()).toBeInTheDocument();
+      expect(userInformation.editLink()).toBeInTheDocument();
     });
   });
 
@@ -494,12 +495,12 @@ describe('the users page', () => {
     beforeEach(async () => {
       setupUsersResponse([kai]);
       render(<TestApp at={openings.at(kai.id, 'edit')}/>);
-      await userForm.showing(kai);
+      await userInformation.showing(kai);
     });
 
     it('should populate the form', () => {
-      expect(userForm.field('First Name')).toHaveDisplayValue(kai.person.firstName);
-      expect(userForm.field('Last Name')).toHaveDisplayValue(kai.person.lastName);
+      expect(userInformation.field('First Name')).toHaveDisplayValue(kai.person.firstName);
+      expect(userInformation.field('Last Name')).toHaveDisplayValue(kai.person.lastName);
     });
 
     test('editing a user offers no door to add another', () => {
@@ -507,52 +508,52 @@ describe('the users page', () => {
     });
 
     test('the date of birth is picked from a date field', () => {
-      expect(userForm.field('Date Of Birth')).toHaveAttribute('type', 'date');
+      expect(userInformation.field('Date Of Birth')).toHaveAttribute('type', 'date');
     });
 
     test('a user born on a day shows that day', () => {
-      expect(userForm.field('Date Of Birth')).toHaveDisplayValue('1984-06-02');
+      expect(userInformation.field('Date Of Birth')).toHaveDisplayValue('1984-06-02');
     });
 
     test('a user who works from home finds Same as Home ticked', () => {
-      expect(userForm.sameAsHome()).toBeChecked();
+      expect(userInformation.sameAsHome()).toBeChecked();
     });
 
     test('the state is chosen from a list', () => {
-      expect(userForm.addressField('home', 'State')).toHaveRole('combobox');
+      expect(userInformation.addressField('home', 'State')).toHaveRole('combobox');
     });
 
     it('should be able to reset the form to the original information', async () => {
-      await userForm.typeInto('First Name', ' with more text');
+      await userInformation.typeInto('First Name', ' with more text');
 
-      expect(userForm.field('First Name')).toHaveDisplayValue(`${kai.person.firstName} with more text`);
+      expect(userInformation.field('First Name')).toHaveDisplayValue(`${kai.person.firstName} with more text`);
 
-      await userForm.reset();
+      await userInformation.reset();
 
-      expect(userForm.field('First Name')).toHaveDisplayValue(kai.person.firstName);
+      expect(userInformation.field('First Name')).toHaveDisplayValue(kai.person.firstName);
     });
 
     it('canceling an edit returns to viewing the user', async () => {
-      await userForm.cancel();
+      await userInformation.cancel();
       expect(appAddress.shown()).toContain('users-mode=view');
     });
 
     test('canceling an edit shows the user as stored', async () => {
-      await userForm.typeInto('First Name', ' unsaved');
+      await userInformation.typeInto('First Name', ' unsaved');
 
-      await userForm.cancel();
+      await userInformation.cancel();
 
-      await waitFor(() => expect(userForm.field('First Name')).toHaveDisplayValue(kai.person.firstName));
+      await waitFor(() => expect(userInformation.field('First Name')).toHaveDisplayValue(kai.person.firstName));
     });
 
     test('a refused update keeps what the reader typed', async () => {
       userUpdateRefused(kai.id);
-      await userForm.typeInto('First Name', ' typed');
+      await userInformation.typeInto('First Name', ' typed');
 
-      await userForm.update();
+      await userInformation.update();
 
       expect(await usersPage.says('the users server is having trouble')).toBeInTheDocument();
-      expect(userForm.field('First Name')).toHaveDisplayValue(`${kai.person.firstName} typed`);
+      expect(userInformation.field('First Name')).toHaveDisplayValue(`${kai.person.firstName} typed`);
     });
   });
 
@@ -562,9 +563,9 @@ describe('the users page', () => {
     setupUsersResponse([person]);
 
     render(<TestApp at={openings.at(person.id, 'edit')}/>);
-    await userForm.showing(person);
+    await userInformation.showing(person);
 
-    expect(userForm.addressField('work', 'Street')).toHaveValue(work.streetAddress);
+    expect(userInformation.addressField('work', 'Street')).toHaveValue(work.streetAddress);
   });
 
   test('Update sends the backend the work address the user already had', async () => {
@@ -573,9 +574,9 @@ describe('the users page', () => {
     setupUsersResponse([person]);
     const sent = setupUserUpdatedResponse(person.id, [person]);
     render(<TestApp at={openings.at(person.id, 'edit')}/>);
-    await userForm.showing(person);
+    await userInformation.showing(person);
 
-    await userForm.update();
+    await userInformation.update();
 
     await waitFor(() => expect(sent()).toMatchObject({work}));
   });
@@ -585,10 +586,10 @@ describe('the users page', () => {
     setupUsersResponse([user]);
     setupUserUpdatedResponse(user.id, [{...user, person: {...user.person, lastName: `${user.person.lastName} Jr`}}]);
     render(<TestApp at={openings.at(user.id, 'edit')}/>);
-    await userForm.showing(user);
+    await userInformation.showing(user);
 
-    await userForm.typeInto('Last Name', ' Jr');
-    await userForm.update();
+    await userInformation.typeInto('Last Name', ' Jr');
+    await userInformation.update();
 
     expect(await usersTable.rowOf(`${profile.fullName(user)} Jr`)).toBeInTheDocument();
   });
@@ -622,7 +623,7 @@ describe('the users page', () => {
     setupUsersResponse([person]);
     setupUserRemovedResponse(person.id, []);
     render(<TestApp at={openings.at(person.id, 'view')}/>);
-    await userForm.showing(person);
+    await userInformation.showing(person);
 
     await usersTable.remove(profile.fullName(person));
 
@@ -634,10 +635,10 @@ describe('the users page', () => {
     setupUsersResponse([user]);
     setupUserUpdatedResponse(user.id, [{...user, person: {...user.person, lastName: `${user.person.lastName} Jr`}}]);
     render(<TestApp at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: user.id, mode: 'edit'})}`}/>);
-    await userForm.showing(user);
+    await userInformation.showing(user);
 
-    await userForm.typeInto('Last Name', ' Jr');
-    await userForm.update();
+    await userInformation.typeInto('Last Name', ' Jr');
+    await userInformation.update();
 
     await waitFor(() => expect(appAddress.shown()).toBe(`${Paths.users}?demos-world=vanilla`));
   });
@@ -647,7 +648,7 @@ describe('the users page', () => {
     setupUsersResponse([person]);
     setupUserRemovedResponse(person.id, []);
     render(<TestApp at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: person.id, mode: 'view'})}`}/>);
-    await userForm.showing(person);
+    await userInformation.showing(person);
 
     await usersTable.remove(profile.fullName(person));
 
@@ -660,7 +661,7 @@ describe('the users page', () => {
     const removal = userRemovalHeld(person.id, []);
     render(<TestApp cameFrom={Paths.home}
       at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: person.id, mode: 'view'})}`}/>);
-    await userForm.showing(person);
+    await userInformation.showing(person);
     await usersTable.remove(profile.fullName(person));
     await site.followRail('Practice');
     await site.arrivedAt('Practice');
@@ -678,15 +679,15 @@ describe('the users page', () => {
     const person = aUser();
     setupUsersResponse([person]);
     render(<TestApp cameFrom={Paths.home} at={openings.at(person.id, 'view')}/>);
-    await userForm.showing(person);
-    await userForm.edit();
+    await userInformation.showing(person);
+    await userInformation.edit();
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('users-mode=edit'));
-    await userForm.typeInto('First Name', ' unsaved');
+    await userInformation.typeInto('First Name', ' unsaved');
 
     await appAddress.back();
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('users-mode=view'));
-    expect(userForm.field('First Name')).toHaveDisplayValue(person.person.firstName);
+    expect(userInformation.field('First Name')).toHaveDisplayValue(person.person.firstName);
   });
 
   test('a cloned user stands once more in the roster', async () => {
@@ -694,9 +695,9 @@ describe('the users page', () => {
     setupUsersResponse([person]);
     setupUserAddedResponse([{...person, id: 'the clone'}, person]);
     render(<TestApp at={`${Paths.users}?${createSearchParams({id: person.id})}`}/>);
-    await userForm.showing(person);
+    await userInformation.showing(person);
 
-    await userForm.add();
+    await userInformation.add();
 
     await waitFor(() => expect(usersTable.names().filter(name => name === profile.fullName(person))).toHaveLength(2));
   });

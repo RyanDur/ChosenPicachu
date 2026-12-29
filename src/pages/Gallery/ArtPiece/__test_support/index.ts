@@ -1,1 +1,1 @@
-export {piecePage} from './piece';
+export {artPiece} from './artPiece';

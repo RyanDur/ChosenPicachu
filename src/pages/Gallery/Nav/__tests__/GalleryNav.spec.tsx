@@ -2,7 +2,8 @@ import {TestApp} from '@__test_support/TestApp';
 import {render} from '@testing-library/react';
 import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {Paths} from '@navigation';
-import {heldAICAllArtResponse, setupAICAllArtResponse, setupAICEveryPage, galleryWall} from '@pages/Gallery/__test_support';
+import {heldAICAllArtResponse, setupAICAllArtResponse, setupAICEveryPage} from '@pages/Gallery/__test_support';
+import {artGallery} from '@pages/Gallery/Art/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {anyRequestFailsToConnect} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
@@ -14,7 +15,7 @@ describe('Gallery Navigation', () => {
   test('no page is asked for until someone asks', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     expect(appAddress.shown()).not.toContain('page');
   });
@@ -22,7 +23,7 @@ describe('Gallery Navigation', () => {
   test('the next page is a page on', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     await galleryNav.go('next page');
 
@@ -32,7 +33,7 @@ describe('Gallery Navigation', () => {
   test('there is no way back from the first page', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     expect(galleryNav.wayIfAny('previous page')).not.toBeInTheDocument();
     expect(galleryNav.wayIfAny('first page')).not.toBeInTheDocument();
@@ -41,7 +42,7 @@ describe('Gallery Navigation', () => {
   test('the last page offers only the way back', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     await galleryNav.go('last page');
 
@@ -55,7 +56,7 @@ describe('Gallery Navigation', () => {
   test('the previous page is a page back', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=${lastPage}`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     await galleryNav.go('previous page');
 
@@ -65,7 +66,7 @@ describe('Gallery Navigation', () => {
   test('the previous page is the last page when the address\'s page is past it', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=99999`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     await galleryNav.go('previous page');
 
@@ -75,7 +76,7 @@ describe('Gallery Navigation', () => {
   test('the first page is one jump back from anywhere', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=${lastPage}`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     await galleryNav.go('first page');
 
@@ -85,7 +86,7 @@ describe('Gallery Navigation', () => {
   test('a page change keeps the search that was made', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-search=q`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     await galleryNav.go('next page');
 
@@ -96,7 +97,7 @@ describe('Gallery Navigation', () => {
   test('the pagination says which page it is, of how many', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=2&gallery-size=${limit}`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     expect(galleryNav.pagination()).toHaveTextContent(`Page 2 of ${lastPage}`);
   });
@@ -104,7 +105,7 @@ describe('Gallery Navigation', () => {
   test('the pagination writes a long count the way the reader writes numbers', async () => {
     setupAICEveryPage({...aicArtResponse, pagination: {...aicArtResponse.pagination, total_pages: 12412}});
     render(<TestApp at={`${Paths.artGallery}?gallery-page=1234`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     expect(galleryNav.pagination()).toHaveTextContent(`Page ${(1234).toLocaleString()} of ${(12412).toLocaleString()}`);
   });
@@ -112,7 +113,7 @@ describe('Gallery Navigation', () => {
   test('the ways and the count read as separate words, even with the styles off', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=2&gallery-size=${limit}`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     expect(galleryNav.pagination()).toHaveTextContent(
       new RegExp(`^first page previous page Page 2 of ${lastPage} next page last page$`));
@@ -133,7 +134,7 @@ describe('Gallery Navigation', () => {
     });
     render(<TestApp at={Paths.artGallery}/>);
 
-    await galleryWall.standIn('the museum answered with nothing');
+    await artGallery.standIn('the museum answered with nothing');
 
     expect(galleryNav.pagination()).toHaveTextContent(/^$/);
   });
@@ -141,12 +142,12 @@ describe('Gallery Navigation', () => {
   test('a museum that refuses leaves no count from the museum before it', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=1&gallery-size=${limit}`}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     anyRequestFailsToConnect();
 
     await galleryNav.go('next page');
 
-    await galleryWall.standIn('the museum refused to answer');
+    await artGallery.standIn('the museum refused to answer');
     expect(galleryNav.pagination()).not.toHaveTextContent(`of ${lastPage}`);
   });
 
@@ -167,7 +168,7 @@ describe('Gallery Navigation', () => {
     setupAICAllArtResponse(aicArtResponse);
     heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 2});
     render(<TestApp at={Paths.artGallery}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
 
     await galleryNav.go('next page');
 
@@ -180,12 +181,12 @@ describe('Gallery Navigation', () => {
     setupAICAllArtResponse(aicArtResponse);
     const nextPageArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 2});
     render(<TestApp at={Paths.artGallery}/>);
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     await galleryNav.go('next page');
 
     nextPageArrives();
 
-    await galleryWall.framesAppear();
+    await artGallery.framesAppear();
     expect(galleryNav.way('next page')).toBeInTheDocument();
   });
 });

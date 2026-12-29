@@ -38,7 +38,7 @@ const sameAsHome = (): HTMLElement => screen.getByRole('checkbox', {name: 'Same 
 
 const editLink = (): HTMLElement => within(form()).getByRole('link', {name: 'Edit'});
 
-export const userForm = {
+export const userInformation = {
   addressField,
   field,
   sameAsHome,

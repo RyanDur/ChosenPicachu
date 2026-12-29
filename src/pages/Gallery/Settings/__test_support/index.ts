@@ -1,0 +1,1 @@
+export {galleryAside} from './galleryAside';

@@ -4,7 +4,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {clockMenu} from '../Chess/newGame/ClockChoice/__test_support/clockMenu';
+import {clockChoice} from '../Chess/newGame/ClockChoice/__test_support/clockChoice';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
@@ -36,179 +36,179 @@ describe('choosing a clock', () => {
   test('should start with fifteen minutes each', async () => {
     signIn.gamesAt(Paths.games);
 
-    expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 15 minutes each. Change it.');
+    expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 15 minutes each. Change it.');
   });
 
   test('should be found by its heading in the menu', async () => {
     signIn.gamesAt(Paths.games);
 
-    await clockMenu.opens();
+    await clockChoice.opens();
 
-    expect(clockMenu.title()).toBeInTheDocument();
+    expect(clockChoice.title()).toBeInTheDocument();
   });
 
   test('should say the clock in words', async () => {
     signIn.gamesAt(Paths.games);
 
-    await clockMenu.ofKind('whole game');
-    await clockMenu.startingWith('10');
-    await clockMenu.adding('5');
+    await clockChoice.ofKind('whole game');
+    await clockChoice.startingWith('10');
+    await clockChoice.adding('5');
 
-    expect(await clockMenu.opener()).toHaveTextContent('10 minutes each, plus 5 seconds a move');
+    expect(await clockChoice.opener()).toHaveTextContent('10 minutes each, plus 5 seconds a move');
   });
 
   test('should say a single hour and a single second as one', async () => {
     signIn.gamesAt(Paths.games);
 
-    await clockMenu.ofKind('whole game');
-    await clockMenu.inUnit('hours');
-    await clockMenu.adding('1');
+    await clockChoice.ofKind('whole game');
+    await clockChoice.inUnit('hours');
+    await clockChoice.adding('1');
 
-    expect(await clockMenu.opener()).toHaveTextContent('1 hour each, plus 1 second a move');
+    expect(await clockChoice.opener()).toHaveTextContent('1 hour each, plus 1 second a move');
   });
 
   test('should take seconds from a list', async () => {
     signIn.gamesAt(Paths.games);
 
-    await clockMenu.ofKind('whole game');
-    await clockMenu.inUnit('seconds');
-    await clockMenu.startingWithSeconds('90');
+    await clockChoice.ofKind('whole game');
+    await clockChoice.inUnit('seconds');
+    await clockChoice.startingWithSeconds('90');
 
-    expect(await clockMenu.opener()).toHaveTextContent('90 seconds each');
+    expect(await clockChoice.opener()).toHaveTextContent('90 seconds each');
   });
 
   test('should take a number of days for each move', async () => {
     signIn.gamesAt(Paths.games);
 
-    await clockMenu.ofKind('each move');
-    await clockMenu.lasting('7 days');
+    await clockChoice.ofKind('each move');
+    await clockChoice.lasting('7 days');
 
-    expect(await clockMenu.opener()).toHaveTextContent('7 days a move');
+    expect(await clockChoice.opener()).toHaveTextContent('7 days a move');
   });
 
   test('should set a time past the limit to the limit, and say so', async () => {
     signIn.gamesAt(Paths.games);
-    await clockMenu.ofKind('whole game');
+    await clockChoice.ofKind('whole game');
 
-    await clockMenu.startingWith('500');
+    await clockChoice.startingWith('500');
 
-    expect(clockMenu.startingWithField()).toHaveValue(180);
-    expect(clockMenu.says('Lichess takes up to 180 minutes, so this is set to 180.')).toBeInTheDocument();
+    expect(clockChoice.startingWithField()).toHaveValue(180);
+    expect(clockChoice.says('Lichess takes up to 180 minutes, so this is set to 180.')).toBeInTheDocument();
   });
 
   test('should set added seconds past the limit to the limit, and say so', async () => {
     signIn.gamesAt(Paths.games);
-    await clockMenu.ofKind('whole game');
+    await clockChoice.ofKind('whole game');
 
-    await clockMenu.adding('75');
+    await clockChoice.adding('75');
 
-    expect(await clockMenu.opener()).toHaveTextContent('15 minutes each, plus 60 seconds a move');
-    expect(clockMenu.says('Lichess adds up to 60 seconds a move, so this is set to 60.')).toBeInTheDocument();
+    expect(await clockChoice.opener()).toHaveTextContent('15 minutes each, plus 60 seconds a move');
+    expect(clockChoice.says('Lichess adds up to 60 seconds a move, so this is set to 60.')).toBeInTheDocument();
   });
 
   test('should still say why the time was set to the limit while the player types what is added', async () => {
     signIn.gamesAt(Paths.games);
-    await clockMenu.ofKind('whole game');
-    await clockMenu.startingWith('500');
+    await clockChoice.ofKind('whole game');
+    await clockChoice.startingWith('500');
 
-    await clockMenu.adding('5');
+    await clockChoice.adding('5');
 
-    expect(clockMenu.says('Lichess takes up to 180 minutes, so this is set to 180.')).toBeInTheDocument();
+    expect(clockChoice.says('Lichess takes up to 180 minutes, so this is set to 180.')).toBeInTheDocument();
   });
 
   test('should still say why the added seconds were set to the limit while the player types the time', async () => {
     signIn.gamesAt(Paths.games);
-    await clockMenu.ofKind('whole game');
-    await clockMenu.adding('75');
+    await clockChoice.ofKind('whole game');
+    await clockChoice.adding('75');
 
-    await clockMenu.startingWith('10');
+    await clockChoice.startingWith('10');
 
-    expect(clockMenu.says('Lichess adds up to 60 seconds a move, so this is set to 60.')).toBeInTheDocument();
+    expect(clockChoice.says('Lichess adds up to 60 seconds a move, so this is set to 60.')).toBeInTheDocument();
   });
 
   test('should say both when both are past their limits', async () => {
     signIn.gamesAt(Paths.games);
-    await clockMenu.ofKind('whole game');
+    await clockChoice.ofKind('whole game');
 
-    await clockMenu.adding('75');
-    await clockMenu.startingWith('500');
+    await clockChoice.adding('75');
+    await clockChoice.startingWith('500');
 
-    expect(clockMenu.says('Lichess takes up to 180 minutes, so this is set to 180. ' +
+    expect(clockChoice.says('Lichess takes up to 180 minutes, so this is set to 180. ' +
       'Lichess adds up to 60 seconds a move, so this is set to 60.')).toBeInTheDocument();
   });
 
   test('should stop saying so once the player looks at another kind of clock', async () => {
     signIn.gamesAt(Paths.games);
-    await clockMenu.ofKind('whole game');
-    await clockMenu.startingWith('500');
+    await clockChoice.ofKind('whole game');
+    await clockChoice.startingWith('500');
 
-    await clockMenu.ofKind('each move');
-    await clockMenu.ofKind('whole game');
+    await clockChoice.ofKind('each move');
+    await clockChoice.ofKind('whole game');
 
-    expect(clockMenu.startingWithField()).toHaveValue(180);
-    expect(clockMenu.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
+    expect(clockChoice.startingWithField()).toHaveValue(180);
+    expect(clockChoice.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
   });
 
   test('should stop saying so once the player goes back to another time', async () => {
     signIn.gamesAfter(gamesWith('games-clock=whole&games-time=30'), gamesWith(tenPlusFive), signIn.siteBrowser());
-    await clockMenu.opener();
-    await clockMenu.startingWith('500');
-    await clockMenu.leavesTheField();
+    await clockChoice.opener();
+    await clockChoice.startingWith('500');
+    await clockChoice.leavesTheField();
 
-    await clockMenu.goesBackWhileTyping();
+    await clockChoice.goesBackWhileTyping();
 
-    await waitFor(() => expect(clockMenu.startingWithField()).toHaveValue(30));
-    expect(clockMenu.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
+    await waitFor(() => expect(clockChoice.startingWithField()).toHaveValue(30));
+    expect(clockChoice.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
   });
 
   test('should stop saying so once the player empties the field', async () => {
     signIn.gamesAt(Paths.games);
-    await clockMenu.ofKind('whole game');
-    await clockMenu.startingWith('500');
+    await clockChoice.ofKind('whole game');
+    await clockChoice.startingWith('500');
 
-    await clockMenu.empties();
+    await clockChoice.empties();
 
-    expect(clockMenu.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
+    expect(clockChoice.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
   });
 
   test('should still say so when the player changes how many play', async () => {
     signIn.gamesAt(gamesWith(tenPlusFive));
-    await clockMenu.opener();
-    await clockMenu.startingWith('500');
-    await clockMenu.adding('75');
+    await clockChoice.opener();
+    await clockChoice.startingWith('500');
+    await clockChoice.adding('75');
 
     await newGame.forOnePlayer();
 
-    expect(clockMenu.says('Lichess takes up to 180 minutes, so this is set to 180. ' +
+    expect(clockChoice.says('Lichess takes up to 180 minutes, so this is set to 180. ' +
       'Lichess adds up to 60 seconds a move, so this is set to 60.')).toBeInTheDocument();
   });
 
   test('should keep the time it had when the player empties the field and leaves it', async () => {
     signIn.gamesAt(gamesWith(tenPlusFive));
-    await clockMenu.opener();
+    await clockChoice.opener();
 
-    await clockMenu.empties();
-    expect(clockMenu.startingWithField()).toHaveValue(null);
-    await clockMenu.leavesTheField();
+    await clockChoice.empties();
+    expect(clockChoice.startingWithField()).toHaveValue(null);
+    await clockChoice.leavesTheField();
 
-    expect(clockMenu.startingWithField()).toHaveValue(10);
+    expect(clockChoice.startingWithField()).toHaveValue(10);
   });
 
   test('should add no seconds when the player empties what is added', async () => {
     signIn.gamesAt(gamesWith(tenPlusFive));
-    await clockMenu.opener();
+    await clockChoice.opener();
 
-    await clockMenu.addsNothing();
+    await clockChoice.addsNothing();
 
-    expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
+    expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
   });
 
   test('should be kept in the address', async () => {
     signIn.gamesAt(Paths.games);
-    await clockMenu.ofKind('whole game');
-    await clockMenu.startingWith('10');
+    await clockChoice.ofKind('whole game');
+    await clockChoice.startingWith('10');
 
-    await clockMenu.adding('5');
+    await clockChoice.adding('5');
 
     await waitFor(() => expect(signIn.address()).toBe(gamesWith('games-time=10&games-added=5')));
   });
@@ -216,10 +216,10 @@ describe('choosing a clock', () => {
   test('should come back to the same time after a look at the other kinds', async () => {
     signIn.gamesAt(gamesWith(tenPlusFive));
 
-    await clockMenu.ofKind('each move');
-    await clockMenu.ofKind('whole game');
+    await clockChoice.ofKind('each move');
+    await clockChoice.ofKind('whole game');
 
-    expect(await clockMenu.opener()).toHaveTextContent('10 minutes each, plus 5 seconds a move');
+    expect(await clockChoice.opener()).toHaveTextContent('10 minutes each, plus 5 seconds a move');
   });
 });
 
@@ -233,45 +233,45 @@ describe('a time still being typed', () => {
 
   test('should be said on the card before it is in the address', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockMenu.opener();
+    await clockChoice.opener();
 
-    await clockMenu.startingWith('20');
+    await clockChoice.startingWith('20');
 
-    expect(await clockMenu.opener()).toHaveTextContent('20 minutes each');
+    expect(await clockChoice.opener()).toHaveTextContent('20 minutes each');
     expect(signIn.address()).toBe(tenMinutes);
   });
 
   test('should be in the address as soon as the player leaves the field', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockMenu.opener();
-    await clockMenu.startingWith('20');
+    await clockChoice.opener();
+    await clockChoice.startingWith('20');
 
-    await clockMenu.leavesTheField();
+    await clockChoice.leavesTheField();
 
     expect(signIn.address()).toBe(gamesWith('games-time=20'));
   });
 
   test('should keep both numbers when one is typed straight after the other', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockMenu.opener();
+    await clockChoice.opener();
 
-    await clockMenu.startingWith('20');
-    await clockMenu.adding('5');
+    await clockChoice.startingWith('20');
+    await clockChoice.adding('5');
 
-    expect(await clockMenu.opener()).toHaveTextContent('20 minutes each, plus 5 seconds a move');
+    expect(await clockChoice.opener()).toHaveTextContent('20 minutes each, plus 5 seconds a move');
   });
 
   test('should be dropped when the player goes back', async () => {
     signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
-    await clockMenu.opener();
-    await clockMenu.startingWith('20');
+    await clockChoice.opener();
+    await clockChoice.startingWith('20');
 
-    await clockMenu.goesBackWhileTyping();
+    await clockChoice.goesBackWhileTyping();
     await signIn.reaches(thirtyMinutes);
     await heldClock.moves(longerThanTypingSettles);
 
     expect(signIn.address()).toBe(thirtyMinutes);
-    expect(await clockMenu.opener()).toHaveTextContent('30 minutes each');
+    expect(await clockChoice.opener()).toHaveTextContent('30 minutes each');
   });
 });
 
@@ -286,122 +286,122 @@ describe('a time emptied one digit at a time', () => {
 
   test('should be the time it was before, once the player leaves the field', async () => {
     signIn.gamesAt(gamesWith('games-time=120'));
-    await clockMenu.opener();
-    await clockMenu.deletesADigit();
-    await clockMenu.deletesADigit();
-    await clockMenu.deletesADigit();
+    await clockChoice.opener();
+    await clockChoice.deletesADigit();
+    await clockChoice.deletesADigit();
+    await clockChoice.deletesADigit();
 
-    await clockMenu.leavesTheField();
+    await clockChoice.leavesTheField();
 
-    expect(clockMenu.startingWithField()).toHaveValue(120);
+    expect(clockChoice.startingWithField()).toHaveValue(120);
   });
 
   test('should be the time it was before on the card, while the field is still empty', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockMenu.opener();
+    await clockChoice.opener();
 
-    await clockMenu.deletesADigit();
-    await clockMenu.deletesADigit();
+    await clockChoice.deletesADigit();
+    await clockChoice.deletesADigit();
 
-    expect(clockMenu.startingWithField()).toHaveValue(null);
-    expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
+    expect(clockChoice.startingWithField()).toHaveValue(null);
+    expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
   });
 
   test('should be the time it was before, when the digit left was already in the address', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockMenu.opener();
-    await clockMenu.deletesADigit();
+    await clockChoice.opener();
+    await clockChoice.deletesADigit();
     await heldClock.moves(longerThanTypingSettles);
     await signIn.reaches(oneMinute);
 
-    await clockMenu.deletesADigit();
+    await clockChoice.deletesADigit();
     await heldClock.moves(longerThanTypingSettles);
 
     expect(signIn.address()).toBe(tenMinutes);
-    expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
+    expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
   });
 
   test('should be back in the field once the player leaves it, when the digit left was already in the address', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockMenu.opener();
-    await clockMenu.deletesADigit();
+    await clockChoice.opener();
+    await clockChoice.deletesADigit();
     await heldClock.moves(longerThanTypingSettles);
     await signIn.reaches(oneMinute);
-    await clockMenu.deletesADigit();
+    await clockChoice.deletesADigit();
     await heldClock.moves(longerThanTypingSettles);
 
-    await clockMenu.leavesTheField();
+    await clockChoice.leavesTheField();
 
-    expect(clockMenu.startingWithField()).toHaveValue(10);
+    expect(clockChoice.startingWithField()).toHaveValue(10);
   });
 
   test('should be the time typed next, when the player types another', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockMenu.opener();
-    await clockMenu.deletesADigit();
-    await clockMenu.deletesADigit();
+    await clockChoice.opener();
+    await clockChoice.deletesADigit();
+    await clockChoice.deletesADigit();
 
-    await clockMenu.typesOn('25');
-    await clockMenu.leavesTheField();
+    await clockChoice.typesOn('25');
+    await clockChoice.leavesTheField();
 
-    expect(clockMenu.startingWithField()).toHaveValue(25);
+    expect(clockChoice.startingWithField()).toHaveValue(25);
     expect(signIn.address()).toBe(gamesWith('games-time=25'));
   });
 
   test('should be the time the player set last, when they come back to the field to empty it', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockMenu.opener();
-    await clockMenu.startingWith('25');
-    await clockMenu.leavesTheField();
+    await clockChoice.opener();
+    await clockChoice.startingWith('25');
+    await clockChoice.leavesTheField();
 
-    await clockMenu.deletesADigit();
-    await clockMenu.deletesADigit();
-    await clockMenu.leavesTheField();
+    await clockChoice.deletesADigit();
+    await clockChoice.deletesADigit();
+    await clockChoice.leavesTheField();
 
-    expect(clockMenu.startingWithField()).toHaveValue(25);
+    expect(clockChoice.startingWithField()).toHaveValue(25);
   });
 
   test('should be the time in the address the player goes back to', async () => {
     signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
-    await clockMenu.opener();
-    await clockMenu.deletesADigit();
-    await clockMenu.deletesADigit();
+    await clockChoice.opener();
+    await clockChoice.deletesADigit();
+    await clockChoice.deletesADigit();
 
-    await clockMenu.goesBackWhileTyping();
+    await clockChoice.goesBackWhileTyping();
     await signIn.reaches(thirtyMinutes);
     await heldClock.moves(longerThanTypingSettles);
 
     expect(signIn.address()).toBe(thirtyMinutes);
-    expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 30 minutes each. Change it.');
+    expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 30 minutes each. Change it.');
   });
 
   test('should be the time gone back to, in the field once the player leaves it', async () => {
     signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
-    await clockMenu.opener();
-    await clockMenu.deletesADigit();
-    await clockMenu.deletesADigit();
-    await clockMenu.goesBackWhileTyping();
+    await clockChoice.opener();
+    await clockChoice.deletesADigit();
+    await clockChoice.deletesADigit();
+    await clockChoice.goesBackWhileTyping();
     await signIn.reaches(thirtyMinutes);
     await heldClock.moves(longerThanTypingSettles);
 
-    await clockMenu.leavesTheField();
+    await clockChoice.leavesTheField();
 
-    expect(clockMenu.startingWithField()).toHaveValue(30);
+    expect(clockChoice.startingWithField()).toHaveValue(30);
   });
 
   test('should be the time gone back to, when the player types over that one and empties it too', async () => {
     signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
-    await clockMenu.opener();
-    await clockMenu.deletesADigit();
-    await clockMenu.deletesADigit();
-    await clockMenu.goesBackWhileTyping();
+    await clockChoice.opener();
+    await clockChoice.deletesADigit();
+    await clockChoice.deletesADigit();
+    await clockChoice.goesBackWhileTyping();
     await signIn.reaches(thirtyMinutes);
 
-    await clockMenu.typesOn('5');
-    await clockMenu.deletesADigit();
-    await clockMenu.leavesTheField();
+    await clockChoice.typesOn('5');
+    await clockChoice.deletesADigit();
+    await clockChoice.leavesTheField();
 
-    expect(clockMenu.startingWithField()).toHaveValue(30);
+    expect(clockChoice.startingWithField()).toHaveValue(30);
   });
 });
 
@@ -409,31 +409,31 @@ describe('a clock in the address that Lichess does not take', () => {
   test('should be the longest it takes when it is too long', async () => {
     signIn.gamesAt(gamesWith('games-clock=whole&games-time=500&games-added=99'));
 
-    expect(await clockMenu.opener()).toHaveTextContent('180 minutes each, plus 60 seconds a move');
+    expect(await clockChoice.opener()).toHaveTextContent('180 minutes each, plus 60 seconds a move');
   });
 
   test('should be the shortest it takes when it is no time at all', async () => {
     signIn.gamesAt(gamesWith('games-clock=whole&games-time=0&games-added=-3'));
 
-    expect(await clockMenu.opener()).toHaveTextContent('1 minute each');
+    expect(await clockChoice.opener()).toHaveTextContent('1 minute each');
   });
 
   test('should be the next number of seconds on the list when it is between two', async () => {
     signIn.gamesAt(gamesWith('games-clock=whole&games-time=31&games-unit=seconds'));
 
-    expect(await clockMenu.opener()).toHaveTextContent('45 seconds each');
+    expect(await clockChoice.opener()).toHaveTextContent('45 seconds each');
   });
 
   test('should be the most days it takes when there are too many', async () => {
     signIn.gamesAt(gamesWith('games-clock=move&games-days=400'));
 
-    expect(await clockMenu.opener()).toHaveTextContent('14 days a move');
+    expect(await clockChoice.opener()).toHaveTextContent('14 days a move');
   });
 
   test('should be the one it starts with when it makes no sense', async () => {
     signIn.gamesAt(gamesWith('games-clock=sundial&games-time=noon'));
 
-    expect(await clockMenu.opener()).toHaveTextContent('15 minutes each');
+    expect(await clockChoice.opener()).toHaveTextContent('15 minutes each');
   });
 });
 
@@ -444,9 +444,9 @@ describe('a clock too fast for an online game', () => {
     await signedInWith(twoMinutes);
 
     expect(await newGame.says(tooFastOnTheCard)).toBeVisible();
-    expect(await clockMenu.opener())
+    expect(await clockChoice.opener())
       .toHaveAccessibleName('The clock: 2 minutes each. Too fast for an online game. Change it.');
-    expect(clockMenu.says('Too fast for an online game. Lichess takes 3 minutes each or more here, ' +
+    expect(clockChoice.says('Too fast for an online game. Lichess takes 3 minutes each or more here, ' +
       'or 2 minutes with 2 or more seconds added after each move.')).toBeInTheDocument();
   });
 
@@ -472,9 +472,9 @@ describe('a clock too fast for an online game', () => {
   test('should be enough once the added seconds make up for it', async () => {
     await signedInWith(twoMinutes);
 
-    await clockMenu.adding('2');
+    await clockChoice.adding('2');
 
-    expect(await clockMenu.opener())
+    expect(await clockChoice.opener())
       .toHaveAccessibleName('The clock: 2 minutes each, plus 2 seconds a move. Change it.');
   });
 
@@ -483,10 +483,10 @@ describe('a clock too fast for an online game', () => {
     await newGame.says(tooFastOnTheCard);
 
     await newGame.forTwoPlayers();
-    expect(await clockMenu.opener()).toHaveAccessibleName('The clock: 2 minutes each. Change it.');
+    expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 2 minutes each. Change it.');
     await newGame.forOnePlayer();
 
-    expect(await clockMenu.opener())
+    expect(await clockChoice.opener())
       .toHaveAccessibleName('The clock: 2 minutes each. Too fast for an online game. Change it.');
   });
 });
@@ -551,8 +551,8 @@ describe('the clock of a game against the computer', () => {
   test('should be the one the player chose in the menu', async () => {
     const asked = newGame.lichessStarts('Xe0KZgVJ');
     await signedInWith('games-players=1');
-    await clockMenu.startingWith('10');
-    await waitFor(async () => expect(await clockMenu.opener()).toHaveTextContent('10 minutes each'));
+    await clockChoice.startingWith('10');
+    await waitFor(async () => expect(await clockChoice.opener()).toHaveTextContent('10 minutes each'));
     await newGame.playing('white');
 
     await newGame.starts();

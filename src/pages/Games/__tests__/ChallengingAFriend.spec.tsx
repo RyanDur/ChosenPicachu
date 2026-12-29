@@ -5,8 +5,8 @@ import {appAddress} from '@__test_support/address';
 import {heldClock} from '@__test_support/heldClock';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {clockMenu} from '../Chess/newGame/ClockChoice/__test_support/clockMenu';
-import {friendsTab} from '../Chess/friends/__test_support/friendsTab';
+import {clockChoice} from '../Chess/newGame/ClockChoice/__test_support/clockChoice';
+import {friends} from '../Chess/friends/__test_support/friends';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {lichessChallenge} from '../Chess/lichess/__test_support/lichessChallenge';
@@ -30,9 +30,9 @@ const signedInWhileFollowing = async (friend: string, ...others: readonly string
   followedPlayers.areAround({});
   followedPlayers.playedAt({});
   await signIn.signsIn(true);
-  await friendsTab.opens('Friends');
-  await friendsTab.row(friend);
-  await friendsTab.opens('Games');
+  await friends.opens('Friends');
+  await friends.row(friend);
+  await friends.opens('Games');
 };
 
 const isWaitingFor = async (friend = 'iris_mori') => {
@@ -199,7 +199,7 @@ describe('a friend’s name still being typed', () => {
     signIn.gamesAfter(Paths.games, `${Paths.games}?games-level=5`, browser);
     await newGame.forFriend('iris_mori');
 
-    await clockMenu.goesBackWhileTyping();
+    await clockChoice.goesBackWhileTyping();
     await waitFor(() => expect(signIn.address()).toBe(Paths.games));
     await heldClock.moves(longerThanTypingSettles);
 
@@ -470,10 +470,10 @@ describe('the names in the player’s list, on the New game card', () => {
   test('should be asked for again when the player leaves the Friends tab mid-request', async () => {
     const {next} = followedPlayers.areHeld();
     await signIn.signsIn(true);
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
     const dropped = await next(2);
 
-    await friendsTab.opens('Games');
+    await friends.opens('Games');
 
     expect(dropped.isDropped()).toBe(true);
     (await next(3)).lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori', 1498)]));
@@ -487,10 +487,10 @@ describe('the names in the player’s list, on the New game card', () => {
     await signIn.signsIn(true);
     (await next()).lets(new Response(null, {status: 500}));
 
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
     (await next(2)).lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori', 1498)]));
 
-    expect(await friendsTab.row('iris_mori')).toBeVisible();
+    expect(await friends.row('iris_mori')).toBeVisible();
   });
 
   test('should not hold back a player who has not let the site read them', async () => {
@@ -514,9 +514,9 @@ describe('challenging a friend from the Friends tab', () => {
   });
 
   test('should open the New game card for two players online, with that friend', async () => {
-    await signedInAt(`${friendsTab.address}&games-friends-search=iri&games-players=1&games-color=black`);
+    await signedInAt(`${friends.address}&games-friends-search=iri&games-players=1&games-color=black`);
 
-    await friendsTab.challenges('iris_mori');
+    await friends.challenges('iris_mori');
 
     expect(await newGame.friendField()).toHaveValue('iris_mori');
     expect(signIn.address())
@@ -529,9 +529,9 @@ describe('challenging a friend from the Friends tab', () => {
     await newGame.forFriend('tom_vale');
     await newGame.challenges();
     await newGame.says('tom_vale is not accepting challenges.');
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
 
-    await friendsTab.challenges('iris_mori');
+    await friends.challenges('iris_mori');
 
     expect(await newGame.friendField()).toHaveValue('iris_mori');
     expect(await newGame.said()).toBe('');
@@ -543,19 +543,19 @@ describe('challenging a friend from the Friends tab', () => {
     await newGame.forFriend('tom_vale');
     await newGame.challenges();
     await newGame.says('tom_vale is not accepting challenges.');
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
 
-    await friendsTab.challengesInANewTab('iris_mori');
-    await friendsTab.opens('Games');
+    await friends.challengesInANewTab('iris_mori');
+    await friends.opens('Games');
 
     expect(await newGame.says('tom_vale is not accepting challenges.')).toBeVisible();
   });
 
   test('should leave a challenge to someone else waiting, and say so', async () => {
     const {body} = await isWaitingFor('tom_vale');
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
 
-    await friendsTab.challenges('iris_mori');
+    await friends.challenges('iris_mori');
 
     expect(await newGame.friendField()).toHaveValue('iris_mori');
     expect(await newGame.says('Sent to tom_vale. Waiting for them.')).toBeVisible();
@@ -593,9 +593,9 @@ describe('a challenge that waits for a friend', () => {
     followedPlayers.areAround({});
     followedPlayers.playedAt({});
     const {body} = await isWaitingFor();
-    await friendsTab.opens('Friends');
+    await friends.opens('Friends');
 
-    await friendsTab.opens('Games');
+    await friends.opens('Games');
 
     expect(await newGame.says('Sent to iris_mori. Waiting for them.')).toBeVisible();
     expect(body.isLetGo()).toBe(false);

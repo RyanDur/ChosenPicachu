@@ -6,15 +6,15 @@ import {Museum} from '@pages/Gallery/museum';
 import {faker} from '@faker-js/faker';
 import {Paths} from '@navigation';
 import {
-  galleryWall,
   heldAICSuggestions,
   requestsAsked,
   setupAICAllArtResponse,
   setupAICEveryPage
 } from '@pages/Gallery/__test_support';
+import {artGallery} from '@pages/Gallery/Art/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {galleryNav} from '@pages/Gallery/Nav/__test_support';
-import {searchPage} from '@pages/Gallery/Search/__test_support';
+import {search} from '@pages/Gallery/Search/__test_support';
 import {aicArtResponse, aicSuggestionsOf} from '@pages/Gallery/__test_support/fixtures';
 import {HTTPError} from '@transport';
 
@@ -22,13 +22,13 @@ describe('search', () => {
   test('words typed and never sent stay in the search on Back', async () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp cameFrom={`${Paths.artGallery}?gallery-search=tulips`} at={`${Paths.artGallery}?gallery-search=roses`}/>);
-    await galleryWall.framesAppear();
-    await searchPage.bar.type(' and lilies');
+    await artGallery.framesAppear();
+    await search.bar.type(' and lilies');
 
     await appAddress.back();
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=tulips'));
-    expect(searchPage.bar.query()).toHaveValue('roses and lilies');
+    expect(search.bar.query()).toHaveValue('roses and lilies');
   });
 
   const searchWord = faker.lorem.word().toUpperCase();
@@ -39,14 +39,14 @@ describe('search', () => {
   it('the search field holds the word searched for, 100% and all', async () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}&gallery-search=100%25`}/>);
 
-    await waitFor(() => expect(searchPage.bar.query()).toHaveValue('100%'));
+    await waitFor(() => expect(search.bar.query()).toHaveValue('100%'));
   });
 
   it('puts the searched word in the url', async () => {
     render(<TestApp at={Paths.artGallery}/>);
 
-    await searchPage.bar.type('A');
-    await searchPage.bar.submit();
+    await search.bar.type('A');
+    await search.bar.submit();
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=A'));
     expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.artGallery}$`));
@@ -55,23 +55,23 @@ describe('search', () => {
   it('a searched phrase holding an ampersand reads whole in the search field', async () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}&gallery-search=rock%20%26%20roll`}/>);
 
-    await waitFor(() => expect(searchPage.bar.query()).toHaveValue('rock & roll'));
+    await waitFor(() => expect(search.bar.query()).toHaveValue('rock & roll'));
   });
 
   it('a searched phrase holding an ampersand goes whole into the url', async () => {
     render(<TestApp at={Paths.artGallery}/>);
 
-    await searchPage.bar.type('rock & roll');
-    await searchPage.bar.submit();
+    await search.bar.type('rock & roll');
+    await search.bar.submit();
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-search=rock\+%26\+roll(&|$)/));
   });
 
   it('sending the search already shown keeps the reader on their page', async () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}&gallery-search=cats&gallery-page=5`}/>);
-    await waitFor(() => expect(searchPage.bar.query()).toHaveValue('cats'));
+    await waitFor(() => expect(search.bar.query()).toHaveValue('cats'));
 
-    await searchPage.bar.submit();
+    await search.bar.submit();
 
     expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=5(&|$)/);
   });
@@ -79,28 +79,28 @@ describe('search', () => {
   it('a word added to the searched word searches for both', async () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}&gallery-search=cat`}/>);
 
-    await searchPage.bar.type('s');
-    await searchPage.bar.submit();
+    await search.bar.type('s');
+    await search.bar.submit();
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=cats'));
   });
 
   it('the keyboard walks from the query to reset, then submit', async () => {
     render(<TestApp at={Paths.artGallery}/>);
-    await searchPage.bar.type('a');
+    await search.bar.type('a');
 
-    await searchPage.bar.focusMovesOn();
-    expect(searchPage.bar.resetButton()).toHaveFocus();
+    await search.bar.focusMovesOn();
+    expect(search.bar.resetButton()).toHaveFocus();
 
-    await searchPage.bar.focusMovesOn();
-    expect(searchPage.bar.submitButton()).toHaveFocus();
+    await search.bar.focusMovesOn();
+    expect(search.bar.submitButton()).toHaveFocus();
   });
 
   it('a search keeps the museum it was made on', async () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
 
-    await searchPage.bar.type('a');
-    await searchPage.bar.submit();
+    await search.bar.type('a');
+    await search.bar.submit();
 
     expect(appAddress.search()).toHaveTextContent('gallery-tab=aic');
   });
@@ -108,7 +108,7 @@ describe('search', () => {
   it('should be able to reset the query', async () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-search=cat&gallery-tab=aic`}/>);
 
-    await searchPage.bar.reset();
+    await search.bar.reset();
 
     await waitFor(() => expect(appAddress.search()).not.toHaveTextContent('search'));
     expect(appAddress.search()).toHaveTextContent('gallery-tab=aic');
@@ -116,20 +116,20 @@ describe('search', () => {
 
   it('a reset over words never sent keeps the reader on their page', async () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=40`}/>);
-    await searchPage.bar.type('lil');
+    await search.bar.type('lil');
 
-    await searchPage.bar.reset();
+    await search.bar.reset();
 
     expect(appAddress.search()).toHaveTextContent('gallery-page=40');
   });
 
   it('a reset empties the box', async () => {
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
-    await searchPage.bar.type('A');
+    await search.bar.type('A');
 
-    await searchPage.bar.reset();
+    await search.bar.reset();
 
-    expect(searchPage.bar.query()).toHaveValue('');
+    expect(search.bar.query()).toHaveValue('');
   });
 
   describe('at a museum that answers every page', () => {
@@ -140,13 +140,13 @@ describe('search', () => {
       setupAICEveryPage(aicArtResponse);
       setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 1, search: 'lilies'});
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=2`}/>);
-      await galleryWall.framesAppear();
-      await searchPage.bar.type('lilies');
+      await artGallery.framesAppear();
+      await search.bar.type('lilies');
 
-      await searchPage.bar.sendWithEnter();
+      await search.bar.sendWithEnter();
 
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 1 of 2'));
-      expect(searchPage.bar.query()).toHaveFocus();
+      expect(search.bar.query()).toHaveFocus();
     });
 
     test('a search emptied and sent with Enter shows every piece again from the first page', async () => {
@@ -154,9 +154,9 @@ describe('search', () => {
       setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 2, search: 'roses'});
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=roses&gallery-page=2`}/>);
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 2 of 2'));
-      await searchPage.bar.rubOut();
+      await search.bar.rubOut();
 
-      await searchPage.bar.sendWithEnter();
+      await search.bar.sendWithEnter();
 
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent(`Page 1 ${ofAllPages}`));
       expect(appAddress.search()).not.toHaveTextContent('gallery-search');
@@ -167,9 +167,9 @@ describe('search', () => {
       setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 2, search: 'roses'});
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=roses&gallery-page=2`}/>);
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 2 of 2'));
-      await searchPage.bar.rubOut();
+      await search.bar.rubOut();
 
-      await searchPage.bar.submit();
+      await search.bar.submit();
 
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent(`Page 1 ${ofAllPages}`));
       expect(appAddress.search()).not.toHaveTextContent('gallery-search');
@@ -180,12 +180,12 @@ describe('search', () => {
       setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 1, search: 'roses'});
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=roses`}/>);
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 1 of 2'));
-      await searchPage.bar.rubOut();
+      await search.bar.rubOut();
 
-      await searchPage.bar.sendWithEnter();
+      await search.bar.sendWithEnter();
 
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent(`Page 1 ${ofAllPages}`));
-      expect(searchPage.bar.query()).toHaveFocus();
+      expect(search.bar.query()).toHaveFocus();
     });
 
     test('the reset button keeps a keyboard reader\'s focus after it clears a search', async () => {
@@ -194,19 +194,19 @@ describe('search', () => {
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=lilies`}/>);
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 1 of 2'));
 
-      await searchPage.bar.resetByKeyboard();
+      await search.bar.resetByKeyboard();
 
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent(`Page 1 ${ofAllPages}`));
-      expect(searchPage.bar.query()).toHaveValue('');
-      expect(searchPage.bar.resetButton()).toHaveFocus();
+      expect(search.bar.query()).toHaveValue('');
+      expect(search.bar.resetButton()).toHaveFocus();
     });
 
     test('one Back leaves the gallery after a reset over words never sent', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=2`}/>);
-      await galleryWall.framesAppear();
-      await searchPage.bar.type('lil');
-      await searchPage.bar.reset();
+      await artGallery.framesAppear();
+      await search.bar.type('lil');
+      await search.bar.reset();
 
       await appAddress.back();
 
@@ -216,8 +216,8 @@ describe('search', () => {
     test('one Back leaves the gallery after Enter in a search with nothing to clear', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
-      await galleryWall.framesAppear();
-      await searchPage.bar.sendWithEnter();
+      await artGallery.framesAppear();
+      await search.bar.sendWithEnter();
 
       await appAddress.back();
 
@@ -227,9 +227,9 @@ describe('search', () => {
     test('Enter in a search with nothing to clear keeps the reader on their page', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
-      await galleryWall.framesAppear();
+      await artGallery.framesAppear();
 
-      await searchPage.bar.sendWithEnter();
+      await search.bar.sendWithEnter();
 
       expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=3(&|$)/);
       expect(galleryNav.pagination()).toHaveTextContent('Page 3 of');
@@ -238,33 +238,33 @@ describe('search', () => {
     test('the search shows the address\'s words on Back and then Forward from a search sent with Enter', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`}/>);
-      await galleryWall.framesAppear();
-      await searchPage.bar.type('lilies');
-      await searchPage.bar.sendWithEnter();
+      await artGallery.framesAppear();
+      await search.bar.type('lilies');
+      await search.bar.sendWithEnter();
       await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=lilies'));
 
       await appAddress.back();
-      await waitFor(() => expect(searchPage.bar.query()).toHaveValue(''));
+      await waitFor(() => expect(search.bar.query()).toHaveValue(''));
       await appAddress.forward();
 
-      await waitFor(() => expect(searchPage.bar.query()).toHaveValue('lilies'));
+      await waitFor(() => expect(search.bar.query()).toHaveValue('lilies'));
     });
 
     test('the search shows the words before on Back between two searches sent with Enter', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`}/>);
-      await galleryWall.framesAppear();
-      await searchPage.bar.type('roses');
-      await searchPage.bar.sendWithEnter();
+      await artGallery.framesAppear();
+      await search.bar.type('roses');
+      await search.bar.sendWithEnter();
       await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=roses'));
-      await searchPage.bar.rubOut();
-      await searchPage.bar.type('tulips');
-      await searchPage.bar.sendWithEnter();
+      await search.bar.rubOut();
+      await search.bar.type('tulips');
+      await search.bar.sendWithEnter();
       await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=tulips'));
 
       await appAddress.back();
 
-      await waitFor(() => expect(searchPage.bar.query()).toHaveValue('roses'));
+      await waitFor(() => expect(search.bar.query()).toHaveValue('roses'));
       expect(appAddress.search()).toHaveTextContent('gallery-search=roses');
     });
   });
@@ -275,49 +275,49 @@ describe('search', () => {
     });
 
     it('should give suggestions for completion', async () => {
-      const search = searchPage.held();
+      const heldSearch = search.held();
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}`}/>);
 
-      await search.type(searchWord);
-      await search.pauseEnds();
+      await heldSearch.type(searchWord);
+      await heldSearch.pauseEnds();
 
-      await waitFor(() => expect(search.suggestions()).toHaveTextContent(searchWord));
+      await waitFor(() => expect(heldSearch.suggestions()).toHaveTextContent(searchWord));
     });
 
     it('a title the museum suggests twice is offered once', async () => {
       anyRequestRespondsWith(JSON.stringify(aicSuggestionsOf([searchWord, searchWord])));
-      const search = searchPage.held();
+      const heldSearch = search.held();
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}`}/>);
 
-      await search.type(searchWord);
-      await search.pauseEnds();
+      await heldSearch.type(searchWord);
+      await heldSearch.pauseEnds();
 
-      await waitFor(() => expect(search.offered().filter(title => title === searchWord)).toHaveLength(1));
+      await waitFor(() => expect(heldSearch.offered().filter(title => title === searchWord)).toHaveLength(1));
     });
 
     it("a museum that refuses the new word clears the old word's suggestions", async () => {
-      const search = searchPage.held();
+      const heldSearch = search.held();
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}`}/>);
-      await search.type(searchWord);
-      await search.pauseEnds();
-      await waitFor(() => expect(search.suggestions()).toHaveTextContent(searchWord));
+      await heldSearch.type(searchWord);
+      await heldSearch.pauseEnds();
+      await waitFor(() => expect(heldSearch.suggestions()).toHaveTextContent(searchWord));
       anyRequestRespondsWith(HTTPError.SERVER_ERROR, 500);
 
-      await search.type('X');
-      await search.pauseEnds();
+      await heldSearch.type('X');
+      await heldSearch.pauseEnds();
 
-      await waitFor(() => expect(search.suggestions()).toBeEmptyDOMElement());
+      await waitFor(() => expect(heldSearch.suggestions()).toBeEmptyDOMElement());
     });
 
     it('a word asks the museum for suggestions once, and not again while it stands', async () => {
       const suggestionsAsked = requestsAsked(asked => asked.href.includes('suggest_autocomplete_all') ? asked.href : null);
-      const search = searchPage.held();
+      const heldSearch = search.held();
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
-      await search.type(searchWord);
-      await search.pauseEnds();
-      await waitFor(() => expect(search.suggestions()).toHaveTextContent(searchWord));
+      await heldSearch.type(searchWord);
+      await heldSearch.pauseEnds();
+      await waitFor(() => expect(heldSearch.suggestions()).toHaveTextContent(searchWord));
 
-      await search.pauseEnds();
+      await heldSearch.pauseEnds();
 
       expect(suggestionsAsked).toHaveLength(1);
     });
@@ -326,23 +326,23 @@ describe('search', () => {
       const wordsAsked = requestsAsked(asked => asked.searchParams.get('query[term][title]'));
       const monk = heldAICSuggestions('mon', aicSuggestionsOf(['MONK']));
       const monet = heldAICSuggestions('monet', aicSuggestionsOf(['MONET']));
-      const search = searchPage.held();
+      const heldSearch = search.held();
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
 
-      await search.type('mon');
-      await search.pauseEnds();
+      await heldSearch.type('mon');
+      await heldSearch.pauseEnds();
       await waitFor(() => expect(wordsAsked).toContain('mon'));
-      await search.type('et');
-      await search.pauseEnds();
+      await heldSearch.type('et');
+      await heldSearch.pauseEnds();
       await waitFor(() => expect(wordsAsked).toContain('monet'));
       monet.arrives();
-      await waitFor(() => expect(search.suggestions()).toHaveTextContent('MONET'));
+      await waitFor(() => expect(heldSearch.suggestions()).toHaveTextContent('MONET'));
       monk.arrives();
 
       expect(await monk.served).toEqual({aborted: true});
       expect(wordsAsked).toEqual(['mon', 'monet']);
-      expect(search.suggestions()).toHaveTextContent('MONET');
-      expect(search.suggestions()).not.toHaveTextContent('MONK');
+      expect(heldSearch.suggestions()).toHaveTextContent('MONET');
+      expect(heldSearch.suggestions()).not.toHaveTextContent('MONK');
     });
   });
 });

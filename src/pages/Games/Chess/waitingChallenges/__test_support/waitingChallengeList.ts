@@ -54,7 +54,7 @@ const startsAndIsHeardByTheNextArrival = async (stream: Stream): Promise<void> =
   expect(await names()).toEqual(['iris_mori challenges you']);
 };
 
-export const challengesWaiting = {
+export const waitingChallengeList = {
   card, names, tags, board, areNone, gamesTab, said, arrival, arrivalIfAny, button, buttonNames, presses,
   declinesSaying, startsAndIsHeardByTheNextArrival
 };
