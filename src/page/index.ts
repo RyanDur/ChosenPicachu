@@ -4,8 +4,6 @@ export {LastMoveContext} from './lastMoveContext';
 export {PageError} from './PageError';
 export {PageFocusContext} from './pageFocusContext';
 export {PagePaintsContext} from './pagePaintsContext';
-export {TabAddressesContext} from './tabAddressesContext';
-export {SavedTabRedirect} from './SavedTabRedirect';
 export {useLastMove} from './useLastMove';
 export {usePageFocus} from './usePageFocus';
 export {usePagePaints} from './usePagePaints';
