@@ -9,6 +9,6 @@ describe('the room at a section’s root', () => {
     render(<TestApp at="/section/"><Route path="/section/" element={<ToSavedTab/>}/></TestApp>,
       {onCaughtError: () => undefined});
 
-    expect(await appErrors.reported()).toEqual(['ToSavedTab needs a TabAddresses.Provider']);
+    expect(await appErrors.reported()).toEqual(['ToSavedTab needs a TabAddressesContext.Provider']);
   });
 });

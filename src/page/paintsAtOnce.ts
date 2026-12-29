@@ -1,4 +1,4 @@
-import type {Paints} from './pagePaints';
+import type {Paints} from './pagePaintsContext';
 
 export const paintsAtOnce: Paints = {
   requestAnimationFrame: paint => {

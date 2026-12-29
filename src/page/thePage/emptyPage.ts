@@ -1,4 +1,4 @@
-import type {Page} from './thePage';
+import type {Page} from './pageContext';
 
 export const emptyPage: Page = {
   addEventListener: () => undefined,

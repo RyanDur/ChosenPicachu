@@ -1,10 +1,10 @@
 export {ClosedRoom} from './ClosedRoom';
 export {Header, type Listing} from './Header';
 export {PageError} from './PageError';
-export {PageFocus} from './pageFocus';
-export {PagePaints} from './pagePaints';
+export {PageFocusContext} from './pageFocusContext';
+export {PagePaintsContext} from './pagePaintsContext';
 export {PushedLast} from './pushedLast';
-export {TabAddresses} from './tabAddresses';
+export {TabAddressesContext} from './tabAddressesContext';
 export {ToSavedTab} from './ToSavedTab';
 export {usePageFocus} from './usePageFocus';
 export {usePagePaints} from './usePagePaints';

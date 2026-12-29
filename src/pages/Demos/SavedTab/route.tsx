@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {TabAddresses, ToSavedTab} from '@page';
+import {TabAddressesContext, ToSavedTab} from '@page';
 import {demoPages} from '../demoPages';
 import {demoTab} from '../demoTab';
 
@@ -8,4 +8,5 @@ const addresses = {
   ofPlace: demoPages.addressOfPlace
 };
 
-export const Room: FC = () => <TabAddresses.Provider value={addresses}><ToSavedTab/></TabAddresses.Provider>;
+export const Room: FC = () =>
+  <TabAddressesContext.Provider value={addresses}><ToSavedTab/></TabAddressesContext.Provider>;

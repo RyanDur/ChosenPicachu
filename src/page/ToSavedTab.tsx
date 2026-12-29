@@ -1,15 +1,15 @@
-import {FC, useContext} from 'react';
+import {FC} from 'react';
 import {Navigate, useHref, useLocation} from 'react-router';
 import * as schema from 'schemawax';
 import {useHydrated} from '@components';
 import {maybe} from '@ryandur/sand';
 import {useCarriedAddress, useDecodedSearchParams, usePlaceLeftIn} from '@navigation/searchParams';
-import {TabAddresses} from './tabAddresses';
+import {useTabAddresses} from './useTabAddresses';
 
 const savedTabParam = {tab: schema.string};
 
 export const ToSavedTab: FC = () => {
-  const addresses = useContext(TabAddresses);
+  const addresses = useTabAddresses();
   const {tab} = useDecodedSearchParams(savedTabParam);
   const {pathname: root, hash} = useLocation();
   const tabbedPage = root.endsWith('/') ? root : `${root}/`;

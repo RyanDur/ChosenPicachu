@@ -1,6 +1,6 @@
 import {attempt, maybe} from '@ryandur/sand';
 import {actions, store} from '@components/store';
-import type {Page} from './thePage';
+import type {Page} from './pageContext';
 
 type Written = Pick<StorageEvent, 'key'>;
 

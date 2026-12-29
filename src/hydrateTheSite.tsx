@@ -4,8 +4,8 @@ import {DataRouter, NavigationType, RouterProvider} from 'react-router';
 import {actions, reducers} from '@components/store';
 import {Arrival, arrival, ArrivalDrawn} from '@navigation/arrival';
 import {SettledAt, settledIn} from '@navigation/settled';
-import {PageFocus, PagePaints, PushedLast} from '@page';
-import {ThePage} from '@page/thePage';
+import {PageFocusContext, PagePaintsContext, PushedLast} from '@page';
+import {PageContext} from '@page/thePage';
 import {Site} from './Site';
 
 type RoutedSiteProps = {router: DataRouter; arrived: Arrival};
@@ -34,17 +34,17 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
   const noteTheMove = useCallback(() => dispatch(moved({by: router.state.historyAction})), [router]);
   useEffect(() => router.subscribe(noteTheMove), [router, noteTheMove]);
   return <PushedLast.Provider value={pushedLast}><Site><ArrivalDrawn.Provider value={arrived.drawn}>
-    <PageFocus.Provider value={pageHasFocus}>
-      <PagePaints.Provider value={window}>
-        <ThePage.Provider value={window}>
+    <PageFocusContext.Provider value={pageHasFocus}>
+      <PagePaintsContext.Provider value={window}>
+        <PageContext.Provider value={window}>
           <SettledAt.Provider value={settledAt}>
             {/* every update a live feed sends throws away a move drawn in a transition,
               so a busy page could hold the old one for seconds */}
             <RouterProvider router={router} useTransitions={false} onError={logError}/>
           </SettledAt.Provider>
-        </ThePage.Provider>
-      </PagePaints.Provider>
-    </PageFocus.Provider>
+        </PageContext.Provider>
+      </PagePaintsContext.Provider>
+    </PageFocusContext.Provider>
   </ArrivalDrawn.Provider></Site></PushedLast.Provider>;
 };
 
