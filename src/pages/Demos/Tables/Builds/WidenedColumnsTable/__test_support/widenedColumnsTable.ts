@@ -1,8 +1,8 @@
 import {maybe, not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {hand} from '../../__test_support/hand';
-import {sortMenu} from '../../__test_support/sortMenu';
+import {hand} from '../../../__test_support/hand';
+import {sortMenu} from '../../../__test_support/sortMenu';
 
 type MenuChoice = 'ascending' | 'descending' | 'reset';
 
@@ -22,7 +22,7 @@ const wordsIn = (cell: HTMLElement): (string | null)[] =>
   within(cell).queryAllByText(/./, {ignore: 'button'}).map(({textContent}) => textContent);
 const grip = (lookback: string): HTMLElement => within(rowOf(lookback)).getByRole('button', {name: /move row/});
 
-export const liveTable = {
+export const widenedColumnsTable = {
   header,
   grip,
   columnOrder: (): string[] => within(table()).getAllByRole('columnheader').map(column => column.getAttribute('aria-label') ?? ''),

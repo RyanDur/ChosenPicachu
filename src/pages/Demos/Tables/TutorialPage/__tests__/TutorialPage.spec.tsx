@@ -4,7 +4,8 @@ import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {Paths} from '@navigation';
 import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
-import {aggregations, storyBuilt, tablesTab} from '@pages/Demos/Tables/__test_support';
+import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
+import {partStory} from '@pages/Demos/Tables/Recipe/__test_support';
 import {site} from '@pages/__test_support';
 
 describe('the table tutorials, each on its own page', () => {
@@ -221,14 +222,14 @@ describe('the table tutorials, each on its own page', () => {
   test('the tutorial Move a row should say every row can move, the first and the last included', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await storyBuilt.saidOutsideTheExamples(/Every row can move, the first and the last included/))
+    expect(await partStory.saidOutsideTheExamples(/Every row can move, the first and the last included/))
       .toHaveLength(1);
   });
 
   test('the tutorial Move a row should open on its story card, with the trader’s words', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await storyBuilt.card('The trader can move a row')).toEqual([
+    expect(await partStory.card('The trader can move a row')).toEqual([
       'The story this part builds',
       'The trader can move a row',
       'so that the periods they watch closest sit on top.',
@@ -240,7 +241,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/row')}/>);
 
-      expect(await storyBuilt.examples()).toEqual([
+      expect(await partStory.examples()).toEqual([
         [
           'Given the trader presses the grip at the start of a row',
           'When they drag it past the row above or below',
@@ -273,7 +274,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/row')}/>);
 
-      expect(await storyBuilt.traderPreview()).toEqual([
+      expect(await partStory.traderPreview()).toEqual([
         'What we put in front of the trader',
         'The live table, with rows they can move by the grip. We go through the five examples with them, and we '
           + 'watch whether they find the grip without being told. We also ask whether the periods they put on top '
@@ -284,14 +285,14 @@ describe('the table tutorials, each on its own page', () => {
   test('the tutorial Move a row should end the part on what we put in front of the trader', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await storyBuilt.lastInThePart('Move a row')).toBe('What we put in front of the trader');
+    expect(await partStory.lastInThePart('Move a row')).toBe('What we put in front of the trader');
   });
 
   test('the tutorial Order the rows by a measure should write five examples, each a given, a when and a then, in the board’s words',
     async () => {
       render(<TestApp at={demosAt('tables/menu')}/>);
 
-      expect(await storyBuilt.examples()).toEqual([
+      expect(await partStory.examples()).toEqual([
         [
           'Given the trader opens the menu in the header of a measure',
           'When they choose descending',
@@ -325,7 +326,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/menu')}/>);
 
-      expect(await storyBuilt.traderPreview()).toEqual([
+      expect(await partStory.traderPreview()).toEqual([
         'What we put in front of the trader',
         'The live table, with a menu on each measure. We go through the five examples with them. We watch what they do '
           + 'when a row they are reading changes places as the numbers change. We also ask which measures they order the '
@@ -337,7 +338,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/menu')}/>);
 
-      expect(await storyBuilt.lastInThePart('Order the rows by a measure')).toBe('What we put in front of the trader');
+      expect(await partStory.lastInThePart('Order the rows by a measure')).toBe('What we put in front of the trader');
     });
 
   test('the tutorial Order the rows by a measure should open on its story card, with the trader’s words', async () => {
@@ -345,7 +346,7 @@ describe('the table tutorials, each on its own page', () => {
       + 'and go back to their own order';
     render(<TestApp at={demosAt('tables/menu')}/>);
 
-    expect(await storyBuilt.card(theStory)).toEqual([
+    expect(await partStory.card(theStory)).toEqual([
       'The story this part builds',
       theStory,
       'so that what matters most right now rises to the top.',
@@ -357,7 +358,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/resize')}/>);
 
-      expect(await storyBuilt.examples()).toEqual([
+      expect(await partStory.examples()).toEqual([
         [
           'Given the trader doesn’t need a column, and wants its room for one they do',
           'When the trader drags the handle at the end of that column’s header toward its start',
@@ -391,7 +392,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/resize')}/>);
 
-      expect(await storyBuilt.traderPreview()).toEqual([
+      expect(await partStory.traderPreview()).toEqual([
         'What we put in front of the trader',
         'The finished table, at the trader’s own desk. We go through the five examples with them, and then the six '
           + 'stories in order. Last we go back to what they told us about the prices, and ask whether they can now read '
@@ -402,13 +403,13 @@ describe('the table tutorials, each on its own page', () => {
   test('the tutorial Widen a column should end the part on what we put in front of the trader', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
-    expect(await storyBuilt.lastInThePart('Widen a column')).toBe('What we put in front of the trader');
+    expect(await partStory.lastInThePart('Widen a column')).toBe('What we put in front of the trader');
   });
 
   test('the tutorial Widen a column should open on its story card, with the trader’s words', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
-    expect(await storyBuilt.card('The trader can widen a column')).toEqual([
+    expect(await partStory.card('The trader can widen a column')).toEqual([
       'The story this part builds',
       'The trader can widen a column',
       'so that they can read every price to the cent.',
@@ -419,13 +420,13 @@ describe('the table tutorials, each on its own page', () => {
   test('the tutorial Move a row should give a reader moving by headings its story right after its name', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await storyBuilt.firstHeadingsOf('Move a row')).toEqual(['Move a row', 'The trader can move a row']);
+    expect(await partStory.firstHeadingsOf('Move a row')).toEqual(['Move a row', 'The trader can move a row']);
   });
 
   test('the tutorial Move a row should say its story only once', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await storyBuilt.timesSaid('The trader can move a row')).toBe(1);
+    expect(await partStory.timesSaid('The trader can move a row')).toBe(1);
   });
 
   test('the tutorial Move a row should point back to Move a column for the drag', async () => {
@@ -602,7 +603,7 @@ describe('a link saved to an old tables tutorial address', () => {
       render(<TestApp at={old}/>);
 
       expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/row'));
-      const card = await storyBuilt.cardOf('The trader can move a row');
+      const card = await partStory.cardOf('The trader can move a row');
       await waitFor(() => expect(card).toHaveFocus());
     });
 
@@ -638,18 +639,18 @@ describe('a link saved to an old tables tutorial address', () => {
 
     expect(await appAddress.movedOnFrom(demosAt('tables/sort'))).toBe(demosAt('tables/row'));
     expect(appAddress.fragment()).toBe('#sort-row-story');
-    const card = await storyBuilt.cardOf('The trader can move a row');
+    const card = await partStory.cardOf('The trader can move a row');
     await waitFor(() => expect(card).toHaveFocus());
   });
 
   test('one Tab from the row story, for a reader on a link saved to it, is the examples', async () => {
     render(<TestApp at={`${demosAt('tables/sort')}#sort-row-story`}/>);
-    const card = await storyBuilt.cardOf('The trader can move a row');
+    const card = await partStory.cardOf('The trader can move a row');
     await waitFor(() => expect(card).toHaveFocus());
 
-    await storyBuilt.tabOn();
+    await partStory.tabOn();
 
-    expect(await storyBuilt.linkInTheExamples('examples')).toHaveFocus();
+    expect(await partStory.linkInTheExamples('examples')).toHaveFocus();
   });
 
   test('a link saved to the retired sort address at the column story should land on Move a column, at its top',

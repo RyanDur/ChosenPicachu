@@ -10,12 +10,12 @@ import {
 } from '@components/market/__test_support';
 import {useMarketDispatch} from '@components/market/Trading';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
-import {ticked} from '../../__test_support/ticked';
-import {LiveTable} from '../LiveTable';
-import {LiveTableBuild} from '../../LiveTableBuild';
-import {stillTable} from '../__test_support/stillTable';
-import liveHtml from '../LiveTable/Vanilla/live-table.html?raw';
-import {tableShape} from '../../Frame/__test_support';
+import {ticked} from '../../../__test_support/ticked';
+import {LiveTable} from '..';
+import {LiveTableBuild} from '../../../LiveTableBuild';
+import {stillTable} from '../../StillTable/__test_support/stillTable';
+import liveHtml from '../Vanilla/live-table.html?raw';
+import {tableShape} from '../../../Frame/__test_support';
 
 const now = 1700000000000;
 

@@ -6,7 +6,7 @@ import {
 } from '@components/market/__test_support';
 import liveHtml from '../LiveTable/Vanilla/live-table.html?raw';
 import {liveFill} from '../LiveTable/Vanilla';
-import {stillTable} from '../__test_support/stillTable';
+import {stillTable} from '../StillTable/__test_support/stillTable';
 import {ticked} from '../../__test_support/ticked';
 import {TradesHeld} from '../../tradesHeld';
 import {tradesHeldMessage} from '../../tradesHeldMessage';

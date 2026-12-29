@@ -10,9 +10,11 @@ import {
 } from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@components/market/__test_support';
-import {stillTable} from '../Builds/__test_support/stillTable';
+import {stillTable} from '../../Builds/StillTable/__test_support/stillTable';
 import {listings} from '@pages/Demos/Recipe/__test_support';
-import {numbersChoice, stillFrame, storyBuilt, tablesTab, widthsChoice} from '../__test_support';
+import {columnWidthsChoice, numbersChoice, tablesTab} from '../../__test_support';
+import {partStory} from '@pages/Demos/Tables/Recipe/__test_support';
+import {stillFrame} from '../__test_support/stillFrame';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const theCssOf = async (): Promise<HTMLElement> => listings.headed(await tablesTab.region('The table, standing still'),
@@ -59,13 +61,13 @@ describe('the columns’ widths', () => {
   test('should open on the columns sized by what is in them', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await widthsChoice.chosen()).toHaveAccessibleName('sized by what is in them');
+    expect(await columnWidthsChoice.chosen()).toHaveAccessibleName('sized by what is in them');
   });
 
   test('should keep the reader’s choice of the widths in the address', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    await widthsChoice.choose('dealt by the style sheet');
+    await columnWidthsChoice.choose('dealt by the style sheet');
 
     expect(await appAddress.movedOnFrom(theStillTablesPage))
       .toBe(demosAt('tables/the-still-table', '?demos-world=react&demos-widths=dealt'));
@@ -74,14 +76,14 @@ describe('the columns’ widths', () => {
   test('should say, sized by what is in them, that the columns are as wide as their numbers and move', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await widthsChoice.columnWidthsNote())
+    expect(await columnWidthsChoice.columnWidthsNote())
       .toHaveTextContent('The columns are as wide as their numbers, and each new set of numbers moves them.');
   });
 
   test('should tell, sized by what is in them, where a trader would find the vwap column and what to try', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await widthsChoice.lineStarting(/^A trader reading the vwap column/))
+    expect(await columnWidthsChoice.lineStarting(/^A trader reading the vwap column/))
       .toHaveTextContent('A trader reading the vwap column would find it in a new place after each change. '
         + 'Choose “dealt by the style sheet” and press the button again.');
   });
@@ -96,7 +98,7 @@ describe('the columns’ widths', () => {
   test('should show, dealt by the style sheet, the site’s own CSS', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    await widthsChoice.choose('dealt by the style sheet');
+    await columnWidthsChoice.choose('dealt by the style sheet');
 
     expect(notesOpening(await theCssOf())).not.toContain('This is not the site’s code');
   });
@@ -104,18 +106,18 @@ describe('the columns’ widths', () => {
   test('should say, dealt by the style sheet, that the columns hold still', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    await widthsChoice.choose('dealt by the style sheet');
+    await columnWidthsChoice.choose('dealt by the style sheet');
 
-    expect(await widthsChoice.columnWidthsNote())
+    expect(await columnWidthsChoice.columnWidthsNote())
       .toHaveTextContent('The columns hold still. The numbers change inside them.');
   });
 
   test('should tell, dealt by the style sheet, that a long number is cut short until a later part', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    await widthsChoice.choose('dealt by the style sheet');
+    await columnWidthsChoice.choose('dealt by the style sheet');
 
-    expect(await widthsChoice.lineStarting(/^A number longer than its column/))
+    expect(await columnWidthsChoice.lineStarting(/^A number longer than its column/))
       .toHaveTextContent('A number longer than its column is cut short, as the trader told us. '
         + 'Part 9 lets them widen the column.');
   });
@@ -222,14 +224,14 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.firstUnderThePartHead('Read the market in a table')).toBe(theStory);
+    expect(await partStory.firstUnderThePartHead('Read the market in a table')).toBe(theStory);
   });
 
   test('should name the card by the story, with the trader’s words', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.card(theStory)).toEqual([
+    expect(await partStory.card(theStory)).toEqual([
       'The story this part builds',
       'The trader can read the market in a table',
       'so that the measures they compare, for each period they look back over, are in one place.',
@@ -241,9 +243,9 @@ describe('the story part 4 builds', () => {
     async () => {
       tradeHistoryKeepsQuiet();
       render(<TestApp at={theStillTablesPage}/>);
-      const card = await storyBuilt.cardOf(theStory);
+      const card = await partStory.cardOf(theStory);
 
-      await storyBuilt.pressTheStoryOn(card);
+      await partStory.pressTheStoryOn(card);
 
       expect(card).not.toHaveFocus();
     });
@@ -252,7 +254,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.acceptanceExamples()).toEqual([
+    expect(await partStory.acceptanceExamples()).toEqual([
       'How we will know it is done',
       'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
         + 'check.',
@@ -264,7 +266,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    await storyBuilt.followFromTheExamples('examples');
+    await partStory.followFromTheExamples('examples');
 
     expect(await appAddress.movedOnFrom(theStillTablesPage))
       .toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
@@ -274,7 +276,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.examples()).toEqual([
+    expect(await partStory.examples()).toEqual([
       [
         'Given the trader opens the page',
         'When the table shows',
@@ -297,7 +299,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.traderPreview()).toEqual([
+    expect(await partStory.traderPreview()).toEqual([
       'What we put in front of the trader',
       'A table with their periods and their measures, holding numbers that do not move yet. We go through the '
         + 'examples with them. We also ask two things the sketch chose for them: whether these are the measures '
@@ -310,7 +312,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.lastInThePart('Read the market in a table')).toBe('What we put in front of the trader');
+    expect(await partStory.lastInThePart('Read the market in a table')).toBe('What we put in front of the trader');
   });
 
   test('should put the story and its examples before the table, and what we put in front of the trader after it',
@@ -318,7 +320,7 @@ describe('the story part 4 builds', () => {
       tradeHistoryKeepsQuiet();
       render(<TestApp at={theStillTablesPage}/>);
 
-      expect(await storyBuilt.inOrderAround('The table, standing still', theStory)).toEqual([
+      expect(await partStory.inOrderAround('The table, standing still', theStory)).toEqual([
         theStory,
         'How we will know it is done',
         'The table, standing still',

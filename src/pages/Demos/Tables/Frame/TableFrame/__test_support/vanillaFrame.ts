@@ -1,5 +1,5 @@
 import {screen} from '@testing-library/react';
-import {untilTheTablesTabRenders} from './patience';
+import {untilTheTablesTabRenders} from '../../../__test_support/patience';
 
 const found = async (title: string): Promise<HTMLIFrameElement> => {
   const frame = await screen.findByTitle(title, {}, untilTheTablesTabRenders);

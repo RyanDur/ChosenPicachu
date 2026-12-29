@@ -3,8 +3,8 @@ import {TestApp} from '@__test_support/TestApp';
 import {feedIsSubscribed, broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
-import {liveTable} from '../__test_support/table';
-import {WidenedColumnsTable} from '../WidenedColumnsTable';
+import {widenedColumnsTable} from '../__test_support/widenedColumnsTable';
+import {WidenedColumnsTable} from '..';
 
 const now = 1700000000000;
 const fourTrades = [
@@ -60,6 +60,6 @@ describe('part 9’s table', () => {
     render(<TestApp at="/" feed={feed}><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
     await feedIsSubscribed(feed);
 
-    expect(liveTable.columnsWithoutAResizeHandle()).toEqual([]);
+    expect(widenedColumnsTable.columnsWithoutAResizeHandle()).toEqual([]);
   });
 });

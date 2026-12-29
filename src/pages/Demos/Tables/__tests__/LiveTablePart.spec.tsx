@@ -6,10 +6,11 @@ import {chartPageAt, demoPage, demosAt, dials} from '@pages/Demos/__test_support
 import {
   feedIsSubscribed, recentTradesNewestFirst, broadcast, listeningFeed, tradeFrame
 } from '@components/market/__test_support';
-import {stillTable} from '../Builds/__test_support/stillTable';
-import {tradePath} from '../Builds/__test_support/tradePath';
+import {stillTable} from '../Builds/StillTable/__test_support/stillTable';
+import {tradePath} from '../Recipe/TradePath/__test_support/tradePath';
 import {ticked} from '../__test_support/ticked';
-import {storyBuilt, tablesTab} from '@pages/Demos/Tables/__test_support';
+import {tablesTab} from '@pages/Demos/Tables/__test_support';
+import {partStory} from '@pages/Demos/Tables/Recipe/__test_support';
 
 const theLivePart = demosAt('tables/the-live-table-and-the-store', '?demos-world=react');
 const theVanillaPart = demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla');
@@ -249,14 +250,14 @@ describe('the story part 5 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
-    expect(await storyBuilt.firstUnderThePartHead('Watch the market live')).toBe(theStory);
+    expect(await partStory.firstUnderThePartHead('Watch the market live')).toBe(theStory);
   });
 
   test('should name the card by the story, with the trader’s words', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
-    expect(await storyBuilt.card(theStory)).toEqual([
+    expect(await partStory.card(theStory)).toEqual([
       'The story this part builds',
       theStory,
       'so that the numbers stay current without a single refresh.',
@@ -268,7 +269,7 @@ describe('the story part 5 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
-    expect(await storyBuilt.acceptanceExamples()).toEqual([
+    expect(await partStory.acceptanceExamples()).toEqual([
       'How we will know it is done',
       'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
         + 'check.',
@@ -280,7 +281,7 @@ describe('the story part 5 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
-    await storyBuilt.followFromTheExamples('examples');
+    await partStory.followFromTheExamples('examples');
 
     expect(await appAddress.movedOnFrom(theLivePart))
       .toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
@@ -290,7 +291,7 @@ describe('the story part 5 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
-    expect(await storyBuilt.examples()).toEqual([
+    expect(await partStory.examples()).toEqual([
       [
         'Given the trader opens the page part-way through a session',
         'When the table shows',
@@ -323,7 +324,7 @@ describe('the story part 5 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
-    expect(await storyBuilt.traderPreview()).toEqual([
+    expect(await partStory.traderPreview()).toEqual([
       'What we put in front of the trader',
       'The same table, now moving. We go through the examples with them. We also ask something the sketch '
         + 'left open: what it is like when a number changes while they are reading it. What they say confirms this '
@@ -335,7 +336,7 @@ describe('the story part 5 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
-    expect(await storyBuilt.lastInThePart('Watch the market live')).toBe('What we put in front of the trader');
+    expect(await partStory.lastInThePart('Watch the market live')).toBe('What we put in front of the trader');
   });
 
   test('should put the story and its examples before the table, and what we put in front of the trader after it',
@@ -343,7 +344,7 @@ describe('the story part 5 builds', () => {
       tradeHistoryKeepsQuiet();
       render(<TestApp at={theLivePart}/>);
 
-      expect(await storyBuilt.inOrderAround('The table, kept current by a store', theStory)).toEqual([
+      expect(await partStory.inOrderAround('The table, kept current by a store', theStory)).toEqual([
         theStory,
         'How we will know it is done',
         'The table, kept current by a store',

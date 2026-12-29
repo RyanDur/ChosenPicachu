@@ -1,5 +1,5 @@
-import {choicesMessage} from '../choicesMessage';
-import {historyTraversedMessage} from '../historyTraversedMessage';
+import {choicesMessage} from '../../../choicesMessage';
+import {historyTraversedMessage} from '../../../historyTraversedMessage';
 import {vanillaFrame} from './vanillaFrame';
 
 type Heard = {readonly choices: () => number; readonly traversals: () => number};
@@ -16,4 +16,4 @@ const heardBy = (frame: HTMLIFrameElement): Heard => {
   return {choices: () => choices.length, traversals: () => traversals.length};
 };
 
-export const menuFrame = {found, heardBy};
+export const tableFrame = {found, heardBy};
