@@ -1,9 +1,9 @@
-import type {Page} from '@page/pageWindow';
 import {Side} from '@components/chess';
+import type {Browser} from './browser';
 
 export type ColorAsked = Side | 'either';
 
-type Randomness = Pick<Page['crypto'], 'getRandomValues'>;
+type Randomness = Pick<Browser['crypto'], 'getRandomValues'>;
 
 const drawn = (crypto: Randomness): Side =>
   crypto.getRandomValues(new Uint8Array(1))[0] % 2 === 0 ? 'white' : 'black';

@@ -2,6 +2,7 @@ import {http, HttpResponse} from 'msw';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
+import {signInHeldBy} from '../__test_support/signInHeldBy';
 import {chatLines} from '../__test_support/chatLines';
 import {lichessChat} from '../__test_support/lichessChat';
 import {lichessGame} from '../__test_support/lichessGame';
@@ -11,7 +12,7 @@ import {playersAccess} from '../__test_support/playersAccess';
 import {sentChallenges} from '../__test_support/sentChallenges';
 import type {ChallengeNews} from '../challenge';
 import {GameNews} from '../gameStream';
-import {ChallengesHeard, PlayerSignIn, playerSignIn} from '../playerSignIn';
+import {ChallengesHeard, PlayerSignIn} from '../playerSignIn';
 
 const lichess = 'https://lichess.test';
 
@@ -21,7 +22,7 @@ const made = {lichess, id: 'Xe0KZgVJ', move: {from: 'e2', to: 'e4'}} as const;
 
 describe('starting a game with nobody signed in', () => {
   test('should say nobody is signed in, and not that a sign-in has ended', async () => {
-    const signIn = playerSignIn(freshBrowser().tab());
+    const signIn = signInHeldBy(freshBrowser().tab());
 
     const started = await signIn.startsComputerGame(asked).value;
 
@@ -31,7 +32,7 @@ describe('starting a game with nobody signed in', () => {
 
 describe('playing a move with nobody signed in', () => {
   test('should say nobody is signed in, and not that a sign-in has ended', async () => {
-    const signIn = playerSignIn(freshBrowser().tab());
+    const signIn = signInHeldBy(freshBrowser().tab());
 
     const played = await signIn.playsMove(made).value;
 
@@ -43,7 +44,7 @@ describe('saying a line in a game', () => {
   const line = {lichess, id: 'Xe0KZgVJ', words: 'good luck'};
 
   test('should say nobody is signed in when nobody is', async () => {
-    const said = await playerSignIn(freshBrowser().tab()).saysInTheGame(line).value;
+    const said = await signInHeldBy(freshBrowser().tab()).saysInTheGame(line).value;
 
     expect(said.either(() => 'said', why => why)).toBe('signedOut');
   });
@@ -51,7 +52,7 @@ describe('saying a line in a game', () => {
   test('should sign the player out when Lichess no longer takes the sign-in', async () => {
     const browser = freshBrowser();
     playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
-    const signIn = playerSignIn(browser.tab());
+    const signIn = signInHeldBy(browser.tab());
     server.use(http.post(`${lichess}/api/board/game/:id/chat`, () => new HttpResponse(null, {status: 401})));
 
     const said = await signIn.saysInTheGame(line).value;
@@ -65,7 +66,7 @@ describe('listing games when Lichess refuses a sign-in and another tab has signe
   const listedAfterSigningInAs = async (name: string) => {
     const browser = freshBrowser();
     playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
-    const signIn = playerSignIn(browser.tab());
+    const signIn = signInHeldBy(browser.tab());
     playersAccess.keptByAnotherTab({browser}, name, 'lio_new');
     const sent: (string | null)[] = [];
     server.use(
@@ -99,7 +100,7 @@ const onlyTheNewSignIn = (answer: () => Response) => ({request}: {readonly reque
 const signedInAgainElsewhere = () => {
   const browser = freshBrowser();
   playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old', both);
-  const signIn = playerSignIn(browser.tab());
+  const signIn = signInHeldBy(browser.tab());
   playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new', both);
   return signIn;
 };
@@ -127,7 +128,7 @@ describe('asking about friends when Lichess refuses a sign-in and another tab ha
 
 describe('challenging a friend', () => {
   const challengesIn = (browser = freshBrowser()) => {
-    const signIn = playerSignIn(browser.tab());
+    const signIn = signInHeldBy(browser.tab());
     signIn.subscribe(() => undefined);
     const heard: ChallengeNews[] = [];
     const letsGo = signIn.challengesAFriend(
@@ -230,7 +231,7 @@ describe('the chat of a game against a person', () => {
     const news: GameNews[] = [];
     const told = (heard: GameNews): void => void news.push(heard);
     const opensInATab = async (time: number) => {
-      const leaves = playerSignIn(browser.tab()).followsGame({lichess, id: 'Xe0KZgVJ', shown: () => []}, told);
+      const leaves = signInHeldBy(browser.tab()).followsGame({lichess, id: 'Xe0KZgVJ', shown: () => []}, told);
       onTestFinished(leaves);
       const stream = await streams.opens(time);
       stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
@@ -328,7 +329,7 @@ describe('the chat of a game another tab follows', () => {
     const browser = freshBrowser();
     playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     const news: GameNews[] = [];
-    const signIn = playerSignIn({...browser.tab(), navigator: {locks: heldLocks().locks}});
+    const signIn = signInHeldBy({...browser.tab(), navigator: {locks: heldLocks().locks}});
     const tell = (heard: GameNews): void => void news.push(heard);
     const stopsFollowing = signIn.followsGame({lichess, id: 'Xe0KZgVJ', shown: () => []}, tell);
     const stopsReading = signIn.readsChatWhileWaiting({lichess, id: 'Xe0KZgVJ', opponent: 'iris_mori'}, tell);
@@ -396,7 +397,7 @@ describe('hearing challenges', () => {
   const hearsAfterSigningInElsewhereAs = (name: string) => {
     const browser = freshBrowser();
     playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
-    const signIn = playerSignIn(browser.tab());
+    const signIn = signInHeldBy(browser.tab());
     playersAccess.keptByAnotherTab({browser}, name, 'lio_new');
     const streams = sentChallenges.streamsAt(lichess);
     sentChallenges.refuses(lichess, 'lio_old');
@@ -424,7 +425,7 @@ describe('hearing challenges', () => {
   test('should hear nothing with nobody signed in', () => {
     const heard: ChallengesHeard[] = [];
 
-    playerSignIn(freshBrowser().tab()).hearsChallenges({lichess}, news => void heard.push(news))();
+    signInHeldBy(freshBrowser().tab()).hearsChallenges({lichess}, news => void heard.push(news))();
 
     expect(heard).toEqual([]);
   });

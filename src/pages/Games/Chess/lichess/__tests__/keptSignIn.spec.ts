@@ -1,5 +1,4 @@
-import type {Page} from '@page/pageWindow';
-import {freshBrowser} from '@__test_support/freshBrowser';
+import {freshBrowser, type Tab} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
 import {keptSignIn} from '../keptSignIn';
 
@@ -10,7 +9,7 @@ const another = {token: 'lio_another', name: 'Grace', ends: noon + 1, permission
 
 const blockedTab = storageRefused.altogether(freshBrowser().tab());
 
-const nameKept = (page: Page, at = noon): string | null =>
+const nameKept = (page: Tab, at = noon): string | null =>
   keptSignIn.readFrom(page, at).map(({name}) => name).orNull();
 
 describe('the sign-in kept in this browser', () => {

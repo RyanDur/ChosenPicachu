@@ -2,11 +2,12 @@ import {attempt, maybe, Maybe, not, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {jsonText, StorageRefusal, storageRefusal} from '@transport';
 import {SignedIn} from './account';
+import type {Browser} from './browser';
 import {permissions} from './permissions';
 
-type Shelf = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+type Shelves = Pick<Browser, 'sessionStorage' | 'localStorage'>;
 
-type Browser = {readonly sessionStorage: Shelf; readonly localStorage: Shelf};
+type Shelf = Shelves['localStorage'];
 
 export type KeptSignIn = SignedIn & {readonly kept: boolean};
 
@@ -30,11 +31,11 @@ const signInOn = (shelf: () => Shelf): Maybe<SignedIn> => attempt(() => shelf().
   .map(({permissions: given = permissions.givenBeforeTheyWereKept, ...signedIn}): SignedIn =>
     ({...signedIn, permissions: given}));
 
-const tokensIn = (browser: Browser): readonly string[] =>
+const tokensIn = (browser: Shelves): readonly string[] =>
   [signInOn(() => browser.sessionStorage), signInOn(() => browser.localStorage)]
     .flatMap(found => found.map(({token}) => [token]).orElse([]));
 
-const readFrom = (browser: Browser, now: number): Maybe<KeptSignIn> => {
+const readFrom = (browser: Shelves, now: number): Maybe<KeptSignIn> => {
   const stillGood = (signedIn: SignedIn): Maybe<SignedIn> => maybe(signedIn.ends > now ? signedIn : undefined);
   return signInOn(() => browser.sessionStorage).mBind(stillGood)
     .map((signedIn): KeptSignIn => ({...signedIn, kept: false}))
@@ -42,12 +43,12 @@ const readFrom = (browser: Browser, now: number): Maybe<KeptSignIn> => {
       .map((signedIn): KeptSignIn => ({...signedIn, kept: true})));
 };
 
-const forgetIn = (browser: Browser): void => {
+const forgetIn = (browser: Shelves): void => {
   attempt(() => browser.sessionStorage.removeItem(storageKey));
   attempt(() => browser.localStorage.removeItem(storageKey));
 };
 
-const forgetTokenIn = (browser: Browser, token: string): void => {
+const forgetTokenIn = (browser: Shelves, token: string): void => {
   const forgetOn = (shelf: () => Shelf): void => {
     signInOn(shelf).map(signedIn => signedIn.token === token && attempt(() => shelf().removeItem(storageKey)));
   };
@@ -55,7 +56,7 @@ const forgetTokenIn = (browser: Browser, token: string): void => {
   forgetOn(() => browser.localStorage);
 };
 
-const learnIn = (browser: Browser, {token, isAChilds}: Pick<SignedIn, 'token' | 'isAChilds'>): void => {
+const learnIn = (browser: Shelves, {token, isAChilds}: Pick<SignedIn, 'token' | 'isAChilds'>): void => {
   const learnOn = (shelf: () => Shelf): void => {
     signInOn(shelf).map(signedIn => signedIn.token === token
       && attempt(() => shelf().setItem(storageKey, JSON.stringify({...signedIn, isAChilds}))));
@@ -64,17 +65,17 @@ const learnIn = (browser: Browser, {token, isAChilds}: Pick<SignedIn, 'token' | 
   learnOn(() => browser.localStorage);
 };
 
-const chosenIn = (browser: Browser, keep: boolean): Shelf => keep ? browser.localStorage : browser.sessionStorage;
+const chosenIn = (browser: Shelves, keep: boolean): Shelf => keep ? browser.localStorage : browser.sessionStorage;
 
-const otherIn = (browser: Browser, keep: boolean): Shelf => chosenIn(browser, not(keep));
+const otherIn = (browser: Shelves, keep: boolean): Shelf => chosenIn(browser, not(keep));
 
-const hasRoomIn = (browser: Browser, keep: boolean): Result<void, StorageRefusal> => tryCatch(() => {
+const hasRoomIn = (browser: Shelves, keep: boolean): Result<void, StorageRefusal> => tryCatch(() => {
   const shelf = chosenIn(browser, keep);
   shelf.setItem(trialKey, JSON.stringify(longSignIn));
   shelf.removeItem(trialKey);
 }, storageRefusal.from);
 
-const writeTo = (browser: Browser, signedIn: SignedIn, keep: boolean): Result<void, StorageRefusal> => tryCatch(
+const writeTo = (browser: Shelves, signedIn: SignedIn, keep: boolean): Result<void, StorageRefusal> => tryCatch(
   () => chosenIn(browser, keep).setItem(storageKey, JSON.stringify(signedIn)),
   storageRefusal.from
 ).onSuccess(() => {

@@ -1,10 +1,10 @@
 import {asyncFailure, asyncSuccess, has, maybe, Maybe, not, Result} from '@ryandur/sand';
 import {reducers, store} from '@components/store';
 import {unions} from '@components/unions';
-import {storageNews, type Page} from '@page/pageWindow';
 import {StorageRefusal} from '@transport';
 import {Clock} from '@components/chess/clock';
 import {Move} from '@components/chess';
+import type {Browser} from './browser';
 import {account, NotSignedIn, SignedIn} from './account';
 import {challenge, ChallengeNews} from './challenge';
 import {challengeAnswers, DeclineReason, WhyNotAnswered} from './challengeAnswers';
@@ -209,8 +209,8 @@ export type PlayerSignIn = {
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
 
-export const playerSignIn = (page: Page): PlayerSignIn => {
-  const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(page, Date.now());
+export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void) => () => void): PlayerSignIn => {
+  const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(browser, Date.now());
   const player = store<Player, SeatChange>({slice: {
     initial: {seat: seated(read(), signedOut)},
     reduce: reducers.from<Player, SeatChange>({
@@ -229,7 +229,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   const readAgain = (): void => player.dispatch(seatChange.reread({signedIn: read()}));
 
   const tokenRefused = (token: string): void => {
-    keptSignIn.forgetTokenIn(page, token);
+    keptSignIn.forgetTokenIn(browser, token);
     player.dispatch(seatChange.signInEnded({signedIn: read(), refusedToken: token}));
   };
 
@@ -254,7 +254,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   const followsInTurn = <News extends {readonly type: string}>(
     {turnOf, inTab, ...followed}: FollowedInTurn<News>
   ): () => void => unions.someCaseOf(player.state.seat, {
-    signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, name: turnOf(who)}, {
+    signedIn: ({who}): () => void => oneTab.follows({locks: browser.navigator.locks, name: turnOf(who)}, {
       follow: noMoreComes => {
         const leaving = new AbortController();
         inTab('this');
@@ -293,7 +293,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     {color, ...asked}: FriendAsked & {readonly lichess: string},
     tell: (news: ChallengeNews) => void
   ): () => void => {
-    const side = sideToPlay.from(color, page.crypto);
+    const side = sideToPlay.from(color, browser.crypto);
     const letsGo = challenge.send({...asked, side, lichessRequests, token: who.token}, news => {
       if (news.type === 'notSent' && news.why === 'signInEnded') tokenRefused(who.token);
       tell(news);
@@ -311,7 +311,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     readsAsThePlayer<boolean, WhyNotKnown>(({token, isAChilds: known}) => maybe(known).either(
       answer => asyncSuccess<boolean, WhyNotKnown>(answer),
       () => account.isAChilds({lichessRequests, lichess, token}).onSuccess(answer => {
-        keptSignIn.learnIn(page, {token, isAChilds: answer});
+        keptSignIn.learnIn(browser, {token, isAChilds: answer});
         readAgain();
       })
     ));
@@ -336,8 +336,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   }).opened([]);
 
   const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhyNotSignedIn> => {
-    const replaced = keptSignIn.tokensIn(page);
-    return keptSignIn.writeTo(page, signedIn, keep).either(
+    const replaced = keptSignIn.tokensIn(browser);
+    return keptSignIn.writeTo(browser, signedIn, keep).either(
       () => {
         account.signOut(lichess, replaced);
         return asyncSuccess<SignedIn, WhyNotSignedIn>(signedIn);
@@ -351,7 +351,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   const unlessSignedOut = (why: NotSignedIn): WhyNotSignedIn => {
     readAgain();
-    if (has(keptSignIn.tokensIn(page))) return why;
+    if (has(keptSignIn.tokensIn(browser))) return why;
     return unions.someCaseOf(player.state.seat, {
       signedOut: (): WhyNotSignedIn => 'signedOutMeanwhile', justSignedOut: (): WhyNotSignedIn => 'signedOutMeanwhile'
     }).orElse(why);
@@ -399,7 +399,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
           .mBind((signedIn): Result.Async<SignedIn, Why | WhyNotSignedIn> => keeps(lichess, signedIn, keep))
           .onComplete(() => {
             player.dispatch(seatChange.settled({signedIn: read()}));
-            page.dispatchEvent(new Event(lichessAnswered));
+            browser.dispatchEvent(new Event(lichessAnswered));
           });
       },
       declined: ({type}): Result.Async<SignedIn, Why | WhyNotSignedIn> => asyncFailure(type),
@@ -407,8 +407,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     });
 
   const tokensForgotten = (): readonly string[] => {
-    const tokens = keptSignIn.tokensIn(page);
-    keptSignIn.forgetIn(page);
+    const tokens = keptSignIn.tokensIn(browser);
+    keptSignIn.forgetIn(browser);
     player.dispatch(seatChange.signedOut());
     return tokens;
   };
@@ -416,11 +416,11 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   return {
     subscribe: changed => {
       const stopHearing = player.subscribe(() => changed());
-      const stopHearingOfStorage = storageNews.heardOn(page, readAgain);
-      page.addEventListener(lichessAnswered, readAgain);
+      const stopHearingOfStorage = hearsOfStorage(readAgain);
+      browser.addEventListener(lichessAnswered, readAgain);
       return () => {
         stopHearingOfStorage();
-        page.removeEventListener(lichessAnswered, readAgain);
+        browser.removeEventListener(lichessAnswered, readAgain);
         stopHearing();
       };
     },
@@ -435,14 +435,14 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       });
     }),
     now: () => player.state.seat,
-    leaves: trip => keptSignIn.hasRoomIn(page, trip.keep).either(
-      () => roundTrip.leavingFrom(page, {
+    leaves: trip => keptSignIn.hasRoomIn(browser, trip.keep).either(
+      () => roundTrip.leavingFrom(browser, {
         ...trip, player: unions.someCaseOf(player.state.seat, {signedIn: ({who}): string => who.name})
       }),
       why => asyncFailure<WhyNotLeft, string>(why)
     ),
     comesBack: (search, lichess) => maybe(search === player.state.answered ? undefined : search)
-      .mBind(answer => roundTrip.backTo(page, answer))
+      .mBind(answer => roundTrip.backTo(browser, answer))
       .map(back => {
         player.dispatch(seatChange.answered({search}));
         const fromThisTab = maybe(back.from).map((): boolean => true).orElse(false);
@@ -454,8 +454,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         return {from: back.from, signedIn};
       }),
     startsComputerGame: ({color, ...asked}) => asThePlayer<PlayersGame, WhyNotStarted>(({token, name}) =>
-      onlineGame.startAgainstTheComputer({...asked, side: sideToPlay.from(color, page.crypto), lichessRequests, token})
-        .map((started): PlayersGame => ({...started, player: name}))),
+      onlineGame.startAgainstTheComputer({
+        ...asked, side: sideToPlay.from(color, browser.crypto), lichessRequests, token
+      }).map((started): PlayersGame => ({...started, player: name}))),
     playsMove: made => asThePlayer<void, WhyNotTaken>(({token}) =>
       onlineGame.play({...made, lichessRequests, token})),
     resignsGame: asked => asThePlayer<void, WhyNotTaken>(({token}) =>

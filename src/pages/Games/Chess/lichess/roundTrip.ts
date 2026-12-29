@@ -1,12 +1,10 @@
 import {asyncFailure, asyncSuccess, attempt, has, maybe, Maybe, nothing, Result, some, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import type {Page} from '@page/pageWindow';
 import {jsonText, StorageRefusal} from '@transport';
+import type {Browser} from './browser';
 import {clientId} from './clientId';
 import {permissions} from './permissions';
 import {proofKey} from './proofKey';
-
-type Browser = Pick<Page, 'sessionStorage'>;
 
 type Trip = {
   readonly lichess: string;
@@ -41,14 +39,14 @@ const written = schema.object({
 
 type Left = Readonly<Omit<schema.Output<typeof written>, 'permissions'>> & {readonly permissions?: readonly string[]};
 
-const takenFrom = (browser: Browser): Maybe<Left> => attempt(() => {
+const takenFrom = (browser: Pick<Browser, 'sessionStorage'>): Maybe<Left> => attempt(() => {
   const text = browser.sessionStorage.getItem(storageKey);
   browser.sessionStorage.removeItem(storageKey);
   return text;
 }).mBind(text => maybe(text)).mBind(jsonText.readBy(written));
 
 const leavingFrom = (
-  browser: Browser & Pick<Page, 'crypto'>, {lichess, returnTo, from, keep, player}: Trip
+  browser: Pick<Browser, 'sessionStorage' | 'crypto'>, {lichess, returnTo, from, keep, player}: Trip
 ): Result.Async<string, WhyNotLeft> => {
   const left: Left = {
     secret: proofKey.secret(browser.crypto), state: proofKey.secret(browser.crypto), from, keep,
@@ -85,7 +83,7 @@ const answeredTo = (
     .orElse({type: 'refused', from, wasSignedIn});
 };
 
-const backTo = (browser: Browser, search: string): Maybe<Back> => {
+const backTo = (browser: Pick<Browser, 'sessionStorage'>, search: string): Maybe<Back> => {
   const answer = new URLSearchParams(search);
   return has(answer.get('code')) || has(answer.get('error'))
     ? some(takenFrom(browser).map(left => answeredTo(left, answer)).orElse(nobodyLeft))
