@@ -3,7 +3,7 @@ export {dragSortTab} from './tab';
 export {draggableItem} from './draggableItem';
 export {dropTarget} from './dropTarget';
 export {dropReorder} from './dropReorder';
-export {makingRoom} from './makingRoom';
+export {reorderTiming} from './reorderTiming';
 export {theItemLeftBehind} from './theItemLeftBehind';
 export {slidingTheNeighbors} from './slidingTheNeighbors';
 export {theSameMovesFromTheKeyboard} from './theSameMovesFromTheKeyboard';

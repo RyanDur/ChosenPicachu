@@ -10,17 +10,17 @@ import {dragSortBook} from '../../dragSortBook';
 import {threeItems} from '../threeItems';
 import {Told} from '../told';
 import {payloadDuringTheDrag} from './payloadDuringTheDrag';
-import {MakingRoom} from './makingRoomSetting';
-import {makingRoomChoices} from './makingRoomChoices';
-import {useMakingRoom} from './useMakingRoom';
+import {ReorderTiming} from './reorderTimingSetting';
+import {reorderTimingChoices} from './reorderTimingChoices';
+import {useReorderTiming} from './useReorderTiming';
 import {FromTheKeyboard} from '../FromTheKeyboard';
 
-const behaviors: Record<MakingRoom, ThreeItemsBehavior> = {
+const behaviors: Record<ReorderTiming, ThreeItemsBehavior> = {
   drop: 'moves on the drop, reading during the drag',
   hover: 'makes room as we hover'
 };
 
-const told: Record<MakingRoom, Pick<Told, 'verdict' | 'how'>> = {
+const told: Record<ReorderTiming, Pick<Told, 'verdict' | 'how'>> = {
   drop: {
     verdict: 'Drag an item across its neighbors: the list holds its shape, and takes the new order on the drop.',
     how: 'The order waits for the drop. The drop names the item it landed on, and the order changes once.'
@@ -139,7 +139,7 @@ const theDrawing: Line[] = [
   lines.plain('draw();')
 ];
 
-const scripts: Record<MakingRoom, Line[]> = {
+const scripts: Record<ReorderTiming, Line[]> = {
   drop: [
     ...theOrder, ...theLifted, ...theMove, ...theLift, ...theLetGo, ...theHover, ...theHoverEnds,
     ...lines.marked([...theDropOpens, ...theDropMoves, ...theDropEnds]), ...theDrawing
@@ -151,13 +151,13 @@ const scripts: Record<MakingRoom, Line[]> = {
   ]
 };
 
-const ThePayloadDuringTheDrag: FC = () => {
+const DragPayloadLine: FC = () => {
   const {items} = useThreeItems();
   return <ResultLine label="The payload during the drag:">{payloadDuringTheDrag.told(items)}</ResultLine>;
 };
 
-export const TheListThatMakesRoom: FC = () => {
-  const {step: room, choose} = useMakingRoom();
+export const ReorderTimingExhibit: FC = () => {
+  const {step: room, choose} = useReorderTiming();
   const {verdict, how} = told[room];
 
   return <Exhibit name="The list that makes room">
@@ -176,7 +176,7 @@ export const TheListThatMakesRoom: FC = () => {
           3</DemoLink> gives. So we keep the lifted item’s name in our own script as well.</p>
       <fieldset>
         <legend className="drawn-legend">The list makes room</legend>
-        <PillGlider name="makes-room" choices={makingRoomChoices} chosen={room} onChosen={choose}/>
+        <PillGlider name="makes-room" choices={reorderTimingChoices} chosen={room} onChosen={choose}/>
       </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[room]}><ThreeItemsContext>
         <ThreeItemsWindow/>
@@ -192,7 +192,7 @@ export const TheListThatMakesRoom: FC = () => {
           className="monospaced">dragenter</code> to the item that arrived there. A drop target has to cancel <code
           className="monospaced">dragenter</code> as well as <code className="monospaced">dragover</code>, or the
           browser can hand the drop to the page around it, so the list cancels both.</p>}
-        <ThePayloadDuringTheDrag/>
+        <DragPayloadLine/>
         <FromTheKeyboard/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>

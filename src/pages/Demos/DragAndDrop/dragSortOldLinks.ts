@@ -7,7 +7,7 @@ import {retiring} from '../retiring';
 import type {Mover} from '../movers';
 import {dragSortBook} from './dragSortBook';
 import {draggableItemHeadingId} from './draggableItemHeading';
-import {MakingRoom, makingRoomSetting} from './parts/making-room';
+import {ReorderTiming, reorderTimingSetting} from './parts/reorderTiming';
 import {ChangesPlace, changesPlaceSetting} from './parts/sliding-the-neighbors';
 import {LeftBehind, leftBehindSetting} from './parts/the-item-left-behind';
 
@@ -31,7 +31,7 @@ const atTheTop = (pathname: string): Path => ({pathname, search: '', hash: ''});
 
 const partsThatTookThem = new Map<string, string>([
   ['#native-keyboard-story', dragSortBook.theSameMovesFromTheKeyboard.address],
-  ['#step-held-in-state', dragSortBook.makingRoom.address]
+  ['#step-held-in-state', dragSortBook.reorderTiming.address]
 ]);
 
 const placesAtTheTop = [
@@ -51,21 +51,21 @@ const jumpingThere: Path = {
   hash: ''
 };
 
-const onTheDrop: MakingRoom = 'drop';
+const onTheDrop: ReorderTiming = 'drop';
 
 const staticWasChosen = (decoded: DecodedChoices): boolean => decoded[motionKey] === staticMotion;
 
-const makingRoomOnTheDrop = (decoded: DecodedChoices): Path => ({
-  pathname: dragSortBook.makingRoom.address,
+const reorderingOnTheDrop = (decoded: DecodedChoices): Path => ({
+  pathname: dragSortBook.reorderTiming.address,
   search: addressQuery.fromChoices({
-    [makingRoomSetting.key]: onTheDrop,
+    [reorderTimingSetting.key]: onTheDrop,
     [changesPlaceSetting.key]: staticWasChosen(decoded) ? jumps : undefined
   }),
   hash: ''
 });
 
-const makingRoomIfLazy = (decoded: DecodedChoices): Maybe<Path> =>
-  decoded[key] === lazy ? some(makingRoomOnTheDrop(decoded)) : nothing();
+const reorderingOnTheDropIfLazy = (decoded: DecodedChoices): Maybe<Path> =>
+  decoded[key] === lazy ? some(reorderingOnTheDrop(decoded)) : nothing();
 
 const jumpingThereIfStatic = (decoded: DecodedChoices): Maybe<Path> =>
   staticWasChosen(decoded) ? some(jumpingThere) : nothing();
@@ -84,7 +84,7 @@ const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.ge
 const namesAPlaceStillHere = (hash: string): boolean => hash === `#${draggableItemHeadingId}`;
 
 const whereTheDialsLead = (decoded: DecodedChoices): Maybe<Path> =>
-  makingRoomIfLazy(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => itemLeftBehindAsSaved(decoded));
+  reorderingOnTheDropIfLazy(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => itemLeftBehindAsSaved(decoded));
 
 const keptByTheDialsThere = (part: Path, decoded: DecodedChoices): Path =>
   whereTheDialsLead(decoded).map(byTheDials => byTheDials.pathname === part.pathname ? byTheDials : part).orElse(part);

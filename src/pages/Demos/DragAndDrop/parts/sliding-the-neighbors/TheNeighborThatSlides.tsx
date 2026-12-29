@@ -5,12 +5,12 @@ import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
-import {MakingRoom, makingRoomChoices, useMakingRoom} from '../making-room';
+import {ReorderTiming, reorderTimingChoices, useReorderTiming} from '../reorderTiming';
 import {Told} from '../told';
 import {ChangesPlace, changesPlaceSetting} from './changesPlaceSetting';
 import {FromTheKeyboard} from '../FromTheKeyboard';
 
-const behaviors: Record<MakingRoom, Record<ChangesPlace, ThreeItemsBehavior>> = {
+const behaviors: Record<ReorderTiming, Record<ChangesPlace, ThreeItemsBehavior>> = {
   hover: {
     jumps: 'makes room as we hover, the crossed neighbor jumping',
     slides: 'makes room as we hover, the crossed neighbor sliding'
@@ -26,7 +26,7 @@ const sameAsBefore = 'The order changes and the list is redrawn. Nothing compete
 
 const changesPlaceWords: Record<ChangesPlace, string> = {jumps: 'jumps there', slides: 'slides there'};
 
-const told: Record<MakingRoom, Record<ChangesPlace, Pick<Told, 'verdict' | 'how'>>> = {
+const told: Record<ReorderTiming, Record<ChangesPlace, Pick<Told, 'verdict' | 'how'>>> = {
   drop: {
     jumps: {verdict: 'Drop an item on another: the new order is there on the next frame.', how: sameAsBefore},
     slides: {
@@ -88,7 +88,7 @@ const styles: Record<ChangesPlace, Line[]> = {
   ]
 };
 
-const scripts: Record<MakingRoom, Record<ChangesPlace, Line[]>> = {
+const scripts: Record<ReorderTiming, Record<ChangesPlace, Line[]>> = {
   drop: {
     jumps: [lines.plain('move(lifted, item.textContent);')],
     slides: [
@@ -143,7 +143,7 @@ const theCodeBehind: string[] =
 
 export const TheNeighborThatSlides: FC = () => {
   const {step: howItMoves, choose} = useChangesPlace();
-  const {step: room, choose: chooseRoom} = useMakingRoom();
+  const {step: room, choose: chooseRoom} = useReorderTiming();
   const {verdict, how} = told[room][howItMoves];
 
   return <Exhibit name="The neighbor that slides">
@@ -159,7 +159,7 @@ export const TheNeighborThatSlides: FC = () => {
         items.</p>
       <fieldset className="choice">
         <legend className="drawn-legend">The list makes room</legend>
-        <PillGlider name="makes-room" choices={makingRoomChoices} chosen={room}
+        <PillGlider name="makes-room" choices={reorderTimingChoices} chosen={room}
           onChosen={chooseRoom}/>
       </fieldset>
       <fieldset className="choice">
