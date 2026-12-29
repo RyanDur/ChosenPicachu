@@ -2,7 +2,8 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer, u
 import {has, maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {game, scoreSheet, SoFar, Square} from '../model';
-import {clockInTheAddress, useClockChosen} from '../clock';
+import {clockInTheAddress} from '../clockInTheAddress';
+import {useClockChosen} from '../useClockChosen';
 import {useKeptGames} from '../keptGames';
 import {usePlayer} from '../lichess';
 import {chessPlaces} from '../chessPlaces';

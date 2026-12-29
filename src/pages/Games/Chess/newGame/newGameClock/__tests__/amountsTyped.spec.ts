@@ -1,4 +1,4 @@
-import {ClockChoices} from '../../../clock';
+import {ClockChoices} from '../../../clockInTheAddress';
 import {amountsTyped} from '../amountsTyped';
 
 const shownAt = (time: number): ClockChoices =>
