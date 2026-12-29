@@ -6,7 +6,7 @@ import {designHeading, stations, storiesHeading} from '@pages/Demos/headings';
 import {retiring} from '../retiring';
 import type {Mover} from '../movers';
 import {dragSortBook} from './dragSortBook';
-import {draggableItemHeadingId} from './draggableItemHeading';
+import {draggableItemHeadingId} from './draggableItemHeadingId';
 import {ReorderTiming, reorderTimingSetting} from './parts/reorderTiming';
 import {ReorderAnimation, reorderAnimationSetting} from './parts/reorderAnimation';
 import {DragSourceFading, dragSourceSetting} from './parts/dragSource';
