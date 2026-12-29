@@ -2,7 +2,7 @@ import tableCss from '@components/DragSortableTable/Table.css?frame';
 import headerCss from '@components/DragSortableTable/Header.css?frame';
 import sortableCss from '@components/DragSortableTable/sortable.css?frame';
 import motionCss from '@components/DragSortableTable/motion.css?frame';
-import {Sheet} from '../cascade';
+import {Sheet} from './cascade';
 
 export const movableTableSheets: readonly Sheet[] = [
   {name: 'Table.css', css: tableCss},

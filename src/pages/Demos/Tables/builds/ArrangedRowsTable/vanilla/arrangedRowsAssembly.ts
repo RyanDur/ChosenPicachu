@@ -4,7 +4,7 @@ import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import arrangedRowsJs from './arrangedRows.main.ts?frame';
 import arrangedRowsHtml from './arranged-rows-table.html?raw';
-import {Sheet, siteSheets} from '../../../../cascade';
+import {Sheet, siteSheets} from '../../../cascade';
 import {frameScaffold} from '../../../frame';
 import {movableTableSheets} from '../../../movableTableSheets';
 import {arrangedRowsFrame} from './arrangedRowsFrame';
