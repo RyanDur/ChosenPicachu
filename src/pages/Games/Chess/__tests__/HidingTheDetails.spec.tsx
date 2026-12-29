@@ -3,11 +3,11 @@ import {Paths} from '@navigation';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {movesCardFold} from '../Chess/__test_support/movesCardFold';
-import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
-import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
+import {chessGame} from '../ChessGame/__test_support/chessGame';
+import {chessDashboard} from '../__test_support/chessDashboard';
+import {movesCardFold} from '../__test_support/movesCardFold';
+import {chessReplay} from '../ChessGame/MovesCard/__test_support/chessReplay';
+import {openWithStorageBlocked} from '../__test_support/openWithStorageBlocked';
 
 const open = (query: string, page = freshBrowser().tab()): void => {
   render(<TestApp at={`${Paths.games}${query}`} page={page}/>);
@@ -25,13 +25,13 @@ describe('hiding the details of a chess game', () => {
 
     await movesCardFold.tabsOnFromHiding();
 
-    expect(await chessBoard.square('e2')).toHaveFocus();
+    expect(await chessGame.square('e2')).toHaveFocus();
   });
 
   test('should say the button controls what holds the Moves card', async () => {
     open('?games-board=new');
 
-    expect(await movesCardFold.panelControlled()).toContainElement(await chessBoard.movesCard());
+    expect(await movesCardFold.panelControlled()).toContainElement(await chessGame.movesCard());
   });
 
   test('should offer to show the details, with the focus still there, once they are hidden', async () => {
@@ -52,14 +52,14 @@ describe('hiding the details of a chess game', () => {
 
   test('should close an open Game menu when they are hidden from the keyboard', async () => {
     open('?games-board=new');
-    await chessBoard.opensTheMenu();
-    expect(chessBoard.menuChoiceOnShow('Agree a draw')).toBeVisible();
+    await chessGame.opensTheMenu();
+    expect(chessGame.menuChoiceOnShow('Agree a draw')).toBeVisible();
 
     await movesCardFold.hidesByKeyboard();
     await movesCardFold.showsByKeyboard();
 
     expect(await movesCardFold.hideButton()).toBeVisible();
-    expect(chessBoard.menuChoiceOnShowIfAny('Agree a draw')).toBeNull();
+    expect(chessGame.menuChoiceOnShowIfAny('Agree a draw')).toBeNull();
   });
 
   test('should write the choice to the address', async () => {
@@ -78,33 +78,33 @@ describe('hiding the details of a chess game', () => {
 
   test('should keep a piece picked up when the details are hidden before the first move', async () => {
     open('?games-board=new');
-    await chessBoard.press('e2');
+    await chessGame.press('e2');
 
     await movesCardFold.hides();
 
-    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn, picked up');
+    expect(await chessGame.nameOf('e2')).toBe('e2, white pawn, picked up');
   });
 
   test('should play on in a game the browser does not keep when the details are hidden', async () => {
     openWithStorageBlocked(Paths.games);
     await chessDashboard.starts();
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
 
     await movesCardFold.hides();
 
-    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
   });
 
   test('should leave a game the browser does not keep on the board when Back shows the details again', async () => {
     openWithStorageBlocked(Paths.games);
     await chessDashboard.starts();
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
     await movesCardFold.hides();
 
     await appAddress.back();
 
     expect(await movesCardFold.hideButton()).toBeVisible();
-    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
   });
 
   test('should keep the move the board went back to when the details are hidden at once', async () => {
@@ -139,85 +139,85 @@ describe('the result of a game whose details are hidden', () => {
   test('should stand beside the side that gave checkmate', async () => {
     open('?games-board=new&games-details=hidden');
 
-    await chessBoard.givesMateAsBlack();
+    await chessGame.givesMateAsBlack();
 
-    expect(await chessBoard.sidesRead()).toEqual(['White', 'Black wins']);
+    expect(await chessGame.sidesRead()).toEqual(['White', 'Black wins']);
   });
 
   test('should stand beside the side that did not resign', async () => {
     open('?games-board=new');
-    await chessBoard.whitePlays();
-    await chessBoard.chooseFromTheMenu('Black resigns');
+    await chessGame.whitePlays();
+    await chessGame.chooseFromTheMenu('Black resigns');
 
     await movesCardFold.hides();
 
-    expect(await chessBoard.sidesRead()).toEqual(['White wins', 'Black']);
+    expect(await chessGame.sidesRead()).toEqual(['White wins', 'Black']);
   });
 
   test('should stand beside both sides after a draw the players agreed', async () => {
     open('?games-board=new');
-    await chessBoard.chooseFromTheMenu('Agree a draw');
+    await chessGame.chooseFromTheMenu('Agree a draw');
 
     await movesCardFold.hides();
 
-    expect(await chessBoard.sidesRead()).toEqual(['White draw', 'Black draw']);
+    expect(await chessGame.sidesRead()).toEqual(['White draw', 'Black draw']);
   });
 
   test('should stand beside both sides after a draw a player claimed', async () => {
     open('?games-board=new');
-    await chessBoard.bringThePositionUpThreeTimes();
-    await chessBoard.chooseFromTheMenu('Claim a draw');
+    await chessGame.bringThePositionUpThreeTimes();
+    await chessGame.chooseFromTheMenu('Claim a draw');
 
     await movesCardFold.hides();
 
-    expect(await chessBoard.sidesRead()).toEqual(['White draw', 'Black draw']);
+    expect(await chessGame.sidesRead()).toEqual(['White draw', 'Black draw']);
   });
 
   test('should stand beside both sides after a draw the board brought', async () => {
     chessReplay.opensOneMoveBeforeTheFifthTime('&games-details=hidden');
 
-    await chessBoard.pressInTurn('f6', 'g8');
+    await chessGame.pressInTurn('f6', 'g8');
 
-    expect(await chessBoard.sidesRead()).toEqual(['White draw', 'Black draw']);
+    expect(await chessGame.sidesRead()).toEqual(['White draw', 'Black draw']);
   });
 
   test('should leave the names alone while the card says it', async () => {
     open('?games-board=new');
 
-    await chessBoard.chooseFromTheMenu('Agree a draw');
+    await chessGame.chooseFromTheMenu('Agree a draw');
 
-    expect(await chessBoard.sidesRead()).toEqual(['White', 'Black']);
+    expect(await chessGame.sidesRead()).toEqual(['White', 'Black']);
   });
 
   test('should leave the names once the details are shown again', async () => {
     open('?games-board=new&games-details=hidden');
-    await chessBoard.givesMateAsBlack();
+    await chessGame.givesMateAsBlack();
 
     await movesCardFold.shows();
 
-    expect(await chessBoard.sidesRead()).toEqual(['White', 'Black']);
+    expect(await chessGame.sidesRead()).toEqual(['White', 'Black']);
   });
 
   test('should stand while the board shows an earlier move', async () => {
     chessReplay.opensFinished('&games-move=1&games-details=hidden');
 
-    expect(await chessBoard.sidesRead()).toEqual(['White', 'Black wins']);
+    expect(await chessGame.sidesRead()).toEqual(['White', 'Black wins']);
   });
 
   test('should not be there while the game goes on', async () => {
     open('?games-board=new&games-details=hidden');
 
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
 
-    expect(await chessBoard.sidesRead()).toEqual(['White', 'Black to move']);
+    expect(await chessGame.sidesRead()).toEqual(['White', 'Black to move']);
   });
 
   test('should be told to a screen reader with the move that ended the game', async () => {
     open('?games-board=new&games-details=hidden');
 
-    await chessBoard.givesMateAsBlack();
+    await chessGame.givesMateAsBlack();
 
-    expect(await chessBoard.heard()).toBe('Black queen, d8 to h4. Checkmate. Black wins.');
+    expect(await chessGame.heard()).toBe('Black queen, d8 to h4. Checkmate. Black wins.');
   });
 });
 
@@ -228,20 +228,20 @@ describe('what the Moves card says, while the details are hidden', () => {
   test('should say how to reach the menu a draw is claimed from', async () => {
     open('?games-board=new&games-details=hidden');
 
-    await chessBoard.bringThePositionUpThreeTimes();
+    await chessGame.bringThePositionUpThreeTimes();
 
-    expect(await chessBoard.saidUnderTheBoard()).toEqual([`${claim} Show the details to reach it.`]);
+    expect(await chessGame.saidUnderTheBoard()).toEqual([`${claim} Show the details to reach it.`]);
   });
 
   test('should tell a screen reader of the claim before the words about keeping, when one move brings both', async () => {
     const browser = freshBrowser();
     open('?games-board=new&games-details=hidden', browser.tab());
-    await chessBoard.pressInTurn('g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1');
+    await chessGame.pressInTurn('g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1');
     browser.fillsUp();
 
-    await chessBoard.pressInTurn('f6', 'g8');
+    await chessGame.pressInTurn('f6', 'g8');
 
-    expect(await chessBoard.heard()).toBe(
+    expect(await chessGame.heard()).toBe(
       `Black knight, f6 to g8. White to move. ${claim} ` +
       'This browser has no more room, so moves from here on are not kept. You can play on.'
     );
@@ -249,70 +249,70 @@ describe('what the Moves card says, while the details are hidden', () => {
 
   test('should leave what a screen reader heard as it was when the details are hidden after the claim', async () => {
     open('?games-board=new');
-    await chessBoard.bringThePositionUpThreeTimes();
+    await chessGame.bringThePositionUpThreeTimes();
 
     await movesCardFold.hides();
 
-    expect(await chessBoard.heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
+    expect(await chessGame.heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
   });
 
   test('should leave what a screen reader heard as it was when the details are shown after the claim', async () => {
     open('?games-board=new&games-details=hidden');
-    await chessBoard.bringThePositionUpThreeTimes();
+    await chessGame.bringThePositionUpThreeTimes();
 
     await movesCardFold.shows();
 
-    expect(await chessBoard.heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
+    expect(await chessGame.heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
   });
 
   test('should say how to reach the menu under the board once the details are hidden after the claim', async () => {
     open('?games-board=new');
-    await chessBoard.bringThePositionUpThreeTimes();
+    await chessGame.bringThePositionUpThreeTimes();
 
     await movesCardFold.hides();
 
-    expect(await chessBoard.saidUnderTheBoard()).toEqual([`${claim} Show the details to reach it.`]);
+    expect(await chessGame.saidUnderTheBoard()).toEqual([`${claim} Show the details to reach it.`]);
   });
 
   test('should stop saying it under the board once the details are shown after the claim', async () => {
     open('?games-board=new&games-details=hidden');
-    await chessBoard.bringThePositionUpThreeTimes();
+    await chessGame.bringThePositionUpThreeTimes();
 
     await movesCardFold.shows();
 
-    expect(await chessBoard.saidUnderTheBoard()).toEqual([claim]);
+    expect(await chessGame.saidUnderTheBoard()).toEqual([claim]);
   });
 
   test('should leave out how to reach the menu while the details are shown', async () => {
     open('?games-board=new');
 
-    await chessBoard.bringThePositionUpThreeTimes();
+    await chessGame.bringThePositionUpThreeTimes();
 
-    expect(await chessBoard.saidUnderTheBoard()).toEqual([claim]);
-    expect(await chessBoard.heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
+    expect(await chessGame.saidUnderTheBoard()).toEqual([claim]);
+    expect(await chessGame.heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
   });
 
   test('should say under the board that the browser does not keep the game', async () => {
     openWithStorageBlocked(`${Paths.games}?games-board=new&games-details=hidden`);
 
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
 
-    expect(await chessBoard.saidUnderTheBoard()).toEqual([gone, '']);
+    expect(await chessGame.saidUnderTheBoard()).toEqual([gone, '']);
   });
 
   test('should say both that the game is not kept and that a draw can be claimed', async () => {
     openWithStorageBlocked(`${Paths.games}?games-board=new&games-details=hidden`);
 
-    await chessBoard.bringThePositionUpThreeTimes();
+    await chessGame.bringThePositionUpThreeTimes();
 
-    expect(await chessBoard.saidUnderTheBoard()).toEqual([gone, `${claim} Show the details to reach it.`]);
+    expect(await chessGame.saidUnderTheBoard()).toEqual([gone, `${claim} Show the details to reach it.`]);
   });
 
   test('should leave the words about keeping to the card while the details are shown', async () => {
     openWithStorageBlocked();
 
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
 
-    expect(await chessBoard.saidUnderTheBoard()).toEqual(['']);
+    expect(await chessGame.saidUnderTheBoard()).toEqual(['']);
   });
 });

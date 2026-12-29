@@ -3,7 +3,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {heldClock} from '@__test_support/heldClock';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {clockMenu} from '../Chess/newGame/ClockChoice/__test_support/clockMenu';
 import {friendsTab} from '../Chess/friends/__test_support/friendsTab';
@@ -12,7 +12,7 @@ import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {lichessChallenge} from '../Chess/lichess/__test_support/lichessChallenge';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {lichessSearch} from '../Chess/lichess/__test_support/lichessSearch';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
 import {keptGames} from '../Chess/keptGames';
 
 const lichess = environment.lichessDomain;
@@ -723,7 +723,7 @@ describe('a challenge that waits for a friend', () => {
 
     await chessDashboard.continuesTheFirst();
 
-    await chessBoard.gameFound();
+    await chessGame.gameFound();
     await waitFor(() => expect(body.isLetGo()).toBe(true));
   });
 });

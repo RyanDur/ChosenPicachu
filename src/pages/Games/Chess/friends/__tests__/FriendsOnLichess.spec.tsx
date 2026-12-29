@@ -7,14 +7,14 @@ import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {banners} from '@banners/__test_support/banners';
-import {Room} from '../route';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {friendsTab} from '../Chess/friends/__test_support/friendsTab';
-import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
-import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {listedGames} from '../Chess/lichess/__test_support/listedGames';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {Room} from '../../../route';
+import {chessGame} from '../../ChessGame/__test_support/chessGame';
+import {chessDashboard} from '../../__test_support/chessDashboard';
+import {friendsTab} from '../__test_support/friendsTab';
+import {followedPlayers} from '../../lichess/__test_support/followedPlayers';
+import {lichessGame} from '../../lichess/__test_support/lichessGame';
+import {listedGames} from '../../lichess/__test_support/listedGames';
+import {signIn} from '../../lichess/seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
 
@@ -676,14 +676,14 @@ describe('leaving the players someone follows before Lichess has answered', () =
     const moves = lichessGame.movesAt(lichess);
     signIn.gamesAfter(Paths.home, `${Paths.games}?games-board=Xe0KZgVJ#chess-game`, browserOf(both));
     (await streams.live()).sends(lichessGame.full(''));
-    await chessBoard.followFromTheMenu('Back to the dashboard');
+    await chessGame.followFromTheMenu('Back to the dashboard');
     await friendsTab.opens('Friends');
     const list = await held.next(3);
 
     await appAddress.back();
     await appAddress.back();
     (await streams.opens(2)).sends(lichessGame.full(''));
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
 
     expect(await moves.sentInAll(1)).toEqual(['e2e4']);
     expect(list.isDropped()).toBe(true);

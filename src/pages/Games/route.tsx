@@ -3,7 +3,7 @@ import {Header, PageError} from '@page';
 import {gamesListing} from './gamesListing';
 import {PlayerContext} from './Chess/lichess';
 import {PlayerSeat} from './Chess/lichess/seat';
-import {GamesPage} from './GamesPage';
+import {ChessClub} from './Chess';
 import './GamesRoom.css';
 
 export const ErrorBoundary: FC = () => <>
@@ -13,5 +13,5 @@ export const ErrorBoundary: FC = () => <>
 
 export const Room: FC = () => <PlayerContext>
   <Header pageName="Games" listed={gamesListing}><PlayerSeat/></Header>
-  <main className="app-main games-room in-view"><GamesPage/></main>
+  <main className="app-main games-room in-view"><ChessClub/></main>
 </PlayerContext>;

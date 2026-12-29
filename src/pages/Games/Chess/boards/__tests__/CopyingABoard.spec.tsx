@@ -1,13 +1,13 @@
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
-import {boardCopy} from '../Chess/boards/__test_support/boardCopy';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {newGame} from '../Chess/newGame/__test_support/newGame';
-import {removalQuestion} from '../Chess/boards/RemovalQuestion/__test_support/removalQuestion';
-import {listedGames} from '../Chess/lichess/__test_support/listedGames';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
-import {KeptGame, keptGames} from '../Chess/keptGames';
+import {boardCopy} from '../__test_support/boardCopy';
+import {chessDashboard} from '../../__test_support/chessDashboard';
+import {newGame} from '../../newGame/__test_support/newGame';
+import {removalQuestion} from '../RemovalQuestion/__test_support/removalQuestion';
+import {listedGames} from '../../lichess/__test_support/listedGames';
+import {signIn} from '../../lichess/seat/__test_support/signIn';
+import {KeptGame, keptGames} from '../../keptGames';
 
 const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 

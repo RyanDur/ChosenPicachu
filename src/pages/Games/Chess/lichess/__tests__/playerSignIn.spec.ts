@@ -8,7 +8,7 @@ import {lichessGame} from '../__test_support/lichessGame';
 import {followedPlayers} from '../__test_support/followedPlayers';
 import {lichessChallenge} from '../__test_support/lichessChallenge';
 import {sentChallenges} from '../__test_support/sentChallenges';
-import {signIn as seat} from '../__test_support/signIn';
+import {signIn as seat} from '../seat/__test_support/signIn';
 import type {ChallengeNews} from '../challenge';
 import {GameNews} from '../followedGame';
 import {ChallengesHeard, PlayerSignIn, playerSignIn} from '../playerSignIn';

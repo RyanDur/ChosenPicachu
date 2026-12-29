@@ -1,11 +1,11 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {FreshBrowser} from '@__test_support/freshBrowser';
-import {newGame} from '../Chess/newGame/__test_support/newGame';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {keptGames} from '../Chess/keptGames';
-import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {newGame} from '../__test_support/newGame';
+import {chessGame} from '../../ChessGame/__test_support/chessGame';
+import {keptGames} from '../../keptGames';
+import {followedPlayers} from '../../lichess/__test_support/followedPlayers';
+import {signIn} from '../../lichess/seat/__test_support/signIn';
 
 const onePlayer = `${Paths.games}?games-players=1`;
 
@@ -172,7 +172,7 @@ describe('starting a game against the computer', () => {
     await newGame.starts();
     await waitFor(() => expect(signIn.address()).toContain('games-board=Xe0KZgVJ'));
 
-    await chessBoard.followFromTheMenu('Back to the dashboard');
+    await chessGame.followFromTheMenu('Back to the dashboard');
     await newGame.forOnePlayer();
 
     expect(await newGame.says('The game is kept in this browser and on Lichess.')).toBeVisible();
@@ -194,7 +194,7 @@ describe('starting a game against the computer', () => {
 
     await newGame.starts();
 
-    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
+    expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
   });
 
   test('should keep the game as the player’s own, with its level and its color', async () => {

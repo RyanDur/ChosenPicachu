@@ -4,15 +4,15 @@ import {environment} from '@transport';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {TestApp} from '@__test_support/TestApp';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {openAKeptGame} from '../Chess/__test_support/openAKeptGame';
-import {TimeLeft} from '../Chess/clock';
-import {KeptGame, keptGames} from '../Chess/keptGames';
-import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {uciMoves} from '../Chess/lichess/uciMoves';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
-import {Move} from '../Chess/model';
+import {chessGame} from '../../__test_support/chessGame';
+import {chessDashboard} from '../../../__test_support/chessDashboard';
+import {openAKeptGame} from '../../../__test_support/openAKeptGame';
+import {TimeLeft} from '../../../clock';
+import {KeptGame, keptGames} from '../../../keptGames';
+import {lichessGame} from '../../../lichess/__test_support/lichessGame';
+import {uciMoves} from '../../../lichess/uciMoves';
+import {signIn} from '../../../lichess/seat/__test_support/signIn';
+import {Move} from '../../../model';
 
 const bothMovedOnce: readonly Move[] = [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}];
 
@@ -35,88 +35,88 @@ describe('the clocks beside the names', () => {
 
   test('should count down for the side to move', async () => {
     openAKeptGame(tenMinutes);
-    expect(await chessBoard.clock('White’s clock')).toHaveTextContent('10:00');
+    expect(await chessGame.clock('White’s clock')).toHaveTextContent('10:00');
 
     await heldClock.moves(5 * aSecond);
 
-    expect(await chessBoard.clock('White’s clock')).toHaveTextContent(/^09:5\d$/);
+    expect(await chessGame.clock('White’s clock')).toHaveTextContent(/^09:5\d$/);
   });
 
   test('should hold still for the side that waits', async () => {
     openAKeptGame(tenMinutes);
-    await chessBoard.found();
+    await chessGame.found();
 
     await heldClock.moves(5 * aSecond);
 
-    expect(await chessBoard.clock('Black’s clock')).toHaveTextContent('10:00');
+    expect(await chessGame.clock('Black’s clock')).toHaveTextContent('10:00');
   });
 
   test('should wait until both sides have moved', async () => {
     openAKeptGame({...tenMinutes, moves: [{from: 'e2', to: 'e4'}]});
-    await chessBoard.found();
+    await chessGame.found();
 
     await heldClock.moves(5 * aSecond);
 
-    expect(await chessBoard.clock('Black’s clock')).toHaveTextContent('10:00');
+    expect(await chessGame.clock('Black’s clock')).toHaveTextContent('10:00');
   });
 
   test('should say the days for a move, which do not count down', async () => {
     openAKeptGame({...tenMinutes, clock: {type: 'eachMove', days: 2}});
 
-    expect(await chessBoard.clock('White’s clock')).toHaveTextContent('2 days');
+    expect(await chessGame.clock('White’s clock')).toHaveTextContent('2 days');
   });
 
   test('should not be there in a game without one', async () => {
     openAKeptGame({...tenMinutes, clock: undefined});
-    await chessBoard.found();
+    await chessGame.found();
 
-    expect(chessBoard.clocksIfAny()).toHaveLength(0);
+    expect(chessGame.clocksIfAny()).toHaveLength(0);
   });
 
   test('should end the game for the side that runs out', async () => {
     openAKeptGame({
       ...tenMinutes, moves: [...bothMovedOnce, {from: 'g1', to: 'f3'}], timeLeft: {white: 60_000, black: aSecond}
     });
-    await chessBoard.found();
+    await chessGame.found();
 
     await heldClock.moves(2 * aSecond);
 
-    expect(await chessBoard.resultSaid('Black ran out of time. White wins.')).toBeVisible();
+    expect(await chessGame.resultSaid('Black ran out of time. White wins.')).toBeVisible();
   });
 
   test('should let no piece be picked up once the time has run out', async () => {
     openAKeptGame({...tenMinutes, timeLeft: {white: aSecond, black: 60_000}});
-    await chessBoard.found();
+    await chessGame.found();
     await heldClock.moves(2 * aSecond);
 
-    await chessBoard.press('g1');
+    await chessGame.press('g1');
 
-    expect(await chessBoard.nameOf('g1')).toBe('g1, white knight');
+    expect(await chessGame.nameOf('g1')).toBe('g1, white knight');
   });
 
   test('should end the game as a draw when the other side has only a king', async () => {
     openAKeptGame({...tenMinutes, moves: blackHasOnlyAKing, timeLeft: {white: aSecond, black: 60_000}});
-    await chessBoard.found();
+    await chessGame.found();
 
     await heldClock.moves(2 * aSecond);
 
-    expect(await chessBoard.resultSaid(
+    expect(await chessGame.resultSaid(
       'White ran out of time, and Black cannot give checkmate. The game is a draw.')).toBeVisible();
   });
 
   test('should show the time that was left when the game is opened again', async () => {
     openAKeptGame({...tenMinutes, timeLeft: {white: 60_000, black: 42_000}});
 
-    expect(await chessBoard.clock('Black’s clock')).toHaveTextContent('00:42');
+    expect(await chessGame.clock('Black’s clock')).toHaveTextContent('00:42');
   });
 
   test('should keep the time left when the players go back to the dashboard', async () => {
     const page = freshBrowser().tab();
     openAKeptGame(tenMinutes, page);
-    await chessBoard.found();
+    await chessGame.found();
     await heldClock.moves(5 * aSecond);
 
-    await chessBoard.followFromTheMenu('Back to the dashboard');
+    await chessGame.followFromTheMenu('Back to the dashboard');
 
     await waitFor(() => expect(keptGames.readFrom(page).map(({games}) => games[0].timeLeft?.white).orElse(0))
       .toBeLessThan(596_000));
@@ -126,14 +126,14 @@ describe('the clocks beside the names', () => {
     const browser = freshBrowser();
     const otherTab = browser.tab();
     openAKeptGame({...tenMinutes, timeLeft: {white: 3 * aSecond, black: 60_000}}, browser.tab());
-    await chessBoard.found();
+    await chessGame.found();
     heldClock.passesBeforeAnyTimer(5 * aSecond);
 
     keptGames.writeTo(otherTab, {
       ...tenMinutes, moves: [...bothMovedOnce, {from: 'g1', to: 'f3'}], timeLeft: {white: 30_000, black: 60_000}
     });
 
-    await waitFor(async () => expect(await chessBoard.clock('White’s clock')).toHaveTextContent('00:30'));
+    await waitFor(async () => expect(await chessGame.clock('White’s clock')).toHaveTextContent('00:30'));
     expect(keptGames.readFrom(otherTab).map(({games}) => games[0].ending).orElse(undefined)).toBeUndefined();
   });
 
@@ -141,7 +141,7 @@ describe('the clocks beside the names', () => {
     const browser = freshBrowser();
     const page = browser.tab();
     openAKeptGame(tenMinutes, page);
-    await chessBoard.found();
+    await chessGame.found();
 
     keptGames.removeFrom(browser.tab(), tenMinutes.id);
 
@@ -190,7 +190,7 @@ describe('the clocks of a game against the computer', () => {
   test('should show the time Lichess sends', async () => {
     await lichessSends({white: 500_000, black: 42_000});
 
-    await waitFor(async () => expect(await chessBoard.clock('Computer’s clock')).toHaveTextContent('00:42'));
+    await waitFor(async () => expect(await chessGame.clock('Computer’s clock')).toHaveTextContent('00:42'));
   });
 
   test('should be the computer’s time on the dashboard while it is the computer’s move', async () => {
@@ -204,11 +204,11 @@ describe('the clocks of a game against the computer', () => {
 
   test('should wait for Lichess to end the game when the player has no time left', async () => {
     await lichessSends({white: aSecond, black: 42_000});
-    await waitFor(async () => expect(await chessBoard.clock('Computer’s clock')).toHaveTextContent('00:42'));
+    await waitFor(async () => expect(await chessGame.clock('Computer’s clock')).toHaveTextContent('00:42'));
 
     await heldClock.moves(3 * aSecond);
 
-    expect(await chessBoard.clock('Your clock')).toHaveTextContent('00:00');
-    expect(await chessBoard.heard()).toBe('Your move.');
+    expect(await chessGame.clock('Your clock')).toHaveTextContent('00:00');
+    expect(await chessGame.heard()).toBe('Your move.');
   });
 });

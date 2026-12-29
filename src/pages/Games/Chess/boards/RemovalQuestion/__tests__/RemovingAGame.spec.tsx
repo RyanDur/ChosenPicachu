@@ -4,13 +4,13 @@ import {environment} from '@transport';
 import {FreshBrowser, freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {storageRefused} from '@__test_support/storageRefused';
 import {TestApp} from '@__test_support/TestApp';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
-import {newGame} from '../Chess/newGame/__test_support/newGame';
-import {removalQuestion} from '../Chess/boards/RemovalQuestion/__test_support/removalQuestion';
-import {listedGames} from '../Chess/lichess/__test_support/listedGames';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
-import {KeptGame, keptGames} from '../Chess/keptGames';
+import {chessDashboard} from '../../../__test_support/chessDashboard';
+import {chessReplay} from '../../../ChessGame/MovesCard/__test_support/chessReplay';
+import {newGame} from '../../../newGame/__test_support/newGame';
+import {removalQuestion} from '../__test_support/removalQuestion';
+import {listedGames} from '../../../lichess/__test_support/listedGames';
+import {signIn} from '../../../lichess/seat/__test_support/signIn';
+import {KeptGame, keptGames} from '../../../keptGames';
 
 const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 

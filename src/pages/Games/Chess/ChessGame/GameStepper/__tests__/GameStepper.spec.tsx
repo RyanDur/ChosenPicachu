@@ -1,6 +1,6 @@
-import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
-import {gameStepper} from '../Chess/ChessGame/GameStepper/__test_support/gameStepper';
+import {chessGame} from '../../__test_support/chessGame';
+import {chessReplay} from '../../MovesCard/__test_support/chessReplay';
+import {gameStepper} from '../__test_support/gameStepper';
 
 describe('the steps under the board', () => {
   test('should be the four arrows and then play', async () => {
@@ -30,7 +30,7 @@ describe('the steps under the board', () => {
   test('should wait until the game is over', async () => {
     chessReplay.opensUnfinished();
 
-    await chessBoard.found();
+    await chessGame.found();
 
     expect(gameStepper.ifAny()).toBeNull();
   });

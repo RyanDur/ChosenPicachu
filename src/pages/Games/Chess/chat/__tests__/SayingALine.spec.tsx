@@ -4,11 +4,11 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {gameChat} from '../Chess/chat/__test_support/gameChat';
-import {lichessChat} from '../Chess/lichess/__test_support/lichessChat';
-import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {chessGame} from '../../ChessGame/__test_support/chessGame';
+import {gameChat} from '../__test_support/gameChat';
+import {lichessChat} from '../../lichess/__test_support/lichessChat';
+import {lichessGame} from '../../lichess/__test_support/lichessGame';
+import {signIn} from '../../lichess/seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
 
@@ -35,7 +35,7 @@ const opensBeforeTheChatIsRead = async () => {
   const {page} = signIn.gamesAt(board, signIn.asItIs, browser);
   const stream = await streams.live();
   stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
-  await chessBoard.gameFound();
+  await chessGame.gameFound();
   return {browser, chat, lines, moves, page, stream, streams};
 };
 
@@ -59,8 +59,8 @@ const holdsTheClock = (): void => {
 };
 
 const makesTheMoveThatWaitsForTheAnswer = async (): Promise<void> => {
-  await chessBoard.press('e2');
-  await chessBoard.press('e4');
+  await chessGame.press('e2');
+  await chessGame.press('e4');
 };
 
 const isSaidOkTo = async (words: string) => {
@@ -212,7 +212,7 @@ describe('a line sent while Lichess is asked for the earlier ones', () => {
 
   test('should empty the field when a move has it go out first, before Lichess has answered', async () => {
     const {chat, lines, stream} = await sendsGg();
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
     await lines.takes();
     expect(chat.tokens).toHaveLength(1);
 
@@ -268,7 +268,7 @@ describe('how long Lichess is given to answer for the earlier lines', () => {
   };
 
   const aMoveStopsTheAsking = async ({chat, moves}: Awaited<ReturnType<typeof opensOnAHeldClock>>): Promise<void> => {
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
     await moves.sentInAll(1);
     await moves.takes();
     await waitFor(() => expect(chat.tokens).toHaveLength(2));
@@ -368,7 +368,7 @@ describe('a line that does not arrive', () => {
     holdsTheClock();
     const {stream} = await isSaidOkTo('good luck');
     stream.breaks();
-    await chessBoard.resultSaid(behind);
+    await chessGame.resultSaid(behind);
 
     await heldClock.moves(6 * aSecond);
 
@@ -550,12 +550,12 @@ describe('the field when the game ends', () => {
   test('should leave a player who had gone on to the board where they are', async () => {
     const {stream} = await opensTheChat();
     await gameChat.types('good g');
-    await chessBoard.press('e2');
+    await chessGame.press('e2');
 
     ends(stream);
 
     await fieldGoes();
-    expect(await chessBoard.square('e2')).toHaveFocus();
+    expect(await chessGame.square('e2')).toHaveFocus();
   });
 
   test('should leave a player who had gone on to read the chat where they are', async () => {

@@ -2,10 +2,10 @@ import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
-import {KeptGame, keptGames} from '../Chess/keptGames';
+import {chessGame} from '../ChessGame/__test_support/chessGame';
+import {chessDashboard} from '../__test_support/chessDashboard';
+import {openWithStorageBlocked} from '../__test_support/openWithStorageBlocked';
+import {KeptGame, keptGames} from '../keptGames';
 
 const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
@@ -35,7 +35,7 @@ describe('the chess dashboard', () => {
 
     await chessDashboard.starts();
 
-    expect(await chessBoard.sidesNamed()).toEqual(['White', 'Black']);
+    expect(await chessGame.sidesNamed()).toEqual(['White', 'Black']);
   });
 
   test('should say before a game that it is kept as an anonymous board while signed out', async () => {
@@ -149,9 +149,9 @@ describe('the chess dashboard', () => {
     open(aBrowserHolding({...afterOneMove, ending: {type: 'resigned', side: 'black'}}));
 
     await chessDashboard.replaysTheFirst();
-    await chessBoard.press('e4');
+    await chessGame.press('e4');
 
-    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
   });
 
   test('should bring the players back to a game as it stood', async () => {
@@ -159,8 +159,8 @@ describe('the chess dashboard', () => {
 
     await chessDashboard.continuesTheFirst();
 
-    expect(await chessBoard.squareNames()).toContain('e4, white pawn');
-    expect(await chessBoard.turnSaid()).toBe('Black to move');
+    expect(await chessGame.squareNames()).toContain('e4, white pawn');
+    expect(await chessGame.turnSaid()).toBe('Black to move');
   });
 
   test('should say a game is not kept here when its link comes from elsewhere', async () => {

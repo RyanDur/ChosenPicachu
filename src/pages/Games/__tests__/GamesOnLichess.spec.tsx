@@ -4,12 +4,12 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {heldClock} from '@__test_support/heldClock';
 import {FreshBrowser} from '@__test_support/freshBrowser';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {listedGames} from '../Chess/lichess/__test_support/listedGames';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 
 const lichess = environment.lichessDomain;
@@ -307,9 +307,9 @@ describe('a player’s games on Lichess', () => {
     await waitFor(() => expect(sent).toHaveLength(1));
     await chessDashboard.continues(await firstCard());
     (await streams.live()).sends(lichessGame.full(''));
-    await waitFor(async () => expect(await chessBoard.heard()).toBe('Your move.'));
+    await waitFor(async () => expect(await chessGame.heard()).toBe('Your move.'));
 
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
 
     expect(await sending.sentInAll(1)).toEqual(['e2e4']);
   });

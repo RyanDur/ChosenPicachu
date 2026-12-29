@@ -17,7 +17,7 @@ import {WaitingChallengeList} from './waitingChallenges';
 import {NextAnswerContext, useNextAnswer} from './waitingChallenges/nextAnswer';
 import './ChessDashboard.css';
 
-const Games: FC = () => {
+const GamesTab: FC = () => {
   const {keepsThePlayHeading} = useNextAnswer();
   return <section className="chess-dashboard">
     <WaitingChallengeList/>
@@ -37,7 +37,7 @@ const ShownTab: FC = () => {
   const {choosesAFriend} = useChallenge();
   return useFriendsAsked().isShown
     ? <ChallengeOfferContext onChallenged={choosesAFriend}><Friends/></ChallengeOfferContext>
-    : <NextAnswerContext><Games/></NextAnswerContext>;
+    : <NextAnswerContext><GamesTab/></NextAnswerContext>;
 };
 
 export const ChessDashboard: FC = () => <FriendsContext>

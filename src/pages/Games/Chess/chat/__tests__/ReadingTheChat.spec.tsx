@@ -5,13 +5,13 @@ import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
-import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {gameChat} from '../Chess/chat/__test_support/gameChat';
-import {movesCardFold} from '../Chess/__test_support/movesCardFold';
-import {KeptGame, keptGames} from '../Chess/keptGames';
-import {lichessChat} from '../Chess/lichess/__test_support/lichessChat';
-import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {chessGame} from '../../ChessGame/__test_support/chessGame';
+import {gameChat} from '../__test_support/gameChat';
+import {movesCardFold} from '../../__test_support/movesCardFold';
+import {KeptGame, keptGames} from '../../keptGames';
+import {lichessChat} from '../../lichess/__test_support/lichessChat';
+import {lichessGame} from '../../lichess/__test_support/lichessGame';
+import {signIn} from '../../lichess/seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
 
@@ -30,7 +30,7 @@ const opensTheGame = async (
   signIn.gamesAt(board, signIn.asItIs, browser);
   const stream = await streams.live();
   stream.sends(lichessGame.full(moves, {opponent: lichessGame.person, ...seated}));
-  await chessBoard.gameFound();
+  await chessGame.gameFound();
   return {chat, stream};
 };
 
@@ -210,7 +210,7 @@ describe('reading what is said in a game', () => {
     const {chat} = await opensTheGame();
     await waitFor(() => expect(chat.tokens).toHaveLength(1));
 
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
 
     expect(await sending.sentInAll(1)).toEqual(['e2e4']);
     await sending.takes();
@@ -224,7 +224,7 @@ describe('reading what is said in a game', () => {
     const {chat} = await opensTheGame({}, '', asked);
     await waitFor(() => expect(answers).toHaveLength(1));
 
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
 
     expect(await sending.sentInAll(1)).toEqual(['e2e4']);
     await sending.takes();
@@ -275,7 +275,7 @@ describe('reading the chat in a second tab', () => {
     const streams = lichessGame.streamsAt(lichess);
     const {locks, letGo} = heldLocks();
     signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
-    await chessBoard.clubFound();
+    await chessGame.clubFound();
     return {chat, streams, letGo, browser};
   };
 
@@ -291,7 +291,7 @@ describe('reading the chat in a second tab', () => {
     const {chat, browser} = await opensASecondTab({username: 'Ryan_D'}, []);
 
     keptGames.writeTo(browser.tab(), keptGame);
-    await chessBoard.gameFound();
+    await chessGame.gameFound();
 
     await chat.answers(1, [line('iris_mori', 'hi')]);
     expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
@@ -454,7 +454,7 @@ describe('a game with no chat to read', () => {
   const hearsALineAndAMove = async ({stream}: Pick<Awaited<ReturnType<typeof opensTheGame>>, 'stream'>) => {
     stream.sends(lichessChat.said('iris_mori', 'hi'));
     stream.sends(lichessGame.state('e2e4'));
-    await waitFor(async () => expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn'));
+    await waitFor(async () => expect(await chessGame.nameOf('e4')).toBe('e4, white pawn'));
   };
 
   test('should have no chat against the computer', async () => {
@@ -493,7 +493,7 @@ describe('a game with no chat to read', () => {
     const {chat, stream} = await opensTheGame({}, '', asked);
     await waitFor(() => expect(answers).toHaveLength(1));
     await heldClock.moves(6000);
-    await chessBoard.whitePlays();
+    await chessGame.whitePlays();
     await sending.sentInAll(1);
     await sending.takes();
     await waitFor(() => expect(answers).toHaveLength(2));
