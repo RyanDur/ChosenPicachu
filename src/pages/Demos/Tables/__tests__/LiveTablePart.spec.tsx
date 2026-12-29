@@ -44,7 +44,7 @@ describe('the live table on its part', () => {
     tradeHistoryAnswers([]);
     render(<TestApp at={theLivePart}/>);
 
-    expect(await stillTable.findWindow(
+    expect(await stillTable.findFigure(
       'The table · a number the newest trade raised is green, and one it lowered is orange'))
       .toContainElement(await stillTable.found());
   });
@@ -54,15 +54,15 @@ describe('the live table on its part', () => {
     render(<TestApp at={theLivePart}/>);
 
     const path = await tradePath.found();
-    const tableWindow = await stillTable.findWindow(/^The table · /);
+    const tableFigure = await stillTable.findFigure(/^The table · /);
 
-    expect(path.compareDocumentPosition(tableWindow)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(path.compareDocumentPosition(tableFigure)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   test('should show the vanilla table in a window whose bar says what its colors mean', async () => {
     render(<TestApp at={theVanillaPart}/>);
 
-    expect(await stillTable.findWindow(
+    expect(await stillTable.findFigure(
       'The table · a number the newest trade raised is green, and one it lowered is orange'))
       .toContainElement(await stillTable.found());
   });
@@ -72,9 +72,9 @@ describe('the live table on its part', () => {
 
     const path = await tradePath.found();
 
-    const tableWindow = await stillTable.findWindow(/^The table · /);
+    const tableFigure = await stillTable.findFigure(/^The table · /);
 
-    expect(path.compareDocumentPosition(tableWindow)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(path.compareDocumentPosition(tableFigure)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(path).toHaveTextContent('waiting for the first trade');
   });
 

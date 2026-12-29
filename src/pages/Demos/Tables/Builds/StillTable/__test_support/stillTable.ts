@@ -22,7 +22,7 @@ export const stillTable = {
     within(screen.getByRole('region', {name: 'the live table'})).getByRole('table', {name: tableName}),
   everyOne: (): HTMLElement[] => screen.getAllByRole('table', {name: tableName}),
   numbersIn: (drawn: HTMLElement): string[] => within(drawn).getAllByRole('cell').map(textOf),
-  findWindow: (name: string | RegExp): Promise<HTMLElement> => screen.findByRole('figure', {name}),
+  findFigure: (name: string | RegExp): Promise<HTMLElement> => screen.findByRole('figure', {name}),
   findLineUnder: (): Promise<HTMLElement> => screen.findByRole('status'),
   lineUnder: (): HTMLElement => screen.getByRole('status'),
   refusal: (): Promise<HTMLElement> => screen.findByText(refusal),

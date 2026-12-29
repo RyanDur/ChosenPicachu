@@ -10,7 +10,7 @@ import {dials} from '../ReaderSettings';
 import {FrameTradesProvider} from './FrameTradesProvider';
 import {StoreTradesProvider} from './StoreTradesProvider';
 import {TradesHeldCount} from './TradesHeldCount';
-import {TableWindow} from './TableWindow';
+import {TableFigure} from './TableFigure';
 
 const theTableIsMarked = 'a number the newest trade raised is green, and one it lowered is orange';
 
@@ -22,18 +22,18 @@ const ReactLiveTable: FC = () =>
 export const LiveTableBuild: FC = () => dials.world(useControls().world, {
   react: () => <StoreTradesProvider>
     <TradePath/>
-    <TableWindow instruction={theTableIsMarked}>
+    <TableFigure instruction={theTableIsMarked}>
       <ReactLiveTable/>
-    </TableWindow>
+    </TableFigure>
     <TradesHeldCount/>
   </StoreTradesProvider>,
   vanilla: () => <TableFrameSource value={liveTableFrame}>
     <FrameHeardProvider>
       <FrameTradesProvider>
         <TradePath/>
-        <TableWindow instruction={theTableIsMarked}>
+        <TableFigure instruction={theTableIsMarked}>
           <TableFrame><FramePending><LiveTable/></FramePending></TableFrame>
-        </TableWindow>
+        </TableFigure>
         <TradesHeldCount/>
       </FrameTradesProvider>
     </FrameHeardProvider>
