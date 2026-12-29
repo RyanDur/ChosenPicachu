@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {ModalOpener} from '@components/Modal';
 import {usePlayer} from '@components/lichess';
-import {HeldFocus} from '../../useHeldFocus';
+import {HeldFocus} from '../../keyboardFocus';
 import {signInDialogId} from '../../seat';
 
 export const SignInButton: FC<Pick<HeldFocus, 'held' | 'watched'>> = ({held, watched}) => {

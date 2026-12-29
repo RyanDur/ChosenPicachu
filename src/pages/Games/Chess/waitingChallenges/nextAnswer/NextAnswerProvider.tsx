@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {maybe} from '@ryandur/sand';
-import {usePlaceForTheFocus} from '../../usePlaceForTheFocus';
+import {usePlaceForTheFocus} from '../../keyboardFocus';
 import {focusLeftFrom} from './focusLeftFrom';
 import {NextAnswerContext} from './nextAnswerContext';
 import {useWaiting} from '../useWaiting';

@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {usePlayer} from '@components/lichess';
-import {useHeldFocus} from '../../useHeldFocus';
+import {useHeldFocus} from '../../keyboardFocus';
 import {useNewGameClock} from '../newGameClock';
 import {SignInButton} from './SignInButton';
 import {starts, useComputerGame} from '../../starting';

@@ -7,7 +7,7 @@ import {clockInTheAddress, useClockChosen, chessPlaces} from '../chessAddress';
 import {useKeptGames} from '../keptGames';
 import {gameSetUp} from '../gameSetUp';
 import {openedGame} from '../openedGame';
-import {usePlaceForTheFocus} from '../usePlaceForTheFocus';
+import {usePlaceForTheFocus} from '../keyboardFocus';
 import {draws} from './draws';
 import {WhyBehind, useFollowedGame} from './followedGame';
 import {gameClock} from './gameClock';
