@@ -1,17 +1,22 @@
 import {not} from '@ryandur/sand';
 
 /**
- * @template Page
+ * @template Page, Comparison
  * @param {readonly Page[]} pages
- * @param {(page: Page) => Promise<boolean>} sameInBoth
- * @returns {Promise<Page[]>}
+ * @param {(page: Page) => Promise<Comparison>} compare
+ * @param {number} pagesAtOnce
+ * @returns {Promise<Comparison[]>}
  */
-const differing = async (pages, sameInBoth) => {
-  /** @type {(left: readonly Page[]) => Promise<boolean[]>} */
-  const sameInTurn = async left => not(left.length) ? []
-    : [await sameInBoth(left[0]), ...await sameInTurn(left.slice(1))];
-  const same = await sameInTurn(pages);
-  return pages.filter((_, at) => not(same[at]));
-};
+const compared = async (pages, compare, pagesAtOnce) => not(pages.length) ? [] : [
+  ...await Promise.all(pages.slice(0, pagesAtOnce).map(compare)),
+  ...await compared(pages.slice(pagesAtOnce), compare, pagesAtOnce)
+];
 
-export const pagesToAudit = {differing};
+/**
+ * @template Page
+ * @param {readonly {page: Page, same: boolean}[]} comparisons
+ * @returns {Page[]}
+ */
+const changed = comparisons => comparisons.filter(({same}) => not(same)).map(({page}) => page);
+
+export const pagesToAudit = {compared, changed};

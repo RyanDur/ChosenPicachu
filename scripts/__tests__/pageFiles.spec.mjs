@@ -71,29 +71,61 @@ describe('the file a page fetched', () => {
   });
 });
 
-describe('a page made comparable across builds', () => {
-  const builds = mkdtempSync(join(tmpdir(), 'page-fingerprints-'));
-  const page = 'http://localhost:4517/ChosenPicachu/assets/';
-  const built = (name, files) => {
-    const client = join(builds, name);
+describe('a page loaded from two builds', () => {
+  const builds = mkdtempSync(join(tmpdir(), 'page-builds-'));
+  const site = 'http://localhost:4517/ChosenPicachu/';
+  const loaded = ({build, files, asked = Object.keys(files), quiet = true}) => {
+    const client = join(builds, build);
     mkdirSync(join(client, 'assets'), {recursive: true});
     Object.entries(files).forEach(([file, text]) => writeFileSync(join(client, 'assets', file), text));
-    return client;
+    return {client, addresses: asked.map(file => `${site}assets/${file}`), quiet};
   };
 
   afterAll(() => rmSync(builds, {recursive: true, force: true}));
 
-  test('should read the same when the builds differ only in content hashes and the commit', () => {
-    const head = built('head-same', {'tab-AAAAAAAA.js': `import "./part-BBBBBBBB.js"; //RyanDur/ChosenPicachu/blob/${sha}/a`, 'part-BBBBBBBB.js': 'x'});
-    const base = built('base-same', {'tab-CCCCCCCC.js': `import "./part-DDDDDDDD.js"; //RyanDur/ChosenPicachu/blob/${'f'.repeat(40)}/a`, 'part-DDDDDDDD.js': 'x'});
-    expect(pageFiles.fingerprint(head, [`${page}tab-AAAAAAAA.js`, `${page}part-BBBBBBBB.js`]))
-      .toBe(pageFiles.fingerprint(base, [`${page}tab-CCCCCCCC.js`, `${page}part-DDDDDDDD.js`]));
+  test('should be the same when the builds differ only in content hashes and the commit', () => {
+    const head = loaded({build: 'head-same', files: {'tab-AAAAAAAA.js': `import "./part-BBBBBBBB.js"; //RyanDur/ChosenPicachu/blob/${sha}/a`, 'part-BBBBBBBB.js': 'x'}});
+    const base = loaded({build: 'base-same', files: {'tab-CCCCCCCC.js': `import "./part-DDDDDDDD.js"; //RyanDur/ChosenPicachu/blob/${'f'.repeat(40)}/a`, 'part-DDDDDDDD.js': 'x'}});
+    expect(pageFiles.compared(head, base).same).toBe(true);
   });
 
-  test('should read differently when any file the page fetched differs', () => {
-    const head = built('head-grown', {'tab-AAAAAAAA.js': 'import "./part-BBBBBBBB.js"', 'part-BBBBBBBB.js': 'xy'});
-    const base = built('base-grown', {'tab-CCCCCCCC.js': 'import "./part-DDDDDDDD.js"', 'part-DDDDDDDD.js': 'x'});
-    expect(pageFiles.fingerprint(head, [`${page}tab-AAAAAAAA.js`, `${page}part-BBBBBBBB.js`]))
-      .not.toBe(pageFiles.fingerprint(base, [`${page}tab-CCCCCCCC.js`, `${page}part-DDDDDDDD.js`]));
+  test('should count as changed when any file it asked for differs', () => {
+    const head = loaded({build: 'head-grown', files: {'tab-AAAAAAAA.js': 'import "./part-BBBBBBBB.js"', 'part-BBBBBBBB.js': 'xy'}});
+    const base = loaded({build: 'base-grown', files: {'tab-CCCCCCCC.js': 'import "./part-DDDDDDDD.js"', 'part-DDDDDDDD.js': 'x'}});
+    expect(pageFiles.compared(head, base).same).toBe(false);
+  });
+
+  test('should count as changed when two files it asked for swap what they hold', () => {
+    const head = loaded({build: 'head-swapped', files: {'cat-AAAAAAAA.svg': 'x', 'dog-BBBBBBBB.svg': 'y'}});
+    const base = loaded({build: 'base-swapped', files: {'cat-CCCCCCCC.svg': 'y', 'dog-DDDDDDDD.svg': 'x'}});
+    expect(pageFiles.compared(head, base).same).toBe(false);
+  });
+
+  test('should count as changed when the head’s load never went quiet', () => {
+    const head = loaded({build: 'head-late', files: {'tab-AAAAAAAA.js': 'x'}, quiet: false});
+    const base = loaded({build: 'base-quiet', files: {'tab-AAAAAAAA.js': 'x'}});
+    expect(pageFiles.compared(head, base).same).toBe(false);
+  });
+
+  test('should count as changed when the base’s load never went quiet', () => {
+    const head = loaded({build: 'head-quiet', files: {'tab-AAAAAAAA.js': 'x'}});
+    const base = loaded({build: 'base-late', files: {'tab-AAAAAAAA.js': 'x'}, quiet: false});
+    expect(pageFiles.compared(head, base).same).toBe(false);
+  });
+
+  test('should count as changed when the loads ask for different files, though what the builds hold is the same', () => {
+    const files = {'tab-AAAAAAAA.js': 'x'};
+    const head = loaded({build: 'head-asks', files, asked: ['tab-AAAAAAAA.js', 'gone-BBBBBBBB.js']});
+    const base = loaded({build: 'base-asks', files});
+    expect(pageFiles.compared(head, base).same).toBe(false);
+  });
+
+  test('should name the files each load asked for, without their hashes', () => {
+    const head = loaded({build: 'head-named', files: {'tab-AAAAAAAA.js': 'x', 'part-BBBBBBBB.js': 'y'}});
+    const base = loaded({build: 'base-named', files: {'tab-CCCCCCCC.js': 'x'}});
+    expect(pageFiles.compared(head, base).files).toEqual({
+      head: ['/ChosenPicachu/assets/part.js', '/ChosenPicachu/assets/tab.js'],
+      base: ['/ChosenPicachu/assets/tab.js']
+    });
   });
 });

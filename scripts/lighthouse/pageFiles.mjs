@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
-import {join} from 'node:path';
+import {join, relative} from 'node:path';
 
 const sitePath = '/ChosenPicachu/';
 
@@ -35,8 +35,30 @@ const servedFor = (client, address) => {
 const fingerprint = (client, addresses) => {
   const assets = readdirSync(join(client, 'assets'));
   const files = addresses.map(address => servedFor(client, address)).filter(existsSync);
-  const texts = files.map(file => blanked(readFileSync(file, 'utf8'), assets)).sort();
+  const texts = files.map(file =>
+    `${relative(client, file).replace(contentHash, '$1')}\0${blanked(readFileSync(file, 'utf8'), assets)}`).sort();
   return createHash('sha256').update(texts.join('\0')).digest('hex');
 };
 
-export const pageFiles = {sitePath, blanked, servedFor, fingerprint};
+/**
+ * @param {readonly string[]} addresses
+ * @returns {string[]}
+ */
+const named = addresses => addresses.map(address => new URL(address).pathname.replace(contentHash, '$1')).sort();
+
+/** @typedef {{client: string, addresses: readonly string[], quiet: boolean}} Loaded */
+
+/**
+ * @param {Loaded} head
+ * @param {Loaded} base
+ * @returns {{same: boolean, files: {head: string[], base: string[]}}}
+ */
+const compared = (head, base) => {
+  const files = {head: named(head.addresses), base: named(base.addresses)};
+  const same = head.quiet && base.quiet
+    && files.head.join('\0') === files.base.join('\0')
+    && fingerprint(head.client, head.addresses) === fingerprint(base.client, base.addresses);
+  return {same, files};
+};
+
+export const pageFiles = {sitePath, blanked, servedFor, compared};
