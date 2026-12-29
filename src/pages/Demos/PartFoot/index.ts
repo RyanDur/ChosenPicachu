@@ -1,2 +1,2 @@
 export {PartFoot} from './PartFoot';
-export type {Neighbor, NextNeighbor, PreviousNeighbor} from './PartFoot';
+export type {Neighbor, NeighborOrEnd, PossibleNeighbor} from './PartFoot';

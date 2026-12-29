@@ -57,11 +57,11 @@ const partContents: Record<AccordionPart, PartContents> = {
 };
 
 export const PartPage: FC = () => useShownPart().whenShown(part => {
-  const besidePart = (beside: BookPart): Neighbor =>
-    ({type: 'part', title: accordionParts.numbered(beside), address: places.address(accordionParts.whereIs(beside))});
+  const asNeighbor = (neighbor: BookPart): Neighbor =>
+    ({type: 'part', title: accordionParts.numbered(neighbor), address: places.address(accordionParts.whereIs(neighbor))});
   const {name, ordinal} = accordionParts.told(part);
-  const behind = bookEnds.behind(DemoTopics.accordions, accordionParts.previousOf(part).map(besidePart));
-  const onward = bookEnds.onward(DemoTopics.accordions, accordionParts.nextOf(part).map(besidePart));
+  const behind = bookEnds.behind(DemoTopics.accordions, accordionParts.previousOf(part).map(asNeighbor));
+  const onward = bookEnds.onward(DemoTopics.accordions, accordionParts.nextOf(part).map(asNeighbor));
   const place = `${demoTab.names[DemoTopics.accordions]} · part ${ordinal} of ${accordionParts.inTheBook}`;
   const {introduction, exhibitAndRuns, offersTheFoldDials} = partContents[part];
   return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>
