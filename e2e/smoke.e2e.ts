@@ -2,15 +2,15 @@ import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {galleryPage, piecePage, siteFrame, usersPage} from './__test_support';
 
-test('every door the gallery offers hangs art from its museum', async ({page}) => {
+test('every museum tab the gallery offers hangs art from its museum', async ({page}) => {
   const gallery = galleryPage(page);
   await page.goto('gallery?gallery-page=1&gallery-size=8');
-  await expect(gallery.firstDoor).toBeVisible({timeout: 30_000});
+  await expect(gallery.firstMuseumTab).toBeVisible({timeout: 30_000});
 
-  const offered = await gallery.doors.count();
+  const offered = await gallery.museumTabs.count();
   expect(offered).toBeGreaterThan(0);
   for (let place = 1; place <= offered; place += 1) {
-    await gallery.door(place).click();
+    await gallery.museumTab(place).click();
 
     await expect(gallery.wall).toHaveCount(8, {timeout: 30_000});
     await expect(gallery.emptyWall).toHaveCount(0);

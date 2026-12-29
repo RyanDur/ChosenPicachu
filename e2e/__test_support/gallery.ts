@@ -26,16 +26,16 @@ const anyWallOfTheVictoriaAndAlbert = /\/vam\/objects\/search\?/;
 const pictureOf = (work: Locator): Locator => work.getByRole('link').getByRole('img');
 
 export const galleryPage = (page: Page) => {
-  const doors = page.getByRole('navigation', {name: 'museums'}).getByRole('link');
+  const museumTabs = page.getByRole('navigation', {name: 'museums'}).getByRole('link');
   const wall = page.getByRole('figure');
   const searchField = page.getByRole('combobox', {name: 'Search', exact: true});
   const museum = page.getByRole('combobox', {name: 'Museum', exact: true});
   const sheet = page.getByRole('group', {name: 'gallery settings'});
   const settingsPanel = page.getByRole('complementary', {name: 'gallery settings'});
   return {
-    doors,
-    firstDoor: doors.first(),
-    door: (place: number): Locator => doors.nth(place - 1),
+    museumTabs,
+    firstMuseumTab: museumTabs.first(),
+    museumTab: (place: number): Locator => museumTabs.nth(place - 1),
     wall,
     firstPiece: wall.first(),
     lastPiece: wall.last(),

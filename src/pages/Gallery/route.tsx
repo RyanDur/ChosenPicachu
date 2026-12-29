@@ -6,16 +6,16 @@ import {GalleryNav} from '@pages/Gallery/Nav';
 import {ArtGalleryPage} from './ArtGalleryPage';
 import {GalleryError} from './GalleryError';
 import {GalleryHeader} from './GalleryHeader';
-import {MuseumDoors} from './MuseumDoors';
+import {MuseumsAvailabilityProvider} from './museums/availability';
 
 export const ErrorBoundary = GalleryError;
 
 export const Room: FC = () =>
   <GalleryProviders gallery={Paths.artGallery}>
-    <MuseumDoors>
+    <MuseumsAvailabilityProvider>
       <GalleryHeader/>
       <GalleryAside/>
       <main className="app-main field in-view"><ArtGalleryPage/></main>
       <footer id="app-footer" className="app-footer stick-to-bottom field backdrop-above"><GalleryNav id="gallery-nav"/></footer>
-    </MuseumDoors>
+    </MuseumsAvailabilityProvider>
   </GalleryProviders>;

@@ -9,7 +9,7 @@ import {
 } from './types';
 import {limits} from '@pages/Gallery/limits';
 import {decoded, environment, http, queryString} from '@transport';
-import {AllArt, Art, Door, SearchOptions} from '@pages/Gallery/museums/types';
+import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
 import {GetAllArtRequest} from '@pages/Gallery/museums/requests';
 import {artFields} from '@pages/Gallery/museums/artFields';
 
@@ -60,7 +60,7 @@ export const cleveland = {
       };
     }),
 
-  open: () => searched({page: 1}).map(({data}): Door => has(data) ? 'open' : 'closed'),
+  open: () => searched({page: 1}).map(({data}): Availability => has(data) ? 'open' : 'closed'),
 
   art: (id: string) => http
     .get(`${environment.clevelandDomain}/${id}${queryString.from({fields: clevelandFields})}`, {cache: 'force-cache'})

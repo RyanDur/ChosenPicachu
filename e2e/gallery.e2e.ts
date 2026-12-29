@@ -44,7 +44,7 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
     await page.goto('gallery/?gallery-tab=vam');
     await expect(gallery.firstPiece).toBeVisible();
 
-    await expect(gallery.firstDoor).toBeHidden();
+    await expect(gallery.firstMuseumTab).toBeHidden();
   });
 
   test('gives the focus back to the Gallery settings button on Back, for a reader who opened them by keyboard', async ({page}) => {
@@ -436,8 +436,8 @@ test.describe('a keyboard reader at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.firstPiece).toBeVisible();
     await gallery.go.focus();
 
-    await tabsTo(page, gallery.firstDoor, {within: 1});
+    await tabsTo(page, gallery.firstMuseumTab, {within: 1});
 
-    await expect(gallery.firstDoor).toBeFocused();
+    await expect(gallery.firstMuseumTab).toBeFocused();
   });
 });

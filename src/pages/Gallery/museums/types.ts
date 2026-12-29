@@ -17,7 +17,7 @@ export type Art = {
   artistInfo?: string;
 };
 
-export type Door = 'open' | 'closed';
+export type Availability = 'open' | 'closed';
 
 export type AllArt = {
   pagination: Pagination;
