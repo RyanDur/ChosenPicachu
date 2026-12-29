@@ -3,7 +3,7 @@ import {
   HarvardArtResponse,
   HarvardSearchResponse,
   harvardSchema
-} from '@pages/Gallery/museums/harvard/types';
+} from '@pages/Gallery/museums/harvard/harvardSchema';
 import {has, maybe} from '@ryandur/sand';
 import {environment, queryString} from '@transport';
 import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';

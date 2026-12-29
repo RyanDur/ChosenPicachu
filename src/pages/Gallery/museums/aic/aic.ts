@@ -4,7 +4,7 @@ import {
   AICArtResponse,
   AICSearchResponse,
   aicSchema
-} from '@pages/Gallery/museums/aic/types';
+} from '@pages/Gallery/museums/aic/aicSchema';
 import {environment, queryString} from '@transport';
 import {maybe, Maybe} from '@ryandur/sand';
 import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';

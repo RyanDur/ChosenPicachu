@@ -3,7 +3,7 @@ import {
   VAMArtResponse,
   VAMSearchRecord,
   vamSchema
-} from '@pages/Gallery/museums/vam/types';
+} from '@pages/Gallery/museums/vam/vamSchema';
 import {asyncSuccess, has, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {environment, queryString} from '@transport';
 import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';
