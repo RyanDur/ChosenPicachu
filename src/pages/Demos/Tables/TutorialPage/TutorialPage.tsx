@@ -25,7 +25,7 @@ import {tableParts} from '../partPages';
 import {tablesBook} from '../tablesBook';
 import {useTutorialOnThePage} from './useTutorialOnThePage';
 import {WorldDial} from '../WorldDial';
-import {tablesBookNeighbors} from '../partsBeside';
+import {tablesBookNeighbors} from '../tablesBookNeighbors';
 import {Exhibit} from '../../Exhibit';
 import {TableNotes} from '../TableNotes';
 import {WidenedColumnsTableBuild} from '../WidenedColumnsTableBuild';

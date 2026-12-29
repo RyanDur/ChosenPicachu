@@ -65,7 +65,7 @@ const addressOf = (part: AccordionPart): string => `${tabAddress}${part}/`;
 
 const placeOf = (heading: BookPart): number => bookParts.indexOf(heading);
 
-const besidePart = (part: AccordionPart, step: number): Maybe<BookPart> =>
+const neighborOf = (part: AccordionPart, step: number): Maybe<BookPart> =>
   maybe(bookParts[placeOf(listings[part].heading) + step]);
 
 const isPart = (name: string): name is AccordionPart => Object.keys(listings).includes(name);
@@ -109,7 +109,7 @@ export const accordionParts: AccordionParts = {
   listed,
   titleOf: heading => titles[heading],
   numbered: heading => `${placeOf(heading) + 1}. ${titles[heading]}`,
-  previousOf: part => besidePart(part, -1),
-  nextOf: part => besidePart(part, 1),
+  previousOf: part => neighborOf(part, -1),
+  nextOf: part => neighborOf(part, 1),
   inTheBook: bookParts.length
 };

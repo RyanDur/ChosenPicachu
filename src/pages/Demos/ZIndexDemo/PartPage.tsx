@@ -69,10 +69,10 @@ const partWritings: Record<ZIndexPart, PartWriting> = {
 const partWears: Partial<Record<ZIndexPart, string>> = {'lets-build-this-feature': 'tutorials'};
 
 export const PartPage: FC = () => useShownPart().whenShown(part => {
-  const besidePart = (beside: ZIndexPart): Neighbor =>
-    ({type: 'part', title: zIndexParts.numbered(beside), address: zIndexParts.addressOf(beside)});
-  const behind = bookEnds.behind(DemoTopics.zIndex, zIndexParts.previousOf(part).map(besidePart));
-  const onward = bookEnds.onward(DemoTopics.zIndex, zIndexParts.nextOf(part).map(besidePart));
+  const asNeighbor = (neighbor: ZIndexPart): Neighbor =>
+    ({type: 'part', title: zIndexParts.numbered(neighbor), address: zIndexParts.addressOf(neighbor)});
+  const behind = bookEnds.behind(DemoTopics.zIndex, zIndexParts.previousOf(part).map(asNeighbor));
+  const onward = bookEnds.onward(DemoTopics.zIndex, zIndexParts.nextOf(part).map(asNeighbor));
   const {name, ordinal} = zIndexParts.told(part);
   const place = `${demoTab.names[DemoTopics.zIndex]} · part ${ordinal} of ${zIndexParts.inTheBook}`;
   return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>

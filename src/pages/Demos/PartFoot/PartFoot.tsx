@@ -7,10 +7,10 @@ import {useCurrentPart} from '../useCurrentPart';
 import './PartFoot.css';
 
 export type Neighbor = {type: 'part'; title: string; address: string} | {type: 'tab'; topic: DemoTopics};
-export type NextNeighbor = Neighbor | {type: 'last-part-said'};
-export type PreviousNeighbor = {whenThere: (show: (beside: Neighbor) => ReactNode) => ReactNode};
+export type NeighborOrEnd = Neighbor | {type: 'last-part-said'};
+export type PossibleNeighbor = {whenThere: (show: (neighbor: Neighbor) => ReactNode) => ReactNode};
 
-const PreviousSide: FC = () => useCurrentPart().previous.whenThere(beside => unions.caseOf(beside, {
+const PreviousSide: FC = () => useCurrentPart().previous.whenThere(neighbor => unions.caseOf(neighbor, {
   'part': ({address, title}): ReactNode =>
     <CarriedLink className="reachable signpost" rel="prev" to={address}>{`Previous: ${title}`}</CarriedLink>,
   'tab': ({topic}): ReactNode => <CarriedLink className="reachable signpost" rel="prev" to={demoTab.address(topic)}>

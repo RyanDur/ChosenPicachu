@@ -58,7 +58,7 @@ const addressOf = (part: ZIndexPart): string => `${tabAddress}${part}/`;
 
 const placeOf = (part: ZIndexPart): number => bookOrder.indexOf(part);
 
-const besidePart = (part: ZIndexPart, step: number): Maybe<ZIndexPart> => maybe(bookOrder[placeOf(part) + step]);
+const neighborOf = (part: ZIndexPart, step: number): Maybe<ZIndexPart> => maybe(bookOrder[placeOf(part) + step]);
 
 const partAt = (pathname: string): Maybe<ZIndexPart> => {
   const named = pathname.slice(tabAddress.length, -1);
@@ -73,8 +73,8 @@ export const zIndexParts: ZIndexParts = {
   addressOf,
   shownAt: partAt,
   numbered: part => `${placeOf(part) + 1}. ${book[part].title}`,
-  previousOf: part => besidePart(part, -1),
-  nextOf: part => besidePart(part, 1),
+  previousOf: part => neighborOf(part, -1),
+  nextOf: part => neighborOf(part, 1),
   inTheBook: bookOrder.length,
   groups
 };

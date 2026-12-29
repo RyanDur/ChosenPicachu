@@ -8,7 +8,7 @@ import {DemoTopics, demoTab} from '@pages/Demos';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {TablePart, tableParts} from '../partPages';
 import {tablesBook} from '../tablesBook';
-import {tablesBookNeighbors} from '../partsBeside';
+import {tablesBookNeighbors} from '../tablesBookNeighbors';
 import {StillTablePart} from '../stillTablePart';
 import {LiveTablePart} from '../LiveTablePart';
 import {TablesStories} from '../recipe';

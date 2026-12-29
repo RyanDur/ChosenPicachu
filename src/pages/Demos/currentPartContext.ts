@@ -1,12 +1,12 @@
 import {createContext} from 'react';
-import type {NextNeighbor, PreviousNeighbor} from './PartFoot';
+import type {NeighborOrEnd, PossibleNeighbor} from './PartFoot';
 
 export type CurrentPart = {
   readonly heading: string;
   readonly headingId: string;
   readonly place: string;
-  readonly previous: PreviousNeighbor;
-  readonly next: NextNeighbor;
+  readonly previous: PossibleNeighbor;
+  readonly next: NeighborOrEnd;
 };
 
 export const CurrentPartContext = createContext<CurrentPart | undefined>(undefined);
