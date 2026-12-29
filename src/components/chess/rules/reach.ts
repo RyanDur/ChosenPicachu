@@ -1,6 +1,6 @@
 import {not} from '@ryandur/sand';
-import {RowAndColumn, Square, squares, Way} from './squares';
-import {Kind, Piece, Side} from './pieces';
+import {RowAndColumn, Square, squares, Way} from '../squares';
+import {Kind, Piece, Side} from '../pieces';
 import {Placement, placement} from './placement';
 
 const alongRowAndColumn: readonly Way[] = ['left', 'right', 'up', 'down'];

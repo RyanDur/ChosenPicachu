@@ -1,10 +1,10 @@
 import {failure, not, Result, success} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {Rank, Square, squares} from './squares';
-import {Kind, pieces, Side} from './pieces';
+import {Rank, Square, squares} from '../squares';
+import {Kind, pieces, Side} from '../pieces';
 import {Castle} from './castles';
 import {castlingRights} from './castlingRights';
-import {Move} from './move';
+import {Move} from '../move';
 import {Placement, placement} from './placement';
 import {reach} from './reach';
 import {passing} from './passing';

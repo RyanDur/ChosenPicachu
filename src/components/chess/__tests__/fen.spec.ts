@@ -1,7 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {fen} from '../fen';
 import {pieces} from '../pieces';
-import {placement} from '../placement';
+import {placement} from '../rules';
 import {Rank, squares} from '../squares';
 
 const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';

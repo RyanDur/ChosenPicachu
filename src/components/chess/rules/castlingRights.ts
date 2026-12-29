@@ -1,6 +1,6 @@
-import {Square} from './squares';
+import {Square} from '../squares';
 import {Castle, castles} from './castles';
-import {Move} from './move';
+import {Move} from '../move';
 import {Placement} from './placement';
 
 const neverMoved = (placed: Placement, moves: readonly Move[], square: Square): boolean =>

@@ -1,7 +1,7 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {Square} from './squares';
-import {Piece, Side} from './pieces';
-import {Move} from './move';
+import {Square} from '../squares';
+import {Piece, Side} from '../pieces';
+import {Move} from '../move';
 
 export type Castle = {
   readonly side: Side;

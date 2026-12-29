@@ -1,8 +1,8 @@
 import {maybe, Maybe, not} from '@ryandur/sand';
-import {Rank, Square, squares} from './squares';
-import {Kind, Piece, pieces, Side} from './pieces';
+import {Rank, Square, squares} from '../squares';
+import {Kind, Piece, pieces, Side} from '../pieces';
 import {Castle, castles} from './castles';
-import {Move} from './move';
+import {Move} from '../move';
 
 export type Placement = ReadonlyMap<Square, Piece>;
 

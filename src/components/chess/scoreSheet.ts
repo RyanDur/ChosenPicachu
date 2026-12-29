@@ -1,10 +1,7 @@
 import {has, is, maybe, Maybe, not} from '@ryandur/sand';
-import {arbiter} from './arbiter';
-import {Castle} from './castles';
-import {check} from './check';
+import {arbiter, Castle, check, Placement, placement} from './rules';
 import {Kind, Piece, pieces, Side} from './pieces';
 import {Move} from './move';
-import {Placement, placement} from './placement';
 import {Square} from './squares';
 
 type WrittenMove = {readonly notation: string; readonly words: string; readonly formal: string};

@@ -1,7 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {placement} from '../placement';
-import {pieces} from '../pieces';
-import {Rank, Square, squares} from '../squares';
+import {pieces} from '../../pieces';
+import {Rank, Square, squares} from '../../squares';
 
 const standingOn = (square: Square): string =>
   maybe(placement.on(placement.starting, square).whenOccupied(pieces.named)).orElse('empty');

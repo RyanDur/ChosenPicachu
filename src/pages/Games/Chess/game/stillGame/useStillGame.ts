@@ -1,7 +1,8 @@
 import {useContext} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {clocks, timeLeftWritten} from '@components/chess/clock';
-import {OnASquare, placement, Square} from '@components/chess';
+import {Square} from '@components/chess';
+import {OnASquare, placement} from '@components/chess/rules';
 import {gameSetUp} from '../../gameSetUp';
 import {GameKind} from '../../keptGames';
 import {StillGameContext} from './stillGameContext';

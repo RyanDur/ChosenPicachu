@@ -1,6 +1,6 @@
 import {Placement} from '../placement';
 import {reach} from '../reach';
-import {Square} from '../squares';
+import {Square} from '../../squares';
 
 const sorted = (reached: readonly Square[]): readonly Square[] => [...reached].sort();
 
