@@ -5,7 +5,7 @@ import {
 import {vanillaFrame} from '../__test_support';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {orderedByMessage} from '../../orderedByMessage';
-import {rowsMovedMessage} from '../../rowsMovedMessage';
+import {rowsMovedMessage} from '../../rowOrder';
 import {rowsToldMessage} from '../../rowsToldMessage';
 import type {RowsTold} from '../../rowsTold';
 import orderedRowsHtml from '../../builds/OrderedRowsTable/vanilla/ordered-rows-table.html?raw';

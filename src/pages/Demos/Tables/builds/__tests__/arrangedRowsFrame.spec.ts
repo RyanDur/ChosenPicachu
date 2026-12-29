@@ -4,7 +4,7 @@ import {
   feedIsSubscribed, broadcast, hangUpEveryFeed, listeningFeed, tradeFrame
 } from '@components/market/__test_support';
 import {vanillaFrame} from '../../frame/__test_support';
-import {rowsMovedMessage} from '../../rowsMovedMessage';
+import {rowsMovedMessage} from '../../rowOrder';
 import arrangedRowsHtml from '../ArrangedRowsTable/vanilla/arranged-rows-table.html?raw';
 import {arrangedRowsBoot} from '../ArrangedRowsTable/vanilla/boot';
 
