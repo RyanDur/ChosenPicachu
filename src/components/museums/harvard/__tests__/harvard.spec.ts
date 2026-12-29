@@ -7,9 +7,9 @@ import {
   harvardPiece,
   harvardPieceResponse,
   options
-} from '@pages/Gallery/__test_support/fixtures';
-import {collections} from '@pages/Gallery/museums';
-import {Museum} from '@pages/Gallery/museum';
+} from '@components/museums/__test_support';
+import {collections} from '@components/museums';
+import {Museum} from '@components/museums/museum';
 import {faker} from '@faker-js/faker';
 import {environment} from '@transport';
 

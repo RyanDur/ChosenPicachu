@@ -1,12 +1,12 @@
 import {Result} from '@ryandur/sand';
-import {Museum} from '@pages/Gallery/museum';
-import {GetAllArt, GetArt, SearchArt} from '@pages/Gallery/museums/requests';
-import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';
+import {Museum} from '@components/museums/museum';
+import {GetAllArt, GetArt, SearchArt} from '@components/museums/requests';
+import {AllArt, Art, Availability, SearchOptions} from '@components/museums/answers';
 import {HTTPError} from '@transport';
-import {aic} from '@pages/Gallery/museums/aic';
-import {harvard} from '@pages/Gallery/museums/harvard';
-import {vam} from '@pages/Gallery/museums/vam';
-import {cleveland} from '@pages/Gallery/museums/cleveland';
+import {aic} from '@components/museums/aic';
+import {harvard} from '@components/museums/harvard';
+import {vam} from '@components/museums/vam';
+import {cleveland} from '@components/museums/cleveland';
 
 type Collection = typeof aic | typeof harvard | typeof vam | typeof cleveland;
 const collectionOf: Record<Museum, Collection> = {

@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useEffect, useReducer} from 'react';
-import {collections} from '@pages/Gallery/museums/collections';
-import {museums} from '@pages/Gallery/museums/museums';
+import {collections} from '@components/museums/collections';
+import {museums} from '@components/museums/museums';
 import {availability} from './availability';
 import {MuseumsAvailabilityContext} from './museumsAvailabilityContext';
 

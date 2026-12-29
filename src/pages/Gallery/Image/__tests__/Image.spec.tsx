@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {render} from '@testing-library/react';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {Paths} from '@navigation';
-import {aPiece} from '@pages/Gallery/__test_support/fixtures';
+import {aPiece} from '@components/museums/__test_support';
 import {image} from '@pages/Gallery/Image/__test_support';
 
 describe('the image', () => {

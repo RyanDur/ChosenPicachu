@@ -5,7 +5,7 @@ import {useGalleryLinks} from '@pages/Gallery/useGalleryLinks';
 import {empty, maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {trouble} from '@transport';
-import {collections, museumReply} from '@pages/Gallery/museums';
+import {collections, museumReply} from '@components/museums';
 import noImageGallery from '../../../assets/icons/missing-wall.svg?url';
 import './Gallery.css';
 import '../StandIn.css';

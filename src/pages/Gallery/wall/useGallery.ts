@@ -1,7 +1,7 @@
 import * as schema from 'schemawax';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {addressNumbers} from './addressNumbers';
-import {museumReply, museumDecoder} from '@pages/Gallery/museums';
+import {museumReply, museumDecoder} from '@components/museums';
 import {opening} from '@pages/Gallery/opening';
 import {useWall} from './useWall';
 

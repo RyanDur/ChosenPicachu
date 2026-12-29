@@ -1,4 +1,4 @@
-import {Museum} from '@pages/Gallery/museum';
+import {Museum} from '@components/museums/museum';
 
 const names: Record<Museum, string> = {
   [Museum.AIC]: 'The Art Institute of Chicago',

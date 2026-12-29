@@ -3,7 +3,7 @@ import {Paths} from '@navigation';
 import {PageError} from '@page';
 import {GalleryProviders} from './GalleryProviders';
 import {GalleryHeader} from './GalleryHeader';
-import {MuseumsAvailabilityProvider} from './museums/availability';
+import {MuseumsAvailabilityProvider} from '@components/museums/availability';
 import {opening} from './opening';
 
 export const GalleryError: FC = () =>

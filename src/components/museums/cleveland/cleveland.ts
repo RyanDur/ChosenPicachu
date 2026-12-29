@@ -8,9 +8,9 @@ import {
   clevelandSchema
 } from './clevelandSchema';
 import {decoded, environment, http, queryString} from '@transport';
-import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';
-import {GetAllArtRequest, SearchArtRequest} from '@pages/Gallery/museums/requests';
-import {artFields} from '@pages/Gallery/museums/artFields';
+import {AllArt, Art, Availability, SearchOptions} from '@components/museums/answers';
+import {GetAllArtRequest, SearchArtRequest} from '@components/museums/requests';
+import {artFields} from '@components/museums/artFields';
 
 const clevelandFields = ['id', 'title', 'creators', 'tombstone', 'images'].join();
 

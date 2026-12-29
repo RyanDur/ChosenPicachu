@@ -8,7 +8,7 @@ import {Search} from '@pages/Gallery/Search';
 import {galleryListing} from '@pages/Gallery';
 import {ArtGalleryPiecePage} from '../ArtGalleryPiecePage';
 import {GalleryError} from '../GalleryError';
-import {Art} from '@pages/Gallery/museums';
+import {Art} from '@components/museums';
 
 const listingOf = ({title, artistInfo}: Art): Listing => ({
   title: `${title} · ${galleryListing.title}`,

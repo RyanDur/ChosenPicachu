@@ -1,26 +1,26 @@
 import {nanoid} from 'nanoid';
 import {faker} from '@faker-js/faker';
 import {maybe} from '@ryandur/sand';
-import {AICAllArtResponse, AICArt, AICArtResponse, AICSearchResponse} from '@pages/Gallery/museums/aic/aicSchema';
+import {AICAllArtResponse, AICArt, AICArtResponse, AICSearchResponse} from '@components/museums/aic/aicSchema';
 import {
   HarvardAllArtResponse,
   HarvardArtResponse,
   HarvardInfo,
   HarvardPeople,
   HarvardSearchResponse
-} from '@pages/Gallery/museums/harvard/harvardSchema';
-import {AllArt, Art} from '@pages/Gallery/museums/answers';
-import {VAMAllArtResponse, VAMArtResponse} from '@pages/Gallery/museums/vam/vamSchema';
+} from '@components/museums/harvard/harvardSchema';
+import {AllArt, Art} from '@components/museums/answers';
+import {VAMAllArtResponse, VAMArtResponse} from '@components/museums/vam/vamSchema';
 import {
   ClevelandAllArtResponse,
   ClevelandArtResponse,
   ClevelandSearchResponse
-} from '@pages/Gallery/museums/cleveland/clevelandSchema';
+} from '@components/museums/cleveland/clevelandSchema';
 import {environment} from '@transport';
 
 export const worksOnAPage = 8;
 
-export const pagination = {
+const pagination = {
   total: 997,
   limit: worksOnAPage,
   offset: 0,
@@ -39,7 +39,7 @@ export const aicArtResponse: AICAllArtResponse = {
   }))
 };
 
-export const anAICPiece = (): AICArt => ({
+const anAICPiece = (): AICArt => ({
   id: faker.number.int({max: 999_999}),
   title: faker.lorem.words(),
   image_id: nanoid(),
@@ -80,7 +80,7 @@ export const info: HarvardInfo = {
   pages: faker.number.int({max: 999})
 };
 
-export const person = (): HarvardPeople => ({
+const person = (): HarvardPeople => ({
   role: 'Artist',
   displayname: faker.lorem.word()
 });

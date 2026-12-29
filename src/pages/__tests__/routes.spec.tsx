@@ -11,8 +11,7 @@ import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {appAddress} from '@__test_support/address';
 import {homePage} from '@pages/Home/__test_support/homePage';
-import {setupAICAllArtResponse} from '@pages/Gallery/__test_support';
-import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
+import {aicArtResponse, setupAICAllArtResponse} from '@components/museums/__test_support';
 import {ErrorBoundary as DemosLayoutBoundary, Room as DemosLayout} from '@pages/Demos/route';
 import {ErrorBoundary as PracticeBoundary} from '@pages/Practice/route';
 

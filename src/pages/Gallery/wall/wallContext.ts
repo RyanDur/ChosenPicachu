@@ -1,5 +1,5 @@
 import {createContext, Dispatch} from 'react';
-import {AllArt, MuseumReply, museumReply, ReplyChange} from '@pages/Gallery/museums';
+import {AllArt, MuseumReply, museumReply, ReplyChange} from '@components/museums';
 
 export type Wall = {
   wall: MuseumReply<AllArt>;

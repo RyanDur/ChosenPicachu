@@ -1,4 +1,4 @@
-import {Museum} from '@pages/Gallery/museum';
+import {Museum} from '@components/museums/museum';
 
 export type SearchArt = {
   search: string;

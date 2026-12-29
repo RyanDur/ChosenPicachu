@@ -1,6 +1,6 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {limits} from '@pages/Gallery/limits';
-import {Pagination} from '@pages/Gallery/museums';
+import {Pagination} from '@components/museums';
 
 // a museum may serve fewer works than it counts (the V&A stops near 10,000)
 const reachable = ({total, limit, totalPages}: Pagination): number => Math.min(total, totalPages * limit);

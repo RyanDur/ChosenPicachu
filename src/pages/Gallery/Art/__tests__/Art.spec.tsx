@@ -4,12 +4,15 @@ import {anyRequestFailsToConnect, requestsAnswered} from '@__test_support/server
 import {environment} from '@transport';
 import {render, waitFor} from '@testing-library/react';
 import {ArtGallery} from '@pages/Gallery/Art';
-import {Museum} from '@pages/Gallery/museum';
-import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
+import {Museum} from '@components/museums/museum';
+import {
+  aicArtResponse,
+  heldAICAllArtResponse,
+  setupAICAllArtResponse
+} from '@components/museums/__test_support';
 import {test} from 'vitest';
 import {Paths} from '@navigation';
 import {site} from '@pages/__test_support';
-import {heldAICAllArtResponse, setupAICAllArtResponse} from '@pages/Gallery/__test_support';
 import {artGallery} from '@pages/Gallery/Art/__test_support';
 
 describe('The gallery.', () => {

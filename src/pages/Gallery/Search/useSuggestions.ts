@@ -1,7 +1,7 @@
 import {Dispatch, useEffect, useReducer} from 'react';
 import {maybe} from '@ryandur/sand';
-import {collections, SearchOptions} from '@pages/Gallery/museums';
-import {Museum} from '@pages/Gallery/museum';
+import {collections, SearchOptions} from '@components/museums';
+import {Museum} from '@components/museums/museum';
 import {limits} from '@pages/Gallery/limits';
 import {actions, reducers} from '@components/store';
 
