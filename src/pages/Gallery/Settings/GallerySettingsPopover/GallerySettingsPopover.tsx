@@ -14,6 +14,7 @@ import {SettingsAreLeaving} from './settingsAreLeaving';
 import {settingsFields} from './settingsFields';
 import {useLeftForThePage} from './useLeftForThePage';
 import {useGalleryAddress} from './useGalleryAddress';
+import './GallerySettingsPopover.css';
 
 // noinspection JSDeprecatedSymbols: WebKit ends a composition before Enter's keydown; only keyCode 229 marks it
 const confirmsAComposition = ({nativeEvent, keyCode}: KeyboardEvent<HTMLInputElement>): boolean =>
