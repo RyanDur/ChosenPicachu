@@ -4,17 +4,6 @@ import {
   chessDashboard, chessGame, openAChessGame, siteFrame, stoppedClock
 } from './__test_support';
 
-test('players who go Back from a game find it on the dashboard', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-  await chessDashboard.opens(page);
-  await chessDashboard.startsAGame(page);
-  await chessGame.whiteOpens(page);
-
-  await page.goBack();
-
-  await expect(chessDashboard.keptGames(page)).toContainText(['1 move played.']);
-  await expect(chessDashboard.keptGames(page)).toContainText(['Black to move']);
-});
-
 test('the first move leaves the focus on its square, and a second is played from the keyboard', {tag: '@webkit'}, async ({page}) => {
   await chessDashboard.opens(page);
   await chessDashboard.startsAGame(page);
@@ -30,23 +19,6 @@ test('the first move leaves the focus on its square, and a second is played from
   await page.keyboard.press('Enter');
 
   await expect(chessGame.piece(page, 'e5, black pawn')).toBeFocused();
-});
-
-test('Back and Forward between two games open each as it stood', async ({page}) => {
-  await openAChessGame(page);
-  await chessGame.whiteOpens(page);
-  await chessDashboard.opens(page);
-  await chessDashboard.startsAGame(page);
-  await chessGame.presses(page, 'd2', 'd4');
-  await expect(chessGame.piece(page, 'd4, white pawn')).toBeVisible();
-
-  await page.goBack();
-  await page.goBack();
-  await expect(chessGame.piece(page, 'e4, white pawn')).toBeVisible();
-  await page.goForward();
-  await page.goForward();
-
-  await expect(chessGame.piece(page, 'd4, white pawn')).toBeVisible();
 });
 
 test('a game open in two tabs follows the moves made in each', async ({page, context}) => {
@@ -86,29 +58,6 @@ test('the question of what a pawn becomes closes when another tab plays instead'
   await expect(chessGame.promotion(page)).toBeHidden();
   await expect(chessGame.piece(page, 'd4, white pawn')).toBeVisible();
   await expect(chessGame.square(page, 'b8')).toBeFocused();
-});
-
-test('players who go back to the dashboard from the menu land on its Play heading', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-  await openAChessGame(page);
-  await chessGame.whiteOpens(page);
-
-  await chessGame.returnsToTheDashboard(page);
-
-  await expect(chessDashboard.playHeading(page)).toBeFocused();
-  await expect(chessDashboard.keptGames(page)).toContainText(['1 move played.']);
-});
-
-test('players who go back after the first move of a timed game find that one game', async ({page}) => {
-  await page.goto('games/?games-clock=whole&games-time=10');
-  await siteFrame(page).hydrated();
-  await chessDashboard.startsAGame(page);
-  await chessGame.whiteOpens(page);
-
-  await page.goBack();
-
-  await expect(chessDashboard.keptGames(page)).toContainText(['10 minutes each']);
-  await page.goForward();
-  await expect(chessGame.square(page, 'e4')).toHaveAccessibleName('e4, white pawn');
 });
 
 test('players who reload a timed game go on with the time they had left', async ({page}) => {

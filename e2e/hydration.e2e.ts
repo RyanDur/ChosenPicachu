@@ -5,7 +5,7 @@ import {pages} from './pages';
 import {accordions, scrolling, siteFrame} from './__test_support';
 
 const addressesBesideThePages = [
-  'gallery/?gallery-page=1&gallery-size=8&gallery-tab=aic', 'gallery/O9138?gallery-tab=vam', 'games/colorGame', 'demos/tables/sort/', 'demos/tables/sort/#sort-row-story',
+  'gallery/?gallery-page=1&gallery-size=8&gallery-tab=aic', 'gallery/O9138?gallery-tab=vam', 'games/colorGame', 'games/?games-board=new', 'games/?games-tab=friends', 'demos/tables/sort/', 'demos/tables/sort/#sort-row-story',
   'demos/tables/column/?demos-world=vanilla'
 ];
 

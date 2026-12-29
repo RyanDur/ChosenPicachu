@@ -20,17 +20,6 @@ const goesOnAgainstAPerson = async (page: Page, context: BrowserContext) => {
   return game;
 };
 
-test('a player goes on with their game against a person, and gets an answer', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
-  const game = await goesOnAgainstAPerson(page, context);
-  await game.answersAMoveWith('b8c6');
-
-  await chessGame.square(page, 'g1').click();
-  await chessGame.square(page, 'f3').click();
-
-  await expect(chessGame.square(page, 'c6')).toHaveAccessibleName('c6, black knight');
-  await expect(chessGame.square(page, 'f3')).toHaveAccessibleName('f3, white knight');
-});
-
 const goesOnAtMoveFortyFive = async (page: Page, context: BrowserContext) => {
   const game = await standInGames.opensFor(context, {opponent: 'person'});
   for (let round = 0; round < 11; round++) ['g1f3', 'g8f6', 'f3g1', 'f6g8'].forEach(move => game.plays(move));

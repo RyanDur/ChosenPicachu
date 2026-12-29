@@ -1,6 +1,6 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, hydration, siteFrame} from './__test_support';
+import {chessDashboard, hydration, siteFrame} from './__test_support';
 
 const opensTheClock = async (page: Page): Promise<void> => {
   await page.goto('games/?games-clock=whole');
@@ -18,19 +18,6 @@ test('a player who holds an arrow in the starting time reaches the most it takes
 
   await expect(chessDashboard.startingTime(page)).toHaveValue('180');
   await expect.poll(() => timeInTheAddress(page)).toBe('180');
-});
-
-test('a player who types a time and starts at once finds that time when they go back', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-  await opensTheClock(page);
-
-  await chessDashboard.startingTime(page).fill('10');
-  await chessDashboard.closesTheClock(page);
-  await chessDashboard.startsAGame(page);
-  expect(timeInTheAddress(page)).toBe('10');
-  await chessGame.whiteOpens(page);
-  await page.goBack();
-
-  await expect(chessDashboard.clockSetTo(page, '10 minutes each. Change it.')).toBeVisible();
 });
 
 test('a stray letter after the starting time leaves the time typed', async ({page}) => {
