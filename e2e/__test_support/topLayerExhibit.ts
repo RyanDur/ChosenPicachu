@@ -6,7 +6,7 @@ import {wheel} from './wheel';
 
 export type Place = 'left alone' | 'top corner' | 'bottom middle' | 'bottom corner';
 
-export const popoverExhibit = (page: Page) => {
+export const topLayerExhibit = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The menu in the top layer', exact: true});
   const sortBy = exhibit.getByRole('button', {name: 'Sort by', exact: true});
   const list = exhibit.getByRole('list', {name: 'Sort by', exact: true});

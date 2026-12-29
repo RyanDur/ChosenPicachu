@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {popoverExhibit, siteFrame, wholeOnTop} from './__test_support';
+import {siteFrame, topLayerExhibit, wholeOnTop} from './__test_support';
 
 const address = 'demos/z-index/why-the-popover-wins/';
 const middleOfTheWindow = {down: 'middle', across: 'middle'};
@@ -10,7 +10,7 @@ test.describe('the menu in the top layer', {tag: '@iPhone'}, () => {
   test('with card one given z-index 9999, the list still opens above the card', async ({page}) => {
     await page.goto(address);
     await siteFrame(page).hydrated();
-    const menu = popoverExhibit(page);
+    const menu = topLayerExhibit(page);
     await menu.nineThousand.click();
     await expect(menu.nineThousand).toBeChecked();
     await menu.bringsCardOneToTheMiddleOfTheWindow();
@@ -27,7 +27,7 @@ test.describe('the menu in the top layer', {tag: '@iPhone'}, () => {
 const tabsToNewest = async (page: Page) => {
   await page.goto(address);
   await siteFrame(page).hydrated();
-  const menu = popoverExhibit(page);
+  const menu = topLayerExhibit(page);
   await menu.sortBy.press('Enter');
   await page.keyboard.press('Tab');
   await expect(menu.newest).toBeFocused();
@@ -55,7 +55,7 @@ test('a keyboard reader picks Newest, and the list closes with focus back on Sor
 test('a click outside the list closes it', async ({page}) => {
   await page.goto(address);
   await siteFrame(page).hydrated();
-  const menu = popoverExhibit(page);
+  const menu = topLayerExhibit(page);
   await menu.sortBy.click();
   await expect(menu.list).toBeVisible();
 
@@ -67,7 +67,7 @@ test('a click outside the list closes it', async ({page}) => {
 test('a keyboard reader tabs from the little page to Sort by, through Newest and Oldest while the list is open, then to Open', {tag: '@webkit'}, async ({page}) => {
   await page.goto(address);
   await siteFrame(page).hydrated();
-  const menu = popoverExhibit(page);
+  const menu = topLayerExhibit(page);
   await menu.littlePage.focus();
   await page.keyboard.press('Tab');
   await expect(menu.sortBy).toBeFocused();
@@ -88,7 +88,7 @@ test.describe('placing the list', {tag: '@iPhone'}, () => {
   test('a reader picks bottom middle, opens the list, and finds it at the window’s bottom, centered', async ({page}) => {
     await page.goto(address);
     await siteFrame(page).hydrated();
-    const menu = popoverExhibit(page);
+    const menu = topLayerExhibit(page);
 
     await menu.placeTheList('bottom middle');
     await menu.sortBy.click();
@@ -99,7 +99,7 @@ test.describe('placing the list', {tag: '@iPhone'}, () => {
   test('a reader picks bottom corner, opens the list, and finds it in the window’s bottom left corner', async ({page}) => {
     await page.goto(address);
     await siteFrame(page).hydrated();
-    const menu = popoverExhibit(page);
+    const menu = topLayerExhibit(page);
 
     await menu.placeTheList('bottom corner');
     await menu.sortBy.click();
@@ -111,7 +111,7 @@ test.describe('placing the list', {tag: '@iPhone'}, () => {
 test('with the list open and left alone, a keyboard reader picks top corner and the list moves to the window’s top right corner', async ({page}) => {
   await page.goto(address);
   await siteFrame(page).hydrated();
-  const menu = popoverExhibit(page);
+  const menu = topLayerExhibit(page);
   await menu.sortBy.press('Enter');
   await expect(menu.list).toBeVisible();
 

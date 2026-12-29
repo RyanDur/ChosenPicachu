@@ -1,11 +1,11 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {nestingExhibit} from './__test_support';
+import {nestedContextExhibit} from './__test_support';
 
 const address = 'demos/z-index/why-9999-still-loses/';
 
 test('the list written inside card A, at z-index 9999, opens under card B', async ({page}) => {
-  const exhibit = nestingExhibit(page);
+  const exhibit = nestedContextExhibit(page);
   await page.goto(address);
 
   await exhibit.stepsTo('3 · The list inside');
@@ -15,7 +15,7 @@ test('the list written inside card A, at z-index 9999, opens under card B', asyn
 });
 
 test('the same list written outside card A opens over card B', async ({page}) => {
-  const exhibit = nestingExhibit(page);
+  const exhibit = nestedContextExhibit(page);
   await page.goto(address);
   await exhibit.stepsTo('3 · The list inside');
 

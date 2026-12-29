@@ -1,12 +1,12 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {dialogExhibit, tabsTo} from './__test_support';
+import {modalDialogExhibit, tabsTo} from './__test_support';
 
 const address = 'demos/z-index/a-modal-with-the-dialog-element/';
 const middleOfTheWindow = {down: 'middle', across: 'middle'};
 
 const tabsWithoutReachingOpen = async (page: Page): Promise<void> => {
-  const exhibit = dialogExhibit(page);
+  const exhibit = modalDialogExhibit(page);
   await expect(exhibit.cancel).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(exhibit.confirm).toBeFocused();
@@ -20,7 +20,7 @@ test.describe('with script turned off', {tag: '@serverRendered'}, () => {
   test.use({javaScriptEnabled: false});
 
   test('a press on Delete card opens the dialog as a modal from the HTML alone, in the middle of the window', async ({page}) => {
-    const exhibit = dialogExhibit(page);
+    const exhibit = modalDialogExhibit(page);
     await page.goto(address);
 
     await exhibit.openTheDialogFromTheHTML();
@@ -29,7 +29,7 @@ test.describe('with script turned off', {tag: '@serverRendered'}, () => {
   });
 
   test('a modal opened from the HTML alone keeps Tab from Open, on the page behind it', async ({page}) => {
-    const exhibit = dialogExhibit(page);
+    const exhibit = modalDialogExhibit(page);
     await page.goto(address);
     await exhibit.openTheDialogFromTheHTML();
 
@@ -38,7 +38,7 @@ test.describe('with script turned off', {tag: '@serverRendered'}, () => {
 });
 
 test('the Tab key goes from the little page to Delete card', {tag: '@webkit'}, async ({page}) => {
-  const exhibit = dialogExhibit(page);
+  const exhibit = modalDialogExhibit(page);
   await page.goto(address);
 
   await exhibit.tabFromTheLittlePage();
@@ -47,7 +47,7 @@ test('the Tab key goes from the little page to Delete card', {tag: '@webkit'}, a
 });
 
 test('a dialog opened with show() lets the Tab key go on past its buttons to Open, on the page behind it', async ({page}) => {
-  const exhibit = dialogExhibit(page);
+  const exhibit = modalDialogExhibit(page);
   await page.goto(address);
   await exhibit.openWith('show()');
   await exhibit.openTheDialog();
@@ -60,7 +60,7 @@ test('a dialog opened with show() lets the Tab key go on past its buttons to Ope
 });
 
 test('a dialog opened with show-modal closes on Cancel', async ({page}) => {
-  const exhibit = dialogExhibit(page);
+  const exhibit = modalDialogExhibit(page);
   await page.goto(address);
   await exhibit.openTheDialog();
 
@@ -70,7 +70,7 @@ test('a dialog opened with show-modal closes on Cancel', async ({page}) => {
 });
 
 test('a dialog opened with show-modal closes on Delete', async ({page}) => {
-  const exhibit = dialogExhibit(page);
+  const exhibit = modalDialogExhibit(page);
   await page.goto(address);
   await exhibit.openTheDialog();
 
@@ -80,7 +80,7 @@ test('a dialog opened with show-modal closes on Delete', async ({page}) => {
 });
 
 test('a closed modal gives the focus back to Delete card', async ({page}) => {
-  const exhibit = dialogExhibit(page);
+  const exhibit = modalDialogExhibit(page);
   await page.goto(address);
   await exhibit.openTheDialog();
 
@@ -90,7 +90,7 @@ test('a closed modal gives the focus back to Delete card', async ({page}) => {
 });
 
 test('a modal taken away by Back gives the focus back to Delete card', async ({page}) => {
-  const exhibit = dialogExhibit(page);
+  const exhibit = modalDialogExhibit(page);
   await page.goto(address);
   await exhibit.openWith('show()');
   await exhibit.openWith('show-modal');
@@ -102,7 +102,7 @@ test('a modal taken away by Back gives the focus back to Delete card', async ({p
 });
 
 test('a dialog opened with show() opens under its button, over card two', async ({page}) => {
-  const exhibit = dialogExhibit(page);
+  const exhibit = modalDialogExhibit(page);
   await page.goto(address);
   await exhibit.openWith('show()');
 
@@ -112,7 +112,7 @@ test('a dialog opened with show() opens under its button, over card two', async 
 });
 
 test('a dialog left open with show() opens with show-modal after Forward to the show-modal address', async ({page}) => {
-  const exhibit = dialogExhibit(page);
+  const exhibit = modalDialogExhibit(page);
   await page.goto(address);
   await exhibit.openWith('show()');
   await exhibit.openWith('show-modal');

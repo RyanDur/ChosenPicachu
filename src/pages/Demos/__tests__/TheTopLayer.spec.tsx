@@ -6,7 +6,7 @@ import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
-import {siteBanners, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
+import {paintOrderExhibit, siteBanners, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const buildThisFeature = 'z-index/lets-build-this-feature';
 
@@ -71,10 +71,10 @@ describe('the top layer', () => {
   test('the button on part one’s pile spreads the cards and offers to collapse them', async () => {
     render(<TestApp at={demosAt('z-index/why-third-is-on-top')}/>);
 
-    await zIndexTab.expandCards();
+    await paintOrderExhibit.expandCards();
 
-    expect(zIndexTab.collapseOnOffer()).toBeInTheDocument();
-    expect(zIndexTab.expandOnOffer()).not.toBeInTheDocument();
+    expect(paintOrderExhibit.collapseOnOffer()).toBeInTheDocument();
+    expect(paintOrderExhibit.expandOnOffer()).not.toBeInTheDocument();
   });
 });
 

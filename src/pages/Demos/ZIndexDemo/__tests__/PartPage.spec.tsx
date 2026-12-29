@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {demoPage, demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {nestedContextExhibit, stackingPile, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
+import {nestedContextExhibit, paintOrderExhibit, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 import {site} from '@pages/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
@@ -29,9 +29,9 @@ describe('why Third is on top, on its own page', () => {
   test('should raise the card the address names in its pile', async () => {
     render(<TestApp at={demosAt(thirdOnTop, '?demos-raised=second')}/>);
 
-    const raised = await stackingPile.findCardRaised();
+    const raised = await paintOrderExhibit.findCardRaised();
 
-    expect(stackingPile.card(raised, 'Second')).toBeChecked();
+    expect(paintOrderExhibit.card(raised, 'Second')).toBeChecked();
   });
 
   test('should lead back to the accordions tab and on to the part after it, by number and title, with the raised card carried', async () => {

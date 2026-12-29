@@ -8,7 +8,7 @@ export type OpenedWith = 'show-modal' | 'show()';
 
 export type ClosedBy = 'Escape' | 'Cancel' | 'Delete';
 
-export const dialogExhibit = (page: Page) => {
+export const modalDialogExhibit = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The question that holds the page', exact: true});
   const openedWith = pillSwitch(page, 'Open the dialog with');
   const chosenPill = (way: OpenedWith) => page.getByRole('group', {name: 'Open the dialog with', exact: true})

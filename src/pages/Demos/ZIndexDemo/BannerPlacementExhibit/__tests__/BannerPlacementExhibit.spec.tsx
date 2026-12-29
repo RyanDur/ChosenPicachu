@@ -5,7 +5,7 @@ import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {BannerPlacementExhibit} from '@pages/Demos/ZIndexDemo/BannerPlacementExhibit';
-import {bannerPlacementExhibit} from '@pages/Demos/ZIndexDemo/__test_support';
+import {bannerPlacementExhibit} from '@pages/Demos/ZIndexDemo/BannerPlacementExhibit/__test_support/bannerPlacementExhibit';
 
 const letsBuild = 'z-index/lets-build-this-feature';
 

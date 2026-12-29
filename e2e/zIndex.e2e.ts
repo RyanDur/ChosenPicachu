@@ -1,11 +1,11 @@
 import {Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {type Card, pileSteps, siteFrame, stackingPile} from './__test_support';
+import {type Card, paintOrderExhibit, pileExhibit, siteFrame} from './__test_support';
 
 const partOne = 'demos/z-index/why-third-is-on-top/';
 
 test('the tab’s pile opens on its cards running down the page, none over another, with First at the top and Third at the bottom', async ({page}) => {
-  const pile = pileSteps(page);
+  const pile = pileExhibit(page);
 
   await page.goto('demos/z-index/');
 
@@ -15,7 +15,7 @@ test('the tab’s pile opens on its cards running down the page, none over anoth
 });
 
 test('stepping the tab’s pile to inline sets its cards along one line', async ({page}) => {
-  const pile = pileSteps(page);
+  const pile = pileExhibit(page);
   await page.goto('demos/z-index/');
 
   await pile.stepsTo('2 · Inline');
@@ -25,7 +25,7 @@ test('stepping the tab’s pile to inline sets its cards along one line', async 
 });
 
 test('stepping the tab’s pile on from inline to the overlap draws the cards over one another, with Third on top', async ({page}) => {
-  const pile = pileSteps(page);
+  const pile = pileExhibit(page);
   await page.goto('demos/z-index/?demos-pile=inline');
 
   await pile.stepsTo('3 · Overlap');
@@ -35,7 +35,7 @@ test('stepping the tab’s pile on from inline to the overlap draws the cards ov
 });
 
 test('the first line of the tab’s pile offers no way up, and the last no way down', async ({page}) => {
-  const pile = pileSteps(page);
+  const pile = pileExhibit(page);
 
   await page.goto('demos/z-index/?demos-pile=overlap');
 
@@ -46,7 +46,7 @@ test('the first line of the tab’s pile offers no way up, and the last no way d
 });
 
 test('pressing a line’s arrow in the tab’s pile by keyboard moves the line one place, and the focus stays on that arrow', async ({page}) => {
-  const pile = pileSteps(page);
+  const pile = pileExhibit(page);
   await page.goto('demos/z-index/?demos-pile=overlap');
 
   await pile.movesByKeyboard('First', 'down');
@@ -56,7 +56,7 @@ test('pressing a line’s arrow in the tab’s pile by keyboard moves the line o
 });
 
 test('reloading the tab’s pile after moving a line still says where the line landed, in the order the address keeps', async ({page}) => {
-  const pile = pileSteps(page);
+  const pile = pileExhibit(page);
   await page.goto('demos/z-index/?demos-pile=overlap');
   await pile.movesTheLineOf('Third', 'up');
   await expect(page).toHaveURL(/[?&]demos-lines=/);
@@ -68,7 +68,7 @@ test('reloading the tab’s pile after moving a line still says where the line l
 });
 
 const givenAZIndexLandsOnTop = async (page: Page, giving: () => Promise<void>, given: Card): Promise<void> => {
-  const pile = pileSteps(page);
+  const pile = pileExhibit(page);
   await page.goto('demos/z-index/');
   await pile.stepsTo('4 · Z-index');
 
@@ -79,11 +79,11 @@ const givenAZIndexLandsOnTop = async (page: Page, giving: () => Promise<void>, g
 };
 
 test('First given a z-index by a pointer comes to the top of the tab’s pile, and the page says why', ({page}) =>
-  givenAZIndexLandsOnTop(page, () => pileSteps(page).givesAZIndexTo('First'), 'First'));
+  givenAZIndexLandsOnTop(page, () => pileExhibit(page).givesAZIndexTo('First'), 'First'));
 
 test('First raised while part one’s pile is spread covers no other card, so the raise changes nothing the reader sees', async ({page}) => {
   await page.goto(partOne);
-  const pile = stackingPile(page);
+  const pile = paintOrderExhibit(page);
   await pile.expand();
 
   await pile.raise('First');
@@ -97,7 +97,7 @@ test('First raised while part one’s pile is spread covers no other card, so th
 
 test('Second raised while part one’s pile is spread comes down on top when it is collapsed', async ({page}) => {
   await page.goto(partOne);
-  const pile = stackingPile(page);
+  const pile = paintOrderExhibit(page);
   await pile.expand();
 
   await pile.raise('Second');

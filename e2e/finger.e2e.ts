@@ -1,6 +1,6 @@
 import {Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {accordions, chartsPage, finger, galleryPage, popoverExhibit, recordPage, siteFrame, stackingQuestion, zIndexTab} from './__test_support';
+import {accordions, chartsPage, finger, galleryPage, recordPage, siteFrame, stackingQuestion, topLayerExhibit, zIndexTab} from './__test_support';
 
 const opensFromAFingerOnItsName = async (page: Page, name: string): Promise<void> => {
   await page.goto('demos/accordions/');
@@ -38,7 +38,7 @@ const opensAndClosesTheExplainer = async (page: Page): Promise<void> => {
 const choosesInTheMenuInTheTopLayer = async (page: Page): Promise<void> => {
   await page.goto('demos/z-index/why-the-popover-wins/');
   await siteFrame(page).hydrated();
-  const menu = popoverExhibit(page);
+  const menu = topLayerExhibit(page);
 
   await finger.tap(page, menu.sortBy);
   await expect(menu.list).toBeVisible();
@@ -50,7 +50,7 @@ const choosesInTheMenuInTheTopLayer = async (page: Page): Promise<void> => {
 const givesCardOneItsNineThousand = async (page: Page): Promise<void> => {
   await page.goto('demos/z-index/why-the-popover-wins/');
   await siteFrame(page).hydrated();
-  const menu = popoverExhibit(page);
+  const menu = topLayerExhibit(page);
 
   await finger.tap(page, menu.nineThousandWords);
 
