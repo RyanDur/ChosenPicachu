@@ -3,10 +3,10 @@ import {not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Modal} from '@components/Modal';
 import {useEnvironment} from '@environment';
-import {leavings, useLeaving} from './leaving';
-import {WhyNotLeft} from './roundTrip';
-import {signInNotKept} from './signInNotKept';
-import {usePlayer} from './usePlayer';
+import {leavings, useLeaving} from '../../leaving';
+import {WhyNotLeft} from '../../roundTrip';
+import {signInNotKept} from '../../signInNotKept';
+import {usePlayer} from '../../usePlayer';
 import './SignInDialog.css';
 
 const headingId = 'lichess-sign-in-heading';

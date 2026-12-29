@@ -258,7 +258,7 @@ const stateWithAReason = [
   // the element reports which move last held the focus
   'src/pages/Games/Chess/MovesSoFar.tsx',
   // the element reports whether it holds the focus
-  'src/pages/Games/Chess/lichess/useHeldFocus.ts',
+  'src/pages/Games/Chess/useHeldFocus.ts',
   // holds the heading, region or answer that takes the focus, handed over by a callback ref
   'src/pages/Games/Chess/usePlaceForTheFocus.ts'
 ];

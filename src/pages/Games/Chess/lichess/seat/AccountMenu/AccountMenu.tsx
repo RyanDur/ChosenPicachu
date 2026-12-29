@@ -1,6 +1,6 @@
 import {DOMAttributes, FC} from 'react';
 import {Menu} from '@components/Menu';
-import {usePlayer} from './usePlayer';
+import {usePlayer} from '../../usePlayer';
 import './AccountMenu.css';
 
 const menuId = 'lichess-account';

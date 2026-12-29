@@ -3,11 +3,11 @@ import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {ModalOpener} from '@components/Modal';
 import {AccountMenu} from './AccountMenu';
-import {LeavingContext} from './leaving';
+import {LeavingContext} from '../leaving';
 import {SignInDialog} from './SignInDialog';
-import {signInDialogId} from './signInDialogId';
-import {useHeldFocus} from './useHeldFocus';
-import {usePlayer} from './usePlayer';
+import {signInDialogId} from '../signInDialogId';
+import {useHeldFocus} from '../../useHeldFocus';
+import {usePlayer} from '../usePlayer';
 import './PlayerSeat.css';
 
 export const PlayerSeat: FC = () => {
