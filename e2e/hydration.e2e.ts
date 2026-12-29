@@ -17,7 +17,7 @@ test('the script takes over an old link to a story of the tables without an erro
   theScriptTakesOver(page, 'demos/tables/sort/#sort-row-story'));
 
 test('a reader whose room fails to load keeps the built page, its words, its folds and its links, and a Feedback button that cannot be pressed until the script arrives', {tag: '@serverRendered'}, async ({page}) => {
-  await page.route(/\/assets\/(route|tab)-[^/]+\.js$/, route => route.abort());
+  await page.route(/\/assets\/route-[^/]+\.js$/, route => route.abort());
   const roomRefused = page.waitForEvent('console', message =>
     message.type() === 'error' && message.text().includes('/demos/accordions/ did not load'));
   await page.goto('demos/accordions/');
