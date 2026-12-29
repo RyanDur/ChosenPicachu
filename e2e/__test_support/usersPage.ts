@@ -42,6 +42,10 @@ export const usersPage = (page: Page) => {
     await home.getByLabel('Postal / Zip code').fill(zip);
     await form.getByRole('checkbox', {name: 'Same as Home'}).check();
   };
+  const nameOf = ({firstName, lastName}: Person): string => `${firstName} ${lastName}`;
+  const rowOf = (person: Person): Locator =>
+    candidates.getByRole('row').filter({has: page.getByRole('rowheader', {name: nameOf(person)})});
+  const actionsOpenFor = (person: Person): Locator => page.getByLabel(`Actions for ${nameOf(person)}, chosen`);
   return {
     sameAsHome: form.getByRole('checkbox', {name: 'Same as Home'}),
     people: page.getByRole('table'),
@@ -74,7 +78,19 @@ export const usersPage = (page: Page) => {
     lastColumn: columns.last(),
     pointAtTheRoster: async (): Promise<void> => columns.first().hover(),
     scrollSideways: async (): Promise<void> => page.mouse.wheel(3000, 0),
-    rowOf: ({firstName, lastName}: Person) => page.getByRole('rowheader', {name: `${firstName} ${lastName}`}),
+    rowOf,
+    befriends: async (person: Person, friend: string): Promise<void> => {
+      await rowOf(person).getByRole('combobox', {name: 'Add a friend'}).selectOption(friend);
+    },
+    friendsOf: (person: Person): Locator => rowOf(person).getByRole('list', {name: 'friends'}).getByRole('listitem'),
+    actionsOpenFor,
+    chooses: async (choice: 'View' | 'Remove', person: Person): Promise<void> => {
+      await rowOf(person).getByRole('button', {name: /^Actions for /}).click();
+      await actionsOpenFor(person).getByText(choice, {exact: true}).click();
+    },
+    homeCity: home.getByLabel('City'),
+    edit: form.getByRole('link', {name: 'Edit'}),
+    update: form.getByRole('button', {name: 'Update'}),
     firstName: form.getByLabel('First Name'),
     add: async (person: Person): Promise<void> => {
       await fillOut(person);
