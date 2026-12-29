@@ -5,7 +5,7 @@ import {useChessGame} from '../../../game';
 import {PlayedMove} from './PlayedMove';
 import {useGameChat} from '../../../chat';
 import {useListAtTheMoveShown} from './useListAtTheMoveShown';
-import './MovesSoFar.css';
+import './MoveList.css';
 
 type MoveAttributes = ComponentProps<typeof PlayedMove>;
 
@@ -24,7 +24,7 @@ const destinations: Readonly<Partial<Record<string, Destination>>> = {
 
 const nameOf = ({words, notation}: MoveSaid): string => `${words}, ${notation}`;
 
-export const MovesSoFar: FC = () => {
+export const MoveList: FC = () => {
   const {played: {moves}, reading, sheet, moveShown, goTo, listOfMoves} = useChessGame();
   const ended = reading.hasEnded();
   const newest = moves.length - 1;

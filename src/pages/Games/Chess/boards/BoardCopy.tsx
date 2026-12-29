@@ -5,9 +5,9 @@ import {copyings, useCopying} from './copying';
 import {useKeptGames} from '../kept';
 import {usePlayer} from '../lichess';
 
-type CopyToYourBoardsProps = {readonly 'aria-describedby': string};
+type BoardCopyProps = {readonly 'aria-describedby': string};
 
-export const CopyToYourBoards: FC<CopyToYourBoardsProps> = described => {
+export const BoardCopy: FC<BoardCopyProps> = described => {
   const {id} = useStillGame();
   const {isAnonymous} = useKeptGames();
   const {whenSignedIn} = usePlayer();

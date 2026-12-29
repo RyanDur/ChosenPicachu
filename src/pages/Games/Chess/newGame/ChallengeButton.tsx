@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {useChallenge} from '../challenging';
 import {useHeldFocus} from '../useHeldFocus';
 import {usePlayer} from '../lichess';
-import {SignInToPlay} from './SignInToPlay';
+import {SignInButton} from './SignInButton';
 import {useTooFastOnline} from './useTooFastOnline';
 
 type ChallengeButtonProps = {readonly form: string};
@@ -15,6 +15,6 @@ export const ChallengeButton: FC<ChallengeButtonProps> = ({form}) => {
   return <>
     {whenSignedIn(() => <button type="submit" form={form} className="new-game-go club-pressable smoked-while-disabled club-dimmable"
       aria-disabled={isTooFast || isAsking} {...watched}>Challenge</button>)}
-    <SignInToPlay held={held} watched={watched}/>
+    <SignInButton held={held} watched={watched}/>
   </>;
 };
