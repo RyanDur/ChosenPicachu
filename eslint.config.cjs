@@ -223,7 +223,7 @@ const journeys = Object.fromEntries([
   'valid-describe-callback', 'valid-expect', 'valid-expect-in-promise'
 ].map(rule => [`playwright/${rule}`, 'error']));
 
-const vanilla = ['src/pages/Demos/Tables/Frame/Vanilla/**', 'src/pages/Demos/Accordions/Plain/**',
+const vanilla = ['src/pages/Demos/Tables/Frame/Vanilla/**', 'src/pages/Demos/Accordions/PlainFold/**',
   'src/pages/Demos/Tables/Builds/StillTable/Vanilla/**', 'src/pages/Demos/Tables/Builds/LiveTable/Vanilla/**',
   'src/pages/Demos/Tables/Builds/ArrangedColumnsTable/Vanilla/**',
   'src/pages/Demos/Tables/Builds/ArrangedRowsTable/Vanilla/**',
@@ -232,7 +232,7 @@ const vanilla = ['src/pages/Demos/Tables/Frame/Vanilla/**', 'src/pages/Demos/Acc
 
 const refsWithAReason = [
   // reason (2): reads the height its panel stands at, which no event gives
-  'src/pages/Demos/Accordions/MeasuredPanel.tsx',
+  'src/pages/Demos/Accordions/MeasuredPanel/MeasuredPanel.tsx',
   // reasons (1) and (4): its sample calls show(), so its page does too, and it closes the dialog when the page
   // removes it
   'src/pages/Demos/ZIndexDemo/ModalDialogExhibit/ModalDialogExhibit.tsx',
@@ -312,7 +312,7 @@ const linksRestricted = {
 
 const classLookupsWithAReason = [
   // the plain fold's script is the old way the Accordions tab shows, and the old way finds by class
-  'src/pages/Demos/Accordions/Plain/fold.main.ts'
+  'src/pages/Demos/Accordions/PlainFold/fold.main.ts'
 ];
 
 const lookupsWithAReason = [
@@ -323,7 +323,7 @@ const lookupsWithAReason = [
   'src/page/popoverClosing/popovers.ts',
   // the measured fold is an old way the Accordions tab shows, measuring the text its panel holds, and the page shows
   // the file whole
-  'src/pages/Demos/Accordions/MeasuredPanel.tsx',
+  'src/pages/Demos/Accordions/MeasuredPanel/MeasuredPanel.tsx',
   // a send writes the page and size it sent back into the fields the reader typed in (a page past the end clamped, an
   // empty size filled)
   'src/pages/Gallery/PageControl/PageControl.tsx',

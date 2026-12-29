@@ -1,14 +1,14 @@
 import {FC} from 'react';
 import {lines, Mdn, Snippet} from '../Recipe';
-import {OneGuessTwoFolds} from './Diagrams';
-import {RemembersTheFoldLink} from './RemembersTheFoldLink';
+import {MaxHeightDiagram} from './diagrams';
+import {RememberedFoldLink} from './RememberedFoldLink';
 import '../Runs.css';
 
-export const MaxHeightGuess: FC = () => <>
+export const MaxHeightGuessPart: FC = () => <>
   <ol className="runs raised-card padded">
     <li className="run">
       <p className="paragraph">When the height isn’t known ahead of time, most of us slid a fold open with a
-        guess. A <RemembersTheFoldLink>transition</RemembersTheFoldLink> moves a property over a set time, but it
+        guess. A <RememberedFoldLink>transition</RememberedFoldLink> moves a property over a set time, but it
         can’t move a height to auto, the height the text needs, so we moved the
         panel’s <Mdn path="Web/CSS/max-height">max-height</Mdn> instead,
         from 0 to a number taller than any fold would need, such as 1000px. The panel stopped at its own text, so
@@ -26,7 +26,7 @@ export const MaxHeightGuess: FC = () => <>
         lines.plain('  max-height: 1000px;'),
         lines.plain('}')
       ]} saysWritten/>
-      <OneGuessTwoFolds/>
+      <MaxHeightDiagram/>
     </li>
   </ol>
 </>;

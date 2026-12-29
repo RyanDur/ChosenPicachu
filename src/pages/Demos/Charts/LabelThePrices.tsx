@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {RemembersTheFoldCited} from '@pages/Demos/Accordions';
+import {RememberedFoldCitation} from '@pages/Demos/Accordions';
 import {TabLink} from '@pages/Demos/TabLink';
 import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -105,7 +105,7 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
         className="monospaced">.y-labels ~ :has(~ .x-labels)</code> picks each part that comes after the price
         labels and has the time marks still after it. The <code className="monospaced">~</code> is the
         combinator that picks the siblings that come later, as taught in the accordions
-        part <RemembersTheFoldCited/>.</PieceNote>
+        part <RememberedFoldCitation/>.</PieceNote>
     </li>
   </AnnotatedListing>
 </section>;

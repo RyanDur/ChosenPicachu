@@ -1,1 +1,0 @@
-export {accordionsListed} from './accordionsListed';

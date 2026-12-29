@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts, BookPart} from './part-pages';
+import {accordionParts, BookPart} from './partPages';
 
 export const HeadingLink: FC<{heading: BookPart}> = ({heading}) => {
   const {to, heading: fragment} = accordionParts.whereIs(heading);

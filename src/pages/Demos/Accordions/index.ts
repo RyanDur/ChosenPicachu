@@ -1,2 +1,2 @@
 export {ClassGloss} from './ClassGloss';
-export {RemembersTheFoldCited} from './RemembersTheFoldCited';
+export {RememberedFoldCitation} from './RememberedFoldCitation';

@@ -1,4 +1,4 @@
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
+import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';

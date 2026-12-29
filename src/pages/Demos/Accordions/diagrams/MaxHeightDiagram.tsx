@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Diagram} from '../../Recipe/Drawing';
 
-export const OneGuessTwoFolds: FC = () =>
+export const MaxHeightDiagram: FC = () =>
   <Diagram lead="One guess, two folds" height={170}
     says="Both folds stop at their own text, but the motion crosses the whole guess, so the short fold is open almost at once and shuts only after a wait.">
     <text className="drawn-caption" x={160} y={18} textAnchor="middle">max-height: the guess</text>

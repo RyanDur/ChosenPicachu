@@ -1,7 +1,7 @@
 import {matchOn, maybe, Maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import type {Listing} from '@page';
-import {accordionPartListings, accordionParts} from './Accordions/part-pages';
+import {accordionPartListings, accordionParts} from './Accordions/partPages';
 import {chartPartListings, chartsBook, oldChartPages} from './Charts';
 import {demoTabListings} from './demoTabListings';
 import {dragSortBook, dragSortPartListings} from './DragAndDrop';

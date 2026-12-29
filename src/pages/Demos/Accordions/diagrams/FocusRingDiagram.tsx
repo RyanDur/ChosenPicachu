@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Arrow, Diagram} from '../../Recipe/Drawing';
 
-export const FocusOnTheBar: FC = () =>
+export const FocusRingDiagram: FC = () =>
   <Diagram lead="Focus on the box, drawn on the bar" height={110}
     says="The box off screen holds the keyboard’s focus, and a sibling rule lights the bar the reader sees.">
     <rect className="drawn-piece" x={110} y={20} width={200} height={70}/>

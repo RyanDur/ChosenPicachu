@@ -8,18 +8,19 @@ import {bookEnds} from '@pages/Demos/bookEnds';
 import {places} from '@navigation/searchParams';
 import {demoTab, DemoTopics} from '@pages/Demos';
 import {useShownPart} from './useShownPart';
-import {AccordionPart, accordionParts, BookPart} from './part-pages';
-import {MaxHeightGuess} from './MaxHeightGuess';
-import {MeasuredHeight} from './MeasuredHeight';
-import {PlatformGivesNow} from './PlatformGivesNow';
-import {SlidingFoldMoves} from './SlidingFoldMoves';
-import {RemembersTheFold} from './RemembersTheFold';
-import {FoldDials} from './FoldDials';
-import {RemembersTheFoldIntroduction} from './RemembersTheFoldIntroduction';
+import {AccordionPart, accordionParts, BookPart} from './partPages';
+import {MaxHeightGuessPart} from './MaxHeightGuessPart';
+import {MeasuredHeightPart} from './MeasuredHeightPart';
+import {PlatformPart} from './PlatformPart';
+import {SlidingFoldPart} from './SlidingFoldPart';
+import {RememberedFoldPart} from './RememberedFoldPart';
+import {FoldMotionDial} from './FoldMotionDial';
+import {FoldTypeDial} from './FoldTypeDial';
+import {RememberedFoldIntroduction} from './RememberedFoldIntroduction';
 import {MaxHeightGuessIntroduction} from './MaxHeightGuessIntroduction';
 import {MeasuredHeightIntroduction} from './MeasuredHeightIntroduction';
-import {PlatformGivesNowIntroduction} from './PlatformGivesNowIntroduction';
-import {SlidingFoldMovesIntroduction} from './SlidingFoldMovesIntroduction';
+import {PlatformIntroduction} from './PlatformIntroduction';
+import {SlidingFoldIntroduction} from './SlidingFoldIntroduction';
 
 type PartContents = {
   readonly introduction: ReactNode;
@@ -29,28 +30,28 @@ type PartContents = {
 
 const partContents: Record<AccordionPart, PartContents> = {
   'a-box-remembers-the-fold': {
-    introduction: <RemembersTheFoldIntroduction/>,
-    exhibitAndRuns: <RemembersTheFold/>,
+    introduction: <RememberedFoldIntroduction/>,
+    exhibitAndRuns: <RememberedFoldPart/>,
     offersTheFoldDials: true
   },
   'the-max-height-guess': {
     introduction: <MaxHeightGuessIntroduction/>,
-    exhibitAndRuns: <MaxHeightGuess/>,
+    exhibitAndRuns: <MaxHeightGuessPart/>,
     offersTheFoldDials: false
   },
   'the-measured-height': {
     introduction: <MeasuredHeightIntroduction/>,
-    exhibitAndRuns: <MeasuredHeight/>,
+    exhibitAndRuns: <MeasuredHeightPart/>,
     offersTheFoldDials: true
   },
   'what-the-platform-gives-now': {
-    introduction: <PlatformGivesNowIntroduction/>,
-    exhibitAndRuns: <PlatformGivesNow/>,
+    introduction: <PlatformIntroduction/>,
+    exhibitAndRuns: <PlatformPart/>,
     offersTheFoldDials: true
   },
   'how-a-sliding-fold-moves': {
-    introduction: <SlidingFoldMovesIntroduction/>,
-    exhibitAndRuns: <SlidingFoldMoves/>,
+    introduction: <SlidingFoldIntroduction/>,
+    exhibitAndRuns: <SlidingFoldPart/>,
     offersTheFoldDials: true
   }
 };
@@ -67,7 +68,10 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
     <PartSection>
       <PartItself>
         <PartOpening>{introduction}</PartOpening>
-        {offersTheFoldDials && <FoldDials/>}
+        {offersTheFoldDials && <ul>
+          <FoldTypeDial/>
+          <FoldMotionDial/>
+        </ul>}
         <section className="part-demo">{exhibitAndRuns}</section>
         <PartFoot/>
       </PartItself>

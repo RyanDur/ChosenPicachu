@@ -2,17 +2,17 @@ import {FC} from 'react';
 import {dealtFolds} from './dealtFolds';
 import {PlatformExhibit} from './PlatformExhibit';
 import {carve, Mdn, Snippet} from '../Recipe';
-import {RemembersTheFoldLink} from './RemembersTheFoldLink';
+import {RememberedFoldLink} from './RememberedFoldLink';
 import resetCss from '../../../styles/reset.css?sample';
 import '../Runs.css';
 
-export const SlidingFoldMoves: FC = () => <>
+export const SlidingFoldPart: FC = () => <>
   <PlatformExhibit folds={dealtFolds.sliding}/>
   <ol className="runs raised-card padded">
     <li className="run">
       <p className="paragraph">Every fold that slides on this tab’s pages moves by transition, never by animation,
         because a reader may press again before the fold lands. If they do,
-        a <RemembersTheFoldLink>transition</RemembersTheFoldLink> turns around from wherever it is.
+        a <RememberedFoldLink>transition</RememberedFoldLink> turns around from wherever it is.
         An <Mdn path="Web/CSS/CSS_animations">animation</Mdn> plays a set of keyframes, the values a property passes
         through, on its own clock, whatever the state does.</p>
     </li>

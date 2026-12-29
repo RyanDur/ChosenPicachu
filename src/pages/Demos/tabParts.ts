@@ -1,6 +1,6 @@
 import {DemoTopics} from './demoTopics';
 import {PartsGroup} from './partsListed';
-import {accordionsListed} from './Accordions/listed';
+import {accordionsListed} from './Accordions/partPages';
 import {chartsListed} from './Charts/listed';
 import {dragSortListed} from './DragAndDrop/listed';
 import {tablesListed} from './Tables/listed';

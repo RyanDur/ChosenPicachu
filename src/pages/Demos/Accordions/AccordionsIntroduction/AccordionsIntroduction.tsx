@@ -1,20 +1,20 @@
 import {FC, ReactNode} from 'react';
-import {useControls} from '../Controls';
-import {Exhibit} from '../Exhibit';
-import {FoldType} from '../ReaderSettings';
+import {useControls} from '../../Controls';
+import {Exhibit} from '../../Exhibit';
+import {FoldType} from '../../ReaderSettings';
 import {
   carve, InkedLines, Line, lines, Mdn, NumberedListing, NumberedNote, Sample
-} from '../Recipe';
-import inclusiveHtmlAloneSource from './InclusiveHtmlAlone.tsx?sample';
-import exclusiveHtmlAloneSource from './ExclusiveHtmlAlone.tsx?sample';
-import {InclusiveHtmlAloneAccordion} from './InclusiveHtmlAlone';
-import {ExclusiveHtmlAloneAccordion} from './ExclusiveHtmlAlone';
-import {accordionParts} from './part-pages';
-import {PageWithParts} from '../PageWithParts';
-import {FoldTypeDial} from './FoldTypeDial';
-import {tabHeadings} from './tabHeadings';
-import '../Runs.css';
-import './Explained.css';
+} from '../../Recipe';
+import inclusiveHtmlAloneSource from '../InclusiveHtmlAlone.tsx?sample';
+import exclusiveHtmlAloneSource from '../ExclusiveHtmlAlone.tsx?sample';
+import {InclusiveHtmlAloneAccordion} from '../InclusiveHtmlAlone';
+import {ExclusiveHtmlAloneAccordion} from '../ExclusiveHtmlAlone';
+import {accordionParts} from '../partPages';
+import {PageWithParts} from '../../PageWithParts';
+import {FoldTypeDial} from '../FoldTypeDial';
+import {tabHeadings} from '../tabHeadings';
+import '../../Runs.css';
+import './AccordionsIntroduction.css';
 
 type HtmlAloneBuild = {
   readonly Accordion: FC;
@@ -52,7 +52,7 @@ const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
   }
 };
 
-export const AccordionsExplained: FC = () => {
+export const AccordionsIntroduction: FC = () => {
   const {foldType} = useControls();
   const {Accordion: HtmlAlone, source: htmlAloneSource, listedLines, notes} = htmlAloneBuilds[foldType];
   return <PageWithParts>

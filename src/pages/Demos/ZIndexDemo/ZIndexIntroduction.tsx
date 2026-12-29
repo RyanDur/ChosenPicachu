@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
+import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {PartLink} from './PartLink';
 import {zIndexParts} from './partPages';
 

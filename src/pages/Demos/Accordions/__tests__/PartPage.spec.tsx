@@ -92,7 +92,7 @@ describe('the measured height, on its own page', () => {
 
     const measured = await explanation.part('The measured height');
 
-    expect(explanation.sampleFilesBeside(measured, /The script makes the moves in two layout effects/)).toEqual([['Accordions/MeasuredPanel.tsx on GitHub']]);
+    expect(explanation.sampleFilesBeside(measured, /The script makes the moves in two layout effects/)).toEqual([['MeasuredPanel/MeasuredPanel.tsx on GitHub']]);
   });
 
   test('should show the React build’s sample beside the run that turns a fold around linked to its file', async () => {
@@ -100,7 +100,7 @@ describe('the measured height, on its own page', () => {
 
     const measured = await explanation.part('The measured height');
 
-    expect(explanation.sampleFilesBeside(measured, /turns around from where it is/)).toEqual([['Accordions/MeasuredPanel.tsx on GitHub']]);
+    expect(explanation.sampleFilesBeside(measured, /turns around from where it is/)).toEqual([['MeasuredPanel/MeasuredPanel.tsx on GitHub']]);
   });
 
   test('should show, with exclusive chosen, what the closed fold "How this page builds it" holds once its bar is pressed', async () => {

@@ -2,12 +2,12 @@ import {FC} from 'react';
 import {useControls} from '../Controls';
 import {carve, lines, Mdn, Snippet} from '../Recipe';
 import {dealtFolds} from './dealtFolds';
-import {OneJobTwoWays, SizedToTheText, ThreeBecomeTwo} from './Diagrams';
+import {DetailsComparisonDiagram, IntrinsicHeightDiagram, SummaryMergeDiagram} from './diagrams';
 import {foldInput} from './foldInput';
 import {PlatformExhibit} from './PlatformExhibit';
 import {platformBuilds} from './platformBuilds';
-import {RemembersTheFoldLink} from './RemembersTheFoldLink';
-import {customPropertiesTaughtAt} from './part-pages';
+import {RememberedFoldLink} from './RememberedFoldLink';
+import {customPropertiesTaughtAt} from './partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 import accordionsCss from './Accordions.css?sample';
@@ -16,7 +16,7 @@ import timingCss from '../../../styles/timing.css?sample';
 import '../Runs.css';
 import './PartDepth.css';
 
-export const PlatformGivesNow: FC = () => {
+export const PlatformPart: FC = () => {
   const {foldType, foldMotion} = useControls();
   const input = foldInput.of(foldType);
   const platform = platformBuilds[foldType];
@@ -25,19 +25,19 @@ export const PlatformGivesNow: FC = () => {
     <ol className="runs raised-card padded">
       <li className="run">
         <p className="paragraph">This build uses details and summary, the two elements from the HTML-alone accordion.
-          Each piece of <RemembersTheFoldLink>the {input} build</RemembersTheFoldLink> has a native
+          Each piece of <RememberedFoldLink>the {input} build</RememberedFoldLink> has a native
           piece in its place. Summary is the bar and the control at once, so nothing has to tie a label to a
           hidden {input}. Details remembers whether it is open, so there is no {input} to hide and no rule that reads
           it. The keyboard comes with it, and a screen reader announces the bar as a disclosure, collapsed or
           expanded.
         {foldType === 'inclusive' && <> With nothing more, each fold opens and closes on its own,
-          as <RemembersTheFoldLink>the checkbox build’s folds</RemembersTheFoldLink> do.</>}
+          as <RememberedFoldLink>the checkbox build’s folds</RememberedFoldLink> do.</>}
         {foldType === 'exclusive' && <> Every details here shares a name, as the HTML-alone accordion’s details do.
           Pressing the open one closes it, so the list needs no Close bar.</>} This build replaces the
           three old ways: the max-height guess, the height measured by script, and the known height.</p>
         <Snippet label="TS" lines={platform.sample}/>
-        <OneJobTwoWays/>
-        <ThreeBecomeTwo/>
+        <DetailsComparisonDiagram/>
+        <SummaryMergeDiagram/>
       </li>
       <li className="part-depth">
         <details aria-labelledby="details-depth">
@@ -45,8 +45,8 @@ export const PlatformGivesNow: FC = () => {
           <ol className="runs">
             <li className="run">
               <p className="paragraph">The summary lays its name and arrow side by side in a flex row, as the label
-                does in <RemembersTheFoldLink>the {input} build</RemembersTheFoldLink>. It wears the site’s
-                own <RemembersTheFoldLink>classes</RemembersTheFoldLink>, names a rule picks an element out
+                does in <RememberedFoldLink>the {input} build</RememberedFoldLink>. It wears the site’s
+                own <RememberedFoldLink>classes</RememberedFoldLink>, names a rule picks an element out
                 by: <code className="monospaced">inverse-filled</code> for its
                 colors, <code className="monospaced">attentive</code> for
                 the approach color, the ring and a glow while it is pressed,
@@ -70,7 +70,7 @@ export const PlatformGivesNow: FC = () => {
               <p className="paragraph">Summary also draws its own arrow, called a marker, where the {input} build
                 drew one from two borders. The browser gives a summary the display of a list item, and draws a marker
                 only on a list item. This bar’s display is flex, a row, so the browser draws no marker. The bar draws
-                the same arrow as <RemembersTheFoldLink>the known-height build’s bars</RemembersTheFoldLink> in its
+                the same arrow as <RememberedFoldLink>the known-height build’s bars</RememberedFoldLink> in its
                 place.</p>
             </li>
             <li className="run">
@@ -111,7 +111,7 @@ export const PlatformGivesNow: FC = () => {
                 }[foldMotion],
                 ...(foldMotion === 'drawer' ? [lines.blank, ...carve.unit(accordionsCss, '.drawer &::details-content {')] : [])
               ]}/>
-              <SizedToTheText/>
+              <IntrinsicHeightDiagram/>
             </li>
             <li className="run">
               <p className="paragraph">A row closes only as far as its item can. The text has a minimum height of 0,

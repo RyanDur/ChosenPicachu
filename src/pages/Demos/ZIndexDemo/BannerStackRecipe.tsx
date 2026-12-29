@@ -1,6 +1,6 @@
 import {FC, ReactNode} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
+import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {Entrance, Stack} from '@banners';
 import {Codes, Snippet, Step, StepHeading, Story, Words, lines, carve} from '../Recipe';
 import {EntranceDial, StackDial, useControls} from '../Controls';

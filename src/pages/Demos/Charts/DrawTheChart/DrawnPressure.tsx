@@ -10,7 +10,7 @@ import {BucketButtons} from './BucketButtons';
 import {BoughtAndSold} from './BoughtAndSold';
 import {listingLines} from './listingLines';
 import {listingNotes} from './listingNotes';
-import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/part-pages';
+import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
 import {ShapeCssListing} from './ShapeCssListing';
 import {scriptInTenths} from './scriptInTenths';
 import {DemoLink} from '@pages/Demos/DemoLink';

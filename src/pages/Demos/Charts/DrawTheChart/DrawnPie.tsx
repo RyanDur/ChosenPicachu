@@ -9,7 +9,7 @@ import {BoughtAndSold} from './BoughtAndSold';
 import {scriptInTenths} from './scriptInTenths';
 import {listingLines} from './listingLines';
 import {listingNotes} from './listingNotes';
-import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/part-pages';
+import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
 import {printed} from './printed';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
