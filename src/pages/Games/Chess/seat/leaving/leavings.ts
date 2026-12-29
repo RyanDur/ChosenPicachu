@@ -1,6 +1,6 @@
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
-import {WhyNotLeft} from '../roundTrip';
+import type {WhyNotLeft} from '../../lichess';
 
 export type Leaving = {readonly type: 'notRefused'} | {readonly type: 'refused'; readonly why: WhyNotLeft};
 

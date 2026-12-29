@@ -7,7 +7,7 @@ import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
+import {signIn} from '../Chess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 
 // jsdom has no locks, and Node's are the same Web Locks a browser has

@@ -11,7 +11,7 @@ import {movesCardFold} from '../../ChessClub/__test_support/movesCardFold';
 import {KeptGame, keptGames} from '../../keptGames';
 import {lichessChat} from '../../lichess/__test_support/lichessChat';
 import {lichessGame} from '../../lichess/__test_support/lichessGame';
-import {signIn} from '../../lichess/seat/__test_support/signIn';
+import {signIn} from '../../seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
 

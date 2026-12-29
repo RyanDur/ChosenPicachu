@@ -8,7 +8,7 @@ import {friends} from '../__test_support/friends';
 import {followedPlayers} from '../../lichess/__test_support/followedPlayers';
 import {lichessSearch} from '../../lichess/__test_support/lichessSearch';
 import {listedGames} from '../../lichess/__test_support/listedGames';
-import {signIn} from '../../lichess/seat/__test_support/signIn';
+import {signIn} from '../../seat/__test_support/signIn';
 
 const twoPermissions = ['board:play', 'follow:read'];
 

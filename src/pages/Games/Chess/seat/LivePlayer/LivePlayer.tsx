@@ -6,7 +6,7 @@ import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
 import {storageNews, usePage} from '@page/pageWindow';
 import {failedTrip} from './failedTrip';
-import {PlayerProvider} from '../../PlayerProvider';
+import {PlayerProvider} from '../../lichess';
 
 export const LivePlayer: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();

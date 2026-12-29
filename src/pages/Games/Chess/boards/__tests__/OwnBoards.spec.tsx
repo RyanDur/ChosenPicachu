@@ -4,7 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {chessGame} from '../../ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../../__test_support/chessDashboard';
-import {signIn} from '../../lichess/seat/__test_support/signIn';
+import {signIn} from '../../seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../../keptGames';
 
 const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};

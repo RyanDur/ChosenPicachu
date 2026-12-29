@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {has} from '@ryandur/sand';
-import {ApprovalQuestion} from '../lichess/ApprovalQuestion';
+import {ApprovalQuestion} from '../seat/ApprovalQuestion';
 import {FriendPageLinks} from './FriendPageLinks';
 import {FriendSearch} from './FriendSearch';
 import {FriendsTable} from './FriendsTable';

@@ -7,7 +7,7 @@ import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {clockChoice} from '../Chess/newGame/ClockChoice/__test_support/clockChoice';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {KeptGame, keptGames} from '../Chess/keptGames';
-import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
+import {signIn} from '../Chess/seat/__test_support/signIn';
 
 const tenPlusFive = 'games-clock=whole&games-time=10&games-added=5';
 

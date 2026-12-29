@@ -8,7 +8,7 @@ import {newGame} from '../../newGame/__test_support/newGame';
 import {gameStepper} from '../../ChessGame/GameStepper/__test_support/gameStepper';
 import {KeptGame, keptGames} from '../../keptGames';
 import {lichessGame} from '../../lichess/__test_support/lichessGame';
-import {signIn} from '../../lichess/seat/__test_support/signIn';
+import {signIn} from '../../seat/__test_support/signIn';
 
 const finished: KeptGame = {
   type: 'online', opponent: {type: 'computer', level: 6}, side: 'black', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',

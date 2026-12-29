@@ -9,7 +9,7 @@ import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
 import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {signIn} from '../Chess/lichess/seat/__test_support/signIn';
+import {signIn} from '../Chess/seat/__test_support/signIn';
 
 const openGame = `${Paths.games}?games-board=kept#chess-game`;
 

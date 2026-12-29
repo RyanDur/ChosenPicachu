@@ -5,7 +5,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {waitingChallengeList} from '../__test_support/waitingChallengeList';
 import {chessDashboard} from '../../__test_support/chessDashboard';
 import {sentChallenges} from '../../lichess/__test_support/sentChallenges';
-import {signIn} from '../../lichess/seat/__test_support/signIn';
+import {signIn} from '../../seat/__test_support/signIn';
 
 const aSecond = 1000;
 
