@@ -2,6 +2,7 @@ import {expect} from '@playwright/test';
 import {accordions, assertionPatience, type Fold, pillSwitch} from './__test_support';
 import {test} from './__test_support/journey';
 import {foldText} from './__test_support/foldText';
+import {listedFoldScript} from './__test_support/listedFoldScript';
 
 const layoutRounding = 1;
 
@@ -140,6 +141,20 @@ test('with its script never hearing the press, the fold measured by script still
 
   await fold.open();
   await foldText.showsIn(fold);
+
+  await fold.close();
+  await expect(fold.words).toBeHidden();
+});
+
+test('the plain script the page lists slides the fold open to all its text, still shows it after the window narrows, and shuts it on a second press', {tag: ['@firefox', '@webkit']}, async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  const fold = await listedFoldScript.runsInPlaceOfTheSites(page);
+
+  await fold.open();
+  await fold.hasSlid();
+  await foldText.showsIn(fold);
+  await page.setViewportSize(narrow);
+  await settlesWithinRounding(() => textBelowItsFold(fold));
 
   await fold.close();
   await expect(fold.words).toBeHidden();
