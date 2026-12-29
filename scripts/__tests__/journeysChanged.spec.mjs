@@ -57,5 +57,5 @@ describe('the journeys a change touches', () => {
   });
 
   test('should hold none when nothing a journey uses changed', () =>
-    expect(journeysChanged(['src/pages/Games/Chess/ChessClub.tsx'], site)).toEqual([]));
+    expect(journeysChanged(['src/pages/Games/Chess/ChessClub/ChessClub.tsx'], site)).toEqual([]));
 });
