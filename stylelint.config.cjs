@@ -53,7 +53,7 @@ const ownBreakpoints = {
   'src/pages/Games/Chess/newGame/NewGame.css': ['150px', '176px', '200px', '290px', '352px', '706px', '812px', '872px', '1159px', '1201px'],
   'src/pages/Games/Chess/friends/Friends.css': ['480px'],
   'src/pages/Home/Home.css': ['688px'],
-  'src/pages/Practice/PracticeDrawing.css': ['855px'],
+  'src/pages/Practice/PracticeDrawing.css': ['496px + 26em', '496px + 45.625em'],
   'src/pages/Practice/presentation/ClassListDrawing/ClassListDrawing.css': ['53.75em'],
   'src/pages/Users/UserInformation/AddressFields/AddressFields.css': ['500px'],
   'src/styles/placement.css': ['440px']

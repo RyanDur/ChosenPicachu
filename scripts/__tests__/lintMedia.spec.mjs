@@ -66,6 +66,20 @@ describe('chosen/named-breakpoints', () => {
       .toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
 
+  it('should refuse a media query\'s calc() of a px and an em length that the sheet doesn\'t list', async () => {
+    expect(await lineWarnings('@media (width >= calc(496px + 26em)) {}'))
+      .toEqual([expect.stringContaining('496px + 26em is not a named breakpoint')]);
+  });
+
+  it('should accept a media query\'s calc() of a px and an em length that the sheet lists', async () => {
+    expect(await lineWarnings('@media (width >= calc(496px + 26em)) {}', ['496px + 26em'])).toEqual([]);
+  });
+
+  it('should refuse a media query\'s calc() on height', async () => {
+    expect(await lineWarnings('@media (height >= calc(496px + 26em)) {}'))
+      .toEqual([expect.stringContaining('a way this rule can\'t read')]);
+  });
+
   it('should refuse a calc() of three lengths', async () => {
     expect(await lineWarnings('@container (width >= calc(400px + 8rem + 12rem)) {}'))
       .toEqual([expect.stringContaining('a way this rule can\'t read')]);
