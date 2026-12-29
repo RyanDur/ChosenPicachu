@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {Header, Listing, PageError} from '@page';
+import {Header, Listing} from '@page';
+import {PageError} from '@page/closedRoom';
 import {Concern} from '@pages/Record/concerns';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {practiceTabListings} from './practiceTabListings';

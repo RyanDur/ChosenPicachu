@@ -2,7 +2,7 @@ import {FC, useEffect, useState} from 'react';
 import {ScrollRestoration, useLocation} from 'react-router';
 import {not} from '@ryandur/sand';
 import {scrollPlace} from '@navigation';
-import {usePagePaints} from '@page';
+import {usePagePaints} from '@page/pagePaints';
 import {usePage} from '@page/pageWindow';
 
 // ScrollRestoration takes scrolling over as the page hydrates, and a browser stops restoring the reader's place then.

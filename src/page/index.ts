@@ -1,10 +1,5 @@
-export {ClosedRoom} from './ClosedRoom';
 export {Header, type Listing} from './Header';
 export {LastMoveContext} from './lastMoveContext';
-export {PageError} from './PageError';
 export {PageFocusContext} from './pageFocusContext';
-export {PagePaintsContext} from './pagePaintsContext';
 export {useLastMove} from './useLastMove';
 export {usePageFocus} from './usePageFocus';
-export {usePagePaints} from './usePagePaints';
-export {closedListings} from './closedListings';

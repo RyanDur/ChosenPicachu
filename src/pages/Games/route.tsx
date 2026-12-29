@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {Header, PageError} from '@page';
+import {Header} from '@page';
+import {PageError} from '@page/closedRoom';
 import {gamesListing} from './gamesListing';
 import {PlayerSeat} from './Chess/seat/PlayerSeat';
 import {LivePlayer} from './Chess/seat/LivePlayer';

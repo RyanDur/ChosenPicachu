@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Paths} from '@navigation';
-import {PageError} from '@page';
+import {PageError} from '@page/closedRoom';
 import {GalleryProviders} from './GalleryProviders';
 import {GalleryHeader} from './GalleryHeader';
 import {MuseumsAvailabilityProvider} from '@components/museums/availability';

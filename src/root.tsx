@@ -6,7 +6,8 @@ import './BasePage.css';
 import {environment} from '@transport';
 import {Frame} from '@frame';
 import {PageRenaming} from '@frame/PageRenaming';
-import {closedListings, Header, PageError, useLastMove} from '@page';
+import {Header, useLastMove} from '@page';
+import {closedListings, PageError} from '@page/closedRoom';
 import {classes} from '@components';
 import {SiteProviders} from './SiteProviders';
 

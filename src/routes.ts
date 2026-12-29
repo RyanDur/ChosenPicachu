@@ -5,7 +5,7 @@ import {demoTabListings} from '@pages/Demos/tab';
 import {dragSortPartListings} from '@pages/Demos/DragAndDrop';
 import {GalleryPaths} from '@pages/Gallery';
 import {ErrorBoundary, Root} from './root';
-import {ClosedRoom} from '@page';
+import {ClosedRoom} from '@page/closedRoom';
 import {WaitingRoom} from './WaitingRoom';
 
 export type RoomModule = {readonly Room: FC; readonly ErrorBoundary?: FC};

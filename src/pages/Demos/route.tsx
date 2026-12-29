@@ -1,7 +1,8 @@
 import {FC, ReactElement} from 'react';
 import {Outlet, useLocation} from 'react-router';
 import {Maybe} from '@ryandur/sand';
-import {Header, PageError} from '@page';
+import {Header} from '@page';
+import {PageError} from '@page/closedRoom';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {DemosPage} from './DemosPage';
 import {ShownTabContext} from './tab';

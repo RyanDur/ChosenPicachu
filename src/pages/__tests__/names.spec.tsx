@@ -7,7 +7,7 @@ import {Route} from 'react-router';
 import {Paths} from '@navigation';
 import {accordionPartListings} from '@pages/Demos/Accordions/partPages';
 import {chartPartListings} from '@pages/Demos/Charts';
-import {closedListings} from '@page';
+import {closedListings} from '@page/closedRoom';
 import {demoTabListings} from '@pages/Demos/tab';
 import {galleryListing} from '@pages/Gallery';
 import {gamesListing} from '@pages/Games';

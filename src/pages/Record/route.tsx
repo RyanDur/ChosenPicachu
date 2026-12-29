@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {Header, PageError} from '@page';
+import {Header} from '@page';
+import {PageError} from '@page/closedRoom';
 import {RecordPage} from './RecordPage';
 import {listing} from './listing';
 import {calendar} from './calendar';
