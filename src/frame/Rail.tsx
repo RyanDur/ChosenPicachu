@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Feedback} from '@feedback';
+import {Feedback} from '@feedback/Feedback';
 import {SideNav} from './SideNav';
 import {siteNav} from './siteNav';
 
