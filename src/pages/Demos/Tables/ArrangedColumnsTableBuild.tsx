@@ -1,10 +1,10 @@
 import {FC, PropsWithChildren} from 'react';
 import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
-import {ArrangedColumnsTable} from './Builds/ArrangedColumnsTable';
-import {arrangedColumnsFrame} from './Builds/ArrangedColumnsTable/Vanilla';
-import {FrameReady, FrameHeardProvider, TableFrameSource, FramePending} from './Frame';
-import {TableFrame} from './Frame/TableFrame';
+import {ArrangedColumnsTable} from './builds/ArrangedColumnsTable';
+import {arrangedColumnsFrame} from './builds/ArrangedColumnsTable/vanilla';
+import {FrameReady, FrameHeardProvider, TableFrameSource, FramePending} from './frame';
+import {TableFrame} from './frame/TableFrame';
 import {ReaderChoicesContext} from './readerChoicesContext';
 import {useReaderChoices} from './useReaderChoices';
 

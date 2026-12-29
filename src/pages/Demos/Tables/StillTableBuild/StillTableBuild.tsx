@@ -1,10 +1,10 @@
 import {FC} from 'react';
 import {useControls} from '../../Controls';
-import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from '../Builds/StillTable';
-import {marketRefusal} from '../Builds';
-import {stillTableFrame} from '../Builds/StillTable/Vanilla';
-import {FrameHeardProvider, TableFrameSource, FramePending} from '../Frame';
-import {TableFrame} from '../Frame/TableFrame';
+import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from '../builds/StillTable';
+import {marketRefusal} from '../builds';
+import {stillTableFrame} from '../builds/StillTable/vanilla';
+import {FrameHeardProvider, TableFrameSource, FramePending} from '../frame';
+import {TableFrame} from '../frame/TableFrame';
 import {useMarketSnapshot} from './useMarketSnapshot';
 import {useChosenForTheTable} from '../useChosenForTheTable';
 import {dials} from '../../ReaderSettings';

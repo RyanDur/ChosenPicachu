@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {usePage} from '@page/thePage';
-import {frameHeard, frameHeardChange, useFramedTableTold} from './Frame';
+import {frameHeard, frameHeardChange, useFramedTableTold} from './frame';
 import {numberPressedMessage} from './numberPressedMessage';
 import {NumberNote} from './NumberNote';
 import {numberSaidMessage} from './numberSaidMessage';

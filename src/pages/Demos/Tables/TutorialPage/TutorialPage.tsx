@@ -19,7 +19,7 @@ import {
   RowListings,
   PartStory,
   TraderPreview
-} from '../Recipe';
+} from '../recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {tableParts} from '../partPages';
 import {tablesBook} from '../tablesBook';

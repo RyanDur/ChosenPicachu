@@ -1,0 +1,143 @@
+import {render} from '@testing-library/react';
+import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
+import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {listingHeadings} from '@pages/Demos/Recipe';
+import {listings} from '@pages/Demos/Recipe/__test_support';
+import {tablesTab} from '@pages/Demos/Tables/__test_support';
+
+const orderingTheRows = 'Order the rows by a measure';
+const onGitHub = 'https://github.com/RyanDur/ChosenPicachu/blob/main/src';
+
+describe('the code of the part Order the rows by a measure', () => {
+  test('says under the React menu what it means, and when it runs', async () => {
+    render(<TestApp at={demosAt('tables/menu')}/>);
+
+    await tablesTab.place();
+
+    expect(listings.steps(listings.headed(demoPage.part(orderingTheRows), listingHeadings.script)))
+      .toContainEqual(['The menu, SortMenu', 'Drawn once for each header. The click runs each time the trader chooses.']);
+  });
+
+  test('says under the vanilla menu what it means, and when it runs', async () => {
+    render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla')}/>);
+
+    await tablesTab.place();
+
+    expect(listings.steps(listings.headed(demoPage.part(orderingTheRows), listingHeadings.script)))
+      .toContainEqual(['Wires each menu',
+        'wire runs once for each menu, when the page’s script starts. choose runs each time the trader chooses.']);
+  });
+
+  test('shows the reader who chose the vanilla build its HTML', async () => {
+    render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla')}/>);
+
+    await tablesTab.place();
+
+    expect(listings.headings(demoPage.part(orderingTheRows))).toContain(listingHeadings.markup);
+  });
+
+  test('shows the reader of the React build no HTML listing', async () => {
+    render(<TestApp at={demosAt('tables/menu')}/>);
+
+    await tablesTab.place();
+
+    expect(listings.headings(demoPage.part(orderingTheRows))).not.toContain(listingHeadings.markup);
+  });
+
+  test('takes the reader from Maybe to the charts part that teaches it, on the build they chose', async () => {
+    const thePage = demosAt('tables/menu', '?demos-world=vanilla');
+    render(<TestApp at={thePage}/>);
+
+    await tablesTab.follow('Charts part 2');
+
+    expect(await appAddress.movedOnFrom(thePage)).toBe(`${chartPageAt('open-a-socket')}?demos-world=vanilla`);
+  });
+
+  test('takes the reader from the shared menu to the charts part that builds it', async () => {
+    const thePage = demosAt('tables/menu');
+    render(<TestApp at={thePage}/>);
+
+    await tablesTab.follow('Charts part 5');
+
+    expect(await appAddress.movedOnFrom(thePage)).toBe(chartPageAt('the-workspace'));
+  });
+
+  test('takes the reader from the React menu’s popover to the z-index part that teaches it', async () => {
+    const thePage = demosAt('tables/menu');
+    render(<TestApp at={thePage}/>);
+
+    await tablesTab.follow('Why the popover wins');
+
+    expect(await appAddress.movedOnFrom(thePage)).toBe(demosAt('z-index/why-the-popover-wins'));
+  });
+
+  test('takes the reader from the vanilla menu’s popover to the z-index part that teaches it', async () => {
+    const thePage = demosAt('tables/menu', '?demos-world=vanilla');
+    render(<TestApp at={thePage}/>);
+
+    await tablesTab.follow('Why the popover wins');
+
+    expect(await appAddress.movedOnFrom(thePage)).toBe(demosAt('z-index/why-the-popover-wins', '?demos-world=vanilla'));
+  });
+
+  test('links the React build’s working code to its files on GitHub', async () => {
+    render(<TestApp at={demosAt('tables/menu')}/>);
+
+    await tablesTab.place();
+
+    expect(listings.workingCode(demoPage.part(orderingTheRows))).toEqual([
+      ['DragSortableTable/model/sorting.ts', `${onGitHub}/components/DragSortableTable/model/sorting.ts`],
+      ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
+      ['components/market/cells.ts', `${onGitHub}/components/market/cells.ts`],
+      ['components/market/arrangedView.ts', `${onGitHub}/components/market/arrangedView.ts`],
+      ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
+      ['DragSortableTable/SortMenu.tsx', `${onGitHub}/components/DragSortableTable/SortMenu.tsx`],
+      ['DragSortableTable/arranging/useSelfMeasured.ts', `${onGitHub}/components/DragSortableTable/arranging/useSelfMeasured.ts`],
+      ['DragSortableTable/measuring/selfMeasures.ts', `${onGitHub}/components/DragSortableTable/measuring/selfMeasures.ts`],
+      ['Menu/Menu.tsx', `${onGitHub}/components/Menu/Menu.tsx`],
+      ['OrderedRowsTable/OrderedRowsTable.tsx', `${onGitHub}/pages/Demos/Tables/builds/OrderedRowsTable/OrderedRowsTable.tsx`],
+      ['Tables/OrderedRowsTableBuild.tsx', `${onGitHub}/pages/Demos/Tables/OrderedRowsTableBuild.tsx`],
+      ['Tables/useOrderingKept.ts', `${onGitHub}/pages/Demos/Tables/useOrderingKept.ts`],
+      ['Tables/useOrderedBy.ts', `${onGitHub}/pages/Demos/Tables/useOrderedBy.ts`],
+      ['Tables/orderedBy.ts', `${onGitHub}/pages/Demos/Tables/orderedBy.ts`],
+      ['Tables/useOrderingTraversed.ts', `${onGitHub}/pages/Demos/Tables/useOrderingTraversed.ts`],
+      ['DragSortableTable/DraggableColumn.tsx', `${onGitHub}/components/DragSortableTable/DraggableColumn.tsx`],
+      ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
+      ['DragSortableTable/Header.css', `${onGitHub}/components/DragSortableTable/Header.css`],
+      ['Menu/Menu.css', `${onGitHub}/components/Menu/Menu.css`],
+      ['styles/placement.css', `${onGitHub}/styles/placement.css`]
+    ]);
+  });
+
+  test('links the vanilla build’s working code to its files on GitHub', async () => {
+    render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla')}/>);
+
+    await tablesTab.place();
+
+    expect(listings.workingCode(demoPage.part(orderingTheRows))).toEqual([
+      ['DragSortableTable/model/sorting.ts', `${onGitHub}/components/DragSortableTable/model/sorting.ts`],
+      ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
+      ['components/market/cells.ts', `${onGitHub}/components/market/cells.ts`],
+      ['components/market/arrangedView.ts', `${onGitHub}/components/market/arrangedView.ts`],
+      ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
+      ['vanilla/table/menus.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/table/menus.ts`],
+      ['vanilla/ordering/orderingBoot.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/ordering/orderingBoot.ts`],
+      ['frame/vanilla/eager.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/eager.ts`],
+      ['vanilla/table/rows.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/table/rows.ts`],
+      ['vanilla/ordering/framedOrdering.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/ordering/framedOrdering.ts`],
+      ['Tables/orderedByMessage.ts', `${onGitHub}/pages/Demos/Tables/orderedByMessage.ts`],
+      ['frame/vanilla/framedMenus.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/framedMenus.ts`],
+      ['Tables/historyTraversedMessage.ts', `${onGitHub}/pages/Demos/Tables/historyTraversedMessage.ts`],
+      ['Tables/orderedBy.ts', `${onGitHub}/pages/Demos/Tables/orderedBy.ts`],
+      ['Tables/OrderedRowsTableBuild.tsx', `${onGitHub}/pages/Demos/Tables/OrderedRowsTableBuild.tsx`],
+      ['TableFrame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/TableFrame.tsx`],
+      ['Tables/useOrderedBy.ts', `${onGitHub}/pages/Demos/Tables/useOrderedBy.ts`],
+      ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
+      ['DragSortableTable/Header.css', `${onGitHub}/components/DragSortableTable/Header.css`],
+      ['Menu/Menu.css', `${onGitHub}/components/Menu/Menu.css`],
+      ['styles/placement.css', `${onGitHub}/styles/placement.css`],
+      ['OrderedRowsTable/vanilla/ordered-rows-table.html', `${onGitHub}/pages/Demos/Tables/builds/OrderedRowsTable/vanilla/ordered-rows-table.html`]
+    ]);
+  });
+});

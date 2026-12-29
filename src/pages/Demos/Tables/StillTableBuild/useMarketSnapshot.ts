@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {has, maybe} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
-import {marketSnapshot, Snapshot} from '../Builds/StillTable';
+import {marketSnapshot, Snapshot} from '../builds/StillTable';
 
 const waiting = (busy: boolean): Snapshot => ({rows: marketSnapshot.waitingRows, busy, refused: false});
 

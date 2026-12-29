@@ -9,11 +9,11 @@ import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {TablePart, tableParts} from '../partPages';
 import {tablesBook} from '../tablesBook';
 import {tablesBookNeighbors} from '../partsBeside';
-import {StillTablePart} from '../StillTablePart';
+import {StillTablePart} from '../stillTablePart';
 import {LiveTablePart} from '../LiveTablePart';
-import {TablesStories} from '../Recipe';
-import {DesignAsk} from '../Recipe/DesignAsk';
-import {TraderNeed} from '../Recipe/TraderNeed';
+import {TablesStories} from '../recipe';
+import {DesignAsk} from '../recipe/DesignAsk';
+import {TraderNeed} from '../recipe/TraderNeed';
 import '../../Tutorials.css';
 import {useShownTablePart} from './useShownTablePart';
 
