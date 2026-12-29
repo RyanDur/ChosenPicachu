@@ -1,6 +1,6 @@
 import {FC, ReactElement, useEffect} from 'react';
 import {useLocation} from 'react-router';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {has, maybe, not, notEmpty} from '@ryandur/sand';
 import {CarriedLink} from '@navigation/carriedLink';
 import {unions} from '@components/unions';
@@ -32,7 +32,7 @@ export const ArtGalleryPage: FC = () => {
   const known = useMuseumsAvailability();
   const {'gallery-tab': museum, keep, addressWith} = useGallery();
   const {pathname} = useLocation();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
 
   const open = availability.openMuseums(known);
   const shown = shownFor(known, museum);

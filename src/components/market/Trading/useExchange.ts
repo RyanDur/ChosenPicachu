@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {not} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {trouble} from '@transport';
 import {unions} from '@components/unions';
 import {FeedSettings, exchange, FeedTrouble} from '../exchange';
@@ -26,7 +26,7 @@ export const useExchange = (needs: TradingNeeds): MarketStore => {
     marketStore(exchange(needs.feed, needs.paints, feedTrouble => needs.onTrouble(said(feedTrouble)))));
 
   // a trade that arrives while React takes the page over makes it start that draw again
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   useEffect(() => {
     if (not(hydrated)) return undefined;
     store.dispatch(marketActions.feedRequested());

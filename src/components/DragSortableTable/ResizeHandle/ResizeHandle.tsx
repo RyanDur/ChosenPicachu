@@ -1,6 +1,6 @@
 import {FC, PointerEvent, useCallback, useEffectEvent, useLayoutEffect, useState} from 'react';
 import {maybe, not, nothing, some} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import '../Table.css';
 import {useTableRead, useHeaderEvents, useTableNow, useTableMeasures} from '../arranging';
 import {measures, shares, tableActions, tableReads, tableState} from '../model';
@@ -15,7 +15,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const neighbor = useTableRead(tableReads.neighborOfColumn(column));
   const namedShare = useTableRead(tableReads.namedShareOfColumn(column));
   const held = useTableRead(tableReads.columnGripped(column));
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const {measure, measured} = useTableMeasures();
   const [resizeButton, setResizeButton] = useState<HTMLButtonElement | null>(null);
   const keepResizeButton = useCallback((button: HTMLButtonElement) => {

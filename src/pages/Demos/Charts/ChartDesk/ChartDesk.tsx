@@ -8,7 +8,7 @@ import {chartKinds} from '../chartKinds';
 import {ChartKind} from '../../readerSettings';
 import {firstPart} from '../firstPart';
 import {feedStatus} from './feedStatus';
-import {classes, useHydrated} from '@components';
+import {classes, useHydration} from '@components';
 import {marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';
 import {useDesk} from '../useDesk';
@@ -40,7 +40,7 @@ export const ChartDesk: FC = () => {
   const {seats, charts, absentKinds, add, remove, reorder} = useDesk();
   const {said, reported} = useDeskReport();
   const reportLabel = useId();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const [{nextFocused}, dispatch] = useReducer(nextFocus.reduce, nextFocus.initial);
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
   const takesTheFocus = ({handedOnBy}: NextFocused) => (doorway: HTMLAnchorElement | null): void => {

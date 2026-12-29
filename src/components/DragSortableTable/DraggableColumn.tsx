@@ -1,6 +1,6 @@
 import {ComponentProps, FC} from 'react';
 import {maybe} from '@ryandur/sand';
-import {classes, useHydrated} from '@components';
+import {classes, useHydration} from '@components';
 import {
   useHeaderEvents, useTableDispatch, useTableMeasures, useTableNow, useTableRead, useSelfMeasured
 } from './arranging';
@@ -47,7 +47,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const drift = useTableRead(tableReads.driftOfColumn(column));
   const settling = useTableRead(tableReads.settlingOfColumnIn(column, order));
   const travels = useTableRead(tableReads.columnTravels(column));
-  const movable = useHydrated() && travels;
+  const movable = useHydration() && travels;
   const {measured} = useTableMeasures();
   const measuredHeader = useSelfMeasured(selfMeasures.header, column);
 

@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Navigate, useHref, useLocation} from 'react-router';
 import * as schema from 'schemawax';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {maybe} from '@ryandur/sand';
 import {useCarriedAddress, useDecodedSearchParams, usePlaceLeftIn} from '@navigation/searchParams';
 import {useTabAddresses} from './useTabAddresses';
@@ -15,7 +15,7 @@ export const ToSavedTab: FC = () => {
   const tabbedPage = root.endsWith('/') ? root : `${root}/`;
   const placeLeft = usePlaceLeftIn(tabbedPage, addresses.ofPlace);
   const first = useHref(addresses.of(''));
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const pathname = placeLeft.orElse(addresses.of(maybe(tab).orElse('')));
   const savedTab = useCarriedAddress().without(['tab']).toward(`${pathname}${hash}`);
   return <>

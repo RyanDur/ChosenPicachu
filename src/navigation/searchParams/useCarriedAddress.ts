@@ -1,5 +1,5 @@
 import {useLocation} from 'react-router';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {empty, maybe} from '@ryandur/sand';
 import {addressQuery} from './addressQuery';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
@@ -19,7 +19,7 @@ type Carried = Toward & {
 export const useCarriedAddress = (): Carried => {
   const shown = useSearchParamsOnceHydrated();
   const {pathname} = useLocation();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const carriedTo = (to: string, leaving: readonly string[] = []): string => {
     const [pathAndQuery, fragment] = to.split('#');
     const [path, ownQuery = ''] = pathAndQuery.split('?');

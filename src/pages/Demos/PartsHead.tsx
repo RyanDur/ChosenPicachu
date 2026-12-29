@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {not} from '@ryandur/sand';
-import {classes, useHydrated} from '@components';
+import {classes, useHydration} from '@components';
 import {useControls} from './useControls';
 import {PartsCount} from './PartsCount';
 import {partsListId} from './partsListId';
@@ -9,7 +9,7 @@ import './PartsLayout.css';
 export const PartsHead: FC<PropsWithChildren> = ({children}) => {
   const {parts, change} = useControls();
   const shown = parts === 'shown';
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const showOrHide = (): void => change({parts: shown ? 'hidden' : 'shown'});
   return <header className={classes.of('parts-head dial-underlined', not(shown) && 'parts-away field')}>
     <PartsCount/>

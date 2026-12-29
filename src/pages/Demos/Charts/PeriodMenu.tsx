@@ -1,7 +1,7 @@
 import {Menu} from '@components/Menu';
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {Period} from '@components/market';
 import {PeriodChartKind} from './chartKinds';
 import {useDesk} from './useDesk';
@@ -16,7 +16,7 @@ type Props = {
 export const PeriodMenu: FC<Props> = ({id, kind}) => {
   const {periodOf, choosePeriod} = useDesk();
   const period = periodOf(kind);
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   return <>
     <button type="button" className="period-toggle rounded-corners field borderless attentive smoked-while-disabled focus-ringed caption reachable"
       popoverTarget={id} disabled={not(hydrated)}>

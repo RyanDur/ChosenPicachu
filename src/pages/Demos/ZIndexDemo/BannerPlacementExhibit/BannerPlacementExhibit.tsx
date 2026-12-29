@@ -2,7 +2,7 @@ import {FC, MouseEvent, PropsWithChildren, ReactElement, useId, useReducer} from
 import {flushSync} from 'react-dom';
 import * as schema from 'schemawax';
 import {has, maybe, not} from '@ryandur/sand';
-import {classes, useHydrated} from '@components';
+import {classes, useHydration} from '@components';
 import {popovers} from '@page/popoverClosing';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {carve, Line, lines, Snippet} from '../../recipe';
@@ -103,7 +103,7 @@ const SettingButton: FC<PropsWithChildren<SettingButtonProps>> = ({name, value, 
   const {keep, without, ...chosen} = useDecodedSearchParams(theSettings);
   const emptyFills = Object.fromEntries(maybe(filledWith[name]).orElse([])
     .filter(([setting]) => not(has(chosen[setting]))));
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   return <DemoButton type="button" aria-pressed={chosen[name] === value}
     disabled={not(hydrated)} className="button card-pressable ink attentive paragraph pressed-filled" onClick={() => chosen[name] === value
       ? without([name, ...maybe(emptiedWith[name]).orElse([])])
@@ -256,7 +256,7 @@ export const BannerPlacementExhibit: FC = () => {
   if (not(has(goes)) && has(banners)) dispatch(edgeBannerChange.emptied());
   const chosen = theBannerChosen({lands, from, goes, room}, banners);
   const bannerId = useId();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const takesTheFocus = (control: HTMLButtonElement | null): void => {
     maybe(control).map(drawn => {
       drawn.focus({preventScroll: true});

@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useMemo, useState, useSyncExternalStore} from 'react';
 import {nothing, some} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {usePage} from '@page/thePage';
 import {usePlayer} from '../lichess';
 import {keptShelf} from './keptShelf';
@@ -8,7 +8,7 @@ import {HeldKeptGames, KeptGamesContext} from './keptGamesContext';
 
 export const KeptGamesProvider: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const {signedInAs} = usePlayer();
   const [shelf] = useState(() => keptShelf(page, signedInAs));
   const read = useSyncExternalStore(shelf.subscribe, shelf.now, shelf.now);

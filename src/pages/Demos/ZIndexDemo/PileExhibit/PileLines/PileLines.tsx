@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {writtenForThisPage} from '../../../recipe';
 import {InkedLines} from '../../../recipe/InkedLines';
 import {Card, Way} from '../pileOrder';
@@ -16,7 +16,7 @@ type Arrow = `${Card} ${Way}`;
 
 export const PileLines: FC = () => {
   const {step, raised, cardLines, moveLine} = usePile();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const arrows = useFocusHandOff<Arrow>();
   const last = cardLines.length - 1;
   const reachesAnEnd = (at: number, way: Way): boolean => way === 'up' ? at === 1 : at === last - 1;

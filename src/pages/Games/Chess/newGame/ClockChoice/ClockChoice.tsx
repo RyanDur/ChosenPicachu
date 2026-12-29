@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {not} from '@ryandur/sand';
-import {classes, useHydrated} from '@components';
+import {classes, useHydration} from '@components';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {ClockKind, clocks} from '../../clock';
@@ -23,7 +23,7 @@ export const ClockChoice: FC = () => {
   const closing = usePopoverClosing();
   return <fieldset className="clock-choice">
     <legend className="clock-caption caption">Clock</legend>
-    <button type="button" popoverTarget={menuId} disabled={not(useHydrated())}
+    <button type="button" popoverTarget={menuId} disabled={not(useHydration())}
       aria-label={`The clock: ${inWords}. ${isTooFast ? `${tooFastSaid} ` : ''}Change it.`}
       className={classes.of('clock-opener card rounded-corners paragraph attentive reachable',
         isTooFast ? 'refusal-outlined refusal-ink' : 'club-outlined ringed-when-open')}>

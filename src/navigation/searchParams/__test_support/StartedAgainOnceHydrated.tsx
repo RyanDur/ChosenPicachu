@@ -1,12 +1,12 @@
 import {FC, useEffect, useState} from 'react';
 import {not} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {numberParam} from '../numberParam';
 
 export const StartedAgainOnceHydrated: FC = () => {
   const {without} = useDecodedSearchParams({'demos-buckets': numberParam});
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const [startedAgain, startAgain] = useState(false);
   useEffect(() => {
     if (hydrated && not(startedAgain)) {

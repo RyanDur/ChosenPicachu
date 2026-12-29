@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {ModalOpener} from '@components/Modal';
 import {AccountMenu} from './AccountMenu';
 import {LeavingProvider} from '../leaving';
@@ -11,7 +11,7 @@ import {usePlayer} from '../usePlayer';
 import './PlayerSeat.css';
 
 export const PlayerSeat: FC = () => {
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const {whenSigningIn, whenSignedOut} = usePlayer();
   const {held, watched} = useHeldFocus();
   return <>

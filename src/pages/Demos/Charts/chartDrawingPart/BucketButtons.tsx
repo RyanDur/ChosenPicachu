@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {not} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {useHydration} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import '@pages/Demos/ControlRow.css';
 import {useBuckets} from './useBuckets';
@@ -8,7 +8,7 @@ import '@pages/Demos/LittleButton.css';
 
 export const BucketButtons: FC<PropsWithChildren> = ({children}) => {
   const {allDrawn, addTheNextBucket, startAgain} = useBuckets();
-  const waiting = not(useHydrated());
+  const waiting = not(useHydration());
   return <fieldset className="control-row">
     <legend className="drawn-legend">The trades, in buckets of time</legend>
     <DemoButton type="button" onClick={addTheNextBucket} disabled={waiting} aria-disabled={allDrawn}

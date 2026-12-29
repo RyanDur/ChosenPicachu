@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {PillGlider} from '@components/PillGlider';
-import {classes, useHydrated} from '@components';
+import {classes, useHydration} from '@components';
 import {inOrder, RaisedCard} from '../../readerSettings';
 import {Exhibit} from '../../Exhibit';
 import {usePileCards} from './usePileCards';
@@ -14,7 +14,7 @@ const cardsToRaise = inOrder.raisedCards.map(value => ({words: words[value], val
 export const PaintOrderExhibit: FC = () => {
   const {raised, raise} = useRaisedCard();
   const {isCollapsed, expand, collapse} = usePileCards();
-  const hydrated = useHydrated();
+  const hydrated = useHydration();
   const pileCardClasses = (card: RaisedCard) => classes.of('pile-card card rounded-corners floating', isCollapsed && 'closed', raised === card && 'raised');
 
   return <Exhibit name="The pile">
