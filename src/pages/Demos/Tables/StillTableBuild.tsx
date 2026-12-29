@@ -39,7 +39,7 @@ const ReactStillTable: FC = () => {
   </TableSnapshot>;
 };
 
-export const StillTableInItsWorld: FC = () => dials.world(useControls().world, {
+export const StillTableBuild: FC = () => dials.world(useControls().world, {
   react: () => <ReactStillTable/>,
   vanilla: () => <TableFrameSource value={stillTableFrame}>
     <HearsTheFrame>

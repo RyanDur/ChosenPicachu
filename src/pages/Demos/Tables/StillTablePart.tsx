@@ -35,7 +35,7 @@ import storePath from '@components/store/store.ts?path';
 import marketRefusalPath from './Builds/marketRefusal.ts?path';
 import readerSettingsPath from '../ReaderSettings/readerSettings.ts?path';
 import stillPartCssPath from './StillTablePart.css?path';
-import stillTableInItsWorldPath from './StillTableInItsWorld.tsx?path';
+import stillTableBuildPath from './StillTableBuild.tsx?path';
 import columnWidthsChoicePath from './ColumnWidthsChoice.tsx?path';
 import numbersChoicePath from './NumbersChoice.tsx?path';
 import useChosenForTheTablePath from './useChosenForTheTable.ts?path';
@@ -338,7 +338,7 @@ const numberSaidCode = [numberSaidPath, wordsSaidPath, theWordsSaidPath, useWord
 const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, useNumberCellsSource.path, numberCellsSource.path, pressedNumberSource.path,
     usePressedNumberPath, ...numberSaidCode, snapshotHookSource.path, ...fetchCode, numberSetsPath,
-    stillTableInItsWorldPath, marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
+    stillTableBuildPath, marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
     stillTableAsChosenPath, useChosenForTheTablePath, stillCss.path, tableRoomCss.path, stillPartCssPath,
     surfaceCss.path],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,

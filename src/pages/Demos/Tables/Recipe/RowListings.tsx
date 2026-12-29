@@ -32,7 +32,7 @@ import arrangedViewSource from '@components/market/arrangedView.ts?sample';
 import arrangedRowsTableSource from '../Builds/ArrangedRowsTable/ArrangedRowsTable.tsx?sample';
 import bootSource from '../Builds/ArrangedRowsTable/Vanilla/boot.ts?sample';
 import frameHtml from '../Builds/ArrangedRowsTable/Vanilla/arranged-rows-table.html?sample';
-import inItsWorldPath from '../ArrangedRowsTableInItsWorld.tsx?path';
+import tableBuildPath from '../ArrangedRowsTableBuild.tsx?path';
 import rowsKeptSource from '../useRowsKept.ts?sample';
 import rowsTraversedPath from '../useRowsTraversed.ts?path';
 import rowOrderHookPath from '../useRowOrder.ts?path';
@@ -316,12 +316,12 @@ const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, rowGripSource.path, rowHeaderSource.path, selfMeasuredPath, tableMeasuresPath,
     selfMeasuresSource.path,
     ownSizesPath, measuresSource.path, tablePath, bodyPath, arrangedRowsTableSource.path,
-    inItsWorldPath, rowsKeptSource.path, rowOrderHookPath, rowOrderPath, rowsTraversedPath, reportSource.path,
+    tableBuildPath, rowsKeptSource.path, rowOrderHookPath, rowOrderPath, rowsTraversedPath, reportSource.path,
     rowGripCss.path, sortableCssPath],
   vanilla: [...sharedCode, ownSizesPath, byNamePath, surveyedTableSource.path,
     frameGripSource.path, carryPath, eagerSource.path,
     bootSource.path, keyOfLookbackPath,
-    frameRowsSource.path, focusPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, inItsWorldPath,
+    frameRowsSource.path, focusPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, tableBuildPath,
     rowOrderHookPath, rowOrderPath, reportSource.path, rowGripCss.path, sortableCssPath, frameHtml.path]
 };
 

@@ -2,8 +2,8 @@ import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
 import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
-import {WidenedColumnsTable} from './Builds/WidenedColumnsTable';
-import {widenedColumnsFrame} from './Builds/WidenedColumnsTable/Vanilla';
+import {OrderedRowsTable} from './Builds/OrderedRowsTable';
+import {orderedRowsFrame} from './Builds/OrderedRowsTable/Vanilla';
 import {AfterTheFrame, HearsTheFrame, TableFrame, TableFrameSource, UntilTheFrameStands} from './Frame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
@@ -11,24 +11,21 @@ import {TheReadersChoices} from './theReadersChoices';
 import {useReadersChoices} from './useReadersChoices';
 import {useOrderedBy} from './useOrderedBy';
 import {useRowOrder} from './useRowOrder';
-import {columnShares} from './columnShares';
-import {useColumnShares} from './useColumnShares';
 
-export const WidenedColumnsTableInItsWorld: FC<PropsWithChildren> = ({children}) => {
+export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
   const ordered = useOrderedBy().ordering.map(orderedBy.writtenFrom).orElse(undefined);
-  const shares = useColumnShares().given.map(columnShares.writtenFrom).orElse(undefined);
   const readersChoices = useReadersChoices();
-  const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows, ordered, shares})),
-    [readersChoices, rows, ordered, shares]);
-  useEffect(() => widenedColumnsFrame.prefetch(), []);
+  const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows, ordered})),
+    [readersChoices, rows, ordered]);
+  useEffect(() => orderedRowsFrame.prefetch(), []);
   return <>
     {dials.world(useControls().world, {
-      react: () => <WidenedColumnsTable>{children}</WidenedColumnsTable>,
-      vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={widenedColumnsFrame}>
+      react: () => <OrderedRowsTable>{children}</OrderedRowsTable>,
+      vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={orderedRowsFrame}>
         <HearsTheFrame>
           <TableFrame>
-            <UntilTheFrameStands><WidenedColumnsTable>{children}</WidenedColumnsTable></UntilTheFrameStands>
+            <UntilTheFrameStands><OrderedRowsTable>{children}</OrderedRowsTable></UntilTheFrameStands>
             <AfterTheFrame>{children}</AfterTheFrame>
           </TableFrame>
         </HearsTheFrame>

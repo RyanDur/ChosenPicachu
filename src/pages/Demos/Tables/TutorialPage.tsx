@@ -5,9 +5,9 @@ import {ThePart} from '@pages/Demos/thePart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
-import {ArrangedColumnsTableInItsWorld} from './ArrangedColumnsTableInItsWorld';
-import {ArrangedRowsTableInItsWorld} from './ArrangedRowsTableInItsWorld';
-import {OrderedRowsTableInItsWorld} from './OrderedRowsTableInItsWorld';
+import {ArrangedColumnsTableBuild} from './ArrangedColumnsTableBuild';
+import {ArrangedRowsTableBuild} from './ArrangedRowsTableBuild';
+import {OrderedRowsTableBuild} from './OrderedRowsTableBuild';
 import {Tutorial, tableTutorials} from './tutorialPages';
 import {
   ColumnListings,
@@ -28,7 +28,7 @@ import {WorldDial} from './WorldDial';
 import {tablesBookNeighbors} from './partsBeside';
 import {Exhibit} from '../Exhibit';
 import {TableTold} from './TableTold';
-import {WidenedColumnsTableInItsWorld} from './WidenedColumnsTableInItsWorld';
+import {WidenedColumnsTableBuild} from './WidenedColumnsTableBuild';
 import {WidenedTableTold} from './WidenedTableTold';
 import {RowsTableTold} from './RowsTableTold';
 import {MovedRowsTableTold} from './MovedRowsTableTold';
@@ -56,7 +56,7 @@ const movedName = 'A column that moves while the numbers keep arriving';
 const MovedTable: FC = () =>
   <Exhibit name={movedName}>
     <TableWindow instruction="Drag a header between the first and the last, or focus one and press an arrow key">
-      <ArrangedColumnsTableInItsWorld><TableTold/></ArrangedColumnsTableInItsWorld>
+      <ArrangedColumnsTableBuild><TableTold/></ArrangedColumnsTableBuild>
     </TableWindow>
     <p className="paragraph"><strong className="bold">{`${movedName}.`}</strong> The order lives in the store, and the
       drag works from one set of measurements.</p>
@@ -68,7 +68,7 @@ const RowsMovedTable: FC = () =>
   <Exhibit name={rowsMovedName}>
     <TableWindow instruction={'Drag a row by its grip, or focus a grip and press the up or down arrow. ' +
       `The columns still move, as in part ${tableTutorials.ordinalOf('column')}`}>
-      <ArrangedRowsTableInItsWorld><MovedRowsTableTold/></ArrangedRowsTableInItsWorld>
+      <ArrangedRowsTableBuild><MovedRowsTableTold/></ArrangedRowsTableBuild>
     </TableWindow>
     <p className="paragraph"><strong className="bold">{`${rowsMovedName}.`}</strong> The rows’ order lives in the store
       beside the columns’, and every row can move.</p>
@@ -79,7 +79,7 @@ const WidenedTable: FC = () =>
     <TableWindow instruction={'Drag the handle at the end of a header, or focus the handle and press the left or ' +
       'right arrow. ' +
       `Parts ${tableTutorials.ordinalOf('column')} to ${tableTutorials.ordinalOf('menu')} still work`}>
-      <WidenedColumnsTableInItsWorld><WidenedTableTold/></WidenedColumnsTableInItsWorld>
+      <WidenedColumnsTableBuild><WidenedTableTold/></WidenedColumnsTableBuild>
     </TableWindow>
     <p className="paragraph"><strong className="bold">{`${widenedName}.`}</strong> A width is a share of the table, and
       a column widens by taking from its neighbor.</p>
@@ -91,7 +91,7 @@ const OrderedTable: FC = () =>
   <Exhibit name={orderedName}>
     <TableWindow instruction={'Press the button in a header and choose. The rows and the columns still move, as in ' +
       `parts ${tableTutorials.ordinalOf('column')} and ${tableTutorials.ordinalOf('row')}`}>
-      <OrderedRowsTableInItsWorld><RowsTableTold/></OrderedRowsTableInItsWorld>
+      <OrderedRowsTableBuild><RowsTableTold/></OrderedRowsTableBuild>
     </TableWindow>
     <p className="paragraph"><strong className="bold">{`${orderedName}.`}</strong> The ordering is one fact in the
       store, and reset gives the trader’s order back.</p>

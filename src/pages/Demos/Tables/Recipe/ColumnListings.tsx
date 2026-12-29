@@ -36,7 +36,7 @@ import marketReadsSource from '@components/market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../Builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
 import columnsKeptSource from '../useColumnsKept.ts?sample';
 import orderTraversedSource from '../useOrderTraversed.ts?sample';
-import inItsWorldPath from '../ArrangedColumnsTableInItsWorld.tsx?path';
+import tableBuildPath from '../ArrangedColumnsTableBuild.tsx?path';
 import columnOrderPath from '../columnOrder.ts?path';
 import columnOrderHookPath from '../useColumnOrder.ts?path';
 import landedEntryPath from '../landedEntry.ts?path';
@@ -414,13 +414,13 @@ const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySour
 const workingCode: Record<World, readonly string[]> = {
   react: [...[...sharedCode, tableSource, ownSizesSource, measuresSource, draggableColumnSource].map(({path}) => path),
     selfMeasuresPath, selfMeasuredPath, tableMeasuresPath, tableNowPath, dragSortableSource.path,
-    tableStatePath, reducerPath, arrangedColumnsTableSource.path, inItsWorldPath, columnsKeptSource.path,
+    tableStatePath, reducerPath, arrangedColumnsTableSource.path, tableBuildPath, columnsKeptSource.path,
     columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath, orderTraversedSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
     stillCssPath, tableRoomCssPath, tickingCssPath],
   vanilla: [...[...sharedCode, ownSizesSource, byNameSource, surveyedTableSource].map(({path}) => path),
     eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
-    chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, inItsWorldPath, tableFramePath,
+    chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath,
     columnOrderHookPath, landedEntryPath, orderTraversedSource.path, readersChoicesPath,
     columnOrderPath, frameColumnsSource.path,
     reportSource.path, sortableCss.path, stillCssPath, tableRoomCssPath, tickingCssPath, frameHtml.path,

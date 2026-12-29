@@ -25,7 +25,7 @@ import arrangedViewSource from '@components/market/arrangedView.ts?sample';
 import marketReadsPath from '@components/market/marketReads.ts?path';
 import orderedRowsTableSource from '../Builds/OrderedRowsTable/OrderedRowsTable.tsx?sample';
 import frameHtml from '../Builds/OrderedRowsTable/Vanilla/ordered-rows-table.html?sample';
-import inItsWorldPath from '../OrderedRowsTableInItsWorld.tsx?path';
+import tableBuildPath from '../OrderedRowsTableBuild.tsx?path';
 import orderingKeptSource from '../useOrderingKept.ts?sample';
 import orderedByHookPath from '../useOrderedBy.ts?path';
 import orderedByPath from '../orderedBy.ts?path';
@@ -283,11 +283,11 @@ const sharedCode = [sortingSource.path, arrangementSource.path, cellsSource.path
 const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, sortMenuSource.path, selfMeasuredPath, selfMeasuresPath, menuPath,
     orderedRowsTableSource.path,
-    inItsWorldPath, orderingKeptSource.path, orderedByHookPath, orderedByPath, orderingTraversedPath,
+    tableBuildPath, orderingKeptSource.path, orderedByHookPath, orderedByPath, orderingTraversedPath,
     draggableColumnSource.path, reportSource.path, headerCss.path, menuCss.path, placementCss.path],
   vanilla: [...sharedCode, frameMenusSource.path, orderingBootSource.path, eagerPath, frameRowsPath,
     framedOrderingSource.path, orderedByMessagePath, framedMenusPath, historyTraversedMessagePath, orderedByPath,
-    inItsWorldPath, tableFramePath, orderedByHookPath, reportSource.path, headerCss.path, menuCss.path,
+    tableBuildPath, tableFramePath, orderedByHookPath, reportSource.path, headerCss.path, menuCss.path,
     placementCss.path, frameHtml.path]
 };
 

@@ -7,7 +7,7 @@ import {AfterTheFrame, HearsTheFrame, TableFrame, TableFrameSource, UntilTheFram
 import {TheReadersChoices} from './theReadersChoices';
 import {useReadersChoices} from './useReadersChoices';
 
-export const ArrangedColumnsTableInItsWorld: FC<PropsWithChildren> = ({children}) => {
+export const ArrangedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const choices = useReadersChoices();
   return dials.world(useControls().world, {
     react: () => <ArrangedColumnsTable>{children}</ArrangedColumnsTable>,

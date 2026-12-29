@@ -12,7 +12,7 @@ import {useMarketDispatch} from '@components/market/Trading';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {ticked} from '../../__test_support/ticked';
 import {LiveTable} from '../LiveTable';
-import {LiveTableInItsWorld} from '../../LiveTableInItsWorld';
+import {LiveTableBuild} from '../../LiveTableBuild';
 import {stillTable} from '../__test_support/stillTable';
 import liveHtml from '../LiveTable/Vanilla/live-table.html?raw';
 import {tableShape} from '../../Frame/__test_support';
@@ -21,7 +21,7 @@ const now = 1700000000000;
 
 const theLiveTableStreaming = async (environment: {tradeHistory?: string} = {}) => {
   const feed = await listeningFeed();
-  render(<TestApp at="/" feed={feed} environment={environment}><LiveMarket><LiveTableInItsWorld/></LiveMarket></TestApp>);
+  render(<TestApp at="/" feed={feed} environment={environment}><LiveMarket><LiveTableBuild/></LiveMarket></TestApp>);
   await feedIsSubscribed(feed);
   return feed;
 };
@@ -93,7 +93,7 @@ describe('the live table', () => {
       useEffect(() => dispatch(arrangements.rowMoved({row: 'session', to: 0, standing: ['minute', 'five-minutes', 'fifteen-minutes', 'hour', 'session']})), [dispatch]);
       return null;
     };
-    render(<TestApp at="/"><LiveMarket><MovesTheSession/><LiveTableInItsWorld/></LiveMarket></TestApp>);
+    render(<TestApp at="/"><LiveMarket><MovesTheSession/><LiveTableBuild/></LiveMarket></TestApp>);
     await waitFor(() => expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false'));
 
     expect(stillTable.rowNames()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session']);
@@ -111,7 +111,7 @@ describe('the live table', () => {
 
   test('as the Vanilla frame’s stand-in, keeps part 4’s dashes though the page’s store has the recent past', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
-    render(<TestApp at="/"><LiveMarket><LiveTableInItsWorld/><LiveTable/></LiveMarket></TestApp>);
+    render(<TestApp at="/"><LiveMarket><LiveTableBuild/><LiveTable/></LiveMarket></TestApp>);
     const [fed, standIn] = stillTable.everyOne();
     await waitFor(() => expect(fed).toHaveAttribute('aria-busy', 'false'));
 
