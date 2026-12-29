@@ -28,12 +28,21 @@ const hasIndex = directory => indexNames.some(name => existsSync(join(directory,
 /**
  * @param {string} specifier
  * @param {string} fromFile
+ * @return {string} the path it names, or nothing for a package
+ */
+const pathNamedBy = (specifier, fromFile) => {
+  const prefix = Object.keys(aliases).find(alias => specifier === alias || specifier.startsWith(`${alias}/`));
+  return has(prefix) ? join(root, aliases[prefix], specifier.slice(prefix.length))
+    : specifier.startsWith('.') ? join(dirname(fromFile), specifier) : '';
+};
+
+/**
+ * @param {string} specifier
+ * @param {string} fromFile
  * @return {{directory?: string, file?: string}}
  */
 const resolved = (specifier, fromFile) => {
-  const prefix = Object.keys(aliases).find(alias => specifier === alias || specifier.startsWith(`${alias}/`));
-  const base = has(prefix) ? join(root, aliases[prefix], specifier.slice(prefix.length))
-    : specifier.startsWith('.') ? join(dirname(fromFile), specifier) : '';
+  const base = pathNamedBy(specifier, fromFile);
   if (specifier.includes('?') || base === '') return {};
   if (isDirectory(base)) return {directory: base};
   const file = maybe(['.ts', '.tsx'].map(extension => base + extension).find(existsSync))
@@ -148,6 +157,19 @@ const throughIndex = ruleWith('code outside a directory imports from the directo
     report(node, `${node.source.value} reaches past the index of ${fromRoot(dirname(target.file))}; import from the directory`);
   };
   return {ImportDeclaration: reach, ExportNamedDeclaration: reach, ExportAllDeclaration: reach};
+});
+
+const noPageInAComponent = ruleWith('no component imports from a page', (file, report) => {
+  if (not(file.startsWith('src/components/'))) return {};
+  const at = join(root, file);
+  /** @param {any} node */
+  const reach = node => {
+    if (typeof node.source?.value !== 'string') return;
+    const reached = pathNamedBy(node.source.value, at);
+    if (reached === '' || not(inside(join(src, 'pages'), reached))) return;
+    report(node, `${file} is in src/components, which imports nothing from a page, and ${node.source.value} is one (.claude/rules/architecture.md)`);
+  };
+  return {'ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression': reach};
 });
 
 const indexTopLevel = ruleWith('an index exports only what code outside its directory imports, from its own top level', (file, report) => {
@@ -275,6 +297,7 @@ export const structure = {
     'one-export': oneExport,
     'has-index': everyDirectoryHasAnIndex,
     'through-index': throughIndex,
+    'no-page-in-a-component': noPageInAComponent,
     'index-top-level': indexTopLevel,
     'by-feature': byFeature,
     'file-name-case': fileNameCase
