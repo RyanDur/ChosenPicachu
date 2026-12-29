@@ -1,6 +1,5 @@
 export type {ChallengeNews, WhyNotSent} from './challenge';
 export type {WhyNotStarted, WhyNotTaken} from './onlineGame';
-export type {FriendsListed, Now, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen} from './friendsOnLichess';
 export {PlayerProvider} from './PlayerProvider';
 export type {
   ChallengesHeard, FriendAsked, FriendsPermission, GameAsked, TripFailed, WhyNotSignedIn, WhySignedOut
@@ -14,10 +13,8 @@ export {lichessGameId} from './lichessGameId';
 export {lichessIds} from './lichessIds';
 export {noneListed} from './noneListed';
 export type {Opponent, Opponents} from './opponents';
-export {playersOnLichess, type RatedByName, type WhyNotFound} from './playersOnLichess';
 export type {ColorAsked} from './sideToPlay';
 export {usePlayer} from './usePlayer';
 export type {WhyLinesMissing} from './whyLinesMissing';
 export type {WhyNotLeft} from './roundTrip';
 export type {WhyNotKnown} from './whyNotKnown';
-export type {Friend} from './writtenPlayer';

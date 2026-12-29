@@ -12,8 +12,9 @@ import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame'
 import {followedChat, WhyNotWhole} from './followedChat';
 import {gameStream, GameNews} from './gameStream';
 import {
-  FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen
-} from './friendsOnLichess';
+  FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen, playersOnLichess, RatedByName,
+  WhyNotFound
+} from './otherPlayers';
 import {ChatLine, gameChat, Names, Said} from './gameChat';
 import {WhyNotListed} from './gamesMissingFor';
 import {gamesOnLichess, GamesListed} from './gamesOnLichess';
@@ -22,7 +23,6 @@ import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {minuteOfRest, requests} from './requestQueue';
 import {oneTab} from './oneTab';
 import {Permission, permissions} from './permissions';
-import {playersOnLichess, RatedByName, WhyNotFound} from './playersOnLichess';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 import {ColorAsked, sideToPlay} from './sideToPlay';

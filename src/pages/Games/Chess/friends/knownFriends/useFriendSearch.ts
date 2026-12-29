@@ -1,7 +1,7 @@
 import {useContext} from 'react';
 import {has, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {playersOnLichess, WhyNotFound} from '@components/lichess';
+import {playersOnLichess, WhyNotFound} from '@components/lichess/otherPlayers';
 import {Following, friendsKnown, FriendsKnown, WhyNotAdded} from './friendsKnown';
 import {FriendsContext} from './friendsContext';
 

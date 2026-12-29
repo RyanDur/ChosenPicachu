@@ -2,10 +2,10 @@ import {asyncFailure, asyncResult, asyncSuccess, has, maybe, Maybe, not, nothing
 import * as schema from 'schemawax';
 import {store} from '@components/store';
 import {bodyLines, decoded, http, HTTPError, jsonText, refusals} from '@transport';
-import {bearing} from './bearing';
-import {lichessIds} from './lichessIds';
-import {patience, Requests} from './requestQueue';
-import {WhyNotKnown, whyNotKnown} from './whyNotKnown';
+import {bearing} from '../bearing';
+import {lichessIds} from '../lichessIds';
+import {patience, Requests} from '../requestQueue';
+import {WhyNotKnown, whyNotKnown} from '../whyNotKnown';
 import {Friend, writtenPlayer} from './writtenPlayer';
 
 export type FriendsListed = {readonly friends: readonly Friend[]; readonly isWhole: boolean};

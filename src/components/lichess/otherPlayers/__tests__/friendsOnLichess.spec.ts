@@ -3,7 +3,7 @@ import {asyncSuccess} from '@ryandur/sand';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {FriendsListed, friendsOnLichess} from '../friendsOnLichess';
-import {minuteOfRest, requests} from '../requestQueue';
+import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
 const following = `${lichess}/api/rel/following`;

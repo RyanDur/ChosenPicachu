@@ -1,6 +1,6 @@
 import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
-import {minuteOfRest, requests} from '../requestQueue';
+import {minuteOfRest, requests} from '../../requestQueue';
 import {playersOnLichess} from '../playersOnLichess';
 
 const lichess = 'https://lichess.test';
