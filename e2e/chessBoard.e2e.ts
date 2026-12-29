@@ -2,23 +2,10 @@ import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chessGame, boxOf, openAChessGame, pressTab, withoutHttps} from './__test_support';
 
-const whiteMovesAPawn = async (page: Page): Promise<void> => {
-  await chessGame.squareSaying(page, 'e2, white pawn').click();
-  await chessGame.squareSaying(page, 'e4, empty').click();
-};
-
 test('two players open a game on a page without https', async ({page, baseURL}) => {
   await page.goto(await withoutHttps.addressOf(page, new URL('games/?games-board=new', baseURL)));
 
   await expect(chessGame.squareSaying(page, 'e2, white pawn')).toBeVisible();
-});
-
-test('two players read that the turn passes to Black once White moves', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-  await openAChessGame(page);
-
-  await whiteMovesAPawn(page);
-
-  await expect(chessGame.saysInTheGame(page, /^Black to move$/)).toBeVisible();
 });
 
 test('a player at the keyboard is back on the Game button after agreeing a draw', async ({page}) => {

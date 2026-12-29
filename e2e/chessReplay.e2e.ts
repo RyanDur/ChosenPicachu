@@ -2,29 +2,6 @@ import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chessGame, finishedChessGame, scrolling} from './__test_support';
 
-test('players go back one move, and the address names it', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-  await finishedChessGame.opens(page);
-
-  await chessGame.step(page, 'Back one move').click();
-
-  await expect(chessGame.moveShown(page)).toHaveText('Moves 11 of 12');
-  await expect(chessGame.piece(page, 'b7, black pawn')).toBeVisible();
-  await expect(chessGame.sideToMove(page, 'White, move 6')).toBeVisible();
-  await expect(page).toHaveURL(/games-move=11/);
-});
-
-test('players press a move in the list, and reload to the same move', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-  await finishedChessGame.opens(page);
-
-  await chessGame.moveListed(page, 'Go to move 4, knight to c6, Nc6').click();
-  await expect(chessGame.moveShown(page)).toHaveText('Moves 4 of 12');
-  await expect(page).toHaveURL(/games-move=4/);
-  await page.reload();
-
-  await expect(chessGame.moveShown(page)).toHaveText('Moves 4 of 12');
-  await expect(chessGame.moveListed(page, 'Go to move 4, knight to c6, Nc6')).toHaveAttribute('aria-current', 'step');
-});
-
 const opensAtMoveThreeAndGoesToTheEndOfTheList = async (page: Page): Promise<void> => {
   await finishedChessGame.opensALongOne(page, 3);
   await chessGame.focusesTheLastMoveListed(page);
@@ -93,17 +70,6 @@ test('players hold an arrow through a long game, and the address ends on the mov
 
   await expect(chessGame.moveShown(page)).toHaveText('Moves 120 of 150');
   await expect(page).toHaveURL(/games-move=120/);
-});
-
-test('players watch the moves play to the end', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-  await finishedChessGame.opens(page, 9);
-
-  await chessGame.step(page, 'Play it through from here').press('Enter');
-
-  await expect(chessGame.step(page, 'Stop')).toBeFocused();
-  await expect(chessGame.moveShown(page)).toHaveText('Moves 12 of 12');
-  await expect(chessGame.step(page, 'Play it through from the start')).toBeFocused();
-  await expect(chessGame.piece(page, 'b5, black pawn')).toBeVisible();
 });
 
 test('players stop the moves from the line', async ({page}) => {

@@ -44,7 +44,6 @@ export const chessDashboard = {
   startingUnit: (page: Page): Locator => page.getByRole('combobox', {name: 'Unit'}),
   secondsAdded: (page: Page): Locator => page.getByRole('spinbutton', {name: 'Added after each move'}),
   closesTheClock: (page: Page): Promise<void> => page.getByRole('button', {name: 'Done'}).click(),
-  theirBoards: (page: Page): Locator => page.getByRole('list', {name: 'Your boards'}),
   keptGames,
   goesOnWithTheKeptGame: (page: Page): Promise<void> => keptGames(page).getByRole('link', {name: 'Continue'}).click(),
   goesOnWithTheirGame: (page: Page): Promise<void> =>

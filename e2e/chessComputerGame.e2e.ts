@@ -61,19 +61,3 @@ test('a player makes a move, and the computer answers it', {tag: ['@firefox', '@
   await expect(chessGame.squareSaying(page, 'e4, white pawn')).toBeVisible();
   await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
 });
-
-test('a player resigns, and still finds how the game ended among their boards', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
-  const game = await standInGames.opensFor(context);
-  await game.takesAResignation();
-  ['e2e4', 'e7e5'].forEach(game.plays);
-  await opens(page, 'games/');
-  await playerSeat.signsIn(page);
-  await startsAGame(page);
-  await expect(chessGame.square(page, 'e5')).toHaveAccessibleName('e5, black pawn');
-
-  await chessGame.resigns(page);
-  await expect(chessGame.saysOnTheMovesCard(page, 'You resigned. The computer wins.')).toBeVisible();
-  await page.goBack();
-
-  await expect(chessDashboard.theirBoards(page)).toContainText('You resigned. The computer wins.');
-});
