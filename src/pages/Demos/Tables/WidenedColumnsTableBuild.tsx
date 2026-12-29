@@ -19,9 +19,9 @@ export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
   const ordered = useOrderedBy().ordering.map(orderedBy.writtenFrom).orElse(undefined);
   const shares = useColumnShares().given.map(columnShares.writtenFrom).orElse(undefined);
-  const readerChoices = useAddressedChoices();
-  const choices = useMemo(() => readerChoices.map(chose => ({...chose, rows, ordered, shares})),
-    [readerChoices, rows, ordered, shares]);
+  const addressedChoices = useAddressedChoices();
+  const choices = useMemo(() => addressedChoices.map(chose => ({...chose, rows, ordered, shares})),
+    [addressedChoices, rows, ordered, shares]);
   useEffect(() => widenedColumnsFrame.prefetch(), []);
   return <>
     {worldBuild.of(useControls().world, {

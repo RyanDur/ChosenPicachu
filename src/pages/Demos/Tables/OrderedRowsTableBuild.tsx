@@ -16,9 +16,9 @@ import {useRowOrder} from './useRowOrder';
 export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
   const ordered = useOrderedBy().ordering.map(orderedBy.writtenFrom).orElse(undefined);
-  const readerChoices = useAddressedChoices();
-  const choices = useMemo(() => readerChoices.map(chose => ({...chose, rows, ordered})),
-    [readerChoices, rows, ordered]);
+  const addressedChoices = useAddressedChoices();
+  const choices = useMemo(() => addressedChoices.map(chose => ({...chose, rows, ordered})),
+    [addressedChoices, rows, ordered]);
   useEffect(() => orderedRowsFrame.prefetch(), []);
   return <>
     {worldBuild.of(useControls().world, {

@@ -12,8 +12,8 @@ import {useRowOrder} from './useRowOrder';
 
 export const ArrangedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
-  const readerChoices = useAddressedChoices();
-  const choices = useMemo(() => readerChoices.map(chose => ({...chose, rows})), [readerChoices, rows]);
+  const addressedChoices = useAddressedChoices();
+  const choices = useMemo(() => addressedChoices.map(chose => ({...chose, rows})), [addressedChoices, rows]);
   return worldBuild.of(useControls().world, {
     react: () => <ArrangedRowsTable>{children}</ArrangedRowsTable>,
     vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={arrangedRowsFrame}>
