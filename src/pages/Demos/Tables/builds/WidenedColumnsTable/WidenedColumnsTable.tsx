@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
-import {DragSortable, useDragSortable} from '@components/DragSortableTable/arranging';
+import {DragSortableProvider, useDragSortable} from '@components/DragSortableTable/arranging';
 import {ResizeHandle} from '@components/DragSortableTable/ResizeHandle';
 import {measures, tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '@components/market';
@@ -23,7 +23,7 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const sortable = useDragSortable(useMarketRead(marketReads.columns), cells.seated(rows));
   const order = tableReads.order(sortable);
   const sharesKept = useSharesKept(sortable.dispatch, () => measures.floors(sortable.measured(), order).orElse({}));
-  return <DragSortable value={sortable}>
+  return <DragSortableProvider value={sortable}>
     <section aria-label="live aggregations" className="still-table widened-columns ticking contained focus-ringed" tabIndex={0}>
       <Table id="live-aggregations">
         <caption className="off-screen">Live totals by lookback</caption>
@@ -89,5 +89,5 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
       <output className="off-screen" htmlFor="live-aggregations" aria-label="move report">{tableReports.spoken(tableReads.report(sortable))}</output>
     </section>
     {children}
-  </DragSortable>;
+  </DragSortableProvider>;
 };

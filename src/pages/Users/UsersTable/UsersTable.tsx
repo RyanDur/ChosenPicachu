@@ -5,7 +5,7 @@ import {FriendsList} from '../FriendsList';
 import {UserMenu} from './UserMenu';
 import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
-import {DragSortable, useDragSortable} from '@components/DragSortableTable/arranging';
+import {DragSortableProvider, useDragSortable} from '@components/DragSortableTable/arranging';
 import {ResizeHandle} from '@components/DragSortableTable/ResizeHandle';
 import {useUsersDispatch, useUsersSelector, usersSelectors, userColumns} from '../roster';
 import {arrangements, tableReports, tableReads} from '@components/DragSortableTable/model';
@@ -18,7 +18,7 @@ export const UsersTable: FC = () => {
 
   const sortable = useDragSortable(columns, userColumns.seated(users));
 
-  return <DragSortable value={sortable}>
+  return <DragSortableProvider value={sortable}>
     <Table id="users-table">
       <caption className="off-screen">User candidates</caption>
       <thead>
@@ -64,5 +64,5 @@ export const UsersTable: FC = () => {
       </Body>
     </Table>
     <output className="off-screen" htmlFor="users-table" aria-label="move report">{tableReports.spoken(tableReads.report(sortable))}</output>
-  </DragSortable>;
+  </DragSortableProvider>;
 };

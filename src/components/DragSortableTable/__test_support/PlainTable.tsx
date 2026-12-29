@@ -1,7 +1,7 @@
 import {FC, useReducer} from 'react';
 import {Body, Column, DraggableColumn, Headers, Row} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
-import {DragSortable, useDragSortable} from '@components/DragSortableTable/arranging';
+import {DragSortableProvider, useDragSortable} from '@components/DragSortableTable/arranging';
 
 const columns = ['lookback', 'trades', 'buys', 'sells'].map(name => ({name, data: {label: name}}));
 const rows = ['hour', 'session'].map(key => ({key, values: {}}));
@@ -9,7 +9,7 @@ const rows = ['hour', 'session'].map(key => ({key, values: {}}));
 export const PlainTable: FC = () => {
   const sortable = useDragSortable(columns, rows);
   const [told, tell] = useReducer((earlier: readonly string[], news: string) => [...earlier, news], []);
-  return <DragSortable value={sortable}>
+  return <DragSortableProvider value={sortable}>
     <table>
       <thead>
         <Headers onColumnMoved={({column}) => tell(`${column} moved`)}>
@@ -24,5 +24,5 @@ export const PlainTable: FC = () => {
       </Body>
     </table>
     <output aria-label="told">{told.join(', ')}</output>
-  </DragSortable>;
+  </DragSortableProvider>;
 };
