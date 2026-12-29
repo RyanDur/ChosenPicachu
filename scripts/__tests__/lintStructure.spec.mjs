@@ -1,8 +1,8 @@
 import {RuleTester} from 'eslint';
 import parser from '@babel/eslint-parser';
-import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {dirname, join} from 'node:path';
 import {afterAll} from 'vitest';
 import {structure} from '../lint/structure.mjs';
 
@@ -116,7 +116,65 @@ tester.run('by-feature', structure.rules['by-feature'], {
     {name: 'should refuse a directory named for a kind of file', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/utils/Probe.ts'), errors: 1},
     {name: 'should refuse a directory named Context', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/Context/Probe.ts'), errors: [{message: 'Context names a React mechanism; name the folder for what it holds'}]},
     {name: 'should refuse a directory named contexts', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/contexts/Probe.ts'), errors: 1},
-    {name: 'should refuse a directory whose name ends in Context', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/PlatesContext/Probe.ts'), errors: 1}
+    {name: 'should refuse a directory whose name ends in Context', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/PlatesContext/Probe.ts'), errors: 1},
+    {name: 'should refuse a directory with a dash', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/flat-plates/Probe.ts'), errors: [{message: 'flat-plates has a dash; a directory is camelCase, or PascalCase for a component or a page'}]}
+  ]
+});
+
+const directories = mkdtempSync(join(tmpdir(), 'directories-'));
+const inDirectories = path => join(directories, 'src', path);
+[
+  'banners/Banners.tsx',
+  'pages/Alone/Alone.tsx', 'pages/Alone/index.ts', 'pages/Alone/__tests__/Alone.spec.tsx', 'pages/Alone/__test_support/alone.ts',
+  'pages/Dressed/Dressed.tsx', 'pages/Dressed/Dressed.css', 'pages/Dressed/index.ts',
+  'pages/Unmapped/route.tsx',
+  'pages/Nested/Nested.tsx', 'pages/Nested/index.ts', 'pages/Nested/lone/lone.ts',
+  'pages/Holder/Holder.tsx', 'pages/Holder/index.ts', 'pages/Holder/pair/one.ts', 'pages/Holder/pair/other.ts',
+  'pages/Holder/.DS_Store'
+].map(inDirectories).forEach(file => {
+  mkdirSync(dirname(file), {recursive: true});
+  writeFileSync(file, '');
+});
+afterAll(() => rmSync(directories, {recursive: true}));
+
+tester.run('directory-earned', structure.rules['directory-earned'], {
+  valid: [
+    {name: 'should accept a component with its style sheet', code: 'export const x = 1;', filename: inDirectories('pages/Dressed/Dressed.tsx')},
+    {name: 'should accept a file beside a directory that earns its own', code: 'export const x = 1;', filename: inDirectories('pages/Holder/Holder.tsx')},
+    {name: 'should accept a directory that holds only a route module', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Practice/SavedTab/route.tsx')},
+    {name: 'should accept a single file directly under src', code: 'export const x = 1;', filename: inDirectories('banners/Banners.tsx')},
+    {name: 'should say nothing of a directory that isn\'t on the disk', code: 'export const x = 1;', filename: withoutIndex}
+  ],
+  invalid: [
+    {
+      name: 'should refuse a single file, whatever index, specs and test support are beside it', code: 'export const x = 1;', filename: inDirectories('pages/Alone/Alone.tsx'),
+      errors: [{message: 'Alone holds one member besides its index, its specs and its test support, and two earn a directory (.claude/rules/architecture.md)'}]
+    },
+    {name: 'should refuse a lone file that no page address is mapped to, though it has a route module\'s name', code: 'export const x = 1;', filename: inDirectories('pages/Unmapped/route.tsx'), errors: 1},
+    {name: 'should refuse a file whose only neighbor is a directory of one', code: 'export const x = 1;', filename: inDirectories('pages/Nested/Nested.tsx'), errors: 1},
+    {name: 'should refuse both a directory of one and the directory it was to earn', code: 'export const x = 1;', filename: inDirectories('pages/Nested/lone/lone.ts'), errors: 2}
+  ]
+});
+
+const drawn = name => `export const ${name}: FC = () => null;`;
+
+tester.run('component-name', structure.rules['component-name'], {
+  valid: [
+    {name: 'should accept a noun with its kind last', code: drawn('NestedContextExhibit'), filename: home},
+    {name: 'should accept a word that only opens with an article\'s letters', code: drawn('AnchoredMenu') + drawn('ThemeDial'), filename: home},
+    {name: 'should accept initials that hold an A', code: drawn('MuseumAPILink'), filename: home},
+    {name: 'should accept a value that is no component', code: 'export const TheKinds = [1, 2];', filename: home}
+  ],
+  invalid: [
+    {name: 'should refuse an article that opens the name', code: drawn('TheNeighbor'), filename: home, errors: [{message: 'TheNeighbor has The in it; name a component with the noun for what it is (.claude/rules/components.md)'}]},
+    {name: 'should refuse an article inside the name', code: drawn('StartAGame'), filename: home, errors: 1},
+    {name: 'should refuse a question word', code: drawn('WhyThePopoverWins'), filename: home, errors: 1},
+    {name: 'should refuse a question word at the end', code: drawn('PlaceWhere'), filename: home, errors: 1},
+    {name: 'should refuse a word that opens a clause', code: drawn('ItemWeLifted') + drawn('NeighborThatSlides'), filename: home, errors: 2},
+    {name: 'should refuse To and As', code: drawn('ToSavedTab') + drawn('RenamingAsWritten'), filename: home, errors: 2},
+    {name: 'should refuse Once, Until and It', code: drawn('DrawnOnceHydrated') + drawn('SignUntilLoaded') + drawn('PopoverWithItOpen'), filename: home, errors: 3},
+    {name: 'should refuse a component the file keeps to itself', code: 'const TheRow = ({name}) => <li>{name}</li>;', filename: home, errors: 1},
+    {name: 'should refuse a component written as a function', code: 'function TheRow() { return <li/>; }', filename: home, errors: 1}
   ]
 });
 

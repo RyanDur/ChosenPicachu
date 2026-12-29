@@ -426,7 +426,7 @@ module.exports = [
   {
     files: ['src/**/*.tsx'],
     ignores: ['**/__tests__/**', '**/__test_support/**'],
-    rules: {'components/no-forwarded-props': 'error'}
+    rules: {'components/no-forwarded-props': 'error', 'components/context-through-a-hook': 'error'}
   },
   {
     files: ['src/**/*.tsx'],
@@ -636,8 +636,15 @@ module.exports = [
       'structure/has-index': 'error',
       'structure/through-index': 'error',
       'structure/index-top-level': 'error',
-      'structure/by-feature': 'error'
+      'structure/by-feature': 'error',
+      'structure/directory-earned': 'error'
     }
+  },
+  {
+    files: ['src/**/*.tsx'],
+    ignores: ['src/pages/Record/moments/**'],
+    plugins: {structure},
+    rules: {'structure/component-name': 'error'}
   },
   {
     files: ['{src,e2e,scripts,backend}/**/*.{ts,tsx,js,mjs,cjs}', '*.{ts,js,mjs,cjs}'],

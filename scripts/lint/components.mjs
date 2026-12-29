@@ -425,9 +425,26 @@ const noDressedElement = {
   }
 };
 
+const contextThroughAHook = {
+  meta: {
+    type: 'problem',
+    docs: {description: 'a component reads a context through its hook'},
+    schema: [],
+    messages: {read: 'a component reads a context through the hook named for it, never by useContext or use (.claude/rules/modules.md)'}
+  },
+  create: context => {
+    /** @param {any} node */
+    const refuse = node => context.report({node, messageId: 'read'});
+    return {
+      'ImportDeclaration[source.value="react"] ImportSpecifier[imported.name=/^use(Context)?$/]': refuse,
+      'MemberExpression[object.name="React"][property.name=/^use(Context)?$/]': refuse
+    };
+  }
+};
+
 export const components = {
   rules: {
     'rendered-as-jsx': renderedAsJsx, 'no-forwarded-props': noForwardedProps, 'state-in-a-reducer': stateInAReducer,
-    'no-dressed-element': noDressedElement
+    'no-dressed-element': noDressedElement, 'context-through-a-hook': contextThroughAHook
   }
 };
