@@ -5,18 +5,18 @@ import {ContextTriggersExhibit} from './ContextTriggersExhibit';
 import {PartLink} from './PartLink';
 import zIndexCss from './ZIndexDemo.css?sample';
 import tabsCss from '../../../styles/tabs.css?sample';
-import '../Runs.css';
+import '../Passages.css';
 
 export const ContextTriggersPart: FC = () => <>
   <ContextTriggersExhibit/>
-  <ol className="runs raised-card padded">
-    <li className="run">
+  <ol className="passages raised-card padded">
+    <li className="passage">
       <p className="paragraph">More properties than z-index form a stacking context. MDN, Mozilla’s web reference,
         keeps <MdnLink path="Web/CSS/CSS_positioned_layout/Stacking_context">the whole
           list</MdnLink>, and these are the ones a page meets most. I put one that forms none beside them because
         telling them apart is the lesson.</p>
     </li>
-    <li className="run">
+    <li className="passage">
       <p className="paragraph">With nothing on it, card A is a plain grid item, a box laid out by a parent whose
         display is grid. Its list’s 9999 is compared with card B’s 1 in the page’s context, so the list opens on
         top. The drawing isolates itself only to keep its z-indexes to itself.</p>
@@ -26,7 +26,7 @@ export const ContextTriggersPart: FC = () => <>
         lines.plain('}')
       ])}/>
     </li>
-    <li className="run">
+    <li className="passage">
       <p className="paragraph"><MdnLink path="Web/CSS/position"><code className="monospaced">position:
         relative</code></MdnLink> is
         not enough on its own, and neither is absolute: an element positioned either way forms a context only together
@@ -36,14 +36,14 @@ export const ContextTriggersPart: FC = () => <>
         in <PartLink part="how-position-places-a-box"/>.</p>
       <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(zIndexCss, '.card-b {'))}/>
     </li>
-    <li className="run">
+    <li className="passage">
       <p className="paragraph"><MdnLink path="Web/CSS/z-index"><code className="monospaced">z-index:
         1</code></MdnLink> forms one on a flex item as it does on a grid item: a flex item is a box laid out by a parent
         whose display is flex. Card B in <PartLink part="why-9999-still-loses"/> had position: relative as well, and
         either is enough.</p>
       <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(zIndexCss, '.forms-context {'))}/>
     </li>
-    <li className="run">
+    <li className="passage">
       <p className="paragraph">Card A wears each of these as a class: <MdnLink path="Web/CSS/opacity"><code
         className="monospaced">opacity: 0.9</code></MdnLink>, <MdnLink path="Web/CSS/transform"><code
         className="monospaced">transform: rotate(-1deg)</code></MdnLink> and <MdnLink path="Web/CSS/isolation"><code

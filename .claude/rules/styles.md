@@ -40,7 +40,7 @@ How things show is the Presentation concern, `src/pages/Practice/presentation/Pr
 
 - The site's bold is 600 everywhere, set only in `src/styles/typography.css`: by the `bold` modifier, or by a shared look that is bold wherever it is worn. stylelint refuses type in any other sheet, the reset aside, so a shared look's size and weight join the lists there and the rest of the look stays in its own sheet. The ink of a class that is only about words, as `caption` is, may sit there with its type; stylelint refuses a paper, a ring, a box shadow or a border there. Why: one weight in one place. A sheet that writes its own weight or size drifts from the rest, and a change to the type scale has to reach every word.
 - Prose reaches across the container it sits in. No width cap, a measure or any other, stops a paragraph partway across its part of the page. Where words sit beside code or a drawing, that column is their container and they fill it. Why: Ryan, 2026-10-04, "I do not want the text to just suddenly stop in a random part of the page".
-- Text flows: explanatory prose has no line-length clamp, and each run takes the room its row gives it, as the tutorial steps do. Look at the other demos before writing a layout rule, so every demo reads the same way.
+- Text flows: explanatory prose has no line-length clamp, and each passage takes the room its row gives it, as the tutorial steps do. Look at the other demos before writing a layout rule, so every demo reads the same way.
 
 ## Touch
 

@@ -88,7 +88,7 @@ describe('what the platform gives now, on its own page', () => {
     expect(accordionsTab.exhibitsIn(explained)).toEqual(['Exclusive accordion using details elements']);
   });
 
-  test('should link, with inclusive chosen, the run that introduces details to the build’s source on GitHub', async () => {
+  test('should link, with inclusive chosen, the passage that introduces details to the build’s source on GitHub', async () => {
     render(<TestApp at={demosAt(platformWay, '?demos-fold-type=inclusive')}/>);
 
     const explained = await explanation.part(title);
@@ -96,7 +96,7 @@ describe('what the platform gives now, on its own page', () => {
     expect(explanation.sourcesBeside(explained, /This build uses details and summary/)).toEqual(['Accordions/InclusiveToggleAccordion.tsx on GitHub']);
   });
 
-  test('should link, with exclusive chosen, the run that introduces details to the build’s source on GitHub', async () => {
+  test('should link, with exclusive chosen, the passage that introduces details to the build’s source on GitHub', async () => {
     render(<TestApp at={demosAt(platformWay, '?demos-fold-type=exclusive')}/>);
 
     const explained = await explanation.part(title);
@@ -190,7 +190,7 @@ describe('what the platform gives now, on its own page', () => {
   test('should show, with exclusive chosen, what the closed fold "How details works" holds once its bar is pressed', async () => {
     render(<TestApp at={demosAt(platformWay, '?demos-fold-type=exclusive')}/>);
     const fold = tutorialFolds.fold(await explanation.part(title), 'How details works');
-    const depth = explanation.runsIn(fold)[0];
+    const depth = explanation.passagesIn(fold)[0];
     expect(depth).not.toBeVisible();
 
     await accordionsTab.openFold(fold);

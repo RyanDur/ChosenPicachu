@@ -93,7 +93,7 @@ describe('the measured height, on its own page', () => {
     ]);
   });
 
-  test('should show the React build’s samples beside the run that tells the two layout effects linked to its file', async () => {
+  test('should show the React build’s samples beside the passage that tells the two layout effects linked to its file', async () => {
     render(<TestApp at={demosAt(measuredHeight)}/>);
 
     const measured = await explanation.part('The measured height');
@@ -101,7 +101,7 @@ describe('the measured height, on its own page', () => {
     expect(explanation.sampleFilesBeside(measured, /The script makes the moves in two layout effects/)).toEqual([['MeasuredPanel/MeasuredPanel.tsx on GitHub']]);
   });
 
-  test('should show the React build’s sample beside the run that turns a fold around linked to its file', async () => {
+  test('should show the React build’s sample beside the passage that turns a fold around linked to its file', async () => {
     render(<TestApp at={demosAt(measuredHeight)}/>);
 
     const measured = await explanation.part('The measured height');
@@ -112,7 +112,7 @@ describe('the measured height, on its own page', () => {
   test('should show, with exclusive chosen, what the closed fold "How this page builds it" holds once its bar is pressed', async () => {
     render(<TestApp at={demosAt(measuredHeight, '?demos-fold-type=exclusive')}/>);
     const fold = tutorialFolds.fold(await explanation.part('The measured height'), 'How this page builds it');
-    const depth = explanation.runsIn(fold)[0];
+    const depth = explanation.passagesIn(fold)[0];
     expect(depth).not.toBeVisible();
 
     await accordionsTab.openFold(fold);

@@ -75,9 +75,9 @@ describe('what else forms a stacking context, on its own page', () => {
     render(<TestApp at={demosAt(whatElseForms)}/>);
 
     const part = await explanation.part(title);
-    const run = explanation.runTelling(part, /is not enough on its own, and neither is absolute/);
+    const passage = explanation.passageTelling(part, /is not enough on its own, and neither is absolute/);
 
-    expect(explanation.linkNamed(run, 'How position places a box')).toHaveAttribute('href', demosAt('z-index/how-position-places-a-box'));
+    expect(explanation.linkNamed(passage, 'How position places a box')).toHaveAttribute('href', demosAt('z-index/how-position-places-a-box'));
   });
 
   test('should send z-index: 1 to its page at MDN', async () => {
@@ -120,7 +120,7 @@ describe('what else forms a stacking context, on its own page', () => {
       .toEqual(['_blank', '_blank', '_blank', '_blank', '_blank', '_blank']);
   });
 
-  test('should open its run on MDN’s whole list', async () => {
+  test('should open its passage on MDN’s whole list', async () => {
     render(<TestApp at={demosAt(whatElseForms)}/>);
     const part = await explanation.part(title);
 

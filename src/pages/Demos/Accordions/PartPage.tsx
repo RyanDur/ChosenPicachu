@@ -21,34 +21,34 @@ import {SlidingFoldIntroduction} from './SlidingFoldIntroduction';
 
 type PartContents = {
   readonly introduction: ReactNode;
-  readonly exhibitAndRuns: ReactNode;
+  readonly exhibitAndPassages: ReactNode;
   readonly offersTheFoldDials: boolean;
 };
 
 const partContents: Record<AccordionPart, PartContents> = {
   'a-box-remembers-the-fold': {
     introduction: <RememberedFoldIntroduction/>,
-    exhibitAndRuns: <RememberedFoldPart/>,
+    exhibitAndPassages: <RememberedFoldPart/>,
     offersTheFoldDials: true
   },
   'the-max-height-guess': {
     introduction: <MaxHeightGuessIntroduction/>,
-    exhibitAndRuns: <MaxHeightGuessPart/>,
+    exhibitAndPassages: <MaxHeightGuessPart/>,
     offersTheFoldDials: false
   },
   'the-measured-height': {
     introduction: <MeasuredHeightIntroduction/>,
-    exhibitAndRuns: <MeasuredHeightPart/>,
+    exhibitAndPassages: <MeasuredHeightPart/>,
     offersTheFoldDials: true
   },
   'what-the-platform-gives-now': {
     introduction: <PlatformIntroduction/>,
-    exhibitAndRuns: <PlatformPart/>,
+    exhibitAndPassages: <PlatformPart/>,
     offersTheFoldDials: true
   },
   'how-a-sliding-fold-moves': {
     introduction: <SlidingFoldIntroduction/>,
-    exhibitAndRuns: <SlidingFoldPart/>,
+    exhibitAndPassages: <SlidingFoldPart/>,
     offersTheFoldDials: true
   }
 };
@@ -60,7 +60,7 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
   const before = neighbors.before(Tabs.accordions, accordionParts.previousOf(part).map(asNeighbor));
   const after = neighbors.after(Tabs.accordions, accordionParts.nextOf(part).map(asNeighbor));
   const place = `${demoTab.names[Tabs.accordions]} · part ${ordinal} of ${accordionParts.inTheBook}`;
-  const {introduction, exhibitAndRuns, offersTheFoldDials} = partContents[part];
+  const {introduction, exhibitAndPassages, offersTheFoldDials} = partContents[part];
   return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: before, next: after}}>
     <PartSection>
       <PartBody>
@@ -69,7 +69,7 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
           <FoldTypeDial/>
           <FoldMotionDial/>
         </ul>}
-        <section className="part-demo">{exhibitAndRuns}</section>
+        <section className="part-demo">{exhibitAndPassages}</section>
         <PartFoot/>
       </PartBody>
     </PartSection>

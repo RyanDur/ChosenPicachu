@@ -18,7 +18,7 @@ import plainFoldSource from './plainFoldScript.ts?sample';
 import accordionsCss from './Accordions.css?sample';
 import oldWayMotionCss from './OldWayMotion.css?sample';
 import {AccordionBuild} from './accordionBuild';
-import '../Runs.css';
+import '../Passages.css';
 import './PartDepth.css';
 
 const sharedOpenFolds = (source: Sample): Line[] =>
@@ -57,8 +57,8 @@ export const MeasuredHeightPart: FC = () => {
         motion you choose don’t change this fold.
       </p>
     </Exhibit>
-    <ol className="runs raised-card padded">
-      <li className="run">
+    <ol className="passages raised-card padded">
+      <li className="passage">
         <p className="paragraph">Most of us turned next to script. A transition can move a height to a number,
           so the script supplies the number. When a fold opens, the script measures the text’s real height and gives
           the panel that height, and the style sheet’s transition moves the panel from 0 to it. Every fold
@@ -68,7 +68,7 @@ export const MeasuredHeightPart: FC = () => {
           script beside this run does the whole job, with no library.</p>
         <Snippet label="TS" lines={lines.fromTheExhibit(carve.withoutImports(plainFoldSource))}/>
       </li>
-      <li className="run">
+      <li className="passage">
         <p className="paragraph">The script hands the height to the style sheet as a custom property
           named <code className="monospaced unbroken">--measured-height</code>. A custom property is a value the
           style sheet can read. The script also marks the panel with
@@ -77,7 +77,7 @@ export const MeasuredHeightPart: FC = () => {
           reads the number.</p>
         <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle ~ .info-measured.sized {'))}/>
       </li>
-      <li className="run">
+      <li className="passage">
         <p className="paragraph">On a press that moves the panel, the script first pins where the slide starts. It
           writes the panel’s current height. It puts on a second
           class, <code className="monospaced">unmoving</code>, which turns off the
@@ -87,7 +87,7 @@ export const MeasuredHeightPart: FC = () => {
           style sheet slides between the two.</p>
         <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(oldWayMotionCss, '.info-toggle ~ .info-measured.unmoving {'))}/>
       </li>
-      <li className="run">
+      <li className="passage">
         <p className="paragraph">The cost was script. The motion needs it, but whether a fold is open does not:
           the checkbox and the style sheet own that, so if the script fails, a fold still opens and closes, at
           once.</p>
@@ -109,12 +109,12 @@ export const MeasuredHeightPart: FC = () => {
             <p className="paragraph"><strong className="bold">Script:</strong> A few lines measure each fold’s
               height.</p>
           </Exhibit>
-          <ol className="runs">
-            {foldType === 'exclusive' && <li className="run">
+          <ol className="passages">
+            {foldType === 'exclusive' && <li className="passage">
               <p className="paragraph">Opening one fold closes the others, and the short Close bar at the top closes
                 whichever is open.</p>
             </li>}
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">React keeps which folds are open as the accordion’s state: a value React
                 keeps between draws and draws the page from. The accordion hands that state to every panel inside
                 through a context, and each panel reads from it whether its own fold is open. State is taught in the
@@ -125,7 +125,7 @@ export const MeasuredHeightPart: FC = () => {
                 ...carve.unit(foldRulesSource, 'export const foldRules')
               ])}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">A panel keeps state of its own too: whether it is shown and, while it moves,
                 the height the motion starts from, the height it ends at, and whether it has started. It changes
                 that state through a reducer, sending each change with <code className="monospaced">dispatch</code>,
@@ -137,7 +137,7 @@ export const MeasuredHeightPart: FC = () => {
                 ...carve.between(panelSource, 'const open = useOpenFolds()', 'const [{shown, motion}, dispatch] = useReducer(')
               ])}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">A ref is a handle on the element itself. The script uses the panel’s one ref
                 only to measure: the text’s height, the height the panel stands at, and whether the style sheet
                 gives the height a transition at all.</p>
@@ -148,7 +148,7 @@ export const MeasuredHeightPart: FC = () => {
                 ...carve.unit(panelSource, 'const moves')
               ])}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">The script makes the moves in two layout effects, code React runs after it
                 has updated the elements and before the browser paints them. The first answers a press by pinning
                 where the motion starts. The second, once that start is on the page, sets where it ends. The press,
@@ -171,7 +171,7 @@ export const MeasuredHeightPart: FC = () => {
                 ...carve.unit(panelSource, 'const settled')
               ])}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">The React build hands each height to the style sheet through the
                 same <code className="monospaced unbroken">--measured-height</code>. The style sheet declares that
                 property with <code className="monospaced">@property</code>, a rule that tells the browser what kind
@@ -179,13 +179,13 @@ export const MeasuredHeightPart: FC = () => {
                 starting as auto.</p>
               <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '@property --measured-height {'))}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">The React build marks the panel <code className="monospaced">sized</code> as
                 the plain script does. While <code className="monospaced">sized</code> is on, the panel’s height
                 reads <code className="monospaced unbroken">--measured-height</code>.</p>
               <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle ~ .info-measured.sized {'))}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">Closing runs the other way: the script sets the open height as the start and
                 0 as the end, and the transition moves between them. The change event is the one the browser sends
                 to the {input} a press has just {foldType === 'exclusive' ? 'checked' : 'checked or unchecked'}, and to
@@ -198,7 +198,7 @@ export const MeasuredHeightPart: FC = () => {
               ])}/>
               <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(oldWayMotionCss, '.info-toggle ~ .info-measured.unmoving {'))}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">A press while the panel moves
                 keeps <code className="monospaced">sized</code> on and only sets a new end, so the
                 panel turns around from where it is. If that end is where the panel already stands, no motion is
@@ -207,7 +207,7 @@ export const MeasuredHeightPart: FC = () => {
                 ...carve.unit(panelSource, 'const movingTo')
               ])}/>
             </li>
-            {foldType === 'exclusive' && <li className="run">
+            {foldType === 'exclusive' && <li className="passage">
               <p className="paragraph">A radio that loses its check gets no event at all. The change event the
                 pressed radio gets rises from it through the elements around it, which is called bubbling. The list
                 item around the radio handles it by dispatching <code className="monospaced">opened</code> with the bar

@@ -14,7 +14,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import accordionsCss from './Accordions.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
 import timingCss from '../../../styles/timing.css?sample';
-import '../Runs.css';
+import '../Passages.css';
 import './PartDepth.css';
 
 export const PlatformPart: FC = () => {
@@ -23,8 +23,8 @@ export const PlatformPart: FC = () => {
   const platform = platformBuilds[foldType];
   return <>
     <PlatformExhibit folds={dealtFolds.platform}/>
-    <ol className="runs raised-card padded">
-      <li className="run">
+    <ol className="passages raised-card padded">
+      <li className="passage">
         <p className="paragraph">This build uses details and summary, the two elements from the HTML-alone accordion.
           Each piece of <RememberedFoldLink>the {input} build</RememberedFoldLink> has a native
           piece in its place. Summary is the bar and the control at once, so nothing has to tie a label to a
@@ -43,8 +43,8 @@ export const PlatformPart: FC = () => {
       <li className="part-depth">
         <details aria-labelledby="details-depth">
           <summary id="details-depth" className="fold-bar bold">How details works</summary>
-          <ol className="runs">
-            <li className="run">
+          <ol className="passages">
+            <li className="passage">
               <p className="paragraph">The summary lays its name and arrow side by side in a flex row, as the label
                 does in <RememberedFoldLink>the {input} build</RememberedFoldLink>. It wears the site’s
                 own <RememberedFoldLink>classes</RememberedFoldLink>, names a rule picks an element out
@@ -67,21 +67,21 @@ export const PlatformPart: FC = () => {
                 ...carve.unit(surfaceCss, '.field-outlined {')
               ]}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">Summary also draws its own arrow, called a marker, where the {input} build
                 drew one from two borders. The browser gives a summary the display of a list item, and draws a marker
                 only on a list item. This bar’s display is flex, a row, so the browser draws no marker. The bar draws
                 the same arrow as <RememberedFoldLink>the known-height build’s bars</RememberedFoldLink> in its
                 place.</p>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">The arrow points right while the fold is closed. When the fold opens, the
                 browser adds an open attribute to the details in the page it is showing, as if it were written in the
                 opening tag. <code className="monospaced">[open]</code> is a piece of a CSS rule that picks an element
                 with that attribute, and its rule turns the arrow down.</p>
               <Snippet label="CSS" lines={carve.unit(accordionsCss, '&[open] > .info-label::after {')}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">A pseudo-element is a part of an element
                 that CSS can style as if it were an element of its
                 own. <MdnLink path="Web/CSS/::details-content">::details-content</MdnLink> is the part a closed
@@ -114,7 +114,7 @@ export const PlatformPart: FC = () => {
               ]}/>
               <IntrinsicHeightDiagram/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">A row closes only as far as its item can. The text has a minimum height of 0,
                 so the row can shrink to nothing, and its padding sits on a span inside it, where it cannot hold the
                 row open. With the padding on the text itself, every fold jumped open by the padding’s height before
@@ -124,7 +124,7 @@ export const PlatformPart: FC = () => {
                 ...carve.unit(accordionsCss, '.fold-text {')
               ]}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">There is no script here either.</p>
             </li>
           </ol>

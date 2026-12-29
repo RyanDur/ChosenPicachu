@@ -14,7 +14,7 @@ import {accordionParts} from '../partPages';
 import {PartsLayout} from '../../PartsLayout';
 import {FoldTypeDial} from '../FoldTypeDial';
 import {tabHeadings} from '../tabHeadings';
-import '../../Runs.css';
+import '../../Passages.css';
 import './AccordionsTab.css';
 
 type HtmlAloneBuild = {
@@ -82,8 +82,8 @@ export const AccordionsTab: FC = () => {
     </Exhibit>
     <section aria-labelledby={tabHeadings.exhibitSource} className="exhibit-source">
       <h2 id={tabHeadings.exhibitSource} className="sub-title bold">The exhibit’s source</h2>
-      <ol className="runs raised-card padded">
-        <li className="run">
+      <ol className="passages raised-card padded">
+        <li className="passage">
           <p className="paragraph">An HTML page is made of elements. Most are a pair of tags, such
             as <code className="monospaced">{'<details>'}</code> and <code className="monospaced">{'</details>'}</code>,
             around what they hold. A few, such as <code className="monospaced">{'<input>'}</code>, are a single tag
@@ -94,27 +94,27 @@ export const AccordionsTab: FC = () => {
         <pre className="snippet listing"><code><InkedLines label="HTML" lines={listedLines}/></code></pre>
         <ol className="notes field-inverse-filled inverse-ink">{notes}</ol>
       </NumberedListing>
-      <ol className="runs raised-card padded">
-        <li className="run">
+      <ol className="passages raised-card padded">
+        <li className="passage">
           <p className="paragraph">Press a summary again and the browser hides what it showed. When a details is open,
             the browser marks it with an open attribute. An attribute is a name, often with a value, written inside an
             element’s opening tag. Write open on the details, as basalt has it, and the fold starts open.</p>
         </li>
-        <li className="run">
+        <li className="passage">
           <p className="paragraph">The fold type under the accordion is a dial: a control on the page that sets how a
             build behaves.</p>
         </li>
-        <li className="run">
+        <li className="passage">
           <p className="paragraph">The browser also remembers whether each fold is open, and says so to a screen
             reader, which is software that reads the page aloud. The fold does not slide. The parts in the list make
             it slide, each on a page of its own, starting with how we did it before the browser could.</p>
         </li>
-        <li className="run">
+        <li className="passage">
           <p className="paragraph">A style sheet is a file of rules. A rule has a selector, which names the elements it
             applies to. It also has properties. A property is one aspect of a look, like a height or a color, given a
             value.</p>
         </li>
-        <li className="run">
+        <li className="passage">
           <p className="paragraph">The site’s reset, the style sheet that sets every element’s defaults, slides every
             details where the browser can. This accordion turns that off, so you see what HTML alone does.</p>
         </li>

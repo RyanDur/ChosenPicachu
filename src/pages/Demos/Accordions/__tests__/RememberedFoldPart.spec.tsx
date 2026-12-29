@@ -19,7 +19,7 @@ describe('a box remembers the fold, on its own page', () => {
     expect(await accordionsTab.place()).toHaveTextContent('Accordions · part 2 of 6');
   });
 
-  test('should open on the known-height fold, before the runs that tell it', async () => {
+  test('should open on the known-height fold, before the passages that tell it', async () => {
     render(<TestApp at={demosAt(remembers)}/>);
 
     const part = await explanation.part(title);
@@ -97,7 +97,7 @@ describe('a box remembers the fold, on its own page', () => {
 });
 
 describe('the box that remembers the fold, chosen by type', () => {
-  test('should, with inclusive chosen, show a sample beside the run on the box that links no file on GitHub', async () => {
+  test('should, with inclusive chosen, show a sample beside the passage on the box that links no file on GitHub', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=inclusive')}/>);
 
     const part = await explanation.part(title);
@@ -106,7 +106,7 @@ describe('the box that remembers the fold, chosen by type', () => {
     expect(explanation.sourcesBeside(part, /To open and close a fold/)).toEqual([]);
   });
 
-  test('should, with exclusive chosen, show a sample beside the run on the box that links no file on GitHub', async () => {
+  test('should, with exclusive chosen, show a sample beside the passage on the box that links no file on GitHub', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=exclusive')}/>);
 
     const part = await explanation.part(title);
@@ -184,7 +184,7 @@ describe('how the known height works', () => {
   test('should show, with exclusive chosen, what the closed fold holds once its bar is pressed', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=exclusive')}/>);
     const fold = tutorialFolds.fold(await explanation.part(title), knownHeightWorks);
-    const depth = explanation.runsIn(fold)[0];
+    const depth = explanation.passagesIn(fold)[0];
     expect(depth).not.toBeVisible();
 
     await accordionsTab.openFold(fold);
@@ -203,7 +203,7 @@ describe('how the known height works', () => {
     ]);
   });
 
-  test('should show, with inclusive chosen, the build’s source beside the fold’s run linked to its file', async () => {
+  test('should show, with inclusive chosen, the build’s source beside the fold’s passage linked to its file', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=inclusive')}/>);
 
     const folded = tutorialFolds.fold(await explanation.part(title), knownHeightWorks);
@@ -211,7 +211,7 @@ describe('how the known height works', () => {
     expect(explanation.sampleFilesBeside(folded, threeParts)).toEqual([['Accordions/InclusiveAccordion.tsx on GitHub']]);
   });
 
-  test('should show, with exclusive chosen, the build’s source beside the fold’s run linked to its file', async () => {
+  test('should show, with exclusive chosen, the build’s source beside the fold’s passage linked to its file', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=exclusive')}/>);
 
     const folded = tutorialFolds.fold(await explanation.part(title), knownHeightWorks);
