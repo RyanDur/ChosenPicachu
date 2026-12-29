@@ -16,8 +16,7 @@ import {
   WhyNotFound
 } from './otherPlayers';
 import {ChatLine, gameChat, Names, Said} from './gameChat';
-import {WhyNotListed} from './gamesMissingFor';
-import {gamesOnLichess, GamesListed} from './gamesOnLichess';
+import {WhyNotListed, gamesOnLichess, GamesListed} from './listedGames';
 import {ChallengesNews, incomingChallenges} from './incomingChallenges';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {minuteOfRest, requests} from './requestQueue';

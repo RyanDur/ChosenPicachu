@@ -7,8 +7,7 @@ import {GameNews} from './gameStream';
 import {
   FriendsListed, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen, RatedByName, WhyNotFound
 } from './otherPlayers';
-import {WhyNotListed} from './gamesMissingFor';
-import {GamesListed} from './gamesOnLichess';
+import {WhyNotListed, GamesListed} from './listedGames';
 import {KeptSignIn} from './keptSignIn';
 import {
   ChallengesHeard, ChatAsked, FriendAsked, FriendsPermission, GameAsked, GameFollowed, LineSaid, MoveMade,

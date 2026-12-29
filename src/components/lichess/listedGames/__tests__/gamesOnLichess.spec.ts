@@ -2,8 +2,8 @@ import {delay, http, HttpResponse} from 'msw';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {gamesOnLichess, GamesListed} from '../gamesOnLichess';
-import {minuteOfRest, requests} from '../requestQueue';
-import {listedGames} from '../__test_support/listedGames';
+import {minuteOfRest, requests} from '../../requestQueue';
+import {listedGames} from '../../__test_support/listedGames';
 
 const lichess = 'https://lichess.test';
 const playing = `${lichess}/api/account/playing`;

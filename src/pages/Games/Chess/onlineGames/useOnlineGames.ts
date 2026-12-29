@@ -3,7 +3,7 @@ import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {PlayersTimeLeft} from '@components/chess/clock';
 import {StillBoard} from '@components/chess';
-import {GameOnLichess, GamesListed, noneListed, WhyMissing} from '@components/lichess';
+import {GameOnLichess, GamesListed, noneListed, WhyMissing} from '@components/lichess/listedGames';
 import {GameKind, useKeptGames} from '../keptGames';
 import {OnlineGamesContext} from './onlineGamesContext';
 

@@ -5,12 +5,12 @@ import {unions} from '@components/unions';
 import {bodyLines, decoded, http, HTTPError, jsonText} from '@transport';
 import {PlayersTimeLeft} from '@components/chess/clock';
 import {fen, Position, ToldEnding} from '@components/chess';
-import {bearing} from './bearing';
+import {bearing} from '../bearing';
 import {gamesMissingFor, WhyMissing, WhyNotListed} from './gamesMissingFor';
-import {lichessClock} from './clocks';
-import {Opponent, opponents, Opponents} from './opponents';
-import {patience, Requests} from './requestQueue';
-import {reportedEnding} from './reportedEnding';
+import {lichessClock} from '../clocks';
+import {Opponent, opponents, Opponents} from '../opponents';
+import {patience, Requests} from '../requestQueue';
+import {reportedEnding} from '../reportedEnding';
 
 export type GameOnLichess = Opponents & {readonly id: string; readonly position: Position};
 
