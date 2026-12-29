@@ -1,6 +1,6 @@
 .ways-room { container-type: inline-size; }
 
-.ways-compared {
+.ways-table {
   inline-size: 100%;
 
   .way-cell {

@@ -12,7 +12,7 @@ type RequestPill = 'with AsyncResult' | 'with TypeScript alone';
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Join the past to the present'});
 
-const thePeriodsTold = (): Promise<HTMLElement> =>
+const thePeriodListing = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'Each period asks for its own candle size'});
 
 export const tradeHistoryPart = {
@@ -45,7 +45,7 @@ export const tradeHistoryPart = {
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
-  periodsTold: thePeriodsTold,
-  periodsToldSteps: async (): Promise<string[][]> =>
-    listings.steps(listings.headed(await thePeriodsTold(), listingHeadings.script))
+  periodListing: thePeriodListing,
+  periodListingSteps: async (): Promise<string[][]> =>
+    listings.steps(listings.headed(await thePeriodListing(), listingHeadings.script))
 };

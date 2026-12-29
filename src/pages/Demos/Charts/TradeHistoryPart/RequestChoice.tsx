@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
 import {useControls} from '../../Controls';
 
-export const RequestWrittenChoice: FC = () => {
+export const RequestChoice: FC = () => {
   const {requestWritten, change} = useControls();
   return <fieldset>
     <legend className="drawn-legend">The request, written</legend>

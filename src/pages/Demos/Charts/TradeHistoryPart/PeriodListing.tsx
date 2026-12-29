@@ -4,10 +4,10 @@ import periodSource from '@components/market/periods.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../chartsBook';
 import {pieceRuns} from '../pieceRuns';
-import {periodsToldHeadingId} from '../periodsToldHeadingId';
+import {periodListingHeadingId} from '../periodListingHeadingId';
 
-export const PeriodsTold: FC = () => <section aria-labelledby={periodsToldHeadingId} className="exhibit-telling">
-  <h3 id={periodsToldHeadingId} className="sub-title bold">Each period asks for its own candle size</h3>
+export const PeriodListing: FC = () => <section aria-labelledby={periodListingHeadingId} className="exhibit-telling">
+  <h3 id={periodListingHeadingId} className="sub-title bold">Each period asks for its own candle size</h3>
   <p className="paragraph">A trader watching the last few minutes and one reading the whole week are asking different
     questions. The trader <DemoLink to={chartsBook.address(chartsBook.theWorkspace)}>picks the period</DemoLink>, and
     everything on the chart follows it.</p>

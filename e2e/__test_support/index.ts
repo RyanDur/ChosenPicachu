@@ -71,5 +71,5 @@ export {withoutHttps} from './withoutHttps';
 export {friendsTab} from './friendsTab';
 export {standInFriends} from './standInFriends';
 export {readersText} from './readersText';
-export {waysCompared} from './waysCompared';
+export {waysTable} from './waysTable';
 export {madeUpFeed} from './madeUpFeed';

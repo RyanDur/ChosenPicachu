@@ -340,7 +340,7 @@ describe('the join the past part', () => {
   test('tells each period’s candle size as a part of the page, by its heading', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    expect(await tradeHistoryPart.periodsTold()).toBeVisible();
+    expect(await tradeHistoryPart.periodListing()).toBeVisible();
   });
 
   test('sends the reader from the last hour, day or week to each period’s candle size', async () => {
@@ -354,7 +354,7 @@ describe('the join the past part', () => {
   test('sends the reader from where the trader picks the period to the workspace, which tells the menu', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    await demoPage.followIn(await tradeHistoryPart.periodsTold(), 'picks the period');
+    await demoPage.followIn(await tradeHistoryPart.periodListing(), 'picks the period');
 
     expect(await demoPage.findTitle('The workspace')).toBeInTheDocument();
     expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
@@ -363,7 +363,7 @@ describe('the join the past part', () => {
   test('says under each piece of the code that holds the periods what it means, and when it runs', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    expect(await tradeHistoryPart.periodsToldSteps()).toEqual([
+    expect(await tradeHistoryPart.periodListingSteps()).toEqual([
       ['The types', 'Never runs. Types are checked before the script runs, and are gone when it does.'],
       ['Each period has a length of time and a bucket length for a candle', 'Runs once, when the page’s script starts.'],
       ['The chart keeps the candles that opened within the period’s length of the newest one, so it holds at most the '

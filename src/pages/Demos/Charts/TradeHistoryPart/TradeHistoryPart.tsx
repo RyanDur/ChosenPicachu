@@ -11,18 +11,18 @@ import {candleDefinedAt} from '../candleDefined';
 import {chartsBook} from '../chartsBook';
 import {chartsBookPlace} from '../placeInTheBook';
 import {useControls} from '../../Controls';
-import {ConnectionChoice, FeedAnnounced, MessagesAtTheStart} from '../TradeSocketPart';
+import {ConnectionChoice, FeedAnnouncement, MessagesAtTheStart} from '../TradeSocketPart';
 import {FeedProvider} from '../TradeSocketPart/FeedProvider';
 import {PastChoice} from './PastChoice';
 import {PastWorkingCode} from './PastWorkingCode';
-import {PastWaysCompared} from './PastWaysCompared';
-import {RequestWrittenChoice} from './RequestWrittenChoice';
+import {PastWaysTable} from './PastWaysTable';
+import {RequestChoice} from './RequestChoice';
 import {MinuteBoxes} from './MinuteBoxes';
 import {PastResult} from './PastResult';
 import {PastListing} from './PastListing';
 import {thePast} from './thePast';
-import {PeriodsTold} from './PeriodsTold';
-import {periodsToldHeadingId} from '../periodsToldHeadingId';
+import {PeriodListing} from './PeriodListing';
+import {periodListingHeadingId} from '../periodListingHeadingId';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
 import './TradeHistoryPart.css';
@@ -38,7 +38,7 @@ const ThePastJoined: FC = () =>
       one <DemoLink
       to={candleDefinedAt}>candle</DemoLink>, its open, high, low and close. The chart shows one period, <DemoLink
       to={chartsBook.address(chartsBook.joinThePast)}
-      heading={periodsToldHeadingId}>the last hour, day or week</DemoLink>, as the trader chooses. We ask the exchange
+      heading={periodListingHeadingId}>the last hour, day or week</DemoLink>, as the trader chooses. We ask the exchange
       for the chosen period’s recent candles when the page’s script starts and each time the reader chooses a period,
       and check them as <DemoLink
       to={chartsBook.address(socketPart)}>part {chartsBook.ordinalOf(socketPart)}</DemoLink> checks the live
@@ -55,9 +55,9 @@ const ThePastJoined: FC = () =>
       the way you choose and shows how it handles all three.</p>
     <ConnectionChoice/>
     <PastChoice/>
-    <RequestWrittenChoice/>
+    <RequestChoice/>
     <MinuteBoxes/>
-    <PastWaysCompared/>
+    <PastWaysTable/>
     <PastListing/>
     <PastWorkingCode/>
     <PastResult/>
@@ -79,8 +79,8 @@ export const TradeHistoryPart: FC = () =>
             <ThePastJoined/>
             <PastFoot/>
           </Exhibit>
-          <FeedAnnounced/>
-          <PeriodsTold/>
+          <FeedAnnouncement/>
+          <PeriodListing/>
         </FeedProvider></section>
         <PartFoot/>
       </PartItself>

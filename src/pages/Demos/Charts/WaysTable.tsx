@@ -1,10 +1,10 @@
 import {FC, PropsWithChildren} from 'react';
 import {wayHeads} from './wayHeads';
-import './WaysCompared.css';
+import './WaysTable.css';
 
-export const WaysCompared: FC<PropsWithChildren> = ({children}) =>
+export const WaysTable: FC<PropsWithChildren> = ({children}) =>
   <section className="ways-room">
-    <table className="ways-compared card hairline-outline">
+    <table className="ways-table card hairline-outline">
       <caption className="off-screen">The two ways, compared</caption>
       <thead className="way-heads">
         <tr>

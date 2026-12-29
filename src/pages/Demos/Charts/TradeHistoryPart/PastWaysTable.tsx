@@ -2,7 +2,7 @@ import {classes} from '@components';
 import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {RequestWritten} from '../../ReaderSettings';
-import {WaysCompared} from '../WaysCompared';
+import {WaysTable} from '../WaysTable';
 import {wayHeads} from '../wayHeads';
 
 type Way = {written: RequestWritten; way: string; gives: string; expect: string};
@@ -22,9 +22,9 @@ const pastWays: readonly Way[] = [{
     'stop from a refusal.'
 }];
 
-export const PastWaysCompared: FC = () => {
+export const PastWaysTable: FC = () => {
   const {requestWritten} = useControls();
-  return <WaysCompared>
+  return <WaysTable>
     {pastWays.map(({written, way, gives, expect}) => {
       const isChosen = written === requestWritten;
       return <tr key={written} className={classes.of('way muted-rule-above', isChosen && 'field')} aria-current={isChosen || undefined}>
@@ -33,5 +33,5 @@ export const PastWaysCompared: FC = () => {
         <td className="way-cell way-told paragraph caption-before uppercase-before" data-head={wayHeads.expect}>{expect}</td>
       </tr>;
     })}
-  </WaysCompared>;
+  </WaysTable>;
 };

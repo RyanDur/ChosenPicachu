@@ -2,7 +2,7 @@ import type {Page} from '@playwright/test';
 import {empty} from '@ryandur/sand';
 import {boxOf} from './box';
 
-export const waysCompared = (page: Page) => {
+export const waysTable = (page: Page) => {
   const way = (name: string) => page.getByRole('table', {name: 'The two ways, compared'})
     .getByRole('row').filter({has: page.getByRole('rowheader', {name})});
 

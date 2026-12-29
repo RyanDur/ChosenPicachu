@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
 import {useControls} from '../../Controls';
 
-export const ChecksWrittenChoice: FC = () => {
+export const ChecksChoice: FC = () => {
   const {checksWritten, change} = useControls();
   return <fieldset>
     <legend className="drawn-legend">The three checks, written</legend>
