@@ -27,6 +27,7 @@ const arrowsOffAt = async (named: Step): Promise<string[]> => {
 };
 
 export const pileExhibit = {
+  find: exhibit,
   arrowsOffAt,
   arrow,
   step,

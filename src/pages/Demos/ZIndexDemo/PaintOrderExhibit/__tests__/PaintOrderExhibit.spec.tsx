@@ -5,7 +5,8 @@ import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {PaintOrderExhibit} from '@pages/Demos/ZIndexDemo/PaintOrderExhibit';
-import {paintOrderExhibit, pileExhibit} from '@pages/Demos/ZIndexDemo/__test_support';
+import {paintOrderExhibit} from '@pages/Demos/ZIndexDemo/PaintOrderExhibit/__test_support/paintOrderExhibit';
+import {pileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit/__test_support/pileExhibit';
 
 const partOne = 'z-index/why-third-is-on-top';
 

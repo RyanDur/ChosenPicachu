@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {exhibitSamples} from '@pages/Demos/__test_support';
-import {exhibitReads} from './exhibitReads';
+import {exhibitReads} from '../../__test_support/exhibitReads';
 
 type Place = 'left alone' | 'top corner' | 'bottom middle' | 'bottom corner';
 

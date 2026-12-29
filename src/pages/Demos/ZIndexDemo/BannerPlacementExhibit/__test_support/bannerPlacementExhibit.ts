@@ -48,6 +48,7 @@ const pressesInTheWindow = async (name: string): Promise<void> =>
   userEvent.click(within(await exhibitRegion()).getByRole('button', {name}));
 
 export const bannerPlacementExhibit = {
+  find: exhibitRegion,
   place,
   saves: (): Promise<void> => pressesInTheWindow('Save'),
   dismissesThe: (news: string): Promise<void> => pressesInTheWindow(`dismiss ${news}`),
