@@ -1,6 +1,6 @@
-import {lichessChat} from '../__test_support/lichessChat';
+import {lichessChat} from '../../__test_support/lichessChat';
 import {gameChat} from '../gameChat';
-import {minuteOfRest, requests} from '../requestQueue';
+import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
 

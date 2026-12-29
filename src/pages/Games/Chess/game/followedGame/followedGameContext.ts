@@ -1,5 +1,5 @@
 import {createContext} from 'react';
-import {Chat, GameNews} from '@components/lichess';
+import {Chat, GameNews} from '@components/lichess/followedGame';
 import {Refused, Unanswered, WhyBehind} from './following';
 
 export type FollowedGame = {

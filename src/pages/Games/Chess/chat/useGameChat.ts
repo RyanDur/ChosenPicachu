@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 import {maybe, not} from '@ryandur/sand';
-import {Chat} from '@components/lichess';
+import {Chat} from '@components/lichess/followedGame';
 import {useChessGame} from '../game';
 import {useFollowedGame} from '../game/followedGame';
 import {gameSetUp} from '../gameSetUp';

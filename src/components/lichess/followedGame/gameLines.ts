@@ -3,10 +3,10 @@ import * as schema from 'schemawax';
 import {jsonText} from '@transport';
 import {TimeLeft} from '@components/chess/clock';
 import {game, Move, Side, ToldEnding} from '@components/chess';
-import {lichessClock} from './clocks';
-import {opponents, Opponents} from './opponents';
-import {reportedEnding} from './reportedEnding';
-import {uciMoves} from './uciMoves';
+import {lichessClock} from '../clocks';
+import {opponents, Opponents} from '../opponents';
+import {reportedEnding} from '../reportedEnding';
+import {uciMoves} from '../uciMoves';
 
 export type Standing = {
   readonly moves: readonly Move[];

@@ -3,7 +3,7 @@ import {reducers, store} from '@components/store';
 import {ChatChange, chatChange} from './chatChange';
 import {gameChat, Learned, Said} from './gameChat';
 import {whyLinesMissing, WhyLinesMissing} from './whyLinesMissing';
-import {WhyNotKnown} from './whyNotKnown';
+import {WhyNotKnown} from '../whyNotKnown';
 
 export type WhyNotWhole = WhyNotKnown | 'signedOut';
 

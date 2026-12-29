@@ -10,13 +10,11 @@ import {
   challenge, ChallengeNews, challengeAnswers, DeclineReason, WhyNotAnswered, ChallengesNews, incomingChallenges
 } from './challenges';
 import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
-import {followedChat, WhyNotWhole} from './followedChat';
-import {gameStream, GameNews} from './gameStream';
+import {followedChat, WhyNotWhole, gameStream, GameNews, ChatLine, gameChat, Names, Said} from './followedGame';
 import {
   FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen, playersOnLichess, RatedByName,
   WhyNotFound
 } from './otherPlayers';
-import {ChatLine, gameChat, Names, Said} from './gameChat';
 import {WhyNotListed, gamesOnLichess, GamesListed} from './listedGames';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {minuteOfRest, requests} from './requestQueue';

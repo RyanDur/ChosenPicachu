@@ -1,6 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
-import {GameNews, lichessGameId, usePlayer} from '@components/lichess';
+import {lichessGameId, usePlayer} from '@components/lichess';
+import {GameNews} from '@components/lichess/followedGame';
 import {gameSetUp} from '../../gameSetUp';
 import {useKeptGames} from '../../keptGames';
 import {useBoardAsked} from '../../chessAddress';
