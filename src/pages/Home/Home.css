@@ -19,7 +19,7 @@
     margin: 0 0 var(--base-x-4);
   }
 
-  .page-pulled-apart {
+  .page-plates-drawing {
     margin: 0 0 var(--base-x-3);
   }
 
@@ -71,7 +71,7 @@
       grid-column: 1 / -1;
     }
 
-    .page-pulled-apart {
+    .page-plates-drawing {
       grid-row: 2 / span 5;
       grid-column: 2;
     }
@@ -89,7 +89,7 @@
 
   @container home (width < 68.8rem) {
     .home {
-      .claim, .page-pulled-apart, .thesis, .doors {
+      .claim, .page-plates-drawing, .thesis, .doors {
         grid-row: auto;
         grid-column: 1 / -1;
       }
@@ -101,7 +101,7 @@
   }
 
   @container home (width >= 68.8rem) {
-    .home .page-pulled-apart {
+    .home .page-plates-drawing {
       display: flex;
       flex-direction: column;
       margin: 0;
@@ -124,7 +124,7 @@
 }
 
 @media (--narrow-short-window) {
-  .home .page-pulled-apart .drawing {
+  .home .page-plates-drawing .drawing {
     --between-the-bars: calc(100svh - var(--foot-reach));
     --drawing-column: min(100cqi, var(--between-the-bars) * var(--drawn-width-per-height));
 

@@ -5,7 +5,7 @@ export {PageError} from './PageError';
 export {PageFocusContext} from './pageFocusContext';
 export {PagePaintsContext} from './pagePaintsContext';
 export {TabAddressesContext} from './tabAddressesContext';
-export {ToSavedTab} from './ToSavedTab';
+export {SavedTabRedirect} from './SavedTabRedirect';
 export {useLastMove} from './useLastMove';
 export {usePageFocus} from './usePageFocus';
 export {usePagePaints} from './usePagePaints';

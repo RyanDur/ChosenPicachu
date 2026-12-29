@@ -8,7 +8,7 @@ import {useTabAddresses} from './useTabAddresses';
 
 const savedTabParam = {tab: schema.string};
 
-export const ToSavedTab: FC = () => {
+export const SavedTabRedirect: FC = () => {
   const addresses = useTabAddresses();
   const {tab} = useDecodedSearchParams(savedTabParam);
   const {pathname: root, hash} = useLocation();

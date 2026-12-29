@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {TabAddressesContext, ToSavedTab} from '@page';
+import {TabAddressesContext, SavedTabRedirect} from '@page';
 import {practiceAddress} from '@pages/Practice';
 
 const addresses = {
@@ -8,4 +8,4 @@ const addresses = {
 };
 
 export const Room: FC = () =>
-  <TabAddressesContext.Provider value={addresses}><ToSavedTab/></TabAddressesContext.Provider>;
+  <TabAddressesContext.Provider value={addresses}><SavedTabRedirect/></TabAddressesContext.Provider>;

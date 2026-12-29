@@ -1,0 +1,1 @@
+export {PagePlatesDrawing} from './PagePlatesDrawing';

@@ -6,8 +6,8 @@ import * as schema from 'schemawax';
 import {RenamedNamesContext, useDecodedSearchParams} from '@navigation/searchParams';
 import {numberParam} from '../numberParam';
 import {CarriedLink} from '@navigation/carriedLink';
-import {RenamingAsWritten} from '@navigation/RenamingAsWritten';
-import {StartedAgainOnceHydrated} from '@navigation/searchParams/__test_support/StartedAgainOnceHydrated';
+import {RenamedAddressRedirect} from '@navigation/RenamedAddressRedirect';
+import {HydratedReset} from '@navigation/searchParams/__test_support/HydratedReset';
 import {decodedParams} from '@navigation/searchParams/__test_support/decodedParams';
 import {useHydration} from '@components';
 
@@ -46,14 +46,14 @@ describe('search params are decoded, never trusted', () => {
   });
 });
 
-const HarvardWithoutThePage: FC = () => {
+const HarvardButton: FC = () => {
   const {keep} = useDecodedSearchParams({page: numberParam, tab: schema.string});
   return <button type="button" onClick={() => keep({tab: 'harvard'}, {without: ['page']})}>Harvard</button>;
 };
 
 describe('search params change in one step', () => {
   it('sets one param and drops another in a single move, so one Back returns to the address before it', async () => {
-    render(<TestApp cameFrom="/" at="/?page=3&tab=aic"><HarvardWithoutThePage/></TestApp>);
+    render(<TestApp cameFrom="/" at="/?page=3&tab=aic"><HarvardButton/></TestApp>);
 
     await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard$/);
@@ -63,7 +63,7 @@ describe('search params change in one step', () => {
   });
 });
 
-const MuseumsDrawnOnceHydrated: FC<{drew: (museum: string) => void}> = ({drew}) => {
+const DrawnMuseumRecorder: FC<{drew: (museum: string) => void}> = ({drew}) => {
   const {'gallery-tab': museum} = useDecodedSearchParams({'gallery-tab': schema.string}, {'gallery-tab': 'aic'});
   const hydrated = useHydration();
   useEffect(() => {
@@ -76,8 +76,8 @@ describe('an address saved with an old name', () => {
   it('is read with the new name from the first draw after hydration, so the default is never drawn over it', async () => {
     const drawn = new Set<string>();
     render(<TestApp at="/?tab=harvard"><RenamedNamesContext.Provider value={new Map([['tab', 'gallery-tab']])}>
-      <RenamingAsWritten/>
-      <MuseumsDrawnOnceHydrated drew={museum => void drawn.add(museum)}/>
+      <RenamedAddressRedirect/>
+      <DrawnMuseumRecorder drew={museum => void drawn.add(museum)}/>
     </RenamedNamesContext.Provider></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard$/));
@@ -86,88 +86,88 @@ describe('an address saved with an old name', () => {
 
   it('drops a choice by its new name, even before the address is renamed', async () => {
     render(<TestApp at="/?buckets=5"><RenamedNamesContext.Provider value={new Map([['buckets', 'demos-buckets']])}>
-      <RenamingAsWritten/>
-      <StartedAgainOnceHydrated/>
+      <RenamedAddressRedirect/>
+      <HydratedReset/>
     </RenamedNamesContext.Provider></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
   });
 });
 
-const ThePageDropped: FC = () => {
+const PageDropButton: FC = () => {
   const {without} = useDecodedSearchParams({page: numberParam});
   return <button type="button" onClick={() => without(['page'])}>Drop the page</button>;
 };
 
-const HarvardChosen: FC = () => {
+const TabChoiceButton: FC = () => {
   const {keep} = useDecodedSearchParams({tab: schema.string});
   return <button type="button" onClick={() => keep({tab: 'harvard'})}>Harvard</button>;
 };
 
 describe('search params keep every pair they are not asked to change', () => {
   it('keeps each value of a repeated param when another param is dropped', async () => {
-    render(<TestApp at="/?a=1&a=2&page=3"><ThePageDropped/></TestApp>);
+    render(<TestApp at="/?a=1&a=2&page=3"><PageDropButton/></TestApp>);
 
     await decodedParams.presses('Drop the page');
     expect(appAddress.search()).toHaveTextContent(/^\?a=1&a=2$/);
   });
 
   it('keeps a param with an empty value when another param is dropped', async () => {
-    render(<TestApp at="/?search=&page=3"><ThePageDropped/></TestApp>);
+    render(<TestApp at="/?search=&page=3"><PageDropButton/></TestApp>);
 
     await decodedParams.presses('Drop the page');
     expect(appAddress.search()).toHaveTextContent(/^\?search=$/);
   });
 
   it('keeps each value of a repeated param when another param is set', async () => {
-    render(<TestApp at="/?a=1&a=2&tab=aic"><HarvardChosen/></TestApp>);
+    render(<TestApp at="/?a=1&a=2&tab=aic"><TabChoiceButton/></TestApp>);
 
     await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?a=1&a=2&tab=harvard$/);
   });
 
   it('sets a param the address already has in its own place', async () => {
-    render(<TestApp at="/?tab=aic&page=3"><HarvardChosen/></TestApp>);
+    render(<TestApp at="/?tab=aic&page=3"><TabChoiceButton/></TestApp>);
 
     await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard&page=3$/);
   });
 
   it('sets a param the address repeats once, in the place of its first value', async () => {
-    render(<TestApp at="/?tab=aic&page=3&tab=met"><HarvardChosen/></TestApp>);
+    render(<TestApp at="/?tab=aic&page=3&tab=met"><TabChoiceButton/></TestApp>);
 
     await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard&page=3$/);
   });
 
   it('adds a param the address lacks after the rest', async () => {
-    render(<TestApp at="/?page=3"><HarvardChosen/></TestApp>);
+    render(<TestApp at="/?page=3"><TabChoiceButton/></TestApp>);
 
     await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?page=3&tab=harvard$/);
   });
 
   it('keeps a param with an empty value when another param is set', async () => {
-    render(<TestApp at="/?search=&tab=aic"><HarvardChosen/></TestApp>);
+    render(<TestApp at="/?search=&tab=aic"><TabChoiceButton/></TestApp>);
 
     await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?search=&tab=harvard$/);
   });
 });
 
-const ThePageReplaced: FC = () => {
+const AddressReplacementButton: FC = () => {
   const {without} = useDecodedSearchParams({page: numberParam});
   return <button type="button" onClick={() => without(['page'], {replace: true})}>Replace the address</button>;
 };
 
-const ThePageCorrected: FC = () => {
+const AddressCorrectionButton: FC = () => {
   const {correctedWithout} = useDecodedSearchParams({page: numberParam});
   return <button type="button" onClick={() => correctedWithout(['page'])}>Correct the address</button>;
 };
 
 describe('the fragment of an address whose choices change', () => {
   it('should go when a choice replaces the address', async () => {
-    render(<TestApp at="/?page=3#part-two"><ThePageReplaced/></TestApp>);
+    render(<TestApp at="/?page=3#part-two"><AddressReplacementButton/></TestApp>);
 
     await decodedParams.presses('Replace the address');
     expect(appAddress.search()).toBeEmptyDOMElement();
@@ -175,7 +175,7 @@ describe('the fragment of an address whose choices change', () => {
   });
 
   it('should stay when the address is corrected in place', async () => {
-    render(<TestApp at="/?page=3#part-two"><ThePageCorrected/></TestApp>);
+    render(<TestApp at="/?page=3#part-two"><AddressCorrectionButton/></TestApp>);
 
     await decodedParams.presses('Correct the address');
     expect(appAddress.search()).toBeEmptyDOMElement();
@@ -188,14 +188,14 @@ const NextPage: FC = () => {
   return <CarriedLink to={addressWith({page: 2}, '/')}>Next</CarriedLink>;
 };
 
-const TheMetElsewhereKeepingThePage: FC = () => {
+const MetButton: FC = () => {
   const {keep} = useDecodedSearchParams({page: numberParam, tab: schema.string});
   return <button type="button" onClick={() => keep({tab: 'met', page: undefined}, {to: '/met'})}>
     The Met
   </button>;
 };
 
-const NoSearch: FC = () => {
+const SearchClearButton: FC = () => {
   const {without} = useDecodedSearchParams({search: schema.string});
   return <button type="button" onClick={() => without(['search'], {to: '/elsewhere'})}>Clear</button>;
 };
@@ -211,14 +211,14 @@ describe('a link built from the shown address', () => {
 
 describe('a move to another path', () => {
   it('should keep the value of a name it is given no value for', async () => {
-    render(<TestApp at="/?tab=harvard&page=3"><TheMetElsewhereKeepingThePage/></TestApp>);
+    render(<TestApp at="/?tab=harvard&page=3"><MetButton/></TestApp>);
 
     await decodedParams.presses('The Met');
     expect(appAddress.shown()).toBe('/met?tab=met&page=3');
   });
 
   it('should leave out the names it is asked to', async () => {
-    render(<TestApp at="/?search=cats&tab=aic"><NoSearch/></TestApp>);
+    render(<TestApp at="/?search=cats&tab=aic"><SearchClearButton/></TestApp>);
 
     await decodedParams.presses('Clear');
     expect(appAddress.shown()).toBe('/elsewhere?tab=aic');
