@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {demosAt} from '@pages/Demos/__test_support';
-import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
+import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
 describe('the fold type in the exhibit’s foot', () => {
   test('should read the chosen fold type, and read the other once it is chosen', async () => {

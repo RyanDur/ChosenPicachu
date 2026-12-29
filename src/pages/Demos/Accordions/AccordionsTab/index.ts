@@ -1,0 +1,1 @@
+export {AccordionsTab} from './AccordionsTab';

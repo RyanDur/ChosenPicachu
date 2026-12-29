@@ -16,7 +16,7 @@ describe('which card is on top, in why a fixed banner still loses', () => {
   test('should show its answer to a reader who asks', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    await stackingQuestion.asks();
+    await stackingQuestion.revealsTheAnswer();
 
     expect(await stackingQuestion.answer()).toBeVisible();
   });
@@ -24,10 +24,10 @@ describe('which card is on top, in why a fixed banner still loses', () => {
   test('should read the question, then the answer, then the drawing, once the reader asks', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    await stackingQuestion.asks();
+    await stackingQuestion.revealsTheAnswer();
 
     expect(outOfReadingOrder([
-      await stackingQuestion.question(), await stackingQuestion.answer(), await stackingQuestion.drawing()
+      await stackingQuestion.wording(), await stackingQuestion.answer(), await stackingQuestion.drawing()
     ])).toEqual([]);
   });
 });

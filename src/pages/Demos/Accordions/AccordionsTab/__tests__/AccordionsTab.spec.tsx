@@ -5,7 +5,7 @@ import {appAddress} from '@__test_support/address';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
-import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
+import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
 const htmlAlone = 'An accordion in HTML alone';
 const source = 'The exhibit’s source';
@@ -44,12 +44,12 @@ describe('the accordions tab', () => {
   test('should open on the exclusive type, and write the type chosen into the address', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
     const types = await accordionsTab.choice('fold type');
-    expect(accordionsTab.option(types, 'Exclusive')).toBeChecked();
+    expect(accordionsTab.pill(types, 'Exclusive')).toBeChecked();
 
     await accordionsTab.choose('fold type', 'Inclusive');
 
     expect(demoPage.urlSearch()).toHaveTextContent(/[?&]demos-fold-type=inclusive(&|$)/);
-    expect(accordionsTab.option(types, 'Inclusive')).toBeChecked();
+    expect(accordionsTab.pill(types, 'Inclusive')).toBeChecked();
   });
 
   test('should offer no fold motion, which its accordion would not follow', async () => {
@@ -57,7 +57,7 @@ describe('the accordions tab', () => {
 
     await accordionsTab.choice('fold type');
 
-    expect(accordionsTab.choiceOffered('fold motion')).not.toBeInTheDocument();
+    expect(accordionsTab.dialName('fold motion')).not.toBeInTheDocument();
   });
 });
 
@@ -256,8 +256,8 @@ describe('the exhibit’s source', () => {
 
     const listing = listings.headed(await explanation.part(source), listingHeading);
 
-    expect(listings.sourceLink(listing)).toEqual(['Accordions/ExclusiveHtmlAlone.tsx on GitHub',
-      expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/ExclusiveHtmlAlone\.tsx$/)]);
+    expect(listings.sourceLink(listing)).toEqual(['Accordions/ExclusiveDetails.tsx on GitHub',
+      expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/ExclusiveDetails\.tsx$/)]);
   });
 
   test('should, with inclusive chosen, give each number in the listing a note under it', async () => {
@@ -273,8 +273,8 @@ describe('the exhibit’s source', () => {
 
     const listing = listings.headed(await explanation.part(source), listingHeading);
 
-    expect(listings.sourceLink(listing)).toEqual(['Accordions/InclusiveHtmlAlone.tsx on GitHub',
-      expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/InclusiveHtmlAlone\.tsx$/)]);
+    expect(listings.sourceLink(listing)).toEqual(['Accordions/InclusiveDetails.tsx on GitHub',
+      expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/InclusiveDetails\.tsx$/)]);
   });
 
   test('should, with exclusive chosen, link name to MDN in note 3, on the shared name', async () => {

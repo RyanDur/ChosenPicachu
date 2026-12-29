@@ -1,11 +1,11 @@
 import {expect} from '@playwright/test';
-import type {Part} from './accordions';
+import type {Fold} from './accordions';
 import {assertionPatience} from './patience';
 
-const showsIn = (part: Part): Promise<void> => expect(async () => {
-  await part.comesIntoView();
-  await expect(part.words).toBeVisible({timeout: 500});
-  await expect(part.words).toBeInViewport({timeout: 500});
+const showsIn = (fold: Fold): Promise<void> => expect(async () => {
+  await fold.comesIntoView();
+  await expect(fold.words).toBeVisible({timeout: 500});
+  await expect(fold.words).toBeInViewport({timeout: 500});
 }).toPass({timeout: assertionPatience});
 
 export const foldText = {showsIn};

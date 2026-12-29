@@ -17,14 +17,14 @@ import panelSource from './MeasuredPanel/MeasuredPanel.tsx?sample';
 import foldSource from './PlainFold/fold.main.ts?sample';
 import accordionsCss from './Accordions.css?sample';
 import oldWayMotionCss from './OldWayMotion.css?sample';
-import {Build} from './build';
+import {AccordionBuild} from './accordionBuild';
 import '../Runs.css';
 import './PartDepth.css';
 
 const sharedOpenFolds = (source: Sample): Line[] =>
   lines.fromTheExhibit(carve.elided(carve.between(source, 'const [open, dispatch] = useReducer(', '</OpenFolds.Provider>;'), '<section', '</OpenFolds.Provider>;', '{/* …the folds */}'));
 
-const measuredBuilds: Record<FoldType, Build> = {
+const measuredBuilds: Record<FoldType, AccordionBuild> = {
   inclusive: {Accordion: InclusiveMeasuredAccordion, sample: sharedOpenFolds(inclusiveMeasuredAccordionSource)},
   exclusive: {Accordion: ExclusiveMeasuredAccordion, sample: sharedOpenFolds(exclusiveMeasuredAccordionSource)}
 };

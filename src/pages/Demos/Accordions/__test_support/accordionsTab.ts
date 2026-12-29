@@ -7,19 +7,19 @@ import {explanation} from '@pages/Demos/Recipe/__test_support';
 
 const choice = (dial: string): Promise<HTMLElement> => screen.findByRole('group', {name: dial});
 const buildIn = (part: HTMLElement, name: string): HTMLElement => within(part).getByRole('region', {name});
-const option = (holder: HTMLElement, name: string): HTMLElement => within(holder).getByRole('radio', {name});
+const pill = (holder: HTMLElement, name: string): HTMLElement => within(holder).getByRole('radio', {name});
 
 export const accordionsTab = {
   choice,
-  choiceOffered: (dial: string): HTMLElement | null => screen.queryByText(dial),
+  dialName: (dial: string): HTMLElement | null => screen.queryByText(dial),
   choiceIn: (holder: HTMLElement, dial: string): HTMLElement => within(holder).getByRole('group', {name: dial}),
   choiceRow: async (dial: string): Promise<HTMLElement> => {
     await choice(dial);
     const rows = screen.getAllByRole('listitem').filter(item => is(within(item).queryByRole('group', {name: dial})));
     return rows[rows.length - 1];
   },
-  option,
-  choose: async (dial: string, name: string): Promise<void> => userEvent.click(option(await choice(dial), name)),
+  pill,
+  choose: async (dial: string, name: string): Promise<void> => userEvent.click(pill(await choice(dial), name)),
   timesNamed: (row: HTMLElement, dial: string): number => within(row).getAllByText(dial, {exact: true}).length,
   readingIn: (row: HTMLElement): HTMLElement => within(row).getByRole('status'),
   openFold: (fold: HTMLElement): Promise<void> => userEvent.click(within(fold).getByText(computeAccessibleName(fold))),

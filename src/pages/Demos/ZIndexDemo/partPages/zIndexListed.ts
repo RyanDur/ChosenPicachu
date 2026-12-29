@@ -1,5 +1,5 @@
 import {PartsGroup} from '../../partsListed';
-import {zIndexParts} from './partPages';
+import {zIndexParts} from './zIndexParts';
 
 export const zIndexListed: readonly PartsGroup[] = zIndexParts.groups.map(({label, parts}) => ({
   label,

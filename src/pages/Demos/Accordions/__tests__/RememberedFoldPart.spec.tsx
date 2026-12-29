@@ -4,7 +4,7 @@ import {Paths} from '@navigation';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
-import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
+import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
 const remembers = 'accordions/a-box-remembers-the-fold';
 const title = 'A box remembers the fold, and a rule reads it';

@@ -95,7 +95,7 @@ describe('the site’s banners, raised from let’s build this feature', () => {
 
     await siteBanners.raisesHere();
 
-    expect(siteBanners.standingIn(await siteBanners.pile())).toHaveLength(1);
+    expect(siteBanners.standingIn(await siteBanners.stack())).toHaveLength(1);
   });
 
   test('should show after the reader chooses another side for them to come from', async () => {
@@ -106,7 +106,7 @@ describe('the site’s banners, raised from let’s build this feature', () => {
 
     await siteBanners.raise();
 
-    expect(siteBanners.standingIn(await siteBanners.pile())).toHaveLength(1);
+    expect(siteBanners.standingIn(await siteBanners.stack())).toHaveLength(1);
   });
 
   test('should stay up when the reader goes to the part before and comes Back, and show one raised after that', async () => {
@@ -120,9 +120,9 @@ describe('the site’s banners, raised from let’s build this feature', () => {
     await appAddress.back();
 
     await explanation.part(title);
-    expect(siteBanners.standingIn(await siteBanners.pile())).toHaveLength(1);
+    expect(siteBanners.standingIn(await siteBanners.stack())).toHaveLength(1);
     await siteBanners.raise();
-    expect(siteBanners.standingIn(await siteBanners.pile())).toHaveLength(2);
+    expect(siteBanners.standingIn(await siteBanners.stack())).toHaveLength(2);
   });
 });
 

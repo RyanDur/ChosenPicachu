@@ -46,7 +46,7 @@ const theirNumbers = [
 ];
 
 export const StackingQuestion: FC = () =>
-  <section aria-labelledby={heading} className="stacking-part">
+  <section aria-labelledby={heading} className="stacking-question">
     <h3 id={heading} className="sub-title bold">Which card is on top?</h3>
     <ol className="runs raised-card padded">
       <li className="run">

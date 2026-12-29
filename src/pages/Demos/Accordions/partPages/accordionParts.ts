@@ -27,7 +27,7 @@ const titles: Record<BookPart, string> = {
   'motion-heading': 'How a sliding fold moves'
 };
 
-type Listing = {heading: BookPart; languages: readonly Language[]};
+type HeadedPart = {heading: BookPart; languages: readonly Language[]};
 
 type Told = {heading: BookPart; name: string; ordinal: number; says: string};
 
@@ -46,7 +46,7 @@ type AccordionParts = {
   inTheBook: number;
 };
 
-const listings: Record<AccordionPart, Listing> = {
+const listings: Record<AccordionPart, HeadedPart> = {
   'a-box-remembers-the-fold': {heading: 'remembers-heading', languages: ['HTML', 'CSS']},
   'the-max-height-guess': {heading: 'max-height-guess-heading', languages: ['HTML', 'CSS']},
   'the-measured-height': {heading: 'measured-heading', languages: ['HTML', 'CSS', 'JavaScript']},

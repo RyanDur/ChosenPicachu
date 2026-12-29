@@ -16,7 +16,7 @@ export const PlainFold: FC = () => {
   const dispatchBanner = useBannerDispatch();
   const [{foldMarkup, body, height}, dispatch] = useReducer(plainFoldState.reduce, plainFoldState.initial);
 
-  useEffect(() => asyncResult(import('./assemble'))
+  useEffect(() => asyncResult(import('./foldAssembly'))
     .onSuccess(({foldAssembly}) => dispatch(plainFoldChange.assembled({foldMarkup: foldAssembly.markup()})))
     .onFailure(() => dispatchBanner(bannerChange.raised('the plain fold could not be assembled')))
     .cancel, [dispatchBanner]);
