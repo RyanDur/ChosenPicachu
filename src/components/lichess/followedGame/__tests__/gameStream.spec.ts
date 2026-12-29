@@ -2,12 +2,12 @@ import {asyncFailure, asyncResult, asyncSuccess, Result} from '@ryandur/sand';
 import {HTTPError} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {Clock} from '@components/chess/clock';
-import {chatLines} from '../__test_support/chatLines';
-import {lichessChat} from '../__test_support/lichessChat';
-import {lichessGame} from '../__test_support/lichessGame';
+import {chatLines} from '../../__test_support/chatLines';
+import {lichessChat} from '../../__test_support/lichessChat';
+import {lichessGame} from '../../__test_support/lichessGame';
 import {gameStream, GameNews} from '../gameStream';
 import {Said} from '../gameChat';
-import {minuteOfRest, requests} from '../requestQueue';
+import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
 const aSecond = 1000;

@@ -1,8 +1,8 @@
 import {asyncFailure} from '@ryandur/sand';
-import {lichessChat} from '../__test_support/lichessChat';
+import {lichessChat} from '../../__test_support/lichessChat';
 import {ChatHeard, followedChat, WhyNotWhole} from '../followedChat';
 import {gameChat, Said} from '../gameChat';
-import {minuteOfRest, requests} from '../requestQueue';
+import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
 

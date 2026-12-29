@@ -1,4 +1,4 @@
-import {Chat} from '@components/lichess';
+import {Chat} from '@components/lichess/followedGame';
 import {saying} from '../saying';
 
 type Line = Chat['lines'][number];

@@ -1,7 +1,8 @@
 import {maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
-import {Chat, GameNews, WhyNotTaken} from '@components/lichess';
+import {WhyNotTaken} from '@components/lichess';
+import {Chat, GameNews} from '@components/lichess/followedGame';
 import {LineSent, Saying, saying} from './saying';
 
 type Asked = {readonly id: string; readonly player?: string};

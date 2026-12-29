@@ -1,9 +1,9 @@
 import {asyncFailure, Maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, jsonText} from '@transport';
-import {bearing} from './bearing';
-import {patience, Requests} from './requestQueue';
-import {WhyNotKnown, whyNotKnown} from './whyNotKnown';
+import {bearing} from '../bearing';
+import {patience, Requests} from '../requestQueue';
+import {WhyNotKnown, whyNotKnown} from '../whyNotKnown';
 
 export type Said = {readonly name: string; readonly text: string};
 

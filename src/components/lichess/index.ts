@@ -3,12 +3,10 @@ export {PlayerProvider} from './PlayerProvider';
 export type {
   ChallengesHeard, FriendAsked, FriendsPermission, GameAsked, TripFailed, WhyNotSignedIn, WhySignedOut
 } from './playerSignIn';
-export type {Chat, GameNews} from './gameStream';
 export {lichessGameId} from './lichessGameId';
 export {lichessIds} from './lichessIds';
 export type {Opponent, Opponents} from './opponents';
 export type {ColorAsked} from './sideToPlay';
 export {usePlayer} from './usePlayer';
-export type {WhyLinesMissing} from './whyLinesMissing';
 export type {WhyNotLeft} from './roundTrip';
 export type {WhyNotKnown} from './whyNotKnown';

@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
-import {Chat, WhyLinesMissing} from '@components/lichess';
+import {Chat, WhyLinesMissing} from '@components/lichess/followedGame';
 import {useChessGame} from '../../game';
 import {ChatForm} from './ChatForm';
 import {useGameChat} from '../useGameChat';

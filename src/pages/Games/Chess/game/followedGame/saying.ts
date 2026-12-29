@@ -1,5 +1,6 @@
 import {has, is, maybe, Maybe, not} from '@ryandur/sand';
-import {Chat, WhyNotTaken} from '@components/lichess';
+import {WhyNotTaken} from '@components/lichess';
+import {Chat} from '@components/lichess/followedGame';
 
 type Lines = Chat['lines'];
 
