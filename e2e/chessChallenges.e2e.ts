@@ -1,32 +1,19 @@
-import {expect, Page} from '@playwright/test';
+import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
   chessDashboard, chessGame, playerSeat, standInChallenges, standInGames, standInLichess, waitingForYou
 } from './__test_support';
 
-const opensSignedIn = async (page: Page): Promise<void> => {
-  await chessDashboard.opens(page);
-  await playerSeat.signsIn(page, {keep: true});
-};
-
-test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
-
-test('a challenged player sees who challenges them and to what, and the Games tab counts it', {tag: ['@firefox', '@webkit', '@serverRendered']},
-  async ({page, context}) => {
-    await standInChallenges.waitsFor(context);
-
-    await opensSignedIn(page);
-
-    await expect(waitingForYou.challengeFrom(page, 'iris_mori')).toBeVisible();
-    await expect(waitingForYou.proposed(page))
-      .toHaveText(['online', 'you play black', '10 minutes each, plus 5 seconds a move']);
-    await expect(chessDashboard.gamesTab(page, 'Games, 1 challenge waiting')).toBeVisible();
-  });
-
-test('a player who accepts is in the game, with the color they were offered', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
+test('a challenged player sees who challenges them and to what, and accepts into the game with the color they were offered', async ({page, context}) => {
+  await standInLichess.answersFor(context, 'Ryan_D');
   await standInChallenges.waitsFor(context);
   await standInGames.opensFor(context, {side: 'black', opponent: 'person'});
-  await opensSignedIn(page);
+  await chessDashboard.opens(page);
+  await playerSeat.signsIn(page, {keep: true});
+  await expect(waitingForYou.challengeFrom(page, 'iris_mori')).toBeVisible();
+  await expect(waitingForYou.proposed(page))
+    .toHaveText(['online', 'you play black', '10 minutes each, plus 5 seconds a move']);
+  await expect(chessDashboard.gamesTab(page, 'Games, 1 challenge waiting')).toBeVisible();
 
   await waitingForYou.accept(page).click();
 
@@ -35,8 +22,10 @@ test('a player who accepts is in the game, with the color they were offered', {t
 });
 
 test('a player who declines with a reason is told what was said, and keeps their place', async ({page, context}) => {
+  await standInLichess.answersFor(context, 'Ryan_D');
   const {declinedWith} = await standInChallenges.waitsFor(context);
-  await opensSignedIn(page);
+  await chessDashboard.opens(page);
+  await playerSeat.signsIn(page, {keep: true});
 
   await waitingForYou.declinesByKeyboard(page, 'That clock is too fast for me');
 

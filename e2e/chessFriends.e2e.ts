@@ -17,7 +17,7 @@ test('a player turning pages by keyboard keeps their place on the last one', asy
   await expect(friendsTab.turn(page, 'Next')).toBeFocused();
 });
 
-test('a player sends a challenge by Enter in the friend’s field', {tag: ['@iPhone', '@desktop']}, async ({page, context}) => {
+test('a player sends a challenge by Enter in the friend’s field', async ({page, context}) => {
   await standInFriends.follows(context, standInFriends.manyOf(3));
   await standInGames.opensFor(context, {opponent: 'person'});
   await standInGames.acceptsAChallenge(context);

@@ -5,27 +5,17 @@ import {chessGame, devices, finishedChessGame, pressTab} from './__test_support'
 test.describe('a finished game of chess on a phone held upright', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
 
-  test('players find one set of steps and one play button, in the group under the board', async ({page}) => {
+  test('a player goes by Tab from the board through the one set of steps to the Moves card', async ({page}) => {
     await finishedChessGame.opens(page, 6);
-
     await expect(chessGame.waysBackOneMove(page)).toHaveCount(1);
     await expect(chessGame.waysToPlayItThrough(page)).toHaveCount(1);
     await expect(chessGame.everyStepUnderTheBoard(page)).toHaveCount(5);
-  });
-
-  test('a player goes by Tab from the board to the steps', async ({page}) => {
-    await finishedChessGame.opens(page, 6);
     await chessGame.square(page, 'a6').focus();
 
     await pressTab(page);
-
     await expect(chessGame.stepUnderTheBoard(page, 'To the start of the game')).toBeFocused();
-  });
-
-  test('a player goes by Tab from play to the Moves card', async ({page}) => {
-    await finishedChessGame.opens(page, 6);
-    await chessGame.stepUnderTheBoard(page, 'Play it through from here').focus();
-
+    for (let step = 1; step < 5; step++) await pressTab(page);
+    await expect(chessGame.stepUnderTheBoard(page, 'Play it through from here')).toBeFocused();
     await pressTab(page);
 
     await expect(chessGame.menuOnTheMovesCard(page)).toBeFocused();

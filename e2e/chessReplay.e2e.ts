@@ -1,51 +1,47 @@
-import {expect, type Page} from '@playwright/test';
+import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chessGame, finishedChessGame, scrolling} from './__test_support';
 
-const opensAtMoveThreeAndGoesToTheEndOfTheList = async (page: Page): Promise<void> => {
-  await finishedChessGame.opensALongOne(page, 3);
-  await chessGame.focusesTheLastMoveListed(page);
-  await expect(chessGame.moveListedAt(page, 3)).not.toBeInViewport();
-};
-
-test('players reload on an early move of a long game with the list elsewhere, and it opens at that move', async ({page}) => {
-  await opensAtMoveThreeAndGoesToTheEndOfTheList(page);
-
-  await page.reload();
-
-  await expect(chessGame.moveListedAt(page, 3)).toBeInViewport();
-});
-
-test('players who leave an early move of a long game with the list elsewhere come Back to it at that move', async ({page}) => {
-  await opensAtMoveThreeAndGoesToTheEndOfTheList(page);
-  await chessGame.returnsToTheDashboard(page);
-
-  await page.goBack();
-
-  await expect(chessGame.moveShown(page)).toHaveText('Moves 3 of 150');
-  await expect(chessGame.moveListedAt(page, 3)).toBeInViewport();
-});
-
-test('players step through a long game by its arrows and its slider, and the list follows', async ({page}) => {
+test('players look through a long game, and its list is at the move shown but where they take it themselves', async ({page}) => {
   await finishedChessGame.opensALongOne(page);
   await expect(chessGame.moveListedAt(page, 150)).toBeInViewport();
 
-  await chessGame.step(page, 'To the start of the game').click();
-  await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
+  await test.step('step by the arrows and the slider, and the list follows', async () => {
+    await chessGame.step(page, 'To the start of the game').click();
+    await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
+    await chessGame.moveLine(page).press('End');
 
-  await chessGame.moveLine(page).press('End');
-  await expect(chessGame.moveListedAt(page, 150)).toBeInViewport();
-});
+    await expect(chessGame.moveListedAt(page, 150)).toBeInViewport();
+  });
 
-test('players who go up the list by keyboard stay there until they step', async ({page}) => {
-  await finishedChessGame.opensALongOne(page);
-  await chessGame.focusesTheFirstMoveListed(page);
-  await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
-  await expect(chessGame.moveListedAt(page, 149)).not.toBeInViewport();
+  await test.step('go up the list by keyboard, and stay there until they step', async () => {
+    await chessGame.focusesTheFirstMoveListed(page);
+    await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
+    await expect(chessGame.moveListedAt(page, 149)).not.toBeInViewport();
+    await chessGame.step(page, 'Back one move').click();
 
-  await chessGame.step(page, 'Back one move').click();
+    await expect(chessGame.moveListedAt(page, 149)).toBeInViewport();
+  });
 
-  await expect(chessGame.moveListedAt(page, 149)).toBeInViewport();
+  await test.step('press an early move, take the list elsewhere and reload, and it opens at that move', async () => {
+    await chessGame.moveListedAt(page, 3).click();
+    await expect(page).toHaveURL(/games-move=3(&|#|$)/);
+    await chessGame.focusesTheLastMoveListed(page);
+    await expect(chessGame.moveListedAt(page, 3)).not.toBeInViewport();
+    await page.reload();
+
+    await expect(chessGame.moveListedAt(page, 3)).toBeInViewport();
+  });
+
+  await test.step('take it elsewhere again and leave, and come Back to that move', async () => {
+    await chessGame.focusesTheLastMoveListed(page);
+    await expect(chessGame.moveListedAt(page, 3)).not.toBeInViewport();
+    await chessGame.returnsToTheDashboard(page);
+    await page.goBack();
+
+    await expect(chessGame.moveShown(page)).toHaveText('Moves 3 of 150');
+    await expect(chessGame.moveListedAt(page, 3)).toBeInViewport();
+  });
 });
 
 test('players step under the board with the list below the screen, and it follows with the page where it was', {tag: '@firefox'}, async ({page}) => {
