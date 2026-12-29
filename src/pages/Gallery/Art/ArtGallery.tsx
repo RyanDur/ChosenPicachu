@@ -1,7 +1,7 @@
-import {FC, useContext, useEffect} from 'react';
+import {FC, useEffect} from 'react';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/wall';
-import {GalleryLinks} from '@pages/Gallery/galleryLinks';
+import {useGalleryLinks} from '@pages/Gallery/useGalleryLinks';
 import {empty, maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {trouble} from '@transport';
@@ -14,7 +14,7 @@ export const ArtGallery: FC = () => {
   const {
     wall, dispatch, 'gallery-page': page, 'gallery-size': size, 'gallery-search': search, 'gallery-tab': museum
   } = useGallery();
-  const {gallery} = useContext(GalleryLinks);
+  const {gallery} = useGalleryLinks();
   const dispatchBanner = useBannerDispatch();
 
   useEffect(() => museumReply.ask(

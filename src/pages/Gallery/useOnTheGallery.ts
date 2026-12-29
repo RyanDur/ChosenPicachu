@@ -1,8 +1,7 @@
-import {useContext} from 'react';
 import {useLocation} from 'react-router';
-import {GalleryLinks} from '@pages/Gallery/galleryLinks';
+import {useGalleryLinks} from '@pages/Gallery/useGalleryLinks';
 
 export const useOnTheGallery = (): boolean => {
-  const {gallery} = useContext(GalleryLinks);
+  const {gallery} = useGalleryLinks();
   return useLocation().pathname === gallery;
 };
