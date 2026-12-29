@@ -1,0 +1,1 @@
+export {PlayedMove} from './PlayedMove';
