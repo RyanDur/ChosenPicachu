@@ -102,8 +102,6 @@ export const workspacePart = {
     within(await thePart()).queryAllByRole('status').find(status => says(status, words)),
   sessionEntries: (urls: readonly string[], current: number): SessionEntries => ({
     entries: () => urls.map((url, index) => ({url, index})),
-    currentEntry: {url: urls[current], index: current},
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined
+    currentEntry: {url: urls[current], index: current}
   })
 };

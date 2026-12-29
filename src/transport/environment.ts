@@ -12,8 +12,6 @@ export type SessionEntry = {readonly url: string | null; readonly index: number}
 export type SessionEntries = {
   readonly entries: (this: SessionEntries) => readonly SessionEntry[];
   readonly currentEntry: SessionEntry | null;
-  readonly addEventListener: (type: 'currententrychange', listener: () => void) => void;
-  readonly removeEventListener: (type: 'currententrychange', listener: () => void) => void;
 };
 
 export type Environment = {
