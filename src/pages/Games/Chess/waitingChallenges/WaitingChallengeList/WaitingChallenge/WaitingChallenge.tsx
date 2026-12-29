@@ -10,6 +10,7 @@ import {DeclineReasons} from './DeclineReasons';
 import {useWaitingChallenge} from './useWaitingChallenge';
 import {useNextAnswer} from '../../nextAnswer';
 import {waiting} from '../../waiting';
+import './WaitingChallenge.css';
 
 const yourColorBelow = 'A board set up for a new game, with your color at the bottom';
 
