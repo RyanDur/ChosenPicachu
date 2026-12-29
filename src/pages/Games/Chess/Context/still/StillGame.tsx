@@ -1,9 +1,9 @@
 import {FC, PropsWithChildren} from 'react';
 import {maybe} from '@ryandur/sand';
-import {useKeptGames} from '../kept';
-import {game} from '../model';
-import {useOnlineGames} from '../online';
-import {openedGame} from '../openedGame';
+import {useKeptGames} from '../../kept';
+import {game} from '../../model';
+import {useOnlineGames} from '../../online';
+import {openedGame} from '../../openedGame';
 import {TheStillGame} from './theStillGame';
 
 export const StillGame: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {

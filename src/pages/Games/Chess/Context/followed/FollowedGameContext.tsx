@@ -1,15 +1,15 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
-import {gameSetUp} from '../gameSetUp';
-import {useKeptGames} from '../kept';
-import {GameNews, lichessGameId, usePlayer} from '../lichess';
-import {useBoardAsked} from '../useBoardAsked';
+import {gameSetUp} from '../../gameSetUp';
+import {useKeptGames} from '../../kept';
+import {GameNews, lichessGameId, usePlayer} from '../../lichess';
+import {useBoardAsked} from '../../useBoardAsked';
 import {following} from './following';
 import {notSaid} from './notSaid';
 import {saying} from './saying';
 import {TheFollowedGame} from './theFollowedGame';
 import {TheLine} from './theLine';
-import {useWaitForLichess} from './useWaitForLichess';
+import {useWaitForLichess} from '../useWaitForLichess';
 
 export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const id = useBoardAsked();

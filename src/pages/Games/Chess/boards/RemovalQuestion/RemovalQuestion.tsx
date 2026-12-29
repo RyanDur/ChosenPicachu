@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useStillGame} from '../../Context';
+import {useStillGame} from '../../Context/still';
 import {copyings, useCopying} from '../copying';
 import {gameSetUp} from '../../gameSetUp';
 import {removals, useRemoval} from '../removal';
