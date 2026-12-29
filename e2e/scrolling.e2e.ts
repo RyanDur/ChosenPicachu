@@ -2,8 +2,8 @@ import {Locator, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {assertionPatience} from './__test_support/patience';
 import {
-  boxOf, chessDashboard, demosPage, feedbackOn, friendsTab, practicePage, recordPage, scrolling, siteFrame,
-  standInFriends, standInLichess, wheel, zIndexTab
+  boxOf, chessDashboard, demosPage, feedbackOn, friendsTab, painted, practicePage, recordPage, scrolling,
+  siteFrame, standInFriends, standInLichess, wheel, zIndexTab
 } from './__test_support';
 
 const topOf = async (part: Locator): Promise<number> => (await boxOf(part)).y;
@@ -51,7 +51,7 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
     await scrolling.clickWhereItIs(page, demosPage(page).tab('Z-index'));
 
     await expect(zIndexTab(page).partLink('Why Third is on top')).toBeAttached();
-    await scrolling.twoFramesLater(page);
+    await painted.twoFrames(page);
     expect(await topOf(tabs)).toBe(where);
   });
 
@@ -82,7 +82,7 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
 
     await page.mouse.wheel(0, 1000);
 
-    await scrolling.twoFramesLater(page);
+    await painted.twoFrames(page);
     expect(await scrolling.documentY(page)).toBe(where);
   });
 });

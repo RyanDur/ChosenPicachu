@@ -1,13 +1,13 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {foldText} from './__test_support/foldText';
-import {accordions, arrivalPatience, hydration, scrolling, siteFrame} from './__test_support';
+import {accordions, arrivalPatience, hydration, painted, siteFrame} from './__test_support';
 
 const theScriptTakesOver = async (page: Page, address: string): Promise<void> => {
   await page.goto(address);
 
   await expect(siteFrame(page).feedbackDialog).toBeAttached({timeout: arrivalPatience});
-  await scrolling.twoFramesLater(page);
+  await painted.twoFrames(page);
 };
 
 test('the script takes over a saved link to a page of the Art Institute’s wall without an error', ({page}) =>

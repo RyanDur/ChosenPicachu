@@ -6,7 +6,7 @@ import {inTime} from './inTime';
 import {middleOf} from './middleOf';
 import {assertionPatience} from './patience';
 import type {Point} from './point';
-import {scrolling} from './scrolling';
+import {painted} from './painted';
 import {siteFrame} from './siteFrame';
 
 export type Pressed = 'the list' | 'card B';
@@ -47,7 +47,7 @@ const whereTheyMeetOn = async (
   const [on, ...boxes] = await boxesOnceAllDrawn([pressed, ...meeting]);
   if (boxes.length === 0) return 'not drawn yet';
   if (Date.now() < giveUpAt && not(meet(boxes))) {
-    await scrolling.twoFramesLater(pressed.page());
+    await painted.twoFrames(pressed.page());
     return whereTheyMeetOn(pressed, meeting, giveUpAt);
   }
   const middle = middleOfTheOverlap(boxes);
