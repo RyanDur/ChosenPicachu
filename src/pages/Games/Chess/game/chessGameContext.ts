@@ -3,7 +3,7 @@ import {TimeLeft} from '@components/chess/clock';
 import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet, Square} from '@components/chess';
 import {GameKind} from '../keptGames';
 import {PlaceForTheFocus} from '../keyboardFocus';
-import {FocusOnAnItem} from './keyedFocus';
+import {FocusOnAnItem} from './gameFocus';
 import {GoTo} from './shownMove';
 
 type Draw = {
