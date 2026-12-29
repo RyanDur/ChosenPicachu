@@ -85,7 +85,8 @@ const reloadReturnsTheReader = async (
 ): Promise<void> => {
   await page.goto('record/');
   await siteFrame(page).hydrated();
-  const where = await wheel.documentDown(page, 3000);
+  await wheel.documentDown(page, 3000);
+  const where = await scrolling.whereTheReaderStaysAMoment(page);
   expect(where).toBeGreaterThan(300);
   await beforeTheReload();
 
@@ -103,7 +104,8 @@ test('a reload whose style sheet arrives late returns the reader to where they w
 const scrolledPartwayDownUsers = async (page: Page): Promise<number> => {
   await page.goto('users/');
   await siteFrame(page).hydrated();
-  const where = await wheel.documentDown(page, 300);
+  await wheel.documentDown(page, 300);
+  const where = await scrolling.whereTheReaderStaysAMoment(page);
   expect(where).toBeGreaterThan(0);
   return where;
 };

@@ -43,6 +43,23 @@ const documentAtRest = async (page: Page): Promise<number> => {
   return documentY(page);
 };
 
+// WebKit saves the reader's place 300ms after the page last moved (pageScrollHysteresisDuration in its WebPage.cpp). It
+// fires no event for it, and a reload any sooner finds no place saved and opens at the top
+const aMoment = 400;
+
+const whereTheReaderStaysAMoment = async (page: Page): Promise<number> => {
+  await expect(async () => {
+    const resting = await documentY(page);
+    const since = Date.now();
+    while (Date.now() - since < aMoment) {
+      await twoFramesLater(page);
+      expect(await documentY(page), 'the page is still moving').toBe(resting);
+    }
+  }).toPass({timeout: arrivalPatience, intervals: [50]});
+  return documentY(page);
+};
+
 export const scrolling = {
-  clickWhereItIs, comesToRest, documentAtRest, documentY, leftBelow, leftBeside, twoFramesLater
+  clickWhereItIs, comesToRest, documentAtRest, documentY, leftBelow, leftBeside, twoFramesLater,
+  whereTheReaderStaysAMoment
 };
