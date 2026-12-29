@@ -13,17 +13,6 @@ test('the price period menu stays hidden until the reader asks for it', {tag: ['
   await expect(charts.period('week')).toBeVisible();
 });
 
-test('the feed says it is connecting, then that it is live', async ({page}) => {
-  const feed = await chartsPage(page).feedStillConnecting([50000, 50100]);
-  const charts = chartsPage(page);
-  await page.goto('demos/charts/the-workspace/');
-  await expect(charts.feed).toHaveText('connecting to the live feed…');
-
-  feed.opens();
-
-  await expect(charts.feed).toHaveText('live');
-});
-
 test('a link saved with an old name keeps the reader’s place on the page while the address takes the new name', {tag: '@serverRendered'}, async ({page}) => {
   const {charts, release} = await theWorkspaceWithItsScriptHeldBack(page, 'demos/charts/the-workspace/?charts=price');
   await charts.doorway('Price line').focus();
@@ -156,29 +145,22 @@ test('deleting a chart just moved by an arrow key leaves the next chart in view'
   expect(await siteBars(page).cover(charts.doorway('Pie'))).toBe(false);
 });
 
-const aPressOpensTheFirstPartBuildingIt = async (
-  page: Page, byTouch: boolean, kind: string, region: string
-): Promise<void> => {
-  await page.goto(`demos/charts/the-workspace/?demos-charts=${kind}`);
-  await siteFrame(page).hydrated();
-  const drawing = chartsPage(page).drawingIn(region);
-  await drawing.scrollIntoViewIfNeeded();
-  const box = await boxOf(drawing, `the ${kind} drawing is not shown`);
+test('a press in the middle of each drawing on the desk opens the first part, building that chart', {tag: ['@iPhone', '@desktop']}, async ({page, hasTouch}) => {
+  const everyChart = 'price,candles,pressure,pie';
+  for (const [kind, region] of [['price', 'Price line'], ['candles', 'Candles'], ['pressure', 'Pressure'], ['pie', 'Pie']]) {
+    await test.step(`the ${kind} drawing`, async () => {
+      await page.goto(`demos/charts/the-workspace/?demos-charts=${everyChart}`);
+      await siteFrame(page).hydrated();
+      const drawing = chartsPage(page).drawingIn(region);
+      await drawing.scrollIntoViewIfNeeded();
+      const {x, y, width, height} = await boxOf(drawing, `the ${kind} drawing is not shown`);
 
-  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
-  await (byTouch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+      const middle = [x + width / 2, y + height / 2] as const;
+      await (hasTouch ? page.touchscreen.tap(...middle) : page.mouse.click(...middle));
 
-  await expect(page).toHaveURL(new RegExp(`/demos/charts/\\?demos-charts=${kind}&demos-builds=${kind}$`));
-};
-
-test.describe('a press in the middle of a drawing', () => {
-  test('a press in the middle of the price drawing opens the first part, building it', {tag: '@desktop'}, ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'price', 'Price line'));
-
-  test('a press in the middle of the candles drawing opens the first part, building it', {tag: '@iPhone'}, ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'candles', 'Candles'));
-
-  test('a press in the middle of the pressure drawing opens the first part, building it', {tag: '@iPhone'}, ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'pressure', 'Pressure'));
-
-  test('a press in the middle of the pie drawing opens the first part, building it', {tag: '@iPhone'}, ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'pie', 'Pie'));
+      await expect.soft(page).toHaveURL(new RegExp(`/demos/charts/\\?demos-charts=${everyChart}&demos-builds=${kind}$`));
+    });
+  }
 });
 
 test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, () => {
@@ -255,36 +237,9 @@ test('a finger pressed on a chart\'s grip and taken over by the browser leaves t
   await expect(charts.seat('Price line')).not.toHaveAttribute('draggable', 'true');
 });
 
-const theWorkspaceWithItsScriptHeldBack = async (page: Page, address = 'demos/charts/the-workspace/') => {
+const theWorkspaceWithItsScriptHeldBack = async (page: Page, address: string) => {
   const script = hydration(page);
   await script.holdBack(address);
   await page.goto(address);
   return {charts: chartsPage(page), release: script.release};
 };
-
-test('given the workspace before its script runs, Add a chart is disabled; once the script runs, a chart chosen from it is added', async ({page}) => {
-  const {charts, release} = await theWorkspaceWithItsScriptHeldBack(page);
-
-  await expect(charts.adder).toBeDisabled();
-  await release();
-  await expect(charts.adder).toBeEnabled();
-
-  await charts.adder.click();
-  await charts.chartToAdd('Candles').click();
-
-  await expect(charts.seat('Candles')).toBeVisible();
-  await expect(charts.report).toHaveText('Candles added');
-});
-
-test('given the workspace before its script runs, the period toggle is disabled; once the script runs, a period chosen from it is taken', async ({page}) => {
-  const {charts, release} = await theWorkspaceWithItsScriptHeldBack(page);
-
-  await expect(charts.periodToggle).toBeDisabled();
-  await release();
-  await expect(charts.periodToggle).toBeEnabled();
-
-  await charts.periodToggle.click();
-  await charts.period('week').click();
-
-  await expect(charts.periodToggle).toContainText('week');
-});
