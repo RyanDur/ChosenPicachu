@@ -1,0 +1,1 @@
+export {AnchoredMenuExhibit} from './AnchoredMenuExhibit';

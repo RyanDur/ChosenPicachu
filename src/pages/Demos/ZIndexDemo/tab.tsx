@@ -2,8 +2,8 @@ import {FC, useEffect} from 'react';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {useControls} from '../Controls';
 import {PageWithParts} from '../PageWithParts';
-import {ThePile} from './ThePile';
-import {WhatTheTabGives} from './WhatTheTabGives';
+import {PileExhibit} from './PileExhibit';
+import {ZIndexIntroduction} from './ZIndexIntroduction';
 import {PartPage} from './PartPage';
 import {useShownPart} from './useShownPart';
 
@@ -27,7 +27,7 @@ export const Room: FC = () => {
           that should open over a card is the usual reason to reach for one. I wrote this tab for the developer
           whose menu opened under the card instead.</p>
       </header>
-      <ThePile/>
-      <WhatTheTabGives/>
+      <PileExhibit/>
+      <ZIndexIntroduction/>
     </PageWithParts>);
 };

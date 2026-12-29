@@ -4,7 +4,7 @@ import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
-import {MenuInTheTopLayer} from '@pages/Demos/ZIndexDemo/MenuInTheTopLayer';
+import {TopLayerExhibit} from '@pages/Demos/ZIndexDemo/TopLayerExhibit';
 import {menuInTheTopLayer} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const popoverWins = 'z-index/why-the-popover-wins';
@@ -43,7 +43,7 @@ describe('the menu in the top layer, in why the popover wins', () => {
 describe('giving card one z-index 9999, in why the popover wins', () => {
   test('should wait for the page’s script', async () => {
     render(<TestApp at={demosAt(popoverWins)}>
-      <PageBuiltAheadOfTime><MenuInTheTopLayer/></PageBuiltAheadOfTime>
+      <PageBuiltAheadOfTime><TopLayerExhibit/></PageBuiltAheadOfTime>
     </TestApp>);
 
     expect(await menuInTheTopLayer.raiseCardOne()).toBeDisabled();
@@ -51,7 +51,7 @@ describe('giving card one z-index 9999, in why the popover wins', () => {
 
   test('should take the reader’s tick once the page’s script runs', async () => {
     render(<TestApp at={demosAt(popoverWins)}>
-      <PageBuiltAheadOfTime><MenuInTheTopLayer/></PageBuiltAheadOfTime>
+      <PageBuiltAheadOfTime><TopLayerExhibit/></PageBuiltAheadOfTime>
     </TestApp>);
     await pageAheadOfTime.isTakenOver();
 

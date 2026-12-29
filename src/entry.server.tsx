@@ -8,7 +8,7 @@ import {demoTabListings} from '@pages/Demos';
 import {dragSortPartListings} from '@pages/Demos/DragAndDrop';
 import {practiceTabListings} from '@pages/Practice';
 import {tablePartListings, tableTutorialListings, tableTutorials} from '@pages/Demos/Tables';
-import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/part-pages';
+import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/partPages';
 import {FallbackPage} from './FallbackPage';
 import {Site} from './Site';
 import {is, not} from '@ryandur/sand';

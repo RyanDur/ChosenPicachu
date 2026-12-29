@@ -6,7 +6,7 @@ import {chartPartListings, chartsBook, oldChartPages} from './Charts';
 import {demoTabListings} from './demoTabListings';
 import {dragSortBook, dragSortPartListings} from './DragAndDrop';
 import {tableParts, tablePartListings, tableTutorialListings, tableTutorials} from './Tables';
-import {zIndexPartListings, zIndexParts} from './ZIndexDemo/part-pages';
+import {zIndexPartListings, zIndexParts} from './ZIndexDemo/partPages';
 import {DemoTopics} from './demoTopics';
 import {demoTab} from './demoTab';
 

@@ -8,23 +8,23 @@ import {Beside, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
 import {demoTab, DemoTopics} from '@pages/Demos';
 import {useShownPart} from './useShownPart';
-import {ZIndexPart, zIndexParts} from './part-pages';
-import {WhyThirdIsOnTop} from './WhyThirdIsOnTop';
-import {WhereSecondGoes} from './WhereSecondGoes';
-import {Why9999StillLoses} from './Why9999StillLoses';
-import {WhatElseFormsAStackingContext} from './WhatElseFormsAStackingContext';
-import {WhyThePopoverWins} from './WhyThePopoverWins';
-import {TheQuestionThatHoldsThePage} from './TheQuestionThatHoldsThePage';
-import {WhyAFixedBannerStillLoses} from './WhyAFixedBannerStillLoses';
-import {LetsBuildThisFeature} from './LetsBuildThisFeature';
-import {WhyThirdIsOnTopIntroduction} from './WhyThirdIsOnTopIntroduction';
-import {HowPositionPlacesABoxIntroduction} from './HowPositionPlacesABoxIntroduction';
-import {Why9999StillLosesIntroduction} from './Why9999StillLosesIntroduction';
-import {WhatElseFormsAStackingContextIntroduction} from './WhatElseFormsAStackingContextIntroduction';
-import {WhyThePopoverWinsIntroduction} from './WhyThePopoverWinsIntroduction';
-import {AModalWithTheDialogElementIntroduction} from './AModalWithTheDialogElementIntroduction';
-import {WhyAFixedBannerStillLosesIntroduction} from './WhyAFixedBannerStillLosesIntroduction';
-import {LetsBuildThisFeatureIntroduction} from './LetsBuildThisFeatureIntroduction';
+import {ZIndexPart, zIndexParts} from './partPages';
+import {PaintOrderPart} from './PaintOrderPart';
+import {PositionExhibit} from './PositionExhibit';
+import {NestedContextPart} from './NestedContextPart';
+import {ContextTriggersPart} from './ContextTriggersPart';
+import {TopLayerPart} from './TopLayerPart';
+import {ModalDialogExhibit} from './ModalDialogExhibit';
+import {FixedBannerPart} from './FixedBannerPart';
+import {PopoverFeaturesPart} from './PopoverFeaturesPart';
+import {PaintOrderIntroduction} from './PaintOrderIntroduction';
+import {PositionIntroduction} from './PositionIntroduction';
+import {NestedContextIntroduction} from './NestedContextIntroduction';
+import {ContextTriggersIntroduction} from './ContextTriggersIntroduction';
+import {TopLayerIntroduction} from './TopLayerIntroduction';
+import {ModalDialogIntroduction} from './ModalDialogIntroduction';
+import {FixedBannerIntroduction} from './FixedBannerIntroduction';
+import {PopoverFeaturesIntroduction} from './PopoverFeaturesIntroduction';
 
 type PartWriting = {
   readonly introduction: ReactNode;
@@ -33,36 +33,36 @@ type PartWriting = {
 
 const partWritings: Record<ZIndexPart, PartWriting> = {
   'why-third-is-on-top': {
-    introduction: <WhyThirdIsOnTopIntroduction/>,
-    exhibitAndRuns: <WhyThirdIsOnTop/>
+    introduction: <PaintOrderIntroduction/>,
+    exhibitAndRuns: <PaintOrderPart/>
   },
   'how-position-places-a-box': {
-    introduction: <HowPositionPlacesABoxIntroduction/>,
-    exhibitAndRuns: <WhereSecondGoes/>
+    introduction: <PositionIntroduction/>,
+    exhibitAndRuns: <PositionExhibit/>
   },
   'why-9999-still-loses': {
-    introduction: <Why9999StillLosesIntroduction/>,
-    exhibitAndRuns: <Why9999StillLoses/>
+    introduction: <NestedContextIntroduction/>,
+    exhibitAndRuns: <NestedContextPart/>
   },
   'what-else-forms-a-stacking-context': {
-    introduction: <WhatElseFormsAStackingContextIntroduction/>,
-    exhibitAndRuns: <WhatElseFormsAStackingContext/>
+    introduction: <ContextTriggersIntroduction/>,
+    exhibitAndRuns: <ContextTriggersPart/>
   },
   'why-the-popover-wins': {
-    introduction: <WhyThePopoverWinsIntroduction/>,
-    exhibitAndRuns: <WhyThePopoverWins/>
+    introduction: <TopLayerIntroduction/>,
+    exhibitAndRuns: <TopLayerPart/>
   },
   'a-modal-with-the-dialog-element': {
-    introduction: <AModalWithTheDialogElementIntroduction/>,
-    exhibitAndRuns: <TheQuestionThatHoldsThePage/>
+    introduction: <ModalDialogIntroduction/>,
+    exhibitAndRuns: <ModalDialogExhibit/>
   },
   'why-a-fixed-banner-still-loses': {
-    introduction: <WhyAFixedBannerStillLosesIntroduction/>,
-    exhibitAndRuns: <WhyAFixedBannerStillLoses/>
+    introduction: <FixedBannerIntroduction/>,
+    exhibitAndRuns: <FixedBannerPart/>
   },
   'lets-build-this-feature': {
-    introduction: <LetsBuildThisFeatureIntroduction/>,
-    exhibitAndRuns: <LetsBuildThisFeature/>
+    introduction: <PopoverFeaturesIntroduction/>,
+    exhibitAndRuns: <PopoverFeaturesPart/>
   }
 };
 

@@ -6,7 +6,7 @@ import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {explanation, recipeFolds, recipeSteps} from '@pages/Demos/Recipe/__test_support';
-import {RaiseABanner} from '@pages/Demos/ZIndexDemo/RaiseABanner';
+import {BannerButton} from '@pages/Demos/ZIndexDemo/BannerButton';
 import {siteBanners, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const buildThisFeature = 'z-index/lets-build-this-feature';
@@ -80,7 +80,7 @@ describe('let’s build this feature, on its own page', () => {
 describe('the site’s banners, raised from let’s build this feature', () => {
   test('should wait for the page’s script', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}>
-      <PageBuiltAheadOfTime><RaiseABanner/></PageBuiltAheadOfTime>
+      <PageBuiltAheadOfTime><BannerButton/></PageBuiltAheadOfTime>
     </TestApp>);
 
     expect(await siteBanners.raiser()).toBeDisabled();
@@ -88,7 +88,7 @@ describe('the site’s banners, raised from let’s build this feature', () => {
 
   test('should show on the first press once the page’s script runs', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}>
-      <PageBuiltAheadOfTime><RaiseABanner/></PageBuiltAheadOfTime>
+      <PageBuiltAheadOfTime><BannerButton/></PageBuiltAheadOfTime>
     </TestApp>);
     await pageAheadOfTime.isTakenOver();
 

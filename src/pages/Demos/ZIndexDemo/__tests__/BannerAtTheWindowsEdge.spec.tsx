@@ -4,7 +4,7 @@ import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
-import {BannerAtTheWindowsEdge} from '@pages/Demos/ZIndexDemo/BannerAtTheWindowsEdge';
+import {BannerPlacementExhibit} from '@pages/Demos/ZIndexDemo/BannerPlacementExhibit';
 import {bannerAtTheWindowsEdge} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const letsBuild = 'z-index/lets-build-this-feature';
@@ -460,7 +460,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
   test('should leave the sides to choose from waiting for the page’s script', async () => {
     render(<TestApp at={demosAt(letsBuild)}>
-      <PageBuiltAheadOfTime><BannerAtTheWindowsEdge/></PageBuiltAheadOfTime>
+      <PageBuiltAheadOfTime><BannerPlacementExhibit/></PageBuiltAheadOfTime>
     </TestApp>);
 
     expect(await bannerAtTheWindowsEdge.side('top')).toBeDisabled();
@@ -471,7 +471,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
   test('should take the side the reader presses once the page’s script runs', async () => {
     render(<TestApp at={demosAt(letsBuild)}>
-      <PageBuiltAheadOfTime><BannerAtTheWindowsEdge/></PageBuiltAheadOfTime>
+      <PageBuiltAheadOfTime><BannerPlacementExhibit/></PageBuiltAheadOfTime>
     </TestApp>);
     await pageAheadOfTime.isTakenOver();
 
