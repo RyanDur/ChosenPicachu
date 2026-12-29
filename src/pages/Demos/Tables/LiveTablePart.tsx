@@ -59,7 +59,7 @@ import stillCssPath from './Builds/still-table.css?path';
 import tableRoomCssPath from './table-room.css?path';
 import tickingCssPath from './ticking.css?path';
 import surfaceCss from '../../../styles/surface.css?sample';
-import {HowWeWillKnow, StoryThisPartBuilds, Term, WhatWePutInFrontOfTheTrader} from './Recipe';
+import {AcceptanceExamples, PartStory, Term, TraderPreview} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableBuild} from './LiveTableBuild';
@@ -301,8 +301,8 @@ const TheCode: FC = () => {
 };
 
 export const LiveTablePart: FC = () => <>
-  <StoryThisPartBuilds/>
-  <HowWeWillKnow/>
+  <PartStory/>
+  <AcceptanceExamples/>
   <LiveExhibit>
     {opening}
     <LiveTableBuild/>
@@ -310,5 +310,5 @@ export const LiveTablePart: FC = () => <>
       an old one leaves it, while the session only grows.</p>
     <TheCode/>
   </LiveExhibit>
-  <WhatWePutInFrontOfTheTrader/>
+  <TraderPreview/>
 </>;

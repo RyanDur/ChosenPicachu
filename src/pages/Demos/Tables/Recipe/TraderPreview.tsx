@@ -1,10 +1,10 @@
 import {FC, useId} from 'react';
-import {useStoryThisPartBuilds} from './useStoryThisPartBuilds';
+import {usePartStory} from './usePartStory';
 import '../../Tutorials.css';
 
-export const WhatWePutInFrontOfTheTrader: FC = () => {
+export const TraderPreview: FC = () => {
   const headingId = useId();
-  return useStoryThisPartBuilds().shownToTheTraderDrawn(shown =>
+  return usePartStory().shownToTheTraderDrawn(shown =>
     <section className="exhibit-telling" aria-labelledby={headingId}>
       <h3 id={headingId} className="kicker">What we put in front of the trader</h3>
       <p className="paragraph">{shown}</p>

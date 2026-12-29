@@ -1,12 +1,12 @@
 import {FC, useId} from 'react';
-import {useStoryThisPartBuilds} from './useStoryThisPartBuilds';
+import {usePartStory} from './usePartStory';
 import {storyLines} from './storyLines';
 import './TablesStories.css';
 
-export const StoryThisPartBuilds: FC = () => {
-  const storyThisPartBuilds = useStoryThisPartBuilds();
-  const landing = storyThisPartBuilds.landingOr(useId());
-  return storyThisPartBuilds.drawn(({can, soThat, said}) => <section className="story-card raised-card" aria-labelledby={landing.id}
+export const PartStory: FC = () => {
+  const partStory = usePartStory();
+  const landing = partStory.landingOr(useId());
+  return partStory.drawn(({can, soThat, said}) => <section className="story-card raised-card" aria-labelledby={landing.id}
     tabIndex={landing.tabIndex}>
     <hgroup className="story-title">
       <p className="kicker">The story this part builds</p>

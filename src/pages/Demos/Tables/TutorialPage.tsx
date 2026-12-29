@@ -12,13 +12,13 @@ import {Tutorial, tableTutorials} from './tutorialPages';
 import {
   ColumnListings,
   ColumnOpening,
-  HowWeWillKnow,
+  AcceptanceExamples,
   MenuListings,
   ResizeListings,
   RowOpening,
   RowListings,
-  StoryThisPartBuilds,
-  WhatWePutInFrontOfTheTrader
+  PartStory,
+  TraderPreview
 } from './Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {tableParts} from './partPages';
@@ -138,15 +138,15 @@ export const TutorialPage: FC = () =>
     return <ThePart value={part}><PartSection>
       <PartItself>
         <PartOpening><p className="paragraph">{introductions[tutorial]}</p></PartOpening>
-        <StoryThisPartBuilds/>
-        <HowWeWillKnow/>
+        <PartStory/>
+        <AcceptanceExamples/>
         <section className="part-demo">
           <Table/>
           <WorldDial/>
           <Opening/>
           <TutorialRecipe/>
         </section>
-        <WhatWePutInFrontOfTheTrader/>
+        <TraderPreview/>
         <PartFoot/>
       </PartItself>
     </PartSection></ThePart>;
