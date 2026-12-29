@@ -9,4 +9,4 @@ const {choose, ...exhibit} = dragExhibit<'on the drop' | 'as we hover', Result>(
   how: 'how the list makes room'
 });
 
-export const makingRoom = {...exhibit, theList: choose};
+export const reorderTiming = {...exhibit, theList: choose};
