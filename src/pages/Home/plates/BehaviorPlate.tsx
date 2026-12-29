@@ -2,8 +2,7 @@ import {FC, Fragment, useId} from 'react';
 import {classes, PropsWithClassName} from '@components';
 import {edgeBox} from './edgeBox';
 import {plateFrame} from './plateFrame';
-import {motions} from './motions';
-import {TurnHead} from './TurnHead';
+import {motions, TurnHead} from './motions';
 import {Spot, drawnPage} from './drawnPage';
 import './Plate.css';
 

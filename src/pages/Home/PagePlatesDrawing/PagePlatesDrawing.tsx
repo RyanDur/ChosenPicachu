@@ -1,5 +1,6 @@
 import {FC, Fragment, useId} from 'react';
-import {EventWord, motions, Region, SheetRegion, Spot, drawnPage, TurnHead} from '../plates';
+import {EventWord, Region, SheetRegion, Spot, drawnPage} from '../plates';
+import {motions, TurnHead} from '../plates/motions';
 import {MarkupLines} from '../plates/MarkupLines';
 import './PagePlatesDrawing.css';
 
