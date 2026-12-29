@@ -15,7 +15,7 @@ const listingOf = ({title, artistInfo}: Art): Listing => ({
   description: maybe(artistInfo).map(artist => `${title}, by ${artist}, from the gallery’s wall.`).orElse(`${title}, from the gallery’s wall.`)
 });
 
-const PieceHeader = () => {
+const PieceHeader: FC = () => {
   const {easel} = useEasel();
   const {title, listed} = easel.type === 'answered'
     ? {title: easel.answer.title, listed: listingOf(easel.answer)}
