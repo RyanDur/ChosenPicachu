@@ -3,7 +3,7 @@ import {Maybe, nothing, some} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
-import {ThreeItemsWindow} from '../ThreeItemsWindow';
+import {ThreeItemsFigure} from '../ThreeItemsFigure';
 import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {Told} from '../told';
@@ -96,7 +96,7 @@ export const DragSourceExhibit: FC = () => {
           onChosen={choose}/>
       </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[whatItDoes]}><ThreeItemsContext>
-        <ThreeItemsWindow/>
+        <ThreeItemsFigure/>
         <Snippet label="CSS" lines={styles[whatItDoes]}/>
         <Snippet label="TS" lines={scripts[whatItDoes]} saysWritten/>
         {codeBehind(whatItDoes).whenThere(paths => <WorkingCode paths={paths}/>)}

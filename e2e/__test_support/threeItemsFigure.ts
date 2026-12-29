@@ -23,20 +23,20 @@ type ExhibitName =
   | 'The item we lifted'
   | 'The neighbor that slides';
 
-export const threeItemsWindow = (page: Page, name: ExhibitName) => {
+export const threeItemsFigure = (page: Page, name: ExhibitName) => {
   const exhibit = page.getByRole('region', {name});
-  const theWindow = exhibit.getByRole('figure', {name: /^The window/});
-  const items = theWindow.getByRole('listitem');
+  const theFigure = exhibit.getByRole('figure', {name: /^The window/});
+  const items = theFigure.getByRole('listitem');
   const firstItem = items.first();
   const lastItem = items.last();
   const itemNamed = (name: string): Locator => items.filter({hasText: new RegExp(`^${name}$`)});
-  const eventsSent = theWindow.getByRole('paragraph').filter({hasText: /^Events the browser sent/});
+  const eventsSent = theFigure.getByRole('paragraph').filter({hasText: /^Events the browser sent/});
   const middleOfItem = async (item: Locator): Promise<Point> => middleOf(await boxOf(item, 'the item never stood'));
 
   const holdAcross = async (item: string, onto: string): Promise<HeldOver> => {
-    // the pre-render draws the window for the default choice, and hydration redraws it for the address's choice
+    // the pre-render draws the figure for the default choice, and hydration redraws it for the address's choice
     await siteFrame(page).hydrated();
-    await theWindow.scrollIntoViewIfNeeded();
+    await theFigure.scrollIntoViewIfNeeded();
     const from = await middleOfItem(itemNamed(item));
     const to = await middleOfItem(itemNamed(onto));
     await pointerCarry(page, from, to);
@@ -54,7 +54,7 @@ export const threeItemsWindow = (page: Page, name: ExhibitName) => {
         if (not(orderChanged)) throw new Error(`the carry back never traded: still ${orderBefore}`);
       },
       letGoBesideTheItems: async (): Promise<void> => {
-        const theList = theWindow.getByRole('list');
+        const theList = theFigure.getByRole('list');
         const list = await boxOf(theList, 'the list never stood');
         const last = await boxOf(lastItem, 'the last item never stood');
         const inThePadding = {x: (last.x + last.width + list.x + list.width) / 2, y: last.y + last.height / 2};
@@ -70,7 +70,7 @@ export const threeItemsWindow = (page: Page, name: ExhibitName) => {
   return {
     letGoTheMomentItCrosses: async (item: string, onto: string): Promise<void> => {
       await siteFrame(page).hydrated();
-      await theWindow.scrollIntoViewIfNeeded();
+      await theFigure.scrollIntoViewIfNeeded();
       const from = await middleOfItem(itemNamed(item));
       await carryUntilTheOrderChanges(page, from, await middleOfItem(itemNamed(onto)), () => items.allInnerTexts());
       await page.mouse.up();

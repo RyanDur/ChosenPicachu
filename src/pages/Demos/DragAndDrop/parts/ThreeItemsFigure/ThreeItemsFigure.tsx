@@ -18,7 +18,7 @@ const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, d
   return {pointerX: clientX, left, width, drawnAt};
 };
 
-export const ThreeItemsWindow: FC = () => {
+export const ThreeItemsFigure: FC = () => {
   const {items: {order, sent, slideStarts}, dispatch} = useThreeItems();
   const behavior = useThreeItemsBehavior();
   const paints = usePagePaints();

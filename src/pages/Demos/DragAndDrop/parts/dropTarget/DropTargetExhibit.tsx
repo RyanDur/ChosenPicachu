@@ -5,7 +5,7 @@ import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {KeyboardNote} from '../KeyboardNote';
-import {ThreeItemsWindow} from '../ThreeItemsWindow';
+import {ThreeItemsFigure} from '../ThreeItemsFigure';
 import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {threeItems} from '../threeItems';
@@ -69,7 +69,7 @@ export const DropTargetExhibit: FC = () => {
         <PillGlider name="the-items" choices={choices} chosen={items} onChosen={choose}/>
       </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[items]}>
-        <ThreeItemsContext><ThreeItemsWindow/></ThreeItemsContext>
+        <ThreeItemsContext><ThreeItemsFigure/></ThreeItemsContext>
       </ThreeItemsBehavior.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[items]} saysWritten/>

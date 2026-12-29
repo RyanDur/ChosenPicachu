@@ -1,0 +1,1 @@
+export {ThreeItemsFigure} from './ThreeItemsFigure';
