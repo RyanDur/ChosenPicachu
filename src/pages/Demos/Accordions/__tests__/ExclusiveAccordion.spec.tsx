@@ -1,11 +1,11 @@
 import {render} from '@testing-library/react';
 import {ExclusiveAccordion} from '../ExclusiveAccordion';
-import {accordionFolds, foldTextUnder} from '../__test_support/accordionFolds';
+import {accordionFolds} from '../__test_support/accordionFolds';
 
 const folds = [{heading: 'Alpha', story: 'the first fold'}, {heading: 'Beta', story: 'the second fold'}];
 
 describe('the accordion using a radio group', () => {
-  const accordion = accordionFolds('radio');
+  const accordion = accordionFolds.of('radio');
 
   test('should hold its controls, the Close bar’s among them, in one group named folds', () => {
     render(<ExclusiveAccordion folds={folds}/>);
@@ -50,7 +50,7 @@ describe('the accordion using a radio group', () => {
   test('should name each fold’s text by its bar in the radio build', () => {
     render(<ExclusiveAccordion folds={folds}/>);
 
-    expect(foldTextUnder('Alpha')).toHaveTextContent('the first fold');
-    expect(foldTextUnder('Beta')).toHaveTextContent('the second fold');
+    expect(accordionFolds.region('Alpha')).toHaveTextContent('the first fold');
+    expect(accordionFolds.region('Beta')).toHaveTextContent('the second fold');
   });
 });

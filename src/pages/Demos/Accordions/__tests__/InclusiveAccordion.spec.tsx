@@ -1,11 +1,11 @@
 import {render} from '@testing-library/react';
 import {InclusiveAccordion} from '../InclusiveAccordion';
-import {accordionFolds, foldTextUnder} from '../__test_support/accordionFolds';
+import {accordionFolds} from '../__test_support/accordionFolds';
 
 const folds = [{heading: 'Alpha', story: 'the first fold'}, {heading: 'Beta', story: 'the second fold'}];
 
 describe('the accordion using checkboxes', () => {
-  const accordion = accordionFolds('checkbox');
+  const accordion = accordionFolds.of('checkbox');
 
   test('should hold its controls in one group named folds', () => {
     render(<InclusiveAccordion folds={folds}/>);
@@ -22,8 +22,8 @@ describe('the accordion using checkboxes', () => {
 
   test('should keep the first fold’s box checked when a reader presses a second bar', async () => {
     render(<InclusiveAccordion folds={folds}/>);
-
     await accordion.press('Alpha');
+
     await accordion.press('Beta');
 
     expect(accordion.control('Alpha')).toBeChecked();
@@ -42,7 +42,7 @@ describe('the accordion using checkboxes', () => {
   test('should name each fold’s text by its bar in the checkbox build', () => {
     render(<InclusiveAccordion folds={folds}/>);
 
-    expect(foldTextUnder('Alpha')).toHaveTextContent('the first fold');
-    expect(foldTextUnder('Beta')).toHaveTextContent('the second fold');
+    expect(accordionFolds.region('Alpha')).toHaveTextContent('the first fold');
+    expect(accordionFolds.region('Beta')).toHaveTextContent('the second fold');
   });
 });
