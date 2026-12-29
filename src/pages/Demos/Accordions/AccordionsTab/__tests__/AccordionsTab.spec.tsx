@@ -57,7 +57,7 @@ describe('the accordions tab', () => {
 
     await accordionsTab.choice('fold type');
 
-    expect(accordionsTab.dialName('fold motion')).not.toBeInTheDocument();
+    expect(accordionsTab.dialIfOffered('fold motion')).not.toBeInTheDocument();
   });
 });
 

@@ -21,8 +21,8 @@ describe('the max-height guess, on its own page', () => {
 
     await explanation.part(title);
 
-    expect(accordionsTab.dialName('fold type')).not.toBeInTheDocument();
-    expect(accordionsTab.dialName('fold motion')).not.toBeInTheDocument();
+    expect(accordionsTab.dialIfOffered('fold type')).not.toBeInTheDocument();
+    expect(accordionsTab.dialIfOffered('fold motion')).not.toBeInTheDocument();
   });
 
   test('should draw one guess against two folds', async () => {

@@ -25,7 +25,7 @@ export type Fold = {
   closeByKeyboard: () => Promise<void>;
 };
 
-type MeasuredFold = Fold & {isOpen: () => Promise<boolean>};
+type WatchedFold = Fold & {isOpen: () => Promise<boolean>};
 
 const nameOn = (fold: Locator): Locator => fold.getByText(/^\w+$/).first();
 
@@ -117,11 +117,11 @@ const tab = (page: Page) => {
     const fold = folds(build).nth(index + closeBarsBeforeTheFolds(build));
     return {...foldIn[build]({page, fold, exhibit: built(build), index}), ...readable(fold)};
   };
-  const htmlAloneFold = (name: string): Fold & {isOpen: () => Promise<boolean>} => {
+  const htmlAloneFold = (name: string): WatchedFold => {
     const fold = htmlAlone.getByRole('group').filter({hasText: name});
     return {...detailsFold(page, fold), ...readable(fold), isOpen: () => wordsIn(fold).isVisible()};
   };
-  const measuredFold = (index: number): MeasuredFold => {
+  const measuredFold = (index: number): WatchedFold => {
     const fold = foldOf('the measured checkbox build', index);
     return {...fold, isOpen: () => fold.whole.getByRole('checkbox').isChecked()};
   };
@@ -147,7 +147,7 @@ const tab = (page: Page) => {
       page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name: part}).click(),
     nextAfterTheRadioBuild: page.getByRole('region', {name: 'A box remembers the fold, and a rule reads it', exact: true})
       .getByRole('link', {name: 'radio', exact: true}),
-    tallestMeasuredFold: async (): Promise<MeasuredFold> => {
+    tallestMeasuredFold: async (): Promise<WatchedFold> => {
       const everyFold = folds('the measured checkbox build');
       await everyFold.first().waitFor();
       const measured = (await everyFold.all()).map((_fold, index) => measuredFold(index));
