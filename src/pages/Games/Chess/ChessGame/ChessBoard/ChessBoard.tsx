@@ -6,10 +6,9 @@ import {game, Offer, pieces, Square, squares} from '@components/chess';
 import {useChessGame} from '../../game';
 import {arrowSteps} from './arrowSteps';
 import {gameSetUp} from '../../gameSetUp';
-import {pieceLook} from '../../pieceLook';
+import {pieceLook, squareWood} from '../../boardLook';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from '../promotionId';
-import {squareWood} from '../../squareWood';
 import './ChessBoard.css';
 
 const offerLook: Readonly<Record<Offer, string>> = {
