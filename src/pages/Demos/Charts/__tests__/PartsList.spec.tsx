@@ -5,7 +5,8 @@ import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {chartPageAt, demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
-import {chartsDesk, drawTheChart} from '@pages/Demos/Charts/__test_support';
+import {chartDesk} from '../ChartDesk/__test_support/chartDesk';
+import {chartDrawingPart} from '../ChartDrawingPart/__test_support/chartDrawingPart';
 import {chartsBook} from '@pages/Demos/Charts';
 
 describe('the charts parts list', () => {
@@ -39,7 +40,7 @@ describe('the charts parts list', () => {
 
     const index = await partsIndex.list();
 
-    expect(outOfReadingOrder([await chartsDesk.size(), index, await drawTheChart.opening()])).toEqual([]);
+    expect(outOfReadingOrder([await chartDesk.size(), index, await chartDrawingPart.opening()])).toEqual([]);
   });
 
   test('should count its five parts alone on its tab, with no time', async () => {

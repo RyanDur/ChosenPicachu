@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {chartPageAt, demoTabs, partsIndex} from '@pages/Demos/__test_support';
-import {chartsDesk} from '@pages/Demos/Charts/__test_support';
+import {chartDesk} from '../ChartDesk/__test_support/chartDesk';
 import {site} from '@pages/__test_support';
 
 const theWorkspacePage = chartPageAt('the-workspace');
@@ -30,7 +30,7 @@ describe('a chart part’s page', () => {
   test('should count the parts on the part’s page alone, with no time', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    expect(await chartsDesk.size()).toBeInTheDocument();
+    expect(await chartDesk.size()).toBeInTheDocument();
   });
 
   test('an address naming no part should say there is no room there', async () => {
