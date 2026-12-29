@@ -1,5 +1,5 @@
 import {Header} from '@page';
-import {GallerySettings} from '@pages/Gallery/Settings';
+import {GallerySettings} from '@pages/Gallery/Settings/GallerySettings';
 import {galleryListing} from './galleryListing';
 
 export const GalleryHeader = () =>

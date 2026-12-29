@@ -1,0 +1,6 @@
+@media (--phone) {
+  #root .filter.settings-standing,
+  .search.settings-standing {
+    display: none;
+  }
+}
