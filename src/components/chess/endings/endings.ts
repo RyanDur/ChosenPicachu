@@ -1,7 +1,7 @@
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {pieces, Side} from './pieces';
-import {check, arbiter, Standing} from './rules';
+import {pieces, Side} from '../pieces';
+import {check, arbiter, Standing} from '../rules';
 import {material} from './material';
 import {positions} from './positions';
 import {quietMoves} from './quietMoves';

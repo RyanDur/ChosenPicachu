@@ -1,6 +1,6 @@
 import {not} from '@ryandur/sand';
-import {Move} from './move';
-import {Placement, placement} from './rules';
+import {Move} from '../move';
+import {Placement, placement} from '../rules';
 
 type Counted = {readonly placed: Placement; readonly quiet: number};
 

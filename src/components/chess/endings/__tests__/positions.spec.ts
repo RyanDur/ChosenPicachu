@@ -1,4 +1,4 @@
-import {Move} from '../move';
+import {Move} from '../../move';
 import {positions} from '../positions';
 
 const whiteKnightOut: Move = {from: 'g1', to: 'f3'};

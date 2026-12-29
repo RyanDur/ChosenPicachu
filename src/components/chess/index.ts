@@ -2,8 +2,6 @@ export type {Shade, Square, Step} from './squares';
 export type {Promoted, Side} from './pieces';
 export type {Move} from './move';
 export {squares} from './squares';
-export type {Ending, Players, ToldEnding} from './endings';
-export {endings} from './endings';
 export type {Game, GameAction, GoneBack, Offer, Reading, SoFar, StillBoard, Voice} from './game';
 export {game} from './game';
 export type {Position} from './fen';

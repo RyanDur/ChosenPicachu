@@ -5,9 +5,7 @@ import {Square} from './squares';
 import {Piece, pieces, Promoted, Side} from './pieces';
 import {Castle, OnASquare, Placement, placement, check, arbiter, GameStanding, Refusal, Standing} from './rules';
 import {Move} from './move';
-import {Ending, endings, Players, ToldEnding} from './endings';
-import {material} from './material';
-import {positions} from './positions';
+import {Ending, endings, Players, ToldEnding, material, positions} from './endings';
 import {Position} from './fen';
 
 type Happening =
