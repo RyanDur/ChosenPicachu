@@ -3,8 +3,7 @@ import {Sort} from '@components/DragSortableTable/model';
 import {MarketStore} from '@components/market';
 import {choicesMessage} from '../../../choicesMessage';
 import {framesPage} from '../framesPage';
-import {orderedBy} from '../../../orderedBy';
-import {orderedByMessage} from '../../../orderedByMessage';
+import {orderedBy, orderedByMessage} from '../../../ordering';
 import {rowOrder, rowsMovedMessage} from '../../../rowOrder';
 
 const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {

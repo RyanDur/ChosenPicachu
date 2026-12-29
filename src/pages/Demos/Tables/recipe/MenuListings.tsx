@@ -28,9 +28,9 @@ import frameHtml from '../builds/OrderedRowsTable/vanilla/ordered-rows-table.htm
 import tableBuildPath from '../OrderedRowsTableBuild.tsx?path';
 import orderingKeptSource from '../useOrderingKept.ts?sample';
 import orderedByHookPath from '../useOrderedBy.ts?path';
-import orderedByPath from '../orderedBy.ts?path';
+import orderedByPath from '../ordering/orderedBy.ts?path';
 import orderingTraversedPath from '../useOrderingTraversed.ts?path';
-import orderedByMessagePath from '../orderedByMessage.ts?path';
+import orderedByMessagePath from '../ordering/orderedByMessage.ts?path';
 import framedMenusPath from '../frame/vanilla/framedMenus.ts?path';
 import historyTraversedMessagePath from '../historyTraversedMessage.ts?path';
 import frameMenusSource from '../frame/vanilla/tableBehavior/menus.ts?sample';
