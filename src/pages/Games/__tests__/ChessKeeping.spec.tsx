@@ -1,8 +1,10 @@
-import {waitFor} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import type {Page} from '@page/thePage';
 import {appAddress} from '@__test_support/address';
 import {FreshBrowser, freshBrowser} from '@__test_support/freshBrowser';
+import {storageRefused} from '@__test_support/storageRefused';
+import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support/site';
 import {anotherTab} from '../Chess/__test_support/anotherTab';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
@@ -264,6 +266,83 @@ describe('keeping a chess game', () => {
     expect(afterTheFirst).toBe('White pawn, e2 to e4. Black to move. ' +
       'This browser does not let this site keep games, so this one is gone when you leave it.');
     expect(await chessBoard.heard()).toBe('Black pawn, e7 to e5. White to move');
+  });
+});
+
+describe('a chess game the players come back to with Back', () => {
+  const resigned = 'White resigned. Black wins.';
+
+  const comesBackToAGameResignedElsewhere = async (): Promise<Page> => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    openAChessGame(page);
+    await chessBoard.whitePlays();
+    await blackAnswers();
+    await page.isLeftForAnotherPage();
+    anotherTab.changesTheGame(browser, game => ({...game, ending: {type: 'resigned', side: 'white'}}));
+    await page.isBackAsItWasLeft();
+    return page;
+  };
+
+  test('should show how it ended in another tab', async () => {
+    await comesBackToAGameResignedElsewhere();
+
+    expect(await chessBoard.resultSaid(resigned)).toBeVisible();
+  });
+
+  test('should keep the result when a player tries another move', async () => {
+    const page = await comesBackToAGameResignedElsewhere();
+
+    await chessBoard.press('d2');
+    await chessBoard.press('d4');
+
+    expect(await chessBoard.resultSaid(resigned)).toBeVisible();
+    expect(keptIn(page).map(({moves, ending}) => ({moves: moves.length, ending})))
+      .toEqual([{moves: 2, ending: {type: 'resigned', side: 'white'}}]);
+  });
+
+  test('should still hold the moves a full browser could not keep', async () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    openAChessGame(page);
+    await chessBoard.whitePlays();
+    browser.fillsUp();
+    await blackAnswers();
+    await page.isLeftForAnotherPage();
+
+    await page.isBackAsItWasLeft();
+    await chessBoard.press('d2');
+    await chessBoard.press('d4');
+
+    expect(await chessBoard.nameOf('d4')).toBe('d4, white pawn');
+    expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn');
+  });
+
+  test('should play on in a browser that blocks storage', async () => {
+    const page = storageRefused.altogether(freshBrowser().tab());
+    openAChessGame(page);
+    await chessBoard.whitePlays();
+    await page.isLeftForAnotherPage();
+
+    await page.isBackAsItWasLeft();
+    await blackAnswers();
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn');
+  });
+
+  test('should be gone from the dashboard once another tab removed it', async () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    keptGames.writeTo(page, {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]});
+    render(<TestApp at={Paths.games} page={page}/>);
+    expect(await chessDashboard.diagrams()).toEqual(['The board after 1 move']);
+    await page.isLeftForAnotherPage();
+    anotherTab.removesTheGames(browser);
+
+    await page.isBackAsItWasLeft();
+
+    await waitFor(() => expect(chessDashboard.hasNoBoards()).toBe(true));
   });
 });
 
