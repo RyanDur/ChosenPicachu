@@ -1,4 +1,4 @@
-.moves-so-far {
+.move-list {
   position: relative;
   flex: 0 1 auto;
   min-block-size: 6.4rem;
@@ -54,4 +54,4 @@
   .move-written + .move-written { --words-along: span-inline-start; }
 }
 
-.moves-card-head:has(:popover-open) + .moves-so-far .moves-listed { pointer-events: none; }
+.moves-card-head:has(:popover-open) + .move-list .moves-listed { pointer-events: none; }

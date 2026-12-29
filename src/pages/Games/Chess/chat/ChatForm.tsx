@@ -15,7 +15,7 @@ export const ChatForm: FC = () => {
     event.preventDefault();
     says();
   };
-  return <form className="say-to-opponent" onSubmit={sends} {...watched}>
+  return <form className="chat-form" onSubmit={sends} {...watched}>
     <label className="off-screen" htmlFor={id}>Your message</label>
     <input type="text" id={id} required maxLength={longestLine} autoComplete="off" enterKeyHint="send"
       placeholder="Your message" className="line-typed club-field"
