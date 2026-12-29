@@ -1,8 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useState, useSyncExternalStore} from 'react';
-import {useNavigate} from 'react-router';
-import {bannerChange, useBannerDispatch} from '@banners';
-import {HTTPError, trouble} from '@transport';
-import {useEnvironment} from '@environment';
+import {HTTPError, trouble, Workers} from '@transport';
 import {maybe} from '@ryandur/sand';
 import {usersApi, usersServing} from '../server';
 import {syncing} from './syncing';
@@ -10,39 +7,49 @@ import {usersActions} from './usersActions';
 import {usersSlice} from './usersSlice';
 import {usersStore} from './usersStore';
 import {UsersContext} from './usersContext';
-import {useAddingPlaces} from './useAddingPlaces';
 
-export const UsersProvider: FC<PropsWithChildren> = ({children}) => {
-  const navigate = useNavigate();
-  const dispatchBanner = useBannerDispatch();
-  const {workers} = useEnvironment();
-  const {adding} = useAddingPlaces();
-  const [store] = useState(() => usersStore(syncing(
-    usersApi,
-    error => dispatchBanner(bannerChange.raised(trouble.with('the users server')(error)))
-  )));
+export type Notice = {
+  readonly raise: () => void;
+  readonly lower: () => void;
+  readonly withdrawAllAlike: () => void;
+};
+
+type RosterNeeds = {
+  readonly workers?: Workers;
+  readonly onSaved: () => void;
+  readonly noticeOf: (sentence: string) => Notice;
+};
+
+type UsersProviderProps = PropsWithChildren<{readonly needs: RosterNeeds}>;
+
+const said = trouble.with('the users server');
+
+export const UsersProvider: FC<UsersProviderProps> = ({needs, children}) => {
+  const {workers} = needs;
+  const [store] = useState(() => usersStore(syncing(usersApi, error => needs.noticeOf(said(error)).raise())));
   const state = useSyncExternalStore(store.subscribe, () => store.state, () => usersSlice.initial);
-  const backToAdding = useEffectEvent(() => void navigate(adding.address));
+  const saved = useEffectEvent(() => needs.onSaved());
+  const unreachableNotice = useEffectEvent(() => needs.noticeOf(said(HTTPError.NETWORK_ERROR)));
 
-  useEffect(() => store.onSaved(() => backToAdding()), [store]);
+  useEffect(() => store.onSaved(() => saved()), [store]);
 
   useEffect(() => {
-    const unreachableBanner = bannerChange.raised(trouble.with('the users server')(HTTPError.NETWORK_ERROR));
+    const unreachable = unreachableNotice();
     const stopWatching = usersServing.reach(maybe(workers), {
       reached: () => {
-        dispatchBanner(bannerChange.withdrawn({message: unreachableBanner.banner.message}));
+        unreachable.withdrawAllAlike();
         store.dispatch(usersActions.opened());
       },
       unreachable: () => {
-        dispatchBanner(unreachableBanner);
+        unreachable.raise();
         store.dispatch(usersActions.serverNotReached());
       }
     });
     return () => {
       stopWatching();
-      dispatchBanner(bannerChange.lowered({id: unreachableBanner.banner.id}));
+      unreachable.lower();
     };
-  }, [store, dispatchBanner, workers]);
+  }, [store, workers]);
 
   return <UsersContext.Provider value={{state, dispatch: store.dispatch}}>
     {children}

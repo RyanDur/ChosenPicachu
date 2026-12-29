@@ -3,7 +3,7 @@ import {FancyInput, FancySelect} from '../../fancyFields';
 import {classes, PropsWithClassName} from '@components';
 import {stateAbbreviations} from './states';
 import {AddressName, useAddressDraft} from '../draft';
-import {useOpened} from '../../roster';
+import {useOpened} from '../../useOpened';
 import {not} from '@ryandur/sand';
 import './AddressFields.css';
 

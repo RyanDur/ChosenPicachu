@@ -10,4 +10,3 @@ export {usePlaceLeftIn} from './usePlaceLeftIn';
 export {useRenamedAddress} from './useRenamedAddress';
 export {RenamedNamesContext} from './renamedNamesContext';
 export {useRenamedNames} from './useRenamedNames';
-export type {CarriedAddress} from './useCarriedAddress';
