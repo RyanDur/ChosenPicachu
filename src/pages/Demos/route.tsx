@@ -7,7 +7,7 @@ import {DemosPage} from './DemosPage';
 import {ShownTopic} from './shownTopic';
 import {LiveMarket} from './LiveMarket';
 import {Demo, demoPages} from './demoPages';
-import {MovesOn} from './MovesOn';
+import {RetiredAddressRedirect} from './RetiredAddressRedirect';
 
 type AddressedDemo = {
   whenShown: (show: (demo: Demo) => ReactElement) => ReactElement | null;
@@ -27,7 +27,7 @@ const DemoHeader: FC = () => useAddressedDemo().whenShown(({topic, pageName, lis
 export const ErrorBoundary: FC = () => <><DemoHeader/><main className="app-main field in-view"><PageError/></main></>;
 
 export const Room: FC = () => useAddressedDemo().shownOr(
-  ({topic}) => <><MovesOn/><DemoHeader/><main className="app-main field in-view"><LiveMarket>
+  ({topic}) => <><RetiredAddressRedirect/><DemoHeader/><main className="app-main field in-view"><LiveMarket>
     <ShownTopic value={topic}><DemosPage><Outlet/></DemosPage></ShownTopic>
   </LiveMarket></main></>,
-  () => <><MovesOn/><NoSuchRoom/></>);
+  () => <><RetiredAddressRedirect/><NoSuchRoom/></>);

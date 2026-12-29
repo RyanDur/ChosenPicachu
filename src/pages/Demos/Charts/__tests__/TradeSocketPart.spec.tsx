@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
-import {OpenASocket} from '@pages/Demos/Charts/OpenASocket';
+import {TradeSocketPart} from '@pages/Demos/Charts/TradeSocketPart';
 import {DemoTopics} from '@pages/Demos';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
 import {openASocket} from '@pages/Demos/Charts/__test_support';
@@ -24,7 +24,7 @@ afterEach(() => {
 describe('the messages, as they arrive', () => {
   test('are not offered to the reader before the page’s script runs', async () => {
     render(<TestApp at={theSocketPage}>
-      <PartBuiltAheadOfTime topic={DemoTopics.charts}><OpenASocket/></PartBuiltAheadOfTime>
+      <PartBuiltAheadOfTime topic={DemoTopics.charts}><TradeSocketPart/></PartBuiltAheadOfTime>
     </TestApp>);
 
     expect(await openASocket.nextMessage()).toBeDisabled();

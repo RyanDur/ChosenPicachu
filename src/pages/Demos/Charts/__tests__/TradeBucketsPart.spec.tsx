@@ -418,8 +418,8 @@ describe('the working code', () => {
     expect(await groupTradesIntoBuckets.workingCode()).toEqual([
       candles,
       ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')],
-      ['DrawTheChart/handDrawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/handDrawn.ts')],
-      ['DrawTheChart/LineFigure.tsx', repository.file('src/pages/Demos/Charts/DrawTheChart/LineFigure.tsx')]
+      ['ChartDrawingPart/handDrawn.ts', repository.file('src/pages/Demos/Charts/ChartDrawingPart/handDrawn.ts')],
+      ['ChartDrawingPart/LineFigure.tsx', repository.file('src/pages/Demos/Charts/ChartDrawingPart/LineFigure.tsx')]
     ]);
   });
 

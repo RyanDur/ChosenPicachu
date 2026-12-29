@@ -2,7 +2,7 @@ import {Maybe, maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Candle, candles, coinbaseHistory, historyWithTypeScriptAlone, Period, periods} from '@components/market';
 import {Past, RequestWritten} from '../../ReaderSettings';
-import {madeUpFeed} from '../OpenASocket';
+import {madeUpFeed} from '../TradeSocketPart';
 
 export type Minute = {
   candle: Candle;

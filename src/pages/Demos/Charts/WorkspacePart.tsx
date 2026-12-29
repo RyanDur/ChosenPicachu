@@ -24,10 +24,10 @@ import {deskExhibit} from './deskExhibit';
 import {DeskListing} from './DeskListing';
 import {DeskWorkingCode} from './DeskWorkingCode';
 import {LabelThePrices} from './LabelThePrices';
-import {TheSameAxes} from './TheSameAxes';
+import {SharedAxes} from './SharedAxes';
 import '../Tutorials.css';
 import '@pages/Demos/LittleWindow.css';
-import './TheWorkspace.css';
+import './WorkspacePart.css';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
@@ -37,7 +37,7 @@ const bucketsPart = chartsBook.groupTradesIntoBuckets;
 
 const pastPart = chartsBook.joinThePast;
 
-export const TheWorkspace: FC = () => {
+export const WorkspacePart: FC = () => {
   const deskLink = useDeskLink().whole;
   return <ThePart value={chartsBookPlace.partOf(chartsBook.theWorkspace)}><PartSection>
     <PartItself>
@@ -97,7 +97,7 @@ export const TheWorkspace: FC = () => {
         <DeskListing/>
         <DeskWorkingCode/>
         <LabelThePrices/>
-        <TheSameAxes/>
+        <SharedAxes/>
       </section>
       <PartFoot/>
     </PartItself>

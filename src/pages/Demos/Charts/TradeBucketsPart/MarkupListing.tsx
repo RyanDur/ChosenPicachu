@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {AnnotatedListing, carve, InkedLines, PieceNote} from '../../Recipe';
-import lineFigureSource from '../DrawTheChart/LineFigure.tsx?sample';
+import lineFigureSource from '../ChartDrawingPart/LineFigure.tsx?sample';
 import barSource from '../Bar.tsx?sample';
 import pieWedgesSource from '../Pie/PieWedges.tsx?sample';
 import {useChosenChart} from './useChosenChart';
@@ -45,7 +45,7 @@ const WedgeMarkup: FC = () => <li className="piece muted-rule-above">
     element’s style attribute.</PieceNote>
 </li>;
 
-export const HtmlSincePartOne: FC = () => <AnnotatedListing heading="HTML · since part 1">
+export const MarkupListing: FC = () => <AnnotatedListing heading="HTML · since part 1">
   {useChosenChart().pick({
     price: () => <LineMarkup/>,
     candles: () => <BarMarkup/>,

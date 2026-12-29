@@ -1,4 +1,4 @@
-export {OpenASocket} from './OpenASocket';
+export {TradeSocketPart} from './TradeSocketPart';
 export {madeUpFeed} from './madeUpFeed';
 export {FeedProvider} from './FeedProvider';
 export {MessagesAtTheStart} from './messagesAtTheStart';

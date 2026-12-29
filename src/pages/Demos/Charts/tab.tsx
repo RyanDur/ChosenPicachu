@@ -1,17 +1,17 @@
 import {FC, ReactElement} from 'react';
-import {DrawTheChart} from './DrawTheChart';
-import {OpenASocket} from './OpenASocket';
-import {JoinThePast} from './JoinThePast';
-import {GroupTradesIntoBuckets} from './GroupTradesIntoBuckets';
-import {TheWorkspace} from './TheWorkspace';
+import {ChartDrawingPart} from './ChartDrawingPart';
+import {TradeSocketPart} from './TradeSocketPart';
+import {TradeHistoryPart} from './TradeHistoryPart';
+import {TradeBucketsPart} from './TradeBucketsPart';
+import {WorkspacePart} from './WorkspacePart';
 import {ChartPage, chartsBook} from './chartsBook';
 import {useShownPart} from './useShownPart';
 
 const pages: Record<ChartPage, ReactElement> = {
-  [chartsBook.openASocket]: <OpenASocket/>,
-  [chartsBook.joinThePast]: <JoinThePast/>,
-  [chartsBook.groupTradesIntoBuckets]: <GroupTradesIntoBuckets/>,
-  [chartsBook.theWorkspace]: <TheWorkspace/>
+  [chartsBook.openASocket]: <TradeSocketPart/>,
+  [chartsBook.joinThePast]: <TradeHistoryPart/>,
+  [chartsBook.groupTradesIntoBuckets]: <TradeBucketsPart/>,
+  [chartsBook.theWorkspace]: <WorkspacePart/>
 };
 
-export const Room: FC = () => useShownPart().partOrFirst(pages, <DrawTheChart/>);
+export const Room: FC = () => useShownPart().partOrFirst(pages, <ChartDrawingPart/>);

@@ -4,7 +4,7 @@ import {
 } from '../../Recipe';
 import candlesSource from '@components/market/candles.ts?sample';
 import sparklineSource from '../sparkline.ts?sample';
-import handDrawnSource from '../DrawTheChart/handDrawn.ts?sample';
+import handDrawnSource from '../ChartDrawingPart/handDrawn.ts?sample';
 import shapesSource from '../shapes.ts?sample';
 import pieSource from '../Pie/pieShapes.ts?sample';
 import tallySource from '../tally.ts?sample';
@@ -16,11 +16,11 @@ import candlesticksSource from '../Candles/Candlesticks.tsx?sample';
 import candleShapesSource from '../Candles/candleShapes.ts?sample';
 import bucketPlacesSource from '../bucketPlaces.ts?sample';
 import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
-import lineFigurePath from '../DrawTheChart/LineFigure.tsx?path';
+import lineFigurePath from '../ChartDrawingPart/LineFigure.tsx?path';
 import barPath from '../Bar.tsx?path';
 import pieWedgesPath from '../Pie/PieWedges.tsx?path';
 import {useChosenChart} from './useChosenChart';
-import {HtmlSincePartOne} from './HtmlSincePartOne';
+import {MarkupListing} from './MarkupListing';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../chartsBook';
 import {maybeTaughtAt} from '../maybeTaught';
@@ -225,7 +225,7 @@ export const BucketsListing: FC = () => {
       pie: () => <PieCut/>
     })}
   </AnnotatedListing>
-  <HtmlSincePartOne/>
+  <MarkupListing/>
   {chosenChart.pick({
     price: () =>
       <WorkingCode paths={[candlesSource.path, sparklineSource.path, handDrawnSource.path, lineFigurePath]}/>,

@@ -22,7 +22,7 @@ import {SocketWaysCompared} from './SocketWaysCompared';
 import {HeldTrades} from './HeldTrades';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
-import './OpenASocket.css';
+import './TradeSocketPart.css';
 
 const exhibitName = 'The messages, as they arrive';
 const chartDrawn = chartsBook.drawTheChart;
@@ -51,7 +51,7 @@ const TheFeed: FC = () =>
     <FeedResult/>
   </section>;
 
-export const OpenASocket: FC = () =>
+export const TradeSocketPart: FC = () =>
   <MessagesAtTheStart.Provider value={4}>
     <ThePart value={chartsBookPlace.partOf(chartsBook.openASocket)}><PartSection>
       <PartItself>
