@@ -5,7 +5,7 @@ import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {gameChat} from '../Chess/__test_support/gameChat';
+import {gameChat} from '../Chess/chat/__test_support/gameChat';
 import {lichessChat} from '../Chess/lichess/__test_support/lichessChat';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';

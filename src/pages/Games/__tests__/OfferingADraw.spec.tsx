@@ -3,7 +3,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {drawOffer} from '../Chess/__test_support/drawOffer';
+import {drawOffer} from '../Chess/ChessGame/DrawOffer/__test_support/drawOffer';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {keptGames} from '../Chess/kept';

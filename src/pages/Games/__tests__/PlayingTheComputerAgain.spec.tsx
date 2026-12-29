@@ -4,8 +4,8 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {movesCardFold} from '../Chess/__test_support/movesCardFold';
-import {newGame} from '../Chess/__test_support/newGame';
-import {stepsUnderTheBoard} from '../Chess/__test_support/stepsUnderTheBoard';
+import {newGame} from '../Chess/newGame/__test_support/newGame';
+import {gameStepper} from '../Chess/ChessGame/GameStepper/__test_support/gameStepper';
 import {KeptGame, keptGames} from '../Chess/kept';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
@@ -115,7 +115,7 @@ describe('playing the computer again', () => {
     await opensTheBoardOf(finished);
     await chessBoard.chooseFromTheMenu('Play again');
     await waitFor(async () => expect(await chessBoard.heard()).toBe(busy));
-    await stepsUnderTheBoard.presses('Back one move');
+    await gameStepper.presses('Back one move');
     await waitFor(async () => expect(await chessBoard.heard()).not.toBe(busy));
     const heardSince = await chessBoard.heard();
 

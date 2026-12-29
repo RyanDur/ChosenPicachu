@@ -11,7 +11,7 @@ const button = async (named: string): Promise<HTMLElement> => within(await steps
 const buttonNames = async (): Promise<string[]> =>
   within(await steps()).getAllByRole('button').map(found => computeAccessibleName(found));
 
-export const stepsUnderTheBoard = {
+export const gameStepper = {
   button,
   buttonNames,
   presses: async (named: string): Promise<void> => userEvent.click(await button(named)),

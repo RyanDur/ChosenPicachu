@@ -11,7 +11,7 @@ import {GamesPage} from '../GamesPage';
 import {anotherTab} from '../Chess/__test_support/anotherTab';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {chessReplay} from '../Chess/__test_support/chessReplay';
+import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
 
 const longerThanAStepSettles = 400;
 

@@ -4,7 +4,7 @@ import {createElement, ReactNode} from 'react';
 import {Paths} from '@navigation';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
-import {keptGames, KeptGame} from '../kept';
+import {keptGames, KeptGame} from '../../../kept';
 
 type PlayThrough = 'Play it through from here' | 'Play it through from the start' | 'Stop';
 

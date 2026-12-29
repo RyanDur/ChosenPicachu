@@ -6,7 +6,7 @@ import {appAddress} from '@__test_support/address';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {movesCardFold} from '../Chess/__test_support/movesCardFold';
-import {chessReplay} from '../Chess/__test_support/chessReplay';
+import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
 import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
 
 const open = (query: string, page = freshBrowser().tab()): void => {

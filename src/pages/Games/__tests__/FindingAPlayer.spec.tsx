@@ -4,7 +4,7 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
-import {friendsTab} from '../Chess/__test_support/friendsTab';
+import {friendsTab} from '../Chess/friends/__test_support/friendsTab';
 import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {lichessSearch} from '../Chess/lichess/__test_support/lichessSearch';
 import {listedGames} from '../Chess/lichess/__test_support/listedGames';

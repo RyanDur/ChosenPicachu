@@ -1,12 +1,12 @@
 import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {chessReplay} from '../Chess/__test_support/chessReplay';
-import {stepsUnderTheBoard} from '../Chess/__test_support/stepsUnderTheBoard';
+import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
+import {gameStepper} from '../Chess/ChessGame/GameStepper/__test_support/gameStepper';
 
 describe('the steps under the board', () => {
   test('should be the four arrows and then play', async () => {
     chessReplay.opensFinished('&games-move=2');
 
-    expect(await stepsUnderTheBoard.buttonNames()).toEqual([
+    expect(await gameStepper.buttonNames()).toEqual([
       'To the start of the game', 'Back one move', 'Forward one move', 'To the end of the game', 'Play it through from here'
     ]);
   });
@@ -14,15 +14,15 @@ describe('the steps under the board', () => {
   test('should lead on by Tab from the last arrow to play', async () => {
     chessReplay.opensFinished('&games-move=2');
 
-    await stepsUnderTheBoard.tabsOnFrom('To the end of the game');
+    await gameStepper.tabsOnFrom('To the end of the game');
 
-    expect(await stepsUnderTheBoard.button('Play it through from here')).toHaveFocus();
+    expect(await gameStepper.button('Play it through from here')).toHaveFocus();
   });
 
   test('should be the four arrows alone for a game that ended before any move', async () => {
     chessReplay.opensEndedBeforeAnyMove();
 
-    expect(await stepsUnderTheBoard.buttonNames()).toEqual([
+    expect(await gameStepper.buttonNames()).toEqual([
       'To the start of the game', 'Back one move', 'Forward one move', 'To the end of the game'
     ]);
   });
@@ -32,13 +32,13 @@ describe('the steps under the board', () => {
 
     await chessBoard.found();
 
-    expect(stepsUnderTheBoard.ifAny()).toBeNull();
+    expect(gameStepper.ifAny()).toBeNull();
   });
 
   test('should step the same game as the Moves card', async () => {
     chessReplay.opensFinished();
 
-    await stepsUnderTheBoard.presses('Back one move');
+    await gameStepper.presses('Back one move');
 
     expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
@@ -46,17 +46,17 @@ describe('the steps under the board', () => {
   test('should keep the focus on the play button when it offers to stop', async () => {
     chessReplay.opensFinished('&games-move=2');
 
-    await stepsUnderTheBoard.presses('Play it through from here');
+    await gameStepper.presses('Play it through from here');
 
-    expect(await stepsUnderTheBoard.button('Stop')).toHaveFocus();
+    expect(await gameStepper.button('Stop')).toHaveFocus();
   });
 
   test('should keep the focus on the play button when a player stops the moves', async () => {
     chessReplay.opensFinished('&games-move=2');
-    await stepsUnderTheBoard.presses('Play it through from here');
+    await gameStepper.presses('Play it through from here');
 
-    await stepsUnderTheBoard.presses('Stop');
+    await gameStepper.presses('Stop');
 
-    expect(await stepsUnderTheBoard.button('Play it through from here')).toHaveFocus();
+    expect(await gameStepper.button('Play it through from here')).toHaveFocus();
   });
 });

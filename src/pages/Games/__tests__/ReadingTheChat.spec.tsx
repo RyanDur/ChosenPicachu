@@ -6,7 +6,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
-import {gameChat} from '../Chess/__test_support/gameChat';
+import {gameChat} from '../Chess/chat/__test_support/gameChat';
 import {movesCardFold} from '../Chess/__test_support/movesCardFold';
 import {KeptGame, keptGames} from '../Chess/kept';
 import {lichessChat} from '../Chess/lichess/__test_support/lichessChat';
