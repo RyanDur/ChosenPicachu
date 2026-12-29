@@ -1,5 +1,6 @@
 import {FC, Fragment, useId} from 'react';
-import {EventWord, MarkupLines, motions, Region, SheetRegion, Spot, drawnPage, TurnHead} from '../plates';
+import {EventWord, motions, Region, SheetRegion, Spot, drawnPage, TurnHead} from '../plates';
+import {MarkupLines} from '../plates/MarkupLines';
 import './PagePlatesDrawing.css';
 
 type Point = {readonly x: number; readonly y: number};

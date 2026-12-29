@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Ink, markup} from './markup';
-import {drawnPage} from './drawnPage';
+import {drawnPage} from '../drawnPage';
 
 const inkClasses: Record<Ink, string> = {
   bracket: 'markup-bracket-filled',
