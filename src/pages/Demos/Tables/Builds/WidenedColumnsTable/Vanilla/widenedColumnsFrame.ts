@@ -1,7 +1,7 @@
 import {asyncResult, Result} from '@ryandur/sand';
-import {Exchange} from '@components/market';
+import {FeedSettings} from '@components/market';
 
-const assembled = (environment: Exchange): Result.Async<string, unknown> =>
+const assembled = (environment: FeedSettings): Result.Async<string, unknown> =>
   asyncResult(import('./widenedColumnsAssembly'))
     .map(({widenedColumnsAssembly}) => widenedColumnsAssembly.document(environment));
 

@@ -1,4 +1,4 @@
-import {Exchange} from '@components/market';
+import {FeedSettings} from '@components/market';
 import stillCss from '../../still-table.css?frame';
 import partCss from '../../../StillTablePart.css?frame';
 import stillHtml from './still-table.html?raw';
@@ -13,7 +13,7 @@ const sheets: readonly Sheet[] = [
 
 export const stillFrame = {
   sheets,
-  document: (environment: Exchange): string =>
+  document: (environment: FeedSettings): string =>
     frameScaffold.document({
       title: stillTableFrame.title,
       sheets,

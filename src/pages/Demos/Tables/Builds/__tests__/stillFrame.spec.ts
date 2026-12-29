@@ -16,10 +16,10 @@ const aWindowOfItsOwn = (): Window => {
   return maybe(frame.contentWindow).orElse(window);
 };
 
-const stand = (exchange = environment): Window => {
+const stand = (feedSettings = environment): Window => {
   document.body.innerHTML = stillHtml;
   const framed = aWindowOfItsOwn();
-  framedFill.into(document, framed, exchange);
+  framedFill.into(document, framed, feedSettings);
   return framed;
 };
 

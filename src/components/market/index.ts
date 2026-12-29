@@ -1,4 +1,4 @@
-export type {Exchange} from './exchange';
+export type {FeedSettings} from './exchange';
 export {exchange} from './exchange';
 export {marketActions} from './marketActions';
 export {marketReads} from './marketReads';

@@ -3,13 +3,13 @@ import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {trouble} from '@transport';
 import {unions} from '@components/unions';
-import {Exchange, exchange, FeedTrouble} from '../exchange';
+import {FeedSettings, exchange, FeedTrouble} from '../exchange';
 import {marketActions} from '../marketActions';
 import {MarketStore, marketStore} from '../marketStore';
 import type {Paints} from '../paints';
 
 export type TradingNeeds = {
-  readonly exchange: Exchange;
+  readonly feed: FeedSettings;
   readonly paints: Paints;
   readonly onTrouble: (sentence: string) => void;
 };
@@ -23,7 +23,7 @@ const said = (feedTrouble: FeedTrouble): string => unions.caseOf(feedTrouble, {
 
 export const useExchange = (needs: TradingNeeds): MarketStore => {
   const [store] = useState(() =>
-    marketStore(exchange(needs.exchange, needs.paints, feedTrouble => needs.onTrouble(said(feedTrouble)))));
+    marketStore(exchange(needs.feed, needs.paints, feedTrouble => needs.onTrouble(said(feedTrouble)))));
 
   // a trade that arrives while React takes the page over makes it start that draw again
   const hydrated = useHydrated();
