@@ -21,7 +21,7 @@ import countsPath from '@components/market/counts.ts?path';
 import recentTradesPath from '@components/market/recentTrades.ts?path';
 import liveTradesPath from '@components/market/liveTrades.ts?path';
 import tradingSource from '@components/market/Trading/Trading.tsx?sample';
-import useExchangePath from '@components/market/Trading/useExchange.ts?path';
+import useExchangeSource from '@components/market/Trading/useExchange.ts?sample';
 import marketContextPath from '@components/market/Trading/marketContext.ts?path';
 import marketReadPath from '@components/market/Trading/useMarketRead.ts?path';
 import marketRefusalPath from './Builds/marketRefusal.ts?path';
@@ -195,12 +195,17 @@ const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     {storePieces}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(tradingSource, 'export const Trading')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={[
+        ...carve.unit(useExchangeSource, 'export type TradingNeeds ='), lines.blank,
+        ...carve.unit(tradingSource, 'type TradingProps ='), lines.blank,
+        ...carve.unit(tradingSource, 'export const Trading:')
+      ]}/></code></pre>
       <PieceNote when="Runs when the page arrives, and again each time the state changes.">How React follows the
         store. <code className="monospaced">Trading</code> is a <Term word="provider">provider</Term>. It gets the store
         from <code className="monospaced">useExchange</code>, a <Term word="hook">hook</Term> that builds it once, with
-        the exchange as its middleware. The page hands both of them <code className="monospaced">needs</code>: the
-        addresses of the live feed and of the past trades, the product to follow, the browser’s calls for the next
+        the exchange as its middleware. The page hands <code className="monospaced">Trading</code> its <code
+        className="monospaced">needs</code>, and <code className="monospaced">Trading</code> hands them on to the hook:
+        the addresses of the live feed and of the past trades, the product to follow, the browser’s calls for the next
         paint, and a function that tells the reader about trouble. The hook asks for the feed once React has
         taken over the page that was built ahead of time. A trade that arrived any sooner would make React
         start that first draw again. <code
@@ -271,7 +276,7 @@ const workingCode: Record<World, readonly string[]> = {
   react: [inItsWorldPath, tradesHeldByTheStorePath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
     ...tradePathCode, tradesHeldSaidPath,
     directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveMarketPath, tradingSource.path,
-    useExchangePath, marketContextPath, liveSnapshotSource.path, marketReadPath,
+    useExchangeSource.path, marketContextPath, liveSnapshotSource.path, marketReadPath,
     stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
     tradePathCssPath, surfaceCss.path],
   vanilla: [inItsWorldPath, tradesHeldByTheFramePath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
