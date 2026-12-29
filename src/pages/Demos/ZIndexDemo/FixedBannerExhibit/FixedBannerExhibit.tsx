@@ -92,20 +92,13 @@ const told: Record<Step, Told> = {
 
 const fourTexts = ['first', 'second', 'third', 'fourth'];
 
-const PinnedBanner: FC = () => <p className="banner words-and-button wrapping-row plan-mint hairline-outline rounded-corners caption">
-  <span>Banner · 9999</span>
-  <DemoButton type="button" aria-label="Dismiss the banner" className="little-button button badged-pressable attentive">×</DemoButton>
-</p>;
-
-const HelpButton: FC = () =>
-  <DemoButton type="button"
-    className="help button inverse-filled rounded-corners caption attentive reachable badge-before alarm-badge-before">
-    Help · 10000
-  </DemoButton>;
-
 export const FixedBannerExhibit: FC = () => {
   const {step, numberedSteps, choose: chooseStep} = useExhibitStep('demos-banner', steps, 'written-in-a-card');
   const {story, whereWeMeetIt, verdict, comparedWith, tabOrder, markup, rules} = told[step];
+  const pinnedBanner = <p className="banner words-and-button wrapping-row plan-mint hairline-outline rounded-corners caption">
+    <span>Banner · 9999</span>
+    <DemoButton type="button" aria-label="Dismiss the banner" className="little-button button badged-pressable attentive">×</DemoButton>
+  </p>;
 
   return <Exhibit name="A fixed banner, in a card and on the page">
     <figure className="banner-at-the-edge code-beside-window field">
@@ -130,7 +123,7 @@ export const FixedBannerExhibit: FC = () => {
               <p className="paragraph">Card one</p>
               <DemoButton type="button" className="little-button button badged-pressable attentive">Raise a
                 banner</DemoButton>
-              {step === 'written-in-a-card' && <PinnedBanner/>}
+              {step === 'written-in-a-card' && pinnedBanner}
             </section>
             <p className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>
             <section className="two little-card words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
@@ -139,8 +132,11 @@ export const FixedBannerExhibit: FC = () => {
             </section>
             {fourTexts.map(text =>
               <p key={text} className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>)}
-            {step !== 'written-in-a-card' && <PinnedBanner/>}
-            {step === 'a-bigger-number-arrives' && <HelpButton/>}
+            {step !== 'written-in-a-card' && pinnedBanner}
+            {step === 'a-bigger-number-arrives' && <DemoButton type="button"
+              className="help button inverse-filled rounded-corners caption attentive reachable badge-before alarm-badge-before">
+              Help · 10000
+            </DemoButton>}
           </section>
         </section>
       </section>
