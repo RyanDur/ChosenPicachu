@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {DragSortIntroduction} from './Introduction';
 import {DraggableItemPart} from './DraggableItemPart';
 import {dragSortBook} from './dragSortBook';
-import {draggableItemHeadingId} from './draggableItemHeading';
+import {draggableItemHeadingId} from './draggableItemHeadingId';
 import {ThePart} from '../thePart';
 import {PartSection} from '../PartSection';
 import {PartFoot} from '../PartFoot';
