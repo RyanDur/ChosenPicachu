@@ -14,20 +14,20 @@ const linkInProse = (part: HTMLElement, name: string): HTMLElement => {
   return found[0];
 };
 
-const runWith = (part: HTMLElement, holds: (run: HTMLElement) => boolean, what: string): HTMLElement => {
+const passageWith = (part: HTMLElement, holds: (passage: HTMLElement) => boolean, what: string): HTMLElement => {
   const holding = within(part).getAllByRole('listitem').filter(holds);
-  const innermost = holding.filter(run => not(holding.some(other => other !== run && run.contains(other))));
+  const innermost = holding.filter(passage => not(holding.some(other => other !== passage && passage.contains(other))));
   if (not(innermost.length)) {
-    throw new Error(`no run ${what}`);
+    throw new Error(`no passage ${what}`);
   }
   if (innermost.length > 1) {
-    throw new Error(`${innermost.length} runs ${what}`);
+    throw new Error(`${innermost.length} passages ${what}`);
   }
   return innermost[0];
 };
 
-const runTelling = (part: HTMLElement, words: RegExp): HTMLElement =>
-  runWith(part, run => is(within(run).queryByText(words)), `tells ${words}`);
+const passageTelling = (part: HTMLElement, words: RegExp): HTMLElement =>
+  passageWith(part, passage => is(within(passage).queryByText(words)), `tells ${words}`);
 
 const openerOf = (part: HTMLElement): HTMLElement => {
   const title = within(part).getByRole('heading', {level: 2});
@@ -43,24 +43,24 @@ const drawingsIn = (part: HTMLElement): HTMLElement[] =>
   within(part).getAllByRole('figure')
     .filter(figure => not(within(figure).queryByRole('code')) && not(within(figure).queryAllByTitle(/./).length));
 
-const sampleFiguresIn = (run: HTMLElement): HTMLElement[] => {
-  const figures = within(run).queryAllByRole('figure');
+const sampleFiguresIn = (passage: HTMLElement): HTMLElement[] => {
+  const figures = within(passage).queryAllByRole('figure');
   return figures.filter(figure => not(figures.some(other => other !== figure && figure.contains(other))));
 };
 
-const samplesIn = (run: HTMLElement): HTMLElement[] =>
-  sampleFiguresIn(run).flatMap(figure => within(figure).queryAllByRole('code'));
+const samplesIn = (passage: HTMLElement): HTMLElement[] =>
+  sampleFiguresIn(passage).flatMap(figure => within(figure).queryAllByRole('code'));
 
 const sampleBeside = (part: HTMLElement, words: RegExp): HTMLElement => {
-  const samples = samplesIn(runTelling(part, words));
+  const samples = samplesIn(passageTelling(part, words));
   if (samples.length !== 1) {
     throw new Error(`${samples.length} samples beside ${words}`);
   }
   return samples[0];
 };
 
-const sourcesIn = (run: HTMLElement): string[] =>
-  sampleFiguresIn(run).flatMap(figure => within(figure).queryAllByRole('link', {name: /on GitHub$/}))
+const sourcesIn = (passage: HTMLElement): string[] =>
+  sampleFiguresIn(passage).flatMap(figure => within(figure).queryAllByRole('link', {name: /on GitHub$/}))
     .map(link => link.textContent);
 
 export const explanation = {
@@ -72,11 +72,11 @@ export const explanation = {
   foldsIn: (holder: HTMLElement): HTMLElement[] => within(holder).getAllByRole('group'),
   foldLabelsIn: (holder: HTMLElement): string[] => within(holder).getAllByRole('group')
     .map(fold => within(fold).getAllByText(/\S/)[0].textContent),
-  runsIn: (holder: HTMLElement): HTMLElement[] => within(holder).getAllByRole('listitem'),
+  passagesIn: (holder: HTMLElement): HTMLElement[] => within(holder).getAllByRole('listitem'),
   samplesIn,
   linkNamed: (part: HTMLElement, name: string | RegExp): HTMLElement => within(part).getByRole('link', {name}),
   followBeside: async (part: HTMLElement, words: RegExp, name: string): Promise<void> =>
-    userEvent.click(within(runTelling(part, words)).getByRole('link', {name})),
+    userEvent.click(within(passageTelling(part, words)).getByRole('link', {name})),
   buttonIfAny: (part: HTMLElement, name: RegExp): HTMLElement | null => within(part).queryByRole('button', {name}),
   firstFigureIn: (part: HTMLElement): HTMLElement => within(part).getAllByRole('figure')[0],
   linkInProse,
@@ -89,13 +89,13 @@ export const explanation = {
     titles.map(title => within(part).getByRole('figure', {name: new RegExp(`^${title}\\.`)})),
   saying: (part: HTMLElement, words: string | RegExp): HTMLElement => within(part).getByText(words),
   opener: openerOf,
-  sourcesBeside: (part: HTMLElement, words: RegExp): string[] => sourcesIn(runTelling(part, words)),
+  sourcesBeside: (part: HTMLElement, words: RegExp): string[] => sourcesIn(passageTelling(part, words)),
   sampleFilesBeside: (part: HTMLElement, words: RegExp): string[][] =>
-    sampleFiguresIn(runTelling(part, words)).map(figure =>
+    sampleFiguresIn(passageTelling(part, words)).map(figure =>
       within(figure).getAllByRole('link').map(link => link.textContent ?? '')),
-  linksBeside: (part: HTMLElement, words: RegExp): (string | null)[][] => within(runTelling(part, words)).getAllByRole('link')
+  linksBeside: (part: HTMLElement, words: RegExp): (string | null)[][] => within(passageTelling(part, words)).getAllByRole('link')
     .map(link => [link.textContent, link.getAttribute('href')]),
-  runTelling,
+  passageTelling,
   codeBeside: sampleBeside,
   drawingsIn
 };

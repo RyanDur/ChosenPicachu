@@ -25,41 +25,41 @@ import {PopoverFeaturesIntroduction} from './PopoverFeaturesIntroduction';
 
 type PartWriting = {
   readonly introduction: ReactNode;
-  readonly exhibitAndRuns: ReactNode;
+  readonly exhibitAndPassages: ReactNode;
 };
 
 const partWritings: Record<ZIndexPart, PartWriting> = {
   'why-third-is-on-top': {
     introduction: <PaintOrderIntroduction/>,
-    exhibitAndRuns: <PaintOrderPart/>
+    exhibitAndPassages: <PaintOrderPart/>
   },
   'how-position-places-a-box': {
     introduction: <PositionIntroduction/>,
-    exhibitAndRuns: <PositionExhibit/>
+    exhibitAndPassages: <PositionExhibit/>
   },
   'why-9999-still-loses': {
     introduction: <NestedContextIntroduction/>,
-    exhibitAndRuns: <NestedContextExhibit/>
+    exhibitAndPassages: <NestedContextExhibit/>
   },
   'what-else-forms-a-stacking-context': {
     introduction: <ContextTriggersIntroduction/>,
-    exhibitAndRuns: <ContextTriggersPart/>
+    exhibitAndPassages: <ContextTriggersPart/>
   },
   'why-the-popover-wins': {
     introduction: <TopLayerIntroduction/>,
-    exhibitAndRuns: <TopLayerPart/>
+    exhibitAndPassages: <TopLayerPart/>
   },
   'a-modal-with-the-dialog-element': {
     introduction: <ModalDialogIntroduction/>,
-    exhibitAndRuns: <ModalDialogExhibit/>
+    exhibitAndPassages: <ModalDialogExhibit/>
   },
   'why-a-fixed-banner-still-loses': {
     introduction: <FixedBannerIntroduction/>,
-    exhibitAndRuns: <FixedBannerPart/>
+    exhibitAndPassages: <FixedBannerPart/>
   },
   'lets-build-this-feature': {
     introduction: <PopoverFeaturesIntroduction/>,
-    exhibitAndRuns: <PopoverFeaturesPart/>
+    exhibitAndPassages: <PopoverFeaturesPart/>
   }
 };
 
@@ -76,7 +76,7 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
     <PartSection>
       <PartBody>
         <PartOpening>{partWritings[part].introduction}</PartOpening>
-        <section className={classes.of('part-demo', partLook[part])}>{partWritings[part].exhibitAndRuns}</section>
+        <section className={classes.of('part-demo', partLook[part])}>{partWritings[part].exhibitAndPassages}</section>
         <PartFoot/>
       </PartBody>
     </PartSection>

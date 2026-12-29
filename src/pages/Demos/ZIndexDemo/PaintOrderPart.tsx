@@ -10,12 +10,12 @@ import {PaintOrderDiagram} from './PaintOrderDiagram';
 import exhibitSource from './PaintOrderExhibit/PaintOrderExhibit.tsx?sample';
 import exhibitCss from './PaintOrderExhibit/PaintOrderExhibit.css?sample';
 import timingCss from '../../../styles/timing.css?sample';
-import '../Runs.css';
+import '../Passages.css';
 
 export const PaintOrderPart: FC = () => <>
   <PaintOrderExhibit/>
-  <ol className="runs raised-card padded">
-    <li className="run">
+  <ol className="passages raised-card padded">
+    <li className="passage">
       <p className="paragraph">The pile is a list of three cards, First, Second and Third, in that order in the
         code. Every card is positioned: its position is set to something other than static, the default, so it
         can be placed by offsets and can overlap another box. Each card is relative, and while the pile is
@@ -38,7 +38,7 @@ export const PaintOrderPart: FC = () => <>
       ]}/>
       <PaintOrderDiagram/>
     </li>
-    <li className="run">
+    <li className="passage">
       <p className="paragraph">Choose a card with the pills above the pile, and the page adds the class raised to
         it. <ClassGloss/> A rule is a selector, which names the elements it applies to, and the properties it sets. The
         style sheet gives raised a z-index of 1. A positioned card with a z-index of 1 is painted after every card left

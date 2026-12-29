@@ -31,7 +31,7 @@ import placementCss from '../../../styles/placement.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
 import timingCss from '../../../styles/timing.css?sample';
 import {AccordionBuild} from './accordionBuild';
-import '../Runs.css';
+import '../Passages.css';
 import './PartDepth.css';
 
 const foldOf = (input: 'checkbox' | 'radio', typed: string): Line[] => [
@@ -76,12 +76,12 @@ export const RememberedFoldPart: FC = () => {
       <KnownHeight className={foldMotion} folds={dealtFolds.known[foldType]}/>
       <p className="paragraph"><strong className="bold">No script:</strong> HTML and CSS alone.</p>
     </Exhibit>
-    <ol className="runs raised-card padded">
-      <li className="run">
+    <ol className="passages raised-card padded">
+      <li className="passage">
         <p className="paragraph">This build is a disclosure: a bar you press to show the text under it.
           Everything below is HTML and CSS: what the elements hold, and what a selector can match.</p>
       </li>
-      <li className="run">
+      <li className="passage">
         {foldType === 'inclusive'
           ? <p className="paragraph">To open and close a fold, something has to remember which way it is.
             A <MdnLink path="Web/HTML/Element/input/checkbox">checkbox</MdnLink> remembers: it is either
@@ -104,7 +104,7 @@ export const RememberedFoldPart: FC = () => {
             two radios share one.</p>}
         <Snippet label="HTML" lines={plainFolds[foldType]} saysWritten/>
       </li>
-      <li className="run">
+      <li className="passage">
         <p className="paragraph">Now a rule has to match on whether the {input} is checked. A class is a name an
           element wears so a rule can pick it out. <MdnLink path="Web/CSS/:checked">:checked</MdnLink> is a
           pseudo-class, a selector that picks an element by its state: here, a checked {input}. The ~ is
@@ -116,7 +116,7 @@ export const RememberedFoldPart: FC = () => {
         <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle:not(:checked) ~ .info {'))}/>
         <SiblingSelectorDiagram/>
       </li>
-      <li className="run">
+      <li className="passage">
         <p className="paragraph">A transition is CSS moving a property from its old value to its new one over a set
           time. It can move a height to a number but not to auto, the height the text needs, so the height a fold slides
           to has to be a number, and the simplest is one known ahead of time. Here every panel is the same height, so
@@ -127,8 +127,8 @@ export const RememberedFoldPart: FC = () => {
       <li className="part-depth">
         <details aria-labelledby="known-depth">
           <summary id="known-depth" className="fold-bar bold">How the known height works</summary>
-          <ol className="runs">
-            <li className="run">
+          <ol className="passages">
+            <li className="passage">
               <p className="paragraph">The fold is the three parts from the runs above: the {input}, its label and
                 the text. The sample beside this run is the same fold
                 in <PartTermLink part="why-the-popover-wins">React</PartTermLink>, the library
@@ -137,7 +137,7 @@ export const RememberedFoldPart: FC = () => {
                 as <code className="monospaced">htmlFor</code>.</p>
               <Snippet label="TS" lines={sample}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">You want the reader to see a bar, not a {input}, so you hide the {input}.
                 Position absolute takes it out of the page’s flow, so it leaves no gap. A vw is a
                 hundredth of the window’s width, so a right offset of 1000vw puts the {input} ten
@@ -150,7 +150,7 @@ export const RememberedFoldPart: FC = () => {
               <Snippet label="CSS" lines={carve.unit(placementCss, '.off-screen {')}/>
               <OffScreenInputDiagram/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">The bar wears the dark look the built accordions on this tab wear, so I keep that
                 look out of the bar’s own style sheet. It comes from shared classes, and the bar wears them: the classes
                 sit in the element’s class attribute, so their rules apply. <code
@@ -171,7 +171,7 @@ export const RememberedFoldPart: FC = () => {
                   '&:active {', '/* …its focus and hover rules */')
               ]}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">Each bar shows an arrow that points right while its fold is closed and down
                 while it is open. The label is a flex row, which lays its children side by side: the name at one
                 end, the arrow at the other. The arrow is an empty box drawn after the label’s words, with only its
@@ -197,7 +197,7 @@ export const RememberedFoldPart: FC = () => {
               <Snippet label="CSS" lines={carve.unit(surfaceCss, '.corner-after::after {')}/>
               <ChevronDiagram/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">A keyboard user needs to see which bar they are on. Here the {input} has the
                 focus, but the label is what the reader sees, so the label
                 wears <code className="monospaced">prior-approached</code>, a shared class that reads an earlier
@@ -213,7 +213,7 @@ export const RememberedFoldPart: FC = () => {
               ]}/>
               <FocusRingDiagram/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">You want the text to slide open, not appear at once. Each fold’s panel is ten
                 lines tall: the lh unit is the height of one line, so the panel grows with the text size. Closed, the
                 panel’s height is 0 and overflow hidden hides the text.
@@ -233,7 +233,7 @@ export const RememberedFoldPart: FC = () => {
                 }[foldMotion]
               ]}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">Inside it, a section of the same height holds the paragraph and scrolls what
                 does not fit.
               {{
@@ -254,7 +254,7 @@ export const RememberedFoldPart: FC = () => {
                 }[foldMotion]
               ]}/>
             </li>
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">The section has a tabindex of 0, so a keyboard can reach it and scroll it,
                 and wears <code className="monospaced">focus-ringed</code>, so a keyboard user sees when they have
                 reached it. Its bar names it through aria-labelledby, so a screen reader says which fold it is
@@ -269,19 +269,19 @@ export const RememberedFoldPart: FC = () => {
               {foldMotion !== 'static' &&
                 <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(oldWayMotionCss, '& .info {\n      transition: height'))}/>}
             </li>
-            {foldType === 'exclusive' && <li className="run">
+            {foldType === 'exclusive' && <li className="passage">
               <p className="paragraph">Every radio in the build has the name group, so checking a fold unchecks the
                 last one, and the rule that collapses unchecked text closes it. The arrow keys move the
                 choice within a group, so a keyboard opens each fold it passes.</p>
               <RadioGroupDiagram/>
             </li>}
-            {foldType === 'exclusive' && <li className="run">
+            {foldType === 'exclusive' && <li className="passage">
               <p className="paragraph">A checked radio stays checked when you press it again, so a fold cannot close
                 itself. So the list starts with a Close radio, checked at first, and choosing it unchecks
                 whichever fold was open.</p>
               <Snippet label="HTML" lines={lines.fromTheExhibit(carve.between(exclusiveAccordionSource, '<li className="fold close">', '</li>'))}/>
             </li>}
-            {foldType === 'exclusive' && <li className="run">
+            {foldType === 'exclusive' && <li className="passage">
               <p className="paragraph">The Close bar is shorter than the others and has no text beneath it, so it
                 gets its own rule. The bar is a flex row that stretches its label to the bar’s height,
                 and <code className="monospaced">width: 100%</code> gives the label the bar’s width, so a press
@@ -292,7 +292,7 @@ export const RememberedFoldPart: FC = () => {
                 press the same way.</p>
               <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '&.close {'))}/>
             </li>}
-            <li className="run">
+            <li className="passage">
               <p className="paragraph">A screen reader announces each fold as what its markup says it is:
                 {foldType === 'inclusive' ? ' a checkbox, checked or not checked.' : ' a radio, one of six.'}</p>
             </li>

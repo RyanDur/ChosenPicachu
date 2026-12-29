@@ -315,7 +315,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={theSketchsPage}/>);
 
-      const lines = explanation.runsIn(await explanation.part(settled));
+      const lines = explanation.passagesIn(await explanation.part(settled));
 
       expect(lines.map(line => line.textContent)).toEqual([
         'Which measures: trades, buys, sells, volume, vwap and change.',
@@ -328,7 +328,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the sketch’s page should close on the questions going back to the people asking for the feature', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
-    expect(await tablesTab.lastRunIn(theSketch)).toMatch(/^These are questions for the people asking for the feature\./);
+    expect(await tablesTab.lastWordsIn(theSketch)).toMatch(/^These are questions for the people asking for the feature\./);
   });
 
   test('the sketch should leave every number’s cell empty', async () => {
@@ -349,7 +349,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={theSketchsPage}/>);
 
-      const [firstQuestion] = explanation.runsIn(await explanation.part(unanswered));
+      const [firstQuestion] = explanation.passagesIn(await explanation.part(unanswered));
 
       expect(headingsOver.nearest(firstQuestion)).toBe(unanswered);
     });

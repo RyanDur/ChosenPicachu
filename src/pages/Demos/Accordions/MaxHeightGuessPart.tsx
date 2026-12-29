@@ -3,11 +3,11 @@ import {lines, Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
 import {MaxHeightDiagram} from './diagrams';
 import {RememberedFoldLink} from './RememberedFoldLink';
-import '../Runs.css';
+import '../Passages.css';
 
 export const MaxHeightGuessPart: FC = () => <>
-  <ol className="runs raised-card padded">
-    <li className="run">
+  <ol className="passages raised-card padded">
+    <li className="passage">
       <p className="paragraph">When the height isn’t known ahead of time, most of us slid a fold open with a
         guess. A <RememberedFoldLink>transition</RememberedFoldLink> moves a property over a set time, but it
         can’t move a height to auto, the height the text needs, so we moved the

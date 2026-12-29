@@ -69,7 +69,7 @@ describe('how a sliding fold moves, on its own page', () => {
     expect(explanation.linkNamed(part, 'transition')).toHaveAttribute('href', demosAt('accordions/a-box-remembers-the-fold', build));
   });
 
-  test('should show the reset’s reduced-motion rules beside the run that tells them', async () => {
+  test('should show the reset’s reduced-motion rules beside the passage that tells them', async () => {
     render(<TestApp at={demosAt(slidingFold)}/>);
 
     const part = await explanation.part(title);
