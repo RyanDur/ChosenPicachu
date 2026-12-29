@@ -5,7 +5,7 @@ import {
 import {vanillaFrame} from '../../frame/__test_support';
 import arrangedColumnsHtml from '../ArrangedColumnsTable/vanilla/arranged-columns-table.html?raw';
 import {arrangedColumnsBoot} from '../ArrangedColumnsTable/vanilla/boot';
-import {columnsMovedMessage} from '../../columnsMovedMessage';
+import {columnsMovedMessage} from '../../columnOrder';
 import {toldByTheTable} from '../../toldByTheTable';
 
 describe('the arranged columns frame', () => {
