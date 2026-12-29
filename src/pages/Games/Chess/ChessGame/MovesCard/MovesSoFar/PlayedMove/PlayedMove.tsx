@@ -1,7 +1,7 @@
 import {ButtonHTMLAttributes, FC, PropsWithChildren} from 'react';
 import {is, maybe} from '@ryandur/sand';
 import {classes, useShownOnApproach} from '@components';
-import {useChessGame} from '../../../../Context';
+import {useChessGame} from '../../../../game';
 import './PlayedMove.css';
 
 type Props = Pick<ButtonHTMLAttributes<HTMLButtonElement>,

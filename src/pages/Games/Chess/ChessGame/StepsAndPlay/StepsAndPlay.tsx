@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
-import {useChessGame} from '../../Context';
+import {useChessGame} from '../../game';
 import './StepsAndPlay.css';
 
 type Arrow = {

@@ -3,7 +3,7 @@ import {has, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {unions} from '@components/unions';
 import {Clock, TimeLeft, timeLeftWritten} from '../../clock';
-import {gameClock, useChessGame} from '../../Context';
+import {gameClock, useChessGame} from '../../game';
 import {gameSetUp} from '../../gameSetUp';
 import {Side} from '../../model';
 

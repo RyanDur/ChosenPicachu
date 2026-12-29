@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
 import {game} from '../../model';
-import {useChessGame} from '../../Context';
+import {useChessGame} from '../../game';
 import {gameSetUp} from '../../gameSetUp';
 import {useMovesCard} from '../../useMovesCard';
 import './ChessNote.css';
