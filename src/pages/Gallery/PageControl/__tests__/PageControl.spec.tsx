@@ -313,8 +313,8 @@ describe('The page controls', () => {
 
   test('the focus stays where the reader moved it when the museum\'s answer moves the page sent', async () => {
     heldAICAllArtResponse(aicArtResponse);
-    const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 99999});
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+    const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: aicArtResponse.pagination.limit, page: 99999});
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-size=${aicArtResponse.pagination.limit}`}/>);
     await artGallery.loadingSignAppears();
     await pageControl.typePage('99999');
     await pageControl.sendWithEnter();

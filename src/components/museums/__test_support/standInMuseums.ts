@@ -1,8 +1,7 @@
 import {http, HttpResponse} from 'msw';
-import {has, not} from '@ryandur/sand';
+import {has, maybe, not} from '@ryandur/sand';
 import {server} from '@__test_support/server';
 import {AICAllArtResponse, AICArtResponse, AICSearchResponse} from '@components/museums/aic/aicSchema';
-import {worksOnAPage} from './fixtures';
 import {environment} from '@transport';
 import {HarvardAllArtResponse} from '@components/museums/harvard/harvardSchema';
 import {VAMAllArtResponse} from '@components/museums/vam/vamSchema';
@@ -24,31 +23,24 @@ const holding = (): {held: Promise<void>; release: () => void} => {
   return {held, release};
 };
 
-type AllArt = {
-  limit: number;
-  page: number;
-  search?: string;
-};
+type AllArt = {search?: string} & ({limit: number; page: number} | {limit?: never; page: 1});
 
-const allArtParams = (options: AllArt) => ({
+const sizeAsked = (name: string, limit?: number): Record<string, string> =>
+  has(limit) ? {[name]: String(limit)} : {};
+
+const allArtParams = (options: AllArt): Record<string, string> => ({
   'query[exists][field]': 'image_id',
   fields: aicFields,
   page: String(options.page),
-  limit: String(options.limit),
+  ...sizeAsked('limit', options.limit),
   ...(has(options.search) ? {q: options.search} : {})
 });
 
-export const setupAICAllArtResponse = (response: AICAllArtResponse, options: AllArt = {
-  limit: worksOnAPage,
-  page: 1
-}) =>
+export const setupAICAllArtResponse = (response: AICAllArtResponse, options: AllArt = {page: 1}) =>
   server.use(http.get(`${environment.aicDomain}/search`, ({request}) =>
     paramsMatch(request, allArtParams(options)) ? HttpResponse.json(response) : undefined));
 
-export const heldAICAllArtResponse = (response: AICAllArtResponse, options: AllArt = {
-  limit: worksOnAPage,
-  page: 1
-}): () => void => {
+export const heldAICAllArtResponse = (response: AICAllArtResponse, options: AllArt = {page: 1}): () => void => {
   const {held, release} = holding();
   server.use(http.get(`${environment.aicDomain}/search`, async ({request}) => {
     if (not(paramsMatch(request, allArtParams(options)))) return undefined;
@@ -81,12 +73,12 @@ export const heldAICSuggestions = (word: string, response: AICSearchResponse): H
   return {arrives: release, served};
 };
 
-export const setupHarvardAllArtResponse = (response: HarvardAllArtResponse, limit = worksOnAPage) =>
+export const setupHarvardAllArtResponse = (response: HarvardAllArtResponse, limit?: number) =>
   server.use(http.get(environment.harvardDomain, ({request}) =>
     paramsMatch(request, {
       q: 'imagepermissionlevel:0 AND _exists_:primaryimageurl',
       page: '1',
-      size: String(limit),
+      ...sizeAsked('size', limit),
       fields: harvardFields,
       apikey: environment.harvardAPIKey
     }) ? HttpResponse.json(response) : undefined));
@@ -133,24 +125,24 @@ export const heldVAMPictures = (): () => void => {
 
 export const setupClevelandAllArtResponse = (
   response: ClevelandAllArtResponse,
-  {limit, page, search}: AllArt = {limit: worksOnAPage, page: 1}
+  {limit, page, search}: AllArt = {page: 1}
 ) =>
   server.use(http.get(`${environment.clevelandDomain}/`, ({request}) =>
     paramsMatch(request, {
-      skip: String((page - 1) * limit),
-      limit: String(limit),
+      skip: String(maybe(limit).map(size => (page - 1) * size).orElse(0)),
+      ...sizeAsked('limit', limit),
       has_image: '1',
       ...(has(search) ? {q: search} : {})
     }) ? HttpResponse.json(response) : undefined));
 
 export const setupVAMAllArtResponse = (
   response: VAMAllArtResponse,
-  {limit, page, search}: AllArt = {limit: worksOnAPage, page: 1}
+  {limit, page, search}: AllArt = {page: 1}
 ) =>
   server.use(http.get(`${environment.vamDomain}/objects/search`, ({request}) =>
     paramsMatch(request, {
       page: String(page),
-      page_size: String(limit),
+      ...sizeAsked('page_size', limit),
       images_exist: 'true',
       ...(has(search) ? {q: search} : {})
     }) ? HttpResponse.json(response) : undefined));
@@ -165,11 +157,11 @@ export const setupVAMOptionsResponse = (
 
 export const heldVAMAllArtResponse = (
   response: VAMAllArtResponse,
-  {limit, page}: AllArt = {limit: worksOnAPage, page: 1}
+  {limit, page}: AllArt = {page: 1}
 ): () => void => {
   const {held, release} = holding();
   server.use(http.get(`${environment.vamDomain}/objects/search`, async ({request}) => {
-    if (not(paramsMatch(request, {page: String(page), page_size: String(limit), images_exist: 'true'}))) return undefined;
+    if (not(paramsMatch(request, {page: String(page), ...sizeAsked('page_size', limit), images_exist: 'true'}))) return undefined;
     await held;
     return HttpResponse.json(response);
   }));
