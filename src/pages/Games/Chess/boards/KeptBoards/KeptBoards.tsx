@@ -9,7 +9,7 @@ import {removals, useRemoval} from '../removal';
 import {AnonymousBoards} from './AnonymousBoards';
 import {OwnBoards} from './OwnBoards';
 import {chessPlaces, useBoardAsked} from '../../chessAddress';
-import {usePlaceForTheFocus} from '../../usePlaceForTheFocus';
+import {usePlaceForTheFocus} from '../../keyboardFocus';
 import {notKeptSaid} from './notKeptSaid';
 import {useUnopenedGame} from './useUnopenedGame';
 import {UnopenedGameNote} from './UnopenedGameNote';

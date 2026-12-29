@@ -7,7 +7,7 @@ import {AccountMenu} from './AccountMenu';
 import {LeavingProvider} from '../leaving';
 import {SignInDialog} from './SignInDialog';
 import {signInDialogId} from '../signInDialogId';
-import {useHeldFocus} from '../../useHeldFocus';
+import {useHeldFocus} from '../../keyboardFocus';
 import './PlayerSeat.css';
 
 export const PlayerSeat: FC = () => {

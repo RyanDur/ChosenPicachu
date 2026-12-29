@@ -1,7 +1,7 @@
 import {FC, SubmitEvent, useId} from 'react';
 import {useChessGame} from '../../game';
 import {useChatDraft} from '../../game/followedGame';
-import {useFocusHandedOn} from '../../useFocusHandedOn';
+import {useFocusHandedOn} from '../../keyboardFocus';
 
 // Lichess turns a longer line away (Line.textMaxSize, lichess-org/lila)
 const longestLine = 140;
