@@ -32,7 +32,7 @@ export {dialReading} from './dialReading';
 export {pillSwitch} from './pills';
 export {pillsAFingerCannotChoose} from './pillsAFingerCannotChoose';
 export {sortableList} from './sortableList';
-export {threeItemsWindow} from './threeItemsWindow';
+export {threeItemsFigure} from './threeItemsFigure';
 export {accordions, type Fold} from './accordions';
 export {paintOrderExhibit} from './paintOrderExhibit';
 export {pileExhibit, type Step} from './pileExhibit';

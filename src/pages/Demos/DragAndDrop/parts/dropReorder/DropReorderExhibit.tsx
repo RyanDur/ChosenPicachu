@@ -6,7 +6,7 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../../dragSortBook';
-import {ThreeItemsWindow} from '../ThreeItemsWindow';
+import {ThreeItemsFigure} from '../ThreeItemsFigure';
 import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {threeItems} from '../threeItems';
@@ -109,7 +109,7 @@ export const DropReorderExhibit: FC = () => {
         <PillGlider name="the-drop" choices={choices} chosen={drop} onChosen={choose}/>
       </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[drop]}>
-        <ThreeItemsContext><ThreeItemsWindow/></ThreeItemsContext>
+        <ThreeItemsContext><ThreeItemsFigure/></ThreeItemsContext>
       </ThreeItemsBehavior.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[drop]} saysWritten/>

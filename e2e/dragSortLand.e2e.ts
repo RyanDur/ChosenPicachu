@@ -1,10 +1,10 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {pillSwitch, threeItemsWindow} from './__test_support';
+import {pillSwitch, threeItemsFigure} from './__test_support';
 
 test('a list hears the drop and keeps its order while it accepts, and hears no drop once the reader has it refuse', async ({page}) => {
   await page.goto('demos/drag-and-drop/where-it-may-land/');
-  const list = threeItemsWindow(page, 'The list that takes a drop');
+  const list = threeItemsFigure(page, 'The list that takes a drop');
 
   await test.step('it accepts', async () => {
     await (await list.holdOver('A', 'C')).letGo();

@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
-import {ThreeItemsWindow} from '../ThreeItemsWindow';
+import {ThreeItemsFigure} from '../ThreeItemsFigure';
 import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {ReorderTiming, reorderTimingChoices, useReorderTiming} from '../reorderTiming';
@@ -168,7 +168,7 @@ export const ReorderAnimationExhibit: FC = () => {
           onChosen={choose}/>
       </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[timing][howItMoves]}><ThreeItemsContext>
-        <ThreeItemsWindow/>
+        <ThreeItemsFigure/>
         <Snippet label="CSS" lines={styles[howItMoves]}/>
         <Snippet label="TS" lines={scripts[timing][howItMoves]} saysWritten/>
         <WorkingCode paths={theCodeBehind}/>

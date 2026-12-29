@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ResultLine} from '@pages/Demos/Exhibit';
-import {ThreeItemsWindow} from '../ThreeItemsWindow';
+import {ThreeItemsFigure} from '../ThreeItemsFigure';
 import {ThreeItemsContext, useThreeItems} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -179,7 +179,7 @@ export const ReorderTimingExhibit: FC = () => {
         <PillGlider name="makes-room" choices={reorderTimingChoices} chosen={timing} onChosen={choose}/>
       </fieldset>
       <ThreeItemsBehavior.Provider value={behaviors[timing]}><ThreeItemsContext>
-        <ThreeItemsWindow/>
+        <ThreeItemsFigure/>
         <Snippet label="HTML" lines={threeItems.markupOpenedBy('<ol class="row">')}/>
         <Snippet label="CSS" lines={theRow}/>
         <Snippet label="TS" lines={scripts[timing]} saysWritten/>
