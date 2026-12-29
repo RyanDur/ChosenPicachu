@@ -235,7 +235,7 @@ const DrawnByHand: FC = () => {
   </section>;
 };
 
-const keyboardPart = dragSortBook.keyboardReorderPart.address;
+const keyboardReorderAddress = dragSortBook.keyboardReorderPart.address;
 
 const HandDrawnCharts: FC<PropsWithChildren> = ({children}) => {
   const {drawing, candles, pressure, pie} = useBuckets();
@@ -268,7 +268,8 @@ export const DrawTheChart: FC = () => {
       <p className="paragraph">This tab assumes what three earlier tabs teach.
         The <TabLink to={DemoTopics.accordions}>accordions tab</TabLink> defines a class.
         The <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink> explains a popover, a component and its state.
-        The <DemoLink to={keyboardPart}>drag sort tab</DemoLink> moves an item by its grip and by the arrow keys.</p>
+        The <DemoLink
+        to={keyboardReorderAddress}>drag sort tab</DemoLink> moves an item by its grip and by the arrow keys.</p>
       <p className="paragraph">A charting library is a good start when a design asks for a lot: many kinds of chart,
         zooming, tooltips, export. It also brings its own weight to the page, its own look, its own code that we take
         on trust, and its own updates to keep up with. When the design asks for a line, some bars and a circle, the

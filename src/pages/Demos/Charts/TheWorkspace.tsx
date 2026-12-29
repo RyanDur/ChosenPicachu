@@ -31,7 +31,7 @@ import './TheWorkspace.css';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
-const keyboardPart = dragSortBook.keyboardReorderPart.address;
+const keyboardReorderAddress = dragSortBook.keyboardReorderPart.address;
 
 const bucketsPart = chartsBook.groupTradesIntoBuckets;
 
@@ -64,7 +64,7 @@ export const TheWorkspace: FC = () => {
             chart in focus, unless it is the only one on the desk, and focus moves to the next chart, or to the one
             before it when there is no next. Each chart moves by its grip, as the items in
             the <TabLink to={DemoTopics.dragAndDrop}>Drag sort tab</TabLink> do. The arrow keys and the report a
-            screen reader hears are from <DemoLink to={keyboardPart}>its last part</DemoLink>.</p>
+            screen reader hears are from <DemoLink to={keyboardReorderAddress}>its last part</DemoLink>.</p>
           <p className="paragraph">What is new is where the page keeps the layout. A page has to keep
             its <PartTermLink part="why-the-popover-wins">state</PartTermLink> somewhere: here, which charts are on
             the desk and in what order. We keep it in the address, after a
