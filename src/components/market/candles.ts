@@ -50,10 +50,4 @@ const bucketTrades = (trades: readonly Trade[], bucketMilliseconds: number): rea
       : [...candles, openedBy(trade, bucketMilliseconds)];
   }, []);
 
-type Candles = {
-  bucketOpening: (tradedAt: number, bucketMilliseconds: number) => number;
-  mergeLive: (seed: readonly Candle[], streamed: readonly Candle[], period: Period) => readonly Candle[];
-  bucketTrades: (trades: readonly Trade[], bucketMilliseconds: number) => readonly Candle[];
-};
-
-export const candles: Candles = {bucketOpening, mergeLive, bucketTrades};
+export const candles = {bucketOpening, mergeLive, bucketTrades};
