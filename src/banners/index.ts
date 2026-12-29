@@ -1,4 +1,4 @@
-export {BannerProvider} from './BannerProvider';
+export {BannerNewsProvider} from './BannerNewsProvider';
 export {Banners} from './Banners';
 export {useBannerDispatch} from './useBannerDispatch';
 export {useBannerWhileShown} from './useBannerWhileShown';

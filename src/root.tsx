@@ -1,4 +1,4 @@
-import {BannerProvider, Banners} from '@banners';
+import {BannerNewsProvider, Banners} from '@banners';
 import {NavigationType, Outlet} from 'react-router';
 import {FC, PropsWithChildren} from 'react';
 import './index.css';
@@ -37,12 +37,12 @@ export const Layout: FC<PropsWithChildren> = ({children}) => {
 };
 
 export const ErrorBoundary: FC = () =>
-  <BannerProvider>
+  <BannerNewsProvider>
     <Header pageName="Closed site" listed={closedListings.site}/>
     <main className="app-main field">
       <PageError>{closedListings.site.description}</PageError>
     </main>
     <Banners/>
-  </BannerProvider>;
+  </BannerNewsProvider>;
 
 export const Root: FC = () => <PageRenaming><Frame><Outlet/></Frame></PageRenaming>;

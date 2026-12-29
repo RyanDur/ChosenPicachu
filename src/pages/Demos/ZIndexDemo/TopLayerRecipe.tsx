@@ -4,7 +4,7 @@ import {Story} from '../recipe/Story';
 import {PartLink} from './PartLink';
 import {PartTermLink} from './PartTermLink';
 import bannersSource from '@banners/Banners.tsx?sample';
-import providerSource from '@banners/BannerProvider.tsx?sample';
+import providerSource from '@banners/BannerNewsProvider.tsx?sample';
 import bannersCss from '@banners/Banners.css?sample';
 import placementCss from '../../../styles/placement.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
@@ -65,7 +65,7 @@ export const TopLayerRecipe: FC = () => <Story titleId="news-top-story"
       </StepWords>
       <StepCode>
         <Snippet label="TS" lines={[
-          ...carve.unit(providerSource, 'export const BannerProvider'), lines.blank,
+          ...carve.unit(providerSource, 'export const BannerNewsProvider'), lines.blank,
           ...carve.unit(bannersSource, 'const raisedOverThePage'), lines.blank,
           ...carve.between(bannersSource, 'return has(banners)', "className={classes.of('banners unfilled top center'")
         ]}/>

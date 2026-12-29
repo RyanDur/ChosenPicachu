@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
-import {BannerProvider, Banners} from '@banners';
+import {BannerNewsProvider, Banners} from '@banners';
 import {FeedbackDraftProvider} from '@feedback';
 import {PageNameProvider} from '@pageName';
 import {useArrivalDrawn} from '@navigation/arrival';
@@ -9,10 +9,10 @@ import {Rail} from './Rail';
 
 export const Frame: FC<PropsWithChildren<{pageUnknown?: boolean}>> = ({children, pageUnknown = false}) => {
   useArrivalDrawn();
-  return <BannerProvider><PageNameProvider><FeedbackDraftProvider><UnknownPageContext.Provider value={pageUnknown}>
+  return <BannerNewsProvider><PageNameProvider><FeedbackDraftProvider><UnknownPageContext.Provider value={pageUnknown}>
     <Rail/>
     {children}
     <Banners/>
     <PlaceRestoration/>
-  </UnknownPageContext.Provider></FeedbackDraftProvider></PageNameProvider></BannerProvider>;
+  </UnknownPageContext.Provider></FeedbackDraftProvider></PageNameProvider></BannerNewsProvider>;
 };
