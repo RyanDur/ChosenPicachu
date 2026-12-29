@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useEffectEvent} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {Sorted} from '@components/DragSortableTable/Context';
+import {Sorted} from '@components/DragSortableTable/arranging';
 import {Sort} from '@components/DragSortableTable/model';
 import {useMarketDispatch, useMarketRead} from '../Market/Trading';
 import {orderedBy} from './orderedBy';

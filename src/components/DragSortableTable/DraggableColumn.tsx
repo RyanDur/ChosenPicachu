@@ -3,7 +3,7 @@ import {maybe} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {
   useHeaderEvents, useTableDispatch, useTableMeasures, useTableNow, useTableRead, useSelfMeasured
-} from './Context';
+} from './arranging';
 import {selfMeasures} from './measuring';
 import {
   arrangements,
