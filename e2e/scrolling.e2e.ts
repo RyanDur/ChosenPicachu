@@ -52,8 +52,7 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
     expect(await topOf(tabs)).toBe(where);
   });
 
-  // WebKit cuts the scroll while the size container is laid out short, so its readers lose their place
-  test('a reader partway down the Structure tab who presses Behavior keeps their place on the page', async ({page}) => {
+  test('a reader partway down the Structure tab who presses Behavior keeps their place on the page', {tag: '@webkit'}, async ({page}) => {
     await page.goto('practice/structure/');
     await siteFrame(page).hydrated();
     await practicePage(page).part('From the content to the element').scrollIntoViewIfNeeded();

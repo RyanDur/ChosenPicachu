@@ -201,6 +201,7 @@ const breakpointSource = String.raw`\((?:width|height) [<>]=? ${length}\)|\(${le
 const queriedBreakpoint = new RegExp(breakpointSource, 'g');
 const aReadableBreakpoint = new RegExp(String.raw`^(?:${breakpointSource})$`);
 const summedBreakpoint = /^\((?:width|height) [<>]=? calc\(([\d.]+)px \+ ([\d.]+)rem\)\)$/;
+const summedMediaWidth = /^\(width [<>]=? calc\(([\d.]+)px \+ ([\d.]+)em\)\)$/;
 const customMediaDefinition = /@custom-media\s+(--[\w-]+)\s+([^;]+);/gi;
 const customMediaRead = /\(\s*(--[\w-]+)\s*\)/g;
 
@@ -243,12 +244,13 @@ const asksAContainer = ({name}) => /^container$/i.test(name);
 /**
  * A media query, an import's included, reads rem at the initial 16px, not the root's 10px, so its rem can't be read.
  * A container query reads it at the root's, so there a calc() of one px and one rem length is read as their sum.
+ * A media query may add px to a width in em, for what doesn't grow with the reader's text, such as a drawing.
  * @param {import('postcss').AtRule} query
  * @returns {(feature: string) => boolean}
  */
 const readableIn = query => feature => not(/\.\d{2,}rem\b/.test(feature)) && (asksAContainer(query)
   ? aReadableBreakpoint.test(feature) || summedBreakpoint.test(feature)
-  : aReadableBreakpoint.test(feature) && not(/\drem\b/.test(feature)));
+  : summedMediaWidth.test(feature) || aReadableBreakpoint.test(feature) && not(/\drem\b/.test(feature)));
 
 /**
  * @param {string} feature
@@ -261,7 +263,7 @@ const asksTheHeight = feature => /\bheight\b/.test(feature);
  * @returns {(feature: string) => boolean}
  */
 const isAWidthInPx = query => feature => not(asksAContainer(query)) && readableIn(query)(feature)
-  && not(asksTheHeight(feature)) && is(feature.match(lengthInPx));
+  && not(asksTheHeight(feature)) && not(summedMediaWidth.test(feature)) && is(feature.match(lengthInPx));
 
 /**
  * @param {import('postcss').AtRule} query
@@ -276,6 +278,7 @@ const isAWidthInCh = query => feature => not(asksAContainer(query)) && readableI
  */
 const measuresIn = feature => maybe(feature.match(summedBreakpoint))
   .map(([, px, rem]) => [`${Math.round(parseFloat(px) + parseFloat(rem) * 10)}px`])
+  .or(() => maybe(feature.match(summedMediaWidth)).map(([, px, em]) => [`${px}px + ${em}em`]))
   .orElse([...feature.matchAll(queriedBreakpoint)]
     .flatMap(([, ...lengths]) => lengths.filter(found => is(found)).map(asBreakpoint)));
 

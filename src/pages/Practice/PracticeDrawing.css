@@ -16,8 +16,9 @@
     block-size: auto;
   }
 
-  /* A container query reads no var(), so 480px is --drawn-width written out */
-  @container (width >= calc(480px + 37.5rem)) {
+  /* 480px for the drawing and 16px for a scrollbar, with 45ch of text and the page's insets in em, then the rail too.
+    A media query reads no var(), so 480px is --drawn-width written out */
+  @media (width >= calc(496px + 26em)) and (--narrow-window), (width >= calc(496px + 45.625em)) {
     float: inline-end;
     inline-size: var(--drawn-width);
     margin-inline-start: var(--base-x-3);
