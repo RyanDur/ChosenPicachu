@@ -18,9 +18,9 @@ const controls = (header: Element): Measures['controls'][string] => {
 const firstCellUnder = (table: HTMLTableElement, header: HTMLTableCellElement): Maybe<HTMLTableCellElement> =>
   maybe(table.tBodies[0]?.rows[0]?.cells[header.cellIndex]);
 
-type RowGrip = {readonly cell: HTMLTableCellElement; readonly grip: Element};
+type GrippedCell = {readonly cell: HTMLTableCellElement; readonly grip: Element};
 
-const rowGripUnder = (table: HTMLTableElement, header: HTMLTableCellElement): Maybe<RowGrip> =>
+const grippedCellUnder = (table: HTMLTableElement, header: HTMLTableCellElement): Maybe<GrippedCell> =>
   firstCellUnder(table, header).mBind(cell => maybe(cell.querySelector('[data-row-grip]')).map(grip => ({cell, grip})));
 
 const of = (table: HTMLTableElement, order: readonly string[]): Measures => {
@@ -29,8 +29,8 @@ const of = (table: HTMLTableElement, order: readonly string[]): Measures => {
     headers: byName(order, headers, header => some(ownSizes.header(header))),
     controls: byName(order, headers, header => some(controls(header))),
     rowHeaders: byName(order, headers, header =>
-      rowGripUnder(table, header).map(({cell}) => ownSizes.paddingBefore(cell))),
-    rowGrips: byName(order, headers, header => rowGripUnder(table, header).map(({grip}) => ownSizes.width(grip)))
+      grippedCellUnder(table, header).map(({cell}) => ownSizes.paddingBefore(cell))),
+    rowGrips: byName(order, headers, header => grippedCellUnder(table, header).map(({grip}) => ownSizes.width(grip)))
   };
 };
 
