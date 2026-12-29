@@ -37,7 +37,7 @@ import tableSizingCssPath from '../still-table-sizing.css?path';
 import stillTableBuildPath from '../StillTableBuild/StillTableBuild.tsx?path';
 import columnWidthsChoicePath from '../ColumnWidthsChoice.tsx?path';
 import numbersChoicePath from '../NumbersChoice.tsx?path';
-import useChosenForTheTablePath from '../useChosenForTheTable.ts?path';
+import useReaderChoicesPath from '../useReaderChoices.ts?path';
 import readerChoicesContextPath from '../readerChoicesContext.ts?path';
 import chosenStillTablePath from '../ChosenStillTable.tsx?path';
 import tableFramePath from '../frame/TableFrame/TableFrame.tsx?path';
@@ -338,13 +338,13 @@ const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, useNumberCellsSource.path, numberCellsSource.path, pressedNumberSource.path,
     usePressedNumberPath, ...numberNoteCode, snapshotHookSource.path, ...fetchCode, numberSetsPath,
     stillTableBuildPath, marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
-    chosenStillTablePath, useChosenForTheTablePath, stillCss.path, tableRoomCss.path, tableSizingCssPath,
+    chosenStillTablePath, useReaderChoicesPath, stillCss.path, tableRoomCss.path, tableSizingCssPath,
     surfaceCss.path],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
     pressedCellsSource.path, numberCellsSource.path, pressedNumberSource.path, numberPressedMessagePath,
     numberSaidMessagePath, frameNumberNoteSource.path, usePressedNumberPath, ...numberNoteCode, marketRefusalPath,
     shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
-    chosenStillTablePath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
+    chosenStillTablePath, useReaderChoicesPath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
     readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotContextPath, stillCss.path, tableRoomCss.path,
     tableSizingCssPath, surfaceCss.path]
 };

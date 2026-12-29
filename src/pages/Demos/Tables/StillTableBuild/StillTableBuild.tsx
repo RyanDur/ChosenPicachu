@@ -6,7 +6,7 @@ import {stillTableFrame} from '../builds/StillTable/vanilla';
 import {FrameHeardProvider, FrameSourceContext, PendingFrameGate} from '../frame';
 import {TableFrame} from '../frame/TableFrame';
 import {useMarketSnapshot} from './useMarketSnapshot';
-import {useChosenForTheTable} from '../useChosenForTheTable';
+import {useReaderChoices} from '../useReaderChoices';
 import {worldBuild} from '../world';
 import {NumberNote} from '../NumberNote';
 import {FrameNumberNote} from '../FrameNumberNote';
@@ -30,7 +30,7 @@ const PressedNumberNote: FC = () => {
 };
 
 const ReactStillTable: FC = () => {
-  const numbers = useChosenForTheTable().numbersOr('market');
+  const numbers = useReaderChoices().numbersOr('market');
   return <TableSnapshotContext value={numberSets.shown(numbers, useMarketSnapshot())}>
     <TableFigure instruction={pressANumber}>
       <StillTable/>
