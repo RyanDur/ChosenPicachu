@@ -11,7 +11,7 @@ const option = (holder: HTMLElement, name: string): HTMLElement => within(holder
 
 export const accordionsTab = {
   choice,
-  choiceOffered: (dial: string): HTMLElement | null => screen.queryByRole('group', {name: dial}),
+  choiceOffered: (dial: string): HTMLElement | null => screen.queryByText(dial),
   choiceIn: (holder: HTMLElement, dial: string): HTMLElement => within(holder).getByRole('group', {name: dial}),
   choiceRow: async (dial: string): Promise<HTMLElement> => {
     await choice(dial);

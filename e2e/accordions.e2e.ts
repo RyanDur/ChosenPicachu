@@ -1,5 +1,5 @@
 import {expect} from '@playwright/test';
-import {accordions, dialReading, partFoot, pillSwitch, pressTab, wheel} from './__test_support';
+import {accordions, dialReading, partFoot, pillSwitch, pressTab, siteFrame, wheel} from './__test_support';
 import {test} from './__test_support/journey';
 import {foldText} from './__test_support/foldText';
 
@@ -64,6 +64,18 @@ test('a reader tries the accordion in HTML alone one fold at a time, picks Inclu
     await expect(pillSwitch(page, 'fold motion').pill('Drawer')).toBeChecked();
   });
 
+  await test.step('a fold of the build it teaches opens, and closes', async () => {
+    const fold = tab.partOf('the measured checkbox build', 0);
+    await siteFrame(page).hydrated();
+    await tab.showsHowItIsBuilt();
+    await fold.open();
+    await foldText.showsIn(fold);
+
+    await fold.close();
+
+    await expect(fold.words).toBeHidden();
+  });
+
   await test.step('the next part has the choice too, where a fold opened from the keyboard leaves the first one open', async () => {
     await partFoot(page).link('Next: 5. What the platform gives now').click();
     const [first, second] = [tab.partOf('the inclusive details build', 0), tab.partOf('the inclusive details build', 1)];
@@ -105,7 +117,7 @@ test.describe('a reader with script turned off', () => {
   });
 });
 
-test('a keyboard reader tabs from an open part\'s bar into its text and past a closed part', {tag: '@webkit'}, async ({page}) => {
+test('a keyboard reader tabs from an open part\'s bar into its text and past a closed part, and closes the open one', {tag: '@webkit'}, async ({page}) => {
   await page.goto(accordions.showing('the checkbox build'));
   const tab = accordions.tab(page);
   const [open, closed, next] = [tab.partOf('the checkbox build', 0), tab.partOf('the checkbox build', 1), tab.partOf('the checkbox build', 2)];
@@ -118,6 +130,9 @@ test('a keyboard reader tabs from an open part\'s bar into its text and past a c
   await expect(accordions.boxOn(closed.fold)).toBeFocused();
   await pressTab(page);
   await expect(accordions.boxOn(next.fold)).toBeFocused();
+
+  await open.closeByKeyboard();
+  await expect(open.words).toBeHidden();
 });
 
 const paddingUnderTheText = 16;
@@ -139,7 +154,7 @@ test('in a narrow window, a reader who turns the wheel over an open part reads i
   await expect.poll(textBelowItsBox).toBeLessThanOrEqual(1);
 });
 
-test('a keyboard reader opens a radio part, tabs into its text and past the closed parts’ text, and opens the next part, which closes the first', {tag: '@webkit'}, async ({page}) => {
+test('a keyboard reader opens a radio part, tabs into its text and past the closed parts’ text, and opens the next part, which closes the first, and goes back up to the Close bar, which closes them all', {tag: '@webkit'}, async ({page}) => {
   await page.goto(accordions.showing('the radio build'));
   const tab = accordions.tab(page);
   const [first, second] = [tab.partOf('the radio build', 0), tab.partOf('the radio build', 1)];
@@ -158,6 +173,13 @@ test('a keyboard reader opens a radio part, tabs into its text and past the clos
     await second.openByKeyboard();
 
     await foldText.showsIn(second);
+    await expect(first.words).toBeHidden();
+  });
+
+  await test.step('the up arrow goes through the first part to the Close bar, which leaves them both closed', async () => {
+    await second.closeByKeyboard();
+
+    await expect(second.words).toBeHidden();
     await expect(first.words).toBeHidden();
   });
 });
