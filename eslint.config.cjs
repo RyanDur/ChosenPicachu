@@ -274,7 +274,7 @@ const dressedWithAReason = [
   // a drawing used twice, whose points no class can share
   'src/pages/Demos/tutorial/drawing/Chevron.tsx',
   // a drawing used twice, whose points no class can share
-  'src/pages/Home/plates/TurnHead.tsx'
+  'src/pages/Home/plates/motions/TurnHead.tsx'
 ];
 
 const theRunnersStorage = ['localStorage', 'sessionStorage'].map(name => ({

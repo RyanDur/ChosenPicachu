@@ -196,7 +196,7 @@ tester.run('file-name-case', structure.rules['file-name-case'], {
     {name: 'should accept a context in a camelCase .tsx file', code: 'export const PageFocusContext = createContext(true);', filename: inTheCheckout('src/page/pageFocusContext.tsx')},
     {name: 'should accept a context exported by name in a camelCase .tsx file', code: 'const PageFocusContext = createContext(true); export {PageFocusContext};', filename: inTheCheckout('src/page/pageFocusContext.tsx')},
     {name: 'should accept a capitalized list in a camelCase .tsx file', code: 'export const Steps = [1, 2];', filename: inTheCheckout('src/page/steps.tsx')},
-    {name: 'should accept a type-only module in a camelCase file', code: 'export type Ellipse = {x: number};', filename: inTheCheckout('src/pages/Home/plates/ellipse.ts')},
+    {name: 'should accept a type-only module in a camelCase file', code: 'export type Ellipse = {x: number};', filename: inTheCheckout('src/pages/Home/plates/motions/ellipse.ts')},
     {name: 'should accept a hook in a camelCase .tsx file', code: 'export const useShown = () => null;', filename: inTheCheckout('src/page/useShown.tsx')},
     {name: 'should accept a component in a PascalCase file', code: 'export const Header: FC = () => null;', filename: inTheCheckout('src/page/Header.tsx')},
     {name: 'should accept a component exported by name in a PascalCase file', code: 'const Header: FC = () => null; export {Header};', filename: inTheCheckout('src/page/Header.tsx')},
