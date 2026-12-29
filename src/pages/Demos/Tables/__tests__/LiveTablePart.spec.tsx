@@ -269,7 +269,7 @@ describe('the story part 5 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
-    expect(await partStory.acceptanceExamples()).toEqual([
+    expect(await partStory.howWeWillKnow()).toEqual([
       'How we will know it is done',
       'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
         + 'check.',
@@ -324,7 +324,7 @@ describe('the story part 5 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
-    expect(await partStory.traderPreview()).toEqual([
+    expect(await partStory.whatWePutInFrontOfTheTrader()).toEqual([
       'What we put in front of the trader',
       'The same table, now moving. We go through the examples with them. We also ask something the sketch '
         + 'left open: what it is like when a number changes while they are reading it. What they say confirms this '

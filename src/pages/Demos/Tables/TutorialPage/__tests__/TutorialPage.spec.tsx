@@ -274,7 +274,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/row')}/>);
 
-      expect(await partStory.traderPreview()).toEqual([
+      expect(await partStory.whatWePutInFrontOfTheTrader()).toEqual([
         'What we put in front of the trader',
         'The live table, with rows they can move by the grip. We go through the five examples with them, and we '
           + 'watch whether they find the grip without being told. We also ask whether the periods they put on top '
@@ -326,7 +326,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/menu')}/>);
 
-      expect(await partStory.traderPreview()).toEqual([
+      expect(await partStory.whatWePutInFrontOfTheTrader()).toEqual([
         'What we put in front of the trader',
         'The live table, with a menu on each measure. We go through the five examples with them. We watch what they do '
           + 'when a row they are reading changes places as the numbers change. We also ask which measures they order the '
@@ -392,7 +392,7 @@ describe('the table tutorials, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/resize')}/>);
 
-      expect(await partStory.traderPreview()).toEqual([
+      expect(await partStory.whatWePutInFrontOfTheTrader()).toEqual([
         'What we put in front of the trader',
         'The finished table, at the trader’s own desk. We go through the five examples with them, and then the six '
           + 'stories in order. Last we go back to what they told us about the prices, and ask whether they can now read '

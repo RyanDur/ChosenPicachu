@@ -3,7 +3,7 @@ import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {ArrangedRowsTable} from './builds/ArrangedRowsTable';
 import {arrangedRowsFrame} from './builds/ArrangedRowsTable/vanilla';
-import {ReadyFrameContent, FrameHeardProvider, TableFrameSource, PendingFrameContent} from './frame';
+import {ReadyFrameGate, FrameHeardProvider, TableFrameSource, PendingFrameGate} from './frame';
 import {TableFrame} from './frame/TableFrame';
 import {rowOrder} from './rowOrder';
 import {ReaderChoicesContext} from './readerChoicesContext';
@@ -19,8 +19,8 @@ export const ArrangedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
     vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={arrangedRowsFrame}>
       <FrameHeardProvider>
         <TableFrame>
-          <PendingFrameContent><ArrangedRowsTable>{children}</ArrangedRowsTable></PendingFrameContent>
-          <ReadyFrameContent>{children}</ReadyFrameContent>
+          <PendingFrameGate><ArrangedRowsTable>{children}</ArrangedRowsTable></PendingFrameGate>
+          <ReadyFrameGate>{children}</ReadyFrameGate>
         </TableFrame>
       </FrameHeardProvider>
     </TableFrameSource></ReaderChoicesContext>
