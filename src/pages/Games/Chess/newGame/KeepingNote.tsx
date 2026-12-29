@@ -8,7 +8,7 @@ const inYourBoards = 'Both players share this screen. The game is kept in your b
 const anonymously = 'Both players share this screen. The game is kept as an anonymous board. ' +
   'Sign in first to keep it as yours.';
 
-export const KeptWhere: FC = () => {
+export const KeepingNote: FC = () => {
   const {blocked} = useKeptGames();
   const {whenSignedIn, whenSigningIn, whenSignedOut} = usePlayer();
   return not(blocked) && <>

@@ -1,10 +1,10 @@
 import {useContext} from 'react';
 import type {DeclineReason, IncomingChallenge} from '../lichess';
-import {TheChallengeWaiting} from './theChallengeWaiting';
+import {TheWaitingChallenge} from './theWaitingChallenge';
 import {useWaiting} from './useWaiting';
 import {waiting} from './waiting';
 
-type ChallengeWaiting = {
+type AnswerableChallenge = {
   readonly challenge: IncomingChallenge;
   readonly at: number;
   readonly isAsking: boolean;
@@ -14,8 +14,8 @@ type ChallengeWaiting = {
   readonly declines: (reason?: DeclineReason) => void;
 };
 
-export const useChallengeWaiting = (): ChallengeWaiting => {
-  const challenge = useContext(TheChallengeWaiting);
+export const useWaitingChallenge = (): AnswerableChallenge => {
+  const challenge = useContext(TheWaitingChallenge);
   const {held, accepts, declines} = useWaiting();
   const isAsking = waiting.isAsking(held, challenge.id);
   return {

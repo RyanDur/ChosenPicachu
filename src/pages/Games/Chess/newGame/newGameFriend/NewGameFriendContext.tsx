@@ -5,7 +5,7 @@ import {useSettledAt} from '@navigation/settled';
 import {useNewGame} from '../../useNewGame';
 import {useWrittenOnceStill} from '../../useWrittenOnceStill';
 import {friendTyped} from './friendTyped';
-import {NewGameFriend} from './theNewGameFriend';
+import {TheNewGameFriend} from './theNewGameFriend';
 
 export const NewGameFriendContext: FC<PropsWithChildren> = ({children}) => {
   const {friend: written, forFriend} = useNewGame();
@@ -25,9 +25,9 @@ export const NewGameFriendContext: FC<PropsWithChildren> = ({children}) => {
   };
   useWrittenOnceStill(writes, unwritten);
 
-  return <NewGameFriend.Provider value={{
+  return <TheNewGameFriend.Provider value={{
     friend: maybe(unwritten).orElse(written),
     types: name => dispatch(friendTyped.changedTo({name})),
     leavesTheField: writes
-  }}>{children}</NewGameFriend.Provider>;
+  }}>{children}</TheNewGameFriend.Provider>;
 };

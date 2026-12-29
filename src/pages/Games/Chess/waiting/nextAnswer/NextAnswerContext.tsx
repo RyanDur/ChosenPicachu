@@ -1,9 +1,9 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {maybe} from '@ryandur/sand';
-import {usePlaceForTheFocus} from '../usePlaceForTheFocus';
+import {usePlaceForTheFocus} from '../../usePlaceForTheFocus';
 import {focusLeftFrom} from './focusLeftFrom';
 import {TheNextAnswer} from './theNextAnswer';
-import {useWaiting} from './useWaiting';
+import {useWaiting} from '../useWaiting';
 
 export const NextAnswerContext: FC<PropsWithChildren> = ({children}) => {
   const {held: {challenges}} = useWaiting();

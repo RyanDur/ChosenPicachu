@@ -6,7 +6,7 @@ export type TheNewGameFriend = {
   readonly leavesTheField: () => void;
 };
 
-export const NewGameFriend = createContext<TheNewGameFriend>({
+export const TheNewGameFriend = createContext<TheNewGameFriend>({
   friend: '',
   types: () => undefined,
   leavesTheField: () => undefined

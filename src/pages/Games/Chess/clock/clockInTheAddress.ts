@@ -36,7 +36,7 @@ const taken = (choices: ClockChoices): ClockChoices => ({
   'games-days': clockLimits.daysTaken(choices['games-days'])
 });
 
-const clockFrom = (choices: ClockChoices): Maybe<Clock> => {
+const from = (choices: ClockChoices): Maybe<Clock> => {
   const {
     'games-clock': kind, 'games-time': amount, 'games-unit': unit, 'games-added': secondsAdded, 'games-days': days
   } = taken(choices);
@@ -64,7 +64,7 @@ export const clockInTheAddress = {
   names: Object.keys(params),
   atFirst,
   taken,
-  clockFrom,
+  from,
   written,
   writtenFor: (clock?: Clock): Partial<ClockChoices> => written(choicesOf(clock))
 };

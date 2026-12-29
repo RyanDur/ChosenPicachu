@@ -8,7 +8,7 @@ import {ChallengeButton} from './ChallengeButton';
 import {ClockChoice} from './ClockChoice';
 import {FriendField} from './FriendField';
 import {useListedFriends} from '../friends/known';
-import {KeptWhere} from './KeptWhere';
+import {KeepingNote} from './KeepingNote';
 import {ColorAsked} from '../lichess';
 import {useNewGameClock} from './newGameClock';
 import {useAgainst, useNewGameFriend} from './newGameFriend';
@@ -84,7 +84,7 @@ export const NewGame: FC = () => {
         </SignInGate>}
         {against === 'friend' && whenAccepted(id => <> <CarriedLink className="club-linked reachable"
           to={chessPlaces.toGame(id)} leaving={chessPlaces.leftAtTheBoard}>Go to the game.</CarriedLink></>)}
-        {against === 'someoneHere' && <KeptWhere/>}
+        {against === 'someoneHere' && <KeepingNote/>}
       </output>
     </p>
     {against === 'computer' && <ComputerGameStart/>}

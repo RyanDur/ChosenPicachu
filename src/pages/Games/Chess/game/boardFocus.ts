@@ -7,7 +7,7 @@ export type BoardFocus = KeyedFocus<Square>;
 type BoardFocusChange =
   | {readonly type: 'stepped'; readonly from: Square; readonly to: Square}
   | {readonly type: 'sent'; readonly square: Square}
-  | {readonly type: 'focusCameIn'};
+  | {readonly type: 'cameIn'};
 
 const initial: BoardFocus = {timesTo: {}};
 
@@ -16,13 +16,13 @@ const on = (focus: BoardFocus, square: Square): FocusOnAnItem => keyedFocus.on(f
 const reduce = reducers.from<BoardFocus, BoardFocusChange>({
   stepped: (focus, {from, to}): BoardFocus => from === to ? focus : keyedFocus.sentTo(focus, to),
   sent: (focus, {square}): BoardFocus => keyedFocus.sentTo(focus, square),
-  focusCameIn: (focus): BoardFocus => keyedFocus.cameIn(focus)
+  cameIn: (focus): BoardFocus => keyedFocus.cameIn(focus)
 });
 
 const change = actions.creatorsOf<BoardFocusChange>();
 
 const stepped = change('stepped');
 const sent = change('sent');
-const focusCameIn = change('focusCameIn');
+const cameIn = change('cameIn');
 
-export const boardFocus = {initial, reduce, on, stepped, sent, focusCameIn};
+export const boardFocus = {initial, reduce, on, stepped, sent, cameIn};

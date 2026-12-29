@@ -11,7 +11,7 @@ export type TheNewGameClock = ClockChoices & {
   readonly leavesTheField: () => void;
 };
 
-export const NewGameClock = createContext<TheNewGameClock>({
+export const TheNewGameClock = createContext<TheNewGameClock>({
   ...clockInTheAddress.atFirst,
   limitsSaid: '',
   chooses: () => undefined,

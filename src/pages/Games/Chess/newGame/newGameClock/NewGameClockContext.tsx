@@ -5,7 +5,7 @@ import {useSettledAt} from '@navigation/settled';
 import {ClockChoices, clockInTheAddress, useClockChosen} from '../../clock';
 import {useWrittenOnceStill} from '../../useWrittenOnceStill';
 import {amountsTyped} from './amountsTyped';
-import {NewGameClock, TheNewGameClock} from './theNewGameClock';
+import {TheNewGameClock} from './theNewGameClock';
 
 export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
   const {chosen: shown, chooses, replaces} = useClockChosen();
@@ -28,7 +28,7 @@ export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
 
   const newGameClock: TheNewGameClock = {
     ...chosen,
-    clock: clockInTheAddress.clockFrom(chosen).orElse(undefined),
+    clock: clockInTheAddress.from(chosen).orElse(undefined),
     limitsSaid: amountsTyped.limitsSaid(amounts),
     chooses: changed => {
       dispatch(amountsTyped.limitsCleared());
@@ -44,5 +44,5 @@ export const NewGameClockContext: FC<PropsWithChildren> = ({children}) => {
       writes();
     }
   };
-  return <NewGameClock.Provider value={newGameClock}>{children}</NewGameClock.Provider>;
+  return <TheNewGameClock.Provider value={newGameClock}>{children}</TheNewGameClock.Provider>;
 };

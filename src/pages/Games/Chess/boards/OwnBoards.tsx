@@ -7,7 +7,7 @@ import {useOnlineGames} from '../online';
 import {openedGame} from '../openedGame';
 import {usePlayer} from '../lichess';
 
-export const YourBoards: FC = () => {
+export const OwnBoards: FC = () => {
   const headingId = useId();
   const {yours} = useKeptGames();
   const {going, finished, areAllHere, said} = useOnlineGames();

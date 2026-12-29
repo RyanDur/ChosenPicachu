@@ -4,7 +4,7 @@ import {chessPlaces} from './chessPlaces';
 import {ClubTabs} from './ClubTabs';
 import {CopyingContext} from './boards/copying';
 import {Friends} from './friends';
-import {FriendsChallenged} from './friends/challengeOffered';
+import {ChallengeOfferContext} from './friends/challengeOffer';
 import {FriendsContext, useFriendsAsked} from './friends/known';
 import {KeptBoards} from './boards';
 import {NewGame} from './newGame';
@@ -13,13 +13,14 @@ import {NewGameFriendContext} from './newGame/newGameFriend';
 import {OnlineGamesContext} from './online';
 import {RemovalContext} from './boards/removal';
 import {StartContext} from './starting';
-import {NextAnswerContext, useNextAnswer, WaitingForYou} from './waiting';
+import {WaitingChallengeList} from './waiting';
+import {NextAnswerContext, useNextAnswer} from './waiting/nextAnswer';
 import './ChessDashboard.css';
 
 const Games: FC = () => {
   const {keepsThePlayHeading} = useNextAnswer();
   return <section className="chess-dashboard">
-    <WaitingForYou/>
+    <WaitingChallengeList/>
     <section className="dashboard-part" aria-labelledby={chessPlaces.playHeading}>
       <h3 ref={keepsThePlayHeading} className="serif-heading" id={chessPlaces.playHeading} tabIndex={-1}>Play</h3>
       <StartContext><NewGameClockContext><NewGameFriendContext>
@@ -35,7 +36,7 @@ const Games: FC = () => {
 const ShownTab: FC = () => {
   const {choosesAFriend} = useChallenge();
   return useFriendsAsked().isShown
-    ? <FriendsChallenged onChallenged={choosesAFriend}><Friends/></FriendsChallenged>
+    ? <ChallengeOfferContext onChallenged={choosesAFriend}><Friends/></ChallengeOfferContext>
     : <NextAnswerContext><Games/></NextAnswerContext>;
 };
 
