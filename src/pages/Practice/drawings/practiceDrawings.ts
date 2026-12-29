@@ -60,8 +60,8 @@ const whereARuleLives = ((): Drawing<'wide' | 'stacked'> => {
 
   const tokens = ['reset', 'colors', 'spacing', 'timing'] as const;
   const vocabulary = ['button', 'typography', 'surface', 'drawing', 'placement', 'glide', 'tabs', 'loading', 'quotation', 'chess'] as const;
-  const parts = ['DraggableColumn.tsx', 'RowGrip.tsx', 'SortMenu.tsx', 'ResizeHandle.tsx'] as const;
-  const ownSheets = ['Table.css', 'Header.css', 'RowGrip.css'] as const;
+  const parts = ['DraggableColumn.tsx', 'Headers.tsx', 'SortMenu.tsx', 'Row.tsx'] as const;
+  const ownSheets = ['Table.css', 'Header.css'] as const;
 
   type Column = {readonly x: number; readonly y: number; readonly width: number; readonly kind: Box['kind']};
   type Wears = {readonly from: Point; readonly to: Point; readonly word: Point};
