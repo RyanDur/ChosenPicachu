@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {devices, feedbackOn, scrolling, siteFrame, tabsTo} from './__test_support';
+import {devices, feedbackOn, hydration, scrolling, siteFrame, tabsTo} from './__test_support';
 
 test.describe('the site menu', {tag: '@iPhone'}, () => {
   test('the site menu marks the page the reader lands on, even at an address typed without its slash', async ({page}) => {
@@ -43,6 +43,16 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
 
     await expect(siteFrame(page).nav).toBeHidden();
   });
+});
+
+test('before its script runs, a phone\'s page shows Menu and keeps the site\'s pages out of sight', {tag: ['@iPhone', '@serverRendered']}, async ({page}) => {
+  await hydration(page).holdBack('record/');
+
+  await page.goto('record/');
+
+  await expect(siteFrame(page).title).toHaveText('The record');
+  await expect(siteFrame(page).menu).toBeVisible();
+  await expect(siteFrame(page).nav).toBeHidden();
 });
 
 test('Back closes the site menu, and the reader is on the page before', {tag: '@iPhone'}, async ({page}) => {

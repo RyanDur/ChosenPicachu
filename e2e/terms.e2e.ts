@@ -80,19 +80,17 @@ test.describe('opening a definition', {tag: '@desktop'}, () => {
     const live = market(page);
     const clock = stoppedClock(page);
     const trades = await live.sendsTradesWhenTold();
-    const areShown = (held: number): Promise<void> => expect(async () => {
-      await clock.onePaintLater();
-      await expect(live.heldThisHour(held)).toBeAttached({timeout: 100});
-    }).toPass();
     await clock.showing(new Date());
     await page.goto('demos/tables/the-live-table-and-the-store/');
     const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
     await word.hover();
 
     await trades.arrive(3);
-    await areShown(3);
+    await clock.onePaintLater();
+    await expect(live.heldThisHour(3)).toBeAttached();
     await trades.arrive(1);
-    await areShown(4);
+    await clock.onePaintLater();
+    await expect(live.heldThisHour(4)).toBeAttached();
     await expect(definition).toBeHidden();
     await page.mouse.down();
     await page.mouse.up();
