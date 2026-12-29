@@ -1,10 +1,10 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {approvalNotGiven} from './approvalNotGiven';
-import type {Seat, TripFailed, WhyNotSignedIn, WhySignedOut} from './playerSignIn';
-import {signInNotKept} from './signInNotKept';
+import {approvalNotGiven} from '../../approvalNotGiven';
+import type {TripFailed, WhyNotSignedIn, WhySignedOut} from '../../playerSignIn';
+import {signInNotKept} from '../../signInNotKept';
 
-type Failed = TripFailed & {readonly seat: Seat};
+type Failed = TripFailed & {readonly isSignedIn: boolean};
 
 type WorthSaying = Exclude<WhySignedOut, 'signedOutMeanwhile'>;
 
@@ -37,11 +37,7 @@ const besideSomeone = (failed: TripFailed): Maybe<string> => unions.caseOf(faile
 const stillSignedOutAfter = (why: WhySignedOut): Maybe<string> =>
   why === 'signedOutMeanwhile' ? nothing() : some(stillSignedOut[why]);
 
-const said = (failed: Failed): Maybe<string> => unions.caseOf(failed.seat, {
-  signedOut: (): Maybe<string> => stillSignedOutAfter(failed.why),
-  justSignedOut: (): Maybe<string> => stillSignedOutAfter(failed.why),
-  signingIn: (): Maybe<string> => nothing(),
-  signedIn: (): Maybe<string> => besideSomeone(failed)
-});
+const said = (failed: Failed): Maybe<string> =>
+  failed.isSignedIn ? besideSomeone(failed) : stillSignedOutAfter(failed.why);
 
 export const failedTrip = {said};

@@ -1,21 +1,26 @@
-import {
-  FC, PropsWithChildren, ReactNode, useCallback, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore
-} from 'react';
+import {FC, PropsWithChildren, ReactNode, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
 import {useHref, useLocation, useNavigate} from 'react-router';
-import {maybe, not} from '@ryandur/sand';
-import {bannerChange, useBannerDispatch} from '@banners';
+import {maybe, Maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {unions} from '@components/unions';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
 import {storageNews, usePage} from '@page/pageWindow';
-import {failedTrip} from './failedTrip';
-import {playerSignIn} from './playerSignIn';
+import {playerSignIn, type Seat, type TripFailed} from './playerSignIn';
 import {LichessPlayer, PlayerContext} from './playerContext';
 
-const signInEnded = 'Your Lichess sign-in has ended. Sign in again.';
+type LichessNeeds = {
+  readonly onTripFailed: (failed: TripFailed & {readonly isSignedIn: boolean}) => void;
+  readonly onSignInEnded: () => void;
+};
 
-export const PlayerProvider: FC<PropsWithChildren> = ({children}) => {
+type PlayerProviderProps = PropsWithChildren<{readonly needs: LichessNeeds}>;
+
+const signedInOnceSettled = (seat: Seat): Maybe<boolean> => unions.someCaseOf(seat, {
+  signedIn: (): boolean => true, signedOut: (): boolean => false, justSignedOut: (): boolean => false
+});
+
+export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   const page = usePage();
   const hydrated = useHydration();
   const {lichessDomain: lichess} = useEnvironment();
@@ -23,20 +28,20 @@ export const PlayerProvider: FC<PropsWithChildren> = ({children}) => {
   const {pathname, search, hash} = useLocation();
   const from = `${pathname}${search}${hash}`;
   const navigate = useNavigate();
-  const dispatchBanner = useBannerDispatch();
   const [signIn] = useState(() => playerSignIn(page, tell => storageNews.heardOn(page, tell)));
   const seat = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
+  const signInEnded = useEffectEvent(() => needs.onSignInEnded());
 
-  const say = useCallback((sentence: string): void => dispatchBanner(bannerChange.raised(sentence)), [dispatchBanner]);
+  useEffect(() => signIn.onSignInEnded(() => signInEnded()), [signIn]);
 
-  useEffect(() => signIn.onSignInEnded(() => say(signInEnded)), [say, signIn]);
+  const tripFailed = (failed: TripFailed): void => {
+    signedInOnceSettled(signIn.now()).map(isSignedIn => needs.onTripFailed({...failed, isSignedIn}));
+  };
 
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
       void navigate(maybe(back.from).orElse(Paths.games), {replace: true});
-      back.signedIn.onFailure(failed => {
-        failedTrip.said({...failed, seat: signIn.now()}).map(say);
-      });
+      back.signedIn.onFailure(tripFailed);
     });
   });
 
