@@ -80,6 +80,19 @@ test('two quick presses of Delete remove two charts, and neither comes back', as
   await expect(page).toHaveURL(/\?demos-charts=pressure,pie$/);
 });
 
+test('a reader who picks a chart from the + menu by keyboard is back on the + button', async ({page}) => {
+  const charts = chartsPage(page);
+  await page.goto('demos/charts/the-workspace/');
+  await siteFrame(page).hydrated();
+  await charts.adder.press('Enter');
+
+  await charts.chartToAdd('Pie').press('Enter');
+
+  await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
+  await expect(charts.chartToAdd('Candles')).toBeHidden();
+  await expect(charts.adder).toBeFocused();
+});
+
 const fourChartsInAShortWindow = async (page: Page): Promise<void> => {
   await page.setViewportSize({width: 1280, height: 800});
   await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pressure,pie');
