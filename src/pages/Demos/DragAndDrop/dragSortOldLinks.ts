@@ -6,7 +6,7 @@ import {designHeading, stations, storiesHeading} from '@pages/Demos/headings';
 import {retiring} from '../retiring';
 import type {Mover} from '../movers';
 import {dragSortBook} from './dragSortBook';
-import {listItemThatDragsHeadingId} from './listItemThatDragsHeading';
+import {draggableItemHeadingId} from './draggableItemHeading';
 import {MakingRoom, makingRoomSetting} from './parts/making-room';
 import {ChangesPlace, changesPlaceSetting} from './parts/sliding-the-neighbors';
 import {LeftBehind, leftBehindSetting} from './parts/the-item-left-behind';
@@ -81,7 +81,7 @@ const itemLeftBehindAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
 
 const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(atTheTop);
 
-const namesAPlaceStillHere = (hash: string): boolean => hash === `#${listItemThatDragsHeadingId}`;
+const namesAPlaceStillHere = (hash: string): boolean => hash === `#${draggableItemHeadingId}`;
 
 const whereTheDialsLead = (decoded: DecodedChoices): Maybe<Path> =>
   makingRoomIfLazy(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => itemLeftBehindAsSaved(decoded));
@@ -90,11 +90,11 @@ const keptByTheDialsThere = (part: Path, decoded: DecodedChoices): Path =>
   whereTheDialsLead(decoded).map(byTheDials => byTheDials.pathname === part.pathname ? byTheDials : part).orElse(part);
 
 const topOfTheTabFor = (hash: string): Maybe<Path> =>
-  placesAtTheTop.includes(hash) ? some(atTheTop(dragSortBook.listItemThatDrags.address)) : nothing();
+  placesAtTheTop.includes(hash) ? some(atTheTop(dragSortBook.draggableItem.address)) : nothing();
 
 export const dragSortOldLinks: Mover = {
   movedFrom: (pathname, decoded, hash) => {
-    if (pathname !== dragSortBook.listItemThatDrags.address) return nothing();
+    if (pathname !== dragSortBook.draggableItem.address) return nothing();
     if (namesAPlaceStillHere(hash)) return nothing();
     return partThatTookIt(hash)
       .map(part => keptByTheDialsThere(part, decoded))

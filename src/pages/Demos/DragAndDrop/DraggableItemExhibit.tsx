@@ -45,7 +45,7 @@ const markup = (kindOfItem: KindOfItem): Line[] => [lines.plain('<ol>'), ...item
 
 const script: Line[] = [lines.plain('// none')];
 
-export const TheItemThatLifts: FC = () => {
+export const DraggableItemExhibit: FC = () => {
   const {step: kindOfItem, choose} = useExhibitStep('demos-each-item', choices, 'draggable');
   const lifts = kindOfItem === 'draggable';
   const {verdict, how} = told[kindOfItem];

@@ -16,7 +16,7 @@ describe('the drag sort tab’s introduction', () => {
       /^We build that list here on the browser’s own drag\./
     ]);
 
-    expect(outOfReadingOrder([...opening, asked, await dragSortTab.theItemThatLifts()])).toEqual([]);
+    expect(outOfReadingOrder([...opening, asked, await dragSortTab.theExhibit()])).toEqual([]);
   });
 
   test('should attribute what the user asked for to a user', async () => {
