@@ -1,8 +1,1 @@
-.waiting-challenge-list {
-  .waiting-said {
-    grid-row: ways-end;
-    grid-column: 1 / -1;
-  }
-}
-
 .waiting-said:empty { position: absolute; }
