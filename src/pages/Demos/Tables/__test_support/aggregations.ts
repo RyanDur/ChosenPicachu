@@ -24,12 +24,14 @@ const cellOf = (lookback: string, measure: string): HTMLElement => {
   return within(rowOf(lookback)).getAllByRole('cell')[measures.indexOf(measure) - 1];
 };
 
+const tradesIn = (lookback: string): string => ticked.numberIn(cellOf(lookback, 'trades').textContent ?? '');
+
 const afterItsFirstTrade = async (feed: Feed, trade: string): Promise<void> => {
   await feedIsSubscribed(feed);
   await arrived();
   broadcast(feed, [trade]);
   await waitFor(() => {
-    if (numbersIn('this minute')[1] !== '1') {
+    if (tradesIn('this minute') !== '1') {
       throw new Error('the first trade has not reached this minute');
     }
   });
@@ -80,6 +82,7 @@ export const aggregations = {
   counted: async (trades: number): Promise<HTMLElement[]> => within(card()).findAllByText(String(trades)),
   columns: (): (string | null)[] => within(card()).getAllByRole('columnheader').map(header => header.getAttribute('aria-label')),
   numbersIn,
+  tradesIn,
   spokenIn: (lookback: string, measure: string): string =>
     computeAccessibleName(cellOf(lookback, measure)),
   moveReport: (): HTMLElement => within(card()).getByRole('status', {name: 'move report'}),

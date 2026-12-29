@@ -276,7 +276,7 @@ describe('the rows told under the table once the reader has moved or ordered the
 
   const filled = async (): Promise<void> => {
     await aggregations.framedBy(orderedRows);
-    await waitFor(() => expect(aggregations.numbersIn('this hour')[1]).toBe('4'));
+    await waitFor(() => expect(aggregations.tradesIn('this hour')).toBe('4'));
   };
 
   test('after a row is moved, holds the rows in the order the reader moved them to', async () => {
