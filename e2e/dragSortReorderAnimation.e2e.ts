@@ -10,19 +10,19 @@ test('a list that makes room as we hover keeps the trade once the item is let go
 
   await test.step('it slides', async () => {
     const held = await list.holdAcross('A', 'B');
-    await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
+    await expect(list.order).toHaveText(['B', 'A', 'C']);
     await held.letGo();
 
-    await expect.soft(list.eventsSent).toContainText('dragend');
-    await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
+    await expect(list.eventsSent).toContainText('dragend');
+    await expect(list.order).toHaveText(['B', 'A', 'C']);
   });
 
   await test.step('carried back across the neighbor it traded with, for a reader who asks for less motion', async () => {
     const held = await list.holdAcross('B', 'A');
-    await expect.soft(list.order).toHaveText(['A', 'B', 'C']);
+    await expect(list.order).toHaveText(['A', 'B', 'C']);
     await held.carryBack();
 
-    await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
+    await expect(list.order).toHaveText(['B', 'A', 'C']);
     await held.letGo();
     await expect.soft(list.eventsSent).toContainText('dragend');
   });
@@ -32,11 +32,11 @@ test('a list that makes room as we hover keeps the trade once the item is let go
     await expect(list.order).toHaveText(['A', 'B', 'C']);
 
     const held = await list.holdAcross('A', 'B');
-    await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
+    await expect(list.order).toHaveText(['B', 'A', 'C']);
     await held.letGo();
 
-    await expect.soft(list.eventsSent).toContainText('dragend');
-    await expect.soft(list.order).toHaveText(['B', 'A', 'C']);
+    await expect(list.eventsSent).toContainText('dragend');
+    await expect(list.order).toHaveText(['B', 'A', 'C']);
   });
 });
 
@@ -48,10 +48,10 @@ test('a list that makes room on the drop keeps its order through the hover and m
 
   await test.step('they slide', async () => {
     const held = await list.holdOver('A', 'C');
-    await expect.soft(list.order).toHaveText(['A', 'B', 'C']);
+    await expect(list.order).toHaveText(['A', 'B', 'C']);
     await held.letGo();
 
-    await expect.soft(list.order).toHaveText(['B', 'C', 'A']);
+    await expect(list.order).toHaveText(['B', 'C', 'A']);
   });
 
   await test.step('they jump', async () => {
@@ -59,9 +59,9 @@ test('a list that makes room on the drop keeps its order through the hover and m
     await expect(list.order).toHaveText(['A', 'B', 'C']);
 
     const held = await list.holdOver('A', 'C');
-    await expect.soft(list.order).toHaveText(['A', 'B', 'C']);
+    await expect(list.order).toHaveText(['A', 'B', 'C']);
     await held.letGo();
 
-    await expect.soft(list.order).toHaveText(['B', 'C', 'A']);
+    await expect(list.order).toHaveText(['B', 'C', 'A']);
   });
 });

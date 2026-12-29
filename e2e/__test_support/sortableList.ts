@@ -74,6 +74,9 @@ export const sortableList = (page: Page) => {
     heard: page.getByRole('status', {name: 'What a screen reader hears', exact: true}),
     wordsDropped: (): Promise<unknown> => dragReads.drop.wordsDropped(list),
     atRest: (): Promise<boolean> => list.evaluate((holder, sliding) => !holder.matches(sliding), holdsASlidingItem),
+    focusTheGripOf: async (item: string): Promise<void> => {
+      await (await pressable(gripFor(item))).focus();
+    },
     pressBesideAGripAndDropOnItsNeighbor: async (): Promise<void> => {
       const grip = await pressable(items.first().getByRole('button', {name: /^grip for/, disabled: false}));
       const box = await boxOf(grip, 'the grip never stood');
