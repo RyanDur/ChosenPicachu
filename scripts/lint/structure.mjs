@@ -136,13 +136,13 @@ const oneExport = ruleWith('a file exports one module or one component, and its 
   };
 });
 
-const everyDirectoryHasAnIndex = ruleWith('every directory of code has an index', (file, report) => {
+const everyDirectoryHasAnIndex = ruleWith('every directory with code directly in it has an index', (file, report) => {
   const directory = dirname(join(root, file));
   // a route module is the framework's door, so a file that is one asks for no index beside it
   if (isTestPlace(file) || directory === src || routeModules.has(file)) return {};
   return {
     'Program:exit': program => {
-      if (not(hasIndex(directory))) report(program, `${fromRoot(directory)} has no index.ts, and every directory of code has one`);
+      if (not(hasIndex(directory))) report(program, `${fromRoot(directory)} has no index.ts, and every directory with code directly in it has one`);
     }
   };
 });
