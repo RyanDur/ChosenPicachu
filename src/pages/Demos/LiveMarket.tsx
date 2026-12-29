@@ -2,7 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {Trading} from '@components/market/Trading';
 import {useEnvironment} from '@environment';
-import {usePagePaints} from '@page';
+import {usePagePaints} from '@page/pagePaints';
 
 export const LiveMarket: FC<PropsWithChildren> = ({children}) => {
   const environment = useEnvironment();

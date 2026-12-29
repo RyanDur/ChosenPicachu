@@ -14,7 +14,8 @@ import {
 import {Outlet, Route, RouteObject, RouterProvider, createMemoryRouter, createRoutesFromElements, matchRoutes, useLocation, useNavigate} from 'react-router';
 import {arrival, ArrivalContext} from '@navigation/arrival';
 import {SettledCheckContext, settledIn} from '@navigation/settled';
-import {PageFocusContext, PagePaintsContext} from '@page';
+import {PageFocusContext} from '@page';
+import {PagePaintsContext} from '@page/pagePaints';
 import {PageContext} from '@page/pageWindow';
 import {SiteProviders} from '../SiteProviders';
 import {Opener, RoomModule, roomsOpenedBy, siteHolding} from '../routes';

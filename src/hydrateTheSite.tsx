@@ -4,7 +4,8 @@ import {DataRouter, NavigationType, RouterProvider} from 'react-router';
 import {actions, reducers} from '@components/store';
 import {Arrival, arrival, ArrivalContext} from '@navigation/arrival';
 import {SettledCheckContext, settledIn} from '@navigation/settled';
-import {LastMoveContext, PageFocusContext, PagePaintsContext} from '@page';
+import {LastMoveContext, PageFocusContext} from '@page';
+import {PagePaintsContext} from '@page/pagePaints';
 import {PageContext} from '@page/pageWindow';
 import {Site} from './Site';
 

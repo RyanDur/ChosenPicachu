@@ -1,6 +1,6 @@
 import {ComponentProps, DragEventHandler, FC} from 'react';
 import {classes} from '@components';
-import {usePagePaints} from '@page';
+import {usePagePaints} from '@page/pagePaints';
 import {dragSort} from '../../dragSort';
 import {dragSortChange} from '../../dragSortChange';
 import {useDragSort} from '../../useDragSort';

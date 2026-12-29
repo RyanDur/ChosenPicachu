@@ -80,10 +80,10 @@ tester.run('no-shell-in-a-domain', structure.rules['no-shell-in-a-domain'], {
     {name: 'should accept a loose component that imports the page', code: "import {usePopoverClosing} from '@page/popoverClosing';", filename: inTheCheckout('src/components/Probe.ts')},
     {name: 'should accept a domain that imports another package', code: "import {maybe} from '@ryandur/sand';", filename: aComponent},
     {name: 'should accept a control that imports the router', code: "import {useNavigate} from 'react-router';", filename: aControl},
-    {name: 'should accept a page that imports the page', code: "import {usePagePaints} from '@page';", filename: home}
+    {name: 'should accept a page that imports the page', code: "import {usePagePaints} from '@page/pagePaints';", filename: home}
   ],
   invalid: [
-    {name: 'should refuse a domain that imports the page', code: "import {usePagePaints} from '@page';", filename: aComponent, errors: reachesTheShell},
+    {name: 'should refuse a domain that imports the page', code: "import {usePagePaints} from '@page/pagePaints';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain that imports only a type of the page', code: "import type {Paints} from '@page';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain that imports the environment', code: "import {useEnvironment} from '@environment';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain that imports the banners', code: "import {bannerChange} from '@banners';", filename: aComponent, errors: reachesTheShell},
@@ -91,9 +91,9 @@ tester.run('no-shell-in-a-domain', structure.rules['no-shell-in-a-domain'], {
     {name: 'should refuse a domain that imports the navigation', code: "import {Paths} from '@navigation';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain that imports the frame', code: "import {SideNav} from '@frame';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain that imports a file at the root of src', code: "import {SiteProviders} from '../../SiteProviders';", filename: aComponent, errors: reachesTheShell},
-    {name: 'should refuse a domain that reaches the page by a relative path', code: "import {usePagePaints} from '../../page';", filename: aComponent, errors: reachesTheShell},
+    {name: 'should refuse a domain that reaches the page by a relative path', code: "import {usePagePaints} from '../../page/pagePaints';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain’s own code that imports the site’s test support', code: "import {server} from '@__test_support/server';", filename: aComponent, errors: reachesTheShell},
-    {name: 'should refuse a domain’s spec that imports the page', code: "import {PagePaintsContext} from '@page';", filename: aComponentSpec, errors: reachesTheShell},
+    {name: 'should refuse a domain’s spec that imports the page', code: "import {PagePaintsContext} from '@page/pagePaints';", filename: aComponentSpec, errors: reachesTheShell},
     {name: 'should refuse a domain that imports the router', code: "import {useNavigate} from 'react-router';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain that imports from a part of the router', code: "import {RouterProvider} from 'react-router/dom';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain that imports the router’s own package for Node', code: "import {createReadableStreamFromReadable} from '@react-router/node';", filename: aComponent, errors: reachesTheShell},

@@ -1,6 +1,6 @@
 import {DragEvent, FC} from 'react';
 import {classes} from '@components';
-import {usePagePaints} from '@page';
+import {usePagePaints} from '@page/pagePaints';
 import {not, nothing} from '@ryandur/sand';
 import {eventsSent} from '../eventsSent';
 import {threeItems} from '../threeItems';

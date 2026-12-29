@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {closedListings} from './closedListings';
-import {Header} from './Header';
+import {Header} from '../Header';
 import {PageError} from './PageError';
 
 export const ClosedRoom: FC = () =>
