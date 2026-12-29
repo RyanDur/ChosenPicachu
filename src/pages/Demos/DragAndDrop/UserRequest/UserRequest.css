@@ -1,4 +1,4 @@
-.what-the-user-asked-for {
+.user-request {
   container-type: inline-size;
   display: grid;
   gap: var(--base-x-1_5);

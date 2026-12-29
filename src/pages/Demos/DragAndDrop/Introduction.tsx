@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
-import {WhatTheUserAskedFor} from './WhatTheUserAskedFor';
+import {UserRequest} from './UserRequest';
 
 export const DragSortIntroduction: FC = () =>
   <header className="tab-introduction">
@@ -17,5 +17,5 @@ export const DragSortIntroduction: FC = () =>
     <p className="paragraph">This tab assumes a class, a dial and a custom property from
       the <TabLink to={DemoTopics.accordions}>accordions tab</TabLink>. It also assumes React and its state and events
       from the <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink>. The rest is new here.</p>
-    <WhatTheUserAskedFor/>
+    <UserRequest/>
   </header>;
