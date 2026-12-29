@@ -4,7 +4,7 @@ import {createMemoryRouter, DataRouter, Link, Outlet, RouterProvider, useLocatio
 import {arrival} from '../arrival';
 import {ArrivalContext} from '../arrivalContext';
 import {useArrivalDrawn} from '../useArrivalDrawn';
-import {arrivingReader} from '../__test_support/reader';
+import {arrivingReader} from '../__test_support/arrivingReader';
 
 type LateTargets = {
   readonly draw: (id: string) => void;
