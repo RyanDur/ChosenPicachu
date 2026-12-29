@@ -30,7 +30,6 @@ import {WidenedTableNotes} from '../WidenedTableNotes';
 import {RowsNotes} from '../RowsNotes';
 import {MovedRowsNotes} from '../MovedRowsNotes';
 import {TableFigure} from '../TableFigure';
-import '../../Tutorials.css';
 
 const recipes: Record<Tutorial, FC> = {
   column: ColumnListings,

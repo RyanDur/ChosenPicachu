@@ -5,6 +5,7 @@ import {useFeed} from '../../tradeSocketPart';
 import {thePast} from '../thePast';
 import {minuteLook} from './minuteLook';
 import {minuteWords} from './minuteWords';
+import '../../../LittleWindow.css';
 import './MinuteBoxes.css';
 
 export const MinuteBoxes: FC = () => {

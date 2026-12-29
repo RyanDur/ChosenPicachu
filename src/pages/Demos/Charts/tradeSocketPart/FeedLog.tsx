@@ -2,6 +2,7 @@ import {FC, useId} from 'react';
 import {useControls} from '../../readerSettings/useControls';
 import {madeUpFeed} from './madeUpFeed';
 import {useFeed} from './useFeed';
+import '../../LittleWindow.css';
 
 export const FeedLog: FC = () => {
   const [{newestFirst}] = useFeed();

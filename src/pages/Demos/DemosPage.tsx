@@ -1,6 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
 import './DemosPage.css';
-import './Tutorials.css';
 import {Tabs, demoTab, useShownTab} from './tab';
 import {DemoTabs} from './DemoTabs';
 import {TabLink} from './TabLink';

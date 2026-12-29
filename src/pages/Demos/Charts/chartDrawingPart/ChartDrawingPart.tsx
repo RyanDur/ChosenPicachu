@@ -26,8 +26,7 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {Tabs} from '@pages/Demos/tab';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import '../../Tutorials.css';
-import '../../LittleWindow.css';
+import '../../PartPage.css';
 
 const {neverChanges} = listingNotes;
 
@@ -249,7 +248,7 @@ const DrawnChartSection: FC<PropsWithChildren> = ({children}) => {
     <PartOpening>
       <p className="paragraph">{opening}</p>
     </PartOpening>
-    <section className="part-demo tutorials">
+    <section className="part-demo start-aligned">
       <Exhibit name={exhibitName}>
         {children}
         <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong>{` ${foot}`}</p>

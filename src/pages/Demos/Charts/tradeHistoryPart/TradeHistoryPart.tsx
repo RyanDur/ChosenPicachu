@@ -20,8 +20,7 @@ import {PastListing} from './PastListing';
 import {thePast} from './thePast';
 import {PeriodListing} from './PeriodListing';
 import {periodListingHeadingId} from './periodListingHeadingId';
-import '../../LittleWindow.css';
-import '../../Tutorials.css';
+import '../../PartPage.css';
 import './TradeHistoryPart.css';
 
 const exhibitName = 'The past, then the live trades';
@@ -71,7 +70,7 @@ export const TradeHistoryPart: FC = () =>
     <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
       <PartBody>
         <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
-        <section className="part-demo tutorials"><FeedProvider>
+        <section className="part-demo start-aligned"><FeedProvider>
           <Exhibit name={exhibitName}>
             <PastSection/>
             <PastFoot/>

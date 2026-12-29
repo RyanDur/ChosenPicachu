@@ -8,8 +8,7 @@ import {ChartPartSection} from '../ChartPartSection';
 import {FeedAnnouncement, OpeningMessageCountContext} from '../tradeSocketPart';
 import {FeedProvider} from '../tradeSocketPart/FeedProvider';
 import {LiveBuckets} from './LiveBuckets';
-import '../../LittleWindow.css';
-import '../../Tutorials.css';
+import '../../PartPage.css';
 
 const exhibitName = 'The chart, drawn by the feed';
 
@@ -19,7 +18,7 @@ export const TradeBucketsPart: FC = () =>
       <ChartPartSection>
         <PartBody>
           <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.groupTradesIntoBuckets].says}</p></PartOpening>
-          <section className="part-demo tutorials"><FeedProvider>
+          <section className="part-demo start-aligned"><FeedProvider>
             <Exhibit name={exhibitName}>
               <LiveBuckets/>
               <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> The chart chosen in the
