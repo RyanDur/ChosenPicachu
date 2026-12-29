@@ -1,7 +1,7 @@
 import {createContext} from 'react';
-import {PlayersTimeLeft, TimeLeft} from '../clock';
-import {GameKind} from '../kept';
-import {game, StillBoard} from '../model';
+import {PlayersTimeLeft, TimeLeft} from '../../clock';
+import {GameKind} from '../../kept';
+import {game, StillBoard} from '../../model';
 
 export type TheStillGame = StillBoard & {
   readonly id: string;

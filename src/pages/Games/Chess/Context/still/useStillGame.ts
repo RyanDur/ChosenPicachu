@@ -1,9 +1,9 @@
 import {useContext} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
-import {clocks, timeLeftWritten} from '../clock';
-import {gameSetUp} from '../gameSetUp';
-import {GameKind} from '../kept';
-import {OnASquare, placement, Square} from '../model';
+import {clocks, timeLeftWritten} from '../../clock';
+import {gameSetUp} from '../../gameSetUp';
+import {GameKind} from '../../kept';
+import {OnASquare, placement, Square} from '../../model';
 import {TheStillGame} from './theStillGame';
 
 type StillGame = {
