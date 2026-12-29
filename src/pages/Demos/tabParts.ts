@@ -2,7 +2,7 @@ import {DemoTopics} from './demoTopics';
 import {PartsGroup} from './partsListed';
 import {accordionsListed} from './Accordions/partPages';
 import {chartsListed} from './Charts/listed';
-import {dragSortListed} from './DragAndDrop/listed';
+import {dragSortListed} from './DragAndDrop/dragSortListed';
 import {tablesListed} from './Tables/listed';
 import {zIndexListed} from './ZIndexDemo/partPages';
 
