@@ -478,6 +478,18 @@ describe('a clock too fast for an online game', () => {
       .toHaveAccessibleName('The clock: 2 minutes each, plus 2 seconds a move. Change it.');
   });
 
+  test('should never be said of a clock that gives days for each move', async () => {
+    await signedInWith('games-players=1&games-clock=move&games-days=1');
+
+    expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 1 day a move. Change it.');
+  });
+
+  test('should never be said of a game with no clock', async () => {
+    await signedInWith('games-players=1&games-clock=none');
+
+    expect(await clockChoice.opener()).toHaveAccessibleName('The clock: no clock. Change it.');
+  });
+
   test('should be fine for two players here, and too fast again for one, without changing', async () => {
     await signedInWith(twoMinutes);
     await newGame.says(tooFastOnTheCard);
