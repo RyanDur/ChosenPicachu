@@ -1,8 +1,8 @@
-import {useContext, useEffect} from 'react';
-import {PageNameDispatchContext} from './pageNameDispatchContext';
+import {useEffect} from 'react';
 import {pageNaming} from './pageNaming';
+import {usePageNameDispatch} from './usePageNameDispatch';
 
 export const usePageNaming = (name: string): void => {
-  const dispatch = useContext(PageNameDispatchContext);
+  const dispatch = usePageNameDispatch();
   useEffect(() => dispatch(pageNaming.named({name})), [dispatch, name]);
 };
