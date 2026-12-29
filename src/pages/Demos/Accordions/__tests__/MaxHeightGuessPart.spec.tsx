@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
-import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
+import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
 const guess = 'accordions/the-max-height-guess';
 const title = 'The max-height guess';
@@ -21,8 +21,8 @@ describe('the max-height guess, on its own page', () => {
 
     await explanation.part(title);
 
-    expect(accordionsTab.choiceOffered('fold type')).not.toBeInTheDocument();
-    expect(accordionsTab.choiceOffered('fold motion')).not.toBeInTheDocument();
+    expect(accordionsTab.dialName('fold type')).not.toBeInTheDocument();
+    expect(accordionsTab.dialName('fold motion')).not.toBeInTheDocument();
   });
 
   test('should draw one guess against two folds', async () => {

@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
-import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
+import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
 const measuredHeight = 'accordions/the-measured-height';
 
@@ -12,7 +12,7 @@ describe('the fold motion on a part’s page', () => {
 
     const motions = await accordionsTab.choice('fold motion');
 
-    expect(accordionsTab.option(motions, 'Reveal')).toBeChecked();
+    expect(accordionsTab.pill(motions, 'Reveal')).toBeChecked();
   });
 
   test('should have its name written once in its row', async () => {
@@ -38,7 +38,7 @@ describe('the fold motion on a part’s page', () => {
     await accordionsTab.choose('fold motion', 'Drawer');
 
     expect(demoPage.urlSearch()).toHaveTextContent(/[?&]demos-fold-motion=drawer(&|$)/);
-    expect(accordionsTab.option(motions, 'Drawer')).toBeChecked();
+    expect(accordionsTab.pill(motions, 'Drawer')).toBeChecked();
   });
 
   test('should keep the fold type chosen before it, in the address and on the link to the next part', async () => {

@@ -1,4 +1,4 @@
-import {foldAssembly} from '../assemble';
+import {foldAssembly} from '../foldAssembly';
 
 describe('the plain fold’s assembly', () => {
   it('rides the site’s cascade and the accordions’ own sheet, each once', () => {

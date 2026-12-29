@@ -33,7 +33,7 @@ export {pillSwitch} from './pills';
 export {pillsAFingerCannotChoose} from './pillsAFingerCannotChoose';
 export {sortableList} from './lists';
 export {landingList} from './landingList';
-export {accordions, type Part} from './accordions';
+export {accordions, type Fold} from './accordions';
 export {paintOrderExhibit} from './paintOrderExhibit';
 export {pileExhibit, type Step} from './pileExhibit';
 export type {Card} from './pileCards';

@@ -1,5 +1,5 @@
 import {PartsGroup} from '../../partsListed';
-import {BookPart, accordionParts} from './partPages';
+import {BookPart, accordionParts} from './accordionParts';
 
 const entryOf = (heading: BookPart) => {
   const {to, heading: fragment, title, says, languages} = accordionParts.listed(heading);

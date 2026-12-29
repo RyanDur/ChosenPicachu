@@ -5,16 +5,16 @@ import {FoldType} from '../../ReaderSettings';
 import {
   carve, InkedLines, Line, lines, Mdn, NumberedListing, NumberedNote, Sample
 } from '../../Recipe';
-import inclusiveHtmlAloneSource from '../InclusiveHtmlAlone.tsx?sample';
-import exclusiveHtmlAloneSource from '../ExclusiveHtmlAlone.tsx?sample';
-import {InclusiveHtmlAloneAccordion} from '../InclusiveHtmlAlone';
-import {ExclusiveHtmlAloneAccordion} from '../ExclusiveHtmlAlone';
+import inclusiveDetailsSource from '../InclusiveDetails.tsx?sample';
+import exclusiveDetailsSource from '../ExclusiveDetails.tsx?sample';
+import {InclusiveDetails} from '../InclusiveDetails';
+import {ExclusiveDetails} from '../ExclusiveDetails';
 import {accordionParts} from '../partPages';
 import {PageWithParts} from '../../PageWithParts';
 import {FoldTypeDial} from '../FoldTypeDial';
 import {tabHeadings} from '../tabHeadings';
 import '../../Runs.css';
-import './AccordionsIntroduction.css';
+import './AccordionsTab.css';
 
 type HtmlAloneBuild = {
   readonly Accordion: FC;
@@ -34,16 +34,16 @@ const theSummaryNote = <NumberedNote value={2}>The summary is the bar. Press one
 
 const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
   inclusive: {
-    Accordion: InclusiveHtmlAloneAccordion,
-    source: inclusiveHtmlAloneSource,
-    listedLines: lines.numbered(lines.numbered(listedFolds(inclusiveHtmlAloneSource), '<details open>', [1]),
+    Accordion: InclusiveDetails,
+    source: inclusiveDetailsSource,
+    listedLines: lines.numbered(lines.numbered(listedFolds(inclusiveDetailsSource), '<details open>', [1]),
       '<summary>basalt', [2]),
     notes: <>{theDetailsNote}{theSummaryNote}</>
   },
   exclusive: {
-    Accordion: ExclusiveHtmlAloneAccordion,
-    source: exclusiveHtmlAloneSource,
-    listedLines: lines.numbered(lines.numbered(listedFolds(exclusiveHtmlAloneSource), '<details name', [1, 3]),
+    Accordion: ExclusiveDetails,
+    source: exclusiveDetailsSource,
+    listedLines: lines.numbered(lines.numbered(listedFolds(exclusiveDetailsSource), '<details name', [1, 3]),
       '<summary>basalt', [2]),
     notes: <>{theDetailsNote}{theSummaryNote}
       <NumberedNote value={3}>Details that share a <Mdn path="Web/HTML/Element/details#name"
@@ -52,7 +52,7 @@ const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
   }
 };
 
-export const AccordionsIntroduction: FC = () => {
+export const AccordionsTab: FC = () => {
   const {foldType} = useControls();
   const {Accordion: HtmlAlone, source: htmlAloneSource, listedLines, notes} = htmlAloneBuilds[foldType];
   return <PageWithParts>

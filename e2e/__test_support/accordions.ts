@@ -4,9 +4,9 @@ import {pillSwitch} from './pills';
 import {scrolling} from './scrolling';
 import {siteFrame} from './site';
 
-type Build = 'the measured checkbox build' | 'the measured radio build' | 'the checkbox build' | 'the radio build' | 'the inclusive details build' | 'the details build';
+type BuildName = 'the measured checkbox build' | 'the measured radio build' | 'the checkbox build' | 'the radio build' | 'the inclusive details build' | 'the details build';
 
-const headings: Record<Build, string> = {
+const headings: Record<BuildName, string> = {
   'the measured checkbox build': 'Accordion using checkboxes and a measured height',
   'the measured radio build': 'Accordion using a radio group and a measured height',
   'the checkbox build': 'Accordion using checkboxes and a known height',
@@ -15,8 +15,8 @@ const headings: Record<Build, string> = {
   'the details build': 'Exclusive accordion using details elements'
 };
 
-export type Part = {
-  fold: Locator;
+export type Fold = {
+  whole: Locator;
   words: Locator;
   comesIntoView: () => Promise<void>;
   open: () => Promise<void>;
@@ -25,7 +25,7 @@ export type Part = {
   closeByKeyboard: () => Promise<void>;
 };
 
-type MeasuredPart = Part & {isOpen: () => Promise<boolean>};
+type MeasuredFold = Fold & {isOpen: () => Promise<boolean>};
 
 const nameOn = (fold: Locator): Locator => fold.getByText(/^\w+$/).first();
 
@@ -36,51 +36,51 @@ const focusAndPress = async (page: Page, control: Locator, key: string, times = 
   }
 };
 
-type Controls = Omit<Part, 'comesIntoView' | 'words'>;
+type Controls = Omit<Fold, 'comesIntoView' | 'words'>;
 
 type Where = {page: Page; fold: Locator; exhibit: Locator; index: number};
 
 const wordsIn = (fold: Locator): Locator => fold.getByRole('paragraph', {includeHidden: true});
 
-const readable = (fold: Locator): Pick<Part, 'comesIntoView' | 'words'> => ({
+const readable = (fold: Locator): Pick<Fold, 'comesIntoView' | 'words'> => ({
   words: wordsIn(fold),
   comesIntoView: () => fold.scrollIntoViewIfNeeded()
 });
 
-const detailsPart = (page: Page, fold: Locator): Controls => ({
-  fold,
+const detailsFold = (page: Page, fold: Locator): Controls => ({
+  whole: fold,
   open: () => nameOn(fold).click(),
   close: () => nameOn(fold).click(),
   openByKeyboard: () => focusAndPress(page, nameOn(fold), 'Enter'),
   closeByKeyboard: () => focusAndPress(page, nameOn(fold), 'Enter')
 });
 
-const checkboxPart = (page: Page, fold: Locator): Controls => ({
-  fold,
+const checkboxFold = (page: Page, fold: Locator): Controls => ({
+  whole: fold,
   open: () => nameOn(fold).click(),
   close: () => nameOn(fold).click(),
   openByKeyboard: () => focusAndPress(page, fold.getByRole('checkbox'), 'Space'),
   closeByKeyboard: () => focusAndPress(page, fold.getByRole('checkbox'), 'Space')
 });
 
-const radioPart = ({page, fold, exhibit, index}: Where): Controls => ({
-  fold,
+const radioFold = ({page, fold, exhibit, index}: Where): Controls => ({
+  whole: fold,
   open: () => nameOn(fold).click(),
   close: () => exhibit.getByText('Close', {exact: true}).first().click(),
   openByKeyboard: () => focusAndPress(page, exhibit.getByRole('radio', {name: 'Close', exact: true}), 'ArrowDown', index + 1),
   closeByKeyboard: () => focusAndPress(page, fold.getByRole('radio'), 'ArrowUp', index + 1)
 });
 
-const partIn: Record<Build, (where: Where) => Controls> = {
-  'the measured checkbox build': ({page, fold}) => checkboxPart(page, fold),
-  'the measured radio build': where => radioPart(where),
-  'the checkbox build': ({page, fold}) => checkboxPart(page, fold),
-  'the radio build': where => radioPart(where),
-  'the inclusive details build': ({page, fold}) => detailsPart(page, fold),
-  'the details build': ({page, fold}) => detailsPart(page, fold)
+const foldIn: Record<BuildName, (where: Where) => Controls> = {
+  'the measured checkbox build': ({page, fold}) => checkboxFold(page, fold),
+  'the measured radio build': where => radioFold(where),
+  'the checkbox build': ({page, fold}) => checkboxFold(page, fold),
+  'the radio build': where => radioFold(where),
+  'the inclusive details build': ({page, fold}) => detailsFold(page, fold),
+  'the details build': ({page, fold}) => detailsFold(page, fold)
 };
 
-const exclusiveBuilds: Build[] = ['the measured radio build', 'the radio build', 'the details build'];
+const exclusiveBuilds: BuildName[] = ['the measured radio build', 'the radio build', 'the details build'];
 
 const measuredHeightPage = 'demos/accordions/the-measured-height/';
 
@@ -88,7 +88,7 @@ const remembersPage = 'demos/accordions/a-box-remembers-the-fold/';
 
 const platformPage = 'demos/accordions/what-the-platform-gives-now/';
 
-const pageOf: Record<Build, string> = {
+const pageOf: Record<BuildName, string> = {
   'the measured checkbox build': measuredHeightPage,
   'the measured radio build': measuredHeightPage,
   'the checkbox build': remembersPage,
@@ -97,31 +97,31 @@ const pageOf: Record<Build, string> = {
   'the details build': platformPage
 };
 
-const showing = (build: Build): string =>
+const showing = (build: BuildName): string =>
   `${pageOf[build]}?demos-fold-type=${exclusiveBuilds.includes(build) ? 'exclusive' : 'inclusive'}&demos-fold-motion=reveal`;
 
-const detailsBuilds: Build[] = ['the inclusive details build', 'the details build'];
+const detailsBuilds: BuildName[] = ['the inclusive details build', 'the details build'];
 
-const closeBarsBeforeTheParts = (build: Build): number => build === 'the radio build' || build === 'the measured radio build' ? 1 : 0;
+const closeBarsBeforeTheFolds = (build: BuildName): number => build === 'the radio build' || build === 'the measured radio build' ? 1 : 0;
 
 const tab = (page: Page) => {
   const htmlAlone = page.getByRole('region', {name: 'An accordion in HTML alone', exact: true});
   const howItIsBuilt = page.getByText('How this page builds it', {exact: true});
-  const built = (build: Build): Locator =>
+  const built = (build: BuildName): Locator =>
     page.getByRole('region', {name: headings[build], exact: true});
-  const folds = (build: Build): Locator =>
+  const folds = (build: BuildName): Locator =>
     detailsBuilds.includes(build) ? built(build).getByRole('group') : built(build).getByRole('listitem');
-  const partOf = (build: Build, index: number): Part => {
-    const fold = folds(build).nth(index + closeBarsBeforeTheParts(build));
-    return {...partIn[build]({page, fold, exhibit: built(build), index}), ...readable(fold)};
+  const foldOf = (build: BuildName, index: number): Fold => {
+    const fold = folds(build).nth(index + closeBarsBeforeTheFolds(build));
+    return {...foldIn[build]({page, fold, exhibit: built(build), index}), ...readable(fold)};
   };
-  const htmlAloneFold = (name: string): Part & {isOpen: () => Promise<boolean>} => {
+  const htmlAloneFold = (name: string): Fold & {isOpen: () => Promise<boolean>} => {
     const fold = htmlAlone.getByRole('group').filter({hasText: name});
-    return {...detailsPart(page, fold), ...readable(fold), isOpen: () => wordsIn(fold).isVisible()};
+    return {...detailsFold(page, fold), ...readable(fold), isOpen: () => wordsIn(fold).isVisible()};
   };
-  const measuredPart = (index: number): MeasuredPart => {
-    const part = partOf('the measured checkbox build', index);
-    return {...part, isOpen: () => part.fold.getByRole('checkbox').isChecked()};
+  const measuredFold = (index: number): MeasuredFold => {
+    const fold = foldOf('the measured checkbox build', index);
+    return {...fold, isOpen: () => fold.whole.getByRole('checkbox').isChecked()};
   };
   return {
     partLink: (name: string): Locator => page.getByRole('region', {name: 'Accordions', exact: true}).getByRole('link', {name, exact: true}),
@@ -131,21 +131,21 @@ const tab = (page: Page) => {
       await siteFrame(page).hydrated();
       await howItIsBuilt.click();
     },
-    showsHowItIsBuilt: (): Promise<void> => howItIsBuilt.click(),
-    partOf,
+    opensHowItIsBuilt: (): Promise<void> => howItIsBuilt.click(),
+    foldOf,
     htmlAloneFold,
     exhibitsSource: page.getByRole('heading', {name: 'The exhibit’s source'}),
-    titleOf: (build: Build): Locator => page.getByRole('heading', {name: headings[build], exact: true}),
+    titleOf: (build: BuildName): Locator => page.getByRole('heading', {name: headings[build], exact: true}),
     followsInThePanel: (part: string): Promise<void> =>
       page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name: part}).click(),
     nextAfterTheRadioBuild: page.getByRole('region', {name: 'A box remembers the fold, and a rule reads it', exact: true})
       .getByRole('link', {name: 'radio', exact: true}),
-    tallestMeasuredPart: async (): Promise<MeasuredPart> => {
+    tallestMeasuredFold: async (): Promise<MeasuredFold> => {
       const everyFold = folds('the measured checkbox build');
       await everyFold.first().waitFor();
-      const parts = (await everyFold.all()).map((_fold, index) => measuredPart(index));
-      const heights = await Promise.all(parts.map(async part => (await boxOf(part.words)).height));
-      return parts[heights.indexOf(Math.max(...heights))];
+      const measured = (await everyFold.all()).map((_fold, index) => measuredFold(index));
+      const heights = await Promise.all(measured.map(async fold => (await boxOf(fold.words)).height));
+      return measured[heights.indexOf(Math.max(...heights))];
     }
   };
 };

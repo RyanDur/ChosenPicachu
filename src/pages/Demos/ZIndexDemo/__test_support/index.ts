@@ -1,3 +1,3 @@
-export {siteBanners} from './banners';
+export {siteBanners} from './siteBanners';
 export {contextTriggersExhibit} from './contextTriggersExhibit';
-export {zIndexTab} from './tab';
+export {zIndexTab} from './zIndexTab';

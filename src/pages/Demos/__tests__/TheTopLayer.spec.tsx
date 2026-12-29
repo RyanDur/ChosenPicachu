@@ -19,7 +19,7 @@ describe('the top layer', () => {
 
     await siteBanners.raise();
 
-    expect(siteBanners.standingIn(await siteBanners.pile())).toHaveLength(1);
+    expect(siteBanners.standingIn(await siteBanners.stack())).toHaveLength(1);
   });
 
   test('every press stacks another banner', async () => {
@@ -29,7 +29,7 @@ describe('the top layer', () => {
     await siteBanners.raise();
     await siteBanners.raise();
 
-    expect(siteBanners.standingIn(await siteBanners.pile())).toHaveLength(3);
+    expect(siteBanners.standingIn(await siteBanners.stack())).toHaveLength(3);
   });
 
   test('should head a story The user can have multiple banners', async () => {

@@ -317,7 +317,7 @@ test('a reader whose browser text is half again as large reads the whole name of
 
   await listingHeading('HTML · the exhibit’s source').scrollIntoViewIfNeeded();
 
-  await expect(fileOnGitHub('Accordions/ExclusiveHtmlAlone.tsx')).toBeInViewport({ratio: 0.99});
+  await expect(fileOnGitHub('Accordions/ExclusiveDetails.tsx')).toBeInViewport({ratio: 0.99});
 });
 
 test('a reader whose browser text is half again as large opens the record’s research on a small phone and has nothing to scroll to sideways', async ({page}) => {

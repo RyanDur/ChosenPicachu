@@ -1,6 +1,6 @@
 import {FC} from 'react';
 
-export const InclusiveHtmlAloneAccordion: FC = () => (
+export const InclusiveDetails: FC = () => (
   <ul>
     <li>
       <details open>

@@ -29,7 +29,7 @@ import oldWayMotionCss from './OldWayMotion.css?sample';
 import placementCss from '../../../styles/placement.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
 import timingCss from '../../../styles/timing.css?sample';
-import {Build} from './build';
+import {AccordionBuild} from './accordionBuild';
 import '../Runs.css';
 import './PartDepth.css';
 
@@ -50,7 +50,7 @@ const plainFolds: Record<FoldType, Line[]> = {
   exclusive: foldOf('radio', 'type="radio" name="group"')
 };
 
-const knownHeightBuilds: Record<FoldType, Build> = {
+const knownHeightBuilds: Record<FoldType, AccordionBuild> = {
   inclusive: {Accordion: InclusiveAccordion, sample: lines.fromTheExhibit(carve.between(inclusiveAccordionSource, '<li key={heading} className="fold">', '</li>'))},
   exclusive: {Accordion: ExclusiveAccordion, sample: lines.fromTheExhibit(carve.between(exclusiveAccordionSource, '<li className="fold" key={heading}>', '</li>'))}
 };

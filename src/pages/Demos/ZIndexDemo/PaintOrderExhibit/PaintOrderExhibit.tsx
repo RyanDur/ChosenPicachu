@@ -18,7 +18,7 @@ export const PaintOrderExhibit: FC = () => {
   const pileCardClasses = (card: RaisedCard) => classes.of('pile-card card rounded-corners floating', isCollapsed && 'closed', raised === card && 'raised');
 
   return <Exhibit name="The pile">
-    <figure className="natural-z-index field">
+    <figure className="paint-order field">
       <button type="button" className="button primary" aria-expanded={not(isCollapsed)} aria-controls="z-index-pile"
         disabled={not(hydrated)} onClick={isCollapsed ? expand : collapse}>{isCollapsed ? 'Expand' : 'Collapse'}</button>
       <fieldset>

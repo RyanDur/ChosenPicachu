@@ -1,6 +1,6 @@
 import {FC} from 'react';
 
-export const ExclusiveHtmlAloneAccordion: FC = () => (
+export const ExclusiveDetails: FC = () => (
   <ul>
     <li>
       <details name="html-alone" open>

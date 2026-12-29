@@ -1,12 +1,12 @@
 import {FoldType} from '../ReaderSettings';
 import {carve} from '../Recipe';
-import {Build} from './build';
+import {AccordionBuild} from './accordionBuild';
 import {ExclusiveToggleAccordion} from './ExclusiveToggleAccordion';
 import {InclusiveToggleAccordion} from './InclusiveToggleAccordion';
 import exclusiveToggleAccordionSource from './ExclusiveToggleAccordion.tsx?sample';
 import inclusiveToggleAccordionSource from './InclusiveToggleAccordion.tsx?sample';
 
-export const platformBuilds: Record<FoldType, Build> = {
+export const platformBuilds: Record<FoldType, AccordionBuild> = {
   inclusive: {
     Accordion: InclusiveToggleAccordion,
     sample: carve.between(inclusiveToggleAccordionSource, '<details className="fold">', '</details>')

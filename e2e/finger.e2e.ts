@@ -5,9 +5,9 @@ import {accordions, chartsPage, finger, galleryPage, recordPage, siteFrame, stac
 const opensFromAFingerOnItsName = async (page: Page, name: string): Promise<void> => {
   await page.goto('demos/accordions/');
   const fold = accordions.tab(page).htmlAloneFold(name);
-  await expect(accordions.nameOn(fold.fold)).toBeVisible();
+  await expect(accordions.nameOn(fold.whole)).toBeVisible();
 
-  await finger.tap(page, accordions.nameOn(fold.fold));
+  await finger.tap(page, accordions.nameOn(fold.whole));
 
   await expect.poll(fold.isOpen).toBe(true);
 };
@@ -17,7 +17,7 @@ const closesBasaltFromAFingerOnItsName = async (page: Page): Promise<void> => {
   const basalt = accordions.tab(page).htmlAloneFold('basalt');
   await expect.poll(basalt.isOpen).toBe(true);
 
-  await finger.tap(page, accordions.nameOn(basalt.fold));
+  await finger.tap(page, accordions.nameOn(basalt.whole));
 
   await expect.poll(basalt.isOpen).toBe(false);
 };
