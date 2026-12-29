@@ -2,7 +2,7 @@ import {Maybe, maybe} from '@ryandur/sand';
 import {dragSortPartListings} from './dragSortPartListings';
 import {DemoTopics} from '@pages/Demos/demoTopics';
 import {demoTab} from '@pages/Demos/demoTab';
-import {Beside, Onward, WayBack} from '@pages/Demos/PartFoot';
+import {Neighbor, NextNeighbor, PreviousNeighbor} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
 
 export type DragSortPage = keyof typeof dragSortPartListings;
@@ -86,13 +86,14 @@ const isPage = (name: string): name is DragSortPage => Object.keys(pages).includ
 
 const ordinalOf = (part: DragSortPart): number => all.indexOf(part) + 1;
 
-const besidePart = (part: DragSortPart, step: number): Maybe<Beside> =>
+const besidePart = (part: DragSortPart, step: number): Maybe<Neighbor> =>
   maybe(all[all.indexOf(part) + step])
-    .map((beside): Beside => ({type: 'part', title: `${ordinalOf(beside)}. ${beside.name}`, address: beside.address}));
+    .map((beside): Neighbor => ({type: 'part', title: `${ordinalOf(beside)}. ${beside.name}`, address: beside.address}));
 
-const previousOf = (part: DragSortPart): WayBack => bookEnds.behind(DemoTopics.dragAndDrop, besidePart(part, -1));
+const previousOf = (part: DragSortPart): PreviousNeighbor =>
+  bookEnds.behind(DemoTopics.dragAndDrop, besidePart(part, -1));
 
-const nextOf = (part: DragSortPart): Onward => bookEnds.onward(DemoTopics.dragAndDrop, besidePart(part, 1));
+const nextOf = (part: DragSortPart): NextNeighbor => bookEnds.onward(DemoTopics.dragAndDrop, besidePart(part, 1));
 
 const placeOf = (part: DragSortPart): string =>
   `${demoTab.names[DemoTopics.dragAndDrop]} · part ${ordinalOf(part)} of ${all.length}`;

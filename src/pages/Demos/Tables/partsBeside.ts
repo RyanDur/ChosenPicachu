@@ -1,13 +1,13 @@
-import {Beside, Onward, WayBack} from '@pages/Demos/PartFoot';
+import {Neighbor, NextNeighbor, PreviousNeighbor} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
 import {DemoTopics} from '@pages/Demos';
 import {places} from '@navigation/searchParams';
 import {PartPlace} from './partPages';
 import {BookPart, tablesBook} from './tablesBook';
 
-type PartsBeside = {previous: WayBack; next: Onward};
+type PartsBeside = {previous: PreviousNeighbor; next: NextNeighbor};
 
-const besidePart = (place: PartPlace): Beside => ({type: 'part', title: place.title, address: places.address(place)});
+const besidePart = (place: PartPlace): Neighbor => ({type: 'part', title: place.title, address: places.address(place)});
 
 export const tablesBookNeighbors = {
   of: (part: BookPart): PartsBeside => ({

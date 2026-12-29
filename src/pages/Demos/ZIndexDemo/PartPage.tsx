@@ -4,7 +4,7 @@ import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
 import {CurrentPart} from '@pages/Demos/currentPart';
 import {PartOpening} from '@pages/Demos/PartOpening';
-import {Beside, PartFoot} from '@pages/Demos/PartFoot';
+import {Neighbor, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
 import {demoTab, DemoTopics} from '@pages/Demos';
 import {useShownPart} from './useShownPart';
@@ -69,7 +69,7 @@ const partWritings: Record<ZIndexPart, PartWriting> = {
 const partWears: Partial<Record<ZIndexPart, string>> = {'lets-build-this-feature': 'tutorials'};
 
 export const PartPage: FC = () => useShownPart().whenShown(part => {
-  const besidePart = (beside: ZIndexPart): Beside =>
+  const besidePart = (beside: ZIndexPart): Neighbor =>
     ({type: 'part', title: zIndexParts.numbered(beside), address: zIndexParts.addressOf(beside)});
   const behind = bookEnds.behind(DemoTopics.zIndex, zIndexParts.previousOf(part).map(besidePart));
   const onward = bookEnds.onward(DemoTopics.zIndex, zIndexParts.nextOf(part).map(besidePart));

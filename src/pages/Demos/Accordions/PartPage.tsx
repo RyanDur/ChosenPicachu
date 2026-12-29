@@ -3,7 +3,7 @@ import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
 import {CurrentPart} from '@pages/Demos/currentPart';
 import {PartOpening} from '@pages/Demos/PartOpening';
-import {Beside, PartFoot} from '@pages/Demos/PartFoot';
+import {Neighbor, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
 import {places} from '@navigation/searchParams';
 import {demoTab, DemoTopics} from '@pages/Demos';
@@ -57,7 +57,7 @@ const partContents: Record<AccordionPart, PartContents> = {
 };
 
 export const PartPage: FC = () => useShownPart().whenShown(part => {
-  const besidePart = (beside: BookPart): Beside =>
+  const besidePart = (beside: BookPart): Neighbor =>
     ({type: 'part', title: accordionParts.numbered(beside), address: places.address(accordionParts.whereIs(beside))});
   const {name, ordinal} = accordionParts.told(part);
   const behind = bookEnds.behind(DemoTopics.accordions, accordionParts.previousOf(part).map(besidePart));
