@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
 import {languagesUsed} from './languagesUsed';
-import {useListedEntry} from './useListedEntry';
+import {useListedEntry} from '../useListedEntry';
 import './PartLanguages.css';
 
 export const PartLanguages: FC = () => {
