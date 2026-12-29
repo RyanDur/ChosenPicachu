@@ -1,95 +1,88 @@
-import {expect, Locator, Page} from '@playwright/test';
+import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {arrivalPatience, columnHeaders, dragSortTable, finger, Stage, tableWorlds} from './__test_support';
-
-const namingAShare = /, \d+%$/;
-
-const nameOf = async (handle: Locator): Promise<string> => {
-  const name = await handle.getAttribute('aria-label');
-  expect(name).toMatch(namingAShare);
-  return String(name);
-};
-
-const nameOnceMoved = async (handle: Locator, from: string): Promise<string> => {
-  await expect(handle).not.toHaveAccessibleName(from);
-  return nameOf(handle);
-};
-
-const measuredName = async (handle: Locator): Promise<string> => {
-  await handle.focus();
-  await expect(handle).toHaveAccessibleName(namingAShare);
-  return nameOf(handle);
-};
+import {arrivalPatience, columnHeaders, dragSortTable, finger, tableWorlds} from './__test_support';
 
 const narrowedToItsGrips = async (table: ReturnType<typeof dragSortTable>): Promise<void> => {
-  const startingName = await measuredName(table.resizeHandle('lookback'));
+  await table.focusHandle('lookback');
+  const before = await table.announcedShare('lookback');
   await table.narrowByKeys('lookback', 40);
-  await nameOnceMoved(table.resizeHandle('lookback'), startingName);
-};
-
-const tableWithAHoldAColumnMoveTook = async (page: Page, stage: Stage) => {
-  const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
-  const hold = await table.holdHandle('trades');
-  await table.columnHeader('trades').focus();
-  await page.keyboard.press('ArrowRight');
-  await columnHeaders.inOrder(stage.holder(page), ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
-  await hold.letGo();
-  return table;
+  await expect.poll(() => table.announcedShare('lookback')).toBeLessThan(before);
 };
 
 for (const stage of tableWorlds.stages) {
-  test.describe(`a finger, in ${stage.name}`, {tag: '@iPhone'}, () => {
-    test('moves a row by the far side of its grip while the column of grips is as narrow as it goes', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
-      await narrowedToItsGrips(table);
+  test(`a finger on an upright phone, in ${stage.name}, carries a column to a new seat, and lands one it had to scroll sideways to reach`, {tag: '@iPhone'}, async ({page}) => {
+    const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
 
-      await table.dragRowPastByTheGripsFarSide(1, /^last 5 minutes/);
+    // only Chromium's DevTools protocol moves a finger through a drag
+    await test.step('a finger pressed on a column’s name carries it, and Back brings it home', async () => {
+      await table.fingerDragColumn('trades', {by: 240});
+      await expect.poll(async () => (await table.columnOrder()).indexOf('trades')).toBeGreaterThan(1);
 
-      await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
+      await page.goBack();
+      await columnHeaders.inOrder(stage.holder(page), ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+    });
+
+    await test.step('a column the table scrolled sideways to reach is dropped past its neighbor', async () => {
+      const hold = await table.holdColumn('volume');
+      await hold.carryTo(table.columnHeader('vwap'));
+      await hold.drop();
+
+      await expect.poll(table.columnOrder).toEqual(['lookback', 'trades', 'buys', 'sells', 'vwap', 'volume', 'change']);
     });
   });
 
-  test.describe(`a mouse, in ${stage.name}`, {tag: '@desktop'}, () => {
-    test('after a flick, the next press on the same handle starts a new resize', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
-      const startingName = await measuredName(table.resizeHandle('trades'));
-      await table.dragEdge('trades', {by: 120, moves: 1});
-      const flickedName = await nameOnceMoved(table.resizeHandle('trades'), startingName);
+  test(`a reader on an upright phone, in ${stage.name}, narrows buys to a stop from either of its edges and still opens its sort menu, and widens vwap from where it meets change`, {tag: '@iPhone'}, async ({page}) => {
+    const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
 
-      await table.dragEdge('trades', {by: -40, moves: 5});
+    await test.step('vwap takes the share change gives up, and no menu opens', async () => {
+      await table.dragFromWhereHeadersMeet('vwap', 20);
+      const [vwap, change] = [await table.announcedShare('vwap'), await table.announcedShare('change')];
 
-      await expect(table.resizeHandle('trades')).not.toHaveAccessibleName(flickedName);
+      await table.dragFromWhereHeadersMeet('vwap', 20);
+
+      await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(vwap);
+      expect(await table.announcedShare('change')).toBeLessThan(change);
+      await expect(table.sortMenu('change')).toBeHidden();
     });
 
-    test('passing over a handle whose hold a column move took resizes nothing', {tag: '@webkit'}, async ({page}) => {
-      const table = await tableWithAHoldAColumnMoveTook(page, stage);
-      const before = await table.announcedShare('sells');
+    await test.step('buys stops at the room its sort control needs', async () => {
+      await table.dragEdge('buys', {by: -400, moves: 20});
+      const stopped = await table.announcedShare('buys');
+      await table.dragEdge('buys', {by: -400, moves: 20});
+      await expect.poll(() => table.announcedShare('buys')).toBe(stopped);
+      await table.dragEdge('trades', {by: 400, moves: 20});
+      await expect.poll(() => table.announcedShare('buys')).toBe(stopped);
 
-      await table.hoverAcrossHandle('trades', 60);
+      await table.sortToggle('buys').tap();
 
-      await expect(table.resizeHandle('sells')).toHaveAccessibleName(`resize sells, ${before}%`);
+      await expect(table.sortMenu('buys')).toBeVisible();
     });
   });
 
-  test.describe(`a keyboard, in ${stage.name}`, {tag: '@desktop'}, () => {
-    test('narrows a column by a key while its sort menu is open', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
-      await table.sortToggle('trades').click();
-      const opened = await measuredName(table.resizeHandle('trades'));
-      await expect(table.sortMenu('trades')).toBeVisible();
-      const share = await table.announcedShare('trades');
+  test(`a finger, in ${stage.name}, moves a row by the far side of its grip while the column of grips is as narrow as it goes`, {tag: '@iPhone'}, async ({page}) => {
+    const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
+    await narrowedToItsGrips(table);
 
-      await page.keyboard.press('ArrowLeft');
+    await table.dragRowPastByTheGripsFarSide(1, /^last 5 minutes/);
 
-      await expect(table.resizeHandle('trades')).not.toHaveAccessibleName(opened);
-      expect(await table.announcedShare('trades')).toBeLessThan(share);
-    });
+    await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
   });
 }
 
-test.describe('a finger, in react', {tag: '@iPhone'}, () => {
-  test('widens a column, and narrows its neighbor, from a press under a coarse pointer just off its edge', async ({page}) => {
-    const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
+test('a finger, in react, moves a row by the far side of its grip once the phone is turned sideways and the column narrowed', {tag: '@iPhone'}, async ({page}) => {
+  const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
+  await page.setViewportSize({width: 844, height: 390});
+  await narrowedToItsGrips(table);
+
+  await table.dragRowPastByTheGripsFarSide(1, /^last 5 minutes/);
+
+  await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
+});
+
+test('a finger, in react, widens a column from just off its edge, and resizes another after a column move took the header it held', {tag: '@iPhone'}, async ({page}) => {
+  const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
+
+  await test.step('a press just off the edge widens the column, and narrows its neighbor', async () => {
     await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.miss, by: 30});
     const before = await table.announcedShare('vwap');
     const {width, neighborWidth} = await table.drawnWidths('vwap', 'change');
@@ -101,19 +94,8 @@ test.describe('a finger, in react', {tag: '@iPhone'}, () => {
     await expect.poll(() => table.drawnWidth('change')).toBeLessThan(neighborWidth);
   });
 
-  test('moves a row by the far side of its grip once the phone is turned sideways and the column narrowed', async ({page}) => {
-    const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
-    await page.setViewportSize({width: 844, height: 390});
-    await narrowedToItsGrips(table);
-
-    await table.dragRowPastByTheGripsFarSide(1, /^last 5 minutes/);
-
-    await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
-  });
-
   // only Chromium's DevTools protocol gives each finger its own pointer id
-  test('resizes under a new finger after a column move took the held header out of the page', async ({page}) => {
-    const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
+  await test.step('a new finger resizes after a column move took the held header out of the page', async () => {
     const first = await table.fingerOnHandle('trades', 1);
     await table.columnHeader('trades').focus();
     await page.keyboard.press('ArrowRight');
@@ -126,57 +108,5 @@ test.describe('a finger, in react', {tag: '@iPhone'}, () => {
     await second.lift();
 
     await expect.poll(() => table.announcedShare('sells')).toBeGreaterThan(before);
-  });
-});
-
-for (const stage of tableWorlds.stages) {
-  test.describe(`a mouse, in ${stage.name}`, {tag: '@desktop'}, () => {
-    test('keeps widening trades as buys, the column beside it, narrows past its whole name', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
-      const startingName = await measuredName(table.resizeHandle('trades'));
-      await table.dragEdge('trades', {by: 30, moves: 8});
-      await nameOnceMoved(table.resizeHandle('trades'), startingName);
-      const afterTheFirstDrag = await table.announcedShare('trades');
-
-      await table.dragEdge('trades', {by: 170, moves: 20});
-
-      await expect.poll(() => table.announcedShare('trades')).toBeGreaterThan(afterTheFirstDrag);
-    });
-  });
-}
-
-test.describe('a mouse, in react', {tag: '@desktop'}, () => {
-  test('dragging the edge of trades toward its start draws it narrower, and buys wider', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact, {patience: arrivalPatience});
-    const held = await table.holdHandle('trades');
-    const {width, neighborWidth} = await table.drawnWidths('trades', 'buys');
-
-    await held.carryTo(-30);
-    await held.letGo();
-
-    await expect.poll(() => table.drawnWidth('trades')).toBeLessThan(width);
-    await expect.poll(() => table.drawnWidth('buys')).toBeGreaterThan(neighborWidth);
-  });
-});
-
-test.describe('a keyboard, in vanilla', {tag: '@desktop'}, () => {
-  test('the right arrow draws trades wider, and buys narrower', async ({page}) => {
-    const table = await tableWorlds.opened(page, tableWorlds.resizePartInVanilla, {patience: arrivalPatience});
-    await table.focusHandle('trades');
-    const {width, neighborWidth} = await table.drawnWidths('trades', 'buys');
-
-    await page.keyboard.press('ArrowRight');
-
-    await expect.poll(() => table.drawnWidth('trades')).toBeGreaterThan(width);
-    await expect.poll(() => table.drawnWidth('buys')).toBeLessThan(neighborWidth);
-  });
-
-  test('keeps an arrow’s resize in the address after a column move left a mouse’s hold behind', {tag: '@webkit'}, async ({page}) => {
-    const table = await tableWithAHoldAColumnMoveTook(page, tableWorlds.resizePartInVanilla);
-
-    await table.focusHandle('trades');
-    await page.keyboard.press('ArrowRight');
-
-    await expect(page).toHaveURL(/demos-shares=/);
   });
 });

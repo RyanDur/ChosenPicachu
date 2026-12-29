@@ -1,6 +1,9 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {anotherWindow, frameOf, market, siteFrame, stillTables, stoppedClock} from './__test_support';
+import {anotherWindow, market, siteFrame, stillTables, stoppedClock} from './__test_support';
+
+const vwapSaid = 'A screen reader says: last 5 minutes, vwap, $97,405.66';
+const theSecondSet = ['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20'];
 
 test('a reader of the still table in Vanilla meets the frame once it has applied their choices, with no wait to run out', async ({page}) => {
   await stoppedClock(page).showing(new Date('2026-12-10T12:00:00Z'));
@@ -13,47 +16,37 @@ test('a reader of the still table in Vanilla meets the frame once it has applied
 
   assembly.letGo();
 
-  await expect(vanilla.thisHour).toHaveText(['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20']);
+  await expect(vanilla.thisHour).toHaveText(theSecondSet);
   await expect(vanilla.shown).toBeVisible();
   await expect(vanilla.drawnInThePage).toHaveCount(0);
 });
 
-test('a reader of the still table in Vanilla keeps the numbers they chose when another window tells the frame other choices', async ({page}) => {
-  const vanilla = stillTables.vanilla(page);
-  await vanilla.open('dealt');
-  await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
-
-  await anotherWindow(page).tells(vanilla.shown, {widths: 'dealt', numbers: 'set-2'});
-
-  await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
-});
-
-test('a reader of the still table in Vanilla who reloads the frame finds their choices applied again, with no wait to run out', async ({page}) => {
+test('a reader of the still table in Vanilla keeps the numbers and the pressed cell they chose when another window tells the frame other choices, and when they reload the frame, with no wait to run out', async ({page}) => {
   await stoppedClock(page).showing(new Date('2026-12-10T12:00:00Z'));
-  await market(page).answers();
-  await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
-  await siteFrame(page).hydrated();
   const vanilla = stillTables.vanilla(page);
+  await vanilla.open('sized');
   await vanilla.showOtherNumbers();
-  await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
+  await expect(vanilla.thisHour).toHaveText(theSecondSet);
+  await vanilla.numberAt('last 5 minutes', 'vwap').click();
+  const vwapInTheSecondSet = 'A screen reader says: last 5 minutes, vwap, $97,421.37';
+  await expect(vanilla.whatAScreenReaderSays).toHaveText(vwapInTheSecondSet);
 
-  await frameOf(vanilla.shown).reloadUntilItHasThePagesChoices();
+  await test.step('another window tells the frame the third set', async () => {
+    await anotherWindow(page).tells(vanilla.shown, {widths: 'dealt', numbers: 'set-3'});
 
-  await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
-  await expect(vanilla.shown).toBeVisible();
-  await expect(vanilla.drawnInThePage).toHaveCount(0);
-});
+    await expect.soft(vanilla.thisHour).toHaveText(theSecondSet);
+  });
 
-test('a reader of the still table in Vanilla who asks for other numbers finds the first set in its cells', {tag: '@webkit'}, async ({page}) => {
-  await market(page).answers();
-  await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
-  await siteFrame(page).hydrated();
-  const {thisHour, showOtherNumbers} = stillTables.vanilla(page);
-  await expect(thisHour).toHaveText(market(page).thisHour);
+  await test.step('the frame is reloaded', async () => {
+    await vanilla.reloadsTheFrame();
 
-  await showOtherNumbers();
-
-  await expect(thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
+    await expect(vanilla.thisHour).toHaveText(theSecondSet);
+    await expect(vanilla.drawnInThePage).toHaveCount(0);
+    await expect(vanilla.whatAScreenReaderSays).toHaveText(vwapInTheSecondSet);
+    await vanilla.section.focus();
+    await page.keyboard.press('Tab');
+    await expect(vanilla.numberAt('last 5 minutes', 'vwap')).toBeFocused();
+  });
 });
 
 test('a reader of the still table in Vanilla whose market refuses no longer sees the line saying so once they ask for other numbers', async ({page}) => {
@@ -70,67 +63,60 @@ test('a reader of the still table in Vanilla whose market refuses no longer sees
 });
 
 for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as const) {
-  test(`a reader of the still table in ${build}, its columns sized by what is in them, sees vwap move with the numbers`, {tag: '@webkit'},
-    async ({page}) => {
-      const still = stillTables[world](page);
-      await still.open('sized');
+  test(`a reader of the still table in ${build} asks for other numbers, which move vwap while the columns are sized by them and not once the style sheet deals them, and presses a number to hear it, on to the last by quick arrows`, {tag: '@webkit'}, async ({page}) => {
+    const still = stillTables[world](page);
+    await market(page).answers();
+    await page.goto(`demos/tables/the-still-table/?demos-world=${world}&demos-widths=sized`);
+    await siteFrame(page).hydrated();
+    await expect(still.thisHour).toHaveText(market(page).thisHour);
+
+    await test.step('columns sized by what is in them move with the numbers', async () => {
+      await still.showOtherNumbers();
+      await expect(still.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
+      const before = await still.vwapStartsAt();
+
+      await still.showOtherNumbers();
+
+      await expect(still.tradesThisHour).toHaveText('755');
+      expect.soft(await still.vwapStartsAt()).not.toBe(before);
+    });
+
+    await test.step('columns dealt by the style sheet hold still', async () => {
+      await still.chooseWidths('dealt');
+      await still.showOtherNumbers();
+      await expect(still.tradesThisHour).toHaveText('790');
+      await still.showOtherNumbers();
       await expect(still.tradesThisHour).toHaveText('702');
       const before = await still.vwapStartsAt();
 
       await still.showOtherNumbers();
 
       await expect(still.tradesThisHour).toHaveText('755');
-      expect(await still.vwapStartsAt()).not.toBe(before);
+      expect.soft(await still.vwapStartsAt()).toBe(before);
     });
-}
 
-test('a reader of the still table in React, its columns dealt by the style sheet, sees vwap hold still',
-  async ({page}) => {
-    const still = stillTables.react(page);
-    await still.open('dealt');
-    await expect(still.tradesThisHour).toHaveText('702');
-    const before = await still.vwapStartsAt();
+    await test.step('a pressed number is said as a screen reader says it, and its link is in the address', async () => {
+      await still.showOtherNumbers();
+      await still.showOtherNumbers();
+      await expect(still.tradesThisHour).toHaveText('702');
+      await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: press a number in the table.');
 
-    await still.showOtherNumbers();
+      await still.numberAt('last 5 minutes', 'vwap').click();
 
-    await expect(still.tradesThisHour).toHaveText('755');
-    expect(await still.vwapStartsAt()).toBe(before);
-  });
+      await expect(still.whatAScreenReaderSays).toHaveText(vwapSaid);
+      await expect(page).toHaveURL(/demos-pressed=five-minutes(,|%2C)vwap/);
+    });
 
-test('a reader of the still table in Vanilla who changes its columns from sized to dealt sees vwap hold still', {tag: '@webkit'},
-  async ({page}) => {
-    const still = stillTables.vanilla(page);
-    await still.open('sized');
-    await expect(still.tradesThisHour).toHaveText('702');
-
-    await still.chooseWidths('dealt');
-    await still.showOtherNumbers();
-    await expect(still.tradesThisHour).toHaveText('755');
-    const before = await still.vwapStartsAt();
-    await still.showOtherNumbers();
-
-    await expect(still.tradesThisHour).toHaveText('790');
-    expect(await still.vwapStartsAt()).toBe(before);
-  });
-
-for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as const) {
-  test(`a reader of the still table in ${build} whose arrow presses outrun the page still ends on the last one`, {tag: '@webkit'},
-    async ({page}) => {
-      const still = stillTables[world](page);
-      await still.open('sized');
-      await still.numberAt('last 5 minutes', 'trades').click();
-      await expect(still.whatAScreenReaderSays).toHaveText(/last 5 minutes, trades/);
-
+    await test.step('arrow presses that outrun the page still end on the last one', async () => {
       await Promise.all([
-        'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowLeft'
+        'ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowDown', 'ArrowDown', 'ArrowRight', 'ArrowRight'
       ].map(key => page.keyboard.press(key)));
 
       await expect(still.numberAt('this hour', 'sells')).toBeFocused();
       await expect(still.whatAScreenReaderSays).toHaveText(/this hour, sells/);
     });
+  });
 }
-
-const vwapSaid = 'A screen reader says: last 5 minutes, vwap, $97,405.66';
 
 const pressedAnotherAfterChangingTheNumbers = async (page: Page) => {
   const still = stillTables.vanilla(page);
@@ -141,18 +127,6 @@ const pressedAnotherAfterChangingTheNumbers = async (page: Page) => {
   await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: this hour, trades, 755');
   return still;
 };
-
-test('a reader of the still table in Vanilla who presses a number reads what a screen reader says of it, and a link to it', {tag: '@webkit'},
-  async ({page}) => {
-    const still = stillTables.vanilla(page);
-    await still.open('sized');
-    await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: press a number in the table.');
-
-    await still.numberAt('last 5 minutes', 'vwap').click();
-
-    await expect(still.whatAScreenReaderSays).toHaveText(vwapSaid);
-    await expect(page).toHaveURL(/demos-pressed=five-minutes(,|%2C)vwap/);
-  });
 
 test('a reader of the still table in Vanilla who goes Back to an earlier number moves on from it with the arrow keys', {tag: '@firefox'},
   async ({page}) => {
@@ -191,17 +165,3 @@ test('a reader who has left the still table in Vanilla for a control outside it 
     await expect(still.whatAScreenReaderSays).toHaveText(vwapSaid);
     await expect(still.otherNumbers).toBeFocused();
   });
-
-test('a reader of the still table in Vanilla who reloads the frame finds the number they pressed still said', async ({page}) => {
-  const vanilla = stillTables.vanilla(page);
-  await vanilla.open('sized');
-  await vanilla.numberAt('last 5 minutes', 'vwap').click();
-  await expect(vanilla.whatAScreenReaderSays).toHaveText('A screen reader says: last 5 minutes, vwap, $97,405.66');
-
-  await vanilla.reloadsTheFrame();
-
-  await expect(vanilla.whatAScreenReaderSays).toHaveText('A screen reader says: last 5 minutes, vwap, $97,405.66');
-  await vanilla.section.focus();
-  await page.keyboard.press('Tab');
-  await expect(vanilla.numberAt('last 5 minutes', 'vwap')).toBeFocused();
-});

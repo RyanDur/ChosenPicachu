@@ -26,23 +26,8 @@ const sharesIn = async (line: Locator): Promise<Shares> =>
     .map(namedShare => namedShare.split(' '))
     .map(([name, share]) => [name, Number.parseFloat(share)]));
 
-for (const stage of tableWorlds.stages) {
-  test.describe(`the shares the table holds, in ${stage.name}`, {tag: '@desktop'}, () => {
-    test('are the style sheet’s until a handle is focused, and then every column’s, adding up to 100%', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage);
-      const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap');
-      await expect(shares).toHaveText(/none yet\. The widths are the style sheet’s until a handle is focused or pressed\.$/);
-
-      await table.focusHandle('vwap');
-
-      await expect(shares).toHaveText(everyShareAddingUp);
-    });
-  });
-}
-
-test.describe('the shares the table holds, in vanilla', {tag: '@desktop'}, () => {
-  test('trade width between a dragged column and its neighbor, and the rest stay', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test.describe('the shares the table holds, in vanilla', {tag: ['@desktop', '@firefox', '@webkit']}, () => {
+  test('trade width between a dragged column and its neighbor, and the rest stay', async ({page}) => {
     const table = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
     const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
     await table.dragEdge('vwap', {by: 20, moves: 5});

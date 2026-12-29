@@ -74,7 +74,7 @@ const menuPartInReact: Stage = {
 
 const menuPart: readonly Stage[] = [menuPartInReact, menuPartInVanilla];
 
-type RowStage = Stage & {grabLabel: string; viewStartsAt: (page: Page) => Promise<number>};
+type RowStage = Stage & {viewStartsAt: (page: Page) => Promise<number>};
 
 const rowFrame = (page: Page): FrameLocator => page.getByTitle('the table whose rows move, in vanilla').contentFrame();
 
@@ -82,7 +82,6 @@ const rowPartInReact: RowStage = {
   name: 'react',
   at: '/ChosenPicachu/demos/tables/row/?demos-world=react',
   holder: page => tablesCard(page).card,
-  grabLabel: 'Read at the grab:',
   viewStartsAt: () => Promise.resolve(0)
 };
 
@@ -90,11 +89,8 @@ const rowPartInVanilla: RowStage = {
   name: 'vanilla',
   at: '/ChosenPicachu/demos/tables/row/?demos-world=vanilla',
   holder: rowFrame,
-  grabLabel: 'Measured at the grab:',
   viewStartsAt: async page => (await boxOf(rowFrame(page).getByRole('region', {name: 'live aggregations'}))).y
 };
-
-const rowPart: readonly RowStage[] = [rowPartInReact, rowPartInVanilla];
 
 const rowsAsTold = async (page: Page, {holder, viewStartsAt}: RowStage): Promise<string> => {
   const [, ...bodyRows] = await holder(page).getByRole('row').all();
@@ -142,7 +138,6 @@ export const tableWorlds = {
   menuPartInVanilla,
   resizePartInReact,
   resizePartInVanilla,
-  rowPart,
   rowPartInReact,
   rowPartInVanilla,
   rowsAsTold,

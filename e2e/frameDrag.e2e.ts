@@ -1,50 +1,58 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {tableWorlds} from './__test_support';
+import {arrivalPatience, columnHeaders, tableWorlds} from './__test_support';
 
 test('the first and last columns hold their posts, in vanilla', async ({page}) => {
   const trades = await tableWorlds.opened(page, tableWorlds.resizePartInVanilla);
 
   await trades.dragColumnPast('lookback', 'buys');
   await trades.dragColumnPast('change', 'volume');
-  await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+  await expect.poll(trades.columnOrder).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
 
   await trades.dragColumnPast('buys', 'lookback');
-  await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+  await expect.poll(trades.columnOrder).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
 });
+
+const asDealt = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
+const tradesPastBuys = ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change'];
 
 for (const stage of tableWorlds.stages) {
-  test(`a column dragged across the table selects no text, in ${stage.name}`, {tag: '@webkit'}, async ({page}) => {
-    const trades = await tableWorlds.opened(page, stage);
+  test(`in ${stage.name}, a column moved by key while the mouse holds its handle still resizes by key, resizes nothing as the mouse passes, and can be dragged with no text selected`, {tag: ['@desktop', '@webkit']}, async ({page}) => {
+    const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
+    const movedWhileItsHandleIsHeld = async (key: string, order: readonly string[]): Promise<void> => {
+      const hold = await table.holdHandle('trades');
+      await table.columnHeader('trades').focus();
+      await page.keyboard.press(key);
+      await columnHeaders.inOrder(stage.holder(page), order);
+      await hold.letGo();
+    };
 
-    await trades.dragColumnPast('trades', 'vwap');
-    await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'buys', 'sells', 'volume', 'vwap', 'trades', 'change']);
+    await test.step('an arrow on the handle draws its column wider and its neighbor narrower, and the address keeps it', async () => {
+      await movedWhileItsHandleIsHeld('ArrowRight', tradesPastBuys);
 
-    expect(await trades.selectedText()).toBe('');
+      await table.focusHandle('trades');
+      const {width, neighborWidth} = await table.drawnWidths('trades', 'sells');
+      await page.keyboard.press('ArrowRight');
+
+      await expect(page).toHaveURL(/demos-shares=/);
+      await expect.poll(() => table.drawnWidth('trades')).toBeGreaterThan(width);
+      await expect.poll(() => table.drawnWidth('sells')).toBeLessThan(neighborWidth);
+    });
+
+    await test.step('the mouse passes over the handle, and no column resizes', async () => {
+      await movedWhileItsHandleIsHeld('ArrowLeft', asDealt);
+      const before = await table.announcedShare('trades');
+
+      await table.hoverAcrossHandle('trades', 60);
+
+      await expect(table.resizeHandle('trades')).toHaveAccessibleName(`resize trades, ${before}%`);
+    });
+
+    await test.step('a drag across the table selects no text', async () => {
+      await table.dragColumnPast('buys', 'vwap');
+      await expect.poll(table.columnOrder).toEqual(['lookback', 'trades', 'sells', 'volume', 'vwap', 'buys', 'change']);
+
+      expect(await table.selectedText()).toBe('');
+    });
   });
 }
-
-test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
-  for (const stage of tableWorlds.stages) {
-    // only Chromium's DevTools protocol moves a finger through a drag
-    test(`a finger pressed on a column's name carries it to a new seat, in ${stage.name}`, async ({page}) => {
-      const trades = await tableWorlds.opened(page, stage);
-
-      await trades.fingerDragColumn('trades', {by: 240});
-
-      await expect.poll(async () => (await trades.columnOrder()).indexOf('trades')).toBeGreaterThan(1);
-    });
-  }
-
-  for (const stage of tableWorlds.stages) {
-    test(`a column the reader scrolled the table sideways to reach lands past its neighbor, in ${stage.name}`, async ({page}) => {
-      const trades = await tableWorlds.opened(page, stage);
-      const hold = await trades.holdColumn('volume');
-
-      await hold.carryTo(trades.columnHeader('vwap'));
-      await hold.drop();
-
-      await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'vwap', 'volume', 'change']);
-    });
-  }
-});
