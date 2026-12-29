@@ -7,7 +7,7 @@ import {PlayersTimeLeft} from '@components/chess/clock';
 import {fen, Position, ToldEnding} from '@components/chess';
 import {bearing} from './bearing';
 import {gamesMissingFor, WhyMissing, WhyNotListed} from './gamesMissingFor';
-import {lichessClock} from './lichessClock';
+import {lichessClock} from './clocks';
 import {Opponent, opponents, Opponents} from './opponents';
 import {patience, Requests} from './requestQueue';
 import {reportedEnding} from './reportedEnding';

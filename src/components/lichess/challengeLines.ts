@@ -3,7 +3,7 @@ import * as schema from 'schemawax';
 import {jsonText} from '@transport';
 import {Clock} from '@components/chess/clock';
 import {pieces} from '@components/chess';
-import {lichessClock} from './lichessClock';
+import {lichessClock} from './clocks';
 import {ColorAsked} from './sideToPlay';
 
 export type WhyNotPlayed = 'tooFast' | 'notStandard';
