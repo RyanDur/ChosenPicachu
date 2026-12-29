@@ -193,6 +193,31 @@ describe('a list of charts', () => {
     expect(demoPage.urlSearch()).toHaveTextContent(/^\?demos-charts=candles,price:day$/);
   });
 
+  test('Back after an add should show the desk as it was', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp cameFrom="/" at={chartPageAt('the-workspace', '?demos-charts=candles,price')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await chartDesk.addChart('Pie');
+    await chartDesk.findChart('Pie');
+
+    await appAddress.back();
+
+    await waitFor(() => expect(chartDesk.doorwaysInOrder())
+      .toEqual(['Draw the candles in part 1', 'Draw the price line in part 1']));
+  });
+
+  test('a chosen period should leave the earlier desk for Back', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp cameFrom="/" at={chartPageAt('the-workspace')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await chartDesk.choosePeriod('price', 'week');
+    await chartDesk.findPeriodShown('price', 'week');
+
+    await appAddress.back();
+
+    expect(await chartDesk.findPeriodShown('price', 'hour')).toBeVisible();
+  });
+
   test('a chart walked by keyboard says where it landed', async () => {
     const feed = await listeningFeed();
 

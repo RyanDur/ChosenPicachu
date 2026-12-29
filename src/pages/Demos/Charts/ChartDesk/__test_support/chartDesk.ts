@@ -106,6 +106,8 @@ export const chartDesk = {
   found: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A desk of charts, kept in the address'}),
   saidIn: (holder: HTMLElement, told: string): HTMLElement => within(holder).getByText(told),
   size: (): Promise<HTMLElement> => screen.findByText(sizeLine),
+  doorwaysInOrder: (): (string | null)[] => within(screen.getByRole('list', {name: 'charts'}))
+    .getAllByRole('link', {name: /^Draw the /}).map(({textContent}) => textContent),
   findChartList: (): Promise<HTMLElement> => screen.findByRole('list', {name: 'charts'}),
   findDoorways: async (): Promise<HTMLElement[]> =>
     within(await screen.findByRole('list', {name: 'charts'})).findAllByRole('link', {name: /^Draw the .+ in part 1$/}),
