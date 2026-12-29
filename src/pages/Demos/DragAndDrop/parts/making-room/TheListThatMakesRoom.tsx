@@ -3,7 +3,7 @@ import {PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ResultLine} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
-import {ThreeItemsContext, useThreeItems} from '../ThreeItemsContext';
+import {ThreeItemsContext, useThreeItems} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../../dragSortBook';

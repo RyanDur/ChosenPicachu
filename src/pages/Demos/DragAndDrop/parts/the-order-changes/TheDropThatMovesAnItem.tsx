@@ -7,7 +7,7 @@ import {DemoTopics} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../../dragSortBook';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
-import {ThreeItemsContext} from '../ThreeItemsContext';
+import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {Told} from '../told';

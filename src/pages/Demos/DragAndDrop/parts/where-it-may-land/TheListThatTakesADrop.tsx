@@ -6,7 +6,7 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {FromTheKeyboard} from '../FromTheKeyboard';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
-import {ThreeItemsContext} from '../ThreeItemsContext';
+import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {Told} from '../told';

@@ -3,7 +3,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
-import {ThreeItemsContext} from '../ThreeItemsContext';
+import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {MakingRoom, makingRoomChoices, useMakingRoom} from '../making-room';
 import {Told} from '../told';
