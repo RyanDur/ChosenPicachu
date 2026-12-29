@@ -1,4 +1,4 @@
 import {limits} from '@pages/Gallery/limits';
-import {Source} from '@pages/Gallery/source';
+import {Museum} from '@pages/Gallery/museum';
 
-export const opening = {page: limits.firstPage, size: limits.record, museum: Source.AIC};
+export const opening = {page: limits.firstPage, size: limits.record, museum: Museum.AIC};

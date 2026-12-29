@@ -9,16 +9,16 @@ import {
   options
 } from '@pages/Gallery/__test_support/fixtures';
 import {art} from '@pages/Gallery/museums';
-import {Source} from '@pages/Gallery/source';
+import {Museum} from '@pages/Gallery/museum';
 import {faker} from '@faker-js/faker';
 import {environment} from '@transport';
 
-describe('Harvard as a source of art', () => {
+describe('art from Harvard', () => {
   describe('a page of works', () => {
     test('turns a Harvard page of works into art', async () => {
       anyRequestRespondsWith(JSON.stringify(harvardArtResponse));
 
-      const actual = await art.getAll({page: 1, size: 12, source: Source.HARVARD}).orNull();
+      const actual = await art.getAll({page: 1, size: 12, museum: Museum.HARVARD}).orNull();
 
       expect(actual).toEqual(fromHarvardArt);
     });
@@ -30,7 +30,7 @@ describe('Harvard as a source of art', () => {
         return HttpResponse.json(harvardArtResponse);
       }));
 
-      const actual = await art.getAll({page: 1, size: 12, search: 'rad', source: Source.HARVARD}).orNull();
+      const actual = await art.getAll({page: 1, size: 12, search: 'rad', museum: Museum.HARVARD}).orNull();
 
       expect(actual).toEqual(fromHarvardArt);
       expect(asked[0]?.searchParams.get('q')).toContain('(rad)');
@@ -41,7 +41,7 @@ describe('Harvard as a source of art', () => {
     test('turns a Harvard piece into art', async () => {
       anyRequestRespondsWith(JSON.stringify(harvardPieceResponse));
 
-      const actual = await art.get({id: harvardPiece.id, source: Source.HARVARD}).orNull();
+      const actual = await art.get({id: harvardPiece.id, museum: Museum.HARVARD}).orNull();
 
       expect(actual).toEqual(harvardPiece);
     });
@@ -49,7 +49,7 @@ describe('Harvard as a source of art', () => {
     test('names no artist when Harvard credits none', async () => {
       anyRequestRespondsWith(JSON.stringify({...harvardPieceResponse, people: []}));
 
-      const actual = await art.get({id: harvardPiece.id, source: Source.HARVARD}).orNull();
+      const actual = await art.get({id: harvardPiece.id, museum: Museum.HARVARD}).orNull();
 
       expect(actual).not.toHaveProperty('artistInfo');
     });
@@ -61,7 +61,7 @@ describe('Harvard as a source of art', () => {
     test("reads the suggestions out of Harvard's answer", async () => {
       anyRequestRespondsWith(JSON.stringify(harvardArtOptions));
 
-      const actual = await art.search({search, source: Source.HARVARD}).orNull();
+      const actual = await art.search({search, museum: Museum.HARVARD}).orNull();
 
       expect(actual).toEqual(options);
     });

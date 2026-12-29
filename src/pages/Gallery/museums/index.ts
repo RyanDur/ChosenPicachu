@@ -2,6 +2,6 @@ export {art} from '@pages/Gallery/museums/art';
 export type {AllArt, Art, Pagination, SearchOptions} from '@pages/Gallery/museums/types';
 export type {MuseumReply} from '@pages/Gallery/museums/reply';
 export {museumReply} from '@pages/Gallery/museums/reply';
-export {sourceParam} from '@pages/Gallery/museums/sourceParam';
+export {museumParam} from '@pages/Gallery/museums/museumParam';
 export {museums} from '@pages/Gallery/museums/museums';
 export type {ReplyChange} from '@pages/Gallery/museums/replyChange';

@@ -3,7 +3,7 @@ import {anyRequestRespondsWith} from '@__test_support/server';
 import {render, waitFor} from '@testing-library/react';
 import {environment, HTTPError} from '@transport';
 import {Paths} from '@navigation';
-import {Source} from '@pages/Gallery/source';
+import {Museum} from '@pages/Gallery/museum';
 import {heldAICArtPieceResponse, requestsAsked, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
 import {anAICPieceResponse, fromVAMToPiece, harvardPiece, harvardPieceResponse, vamPieceResponse} from '@pages/Gallery/__test_support/fixtures';
 import {piecePage} from '@pages/Gallery/ArtPiece/__test_support';
@@ -16,7 +16,7 @@ describe('viewing a piece', () => {
   test('shows a loading sign and a placeholder title until the piece arrives', async () => {
     const pieceArrives = heldAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
 
-    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Source.AIC}`}/>);
+    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Museum.AIC}`}/>);
 
     expect(await piecePage.loadingAppears()).toBeInTheDocument();
     expect(piecePage.title()).toHaveTextContent('A piece');
@@ -30,7 +30,7 @@ describe('viewing a piece', () => {
 
   test('the header’s search, sent as the address holds it, goes to the gallery’s results for it', async () => {
     setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
-    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Source.AIC}&gallery-search=cats`}/>);
+    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Museum.AIC}&gallery-search=cats`}/>);
     await waitFor(() => expect(piecePage.title()).toHaveTextContent(pieceResponse.data.title));
 
     await searchPage.bar.submit();
@@ -40,7 +40,7 @@ describe('viewing a piece', () => {
 
   test('a reset of the header’s search over words never sent keeps the page the reader came from', async () => {
     setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
-    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Source.AIC}&gallery-page=40`}/>);
+    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Museum.AIC}&gallery-page=40`}/>);
     await searchPage.bar.type('lil');
 
     await searchPage.bar.reset();
@@ -51,7 +51,7 @@ describe('viewing a piece', () => {
   test('Enter in the header’s search with nothing to clear keeps the reader on the piece', async () => {
     const piece = `${Paths.artGallery}${pieceResponse.data.id}`;
     setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
-    render(<TestApp cameFrom={Paths.home} at={`${piece}?gallery-tab=${Source.AIC}&gallery-page=40`}/>);
+    render(<TestApp cameFrom={Paths.home} at={`${piece}?gallery-tab=${Museum.AIC}&gallery-page=40`}/>);
     await waitFor(() => expect(piecePage.title()).toHaveTextContent(pieceResponse.data.title));
     await searchPage.bar.sendWithEnter();
 
@@ -59,7 +59,7 @@ describe('viewing a piece', () => {
 
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
     await appAddress.forward();
-    await waitFor(() => expect(appAddress.shown()).toBe(`${piece}?gallery-tab=${Source.AIC}&gallery-page=40`));
+    await waitFor(() => expect(appAddress.shown()).toBe(`${piece}?gallery-tab=${Museum.AIC}&gallery-page=40`));
   });
 
   test('a piece opened with no museum in its address is shown from the Art Institute', async () => {
@@ -74,7 +74,7 @@ describe('viewing a piece', () => {
     const asked = requestsAsked(({href}) => href.startsWith(environment.aicDomain) ? href : null);
     anyRequestRespondsWith(JSON.stringify(vamPieceResponse));
 
-    render(<TestApp at={`${Paths.artGallery}${fromVAMToPiece.id}?gallery-tab=${Source.VAM}`}/>);
+    render(<TestApp at={`${Paths.artGallery}${fromVAMToPiece.id}?gallery-tab=${Museum.VAM}`}/>);
 
     await waitFor(() => expect(piecePage.title()).toHaveTextContent(fromVAMToPiece.title));
     expect(asked).toEqual([]);
@@ -82,9 +82,9 @@ describe('viewing a piece', () => {
 
   test('a piece saved with the old name for its museum opens from that museum, and reads with the new name', async () => {
     anyRequestRespondsWith(JSON.stringify(vamPieceResponse));
-    render(<TestApp at={`${Paths.artGallery}${fromVAMToPiece.id}?tab=${Source.VAM}&search=cats`}/>);
+    render(<TestApp at={`${Paths.artGallery}${fromVAMToPiece.id}?tab=${Museum.VAM}&search=cats`}/>);
 
-    await waitFor(() => expect(appAddress.search()).toHaveTextContent(new RegExp(`^\\?gallery-tab=${Source.VAM}&gallery-search=cats$`)));
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(new RegExp(`^\\?gallery-tab=${Museum.VAM}&gallery-search=cats$`)));
     await waitFor(() => expect(piecePage.title()).toHaveTextContent(fromVAMToPiece.title));
   });
 
@@ -99,7 +99,7 @@ describe('viewing a piece', () => {
   test('says the artist is unknown when the museum names none', async () => {
     anyRequestRespondsWith(JSON.stringify({...harvardPieceResponse, people: []}));
 
-    render(<TestApp at={`${Paths.artGallery}${harvardPiece.id}?gallery-tab=${Source.HARVARD}`}/>);
+    render(<TestApp at={`${Paths.artGallery}${harvardPiece.id}?gallery-tab=${Museum.HARVARD}`}/>);
 
     expect(await piecePage.artistAppears('Unknown')).toBeInTheDocument();
   });
@@ -107,7 +107,7 @@ describe('viewing a piece', () => {
   test('the picture on a piece’s own page is no link', async () => {
     anyRequestRespondsWith(JSON.stringify(harvardPieceResponse));
 
-    render(<TestApp at={`${Paths.artGallery}${harvardPiece.id}?gallery-tab=${Source.HARVARD}`}/>);
+    render(<TestApp at={`${Paths.artGallery}${harvardPiece.id}?gallery-tab=${Museum.HARVARD}`}/>);
 
     await waitFor(() => expect(piecePage.picture(harvardPiece.altText)).toBeInTheDocument());
     expect(piecePage.linkOnTheEaselIfAny()).not.toBeInTheDocument();
@@ -115,7 +115,7 @@ describe('viewing a piece', () => {
 
   test('shows nothing but an error and says the museum is having trouble', async () => {
     anyRequestRespondsWith(HTTPError.SERVER_ERROR, 500);
-    render(<TestApp at={`${Paths.artGallery}1234?gallery-tab=${Source.AIC}`}/>);
+    render(<TestApp at={`${Paths.artGallery}1234?gallery-tab=${Museum.AIC}`}/>);
 
     expect(await piecePage.refusalAppears()).toBeInTheDocument();
     expect(piecePage.easelIfAny()).not.toBeInTheDocument();

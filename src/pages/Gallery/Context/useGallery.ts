@@ -2,14 +2,14 @@ import {useContext} from 'react';
 import * as schema from 'schemawax';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {addressNumbers} from './addressNumbers';
-import {museumReply, sourceParam} from '@pages/Gallery/museums';
+import {museumReply, museumParam} from '@pages/Gallery/museums';
 import {opening} from '@pages/Gallery/opening';
 import {Wall} from './wall';
 
 const address = {
   'gallery-page': addressNumbers.page,
   'gallery-size': addressNumbers.size,
-  'gallery-tab': sourceParam,
+  'gallery-tab': museumParam,
   'gallery-search': schema.string
 };
 const firstShown = {'gallery-page': opening.page, 'gallery-size': opening.size};

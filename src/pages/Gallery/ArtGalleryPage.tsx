@@ -5,7 +5,7 @@ import {has, maybe, not, notEmpty} from '@ryandur/sand';
 import {CarriedLink} from '@navigation/carried-link';
 import {unions} from '@components/unions';
 import {ArtGallery} from '@pages/Gallery/Art';
-import {Source} from '@pages/Gallery/source';
+import {Museum} from '@pages/Gallery/museum';
 import {availability, MuseumsAvailability, useMuseumsAvailability} from '@pages/Gallery/museums/availability';
 import missingWall from '../../assets/icons/missing-wall.svg?url';
 import {opening} from '@pages/Gallery/opening';
@@ -16,10 +16,10 @@ import './StandIn.css';
 type Shown =
   | {readonly type: 'wall'}
   | {readonly type: 'noMuseumOpen'}
-  | {readonly type: 'movingToAnOpenMuseum'; readonly museum: Source}
+  | {readonly type: 'movingToAnOpenMuseum'; readonly museum: Museum}
   | {readonly type: 'loading'};
 
-const shownFor = (known: MuseumsAvailability, museum?: Source): Shown => {
+const shownFor = (known: MuseumsAvailability, museum?: Museum): Shown => {
   const open = availability.openMuseums(known);
   if (open.some(({param}) => param === museum)) return {type: 'wall'};
   if (not(availability.allAnswered(known))) return {type: 'loading'};

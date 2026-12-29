@@ -1,20 +1,20 @@
-import {Source} from '@pages/Gallery/source';
+import {Museum} from '@pages/Gallery/museum';
 
 export type SearchArt = {
   search: string;
-  source: Source;
+  museum: Museum;
 };
 
 export type GetAllArt = {
   search?: string;
   page: number;
   size?: number;
-  source: Source;
+  museum: Museum;
 };
 
-export type GetAllArtRequest = Omit<GetAllArt, 'source'>;
+export type GetAllArtRequest = Omit<GetAllArt, 'museum'>;
 
 export type GetArt = {
   id: string;
-  source: Source;
+  museum: Museum;
 };

@@ -1,17 +1,17 @@
 import {actions} from '@components/store';
-import {Source} from '@pages/Gallery/source';
+import {Museum} from '@pages/Gallery/museum';
 import {museums} from '@pages/Gallery/museums/museums';
 import {Availability} from '@pages/Gallery/museums/types';
 
-export type MuseumsAvailability = Record<Source, Availability | 'unknown'>;
+export type MuseumsAvailability = Record<Museum, Availability | 'unknown'>;
 
-type MuseumAnswered = {readonly type: 'answered'; readonly museum: Source; readonly availability: Availability};
+type MuseumAnswered = {readonly type: 'answered'; readonly museum: Museum; readonly availability: Availability};
 
 const noneAnswered: MuseumsAvailability = {
-  [Source.AIC]: 'unknown',
-  [Source.HARVARD]: 'unknown',
-  [Source.VAM]: 'unknown',
-  [Source.CLEVELAND]: 'unknown'
+  [Museum.AIC]: 'unknown',
+  [Museum.HARVARD]: 'unknown',
+  [Museum.VAM]: 'unknown',
+  [Museum.CLEVELAND]: 'unknown'
 };
 
 const change = actions.creatorsOf<MuseumAnswered>();
