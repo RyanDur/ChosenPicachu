@@ -171,7 +171,6 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
           });
           onTestFinished(hearsFocusEventsAgain);
         },
-        // the wait keeps a spec from writing before the page has heard it was left
         isLeftForAnotherPage: () => {
           queueMicrotask(() => {
             tellsTheTabs(itself => itself === tab, new PageTransitionEvent('pagehide', {persisted: true}));
