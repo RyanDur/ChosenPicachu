@@ -1,14 +1,21 @@
+import {FC} from 'react';
 import {classes} from '@components';
+import {useControls} from '../../Controls';
+import {ChecksWritten, RequestWritten} from '../../ReaderSettings';
 import './WaysTable.css';
 
 export type Way<Written extends string> = {written: Written; way: string; gives: string; expect: string};
 
-type Props<Written extends string> = {ways: readonly Way<Written>[]; chosen: Written};
+type Props =
+  | {ways: readonly Way<ChecksWritten>[]; dial: 'checksWritten'}
+  | {ways: readonly Way<RequestWritten>[]; dial: 'requestWritten'};
 
 const heads = {gives: 'What it gives us', expect: 'What to expect from it'};
 
-export const WaysTable = <Written extends string>({ways, chosen}: Props<Written>) =>
-  <section className="ways-room">
+export const WaysTable: FC<Props> = ({ways, dial}) => {
+  const chosen = useControls()[dial];
+
+  return <section className="ways-room">
     <table className="ways-table card hairline-outline">
       <caption className="off-screen">The two ways, compared</caption>
       <thead className="way-heads">
@@ -30,3 +37,4 @@ export const WaysTable = <Written extends string>({ways, chosen}: Props<Written>
       </tbody>
     </table>
   </section>;
+};

@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {useControls} from '../../Controls';
 import {RequestWritten} from '../../ReaderSettings';
 import {Way, WaysTable} from '../WaysTable';
 
@@ -19,4 +18,4 @@ const pastWays: readonly Way<RequestWritten>[] = [{
 }];
 
 export const PastWaysTable: FC = () =>
-  <WaysTable ways={pastWays} chosen={useControls().requestWritten}/>;
+  <WaysTable ways={pastWays} dial="requestWritten"/>;
