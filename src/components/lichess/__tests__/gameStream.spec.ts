@@ -7,8 +7,7 @@ import {lichessChat} from '../__test_support/lichessChat';
 import {lichessGame} from '../__test_support/lichessGame';
 import {gameStream, GameNews} from '../gameStream';
 import {Said} from '../gameChat';
-import {minuteOfRest} from '../minuteOfRest';
-import {requests} from '../requests';
+import {minuteOfRest, requests} from '../requestQueue';
 
 const lichess = 'https://lichess.test';
 const aSecond = 1000;

@@ -8,8 +8,7 @@ import {bearing} from './bearing';
 import {ChallengedChange, challengedChange} from './challengedChange';
 import {lichessClock} from './lichessClock';
 import {WhyNotStarted} from './onlineGame';
-import {patience} from './patience';
-import {Requests} from './requests';
+import {patience, Requests} from './requestQueue';
 
 type Waiting = {readonly type: 'waiting'; readonly id: string};
 

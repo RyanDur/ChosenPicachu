@@ -3,8 +3,7 @@ import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
 import {bearing} from './bearing';
 import {clientId} from './clientId';
-import {patience} from './patience';
-import {Requests} from './requests';
+import {patience, Requests} from './requestQueue';
 import {WhyNotKnown, whyNotKnown} from './whyNotKnown';
 
 export type SignedIn = {

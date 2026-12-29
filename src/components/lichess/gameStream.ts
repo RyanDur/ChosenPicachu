@@ -8,7 +8,7 @@ import {followedChat, WhyNotWhole} from './followedChat';
 import {FollowingChange, followingChange} from './followingChange';
 import {ChatLine, gameChat, Said} from './gameChat';
 import {gameLines, Standing} from './gameLines';
-import {Rest} from './minuteOfRest';
+import {Rest} from './requestQueue';
 import {Heard, openStream, WhyBehind} from './openStream';
 import {Opponents} from './opponents';
 import {WhyLinesMissing} from './whyLinesMissing';
