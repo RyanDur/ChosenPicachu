@@ -1,9 +1,8 @@
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {reducers, store} from '@components/store';
-import {bodyLines, http, HTTPError} from '@transport';
+import {bodyLines, http, HTTPError, jsonText} from '@transport';
 import {Clock} from '../clock';
-import {keptJson} from '../keptJson';
 import {Side} from '../model';
 import {bearing} from './bearing';
 import {ChallengedChange, challengedChange} from './challengedChange';
@@ -94,11 +93,11 @@ const send = (
   const isAnswered = (): void => challenged.dispatch(challengedChange.answered());
 
   const hears = (line: string): void => {
-    keptJson.readBy(sent)(line).map(({id}) => {
+    jsonText.readBy(sent)(line).map(({id}) => {
       challenged.dispatch(challengedChange.sent({id}));
       tell({type: 'waiting', id});
     });
-    challenged.state.id.and(keptJson.readBy(answered)(line))
+    challenged.state.id.and(jsonText.readBy(answered)(line))
       .map(([id, {done}]) => ends(done === 'accepted' ? {type: done, id} : {type: done}));
   };
 

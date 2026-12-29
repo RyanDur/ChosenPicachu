@@ -2,9 +2,8 @@ import {asyncFailure, asyncSuccess, has, maybe, Maybe, Result} from '@ryandur/sa
 import * as schema from 'schemawax';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
-import {bodyLines, decoded, http, HTTPError} from '@transport';
+import {bodyLines, decoded, http, HTTPError, jsonText} from '@transport';
 import {PlayersTimeLeft} from '../clock';
-import {keptJson} from '../keptJson';
 import {fen, Position, ToldEnding} from '../model';
 import {bearing} from './bearing';
 import {gamesMissingFor, WhyMissing, WhyNotListed} from './gamesMissingFor';
@@ -117,7 +116,7 @@ const staysListed = (opponent: Opponent, source: string | null): boolean => unio
 });
 
 const finishedIn = (line: string, player: string): Maybe<GameFinished> =>
-  keptJson.readBy(over)(line).mBind(({
+  jsonText.readBy(over)(line).mBind(({
     id, players, source, status, winner, lastMoveAt: lastPlayed, lastFen, moves, ...timed
   }) =>
     opponents.sittingIn(players, player)

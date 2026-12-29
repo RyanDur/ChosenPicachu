@@ -1,7 +1,6 @@
 import {attempt, maybe, Maybe, not, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import {StorageRefusal, storageRefusal} from '@transport';
-import {keptJson} from '../keptJson';
+import {jsonText, StorageRefusal, storageRefusal} from '@transport';
 import {SignedIn} from './account';
 import {permissions} from './permissions';
 
@@ -27,7 +26,7 @@ const written = schema.object({
 
 const signInOn = (shelf: () => Shelf): Maybe<SignedIn> => attempt(() => shelf().getItem(storageKey))
   .mBind(text => maybe(text))
-  .mBind(keptJson.readBy(written))
+  .mBind(jsonText.readBy(written))
   .map(({permissions: given = permissions.givenBeforeTheyWereKept, ...signedIn}): SignedIn =>
     ({...signedIn, permissions: given}));
 

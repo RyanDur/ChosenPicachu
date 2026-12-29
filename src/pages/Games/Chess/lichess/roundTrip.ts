@@ -1,8 +1,7 @@
 import {asyncFailure, asyncSuccess, attempt, has, maybe, Maybe, nothing, Result, some, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import type {Page} from '@page/pageWindow';
-import {StorageRefusal} from '@transport';
-import {keptJson} from '../keptJson';
+import {jsonText, StorageRefusal} from '@transport';
 import {clientId} from './clientId';
 import {permissions} from './permissions';
 import {proofKey} from './proofKey';
@@ -46,7 +45,7 @@ const takenFrom = (browser: Browser): Maybe<Left> => attempt(() => {
   const text = browser.sessionStorage.getItem(storageKey);
   browser.sessionStorage.removeItem(storageKey);
   return text;
-}).mBind(text => maybe(text)).mBind(keptJson.readBy(written));
+}).mBind(text => maybe(text)).mBind(jsonText.readBy(written));
 
 const leavingFrom = (
   browser: Browser & Pick<Page, 'crypto'>, {lichess, returnTo, from, keep, player}: Trip

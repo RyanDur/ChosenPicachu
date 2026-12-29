@@ -1,7 +1,7 @@
 import {has, maybe, Maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {jsonText} from '@transport';
 import {Clock} from '../clock';
-import {keptJson} from '../keptJson';
 import {pieces} from '../model';
 import {lichessClock} from './lichessClock';
 import {ColorAsked} from './sideToPlay';
@@ -57,7 +57,7 @@ const whyNotPlayed = (variant: string, speed: string): WhyNotPlayed | undefined 
 };
 
 // a Lichess id is the player's name in lower case
-const sentIn = (line: string, player: string): Maybe<Sent> => keptJson.readBy(sent)(line)
+const sentIn = (line: string, player: string): Maybe<Sent> => jsonText.readBy(sent)(line)
   .mBind(({challenge, compat}) => maybe(challenge.destUser?.id === player.toLowerCase() ? challenge : undefined)
     .map(({id, challenger, color, timeControl, rated, variant, speed}): Sent => ({
       challenge: {
@@ -72,10 +72,10 @@ const sentIn = (line: string, player: string): Maybe<Sent> => keptJson.readBy(se
     })));
 
 const takenBackIn = (line: string): Maybe<string> =>
-  keptJson.readBy(takenBack)(line).map(({challenge}) => challenge.id);
+  jsonText.readBy(takenBack)(line).map(({challenge}) => challenge.id);
 
 // a challenge's id becomes its game's
-const startedIn = (line: string): Maybe<string> => keptJson.readBy(started)(line).map(({game}) => game.id);
+const startedIn = (line: string): Maybe<string> => jsonText.readBy(started)(line).map(({game}) => game.id);
 
 // the empty line Lichess sends every seven seconds comes after every challenge that was waiting
 const isListWhole = (line: string): boolean => not(has(line.trim()));

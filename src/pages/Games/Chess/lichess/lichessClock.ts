@@ -1,8 +1,8 @@
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {unions} from '@components/unions';
+import {jsonText} from '@transport';
 import {Clock, clocks} from '../clock';
-import {keptJson} from '../keptJson';
 
 const finished = {
   clock: schema.object({required: {initial: schema.number, increment: schema.number}}), daysPerTurn: schema.number
@@ -35,9 +35,9 @@ const fields = (clock?: Clock): Record<string, string> => maybe(clock).map(chose
 const daysEachMove = (days: number): Maybe<Clock> =>
   days > 0 ? some<Clock>({type: 'eachMove', days}) : nothing();
 
-const firstIn = (line: string): Maybe<Clock> => keptJson.readBy(wholeGame)(line)
+const firstIn = (line: string): Maybe<Clock> => jsonText.readBy(wholeGame)(line)
   .map(({clock: {initial, increment}}) => clocks.ofSeconds(initial / 1000, increment / 1000))
-  .or(() => keptJson.readBy(eachMove)(line).mBind(({daysPerTurn}) => daysEachMove(daysPerTurn)));
+  .or(() => jsonText.readBy(eachMove)(line).mBind(({daysPerTurn}) => daysEachMove(daysPerTurn)));
 
 // Lichess writes a finished game's clock in seconds, and an open game's in milliseconds
 const ofAFinishedGame = ({clock, daysPerTurn}: Finished): Maybe<Clock> => maybe(clock)
