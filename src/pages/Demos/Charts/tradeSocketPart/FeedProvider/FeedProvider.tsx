@@ -4,12 +4,12 @@ import {useHydrated} from '@components';
 import {useControls} from '../../../Controls';
 import {feed} from '../feed';
 import {feeding} from '../feeding';
-import {useMessagesAtTheStart} from './useMessagesAtTheStart';
+import {useOpeningMessageCount} from './useOpeningMessageCount';
 
 export const FeedProvider: FC<PropsWithChildren> = ({children}) => {
   const {connection, checksWritten} = useControls();
   const hydrated = useHydrated();
-  const arriving = useReducer(feed.reduce, {count: useMessagesAtTheStart(), checksWritten}, feed.startingWith);
+  const arriving = useReducer(feed.reduce, {count: useOpeningMessageCount(), checksWritten}, feed.startingWith);
   const [, dispatch] = arriving;
   const arrived = useEffectEvent(() => dispatch(feed.messageArrived({checksWritten})));
   useEffect(() => {

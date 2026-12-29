@@ -17,7 +17,7 @@ import {LeftOutEntry} from '../LeftOutEntry';
 import {LinkLine} from '../LinkLine';
 import {BackLine} from '../BackLine';
 import {MessyDeskLink} from '../MessyDeskLink';
-import {CopyDeskLink} from '../CopyDeskLink';
+import {DeskLinkCopyButton} from '../DeskLinkCopyButton';
 import {DeskCopyProvider} from '../deskCopy';
 import {useDeskLink} from '../useDeskLink';
 import {deskExhibit} from './deskExhibit';
@@ -80,7 +80,7 @@ export const WorkspacePart: FC = () => {
             kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
           <p className="desk-links paragraph"><MessyDeskLink/>
-            <DeskCopyProvider key={deskLink.orElse('')}><CopyDeskLink/></DeskCopyProvider></p>
+            <DeskCopyProvider key={deskLink.orElse('')}><DeskLinkCopyButton/></DeskCopyProvider></p>
           <figure className="desk-window little-window outlined-card">
             <figcaption className="little-bar captioned-bar">The desk · press +, press ×,
               drag a grip, or focus a chart and press an arrow key</figcaption>
