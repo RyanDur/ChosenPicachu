@@ -26,7 +26,7 @@ import numberSaidPath from './NumberSaid.tsx?path';
 import wordsSaidPath from './wordsSaid.ts?path';
 import theWordsSaidPath from './theWordsSaid.ts?path';
 import useWordsSaidPath from './useWordsSaid.ts?path';
-import numberSaidByTheFrameSource from './NumberSaidByTheFrame.tsx?sample';
+import frameNumberProviderSource from './FrameNumberProvider.tsx?sample';
 import numberPressedMessagePath from './numberPressedMessage.ts?path';
 import numberSaidMessagePath from './numberSaidMessage.ts?path';
 import choicesMessagePath from './choicesMessage.ts?path';
@@ -319,8 +319,8 @@ const scriptPieces: Record<World, ReactNode> = {
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(framedFillSource, 'const tellTheWords ='), lines.blank,
         ...carve.unit(framedFillSource, 'const pressing ='), lines.blank,
-        ...carve.unit(numberSaidByTheFrameSource, 'const hearing ='), lines.blank,
-        ...carve.unit(numberSaidByTheFrameSource, 'const tellTheFrame =')
+        ...carve.unit(frameNumberProviderSource, 'const hearing ='), lines.blank,
+        ...carve.unit(frameNumberProviderSource, 'const tellTheFrame =')
       ]}/></code></pre>
       <PieceNote when="Runs at each press, and whenever the numbers in the frame change.">The table is in a frame, and
         the address and the line are on the page around it, so the two send each other messages. The frame says which
@@ -343,7 +343,7 @@ const workingCode: Record<World, readonly string[]> = {
     surfaceCss.path],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
     pressedCellsSource.path, numberCellsSource.path, pressedNumberSource.path, numberPressedMessagePath,
-    numberSaidMessagePath, numberSaidByTheFrameSource.path, usePressedNumberPath, ...numberSaidCode, marketRefusalPath,
+    numberSaidMessagePath, frameNumberProviderSource.path, usePressedNumberPath, ...numberSaidCode, marketRefusalPath,
     shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
     chosenStillTablePath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
     readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, tableRoomCss.path,

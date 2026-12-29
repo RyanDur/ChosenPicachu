@@ -31,8 +31,8 @@ import tableSnapshotPath from './Builds/StillTable/tableSnapshot.ts?path';
 import useTableSnapshotPath from './Builds/StillTable/useTableSnapshot.ts?path';
 import tableBuildPath from './LiveTableBuild.tsx?path';
 import liveMarketPath from '../LiveMarket.tsx?path';
-import tradesHeldByTheStorePath from './TradesHeldByTheStore.tsx?path';
-import tradesHeldByTheFramePath from './TradesHeldByTheFrame.tsx?path';
+import storeTradesProviderPath from './StoreTradesProvider.tsx?path';
+import frameTradesProviderPath from './FrameTradesProvider.tsx?path';
 import theTradesHeldPath from './theTradesHeld.ts?path';
 import useTradesHeldPath from './useTradesHeld.ts?path';
 import tradesHeldPath from './tradesHeld.ts?path';
@@ -273,13 +273,13 @@ const tradesHeldCode = [theTradesHeldPath, useTradesHeldPath, tradesHeldPath];
 const tradePathCode = [tradePathComponentPath, tradePathSaidPath];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [tableBuildPath, tradesHeldByTheStorePath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
+  react: [tableBuildPath, storeTradesProviderPath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
     ...tradePathCode, tradesHeldSaidPath,
     directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveMarketPath, tradingSource.path,
     useExchangeSource.path, marketContextPath, liveSnapshotSource.path, marketReadPath,
     stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
     tradePathCssPath, surfaceCss.path],
-  vanilla: [tableBuildPath, tradesHeldByTheFramePath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
+  vanilla: [tableBuildPath, frameTradesProviderPath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
     tableFramePath, hearsTheFramePath, frameHeardChangePath, frameHeardPath, tableWindowPath, ...tradePathCode,
     tradesHeldSaidPath, liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
     marketRefusalPath, marketTroublePath, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,

@@ -8,7 +8,7 @@ import {useMarketSnapshot} from './useMarketSnapshot';
 import {useChosenForTheTable} from './useChosenForTheTable';
 import {dials} from '../ReaderSettings';
 import {NumberSaid} from './NumberSaid';
-import {NumberSaidByTheFrame} from './NumberSaidByTheFrame';
+import {FrameNumberProvider} from './FrameNumberProvider';
 import {pressedNumber} from './pressedNumber';
 import {TableWindow} from './TableWindow';
 import {TheWordsSaid} from './theWordsSaid';
@@ -44,9 +44,9 @@ export const StillTableBuild: FC = () => dials.world(useControls().world, {
   vanilla: () => <TableFrameSource value={stillTableFrame}>
     <HearsTheFrame>
       <TableWindow instruction={pressANumber}>
-        <NumberSaidByTheFrame>
+        <FrameNumberProvider>
           <TableFrame><FramePending><StillTable/></FramePending></TableFrame>
-        </NumberSaidByTheFrame>
+        </FrameNumberProvider>
       </TableWindow>
     </HearsTheFrame>
   </TableFrameSource>

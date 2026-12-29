@@ -10,7 +10,7 @@ import {TheWordsSaid} from './theWordsSaid';
 import {usePressedNumber} from './usePressedNumber';
 import {wordsSaid} from './wordsSaid';
 
-export const NumberSaidByTheFrame: FC<PropsWithChildren> = ({children}) => {
+export const FrameNumberProvider: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
   const {heard, dispatch} = useFramedTableTold();
   const {pressed, inTheAddress, press} = usePressedNumber();
