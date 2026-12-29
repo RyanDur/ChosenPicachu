@@ -201,7 +201,7 @@ export const DrawnPie: FC = () => {
     <HtmlListing/>
     <CssListing/>
     <ResultNote label="Script:">{scriptInTenths}</ResultNote>
-    <WorkingCode paths={['src/pages/Demos/Charts/Pie/pieShapes.ts', 'src/pages/Demos/Charts/Pie/PieWedges.tsx']}/>
+    <WorkingCode paths={['src/pages/Demos/Charts/Pie/pieShapes.ts', 'src/pages/Demos/Charts/Pie/PieWedges/PieWedges.tsx']}/>
     <output className="paragraph bold">{`Bought is ${totals.bought} of the ${totals.bought + totals.sold} bitcoin traded, so its wedge is ${
       sweep(bought)} degrees of the turn.`}</output>
     <p className="paragraph">The first rotation runs from a half turn back, which hides the half disc, to zero, which

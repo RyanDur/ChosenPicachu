@@ -4,7 +4,7 @@ import periodSource from '@components/market/periods.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../chartsBook';
 import {pieceRuns} from '../pieceRuns';
-import {periodListingHeadingId} from '../periodListingHeadingId';
+import {periodListingHeadingId} from './periodListingHeadingId';
 
 export const PeriodListing: FC = () => <section aria-labelledby={periodListingHeadingId} className="exhibit-telling">
   <h3 id={periodListingHeadingId} className="sub-title bold">Each period asks for its own candle size</h3>

@@ -1,9 +1,9 @@
 import {FC, useContext} from 'react';
 import {classes} from '@components';
-import {sideOf} from '../sides';
-import {pieShapes} from './pieShapes';
-import {pieMeasures} from './pieMeasures';
-import {ShapedPie} from './shapedPie';
+import {sideOf} from '../../sides';
+import {pieShapes} from '../pieShapes';
+import {pieMeasures} from '../pieMeasures';
+import {ShapedPie} from '../shapedPie';
 import './PieWedges.css';
 
 const {size, radius, depth, partingGap, halfDisc, dressings, lowering} = pieMeasures;

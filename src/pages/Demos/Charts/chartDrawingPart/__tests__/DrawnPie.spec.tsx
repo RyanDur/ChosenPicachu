@@ -65,7 +65,7 @@ describe('drawing the pie', () => {
 
     expect(await drawnPie.workingCode()).toEqual([
       ['Pie/pieShapes.ts', repository.file('src/pages/Demos/Charts/Pie/pieShapes.ts')],
-      ['Pie/PieWedges.tsx', repository.file('src/pages/Demos/Charts/Pie/PieWedges.tsx')]
+      ['PieWedges/PieWedges.tsx', repository.file('src/pages/Demos/Charts/Pie/PieWedges/PieWedges.tsx')]
     ]);
   });
 

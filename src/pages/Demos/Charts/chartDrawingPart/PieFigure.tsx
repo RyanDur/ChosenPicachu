@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {pieMeasures, PieWedges, ShapedPie} from '../Pie';
+import {pieMeasures, ShapedPie} from '../Pie';
+import {PieWedges} from '../Pie/PieWedges';
 import {useChartDrawings} from './useChartDrawings';
 import '../../LittleWindow.css';
 import './ChartFigure.css';

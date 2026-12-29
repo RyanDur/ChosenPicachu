@@ -6,16 +6,16 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {DemoTopics} from '@pages/Demos';
 import {
   AnnotatedListing, carve, InkedLines, lines, listingHeadings, Mdn, PieceNote
-} from '../Recipe';
-import {maybeTaughtAt} from './maybeTaught';
-import {pieceRuns} from './pieceRuns';
+} from '../../Recipe';
+import {maybeTaughtAt} from '../maybeTaught';
+import {pieceRuns} from '../pieceRuns';
 import {pressureDefinedAt} from './pressureDefined';
-import priceSource from './PriceChart/PriceChart.tsx?sample';
-import axesSource from './Axes/Axes.tsx?sample';
-import axisExtentSource from './Axes/axisExtent.ts?sample';
-import chartAxesSource from './Axes/chartAxes.ts?sample';
-import useChartAxesSource from './Axes/useChartAxes.ts?sample';
-import axesCss from './Axes/Axes.css?sample';
+import priceSource from '../PriceChart/PriceChart.tsx?sample';
+import axesSource from '../Axes/Axes.tsx?sample';
+import axisExtentSource from '../Axes/axisExtent.ts?sample';
+import chartAxesSource from '../Axes/chartAxes.ts?sample';
+import useChartAxesSource from '../Axes/useChartAxes.ts?sample';
+import axesCss from '../Axes/Axes.css?sample';
 
 const axesHeadingId = 'label-the-prices-and-the-time';
 

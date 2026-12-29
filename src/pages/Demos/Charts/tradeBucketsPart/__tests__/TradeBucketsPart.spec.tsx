@@ -434,7 +434,7 @@ describe('the working code', () => {
       shapes,
       bar,
       ['Candles/Candles.tsx', repository.file('src/pages/Demos/Charts/Candles/Candles.tsx')],
-      ['Candles/Candlesticks.tsx', repository.file('src/pages/Demos/Charts/Candles/Candlesticks.tsx')]
+      ['Candlesticks/Candlesticks.tsx', repository.file('src/pages/Demos/Charts/Candles/Candlesticks/Candlesticks.tsx')]
     ]);
   });
 
@@ -449,7 +449,7 @@ describe('the working code', () => {
       bucketPlaces,
       shapes,
       bar,
-      ['Pressure/PressureBars.tsx', repository.file('src/pages/Demos/Charts/Pressure/PressureBars.tsx')]
+      ['PressureBars/PressureBars.tsx', repository.file('src/pages/Demos/Charts/Pressure/PressureBars/PressureBars.tsx')]
     ]);
   });
 
@@ -460,7 +460,7 @@ describe('the working code', () => {
       candles,
       tally,
       ['Pie/pieShapes.ts', repository.file('src/pages/Demos/Charts/Pie/pieShapes.ts')],
-      ['Pie/PieWedges.tsx', repository.file('src/pages/Demos/Charts/Pie/PieWedges.tsx')]
+      ['PieWedges/PieWedges.tsx', repository.file('src/pages/Demos/Charts/Pie/PieWedges/PieWedges.tsx')]
     ]);
   });
 });
