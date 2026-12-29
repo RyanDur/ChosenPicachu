@@ -2,7 +2,7 @@ import {createElement} from 'react';
 import {render, screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {delay, http, HttpResponse} from 'msw';
-import {maybe, not} from '@ryandur/sand';
+import {has, maybe, not} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {freshBrowser, FreshBrowser, Tab} from '@__test_support/freshBrowser';
@@ -43,9 +43,12 @@ const drawsBlack = () => {
     ...page, crypto: {
       subtle: page.crypto.subtle,
       getRandomValues: bytes => {
-        if (bytes instanceof Uint8Array) bytes.fill(1);
-        draws.push('black');
-        return bytes;
+        if (bytes instanceof Uint8Array && bytes.length === 1) {
+          draws.push('black');
+          bytes.fill(1);
+          return bytes;
+        }
+        return page.crypto.getRandomValues(bytes);
       }
     }
   });
@@ -223,6 +226,8 @@ const keptByAnotherTab = (
   'lichess-sign-in', JSON.stringify({token, name, permissions, ends: Date.now() + 3600000})
 );
 
+const isKeptIn = (browser: FreshBrowser): boolean => has(browser.tab().localStorage.getItem('lichess-sign-in'));
+
 const signsOutInAnotherTab = ({browser}: {readonly browser: FreshBrowser}): void =>
   browser.tab().localStorage.removeItem('lichess-sign-in');
 
@@ -246,7 +251,7 @@ export const signIn = {
   isOutOfReach, opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, leftBeforeThePublish,
   comesBack, comesBackAfter, goesTo, holdsItsAnswer,
   asksToBeKept, asksNotToBeKept, cancels, whatLichessWillAsk,
-  signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab, signsOutInAnotherTab,
+  signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab, signsOutInAnotherTab, isKeptIn,
   opensTheAccount,
   signsOut: (): Promise<void> => chooses('Sign out'),
   signsOutOfBoth: (): Promise<void> => chooses('Sign out, then go to Lichess'),
