@@ -1,14 +1,11 @@
 import {FC, PointerEvent, useCallback, useEffectEvent, useLayoutEffect, useState} from 'react';
 import {maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import './Table.css';
-import {useTableRead} from './useTableRead';
-import {measures, shares, tableActions, tableReads, tableState} from './model';
-import {useHeaderEvents} from './useHeaderEvents';
+import '../Table.css';
+import {useTableRead, useHeaderEvents, useTableNow, useTableMeasures} from '../Context';
+import {measures, shares, tableActions, tableReads, tableState} from '../model';
 import {useResizeDispatch} from './useResizeDispatch';
-import {useTableNow} from './useTableNow';
-import {useTableMeasures} from './useTableMeasures';
-import {selfMeasures} from './measuring';
+import {selfMeasures} from '../measuring';
 
 export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const {onColumnResized} = useHeaderEvents();

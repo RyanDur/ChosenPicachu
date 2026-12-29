@@ -1,6 +1,6 @@
 import {ComponentProps, FC} from 'react';
 import {classes} from '@components';
-import {BodyEvents, tableContexts} from './tableContexts';
+import {BodyEvents, tableContexts} from './Context';
 
 export const Body: FC<ComponentProps<'tbody'> & BodyEvents> = ({onRowMoved, onRowLanded, onRowCarriedHome, className, children, ...tbody}) =>
   <tableContexts.Body.Provider value={{onRowMoved, onRowLanded, onRowCarriedHome}}>

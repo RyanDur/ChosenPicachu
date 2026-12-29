@@ -1,4 +1,4 @@
-import rowGripCss from '@components/DragSortableTable/RowGrip.css?frame';
+import rowGripCss from '@components/DragSortableTable/RowHeader/RowGrip.css?frame';
 import {Exchange} from '@pages/Demos/Market';
 import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';

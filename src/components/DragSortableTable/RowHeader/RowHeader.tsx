@@ -1,18 +1,14 @@
 import {ComponentProps, FC, useMemo} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
-import {useBodyEvents} from './useBodyEvents';
-import {useTableDispatch} from './useTableDispatch';
-import {useTableMeasures} from './useTableMeasures';
-import {useTableRead} from './useTableRead';
+import {useBodyEvents, useTableDispatch, useTableMeasures, useTableRead, useSelfMeasured} from '../Context';
 import {
   Grab, Moving, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState, survey, looks,
   travel, lifting, measures
-} from './model';
+} from '../model';
 import {RowGrip} from './RowGrip';
-import {useSelfMeasured} from './useSelfMeasured';
-import {selfMeasures} from './measuring';
-import './motion.css';
+import {selfMeasures} from '../measuring';
+import '../motion.css';
 
 export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; label: string}> = ({column, row, label, className, ...th}) => {
   const dispatch = useTableDispatch();

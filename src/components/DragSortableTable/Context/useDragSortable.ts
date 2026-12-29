@@ -1,6 +1,6 @@
 import {useEffect, useState, useSyncExternalStore} from 'react';
 import {TableContext} from './tableContexts';
-import {Labeled, measures, Seated, TableColumn, tableActions, tableState, tableStore} from './model';
+import {Labeled, measures, Seated, TableColumn, tableActions, tableState, tableStore} from '../model';
 
 export const useDragSortable = <C extends Labeled>(
   columns: readonly TableColumn<C>[],

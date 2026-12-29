@@ -1,7 +1,8 @@
 import {FC, useEffect, useState} from 'react';
-import {Column, DraggableColumn, DragSortable, Headers, ResizeHandle, useDragSortable} from '@components/DragSortableTable';
+import {Column, DraggableColumn, Headers} from '@components/DragSortableTable';
+import {DragSortable, useDragSortable, useTableMeasures} from '@components/DragSortableTable/Context';
+import {ResizeHandle} from '@components/DragSortableTable/resizing';
 import {measures} from '@components/DragSortableTable/model';
-import {useTableMeasures} from '../useTableMeasures';
 
 type HeldTableProps = {readonly order: readonly string[]};
 

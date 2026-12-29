@@ -1,6 +1,6 @@
 import {ComponentProps, FC} from 'react';
 import Handle from '@components/grip.svg';
-import {grip} from './model';
+import {grip} from '../model';
 import {useHydrated} from '@components';
 import {not} from '@ryandur/sand';
 import './RowGrip.css';
