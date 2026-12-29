@@ -76,7 +76,7 @@ describe('the columns’ widths', () => {
   test('should say, sized by what is in them, that the columns are as wide as their numbers and move', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await columnWidthsChoice.columnWidthsNote())
+    expect(await columnWidthsChoice.note())
       .toHaveTextContent('The columns are as wide as their numbers, and each new set of numbers moves them.');
   });
 
@@ -108,7 +108,7 @@ describe('the columns’ widths', () => {
 
     await columnWidthsChoice.choose('dealt by the style sheet');
 
-    expect(await columnWidthsChoice.columnWidthsNote())
+    expect(await columnWidthsChoice.note())
       .toHaveTextContent('The columns hold still. The numbers change inside them.');
   });
 
@@ -224,7 +224,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await partStory.firstUnderThePartHead('Read the market in a table')).toBe(theStory);
+    expect(await partStory.firstUnderTheHead('Read the market in a table')).toBe(theStory);
   });
 
   test('should name the card by the story, with the trader’s words', async () => {
@@ -245,7 +245,7 @@ describe('the story part 4 builds', () => {
       render(<TestApp at={theStillTablesPage}/>);
       const card = await partStory.cardOf(theStory);
 
-      await partStory.pressTheStoryOn(card);
+      await partStory.pressOn(card);
 
       expect(card).not.toHaveFocus();
     });
@@ -312,7 +312,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await partStory.lastInThePart('Read the market in a table')).toBe('What we put in front of the trader');
+    expect(await partStory.lastBeforeTheFoot('Read the market in a table')).toBe('What we put in front of the trader');
   });
 
   test('should put the story and its examples before the table, and what we put in front of the trader after it',

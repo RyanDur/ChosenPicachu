@@ -7,13 +7,13 @@ import {FrameReady, FrameHeardProvider, TableFrameSource, FramePending} from './
 import {TableFrame} from './Frame/TableFrame';
 import {rowOrder} from './rowOrder';
 import {ReaderChoicesContext} from './readerChoicesContext';
-import {useReadersChoices} from './useReadersChoices';
+import {useReaderChoices} from './useReaderChoices';
 import {useRowOrder} from './useRowOrder';
 
 export const ArrangedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
-  const readersChoices = useReadersChoices();
-  const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows})), [readersChoices, rows]);
+  const readerChoices = useReaderChoices();
+  const choices = useMemo(() => readerChoices.map(chose => ({...chose, rows})), [readerChoices, rows]);
   return dials.world(useControls().world, {
     react: () => <ArrangedRowsTable>{children}</ArrangedRowsTable>,
     vanilla: () => <ReaderChoicesContext value={choices}><TableFrameSource value={arrangedRowsFrame}>

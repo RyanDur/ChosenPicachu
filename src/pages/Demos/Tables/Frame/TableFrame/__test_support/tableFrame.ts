@@ -1,10 +1,10 @@
 import {choicesMessage} from '../../../choicesMessage';
 import {historyTraversedMessage} from '../../../historyTraversedMessage';
-import {vanillaFrame} from './vanillaFrame';
+import {titledFrame} from '../../__test_support/titledFrame';
 
 type Heard = {readonly choices: () => number; readonly traversals: () => number};
 
-const found = (): Promise<HTMLIFrameElement> => vanillaFrame.found('the table ordered by a measure, in vanilla');
+const found = (): Promise<HTMLIFrameElement> => titledFrame.found('the table ordered by a measure, in vanilla');
 
 const heardBy = (frame: HTMLIFrameElement): Heard => {
   const choices: boolean[] = [];

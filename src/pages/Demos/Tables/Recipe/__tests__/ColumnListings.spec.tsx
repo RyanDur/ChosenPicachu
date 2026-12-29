@@ -129,7 +129,7 @@ describe('the code of the part Move a column', () => {
       ['Tables/useColumnOrder.ts', `${onGitHub}/pages/Demos/Tables/useColumnOrder.ts`],
       ['Tables/landedEntry.ts', `${onGitHub}/pages/Demos/Tables/landedEntry.ts`],
       ['Tables/useOrderTraversed.ts', `${onGitHub}/pages/Demos/Tables/useOrderTraversed.ts`],
-      ['Tables/useReadersChoices.ts', `${onGitHub}/pages/Demos/Tables/useReadersChoices.ts`],
+      ['Tables/useReaderChoices.ts', `${onGitHub}/pages/Demos/Tables/useReaderChoices.ts`],
       ['Tables/columnOrder.ts', `${onGitHub}/pages/Demos/Tables/columnOrder.ts`],
       ['Vanilla/table/columns.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/columns.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],

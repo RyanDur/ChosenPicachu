@@ -17,7 +17,7 @@ describe('the story part 6 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
-    expect(await partStory.firstUnderThePartHead('Move a column')).toBe(theStory);
+    expect(await partStory.firstUnderTheHead('Move a column')).toBe(theStory);
   });
 
   test('should name the card by the story, with the trader’s words', async () => {
@@ -103,7 +103,7 @@ describe('the story part 6 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
-    expect(await partStory.lastInThePart('Move a column')).toBe('What we put in front of the trader');
+    expect(await partStory.lastBeforeTheFoot('Move a column')).toBe('What we put in front of the trader');
   });
 
   test('should put the story and its examples before the table, and what we put in front of the trader after it',

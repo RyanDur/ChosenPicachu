@@ -20,13 +20,13 @@ const linesOf = (section: HTMLElement): string[] => linesIn(section).map(textOf)
 
 export const partStory = {
   cardOf: (story: string): Promise<HTMLElement> => screen.findByRole('region', {name: story}),
-  pressTheStoryOn: async (card: HTMLElement): Promise<void> =>
+  pressOn: async (card: HTMLElement): Promise<void> =>
     userEvent.click(within(card).getByRole('heading', {level: 3})),
   card: async (story: string): Promise<string[]> => linesOf(await screen.findByRole('region', {name: story})),
   firstHeadingsOf: async (part: string): Promise<string[]> =>
     within(await screen.findByRole('region', {name: part})).getAllByRole('heading').slice(0, 2).map(textOf),
   timesSaid: async (words: string): Promise<number> => (await screen.findAllByText(words)).length,
-  firstUnderThePartHead: async (part: string): Promise<string> => {
+  firstUnderTheHead: async (part: string): Promise<string> => {
     const thePart = await screen.findByRole('region', {name: part});
     const partHead = within(thePart).getByRole('heading', {level: 2, name: part}).closest('header');
     const [first] = [
@@ -55,7 +55,7 @@ export const partStory = {
   examples: async (): Promise<string[][]> =>
     within(await screen.findByRole('region', {name: 'How we will know it is done'})).getAllByRole('listitem')
       .map(example => within(example).getAllByRole('paragraph').map(textOf)),
-  lastInThePart: async (part: string): Promise<string> => {
+  lastBeforeTheFoot: async (part: string): Promise<string> => {
     const partFoot = within(await screen.findByRole('region', {name: part}))
       .getByRole('navigation', {name: 'Parts, in order'});
     return maybe(partFoot.previousElementSibling)
