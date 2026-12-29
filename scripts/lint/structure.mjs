@@ -160,8 +160,9 @@ const readDirectly = new Set([
   'src/navigation/searchParams/bounded.ts',
   // the rail reads it through Practice on every page, and the Record's index would bring the moments along
   'src/pages/Record/concerns.ts',
-  // the parts panel reads it, and every page loads what Drag and drop's index exports, for the routes
-  'src/pages/Demos/DragAndDrop/dragSortListed.ts'
+  // the parts panel reads these, and every page loads what each tab's index exports, for the routes
+  'src/pages/Demos/DragAndDrop/dragSortListed.ts',
+  'src/pages/Demos/Tables/tablesListed.ts'
 ]);
 
 const throughIndex = ruleWith('code outside a directory imports from the directory, never from a file inside it', (file, report) => {

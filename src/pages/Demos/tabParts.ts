@@ -3,7 +3,7 @@ import {PartsGroup} from './partsListed';
 import {accordionsListed} from './Accordions/partPages';
 import {chartsListed} from './Charts/listed';
 import {dragSortListed} from './DragAndDrop/dragSortListed';
-import {tablesListed} from './Tables/listed';
+import {tablesListed} from './Tables/tablesListed';
 import {zIndexListed} from './ZIndexDemo/partPages';
 
 export const tabParts: Readonly<Record<DemoTopics, readonly PartsGroup[]>> = {
