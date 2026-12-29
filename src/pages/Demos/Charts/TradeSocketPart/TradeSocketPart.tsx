@@ -12,13 +12,13 @@ import {chartsBook} from '../chartsBook';
 import {chartsBookPlace} from '../placeInTheBook';
 import {FeedProvider} from './FeedProvider';
 import {ConnectionChoice} from './ConnectionChoice';
-import {ChecksWrittenChoice} from './ChecksWrittenChoice';
+import {ChecksChoice} from './ChecksChoice';
 import {FeedLog} from './FeedLog';
 import {FeedResult} from './FeedResult';
-import {FeedAnnounced} from './FeedAnnounced';
+import {FeedAnnouncement} from './FeedAnnouncement';
 import {SocketListing} from './SocketListing';
 import {SocketWorkingCode} from './SocketWorkingCode';
-import {SocketWaysCompared} from './SocketWaysCompared';
+import {SocketWaysTable} from './SocketWaysTable';
 import {HeldTrades} from './HeldTrades';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
@@ -43,9 +43,9 @@ const TheFeed: FC = () =>
       whose value is one of a few named cases, and one function. Both use the same decoder, the same three checks and
       the same handling when the feed fails.</p>
     <ConnectionChoice/>
-    <ChecksWrittenChoice/>
+    <ChecksChoice/>
     <FeedLog/>
-    <SocketWaysCompared/>
+    <SocketWaysTable/>
     <SocketListing/>
     <SocketWorkingCode/>
     <FeedResult/>
@@ -62,7 +62,7 @@ export const TradeSocketPart: FC = () =>
             <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> A connection that stays open,
               and the three checks every message has to pass.</p>
           </Exhibit>
-          <FeedAnnounced/>
+          <FeedAnnouncement/>
           <HeldTrades/>
         </FeedProvider></section>
         <PartFoot/>

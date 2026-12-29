@@ -23,7 +23,7 @@ import {useDeskLink} from '../useDeskLink';
 import {deskExhibit} from './deskExhibit';
 import {DeskListing} from '../DeskListing';
 import {DeskWorkingCode} from '../DeskWorkingCode';
-import {LabelThePrices} from '../LabelThePrices';
+import {AxesListing} from '../AxesListing';
 import {SharedAxes} from '../SharedAxes';
 import '../../Tutorials.css';
 import '@pages/Demos/LittleWindow.css';
@@ -96,7 +96,7 @@ export const WorkspacePart: FC = () => {
         </Exhibit>
         <DeskListing/>
         <DeskWorkingCode/>
-        <LabelThePrices/>
+        <AxesListing/>
         <SharedAxes/>
       </section>
       <PartFoot/>

@@ -288,7 +288,7 @@ describe('the table that compares the two ways', () => {
   test('is named the two ways, compared', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    expect(await tradeSocketPart.waysCompared()).toBeInTheDocument();
+    expect(await tradeSocketPart.waysTable()).toBeInTheDocument();
   });
 
   test('marks the Maybe way’s row while the checks are written with Maybe', async () => {

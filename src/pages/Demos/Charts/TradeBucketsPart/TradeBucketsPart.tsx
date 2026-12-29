@@ -7,7 +7,7 @@ import {Exhibit} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../chartsBook';
 import {chartsBookPlace} from '../placeInTheBook';
 import {ChartPartSection} from '../ChartPartSection';
-import {FeedAnnounced, MessagesAtTheStart} from '../TradeSocketPart';
+import {FeedAnnouncement, MessagesAtTheStart} from '../TradeSocketPart';
 import {FeedProvider} from '../TradeSocketPart/FeedProvider';
 import {LiveBuckets} from './LiveBuckets';
 import '../../LittleWindow.css';
@@ -27,7 +27,7 @@ export const TradeBucketsPart: FC = () =>
               <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> The chart chosen in the
                 index, drawn from trades as they arrive.</p>
             </Exhibit>
-            <FeedAnnounced/>
+            <FeedAnnouncement/>
           </FeedProvider></section>
           <PartFoot/>
         </PartItself>

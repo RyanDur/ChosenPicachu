@@ -21,7 +21,7 @@ const axesHeadingId = 'label-the-prices-and-the-time';
 
 const runsOnEveryDraw = 'Runs each time the chart is drawn.';
 
-export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId} className="exhibit-telling">
+export const AxesListing: FC = () => <section aria-labelledby={axesHeadingId} className="exhibit-telling">
   <h3 id={axesHeadingId} className="sub-title bold">Label the prices and the time</h3>
   <p className="paragraph">The workspace’s live price line labels the high, the low and the time, because a live chart
     without them leaves the trader guessing.</p>

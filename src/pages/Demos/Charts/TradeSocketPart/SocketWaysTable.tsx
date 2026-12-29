@@ -2,7 +2,7 @@ import {classes} from '@components';
 import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {ChecksWritten} from '../../ReaderSettings';
-import {WaysCompared} from '../WaysCompared';
+import {WaysTable} from '../WaysTable';
 import {wayHeads} from '../wayHeads';
 
 type Way = {written: ChecksWritten; way: string; gives: string; expect: string};
@@ -23,9 +23,9 @@ const socketWays: readonly Way[] = [{
     'the connection opens or closes.'
 }];
 
-export const SocketWaysCompared: FC = () => {
+export const SocketWaysTable: FC = () => {
   const {checksWritten} = useControls();
-  return <WaysCompared>
+  return <WaysTable>
     {socketWays.map(({written, way, gives, expect}) => {
       const isChosen = written === checksWritten;
       return <tr key={written} className={classes.of('way muted-rule-above', isChosen && 'field')} aria-current={isChosen || undefined}>
@@ -34,5 +34,5 @@ export const SocketWaysCompared: FC = () => {
         <td className="way-cell way-told paragraph caption-before uppercase-before" data-head={wayHeads.expect}>{expect}</td>
       </tr>;
     })}
-  </WaysCompared>;
+  </WaysTable>;
 };

@@ -60,11 +60,11 @@ export const tradeSocketPart = {
   connection: (connection: ConnectionPill): Promise<HTMLElement> => radioNamed(connection),
   chooseChecks: async (written: ChecksPill): Promise<void> => userEvent.click(await radioNamed(written)),
   checks: (written: ChecksPill): Promise<HTMLElement> => radioNamed(written),
-  waysCompared: async (): Promise<HTMLElement> =>
+  waysTable: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('table', {name: 'The two ways, compared'}),
   wayRow: async (way: 'With Maybe' | 'With TypeScript alone'): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('row', {name: new RegExp(`^${way} `)}),
-  wayHeads: async (): Promise<string[]> => within(await tradeSocketPart.waysCompared()).getAllByRole('columnheader')
+  wayHeads: async (): Promise<string[]> => within(await tradeSocketPart.waysTable()).getAllByRole('columnheader')
     .map(head => head.textContent ?? ''),
   wayTold: async (way: 'With Maybe' | 'With TypeScript alone'): Promise<string[]> => {
     const row = within(await tradeSocketPart.wayRow(way));
