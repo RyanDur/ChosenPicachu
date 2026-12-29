@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/partPages';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {demosAt, partsPanel} from '@pages/Demos/__test_support';
-import {explanation} from '@pages/Demos/recipe/__test_support';
+import {explanation} from '@pages/Demos/tutorial/__test_support';
 import {pileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit/__test_support/pileExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 

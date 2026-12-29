@@ -26,21 +26,21 @@
 }
 
 @container (width >= 92ch) {
-  .run:has(> :is(.sample, .recipe-figure)):has(> :not(.sample, .recipe-figure)) {
-    > :not(.sample, .recipe-figure) {
+  .run:has(> :is(.sample, .tutorial-figure)):has(> :not(.sample, .tutorial-figure)) {
+    > :not(.sample, .tutorial-figure) {
       grid-column: 1;
     }
 
-    > :not(.sample, .recipe-figure):has(+ :is(.sample, .recipe-figure)) {
+    > :not(.sample, .tutorial-figure):has(+ :is(.sample, .tutorial-figure)) {
       grid-row-end: span 8;
     }
 
-    > :is(.sample, .recipe-figure) {
+    > :is(.sample, .tutorial-figure) {
       grid-column: 2;
       margin-block-start: 0;
     }
 
-    > :is(.sample, .recipe-figure) + :is(.sample, .recipe-figure) {
+    > :is(.sample, .tutorial-figure) + :is(.sample, .tutorial-figure) {
       margin-block-start: var(--base-x-2);
     }
   }

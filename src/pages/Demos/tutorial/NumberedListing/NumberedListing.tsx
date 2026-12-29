@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useId} from 'react';
-import {BreakableWords} from '../BreakableWords';
+import {BreakableWords} from '../../BreakableWords';
 import {fileNames, Sample} from '@components/samples';
-import '../NumberedListing.css';
+import '../../NumberedListing.css';
 
 type Props = {
   heading: string;

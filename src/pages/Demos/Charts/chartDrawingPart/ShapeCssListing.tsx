@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {AnnotatedListing, listingHeadings, PieceNote} from '../../recipe';
+import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/AnnotatedListing';
 import {InkedLines} from '@components/samples/InkedLines';
 import {listingLines} from './listingLines';
 import {listingNotes} from './listingNotes';

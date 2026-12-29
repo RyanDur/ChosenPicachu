@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Diagram} from '../../recipe/drawing';
+import {Diagram} from '../../tutorial/drawing';
 
 export const MaxHeightDiagram: FC = () =>
   <Diagram lead="One guess, two folds" height={170}

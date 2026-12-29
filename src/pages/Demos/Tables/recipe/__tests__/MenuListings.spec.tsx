@@ -2,8 +2,8 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
-import {listingHeadings} from '@pages/Demos/recipe';
-import {listings} from '@pages/Demos/recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
+import {listings} from '@pages/Demos/tutorial/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 
 const orderingTheRows = 'Order the rows by a measure';

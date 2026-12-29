@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {WorkingCode} from '../../recipe';
+import {WorkingCode} from '../../tutorial';
 import deskPath from '../desk.ts?path';
 import useDeskPath from '../useDesk.ts?path';
 import periodMenuPath from '../PeriodMenu.tsx?path';

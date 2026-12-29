@@ -2,7 +2,7 @@ import {within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {is, maybe, not} from '@ryandur/sand';
 
-export const recipeFolds = {
+export const tutorialFolds = {
   fold: (root: HTMLElement, title: string): HTMLElement => within(root).getByRole('group', {name: title}),
   stepHeaded: (root: HTMLElement, title: string): HTMLElement => {
     const headed = within(root).getAllByRole('listitem').filter(item => is(within(item).queryByRole('heading', {name: title})));

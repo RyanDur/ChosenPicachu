@@ -3,7 +3,7 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {partsPanel} from '@pages/Demos/__test_support';
-import {explanation} from '@pages/Demos/recipe/__test_support';
+import {explanation} from '@pages/Demos/tutorial/__test_support';
 
 const choice = (dial: string): Promise<HTMLElement> => screen.findByRole('group', {name: dial});
 const buildIn = (part: HTMLElement, name: string): HTMLElement => within(part).getByRole('region', {name});

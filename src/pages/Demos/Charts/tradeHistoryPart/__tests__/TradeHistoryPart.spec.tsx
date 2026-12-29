@@ -4,8 +4,8 @@ import {appAddress} from '@__test_support/address';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {tradeHistoryPart} from '../__test_support/tradeHistoryPart';
-import {listings} from '@pages/Demos/recipe/__test_support';
-import {listingHeadings} from '@pages/Demos/recipe';
+import {listings} from '@pages/Demos/tutorial/__test_support';
+import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
 const thePastPage = chartPageAt('join-the-past');
 const notFetchedYet = chartPageAt('join-the-past', '?demos-past=not-fetched');

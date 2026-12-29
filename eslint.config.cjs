@@ -272,7 +272,7 @@ const dressedWithAReason = [
   // a scroller the keyboard reaches and scrolls, named by its caption
   'src/pages/Record/moments/PeriodSample.tsx',
   // a drawing used twice, whose points no class can share
-  'src/pages/Demos/recipe/drawing/Chevron.tsx',
+  'src/pages/Demos/tutorial/drawing/Chevron.tsx',
   // a drawing used twice, whose points no class can share
   'src/pages/Home/plates/TurnHead.tsx'
 ];

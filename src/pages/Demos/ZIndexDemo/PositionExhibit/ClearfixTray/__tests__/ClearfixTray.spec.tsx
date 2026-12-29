@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
-import {explanation} from '@pages/Demos/recipe/__test_support';
+import {explanation} from '@pages/Demos/tutorial/__test_support';
 import {clearfixTray} from '@pages/Demos/ZIndexDemo/PositionExhibit/ClearfixTray/__test_support/clearfixTray';
 import {positionExhibit} from '@pages/Demos/ZIndexDemo/PositionExhibit/__test_support/positionExhibit';
 

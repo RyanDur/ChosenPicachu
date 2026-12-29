@@ -4,7 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
-import {explanation, recipeFolds} from '@pages/Demos/recipe/__test_support';
+import {explanation, tutorialFolds} from '@pages/Demos/tutorial/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
 const platformWay = 'accordions/what-the-platform-gives-now';
@@ -189,7 +189,7 @@ describe('what the platform gives now, on its own page', () => {
 
   test('should show, with exclusive chosen, what the closed fold "How details works" holds once its bar is pressed', async () => {
     render(<TestApp at={demosAt(platformWay, '?demos-fold-type=exclusive')}/>);
-    const fold = recipeFolds.fold(await explanation.part(title), 'How details works');
+    const fold = tutorialFolds.fold(await explanation.part(title), 'How details works');
     const depth = explanation.runsIn(fold)[0];
     expect(depth).not.toBeVisible();
 

@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {carve, lines, Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
-import {StepCode, Step, StepHeading, StepWords} from '../recipe';
-import {Story} from '../recipe/Story';
+import {StepCode, Step, StepHeading, StepWords} from '../tutorial';
+import {Story} from '../tutorial/Story';
 import {PartLink} from './PartLink';
 import {PartTermLink} from './PartTermLink';
 import bannersSource from '@banners/Banners.tsx?sample';

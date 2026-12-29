@@ -3,12 +3,12 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
-import {listings} from '@pages/Demos/recipe/__test_support';
+import {listings} from '@pages/Demos/tutorial/__test_support';
 import {TradeSocketPart} from '@pages/Demos/Charts/tradeSocketPart';
 import {Tabs} from '@pages/Demos/tab';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
 import {tradeSocketPart} from '../__test_support/tradeSocketPart';
-import {listingHeadings} from '@pages/Demos/recipe';
+import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
 const theSocketPage = chartPageAt('open-a-socket');
 const whileClosed = chartPageAt('open-a-socket', '?demos-connection=closed');

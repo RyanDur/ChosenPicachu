@@ -6,7 +6,7 @@ import {BannerButton} from './BannerButton';
 import {AnchoredMenuExhibit} from './AnchoredMenuExhibit';
 import {TopLayerRecipe} from './TopLayerRecipe';
 import {BannerStackRecipe} from './BannerStackRecipe';
-import '../story-steps.css';
+import '../StorySteps.css';
 import '../Tutorials.css';
 
 export const PopoverFeaturesPart: FC = () => <>

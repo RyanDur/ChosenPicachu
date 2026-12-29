@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {listings} from '@pages/Demos/recipe/__test_support';
-import {listingHeadings} from '@pages/Demos/recipe';
+import {listings} from '@pages/Demos/tutorial/__test_support';
+import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import {labeledLines} from '@pages/Demos/__test_support';
 
 const partName = 'Draw the chart';

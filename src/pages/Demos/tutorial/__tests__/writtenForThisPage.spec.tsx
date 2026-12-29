@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
-import {listings} from '@pages/Demos/recipe/__test_support';
+import {listings} from '@pages/Demos/tutorial/__test_support';
 
 const exhibitsBreakingTheRuleOn = async (page: string): Promise<string[][]> => {
   render(<TestApp at={demosAt(page)}/>);

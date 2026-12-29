@@ -9,7 +9,7 @@ import {nestedContextExhibit} from '@pages/Demos/ZIndexDemo/NestedContextExhibit
 import {paintOrderExhibit} from '@pages/Demos/ZIndexDemo/PaintOrderExhibit/__test_support/paintOrderExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 import {site} from '@pages/__test_support';
-import {explanation} from '@pages/Demos/recipe/__test_support';
+import {explanation} from '@pages/Demos/tutorial/__test_support';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {headingsOver} from '@__test_support/headingsOver';
 

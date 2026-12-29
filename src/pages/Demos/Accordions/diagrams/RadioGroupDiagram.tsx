@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Diagram} from '../../recipe/drawing';
+import {Diagram} from '../../tutorial/drawing';
 
 export const RadioGroupDiagram: FC = () =>
   <Diagram lead="One name, one choice" height={150}

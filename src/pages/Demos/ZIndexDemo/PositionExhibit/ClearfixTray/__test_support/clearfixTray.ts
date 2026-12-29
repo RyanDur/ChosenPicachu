@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {exhibitSamples} from '@pages/Demos/__test_support';
-import {listings} from '@pages/Demos/recipe/__test_support';
+import {listings} from '@pages/Demos/tutorial/__test_support';
 
 type Step = '1 · In the flow' | '2 · Float' | '3 · The clearfix' | '4 · What we have now';
 

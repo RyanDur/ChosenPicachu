@@ -4,7 +4,7 @@ import {accordionPartListings, accordionParts} from '@pages/Demos/Accordions/par
 import {appAddress} from '@__test_support/address';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
-import {explanation, listings} from '@pages/Demos/recipe/__test_support';
+import {explanation, listings} from '@pages/Demos/tutorial/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
 const htmlAlone = 'An accordion in HTML alone';

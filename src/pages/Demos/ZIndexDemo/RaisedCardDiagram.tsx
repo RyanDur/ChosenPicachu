@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Diagram} from '../recipe/drawing';
+import {Diagram} from '../tutorial/drawing';
 import {PileSideView} from './PileSideView';
 
 export const RaisedCardDiagram: FC = () =>

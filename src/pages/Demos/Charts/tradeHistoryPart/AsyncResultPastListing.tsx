@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
-import {AnnotatedListing, listingHeadings, PieceNote} from '../../recipe';
+import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/AnnotatedListing';
 import {maybeTaughtAt} from '../maybeTaught';
 import {pieceRuns} from '../pieceRuns';
 import historySource from '@components/market/coinbaseHistory.ts?sample';

@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Arrow, Diagram, LabeledBox} from '../../recipe/drawing';
+import {Arrow, Diagram, LabeledBox} from '../../tutorial/drawing';
 import {useControls} from '../../useControls';
 import {foldInput} from '../foldInput';
 

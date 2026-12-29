@@ -2,7 +2,7 @@ import {FC, ReactNode} from 'react';
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet} from '@components/samples';
-import {WorkingCode} from '@pages/Demos/recipe';
+import {WorkingCode} from '@pages/Demos/tutorial';
 import {Exhibit, ResultNote, useExhibitStep} from '@pages/Demos/Exhibit';
 import {ThreeItemsFigure} from '../ThreeItemsFigure';
 import {ThreeItemsProvider} from '../threeItemsKept';
