@@ -1,6 +1,8 @@
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
 import {dragSortTable} from './dragSortTable';
+import {arrivalPatience} from './patience';
+import {scrolling} from './scrolling';
 
 export type Person = {
   readonly firstName: string;
@@ -46,12 +48,20 @@ export const usersPage = (page: Page) => {
     people: page.getByRole('table'),
     names,
     firstInTheRoster: names.first(),
+    opens: async (): Promise<void> => {
+      await page.goto('users/');
+      await names.first().waitFor({timeout: arrivalPatience});
+    },
     roster: dragSortTable(page, candidates),
     firstRowActions,
     theFirstRowsActions,
-    lastRowButOneName,
-    goesToTheFoot: (): Promise<void> => page.keyboard.press('End'),
-    opensTheLastRowButOnesActions: (): Promise<void> => lastRowButOneActions.click(),
+    opensTheLastRowButOnesActionsAtTheFoot: async (): Promise<string> => {
+      const name = await lastRowButOneName.innerText();
+      await page.keyboard.press('End');
+      await scrolling.reachesTheFoot(page);
+      await lastRowButOneActions.click();
+      return name;
+    },
     cloneInTheOpenActions: page.getByRole('link', {name: 'Clone'}).filter({visible: true}),
     opensTheFirstRowsActionsByKeyboard: (): Promise<void> => firstRowActions.press('Enter'),
     opensTheFirstRowsActions: (): Promise<void> => firstRowActions.click(),

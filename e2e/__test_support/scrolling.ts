@@ -12,6 +12,13 @@ const leftBelow = (page: Page): Promise<number> =>
     return scrollHeight - clientHeight - window.scrollY;
   });
 
+const reachesTheFoot = async (page: Page): Promise<void> => {
+  await page.waitForFunction(() => {
+    const {scrollHeight, clientHeight} = document.documentElement;
+    return scrollHeight - clientHeight - window.scrollY === 0;
+  });
+};
+
 const leftBeside = (page: Page): Promise<number> =>
   page.evaluate(() => {
     const {scrollWidth, clientWidth} = document.documentElement;
@@ -60,6 +67,6 @@ const whereTheReaderStaysAMoment = async (page: Page): Promise<number> => {
 };
 
 export const scrolling = {
-  clickWhereItIs, comesToRest, documentAtRest, documentY, leftBelow, leftBeside, twoFramesLater,
+  clickWhereItIs, comesToRest, documentAtRest, documentY, leftBelow, leftBeside, reachesTheFoot, twoFramesLater,
   whereTheReaderStaysAMoment
 };
