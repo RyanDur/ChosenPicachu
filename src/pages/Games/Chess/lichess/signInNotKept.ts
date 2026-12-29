@@ -1,4 +1,4 @@
-import {StorageRefusal} from '../storageRefusal';
+import {StorageRefusal} from '@transport';
 
 export const signInNotKept: Record<StorageRefusal, string> = {
   blocked: 'This browser does not let this site keep your sign-in, so it cannot sign you in.',

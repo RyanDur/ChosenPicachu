@@ -2,9 +2,9 @@ import {asyncFailure, asyncSuccess, has, maybe, Maybe, not, Result} from '@ryand
 import {reducers, store} from '@components/store';
 import {unions} from '@components/unions';
 import {storageNews, type Page} from '@page/pageWindow';
+import {StorageRefusal} from '@transport';
 import {Clock} from '../clock';
 import {Move} from '../model';
-import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
 import {challenge, ChallengeNews} from './challenge';
 import {challengeAnswers, DeclineReason, WhyNotAnswered} from './challengeAnswers';

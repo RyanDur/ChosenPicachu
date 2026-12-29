@@ -1,6 +1,6 @@
 import {createContext} from 'react';
 import {failure, Maybe, nothing, Result} from '@ryandur/sand';
-import {StorageRefusal} from '../storageRefusal';
+import {StorageRefusal} from '@transport';
 import {Shelf} from './keptGames';
 import {KeptShelf} from './keptShelf';
 

@@ -1,9 +1,9 @@
 import {FC, SubmitEvent} from 'react';
 import {has, Maybe, maybe, not, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
+import {StorageRefusal} from '@transport';
 import {copyings, useCopying} from './copying';
 import {NotKept, useKeptGames} from '../keptGames';
-import {StorageRefusal} from '../storageRefusal';
 import {NoOnlineGamesProvider} from '../onlineGames';
 import {removals, useRemoval} from './removal';
 import {AnonymousBoards} from './AnonymousBoards';

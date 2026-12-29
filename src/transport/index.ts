@@ -6,5 +6,6 @@ export {http} from './http';
 export {HTTPError} from './httpError';
 export {queryString} from './queryString';
 export {refusals} from './refusals';
+export {storageRefusal, type StorageRefusal} from './storageRefusal';
 export {trouble} from './trouble';
 export {unconfigured} from './unconfigured';
