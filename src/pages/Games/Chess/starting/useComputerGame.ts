@@ -1,5 +1,5 @@
+import {GameAsked, usePlayer} from '@components/lichess';
 import {useKeptGames} from '../keptGames';
-import {GameAsked, usePlayer} from '../lichess';
 import {Start, starts} from './starts';
 import {useStart} from './useStart';
 

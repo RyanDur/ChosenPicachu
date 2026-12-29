@@ -10,7 +10,7 @@ import {server} from '@__test_support/server';
 import {storageRefused} from '@__test_support/storageRefused';
 import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support';
-import {playersAccess} from '../../lichess/__test_support/playersAccess';
+import {playersAccess} from '@components/lichess/__test_support';
 
 type Trip = {readonly address: URL; readonly browser: FreshBrowser; readonly page: Tab};
 

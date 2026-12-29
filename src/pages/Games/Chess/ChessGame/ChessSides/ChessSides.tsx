@@ -3,10 +3,10 @@ import {has} from '@ryandur/sand';
 import {classes} from '@components';
 import {unions} from '@components/unions';
 import {Side} from '@components/chess';
+import {usePlayer} from '@components/lichess';
 import {useChessGame} from '../../game';
 import {SideClock} from './SideClock';
 import {gameSetUp} from '../../gameSetUp';
-import {usePlayer} from '../../lichess';
 import {useMovesCard} from '../../useMovesCard';
 import '../../ChessSides.css';
 

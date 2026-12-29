@@ -1,8 +1,8 @@
 import {actions} from '@components/store';
 import {TimeLeft} from '@components/chess/clock';
 import {Move, SoFar} from '@components/chess';
+import {WhyNotTaken} from '@components/lichess';
 import {NotKept} from '../keptGames';
-import {WhyNotTaken} from '../lichess';
 import {DrawAsked, DrawHeard} from './draws';
 
 export type KeepingTold = {readonly type: 'keepingTold'; readonly notKept?: NotKept};

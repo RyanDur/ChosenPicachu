@@ -1,5 +1,5 @@
 import {FC, useId} from 'react';
-import {playersOnLichess} from '../lichess';
+import {playersOnLichess} from '@components/lichess';
 import {useFriendSearch} from './knownFriends';
 
 type FriendSearchProps = {readonly describedBy: string};

@@ -1,8 +1,8 @@
 import {FC, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {clocks} from '@components/chess/clock';
+import type {WhyNotPlayed} from '@components/lichess';
 import {BoardDiagram} from '../BoardDiagram';
-import type {WhyNotPlayed} from '../lichess';
 import {turnedBoard} from '../turnedBoard';
 import {useFocusHandedOn} from '../useFocusHandedOn';
 import {usePlaceForTheFocus} from '../usePlaceForTheFocus';

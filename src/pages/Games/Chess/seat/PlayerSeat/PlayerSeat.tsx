@@ -2,12 +2,12 @@ import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {ModalOpener} from '@components/Modal';
+import {usePlayer} from '@components/lichess';
 import {AccountMenu} from './AccountMenu';
 import {LeavingProvider} from '../leaving';
 import {SignInDialog} from './SignInDialog';
 import {signInDialogId} from '../signInDialogId';
 import {useHeldFocus} from '../../useHeldFocus';
-import {usePlayer} from '../../lichess';
 import './PlayerSeat.css';
 
 export const PlayerSeat: FC = () => {

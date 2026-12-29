@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
+import {usePlayer} from '@components/lichess';
 import {useKeptGames} from '../keptGames';
-import {usePlayer} from '../lichess';
 
 const inYourBoards = 'Both players share this screen. The game is kept in your boards.';
 

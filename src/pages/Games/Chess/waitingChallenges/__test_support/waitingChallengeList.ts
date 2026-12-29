@@ -1,7 +1,7 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {not} from '@ryandur/sand';
-import {sentChallenges} from '../../lichess/__test_support/sentChallenges';
+import {sentChallenges} from '@components/lichess/__test_support';
 
 const card = async (who = 'marco_egret'): Promise<HTMLElement> => {
   const cards = await within(await screen.findByRole('region', {name: 'Waiting for you'})).findAllByRole('listitem');

@@ -2,7 +2,7 @@ import {has, is, Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {ClockUnit} from '@components/chess/clock';
-import {clockLimits} from '../../lichess';
+import {clockLimits} from '@components/lichess';
 import {ClockChoices} from '../../clockInTheAddress';
 
 type LimitOnTime =

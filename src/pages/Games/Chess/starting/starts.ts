@@ -1,7 +1,7 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
-import {WhyNotStarted} from '../lichess';
+import {WhyNotStarted} from '@components/lichess';
 
 export type Start =
   | {readonly type: 'ready'}

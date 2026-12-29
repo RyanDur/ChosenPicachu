@@ -1,11 +1,11 @@
 import {FC, useId} from 'react';
 import {empty, has} from '@ryandur/sand';
+import {usePlayer} from '@components/lichess';
 import {useKeptGames} from '../keptGames';
 import {StillGameProvider} from '../game/stillGame';
 import {KeptBoard} from './KeptBoard';
 import {useOnlineGames} from '../onlineGames';
 import {openedGame} from '../openedGame';
-import {usePlayer} from '../lichess';
 
 export const OwnBoards: FC = () => {
   const headingId = useId();

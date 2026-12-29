@@ -1,4 +1,4 @@
-import type {ChallengeNews} from '../../lichess';
+import type {ChallengeNews} from '@components/lichess';
 import {Challenge, challenges} from '../challenges';
 
 const none = challenges.initial('Ryan_D');

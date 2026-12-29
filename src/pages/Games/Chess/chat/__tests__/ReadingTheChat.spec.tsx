@@ -5,12 +5,11 @@ import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
+import {lichessChat, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../ChessGame/__test_support/chessGame';
 import {gameChat} from '../__test_support/gameChat';
 import {movesCardFold} from '../../ChessClub/__test_support/movesCardFold';
 import {KeptGame, keptGames} from '../../keptGames';
-import {lichessChat} from '../../lichess/__test_support/lichessChat';
-import {lichessGame} from '../../lichess/__test_support/lichessGame';
 import {signIn} from '../../seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;

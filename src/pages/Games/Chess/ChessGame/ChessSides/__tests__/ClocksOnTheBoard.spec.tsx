@@ -6,11 +6,11 @@ import {heldClock} from '@__test_support/heldClock';
 import {TestApp} from '@__test_support/TestApp';
 import {Move} from '@components/chess';
 import {TimeLeft} from '@components/chess/clock';
+import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../__test_support/chessGame';
 import {chessDashboard} from '../../../__test_support/chessDashboard';
 import {openAKeptGame} from '../../../__test_support/openAKeptGame';
 import {KeptGame, keptGames} from '../../../keptGames';
-import {lichessGame} from '../../../lichess/__test_support/lichessGame';
 import {signIn} from '../../../seat/__test_support/signIn';
 
 const bothMovedOnce: readonly Move[] = [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}];

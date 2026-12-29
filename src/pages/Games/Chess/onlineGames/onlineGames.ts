@@ -1,6 +1,6 @@
 import {maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
-import {GamesListed, WhyMissing} from '../lichess';
+import {GamesListed, WhyMissing} from '@components/lichess';
 
 export type OnlineGames = {readonly type: 'nobody'} | {readonly player: string} & (
   | {readonly type: 'asking'}

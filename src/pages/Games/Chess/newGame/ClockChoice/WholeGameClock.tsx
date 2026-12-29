@@ -1,8 +1,8 @@
 import {ChangeEvent, FC, useId} from 'react';
 import {maybe, Maybe, notEmpty} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {clockLimits} from '@components/lichess';
 import {AmountField} from './AmountField';
-import {clockLimits} from '../../lichess';
 import {useNewGameClock} from '../newGameClock';
 import {useTooFastOnline} from '../useTooFastOnline';
 

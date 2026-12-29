@@ -3,8 +3,8 @@ import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {PlayersTimeLeft} from '@components/chess/clock';
 import {StillBoard} from '@components/chess';
+import {GameOnLichess, GamesListed, noneListed, WhyMissing} from '@components/lichess';
 import {GameKind, useKeptGames} from '../keptGames';
-import {GameOnLichess, GamesListed, noneListed, WhyMissing} from '../lichess';
 import {OnlineGamesContext} from './onlineGamesContext';
 
 type OnlineGame = StillBoard & {

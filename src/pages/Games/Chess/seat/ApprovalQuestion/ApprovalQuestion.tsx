@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren} from 'react';
 import {is} from '@ryandur/sand';
+import {usePlayer} from '@components/lichess';
 import {approvalNotGiven} from '../approvalNotGiven';
 import {LeavingProvider, leavings, useLeaving} from '../leaving';
-import {usePlayer} from '../../lichess';
 import './ApprovalQuestion.css';
 
 const Question: FC<PropsWithChildren> = ({children}) => {

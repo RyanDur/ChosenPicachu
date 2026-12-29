@@ -4,7 +4,7 @@ import {http, HttpResponse} from 'msw';
 import {environment} from '@transport';
 import {server} from '@__test_support/server';
 import {tabbing} from '@__test_support/tabbing';
-import {lichessGame} from '../../lichess/__test_support/lichessGame';
+import {lichessGame} from '@components/lichess/__test_support';
 
 const card = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'New game'});
 

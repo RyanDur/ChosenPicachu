@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 import {jsonText, StorageRefusal, storageRefusal} from '@transport';
 import {Clock, TimeLeft} from '@components/chess/clock';
 import {Game, Side, Square, squares} from '@components/chess';
-import type {Opponent} from '../lichess';
+import type {Opponent} from '@components/lichess';
 
 export type GameKind = {readonly type: 'local'; readonly clock?: Clock} | {
   readonly type: 'online';

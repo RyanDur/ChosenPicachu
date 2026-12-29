@@ -2,9 +2,9 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
+import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../__test_support/chessGame';
 import {drawOffer} from '../__test_support/drawOffer';
-import {lichessGame} from '../../../lichess/__test_support/lichessGame';
 import {signIn} from '../../../seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;

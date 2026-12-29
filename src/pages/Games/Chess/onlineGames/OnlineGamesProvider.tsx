@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
+import {gamesMissingFor, usePlayer} from '@components/lichess';
 import {asked} from '../asked';
-import {gamesMissingFor, usePlayer} from '../lichess';
 import {onlineGames, OnlineGamesChange} from './onlineGames';
 import {OnlineGamesContext} from './onlineGamesContext';
 

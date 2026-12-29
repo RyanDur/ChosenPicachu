@@ -4,11 +4,10 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {heldClock} from '@__test_support/heldClock';
 import {FreshBrowser} from '@__test_support/freshBrowser';
+import {lichessGame, listedGames} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/__test_support/newGame';
-import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
-import {listedGames} from '../Chess/lichess/__test_support/listedGames';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 

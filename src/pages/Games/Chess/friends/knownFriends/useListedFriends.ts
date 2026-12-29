@@ -1,6 +1,6 @@
 import {useContext} from 'react';
 import {maybe, Maybe} from '@ryandur/sand';
-import {lichessIds} from '../../lichess';
+import {lichessIds} from '@components/lichess';
 import {friendsKnown} from './friendsKnown';
 import {FriendsContext} from './friendsContext';
 

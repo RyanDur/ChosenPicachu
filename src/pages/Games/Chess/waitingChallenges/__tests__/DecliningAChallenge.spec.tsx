@@ -1,9 +1,9 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
+import {sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../__test_support/waitingChallengeList';
 import {chessDashboard} from '../../__test_support/chessDashboard';
-import {sentChallenges} from '../../lichess/__test_support/sentChallenges';
 import {signIn} from '../../seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
