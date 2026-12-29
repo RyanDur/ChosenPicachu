@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {game, Game} from '../model';
-import {useChessGame} from '../Context';
+import {useChessGame} from '../game';
 import {gameSetUp} from '../gameSetUp';
 import {ChessSides} from './ChessSides';
 import {CardStandIn} from './CardStandIn';

@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {empty, has} from '@ryandur/sand';
 import {useKeptGames} from '../kept';
-import {StillGame} from '../Context/still';
+import {StillGame} from '../game/still';
 import {KeptBoard} from './KeptBoard';
 import {openedGame} from '../openedGame';
 

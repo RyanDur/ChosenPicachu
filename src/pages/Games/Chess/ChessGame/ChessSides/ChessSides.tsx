@@ -2,7 +2,7 @@ import {FC, ReactNode} from 'react';
 import {has} from '@ryandur/sand';
 import {classes} from '@components';
 import {unions} from '@components/unions';
-import {useChessGame} from '../../Context';
+import {useChessGame} from '../../game';
 import {SideClock} from './SideClock';
 import {gameSetUp} from '../../gameSetUp';
 import {usePlayer} from '../../lichess';

@@ -1,7 +1,7 @@
 import {ComponentProps, FC, useState} from 'react';
 import {has, maybe, nothing} from '@ryandur/sand';
 import {modifiers} from '@components';
-import {useChessGame} from '../../../Context';
+import {useChessGame} from '../../../game';
 import {PlayedMove} from './PlayedMove';
 import {useGameChat} from '../../../chat';
 import {useListAtTheMoveShown} from './useListAtTheMoveShown';

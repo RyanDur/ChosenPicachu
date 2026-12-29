@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useChessGame} from '../../../Context';
+import {useChessGame} from '../../../game';
 import {StepsAndPlay} from '../../StepsAndPlay';
 import {tickScale} from './tickScale';
 import './BackThroughTheGame.css';

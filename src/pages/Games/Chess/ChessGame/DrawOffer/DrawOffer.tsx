@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useChessGame} from '../../Context';
+import {useChessGame} from '../../game';
 import {gameSetUp} from '../../gameSetUp';
 import './DrawOffer.css';
 
