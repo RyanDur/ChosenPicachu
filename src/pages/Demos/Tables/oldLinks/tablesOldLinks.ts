@@ -1,10 +1,10 @@
 import {Path} from 'react-router';
 import {empty, Maybe, maybe, nothing, some} from '@ryandur/sand';
-import type {OldLinks} from '../oldLinks';
+import type {OldLinks} from '../../oldLinks';
 import type {DecodedChoices} from '@navigation/searchParams';
-import {stations} from '../headings';
+import {stations} from '../../headings';
 import {Asked, retiredTableChoices} from './retiredTableChoices';
-import {tableTutorials, Tutorial, TablePart, tableParts} from './partPages';
+import {tableTutorials, Tutorial, TablePart, tableParts} from '../partPages';
 import {livingStories} from './livingStories';
 
 const tellers = new Map<string, TablePart>([

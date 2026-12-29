@@ -1,0 +1,1 @@
+export {tablesOldLinks} from './tablesOldLinks';

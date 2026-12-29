@@ -1,7 +1,7 @@
 import * as schema from 'schemawax';
 import {Maybe, maybe} from '@ryandur/sand';
 import type {DecodedChoices} from '@navigation/searchParams';
-import {retiredChoices} from '../oldLinks';
+import {retiredChoices} from '../../oldLinks';
 import {livingStories} from './livingStories';
 
 const tutorial = 'tut';
