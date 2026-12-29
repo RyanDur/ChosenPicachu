@@ -147,7 +147,6 @@ test('a reader who scrolls a reloaded page before its script arrives stays where
   expect(await scrolling.documentAtRest(page)).toBe(where);
 });
 
-// WebKit saves the place some time after a scroll ends, so a reload this soon can find none in it, whatever we do
 test('a reload of a page the router saved no place for leaves the reader where the browser put them', {tag: '@firefox'}, async ({page}) => {
   await page.setViewportSize({width: 390, height: 500});
   const script = hydration(page);
