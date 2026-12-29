@@ -6,7 +6,7 @@ import {Clock} from '@components/chess/clock';
 import {Side} from '@components/chess';
 import {bearing} from './bearing';
 import {ChallengedChange, challengedChange} from './challengedChange';
-import {lichessClock} from './lichessClock';
+import {lichessClock} from './clocks';
 import {WhyNotStarted} from './onlineGame';
 import {patience, Requests} from './requestQueue';
 

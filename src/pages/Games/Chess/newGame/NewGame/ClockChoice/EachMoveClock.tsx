@@ -1,5 +1,5 @@
 import {FC, useId} from 'react';
-import {clockLimits} from '@components/lichess';
+import {clockLimits} from '@components/lichess/clocks';
 import {useNewGameClock} from '../../newGameClock';
 
 export const EachMoveClock: FC = () => {

@@ -1,7 +1,7 @@
 import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {counted, WholeGame} from '@components/chess/clock';
 import {unions} from '@components/unions';
-import {fastestGame} from '@components/lichess';
+import {fastestGame} from '@components/lichess/clocks';
 import {useNewGameClock} from '../newGameClock';
 import {useAgainst} from '../newGameFriend';
 
