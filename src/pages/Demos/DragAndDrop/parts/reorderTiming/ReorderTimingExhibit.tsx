@@ -157,8 +157,8 @@ const DragPayloadLine: FC = () => {
 };
 
 export const ReorderTimingExhibit: FC = () => {
-  const {step: room, choose} = useReorderTiming();
-  const {verdict, how} = told[room];
+  const {step: timing, choose} = useReorderTiming();
+  const {verdict, how} = told[timing];
 
   return <Exhibit name="The list that makes room">
     <figure className="drag-exhibit code-beside-window field">
@@ -176,18 +176,18 @@ export const ReorderTimingExhibit: FC = () => {
           3</DemoLink> gives. So we keep the lifted item’s name in our own script as well.</p>
       <fieldset>
         <legend className="drawn-legend">The list makes room</legend>
-        <PillGlider name="makes-room" choices={reorderTimingChoices} chosen={room} onChosen={choose}/>
+        <PillGlider name="makes-room" choices={reorderTimingChoices} chosen={timing} onChosen={choose}/>
       </fieldset>
-      <ThreeItemsBehavior.Provider value={behaviors[room]}><ThreeItemsContext>
+      <ThreeItemsBehavior.Provider value={behaviors[timing]}><ThreeItemsContext>
         <ThreeItemsWindow/>
         <Snippet label="HTML" lines={threeItems.markupOpenedBy('<ol class="row">')}/>
         <Snippet label="CSS" lines={theRow}/>
-        <Snippet label="TS" lines={scripts[room]} saysWritten/>
+        <Snippet label="TS" lines={scripts[timing]} saysWritten/>
         <WorkingCode
           paths={['src/pages/Demos/DragAndDrop/crossing.ts', 'src/pages/Demos/DragAndDrop/dragSort.ts']}/>
         <output className="paragraph bold" aria-label="what the list does as we drag">{verdict}</output>
         <output aria-label="how the list makes room" className="paragraph">{how}</output>
-        {room === 'hover' && <p className="paragraph">Making room as we hover has one more cost. When the list moves
+        {timing === 'hover' && <p className="paragraph">Making room as we hover has one more cost. When the list moves
           an item under a pointer that’s holding still, the browser sends <code
           className="monospaced">dragenter</code> to the item that arrived there. A drop target has to cancel <code
           className="monospaced">dragenter</code> as well as <code className="monospaced">dragover</code>, or the

@@ -143,8 +143,8 @@ const theCodeBehind: string[] =
 
 export const ReorderAnimationExhibit: FC = () => {
   const {step: howItMoves, choose} = useReorderAnimation();
-  const {step: room, choose: chooseRoom} = useReorderTiming();
-  const {verdict, how} = told[room][howItMoves];
+  const {step: timing, choose: chooseTiming} = useReorderTiming();
+  const {verdict, how} = told[timing][howItMoves];
 
   return <Exhibit name="The neighbor that slides">
     <figure className="drag-exhibit code-beside-window field two-choices">
@@ -159,18 +159,18 @@ export const ReorderAnimationExhibit: FC = () => {
         items.</p>
       <fieldset className="choice">
         <legend className="drawn-legend">The list makes room</legend>
-        <PillGlider name="makes-room" choices={reorderTimingChoices} chosen={room}
-          onChosen={chooseRoom}/>
+        <PillGlider name="makes-room" choices={reorderTimingChoices} chosen={timing}
+          onChosen={chooseTiming}/>
       </fieldset>
       <fieldset className="choice">
         <legend className="drawn-legend">An item that changes place</legend>
         <PillGlider name="changes-place" choices={choices} chosen={howItMoves}
           onChosen={choose}/>
       </fieldset>
-      <ThreeItemsBehavior.Provider value={behaviors[room][howItMoves]}><ThreeItemsContext>
+      <ThreeItemsBehavior.Provider value={behaviors[timing][howItMoves]}><ThreeItemsContext>
         <ThreeItemsWindow/>
         <Snippet label="CSS" lines={styles[howItMoves]}/>
-        <Snippet label="TS" lines={scripts[room][howItMoves]} saysWritten/>
+        <Snippet label="TS" lines={scripts[timing][howItMoves]} saysWritten/>
         <WorkingCode paths={theCodeBehind}/>
         <output className="paragraph bold" aria-label="what the moved items do">{verdict}</output>
         <output aria-label="how the moved items move" className="paragraph">{how}</output>
