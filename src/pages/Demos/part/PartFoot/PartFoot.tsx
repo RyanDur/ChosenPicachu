@@ -1,13 +1,9 @@
 import {FC, ReactNode} from 'react';
-import {Tabs, demoTab} from '../../tab';
+import {demoTab} from '../../tab';
 import {CarriedLink} from '@navigation/carriedLink';
 import {unions} from '@components/unions';
 import {useCurrentPart} from '../useCurrentPart';
 import './PartFoot.css';
-
-export type Neighbor = {type: 'part'; title: string; address: string} | {type: 'tab'; tab: Tabs};
-export type NeighborOrEnd = Neighbor | {type: 'last-part-said'};
-export type PossibleNeighbor = {whenThere: (show: (neighbor: Neighbor) => ReactNode) => ReactNode};
 
 const PreviousSide: FC = () => useCurrentPart().previous.whenThere(neighbor => unions.caseOf(neighbor, {
   'part': ({address, title}): ReactNode =>

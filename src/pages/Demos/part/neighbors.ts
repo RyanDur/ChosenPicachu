@@ -1,6 +1,10 @@
+import type {ReactNode} from 'react';
 import {Maybe} from '@ryandur/sand';
 import {Tabs, demoTab} from '../tab';
-import type {Neighbor, NeighborOrEnd, PossibleNeighbor} from './PartFoot';
+
+export type Neighbor = {type: 'part'; title: string; address: string} | {type: 'tab'; tab: Tabs};
+export type NeighborOrEnd = Neighbor | {type: 'last-part-said'};
+export type PossibleNeighbor = {whenThere: (show: (neighbor: Neighbor) => ReactNode) => ReactNode};
 
 const before = (tab: Tabs, partBefore: Maybe<Neighbor>): PossibleNeighbor => {
   const neighbor = partBefore.or(() => demoTab.previous(tab).map((previous): Neighbor => ({type: 'tab', tab: previous})));

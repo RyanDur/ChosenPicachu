@@ -1,5 +1,4 @@
-import {Neighbor, NeighborOrEnd, PossibleNeighbor} from '@pages/Demos/part/PartFoot';
-import {neighbors} from '@pages/Demos/part/neighbors';
+import {Neighbor, NeighborOrEnd, neighbors, PossibleNeighbor} from '@pages/Demos/part/neighbors';
 import {Tabs} from '@pages/Demos/tab';
 import {places} from '@navigation/searchParams';
 import {PartPlace} from './partPages';
