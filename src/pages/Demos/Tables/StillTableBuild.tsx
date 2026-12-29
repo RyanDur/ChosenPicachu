@@ -3,7 +3,7 @@ import {useControls} from '../Controls';
 import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from './Builds/StillTable';
 import {marketRefusal} from './Builds';
 import {stillTableFrame} from './Builds/StillTable/Vanilla';
-import {HearsTheFrame, TableFrame, TableFrameSource, UntilTheFrameStands} from './Frame';
+import {HearsTheFrame, TableFrame, TableFrameSource, FramePending} from './Frame';
 import {useMarketSnapshot} from './useMarketSnapshot';
 import {useChosenForTheTable} from './useChosenForTheTable';
 import {dials} from '../ReaderSettings';
@@ -45,7 +45,7 @@ export const StillTableBuild: FC = () => dials.world(useControls().world, {
     <HearsTheFrame>
       <TableWindow instruction={pressANumber}>
         <NumberSaidByTheFrame>
-          <TableFrame><UntilTheFrameStands><StillTable/></UntilTheFrameStands></TableFrame>
+          <TableFrame><FramePending><StillTable/></FramePending></TableFrame>
         </NumberSaidByTheFrame>
       </TableWindow>
     </HearsTheFrame>
