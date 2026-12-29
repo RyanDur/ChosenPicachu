@@ -1,5 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 
 type DefinedTerm = {word: Locator; definition: Locator};
 

@@ -1,8 +1,8 @@
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
 import {drawingReads} from './drawingReads';
-import {pillSwitch} from './pills';
-import {siteFrame} from './site';
+import {pillSwitch} from './pillSwitch';
+import {siteFrame} from './siteFrame';
 
 type Position = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
 type ParentPosition = 'position: relative' | 'not positioned';

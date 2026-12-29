@@ -1,6 +1,6 @@
 import {maybe} from '@ryandur/sand';
 import type {Locator, Page} from '@playwright/test';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 
 export const pillSwitch = (page: Page, name: string) => {
   const group = page.getByRole('group', {name, exact: true});

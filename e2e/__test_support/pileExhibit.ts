@@ -2,8 +2,8 @@ import type {Locator, Page} from '@playwright/test';
 import type {Box} from './box';
 import {drawingReads} from './drawingReads';
 import {pileCards, type Card} from './pileCards';
-import {pillSwitch} from './pills';
-import {siteFrame} from './site';
+import {pillSwitch} from './pillSwitch';
+import {siteFrame} from './siteFrame';
 
 export type Step = '1 · Block' | '2 · Inline' | '3 · Overlap' | '4 · Z-index';
 type HowTheCardsSit = 'down the page' | 'along a line' | 'overlapping' | 'neither';

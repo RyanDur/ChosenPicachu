@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {drawingReads} from './drawingReads';
-import {pillSwitch} from './pills';
+import {pillSwitch} from './pillSwitch';
 
 type BannerStep = '1 · Written in a card' | '2 · Moved to the page' | '3 · A bigger number arrives';
 type Drawn = 'the banner' | 'card two' | 'the help button';

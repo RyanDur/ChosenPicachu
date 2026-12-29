@@ -1,5 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
-import {demosPage} from './demos';
+import {demosPage} from './demosPage';
 
 export const tablesDemo = (page: Page) => ({
   tutorials: {

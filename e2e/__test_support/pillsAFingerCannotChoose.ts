@@ -3,8 +3,8 @@ import type {Page} from '@playwright/test';
 import {assertionPatience} from './patience';
 import {finger} from './finger';
 import {inTime} from './inTime';
-import {pillSwitch} from './pills';
-import {siteFrame} from './site';
+import {pillSwitch} from './pillSwitch';
+import {siteFrame} from './siteFrame';
 
 const groupAttached = (page: Page, group: string): Promise<void> =>
   page.getByRole('group', {name: group, exact: true})

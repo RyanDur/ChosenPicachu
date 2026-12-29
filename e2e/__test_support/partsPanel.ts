@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {partFoot} from './partFoot';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 
 export const partsPanel = (page: Page) => ({
   openTheSketch: async (): Promise<void> => {

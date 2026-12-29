@@ -2,7 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {chessGame} from './chessGame';
 import {openAChessGame} from './openAChessGame';
 import {playerSeat} from './playerSeat';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 
 type BoardsListed = 'Your boards' | 'Anonymous boards on this browser';
 

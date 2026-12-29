@@ -1,6 +1,6 @@
 import type {Page} from '@playwright/test';
 import {drawingReads, type Pressed} from './drawingReads';
-import {pillSwitch} from './pills';
+import {pillSwitch} from './pillSwitch';
 
 export type Worn = 'nothing' | 'z-index: 1' | 'opacity: 0.9' | 'transform: rotate(-1deg)' | 'isolation: isolate';
 

@@ -1,5 +1,5 @@
 import type {FrameLocator, Locator, Page} from '@playwright/test';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 import {type Box, boxOf} from './box';
 import {dragReads} from './dragReads';
 import {scrolling} from './scrolling';

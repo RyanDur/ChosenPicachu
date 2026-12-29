@@ -7,7 +7,7 @@ import {middleOf} from './middleOf';
 import {assertionPatience} from './patience';
 import type {Point} from './point';
 import {scrolling} from './scrolling';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 
 export type Pressed = 'the list' | 'card B';
 

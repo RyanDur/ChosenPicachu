@@ -2,7 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {not} from '@ryandur/sand';
 import {drawingReads} from './drawingReads';
 import {pileCards, type Card} from './pileCards';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 
 export const paintOrderExhibit = (page: Page) => {
   const pile = page.getByRole('region', {name: 'The pile', exact: true});

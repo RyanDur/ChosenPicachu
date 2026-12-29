@@ -1,6 +1,6 @@
 import type {Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
-import {siteFrame} from './site';
+import {siteFrame} from './siteFrame';
 
 type Move = {readonly from: string; readonly to: string};
 

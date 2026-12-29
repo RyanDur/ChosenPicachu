@@ -1,7 +1,7 @@
 import type {Page} from '@playwright/test';
 import {boxOf} from './box';
 import {inTheWindow} from './inTheWindow';
-import {pillSwitch} from './pills';
+import {pillSwitch} from './pillSwitch';
 import {wheel} from './wheel';
 
 export type Place = 'left alone' | 'top corner' | 'bottom middle' | 'bottom corner';
