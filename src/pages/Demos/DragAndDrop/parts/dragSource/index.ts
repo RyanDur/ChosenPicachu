@@ -1,2 +1,2 @@
 export {dragSourceSetting} from './dragSourceSetting';
-export type {DragSourceLook} from './dragSourceSetting';
+export type {DragSourceFading} from './dragSourceSetting';
