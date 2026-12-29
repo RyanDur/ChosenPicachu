@@ -45,7 +45,7 @@ const WedgeMarkup: FC = () => <li className="piece muted-rule-above">
     element’s style attribute.</PieceNote>
 </li>;
 
-export const MarkupListing: FC = () => <AnnotatedListing heading="HTML · since part 1">
+export const HtmlListing: FC = () => <AnnotatedListing heading="HTML · since part 1">
   {useChosenChart().pick({
     price: () => <LineMarkup/>,
     candles: () => <BarMarkup/>,

@@ -5,6 +5,7 @@ import {useFeed} from '../../TradeSocketPart';
 import {thePast} from '../thePast';
 import {minuteLook} from './minuteLook';
 import {minuteWords} from './minuteWords';
+import './MinuteBoxes.css';
 
 export const MinuteBoxes: FC = () => {
   const [{arrived}] = useFeed();
