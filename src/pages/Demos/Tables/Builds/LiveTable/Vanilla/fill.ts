@@ -1,5 +1,5 @@
 import {maybe, Maybe, not} from '@ryandur/sand';
-import {cells, exchange, Exchange, marketActions, marketReads, MarketState, MarketStore, marketStore, Measures} from '@components/market';
+import {cells, exchange, FeedSettings, marketActions, marketReads, MarketState, MarketStore, marketStore, Measures} from '@components/market';
 import {marketTrouble} from '../../marketTrouble';
 import {numberCell} from '../../../Frame/Vanilla/table';
 import {tradesHeld} from '../../../tradesHeld';
@@ -26,7 +26,7 @@ const answeredThePage = (market: MarketStore) => (heard: MessageEvent): void => 
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>
   maybe(document.querySelector('table'));
 
-const fill = (table: HTMLTableElement, status: Element, environment: Exchange): void => {
+const fill = (table: HTMLTableElement, status: Element, environment: FeedSettings): void => {
   const market = marketStore(exchange(environment, window, () => undefined));
   market.subscribe(previous => {
     toldThePage(previous, market.state);
@@ -40,7 +40,7 @@ const fill = (table: HTMLTableElement, status: Element, environment: Exchange): 
   market.dispatch(marketActions.feedRequested());
 };
 
-const into = (document: Document, environment: Exchange): void => {
+const into = (document: Document, environment: FeedSettings): void => {
   tableIn(document).map(table => maybe(document.querySelector('output')).map(status =>
     fill(table, status, environment)));
 };

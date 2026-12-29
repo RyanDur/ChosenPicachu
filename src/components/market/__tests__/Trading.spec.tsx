@@ -5,7 +5,7 @@ import {Feed, feedIsSubscribed, listeningFeed, paintsAtOnce} from '../__test_sup
 import {Trading} from '../Trading';
 
 const needsOf = (feed: Feed) => ({
-  exchange: {tradeFeed: feed.url, tradeHistory: '', tradeProduct: 'BTC-USD'},
+  feed: {tradeFeed: feed.url, tradeHistory: '', tradeProduct: 'BTC-USD'},
   paints: paintsAtOnce,
   onTrouble: () => undefined
 });

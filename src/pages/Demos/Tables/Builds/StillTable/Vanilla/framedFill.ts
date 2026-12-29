@@ -1,6 +1,6 @@
 import {maybe, some} from '@ryandur/sand';
 import {Store, store} from '@components/store';
-import {Exchange} from '@components/market';
+import {FeedSettings} from '@components/market';
 import {ReaderChoices, choicesMessage} from '../../../choicesMessage';
 import {choicesAppliedMessage} from '../../../choicesAppliedMessage';
 import {numberPressedMessage} from '../../../numberPressedMessage';
@@ -50,7 +50,7 @@ const hearing = (framing: Framed, shown: Shown) => (heard: MessageEvent): void =
   }
 };
 
-const stand = (framing: Framed, exchange: Exchange): void => {
+const stand = (framing: Framed, feedSettings: FeedSettings): void => {
   const shown = store({slice: shownNumbers.slice});
   shown.subscribe((_, current) => {
     show(framing, shownNumbers.snapshotOf(current()));
@@ -59,16 +59,16 @@ const stand = (framing: Framed, exchange: Exchange): void => {
   });
   pressedCells.listen(framing.table, pressing(framing, shown));
   framing.framed.addEventListener('message', hearing(framing, shown));
-  marketFill.ask(exchange, {
+  marketFill.ask(feedSettings, {
     arrived: rows => shown.dispatch(shownNumbers.marketAnswered({rows})),
     refused: () => shown.dispatch(shownNumbers.marketRefused()),
     unasked: () => shown.dispatch(shownNumbers.marketUnasked())
   });
 };
 
-const into = (document: Document, framed: Window, exchange: Exchange): void => {
+const into = (document: Document, framed: Window, feedSettings: FeedSettings): void => {
   maybe(document.querySelector('table')).map(table =>
-    maybe(document.querySelector('output')).map(status => stand({framed, table, status}, exchange)));
+    maybe(document.querySelector('output')).map(status => stand({framed, table, status}, feedSettings)));
 };
 
 export const framedFill = {into};

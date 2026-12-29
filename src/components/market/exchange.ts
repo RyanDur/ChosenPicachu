@@ -11,7 +11,7 @@ import {recentTrades} from './recentTrades';
 import {MarketAction, marketActions} from './marketActions';
 import {MarketMiddleware} from './marketStore';
 
-export type Exchange = {
+export type FeedSettings = {
   tradeFeed: string;
   tradeHistory: string;
   tradeProduct: string;
@@ -25,7 +25,7 @@ type Configured = {
   product: string;
 };
 
-const configured = ({tradeFeed, tradeHistory, tradeProduct}: Exchange): Configured =>
+const configured = ({tradeFeed, tradeHistory, tradeProduct}: FeedSettings): Configured =>
   ({feed: maybe(tradeFeed, has), history: maybe(tradeHistory, has), product: tradeProduct});
 
 export type FeedTrouble =
@@ -131,8 +131,8 @@ const opening = reducers.from<OpenFeeds, Opening>({
   released: (): OpenFeeds => noFeeds
 });
 
-export const exchange = (environment: Exchange, paints: Paints, onTrouble: Trouble): MarketMiddleware => api => {
-  const market = configured(environment);
+export const exchange = (feedSettings: FeedSettings, paints: Paints, onTrouble: Trouble): MarketMiddleware => api => {
+  const market = configured(feedSettings);
   const feeds = store<OpenFeeds, Opening>({slice: {initial: noFeeds, reduce: opening}});
   return next => action => {
     next(action);

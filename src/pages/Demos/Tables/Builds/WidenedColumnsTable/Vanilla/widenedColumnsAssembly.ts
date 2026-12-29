@@ -1,6 +1,6 @@
 import rowGripCss from '@components/DragSortableTable/RowHeader/RowGrip/RowGrip.css?frame';
 import menuCss from '@components/Menu/Menu.css?frame';
-import {Exchange} from '@components/market';
+import {FeedSettings} from '@components/market';
 import stillCss from '../../still-table.css?frame';
 import widenedCss from '../widened-columns.css?frame';
 import tickingCss from '../../../ticking.css?frame';
@@ -23,7 +23,7 @@ const sheets: readonly Sheet[] = [
 
 export const widenedColumnsAssembly = {
   sheets,
-  document: (environment: Exchange): string =>
+  document: (environment: FeedSettings): string =>
     frameScaffold.document({
       title: widenedColumnsFrame.title,
       sheets,

@@ -1,6 +1,6 @@
 import rowGripCss from '@components/DragSortableTable/RowHeader/RowGrip/RowGrip.css?frame';
 import menuCss from '@components/Menu/Menu.css?frame';
-import {Exchange} from '@components/market';
+import {FeedSettings} from '@components/market';
 import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import orderedRowsJs from './orderedRows.main.ts?frame';
@@ -21,7 +21,7 @@ const sheets: readonly Sheet[] = [
 
 export const orderedRowsAssembly = {
   sheets,
-  document: (environment: Exchange): string =>
+  document: (environment: FeedSettings): string =>
     frameScaffold.document({
       title: orderedRowsFrame.title,
       sheets,

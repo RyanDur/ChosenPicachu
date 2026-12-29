@@ -1,4 +1,4 @@
-import {Exchange} from '@components/market';
+import {FeedSettings} from '@components/market';
 import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import arrangedColumnsJs from './arrangedColumns.main.ts?frame';
@@ -17,7 +17,7 @@ const sheets: readonly Sheet[] = [
 
 export const arrangedColumnsAssembly = {
   sheets,
-  document: (environment: Exchange): string =>
+  document: (environment: FeedSettings): string =>
     frameScaffold.document({
       title: arrangedColumnsFrame.title,
       sheets,

@@ -14,10 +14,10 @@ import {tradesHeldMessage} from '../../tradesHeldMessage';
 const now = 1700000000000;
 const refusal = 'The market didn’t answer. Reload to try again.';
 
-const standStreaming = async (exchange = environment, html = liveHtml): Promise<Feed> => {
+const standStreaming = async (feedSettings = environment, html = liveHtml): Promise<Feed> => {
   const feed = await listeningFeed();
   document.body.innerHTML = html;
-  liveFill.into(document, {...exchange, tradeFeed: feed.url});
+  liveFill.into(document, {...feedSettings, tradeFeed: feed.url});
   await feedIsSubscribed(feed);
   return feed;
 };

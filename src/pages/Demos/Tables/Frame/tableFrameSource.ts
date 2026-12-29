@@ -1,11 +1,11 @@
 import {createContext} from 'react';
 import {Result} from '@ryandur/sand';
-import {Exchange} from '@components/market';
+import {FeedSettings} from '@components/market';
 import {noTableGiven} from './noTableGiven';
 
 export type FrameSource = {
   title: string;
-  assembled: (environment: Exchange) => Result.Async<string, unknown>;
+  assembled: (environment: FeedSettings) => Result.Async<string, unknown>;
   movesColumns: boolean;
   movesRows: boolean;
   ordersRows: boolean;

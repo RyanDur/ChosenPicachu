@@ -1,4 +1,4 @@
-import {Exchange} from '@components/market';
+import {FeedSettings} from '@components/market';
 import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import liveHtml from './live-table.html?raw';
@@ -13,7 +13,7 @@ const sheets: readonly Sheet[] = [
 
 export const liveTableAssembly = {
   sheets,
-  document: (environment: Exchange): string =>
+  document: (environment: FeedSettings): string =>
     frameScaffold.document({
       title: liveTableFrame.title,
       sheets,

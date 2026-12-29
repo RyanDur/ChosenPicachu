@@ -1,5 +1,5 @@
 import {has, maybe} from '@ryandur/sand';
-import {cells, Exchange, Measures} from '@components/market';
+import {cells, FeedSettings, Measures} from '@components/market';
 import {marketSnapshot} from '../snapshot';
 
 const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
@@ -14,7 +14,7 @@ type Told = {
   unasked: () => void;
 };
 
-const ask = ({tradeHistory, tradeProduct}: Exchange, told: Told): void => {
+const ask = ({tradeHistory, tradeProduct}: FeedSettings, told: Told): void => {
   maybe(tradeHistory, has).either(
     base => marketSnapshot.taken(base, tradeProduct).onSuccess(told.arrived).onFailure(told.refused),
     told.unasked);
