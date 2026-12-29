@@ -8,5 +8,5 @@ export type ShapedPressure = {
   drawingHeight: number;
 };
 
-export const ShapedPressure = createContext<ShapedPressure>(
+export const ShapedPressureContext = createContext<ShapedPressure>(
   {pressures: [], bars: [], drawingWidth: 0, drawingHeight: 0});

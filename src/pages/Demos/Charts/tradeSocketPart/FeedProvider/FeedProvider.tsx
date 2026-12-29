@@ -3,7 +3,7 @@ import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {useControls} from '../../../Controls';
 import {feed} from '../feed';
-import {feeding} from '../feeding';
+import {FeedContext} from '../feedContext';
 import {useOpeningMessageCount} from './useOpeningMessageCount';
 
 export const FeedProvider: FC<PropsWithChildren> = ({children}) => {
@@ -19,5 +19,5 @@ export const FeedProvider: FC<PropsWithChildren> = ({children}) => {
     const ticking = setInterval(arrived, feed.arrivesEveryMilliseconds);
     return () => clearInterval(ticking);
   }, [hydrated, connection, dispatch]);
-  return <feeding.Provider value={arriving}>{children}</feeding.Provider>;
+  return <FeedContext.Provider value={arriving}>{children}</FeedContext.Provider>;
 };

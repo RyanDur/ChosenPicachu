@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {ConnectionChoice, useFeed} from '../../tradeSocketPart';
-import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../../chartDrawingPart';
+import {CandlesFigure, ChartDrawingsContext, LineFigure, PieFigure, PressureFigure} from '../../chartDrawingPart';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {ResultLine, ResultNote} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../../chartsBook';
@@ -13,7 +13,9 @@ const pastPart = chartsBook.joinThePast;
 
 const FeedDrawnCharts: FC<PropsWithChildren> = ({children}) => {
   const [{arrived}] = useFeed();
-  return <ChartDrawings.Provider value={theBuckets.drawnAfter(arrived)}>{children}</ChartDrawings.Provider>;
+  return <ChartDrawingsContext.Provider value={theBuckets.drawnAfter(arrived)}>
+    {children}
+  </ChartDrawingsContext.Provider>;
 };
 
 const TradeCountLine: FC = () => {

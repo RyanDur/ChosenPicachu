@@ -5,4 +5,4 @@ export type ShapedPie = {
   cut: readonly SideWedge[];
 };
 
-export const ShapedPie = createContext<ShapedPie>({cut: []});
+export const ShapedPieContext = createContext<ShapedPie>({cut: []});

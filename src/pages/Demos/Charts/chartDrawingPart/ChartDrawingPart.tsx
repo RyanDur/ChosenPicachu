@@ -21,7 +21,7 @@ import {DrawnCandles} from './DrawnCandles';
 import {DrawnPressure} from './DrawnPressure';
 import {DrawnPie} from './DrawnPie';
 import {drawnCharts} from './drawnCharts';
-import {ChartDrawings} from './chartDrawings';
+import {ChartDrawingsContext} from './chartDrawingsContext';
 import {useControls} from '@pages/Demos/Controls';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
@@ -239,7 +239,9 @@ const keyboardReorderAddress = dragSortBook.keyboardReorderPart.address;
 
 const HandDrawnCharts: FC<PropsWithChildren> = ({children}) => {
   const {drawing, candles, pressure, pie} = useBuckets();
-  return <ChartDrawings.Provider value={{line: drawing, candles, pressure, pie}}>{children}</ChartDrawings.Provider>;
+  return <ChartDrawingsContext.Provider value={{line: drawing, candles, pressure, pie}}>
+    {children}
+  </ChartDrawingsContext.Provider>;
 };
 
 const DrawnChartSection: FC<PropsWithChildren> = ({children}) => {

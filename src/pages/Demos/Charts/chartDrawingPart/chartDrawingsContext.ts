@@ -4,11 +4,11 @@ import {CandlesDrawing} from './handDrawnCandles';
 import {PressureDrawing} from './handDrawnPressure';
 import {PieDrawing} from './handDrawnPie';
 
-export type Drawings = {
+export type ChartDrawings = {
   line: Drawing;
   candles: CandlesDrawing;
   pressure: PressureDrawing;
   pie: PieDrawing;
 };
 
-export const ChartDrawings = createContext<Drawings | undefined>(undefined);
+export const ChartDrawingsContext = createContext<ChartDrawings | undefined>(undefined);

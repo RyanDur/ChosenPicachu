@@ -14,7 +14,7 @@ export const SharedAxes: FC = () => <section aria-labelledby={sameAxesHeadingId}
   <Snippet label="TS" lines={[
     ...carve.between(candlesSource, 'const extent = axisExtent.ofCandles', 'const extent = axisExtent.ofCandles'),
     lines.blank,
-    ...carve.elided(carve.between(candlesSource, '<ChartAxes.Provider', '</ChartAxes.Provider>'),
-      '<ShapedCandles.Provider', '</Axes>', '{/* …the candles */}')
+    ...carve.elided(carve.between(candlesSource, '<ChartAxesContext.Provider', '</ChartAxesContext.Provider>'),
+      '<ShapedCandlesContext.Provider', '</Axes>', '{/* …the candles */}')
   ]}/>
 </section>;

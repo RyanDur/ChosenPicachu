@@ -4,7 +4,7 @@ import {madeUpFeed} from '../../tradeSocketPart';
 import {thePast} from '../../tradeHistoryPart';
 import {PressureBucket, pressureShapes} from '../../Pressure';
 import {pieShapes} from '../../Pie';
-import {Drawings, handDrawn, handDrawnCandles, handDrawnPie, handDrawnPressure} from '../../chartDrawingPart';
+import {ChartDrawings, handDrawn, handDrawnCandles, handDrawnPie, handDrawnPressure} from '../../chartDrawingPart';
 
 const shown = 6;
 const bucketMilliseconds = periods.bucketMilliseconds[Period.hour];
@@ -31,7 +31,7 @@ const countedAfter = (arrived: number): Counted => {
   return {trades: trades.length, liveBuckets: live.length};
 };
 
-const drawnAfter = (arrived: number): Drawings => {
+const drawnAfter = (arrived: number): ChartDrawings => {
   const {trades, live} = liveBucketsAfter(arrived);
   const drawn = candles.mergeLive(thePast.seeds['async-result'].fetched, live, Period.hour).slice(-shown);
   const livePressures = pressureShapes.buckets(trades, bucketMilliseconds);

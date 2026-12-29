@@ -32,7 +32,7 @@ describe('the workspace part', () => {
       ['ChartDesk/ChartDesk.tsx', repository.file('src/pages/Demos/Charts/ChartDesk/ChartDesk.tsx')],
       ['ChartDesk/useChartTravel.ts', repository.file('src/pages/Demos/Charts/ChartDesk/useChartTravel.ts')],
       ['Axes/axisExtent.ts', repository.file('src/pages/Demos/Charts/Axes/axisExtent.ts')],
-      ['Axes/chartAxes.ts', repository.file('src/pages/Demos/Charts/Axes/chartAxes.ts')],
+      ['Axes/chartAxesContext.ts', repository.file('src/pages/Demos/Charts/Axes/chartAxesContext.ts')],
       ['Axes/useChartAxes.ts', repository.file('src/pages/Demos/Charts/Axes/useChartAxes.ts')],
       ['Axes/Axes.tsx', repository.file('src/pages/Demos/Charts/Axes/Axes.tsx')],
       ['Axes/Axes.css', repository.file('src/pages/Demos/Charts/Axes/Axes.css')],

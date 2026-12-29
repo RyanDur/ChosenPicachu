@@ -1,7 +1,7 @@
 import {useContext} from 'react';
 import {maybe} from '@ryandur/sand';
-import {ChartAxes} from './chartAxes';
+import {ChartAxes, ChartAxesContext} from './chartAxesContext';
 
-export const useChartAxes = (): ChartAxes => maybe(useContext(ChartAxes)).either(axes => axes, () => {
-  throw new Error('useChartAxes is read outside ChartAxes');
+export const useChartAxes = (): ChartAxes => maybe(useContext(ChartAxesContext)).either(axes => axes, () => {
+  throw new Error('useChartAxes is read outside ChartAxesContext');
 });

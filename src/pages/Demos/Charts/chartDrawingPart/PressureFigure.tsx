@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {ShapedPressure} from '../Pressure';
+import {ShapedPressureContext} from '../Pressure';
 import {PressureBars} from '../Pressure/PressureBars';
 import {handDrawnPressure} from './handDrawnPressure';
 import {useChartDrawings} from './useChartDrawings';
@@ -13,14 +13,14 @@ export const PressureFigure: FC = () => {
       · {handDrawnPressure.width} across, {handDrawnPressure.height} down</figcaption>
     <section className="little-view">
       <p className="caption monospaced">above the line: bought. The tallest side is {peak} bitcoin.</p>
-      <ShapedPressure.Provider value={{
+      <ShapedPressureContext.Provider value={{
         pressures,
         bars,
         drawingWidth: handDrawnPressure.width,
         drawingHeight: handDrawnPressure.height
       }}>
         <PressureBars/>
-      </ShapedPressure.Provider>
+      </ShapedPressureContext.Provider>
       <p className="caption monospaced">below the line: sold.</p>
     </section>
   </figure>;

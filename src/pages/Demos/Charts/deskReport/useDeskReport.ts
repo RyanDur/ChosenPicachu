@@ -1,4 +1,4 @@
 import {ContextType, useContext} from 'react';
-import {deskReporting} from './deskReporting';
+import {DeskReportContext} from './deskReportContext';
 
-export const useDeskReport = (): ContextType<typeof deskReporting> => useContext(deskReporting);
+export const useDeskReport = (): ContextType<typeof DeskReportContext> => useContext(DeskReportContext);

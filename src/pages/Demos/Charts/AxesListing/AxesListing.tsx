@@ -13,7 +13,7 @@ import {pressureDefinedAt} from './pressureDefined';
 import priceSource from '../PriceChart/PriceChart.tsx?sample';
 import axesSource from '../Axes/Axes.tsx?sample';
 import axisExtentSource from '../Axes/axisExtent.ts?sample';
-import chartAxesSource from '../Axes/chartAxes.ts?sample';
+import chartAxesContextSource from '../Axes/chartAxesContext.ts?sample';
 import useChartAxesSource from '../Axes/useChartAxes.ts?sample';
 import axesCss from '../Axes/Axes.css?sample';
 
@@ -33,7 +33,7 @@ export const AxesListing: FC = () => <section aria-labelledby={axesHeadingId} cl
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(axisExtentSource, 'type Bounds'), lines.blank,
         ...carve.unit(axisExtentSource, 'export type AxisExtent'), lines.blank,
-        ...carve.unit(chartAxesSource, 'export type ChartAxes')
+        ...carve.unit(chartAxesContextSource, 'export type ChartAxes')
       ]}/></code></pre>
       <PieceNote when={pieceRuns.never}>The types. <code className="monospaced">Bounds</code> is what the labels are
         drawn from: the high, the low and the times. <code className="monospaced">AxisExtent</code> holds the bounds,
@@ -55,25 +55,26 @@ export const AxesListing: FC = () => <section aria-labelledby={axesHeadingId} cl
         then it writes nothing.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(chartAxesSource, 'export const ChartAxes')}/></code></pre>
-      <PieceNote when={pieceRuns.once}>Where the chart’s details go. <code className="monospaced">ChartAxes</code> is a
-        React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, and it holds nothing until a chart
-        fills it.</PieceNote>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(chartAxesContextSource, 'export const ChartAxesContext')}/></code></pre>
+      <PieceNote when={pieceRuns.once}>Where the chart’s details go. <code
+        className="monospaced">ChartAxesContext</code> is a React <PartTermLink
+        part="lets-build-this-feature">context</PartTermLink>, and it holds nothing until a chart fills it.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(useChartAxesSource, 'export const useChartAxes'), lines.blank,
-        ...carve.elided(carve.between(priceSource, '<ChartAxes.Provider', '</ChartAxes.Provider>'),
+        ...carve.elided(carve.between(priceSource, '<ChartAxesContext.Provider', '</ChartAxesContext.Provider>'),
           '<svg className="sparkline"', '</Axes>', '{/* …the line */}')
       ]}/></code></pre>
       <PieceNote when={runsOnEveryDraw}>How the chart tells <code className="monospaced">Axes</code> what to
         label. <code className="monospaced">PriceChart</code>, the workspace’s live price line, hands it over
-        through <code className="monospaced">ChartAxes</code>: which chart it is, the extent of the candles, the room
-        the time axis leaves after the newest candle, two buckets wide, and the function that writes each price. <code
+        through <code className="monospaced">ChartAxesContext</code>: which chart it is, the extent of the candles, the
+        room the time axis leaves after the newest candle, two buckets wide, and the function that writes each
+        price. <code
         className="monospaced">Axes</code> reads it with <code className="monospaced">useChartAxes</code>, a hook: a
         function a component calls to read something React holds, such as a context. When no chart wraps <code
-        className="monospaced">Axes</code> in <code className="monospaced">ChartAxes</code>, the hook throws rather than
-        draw empty axes. <DemoLink to={pressureDefinedAt}>The pressure</DemoLink> hands <code
+        className="monospaced">Axes</code> in <code className="monospaced">ChartAxesContext</code>, the hook throws
+        rather than draw empty axes. <DemoLink to={pressureDefinedAt}>The pressure</DemoLink> hands <code
         className="monospaced">Axes</code> its own label function, <code className="monospaced">money.bitcoin</code>,
         so its scale reads in bitcoin rather than dollars.</PieceNote>
     </li>

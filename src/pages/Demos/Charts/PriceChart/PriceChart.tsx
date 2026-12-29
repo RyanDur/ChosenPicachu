@@ -8,7 +8,7 @@ import {chartCaption} from '../chartCaption';
 import {useShownCandles} from '../useShownCandles';
 import {PeriodMenu} from '../PeriodMenu';
 import {sparkline} from '../sparkline';
-import {Axes, axisExtent, ChartAxes} from '../Axes';
+import {Axes, axisExtent, ChartAxesContext} from '../Axes';
 import '../chart-card.css';
 import './PriceChart.css';
 import {chartKinds} from '../chartKinds';
@@ -40,7 +40,7 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
       <PeriodMenu id={`${id}-period`} kind="price"/>
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <ChartAxes.Provider value={{
+      <ChartAxesContext.Provider value={{
         kind: 'price',
         extent,
         headroomMilliseconds: 2 * bucketMilliseconds,
@@ -58,7 +58,7 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
               style={{translate: `${points[points.length - 1].x}px ${points[points.length - 1].y}px`}}/>}
           </svg>
         </Axes>
-      </ChartAxes.Provider>
+      </ChartAxesContext.Provider>
       <p className="headline monospaced">{headline.quoted(({first, last}) => <>
         <data className="title bold ink" value={last}>{money.dollarsAndCents(last)}</data>
         <data className="side-ink" value={last - first}>{money.deltaLabel(first, last)}</data>
