@@ -1,0 +1,1 @@
+export {PageRenaming} from './PageRenaming';

@@ -8,6 +8,7 @@
       "@banners/*": ["./src/banners/*"],
       "@feedback": ["./src/feedback"],
       "@frame": ["./src/frame"],
+      "@frame/PageRenaming": ["./src/frame/PageRenaming"],
       "@page": ["./src/page"],
       "@page/popoverClosing": ["./src/page/popoverClosing"],
       "@page/pageWindow": ["./src/page/pageWindow"],
