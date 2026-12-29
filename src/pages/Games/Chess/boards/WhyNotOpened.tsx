@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {ModalOpener} from '@components/Modal';
-import {signInDialogId, usePlayer} from './lichess';
+import {signInDialogId, usePlayer} from '../lichess';
 import {useWhyNotOpened} from './useWhyNotOpened';
 
 export const WhyNotOpened: FC = () => {

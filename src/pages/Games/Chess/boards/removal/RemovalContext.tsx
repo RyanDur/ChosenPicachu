@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useMemo, useReducer} from 'react';
 import {not} from '@ryandur/sand';
-import {useKeptGames} from '../kept';
+import {useKeptGames} from '../../kept';
 import {removals} from './removals';
 import {TheRemoval} from './theRemoval';
 
