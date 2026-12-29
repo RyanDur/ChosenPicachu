@@ -576,7 +576,22 @@ describe('playing a finished game through', () => {
     expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
 
-  test('should stop when another tab removes the game', async () => {
+  test('should stop when another tab plays the game on and ends it again', async () => {
+    const browser = freshBrowser();
+    chessReplay.opensFinished('&games-move=0', browser);
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await heldClock.moves(untilTheFirstMove);
+    anotherTab.changesTheGame(browser, game =>
+      ({...game, ending: undefined, moves: [...game.moves, {from: 'f1', to: 'c4'}]}));
+    anotherTab.changesTheGame(browser, game => ({...game, ending: {type: 'resigned', side: 'black'}}));
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessReplay.heading()).toBe('Moves 1 of 5');
+    expect(await chessReplay.playThrough('Play it through from here')).toBeVisible();
+  });
+
+  test('should say the game is not kept, and leave the address as it was, when another tab removes it', async () => {
     const browser = freshBrowser();
     chessReplay.opensFinished('&games-move=1', browser);
     await chessReplay.pressesPlayThrough('Play it through from here');
