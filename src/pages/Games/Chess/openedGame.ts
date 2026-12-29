@@ -6,7 +6,7 @@ import {GamesListed, noneListed} from './lichess';
 
 const judgeOf = (kind: GameKind, soFar: SoFar): Game['judge'] => unions.caseOf(kind, {
   local: (): Game['judge'] => undefined,
-  online: (): Game['judge'] => game.hasAMoveLeft(game.comeBackTo(soFar)) ? 'lichess' : undefined
+  online: (): Game['judge'] => game.hasAMoveLeft(game.comeBackTo(soFar)) ? 'server' : undefined
 });
 
 const from = (kind: GameKind, found: Maybe<SoFar>): Game => {

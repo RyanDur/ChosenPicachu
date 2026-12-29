@@ -62,7 +62,7 @@ export type Game = {
   readonly picked?: Square;
   readonly promoting?: Move;
   readonly ending?: ToldEnding;
-  readonly judge?: 'lichess';
+  readonly judge?: 'server';
   readonly lastHappening: Happening;
 };
 
@@ -186,7 +186,7 @@ const standingOf = (played: Game): Standing =>
 
 const endingOf = (played: Game): Maybe<Ending> =>
   maybe<Ending>(played.ending)
-    .or(() => played.judge === 'lichess' ? nothing() : endings.reachedOnTheBoard(standingOf(played)));
+    .or(() => played.judge === 'server' ? nothing() : endings.reachedOnTheBoard(standingOf(played)));
 
 const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orElse(false);
 

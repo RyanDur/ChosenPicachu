@@ -222,7 +222,7 @@ describe('an open game on Lichess’s clock', () => {
   test('should wait for Lichess to end the game when the time is gone', () => {
     const open = openGame({
       opened: game.comeBackTo({
-        moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'lichess'
+        moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'server'
       }),
       isKept: true,
       keep: () => success(undefined),
@@ -239,7 +239,7 @@ describe('an open game on Lichess’s clock', () => {
     const written = store<readonly Kept[], Kept>({slice: {initial: [], reduce: (all, kept) => [...all, kept]}});
     const open = openGame({
       opened: game.comeBackTo({
-        moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'lichess'
+        moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'server'
       }),
       isKept: true,
       keep: ({moves, timeLeft}) => {
