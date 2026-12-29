@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {designWords} from '@pages/Demos/Recipe';
-import {Exhibit} from '../../Exhibit';
+import {Exhibit} from '../../../Exhibit';
 import './DesignAsk.css';
 
 const heading = {need: 'the need', choice: 'what we choose', why: 'why'};

@@ -4,8 +4,6 @@ export {RowOpening} from './RowOpening';
 export {RowListings} from './RowListings';
 export {MenuListings} from './MenuListings';
 export {ResizeListings} from './ResizeListings';
-export {StartWithTheNeed} from './StartWithTheNeed';
-export {DesignAsk} from './DesignAsk';
 export {TablesStories} from './TablesStories';
 export {Term} from './Term';
 export {TradePath} from './TradePath';

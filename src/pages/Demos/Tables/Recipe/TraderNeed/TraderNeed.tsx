@@ -4,7 +4,7 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
-import './StartWithTheNeed.css';
+import './TraderNeed.css';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
 
 const keyboardReorderAddress = dragSortBook.keyboardReorderPart.address;
@@ -19,7 +19,7 @@ const needs: [string, string][] = [
   ['I don’t want to wait for it', 'A change shows at once, with nothing to submit and no page to reload.']
 ];
 
-export const StartWithTheNeed: FC = () => {
+export const TraderNeed: FC = () => {
   const toldId = useId();
   const buildsOnId = useId();
   return <>
