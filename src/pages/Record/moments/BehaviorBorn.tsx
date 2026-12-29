@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {MonthMoment} from './MonthMoment';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const computerworldInterview = 'https://web.archive.org/web/20191215100745/https://www.computerworld.com/article/3458282/the-a-z-of-programming-languages-javascript.html';
 const eichPopularity = 'https://brendaneich.com/2008/04/popularity/';
@@ -8,7 +8,7 @@ const infoworldInterview = 'https://www.infoworld.com/article/2653798/javascript
 const hamToHamster = 'https://adactio.com/journal/1595';
 
 export const BehaviorBorn: FC = () =>
-  <MonthMoment heading={moments.headings.behaviorBorn}>
+  <MonthMoment heading={calendar.headings.behaviorBorn}>
     <p className="moment-summary paragraph in-brief">Brendan
       Eich <a className="signpost" href={computerworldInterview}>wrote the interpreter in about ten days</a> in May
       1995, for a scripting language that could <a className="signpost" href={computerworldInterview}>“touch elements of

@@ -2,8 +2,8 @@ import {FC} from 'react';
 import {PropsWithClassName} from '@components';
 import {BehaviorPlate, PresentationPlate, StructurePlate} from '@pages/Home/plates';
 import {Concern, concerns} from '../concerns';
-import {moments} from '../calendar';
-import {recordAddress} from '../addresses';
+import {calendar} from '../calendar';
+import {recordAddress} from '../recordAddress';
 import {StructureStory} from './StructureStory';
 import {PresentationStory} from './PresentationStory';
 import {BehaviorStory} from './BehaviorStory';
@@ -21,7 +21,7 @@ const plates: Record<Concern, FC<PropsWithClassName>> = {
   'Behavior': BehaviorPlate
 };
 
-const StoryOf: FC<{concern: Concern}> = ({concern}) => {
+const ConcernStory: FC<{concern: Concern}> = ({concern}) => {
   const Essay = stories[concern];
   const Plate = plates[concern];
   return <section className="story trim-rule-above" aria-labelledby={concerns.idOf(concern)} tabIndex={-1}>
@@ -30,19 +30,19 @@ const StoryOf: FC<{concern: Concern}> = ({concern}) => {
     <Essay/>
     <h3 className="sub-title">the moments it rests on</h3>
     <ol className="story-moments" aria-label={`${concern}, the moments it rests on`}>
-      {moments.inOrder.filter(key => concerns.momentsByConcern[concern].includes(key)).map(key =>
+      {calendar.inOrder.filter(key => concerns.moments[concern].includes(key)).map(key =>
         <li key={key}>
           <CarriedLink className="story-moment paragraph signpost" to={recordAddress.ofMoment(key)}>
-            <time className="story-moment-year caption bold" dateTime={moments.headings[key].date.year}>
-              {moments.headings[key].date.year}
-            </time> {moments.headings[key].title}
+            <time className="story-moment-year caption bold" dateTime={calendar.headings[key].date.year}>
+              {calendar.headings[key].date.year}
+            </time> {calendar.headings[key].title}
           </CarriedLink>
         </li>)}
     </ol>
   </section>;
 };
 
-export const Stories: FC = () =>
+export const ConcernStories: FC = () =>
   <>
-    {concerns.inOrder.map(concern => <StoryOf key={concern} concern={concern}/>)}
+    {concerns.inOrder.map(concern => <ConcernStory key={concern} concern={concern}/>)}
   </>;

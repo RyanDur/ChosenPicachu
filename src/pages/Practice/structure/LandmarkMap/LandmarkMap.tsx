@@ -1,10 +1,10 @@
 import {FC} from 'react';
-import wideFrame from '../drawings/landmark-map-wide.svg?url&no-inline';
-import stackedFrame from '../drawings/landmark-map-stacked.svg?url&no-inline';
-import phoneFrame from '../drawings/landmark-map-phone.svg?url&no-inline';
+import wideFrame from '../../landmark-map-wide.svg?url&no-inline';
+import stackedFrame from '../../landmark-map-stacked.svg?url&no-inline';
+import phoneFrame from '../../landmark-map-phone.svg?url&no-inline';
 import {phoneQuery, windowQueries} from '@page/thePage';
-import {practiceDrawings} from '../drawings';
-import '../PracticeDrawing.css';
+import {practiceDrawings} from '../../practiceDrawings';
+import '../../PracticeDrawing.css';
 
 const {wide, stacked, phone} = practiceDrawings.byName['landmark-map'].sizes;
 

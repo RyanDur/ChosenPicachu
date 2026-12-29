@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {Paths, repository} from '@navigation';
 import {demosAt} from '@pages/Demos/__test_support';
 import {recordAddress} from '@pages/Record';
-import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
+import {practicePage} from '@pages/Practice/__test_support/practicePage';
 
 const leftOnStructure = '?practice-place=structure';
 
@@ -13,7 +13,7 @@ const tableOfContents = 'The page’s table of contents. Each landmark, with its
 
 describe('the Structure practice tab', () => {
   test('should head the Structure tab’s parts, each title stating the part’s answer', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.partHeadings()).toEqual([
@@ -27,7 +27,7 @@ describe('the Structure practice tab', () => {
   });
 
   test('should send the elements the content asks for to their MDN pages, and semantic markup to the 2014 moment', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linksUnder('From the content to the element')).toEqual(expect.arrayContaining([
@@ -39,7 +39,7 @@ describe('the Structure practice tab', () => {
   });
 
   test('should send each platform element the walk names to its MDN page', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linksUnder('From the content to the element')).toEqual(expect.arrayContaining([
@@ -56,14 +56,14 @@ describe('the Structure practice tab', () => {
   });
 
   test('should send the split between what happened and what is true to the Behavior tab', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
-    expect(practicePage.linkUnder('From the content to the element', 'Behavior tab')).toHaveAttribute('href', practiceAt('behavior'));
+    expect(practicePage.linkUnder('From the content to the element', 'Behavior tab')).toHaveAttribute('href', practicePage.address('behavior'));
   });
 
   test('should send the quotation of html-validate’s loosened id rule to the accessibility journey', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linkUnder('The styles-off test', /^“React's server render names its own script/))
@@ -71,14 +71,14 @@ describe('the Structure practice tab', () => {
   });
 
   test('should send the quotation on how a test finds things to the rules for tests', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linkUnder('The styles-off test', /^“Tests find what a reader finds/)).toHaveAttribute('href', repository.file('.claude/rules/tests.md'));
   });
 
   test('should send outOfReadingOrder to its file', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linkUnder('The styles-off test', 'outOfReadingOrder'))
@@ -86,28 +86,28 @@ describe('the Structure practice tab', () => {
   });
 
   test('should send the quotation of stylelint’s message on an obsolete element to stylelint.config.cjs', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linkUnder('The styles-off test', /^“obsolete element/)).toHaveAttribute('href', repository.file('stylelint.config.cjs'));
   });
 
   test('should send the popover menu that carries no role to the z-index page that shows it', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linkUnder('ARIA last', 'Why the popover wins')).toHaveAttribute('href', demosAt('z-index/why-the-popover-wins', leftOnStructure));
   });
 
   test('should send the pile’s Expand button to the z-index page that draws the pile', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linkUnder('ARIA last', 'Why Third is on top')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', leftOnStructure));
   });
 
   test('should send each part of the drag-sortable table to its source, and the menu to the z-index page that builds it', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linksUnder('Components, one behavior each')).toEqual(expect.arrayContaining([
@@ -120,7 +120,7 @@ describe('the Structure practice tab', () => {
   });
 
   test('should set the plain trades header cell beside the lines in the React build that write the same cell', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     const plainCell = practicePage.sample('WidenedColumnsTable/vanilla/widened-columns-table.html on GitHub', '…ascending, descending and reset…');
@@ -130,7 +130,7 @@ describe('the Structure practice tab', () => {
   });
 
   test('should send custom elements to the concert’s paragraph on them, and the first rule of ARIA to Using ARIA', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linksUnder('Components, one behavior each')).toEqual(expect.arrayContaining([
@@ -140,7 +140,7 @@ describe('the Structure practice tab', () => {
   });
 
   test('should send each of the four needs WCAG names to its Understanding page, and identity to none', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linksInDefinitionOf('Meaning')).toEqual([['1.3.1, Info and Relationships', 'https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html']]);
@@ -154,7 +154,7 @@ describe('the Structure practice tab', () => {
   });
 
   test('should send the survey figure and the survey’s own words to WebAIM’s tenth survey', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linksUnder('What organizing markup has to solve')).toEqual(expect.arrayContaining([
@@ -164,7 +164,7 @@ describe('the Structure practice tab', () => {
   });
 
   test('should send the rule for naming landmarks to the Authoring Practices, and the landmark elements to the 2004 moment', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linksUnder('The skeleton, and a name where a landmark repeats')).toEqual(expect.arrayContaining([
@@ -175,7 +175,7 @@ describe('the Structure practice tab', () => {
   });
 
   test('should cite the z-index part that builds the banners’ role', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linksUnder('The skeleton, and a name where a landmark repeats')).toEqual(expect.arrayContaining([
@@ -184,14 +184,14 @@ describe('the Structure practice tab', () => {
   });
 
   test('should keep the table of contents’ drawing from a screen reader', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.imagesHeardIn(tableOfContents)).toEqual([]);
   });
 
   test('should open the Structure tab from its address', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
 
     expect(await practicePage.arrivedOn('Structure')).toBeInTheDocument();
     expect(practicePage.currentTab()).toBe('Structure');

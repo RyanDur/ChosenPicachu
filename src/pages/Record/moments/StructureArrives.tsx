@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const worldWideWebProposal = 'https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Proposal.html';
 const htmlTags = 'https://info.cern.ch/hypertext/WWW/MarkUp/Tags.html';
@@ -10,7 +10,7 @@ const worldWideWebBrowser = 'https://worldwideweb.cern.ch/worldwideweb/';
 const nexusHistory = 'https://worldwideweb.cern.ch/history/';
 
 export const StructureArrives: FC = () =>
-  <YearMoment heading={moments.headings.structureArrives}>
+  <YearMoment heading={calendar.headings.structureArrives}>
     <p className="moment-summary paragraph in-brief">In November 1990 Tim Berners-Lee and Robert Cailliau
       proposed <a className="signpost" href={worldWideWebProposal}>“WorldWideWeb (or W3)”</a>, and Berners-Lee wrote the
       server and the browser. HTML’s tags came from CERN’s guide to SGML, the markup standard publishers and technical

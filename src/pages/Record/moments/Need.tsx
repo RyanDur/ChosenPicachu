@@ -1,12 +1,12 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const informationManagementProposal = 'https://www.w3.org/History/1989/proposal.html';
 
 export const Need: FC = () =>
-  <YearMoment heading={moments.headings.need}>
+  <YearMoment heading={calendar.headings.need}>
     <p className="moment-summary paragraph in-brief">Several thousand people at CERN, two-year stays, and what one
       project learned <a className="signpost" href={informationManagementProposal}>“sometimes lost forever, or only
         recovered after a detective investigation in an emergency”</a>. Tim

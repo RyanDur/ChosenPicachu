@@ -1,9 +1,9 @@
 import {Paths} from '@navigation';
 import {Concern, concerns} from './concerns';
-import {MomentKey, moments} from './calendar';
+import {MomentKey, calendar} from './calendar';
 import {concertParagraphs} from './concertParagraphs';
 
-const ofMoment = (key: MomentKey): string => `${Paths.record}#${moments.headings[key].id}`;
+const ofMoment = (key: MomentKey): string => `${Paths.record}#${calendar.headings[key].id}`;
 
 const ofStory = (concern: Concern): string => `${Paths.record}#${concerns.idOf(concern)}`;
 

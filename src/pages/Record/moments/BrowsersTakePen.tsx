@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const whatwgHtmlIntroduction = 'https://html.spec.whatwg.org/multipage/introduction.html';
 const whatwgPositionPaper = 'https://whatwg.org/position-paper';
@@ -9,7 +9,7 @@ const w3cWorkshopSummary = 'https://www.w3.org/2004/04/webapps-cdf-ws/summary';
 const whatwgFaq = 'https://whatwg.org/faq';
 
 export const BrowsersTakePen: FC = () =>
-  <YearMoment heading={moments.headings.browsersTakePen}>
+  <YearMoment heading={calendar.headings.browsersTakePen}>
     <p className="moment-summary paragraph in-brief">Mozilla and
       Opera <a className="signpost" href={whatwgPositionPaper}>put a counter-proposal in writing</a>: evolve HTML,
       backwards compatible. A straw poll at the W3C’s workshop went against it and the W3C said it did not intend to put

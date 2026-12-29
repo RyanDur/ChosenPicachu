@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {MonthMoment} from './MonthMoment';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 import {CarriedLink} from '@navigation/carriedLink';
 
 const fluxOverview = 'https://facebookarchive.github.io/flux/docs/in-depth-overview';
@@ -8,7 +8,7 @@ const elmArchitecture = 'https://guide.elm-lang.org/architecture/';
 const reduxPrinciples = 'https://redux.js.org/understanding/thinking-in-redux/three-principles';
 
 export const OneDirection: FC = () =>
-  <MonthMoment heading={moments.headings.oneDirection}>
+  <MonthMoment heading={calendar.headings.oneDirection}>
     <p className="moment-summary paragraph in-brief">Two-way binding let a change in the page change the model and a
       change in the model change the page. Facebook found that it led to cascading updates. Its answer was Flux, a
       pattern in which data moves one way only, and Flux’s code went public in July 2014.</p>
@@ -25,7 +25,7 @@ export const OneDirection: FC = () =>
       JavaScript in three principles, among them that <a className="signpost" href={reduxPrinciples}>“The only way to
         change the state is to emit an action, an object describing what happened.”</a></p>
     <p className="paragraph in-brief"><CarriedLink className="signpost"
-      to={`#${moments.headings.frameworks.id}`}>The 2010 moment</CarriedLink> tells the binding Flux answered. This site
-      keeps the direction and none of the libraries: an event goes in, a pure function returns the next state, and the
-      page is drawn from it.</p>
+      to={`#${calendar.headings.frameworks.id}`}>The 2010 moment</CarriedLink> tells the binding Flux answered. This
+      site keeps the direction and none of the libraries: an event goes in, a pure function returns the next state, and
+      the page is drawn from it.</p>
   </MonthMoment>;

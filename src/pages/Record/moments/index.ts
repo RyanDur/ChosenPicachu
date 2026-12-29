@@ -23,5 +23,5 @@ export {StructureArrives} from './StructureArrives';
 export {WebGoesPublic} from './WebGoesPublic';
 export {WiredRedesign} from './WiredRedesign';
 export {ZenGarden} from './ZenGarden';
-export {ConcernsInTheYear} from './concernsInTheYear';
-export {spelled} from './spelled';
+export {MomentConcernsContext} from './momentConcernsContext';
+export {numberWords} from './numberWords';

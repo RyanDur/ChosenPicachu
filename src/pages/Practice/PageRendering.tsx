@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {recordAddress} from '@pages/Record';
 import {CarriedLink} from '@navigation/carriedLink';
 
-export const WhereThePageIsMade: FC = () =>
+export const PageRendering: FC = () =>
   <section className="practice-trade trim-rule-above" aria-labelledby="where-the-page-is-made">
     <h2 className="sub-title" id="where-the-page-is-made">Where the page is made</h2>
     <p className="paragraph">What changes between sites is where the HTML is made, and that is a trade. A server can

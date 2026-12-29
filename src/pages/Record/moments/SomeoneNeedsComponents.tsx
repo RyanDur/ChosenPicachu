@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 import {CarriedLink} from '@navigation/carriedLink';
 
 const whyReact = 'https://legacy.reactjs.org/blog/2013/06/05/why-react.html';
@@ -12,7 +12,7 @@ const customElements = 'https://html.spec.whatwg.org/multipage/custom-elements.h
 const scopeAtRule = 'https://developer.mozilla.org/en-US/docs/Web/CSS/@scope';
 
 export const SomeoneNeedsComponents: FC = () =>
-  <YearMoment heading={moments.headings.someoneNeedsComponents}>
+  <YearMoment heading={calendar.headings.someoneNeedsComponents}>
     <p className="moment-summary paragraph in-brief">Interfaces had grown into applications, and their builders needed
       components: self-contained pieces that carry structure, style, and behavior together, and styles
       that stay where they are put. The platform did not have them yet, so JavaScript built
@@ -26,7 +26,7 @@ export const SomeoneNeedsComponents: FC = () =>
         component’s render returns <a className="signpost" href={whyReact}>“neither a string nor a DOM node — it’s a
           lightweight description of what the DOM should look like”</a>, and React redraws the page from it.
         Components arrived in script, and the single-page application, the shape
-        of <CarriedLink className="signpost" to={`#${moments.headings.frameworks.id}`}>the 2010 moment</CarriedLink>,
+        of <CarriedLink className="signpost" to={`#${calendar.headings.frameworks.id}`}>the 2010 moment</CarriedLink>,
         moved the whole document there with them: the server sent an empty body and a bundle, and until the script ran
         there was no page. The application now emitted the document.</p>
       <p className="paragraph in-brief">Style followed structure into script as CSS-in-JS. The term’s start

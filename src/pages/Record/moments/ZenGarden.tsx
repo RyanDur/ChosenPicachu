@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const cssZenGarden = 'https://csszengarden.com/';
 const aboutCssZenGarden = 'https://csszengarden.com/pages/about/';
@@ -9,7 +9,7 @@ const riseOfCss = 'https://thehistoryoftheweb.com/the-rise-of-css/';
 const lieProposal = 'https://www.w3.org/People/howcome/p/cascade.html';
 
 export const ZenGarden: FC = () =>
-  <YearMoment heading={moments.headings.zenGarden}>
+  <YearMoment heading={calendar.headings.zenGarden}>
     <p className="moment-summary paragraph in-brief">Dave Shea published <a className="signpost" href={cssZenGarden}>one
       HTML document</a> and invited the world to restyle it. Hundreds of designs followed, and not one change to the
       markup: the same structure under any presentation.</p>

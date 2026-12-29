@@ -5,7 +5,7 @@ const {defineConfig} = require('vitest/config');
 const {loadEnv} = require('vite');
 const {rolldown} = require('rolldown');
 const {usersServer} = require('./src/pages/Users/server/usersServer.ts');
-const {practiceDrawings} = require('./src/pages/Practice/drawings/practiceDrawings.ts');
+const {practiceDrawings} = require('./src/pages/Practice/practiceDrawings.ts');
 const {forTheSiteBrowsers} = require('./scripts/frameCss.cjs');
 const {customMedia} = require('./scripts/customMedia.mjs');
 const react = require('@vitejs/plugin-react').default;
@@ -117,7 +117,7 @@ const drawings = () => {
     './src/styles/drawing.css'].map(at);
   const drawn = Object.entries(practiceDrawings.byName).map(([name, {sheet, frames}]) => ({name, sheet: at(`./${sheet}`), frames}));
   const sheets = [...siteSheets, ...drawn.map(({sheet}) => sheet)];
-  const folder = at('./src/pages/Practice/drawings/');
+  const folder = at('./src/pages/Practice/');
   const draw = () => {
     mkdirSync(folder, {recursive: true});
     drawn.forEach(({name, sheet, frames}) => {

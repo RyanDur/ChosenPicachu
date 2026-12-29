@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const ecma262Editions = 'https://ecma-international.org/publications-and-standards/standards/ecma-262/';
 const fifthEdition = 'https://262.ecma-international.org/5.1/';
@@ -14,7 +14,7 @@ const flashPlayer = 'https://en.wikipedia.org/wiki/Adobe_Flash_Player';
 const eichPopularity = 'https://brendaneich.com/2008/04/popularity/';
 
 export const EsFive: FC = () =>
-  <YearMoment heading={moments.headings.esFive}>
+  <YearMoment heading={calendar.headings.esFive}>
     <p className="moment-summary paragraph in-brief">Ten years after the third edition, the language’s standard moved.
       The fourth edition was never published as a standard; a draft of it had already shipped in Flash as ActionScript
       3, and the committee set it aside in 2008. The fifth, published on 3 December 2009, was the smaller step: strict

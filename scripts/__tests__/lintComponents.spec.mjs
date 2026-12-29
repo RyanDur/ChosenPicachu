@@ -220,7 +220,7 @@ tester.run('no-dressed-element', components.rules['no-dressed-element'], {
     {name: 'should accept content picked out of what it is given', code: 'const Name = ({user}) => <h3 className="bold">{user.name}</h3>;'},
     {name: 'should accept a body that works something out first', code: 'const Price = ({amount}) => {\n  const said = money.said(amount);\n  return <output className="paragraph">{said}</output>;\n};'},
     {name: 'should accept an attribute worked out inside a style', code: 'const Bar = ({at}) => <span className="bar" style={{width: percent(at)}}/>;'},
-    {name: 'should accept a part of a page, which takes no props', code: 'const WhereARuleLives = () => <section><h3>Where a rule lives</h3><p className="paragraph">In one place.</p></section>;'},
+    {name: 'should accept a part of a page, which takes no props', code: 'const RuleLocationDrawing = () => <section><h3>Where a rule lives</h3><p className="paragraph">In one place.</p></section>;'},
     {name: 'should accept a function that is no component', code: 'const rows = names.map(({name}) => <li className="row">{name}</li>);'}
   ],
   invalid: [

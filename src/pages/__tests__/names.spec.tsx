@@ -18,8 +18,8 @@ import {recordListing} from '@pages/Record';
 import {tablePartListings, tableTutorialListings} from '@pages/Demos/Tables';
 import {usersListing} from '@pages/Users';
 import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/partPages';
-import {recordPage} from '@pages/Record/__test_support/record';
-import {practiceAt} from '@pages/Practice/__test_support/practice';
+import {recordPage} from '@pages/Record/__test_support/recordPage';
+import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {aicArtResponse, anAICPieceResponse} from '@pages/Gallery/__test_support/fixtures';
 import {galleryWall, heldAICArtPieceResponse, setupAICAllArtResponse, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
 
@@ -242,21 +242,21 @@ describe('each page is named where a search shows it', () => {
   });
 
   test('should give practice’s structure tab its own title and description', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
+    render(<TestApp at={practicePage.address('structure')}/>);
 
     await waitFor(() => expect(document.title).toBe(practiceTabListings.structure.title));
     expect(described()).toBe(practiceTabListings.structure.description);
   });
 
   test('should give practice’s presentation tab its own title and description', async () => {
-    render(<TestApp at={practiceAt('presentation')}/>);
+    render(<TestApp at={practicePage.address('presentation')}/>);
 
     await waitFor(() => expect(document.title).toBe(practiceTabListings.presentation.title));
     expect(described()).toBe(practiceTabListings.presentation.description);
   });
 
   test('should give practice’s behavior tab its own title and description', async () => {
-    render(<TestApp at={practiceAt('behavior')}/>);
+    render(<TestApp at={practicePage.address('behavior')}/>);
 
     await waitFor(() => expect(document.title).toBe(practiceTabListings.behavior.title));
     expect(described()).toBe(practiceTabListings.behavior.description);

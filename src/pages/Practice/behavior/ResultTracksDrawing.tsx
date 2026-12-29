@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Box, DrawnArrow, DrawnBox, edges} from './drawn';
+import {Box, DrawnArrow, DrawnBox, edges} from './shapes';
 import '../PracticeDrawing.css';
 
 const width = 90;
@@ -14,12 +14,12 @@ const trades: Box = {label: 'trades', x: 246, y: success - height / 2, width, he
 const reducer: Box = {label: 'reducer', x: 384, y: success - height / 2, width, height};
 const edge: Box = {label: 'edge', x: 384, y: failure - height / 2, width, height};
 
-const Switch: FC<{step: Box}> = ({step}) => {
+const FailureBranch: FC<{step: Box}> = ({step}) => {
   const from = edges.bottomMiddle(step);
   return <line className="drawn-line drawn" x1={from.x} y1={from.y} x2={from.x + landing} y2={failure}/>;
 };
 
-export const TwoTracks: FC = () =>
+export const ResultTracksDrawing: FC = () =>
   <figure className="practice-drawing">
     <svg className="drawing center ink-filled" viewBox="0 0 480 176" width="480" height="176" aria-hidden="true">
       <text className="drawn-caption" x={6} y={1} dominantBaseline="hanging">success</text>
@@ -32,8 +32,8 @@ export const TwoTracks: FC = () =>
       <DrawnArrow from={edges.rightMiddle(fetch)} to={edges.leftMiddle(decode)}/>
       <DrawnArrow from={edges.rightMiddle(decode)} to={edges.leftMiddle(trades)}/>
       <DrawnArrow from={edges.rightMiddle(trades)} to={edges.leftMiddle(reducer)}/>
-      <Switch step={fetch}/>
-      <Switch step={decode}/>
+      <FailureBranch step={fetch}/>
+      <FailureBranch step={decode}/>
       <DrawnArrow from={{x: 6, y: failure}} to={edges.leftMiddle(edge)}/>
     </svg>
     <figcaption className="caption"><strong className="bold">Two tracks.</strong> A result rides the success track to

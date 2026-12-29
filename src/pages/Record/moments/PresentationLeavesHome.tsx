@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
 import {PeriodSample} from './PeriodSample';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const cssSaga = 'https://www.w3.org/Style/LieBos2e/history/Overview.html';
 const lieProposal = 'https://www.w3.org/People/howcome/p/cascade.html';
@@ -11,7 +11,7 @@ const lieThesis = 'https://www.wiumlie.no/2006/phd/#ch-postweb';
 const w3cHistory = 'https://www.w3.org/History.html';
 
 export const PresentationLeavesHome: FC = () =>
-  <YearMoment heading={moments.headings.presentationLeavesHome}>
+  <YearMoment heading={calendar.headings.presentationLeavesHome}>
     <p className="moment-summary paragraph in-brief">Håkon Wium Lie <a className="signpost" href={lieProposal}>drafted
       Cascading HTML Style Sheets</a> in October 1994, encouraged by Dave Raggett, who had realized HTML
       should <a className="signpost" href={cssSaga}>never become a page-description language</a>. The draft gave the

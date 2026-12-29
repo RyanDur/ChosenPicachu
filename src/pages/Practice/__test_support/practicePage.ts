@@ -35,9 +35,8 @@ const linkElementsUnder = (part: string): HTMLElement[] => {
       .orElse(true));
 };
 
-export const practiceAt = (concern: string): string => `${Paths.practice}${concern}/`;
-
 export const practicePage = {
+  address: (concern: string): string => `${Paths.practice}${concern}/`,
   leftFrom: (concern: string, recordAddress: string): string =>
     recordAddress.replace(`${Paths.record}#`, `${Paths.record}?practice-place=${concern}#`),
   arrivedOn: (concern: string): Promise<HTMLElement> => screen.findByRole('heading', {name: `Practice ${concern}`, level: 1}),

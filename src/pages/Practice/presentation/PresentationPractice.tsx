@@ -1,10 +1,10 @@
 import {FC} from 'react';
 import {MomentLink, recordAddress} from '@pages/Record';
 import {repository} from '@navigation';
-import {presentation} from '@pages/Record/sources';
-import {ColumnHeaderClassList} from './ClassList';
-import {WhereARuleLives} from './WhereARuleLives';
-import {HowTheStyleSheetsGotHere} from './HowTheStyleSheetsGotHere';
+import {presentationSources} from '@pages/Record/sources';
+import {ClassListDrawing} from './ClassListDrawing';
+import {RuleLocationDrawing} from './RuleLocationDrawing';
+import {StyleSheetHistory} from './StyleSheetHistory';
 import {CarriedLink} from '@navigation/carriedLink';
 
 const {
@@ -12,7 +12,7 @@ const {
   normalizeCss, aboutNormalizeCss, libSass, aboutLess, aboutBootstrap, objectOrientedCss, cssModules, styledComponents,
   customProperties, layer, container, has, nestingSelector, scope, pseudoClasses, prefersReducedMotion,
   meaningfulSequence, usingCssCustomProperties, hyatt
-} = presentation;
+} = presentationSources;
 const sheet = (file: string): string => repository.file(`src/styles/${file}.css`);
 const stylelintConfig = repository.file('stylelint.config.cjs');
 const classLint = repository.file('scripts/lint/classes.mjs');
@@ -206,7 +206,7 @@ export const PresentationPractice: FC = () =>
         holds structure, and a look is a word in src/styles that the element wears as a class”</a>. The rules for a
       number where a token belongs, and for a token nothing declares, name the property. BEM and SMACSS held their lines
       by convention; this repository holds them by lint rules that fail the pull request.</p>
-    <WhereARuleLives/>
+    <RuleLocationDrawing/>
     <p className="paragraph">I use neither <code className="monospaced">@layer</code> for the order
       nor <code className="monospaced">@scope</code> for a rule’s reach, because the import order above gives the
       cascade its order and a component’s own classes, with its rules keyed on them, give a rule its reach. The cost is
@@ -215,7 +215,7 @@ export const PresentationPractice: FC = () =>
       give up BEM’s one-class selector, and a nested rule depends on the class around it. A rule nests
       under its component’s class when it belongs to that component alone; a look any element can wear stays a single
       flat class in the vocabulary.</p>
-    <HowTheStyleSheetsGotHere/>
+    <StyleSheetHistory/>
     <h3 className="paragraph bold">What a class is named for</h3>
     <p className="paragraph">The vocabulary’s words are the looks every component draws
       on: <code className="monospaced">lifted</code>, <code className="monospaced">padded</code>, <code className="monospaced">rounded-corners</code>, <code className="monospaced">muted-ink</code>, <code className="monospaced">attentive</code>.
@@ -241,7 +241,7 @@ export const PresentationPractice: FC = () =>
       restyling. I take both, and pay with a vocabulary that has to be kept, and lint rules that hold it.</p>
     <p className="paragraph">The value a class stands for lives in the style sheet, so the name still fits when the
       value changes. A class list reads left to right: nouns, then needs, then states.</p>
-    <ColumnHeaderClassList/>
+    <ClassListDrawing/>
     <p className="paragraph">The nouns say what the element
       is: <code className="monospaced">header-cell</code> and <code className="monospaced">cell</code> name a part of
       the table, and the table’s own style sheet, kept beside it, says how that part is laid out. The needs say what the

@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {MonthMoment} from './MonthMoment';
 import {PeriodSample} from './PeriodSample';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const cssLookBack = 'https://thehistoryoftheweb.com/look-back-history-css/';
 const riseOfCss = 'https://thehistoryoftheweb.com/the-rise-of-css/';
@@ -12,7 +12,7 @@ const infoworldInterview = 'https://www.infoworld.com/article/2653798/javascript
 const computerworldInterview = 'https://web.archive.org/web/20191215100745/https://www.computerworld.com/article/3458282/the-a-z-of-programming-languages-javascript.html';
 
 export const NeedOutrunsStandards: FC = () =>
-  <MonthMoment heading={moments.headings.needOutrunsStandards}>
+  <MonthMoment heading={calendar.headings.needOutrunsStandards}>
     <p className="moment-summary paragraph in-brief">Markup carried presentation for years because nothing else could,
       columns and fonts written as tags, and in the chaotic years of mixed browser
       support <a className="signpost" href={riseOfCss}>designers leaned on tables and spacer gifs</a>: vendor tags on

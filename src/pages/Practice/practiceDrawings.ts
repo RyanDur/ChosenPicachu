@@ -55,7 +55,7 @@ const sizeAround = (boxes: Box[]): Size => ({
   height: Math.max(...boxes.map(({y, height}) => y + height)) + margin
 });
 
-const whereARuleLives = ((): Drawing<'wide' | 'stacked'> => {
+const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   const inset = 6;
 
   const tokens = ['reset', 'colors', 'spacing', 'timing'] as const;
@@ -126,13 +126,13 @@ const whereARuleLives = ((): Drawing<'wide' | 'stacked'> => {
     caption(box.label, {x: box.x + inset, y: box.y + inset}) +
     (box.label === styles.surface.label ? caption('raised-card', wordIn(box)) : '');
 
-  const frame = (boxes: Box[], {from, to, word}: Wears, siteStyle: string): string => framed('where-a-rule-lives', sizeAround(boxes), siteStyle,
+  const frame = (boxes: Box[], {from, to, word}: Wears, siteStyle: string): string => framed('rule-location', sizeAround(boxes), siteStyle,
     boxes.map(drawnBox).join('') +
     `<line class="drawn drawn-line dashed-drawn" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"/>` +
     caption('wears', word));
 
   return {
-    sheet: 'src/pages/Practice/presentation/WhereARuleLives.css',
+    sheet: 'src/pages/Practice/presentation/RuleLocationDrawing/RuleLocationDrawing.css',
     sizes: {wide: sizeAround(wide), stacked: sizeAround(stacked)},
     frames: siteStyle => ({wide: frame(wide, wideWears, siteStyle), stacked: frame(stacked, stackedWears, siteStyle)})
   };
@@ -182,7 +182,7 @@ const landmarkMap = ((): Drawing<'wide' | 'stacked' | 'phone'> => {
   const sizes = {wide: {width: 480, height: 356}, stacked: {width: 300, height: 388}, phone: {width: 300, height: 427}};
 
   return {
-    sheet: 'src/pages/Practice/structure/LandmarkMap.css',
+    sheet: 'src/pages/Practice/structure/LandmarkMap/LandmarkMap.css',
     sizes,
     frames: siteStyle => ({
       wide: framed('landmark-map', sizes.wide, siteStyle, wide.map(drawnBox).join('')),
@@ -192,6 +192,6 @@ const landmarkMap = ((): Drawing<'wide' | 'stacked' | 'phone'> => {
   };
 })();
 
-const byName = {'where-a-rule-lives': whereARuleLives, 'landmark-map': landmarkMap} as const;
+const byName = {'rule-location': ruleLocation, 'landmark-map': landmarkMap} as const;
 
 export const practiceDrawings = {byName, minifiedCss};

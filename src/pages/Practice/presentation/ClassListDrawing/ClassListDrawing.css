@@ -1,24 +1,24 @@
-.class-list {
+.class-list-drawing {
   display: grid;
   gap: var(--base);
 
-  .class-list-wide,
-  .class-list-narrow {
+  .class-list-drawing-wide,
+  .class-list-drawing-narrow {
     inline-size: 100%;
     block-size: auto;
   }
 
-  .class-list-narrow {
+  .class-list-drawing-narrow {
     display: none;
     max-inline-size: var(--base-x-60);
   }
 
   @media (width < 53.75em) {
-    .class-list-wide {
+    .class-list-drawing-wide {
       display: none;
     }
 
-    .class-list-narrow {
+    .class-list-drawing-narrow {
       display: block;
     }
   }

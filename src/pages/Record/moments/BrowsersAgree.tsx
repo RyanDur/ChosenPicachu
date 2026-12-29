@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const css2 = 'https://www.w3.org/TR/1998/REC-CSS2-19980512/';
 const css1TestSuiteAcknowledgments = 'https://www.w3.org/Style/CSS/Test/CSS1/current/tsack.html';
@@ -11,7 +11,7 @@ const cssLookBack = 'https://thehistoryoftheweb.com/look-back-history-css/';
 const ieForMac = 'https://en.wikipedia.org/wiki/Internet_Explorer_for_Mac';
 
 export const BrowsersAgree: FC = () =>
-  <YearMoment heading={moments.headings.browsersAgree}>
+  <YearMoment heading={calendar.headings.browsersAgree}>
     <p className="moment-summary paragraph in-brief">In 1998 the standards were ahead of every browser. Todd Fahrner
       wrote a page, <a className="signpost" href={boxAcidTest}>The Box Acid Test</a>, that a correct CSS1 browser
       renders to the pixel, and no browser that year did. The browsers took a decade to catch up, pushed by tests, hacks

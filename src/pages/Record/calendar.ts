@@ -140,4 +140,4 @@ const sharedYears: BriefsOfSharedYears = {
   }
 };
 
-export const moments = {inOrder, headings, sharedYears, isoDateOf, monthOf};
+export const calendar = {inOrder, headings, sharedYears, isoDateOf, monthOf};

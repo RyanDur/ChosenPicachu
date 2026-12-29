@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 import {CarriedLink} from '@navigation/carriedLink';
 
 const detailsElement = 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details';
@@ -12,7 +12,7 @@ const popoverExplainer = 'https://open-ui.org/components/popover.research.explai
 const scopeAtRule = 'https://developer.mozilla.org/en-US/docs/Web/CSS/@scope';
 
 export const ElementsArrive: FC = () =>
-  <YearMoment heading={moments.headings.elementsArrive}>
+  <YearMoment heading={calendar.headings.elementsArrive}>
     <p className="moment-summary paragraph in-brief">For years a page that wanted a fold, a modal dialog or a menu over
       its content had no element for it. One at a time the platform gave each an element or an attribute, and by
       December 2025 a button could open the dialog or the menu with no script.</p>
@@ -34,7 +34,7 @@ export const ElementsArrive: FC = () =>
       <p className="paragraph in-brief">Opening one still took a click handler
         until <a className="signpost" href={invokerCommands}>invoker commands</a> let a button name the dialog or
         popover it opens, in every engine since December
-        2025. <CarriedLink className="signpost" to={`#${moments.headings.someoneNeedsComponents.id}`}>The 2013
+        2025. <CarriedLink className="signpost" to={`#${calendar.headings.someoneNeedsComponents.id}`}>The 2013
           moment</CarriedLink> tells how components began in script. The Record reads this as the same need answered in
         the markup, as <a className="signpost" href={scopeAtRule}>@scope</a> answered it in the style sheet.</p>
     </FullerStory>

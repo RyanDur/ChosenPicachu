@@ -6,7 +6,7 @@ import {
   BuildsCarve,
   CarryCarve,
   ConditionCarve,
-  DecodeTradeCarve,
+  DecodingStepCarve,
   EventsCarve,
   ExchangeCarve,
   HistoryCarve,
@@ -23,7 +23,7 @@ import {
   WalksCarve
 } from './carves';
 import {OneDirectionLoop} from './OneDirectionLoop';
-import {TwoTracks} from './TwoTracks';
+import {ResultTracksDrawing} from './ResultTracksDrawing';
 import {structureParts} from '../structure';
 import {practiceAddress} from '@pages/Practice';
 import {CarriedLink} from '@navigation/carriedLink';
@@ -138,7 +138,7 @@ export const BehaviorPractice: FC = () =>
       own <code className="monospaced">Trade</code>. <code className="monospaced">decodeTrade</code> returns
       a <code className="monospaced">Maybe</code>, a trade or nothing, and it is nothing when any gate fails, so the
       reducer only ever sees a trade:</p>
-    <DecodeTradeCarve/>
+    <DecodingStepCarve/>
     <p className="paragraph">The one place this boundary can throw is <code className="monospaced">JSON.parse</code>,
       and <code className="monospaced">attempt</code>, from sand, turns that throw into nothing.</p>
     <p className="paragraph">The trade is not the only value checked this way. The gallery’s four museums each have a
@@ -149,7 +149,7 @@ export const BehaviorPractice: FC = () =>
       failure <a className="signpost" href={sand}>“rides along untouched until you decide what to do with
         it”</a>. <code className="monospaced">map</code> and <code className="monospaced">mBind</code> work on a success
       and let a failure pass.</p>
-    <TwoTracks/>
+    <ResultTracksDrawing/>
     <p className="paragraph">Here is <code className="monospaced">recentTrades.load</code>, the request for recent
       trades. It runs three steps: fetch the response, check it against a decoder, turn it into trades. If a step
       fails, the steps after it do not run:</p>

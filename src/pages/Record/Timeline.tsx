@@ -4,7 +4,7 @@ import {
   BehaviorBorn,
   BrowsersAgree,
   BrowsersTakePen,
-  ConcernsInTheYear,
+  MomentConcernsContext,
   ConstantsNeedHome,
   CssOne,
   CssTwoOne,
@@ -23,13 +23,13 @@ import {
   PageBecomesApplication,
   PresentationLeavesHome,
   SomeoneNeedsComponents,
-  spelled,
+  numberWords,
   StructureArrives,
   WebGoesPublic,
   WiredRedesign,
   ZenGarden
 } from './moments';
-import {MomentKey, moments, SharedYear} from './calendar';
+import {MomentKey, calendar, SharedYear} from './calendar';
 import {concerns} from './concerns';
 
 const momentComponents: Record<MomentKey, FC> = {
@@ -67,8 +67,8 @@ type Entry = {readonly type: 'moment'; readonly key: MomentKey}
     readonly sharedYear: SharedYear;
   };
 
-const entries = moments.inOrder.reduce<readonly Entry[]>((entriesSoFar, key) => {
-  const {date} = moments.headings[key];
+const entries = calendar.inOrder.reduce<readonly Entry[]>((entriesSoFar, key) => {
+  const {date} = calendar.headings[key];
   if (date.type === 'year') return [...entriesSoFar, {type: 'moment', key}];
   const {year} = date;
   return entriesSoFar.some(entry => entry.type === 'shared year' && entry.year === year)
@@ -76,8 +76,8 @@ const entries = moments.inOrder.reduce<readonly Entry[]>((entriesSoFar, key) => 
     : [...entriesSoFar, {
       type: 'shared year',
       year,
-      momentsInTheYear: moments.inOrder.filter(other => moments.headings[other].date.year === year),
-      sharedYear: moments.sharedYears[year]
+      momentsInTheYear: calendar.inOrder.filter(other => calendar.headings[other].date.year === year),
+      sharedYear: calendar.sharedYears[year]
     }];
 }, []);
 
@@ -86,9 +86,9 @@ const TimelineMoment: FC<{moment: MomentKey}> = ({moment}) => {
   return <MomentComponent/>;
 };
 
-const momentCount = moments.inOrder.length;
+const momentCount = calendar.inOrder.length;
 
-const momentCountInWords = spelled.out(momentCount).orElse(String(momentCount));
+const momentCountInWords = numberWords.of(momentCount).orElse(String(momentCount));
 
 const lowercased = (title: string): string => `${title.charAt(0).toLowerCase()}${title.slice(1)}`;
 
@@ -99,7 +99,7 @@ const SharedYearFold: FC<{year: string; momentsInTheYear: readonly MomentKey[]; 
   momentsInTheYear,
   sharedYear: {inBrief}
 }) => {
-  const heading = joinedTitle(momentsInTheYear.map(key => moments.headings[key].title));
+  const heading = joinedTitle(momentsInTheYear.map(key => calendar.headings[key].title));
   return <li className="moment trim-rail-along">
     <time dateTime={year} className="year caption bold">{year}</time>
     <h3 className="moment-title sub-title void-dot-before">{heading}</h3>
@@ -107,9 +107,9 @@ const SharedYearFold: FC<{year: string; momentsInTheYear: readonly MomentKey[]; 
     <FullerStory>
       <ol className="moments-of-a-year timeline" aria-label={year}>
         {momentsInTheYear.map(key =>
-          <ConcernsInTheYear.Provider key={key} value={some(concerns.ofMoment(key))}>
+          <MomentConcernsContext.Provider key={key} value={some(concerns.ofMoment(key))}>
             <TimelineMoment moment={key}/>
-          </ConcernsInTheYear.Provider>)}
+          </MomentConcernsContext.Provider>)}
       </ol>
     </FullerStory>
   </li>;

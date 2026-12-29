@@ -1,1 +1,1 @@
-export {Stories} from './Stories';
+export {ConcernStories} from './ConcernStories';

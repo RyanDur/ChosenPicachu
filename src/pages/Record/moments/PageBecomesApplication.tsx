@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
 import {FullerStory} from './FullerStory';
-import {moments} from '../calendar';
+import {calendar} from '../calendar';
 
 const garrettAjaxEssay = 'https://web.archive.org/web/20071002213206/http://www.adaptivepath.com/ideas/essays/archives/000385.php';
 const computerworldInterview = 'https://web.archive.org/web/20191215100745/https://www.computerworld.com/article/3458282/the-a-z-of-programming-languages-javascript.html';
@@ -13,7 +13,7 @@ const googleMaps = 'https://en.wikipedia.org/wiki/Google_Maps';
 const prototypeArticle = 'https://en.wikipedia.org/wiki/Prototype_JavaScript_Framework';
 
 export const PageBecomesApplication: FC = () =>
-  <YearMoment heading={moments.headings.pageBecomesApplication}>
+  <YearMoment heading={calendar.headings.pageBecomesApplication}>
     <p className="moment-summary paragraph in-brief">Ajax let a page fetch data and rewrite itself without reloading.
       Garrett named the approach and pointed at Google’s newest products as its highest-profile examples. Prototype and
       jQuery smoothed over the differences between the browsers, and then the frameworks came.</p>

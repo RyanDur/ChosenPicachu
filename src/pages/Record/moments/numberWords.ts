@@ -8,6 +8,6 @@ const words = (count: number): string => count < 20
   ? ones[count]
   : [tens[Math.floor(count / 10)], count % 10 === 0 ? '' : `-${ones[count % 10]}`].join('');
 
-const out = (count: number): Maybe<string> => count < 100 ? some(words(count)) : nothing();
+const of = (count: number): Maybe<string> => count < 100 ? some(words(count)) : nothing();
 
-export const spelled = {out};
+export const numberWords = {of};
