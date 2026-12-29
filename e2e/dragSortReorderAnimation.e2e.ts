@@ -18,8 +18,10 @@ test('a list that makes room as we hover keeps the trade once the item is let go
   });
 
   await test.step('carried back across the neighbor it traded with, for a reader who asks for less motion', async () => {
+    await expect.poll(list.atRest).toBe(true);
     const held = await list.holdAcross('B', 'A');
     await expect(list.order).toHaveText(['A', 'B', 'C']);
+    await expect.poll(list.atRest).toBe(true);
     await held.carryBack();
 
     await expect(list.order).toHaveText(['B', 'A', 'C']);
