@@ -101,12 +101,15 @@ export const AxesListing: FC = () => <section aria-labelledby={axesHeadingId} cl
         className="monospaced">:has()</code></Mdn>, as the <TabLink to={DemoTopics.accordions}>accordions
           tab</TabLink> says, picks an element by what it contains. The <code className="monospaced">{'>'}</code> is
         the <Mdn path="Web/CSS/Child_combinator">child combinator</Mdn>, which keeps the match to the stage’s own
-        children. Every part starts across both columns. The price labels then take the first column. The time
-        marks take the second, and so does every part between the price labels and the time marks: <code
-        className="monospaced">.y-labels ~ :has(~ .x-labels)</code> picks each part that comes after the price
-        labels and has the time marks still after it. The <code className="monospaced">~</code> is the
-        combinator that picks the siblings that come later, as taught in the accordions
-        part <RememberedFoldCitation/>.</PieceNote>
+        children. Every part starts across both columns. The price labels then take the first column. <Mdn
+        path="Web/CSS/minmax"><code className="monospaced">minmax()</code></Mdn> gives that column a least width and
+        a most: at least <code className="monospaced">var(--base-x-8)</code>, and wider only when its labels are. In a
+        card wide enough for it, the least width holds the column’s place until the first prices arrive, so the drawing
+        doesn’t move when they do. The time marks take the second column, and so does every part between the price
+        labels and the time marks: <code className="monospaced">.y-labels ~ :has(~ .x-labels)</code> picks each part
+        that comes after the price labels and has the time marks still after it. The <code
+        className="monospaced">~</code> is the combinator that picks the siblings that come later, as taught in the
+        accordions part <RememberedFoldCitation/>.</PieceNote>
     </li>
   </AnnotatedListing>
 </section>;
