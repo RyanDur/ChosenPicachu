@@ -6,4 +6,4 @@ export {dropReorder} from './dropReorder';
 export {reorderTiming} from './reorderTiming';
 export {dragSource} from './dragSource';
 export {reorderAnimation} from './reorderAnimation';
-export {theSameMovesFromTheKeyboard} from './theSameMovesFromTheKeyboard';
+export {keyboardReorder} from './keyboardReorder';

@@ -40,7 +40,7 @@ const script = lines.marked([
 
 const theCodeBehind = [gripPath, moveReportPath, useMoveReportPath];
 
-export const TheGripThatTakesTheKeys: FC = () => {
+export const KeyboardReorderExhibit: FC = () => {
   const heard = useId();
 
   return <Exhibit name="The grip that takes the keys">

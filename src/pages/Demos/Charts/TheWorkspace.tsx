@@ -31,7 +31,7 @@ import './TheWorkspace.css';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
-const keyboardPart = dragSortBook.theSameMovesFromTheKeyboard.address;
+const keyboardPart = dragSortBook.keyboardReorder.address;
 
 const bucketsPart = chartsBook.groupTradesIntoBuckets;
 

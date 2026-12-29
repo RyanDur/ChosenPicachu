@@ -30,7 +30,7 @@ const dragSourceLookFor: Record<schema.Output<typeof retiredOrigin>, DragSourceL
 const atTheTop = (pathname: string): Path => ({pathname, search: '', hash: ''});
 
 const partsThatTookThem = new Map<string, string>([
-  ['#native-keyboard-story', dragSortBook.theSameMovesFromTheKeyboard.address],
+  ['#native-keyboard-story', dragSortBook.keyboardReorder.address],
   ['#step-held-in-state', dragSortBook.reorderTiming.address]
 ]);
 
