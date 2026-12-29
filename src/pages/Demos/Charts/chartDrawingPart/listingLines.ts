@@ -1,4 +1,4 @@
-import {Line, lines} from '../../recipe';
+import {Line, lines} from '@components/samples';
 import {Place} from '../shapes';
 import {printed} from './printed';
 

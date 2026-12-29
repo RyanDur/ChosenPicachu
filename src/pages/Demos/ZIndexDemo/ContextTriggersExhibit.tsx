@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {Line, lines, Snippet} from '../recipe';
+import {Line, lines, Snippet} from '@components/samples';
 import {Exhibit} from '../Exhibit';
 import {useControls} from '../useControls';
 import {inOrder, Worn} from '../readerSettings';

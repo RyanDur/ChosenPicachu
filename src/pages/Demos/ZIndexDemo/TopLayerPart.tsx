@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {Mdn, Snippet, lines, carve} from '../recipe';
+import {Snippet, lines, carve} from '@components/samples';
+import {Mdn} from '../recipe';
 import {TopLayerExhibit} from './TopLayerExhibit';
 import exhibitSource from './TopLayerExhibit/TopLayerExhibit.tsx?sample';
 import menuCss from '@components/Menu/Menu.css?sample';

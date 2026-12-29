@@ -3,7 +3,7 @@ import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import {useControls} from '../useControls';
 import {Exhibit} from '../Exhibit';
 import {FoldType} from '../readerSettings';
-import {carve, Line, lines, Sample, Snippet} from '../recipe';
+import {carve, Line, lines, Sample, Snippet} from '@components/samples';
 import {Fold} from './accordionProps';
 import {dealtFolds} from './dealtFolds';
 import {ExclusiveMeasuredAccordion} from './ExclusiveMeasuredAccordion';

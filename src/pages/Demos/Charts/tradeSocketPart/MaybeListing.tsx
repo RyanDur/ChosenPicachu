@@ -1,6 +1,7 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, lines, listingHeadings, PieceNote} from '../../recipe';
-import {InkedLines} from '../../recipe/InkedLines';
+import {carve, lines} from '@components/samples';
+import {InkedLines} from '@components/samples/InkedLines';
+import {AnnotatedListing, listingHeadings, PieceNote} from '../../recipe';
 import exchangeSource from '@components/market/exchange.ts?sample';
 import coinbaseSource from '@components/market/coinbase.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';

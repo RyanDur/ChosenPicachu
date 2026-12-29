@@ -1,6 +1,6 @@
 import {ClassGloss} from '@pages/Demos/Accordions';
 import {FC} from 'react';
-import {Snippet, lines, carve} from '../recipe';
+import {Snippet, lines, carve} from '@components/samples';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
 

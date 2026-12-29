@@ -38,6 +38,7 @@ const structure = [
 ];
 
 const ownBreakpoints = {
+  'src/components/samples/InkedLines/InkedLines.css': ['200px'],
   'src/pages/Demos/Charts/Axes/Axes.css': ['40px', '80px', '110px', '160px', '180px', '260px'],
   'src/pages/Demos/Charts/ChartDesk/ChartDesk.css': ['180px', '870px'],
   'src/pages/Demos/Charts/WaysTable/WaysTable.css': ['17.9em'],
@@ -47,7 +48,6 @@ const ownBreakpoints = {
   'src/pages/Demos/NumberedListing.css': ['760px'],
   'src/pages/Demos/Tables/builds/still-table.css': ['700px'],
   'src/pages/Demos/Runs.css': ['92ch'],
-  'src/pages/Demos/recipe/InkedLines/InkedLines.css': ['200px'],
   'src/pages/Demos/Tables/recipe/TradePath/TradePath.css': ['620px'],
   'src/pages/Demos/ZIndexDemo/PileExhibit/PileLines/PileLines.css': ['270px'],
   'src/pages/Games/Chess/ChessDashboard.css': ['358px', '380px', '412px', '552px', '612px', '728px', '772px', '836px', '924px', '1098px', '1116px', '1164px', '1236px', '1468px', '1556px', '1680px', '1684px', '2244px'],

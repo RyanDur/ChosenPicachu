@@ -1,6 +1,7 @@
 import {FC, ReactNode} from 'react';
-import {AnnotatedListing, carve, Line, lines, PieceNote, WorkingCode, listingHeadings} from '../../recipe';
-import {InkedLines} from '../../recipe/InkedLines';
+import {carve, Line, lines} from '@components/samples';
+import {InkedLines} from '@components/samples/InkedLines';
+import {AnnotatedListing, PieceNote, WorkingCode, listingHeadings} from '../../recipe';
 import {useControls} from '../../useControls';
 import {World} from '../../readerSettings';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';

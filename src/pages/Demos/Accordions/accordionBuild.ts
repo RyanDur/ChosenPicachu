@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Line} from '../recipe';
+import {Line} from '@components/samples';
 import {AccordionProps} from './accordionProps';
 
 export type AccordionBuild = {

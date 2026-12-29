@@ -1,4 +1,4 @@
-import {Line, lines} from '../../recipe';
+import {Line, lines} from '@components/samples';
 import {RaisedCard} from '../../readerSettings';
 import {Card} from './pileOrder';
 import {Step} from './usePile';

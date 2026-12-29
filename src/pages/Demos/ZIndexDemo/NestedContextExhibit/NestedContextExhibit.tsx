@@ -1,7 +1,8 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {carve, Line, lines, Snippet, useExhibitStep} from '../../recipe';
+import {carve, Line, lines, Snippet} from '@components/samples';
+import {useExhibitStep} from '../../recipe';
 import {Exhibit} from '../../Exhibit';
 import sheet from './NestedContextExhibit.css?sample';
 import drawingSheet from '../ZIndexDemo.css?sample';

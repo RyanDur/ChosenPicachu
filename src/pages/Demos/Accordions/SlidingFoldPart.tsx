@@ -1,7 +1,8 @@
 import {FC} from 'react';
 import {dealtFolds} from './dealtFolds';
 import {PlatformExhibit} from './PlatformExhibit';
-import {carve, Mdn, Snippet} from '../recipe';
+import {carve, Snippet} from '@components/samples';
+import {Mdn} from '../recipe';
 import {RememberedFoldLink} from './RememberedFoldLink';
 import resetCss from '../../../styles/reset.css?sample';
 import '../Runs.css';

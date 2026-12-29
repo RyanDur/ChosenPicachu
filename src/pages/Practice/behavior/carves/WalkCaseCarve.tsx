@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import reducerSource from '@components/DragSortableTable/model/reducer.ts?sample';
-import {Snippet, carve, lines} from '@pages/Demos/recipe';
+import {Snippet, carve, lines} from '@components/samples';
 
 export const WalkCaseCarve: FC = () =>
   <Snippet label="TS" lines={[
