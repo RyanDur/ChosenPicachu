@@ -1,5 +1,5 @@
 import {chosenShares} from '../chosenShares';
-import {choicesMessage} from '../choicesMessage';
+import {choicesMessage} from '../../choicesMessage';
 import {sharesForgottenMessage} from '../sharesForgottenMessage';
 
 const shares = 'lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:8,change:18.3';

@@ -1,8 +1,5 @@
 import {tableEvents} from './tableBehavior';
-import {chosenShares} from '../../chosenShares';
-import {columnShares} from '../../columnShares';
-import {columnsResizedMessage} from '../../columnsResizedMessage';
-import {sharesForgottenMessage} from '../../sharesForgottenMessage';
+import {chosenShares, columnShares, columnsResizedMessage, sharesForgottenMessage} from '../../columnShares';
 import {framesPage} from './framesPage';
 
 const sharedWithThePage = (framed: Window, table: HTMLTableElement): void => {

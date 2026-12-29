@@ -31,10 +31,10 @@ import draggableColumnPath from '@components/DragSortableTable/DraggableColumn.t
 import sharesKeptSource from '../builds/WidenedColumnsTable/useSharesKept.ts?sample';
 import columnSharesHookPath from '../useColumnShares.ts?path';
 import sharesTraversedPath from '../useSharesTraversed.ts?path';
-import columnSharesPath from '../columnShares.ts?path';
-import chosenSharesPath from '../chosenShares.ts?path';
-import columnsResizedMessagePath from '../columnsResizedMessage.ts?path';
-import sharesForgottenMessagePath from '../sharesForgottenMessage.ts?path';
+import columnSharesPath from '../columnShares/columnShares.ts?path';
+import chosenSharesPath from '../columnShares/chosenShares.ts?path';
+import columnsResizedMessagePath from '../columnShares/columnsResizedMessage.ts?path';
+import sharesForgottenMessagePath from '../columnShares/sharesForgottenMessage.ts?path';
 import widenedColumnsTablePath from '../builds/WidenedColumnsTable/WidenedColumnsTable.tsx?path';
 import stillCssPath from '../builds/still-table.css?path';
 import tableBuildPath from '../WidenedColumnsTableBuild.tsx?path';
