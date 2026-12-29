@@ -1,6 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {zIndexPartListings} from './zIndexPartListings';
-import {DemoTopics} from '@pages/Demos/demoTopics';
+import {Tabs} from '@pages/Demos/tabs';
 import {demoTab} from '@pages/Demos/demoTab';
 
 export type ZIndexPart = keyof typeof zIndexPartListings;
@@ -52,7 +52,7 @@ const groups: readonly Group[] = labels.map(label =>
 
 const bookOrder: readonly ZIndexPart[] = groups.flatMap(({parts}) => parts);
 
-const tabAddress = demoTab.address(DemoTopics.zIndex);
+const tabAddress = demoTab.address(Tabs.zIndex);
 
 const addressOf = (part: ZIndexPart): string => `${tabAddress}${part}/`;
 

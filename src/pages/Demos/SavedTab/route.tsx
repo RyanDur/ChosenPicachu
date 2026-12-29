@@ -4,7 +4,7 @@ import {demoPages} from '../demoPages';
 import {demoTab} from '../demoTab';
 
 const addresses = {
-  of: (tab: string): string => demoTab.address(demoTab.topicOf(tab)),
+  of: (tab: string): string => demoTab.address(demoTab.fromSaved(tab)),
   ofPlace: demoPages.addressOfPlace
 };
 

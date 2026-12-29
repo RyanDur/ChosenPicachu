@@ -1,5 +1,5 @@
 import {Paths} from '@navigation';
-import {DemoTopics} from '@pages/Demos/demoTopics';
+import {Tabs} from '@pages/Demos/tabs';
 import {demoTab} from '@pages/Demos/demoTab';
 import {chartsBook} from '@pages/Demos/Charts/chartsBook';
 import {dragSortPartListings} from '@pages/Demos/DragAndDrop/dragSortPartListings';
@@ -12,7 +12,7 @@ describe('the pages drawn into the build', () => {
   // eslint-disable-next-line tests/parameterized-for-drift -- drift: every page in the site's page list
   test.each([
     ...Object.values(Paths).filter(/** @param {string} path */ path => path.startsWith('/') && not(path.includes(':'))),
-    ...Object.values(DemoTopics).map(demoTab.address),
+    ...Object.values(Tabs).map(demoTab.address),
     `${Paths.demos}accordions/a-box-remembers-the-fold/`,
     `${Paths.demos}accordions/the-max-height-guess/`,
     `${Paths.demos}accordions/the-measured-height/`,

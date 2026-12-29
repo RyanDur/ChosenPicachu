@@ -6,7 +6,7 @@ import {PartOpening} from '@pages/Demos/PartOpening';
 import {Neighbor, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
 import {places} from '@navigation/searchParams';
-import {demoTab, DemoTopics} from '@pages/Demos';
+import {demoTab, Tabs} from '@pages/Demos';
 import {useShownPart} from './useShownPart';
 import {AccordionPart, accordionParts, BookPart} from './partPages';
 import {MaxHeightGuessPart} from './MaxHeightGuessPart';
@@ -60,9 +60,9 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
   const asNeighbor = (neighbor: BookPart): Neighbor =>
     ({type: 'part', title: accordionParts.numbered(neighbor), address: places.address(accordionParts.whereIs(neighbor))});
   const {name, ordinal} = accordionParts.told(part);
-  const behind = bookEnds.behind(DemoTopics.accordions, accordionParts.previousOf(part).map(asNeighbor));
-  const onward = bookEnds.onward(DemoTopics.accordions, accordionParts.nextOf(part).map(asNeighbor));
-  const place = `${demoTab.names[DemoTopics.accordions]} · part ${ordinal} of ${accordionParts.inTheBook}`;
+  const behind = bookEnds.behind(Tabs.accordions, accordionParts.previousOf(part).map(asNeighbor));
+  const onward = bookEnds.onward(Tabs.accordions, accordionParts.nextOf(part).map(asNeighbor));
+  const place = `${demoTab.names[Tabs.accordions]} · part ${ordinal} of ${accordionParts.inTheBook}`;
   const {introduction, exhibitAndRuns, offersTheFoldDials} = partContents[part];
   return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>
     <PartSection>

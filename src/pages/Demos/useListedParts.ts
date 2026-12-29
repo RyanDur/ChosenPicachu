@@ -1,5 +1,5 @@
 import {PartsGroup} from './partsListed';
 import {tabParts} from './tabParts';
-import {useShownTopic} from './useShownTopic';
+import {useShownTab} from './useShownTab';
 
-export const useListedParts = (): readonly PartsGroup[] => tabParts[useShownTopic()];
+export const useListedParts = (): readonly PartsGroup[] => tabParts[useShownTab()];

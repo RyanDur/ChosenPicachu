@@ -255,7 +255,7 @@ describe('The Demos page', () => {
     render(<TestApp at={demosAt('tables', '?demos-world=vanilla')}/>);
 
     expect(await demoTabs.addresses()).toEqual(
-      ['accordions', 'z-index', 'drag-and-drop', 'charts', 'tables'].map(topic => demosAt(topic, '?demos-world=vanilla')));
+      ['accordions', 'z-index', 'drag-and-drop', 'charts', 'tables'].map(tab => demosAt(tab, '?demos-world=vanilla')));
   });
 
   test('returning to the Accordions tab shows the exhibits it showed before', async () => {

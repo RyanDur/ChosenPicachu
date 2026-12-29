@@ -6,7 +6,7 @@ import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {ChartDrawingPart} from '@pages/Demos/Charts/chartDrawingPart';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
 import {chartDial} from '../../ChartDial/__test_support/chartDial';
 import {chartDrawingPart} from '../__test_support/chartDrawingPart';
@@ -103,7 +103,7 @@ describe('drawing the chart', () => {
 
   test('should offer neither the next bucket nor a fresh start before the page’s script runs', async () => {
     render(<TestApp at={chartDrawingPage}>
-      <PartBuiltAheadOfTime topic={DemoTopics.charts}><ChartDrawingPart/></PartBuiltAheadOfTime>
+      <PartBuiltAheadOfTime tab={Tabs.charts}><ChartDrawingPart/></PartBuiltAheadOfTime>
     </TestApp>);
 
     expect(await chartDrawingPart.theNextBucket()).toBeDisabled();

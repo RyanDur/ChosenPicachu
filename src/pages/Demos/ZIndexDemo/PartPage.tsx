@@ -6,7 +6,7 @@ import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {Neighbor, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
-import {demoTab, DemoTopics} from '@pages/Demos';
+import {demoTab, Tabs} from '@pages/Demos';
 import {useShownPart} from './useShownPart';
 import {ZIndexPart, zIndexParts} from './partPages';
 import {PaintOrderPart} from './PaintOrderPart';
@@ -71,10 +71,10 @@ const partWears: Partial<Record<ZIndexPart, string>> = {'lets-build-this-feature
 export const PartPage: FC = () => useShownPart().whenShown(part => {
   const asNeighbor = (neighbor: ZIndexPart): Neighbor =>
     ({type: 'part', title: zIndexParts.numbered(neighbor), address: zIndexParts.addressOf(neighbor)});
-  const behind = bookEnds.behind(DemoTopics.zIndex, zIndexParts.previousOf(part).map(asNeighbor));
-  const onward = bookEnds.onward(DemoTopics.zIndex, zIndexParts.nextOf(part).map(asNeighbor));
+  const behind = bookEnds.behind(Tabs.zIndex, zIndexParts.previousOf(part).map(asNeighbor));
+  const onward = bookEnds.onward(Tabs.zIndex, zIndexParts.nextOf(part).map(asNeighbor));
   const {name, ordinal} = zIndexParts.told(part);
-  const place = `${demoTab.names[DemoTopics.zIndex]} · part ${ordinal} of ${zIndexParts.inTheBook}`;
+  const place = `${demoTab.names[Tabs.zIndex]} · part ${ordinal} of ${zIndexParts.inTheBook}`;
   return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>
     <PartSection>
       <PartBody>

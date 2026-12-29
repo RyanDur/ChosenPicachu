@@ -1,56 +1,56 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
-import {DemoTopics} from './demoTopics';
+import {Tabs} from './tabs';
 
-const course = Object.values(DemoTopics);
+const course = Object.values(Tabs);
 
-const address = (topic: DemoTopics): string => `${Paths.demos}${topic}/`;
+const address = (tab: Tabs): string => `${Paths.demos}${tab}/`;
 
-const isAddressOf = (pathname: string, topic: DemoTopics): boolean => pathname === address(topic);
+const isAddressOf = (pathname: string, tab: Tabs): boolean => pathname === address(tab);
 
-const addressedAt = (pathname: string): Maybe<DemoTopics> =>
-  maybe(course.find(topic => isAddressOf(pathname, topic)));
+const addressedAt = (pathname: string): Maybe<Tabs> =>
+  maybe(course.find(tab => isAddressOf(pathname, tab)));
 
-const currentAt = (pathname: string, topic: DemoTopics): 'page' | 'true' => isAddressOf(pathname, topic) ? 'page' : 'true';
+const currentAt = (pathname: string, tab: Tabs): 'page' | 'true' => isAddressOf(pathname, tab) ? 'page' : 'true';
 
-const names: Record<DemoTopics, string> = {
-  [DemoTopics.accordions]: 'Accordions',
-  [DemoTopics.zIndex]: 'Z-index',
-  [DemoTopics.dragAndDrop]: 'Drag sort',
-  [DemoTopics.charts]: 'Charts',
-  [DemoTopics.tables]: 'Tables'
+const names: Record<Tabs, string> = {
+  [Tabs.accordions]: 'Accordions',
+  [Tabs.zIndex]: 'Z-index',
+  [Tabs.dragAndDrop]: 'Drag sort',
+  [Tabs.charts]: 'Charts',
+  [Tabs.tables]: 'Tables'
 };
 
-const points: Record<DemoTopics, string> = {
-  [DemoTopics.accordions]: 'HTML first, then CSS, and script only when needed',
-  [DemoTopics.zIndex]: 'a bigger number isn’t the fix; the stacking context decides',
-  [DemoTopics.dragAndDrop]: 'the browser’s own drag, and script for what it lacks',
-  [DemoTopics.charts]: 'a chart is arithmetic over data the page already holds',
-  [DemoTopics.tables]: 'the arrangement is the state, and the data never moves'
+const points: Record<Tabs, string> = {
+  [Tabs.accordions]: 'HTML first, then CSS, and script only when needed',
+  [Tabs.zIndex]: 'a bigger number isn’t the fix; the stacking context decides',
+  [Tabs.dragAndDrop]: 'the browser’s own drag, and script for what it lacks',
+  [Tabs.charts]: 'a chart is arithmetic over data the page already holds',
+  [Tabs.tables]: 'the arrangement is the state, and the data never moves'
 };
 
-const previous = (topic: DemoTopics): Maybe<DemoTopics> => maybe(course[course.indexOf(topic) - 1]);
+const previous = (tab: Tabs): Maybe<Tabs> => maybe(course[course.indexOf(tab) - 1]);
 
-const next = (topic: DemoTopics): Maybe<DemoTopics> => maybe(course[course.indexOf(topic) + 1]);
+const next = (tab: Tabs): Maybe<Tabs> => maybe(course[course.indexOf(tab) + 1]);
 
-const formerTabs: ReadonlyMap<string, DemoTopics> = new Map([['dragAndDrop', DemoTopics.dragAndDrop]]);
+const formerTabs: ReadonlyMap<string, Tabs> = new Map([['dragAndDrop', Tabs.dragAndDrop]]);
 
-const topicAt = (segment: string): Maybe<DemoTopics> =>
-  maybe(course.find(topic => topic === segment));
+const named = (segment: string): Maybe<Tabs> =>
+  maybe(course.find(tab => tab === segment));
 
-const topicOf = (tab = ''): DemoTopics =>
-  maybe(formerTabs.get(tab)).either(former => former, () => topicAt(tab).orElse(DemoTopics.accordions));
+const fromSaved = (tab = ''): Tabs =>
+  maybe(formerTabs.get(tab)).either(former => former, () => named(tab).orElse(Tabs.accordions));
 
 type DemoTab = {
-  address: (topic: DemoTopics) => string;
-  next: (topic: DemoTopics) => Maybe<DemoTopics>;
-  previous: (topic: DemoTopics) => Maybe<DemoTopics>;
-  addressedAt: (pathname: string) => Maybe<DemoTopics>;
-  currentAt: (pathname: string, topic: DemoTopics) => 'page' | 'true';
-  names: Record<DemoTopics, string>;
-  points: Record<DemoTopics, string>;
-  topicAt: (segment: string) => Maybe<DemoTopics>;
-  topicOf: (tab?: string) => DemoTopics;
+  address: (tab: Tabs) => string;
+  next: (tab: Tabs) => Maybe<Tabs>;
+  previous: (tab: Tabs) => Maybe<Tabs>;
+  addressedAt: (pathname: string) => Maybe<Tabs>;
+  currentAt: (pathname: string, tab: Tabs) => 'page' | 'true';
+  names: Record<Tabs, string>;
+  points: Record<Tabs, string>;
+  named: (segment: string) => Maybe<Tabs>;
+  fromSaved: (tab?: string) => Tabs;
 };
 
-export const demoTab: DemoTab = {address, addressedAt, currentAt, names, next, points, previous, topicAt, topicOf};
+export const demoTab: DemoTab = {address, addressedAt, currentAt, names, next, points, previous, named, fromSaved};

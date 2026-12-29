@@ -4,7 +4,7 @@ import {PartBody} from '@pages/Demos/PartBody';
 import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
-import {DemoTopics, demoTab} from '@pages/Demos';
+import {Tabs, demoTab} from '@pages/Demos';
 import {ArrangedColumnsTableBuild} from '../ArrangedColumnsTableBuild';
 import {ArrangedRowsTableBuild} from '../ArrangedRowsTableBuild';
 import {OrderedRowsTableBuild} from '../OrderedRowsTableBuild';
@@ -128,7 +128,7 @@ export const TutorialPage: FC = () =>
     const Opening = openings[tutorial];
     const Table = tables[tutorial];
     const ordinal = tableTutorials.ordinalOf(tutorial);
-    const place = `${demoTab.names[DemoTopics.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
+    const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
     const part = {
       heading: tableTutorials.nameOf(tutorial),
       headingId: `${tutorial}-heading`,

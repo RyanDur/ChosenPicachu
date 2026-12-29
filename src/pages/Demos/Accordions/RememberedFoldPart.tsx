@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
@@ -87,7 +87,7 @@ export const RememberedFoldPart: FC = () => {
             A <MdnLink path="Web/HTML/Element/input/checkbox">checkbox</MdnLink> remembers: it is either
             checked or not, and pressing it switches between the two. So each fold is a list item
             holding three things, in this order: the checkbox, its label, and the text. An id is
-            an <TabLink to={DemoTopics.accordions} heading={tabHeadings.exhibitSource}>attribute</TabLink> whose
+            an <TabLink to={Tabs.accordions} heading={tabHeadings.exhibitSource}>attribute</TabLink> whose
             value is one no other element on the page shares. The
             label’s <MdnLink path="Web/HTML/Attributes/for">for</MdnLink> attribute names the checkbox’s
             id. That link makes a press anywhere on the label press the checkbox. Each id includes
@@ -97,7 +97,7 @@ export const RememberedFoldPart: FC = () => {
             not. Radios that share a name form a group, and checking one unchecks the others. So each
             fold is a list item holding three things, in this order: the radio, its label, and the
             text. An id is
-            an <TabLink to={DemoTopics.accordions} heading={tabHeadings.exhibitSource}>attribute</TabLink> whose
+            an <TabLink to={Tabs.accordions} heading={tabHeadings.exhibitSource}>attribute</TabLink> whose
             value is one no other element on the page shares. The
             label’s <MdnLink path="Web/HTML/Attributes/for">for</MdnLink> attribute names the radio’s id. That link
             makes a press anywhere on the label press the radio. Each id includes the fold’s place in the list, so no

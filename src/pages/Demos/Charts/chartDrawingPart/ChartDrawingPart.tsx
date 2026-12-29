@@ -25,7 +25,7 @@ import {drawnCharts} from './drawnCharts';
 import {ChartDrawingsContext} from './chartDrawingsContext';
 import {useControls} from '@pages/Demos/useControls';
 import {TabLink} from '@pages/Demos/TabLink';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import '../../Tutorials.css';
@@ -269,8 +269,8 @@ export const ChartDrawingPart: FC = () => {
         drawings, <code className="monospaced">{'<svg>'}</code>, and the arithmetic that turns a number into a place
         on the page is short. This tab draws five charts that way, with no charting library.</p>
       <p className="paragraph">This tab assumes what three earlier tabs teach.
-        The <TabLink to={DemoTopics.accordions}>accordions tab</TabLink> defines a class.
-        The <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink> explains a popover, a component and its state.
+        The <TabLink to={Tabs.accordions}>accordions tab</TabLink> defines a class.
+        The <TabLink to={Tabs.zIndex}>z-index tab</TabLink> explains a popover, a component and its state.
         The <DemoLink
         to={keyboardReorderAddress}>drag sort tab</DemoLink> moves an item by its grip and by the arrow keys.</p>
       <p className="paragraph">A charting library is a good start when a design asks for a lot: many kinds of chart,

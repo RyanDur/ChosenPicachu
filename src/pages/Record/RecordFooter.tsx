@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {Paths} from '@navigation';
-import {DemoTopics, demoTab} from '@pages/Demos';
+import {Tabs, demoTab} from '@pages/Demos';
 import {CarriedLink} from '@navigation/carriedLink';
 
 export const RecordFooter: FC<PropsWithChildren> = ({children}) =>
@@ -15,7 +15,7 @@ export const RecordFooter: FC<PropsWithChildren> = ({children}) =>
     <p className="sub-title">
       <CarriedLink className="signpost" to={Paths.demos}>The Demos</CarriedLink> run from simple to
       expert, <CarriedLink className="signpost"
-        to={demoTab.address(DemoTopics.accordions)}>the accordions</CarriedLink> first.
+        to={demoTab.address(Tabs.accordions)}>the accordions</CarriedLink> first.
       A reader new to HTML, CSS and JavaScript starts there; a reader who came with a bug goes to its tab. Every tab
       opens by saying what the thing is, the bug most of us have met with it, and the page’s view, before anything is
       built. The first tabs compare the trick used before the platform could do the job with what it does now; the later

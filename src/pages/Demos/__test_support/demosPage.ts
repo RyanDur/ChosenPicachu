@@ -1,12 +1,12 @@
 import userEvent from '@testing-library/user-event';
 import {is, maybe, not} from '@ryandur/sand';
 import {isInaccessible, screen, within} from '@testing-library/react';
-import {DemoTopics} from '@pages/Demos/demoTopics';
+import {Tabs} from '@pages/Demos/tabs';
 import {demoTab} from '@pages/Demos/demoTab';
 
 const untilTheTabMounts = {timeout: 5000};
 
-const tabAddresses = Object.values(DemoTopics).map(demoTab.address);
+const tabAddresses = Object.values(Tabs).map(demoTab.address);
 
 const hrefOf = (link: HTMLElement): string => maybe(link.getAttribute('href')).orElse('');
 

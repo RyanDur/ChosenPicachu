@@ -4,7 +4,7 @@ import {Maybe} from '@ryandur/sand';
 import {Header, PageError} from '@page';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {DemosPage} from './DemosPage';
-import {ShownTopicContext} from './shownTopicContext';
+import {ShownTabContext} from './shownTabContext';
 import {LiveMarket} from './LiveMarket';
 import {Demo, demoPages} from './demoPages';
 import {RetiredAddressRedirect} from './RetiredAddressRedirect';
@@ -21,13 +21,13 @@ const addressed = (demo: Maybe<Demo>): AddressedDemo => ({
 
 const useAddressedDemo = (): AddressedDemo => addressed(demoPages.shownAt(useLocation().pathname));
 
-const DemoHeader: FC = () => useAddressedDemo().whenShown(({topic, pageName, listed}) =>
-  <Header pageName={pageName} heading={demoPages.headingOf(topic)} listed={listed}/>);
+const DemoHeader: FC = () => useAddressedDemo().whenShown(({tab, pageName, listed}) =>
+  <Header pageName={pageName} heading={demoPages.headingOf(tab)} listed={listed}/>);
 
 export const ErrorBoundary: FC = () => <><DemoHeader/><main className="app-main field in-view"><PageError/></main></>;
 
 export const Room: FC = () => useAddressedDemo().shownOr(
-  ({topic}) => <><RetiredAddressRedirect/><DemoHeader/><main className="app-main field in-view"><LiveMarket>
-    <ShownTopicContext value={topic}><DemosPage><Outlet/></DemosPage></ShownTopicContext>
+  ({tab}) => <><RetiredAddressRedirect/><DemoHeader/><main className="app-main field in-view"><LiveMarket>
+    <ShownTabContext value={tab}><DemosPage><Outlet/></DemosPage></ShownTabContext>
   </LiveMarket></main></>,
   () => <><RetiredAddressRedirect/><NoSuchRoom/></>);

@@ -1,6 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {dragSortPartListings} from './dragSortPartListings';
-import {DemoTopics} from '@pages/Demos/demoTopics';
+import {Tabs} from '@pages/Demos/tabs';
 import {demoTab} from '@pages/Demos/demoTab';
 import {Neighbor, NeighborOrEnd, PossibleNeighbor} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
@@ -16,7 +16,7 @@ export type DragSortPart = {
   readonly address: string;
 };
 
-const tabAddress = demoTab.address(DemoTopics.dragAndDrop);
+const tabAddress = demoTab.address(Tabs.dragAndDrop);
 
 const draggableItemPart: DragSortPart = {
   group: 'What the browser already does',
@@ -92,12 +92,12 @@ const neighborOf = (part: DragSortPart, step: number): Maybe<Neighbor> =>
       ({type: 'part', title: `${ordinalOf(neighbor)}. ${neighbor.name}`, address: neighbor.address}));
 
 const previousOf = (part: DragSortPart): PossibleNeighbor =>
-  bookEnds.behind(DemoTopics.dragAndDrop, neighborOf(part, -1));
+  bookEnds.behind(Tabs.dragAndDrop, neighborOf(part, -1));
 
-const nextOf = (part: DragSortPart): NeighborOrEnd => bookEnds.onward(DemoTopics.dragAndDrop, neighborOf(part, 1));
+const nextOf = (part: DragSortPart): NeighborOrEnd => bookEnds.onward(Tabs.dragAndDrop, neighborOf(part, 1));
 
 const placeOf = (part: DragSortPart): string =>
-  `${demoTab.names[DemoTopics.dragAndDrop]} · part ${ordinalOf(part)} of ${all.length}`;
+  `${demoTab.names[Tabs.dragAndDrop]} · part ${ordinalOf(part)} of ${all.length}`;
 
 const shownAt = (pathname: string): Maybe<DragSortPage> =>
   maybe(Object.keys(pages).filter(isPage).find(page => pages[page].address === pathname));

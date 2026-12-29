@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {DemoTopics} from '@pages/Demos';
+import {Tabs} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {BannerPlacementExhibit} from './BannerPlacementExhibit';
 import {BannerButton} from './BannerButton';
@@ -46,7 +46,7 @@ export const PopoverFeaturesPart: FC = () => <>
   </p>
   <p className="paragraph pretty-wrapped">
     The user’s words left open where on the window the note sits, how it arrives, and how several stand at once.
-    The <TabLink to={DemoTopics.accordions}>dials</TabLink> on the steps below are those answers: each is a control
+    The <TabLink to={Tabs.accordions}>dials</TabLink> on the steps below are those answers: each is a control
     that sets how the banner behaves, and the cards settle them one at a time.
   </p>
   <p className="paragraph pretty-wrapped">The confirmation is two lines a reader can check against the page.</p>
