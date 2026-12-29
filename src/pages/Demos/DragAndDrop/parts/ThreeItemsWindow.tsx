@@ -31,7 +31,7 @@ export const ThreeItemsWindow: FC = () => {
   return <figure className="little-window outlined-card">
     <figcaption className="little-bar captioned-bar">
       The window · {whatTheListDoes[behavior].instruction}</figcaption>
-    <section className="little-view items-above-events">
+    <section className="little-view filled-by-its-items">
       <ol className="three-items" onDragLeave={event => {
         const {currentTarget, relatedTarget} = event;
         if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) {
@@ -81,7 +81,7 @@ export const ThreeItemsWindow: FC = () => {
         })}
       </ol>
       <p className="events-sent paragraph"><span className="caption uppercase">Events the browser sent</span> <span
-        className="events-told monospaced">{eventsSent.toldOf(sent)}</span></p>
+        className="monospaced">{eventsSent.toldOf(sent)}</span></p>
     </section>
   </figure>;
 };

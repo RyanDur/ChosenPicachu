@@ -154,7 +154,7 @@ test.describe('on a desk with every chart', () => {
   test('a press in the middle of the price line drawing opens the first part, building that chart', async ({page}) => {
     await page.goto(theDesk);
 
-    await chartsPage(page).pressTheMiddleOfTheDrawing('Price line', 'a mouse');
+    await chartsPage(page).clickTheMiddleOfTheDrawing('Price line');
 
     await expect(page).toHaveURL(theFirstPartBuilding('price'));
   });
@@ -162,7 +162,7 @@ test.describe('on a desk with every chart', () => {
   test('a press in the middle of the candles drawing opens the first part, building that chart', async ({page}) => {
     await page.goto(theDesk);
 
-    await chartsPage(page).pressTheMiddleOfTheDrawing('Candles', 'a mouse');
+    await chartsPage(page).clickTheMiddleOfTheDrawing('Candles');
 
     await expect(page).toHaveURL(theFirstPartBuilding('candles'));
   });
@@ -170,15 +170,16 @@ test.describe('on a desk with every chart', () => {
   test('a press in the middle of the pressure drawing opens the first part, building that chart', async ({page}) => {
     await page.goto(theDesk);
 
-    await chartsPage(page).pressTheMiddleOfTheDrawing('Pressure', 'a mouse');
+    await chartsPage(page).clickTheMiddleOfTheDrawing('Pressure');
 
     await expect(page).toHaveURL(theFirstPartBuilding('pressure'));
   });
 
   test('a press in the middle of the pie drawing opens the first part, building that chart', {tag: ['@iPhone', '@desktop']}, async ({page, hasTouch}) => {
+    const charts = chartsPage(page);
     await page.goto(theDesk);
 
-    await chartsPage(page).pressTheMiddleOfTheDrawing('Pie', hasTouch ? 'a finger' : 'a mouse');
+    await (hasTouch ? charts.tapTheMiddleOfTheDrawing('Pie') : charts.clickTheMiddleOfTheDrawing('Pie'));
 
     await expect(page).toHaveURL(theFirstPartBuilding('pie'));
   });
