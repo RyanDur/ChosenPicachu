@@ -4,7 +4,7 @@ import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Re
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../threeItemsKept';
-import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
+import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {ReorderTiming, reorderTimingChoices, useReorderTiming} from '../reorderTiming';
 import {Told} from '../told';
 import {ReorderAnimation, reorderAnimationSetting} from './reorderAnimationSetting';

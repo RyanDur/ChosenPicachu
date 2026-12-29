@@ -4,7 +4,7 @@ import {Line, lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ResultLine} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext, useThreeItems} from '../threeItemsKept';
-import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
+import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../../dragSortBook';
 import {threeItems} from '../threeItems';

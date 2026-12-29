@@ -5,7 +5,7 @@ import {not, nothing} from '@ryandur/sand';
 import {eventsSent} from './eventsSent';
 import {threeItems} from './threeItems';
 import {useThreeItems} from './threeItemsKept';
-import {useThreeItemsBehavior, whatTheListDoes} from './ThreeItemsBehavior';
+import {useThreeItemsBehavior, whatTheListDoes} from './threeItemsBehavior';
 import {itemSlide} from '../itemSlide';
 import {atTheDrop} from './atTheDrop';
 import '@pages/Demos/LittleWindow.css';

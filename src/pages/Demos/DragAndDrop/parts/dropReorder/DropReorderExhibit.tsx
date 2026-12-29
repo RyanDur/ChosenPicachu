@@ -8,7 +8,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../../dragSortBook';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../threeItemsKept';
-import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
+import {ThreeItemsBehavior} from '../threeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {Told} from '../told';
 import {KeyboardNote} from '../KeyboardNote';

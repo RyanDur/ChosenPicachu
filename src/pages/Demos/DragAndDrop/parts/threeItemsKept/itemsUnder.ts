@@ -1,6 +1,6 @@
 import {actions} from '@components/store';
 import {Happened, ThreeItems, threeItems} from '../threeItems';
-import {ThreeItemsBehavior, whatTheListDoes} from '../ThreeItemsBehavior';
+import {ThreeItemsBehavior, whatTheListDoes} from '../threeItemsBehavior';
 
 export type ItemsUnder = {readonly under: ThreeItemsBehavior; readonly items: ThreeItems};
 
