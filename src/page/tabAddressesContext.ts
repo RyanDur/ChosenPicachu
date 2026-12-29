@@ -7,7 +7,7 @@ export type TabAddresses = {
 };
 
 const noProvider = (): never => {
-  throw new Error('ToSavedTab needs a TabAddressesContext.Provider');
+  throw new Error('SavedTabRedirect needs a TabAddressesContext.Provider');
 };
 
 export const TabAddressesContext = createContext<TabAddresses>({of: noProvider, ofPlace: noProvider});

@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {StartedAgainOnceHydrated} from '@navigation/searchParams/__test_support/StartedAgainOnceHydrated';
+import {HydratedReset} from '@navigation/searchParams/__test_support/HydratedReset';
 import {ShownWorld, shownWorld} from '../__test_support';
 
 describe('a link saved with an old name', () => {
@@ -31,7 +31,7 @@ describe('a link saved with an old name', () => {
   });
 
   it('is renamed before a page drops one of its choices, so the choice stays dropped', async () => {
-    render(<TestApp at="/demos/?buckets=5"><StartedAgainOnceHydrated/></TestApp>);
+    render(<TestApp at="/demos/?buckets=5"><HydratedReset/></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
   });

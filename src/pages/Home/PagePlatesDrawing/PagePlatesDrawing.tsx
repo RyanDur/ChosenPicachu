@@ -1,6 +1,6 @@
 import {FC, Fragment, useId} from 'react';
-import {EventWord, MarkupLines, motions, Region, SheetRegion, Spot, drawnPage, TurnHead} from './plates';
-import './PagePulledApart.css';
+import {EventWord, MarkupLines, motions, Region, SheetRegion, Spot, drawnPage, TurnHead} from '../plates';
+import './PagePlatesDrawing.css';
 
 type Point = {readonly x: number; readonly y: number};
 
@@ -70,9 +70,9 @@ const languages = [
   {word: 'structure', elevation: elevations.structure}
 ];
 
-export const PagePulledApart: FC = () => {
+export const PagePlatesDrawing: FC = () => {
   const turnHead = useId();
-  return <figure className="page-pulled-apart">
+  return <figure className="page-plates-drawing">
     <svg className="drawing center" viewBox={`${35 * unitsPerStep} 0 ${215 * unitsPerStep} ${258 * unitsPerStep}`}
       width={215 * unitsPerStep}
       height={258 * unitsPerStep} aria-hidden="true">

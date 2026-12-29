@@ -1,5 +1,5 @@
 import {TestApp} from '@__test_support/TestApp';
-import {GalleryProviders} from '@pages/Gallery/Providers';
+import {GalleryProviders} from '@pages/Gallery/GalleryProviders';
 import {anyRequestFailsToConnect} from '@__test_support/server';
 import {environment} from '@transport';
 import {render, waitFor} from '@testing-library/react';

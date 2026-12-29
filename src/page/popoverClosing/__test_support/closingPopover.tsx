@@ -23,7 +23,7 @@ const Popover: FC<Opening> = ({name, closes, refusesToOpen = false, holds}) => {
   </>;
 };
 
-const PopoverWhoseElementGoes: FC = () => {
+const RemovableElementPopover: FC = () => {
   const [closings, closed] = useReducer(counted, 0);
   const [elementIsThere, takesTheElementOut] = useState(true);
   const closing = usePopoverClosing({leavesBehind: closed});
@@ -44,7 +44,7 @@ export const ClosingPopovers: FC = () => {
     {isThere && <Popover name="popover taken out"/>}
     <Popover name="popover kept" holds={<Popover name="popover inside"/>}/>
     <Popover name="popover refused" closes={refusedClosed} refusesToOpen/>
-    <PopoverWhoseElementGoes/>
+    <RemovableElementPopover/>
     <button type="button" onClick={() => takesOut(false)}>Take the popover out</button>
     <output aria-label="closings of the popover refused">{refusedClosings}</output>
   </>;

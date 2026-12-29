@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Paths} from '@navigation';
-import {GalleryProviders} from '@pages/Gallery/Providers';
+import {GalleryProviders} from '@pages/Gallery/GalleryProviders';
 import {GalleryAside} from '@pages/Gallery/Settings';
 import {GalleryNav} from '@pages/Gallery/Nav';
 import {ArtGalleryPage} from './ArtGalleryPage';

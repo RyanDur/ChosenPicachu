@@ -4,7 +4,7 @@ import {useHydration} from '@components';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {numberParam} from '../numberParam';
 
-export const StartedAgainOnceHydrated: FC = () => {
+export const HydratedReset: FC = () => {
   const {without} = useDecodedSearchParams({'demos-buckets': numberParam});
   const hydrated = useHydration();
   const [startedAgain, startAgain] = useState(false);

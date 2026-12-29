@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Paths} from '@navigation';
 import {PageError} from '@page';
-import {GalleryProviders} from './Providers';
+import {GalleryProviders} from './GalleryProviders';
 import {GalleryHeader} from './GalleryHeader';
 import {MuseumsAvailabilityProvider} from './museums/availability';
 

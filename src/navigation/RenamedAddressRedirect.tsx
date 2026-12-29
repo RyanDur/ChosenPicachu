@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {useRenamedAddress, useRenamedNames} from '@navigation/searchParams';
 
-export const RenamingAsWritten: FC = () => {
+export const RenamedAddressRedirect: FC = () => {
   useRenamedAddress(useRenamedNames());
   return null;
 };
