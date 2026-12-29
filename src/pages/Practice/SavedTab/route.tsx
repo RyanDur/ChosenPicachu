@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {TabAddressesContext, SavedTabRedirect} from '@page';
+import {TabAddressesContext, SavedTabRedirect} from '@page/SavedTabRedirect';
 import {practiceAddress} from '@pages/Practice';
 
 const addresses = {
