@@ -1,6 +1,56 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chartsPage, hydration, siteFrame} from './__test_support';
+import {chartsPage, clipboard, hydration, pillSwitch, siteFrame} from './__test_support';
+
+test('a reader builds a desk of charts, copies its link, and whoever opens the link finds the same desk', {tag: ['@iPhone', '@desktop', '@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
+  const charts = chartsPage(page);
+  await clipboard.takesWhatThePageCopies(context);
+  await page.goto('demos/charts/the-workspace/');
+  await siteFrame(page).hydrated();
+  await expect(charts.verdict).toHaveText('1 chart on the desk: Price line.');
+
+  await test.step('adds two charts from the + menu, each to the front of the desk', async () => {
+    await expect(charts.chartToAdd('Pie')).toBeHidden();
+    await charts.adder.click();
+    await charts.chartToAdd('Pie').click();
+    await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
+
+    await charts.adder.click();
+    await charts.chartToAdd('Candles').click();
+
+    await expect(charts.verdict).toHaveText('3 charts on the desk: Candles, Pie, Price line.');
+  });
+
+  await test.step('chooses the week for the price line', async () => {
+    await expect(charts.period('week')).toBeHidden();
+    await charts.periodToggle.click();
+    await charts.period('week').click();
+
+    await expect(charts.periodShown('price', 'week')).toBeVisible();
+    await expect(charts.period('week')).toBeHidden();
+  });
+
+  await test.step('opens how the candles are drawn, and comes back to the desk', async () => {
+    await charts.doorway('Candles').click();
+    await expect(page).toHaveURL(/demos\/charts\/\?demos-charts=candles,pie,price:week&demos-builds=candles$/);
+    expect(await pillSwitch(page, 'The chart this tutorial builds').chosen()).toBe('candles');
+
+    await page.goBack();
+
+    await expect(charts.verdict).toHaveText('3 charts on the desk: Candles, Pie, Price line.');
+  });
+
+  await test.step('copies the link, which opens the same desk on the same period', async () => {
+    await charts.copyLink.click();
+    await expect(charts.copyOutcome('link copied')).toBeVisible();
+    const opened = await context.newPage();
+    await opened.goto(await clipboard.pasted(context));
+    await siteFrame(opened).hydrated();
+
+    await expect(chartsPage(opened).verdict).toHaveText('3 charts on the desk: Candles, Pie, Price line.');
+    await expect(chartsPage(opened).periodShown('price', 'week')).toBeVisible();
+  });
+});
 
 test('a reader tries the messy desk, reads what was left out, and goes back to their own desk', async ({page}) => {
   await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
@@ -12,19 +62,6 @@ test('a reader tries the messy desk, reads what was left out, and goes back to t
   await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Pie, Candles.');
   await expect(chartsPage(page).leftOut).toHaveText(/^What the page left out: “bogus” isn’t a chart\. /);
   await expect(chartsPage(page).periodShown('candle', 'day')).toBeVisible();
-
-  await page.goBack();
-
-  await expect(page).toHaveURL(/the-workspace\/\?demos-charts=candles,price$/);
-  await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Candles, Price line.');
-});
-
-test('a reader adds a chart, presses Back, and finds the desk as it was', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
-  await siteFrame(page).hydrated();
-  await chartsPage(page).adder.click();
-  await chartsPage(page).chartToAdd('Pie').click();
-  await expect(chartsPage(page).verdict).toHaveText('3 charts on the desk: Pie, Candles, Price line.');
 
   await page.goBack();
 
@@ -85,24 +122,4 @@ test('a reader opens a desk saved with the old name for its charts, and its link
 
   await expect(page).toHaveURL(/the-workspace\/\?demos-charts=candles,price$/);
   await expect(chartsPage(page).linkToThisDesk).toHaveText(page.url());
-});
-
-test('a reader copies the link to their desk, and whoever opens it finds the same desk', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
-  let copied = '';
-  await page.exposeFunction('copiedTo', (text: string) => {
-    copied = text;
-  });
-  await page.addInitScript(() => Object.defineProperty(navigator.clipboard, 'writeText', {
-    value: (text: string) => Reflect.apply(Reflect.get(globalThis, 'copiedTo'), globalThis, [text])
-  }));
-  await page.goto('demos/charts/the-workspace/?demos-charts=pie,candles');
-  await siteFrame(page).hydrated();
-
-  await chartsPage(page).copyLink.click();
-  await expect(chartsPage(page).copyOutcome('link copied')).toBeVisible();
-  const opened = await context.newPage();
-  await opened.goto(copied);
-  await siteFrame(opened).hydrated();
-
-  await expect(chartsPage(opened).verdict).toHaveText('2 charts on the desk: Pie, Candles.');
 });

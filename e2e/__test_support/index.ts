@@ -3,6 +3,7 @@ export {addressTrail} from './addressTrail';
 export {wholeOnTop} from './wholeOnTop';
 export {topLayerExhibit} from './topLayerExhibit';
 export {chartsPage} from './charts';
+export {clipboard} from './clipboard';
 export {practicePage} from './practicePage';
 export {recordPage} from './recordPage';
 export {galleryPage} from './gallery';
