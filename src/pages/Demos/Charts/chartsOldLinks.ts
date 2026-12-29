@@ -1,8 +1,7 @@
 import {Path} from 'react-router';
 import {Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {ChartKind} from '../readerSettings';
-import {retiredChoices} from '../retiredChoices';
-import type {OldLinks} from '../oldLinks';
+import {retiredChoices, type OldLinks} from '../oldLinks';
 import {chartKinds} from './chartKinds';
 import {chartsBook} from './chartsBook';
 import {firstPart} from './firstPart';

@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {retiredChoices} from '../retiredChoices';
+import {retiredChoices} from '../oldLinks';
 import {tabOldLinks} from '../tabOldLinks';
 
 export const allRetiredChoices = tabOldLinks.reduce(
