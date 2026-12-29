@@ -1,6 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {Paths} from '@navigation';
 import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
@@ -162,6 +163,22 @@ describe('the fold motion on a part’s page', () => {
     expect(accordionsTab.option(motions, 'Reveal')).toBeChecked();
   });
 
+  test('should have its name written once in its row', async () => {
+    render(<TestApp at={demosAt(measuredHeight)}/>);
+
+    const row = await accordionsTab.choiceRow('fold motion');
+
+    expect(accordionsTab.timesNamed(row, 'fold motion')).toBe(1);
+  });
+
+  test('should hold its pills before its reading, so a screen reader meets the choice first', async () => {
+    render(<TestApp at={demosAt(measuredHeight)}/>);
+
+    const row = await accordionsTab.choiceRow('fold motion');
+
+    expect(outOfReadingOrder([accordionsTab.choiceIn(row, 'fold motion'), accordionsTab.readingIn(row)])).toEqual([]);
+  });
+
   test('should write the motion chosen into the address', async () => {
     render(<TestApp at={demosAt(measuredHeight)}/>);
     const motions = await accordionsTab.choice('fold motion');
@@ -171,6 +188,18 @@ describe('the fold motion on a part’s page', () => {
     expect(demoPage.urlSearch()).toHaveTextContent(/[?&]demos-fold-motion=drawer(&|$)/);
     expect(accordionsTab.option(motions, 'Drawer')).toBeChecked();
   });
+
+  test('should keep the fold type chosen before it, in the address and on the link to the next part', async () => {
+    render(<TestApp at={demosAt(measuredHeight)}/>);
+
+    await accordionsTab.choose('fold type', 'Inclusive');
+    await accordionsTab.choose('fold motion', 'Drawer');
+
+    expect(demoPage.urlSearch()).toHaveTextContent('?demos-fold-type=inclusive&demos-fold-motion=drawer');
+    expect(await pageFoot.leadsOn()).toContainEqual(
+      ['Next: 5. What the platform gives now', demosAt('accordions/what-the-platform-gives-now', '?demos-fold-type=inclusive&demos-fold-motion=drawer')]);
+  });
+
   test('should read Reveal as the fold motion once it is chosen over static', async () => {
     render(<TestApp at={demosAt(measuredHeight, '?demos-fold-motion=static')}/>);
 

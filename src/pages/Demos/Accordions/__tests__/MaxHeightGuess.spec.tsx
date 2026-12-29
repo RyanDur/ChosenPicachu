@@ -16,6 +16,15 @@ describe('the max-height guess, on its own page', () => {
     expect(await accordionsTab.place()).toHaveTextContent('Accordions · part 3 of 6');
   });
 
+  test('should offer no fold dial, since it has no fold for one to change', async () => {
+    render(<TestApp at={demosAt(guess)}/>);
+
+    await explanation.part(title);
+
+    expect(accordionsTab.choiceOffered('fold type')).not.toBeInTheDocument();
+    expect(accordionsTab.choiceOffered('fold motion')).not.toBeInTheDocument();
+  });
+
   test('should draw one guess against two folds', async () => {
     render(<TestApp at={demosAt(guess)}/>);
 
