@@ -3,7 +3,7 @@ import {has} from '@ryandur/sand';
 import {MoveSlider} from './MoveSlider';
 import {useChessGame} from '../../game';
 import {DrawOffer} from '../DrawOffer';
-import {GameMenu} from '../../gameMenu';
+import {GameMenu} from '../../gameMenu/GameMenu';
 import {gameSetUp} from '../../gameSetUp';
 import {MenuChoiceProvider} from '../../gameMenu/menuChoice';
 import {MoveList} from './MoveList';
