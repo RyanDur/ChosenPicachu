@@ -23,7 +23,7 @@
 
 .chart-stage:has(> .y-labels) {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: minmax(var(--base-x-8), auto) 1fr;
   column-gap: var(--base);
 
   > * {
@@ -33,7 +33,6 @@
 
   > .y-labels {
     grid-column: 1;
-    min-width: var(--base-x-8);
   }
 
   > .y-labels ~ :has(~ .x-labels),
@@ -73,7 +72,7 @@
 }
 
 @container chart-list (width < 18rem) {
-  .chart-stage:has(> .y-labels) > .y-labels {
-    min-width: min-content;
+  .chart-stage:has(> .y-labels) {
+    grid-template-columns: minmax(min-content, auto) 1fr;
   }
 }
