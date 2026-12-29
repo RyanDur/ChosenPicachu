@@ -1,9 +1,9 @@
 import {FC, useContext} from 'react';
 import {classes} from '@components';
-import {Bar} from '../Bar';
-import {shapes} from '../shapes';
-import {sideOf} from '../sides';
-import {ShapedCandles} from './shapedCandles';
+import {Bar} from '../../Bar';
+import {shapes} from '../../shapes';
+import {sideOf} from '../../sides';
+import {ShapedCandles} from '../shapedCandles';
 import './Candlesticks.css';
 
 export const Candlesticks: FC = () => {

@@ -1,12 +1,12 @@
 import {FC, PropsWithChildren} from 'react';
-import {ConnectionChoice, useFeed} from '../tradeSocketPart';
-import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../chartDrawingPart';
+import {ConnectionChoice, useFeed} from '../../tradeSocketPart';
+import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../../chartDrawingPart';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {ResultLine, ResultNote} from '@pages/Demos/Exhibit';
-import {chartsBook} from '../chartsBook';
-import {useChosenChart} from './useChosenChart';
+import {chartsBook} from '../../chartsBook';
+import {useChosenChart} from '../useChosenChart';
 import {theBuckets} from './theBuckets';
-import {BucketsListing} from './BucketsListing';
+import {BucketsListing} from '../BucketsListing';
 
 const drawingPart = chartsBook.drawTheChart;
 const pastPart = chartsBook.joinThePast;

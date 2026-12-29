@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {Candlesticks, ShapedCandles} from '../Candles';
+import {ShapedCandles} from '../Candles';
+import {Candlesticks} from '../Candles/Candlesticks';
 import {handDrawnCandles} from './handDrawnCandles';
 import {useChartDrawings} from './useChartDrawings';
 import '../../LittleWindow.css';
