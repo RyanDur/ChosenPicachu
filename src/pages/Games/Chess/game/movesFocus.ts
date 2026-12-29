@@ -5,7 +5,7 @@ export type MovesFocus = KeyedFocus<number>;
 
 type MovesFocusChange =
   | {readonly type: 'sent'; readonly at: number}
-  | {readonly type: 'focusCameIn'};
+  | {readonly type: 'cameIn'};
 
 const initial: MovesFocus = {timesTo: {}};
 
@@ -13,12 +13,12 @@ const on = (focus: MovesFocus, at: number): FocusOnAnItem => keyedFocus.on(focus
 
 const reduce = reducers.from<MovesFocus, MovesFocusChange>({
   sent: (focus, {at}): MovesFocus => keyedFocus.sentTo(focus, at),
-  focusCameIn: (focus): MovesFocus => keyedFocus.cameIn(focus)
+  cameIn: (focus): MovesFocus => keyedFocus.cameIn(focus)
 });
 
 const change = actions.creatorsOf<MovesFocusChange>();
 
 const sent = change('sent');
-const focusCameIn = change('focusCameIn');
+const cameIn = change('cameIn');
 
-export const movesFocus = {initial, reduce, on, sent, focusCameIn};
+export const movesFocus = {initial, reduce, on, sent, cameIn};

@@ -112,7 +112,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
     listOfMoves: {
       on: (at: number) => movesFocus.on(list, at),
       sends: (at: number) => dispatchList(movesFocus.sent({at})),
-      focusCameIn: () => dispatchList(movesFocus.focusCameIn())
+      cameIn: () => dispatchList(movesFocus.cameIn())
     },
     focusOnTheBoard: {
       on: (square: Square) => boardFocus.on(focus, square),

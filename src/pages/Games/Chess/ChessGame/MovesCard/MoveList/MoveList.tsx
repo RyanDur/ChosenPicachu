@@ -54,7 +54,7 @@ export const MoveList: FC = () => {
     }
   });
   return <section ref={list} className="move-list club-outlined focus-ringed" aria-label="Moves so far"
-    tabIndex={has(moves) ? undefined : 0} onFocus={listOfMoves.focusCameIn}>
+    tabIndex={has(moves) ? undefined : 0} onFocus={listOfMoves.cameIn}>
     <table className="moves-written paragraph">
       <thead>
         <tr>
