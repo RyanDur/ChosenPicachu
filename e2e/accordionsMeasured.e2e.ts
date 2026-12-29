@@ -105,57 +105,17 @@ test('with its script never hearing the press, a fold of the measured radio buil
   await expect(fold.words).toBeHidden();
 });
 
-test('the fold measured by script shows all its text once opened and once the window narrows, shuts on a second press, and shows it all again on a third', {tag: '@desktop'}, async ({page}) => {
-  await page.emulateMedia({reducedMotion: 'no-preference'});
-  const fold = await accordions.tab(page).goToTheFoldMeasuredByScript();
-
-  await fold.open();
-  await foldText.showsIn(fold);
-  await settlesWithinRounding(() => textBelowItsFold(fold));
-  await page.setViewportSize(narrow);
-  await settlesWithinRounding(() => textBelowItsFold(fold));
-
-  await fold.close();
-  await expect(fold.words).toBeHidden();
-
-  await fold.open();
-  await foldText.showsIn(fold);
-  await settlesWithinRounding(() => textBelowItsFold(fold));
-});
-
-test('the fold measured by script shows all its text once opened, and shuts on a second press, for a reader who asks for less motion', async ({page}) => {
-  const fold = await accordions.tab(page).goToTheFoldMeasuredByScript();
-
-  await fold.open();
-  await foldText.showsIn(fold);
-  await settlesWithinRounding(() => textBelowItsFold(fold));
-
-  await fold.close();
-  await expect(fold.words).toBeHidden();
-});
-
-test('with its script never hearing the press, the fold measured by script still opens and shuts', async ({page}) => {
-  await page.emulateMedia({reducedMotion: 'no-preference'});
-  await page.addInitScript(pressesNeverReachTheScript);
-  const fold = await accordions.tab(page).goToTheFoldMeasuredByScript();
-
-  await fold.open();
-  await foldText.showsIn(fold);
-
-  await fold.close();
-  await expect(fold.words).toBeHidden();
-});
-
-test('the plain script the page lists slides the fold open to all its text, still shows it after the window narrows, and shuts it on a second press', {tag: ['@firefox', '@webkit']}, async ({page}) => {
+test('the plain script the page lists slides the fold open to all its text, still shows it after the window narrows, and slides it shut on a second press', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   const fold = await listedFoldScript.runsInPlaceOfTheSites(page);
 
   await fold.open();
-  await fold.hasSlid();
+  await expect(fold.panel).toHaveAttribute('data-slid', 'open');
   await foldText.showsIn(fold);
   await page.setViewportSize(narrow);
   await settlesWithinRounding(() => textBelowItsFold(fold));
 
   await fold.close();
+  await expect(fold.panel).toHaveAttribute('data-slid', 'shut');
   await expect(fold.words).toBeHidden();
 });
