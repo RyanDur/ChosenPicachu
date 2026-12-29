@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 import {useIsPhone} from '@page/thePage';
 import {Friend, FriendsPermission, usePlayer} from '../../lichess';
 import {FriendPage, friendPages} from './friendPages';
-import {FriendsKnown, friendsKnown, LastPlayed, Question, Seen, WhyMissing, WhyUnanswered} from './friendsKnown';
+import {FriendsKnown, friendsKnown, LastPlayed, FriendsQuestion, Seen, WhyMissing, WhyUnanswered} from './friendsKnown';
 import {TheFriends} from './theFriends';
 
 type RatingShown = {
@@ -13,7 +13,7 @@ type RatingShown = {
   readonly unrated: () => ReactNode;
 };
 
-type Friends = {
+type FriendsShown = {
   readonly stoppedAsking: boolean;
   readonly needsApproval: boolean;
   readonly isListed: boolean;
@@ -52,7 +52,7 @@ const unansweredSaid = (
   const notSeen = whyNotSeen.map(why => reasons[why]).orElse('');
   const notRated = has(found) ? whyNotRated.map(why => reasons[why]).orElse('') : '';
   const stopped = whyStopped.map(why => reasons[why]).orElse('');
-  const given: Record<Question, string> = {whoIsOnline: notSeen, ratings: notRated, lastPlayed: stopped};
+  const given: Record<FriendsQuestion, string> = {whoIsOnline: notSeen, ratings: notRated, lastPlayed: stopped};
   const missing = inAList.format([
     has(notSeen) ? 'who is online' : '',
     has(notRated) ? 'the ratings of the players found' : '',
@@ -71,7 +71,7 @@ const listedSaid = ({friends, isWhole}: ReturnType<typeof friendsKnown.listedIn>
   return empty(friends) ? 'You follow nobody on Lichess yet. Follow a player there, and they are listed here.' : '';
 };
 
-export const useFriends = (): Friends => {
+export const useFriends = (): FriendsShown => {
   const {known, page, search} = useContext(TheFriends);
   const {friendsPermission} = usePlayer();
   const isPhone = useIsPhone();

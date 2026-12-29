@@ -3,7 +3,7 @@ import {Move, Side} from '../model';
 
 type Offered = {readonly by: Side; readonly isPlayers: boolean};
 
-type DrawOffer = Offered & {readonly madeAt: number; readonly stands: boolean};
+type DatedOffer = Offered & {readonly madeAt: number; readonly stands: boolean};
 
 export type DrawAsked = 'offering' | 'accepting' | 'declining';
 
@@ -15,7 +15,7 @@ type Declined = {readonly by: 'player' | 'opponent'; readonly at: number};
 type News = 'waiting' | 'theyDeclined' | 'youDeclined';
 
 export type Draws = {
-  readonly offer?: DrawOffer;
+  readonly offer?: DatedOffer;
   readonly asked?: DrawAsked | Unheard;
   readonly lastOfferedAt?: number;
   readonly declined?: Declined;
@@ -38,11 +38,11 @@ const none: Draws = {};
 const moverOf = (at: number): Side => at % 2 === 0 ? 'white' : 'black';
 
 // a move turns a draw down, and Lichess still sends the offer with that move
-const isTurnedDownBy = ({by, madeAt}: DrawOffer, moves: readonly Move[]): boolean =>
+const isTurnedDownBy = ({by, madeAt}: DatedOffer, moves: readonly Move[]): boolean =>
   moves.slice(madeAt).some((_, later) => moverOf(madeAt + later) !== by);
 
-const offerIn = ({offer: known}: Draws, {offered, moves}: DrawHeard): Maybe<DrawOffer> =>
-  maybe(offered).map((heard): DrawOffer => {
+const offerIn = ({offer: known}: Draws, {offered, moves}: DrawHeard): Maybe<DatedOffer> =>
+  maybe(offered).map((heard): DatedOffer => {
     const offer = maybe(known)
       .mBind(before => maybe(before.by === heard.by ? before : undefined))
       .orElse({...heard, madeAt: moves.length, stands: true});
@@ -61,7 +61,7 @@ const declinedBy = ({offer: before}: Draws, {moves, shown}: DrawHeard): Maybe<De
   });
 };
 
-const withTheOffer = (draws: Draws, offer: DrawOffer): Draws => {
+const withTheOffer = (draws: Draws, offer: DatedOffer): Draws => {
   const heard: Draws = {...draws, offer, declined: offer.stands ? undefined : draws.declined};
   return offer.isPlayers ? {...heard, asked: undefined, lastOfferedAt: offer.madeAt} : heard;
 };
@@ -83,7 +83,7 @@ const whenTaken: Readonly<Record<DrawAsked, (draws: Draws, shown: readonly Move[
   accepting: draws => ({...draws, asked: 'accepted'}),
   declining: (draws, shown) => ({
     ...draws,
-    offer: maybe(draws.offer).map((before): DrawOffer => ({...before, stands: false})).orElse(undefined),
+    offer: maybe(draws.offer).map((before): DatedOffer => ({...before, stands: false})).orElse(undefined),
     asked: undefined,
     declined: {by: 'player', at: shown.length}
   })

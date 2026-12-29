@@ -3,23 +3,23 @@ import {useDecodedSearchParams} from '@navigation/searchParams';
 import {chessPlaces} from './chessPlaces';
 import {ColorAsked} from './lichess';
 
-export type Players = '1' | '2';
+export type PlayerCount = '1' | '2';
 
 type Level = '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8';
 
-type NewGame = {
-  readonly players: Players;
+type NewGameForm = {
+  readonly players: PlayerCount;
   readonly friend: string;
   readonly level: Level;
   readonly color: ColorAsked;
-  readonly forPlayers: (players: Players) => void;
+  readonly forPlayers: (players: PlayerCount) => void;
   readonly forFriend: (friend: string) => void;
   readonly atLevel: (level: Level) => void;
   readonly playing: (color: ColorAsked) => void;
 };
 
 type Choices = {
-  'games-players': Players;
+  'games-players': PlayerCount;
   'games-friend': string;
   'games-level': Level;
   'games-color': ColorAsked;
@@ -29,7 +29,7 @@ const unchanged: Choices = {
   'games-players': '2', 'games-friend': '', 'games-level': '3', 'games-color': 'either'
 };
 
-export const useNewGame = (): NewGame => {
+export const useNewGame = (): NewGameForm => {
   const {
     'games-players': players, 'games-friend': friend, 'games-level': level, 'games-color': color,
     keep, without

@@ -4,7 +4,7 @@ import {HTTPError} from '@transport';
 import {challengeLines, IncomingChallenge, Sent} from './challengeLines';
 import {Rest} from './minuteOfRest';
 import {Heard, openStream, WhyBehind} from './openStream';
-import {WaitingChange, waitingChange} from './waitingChange';
+import {IncomingChallengeChange, incomingChallengeChange} from './incomingChallengeChange';
 
 type ChallengesListed = {
   readonly type: 'challengesListed';
@@ -38,7 +38,7 @@ const initial: Held = {challenges: [], sentSinceOpening: [], listing: 'first'};
 
 const holds = ({challenges}: Held, id: string): boolean => challenges.some(held => held.id === id);
 
-const reduce = reducers.from<Held, WaitingChange>({
+const reduce = reducers.from<Held, IncomingChallengeChange>({
   sent: (held, {challenge}): Held => ({
     ...held,
     challenges: holds(held, challenge.id) ? held.challenges : [...held.challenges, challenge],
@@ -56,27 +56,27 @@ const reduce = reducers.from<Held, WaitingChange>({
 const refusals: Partial<Record<HTTPError, SignInEnded>> = {[HTTPError.UNAUTHORIZED]: {type: 'signInEnded'}};
 
 const listen = ({lichess, token, player, rest}: Asked, tell: (news: ChallengesNews) => void): () => void => {
-  const waiting = store<Held, WaitingChange>({slice: {initial, reduce}});
+  const waiting = store<Held, IncomingChallengeChange>({slice: {initial, reduce}});
 
   const tells = (news: Pick<ChallengesListed, 'arrived' | 'started'> = {}): void =>
     tell({type: 'challengesListed', challenges: waiting.state.challenges, ...news});
 
   const isSent = ({challenge, isNew}: Sent): void => {
     const arrives = not(holds(waiting.state, challenge.id)) && (isNew || waiting.state.listing !== 'first');
-    waiting.dispatch(waitingChange.sent({challenge}));
+    waiting.dispatch(incomingChallengeChange.sent({challenge}));
     tells(arrives ? {arrived: challenge} : {});
   };
 
   const isGone = (id: string, news?: Pick<ChallengesListed, 'started'>): void => {
     if (not(holds(waiting.state, id))) return;
-    waiting.dispatch(waitingChange.gone({id}));
+    waiting.dispatch(incomingChallengeChange.gone({id}));
     tells(news);
   };
 
   const hears = (line: string): Heard => {
     if (challengeLines.isListWhole(line)) {
       if (waiting.state.listing === 'whole') return 'goes on';
-      waiting.dispatch(waitingChange.listCompleted());
+      waiting.dispatch(incomingChallengeChange.listCompleted());
       tells();
       return 'settles';
     }
@@ -91,7 +91,7 @@ const listen = ({lichess, token, player, rest}: Asked, tell: (news: ChallengesNe
     {
       hears,
       behind: why => {
-        waiting.dispatch(waitingChange.dropped());
+        waiting.dispatch(incomingChallengeChange.dropped());
         tell({type: 'fellBehind', why});
       },
       refused: tell

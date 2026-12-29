@@ -1,10 +1,10 @@
 import {FC} from 'react';
 import {ModalOpener} from '@components/Modal';
 import {signInDialogId, usePlayer} from '../lichess';
-import {useOpenFailure} from './useOpenFailure';
+import {useUnopenedGame} from './useUnopenedGame';
 
-export const OpenFailure: FC = () => {
-  const {waitsOnLichess, whenSaid} = useOpenFailure();
+export const UnopenedGameNote: FC = () => {
+  const {waitsOnLichess, whenSaid} = useUnopenedGame();
   const {whenSignedOut} = usePlayer();
   return whenSaid(why => waitsOnLichess
     ? <>

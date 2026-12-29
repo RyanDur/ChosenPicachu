@@ -6,7 +6,7 @@ import {GameKind} from '../../keptGames';
 import {OnASquare, placement, Square} from '../../model';
 import {TheStillGame} from './theStillGame';
 
-type StillGame = {
+type StillGameReading = {
   readonly id: string;
   readonly kind: GameKind;
   readonly tags: readonly string[];
@@ -17,7 +17,7 @@ type StillGame = {
   readonly on: (square: Square) => OnASquare;
 };
 
-export const useStillGame = (): StillGame => {
+export const useStillGame = (): StillGameReading => {
   const {id, kind, position: {placed, turn, movesPlayed}, ended, timeLeft, playersTimeLeft} = useContext(TheStillGame);
   const endingSaid = ended.map(ending => gameSetUp.endingSaid(kind, ending)).orElse('');
   const hasEnded = has(endingSaid);

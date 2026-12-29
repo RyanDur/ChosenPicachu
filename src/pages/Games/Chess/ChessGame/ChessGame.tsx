@@ -30,7 +30,7 @@ export const ChessGame: FC = () => {
     });
   };
   return <section ref={region.keeps} className={classes.of('chess-game', gameSetUp.namesAround(kind))}
-    id={chessPlaces.gameRegion} tabIndex={-1} aria-label={gameSetUp.named(kind)}>
+    id={chessPlaces.gameRegion} tabIndex={-1} aria-label={gameSetUp.regionName(kind)}>
     <ChessSides/>
     <ChessBoard/>
     <GameStepper/>

@@ -1,6 +1,6 @@
 import {useReducer} from 'react';
 import {useLocation} from 'react-router';
-import {chessPlaces} from './chessPlaces';
+import {chessPlaces} from '../chessPlaces';
 import {sittings} from './sittings';
 
 export const useNewGameId = (): string => {

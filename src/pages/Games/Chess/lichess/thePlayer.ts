@@ -3,7 +3,7 @@ import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
 import {ChallengeNews} from './challenge';
 import {DeclineReason, WhyNotAnswered} from './challengeAnswers';
 import {WhyNotStarted, WhyNotTaken} from './onlineGame';
-import {GameNews} from './followedGame';
+import {GameNews} from './gameStream';
 import {FriendsListed, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen} from './friendsOnLichess';
 import {WhyNotListed} from './gamesMissingFor';
 import {GamesListed} from './gamesOnLichess';

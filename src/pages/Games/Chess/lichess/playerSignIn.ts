@@ -10,7 +10,7 @@ import {challenge, ChallengeNews} from './challenge';
 import {challengeAnswers, DeclineReason, WhyNotAnswered} from './challengeAnswers';
 import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {followedChat, WhyNotWhole} from './followedChat';
-import {followedGame, GameNews} from './followedGame';
+import {gameStream, GameNews} from './gameStream';
 import {
   FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen
 } from './friendsOnLichess';
@@ -469,7 +469,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     followsGame: (following, tell) => followsInTurn<GameNews>({
       turnOf: () => `chess-game:${following.id}`,
       inTab: tab => tell({type: 'followedBy', tab}),
-      listens: ({token, name}, hears) => followedGame.listen({
+      listens: ({token, name}, hears) => gameStream.listen({
         ...following, token, player: name, rest,
         readsChat: leaving => readsChat({following, tell: hears, leaving})
       }, hears),

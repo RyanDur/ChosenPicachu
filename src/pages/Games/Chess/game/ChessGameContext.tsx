@@ -13,7 +13,7 @@ import {draws} from './draws';
 import {WhyBehind, useFollowedGame} from './followedGame';
 import {gameClock} from './gameClock';
 import {boardFocus} from './boardFocus';
-import {movesList} from './movesList';
+import {movesFocus} from './movesFocus';
 import {notKept} from './notKept';
 import {openGame} from './openGame';
 import {openGameChange} from './openGameChange';
@@ -81,7 +81,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const ended = useMemo(() => game.read(played).hasEnded(), [played]);
   const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop, slid} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
-  const [list, dispatchList] = useReducer(movesList.reduce, movesList.initial);
+  const [list, dispatchList] = useReducer(movesFocus.reduce, movesFocus.initial);
   const [focus, dispatchFocus] = useReducer(boardFocus.reduce, boardFocus.initial);
   const region = usePlaceForTheFocus({preventScroll: true});
   const chatHeading = usePlaceForTheFocus({preventScroll: true});
@@ -110,9 +110,9 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
       store.dispatch(game.slid());
     },
     listOfMoves: {
-      on: (at: number) => movesList.on(list, at),
-      sends: (at: number) => dispatchList(movesList.sent({at})),
-      focusCameIn: () => dispatchList(movesList.focusCameIn())
+      on: (at: number) => movesFocus.on(list, at),
+      sends: (at: number) => dispatchList(movesFocus.sent({at})),
+      focusCameIn: () => dispatchList(movesFocus.focusCameIn())
     },
     focusOnTheBoard: {
       on: (square: Square) => boardFocus.on(focus, square),
