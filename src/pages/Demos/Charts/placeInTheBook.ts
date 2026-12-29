@@ -1,12 +1,12 @@
-import {Beside, Onward, WayBack} from '@pages/Demos/PartFoot';
+import {Neighbor, NextNeighbor, PreviousNeighbor} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/bookEnds';
 import {demoTab, DemoTopics} from '@pages/Demos';
 import {CurrentPart} from '@pages/Demos/currentPart';
 import {ChartPart, chartsBook} from './chartsBook';
 
-type PlaceInTheBook = {place: string; previous: WayBack; next: Onward};
+type PlaceInTheBook = {place: string; previous: PreviousNeighbor; next: NextNeighbor};
 
-const besidePart = (beside: ChartPart): Beside =>
+const besidePart = (beside: ChartPart): Neighbor =>
   ({type: 'part', title: chartsBook.numbered(beside), address: chartsBook.address(beside)});
 
 const of = (part: ChartPart): PlaceInTheBook => ({

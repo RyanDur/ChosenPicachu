@@ -6,9 +6,9 @@ import {unions} from '@components/unions';
 import {useCurrentPart} from '../useCurrentPart';
 import './PartFoot.css';
 
-export type Beside = {type: 'part'; title: string; address: string} | {type: 'tab'; topic: DemoTopics};
-export type Onward = Beside | {type: 'last-part-said'};
-export type WayBack = {whenThere: (show: (beside: Beside) => ReactNode) => ReactNode};
+export type Neighbor = {type: 'part'; title: string; address: string} | {type: 'tab'; topic: DemoTopics};
+export type NextNeighbor = Neighbor | {type: 'last-part-said'};
+export type PreviousNeighbor = {whenThere: (show: (beside: Neighbor) => ReactNode) => ReactNode};
 
 const PreviousSide: FC = () => useCurrentPart().previous.whenThere(beside => unions.caseOf(beside, {
   'part': ({address, title}): ReactNode =>
