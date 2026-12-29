@@ -1,6 +1,6 @@
 import {reducers, Slice} from '@components/store';
 import {Arrangement, arrangements} from '@components/DragSortableTable/model';
-import {User} from '../profile';
+import {User} from './profile';
 import {UsersAction} from './usersActions';
 import {userColumns} from './columns';
 import {Membership} from './memberships';

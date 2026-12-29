@@ -1,5 +1,5 @@
 import {actions} from '@components/store';
-import {Address, NewUser, User} from '../../profile';
+import {Address, NewUser, User} from '@components/roster';
 
 export type AddressName = 'home' | 'work';
 

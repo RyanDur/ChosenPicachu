@@ -5,7 +5,7 @@ import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
 import {useCarriedAddress} from '@navigation/searchParams';
 import {addingLeaves} from './addingLeaves';
-import {Notice, UsersProvider} from './roster';
+import {Notice, UsersProvider} from '@components/roster';
 
 export const LiveRoster: FC<PropsWithChildren> = ({children}) => {
   const navigate = useNavigate();

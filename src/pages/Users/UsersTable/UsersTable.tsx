@@ -7,9 +7,8 @@ import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
 import {DragSortableProvider, useArrangedTable} from '@components/DragSortableTable/arranging';
 import {ResizeHandle} from '@components/DragSortableTable/ResizeHandle';
-import {useUsersDispatch, useUsersSelector, usersSelectors, userColumns} from '../roster';
+import {profile, useUsersDispatch, useUsersSelector, usersSelectors, userColumns} from '@components/roster';
 import {arrangements, tableReports, tableReads} from '@components/DragSortableTable/model';
-import {profile} from '../profile';
 
 export const UsersTable: FC = () => {
   const dispatch = useUsersDispatch();

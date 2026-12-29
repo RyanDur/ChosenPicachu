@@ -1,7 +1,8 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useState, useSyncExternalStore} from 'react';
 import {HTTPError, trouble, Workers} from '@transport';
 import {maybe} from '@ryandur/sand';
-import {usersApi, usersServing} from '../server';
+import {usersApi} from './usersApi';
+import {usersServing} from './usersServing';
 import {syncing} from './syncing';
 import {usersActions} from './usersActions';
 import {usersSlice} from './usersSlice';

@@ -1,7 +1,6 @@
 import {Menu} from '@components/Menu';
 import {FC} from 'react';
-import {profile} from '../profile';
-import {usersActions, useUsersDispatch, useUser} from '../roster';
+import {profile, usersActions, useUsersDispatch, useUser} from '@components/roster';
 import {CarriedLink, linkClick} from '@navigation/carriedLink';
 import {openings} from '../openings';
 import {addingLeaves} from '@pages/Users';

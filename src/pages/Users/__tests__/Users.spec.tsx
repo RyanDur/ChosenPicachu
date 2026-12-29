@@ -5,7 +5,7 @@ import {appAddress} from '@__test_support/address';
 import {heldClock} from '@__test_support/heldClock';
 import {render, waitFor} from '@testing-library/react';
 import {createSearchParams} from 'react-router';
-import {profile} from '../profile';
+import {profile} from '@components/roster';
 import {
   anAddress,
   aUser,
@@ -27,7 +27,7 @@ import {
   rosterAsksHeard,
   rosterRefused,
   workersContainer
-} from '@pages/Users/__test_support';
+} from '@components/roster/__test_support';
 import {userInformation} from '../UserInformation/__test_support';
 import {friendsList} from '../FriendsList/__test_support';
 import {usersPage} from '../__test_support';

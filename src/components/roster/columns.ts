@@ -1,6 +1,6 @@
 import {has} from '@ryandur/sand';
 import {Labeled, Seated} from '@components/DragSortableTable/model';
-import {User} from '../profile';
+import {User} from './profile';
 
 export type ColumnLabel = Labeled;
 

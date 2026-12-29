@@ -1,7 +1,7 @@
 import {nanoid} from 'nanoid';
 import {startOfDay} from 'date-fns';
 import {AvatarGenerator} from 'random-avatar-generator';
-import {Address, NewUser, Person, User} from '@pages/Users/profile';
+import {Address, NewUser, Person, User} from '@components/roster/profile';
 import {fibs} from '@components/fibs';
 import {fakePeople} from './fakePeople';
 

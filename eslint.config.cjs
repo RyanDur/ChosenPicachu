@@ -130,7 +130,7 @@ const handMade = name => ({
 });
 // No browser hands a page's control to its service worker late unless the worker's script is held, so this stand-in
 // container sends its own controllerchange.
-const lateController = 'src/pages/Users/__test_support/workers.ts';
+const lateController = 'src/components/roster/__test_support/workers.ts';
 const specSyntax = sends => ({
   presence: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], ...sends.map(handMade)]},
   markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], ...sends.map(handMade)]}

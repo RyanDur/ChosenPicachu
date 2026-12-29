@@ -2,10 +2,10 @@ import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
-import {aUser, setupUsersResponse} from '@pages/Users/__test_support';
+import {aUser, setupUsersResponse} from '@components/roster/__test_support';
 import {userMenu} from '@pages/Users/UsersTable/__test_support';
 import {userInformation} from '../../UserInformation/__test_support';
-import {profile} from '../../profile';
+import {profile} from '@components/roster';
 
 describe('the row menu', () => {
   test('the menu offers every row action', async () => {

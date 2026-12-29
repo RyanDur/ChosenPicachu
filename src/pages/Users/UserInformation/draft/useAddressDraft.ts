@@ -1,4 +1,4 @@
-import {Address} from '../../profile';
+import {Address} from '@components/roster';
 import {AddressName, draftActions} from './draftActions';
 import {drafts} from './drafts';
 import {useDraft} from './useDraft';

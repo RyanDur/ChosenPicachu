@@ -13,8 +13,8 @@
     "backend/users/core.ts",
     "backend/users/respond.ts",
     "backend/users/fakePeople.ts",
-    "src/pages/Users/profile.ts",
-    "src/pages/Users/server/usersServer.ts",
+    "src/components/roster/profile.ts",
+    "src/components/roster/usersServer.ts",
     "src/components/fibs.ts",
     "src/components/store"
   ],

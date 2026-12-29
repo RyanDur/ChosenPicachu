@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
 import {aicArtResponse, setupAICAllArtResponse} from '@components/museums/__test_support';
-import {setupUsersResponse} from '@pages/Users/__test_support';
+import {setupUsersResponse} from '@components/roster/__test_support';
 import {landmarks} from '../__test_support';
 
 describe('the frame’s landmarks a reader meets, in order', () => {

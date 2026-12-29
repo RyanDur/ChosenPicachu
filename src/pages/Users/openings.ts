@@ -2,7 +2,7 @@ import {createSearchParams} from 'react-router';
 import * as schema from 'schemawax';
 import {matchOn, Maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
-import {User} from './profile';
+import {User} from '@components/roster';
 
 export type Opened =
   | {readonly type: 'adding'; readonly copying?: User}

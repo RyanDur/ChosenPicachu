@@ -1,9 +1,8 @@
 import {ChangeEvent, FC} from 'react';
 import {has, Maybe, maybe, not} from '@ryandur/sand';
-import {profile, User} from '../profile';
 import {
-  Membership, memberships, usersActions, usersSelectors, useUsersDispatch, useUsersSelector, useUser
-} from '../roster';
+  Membership, memberships, profile, User, usersActions, usersSelectors, useUsersDispatch, useUsersSelector, useUser
+} from '@components/roster';
 import cancelIcon from '../../../assets/icons/cancel.svg?url';
 import './friends-list.css';
 
