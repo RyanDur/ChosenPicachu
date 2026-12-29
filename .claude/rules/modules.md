@@ -9,7 +9,7 @@ paths:
 ---
 # Modules and types
 
-What the types allow, how failure travels and what names say are in `scripts/review/design.md`. Read it before you shape a module, a type or a name. A file that breaks a rule here comes into line when a commit touches it. The only sweeps are a lint's debt pass, as `.claude/rules/lints.md` runs it, and the pass over the names and directories of components from before 2026-12-28, which `.claude/rules/architecture.md` describes.
+What the types allow, how failure travels and what names say are in `scripts/review/design.md`. Read it before you shape a module, a type or a name. A file that breaks a rule here comes into line when a commit touches it. The only sweeps are a lint's debt pass, as `.claude/rules/lints.md` runs it, and the pass over the components and directories from before 2026-12-28, which `.claude/rules/architecture.md` describes.
 
 ## Modules
 
@@ -65,7 +65,7 @@ What the types allow, how failure travels and what names say are in `scripts/rev
 - A name never borrows a word HTML, CSS or JavaScript already defines, such as span, window, slice, event, layer, grid, table, content, element, node, document, range, selection or target, unless it means that very thing. Names come from the reader's trade: the Tables column is a lookback, a trader's word, not a window. An index may be named `at`, since that is the position `.at()` takes. Why: the site teaches those three languages.
 - A name spells American, except where it mirrors a platform name such as `aria-labelledby`. ESLint's `prose/american-spelling` refuses the British words it lists when one is a whole word of a name, so the reviewer catches one inside a longer word. The prose's spelling is the designer's read, since a quotation keeps its source's spelling.
 - ESLint's `structure/file-name-case` holds the name of a code file: PascalCase for a component, camelCase for any other module, and no dash for a spec, a journey and test support. An index, a route module, an entry file and a `.d.ts` keep their names. Why: Ryan, 2026-12-05, "all Componnents are pascal case, modules are camel case. class names are kabob case".
-- A commit that touches the file that defines a name these rules refuse renames it there and at every use, a tutorial's words included. A commit that only uses the name owes nothing.
+- A commit that touches the file that defines a name these rules refuse renames it there and at every use, but for an older component's name, which waits for that pass, a tutorial's words included. A commit that only uses the name owes nothing.
 
 ## The page
 
