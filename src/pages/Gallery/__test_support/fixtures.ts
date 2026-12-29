@@ -1,21 +1,21 @@
 import {nanoid} from 'nanoid';
 import {faker} from '@faker-js/faker';
 import {maybe} from '@ryandur/sand';
-import {AICAllArtResponse, AICArt, AICArtResponse, AICSearchResponse} from '@pages/Gallery/museums/aic/types';
+import {AICAllArtResponse, AICArt, AICArtResponse, AICSearchResponse} from '@pages/Gallery/museums/aic/aicSchema';
 import {
   HarvardAllArtResponse,
   HarvardArtResponse,
   HarvardInfo,
   HarvardPeople,
   HarvardSearchResponse
-} from '@pages/Gallery/museums/harvard/types';
+} from '@pages/Gallery/museums/harvard/harvardSchema';
 import {AllArt, Art} from '@pages/Gallery/museums/answers';
-import {VAMAllArtResponse, VAMArtResponse} from '@pages/Gallery/museums/vam/types';
+import {VAMAllArtResponse, VAMArtResponse} from '@pages/Gallery/museums/vam/vamSchema';
 import {
   ClevelandAllArtResponse,
   ClevelandArtResponse,
   ClevelandSearchResponse
-} from '@pages/Gallery/museums/cleveland/types';
+} from '@pages/Gallery/museums/cleveland/clevelandSchema';
 import {limits} from '@pages/Gallery/limits';
 import {environment} from '@transport';
 

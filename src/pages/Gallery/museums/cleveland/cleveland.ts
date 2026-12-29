@@ -6,7 +6,7 @@ import {
   ClevelandRecord,
   ClevelandSearchResponse,
   clevelandSchema
-} from './types';
+} from './clevelandSchema';
 import {decoded, environment, http, queryString} from '@transport';
 import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/answers';
 import {GetAllArtRequest, SearchArtRequest} from '@pages/Gallery/museums/requests';
