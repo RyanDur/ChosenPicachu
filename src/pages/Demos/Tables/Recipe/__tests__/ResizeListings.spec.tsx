@@ -76,7 +76,7 @@ describe('the code of the part Widen a column', () => {
       ['DragSortableTable/SortMenu.tsx', `${onGitHub}/components/DragSortableTable/SortMenu.tsx`],
       ['DragSortableTable/resizing/resizeDispatch.ts', `${onGitHub}/components/DragSortableTable/resizing/resizeDispatch.ts`],
       ['DragSortableTable/resizing/useResizeDispatch.ts', `${onGitHub}/components/DragSortableTable/resizing/useResizeDispatch.ts`],
-      ['Tables/useSharesKept.ts', `${onGitHub}/pages/Demos/Tables/useSharesKept.ts`],
+      ['WidenedColumnsTable/useSharesKept.ts', `${onGitHub}/pages/Demos/Tables/Builds/WidenedColumnsTable/useSharesKept.ts`],
       ['Tables/useColumnShares.ts', `${onGitHub}/pages/Demos/Tables/useColumnShares.ts`],
       ['Tables/useSharesTraversed.ts', `${onGitHub}/pages/Demos/Tables/useSharesTraversed.ts`],
       ['Tables/columnShares.ts', `${onGitHub}/pages/Demos/Tables/columnShares.ts`],

@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import {tradePathSaid} from '../Builds';
-import {useTradesHeld} from '../useTradesHeld';
+import {tradePathSaid} from '../../Builds';
+import {useTradesHeld} from '../../useTradesHeld';
 import './TradePath.css';
 
 export const TradePath: FC = () =>

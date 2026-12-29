@@ -10,7 +10,7 @@ import {DirectionWord} from '../../DirectionWord';
 import {useColumnsKept} from '../../useColumnsKept';
 import {useOrderingKept} from '../../useOrderingKept';
 import {useRowsKept} from '../../useRowsKept';
-import {useSharesKept} from '../../useSharesKept';
+import {useSharesKept} from './useSharesKept';
 import '../still-table.css';
 import './widened-columns.css';
 import '../../ticking.css';
