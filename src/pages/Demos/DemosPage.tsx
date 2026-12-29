@@ -1,11 +1,9 @@
 import {FC, PropsWithChildren} from 'react';
 import './DemosPage.css';
 import './Tutorials.css';
-import {Tabs} from './tabs';
-import {demoTab} from './demoTab';
+import {Tabs, demoTab, useShownTab} from './tab';
 import {DemoTabs} from './DemoTabs';
 import {TabLink} from './TabLink';
-import {useShownTab} from './useShownTab';
 
 export const DemosPage: FC<PropsWithChildren> = ({children}) => {
   const tab = useShownTab();

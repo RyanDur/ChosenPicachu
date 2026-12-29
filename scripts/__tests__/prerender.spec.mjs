@@ -1,6 +1,5 @@
 import {Paths} from '@navigation';
-import {Tabs} from '@pages/Demos/tabs';
-import {demoTab} from '@pages/Demos/demoTab';
+import {demoTab, Tabs} from '@pages/Demos/tab';
 import {chartsBook} from '@pages/Demos/Charts/chartsBook';
 import {dragSortPartListings} from '@pages/Demos/DragAndDrop/dragSortPartListings';
 import {practiceAddress} from '@pages/Practice';

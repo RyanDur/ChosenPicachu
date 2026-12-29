@@ -1,5 +1,5 @@
 import {FC, Fragment, useId} from 'react';
-import {Tabs} from '@pages/Demos';
+import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts';

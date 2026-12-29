@@ -1,6 +1,6 @@
 import {Neighbor, NeighborOrEnd, PossibleNeighbor} from '@pages/Demos/PartFoot';
 import {neighbors} from '@pages/Demos/neighbors';
-import {demoTab, Tabs} from '@pages/Demos';
+import {demoTab, Tabs} from '@pages/Demos/tab';
 import {CurrentPart} from '@pages/Demos/currentPartContext';
 import {ChartPart, chartsBook} from './chartsBook';
 

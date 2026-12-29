@@ -4,7 +4,7 @@ import {Maybe} from '@ryandur/sand';
 import {Header, PageError} from '@page';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {DemosPage} from './DemosPage';
-import {ShownTabContext} from './shownTabContext';
+import {ShownTabContext} from './tab';
 import {LiveMarket} from './LiveMarket';
 import {Demo, demoPages} from './demoPages';
 import {RetiredAddressRedirect} from './RetiredAddressRedirect';

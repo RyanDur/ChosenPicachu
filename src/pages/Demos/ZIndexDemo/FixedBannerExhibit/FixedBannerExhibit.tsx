@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {Tabs} from '@pages/Demos';
+import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet} from '@components/samples';
 import {useExhibitStep} from '../../recipe';

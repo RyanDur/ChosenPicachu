@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Tabs} from '@pages/Demos';
+import {Tabs} from '@pages/Demos/tab';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {TabLink} from '@pages/Demos/TabLink';
 import {tableParts} from '../partPages';

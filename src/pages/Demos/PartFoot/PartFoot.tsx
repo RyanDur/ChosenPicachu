@@ -1,6 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {Tabs} from '../tabs';
-import {demoTab} from '../demoTab';
+import {Tabs, demoTab} from '../tab';
 import {CarriedLink} from '@navigation/carriedLink';
 import {unions} from '@components/unions';
 import {useCurrentPart} from '../useCurrentPart';

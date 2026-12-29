@@ -1,7 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {accordionPartListings} from './accordionPartListings';
-import {Tabs} from '@pages/Demos/tabs';
-import {demoTab} from '@pages/Demos/demoTab';
+import {Tabs, demoTab} from '@pages/Demos/tab';
 import type {Place} from '@navigation/searchParams';
 import type {Language} from '@pages/Demos/language';
 

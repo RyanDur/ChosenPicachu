@@ -1,6 +1,5 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {demoTab} from '@pages/Demos/demoTab';
-import {Tabs} from '@pages/Demos/tabs';
+import {demoTab, Tabs} from '@pages/Demos/tab';
 
 const drawTheChart = 'draw-the-chart' as const;
 const openASocket = 'open-a-socket' as const;

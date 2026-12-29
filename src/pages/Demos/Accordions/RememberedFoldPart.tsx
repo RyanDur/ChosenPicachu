@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
-import {Tabs} from '@pages/Demos';
+import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
 

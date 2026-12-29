@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {RememberedFoldCitation} from './RememberedFoldCitation';
-import {Tabs} from '@pages/Demos';
+import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
 import {tabHeadings} from './tabHeadings';
 

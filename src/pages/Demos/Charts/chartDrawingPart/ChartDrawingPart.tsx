@@ -25,7 +25,7 @@ import {drawnCharts} from './drawnCharts';
 import {ChartDrawingsContext} from './chartDrawingsContext';
 import {useControls} from '@pages/Demos/useControls';
 import {TabLink} from '@pages/Demos/TabLink';
-import {Tabs} from '@pages/Demos';
+import {Tabs} from '@pages/Demos/tab';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import '../../Tutorials.css';

@@ -1,7 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {tablePartListings} from './tablePartListings';
-import {Tabs} from '@pages/Demos/tabs';
-import {demoTab} from '@pages/Demos/demoTab';
+import {Tabs, demoTab} from '@pages/Demos/tab';
 import {designHeading, needHeading, storiesHeading} from '@pages/Demos/headings';
 import type {Place} from '@navigation/searchParams';
 

@@ -1,7 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {zIndexPartListings} from './zIndexPartListings';
-import {Tabs} from '@pages/Demos/tabs';
-import {demoTab} from '@pages/Demos/demoTab';
+import {Tabs, demoTab} from '@pages/Demos/tab';
 
 export type ZIndexPart = keyof typeof zIndexPartListings;
 
