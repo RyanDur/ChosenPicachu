@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPart} from '@pages/Demos/currentPart';
+import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
@@ -43,7 +43,7 @@ export const PartPage: FC = () => {
   const {previous, next} = tablesBookNeighbors.of(part);
   const place = `${demoTab.names[DemoTopics.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
   const headingId = tableParts.headingIdOf(part);
-  return <CurrentPart value={{heading: name, headingId, place, previous, next}}><PartSection>
+  return <CurrentPartContext value={{heading: name, headingId, place, previous, next}}><PartSection>
     {opensTheTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader
       about their day, and they tell us what gets in their way. We find the needs in what they said, write a story from
       those needs, and build the story in pieces. After each piece we put the table in front of the trader again.</p>}
@@ -54,5 +54,5 @@ export const PartPage: FC = () => {
       </section>
       <PartFoot/>
     </PartBody>
-  </PartSection></CurrentPart>;
+  </PartSection></CurrentPartContext>;
 };

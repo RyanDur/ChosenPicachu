@@ -2,7 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {not} from '@ryandur/sand';
 import {useControls} from '../useControls';
 import {ChartDial} from './ChartDial';
-import {ExhibitRank} from '../Exhibit';
+import {ExhibitRankContext} from '../Exhibit';
 import {PartsHead} from '../PartsHead';
 import {PartsPanel} from '../PartsPanel';
 import '../PartsLayout.css';
@@ -13,7 +13,7 @@ const chartQuestion = 'The chart this tutorial builds';
 export const ChartPartSection: FC<PropsWithChildren> = ({children}) => {
   const shown = useControls().parts === 'shown';
   return <section className="part-page">
-    <ExhibitRank.Provider value={3}>
+    <ExhibitRankContext.Provider value={3}>
       <PartsHead>
         {not(shown) && <fieldset className="chart-dial dial">
           <legend className="off-screen">{chartQuestion}</legend>
@@ -27,6 +27,6 @@ export const ChartPartSection: FC<PropsWithChildren> = ({children}) => {
         </fieldset>}
       </PartsPanel>
       <section className="beside-the-parts">{children}</section>
-    </ExhibitRank.Provider>
+    </ExhibitRankContext.Provider>
   </section>;
 };

@@ -9,4 +9,4 @@ export type CurrentPart = {
   readonly next: NextNeighbor;
 };
 
-export const CurrentPart = createContext<CurrentPart | undefined>(undefined);
+export const CurrentPartContext = createContext<CurrentPart | undefined>(undefined);

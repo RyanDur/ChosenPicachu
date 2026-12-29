@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPart} from '@pages/Demos/currentPart';
+import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {TabLink} from '@pages/Demos/TabLink';
@@ -39,7 +39,7 @@ const pastPart = chartsBook.joinThePast;
 
 export const WorkspacePart: FC = () => {
   const deskLink = useDeskLink().whole;
-  return <CurrentPart value={chartsBookPlace.partOf(chartsBook.theWorkspace)}><PartSection>
+  return <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.theWorkspace)}><PartSection>
     <PartBody>
       <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.theWorkspace].says}</p></PartOpening>
       <section className="part-demo tutorials">
@@ -101,5 +101,5 @@ export const WorkspacePart: FC = () => {
       </section>
       <PartFoot/>
     </PartBody>
-  </PartSection></CurrentPart>;
+  </PartSection></CurrentPartContext>;
 };

@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPart} from '@pages/Demos/currentPart';
+import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit} from '@pages/Demos/Exhibit';
@@ -71,7 +71,7 @@ const PastFoot: FC = () => useControls().past === 'fetched'
 
 export const TradeHistoryPart: FC = () =>
   <OpeningMessageCountContext.Provider value={9}>
-    <CurrentPart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
+    <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
       <PartBody>
         <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
         <section className="part-demo tutorials"><FeedProvider>
@@ -84,4 +84,4 @@ export const TradeHistoryPart: FC = () =>
         </FeedProvider></section>
         <PartFoot/>
       </PartBody>
-    </PartSection></CurrentPart></OpeningMessageCountContext.Provider>;
+    </PartSection></CurrentPartContext></OpeningMessageCountContext.Provider>;

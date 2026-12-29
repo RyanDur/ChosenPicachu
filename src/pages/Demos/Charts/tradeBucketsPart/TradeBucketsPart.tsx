@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPart} from '@pages/Demos/currentPart';
+import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit} from '@pages/Demos/Exhibit';
@@ -17,7 +17,7 @@ const exhibitName = 'The chart, drawn by the feed';
 
 export const TradeBucketsPart: FC = () =>
   <OpeningMessageCountContext.Provider value={9}>
-    <CurrentPart value={chartsBookPlace.partOf(chartsBook.groupTradesIntoBuckets)}>
+    <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.groupTradesIntoBuckets)}>
       <ChartPartSection>
         <PartBody>
           <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.groupTradesIntoBuckets].says}</p></PartOpening>
@@ -31,5 +31,5 @@ export const TradeBucketsPart: FC = () =>
           </FeedProvider></section>
           <PartFoot/>
         </PartBody>
-      </ChartPartSection></CurrentPart>
+      </ChartPartSection></CurrentPartContext>
   </OpeningMessageCountContext.Provider>;

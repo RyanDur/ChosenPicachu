@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
-import {CurrentPart} from '@pages/Demos/currentPart';
+import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
@@ -135,7 +135,7 @@ export const TutorialPage: FC = () =>
       place,
       ...tablesBookNeighbors.of(tutorial)
     };
-    return <CurrentPart value={part}><PartSection>
+    return <CurrentPartContext value={part}><PartSection>
       <PartBody>
         <PartOpening><p className="paragraph">{introductions[tutorial]}</p></PartOpening>
         <PartStory/>
@@ -149,5 +149,5 @@ export const TutorialPage: FC = () =>
         <TraderPreview/>
         <PartFoot/>
       </PartBody>
-    </PartSection></CurrentPart>;
+    </PartSection></CurrentPartContext>;
   });

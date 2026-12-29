@@ -1,6 +1,6 @@
 import {Children, FC, isValidElement, PropsWithChildren, ReactNode} from 'react';
 import {Step} from '../Step';
-import {StepCount} from './stepCount';
+import {StepCountContext} from './stepCountContext';
 
 const stepsIn = (children: ReactNode): number =>
   Children.toArray(children).reduce<number>((count, child) => {
@@ -11,4 +11,4 @@ const stepsIn = (children: ReactNode): number =>
   }, 0);
 
 export const StepCountProvider: FC<PropsWithChildren> = ({children}) =>
-  <StepCount value={stepsIn(children)}>{children}</StepCount>;
+  <StepCountContext value={stepsIn(children)}>{children}</StepCountContext>;

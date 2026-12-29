@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useId} from 'react';
 import {has} from '@ryandur/sand';
 import {classes} from '@components';
-import {StepHeadingId} from './stepHeadingId';
+import {StepHeadingIdContext} from './stepHeadingIdContext';
 import '../story-steps.css';
 
 type Props = PropsWithChildren<{
@@ -11,5 +11,5 @@ type Props = PropsWithChildren<{
 
 export const Step: FC<Props> = ({className, id, children}) =>
   <li className={classes.of('step badge-before', className)} id={id} tabIndex={has(id) ? -1 : undefined}>
-    <StepHeadingId value={useId()}>{children}</StepHeadingId>
+    <StepHeadingIdContext value={useId()}>{children}</StepHeadingIdContext>
   </li>;
