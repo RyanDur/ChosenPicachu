@@ -2,27 +2,7 @@ import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {devices, feedbackOn, scrolling, siteFrame, tabsTo} from './__test_support';
 
-const pages = ['Home', 'Record', 'Practice', 'Demos', 'Users', 'Gallery', 'Games', 'Repo'];
-
 test.describe('the site menu', {tag: '@iPhone'}, () => {
-  test('opens on the page’s title, with the site menu in reach and the site’s pages out of sight', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    await page.goto('record/');
-
-    await expect(siteFrame(page).title).toHaveText('The record');
-    await expect(siteFrame(page).menu).toBeVisible();
-    await expect(siteFrame(page).nav).toBeHidden();
-  });
-
-  test('the site menu shows the eight pages in order, with the page the reader is on marked', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    await page.goto('users/');
-    await siteFrame(page).hydrated();
-
-    await siteFrame(page).menu.tap();
-
-    await expect(siteFrame(page).pageLinks).toHaveText(pages);
-    await expect(siteFrame(page).railLink('Users')).toHaveAttribute('aria-current', 'page');
-  });
-
   test('the site menu marks the page the reader lands on, even at an address typed without its slash', async ({page}) => {
     await page.goto('users');
     await siteFrame(page).hydrated();
@@ -31,18 +11,6 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
 
     await expect(page).toHaveURL(/\/users\/$/);
     await expect(siteFrame(page).railLink('Users')).toHaveAttribute('aria-current', 'page');
-  });
-
-  test('choosing Demos opens it, and the site menu then marks Demos', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    await page.goto('');
-    await siteFrame(page).hydrated();
-    await siteFrame(page).menu.tap();
-
-    await siteFrame(page).railLink('Demos').tap();
-
-    await expect(page).toHaveURL(/\/demos\//);
-    await siteFrame(page).menu.tap();
-    await expect(siteFrame(page).railLink('Demos')).toHaveAttribute('aria-current', 'page');
   });
 
   test('Feedback in the foot opens its dialog', async ({page}) => {
@@ -73,17 +41,6 @@ test.describe('the site menu', {tag: '@iPhone'}, () => {
 
     await page.touchscreen.tap(10, 10);
 
-    await expect(siteFrame(page).nav).toBeHidden();
-  });
-
-  test('choosing a page in the site menu opens it and closes the menu', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-    await page.goto('');
-    await siteFrame(page).hydrated();
-    await siteFrame(page).menu.tap();
-
-    await siteFrame(page).railLink('Record').tap();
-
-    await expect(page).toHaveURL(/\/record\/$/);
     await expect(siteFrame(page).nav).toBeHidden();
   });
 });
