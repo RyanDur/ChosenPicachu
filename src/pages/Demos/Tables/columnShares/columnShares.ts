@@ -1,8 +1,8 @@
 import * as schema from 'schemawax';
 import {Maybe, maybe} from '@ryandur/sand';
 import {ColumnWidths} from '@components/DragSortableTable/model';
-import {addressedOrder} from './addressedOrder';
-import {columnOrder} from './columnOrder';
+import {addressedOrder} from '../addressedOrder';
+import {columnOrder} from '../columnOrder';
 
 const name = 'demos-shares';
 
