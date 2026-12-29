@@ -5,7 +5,7 @@ import {ResultNote} from '../../Exhibit';
 import {pieMeasures, pieShapes, SideWedge} from '../Pie';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
-import {BoughtAndSold} from './BoughtAndSold';
+import {BucketCountsCaption} from './BucketCountsCaption';
 import {scriptInTenths} from './scriptInTenths';
 import {listingLines} from './listingLines';
 import {listingNotes} from './listingNotes';
@@ -196,7 +196,7 @@ export const DrawnPie: FC = () => {
       one half of the circle, and a rotation swings it into view. A wedge up to half a turn needs the first half disc
       only. Past half a turn, the second swings in after it. One more rotation turns the whole wedge to where it
       starts.</p>
-    <BucketButtons><BoughtAndSold/></BucketButtons>
+    <BucketButtons><BucketCountsCaption/></BucketButtons>
     <PieFigure/>
     <HtmlListing/>
     <CssListing/>

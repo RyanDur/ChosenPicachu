@@ -7,7 +7,7 @@ import {barDepth} from '../barDepth';
 import {handDrawnPressure} from './handDrawnPressure';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
-import {BoughtAndSold} from './BoughtAndSold';
+import {BucketCountsCaption} from './BucketCountsCaption';
 import {listingLines} from './listingLines';
 import {listingNotes} from './listingNotes';
 import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
@@ -100,7 +100,7 @@ export const DrawnPressure: FC = () => {
       without moving anything around it, and <DemoLink to={customPropertiesTaughtAt}>custom properties</DemoLink> carry
       the numbers. Both sides share one scale: the tallest side of any bucket gets half the height, and every other bar
       is its share of that.</p>
-    <BucketButtons><BoughtAndSold/></BucketButtons>
+    <BucketButtons><BucketCountsCaption/></BucketButtons>
     <PressureFigure/>
     <HtmlListing/>
     <ShapeCssListing/>

@@ -7,7 +7,7 @@ import {Exhibit} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../chartsBook';
 import {chartsBookPlace} from '../placeInTheBook';
 import {ChartPartSection} from '../ChartPartSection';
-import {FeedAnnouncement, MessagesAtTheStart} from '../tradeSocketPart';
+import {FeedAnnouncement, OpeningMessageCount} from '../tradeSocketPart';
 import {FeedProvider} from '../tradeSocketPart/FeedProvider';
 import {LiveBuckets} from './LiveBuckets';
 import '../../LittleWindow.css';
@@ -16,7 +16,7 @@ import '../../Tutorials.css';
 const exhibitName = 'The chart, drawn by the feed';
 
 export const TradeBucketsPart: FC = () =>
-  <MessagesAtTheStart.Provider value={9}>
+  <OpeningMessageCount.Provider value={9}>
     <ThePart value={chartsBookPlace.partOf(chartsBook.groupTradesIntoBuckets)}>
       <ChartPartSection>
         <PartItself>
@@ -32,4 +32,4 @@ export const TradeBucketsPart: FC = () =>
           <PartFoot/>
         </PartItself>
       </ChartPartSection></ThePart>
-  </MessagesAtTheStart.Provider>;
+  </OpeningMessageCount.Provider>;

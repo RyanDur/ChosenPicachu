@@ -10,7 +10,7 @@ const offer = 'copy the link to this desk';
 const outcomesSaid: Record<DeskCopy['outcome'], string> =
   {unasked: '', asked: '', copied: 'link copied', refused: 'the browser refused the copy'};
 
-export const CopyDeskLink: FC = () => {
+export const DeskLinkCopyButton: FC = () => {
   const {clipboard} = useEnvironment();
   const deskLink = useDeskLink().whole;
   const [{outcome, press}, dispatch] = useDeskCopy();
