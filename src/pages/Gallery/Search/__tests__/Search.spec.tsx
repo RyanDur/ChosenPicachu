@@ -1,16 +1,11 @@
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {anyRequestRespondsWith} from '@__test_support/server';
+import {anyRequestRespondsWith, requestsAsked} from '@__test_support/server';
 import {render, waitFor} from '@testing-library/react';
 import {Museum} from '@pages/Gallery/museum';
 import {faker} from '@faker-js/faker';
 import {Paths} from '@navigation';
-import {
-  heldAICSuggestions,
-  requestsAsked,
-  setupAICAllArtResponse,
-  setupAICEveryPage
-} from '@pages/Gallery/__test_support';
+import {heldAICSuggestions, setupAICAllArtResponse, setupAICEveryPage} from '@pages/Gallery/__test_support';
 import {artGallery} from '@pages/Gallery/Art/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {galleryNav} from '@pages/Gallery/Nav/__test_support';

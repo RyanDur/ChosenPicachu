@@ -1,10 +1,10 @@
 import {TestApp} from '@__test_support/TestApp';
-import {anyRequestRespondsWith} from '@__test_support/server';
+import {anyRequestRespondsWith, requestsAsked} from '@__test_support/server';
 import {render, waitFor} from '@testing-library/react';
 import {environment, HTTPError} from '@transport';
 import {Paths} from '@navigation';
 import {Museum} from '@pages/Gallery/museum';
-import {heldAICArtPieceResponse, requestsAsked, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
+import {heldAICArtPieceResponse, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
 import {anAICPieceResponse, fromVAMToPiece, harvardPiece, harvardPieceResponse, vamPieceResponse} from '@pages/Gallery/__test_support/fixtures';
 import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
 import {search} from '@pages/Gallery/Search/__test_support';

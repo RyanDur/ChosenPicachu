@@ -1,4 +1,4 @@
-import {anyRequestRespondsWith} from '@__test_support/server';
+import {anyRequestRespondsWith, requestsAsked} from '@__test_support/server';
 import {
   fromVAMArt,
   fromVAMToPiece,
@@ -7,7 +7,7 @@ import {
   vamArtResponse,
   vamPieceResponse
 } from '@pages/Gallery/__test_support/fixtures';
-import {requestsAsked, setupVAMAllArtResponse, setupVAMOptionsResponse} from '@pages/Gallery/__test_support';
+import {setupVAMAllArtResponse, setupVAMOptionsResponse} from '@pages/Gallery/__test_support';
 import {art} from '@pages/Gallery/museums';
 import {Museum} from '@pages/Gallery/museum';
 import {faker} from '@faker-js/faker';

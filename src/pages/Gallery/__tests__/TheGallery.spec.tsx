@@ -1,7 +1,7 @@
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
-import {anyRequestRespondsWith} from '@__test_support/server';
+import {anyRequestRespondsWith, requestsAsked} from '@__test_support/server';
 import {siteLinks} from '@__test_support/siteLinks';
 import {TestApp} from '@__test_support/TestApp';
 import {
@@ -29,7 +29,6 @@ import {
   harvardNeverAnswers,
   refuseAICPictures,
   refuseVAMPictures,
-  requestsAsked,
   setupAICAllArtResponse,
   setupAICArtPieceResponse,
   setupAICEveryPage,
