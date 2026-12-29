@@ -3,9 +3,9 @@ import {has} from '@ryandur/sand';
 import {BackThroughTheGame} from './BackThroughTheGame';
 import {useChessGame} from './Context';
 import {DrawOffer} from './DrawOffer';
-import {GameMenu} from './GameMenu';
+import {GameMenu} from './gameMenu';
 import {gameSetUp} from './gameSetUp';
-import {MenuChoiceContext} from './menuChoice';
+import {MenuChoiceContext} from './gameMenu/menuChoice';
 import {MovesSoFar} from './MovesSoFar';
 import './MovesCard.css';
 
