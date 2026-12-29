@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Diagram} from '../Recipe/Drawing';
+import {Diagram} from '../../Recipe/Drawing';
 
 export const StackingAnswerDiagram: FC = () =>
   <Diagram lead="Why card two is on top" height={180}

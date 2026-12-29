@@ -8,10 +8,9 @@ import {PaintOrderExhibit} from './PaintOrderExhibit';
 import {RaisedCardDiagram} from './RaisedCardDiagram';
 import {PaintOrderDiagram} from './PaintOrderDiagram';
 import exhibitSource from './PaintOrderExhibit/PaintOrderExhibit.tsx?sample';
-import zIndexCss from './ZIndexDemo.css?sample';
+import exhibitCss from './PaintOrderExhibit/PaintOrderExhibit.css?sample';
 import timingCss from '../../../styles/timing.css?sample';
 import '../Runs.css';
-import './ZIndexDemo.css';
 
 export const PaintOrderPart: FC = () => <>
   <PaintOrderExhibit/>
@@ -33,9 +32,9 @@ export const PaintOrderPart: FC = () => <>
       <Snippet label="HTML" lines={carve.between(exhibitSource, '<ol id="z-index-pile"', '</ol>')}/>
       <Snippet label="CSS" lines={[
         ...carve.between(timingCss, '--card-fan-duration:', '--card-fan-duration:'), lines.blank,
-        ...carve.unit(zIndexCss, '.pile-card {'), lines.blank,
-        ...carve.unit(zIndexCss, '.closed {'), lines.blank,
-        ...carve.unit(zIndexCss, '&:hover .closed {')
+        ...carve.unit(exhibitCss, '.pile-card {'), lines.blank,
+        ...carve.unit(exhibitCss, '.closed {'), lines.blank,
+        ...carve.unit(exhibitCss, '&:hover .closed {')
       ]}/>
       <PaintOrderDiagram/>
     </li>
@@ -47,7 +46,7 @@ export const PaintOrderPart: FC = () => <>
         still painted in the order the code lists them. A z-index only shows where cards overlap. Expand the pile, and a
         raise changes nothing you can see. Collapse it again, and the raised card comes down on top.</p>
       <Snippet label="TS" lines={carve.unit(exhibitSource, 'const pileCardClasses =')}/>
-      <Snippet label="CSS" lines={carve.unit(zIndexCss, '.raised {')}/>
+      <Snippet label="CSS" lines={carve.unit(exhibitCss, '.raised {')}/>
       <RaisedCardDiagram/>
     </li>
   </ol>

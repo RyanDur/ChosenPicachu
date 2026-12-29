@@ -1,0 +1,46 @@
+.natural-z-index {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--base-x-1_25);
+
+    @media (--few-words-wide) {
+        .button { padding-inline: var(--base); }
+    }
+
+    .demo-container {
+        width: 100%;
+        position: relative;
+        min-height: var(--base-x-10);
+        display: flex;
+        gap: var(--base-x-1_25);
+        justify-content: end;
+        flex-direction: column;
+
+        .pile-card {
+            width: 100%;
+            padding: var(--base-x-2_5);
+            position: relative;
+        }
+
+        .closed {
+            position: absolute;
+            transition: transform var(--card-fan-duration) ease-in-out;
+        }
+
+        .raised {
+            z-index: 1;
+        }
+
+        &:hover .closed {
+            &:first-child {
+                transform: rotate(12deg);
+            }
+
+            &:nth-child(2) {
+                transform: rotate(6deg);
+            }
+        }
+    }
+}

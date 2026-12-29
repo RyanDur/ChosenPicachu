@@ -6,7 +6,7 @@ import {inOrder, RaisedCard} from '../../ReaderSettings';
 import {Exhibit} from '../../Exhibit';
 import {usePileCards} from './usePileCards';
 import {useRaisedCard} from './useRaisedCard';
-import '../ZIndexDemo.css';
+import './PaintOrderExhibit.css';
 
 const words: Record<RaisedCard, string> = {none: 'None', first: 'First', second: 'Second', third: 'Third'};
 const cardsToRaise = inOrder.raisedCards.map(value => ({words: words[value], value}));
