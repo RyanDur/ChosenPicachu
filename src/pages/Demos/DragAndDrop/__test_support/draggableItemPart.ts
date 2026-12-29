@@ -10,16 +10,16 @@ type ResultLabel = 'What it costs:' | 'What stays the browser’s:';
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A list item that drags'});
 
-const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The item that lifts'});
+const theExhibit = async (): Promise<HTMLElement> =>
+  within(await thePart()).findByRole('region', {name: 'The item that lifts'});
 
-export const draggableItemExhibit = {
+export const draggableItemPart = {
   place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Drag sort · part \d+ of \d+$/),
   partsIn: async (group: string): Promise<string[]> =>
     within(await screen.findByRole('list', {name: group})).getAllByRole('link').map(anchor => computeAccessibleName(anchor)),
   openPart: async (group: string, name: string): Promise<void> =>
     userEvent.click(within(await screen.findByRole('list', {name: group})).getByRole('link', {name})),
-  inItsPart: async (): Promise<HTMLElement | null> =>
-    within(await thePart()).queryByRole('region', {name: 'The item that lifts'}),
+  exhibit: theExhibit,
   eachItemIs: async (choice: KindOfItemIs): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: choice})),
   chosen: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('radio', {checked: true}),

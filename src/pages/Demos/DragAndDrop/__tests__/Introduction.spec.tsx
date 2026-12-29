@@ -3,7 +3,7 @@ import {Paths} from '@navigation';
 import {demoPage, demosAt, demoTabs} from '@pages/Demos/__test_support';
 import {render} from '@testing-library/react';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
-import {dragSortTab} from '../__test_support';
+import {draggableItemPart, dragSortTab} from '../__test_support';
 import {userRequest} from '../UserRequest/__test_support/userRequest';
 
 describe('the drag sort tab’s introduction', () => {
@@ -17,7 +17,7 @@ describe('the drag sort tab’s introduction', () => {
       /^We build that list here on the browser’s own drag\./
     ]);
 
-    expect(outOfReadingOrder([...opening, asked, await dragSortTab.theExhibit()])).toEqual([]);
+    expect(outOfReadingOrder([...opening, asked, await draggableItemPart.exhibit()])).toEqual([]);
   });
 
   test('should say what it assumes from earlier tabs, linking each tab it names', async () => {
