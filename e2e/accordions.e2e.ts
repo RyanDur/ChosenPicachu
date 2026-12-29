@@ -54,6 +54,16 @@ test('a reader tries the accordion in HTML alone one fold at a time, picks Inclu
     await expect(shownName).toBeInViewport({ratio: 1});
   });
 
+  await test.step('opened again by its address, it has both choices', async () => {
+    await pillSwitch(page, 'fold motion').choose('Drawer');
+    await expect(pillSwitch(page, 'fold motion').pill('Drawer')).toBeChecked();
+
+    await page.reload();
+
+    await expect(pillSwitch(page, 'fold type').pill('Inclusive')).toBeChecked();
+    await expect(pillSwitch(page, 'fold motion').pill('Drawer')).toBeChecked();
+  });
+
   await test.step('the next part has the choice too, where a fold opened from the keyboard leaves the first one open', async () => {
     await partFoot(page).link('Next: 5. What the platform gives now').click();
     const [first, second] = [tab.partOf('the inclusive details build', 0), tab.partOf('the inclusive details build', 1)];
