@@ -69,6 +69,17 @@ export const chartsPage = (page: Page) => {
     const {x, y} = await middleOfTheDrawing(region);
     await page.touchscreen.tap(x, y);
   };
+  const dragByTheDrawingOntoTheNext = async (region: string): Promise<void> => {
+    const pressed = await middleOfTheDrawing(region);
+    const {height} = await boxOf(seat(region), `the ${region} chart is not shown`);
+    const y = pressed.y + height * 0.6;
+    await page.mouse.move(pressed.x, pressed.y);
+    await page.mouse.down();
+    await page.mouse.move(pressed.x, pressed.y + 10, {steps: 5});
+    await page.mouse.move(pressed.x, y);
+    await page.mouse.move(pressed.x, y);
+    await page.mouse.up();
+  };
   const fingerOnTheGrip = async (region: string): Promise<{canceled: () => Promise<void>}> => {
     const devtools = await page.context().newCDPSession(page);
     const grip = seat(region).getByRole('button', {name: 'move chart', exact: true});
@@ -97,6 +108,7 @@ export const chartsPage = (page: Page) => {
       await seat(region).getByRole('button', {name: 'remove chart', exact: true}).click();
     },
     carryByTheGrip,
+    dragByTheDrawingOntoTheNext,
     wordsDropped: (): Promise<unknown> => dragReads.drop.wordsDropped(report),
     fingerOnTheGrip,
     explainer,
