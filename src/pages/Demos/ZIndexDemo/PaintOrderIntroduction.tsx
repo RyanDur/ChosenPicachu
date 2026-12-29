@@ -1,6 +1,6 @@
 import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {TabLink} from '@pages/Demos/TabLink';
-import {Tabs} from '@pages/Demos';
+import {Tabs} from '@pages/Demos/tab';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {FC} from 'react';
 

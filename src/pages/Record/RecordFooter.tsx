@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {Paths} from '@navigation';
-import {Tabs, demoTab} from '@pages/Demos';
+import {Tabs, demoTab} from '@pages/Demos/tab';
 import {CarriedLink} from '@navigation/carriedLink';
 
 export const RecordFooter: FC<PropsWithChildren> = ({children}) =>

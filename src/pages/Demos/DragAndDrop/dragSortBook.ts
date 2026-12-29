@@ -1,7 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {dragSortPartListings} from './dragSortPartListings';
-import {Tabs} from '@pages/Demos/tabs';
-import {demoTab} from '@pages/Demos/demoTab';
+import {Tabs, demoTab} from '@pages/Demos/tab';
 import {Neighbor, NeighborOrEnd, PossibleNeighbor} from '@pages/Demos/PartFoot';
 import {neighbors} from '@pages/Demos/neighbors';
 

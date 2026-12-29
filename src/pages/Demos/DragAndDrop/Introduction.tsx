@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {TabLink} from '@pages/Demos/TabLink';
-import {Tabs} from '@pages/Demos';
+import {Tabs} from '@pages/Demos/tab';
 import {UserRequest} from './UserRequest';
 
 export const DragSortIntroduction: FC = () =>

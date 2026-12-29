@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {NonIndexRouteObject, RouteObject} from 'react-router';
 import {Paths} from '@navigation';
-import {demoTabListings} from '@pages/Demos';
+import {demoTabListings} from '@pages/Demos/tab';
 import {dragSortPartListings} from '@pages/Demos/DragAndDrop';
 import {GalleryPaths} from '@pages/Gallery';
 import {ErrorBoundary, Root} from './root';

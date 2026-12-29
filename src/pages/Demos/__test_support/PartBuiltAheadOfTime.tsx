@@ -1,7 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
-import {Tabs} from '@pages/Demos';
-import {ShownTabContext} from '@pages/Demos/shownTabContext';
+import {Tabs, ShownTabContext} from '@pages/Demos/tab';
 
 type Props = {
   tab: Tabs;

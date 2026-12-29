@@ -4,7 +4,7 @@ import {PartBody} from '@pages/Demos/PartBody';
 import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
-import {Tabs, demoTab} from '@pages/Demos';
+import {Tabs, demoTab} from '@pages/Demos/tab';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {TablePart, tableParts} from '../partPages';
 import {tablesBook} from '../tablesBook';

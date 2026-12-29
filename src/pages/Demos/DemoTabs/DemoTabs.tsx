@@ -1,9 +1,8 @@
 import {FC} from 'react';
 import {useLocation} from 'react-router';
-import {demoTab, Tabs} from '@pages/Demos';
+import {demoTab, Tabs, useShownTab} from '@pages/Demos/tab';
 import {TabPager} from './TabPager';
 import {CarriedLink} from '@navigation/carriedLink';
-import {useShownTab} from '../useShownTab';
 import './DemoTabs.css';
 
 export const DemoTabs: FC = () => {

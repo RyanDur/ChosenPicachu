@@ -4,7 +4,7 @@ import {createStaticHandler, createStaticRouter, RouteObject, StaticRouterProvid
 import {Paths} from '@navigation';
 import {accordionPartListings} from '@pages/Demos/Accordions/partPages';
 import {chartPartListings, oldChartPages} from '@pages/Demos/Charts';
-import {demoTabListings} from '@pages/Demos';
+import {demoTabListings} from '@pages/Demos/tab';
 import {dragSortPartListings} from '@pages/Demos/DragAndDrop';
 import {practiceTabListings} from '@pages/Practice';
 import {tablePartListings, tableTutorialListings, tableTutorials} from '@pages/Demos/Tables';

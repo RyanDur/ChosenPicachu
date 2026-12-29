@@ -1,4 +1,4 @@
-import {Tabs} from './tabs';
+import {Tabs} from './tab';
 import {PartsGroup} from './partsListed';
 import {accordionsListed} from './Accordions/partPages';
 import {chartsListed} from './Charts/chartsListed';

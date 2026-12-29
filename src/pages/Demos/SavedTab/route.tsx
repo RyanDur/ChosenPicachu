@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {TabAddressesContext, SavedTabRedirect} from '@page';
 import {demoPages} from '../demoPages';
-import {demoTab} from '../demoTab';
+import {demoTab} from '../tab';
 
 const addresses = {
   of: (tab: string): string => demoTab.address(demoTab.fromSaved(tab)),

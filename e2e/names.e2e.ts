@@ -2,7 +2,7 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {accordionPartListings} from '../src/pages/Demos/Accordions/partPages/accordionPartListings';
 import {chartPartListings} from '../src/pages/Demos/Charts/chartPartListings';
-import {demoTabListings} from '../src/pages/Demos/demoTabListings';
+import {demoTabListings} from '../src/pages/Demos/tab/demoTabListings';
 import {dragSortPartListings} from '../src/pages/Demos/DragAndDrop/dragSortPartListings';
 import {galleryListing} from '../src/pages/Gallery/galleryListing';
 import {gamesListing} from '../src/pages/Games/gamesListing';
