@@ -6,7 +6,7 @@ paths:
 ---
 # Components
 
-How things respond is the Dynamic interaction concern, `src/pages/Practice/behavior/BehaviorPractice.tsx`. The review holds a component to it. A file that breaks a rule here comes into line when a commit touches it, but for a component's name from before 2026-12-28 and the names of a context from before 2026-12-29, its provider and its hook, which wait for their area's turn in the debt pass `.claude/rules/architecture.md` describes.
+How things respond is the Dynamic interaction concern, `src/pages/Practice/behavior/BehaviorPractice.tsx`. The review holds a component to it. A file that breaks a rule here comes into line when a commit touches it, but for a component's name from before 2026-12-28 and what the bullet on contexts in `modules.md` asks of an older context, which wait for their area's turn in the debt pass `.claude/rules/architecture.md` describes.
 
 ## What a component is
 
