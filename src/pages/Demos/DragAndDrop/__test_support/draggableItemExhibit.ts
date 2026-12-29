@@ -12,7 +12,7 @@ const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: '
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The item that lifts'});
 
-export const draggableItem = {
+export const draggableItemExhibit = {
   place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Drag sort · part \d+ of \d+$/),
   partsIn: async (group: string): Promise<string[]> =>
     within(await screen.findByRole('list', {name: group})).getAllByRole('link').map(anchor => computeAccessibleName(anchor)),

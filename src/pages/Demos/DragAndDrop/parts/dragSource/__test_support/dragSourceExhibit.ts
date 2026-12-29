@@ -1,4 +1,4 @@
-import {dragExhibit} from './dragExhibit';
+import {dragExhibit} from '../../../__test_support/dragExhibit';
 
 type Result = 'Why it fades and does not go:';
 
@@ -9,4 +9,4 @@ const {choose, ...exhibit} = dragExhibit<'stays' | 'fades', Result>({
   how: 'how the lifted item looks'
 });
 
-export const dragSource = {...exhibit, theItem: choose};
+export const dragSourceExhibit = {...exhibit, theItem: choose};

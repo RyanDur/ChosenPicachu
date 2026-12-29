@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/partsPanel';
-import {arrivalPatience, boxOf, chartsPage, chessDashboard, chessGame, demosPage, feedbackOn, galleryPage, gameChat, github, landingList, madeUpFeed, openAChessGame, playerSeat, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, standInGames, standInLichess, tablesDemo, usersPage, stackingQuestion, zIndexTab} from './__test_support';
+import {arrivalPatience, boxOf, chartsPage, chessDashboard, chessGame, demosPage, feedbackOn, galleryPage, gameChat, github, madeUpFeed, openAChessGame, playerSeat, practicePage, readersText, recordPage as theRecord, scrolling, siteFrame, standInGames, standInLichess, tablesDemo, threeItemsWindow, usersPage, stackingQuestion, zIndexTab} from './__test_support';
 import {pages} from './pages';
 
 test.use({
@@ -332,7 +332,7 @@ test('a reader whose browser text is half again as large opens the record’s re
 });
 
 test('a reader whose browser text is half again as large sees the last of the three items whole on a small phone', async ({page}) => {
-  const {firstItem, lastItem} = landingList(page, 'The list that takes a drop');
+  const {firstItem, lastItem} = threeItemsWindow(page, 'The list that takes a drop');
   await page.setViewportSize(smallPhone);
   await page.goto('demos/drag-and-drop/where-it-may-land/');
   await siteFrame(page).hydrated();

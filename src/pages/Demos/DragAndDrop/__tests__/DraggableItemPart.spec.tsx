@@ -3,26 +3,26 @@ import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {appAddress} from '@__test_support/address';
 import {demoPage, demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {dragSortTab, draggableItem} from '@pages/Demos/DragAndDrop/__test_support';
+import {dragSortTab, draggableItemExhibit} from '@pages/Demos/DragAndDrop/__test_support';
 
 describe('the drag sort tab’s first part, a list item that drags', () => {
   test('should say in its head that it is part 1 of 7', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItem.place()).toHaveTextContent('Drag sort · part 1 of 7');
+    expect(await draggableItemExhibit.place()).toHaveTextContent('Drag sort · part 1 of 7');
   });
 
   test('should be listed under what the browser already does', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItem.partsIn('What the browser already does'))
+    expect(await draggableItemExhibit.partsIn('What the browser already does'))
       .toEqual(['A list item that drags', 'Where it may land', 'The order changes']);
   });
 
   test('should list making room, the item left behind and sliding the neighbors under what we build on it', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItem.partsIn('What we build on it'))
+    expect(await draggableItemExhibit.partsIn('What we build on it'))
       .toEqual([
         'Making room: as we hover, or on the drop',
         'The item left behind: keep it or hide it',
@@ -33,14 +33,14 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
   test('should list the same moves from the keyboard under the keyboard', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItem.partsIn('The keyboard')).toEqual(['The same moves from the keyboard']);
+    expect(await draggableItemExhibit.partsIn('The keyboard')).toEqual(['The same moves from the keyboard']);
   });
 
   test('should open at the top of its page, with the reader’s dials kept, when followed from the parts listed',
     async () => {
       render(<TestApp at={`${demosAt('drag-and-drop', '?demos-parts=hidden')}#a-list-item-that-drags-heading`}/>);
 
-      await draggableItem.openPart('What the browser already does', 'A list item that drags');
+      await draggableItemExhibit.openPart('What the browser already does', 'A list item that drags');
 
       expect(appAddress.shown()).toBe(demosAt('drag-and-drop', '?demos-parts=hidden'));
       expect(appAddress.fragment()).toBe('');
@@ -88,7 +88,7 @@ describe('the item that lifts', () => {
   test('should stand in the first part', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItem.exhibitIn()).toBeInTheDocument();
+    expect(await draggableItemExhibit.exhibitIn()).toBeInTheDocument();
   });
 
   test('should send the reader to part 7 for the keys the list adds', async () => {
@@ -102,13 +102,13 @@ describe('the item that lifts', () => {
   test('should open with each item draggable', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItem.chosen()).toHaveAccessibleName('draggable');
+    expect(await draggableItemExhibit.chosen()).toHaveAccessibleName('draggable');
   });
 
   test('should keep a plain item in the address, so a copied link opens the same way', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    await draggableItem.eachItemIs('a plain item');
+    await draggableItemExhibit.eachItemIs('a plain item');
 
     expect(appAddress.search()).toHaveTextContent('?demos-each-item=plain');
   });
@@ -116,76 +116,76 @@ describe('the item that lifts', () => {
   test('should open on a plain item from a link that chose it', async () => {
     render(<TestApp at={demosAt('drag-and-drop', '?demos-each-item=plain')}/>);
 
-    expect(await draggableItem.chosen()).toHaveAccessibleName('a plain item');
+    expect(await draggableItemExhibit.chosen()).toHaveAccessibleName('a plain item');
   });
 
   test('should say a picture follows the pointer and the item stays where it was, when each item is draggable', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItem.verdict()).toHaveTextContent(
+    expect(await draggableItemExhibit.verdict()).toHaveTextContent(
       /^Press an item and pull: a picture of it follows the pointer\. Let go, and it stays where it was\.$/);
   });
 
   test('should say nothing lifts and the pointer selects the letters, when each is a plain item', async () => {
     render(<TestApp at={demosAt('drag-and-drop', '?demos-each-item=plain')}/>);
 
-    expect(await draggableItem.verdict()).toHaveTextContent(
+    expect(await draggableItemExhibit.verdict()).toHaveTextContent(
       /^Press an item and pull: nothing lifts\. The pointer selects the letters instead\.$/);
   });
 
   test('should tell how the browser treats the item in other words once each is a plain item', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
-    const whenDraggable = (await draggableItem.how()).textContent;
+    const whenDraggable = (await draggableItemExhibit.how()).textContent;
 
-    await draggableItem.eachItemIs('a plain item');
+    await draggableItemExhibit.eachItemIs('a plain item');
 
-    expect((await draggableItem.how()).textContent).not.toBe(whenDraggable);
+    expect((await draggableItemExhibit.how()).textContent).not.toBe(whenDraggable);
   });
 
   test('should keep what draggable costs and what stays the browser’s out of what a screen reader announces',
     async () => {
       render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-      await draggableItem.verdict();
+      await draggableItemExhibit.verdict();
 
-      expect(await draggableItem.resultLine('What it costs:')).not.toHaveRole('status');
-      expect(await draggableItem.resultLine('What stays the browser’s:')).not.toHaveRole('status');
+      expect(await draggableItemExhibit.resultLine('What it costs:')).not.toHaveRole('status');
+      expect(await draggableItemExhibit.resultLine('What stays the browser’s:')).not.toHaveRole('status');
     });
 
   test('should say what draggable costs and what stays the browser’s', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    await draggableItem.verdict();
+    await draggableItemExhibit.verdict();
 
-    expect(await draggableItem.resultLine('What it costs:')).toBeInTheDocument();
-    expect(await draggableItem.resultLine('What stays the browser’s:')).toBeInTheDocument();
+    expect(await draggableItemExhibit.resultLine('What it costs:')).toBeInTheDocument();
+    expect(await draggableItemExhibit.resultLine('What stays the browser’s:')).toBeInTheDocument();
   });
 
   test('should say nothing of costs or of what stays the browser’s for a plain item', async () => {
     render(<TestApp at={demosAt('drag-and-drop', '?demos-each-item=plain')}/>);
 
-    await draggableItem.verdict();
+    await draggableItemExhibit.verdict();
 
-    expect([await draggableItem.resultLine('What it costs:'),
-      await draggableItem.resultLine('What stays the browser’s:')]).toEqual([null, null]);
+    expect([await draggableItemExhibit.resultLine('What it costs:'),
+      await draggableItemExhibit.resultLine('What stays the browser’s:')]).toEqual([null, null]);
   });
 
   test('should mark something in its HTML when each item is draggable', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItem.marksInTheHtml()).not.toEqual([]);
+    expect(await draggableItemExhibit.marksInTheHtml()).not.toEqual([]);
   });
 
   test('should mark nothing in its HTML when each is a plain item', async () => {
     render(<TestApp at={demosAt('drag-and-drop', '?demos-each-item=plain')}/>);
 
-    expect(await draggableItem.marksInTheHtml()).toEqual([]);
+    expect(await draggableItemExhibit.marksInTheHtml()).toEqual([]);
   });
 
   test('should link its working code to the item the site’s list drags, on GitHub', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItem.workingCode()).toEqual([
+    expect(await draggableItemExhibit.workingCode()).toEqual([
       ['DragAndDrop/items/SortableItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/SortableItem.tsx')]
     ]);
   });
@@ -193,7 +193,7 @@ describe('the item that lifts', () => {
   test('should sum itself up at its foot', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItem.foot()).toHaveTextContent(
+    expect(await draggableItemExhibit.foot()).toHaveTextContent(
       /^The item that lifts\. Three items in a list, with and without the draggable attribute\.$/);
   });
 });

@@ -1,5 +1,5 @@
 import {screen, within} from '@testing-library/react';
-import {dragExhibit} from './dragExhibit';
+import {dragExhibit} from '../../../__test_support/dragExhibit';
 
 type Result = 'The item we lifted:' | 'For a reader who asks for less motion:';
 
@@ -18,4 +18,4 @@ const chosenIn = async (group: Group): Promise<HTMLElement> =>
   within(within(await screen.findByRole('region', {name: 'The neighbor that slides'})).getByRole('group', {name: group}))
     .getByRole('radio', {checked: true});
 
-export const reorderAnimation = {...exhibit, choose, chosenIn};
+export const reorderAnimationExhibit = {...exhibit, choose, chosenIn};

@@ -3,7 +3,8 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {reorderTiming, dropReorder} from '@pages/Demos/DragAndDrop/__test_support';
+import {dropReorderExhibit} from '../../dropReorder/__test_support/dropReorderExhibit';
+import {reorderTimingExhibit} from '../__test_support/reorderTimingExhibit';
 
 const reorderTimingAt = 'drag-and-drop/making-room';
 
@@ -11,7 +12,7 @@ describe('the drag sort tab’s fourth part, making room, on its own page', () =
   test('should say in its head that it is part 4 of 7', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTiming.place()).toHaveTextContent('Drag sort · part 4 of 7');
+    expect(await reorderTimingExhibit.place()).toHaveTextContent('Drag sort · part 4 of 7');
   });
 
   test('should be the current part in the parts list', async () => {
@@ -118,19 +119,19 @@ describe('the list that makes room', () => {
   test('should stand in the fourth part', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTiming.exhibitIn()).toBeInTheDocument();
+    expect(await reorderTimingExhibit.exhibitIn()).toBeInTheDocument();
   });
 
   test('should open with the list making room as we hover', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTiming.chosen()).toHaveAccessibleName('as we hover');
+    expect(await reorderTimingExhibit.chosen()).toHaveAccessibleName('as we hover');
   });
 
   test('should keep making room on the drop in the address, so a copied link opens the same way', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    await reorderTiming.theList('on the drop');
+    await reorderTimingExhibit.theList('on the drop');
 
     expect(appAddress.search()).toHaveTextContent('?demos-makes-room=drop');
   });
@@ -138,66 +139,66 @@ describe('the list that makes room', () => {
   test('should open making room on the drop from a link that chose it', async () => {
     render(<TestApp at={demosAt(reorderTimingAt, '?demos-makes-room=drop')}/>);
 
-    expect(await reorderTiming.chosen()).toHaveAccessibleName('on the drop');
+    expect(await reorderTimingExhibit.chosen()).toHaveAccessibleName('on the drop');
   });
 
   test('should say the two trade places a quarter of the way in, when the list makes room as we hover', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTiming.verdict()).toHaveTextContent(/^Drag an item across a neighbor: the two trade places once the pointer is a quarter of the way in, and the order is settled before we let go\.$/);
+    expect(await reorderTimingExhibit.verdict()).toHaveTextContent(/^Drag an item across a neighbor: the two trade places once the pointer is a quarter of the way in, and the order is settled before we let go\.$/);
   });
 
   test('should say the list takes the new order on the drop, when it makes room on the drop', async () => {
     render(<TestApp at={demosAt(reorderTimingAt, '?demos-makes-room=drop')}/>);
 
-    expect(await reorderTiming.verdict()).toHaveTextContent(/^Drag an item across its neighbors: the list holds its shape, and takes the new order on the drop\.$/);
+    expect(await reorderTimingExhibit.verdict()).toHaveTextContent(/^Drag an item across its neighbors: the list holds its shape, and takes the new order on the drop\.$/);
   });
 
   test('should say a canceled drag puts the list back in the order it started in, when it makes room as we hover', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTiming.how()).toHaveTextContent(/If we cancel the drag, with Escape or by letting go outside the list, the list goes back to the order it started in\.$/);
+    expect(await reorderTimingExhibit.how()).toHaveTextContent(/If we cancel the drag, with Escape or by letting go outside the list, the list goes back to the order it started in\.$/);
   });
 
   test('should tell how the list makes room in other words once it makes room on the drop', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
-    const asWeHover = (await reorderTiming.how()).textContent;
+    const asWeHover = (await reorderTimingExhibit.how()).textContent;
 
-    await reorderTiming.theList('on the drop');
+    await reorderTimingExhibit.theList('on the drop');
 
-    expect((await reorderTiming.how()).textContent).not.toBe(asWeHover);
+    expect((await reorderTimingExhibit.how()).textContent).not.toBe(asWeHover);
   });
 
   test('should change its verdict in place when the reader switches, so the new words are announced', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
-    const asWeHover = await reorderTiming.verdict();
+    const asWeHover = await reorderTimingExhibit.verdict();
 
-    await reorderTiming.theList('on the drop');
+    await reorderTimingExhibit.theList('on the drop');
 
-    expect(await reorderTiming.verdict()).toBe(asWeHover);
+    expect(await reorderTimingExhibit.verdict()).toBe(asWeHover);
     expect(asWeHover).toHaveTextContent(/^Drag an item across its neighbors: the list holds its shape/);
   });
 
   test('should invite a drag on the payload line before one has happened', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTiming.resultLine('The payload during the drag:'))
+    expect(await reorderTimingExhibit.resultLine('The payload during the drag:'))
       .toHaveTextContent(/^The payload during the drag: drag an item, and this line says what dragover could read\.$/);
   });
 
   test('should invite a drag on the payload line when the list makes room on the drop', async () => {
     render(<TestApp at={demosAt(reorderTimingAt, '?demos-makes-room=drop')}/>);
 
-    await reorderTiming.verdict();
+    await reorderTimingExhibit.verdict();
 
-    expect(await reorderTiming.resultLine('The payload during the drag:'))
+    expect(await reorderTimingExhibit.resultLine('The payload during the drag:'))
       .toHaveTextContent(/^The payload during the drag: drag an item, and this line says what dragover could read\.$/);
   });
 
   test('should lead from its keyboard line on to part 7, the same moves from the keyboard', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    await reorderTiming.follow('Part 7 gives the keyboard the same moves.');
+    await reorderTimingExhibit.follow('Part 7 gives the keyboard the same moves.');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
   });
@@ -205,25 +206,25 @@ describe('the list that makes room', () => {
   test('should say no events have been sent before a drag', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTiming.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
+    expect(await reorderTimingExhibit.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
   });
 
   test('should mark something in its script when the list makes room as we hover', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTiming.marksInTheScript()).not.toEqual([]);
+    expect(await reorderTimingExhibit.marksInTheScript()).not.toEqual([]);
   });
 
   test('should mark something in its script when the list makes room on the drop', async () => {
     render(<TestApp at={demosAt(reorderTimingAt, '?demos-makes-room=drop')}/>);
 
-    expect(await reorderTiming.marksInTheScript()).not.toEqual([]);
+    expect(await reorderTimingExhibit.marksInTheScript()).not.toEqual([]);
   });
 
   test('should link its working code to the crossing and to the reducer that trades the items, on GitHub', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTiming.workingCode()).toEqual([
+    expect(await reorderTimingExhibit.workingCode()).toEqual([
       ['DragAndDrop/crossing.ts', repository.file('src/pages/Demos/DragAndDrop/crossing.ts')],
       ['DragAndDrop/dragSort.ts', repository.file('src/pages/Demos/DragAndDrop/dragSort.ts')]
     ]);
@@ -232,7 +233,7 @@ describe('the list that makes room', () => {
   test('should send the reader to part 3’s line on when the payload can be read', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    await reorderTiming.follow('part 3');
+    await reorderTimingExhibit.follow('part 3');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-order-changes', '?demos-the-drop=moves'));
     expect(appAddress.fragment()).toBe('#when-we-can-read-it');
@@ -241,15 +242,15 @@ describe('the list that makes room', () => {
   test('should land a reader who chose the ignored drop on part 3’s line on when the payload can be read', async () => {
     render(<TestApp at={demosAt(reorderTimingAt, '?demos-the-drop=ignored')}/>);
 
-    await reorderTiming.follow('part 3');
+    await reorderTimingExhibit.follow('part 3');
 
-    expect(await dropReorder.resultLine('When we can read it:')).toBeInTheDocument();
+    expect(await dropReorderExhibit.resultLine('When we can read it:')).toBeInTheDocument();
   });
 
   test('should sum itself up at its foot', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTiming.foot()).toHaveTextContent(
+    expect(await reorderTimingExhibit.foot()).toHaveTextContent(
       /^The list that makes room\. One list that takes its new order on the drop, or as the pointer crosses each neighbor\.$/);
   });
 });

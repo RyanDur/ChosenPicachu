@@ -1,6 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {dragExhibit} from './dragExhibit';
+import {dragExhibit} from '../../../__test_support/dragExhibit';
 
 type Result = 'What a screen reader hears:' | 'The grip and the pointer:';
 
@@ -18,7 +18,7 @@ const theExhibit = async (): Promise<HTMLElement> => screen.findByRole('region',
 const grip = async (item: string): Promise<HTMLElement> =>
   within(await theExhibit()).findByRole('button', {name: `grip for ${item}`});
 
-export const keyboardReorder = {
+export const keyboardReorderExhibit = {
   ...exhibit,
   grip,
   figureCaptioned: async (caption: string): Promise<HTMLElement> =>
