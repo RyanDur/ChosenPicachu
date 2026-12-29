@@ -4,11 +4,11 @@ import {reducers, store} from '@components/store';
 import {bodyLines, http, HTTPError, jsonText} from '@transport';
 import {Clock} from '@components/chess/clock';
 import {Side} from '@components/chess';
-import {bearing} from './bearing';
+import {bearing} from '../bearing';
 import {ChallengedChange, challengedChange} from './challengedChange';
-import {lichessClock} from './clocks';
-import {WhyNotStarted} from './onlineGame';
-import {patience, Requests} from './requestQueue';
+import {lichessClock} from '../clocks';
+import {WhyNotStarted} from '../onlineGame';
+import {patience, Requests} from '../requestQueue';
 
 type Waiting = {readonly type: 'waiting'; readonly id: string};
 

@@ -1,7 +1,6 @@
 import {createContext, ReactNode} from 'react';
 import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
-import {ChallengeNews} from './challenge';
-import {DeclineReason, WhyNotAnswered} from './challengeAnswers';
+import {ChallengeNews, DeclineReason, WhyNotAnswered} from './challenges';
 import {WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {GameNews} from './gameStream';
 import {

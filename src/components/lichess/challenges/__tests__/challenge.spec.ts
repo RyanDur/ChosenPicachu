@@ -3,9 +3,9 @@ import {delay, http, HttpResponse} from 'msw';
 import {HTTPError} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
-import {lichessChallenge} from '../__test_support/lichessChallenge';
+import {lichessChallenge} from '../../__test_support';
 import {challenge, ChallengeNews} from '../challenge';
-import {minuteOfRest, requests} from '../requestQueue';
+import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
 

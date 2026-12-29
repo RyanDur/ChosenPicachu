@@ -10,7 +10,7 @@ import {followedPlayers} from '../__test_support/followedPlayers';
 import {lichessChallenge} from '../__test_support/lichessChallenge';
 import {playersAccess} from '../__test_support/playersAccess';
 import {sentChallenges} from '../__test_support/sentChallenges';
-import type {ChallengeNews} from '../challenge';
+import type {ChallengeNews} from '../challenges';
 import {GameNews} from '../gameStream';
 import {ChallengesHeard, PlayerSignIn} from '../playerSignIn';
 

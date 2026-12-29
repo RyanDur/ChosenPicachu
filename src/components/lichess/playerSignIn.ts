@@ -6,8 +6,9 @@ import {Clock} from '@components/chess/clock';
 import {Move} from '@components/chess';
 import type {Browser} from './browser';
 import {account, NotSignedIn, SignedIn} from './account';
-import {challenge, ChallengeNews} from './challenge';
-import {challengeAnswers, DeclineReason, WhyNotAnswered} from './challengeAnswers';
+import {
+  challenge, ChallengeNews, challengeAnswers, DeclineReason, WhyNotAnswered, ChallengesNews, incomingChallenges
+} from './challenges';
 import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {followedChat, WhyNotWhole} from './followedChat';
 import {gameStream, GameNews} from './gameStream';
@@ -17,7 +18,6 @@ import {
 } from './otherPlayers';
 import {ChatLine, gameChat, Names, Said} from './gameChat';
 import {WhyNotListed, gamesOnLichess, GamesListed} from './listedGames';
-import {ChallengesNews, incomingChallenges} from './incomingChallenges';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {minuteOfRest, requests} from './requestQueue';
 import {oneTab} from './oneTab';
