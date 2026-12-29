@@ -27,12 +27,9 @@ export const feedbackOn = (page: Page) => {
     reach: dialog.getByRole('textbox', {name: 'A way to reach you, if you like'}),
     send,
     drawnWidthOfSend: async (): Promise<number> => (await boxOf(send)).width,
-    cancel: dialog.getByRole('button', {name: 'Cancel'}),
     close: dialog.getByRole('button', {name: 'Close'}),
     status,
     noteOnGitHub: onGitHub(status),
-    thread: dialog.getByRole('link', {name: 'this page’s thread on GitHub'}),
-    keptOnGitHub: onGitHub(sent),
-    notesOnGitHub: page.getByRole('link', {name: 'Read it on GitHub', includeHidden: true})
+    keptOnGitHub: onGitHub(sent)
   };
 };
