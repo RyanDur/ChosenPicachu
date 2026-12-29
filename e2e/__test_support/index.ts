@@ -16,6 +16,7 @@ export {violationsOf} from './axe';
 export {devices} from './devices';
 export {scrolling} from './scrolling';
 export {focusRing} from './focusRing';
+export {fade} from './fade';
 export {wheel} from './wheel';
 export {siteFrame} from './site';
 export {hydration} from './hydration';
