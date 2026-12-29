@@ -25,7 +25,7 @@ const destinations: Readonly<Partial<Record<string, Destination>>> = {
 const nameOf = ({words, notation}: MoveSaid): string => `${words}, ${notation}`;
 
 export const MoveList: FC = () => {
-  const {played: {moves}, reading, sheet, moveShown, goTo, listOfMoves} = useChessGame();
+  const {played: {moves}, reading, sheet, moveShown, goTo, focusInTheMoves} = useChessGame();
   const ended = reading.hasEnded();
   const newest = moves.length - 1;
   const stepsBack = moves.length - moveShown;
@@ -39,7 +39,7 @@ export const MoveList: FC = () => {
   const moveAt = (at: number, move: MoveSaid): MoveAttributes => ({
     title: move.formal,
     tabIndex: stop === at ? 0 : -1,
-    autoFocus: listOfMoves.on(at).takesTheFocus(),
+    autoFocus: focusInTheMoves.on(at).takesTheFocus(),
     'aria-label': ended ? `Go to move ${at + 1}, ${nameOf(move)}` : nameOf(move),
     'aria-current': moveShown === at + 1 ? 'step' : undefined,
     onClick: () => goTo(at + 1),
@@ -48,13 +48,13 @@ export const MoveList: FC = () => {
         event.preventDefault();
         const to = destination(at, newest);
         if (to !== at && to >= 0 && to <= newest) {
-          listOfMoves.sends(to);
+          focusInTheMoves.sends(to);
         }
       });
     }
   });
   return <section ref={list} className="move-list club-outlined focus-ringed" aria-label="Moves so far"
-    tabIndex={has(moves) ? undefined : 0} onFocus={listOfMoves.cameIn}>
+    tabIndex={has(moves) ? undefined : 0} onFocus={focusInTheMoves.cameIn}>
     <table className="moves-written paragraph">
       <thead>
         <tr>
@@ -70,13 +70,13 @@ export const MoveList: FC = () => {
           return <tr key={moveNumber} ref={row === moveShownsRow ? rowRef : undefined}>
             <th scope="row" className="move-number muted-ink">{moveNumber}</th>
             <td className="move-written" onFocus={() => setStop(whiteAt)}>
-              <PlayedMove key={listOfMoves.on(whiteAt).focusKey()} {...moveAt(whiteAt, white)}>
+              <PlayedMove key={focusInTheMoves.on(whiteAt).focusKey()} {...moveAt(whiteAt, white)}>
                 {white.notation}
               </PlayedMove>
             </td>
             <td className="move-written" onFocus={() => setStop(blackAt)}>
               {whenBlackMoved(black =>
-                <PlayedMove key={listOfMoves.on(blackAt).focusKey()} {...moveAt(blackAt, black)}>
+                <PlayedMove key={focusInTheMoves.on(blackAt).focusKey()} {...moveAt(blackAt, black)}>
                   {black.notation}
                 </PlayedMove>)}
             </td>
