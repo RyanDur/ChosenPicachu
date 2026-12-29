@@ -28,7 +28,6 @@ export const siteFrame = (page: Page) => {
     readyPart: (role: Parameters<Page['getByRole']>[0]): Locator => page.getByRole(role).first(),
     home: nav.getByRole('link', {name: 'Home', exact: true}),
     menu,
-    // a desk shows the site's pages in the rail, and a phone keeps them out of sight until Menu is pressed
     bringsUpThePages: async (): Promise<void> => {
       if (not(await menu.isVisible())) return;
       await nav.waitFor({state: 'hidden', timeout: assertionPatience});

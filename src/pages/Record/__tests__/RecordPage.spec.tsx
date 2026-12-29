@@ -734,24 +734,30 @@ describe('arriving at a moment on the record', () => {
 });
 
 describe('following a link to the record from Practice', () => {
-  test('should land the Structure tab’s reader on the concert’s paragraph about custom elements', async () => {
+  test('should land the Structure tab’s reader on the concert’s paragraph about custom elements, one Tab before its first link', async () => {
     render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
     await practicePage.follow('concert');
 
     await recordPage.arrived();
-    await waitFor(() => expect(recordPage.paragraphOpening(/^Script covered for structure too/)).toHaveFocus());
+    const paragraph = recordPage.paragraphOpening(/^Script covered for structure too/);
+    await waitFor(() => expect(paragraph).toHaveFocus());
+    await recordPage.tabOn();
+    expect(recordPage.firstLinkOf(paragraph)).toHaveFocus();
   });
 
-  test('should land the Presentation tab’s reader on the concert’s paragraph about style in script', async () => {
+  test('should land the Presentation tab’s reader on the concert’s paragraph about style in script, one Tab before its first link', async () => {
     render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
     await practicePage.follow('concert');
 
     await recordPage.arrived();
-    await waitFor(() => expect(recordPage.paragraphOpening(/^Script covered for style twice/)).toHaveFocus());
+    const paragraph = recordPage.paragraphOpening(/^Script covered for style twice/);
+    await waitFor(() => expect(paragraph).toHaveFocus());
+    await recordPage.tabOn();
+    expect(recordPage.firstLinkOf(paragraph)).toHaveFocus();
   });
 
   test('should land the Structure tab’s reader on the moment it names', async () => {
