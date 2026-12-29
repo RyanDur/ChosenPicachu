@@ -1,4 +1,7 @@
-import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {parse} from 'yaml';
 
 /** @typedef {Record<string, string>} Settings */
@@ -43,4 +46,38 @@ describe('a pull request that audits every page', () => {
   test('should compare pages when only the site changes', () => expect(auditsEveryPage('src/pages/Home.tsx')).toBe(false));
   test('should compare pages when a file only shares a name with the budgets', () =>
     expect(auditsEveryPage('docs/lighthouserc.json')).toBe(false));
+});
+
+describe('what a pull request changes', () => {
+  /**
+   * Runs the workflow's own step, with a gh that answers with the files given.
+   * @param {string[]} files
+   */
+  const decidedFor = files => {
+    const folder = mkdtempSync(join(tmpdir(), 'changes-'));
+    const gh = join(folder, 'gh');
+    const output = join(folder, 'output');
+    writeFileSync(gh, `#!/bin/sh\nprintf '%s\\n' ${files.map(file => `'${file}'`).join(' ')}\n`);
+    chmodSync(gh, 0o755);
+    execFileSync('bash', ['-e', '-c', workflow('checks.yml').jobs.changes.steps[0].run],
+      {env: {PATH: `${folder}:${process.env.PATH}`, GITHUB_OUTPUT: output}});
+    const decided = Object.fromEntries(readFileSync(output, 'utf8').trim().split('\n').map(line => line.split('=')));
+    rmSync(folder, {recursive: true});
+    return decided;
+  };
+
+  test('should run neither the tests nor the journeys for documents alone', () =>
+    expect(decidedFor(['AGENTS.md', 'docs/contexts.md'])).toEqual({site: 'false', browsed: 'false'}));
+  test('should run the tests and no journey for a spec, its support and a document', () =>
+    expect(decidedFor(['src/pages/Home/__tests__/Home.spec.tsx', 'src/__test_support/focus.ts', 'AGENTS.md']))
+      .toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for a script’s own spec', () =>
+    expect(decidedFor(['scripts/__tests__/walk.spec.mjs'])).toEqual({site: 'true', browsed: 'false'}));
+  test('should walk the journeys once a file the site ships changes beside its spec', () =>
+    expect(decidedFor(['src/pages/Home/__tests__/Home.spec.tsx', 'src/pages/Home/HomePage.tsx']))
+      .toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when a journey’s own support changes', () =>
+    expect(decidedFor(['e2e/__test_support/lists.ts'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when GitHub names no file', () =>
+    expect(decidedFor([''])).toEqual({site: 'true', browsed: 'true'}));
 });

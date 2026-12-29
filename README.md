@@ -50,7 +50,7 @@ npm run ssr
 
 Once it prints `stub ready on 4520`, open http://localhost:4520/ChosenPicachu/demos/accordions/ and view the page source. The text of every accordion is in the HTML the server sent, before any script runs.
 
-To run the Accordions journeys against the server-rendered site, stop `npm run ssr` first, since both build into `build-ssr/`. Then set `STAGE_RENDER=on`, and Playwright builds the site and starts it by itself. Only the journeys tagged `@serverRendered` run this way, and every pull request that changes code runs them in Chromium.
+To run the Accordions journeys against the server-rendered site, stop `npm run ssr` first, since both build into `build-ssr/`. Then set `STAGE_RENDER=on`, and Playwright builds the site and starts it by itself. Only the journeys tagged `@serverRendered` run this way, and every pull request that runs the journeys runs them in Chromium.
 
 ```shell
 STAGE_RENDER=on npx playwright test e2e/accordions.e2e.ts e2e/accordionsMeasured.e2e.ts e2e/accordionParts.e2e.ts
@@ -59,7 +59,7 @@ STAGE_RENDER=on npx playwright test e2e/accordions.e2e.ts e2e/accordionsMeasured
 ## Checks
 
 Every pull request that changes code runs the linters, the typecheck, the unit tests, the production build, the journeys,
-Lighthouse and the review before it can merge, and nothing reaches main any other way. A pull request of documents alone gets only the review. The one git hook, `.githooks/pre-push`,
+Lighthouse and the review before it can merge, and nothing reaches main any other way. A pull request that changes only specs runs all of those but the journeys and Lighthouse, and one of documents alone gets only the review. The one git hook, `.githooks/pre-push`,
 refuses a push of a branch that doesn't hold origin/main; a Claude session installs it, and anywhere else
 `git fetch origin +refs/heads/main:refs/remotes/origin/main && { git merge-base --is-ancestor refs/remotes/origin/main <local ref>; case $? in 0) echo current;; 1) echo behind;; esac; }`, where `<local ref>` is the local side of the push (`HEAD` for `HEAD:verify/<issue>`), is the same test.
 No git hook runs the linters, so run them before a push: `npm run lint`, `npm run lint:css` and `npm run lint:style`.

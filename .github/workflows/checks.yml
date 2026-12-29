@@ -20,6 +20,7 @@ jobs:
       pull-requests: read
     outputs:
       site: ${{ steps.changes.outputs.site }}
+      browsed: ${{ steps.changes.outputs.browsed }}
     steps:
       - name: Decide whether the pull request changes the site
         id: changes
@@ -28,6 +29,7 @@ jobs:
           PULL: ${{ github.event.pull_request.number }}
         run: |
           site=true
+          browsed=true
           files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PULL/files" -q '.[] | .filename, (.previous_filename // empty)') || files=
           # the files endpoint lists at most 3000 files and drops the rest without saying so
           [ "$(wc -l <<< "$files")" -ge 3000 ] && files=
@@ -35,8 +37,13 @@ jobs:
             if ! grep -qvE '^docs/|\.md$' <<< "$files"; then
               site=false
             fi
+            # a spec beside the code never reaches a browser, so nothing a reader or a journey meets has changed
+            if ! grep -qvE '^docs/|\.md$|^(src|scripts)/(.*/)?(__tests__|__test_support)/' <<< "$files"; then
+              browsed=false
+            fi
           fi
           echo "site=$site" >> "$GITHUB_OUTPUT"
+          echo "browsed=$browsed" >> "$GITHUB_OUTPUT"
 
   build:
     needs: changes
@@ -147,7 +154,8 @@ jobs:
           npx vitest run "${only[@]}" --shard=${{ matrix.shard }}/3
 
   journeys:
-    needs: build
+    needs: [changes, build]
+    if: needs.changes.outputs.browsed == 'true'
     runs-on: ubuntu-24.04
     # Playwright's image has the browsers and their system libraries in it, so no job installs from the runner's apt
     # mirror, which hung on one shard a run through 2026-10-07; its tag follows @playwright/test in package.json
@@ -207,7 +215,8 @@ jobs:
           if-no-files-found: error
 
   journeys_on_a_mac:
-    needs: build
+    needs: [changes, build]
+    if: needs.changes.outputs.browsed == 'true'
     # Playwright's WebKit on Linux is the GTK or WPE port, not the Mac port Safari is built on, and native controls
     # differ between them: a datalist's open suggestions keep Enter on Linux. A Mac runner has 3 cores, and an
     # account runs at most 5 Mac jobs at once
@@ -265,8 +274,8 @@ jobs:
           if-no-files-found: error
 
   audited:
-    needs: build
-    if: github.event.pull_request.draft != true
+    needs: [changes, build]
+    if: github.event.pull_request.draft != true && needs.changes.outputs.browsed == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     container:
