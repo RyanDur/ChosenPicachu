@@ -9,7 +9,7 @@ import {
 const signsInWithAGameAgainstALongName = async (page: Page, context: BrowserContext): Promise<void> => {
   await standInLichess.answersFor(context, 'Ryan_D');
   await standInGames.opensFor(context, {opponent: 'longNamed', minutes: 15});
-  await standInGames.listsOneGoing(context, 'longNamed', 15);
+  await standInGames.listsOneGoing(context, 'longNamed', {minutes: 15});
   await chessDashboard.opens(page);
   await playerSeat.signsIn(page);
 };

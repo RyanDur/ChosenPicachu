@@ -55,6 +55,7 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent,
   };
   return {
     takes: (side: Side): void => void sides.push(side),
+    movesPlayed: (): readonly string[] => [...played],
     plays: (move: string): void => {
       played.push(move);
       lines.adds(state());
@@ -79,16 +80,33 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent,
   };
 };
 
-const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+const stands = {
+  afterOneMove: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
+  afterTwoMoves: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2'
+};
+
+type Going = {readonly minutes?: number; readonly at?: keyof typeof stands};
 
 const listsOneGoing = async (
-  context: BrowserContext, against: keyof typeof listed, minutes?: number
+  context: BrowserContext, against: keyof typeof listed, {minutes, at = 'afterOneMove'}: Going = {}
 ): Promise<void> => {
   const pace = maybe(minutes).map(each => ({speed: 'rapid', secondsLeft: each * 60})).orElse({speed: 'correspondence'});
   await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: [{
-    gameId: firstGame, color: 'white', fen: afterOneMove, variant: {key: 'standard'},
+    gameId: firstGame, color: 'white', fen: stands[at], variant: {key: 'standard'},
     ...pace, ...listed[against]
   }]}}));
+};
+
+// Lichess answers for the games with one friend at the same address, which names them in `vs`
+const listsOneResigned = async (context: BrowserContext): Promise<void> => {
+  await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: []}}));
+  await context.route('**/lichess/api/games/user/*', route => new URL(route.request().url()).searchParams.has('vs')
+    ? route.fallback()
+    : route.fulfill({contentType: 'application/x-ndjson', body: openLines.lineFor({
+      id: firstGame, variant: 'standard', status: 'resign', winner: 'black', source: 'friend', lastMoveAt: Date.now(),
+      lastFen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', moves: 'e4 e5 Nf3 Nc6',
+      players: {white: {user: player}, black: {user: person}}
+    })}));
 };
 
 // the lines Lichess's keepAliveStream sends, the challenge first, all at once since a route answers in one piece
@@ -103,6 +121,7 @@ const acceptsAChallenge = async (context: BrowserContext): Promise<void> => {
 export const standInGames = {
   acceptsAChallenge,
   listsOneGoing,
+  listsOneResigned,
   address: `games/?games-board=${firstGame}#chess-game`,
   opensFor: async (context: BrowserContext, {side = 'white', opponent = 'computer', minutes}: Opened = {}) => {
     const game = await streamed(context, firstGame, opponent, minutes);
@@ -120,6 +139,7 @@ export const standInGames = {
     const playersMoves = `**/lichess/api/board/game/${firstGame}/move/*`;
     return {
       plays: game.plays,
+      movesPlayed: game.movesPlayed,
       says: game.says,
       holdsTheChat: async () => {
         const letIn = Promise.withResolvers<void>();
@@ -129,6 +149,10 @@ export const standInGames = {
         });
         return letIn.resolve;
       },
+      takesEachMove: () => context.route(playersMoves, async route => {
+        await route.fulfill({json: {ok: true}});
+        game.plays(route.request().url().split('/').pop() ?? '');
+      }),
       answersAMoveWith: (reply: string) => context.route(playersMoves, async route => {
         await route.fulfill({json: {ok: true}});
         game.plays(route.request().url().split('/').pop() ?? '');
