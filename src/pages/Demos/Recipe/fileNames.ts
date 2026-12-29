@@ -4,7 +4,7 @@ const roots = ['src', 'lib'];
 
 const shortName = (path: string): string => {
   const [file, folder, parent] = path.split('/').reverse();
-  const insideAComponent = /^[a-z]/.test(folder) && has(parent) && not(roots.includes(parent));
+  const insideAComponent = /^([a-z]|Context$)/.test(folder) && has(parent) && not(roots.includes(parent));
   return (insideAComponent ? [parent, folder, file] : [folder, file]).join('/');
 };
 
