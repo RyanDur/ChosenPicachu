@@ -2,14 +2,16 @@ import {FC, ReactNode} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {Entrance, Stack} from '@banners';
-import {StepCode, Snippet, Step, StepHeading, Story, StepWords, lines, carve} from '../recipe';
-import {EntranceDial, StackDial, useControls} from '../controls';
+import {StepCode, Snippet, Step, StepHeading, Story, StepWords, lines, carve} from '../../recipe';
+import {useControls} from '../../controls';
 import bannersSource from '@banners/Banners.tsx?sample';
 import changeSource from '@banners/bannerChange.ts?sample';
 import newsSource from '@banners/bannerNews.ts?sample';
 import bannersCss from '@banners/Banners.css?sample';
-import timingCss from '../../../styles/timing.css?sample';
-import {PartTermLink} from './PartTermLink';
+import timingCss from '../../../../styles/timing.css?sample';
+import {PartTermLink} from '../PartTermLink';
+import {EntranceDial} from './EntranceDial';
+import {StackDial} from './StackDial';
 
 const stackFact: Record<Stack, string> = {
   down: 'the stack grows downward, so the track is a row.',

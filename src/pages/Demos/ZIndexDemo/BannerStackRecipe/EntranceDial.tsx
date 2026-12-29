@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {useControls} from './useControls';
+import {useControls} from '../../controls';
 
 export const EntranceDial: FC<{name: string}> = ({name}) => {
   const {enter, change} = useControls();

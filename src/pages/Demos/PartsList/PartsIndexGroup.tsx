@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useId} from 'react';
-import './PartsIndex.css';
+import '../PartsIndex.css';
 
 type Props = PropsWithChildren<{label: string; start: number}>;
 
