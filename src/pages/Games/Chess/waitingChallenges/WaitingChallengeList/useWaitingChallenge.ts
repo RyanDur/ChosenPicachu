@@ -1,8 +1,8 @@
 import {useContext} from 'react';
 import type {DeclineReason, IncomingChallenge} from '@components/lichess';
 import {WaitingChallengeContext} from './waitingChallengeContext';
-import {useWaiting} from './useWaiting';
-import {waiting} from './waiting';
+import {useWaiting} from '../useWaiting';
+import {waiting} from '../waiting';
 
 type AnswerableChallenge = {
   readonly challenge: IncomingChallenge;

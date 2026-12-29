@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {sentChallenges} from '@components/lichess/__test_support';
-import {waitingChallengeList} from '../__test_support/waitingChallengeList';
+import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
 import {chessDashboard} from '../../__test_support/chessDashboard';
 import {signIn} from '../../seat/__test_support/signIn';
 

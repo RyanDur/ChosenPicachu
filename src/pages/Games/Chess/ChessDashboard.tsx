@@ -13,7 +13,7 @@ import {NewGameFriendProvider} from './newGame/newGameFriend';
 import {OnlineGamesProvider} from './onlineGames';
 import {RemovalProvider} from './boards/removal';
 import {StartProvider} from './starting';
-import {WaitingChallengeList} from './waitingChallenges';
+import {WaitingChallengeList} from './waitingChallenges/WaitingChallengeList';
 import {NextAnswerProvider, useNextAnswer} from './waitingChallenges/nextAnswer';
 import './ChessDashboard.css';
 
